@@ -1,0 +1,316 @@
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using Avalonia;
+using Avalonia.Media;
+#if WINDOWS
+using SteelsCAM.CadCam.ShapeHelpers;
+#endif
+
+namespace SteelsCAM.CadCam;
+
+internal sealed class CanvasContour(Point start, IReadOnlyList<CanvasContour.Segment> segments,
+	Size? ellipseRadii = null, bool isClosed = false, Matrix? transform = null)
+{
+	internal readonly record struct Segment(Point End, float? Radius = null, bool IsLargeArc = false, bool Clockwise = false, float? RadiusY = null);
+
+	internal Point Start { get; } = start;
+	internal Size? EllipseRadii { get; } = ellipseRadii;
+	internal bool IsClosed { get; } = isClosed;
+	internal Matrix? Transform { get; } = transform;
+	internal IReadOnlyList<Segment> Segments { get; } = segments;
+
+	internal Geometry CreateGeometry()
+	{
+		Geometry geometry = EllipseRadii is Size radii
+			? new EllipseGeometry(new Rect(Start.X - radii.Width, Start.Y - radii.Height, radii.Width * 2, radii.Height * 2))
+			: CreatePath();
+		if (Transform is Matrix matrix)
+			geometry.Transform = new MatrixTransform(matrix);
+		return geometry;
+	}
+
+	private StreamGeometry CreatePath()
+	{
+		var path = new StreamGeometry();
+		using var context = path.Open();
+		context.BeginFigure(Start, isFilled: true);
+		foreach (var segment in Segments)
+		{
+			if (segment.Radius is float arcRadius)
+				context.ArcTo(segment.End, new Size(arcRadius, segment.RadiusY ?? arcRadius), 0, segment.IsLargeArc,
+					segment.Clockwise ? SweepDirection.Clockwise : SweepDirection.CounterClockwise);
+			else
+				context.LineTo(segment.End);
+		}
+		context.EndFigure(IsClosed);
+		return path;
+	}
+
+#if WINDOWS
+	internal static Geometry CreateGeometry(IDrawObject item) => CreateGeometry(DescribeCadContours(item));
+
+	internal static Geometry CreateGeometry(IEnumerable<IDrawObject> objects) =>
+		CreateGeometry(objects.Where(item => item != null).SelectMany(DescribeCadContours));
+
+	private static Geometry CreateGeometry(IEnumerable<CanvasContour> contours)
+	{
+		using var enumerator = contours.GetEnumerator();
+		if (!enumerator.MoveNext())
+			return null;
+		var first = enumerator.Current.CreateGeometry();
+		if (!enumerator.MoveNext())
+			return first;
+
+		var group = new GeometryGroup { FillRule = FillRule.EvenOdd };
+		group.Children.Add(first);
+		do
+		{
+			group.Children.Add(enumerator.Current.CreateGeometry());
+		}
+		while (enumerator.MoveNext());
+		return group;
+	}
+
+	internal static IEnumerable<CanvasContour> DescribeCadContours(IDrawObject item)
+	{
+		CanvasContour contour;
+		switch (item.ObjectType)
+		{
+		case CommonEnums.eShape.ErrorTool:
+			return [];
+		case CommonEnums.eShape.JoinTool:
+			return ((JointToolParameter)item.ShapeParam).DrawingObjects.SelectMany(DescribeCadContours);
+		case CommonEnums.eShape.Insert:
+			return ((InsertParameter)item.ShapeParam).InsertObjects.SelectMany(DescribeCadContours);
+		case CommonEnums.eShape.ClosedShape:
+			contour = PrepareContour(((CloseShapeTool)item).GetCloseShapeDrawingObjectsToRender());
+			break;
+		case CommonEnums.eShape.CAMShape:
+			return DescribeCamContours((CAMShapeTool)item);
+		case CommonEnums.eShape.Point:
+			return DescribeCadContours(((PointTool)item).GetIDrawForCAM());
+		case CommonEnums.eShape.Image:
+			contour = DescribePoints(item.ShapeParam.Points, isClosed: true);
+			break;
+		case CommonEnums.eShape.Line:
+			contour = DescribePoints(item.ShapeParam.Points);
+			break;
+		case CommonEnums.eShape.Circle:
+			var circle = ((CircleTool)item).CircleParam;
+			contour = DescribeCircle(circle);
+			break;
+		case CommonEnums.eShape.Arc:
+		case CommonEnums.eShape.Arc2:
+			contour = DescribeArc(((ArcTool)item).ArcParam);
+			break;
+		case CommonEnums.eShape.Arc3:
+			contour = DescribeArc3(((Arc3Tool)item).Arc3Param);
+			break;
+		case CommonEnums.eShape.Curve:
+			contour = DescribeCurve(((CurveTool)item).CurveParam);
+			break;
+		case CommonEnums.eShape.Ellipse:
+			contour = DescribeEllipse((EllipseParameter)item.ShapeParam);
+			break;
+		case CommonEnums.eShape.Rectangle:
+			var corners = item.ShapeParam.Points;
+			contour = corners.Length == 0 ? null : DescribePoints(corners.Append(corners[0]));
+			break;
+		case CommonEnums.eShape.Polygon:
+			var polygon = ((PolygonTool)item).PolygonParam.PolygonPoints.ToArray();
+			if (polygon.Length != 0)
+				polygon[^1] = polygon[0];
+			contour = DescribePoints(polygon);
+			break;
+		case CommonEnums.eShape.PolyLine:
+			contour = DescribePoints(((PolyLineParameter)item.ShapeParam).PolylinePoints, repeatSinglePoint: true);
+			break;
+		case CommonEnums.eShape.Spline:
+			contour = DescribePoints(((SplineParameter)item.ShapeParam).SplinePoints);
+			break;
+		case CommonEnums.eShape.Text:
+			var text = ((TextTool)item).TextParam?.lstShapePolyLines;
+			if (text is { Count: > 0 })
+				return DescribeTextContours(text);
+			goto default;
+		case CommonEnums.eShape.MText:
+			var mtext = ((MTextTool)item).MTextParam?.lstShapePolyLines;
+			if (mtext is { Count: > 0 })
+				return DescribeTextContours(mtext);
+			goto default;
+		default:
+			contour = DescribePoints(item.ShapeParam.Points);
+			break;
+		}
+		return contour == null ? [] : [contour];
+	}
+
+	private static IEnumerable<CanvasContour> DescribeTextContours(IEnumerable<IDrawObject> textPaths)
+	{
+		foreach (var item in textPaths)
+		{
+			if (item != null && DescribePoints(item.ShapeParam.Points, repeatSinglePoint: true) is { } contour)
+				yield return contour;
+		}
+	}
+
+	internal static IEnumerable<CanvasContour> DescribeCamContours(CAMShapeTool item)
+	{
+		var outerContour = PrepareContour(item.CAMShapeParam.ClosedShapeOuterLayer.GetCloseShapeDrawingObjectsToRender());
+		if (outerContour != null)
+			yield return outerContour;
+		foreach (var shape in item.CAMShapeParam.ClosedShapeInnerObjects)
+		{
+			if (PrepareContour(shape.GetCloseShapeDrawingObjectsToRender()) is { } innerContour)
+				yield return innerContour;
+		}
+	}
+
+	internal static CanvasContour DescribePoints(IEnumerable<UnitPoint> points, bool isClosed = false, bool repeatSinglePoint = false)
+	{
+		using var enumerator = points.GetEnumerator();
+		if (!enumerator.MoveNext())
+			return null;
+		var start = ToContourPoint(enumerator.Current);
+		var segments = new List<CanvasContour.Segment>();
+		while (enumerator.MoveNext())
+			segments.Add(new CanvasContour.Segment(ToContourPoint(enumerator.Current)));
+		if (repeatSinglePoint && segments.Count == 0)
+			segments.Add(new CanvasContour.Segment(start));
+		return new CanvasContour(start, segments, isClosed: isClosed);
+	}
+
+	private static CanvasContour DescribeArc3(Arc3Parameter arc)
+	{
+		if (arc.IsPointsInLine() || !(arc.Radius > 0.0 && arc.Radius < 100000000.0))
+			return null;
+		return new CanvasContour(ToContourPoint(arc.P3),
+			[new(ToContourPoint(arc.P1), (float)arc.Radius, Math.Abs(arc.SweepAngle) > 180.0,
+				arc.Direction == CommonEnums.eArc3PDirection.kCCW)]);
+	}
+
+	private static CanvasContour DescribeCurve(CurveParameter curve)
+	{
+		var end = (CurveParameter)curve.CloneParameter();
+		bool clockwise = curve.Direction == CommonEnums.eArc3PDirection.kCW;
+		if (clockwise)
+			end.SwapDirection();
+		return new CanvasContour(ToContourPoint(curve.StartPoint),
+			[new(ToContourPoint(end.EndPoint), (float)end.Radius, Math.Abs(curve.SweepAngle) > 180.0, clockwise)]);
+	}
+
+	internal static CanvasContour DescribeCircle(CircleParameter circle)
+	{
+		float radius = (float)circle.Radius;
+		return new CanvasContour(ToContourPoint(circle.CenterPoint), [], new Size(radius, radius));
+	}
+
+	private static CanvasContour DescribeEllipse(EllipseParameter ellipse)
+	{
+		var center = ToContourPoint(ellipse.CenterPoint);
+		var rotation = Matrix.CreateRotation(-(float)ConversionHelper.DegressToRadians(ellipse.Angle), center);
+		float radiusX = (float)ellipse.XRadius;
+		float radiusY = (float)ellipse.YRadius;
+		if (ellipse.IsFullEllipse)
+			return new CanvasContour(center, [], new Size(radiusX, radiusY), transform: rotation);
+		return new CanvasContour(ToContourPoint(ellipse.EndPoint),
+			[new(ToContourPoint(ellipse.StartPoint), radiusX, Math.Abs(ellipse.SweepAngleR * (180.0 / Math.PI)) > 180.0,
+				Clockwise: true, RadiusY: radiusY)], transform: rotation);
+	}
+
+	internal static CanvasContour PrepareContour(List<IDrawObject> objects)
+	{
+		if (objects == null || objects.Count == 0)
+			return null;
+
+		var shapes = ShapeHelper.ConvertShapesToLinesAndCurvesToDraw(objects.CloneWithSameId());
+		ShapeHelper.ConnectShapes(ref shapes);
+		if (objects.Count == 1 && objects[0] is CircleTool circle)
+			return DescribeCircle(circle.CircleParam);
+		if (shapes.Count == 0)
+			return null;
+
+		var segments = new List<CanvasContour.Segment>(shapes.Count);
+		foreach (var shape in shapes)
+		{
+			switch (shape)
+			{
+				case LineTool line:
+					segments.Add(new CanvasContour.Segment(ToContourPoint(line.LineParam.EndPoint)));
+					break;
+				case CurveTool curve:
+					var arc = curve.CurveParam;
+					segments.Add(new CanvasContour.Segment(ToContourPoint(arc.EndPoint), (float)arc.Radius,
+						Math.Abs(arc.SweepAngle) > 180.0, arc.Direction != CommonEnums.eArc3PDirection.kCCW));
+					break;
+			}
+		}
+		return new CanvasContour(ToContourPoint(ShapeHelper.GetStartPoint(shapes[0])), segments);
+	}
+
+	internal static Point ToContourPoint(UnitPoint point) => new((float)point.XWhole, (float)-point.YWhole);
+
+	internal static CanvasContour DescribeArc(ArcParameter arc) =>
+		new(ToContourPoint(arc.EndPoint),
+			[new CanvasContour.Segment(ToContourPoint(arc.StartPoint), (float)arc.Radius,
+				Math.Abs(arc.SweepAngle) > 180.0, arc.Direction == CommonEnums.eArc3PDirection.kCCW)]);
+#endif
+}
+
+internal sealed class CanvasOperationPaths
+{
+	private readonly GeometryGroup cutting = new();
+	private readonly GeometryGroup marking = new();
+	private readonly GeometryGroup open = new();
+
+	internal GeometryGroup GetGroup(CommonEnums.eOperationMode mode) => mode switch
+	{
+		CommonEnums.eOperationMode.Cutting => cutting,
+		CommonEnums.eOperationMode.Marking => marking,
+		CommonEnums.eOperationMode.OpenShape => open,
+		_ => null
+	};
+
+	internal void Clear()
+	{
+		cutting.Children.Clear();
+		marking.Children.Clear();
+		open.Children.Clear();
+	}
+
+	internal Rect? GetBounds(double strokeWidth)
+	{
+		Rect? bounds = null;
+		AddBounds(cutting);
+		AddBounds(marking);
+		AddBounds(open);
+		return bounds;
+
+		void AddBounds(GeometryGroup group)
+		{
+			if (group.Children.Count != 0)
+				bounds = IncludeStrokeBounds(bounds, group, strokeWidth);
+		}
+	}
+
+	internal void Draw(DrawingContext context, double strokeWidth, IBrush cuttingBrush, IBrush markingBrush, IBrush openBrush)
+	{
+		DrawStroke(cutting, cuttingBrush);
+		DrawStroke(marking, markingBrush);
+		DrawStroke(open, openBrush);
+
+		void DrawStroke(GeometryGroup group, IBrush brush)
+		{
+			if (group.Children.Count != 0)
+				context.DrawGeometry(null, new Pen(brush, strokeWidth), group);
+		}
+	}
+
+	internal static Rect IncludeStrokeBounds(Rect? bounds, Geometry geometry, double strokeWidth)
+	{
+		const double miterLimit = 10;
+		var padded = geometry.Bounds.Inflate(strokeWidth * miterLimit / 2);
+		return bounds?.Union(padded) ?? padded;
+	}
+}

@@ -1,0 +1,26 @@
+<shape>
+<inputs>
+	<input name="W" datatype="double" value="9.83"></input>
+	<input name="L" datatype="double" value="25"></input>
+	<input name="R" datatype="double" value="9.83"></input>
+</inputs>
+<blocks>
+	<block name="x" function="" parameters="0"/>
+	<block name="y" function="" parameters="0"/>	
+	
+	<block name="w" function="input" parameters="W"/>
+	<block name="l" function="input" parameters="L"/>
+	<block name="r" function="input" parameters="R"/>
+	
+</blocks>
+
+
+<object type="Shape25">
+	<parameters>
+		<parameter name="width" value="w"/>
+		<parameter name="length" value="l"/>
+		<parameter name="radius" value="r"/>		
+	</parameters>
+</object>
+
+</shape>

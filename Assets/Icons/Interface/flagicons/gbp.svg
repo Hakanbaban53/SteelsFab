@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 18">
+  <path fill="#012169" d="M0 0h36v18H0z"/>
+  <path fill="#FFFFFF" d="M0 0h4l32 16v2h-4L0 2z M32 0h4v2L4 18H0v-2z"/>
+  <path fill="#C8102E" d="M0 0l18 9h-2.65L0 1.325z M36 0L18 9v-1.325L33.35 0z M36 18l-18-9h2.65L36 16.675z M0 18l18-9v1.325L2.65 18z"/>
+  <path fill="#FFFFFF" d="M0 6h15V0h6v6h15v6H21v6h-6v-6H0z"/>
+  <path fill="#C8102E" d="M0 7.2h16.2V0h3.6v7.2H36v3.6H19.8V18h-3.6v-7.2H0z"/>
+</svg>

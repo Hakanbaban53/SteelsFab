@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SteelsCAM.Printing</AssemblyName>
+    <UseWPF>True</UseWPF>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net11.0-windows</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <Page Remove="Controls\ProgressDialog\ProgressDialogView.xaml" />
+    <Page Remove="Controls\WaitScreen\SmallWaitScreenView.xaml" />
+    <Page Remove="Controls\WaitScreen\WaitScreenView.xaml" />
+    <Page Remove="Resources\Themes\Generic\Theme.xaml" />
+    <Page Remove="Views\PrintControlView.xaml" />
+    <Page Include="Controls\ProgressDialog\ProgressDialogView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controls/progressdialog/progressdialogview.xaml" />
+    <Page Include="Controls\WaitScreen\SmallWaitScreenView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controls/waitscreen/smallwaitscreenview.xaml" />
+    <Page Include="Controls\WaitScreen\WaitScreenView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controls/waitscreen/waitscreenview.xaml" />
+    <Page Include="Resources\Themes\Generic\Theme.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="resources/themes/generic/theme.xaml" />
+    <Page Include="Views\PrintControlView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/printcontrolview.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Localization\SteelsCAM.Localization.csproj" />
+  </ItemGroup>
+</Project>

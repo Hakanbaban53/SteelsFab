@@ -1,0 +1,146 @@
+<UserControl x:Class="SteelsCAM.Simulator.SimulationInspector"
+             xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sim="using:SteelsCAM.Simulator" xmlns:forms="using:SteelsCAM.CadCam.WPFDrawingHelperForms"
+             FontSize="13" Foreground="{DynamicResource ThemeText}" UseLayoutRounding="True">
+  <UserControl.Styles>
+    <StyleInclude Source="SimulationStyles.axaml" />
+    <Style Selector="TabItem">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}" />
+      <Setter Property="Padding" Value="12,7" />
+      <Setter Property="Height" Value="38" />
+      <Setter Property="MinHeight" Value="38" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="TabBackground" Background="Transparent" CornerRadius="5,5,0,0" Padding="{TemplateBinding Padding}">
+            <ContentPresenter Content="{TemplateBinding Header}" VerticalAlignment="Center" HorizontalAlignment="Center" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="TabItem:pointerover /template/ Border#TabBackground">
+      <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
+    </Style>
+    <Style Selector="TabItem:selected /template/ Border#TabBackground">
+      <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource ThemeAccent}" />
+    </Style>
+    <Style Selector="ListBoxItem">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Padding" Value="8,2" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Margin" Value="0,0,0,3" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="Row" Padding="{TemplateBinding Padding}" CornerRadius="5"
+                  Background="Transparent" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,0,0,1">
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="ListBoxItem:pointerover /template/ Border#Row">
+      <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
+    </Style>
+    <Style Selector="ListBoxItem:selected /template/ Border#Row">
+      <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource ThemeAccent}" />
+    </Style>
+    <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter,
+                     ListBoxItem:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+    </Style>
+    <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+  </UserControl.Styles>
+  <Border Name="InspectorFrame" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1,0,0,0">
+    <TabControl Name="InspectorTabs" Background="Transparent" BorderThickness="0" Padding="0" Margin="0,5,0,0" SelectedIndex="0">
+      <TabControl.Template>
+        <ControlTemplate>
+          <DockPanel KeyboardNavigation.TabNavigation="Local">
+            <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,0,0,1" Padding="8,0">
+              <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+            </Border>
+            <ContentPresenter Name="PART_SelectedContentHost" Content="{TemplateBinding SelectedContent}"
+                              ContentTemplate="{TemplateBinding SelectedContentTemplate}" />
+          </DockPanel>
+        </ControlTemplate>
+      </TabControl.Template>
+      <TabControl.ItemsPanel>
+        <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+      </TabControl.ItemsPanel>
+      <TabItem Name="CommandsTab" AutomationProperties.AutomationId="CommandsTab" AutomationProperties.Name="{DynamicResource SimCommands}">
+        <TabItem.Header><TextBlock FontSize="13" Text="{DynamicResource SimCommands}" /></TabItem.Header>
+        <DockPanel Margin="9,8,9,9">
+          <Grid DockPanel.Dock="Top" Margin="0,0,0,6">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+              <RadioButton Name="ContourCommandView" GroupName="Commands" Content="{DynamicResource SimContours}"
+                           Classes="simulation-choice" IsChecked="True" AutomationProperties.AutomationId="ContourCommandView" />
+              <RadioButton Name="RawCommandView" GroupName="Commands" Content="{DynamicResource SimLines}"
+                           Classes="simulation-choice" AutomationProperties.AutomationId="RawCommandView" />
+            </StackPanel>
+            <TextBlock Name="CommandCount" HorizontalAlignment="Right" IsVisible="False" Classes="simulation-caption" />
+          </Grid>
+          <Grid>
+            <forms:UcSimulationMachineCodePreview Name="machineCodePreview" IsVisible="False" />
+            <ListBox Name="ContourList" Background="Transparent" BorderThickness="0" Padding="0"
+                     AutomationProperties.AutomationId="ContourList" AutomationProperties.Name="{DynamicResource SimContours}"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="sim:SimulationContour">
+                  <Grid MinHeight="35" ColumnDefinitions="30,*,Auto">
+                    <TextBlock Text="{Binding Number}" Classes="simulation-caption" />
+                    <TextBlock Grid.Column="1" Text="{Binding Title}" VerticalAlignment="Center" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Grid.Column="2" Text="{Binding Lines}" Margin="7,0,0,0" Classes="simulation-caption" FontFamily="Consolas,monospace" />
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Grid>
+        </DockPanel>
+      </TabItem>
+      <TabItem Name="SettingsTab" AutomationProperties.AutomationId="SettingsTab" AutomationProperties.Name="{DynamicResource SimSettings}">
+        <TabItem.Header><TextBlock FontSize="13" Text="{DynamicResource SimSettings}" /></TabItem.Header>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="14,12">
+            <TextBlock Classes="simulation-caption" Text="{DynamicResource CuttingSpeed}" />
+            <DockPanel Margin="0,4,0,13">
+              <Label Name="lblUnit" DockPanel.Dock="Right" VerticalAlignment="Center" />
+              <TextBox Name="txtCurrentCuttingSpeed" Classes="application-dialog" MinHeight="35" Padding="6,2"
+                       VerticalContentAlignment="Center" TextAlignment="Right" AutomationProperties.AutomationId="txtCurrentCuttingSpeed"
+                       AutomationProperties.Name="{DynamicResource CuttingSpeed}" />
+            </DockPanel>
+            <TextBlock Classes="simulation-caption" Text="{DynamicResource KerfWidth}" />
+            <ComboBox Name="cmbSimulationKurf" MinHeight="34" Margin="0,4,0,13" AutomationProperties.AutomationId="cmbSimulationKurf"
+                      AutomationProperties.Name="{DynamicResource KerfWidth}" />
+            <TextBlock Classes="simulation-caption" Text="{DynamicResource SmoothnessFactor}" />
+            <ComboBox Name="cmbSmoothnessFactor" MinHeight="34" Margin="0,4,0,12" AutomationProperties.AutomationId="cmbSmoothnessFactor"
+                      AutomationProperties.Name="{DynamicResource SmoothnessFactor}" />
+            <Button Name="btnApplyKerf" HorizontalAlignment="Left" Classes="application-dialog simulation-action" Content="{DynamicResource Apply}"
+                    AutomationProperties.AutomationId="btnApplyKerf" />
+            <TextBlock Classes="simulation-caption" Margin="0,16,0,2" Text="{DynamicResource Sound}" />
+            <Slider Name="sliderVolume" Classes="simulation-slider" Minimum="0" Maximum="100" MinHeight="24"
+                    SmallChange="1" LargeChange="10" Value="50" AutomationProperties.AutomationId="sliderVolume"
+                    AutomationProperties.Name="{DynamicResource Sound}" />
+            <StackPanel IsVisible="False">
+              <TextBox Name="txtXRotation" />
+              <TextBox Name="txtZRotation" />
+              <Button Name="btnChangeTorchRotation" />
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+  </Border>
+</UserControl>

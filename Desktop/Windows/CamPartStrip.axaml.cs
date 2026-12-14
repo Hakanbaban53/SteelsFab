@@ -1,0 +1,60 @@
+using System;
+using System.Collections.ObjectModel;
+using System.Linq;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.VisualTree;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.WPFDrawingHelperForms;
+
+namespace SteelsCAM.Desktop;
+
+public partial class CamPartStrip : UserControl
+{
+	public CamPartStrip() => InitializeComponent();
+
+	internal event Action<IPartInfo> PartSelected;
+	internal event Action<IPartInfo> PartDeleted;
+	internal event Action<FrmEditPartQuantityDialog> EditPartRequested;
+	internal event Action SortRequested;
+
+	internal void SetParts(ObservableCollection<IPartInfo> parts)
+	{
+		pnlParts.ItemsSource = parts;
+		parts.CollectionChanged += (_, _) => EmptyParts.IsVisible = parts.Count == 0;
+		EmptyParts.IsVisible = parts.Count == 0;
+	}
+
+	internal void RefreshPreviews()
+	{
+		foreach (var card in pnlParts.GetVisualDescendants().OfType<UcPartInfo>())
+			card.RefreshPreview();
+	}
+
+	private void CardPartSelected(IPartInfo part)
+	{
+		if (part == null)
+			return;
+		pnlParts.SelectedItem = part;
+		PartSelected?.Invoke(part);
+	}
+
+	private void CardPartDeleted(IPartInfo part) => PartDeleted?.Invoke(part);
+
+	private void CardPartEditRequested(FrmEditPartQuantityDialog dialog) => EditPartRequested?.Invoke(dialog);
+
+	private void pnlParts_ContextRequested(object sender, ContextRequestedEventArgs e)
+	{
+		SortRequested?.Invoke();
+		e.Handled = true;
+	}
+
+	private void pnlParts_KeyDown(object sender, KeyEventArgs e)
+	{
+		if (e.Source is ListBoxItem && e.Key is Key.Enter or Key.Space && pnlParts.SelectedItem is IPartInfo part)
+		{
+			CardPartSelected(part);
+			e.Handled = true;
+		}
+	}
+}

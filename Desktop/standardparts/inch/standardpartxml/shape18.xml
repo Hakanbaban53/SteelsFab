@@ -1,0 +1,56 @@
+<shape>
+<inputs>
+	<input name="w" datatype="double" value="2.56"></input>
+	<input name="l1" datatype="double" value="4.72"></input>
+	<input name="l2" datatype="double" value="2.36"></input>
+</inputs>
+<blocks>
+	<block name="x" function="" parameters="0"/>
+	<block name="y" function="" parameters="0"/>
+
+	<block name="w" function="input" parameters="w"/>
+	<block name="l1" function="input" parameters="l1"/>
+	<block name="l2" function="input" parameters="l2"/>
+	
+	<block name="l2HalfWidth" function="getlinemidpoint" parameters="l2"/>
+	<block name="l1HalfWidth" function="getlinemidpoint" parameters="L1"/>
+	<block name="l2Mpoint" function="add" parameters="l1HalfWidth,w"/>
+	
+	<block name="l2LPoint" function="subtract" parameters="l1HalfWidth,l2HalfWidth"/>
+	<block name="l2RPoint" function="add" parameters="l1HalfWidth,l2HalfWidth"/>
+	
+</blocks>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="x"/>
+		<parameter name="y1" value="y"/>
+		<parameter name="x2" value="l1"/>
+		<parameter name="y2" value="y"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="l1"/>
+		<parameter name="y1" value="y"/>
+		<parameter name="x2" value="l2RPoint"/>
+		<parameter name="y2" value="w"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="l2RPoint"/>
+		<parameter name="y1" value="w"/>
+		<parameter name="x2" value="l2LPoint"/>
+		<parameter name="y2" value="w"/>
+	</parameters>	
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="l2LPoint"/>
+		<parameter name="y1" value="w"/>
+		<parameter name="x2" value="x"/>
+		<parameter name="y2" value="y"/>
+	</parameters>
+</object>
+
+</shape>

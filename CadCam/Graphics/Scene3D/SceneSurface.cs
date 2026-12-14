@@ -1,0 +1,270 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Numerics;
+using Avalonia;
+using Avalonia.Automation.Peers;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform;
+using Vector = Avalonia.Vector;
+
+namespace SteelsCAM.CadCam.Scene3D;
+
+public sealed class SceneSurface : Control, IDisposable
+{
+	private readonly SceneRasterizer rasterizer = new();
+	private readonly ViewportInteraction interaction;
+	private readonly List<SceneMeshInstance> lastMeshes = [];
+	private readonly List<SceneLight> lastLights = [];
+	private ViewportProjection lastProjection;
+	private Vector3 lastAmbient;
+	private ViewportCamera pose = new(new(0, 0, 10), new(0, 0, -10), new(0, 1, 1));
+	private static readonly Pen TargetPen = new(Brushes.Gray, 1);
+	private static readonly Pen SelectionPen = new(Brushes.DodgerBlue, 1, DashStyle.Dash);
+	private Rect? selection;
+	private SceneOverlay overlay;
+	private (string Text, Vector3 Position)[] labels = [];
+
+	private readonly record struct SceneOverlay(ViewportCamera Camera, ViewportProjection Projection,
+		bool ShowTarget, bool ShowAxes, bool ShowCube, Color LabelColor);
+
+	public SceneSurface()
+	{
+		Focusable = true;
+		ClipToBounds = true;
+		interaction = new ViewportInteraction(() => Pose, value => Pose = value, () => ViewSize,
+			() => lastMeshes, ZoomExtents, SetSelection);
+	}
+
+	internal Size ViewSize => Bounds.Size;
+	internal List<SceneMeshInstance> Meshes { get; } = [];
+	internal List<SceneLight> Lights { get; } = [];
+	internal Vector3 AmbientLight { get; set; }
+	internal Color CoordinateSystemLabelForeground { get; set; } = Colors.Black;
+	internal event EventHandler CameraChanged;
+
+	internal ViewportCamera Pose
+	{
+		get => pose;
+		set
+		{
+			if (pose == value)
+				return;
+			pose = value;
+			CameraChanged?.Invoke(this, EventArgs.Empty);
+		}
+	}
+
+	internal bool ShowViewCube
+	{
+		get => interaction.ShowViewCube;
+		set => interaction.ShowViewCube = value;
+	}
+
+	internal bool IsRotationEnabled
+	{
+		get => interaction.IsRotationEnabled;
+		set => interaction.IsRotationEnabled = value;
+	}
+
+	internal bool Orthographic
+	{
+		get => Pose.OrthographicWidth > 0;
+		set
+		{
+			if (Orthographic != value)
+				Pose = Pose with
+				{
+					OrthographicWidth = value ? Math.Max(1e-6, 2 * Pose.Look.Length() * Math.Tan(Pose.FieldOfView * Math.PI / 360)) : 0
+				};
+		}
+	}
+
+	internal void ZoomExtents()
+	{
+		var min = new Vector3(float.PositiveInfinity);
+		var max = new Vector3(float.NegativeInfinity);
+		foreach (var instance in Meshes)
+		{
+			if (!instance.IncludeInFit)
+				continue;
+			foreach (var vertex in instance.Mesh.Vertices)
+			{
+				var point = Vector3.Transform(vertex, instance.Transform);
+				min = Vector3.Min(min, point);
+				max = Vector3.Max(max, point);
+			}
+		}
+		if (min.X <= max.X)
+			Pose = Pose.Fit((min + max) / 2, (max - min).Length() / 2, ViewSize);
+	}
+
+	internal void Zoom(double delta) => Pose = Pose.Zoom(delta, Pose.Target);
+
+	internal void RememberInitialPose() => interaction.RememberInitialPose();
+
+	protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
+	{
+		base.OnPointerWheelChanged(e);
+		interaction.ZoomAt(e.GetPosition(this), -e.Delta.Y * .12);
+		e.Handled = true;
+	}
+
+	protected override void OnPointerPressed(PointerPressedEventArgs e)
+	{
+		base.OnPointerPressed(e);
+		Focus(NavigationMethod.Pointer);
+		var button = e.GetCurrentPoint(this).Properties.PointerUpdateKind switch
+		{
+			PointerUpdateKind.LeftButtonPressed => MouseButton.Left,
+			PointerUpdateKind.MiddleButtonPressed => MouseButton.Middle,
+			PointerUpdateKind.RightButtonPressed => MouseButton.Right,
+			_ => (MouseButton?)null
+		};
+		if (button == null || !interaction.Press(e.GetPosition(this), button.Value, e.KeyModifiers, e.ClickCount))
+			return;
+		if (interaction.IsDragging)
+			e.Pointer.Capture(this);
+		e.Handled = true;
+	}
+
+	protected override void OnPointerMoved(PointerEventArgs e)
+	{
+		base.OnPointerMoved(e);
+		if (interaction.Move(e.GetPosition(this)))
+			e.Handled = true;
+	}
+
+	protected override void OnPointerReleased(PointerReleasedEventArgs e)
+	{
+		base.OnPointerReleased(e);
+		if (e.InitialPressMouseButton is not (MouseButton.Middle or MouseButton.Right) || !interaction.Release(e.GetPosition(this)))
+			return;
+		e.Pointer.Capture(null);
+		e.Handled = true;
+	}
+
+	protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
+	{
+		base.OnPointerCaptureLost(e);
+		interaction.CancelDrag();
+	}
+
+	protected override void OnKeyDown(KeyEventArgs e)
+	{
+		base.OnKeyDown(e);
+		if (interaction.HandleKey(e.Key, e.KeyModifiers))
+			e.Handled = true;
+	}
+
+	protected override AutomationPeer OnCreateAutomationPeer() => new SceneSurfaceAutomationPeer(this);
+
+	private sealed class SceneSurfaceAutomationPeer(SceneSurface owner) : ControlAutomationPeer(owner)
+	{
+		protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Pane;
+	}
+
+	internal WriteableBitmap Frame { get; private set; }
+
+	internal void UpdateFrame()
+	{
+		var scale = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
+		var size = new PixelSize((int)Math.Ceiling(ViewSize.Width * scale), (int)Math.Ceiling(ViewSize.Height * scale));
+		var projection = Pose.Projection(new Size(size.Width, size.Height));
+		if (!projection.IsValid)
+			return;
+		if (Frame?.PixelSize != size || projection != lastProjection || AmbientLight != lastAmbient ||
+			!Meshes.SequenceEqual(lastMeshes) || !Lights.SequenceEqual(lastLights))
+		{
+			UpdateFrame(size, projection, Meshes, Lights, AmbientLight);
+			lastMeshes.Clear();
+			lastMeshes.AddRange(Meshes);
+			lastLights.Clear();
+			lastLights.AddRange(Lights);
+			lastProjection = projection;
+			lastAmbient = AmbientLight;
+		}
+		UpdateOverlays(Pose, Pose.Projection(ViewSize), false, true, ShowViewCube, CoordinateSystemLabelForeground, []);
+	}
+
+	internal unsafe void UpdateFrame(PixelSize size, ViewportProjection projection, IReadOnlyList<SceneMeshInstance> meshes,
+		IReadOnlyList<SceneLight> lights, Vector3 ambient)
+	{
+		if (Frame?.PixelSize != size)
+		{
+			Frame?.Dispose();
+			Frame = new WriteableBitmap(size, new Vector(96, 96), PixelFormat.Bgra8888, AlphaFormat.Premul);
+		}
+
+		using (var buffer = Frame.Lock())
+		{
+			int stride = buffer.RowBytes / sizeof(uint);
+			var pixels = new Span<uint>(buffer.Address.ToPointer(), checked(stride * size.Height));
+			rasterizer.Draw(size.Width, size.Height, stride, pixels, projection, meshes, lights, ambient);
+		}
+		InvalidateVisual();
+	}
+
+	internal void UpdateOverlays(ViewportCamera camera, ViewportProjection projection, bool showTarget,
+		bool showAxes, bool showCube, Color labelColor, (string Text, Vector3 Position)[] sceneLabels)
+	{
+		var next = new SceneOverlay(camera, projection, showTarget, showAxes, showCube, labelColor);
+		if (next == overlay && labels == sceneLabels)
+			return;
+		overlay = next;
+		labels = sceneLabels;
+		InvalidateVisual();
+	}
+
+	internal void SetSelection(Rect? bounds)
+	{
+		selection = bounds;
+		InvalidateVisual();
+	}
+
+	public override void Render(DrawingContext context)
+	{
+		base.Render(context);
+		var bounds = new Rect(Bounds.Size);
+		context.FillRectangle(Brushes.Transparent, bounds);
+		if (Frame != null)
+			context.DrawImage(Frame, bounds);
+		if (overlay.ShowAxes)
+		{
+			using var offset = context.PushTransform(Matrix.CreateTranslation(0, bounds.Height - ViewportGizmos.AxesSize));
+			ViewportGizmos.DrawAxes(context, overlay.Camera, overlay.LabelColor);
+		}
+		if (overlay.ShowCube)
+		{
+			using var offset = context.PushTransform(Matrix.CreateTranslation(bounds.Width - ViewportGizmos.CubeSize,
+				bounds.Height - ViewportGizmos.CubeSize));
+			ViewportGizmos.DrawCube(context, overlay.Camera);
+		}
+		if (overlay.ShowTarget)
+		{
+			var center = bounds.Center;
+			context.DrawLine(TargetPen, center - new Vector(6, 0), center + new Vector(6, 0));
+			context.DrawLine(TargetPen, center - new Vector(0, 6), center + new Vector(0, 6));
+		}
+		foreach (var (text, position) in labels)
+		{
+			if (!overlay.Projection.TryProject(position, out var point))
+				continue;
+			var caption = new FormattedText(text, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight,
+				new Typeface("Segoe UI", weight: FontWeight.SemiBold), 12, new SolidColorBrush(overlay.LabelColor));
+			context.DrawText(caption, point - new Vector(caption.Width / 2, caption.Height / 2));
+		}
+		if (selection is { } rectangle)
+			context.DrawRectangle(null, SelectionPen, rectangle);
+	}
+
+	public void Dispose()
+	{
+		Frame?.Dispose();
+		Frame = null;
+	}
+}

@@ -1,0 +1,106 @@
+<Project>
+  <PropertyGroup>
+    <ProductDefinition Condition="'$(ProductDefinition)' == ''">$(MSBuildThisFileDirectory)Assets\Branding\Product.props</ProductDefinition>
+    <CommandIconNotices Condition="'$(CommandIconNotices)' == ''">$(MSBuildThisFileDirectory)Assets\Icons\ThirdPartyNotices.md</CommandIconNotices>
+  </PropertyGroup>
+  <Import Project="$(ProductDefinition)" />
+  <PropertyGroup>
+    <ApplicationExecutableName Condition="'$(ApplicationExecutableName)' == ''">$(ApplicationName)</ApplicationExecutableName>
+    <ApplicationProfileName Condition="'$(ApplicationProfileName)' == ''">$(ApplicationExecutableName)</ApplicationProfileName>
+    <Product>$(ApplicationName)</Product>
+    <Company>$(ApplicationPublisher)</Company>
+    <Copyright>$(ApplicationCopyright)</Copyright>
+    <Version>$(ApplicationRelease)</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="ApplicationProfileName" Value="$(ApplicationProfileName)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsCAM.Data'">
+    <AssemblyMetadata Include="ApplicationExecutableName" Value="$(ApplicationExecutableName)" />
+    <AssemblyMetadata Include="ApplicationRepositoryUrl" Value="$(ApplicationRepositoryUrl)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsCAM.Data' Or $(MSBuildProjectName.StartsWith('SteelsCAM.CadCam')) Or $(MSBuildProjectName.StartsWith('SteelsCAM.Printing')) Or '$(MSBuildProjectName)' == 'SteelsCAM.Pipe'">
+    <Compile Include="$(MSBuildThisFileDirectory)Assets\Branding\ProductBuildMetadata.cs" Link="Branding\ProductBuildMetadata.cs" />
+  </ItemGroup>
+  <PropertyGroup>
+    <BuildWindowsDesktopTargets Condition="'$(BuildWindowsDesktopTargets)' == ''">$([System.OperatingSystem]::IsWindows())</BuildWindowsDesktopTargets>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <DebugType>full</DebugType>
+    <ErrorReport>none</ErrorReport>
+    <NoWarn>$(NoWarn);CS0108;CS0114;CS0162;CS0168;CS0169;CS0219;CS0414;CS0649;CS0659;CS0661;CS0672;CS1591;CS8632</NoWarn>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>10.0</AnalysisLevel>
+    <EnableDefaultPageItems>false</EnableDefaultPageItems>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' != 'net11.0' And '$(MSBuildProjectName)' == 'SteelsCAM.Desktop'">
+    <ApplicationManifest>$(MSBuildThisFileDirectory)Assets\Appearance\CommonControls.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
+    <NoWarn>$(NoWarn);WFO2000</NoWarn>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1701</WarningsNotAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' != 'Release'">
+    <Optimize>false</Optimize>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <UsesCadLibs Condition="'$(TargetFramework)' != 'net11.0' And '$(MSBuildProjectName)' == 'SteelsCAM.CadCam'">true</UsesCadLibs>
+    <UsesExtLibs Condition="'$(TargetFramework)' != 'net11.0' And ('$(MSBuildProjectName)' == 'SteelsCAM.CadCam' Or '$(MSBuildProjectName)' == 'SteelsCAM.Desktop')">true</UsesExtLibs>
+    <UsesPrintLibs Condition="'$(MSBuildProjectName)' == 'SteelsCAM.Printing'">true</UsesPrintLibs>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsCAM.CommonResources' And '$(TargetFramework)' == 'net11.0'">
+    <PackageReference Include="System.Resources.Extensions" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UsesCadLibs)' == 'true'">
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.5.1" />
+    <PackageReference Include="Supercluster.KDTree" Version="1.0.4" NoWarn="NU1701" />
+    <PackageReference Include="System.Data.HashFunction.xxHash" Version="2.0.0" />
+    <PackageReference Include="ZXing.Net" Version="0.16.11" />
+    <PackageReference Include="Triangle" Version="0.0.6-beta3" GeneratePathProperty="true" ExcludeAssets="compile;runtime" />
+    <!-- Keep the Windows triangulation assembly. The early .NET Standard asset references a removed PInvoke assembly. -->
+    <Reference Include="Triangle"><HintPath>$(PkgTriangle)\lib\net45\Triangle.dll</HintPath></Reference>
+    <!-- 6.5 requires selecting an AGPL or commercial license at runtime. -->
+    <PackageReference Include="PDFsharp-MigraDoc-wpf" Version="6.2.4" />
+      <PackageReference Include="Aether.Physics2D" Version="2.2.0" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsCAM.CadCam'">
+    <PackageReference Include="NetTopologySuite" Version="2.6.0" />
+    <PackageReference Include="netDxf.netstandard" Version="3.0.1" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsCAM.CadCam' Or ('$(TargetFramework)' == 'net11.0-windows' And '$(MSBuildProjectName)' == 'SteelsCAM.Desktop')">
+    <!-- Keep reference tracking and dynamic type support in existing CCA and NEST files. -->
+    <PackageReference Include="protobuf-net" Version="2.4.9" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows' And ('$(MSBuildProjectName)' == 'SteelsCAM.CadCam' Or '$(MSBuildProjectName)' == 'SteelsCAM.Desktop')">
+    <PackageReference Include="Fluent.Ribbon" Version="11.0.2" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UsesCadLibs)' == 'true'">
+    <Page Include="$(MSBuildThisFileDirectory)Assets\RibbonThemes\*.xaml" Link="RibbonThemes\%(Filename)%(Extension)" />
+    <Page Include="$(MSBuildThisFileDirectory)Assets\Appearance\Controls.xaml" Link="Appearance\Controls.xaml" />
+    <Resource Include="$(MSBuildThisFileDirectory)Assets\Icons\Vector\*.svg" LogicalName="CommandIcons/%(Filename)%(Extension)" />
+    <Resource Include="$(MSBuildThisFileDirectory)Assets\Icons\Cursors\Direct2D\Rotate32x32.png" LogicalName="cursors/rotate32x32.png" />
+    <EmbeddedResource Include="$(CommandIconNotices)" LogicalName="ThirdPartyNotices.md" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' != 'net11.0' And $(MSBuildProjectName.StartsWith('SteelsCAM.CadCam'))">
+    <Compile Include="$(MSBuildThisFileDirectory)Assets\Appearance\*.cs" Link="Appearance\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UsesExtLibs)' == 'true'">
+    <PackageReference Include="DotNetProjects.Extended.Wpf.Toolkit" Version="5.0.129" />
+    <PackageReference Include="DotNetProjects.WpfToolkit.Input" Version="6.1.94" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UsesPrintLibs)' == 'true'">
+    <PackageReference Include="Unity" Version="5.11.10" />
+      <PackageReference Include="Prism.Core" Version="9.0.537" PrivateAssets="compile" />
+    <PackageReference Include="System.Runtime.Caching" Version="11.0.1" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SteelsCAM.Pipe</AssemblyName>
+    <AssemblyTitle>$(ApplicationName) Pipe</AssemblyTitle>
+    <TargetFrameworks>net11.0</TargetFrameworks>
+    <TargetFrameworks Condition="'$(BuildWindowsDesktopTargets)' == 'true'">net11.0-windows;net11.0</TargetFrameworks>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
+    <UseWindowsForms>True</UseWindowsForms>
+    <NoWarn>$(NoWarn);CS8981</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
+    <Compile Include="../Assets/Appearance/WindowsThemeSettings.cs" Link="Appearance/WindowsThemeSettings.cs" />
+    <Compile Include="../Assets/Appearance/ThemeColors.cs" Link="Appearance/ThemeColors.cs" />
+    <Compile Include="../Assets/Appearance/WinFormsTheme.cs" Link="Appearance/WinFormsTheme.cs" />
+    <Compile Include="../Assets/Appearance/ThemedFormsControls.cs" Link="Appearance/ThemedFormsControls.cs" />
+    <Compile Include="../Assets/Appearance/NativeDialogs.cs" Link="Appearance/NativeDialogs.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <Compile Remove="Editors/**/*.cs;Properties/Resources.cs;Properties/Settings.cs" />
+    <EmbeddedResource Remove="*.resx" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Localization\SteelsCAM.Localization.csproj" />
+  </ItemGroup>
+</Project>

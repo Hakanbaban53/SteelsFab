@@ -1,0 +1,17 @@
+<shape>
+  <inputs>
+    <input name="d" datatype="double" value="400"></input>
+  </inputs>
+  <blocks>
+    <block name="x" function="" parameters="0"/>
+    <block name="y" function="" parameters="0"/>
+    <block name="d" function="input" parameters="d"/>
+  </blocks>
+  <object type="circle">
+    <parameters>
+      <parameter name="diameter" isdisplay="true" isinput="true" displayname="d" value="d"/>
+      <parameter name="xcenter" isdisplay="false" isinput="false" displayname="" value="x"/>
+      <parameter name="ycenter" isdisplay="false" isinput="false" displayname="" value="y"/>
+    </parameters>
+  </object>
+</shape>

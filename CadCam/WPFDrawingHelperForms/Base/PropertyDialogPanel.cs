@@ -1,0 +1,131 @@
+using System;
+using System.Globalization;
+using System.Linq;
+using Avalonia.Controls;
+using Avalonia.Data;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+
+namespace SteelsCAM.CadCam.WPFDrawingHelperForms.Base;
+
+public class PropertyDialogPanel : UserControl
+{
+	protected void LoadText() => DialogHelper.ApplyLocalizedResources(this, GetType().Name.ToLowerInvariant());
+
+	public void FrameworkElement_MouseDown(object sender, PointerPressedEventArgs e)
+	{
+		if (sender is Control { Tag: string fieldName } && e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+			this.FindControl<Control>(fieldName)?.Focus();
+	}
+
+	public void FrameworkElement_GotFocus(object sender, RoutedEventArgs e)
+	{
+		if (sender is Control field && FindLabel(field) is { } label)
+		{
+			label.Classes.Set("property-focused", true);
+			SetPropertyNameAndDescription(label.Name);
+		}
+	}
+
+	public void FrameworkElement_LostFocus(object sender, RoutedEventArgs e)
+	{
+		if (sender is Control field)
+			FindLabel(field)?.Classes.Set("property-focused", false);
+	}
+
+	public virtual void SetPropertyNameAndDescription(string controlName) => SetDescription(null, null);
+
+	protected void SetDescription(string name, string description) =>
+		(TopLevel.GetTopLevel(this) as FrmPropertyGridDialog)?.SetDescription(name, description);
+
+	protected static void FocusControl(Control control)
+	{
+		Dispatcher.UIThread.Post(() =>
+		{
+			if (control.Focus() && control is TextBox textBox)
+				textBox.SelectAll();
+		}, DispatcherPriority.Input);
+	}
+
+	private TextBlock FindLabel(Control field) => this.GetVisualDescendants().OfType<TextBlock>()
+		.FirstOrDefault(label => label.Tag is string target && target == field.Name);
+}
+
+public enum PropertyInputRule
+{
+	Number,
+	NonZero,
+	Positive,
+	RequiredText
+}
+
+public sealed class PropertyInputBox : TextBox
+{
+	protected override Type StyleKeyOverride => typeof(TextBox);
+	public PropertyInputRule Rule { get; set; }
+	public bool AllowNegative { get; set; } = true;
+	public bool DefaultToOne { get; set; }
+
+	public PropertyInputBox()
+	{
+		AddHandler(TextInputEvent, FilterTextInput, RoutingStrategies.Tunnel);
+		TextChanged += (_, _) => DialogHelper.ClearInvalidNumber(this);
+	}
+
+	internal bool TryCommit()
+	{
+		if (!IsValid())
+			return false;
+		BindingOperations.GetBindingExpressionBase(this, TextProperty)?.UpdateSource();
+		return !DataValidationErrors.GetHasErrors(this);
+	}
+
+	private bool IsValid()
+	{
+		if (Rule == PropertyInputRule.RequiredText)
+			return !string.IsNullOrWhiteSpace(Text);
+		if (!double.TryParse(Text, out double value) || !double.IsFinite(value) || (!AllowNegative && value < 0))
+			return false;
+		return Rule switch
+		{
+			PropertyInputRule.NonZero => value != 0,
+			PropertyInputRule.Positive => value > 0,
+			_ => true
+		};
+	}
+
+	protected override void OnGotFocus(FocusChangedEventArgs e)
+	{
+		base.OnGotFocus(e);
+		if (e.NavigationMethod != NavigationMethod.Pointer)
+			SelectAll();
+	}
+
+	protected override void OnLostFocus(FocusChangedEventArgs e)
+	{
+		if (!IsReadOnly)
+		{
+			if (Rule != PropertyInputRule.RequiredText && string.IsNullOrEmpty(Text))
+				SetCurrentValue(TextProperty, DefaultToOne ? "1" : "0");
+			TryCommit();
+		}
+		base.OnLostFocus(e);
+	}
+
+	private void FilterTextInput(object sender, TextInputEventArgs e)
+	{
+		if (Rule == PropertyInputRule.RequiredText || string.IsNullOrEmpty(e.Text))
+			return;
+		var text = Text ?? string.Empty;
+		int start = Math.Min(SelectionStart, SelectionEnd);
+		int length = Math.Abs(SelectionStart - SelectionEnd);
+		var candidate = text.Remove(start, length).Insert(start, e.Text);
+		var format = CultureInfo.CurrentCulture.NumberFormat;
+		if (candidate == format.NumberDecimalSeparator || (AllowNegative &&
+			(candidate == format.NegativeSign || candidate == format.NegativeSign + format.NumberDecimalSeparator)))
+			return;
+		e.Handled = !double.TryParse(candidate, out double value) || !double.IsFinite(value) || (!AllowNegative && value < 0);
+	}
+}

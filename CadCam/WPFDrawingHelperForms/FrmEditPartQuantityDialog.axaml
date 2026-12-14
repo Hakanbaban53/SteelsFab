@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.FrmEditPartQuantityDialog"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:parts="using:SteelsCAM.CadCam.CAM.Parts"
+    x:DataType="parts:IPartInfo"
+    Title="{DynamicResource Title}" Width="354" CanResize="False" Opened="Window_Opened" SizeToContent="Height"
+    WindowStartupLocation="CenterOwner" ShowInTaskbar="False" UseLayoutRounding="True"
+    Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" Icon="/Assets/app.ico">
+  <StackPanel>
+    <StackPanel Margin="16">
+      <TextBlock Text="{Binding Title}"
+                 Foreground="{DynamicResource ThemeMuted}" FontWeight="SemiBold" TextWrapping="Wrap" MaxHeight="44"
+                 TextTrimming="CharacterEllipsis" Margin="0,0,0,10" />
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="116" />
+        </Grid.ColumnDefinitions>
+        <Label x:Name="QuantityLabel" Target="{Binding ElementName=txtQuantity}" Content="{DynamicResource Quantity}"
+               VerticalAlignment="Center" Padding="0,0,10,0" />
+        <TextBox x:Name="txtQuantity" Grid.Column="1" MinHeight="32" Padding="8,2"
+                           TextAlignment="Right" VerticalContentAlignment="Center" TextChanged="Quantity_TextChanged" GotFocus="Quantity_GotFocus" LostFocus="Quantity_LostFocus" Classes="application-dialog"
+                           AutomationProperties.LabeledBy="{Binding ElementName=QuantityLabel}"
+                           AutomationProperties.HelpText="{Binding Text, ElementName=QuantityError}" />
+      </Grid>
+      <TextBlock x:Name="QuantityError" IsVisible="False" TextWrapping="Wrap"
+                 Margin="0,6,0,0" Foreground="{DynamicResource ThemeDanger}" AutomationProperties.LiveSetting="Polite" />
+      <UniformGrid Columns="2" Margin="0,12,0,0">
+        <RadioButton x:Name="rbtnInclude" Classes="radio-card" GroupName="Inclusion"
+                     Margin="0,0,4,0" Padding="8" Content="{DynamicResource Include}" />
+        <RadioButton x:Name="rbtnExclude" Classes="radio-card" GroupName="Inclusion"
+                     Margin="4,0,0,0" Padding="8" Content="{DynamicResource Exclude}" />
+      </UniformGrid>
+    </StackPanel>
+    <Border Classes="notice-footer">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button x:Name="btnCancel" Classes="application-dialog" MinWidth="88" MinHeight="32" IsCancel="True" Click="btnCancel_Click"
+                Content="{DynamicResource Cancel}" />
+        <Button x:Name="btnOk" Classes="application-dialog" MinWidth="88" MinHeight="32" IsDefault="True" IsEnabled="False" Margin="8,0,0,0"
+                BorderBrush="{DynamicResource ThemeAccent}" Content="{DynamicResource Ok}" Click="btnOk_Click" />
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</Window>

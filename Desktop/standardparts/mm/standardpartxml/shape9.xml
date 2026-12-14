@@ -1,0 +1,42 @@
+<shape>
+<inputs>
+	<input name="L" datatype="double" value="100"></input>
+	<input name="A1" datatype="double" value="65"></input>
+	<input name="A2" datatype="double" value="65"></input>
+</inputs>
+<blocks>
+	<block name="x" function="" parameters="0"/>
+	<block name="y" function="" parameters="0"/>
+
+	<block name="la" function="input" parameters="A1"/>
+	<block name="ra" function="input" parameters="A2"/>
+	<block name="l" function="input" parameters="L" />
+
+	<block name="x1" function="getxintersectionoflines" parameters="x,y,la,l,y,ra" />
+	<block name="y1" function="getyintersectionoflines" parameters="x,y,la,l,y,ra" />
+</blocks>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="x"/>
+		<parameter name="y1" value="y"/>
+		<parameter name="x2" value="l"/>
+		<parameter name="y2" value="y"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="x"/>
+		<parameter name="y1" value="y"/>
+		<parameter name="x2" value="x1"/>
+		<parameter name="y2" value="y1"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="l"/>
+		<parameter name="y1" value="y"/>
+		<parameter name="x2" value="x1"/>
+		<parameter name="y2" value="y1"/>
+	</parameters>
+</object>
+</shape>

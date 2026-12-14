@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>SteelsCAM.Simulator</RootNamespace>
+    <AssemblyName>$(ApplicationExecutableName)Simulator</AssemblyName>
+    <AssemblyTitle>$(ApplicationName) Simulator</AssemblyTitle>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup Condition="$([System.OperatingSystem]::IsWindows())">
+    <ApplicationIcon>..\Assets\Icons\Product\app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <AvaloniaResource Include="../Assets/Appearance/Controls.axaml" Link="Appearance/Controls.axaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>SteelsCAM.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Core/SimulationTorch.xml" LogicalName="SteelsCAM.Simulator.SimulationTorch.xml" />
+    <ProjectReference Include="../Localization/SteelsCAM.Localization.csproj" />
+    <ProjectReference Include="..\CadCam\SteelsCAM.CadCam.csproj" />
+    <ProjectReference Include="..\Resources\SteelsCAM.CommonResources.csproj" />
+    <ProjectReference Include="..\Data\SteelsCAM.Data.csproj" />
+  </ItemGroup>
+</Project>

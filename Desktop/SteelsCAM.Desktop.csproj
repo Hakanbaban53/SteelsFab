@@ -1,0 +1,231 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>SteelsCAM.Desktop</RootNamespace>
+    <AssemblyName>$(ApplicationExecutableName)</AssemblyName>
+    <AssemblyTitle>$(ApplicationName)</AssemblyTitle>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <UseWPF>True</UseWPF>
+    <UseWindowsForms>True</UseWindowsForms>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>..\Assets\Icons\Product\app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
+    <Page Remove="Windows\AddPart.xaml" />
+    <Page Remove="Windows\FrmOptionDialog.xaml" />
+    <Page Remove="Windows\FrmPipeOptionDialog.xaml" />
+    <Page Remove="Windows\MainWindowV5.xaml" />
+    <Page Remove="Windows\MaterialManagementV5.xaml" />
+    <Page Remove="Windows\MyGallery.xaml" />
+    <Page Remove="Windows\Pipe_Dangle_Test_Window.xaml" />
+    <Page Remove="Windows\StandardPartGallery.xaml" />
+    <Page Remove="Windows\Test.xaml" />
+    <Page Remove="controltemplates\mainwindow\leftpanelbuttonanddropdownbuttoncontroltemplate.xaml" />
+    <Page Remove="controltemplates\mainwindow\partpanelbuttontemplate.xaml" />
+    <Page Remove="controltemplates\mainwindow\separatepartpanelbuttontemplate.xaml" />
+    <Page Remove="controltemplates\mainwindow\togglebuttonwitharrow.xaml" />
+    <Page Remove="controltemplates\mainwindow\twolinelabelcontroltemplatemodified.xaml" />
+    <Page Remove="resources\addstandardpart\layout.xaml" />
+    <Page Remove="resources\mainwindow\layout.xaml" />
+    <Page Remove="styles\mainwindow\tooltipheaderstyle.xaml" />
+    <Page Remove="styles\windowsdefaultscrollviewerandscrollbarstyle.xaml" />
+    <Page Include="Windows\AddPart.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="addpart.xaml" />
+    <Page Include="Windows\FrmOptionDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="frmoptiondialog.xaml" />
+    <Page Include="Windows\FrmPipeOptionDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="frmpipeoptiondialog.xaml" />
+    <Page Include="Windows\MainWindowV5.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mainwindowv5.xaml" />
+    <Page Include="Windows\MaterialManagementV5.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialmanagementv5.xaml" />
+    <Page Include="Windows\MyGallery.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mygallery.xaml" />
+    <Page Include="Windows\Pipe_Dangle_Test_Window.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pipe-dangle-test-window.xaml" />
+    <Page Include="Windows\StandardPartGallery.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="standardpartgallery.xaml" />
+    <Page Include="Windows\Test.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="test.xaml" />
+    <Page Include="controltemplates\mainwindow\leftpanelbuttonanddropdownbuttoncontroltemplate.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controltemplates\mainwindow\leftpanelbuttonanddropdownbuttoncontroltemplate.xaml" />
+    <Page Include="controltemplates\mainwindow\partpanelbuttontemplate.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controltemplates\mainwindow\partpanelbuttontemplate.xaml" />
+    <Page Include="controltemplates\mainwindow\separatepartpanelbuttontemplate.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controltemplates\mainwindow\separatepartpanelbuttontemplate.xaml" />
+    <Page Include="controltemplates\mainwindow\togglebuttonwitharrow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controltemplates\mainwindow\togglebuttonwitharrow.xaml" />
+    <Page Include="controltemplates\mainwindow\twolinelabelcontroltemplatemodified.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controltemplates\mainwindow\twolinelabelcontroltemplatemodified.xaml" />
+    <Page Include="resources\addstandardpart\layout.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="resources\addstandardpart\layout.xaml" />
+    <Page Include="resources\mainwindow\layout.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="resources\mainwindow\layout.xaml" />
+    <Page Include="styles\mainwindow\tooltipheaderstyle.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="styles\mainwindow\tooltipheaderstyle.xaml" />
+    <Page Include="styles\windowsdefaultscrollviewerandscrollbarstyle.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="styles\windowsdefaultscrollviewerandscrollbarstyle.xaml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape1.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape10.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape11.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape12.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape13.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape14.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape15.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape16.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape17.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape18.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape19.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape2.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape20.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape21.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape22.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape23.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape24.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape25.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape3.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape4.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape5.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape6.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape7.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape8.xml" />
+    <Resource Remove="standardparts\inch\standardpartxml\shape9.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape1.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape10.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape11.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape12.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape13.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape14.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape15.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape16.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape17.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape18.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape19.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape2.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape20.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape21.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape22.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape23.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape24.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape25.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape3.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape4.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape5.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape6.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape7.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape8.xml" />
+    <Resource Remove="standardparts\mm\standardpartxml\shape9.xml" />
+    <Resource Include="..\Assets\Branding\startup-splash.jpg" LogicalName="images/startup-artwork.jpg" />
+    <Resource Include="..\Assets\Icons\Interface\commoncut-strategy1.jpg" LogicalName="images/commoncut-strategy1.jpg" />
+    <Resource Include="..\Assets\Icons\Interface\commoncut-strategy2.jpg" LogicalName="images/commoncut-strategy2.jpg" />
+    <Resource Include="..\Assets\Icons\Product\app.ico" LogicalName="images/logo.ico" />
+    <Resource Include="..\Assets\Icons\Product\app.ico" LogicalName="images/logo128.ico" />
+    <Resource Include="..\Assets\Icons\Product\logo-128.png" LogicalName="images/logo/128x128.png" />
+    <Resource Include="..\Assets\Icons\Product\dxf-logo.ico" LogicalName="images/logo/dxf-logo.ico" />
+    <Resource Include="..\Assets\Icons\Product\app.ico" LogicalName="images/logo/logo.ico" />
+    <Resource Include="..\Assets\Icons\Interface\samplesheet.jpg" LogicalName="images/v5/samplesheet.jpg" />
+    <Resource Include="..\Assets\Icons\Product\app.ico" LogicalName="logo128.ico" />
+    <Resource Include="standardparts\inch\standardpartxml\shape1.xml" LogicalName="standardparts\inch\standardpartxml\shape1.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape10.xml" LogicalName="standardparts\inch\standardpartxml\shape10.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape11.xml" LogicalName="standardparts\inch\standardpartxml\shape11.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape12.xml" LogicalName="standardparts\inch\standardpartxml\shape12.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape13.xml" LogicalName="standardparts\inch\standardpartxml\shape13.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape14.xml" LogicalName="standardparts\inch\standardpartxml\shape14.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape15.xml" LogicalName="standardparts\inch\standardpartxml\shape15.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape16.xml" LogicalName="standardparts\inch\standardpartxml\shape16.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape17.xml" LogicalName="standardparts\inch\standardpartxml\shape17.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape18.xml" LogicalName="standardparts\inch\standardpartxml\shape18.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape19.xml" LogicalName="standardparts\inch\standardpartxml\shape19.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape2.xml" LogicalName="standardparts\inch\standardpartxml\shape2.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape20.xml" LogicalName="standardparts\inch\standardpartxml\shape20.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape21.xml" LogicalName="standardparts\inch\standardpartxml\shape21.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape22.xml" LogicalName="standardparts\inch\standardpartxml\shape22.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape23.xml" LogicalName="standardparts\inch\standardpartxml\shape23.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape24.xml" LogicalName="standardparts\inch\standardpartxml\shape24.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape25.xml" LogicalName="standardparts\inch\standardpartxml\shape25.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape3.xml" LogicalName="standardparts\inch\standardpartxml\shape3.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape4.xml" LogicalName="standardparts\inch\standardpartxml\shape4.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape5.xml" LogicalName="standardparts\inch\standardpartxml\shape5.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape6.xml" LogicalName="standardparts\inch\standardpartxml\shape6.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape7.xml" LogicalName="standardparts\inch\standardpartxml\shape7.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape8.xml" LogicalName="standardparts\inch\standardpartxml\shape8.xml" />
+    <Resource Include="standardparts\inch\standardpartxml\shape9.xml" LogicalName="standardparts\inch\standardpartxml\shape9.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape1.xml" LogicalName="standardparts\mm\standardpartxml\shape1.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape10.xml" LogicalName="standardparts\mm\standardpartxml\shape10.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape11.xml" LogicalName="standardparts\mm\standardpartxml\shape11.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape12.xml" LogicalName="standardparts\mm\standardpartxml\shape12.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape13.xml" LogicalName="standardparts\mm\standardpartxml\shape13.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape14.xml" LogicalName="standardparts\mm\standardpartxml\shape14.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape15.xml" LogicalName="standardparts\mm\standardpartxml\shape15.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape16.xml" LogicalName="standardparts\mm\standardpartxml\shape16.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape17.xml" LogicalName="standardparts\mm\standardpartxml\shape17.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape18.xml" LogicalName="standardparts\mm\standardpartxml\shape18.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape19.xml" LogicalName="standardparts\mm\standardpartxml\shape19.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape2.xml" LogicalName="standardparts\mm\standardpartxml\shape2.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape20.xml" LogicalName="standardparts\mm\standardpartxml\shape20.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape21.xml" LogicalName="standardparts\mm\standardpartxml\shape21.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape22.xml" LogicalName="standardparts\mm\standardpartxml\shape22.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape23.xml" LogicalName="standardparts\mm\standardpartxml\shape23.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape24.xml" LogicalName="standardparts\mm\standardpartxml\shape24.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape25.xml" LogicalName="standardparts\mm\standardpartxml\shape25.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape3.xml" LogicalName="standardparts\mm\standardpartxml\shape3.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape4.xml" LogicalName="standardparts\mm\standardpartxml\shape4.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape5.xml" LogicalName="standardparts\mm\standardpartxml\shape5.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape6.xml" LogicalName="standardparts\mm\standardpartxml\shape6.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape7.xml" LogicalName="standardparts\mm\standardpartxml\shape7.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape8.xml" LogicalName="standardparts\mm\standardpartxml\shape8.xml" />
+    <Resource Include="standardparts\mm\standardpartxml\shape9.xml" LogicalName="standardparts\mm\standardpartxml\shape9.xml" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
+    <ProjectReference Include="..\CadCam\SteelsCAM.CadCam.csproj" />
+    <ProjectReference Include="..\Resources\SteelsCAM.CommonResources.csproj" />
+    <ProjectReference Include="..\Data\SteelsCAM.Data.csproj" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
+    <StartupObject>SteelsCAM.Desktop.App</StartupObject>
+    <ApplicationIcon>..\Assets\Icons\Product\app.ico</ApplicationIcon>
+    <RuntimeAssetsDir>$(MSBuildThisFileDirectory)..\RuntimeAssets\</RuntimeAssetsDir>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
+    <RuntimeAsset Include="$(RuntimeAssetsDir)Images\**" Dest="Images\" />
+    <RuntimeAsset Include="$(RuntimeAssetsDir)Fonts\**" Dest="Fonts\" />
+    <RuntimeAsset Include="$(RuntimeAssetsDir)Media\**" Dest="Media\" />
+    <RuntimeAsset Include="$(RuntimeAssetsDir)Help\**" Dest="Help\" />
+    <RuntimeAsset Include="$(RuntimeAssetsDir)StandardParts\**" Dest="StandardParts\" />
+    <ProjectReference Include="..\Simulator\SteelsCAM.Simulator.csproj" ReferenceOutputAssembly="false" OutputItemType="SimulatorExe" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
+    <Resource Include="$(IntermediateOutputPath)ProductSplash.jpg" LogicalName="images/product-splash.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Runtime.Serialization.Formatters" Version="9.0.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <AvaloniaResource Include="../Assets/Appearance/Controls.axaml" Link="Appearance/Controls.axaml" />
+    <AvaloniaResource Include="../Assets/Icons/Product/app.ico;../Assets/Icons/Product/logo-128.png;../Assets/Icons/Interface/commoncut-strategy1.jpg;../Assets/Icons/Interface/commoncut-strategy2.jpg" Link="Assets/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Localization/SteelsCAM.Localization.csproj" />
+    <ProjectReference Include="../Pipe/SteelsCAM.Pipe.csproj" />
+  </ItemGroup>
+  <Target Name="PrepareStartupArtwork">
+    <ItemGroup>
+      <StartupArtwork Include="@(Resource->WithMetadataValue('LogicalName', 'images/startup-artwork.jpg'))" />
+      <SplashIdentity Include="$(ApplicationName);$(ApplicationRelease)" />
+      <FileWrites Include="$(IntermediateOutputPath)SplashIdentity.txt;$(IntermediateOutputPath)ProductSplash.jpg" />
+    </ItemGroup>
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <WriteLinesToFile File="$(IntermediateOutputPath)SplashIdentity.txt" Lines="@(SplashIdentity)"
+                      Encoding="UTF-8" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+  <Target Name="RenderProductSplash" BeforeTargets="PrepareForBuild" DependsOnTargets="PrepareStartupArtwork"
+          Condition="'$(TargetFramework)' == 'net11.0-windows'"
+          Inputs="@(StartupArtwork);$(IntermediateOutputPath)SplashIdentity.txt;$(MSBuildProjectDirectory)\..\Assets\Branding\RenderStartupSplash.ps1"
+          Outputs="$(IntermediateOutputPath)ProductSplash.jpg">
+    <Exec WorkingDirectory="$(MSBuildProjectDirectory)"
+          Command="powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\Assets\Branding\RenderStartupSplash.ps1&quot; -Artwork &quot;@(StartupArtwork)&quot; -Identity &quot;$(IntermediateOutputPath)SplashIdentity.txt&quot; -Output &quot;$(IntermediateOutputPath)ProductSplash.jpg&quot;" />
+  </Target>
+  <Target Name="CopyRuntimeAssets" AfterTargets="Build" Condition="'$(TargetFramework)' == 'net11.0-windows'">
+    <PropertyGroup>
+      <SimulatorOutputDirectory>@(SimulatorExe->'%(RootDir)%(Directory)')</SimulatorOutputDirectory>
+    </PropertyGroup>
+    <Copy SourceFiles="@(RuntimeAsset)" DestinationFiles="@(RuntimeAsset->'$(OutDir)%(Dest)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <SimulatorRuntime Include="$(SimulatorOutputDirectory)**\*" Condition="'$(SimulatorOutputDirectory)' != ''"
+                        Exclude="$(SimulatorOutputDirectory)runtimes\linux*\**;$(SimulatorOutputDirectory)runtimes\osx*\**;$(SimulatorOutputDirectory)runtimes\unix\**;$(SimulatorOutputDirectory)runtimes\**\*.pdb" />
+    </ItemGroup>
+    <Copy SourceFiles="@(SimulatorRuntime)" DestinationFiles="@(SimulatorRuntime->'$(OutDir)Simulator\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

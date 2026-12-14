@@ -1,0 +1,260 @@
+<UserControl x:Class="SteelsCAM.Desktop.CamWorkspacePanel"
+             xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:desktop="using:SteelsCAM.Desktop" x:DataType="desktop:MainWindowV5" Classes="cam-panel" UseLayoutRounding="True">
+  <UserControl.Resources>
+    <StreamGeometry x:Key="AddGlyph">M 6,0 V 12 M 0,6 H 12</StreamGeometry>
+    <StreamGeometry x:Key="MenuChevron">M 0,0 L 4,4 L 8,0</StreamGeometry>
+    <ContextMenu x:Key="CamPartSortMenu" MinWidth="190" Background="{DynamicResource ThemeSurface}"
+                 BorderBrush="{DynamicResource ThemeBorder}" Foreground="{DynamicResource ThemeText}">
+      <MenuItem Header="{DynamicResource SortByName}" Tag="Name">
+        <MenuItem Header="{DynamicResource Ascending}" Click="PartSortAscending_Click" />
+        <MenuItem Header="{DynamicResource Descending}" Click="PartSortDescending_Click" />
+      </MenuItem>
+      <MenuItem Header="{DynamicResource SortBySize}" Tag="Size">
+        <MenuItem Header="{DynamicResource Ascending}" Click="PartSortAscending_Click" />
+        <MenuItem Header="{DynamicResource Descending}" Click="PartSortDescending_Click" />
+      </MenuItem>
+      <MenuItem Header="{DynamicResource SortByQuantity}" Tag="Quantity">
+        <MenuItem Header="{DynamicResource Ascending}" Click="PartSortAscending_Click" />
+        <MenuItem Header="{DynamicResource Descending}" Click="PartSortDescending_Click" />
+      </MenuItem>
+      <MenuItem Header="{DynamicResource SortByRemainingQuantity}" Tag="RemainingQuantity">
+        <MenuItem Header="{DynamicResource Ascending}" Click="PartSortAscending_Click" />
+        <MenuItem Header="{DynamicResource Descending}" Click="PartSortDescending_Click" />
+      </MenuItem>
+      <Separator Margin="6,3" />
+      <MenuItem Header="{DynamicResource CustomSort}" Click="CustomPartSort_Click" />
+    </ContextMenu>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector=":is(Button).cam-action">
+      <Setter Property="MinHeight" Value="32" />
+      <Setter Property="Padding" Value="9,3" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector=":is(UserControl).cam-panel.compact :is(Button).cam-action, :is(UserControl).cam-panel.compact TabItem">
+      <Setter Property="MinHeight" Value="44" />
+    </Style>
+    <Style Selector="Button.cam-action.primary">
+      <Setter Property="Background" Value="{DynamicResource ThemeAccentFill}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentFill}" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeOnAccent}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.cam-action.primary:pointerover /template/ Border#Frame">
+      <Setter Property="Background" Value="{DynamicResource ThemeAccent}" />
+    </Style>
+    <Style Selector="Button.cam-action.primary:pressed /template/ Border#Frame">
+      <Setter Property="Background" Value="{DynamicResource ThemeAccentFill}" />
+    </Style>
+    <Style Selector="ToggleButton#CamPanelDisclosure">
+      <Setter Property="AutomationProperties.Name" Value="{DynamicResource CamPanelShow}" />
+      <Setter Property="ToolTip.Tip" Value="{DynamicResource CamPanelShow}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="Frame" CornerRadius="4" BorderThickness="1" Background="{DynamicResource ThemeRaised}"
+                  BorderBrush="{DynamicResource ThemeBorder}" Padding="{TemplateBinding Padding}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Path Name="Chevron" Width="10" Height="6" Stretch="Fill" Data="M 0,0 L 5,5 L 10,0"
+                    Stroke="{DynamicResource ThemeAccent}" StrokeThickness="1.4" VerticalAlignment="Center" />
+              <TextBlock Name="Caption" Margin="7,0,0,0" Text="{DynamicResource CamPanelShow}" Foreground="{DynamicResource ThemeText}" />
+            </StackPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="ToggleButton#CamPanelDisclosure:checked">
+      <Setter Property="AutomationProperties.Name" Value="{DynamicResource CamPanelHide}" />
+      <Setter Property="ToolTip.Tip" Value="{DynamicResource CamPanelHide}" />
+    </Style>
+    <Style Selector="ToggleButton#CamPanelDisclosure:checked /template/ Path#Chevron">
+      <Setter Property="Data" Value="M 0,5 L 5,0 L 10,5" />
+    </Style>
+    <Style Selector="ToggleButton#CamPanelDisclosure:checked /template/ TextBlock#Caption">
+      <Setter Property="Text" Value="{DynamicResource CamPanelHide}" />
+    </Style>
+    <Style Selector="ToggleButton#CamPanelDisclosure:pointerover /template/ Border#Frame">
+      <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
+    </Style>
+    <Style Selector="ToggleButton#CamPanelDisclosure:pressed /template/ Border#Frame">
+      <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+    </Style>
+    <Style Selector="ToggleButton#CamPanelDisclosure:focus-visible /template/ Border#Frame">
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
+    </Style>
+    <Style Selector=":is(UserControl).cam-panel.compact ToggleButton#CamPanelDisclosure">
+      <Setter Property="Width" Value="44" />
+    </Style>
+    <Style Selector=":is(UserControl).cam-panel.compact ToggleButton#CamPanelDisclosure /template/ TextBlock#Caption">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="TabItem">
+      <Setter Property="MinHeight" Value="32" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="TabSurface" Background="Transparent" BorderThickness="1" Padding="7,1" Margin="0,0,2,0" CornerRadius="5">
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Header}" VerticalAlignment="Center" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="TabItem:pointerover /template/ Border#TabSurface">
+      <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
+    </Style>
+    <Style Selector="TabItem:selected /template/ Border#TabSurface">
+      <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource ThemeAccent}" />
+      <Setter Property="TextElement.FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TabItem:focus-visible /template/ Border#TabSurface">
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
+    </Style>
+    <Style Selector="TextBlock#CamJobSummary">
+      <Setter Property="Grid.Column" Value="1" />
+      <Setter Property="Margin" Value="12,0" />
+    </Style>
+    <Style Selector=":is(UserControl).cam-panel.compact TextBlock#CamJobSummary">
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.ColumnSpan" Value="4" />
+      <Setter Property="Margin" Value="0,4,0,0" />
+    </Style>
+    <Style Selector="TextBox#CamPartSpacing">
+      <Setter Property="Width" Value="56" />
+    </Style>
+    <Style Selector=":is(UserControl).cam-panel.compact TextBox#CamPartSpacing">
+      <Setter Property="Height" Value="44" />
+      <Setter Property="Width" Value="48" />
+    </Style>
+    <Style Selector="Button#CamCuttingStrategy">
+      <Setter Property="Content" Value="{DynamicResource CuttingStrategy}" />
+    </Style>
+    <Style Selector="Button#CamCuttingStrategy.pipe">
+      <Setter Property="Content" Value="{DynamicResource PipeCuttingDirection}" />
+    </Style>
+    <Style Selector="TextBox#CamPartSpacing.invalid">
+      <Setter Property="ToolTip.Tip" Value="{DynamicResource CamPartSpacingInvalid}" />
+      <Setter Property="AutomationProperties.HelpText" Value="{DynamicResource CamPartSpacingInvalid}" />
+    </Style>
+    <Style Selector="Grid#CamPanelHeader">
+      <Setter Property="Margin" Value="10,4,10,3" />
+    </Style>
+    <Style Selector=":is(UserControl).cam-panel.collapsed Grid#CamPanelHeader">
+      <Setter Property="Margin" Value="10,3" />
+    </Style>
+  </UserControl.Styles>
+  <Border Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,1">
+    <Grid RowDefinitions="Auto,Auto" KeyboardNavigation.TabNavigation="Continue">
+      <Grid Name="CamPanelHeader" RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*,Auto,Auto">
+        <TabControl Name="tabCam" SelectedIndex="0" VerticalAlignment="Center">
+          <TabControl.Template>
+            <ControlTemplate>
+              <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"
+                              KeyboardNavigation.TabNavigation="Once" />
+            </ControlTemplate>
+          </TabControl.Template>
+          <TabControl.ItemsPanel>
+            <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+          </TabControl.ItemsPanel>
+          <TabItem Name="tabParts" AutomationProperties.AutomationId="tabParts" AutomationProperties.Name="{DynamicResource Parts}">
+            <TabItem.Header>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{DynamicResource Parts}" FontSize="12" VerticalAlignment="Center" />
+                <Border Background="{DynamicResource ThemeSurface}" Padding="5,1" Margin="5,0,0,0" CornerRadius="8">
+                  <TextBlock Text="{ReflectionBinding CamPartsCount}" FontSize="10" VerticalAlignment="Center" />
+                </Border>
+              </StackPanel>
+            </TabItem.Header>
+            <desktop:CamPartStrip Name="camPartStrip" />
+          </TabItem>
+          <TabItem Name="tabSheets" AutomationProperties.AutomationId="tabSheets" AutomationProperties.Name="{DynamicResource Sheets}">
+            <TabItem.Header>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{DynamicResource Sheets}" FontSize="12" VerticalAlignment="Center" />
+                <Border Background="{DynamicResource ThemeSurface}" Padding="5,1" Margin="5,0,0,0" CornerRadius="8">
+                  <TextBlock Text="{ReflectionBinding CamSheetsCount}" FontSize="10" VerticalAlignment="Center" />
+                </Border>
+              </StackPanel>
+            </TabItem.Header>
+            <desktop:CamSheetStrip Name="camSheetStrip" />
+          </TabItem>
+        </TabControl>
+        <TextBlock Name="CamJobSummary" VerticalAlignment="Center" Foreground="{DynamicResource ThemeMuted}" FontSize="11"
+                   Text="{Binding CamJobSummary}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding SheetInfoToopTip}" />
+        <Button Name="CamCuttingStrategy" Classes="application-dialog cam-action" Classes.pipe="{Binding IsPipeCamPanel}"
+                Grid.Column="2" Margin="0,0,6,0" IsEnabled="{Binding !IsCamBusy}" Click="CamCuttingStrategy_Click"
+                IsVisible="{Binding #CamPanelDisclosure.IsChecked}" AutomationProperties.AutomationId="CamCuttingStrategy" />
+        <ToggleButton Name="CamPanelDisclosure" Classes="cam-action" Grid.Column="3" VerticalAlignment="Center"
+                      AutomationProperties.AutomationId="CamPanelDisclosure" ToolTip.Placement="Top" IsChecked="True" />
+      </Grid>
+      <DockPanel Name="CamPanelBody" Grid.Row="1" IsVisible="{Binding #CamPanelDisclosure.IsChecked}">
+        <Border DockPanel.Dock="Top" Padding="10,3,10,4">
+          <Grid IsEnabled="{Binding !IsCamBusy}">
+            <WrapPanel Name="CamPartsTools">
+              <Button Name="CamAddPart" Classes="application-dialog cam-action primary" Margin="0,0,6,0"
+                      IsEnabled="{Binding !!SelectedPanel}" Click="CamAddPart_Click"
+                      AutomationProperties.AutomationId="CamAddPart" AutomationProperties.Name="{DynamicResource AddPart}">
+                <StackPanel Orientation="Horizontal">
+                  <Path Width="12" Height="12" Margin="0,0,6,0" Stretch="Fill" Data="{StaticResource AddGlyph}"
+                        Stroke="{DynamicResource ThemeOnAccent}" StrokeThickness="1.5" VerticalAlignment="Center" />
+                  <TextBlock Text="{DynamicResource AddPart}" />
+                </StackPanel>
+              </Button>
+              <Button Name="CamSortParts" Classes="application-dialog cam-action" Margin="0,0,10,0"
+                      IsEnabled="{Binding PartSortingAvailable}" Click="CamSortParts_Click"
+                      AutomationProperties.AutomationId="CamSortParts" AutomationProperties.Name="{DynamicResource CamSortParts}">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="{DynamicResource CamSortShort}" />
+                  <Path Width="8" Height="5" Margin="7,0,0,0" Stretch="Fill" Data="{StaticResource MenuChevron}"
+                        Stroke="{DynamicResource ThemeText}" StrokeThickness="1.2" VerticalAlignment="Center" />
+                </StackPanel>
+              </Button>
+              <StackPanel Orientation="Horizontal">
+                <Label Name="PartSpacingLabel" Target="{Binding #CamPartSpacing}" Content="{DynamicResource PartSpacing}"
+                       Padding="0,0,7,0" VerticalAlignment="Center" Foreground="{DynamicResource ThemeText}" />
+                <TextBox Name="CamPartSpacing" Classes="application-dialog" Classes.invalid="{Binding CamPartSpacingError}"
+                         AutomationProperties.AutomationId="CamPartSpacing" AutomationProperties.LabeledBy="{Binding #PartSpacingLabel}"
+                         MinHeight="32" Padding="5,2" VerticalContentAlignment="Center" TextAlignment="Right"
+                         Text="{ReflectionBinding DistanceBwShapes, Mode=OneWay}" KeyDown="CamPartSpacing_KeyDown" LostFocus="CamPartSpacing_LostFocus" />
+                <TextBlock Text="{Binding CamPanelUnit}" Margin="5,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource ThemeMuted}" />
+                <TextBlock Width="14" Margin="4,0,0,0" Text="!" TextAlignment="Center" FontWeight="Bold" VerticalAlignment="Center"
+                           Foreground="{DynamicResource ThemeDanger}" ToolTip.Tip="{DynamicResource CamPartSpacingInvalid}"
+                           IsVisible="{Binding CamPartSpacingError}" />
+              </StackPanel>
+            </WrapPanel>
+            <WrapPanel Name="CamSheetsTools" IsVisible="False">
+              <Button Name="CamAddSheet" Classes="application-dialog cam-action primary" Margin="0,0,6,0" Click="CamAddSheet_Click"
+                      AutomationProperties.AutomationId="CamAddSheet" AutomationProperties.Name="{DynamicResource AddSheet}">
+                <StackPanel Orientation="Horizontal">
+                  <Path Width="12" Height="12" Margin="0,0,6,0" Stretch="Fill" Data="{StaticResource AddGlyph}"
+                        Stroke="{DynamicResource ThemeOnAccent}" StrokeThickness="1.5" VerticalAlignment="Center" />
+                  <TextBlock Text="{DynamicResource AddSheet}" />
+                </StackPanel>
+              </Button>
+              <Button Name="CamSheetActions" Classes="application-dialog cam-action" IsEnabled="{Binding !!SelectedPanel}"
+                      AutomationProperties.AutomationId="CamSheetActions" AutomationProperties.Name="{DynamicResource CamSheetActions}" Click="CamSheetActions_Click">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="{DynamicResource CamSheetActions}" />
+                  <Path Width="8" Height="5" Margin="7,0,0,0" Stretch="Fill" Data="{StaticResource MenuChevron}"
+                        Stroke="{DynamicResource ThemeText}" StrokeThickness="1.2" VerticalAlignment="Center" />
+                </StackPanel>
+                <Button.ContextMenu>
+                  <ContextMenu Placement="Bottom" MinWidth="190" Background="{DynamicResource ThemeSurface}"
+                               BorderBrush="{DynamicResource ThemeBorder}" Foreground="{DynamicResource ThemeText}">
+                    <MenuItem Header="{DynamicResource CamSelectedSheetSize}" Click="CamSheetSize_Click" />
+                    <MenuItem Header="{DynamicResource CamSelectedSheetMargins}" Click="CamSheetMargins_Click" />
+                    <Separator Margin="6,3" />
+                    <MenuItem Header="{DynamicResource CamDeleteSelectedSheet}" IsEnabled="{Binding !!SelectedPanel}" Click="DeleteSheet_Click" />
+                  </ContextMenu>
+                </Button.ContextMenu>
+              </Button>
+            </WrapPanel>
+          </Grid>
+        </Border>
+        <ContentPresenter Name="PART_SelectedContentHost" Height="112" Content="{Binding #tabCam.SelectedContent}" ClipToBounds="True" />
+      </DockPanel>
+    </Grid>
+  </Border>
+</UserControl>

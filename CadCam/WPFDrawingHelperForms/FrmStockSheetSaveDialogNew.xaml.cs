@@ -1,0 +1,556 @@
+using System;
+using System.CodeDom.Compiler;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Windows;
+using System.Windows.Input;
+using System.Windows.Markup;
+using System.Windows.Media;
+using SteelsCAM.CadCam.WPFDrawingHelperForms.Base;
+using SteelsCAM.DrawingGeometry;
+
+namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
+
+public partial class FrmStockSheetSaveDialogNew : WindowBase, IComponentConnector
+{
+	private class Class2419
+	{
+		[CompilerGenerated]
+		private CAMShapeTool camshapeTool_0;
+
+		[CompilerGenerated]
+		private Geometry geometry_0;
+
+		[CompilerGenerated]
+		private List<UsedPortionTool> list_0;
+
+		[CompilerGenerated]
+		private StockUsedSheetInfo stockUsedSheetInfo_0;
+
+		[CompilerGenerated]
+		private TextTool textTool_0;
+
+		public CAMShapeTool CAMShapeTool_0
+		{
+			[CompilerGenerated]
+			get
+			{
+				return camshapeTool_0;
+			}
+			[CompilerGenerated]
+			set
+			{
+				camshapeTool_0 = value;
+			}
+		}
+
+		public Geometry Geometry_0
+		{
+			[CompilerGenerated]
+			get
+			{
+				return geometry_0;
+			}
+			[CompilerGenerated]
+			set
+			{
+				geometry_0 = value;
+			}
+		}
+
+		public List<UsedPortionTool> List_0
+		{
+			[CompilerGenerated]
+			get
+			{
+				return list_0;
+			}
+			[CompilerGenerated]
+			set
+			{
+				list_0 = value;
+			}
+		}
+
+		public StockUsedSheetInfo StockUsedSheetInfo_0
+		{
+			[CompilerGenerated]
+			get
+			{
+				return stockUsedSheetInfo_0;
+			}
+			[CompilerGenerated]
+			set
+			{
+				stockUsedSheetInfo_0 = value;
+			}
+		}
+
+		public TextTool TextTool_0
+		{
+			[CompilerGenerated]
+			get
+			{
+				return textTool_0;
+			}
+			[CompilerGenerated]
+			set
+			{
+				textTool_0 = value;
+			}
+		}
+
+		public Class2419()
+		{
+			List_0 = new List<UsedPortionTool>();
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class Class2420
+	{
+		public CloseShapeTool closeShapeTool_0;
+
+		public bool method_0(CloseShapeTool closeShapeTool_1)
+		{
+			return closeShapeTool_1 != closeShapeTool_0;
+		}
+	}
+
+	public Delegate SaveSheetStockDelegate;
+
+	private bool bool_0;
+
+	[CompilerGenerated]
+	private StockHelper.DummyUsedSheetInfo dummyUsedSheetInfo_0;
+
+	[CompilerGenerated]
+	private Class2419 class2419_0;
+
+	[CompilerGenerated]
+	private List<Class2419> list_0;
+
+	[CompilerGenerated]
+	private UcStockSheetSaveDialog ucStockSheetSaveDialog_0;
+
+	[CompilerGenerated]
+	private Configuration configuration_0;
+
+	[CompilerGenerated]
+	private static Func<UsedPortionTool, UsedPortionTool> func_0;
+
+	private StockHelper.DummyUsedSheetInfo _DummyUsedSheetInfo
+	{
+		[CompilerGenerated]
+		get
+		{
+			return dummyUsedSheetInfo_0;
+		}
+		[CompilerGenerated]
+		set
+		{
+			dummyUsedSheetInfo_0 = value;
+		}
+	}
+
+	private Class2419 _SelectedStockSheetDetail
+	{
+		[CompilerGenerated]
+		get
+		{
+			return class2419_0;
+		}
+		[CompilerGenerated]
+		set
+		{
+			class2419_0 = value;
+		}
+	}
+
+	private List<Class2419> _StockSheetDetails
+	{
+		[CompilerGenerated]
+		get
+		{
+			return list_0;
+		}
+		[CompilerGenerated]
+		set
+		{
+			list_0 = value;
+		}
+	}
+
+	private UcStockSheetSaveDialog ucStockSheetSaveDialog
+	{
+		[CompilerGenerated]
+		get
+		{
+			return ucStockSheetSaveDialog_0;
+		}
+		[CompilerGenerated]
+		set
+		{
+			ucStockSheetSaveDialog_0 = value;
+		}
+	}
+
+	private Configuration _ConfigurationSettings
+	{
+		[CompilerGenerated]
+		get
+		{
+			return configuration_0;
+		}
+		[CompilerGenerated]
+		set
+		{
+			configuration_0 = value;
+		}
+	}
+
+	public FrmStockSheetSaveDialogNew(StockHelper.DummyUsedSheetInfo dummyUsedSheetInfo_1)
+	{
+		_DummyUsedSheetInfo = dummyUsedSheetInfo_1;
+		InitializeComponent();
+	}
+
+	protected void btnOk_Click(object sender, EventArgs e)
+	{
+		if (ucStockSheetSaveDialog != null)
+		{
+			object[] args = new object[2] { _SelectedStockSheetDetail.StockUsedSheetInfo_0, false };
+			if ((bool)SaveSheetStockDelegate.DynamicInvoke(args))
+			{
+				method_8();
+				_SelectedStockSheetDetail.CAMShapeTool_0.DrawingFillColor = Brushes.LightYellow.ToString();
+				previewCamCanvas.DoInvalidate();
+			}
+		}
+	}
+
+	protected void btnCancel_Click(object sender, EventArgs e)
+	{
+		method_8();
+	}
+
+	private void frmMain_Loaded(object sender, RoutedEventArgs e)
+	{
+		_ConfigurationSettings = Configuration.GetConfiguration();
+		method_1(_DummyUsedSheetInfo);
+		method_2(_DummyUsedSheetInfo.SheetRectangle);
+	}
+
+	private void previewCamCanvas_MouseDown(object sender, MouseButtonEventArgs e)
+	{
+		UnitPoint mousePoint = previewCamCanvas.GetMousePoint(e);
+		Class2419 @class = method_6(mousePoint);
+		if (@class != null)
+		{
+			method_7(@class);
+		}
+	}
+
+	private void method_1(StockHelper.DummyUsedSheetInfo dummyUsedSheetInfo_1)
+	{
+		if (dummyUsedSheetInfo_1.LatestStockUsedSheetInfos.IsNullOrEmpty())
+		{
+			return;
+		}
+		_StockSheetDetails = new List<Class2419>();
+		StockUsedSheetInfo oldStockUsedSheetInfo = dummyUsedSheetInfo_1.OldStockUsedSheetInfo;
+		List<StockUsedSheetInfo> latestStockUsedSheetInfos = dummyUsedSheetInfo_1.LatestStockUsedSheetInfos;
+		List<CloseShapeTool> reusableCloseShapes = dummyUsedSheetInfo_1.ReusableCloseShapes;
+		List<UsedPortionTool> list_ = null;
+		if (oldStockUsedSheetInfo != null)
+		{
+			list_ = StockHelper.CreateUsedPortionTools(oldStockUsedSheetInfo);
+		}
+		List<Geometry> list = new List<Geometry>();
+		foreach (StockUsedSheetInfo item in latestStockUsedSheetInfos)
+		{
+			List<UsedPortionTool> list2 = StockHelper.CreateUsedPortionTools(item);
+			if (list2 == null)
+			{
+				return;
+			}
+			RectangleF remainingSheetBoundingBox = item.RemainingSheetBoundingBox;
+			CAMShapeTool cAMShapeTool = RemnantHelper.smethod_36(remainingSheetBoundingBox, _ConfigurationSettings.BrushBackGround);
+			if (cAMShapeTool == null)
+			{
+				continue;
+			}
+			Class2419 @class = new Class2419();
+			@class.CAMShapeTool_0 = cAMShapeTool;
+			Class2419 class2 = @class;
+			Geometry geometry = cAMShapeTool.CloseShapesGeometry.Clone();
+			CloseShapeTool closeShapeTool_0 = null;
+			int num = latestStockUsedSheetInfos.IndexOf(item);
+			if (num != -1 && reusableCloseShapes != null)
+			{
+				closeShapeTool_0 = reusableCloseShapes[num];
+			}
+			foreach (UsedPortionTool item2 in list2)
+			{
+				class2.List_0.Add(item2);
+				geometry = method_4(geometry, item2.CloseShapesGeometry);
+			}
+			if (closeShapeTool_0 != null)
+			{
+				List<CloseShapeTool> list3 = reusableCloseShapes.Where((CloseShapeTool closeShapeTool2) => closeShapeTool2 != closeShapeTool_0).ToList();
+				if (!list3.IsNullOrEmpty())
+				{
+					foreach (CloseShapeTool item3 in list3)
+					{
+						geometry = method_4(geometry, item3.CloseShapeGeometry);
+					}
+				}
+			}
+			List<UsedPortionTool> list4 = method_5(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, list_);
+			if (!list4.IsNullOrEmpty())
+			{
+				class2.List_0.AddRange(list4);
+				foreach (UsedPortionTool item4 in list4)
+				{
+					geometry = method_4(geometry, item4.CloseShapesGeometry);
+				}
+				item.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(class2.List_0);
+			}
+			class2.CAMShapeTool_0.CloseShapesGeometry = geometry;
+			if (geometry.IsEmpty() && list2.IsNullOrEmpty() && list4.IsNullOrEmpty())
+			{
+				geometry = cAMShapeTool.CloseShapesGeometry.Clone();
+				class2.CAMShapeTool_0.CloseShapesGeometry = geometry;
+			}
+			class2.Geometry_0 = geometry;
+			class2.StockUsedSheetInfo_0 = item;
+			_StockSheetDetails.Add(class2);
+			list.Add(geometry.Clone());
+		}
+		for (int num2 = 0; num2 < list.Count; num2++)
+		{
+			Geometry geometry_ = list[num2];
+			List<CloseShapeTool> ienumerable_ = CloseShapeTool.CreateCloseShapeUsingGeometry(geometry_);
+			if (ienumerable_.IsNullOrEmpty() || (latestStockUsedSheetInfos == null && num2 >= latestStockUsedSheetInfos.Count))
+			{
+				continue;
+			}
+			StockUsedSheetInfo stockUsedSheetInfo = latestStockUsedSheetInfos[num2];
+			CloseShapeTool closeShapeTool = RemnantHelper.smethod_61(stockUsedSheetInfo.RemainingSheetBoundingBox, ienumerable_);
+			if (closeShapeTool == null)
+			{
+				continue;
+			}
+			CAMShapeTool cAMShapeTool2 = RemnantHelper.smethod_36(stockUsedSheetInfo.RemainingSheetBoundingBox, _ConfigurationSettings.BrushBackGround);
+			if (cAMShapeTool2 == null)
+			{
+				continue;
+			}
+			PathGeometry pathGeometry = Geometry.Combine(cAMShapeTool2.CloseShapesGeometry.Clone(), closeShapeTool.CloseShapeGeometry.Clone(), GeometryCombineMode.Exclude, Transform.Identity);
+			if (pathGeometry.IsEmpty())
+			{
+				continue;
+			}
+			List<CloseShapeTool> list5 = CloseShapeTool.CreateCloseShapeUsingGeometry(pathGeometry);
+			if (list5 == null || list5.Count == 0)
+			{
+				continue;
+			}
+			List<UsedPortionTool> list6 = StockHelper.CreateUsedPortionTools(stockUsedSheetInfo);
+			if (list6 == null)
+			{
+				continue;
+			}
+			Geometry geometry2 = cAMShapeTool2.CloseShapesGeometry.Clone();
+			foreach (CloseShapeTool item5 in list5)
+			{
+				UsedPortionTool usedPortionTool = new UsedPortionTool();
+				usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer = item5;
+				usedPortionTool.UpdateShapeLocation();
+				list6.Add(usedPortionTool);
+				geometry2 = method_4(geometry2, item5.CloseShapeGeometry);
+			}
+			foreach (UsedPortionTool item6 in list6)
+			{
+				IntersectionDetail intersectionDetail = item6.CloseShapesGeometry.FillContainsWithDetail(geometry2);
+				if (intersectionDetail == IntersectionDetail.FullyInside)
+				{
+					geometry2 = method_4(geometry2, item6.CloseShapesGeometry);
+				}
+			}
+			if (_StockSheetDetails != null && num2 < _StockSheetDetails.Count && !geometry2.IsEmpty())
+			{
+				_StockSheetDetails[num2].CAMShapeTool_0.CloseShapesGeometry = geometry2;
+				_StockSheetDetails[num2].Geometry_0 = geometry2;
+			}
+			stockUsedSheetInfo.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(list6);
+		}
+		foreach (Class2419 stockSheetDetail in _StockSheetDetails)
+		{
+			if (stockSheetDetail != null && !stockSheetDetail.Geometry_0.IsEmpty())
+			{
+				stockSheetDetail.TextTool_0 = RemnantHelper.smethod_39(stockSheetDetail.Geometry_0.Clone(), stockSheetDetail.StockUsedSheetInfo_0.RemainingSheetBoundingBox, bool_0: true);
+			}
+		}
+	}
+
+	private void method_2(RectangleF rectangleF_0)
+	{
+		foreach (Class2419 stockSheetDetail in _StockSheetDetails)
+		{
+			if (stockSheetDetail.CAMShapeTool_0 != null)
+			{
+				previewCamCanvas.DataModel.AddObject(stockSheetDetail.CAMShapeTool_0);
+			}
+			if (stockSheetDetail.TextTool_0 != null)
+			{
+				previewCamCanvas.DataModel.AddObject(stockSheetDetail.TextTool_0);
+			}
+		}
+		previewCamCanvas.SetUpCanvas(new RectangleF(rectangleF_0.Left, rectangleF_0.Top, rectangleF_0.Width, rectangleF_0.Height), bool_8: true, bool_9: true, _ConfigurationSettings.SheetPosition);
+		previewCamCanvas.RemanantMarkingTexts = new List<TextMarkTool>();
+		if (!_DummyUsedSheetInfo.RemnantMarkingTextInfos.IsNullOrEmpty())
+		{
+			foreach (TextMarkTool remnantMarkingTextInfo in _DummyUsedSheetInfo.RemnantMarkingTextInfos)
+			{
+				if (remnantMarkingTextInfo.CloneDrawingObjectWithSameId() is TextMarkTool textMarkTool)
+				{
+					textMarkTool.IsSelected = false;
+					previewCamCanvas.RemanantMarkingTexts.Add(textMarkTool);
+				}
+			}
+		}
+		previewCamCanvas.DoInvalidate();
+	}
+
+	private StockUsedSheetInfo method_3(StockUsedSheetInfo stockUsedSheetInfo_0)
+	{
+		if (stockUsedSheetInfo_0 == null)
+		{
+			return null;
+		}
+		UnitPoint unitPoint = new UnitPoint(0.0 - stockUsedSheetInfo_0.RemainingSheetBoundingBox.Left, 0.0 - stockUsedSheetInfo_0.RemainingSheetBoundingBox.Top);
+		for (int i = 0; i < stockUsedSheetInfo_0.UsedPortionInfo.UsedSheetPoints.Count; i++)
+		{
+			for (int j = 0; j < stockUsedSheetInfo_0.UsedPortionInfo.UsedSheetPoints[i].Count; j++)
+			{
+				stockUsedSheetInfo_0.UsedPortionInfo.UsedSheetPoints[i][j] = stockUsedSheetInfo_0.UsedPortionInfo.UsedSheetPoints[i][j] + unitPoint;
+			}
+		}
+		return stockUsedSheetInfo_0;
+	}
+
+	private Geometry method_4(Geometry geometry_0, Geometry geometry_1)
+	{
+		Geometry geometry = geometry_0.Clone();
+		Geometry geometry2 = geometry_1.Clone();
+		return Geometry.Combine(geometry, geometry2, GeometryCombineMode.Exclude, Transform.Identity);
+	}
+
+	private List<UsedPortionTool> method_5(CloseShapeTool closeShapeTool_0, List<UsedPortionTool> list_1)
+	{
+		if (list_1.IsNullOrEmpty())
+		{
+			return null;
+		}
+		List<UsedPortionTool> list = new List<UsedPortionTool>();
+		foreach (UsedPortionTool item in list_1)
+		{
+			RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(item.BoundingBox.Left, item.BoundingBox.Top), item.BoundingBox.Width, item.BoundingBox.Height));
+			CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromDrawObject(rectangle);
+			if (closeShapeTool != null && WPFCommandHelper.CheckIntersection(closeShapeTool, null, closeShapeTool_0, null, bool_1: false, bool_2: false, bool_3: false, bool_4: false) != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+			{
+				list.Add(item);
+			}
+		}
+		return list;
+	}
+
+	private Class2419 method_6(UnitPoint unitPoint_0)
+	{
+		foreach (Class2419 stockSheetDetail in _StockSheetDetails)
+		{
+			Geometry geometry_ = stockSheetDetail.Geometry_0;
+			if (!geometry_.IsEmpty() && geometry_.FillContains(unitPoint_0.DrawingPoint, 0.0, ToleranceType.Absolute))
+			{
+				return stockSheetDetail;
+			}
+		}
+		return null;
+	}
+
+	private void method_7(Class2419 class2419_1)
+	{
+		if (class2419_1 == null)
+		{
+			return;
+		}
+		StockUsedPortionInfo stockUsedPortionInfo = null;
+		CAMShapeTool cAMShapeTool = RemnantHelper.smethod_36(class2419_1.StockUsedSheetInfo_0.RemainingSheetBoundingBox, Brushes.White);
+		if (cAMShapeTool != null)
+		{
+			Geometry geometry = class2419_1.Geometry_0.Clone();
+			geometry.Transform = null;
+			PathGeometry pathGeometry = Geometry.Combine(cAMShapeTool.CloseShapesGeometry.Clone(), geometry, GeometryCombineMode.Exclude, Transform.Identity);
+			if (!pathGeometry.IsEmpty())
+			{
+				List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapeUsingGeometry(pathGeometry);
+				if (list != null && list.Count > 0)
+				{
+					List<UsedPortionTool> list2 = StockHelper.smethod_10(list, null);
+					if (list2 != null && list2.Count > 0)
+					{
+						stockUsedPortionInfo = StockHelper.CreateUsedPortionInfo(list2);
+					}
+				}
+			}
+		}
+		StockUsedSheetInfo stockUsedSheetInfo = class2419_1.StockUsedSheetInfo_0.Clone() as StockUsedSheetInfo;
+		if (stockUsedPortionInfo != null)
+		{
+			stockUsedSheetInfo.UsedPortionInfo = stockUsedPortionInfo;
+		}
+		StockUsedSheetInfo stockUsedSheetInfo_ = method_3(stockUsedSheetInfo);
+		_SelectedStockSheetDetail = new Class2419
+		{
+			TextTool_0 = class2419_1.TextTool_0,
+			Geometry_0 = class2419_1.Geometry_0.Clone(),
+			CAMShapeTool_0 = class2419_1.CAMShapeTool_0,
+			StockUsedSheetInfo_0 = stockUsedSheetInfo_,
+			List_0 = class2419_1.List_0.Select((UsedPortionTool usedPortionTool_0) => usedPortionTool_0.Clone() as UsedPortionTool).ToList()
+		};
+		if (_SelectedStockSheetDetail != null)
+		{
+			pnlPreviewCanvas.Visibility = Visibility.Collapsed;
+			pnlSaveDialog.Visibility = Visibility.Visible;
+			ucStockSheetSaveDialog = new UcStockSheetSaveDialog();
+			ucStockSheetSaveDialog.ExecuteOkMethod += btnOk_Click;
+			ucStockSheetSaveDialog.ExecuteCancelMethod += btnCancel_Click;
+			ucStockSheetSaveDialog.UpdateStockUsedSheetInfo(_SelectedStockSheetDetail.StockUsedSheetInfo_0);
+			pnlSaveDialog.Children.Add(ucStockSheetSaveDialog);
+		}
+	}
+
+	private void method_8()
+	{
+		pnlSaveDialog.Children.Clear();
+		pnlSaveDialog.Visibility = Visibility.Collapsed;
+		pnlPreviewCanvas.Visibility = Visibility.Visible;
+		ucStockSheetSaveDialog = null;
+	}
+
+	[GeneratedCode("PresentationBuildTasks", "4.0.0.0")]
+	[DebuggerNonUserCode]
+	internal Delegate method_9(Type type_0, string string_0)
+	{
+		return Delegate.CreateDelegate(type_0, this, string_0);
+	}
+
+	[CompilerGenerated]
+	private static UsedPortionTool smethod_2(UsedPortionTool usedPortionTool_0)
+	{
+		return usedPortionTool_0.Clone() as UsedPortionTool;
+	}
+}

@@ -1,0 +1,53 @@
+using System;
+using System.Numerics;
+using SteelsCAM.CadCam.ShapeHelpers;
+using RectangleF = SteelsCAM.DrawingGeometry.RectangleF;
+
+namespace SteelsCAM.CadCam;
+
+internal static class CanvasViewport
+{
+	private const float MinScale = 0.001f;
+	private const float MaxScale = 25000f;
+
+	internal static bool IsValidScale(float scale) => scale > 0f && !float.IsInfinity(scale) && !float.IsInfinity(1f / scale);
+
+	internal static Matrix3x2 Zoom(Matrix3x2 view, Vector2 pointer, float percent)
+	{
+		float scale = view.M11;
+		float ratio = percent / 100f;
+		scale = ClampScale(ratio > 0f ? scale + scale * ratio : scale / (1f - ratio));
+		var anchor = ToDrawingPoint(view, pointer);
+		return new Matrix3x2(scale, 0f, 0f, scale, pointer.X - anchor.X * scale, pointer.Y + anchor.Y * scale);
+	}
+
+	internal static Matrix3x2? Fit(RectangleF bounds, int width, int height)
+	{
+		if (double.IsNaN(bounds.Width) || double.IsNaN(bounds.Height) || bounds.Width == 0.0 || bounds.Height == 0.0)
+			return null;
+
+		float scale = ClampScale((float)Math.Min((width - 100) / bounds.Width, (height - 100) / bounds.Height));
+		var center = RectangleHelper.RectangleCenterPoint(bounds);
+		return new Matrix3x2(scale, 0f, 0f, scale,
+			(float)(width / 2 - center.X * scale), (float)(height / 2 + center.Y * scale));
+	}
+
+	internal static Vector2 ToDrawingPoint(Matrix3x2 view, Vector2 point)
+	{
+		if (!Matrix3x2.Invert(view, out var inverse))
+			return new Vector2(point.X, -point.Y);
+		var drawingPoint = Vector2.Transform(point, inverse);
+		return new Vector2(drawingPoint.X, -drawingPoint.Y);
+	}
+
+	internal static Vector2 ToScreenPoint(Matrix3x2 view, Vector2 point) => Vector2.Transform(new Vector2(point.X, -point.Y), view);
+
+	internal static RectangleF VisibleBounds(Matrix3x2 view, int width, int height)
+	{
+		var lowerLeft = ToDrawingPoint(view, new Vector2(0, height));
+		var upperRight = ToDrawingPoint(view, new Vector2(width, 0));
+		return new RectangleF(lowerLeft.X, lowerLeft.Y, Math.Abs(upperRight.X - lowerLeft.X), Math.Abs(upperRight.Y - lowerLeft.Y));
+	}
+
+	private static float ClampScale(float scale) => Math.Clamp(scale, MinScale, MaxScale);
+}

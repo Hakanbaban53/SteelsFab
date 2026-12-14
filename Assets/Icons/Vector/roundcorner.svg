@@ -1,0 +1,9 @@
+<!-- librecad: fillet -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <path d="m96 36h-60v184h184v-60" fill="none" stroke="currentColor" stroke-width="11.264" />
+  <path d="m96.000163 36.000153a123.99968 123.99968 0 0 1 123.999677 123.999677" fill="none" stroke="currentColor" stroke-width="11.264" stroke-dashoffset="9" />
+  <path d="m96.000002 56.000015a104 104 0 0 1 103.999998 104.000005" fill="none" stroke="currentColor" opacity="0.58" stroke-dashoffset="9" stroke-width="32" />
+  <path d="M88.0,160.0 A8.0,8.0 0 1 0 104.0,160.0 A8.0,8.0 0 1 0 88.0,160.0 Z" fill="currentColor" opacity="0.58" fill-rule="evenodd" />
+  <path d="M88.0,160.0 A8.0,8.0 0 1 0 104.0,160.0 A8.0,8.0 0 1 0 88.0,160.0 Z" fill="none" stroke="currentColor" stroke-dashoffset="9" stroke-width="16" />
+  <path d="m136 36h84v84" fill="none" stroke="currentColor" stroke-dasharray="8 16" stroke-dashoffset="16" stroke-width="11.264" />
+</svg>

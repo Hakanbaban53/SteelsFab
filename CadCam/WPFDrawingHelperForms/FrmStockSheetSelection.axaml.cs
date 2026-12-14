@@ -1,0 +1,635 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform.Storage;
+using SteelsCAM.Appearance;
+using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.CommonResources;
+using SteelsCAM.Data.Providers;
+using SteelsCAM.DrawingGeometry;
+using DialogResult = System.Windows.Forms.DialogResult;
+using MessageBoxButtons = System.Windows.Forms.MessageBoxButtons;
+using MessageBoxIcon = System.Windows.Forms.MessageBoxIcon;
+
+namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
+
+public partial class FrmStockSheetSelection : Window
+{
+	private StockManager stockManager_0;
+
+	private bool bool_0;
+	private bool isExporting;
+
+	private readonly StockSheetPreview preview = new();
+	private Bitmap previewImage;
+
+	public StockSheetInfo SelectedStockSheetInfo { get; private set; }
+	public bool Accepted { get; private set; }
+
+	public FrmStockSheetSelection()
+	{
+		InitializeComponent();
+		DialogHelper.ApplyDialogResources(this, "frmstocksheetselection");
+		foreach (var column in grdSheets.Columns)
+			column.Header = TextFor((string)column.Header);
+		method_12();
+		AppTheme.Changed += ThemeChanged;
+	}
+
+	private string TextFor(string key) => (string)Resources[key];
+
+	private DialogResult ShowMessage(string message, string title, MessageBoxButtons buttons, MessageBoxIcon icon) =>
+		NativeDialogs.Show(TryGetPlatformHandle().Handle, message, title, buttons, icon);
+
+	private void ThemeChanged(object sender, EventArgs args) => RefreshPreview();
+
+	private void SheetPreviewViewport_SizeChanged(object sender, SizeChangedEventArgs e) => RefreshPreview();
+
+	private void RefreshPreview()
+	{
+		Bitmap image = null;
+		var viewport = SheetPreviewViewport.Bounds.Deflate(SheetViewer.Margin).Size;
+		if (SelectedStockSheetInfo is { Width: > 0, Height: > 0 } sheet && viewport.Width > 0 && viewport.Height > 0)
+		{
+			try
+			{
+				List<UsedPortionTool> usedPortions = null;
+				if (sheet is StockUsedSheetInfo used && used.UsedPortionInfo != null)
+				{
+					preview.LoadRemnantText(used);
+					usedPortions = StockHelper.CreateUsedPortionTools(used);
+				}
+				var dpi = new Vector(96 * RenderScaling, 96 * RenderScaling);
+				image = preview.Render(usedPortions, sheet.Width, sheet.Height, viewport, dpi, rotated: false);
+			}
+			catch (Exception error)
+			{
+				ExceptionHelper.LogError(error);
+			}
+		}
+		SheetViewer.Source = image;
+		previewImage?.Dispose();
+		previewImage = image;
+	}
+
+	private string method_1(Configuration configuration_0)
+	{
+		string text = "SteelsCAM-1";
+		if (Directory.Exists(configuration_0.ExportDirectoryPath.Trim()))
+		{
+			int num = 0;
+			bool flag;
+			do
+			{
+				num++;
+				flag = false;
+				text = ((num >= 10) ? num.ToString() : ("0" + num));
+				string value = text + "1";
+				string[] files = Directory.GetFiles(configuration_0.ExportDirectoryPath.Trim());
+				foreach (string path in files)
+				{
+					if (Path.GetFileNameWithoutExtension(path).Equals(text) || Path.GetFileNameWithoutExtension(path).Equals(value))
+					{
+						flag = true;
+						break;
+					}
+				}
+			}
+			while (flag);
+		}
+		return text;
+	}
+
+	private async void btnExportExcel_Click(object sender, RoutedEventArgs e)
+	{
+		if (isExporting)
+			return;
+
+		string[] keys = ["Code", "Machine", "Material", "Thickness", "Length", "Width", "Quantity", "TotalWeight",
+			"UnitPrice", "TotalPrice", "Date", "UserNote", "Block"];
+		var headers = keys.ToDictionary(key => key, TextFor);
+		var configuration = Configuration.GetConfigurationCloned();
+		try
+		{
+			string directory = configuration.ExportDirectoryPath.Trim();
+			var start = Directory.Exists(directory)
+				? await StorageProvider.TryGetFolderFromPathAsync(new Uri(Path.GetFullPath(directory))) : null;
+			var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+			{
+				Title = TextFor("ExportExcel"),
+				SuggestedFileName = method_1(configuration),
+				SuggestedStartLocation = start,
+				DefaultExtension = "xlsx",
+				FileTypeChoices = [new FilePickerFileType("Excel (*.xlsx)") { Patterns = ["*.xlsx"] }],
+				ShowOverwritePrompt = true,
+			});
+			if (file?.TryGetLocalPath() is not { } path)
+				return;
+
+			bool saved;
+			isExporting = true;
+			busyIndicator.IsVisible = true;
+			StockWorkspace.IsEnabled = false;
+			var entries = stockManager_0.StockSheetInfos;
+			saved = await Task.Run(() => new ExcelStockSheetReportHelper().CreateSheetPlan(path, entries, headers));
+			if (IsVisible)
+				ShowMessage(CommonFunction.GetUIMessage(saved ? "FILES_SAVED" : "OPERATION_FAILED"),
+					TextFor("ExportExcel"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+		}
+		catch (Exception error)
+		{
+			ExceptionHelper.LogError(error);
+			if (IsVisible)
+				ShowMessage(CommonFunction.GetUIMessage("OPERATION_FAILED"), TextFor("ExportExcel"),
+					MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+		}
+		finally
+		{
+			isExporting = false;
+			busyIndicator.IsVisible = false;
+			StockWorkspace.IsEnabled = true;
+		}
+	}
+
+	private async void btnCreate_Click(object sender, RoutedEventArgs e)
+	{
+		var sheet = new StockSheetInfo { MeasurementUnit = Configuration.GetConfiguration().MeasurementUnit };
+		if (await EditStockSheet(sheet, creating: true))
+		{
+			stockManager_0.AddStockSheet(sheet);
+			stockManager_0.Save();
+			method_12();
+		}
+		grdSheets.Focus();
+	}
+
+	private async void btnEdit_Click(object sender, RoutedEventArgs e)
+	{
+		if (SelectedStockSheetInfo is { } selected)
+		{
+			var sheet = (StockSheetInfo)selected.Clone();
+			if (await EditStockSheet(sheet, creating: false))
+			{
+				int index = stockManager_0.StockSheetInfos.IndexOf(selected);
+				stockManager_0.StockSheetInfos[index] = sheet;
+				stockManager_0.Save();
+				method_12();
+			}
+			grdSheets.Focus();
+		}
+	}
+
+	private async Task<bool> EditStockSheet(StockSheetInfo sheet, bool creating)
+	{
+		if (!StockWorkspace.IsEnabled)
+			return false;
+
+		StockWorkspace.IsEnabled = false;
+		try
+		{
+			var editor = new FrmStockSheetCreateModify(sheet, creating);
+			await editor.ShowDialog(this);
+			return editor.Accepted;
+		}
+		finally
+		{
+			StockWorkspace.IsEnabled = true;
+		}
+	}
+
+	private void btnRemove_Click(object sender, RoutedEventArgs e)
+	{
+		if (grdSheets.SelectedItem != null)
+		{
+			StockSheetInfo stockSheetInfo = grdSheets.SelectedItem as StockSheetInfo;
+			stockSheetInfo.Delete();
+			stockManager_0.StockSheetInfos.Remove(stockSheetInfo);
+			stockManager_0.Save();
+			method_12();
+			if (stockManager_0.StockSheetInfos.Count > 0)
+			{
+				grdSheets.SelectedIndex = 0;
+			}
+			grdSheets.Focus();
+		}
+	}
+
+	private bool method_2()
+	{
+		Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMasterDataProvider().GetMachineMastersMachineNames();
+		bool bool_ = false;
+		string string_ = string.Empty;
+		if (!method_3(machineMastersMachineNames, out bool_, out string_))
+		{
+			string uIMessage = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE");
+			ShowMessage(string.Format(uIMessage, SelectedStockSheetInfo.MachineName, SelectedStockSheetInfo.MachineId), CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			return false;
+		}
+		bool bool_2 = false;
+		Dictionary<int, string> materialMasterByMachineId = MaterialMasterDataProvider.GetMaterialMasterDataProvider().GetMaterialMasterByMachineId(SelectedStockSheetInfo.MachineId);
+		string string_2 = string.Empty;
+		if (!method_4(materialMasterByMachineId, SelectedStockSheetInfo, out bool_2, out string_2))
+		{
+			string uIMessage2 = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE4");
+			ShowMessage(string.Format(uIMessage2, SelectedStockSheetInfo.MaterialName, SelectedStockSheetInfo.MachineName, SelectedStockSheetInfo.MachineId, SelectedStockSheetInfo.MaterialId), CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			return false;
+		}
+		SelectedStockSheetInfo.method_0(materialMasterByMachineId);
+		if (!bool_ || !bool_2)
+		{
+			string uIMessage3 = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE1");
+			string uIMessage4 = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE2");
+			string uIMessage5 = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE3");
+			string uIMessage6 = CustomResourceManager.GetUIMessage("DATABASE");
+			string uIMessage7 = CustomResourceManager.GetUIMessage("SAVED_PLATE");
+			object obj = TextFor("Machine");
+			object obj2 = TextFor("Material");
+			try
+			{
+				string string_3 = string.Empty;
+				if (!bool_ && !bool_2)
+				{
+					string_3 = string.Format(string.Concat(uIMessage3, "\n", uIMessage6, " : ", obj, " : {0}, ", obj2, " : {1}\n\n", uIMessage7, " : ", obj, " : {2}, ", obj2, " : {3}\n\n", uIMessage4, "\n", uIMessage5), string_, string_2, SelectedStockSheetInfo.MachineName, SelectedStockSheetInfo.MaterialName);
+				}
+				else if (!bool_)
+				{
+					string_3 = string.Format(string.Concat(uIMessage3, "\n", uIMessage6, " : ", obj, " : {0} \n\n", uIMessage7, " : ", obj, " : {1} \n\n", uIMessage4, "\n", uIMessage5), string_, SelectedStockSheetInfo.MachineName);
+				}
+				else if (!bool_2)
+				{
+					string_3 = string.Format(string.Concat(uIMessage3, "\n", uIMessage6, " : ", obj2, " : {0} \n\n", uIMessage7, " : ", obj2, " : {1} \n\n", uIMessage4, "\n", uIMessage5), string_2, SelectedStockSheetInfo.MaterialName);
+				}
+				DialogResult dialogResult = ShowMessage(string_3, CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
+				if (dialogResult == DialogResult.No || dialogResult == DialogResult.Cancel)
+				{
+					return false;
+				}
+			}
+			catch (Exception exception_)
+			{
+				ExceptionHelper.LogError(exception_);
+			}
+		}
+		Dictionary<int, string> materialTypeNames = MaterialTypeDataProvider.GetMaterialTypeDataProvider().GetMaterialTypeNames(SelectedStockSheetInfo.MaterialId, SelectedStockSheetInfo.MaterialThicknessId);
+		if (!method_5(materialTypeNames, SelectedStockSheetInfo))
+		{
+			string uIMessage8 = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE5");
+			ShowMessage(string.Format(uIMessage8, SelectedStockSheetInfo.MaterialName, SelectedStockSheetInfo.MaterialThickness), CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+		}
+		SelectedStockSheetInfo.method_2(materialTypeNames);
+		return true;
+	}
+
+	private bool method_3(Dictionary<int, string> dictionary_0, out bool bool_2, out string string_0)
+	{
+		bool_2 = true;
+		string_0 = string.Empty;
+		if (dictionary_0.Count == 0)
+		{
+			return false;
+		}
+		if (dictionary_0.TryGetValue(SelectedStockSheetInfo.MachineId, out string_0))
+		{
+			if (!string.Equals(string_0, SelectedStockSheetInfo.MachineName))
+			{
+				bool_2 = false;
+			}
+			return true;
+		}
+		return false;
+	}
+
+	private bool method_4(Dictionary<int, string> dictionary_0, StockSheetInfo stockSheetInfo_0, out bool bool_2, out string string_0)
+	{
+		bool_2 = true;
+		string_0 = string.Empty;
+		if (dictionary_0.Count == 0)
+		{
+			return false;
+		}
+		if (dictionary_0.TryGetValue(stockSheetInfo_0.MaterialId, out string_0))
+		{
+			if (!string.Equals(string_0, stockSheetInfo_0.MaterialName))
+			{
+				bool_2 = false;
+			}
+			return true;
+		}
+		return false;
+	}
+
+	private bool method_5(Dictionary<int, string> dictionary_0, StockSheetInfo stockSheetInfo_0)
+	{
+		if (dictionary_0.Count == 0)
+		{
+			return false;
+		}
+		return true;
+	}
+
+	private void btnOK_Click(object sender, RoutedEventArgs e)
+	{
+		if (SelectedStockSheetInfo == null)
+		{
+			return;
+		}
+		if (SelectedStockSheetInfo.MeasurementUnit != Configuration.GetConfiguration().MeasurementUnit)
+		{
+			ShowMessage(CommonFunction.GetUIMessage("STOCK_SHEET_DOES_NOT_MATCH_MEASUREMENT_UNIT"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+		}
+		else if (!method_2())
+		{
+			grdSheets.Focus();
+		}
+		else if (bool_0)
+		{
+			switch (ShowMessage(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_SAVE_SHEET_CHANGES"), Title, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation))
+			{
+			case DialogResult.Yes:
+				if (method_6())
+				{
+					Accept();
+				}
+				break;
+			case DialogResult.No:
+				Accept();
+				break;
+			}
+		}
+		else
+		{
+			Accept();
+		}
+	}
+
+	private void Accept()
+	{
+		Accepted = true;
+		Close();
+	}
+
+	private void btnCancel_Click(object sender, RoutedEventArgs e) => Close();
+
+	private void grdSheets_SelectionChanged(object sender, SelectionChangedEventArgs e)
+	{
+		var selected = grdSheets.SelectedItem as StockSheetInfo;
+		if (!ReferenceEquals(SelectedStockSheetInfo, selected))
+		{
+			bool_0 = false;
+			SelectedStockSheetInfo = selected;
+			preview.Reset();
+			RefreshPreview();
+		}
+		UpdateActions();
+	}
+
+	private void UpdateActions()
+	{
+		bool hasSelection = SelectedStockSheetInfo != null;
+		btnEdit.IsEnabled = btnRemove.IsEnabled = hasSelection;
+		btnMirrorH.IsEnabled = btnMirrorV.IsEnabled = btnRotateCW.IsEnabled = btnRotateCCW.IsEnabled = hasSelection;
+		btnSave.IsEnabled = bool_0;
+		btnOK.IsEnabled = SelectedStockSheetInfo is { IsBlocked: false, Quantity: > 0 };
+		NoPreviewMessage.IsVisible = !hasSelection;
+		EmptyStockMessage.IsVisible = stockManager_0.StockSheetInfos.Count == 0;
+		btnExportExcel.IsEnabled = !EmptyStockMessage.IsVisible;
+	}
+
+	protected override void OnClosed(EventArgs e)
+	{
+		AppTheme.Changed -= ThemeChanged;
+		SheetViewer.Source = null;
+		previewImage?.Dispose();
+		previewImage = null;
+		base.OnClosed(e);
+	}
+
+	private void btnSave_Click(object sender, RoutedEventArgs e)
+	{
+		btnSave.IsEnabled = false;
+		if (bool_0)
+		{
+			method_6();
+			bool_0 = false;
+		}
+	}
+
+	private bool method_6()
+	{
+		if (SelectedStockSheetInfo == null)
+		{
+			return false;
+		}
+		int index = stockManager_0.StockSheetInfos.IndexOf(SelectedStockSheetInfo);
+		stockManager_0.StockSheetInfos[index] = SelectedStockSheetInfo;
+		stockManager_0.Save();
+		ShowMessage(CommonFunction.GetUIMessage("SHEET_INFO_SAVED"), Title, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+		return true;
+	}
+
+	private void btnMirrorH_Click(object sender, RoutedEventArgs e)
+	{
+		if (method_11())
+		{
+			RectangleF rectangleF_ = new RectangleF(0.0, 0.0, SelectedStockSheetInfo.Width, SelectedStockSheetInfo.Height);
+			if (SelectedStockSheetInfo is StockUsedSheetInfo)
+			{
+				StockUsedSheetInfo stockUsedSheetInfo = SelectedStockSheetInfo as StockUsedSheetInfo;
+				StockUsedPortionInfo usedPortionInfo = stockUsedSheetInfo.UsedPortionInfo;
+				method_8(stockUsedSheetInfo.RemnantMarkingTexts, CommonEnums.eFlipType.YFlip, rectangleF_);
+				method_9(usedPortionInfo, CommonEnums.eFlipType.YFlip, rectangleF_);
+			}
+			RefreshPreview();
+			bool_0 = true;
+			btnSave.IsEnabled = true;
+		}
+	}
+
+	private void btnMirrorV_Click(object sender, RoutedEventArgs e)
+	{
+		if (method_11())
+		{
+			RectangleF rectangleF_ = new RectangleF(0.0, 0.0, SelectedStockSheetInfo.Width, SelectedStockSheetInfo.Height);
+			if (SelectedStockSheetInfo is StockUsedSheetInfo)
+			{
+				StockUsedSheetInfo stockUsedSheetInfo = SelectedStockSheetInfo as StockUsedSheetInfo;
+				StockUsedPortionInfo usedPortionInfo = stockUsedSheetInfo.UsedPortionInfo;
+				method_9(usedPortionInfo, CommonEnums.eFlipType.XFlip, rectangleF_);
+				method_8(stockUsedSheetInfo.RemnantMarkingTexts, CommonEnums.eFlipType.XFlip, rectangleF_);
+			}
+			RefreshPreview();
+			bool_0 = true;
+			btnSave.IsEnabled = true;
+		}
+	}
+
+	private void btnRotateCW_Click(object sender, RoutedEventArgs e)
+	{
+		if (!method_11())
+		{
+			return;
+		}
+		int num = -90;
+		UnitPoint unitPoint_ = new UnitPoint(0.0, SelectedStockSheetInfo.Width);
+		double width = SelectedStockSheetInfo.Width;
+		SelectedStockSheetInfo.Width = SelectedStockSheetInfo.Height;
+		SelectedStockSheetInfo.Height = width;
+		if (SelectedStockSheetInfo is StockUsedSheetInfo)
+		{
+			StockUsedSheetInfo stockUsedSheetInfo = SelectedStockSheetInfo as StockUsedSheetInfo;
+			StockUsedPortionInfo usedPortionInfo = stockUsedSheetInfo.UsedPortionInfo;
+			method_10(usedPortionInfo, num, unitPoint_);
+			if (!stockUsedSheetInfo.RemnantMarkingTexts.IsNullOrEmpty())
+			{
+				method_7(stockUsedSheetInfo.RemnantMarkingTexts, num, unitPoint_);
+			}
+		}
+		RefreshPreview();
+		bool_0 = true;
+		btnSave.IsEnabled = true;
+	}
+
+	private void btnRotateCCW_Click(object sender, RoutedEventArgs e)
+	{
+		if (!method_11())
+		{
+			return;
+		}
+		int num = 90;
+		UnitPoint unitPoint_ = new UnitPoint(SelectedStockSheetInfo.Height, 0.0);
+		double width = SelectedStockSheetInfo.Width;
+		SelectedStockSheetInfo.Width = SelectedStockSheetInfo.Height;
+		SelectedStockSheetInfo.Height = width;
+		if (SelectedStockSheetInfo is StockUsedSheetInfo)
+		{
+			StockUsedSheetInfo stockUsedSheetInfo = SelectedStockSheetInfo as StockUsedSheetInfo;
+			StockUsedPortionInfo usedPortionInfo = stockUsedSheetInfo.UsedPortionInfo;
+			method_10(usedPortionInfo, num, unitPoint_);
+			if (!stockUsedSheetInfo.RemnantMarkingTexts.IsNullOrEmpty())
+			{
+				method_7(stockUsedSheetInfo.RemnantMarkingTexts, num, unitPoint_);
+			}
+		}
+		RefreshPreview();
+		bool_0 = true;
+		btnSave.IsEnabled = true;
+	}
+
+	private void method_7(List<RemnantTextMarkInfo> list_0, double double_0, UnitPoint unitPoint_0)
+	{
+		if (list_0.IsNullOrEmpty())
+		{
+			return;
+		}
+		List<TextMarkTool> list = preview.RemnantTextTools ?? preview.GetRemnantTextTools(list_0);
+		if (list.IsNullOrEmpty())
+		{
+			return;
+		}
+		foreach (TextMarkTool item in list)
+		{
+			item.RotateShape(double_0, new UnitPoint(0.0, 0.0));
+			if (!unitPoint_0.IsEmpty)
+			{
+				item.Move(unitPoint_0);
+			}
+		}
+		preview.RemnantTextTools = list;
+	}
+
+	private void method_8(List<RemnantTextMarkInfo> list_0, CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
+	{
+		if (list_0.IsNullOrEmpty())
+		{
+			return;
+		}
+		double axisForFlip = MirrorHelper.GetAxisForFlip(eFlipType_0, rectangleF_0);
+		List<TextMarkTool> list = preview.RemnantTextTools ?? preview.GetRemnantTextTools(list_0);
+		if (list.IsNullOrEmpty())
+		{
+			return;
+		}
+		foreach (TextMarkTool item in list)
+		{
+			if (eFlipType_0 == CommonEnums.eFlipType.YFlip)
+			{
+				foreach (CloseShapeTool textMarkCloseShape in item.TextMarkToolParam.TextMarkCloseShapes)
+				{
+					textMarkCloseShape.UpdateMeasurementsAndLocation();
+				}
+				RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(item.TextMarkToolParam.TextMarkCloseShapes.Cast<IDrawObject>().ToList());
+				UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle);
+				List<CloseShapeTool> list_1 = new List<CloseShapeTool>();
+				item.TextMarkToolParam.TextMarkCloseShapes.ForEach((CloseShapeTool closeShapeTool_0) =>
+				{
+					list_1.Add(closeShapeTool_0.Clone() as CloseShapeTool);
+				});
+				foreach (CloseShapeTool item2 in list_1)
+				{
+					MirrorHelper.MirrorCloseShape(axisForFlip, item2, eFlipType_0);
+					item2.UpdateMeasurementsAndLocation();
+				}
+				RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(list_1.Cast<IDrawObject>().ToList());
+				UnitPoint unitPoint2 = RectangleHelper.RectangleCenterPoint(boundingRectangle2);
+				UnitPoint offSet = unitPoint2 - unitPoint;
+				foreach (CloseShapeTool textMarkCloseShape2 in item.TextMarkToolParam.TextMarkCloseShapes)
+				{
+					MirrorHelper.MirrorCloseShapeForHorizontal(textMarkCloseShape2, unitPoint);
+					textMarkCloseShape2.Move(offSet);
+					textMarkCloseShape2.UpdateMeasurementsAndLocation();
+				}
+				RectangleF boundingRectangle3 = RectangleHelper.GetBoundingRectangle(item.TextMarkToolParam.TextMarkCloseShapes.Cast<IDrawObject>().ToList());
+				RectangleHelper.RectangleCenterPoint(boundingRectangle3);
+				continue;
+			}
+			foreach (CloseShapeTool textMarkCloseShape3 in item.TextMarkToolParam.TextMarkCloseShapes)
+			{
+				MirrorHelper.MirrorCloseShape(axisForFlip, textMarkCloseShape3, eFlipType_0);
+				textMarkCloseShape3.UpdateMeasurementsAndLocation();
+			}
+		}
+		preview.RemnantTextTools = list;
+	}
+
+	private void method_9(StockUsedPortionInfo stockUsedPortionInfo_0, CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
+	{
+		MirrorHelper.MirrorDrawingObjects(stockUsedPortionInfo_0.GetUsedSheetDrawObjs(), eFlipType_0, rectangleF_0);
+		stockUsedPortionInfo_0.UsedSheetPoints = stockUsedPortionInfo_0.UsedSheetPoints.Select((List<UnitPoint> list_0) => MirrorHelper.MirrorPoints(list_0, eFlipType_0, rectangleF_0)).ToList();
+	}
+
+	private void method_10(StockUsedPortionInfo stockUsedPortionInfo_0, double double_0, UnitPoint unitPoint_0)
+	{
+		List<List<UnitPoint>> usedSheetPoints = stockUsedPortionInfo_0.UsedSheetPoints;
+		usedSheetPoints = usedSheetPoints.Select((List<UnitPoint> list_0) => list_0.Select((UnitPoint unitPoint_1) =>
+		{
+			UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(unitPoint_1, new UnitPoint(0.0, 0.0), double_0);
+			return unitPoint_0 + rotatedPoint;
+		}).ToList()).ToList();
+		stockUsedPortionInfo_0.UsedSheetPoints = usedSheetPoints;
+		stockUsedPortionInfo_0.GetUsedSheetDrawObjs().ForEach((IDrawObject idrawObject_0) =>
+		{
+			idrawObject_0.RotateShape(double_0, new UnitPoint(0.0, 0.0));
+			idrawObject_0.Move(unitPoint_0);
+		});
+	}
+
+	private bool method_11()
+	{
+		return SelectedStockSheetInfo != null;
+	}
+
+	private void method_12()
+	{
+		StockManager.ReInit();
+		stockManager_0 = StockManager.Current;
+		grdSheets.ItemsSource = stockManager_0.StockSheetInfos;
+		UpdateActions();
+	}
+}

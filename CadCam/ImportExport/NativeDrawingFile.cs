@@ -1,0 +1,83 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Threading;
+using SteelsCAM.CadCam.CAM.Sheets;
+using ProtoBuf;
+using ProtoBuf.Meta;
+
+namespace SteelsCAM.CadCam;
+
+internal static class NativeDrawingFile
+{
+	private const string LegacyStringType = "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089";
+	private static readonly RuntimeTypeModel Model = CreateModel();
+
+	internal static List<IDrawObject> Read(Stream stream, CancellationToken token) =>
+		Read<List<IDrawObject>>(stream, token) ?? new List<IDrawObject>();
+
+	internal static SheetInfo ReadSheet(Stream stream, CancellationToken token)
+	{
+		var sheet = Read<SheetInfo>(stream, token);
+		if (sheet == null || !float.IsFinite(sheet.SheetSize.Width)
+			|| !float.IsFinite(sheet.SheetSize.Height) || sheet.SheetSize.Width <= 0 || sheet.SheetSize.Height <= 0
+			|| !double.IsFinite(sheet.OriginPoint.X) || !double.IsFinite(sheet.OriginPoint.Y))
+			throw new InvalidDataException("The NEST file does not contain a valid sheet.");
+		return sheet;
+	}
+
+	private static T Read<T>(Stream stream, CancellationToken token) where T : class
+	{
+		token.ThrowIfCancellationRequested();
+		if (!ProtobufDrawingFile.ReadHeader(stream))
+			throw new InvalidDataException("The file does not have a protobuf header.");
+		using var payload = new MemoryStream();
+		stream.CopyTo(payload);
+		payload.Position = 0;
+		try
+		{
+			var drawing = (T)Model.Deserialize(payload, null, typeof(T));
+			token.ThrowIfCancellationRequested();
+			// Protobuf skips unknown fields. Refuse files whose data this model cannot preserve on save.
+			using var verified = new MemoryStream();
+			if (drawing != null)
+				Model.Serialize(verified, drawing);
+			if (!payload.GetBuffer().AsSpan(0, (int)payload.Length).SequenceEqual(verified.GetBuffer().AsSpan(0, (int)verified.Length)))
+				throw new InvalidDataException("The file contains data this version cannot preserve.");
+			return drawing;
+		}
+		catch (Exception error) when (error is ProtoException or InvalidOperationException or EndOfStreamException or NotSupportedException)
+		{
+			throw new InvalidDataException("Could not read the drawing file.", error);
+		}
+	}
+
+	internal static void Save(string path, List<IDrawObject> shapes) => SaveRecord(path, shapes);
+
+	internal static void SaveSheet(string path, SheetInfo sheet) => SaveRecord(path, sheet);
+
+	private static void SaveRecord(string path, object record) => DxfExportCompatibility.SaveFile(path, output =>
+	{
+		ProtobufDrawingFile.WriteHeader(output);
+		Model.Serialize(output, record);
+	});
+
+	private static RuntimeTypeModel CreateModel()
+	{
+		var model = RuntimeTypeModel.Create();
+		NativeDrawingModel.RegisterGeometry(model);
+		NativeDrawingModel.RegisterSheetSize(model);
+		NativeDrawingModel.RegisterParts(model);
+		NativeDrawingModel.RegisterSheetHistory(model);
+		model.DynamicTypeFormatting += (_, type) =>
+		{
+			if (type.Type == typeof(string))
+				type.FormattedName = LegacyStringType;
+			else if (type.FormattedName == LegacyStringType)
+				type.Type = typeof(string);
+			else
+				throw new InvalidDataException("The drawing contains an unsupported part identifier.");
+		};
+		return model;
+	}
+}

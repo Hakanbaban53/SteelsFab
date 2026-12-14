@@ -1,0 +1,43 @@
+<shape>
+<inputs>
+	<input name="w" datatype="double" value="7.86"></input>
+	<input name="l1" datatype="double" value="3.93"></input>
+	<input name="l2" datatype="double" value="1.965"></input>
+</inputs>
+<blocks>
+	<block name="x" function="" parameters="0"/>
+	<block name="y" function="" parameters="0"/>
+
+	<block name="w" function="input" parameters="W"/>
+	<block name="l1" function="input" parameters="l1"/>
+	<block name="l2" function="input" parameters="l2"/>
+
+	<block name="l" function="add" parameters="l1,l2"/>
+
+</blocks>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="x"/>
+		<parameter name="y1" value="y"/>
+		<parameter name="x2" value="l1"/>
+		<parameter name="y2" value="y"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="x"/>
+		<parameter name="y1" value="y"/>
+		<parameter name="x2" value="l"/>
+		<parameter name="y2" value="w"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="l"/>
+		<parameter name="y1" value="w"/>
+		<parameter name="x2" value="l1"/>
+		<parameter name="y2" value="y"/>
+	</parameters>
+</object>
+
+</shape>

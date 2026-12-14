@@ -1,0 +1,72 @@
+<shape>
+<inputs>
+	<input name="W1" datatype="double" value="120"></input>
+	<input name="W2" datatype="double" value="70"></input>
+	<input name="L1" datatype="double" value="120"></input>
+	<input name="L2" datatype="double" value="70"></input>
+	<input name="L3" datatype="double" value="50"></input>
+	<input name="W3" datatype="double" value="50"></input>
+	<input name="D" datatype="double" value="30"></input>
+</inputs>
+<blocks>
+	<block name="x" function="" parameters="0"/>
+	<block name="y" function="" parameters="0"/>
+
+	<block name="w1" function="input" parameters="W1"/>
+	<block name="w2" function="input" parameters="W2"/>
+	<block name="l1" function="input" parameters="L1" />
+	<block name="l2" function="input" parameters="L2" />
+	<block name="w3" function="input" parameters="W3" />
+	<block name="l3" function="input" parameters="L3" />
+	<block name="d" function="input" parameters="D" />
+	
+</blocks>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="x"/>
+		<parameter name="y1" value="y"/>
+		<parameter name="x2" value="l1"/>
+		<parameter name="y2" value="y"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="l1"/>
+		<parameter name="y1" value="y"/>
+		<parameter name="x2" value="l1"/>
+		<parameter name="y2" value="w2"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="l1"/>
+		<parameter name="y1" value="w2"/>
+		<parameter name="x2" value="l2"/>
+		<parameter name="y2" value="w1"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="l2"/>
+		<parameter name="y1" value="w1"/>
+		<parameter name="x2" value="x"/>
+		<parameter name="y2" value="w1"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="x"/>
+		<parameter name="y1" value="w1"/>
+		<parameter name="x2" value="x"/>
+		<parameter name="y2" value="y"/>
+	</parameters>
+</object>
+
+<object type="circle">
+	<parameters>
+		<parameter name="diameter" value="d"/>
+		<parameter name="xcenter" value="L3"/>
+		<parameter name="ycenter" value="W3"/>
+	</parameters>
+</object>
+</shape>

@@ -1,0 +1,70 @@
+using System.Drawing;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.UndoRedo;
+using ProtoBuf.Meta;
+
+namespace SteelsCAM.CadCam;
+
+internal static class NativeDrawingModel
+{
+	internal static void RegisterGeometry(RuntimeTypeModel model)
+	{
+		model.Add<IBevel>().AddSubType(201, model.Add<BevelVGroove>().Type);
+		model.Add<ICanvasLayer>().AddSubType(201, model.Add<DrawingLayer>().Type);
+		model.Add<IShapeParameter>()
+			.AddSubType(201, model.Add<Arc3Parameter>().Type)
+			.AddSubType(202, model.Add<ArcParameter>().Type)
+			.AddSubType(203, model.Add<CAMShapeParameter>().Type)
+			.AddSubType(204, model.Add<CircleParameter>().Type)
+			.AddSubType(205, model.Add<CloseShapeParameter>().Type)
+			.AddSubType(209, model.Add<EllipseParameter>().Type)
+			.AddSubType(214, model.Add<JointToolParameter>().Type)
+			.AddSubType(215, model.Add<LineParameter>().Type)
+			.AddSubType(219, model.Add<PolyLineParameter>().Type)
+			.AddSubType(220, model.Add<RectangleParameter>().Type);
+
+		var arc = model.Add<ArcTool>().AddSubType(201, model.Add<TrackArcTool>().Type);
+		var line = model.Add<LineTool>().AddSubType(201, model.Add<TrackLineTool>().Type);
+		model.Add<IDrawObject>()
+			.AddSubType(201, arc.Type)
+			.AddSubType(202, model.Add<CAMShapeTool>().Type)
+			.AddSubType(203, model.Add<CircleTool>().Type)
+			.AddSubType(204, model.Add<CloseShapeTool>().Type)
+			.AddSubType(208, model.Add<EllipseTool>().Type)
+			.AddSubType(210, line.Type)
+			.AddSubType(214, model.Add<PolyLineTool>().Type)
+			.AddSubType(215, model.Add<RectangleTool>().Type)
+			.AddSubType(220, model.Add<JoinTool>().Type)
+			.AddSubType(224, model.Add<Arc3Tool>().Type);
+	}
+
+	internal static void RegisterSheetSize(RuntimeTypeModel model)
+	{
+		model.Add<SizeSurrogate>();
+		model.Add<SizeF>().SetSurrogate(typeof(SizeSurrogate));
+	}
+
+	internal static void RegisterParts(RuntimeTypeModel model)
+	{
+		var common = model.Add<CommonCutPartInfo>().AddSubType(201, model.Add<ConnectedPartInfo>().Type);
+		var part = model.Add<BasePartInfo>().AddSubType(201, common.Type)
+			.AddSubType(202, model.Add<GroupedPartInfo>().Type)
+			.AddSubType(203, model.Add<SinglePartInfo>().Type);
+		model.Add<IPartInfo>().AddSubType(201, part.Type);
+		model.Add<CommonCutType>()
+			.AddSubType(201, model.Add<NormalCommonCut>().Type)
+			.AddSubType(202, model.Add<MirroredCommonCut>().Type)
+			.AddSubType(203, model.Add<RotatedCommonCut>().Type);
+		model.Add<ExtraInfo>();
+	}
+
+	internal static void RegisterSheetHistory(RuntimeTypeModel model)
+	{
+		model.Add<IUndoRedoBase>()
+			.AddSubType(202, model.Add<UndoRedoAdd>().Type)
+			.AddSubType(205, model.Add<UndoRedoBunch>().Type)
+			.AddSubType(211, model.Add<UndoRedoMove>().Type)
+			.AddSubType(212, model.Add<UndoRedoMoveSingle>().Type)
+			.AddSubType(222, model.Add<UndoRedoSheetMargin>().Type);
+	}
+}

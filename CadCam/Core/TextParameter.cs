@@ -1,0 +1,674 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Drawing;
+using System.Globalization;
+using System.Linq;
+using System.Windows;
+using System.Windows.Media;
+using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.CadCam.WPFCustomControlsLib.RulerControl;
+using SteelsCAM.DrawingGeometry;
+using ProtoBuf;
+
+namespace SteelsCAM.CadCam;
+
+[Serializable]
+[ProtoContract(SkipConstructor = true)]
+[Description("Expand to see the Text Parameters")]
+[TypeConverter(typeof(PropertyTypeConvertor))]
+public class TextParameter : IShapeParameter
+{
+	[ProtoMember(1)]
+	private UnitPoint mFirstPoint;
+
+	[ProtoMember(2)]
+	private UnitPoint mThirdPoint;
+
+	[ProtoMember(3)]
+	private UnitPoint mSecondPoint;
+
+	[ProtoMember(4)]
+	private UnitPoint mFourthPoint;
+
+	[ProtoMember(5)]
+	private UnitPoint mMidPoint12;
+
+	[ProtoMember(6)]
+	private UnitPoint mMidPoint23;
+
+	[ProtoMember(7)]
+	private UnitPoint mMidPoint34;
+
+	[ProtoMember(8)]
+	private UnitPoint mMidPoint41;
+
+	[ProtoMember(9)]
+	private SteelsCAM.DrawingGeometry.PointF mScalePoint;
+
+	[ProtoMember(10)]
+	private string mText;
+
+	[ProtoMember(11)]
+	private double mAngle;
+
+	[ProtoMember(12)]
+	private double mObliqueAngle;
+
+	[ProtoMember(13)]
+	private double mFontSize = 1.0;
+
+	[ProtoMember(14)]
+	private double mTextWidth;
+
+	[ProtoMember(15)]
+	private double mXScaleFactor = 1.0;
+
+	[ProtoMember(16)]
+	private System.Drawing.FontStyle mFontStyle;
+
+	[ProtoMember(17)]
+	private Font mFont = TextHelper.CreateFont(TextHelper.DefaultFontFamily, 10f, System.Drawing.FontStyle.Regular);
+
+	[ProtoMember(18, AsReference = true)]
+	public List<IDrawObject> lstShapePolyLines = new List<IDrawObject>();
+
+	[ProtoMember(20)]
+	private UnitPoint PreviousPS = UnitPoint.Empty;
+
+	[ProtoMember(21)]
+	private UnitPoint PreviousPE = UnitPoint.Empty;
+
+	[ProtoMember(22)]
+	private UnitPoint PreviousPF = UnitPoint.Empty;
+
+	[ProtoMember(23)]
+	private UnitPoint PreviousPC = UnitPoint.Empty;
+
+	[ProtoMember(24)]
+	private bool isManualTextWidth;
+
+	[Browsable(false)]
+	[ProtoMember(19)]
+	public bool FillText { get; set; }
+
+	[Browsable(false)]
+	public UnitPoint FirstPoint
+	{
+		get
+		{
+			return mFirstPoint;
+		}
+		set
+		{
+			mFirstPoint = value;
+			SetDirty(isDirty: true);
+		}
+	}
+
+	[Browsable(false)]
+	public UnitPoint ThirdPoint
+	{
+		get
+		{
+			return mThirdPoint;
+		}
+		set
+		{
+			mThirdPoint = value;
+			SetDirty(isDirty: true);
+		}
+	}
+
+	[Browsable(false)]
+	public UnitPoint SecondPoint
+	{
+		get
+		{
+			return mSecondPoint;
+		}
+		set
+		{
+			mSecondPoint = value;
+			SetDirty(isDirty: true);
+		}
+	}
+
+	[Browsable(false)]
+	public UnitPoint FourthPoint
+	{
+		get
+		{
+			return mFourthPoint;
+		}
+		set
+		{
+			mFourthPoint = value;
+			SetDirty(isDirty: true);
+		}
+	}
+
+	[Browsable(false)]
+	public UnitPoint MidPoint12
+	{
+		get
+		{
+			return mMidPoint12;
+		}
+		set
+		{
+			mMidPoint12 = value;
+			SetDirty(isDirty: true);
+		}
+	}
+
+	[Browsable(false)]
+	public UnitPoint MidPoint23
+	{
+		get
+		{
+			return mMidPoint23;
+		}
+		set
+		{
+			mMidPoint23 = value;
+			SetDirty(isDirty: true);
+		}
+	}
+
+	[Browsable(false)]
+	public UnitPoint MidPoint34
+	{
+		get
+		{
+			return mMidPoint34;
+		}
+		set
+		{
+			mMidPoint34 = value;
+			SetDirty(isDirty: true);
+		}
+	}
+
+	[Browsable(false)]
+	public UnitPoint MidPoint41
+	{
+		get
+		{
+			return mMidPoint41;
+		}
+		set
+		{
+			mMidPoint41 = value;
+			SetDirty(isDirty: true);
+		}
+	}
+
+	[Browsable(false)]
+	public SteelsCAM.DrawingGeometry.PointF ScalePoint
+	{
+		get
+		{
+			return mScalePoint;
+		}
+		set
+		{
+			mScalePoint = value;
+			SetDirty(isDirty: true);
+		}
+	}
+
+	[LocalizedDisplayName("Text")]
+	public string Text
+	{
+		get
+		{
+			return mText;
+		}
+		set
+		{
+			mText = value;
+			CalculatePoints();
+			SetDirty(isDirty: true);
+		}
+	}
+
+	[ReadOnly(true)]
+	[LocalizedDisplayName("Angle")]
+	[Browsable(false)]
+	public double Angle
+	{
+		get
+		{
+			return mAngle;
+		}
+		set
+		{
+			mAngle = value;
+			SetDirty(isDirty: true);
+		}
+	}
+
+	public double ObliqueAngle
+	{
+		get
+		{
+			return mObliqueAngle;
+		}
+		set
+		{
+			mObliqueAngle = value;
+			SetDirty(isDirty: true);
+		}
+	}
+
+	public double XScaleFactor
+	{
+		get
+		{
+			return mXScaleFactor;
+		}
+		set
+		{
+			if (value > 0.0)
+			{
+				mXScaleFactor = value;
+				SetDirty(isDirty: true);
+			}
+		}
+	}
+
+	public double TextWidth
+	{
+		get
+		{
+			return mTextWidth;
+		}
+		set
+		{
+			mTextWidth = value;
+			SetDirty(isDirty: true);
+		}
+	}
+
+	[LocalizedDisplayName("TEXT_STYLE")]
+	public System.Drawing.FontStyle FontStyle
+	{
+		get
+		{
+			return mFontStyle;
+		}
+		set
+		{
+			mFontStyle = value;
+			mFont = TextHelper.CreateFont(mFont.FontFamily, (float)mFontSize, mFontStyle);
+			SetDirty(isDirty: true);
+		}
+	}
+
+	[LocalizedDisplayName("TextFont")]
+	public Font TextFont
+	{
+		get
+		{
+			return mFont;
+		}
+		set
+		{
+			mFont = value;
+			mFontSize = mFont.Size;
+			mFontStyle = mFont.Style;
+			CalculatePoints();
+			SetDirty(isDirty: true);
+		}
+	}
+
+	[LocalizedDisplayName("FontSize")]
+	public double FontSize
+	{
+		get
+		{
+			return mFontSize;
+		}
+		set
+		{
+			if (!(value <= 0.0))
+			{
+				mFontSize = value;
+				if (mFontSize == 0.0)
+				{
+					mFontSize = 1.0;
+				}
+				TextFont = TextHelper.CreateFont(mFont.FontFamily, (float)mFontSize, mFontStyle);
+			}
+		}
+	}
+
+	[LocalizedDisplayName("Points")]
+	[Browsable(false)]
+	public override UnitPoint[] Points
+	{
+		get
+		{
+			return new UnitPoint[4] { FirstPoint, SecondPoint, ThirdPoint, FourthPoint };
+		}
+		set
+		{
+			FirstPoint = value[0];
+			SecondPoint = value[1];
+			ThirdPoint = value[2];
+			FourthPoint = value[3];
+		}
+	}
+
+	public TextParameter(UnitPoint P1)
+	{
+		FirstPoint = P1;
+	}
+
+	public TextParameter(UnitPoint P1, string T1)
+	{
+		FirstPoint = P1;
+		Text = T1;
+	}
+
+	public TextParameter(UnitPoint P1, string T1, double rotationAngle, double obliqueAngle, Font font, System.Drawing.FontStyle fontStyle, double fontSize, double textWidth, double xScaleFactor)
+	{
+		mAngle = rotationAngle;
+		mObliqueAngle = obliqueAngle;
+		mFirstPoint = P1;
+		mFont = font;
+		mFontStyle = fontStyle;
+		mFontSize = fontSize;
+		mTextWidth = textWidth;
+		isManualTextWidth = textWidth > 0.0;
+		if (xScaleFactor > 0.0)
+		{
+			mXScaleFactor = xScaleFactor;
+		}
+		Text = T1;
+	}
+
+	public TextParameter(UnitPoint P1, UnitPoint P2, UnitPoint P3, UnitPoint P4, string textToDraw, double textHeight, double textWidth, double xScaleFactor, double rotationAngle, double obliqueAngle, SteelsCAM.DrawingGeometry.PointF S1, Font font, System.Drawing.FontStyle fontStyle)
+	{
+		mFirstPoint = P1;
+		mText = textToDraw;
+		mFontSize = textHeight;
+		mFontStyle = fontStyle;
+		mFont = font;
+		mAngle = rotationAngle;
+		mScalePoint = S1;
+		mObliqueAngle = obliqueAngle;
+		mTextWidth = textWidth;
+		isManualTextWidth = textWidth > 0.0;
+		if (xScaleFactor > 0.0)
+		{
+			mXScaleFactor = xScaleFactor;
+		}
+		CalculatePoints();
+	}
+
+	public TextParameter(TextParameter P)
+	{
+		FillText = P.FillText;
+		mFirstPoint = P.FirstPoint;
+		mText = P.Text;
+		mFontSize = P.FontSize;
+		mFontStyle = P.FontStyle;
+		mFont = P.TextFont;
+		mAngle = P.Angle;
+		mScalePoint = P.ScalePoint;
+		mObliqueAngle = P.ObliqueAngle;
+		mTextWidth = P.TextWidth;
+		isManualTextWidth = P.TextWidth > 0.0;
+		lstShapePolyLines = P.lstShapePolyLines.Select((IDrawObject x) => x.Clone()).ToList();
+		mSecondPoint = P.SecondPoint;
+		mThirdPoint = P.ThirdPoint;
+		mFourthPoint = P.FourthPoint;
+	}
+
+	[ProtoAfterDeserialization]
+	private void OnProtoDeserialized()
+	{
+		if (lstShapePolyLines == null)
+		{
+			lstShapePolyLines = new List<IDrawObject>();
+		}
+	}
+
+	private void SetPointInternal(ref UnitPoint PointToChange, ref UnitPoint LineReferencePoint, ref UnitPoint Point1, ref UnitPoint Point2, ref UnitPoint PreviousP1, ref UnitPoint PreviousP2, UnitPoint NewPointToAssign)
+	{
+		if (LineReferencePoint == Point2 && PreviousP2 != UnitPoint.Empty)
+		{
+			Point2 = new UnitPoint(PreviousP2.Point);
+		}
+		if (LineReferencePoint == Point1 && PreviousP1 != UnitPoint.Empty)
+		{
+			Point1 = new UnitPoint(PreviousP1.Point);
+		}
+		Point1 = LineHelper.NearestPointOnLine(LineReferencePoint, Point1, NewPointToAssign, bool_0: true);
+		Point2 = LineHelper.NearestPointOnLine(LineReferencePoint, Point2, NewPointToAssign, bool_0: true);
+		PointToChange = NewPointToAssign;
+		if (LineReferencePoint != Point2)
+		{
+			PreviousP2 = new UnitPoint(Point2.Point);
+		}
+		if (LineReferencePoint != Point1)
+		{
+			PreviousP1 = new UnitPoint(Point1.Point);
+		}
+		CalculatePoints();
+	}
+
+	public override void SetPoint(int pointtochange, UnitPoint point)
+	{
+		if (pointtochange == 0)
+		{
+			SetPointInternal(ref mFirstPoint, ref mThirdPoint, ref mSecondPoint, ref mFourthPoint, ref PreviousPF, ref PreviousPC, point);
+		}
+		switch (pointtochange)
+		{
+		case 1:
+			ThirdPoint = new UnitPoint(point.X, point.Y);
+			SecondPoint = new UnitPoint(ThirdPoint.X, FirstPoint.Y);
+			FourthPoint = new UnitPoint(FirstPoint.X, ThirdPoint.Y);
+			FontSize = PointHelper.Distance(ThirdPoint, FirstPoint);
+			if (FontSize == 0.0)
+			{
+				FontSize = 1.0;
+			}
+			TextFont = TextHelper.CreateFont(mFont.FontFamily, (float)mFontSize, mFontStyle);
+			PreviousPS = FirstPoint;
+			PreviousPF = SecondPoint;
+			PreviousPE = ThirdPoint;
+			PreviousPC = FourthPoint;
+			break;
+		case 2:
+			SetPointInternal(ref mThirdPoint, ref mFirstPoint, ref mSecondPoint, ref mFourthPoint, ref PreviousPF, ref PreviousPC, point);
+			break;
+		case 3:
+			SetPointInternal(ref mFourthPoint, ref mSecondPoint, ref mThirdPoint, ref mFirstPoint, ref PreviousPE, ref PreviousPS, point);
+			break;
+		case 4:
+			SetPointInternal(ref mSecondPoint, ref mFourthPoint, ref mThirdPoint, ref mFirstPoint, ref PreviousPE, ref PreviousPS, point);
+			break;
+		}
+		SetDirty(isDirty: true);
+	}
+
+	public override void AddOffset(UnitPoint offset)
+	{
+		FirstPoint += offset;
+		ThirdPoint += offset;
+		SecondPoint += offset;
+		FourthPoint += offset;
+		MidPoint12 += offset;
+		MidPoint23 += offset;
+		MidPoint34 += offset;
+		MidPoint41 += offset;
+		lstShapePolyLines.ForEach((IDrawObject polyLine) =>
+		{
+			polyLine.Move(offset);
+		});
+	}
+
+	public override IShapeParameter CloneParameter()
+	{
+		TextParameter textParameter = new TextParameter(this);
+		CloneExtraPropertiesTo(textParameter);
+		return textParameter;
+	}
+
+	public override void ChangeParameterOrder()
+	{
+	}
+
+	public void CalculatePoints()
+	{
+		if (string.IsNullOrEmpty(Text))
+		{
+			return;
+		}
+		lstShapePolyLines.Clear();
+		Typeface fontTypeface = GetFontTypeface();
+		double emSize = DipHelper.PtToDip(1.0);
+		FormattedText formattedText = new FormattedText(Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, fontTypeface, emSize, System.Windows.Media.Brushes.Yellow, 1.0);
+		TextDecorationCollection textDecorationCollection = new TextDecorationCollection();
+		if (FontStyle == System.Drawing.FontStyle.Strikeout && TextFont.FontFamily.IsStyleAvailable(FontStyle))
+		{
+			textDecorationCollection.Add(TextDecorations.Strikethrough);
+		}
+		else if (FontStyle == System.Drawing.FontStyle.Underline && TextFont.FontFamily.IsStyleAvailable(FontStyle))
+		{
+			textDecorationCollection.Add(TextDecorations.Underline);
+		}
+		formattedText.SetTextDecorations(textDecorationCollection);
+		UnitPoint unitPoint = new UnitPoint(FirstPoint.Point);
+		if (unitPoint.IsNaN)
+		{
+			return;
+		}
+		Geometry geometry = formattedText.BuildGeometry(new System.Windows.Point(unitPoint.X, unitPoint.Y));
+		SkewTransform value = new SkewTransform(0.0 - ObliqueAngle, 0.0);
+		double num = FontSize / geometry.Bounds.Height;
+		ScaleTransform scaleTransform = new ScaleTransform(XScaleFactor * num, num);
+		TransformGroup transformGroup = new TransformGroup();
+		transformGroup.Children.Add(value);
+		transformGroup.Children.Add(scaleTransform);
+		geometry.Transform = transformGroup;
+		double num2 = geometry.Bounds.Width.RoundToThreePrecision();
+		if (isManualTextWidth && TextWidth > 0.0 && TextWidth != num2)
+		{
+			scaleTransform.ScaleX = 1.0;
+			double num3 = geometry.Bounds.Width.RoundToThreePrecision();
+			XScaleFactor = TextWidth / num3;
+			scaleTransform.ScaleX = XScaleFactor;
+		}
+		else
+		{
+			TextWidth = num2;
+		}
+		PathGeometry flattenedPathGeometry = geometry.GetFlattenedPathGeometry(0.001, ToleranceType.Absolute);
+		Rect bounds = flattenedPathGeometry.Bounds;
+		UnitPoint unitPoint2 = FirstPoint - new UnitPoint(bounds.X, 0.0 - bounds.Y);
+		flattenedPathGeometry.Transform = new TranslateTransform(unitPoint2.XWhole, 0.0 - unitPoint2.YWhole);
+		flattenedPathGeometry = flattenedPathGeometry.GetFlattenedPathGeometry();
+		bounds = flattenedPathGeometry.Bounds;
+		UnitPoint firstPoint = FirstPoint;
+		SecondPoint = new UnitPoint(bounds.Right, 0.0 - bounds.Top);
+		ThirdPoint = new UnitPoint(bounds.Right, 0.0 - bounds.Bottom);
+		FourthPoint = new UnitPoint(bounds.Left, 0.0 - bounds.Bottom);
+		UnitPoint item = UnitPoint.Empty;
+		foreach (PathFigure figure in flattenedPathGeometry.Figures)
+		{
+			PathSegmentCollection segments = figure.Segments;
+			if (item.IsEmpty)
+			{
+				item = new UnitPoint(figure.StartPoint.X, 0.0 - figure.StartPoint.Y);
+			}
+			foreach (PathSegment item3 in segments)
+			{
+				if (item3 is PolyLineSegment)
+				{
+					PointCollection points = ((PolyLineSegment)item3).Points;
+					List<UnitPoint> list = new List<UnitPoint>();
+					list.Add(item);
+					for (int i = 0; i < points.Count; i++)
+					{
+						UnitPoint item2 = new UnitPoint(points[i].X, 0.0 - points[i].Y);
+						list.Add(item2);
+					}
+					IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list.ToArray()));
+					if (Angle != 0.0)
+					{
+						drawObject.RotateShape(Angle, firstPoint);
+					}
+					drawObject.ShowNodePoint = false;
+					lstShapePolyLines.Add(drawObject);
+					item = list[list.Count - 1];
+				}
+				else
+				{
+					Common.ShowMessage(string.Concat("Segment: ", item3, " is not implemented please contact Software Vender"));
+				}
+			}
+			item = UnitPoint.Empty;
+		}
+		if (Angle != 0.0)
+		{
+			FirstPoint = PointHelper.GetRotatedPoint(FirstPoint, firstPoint, Angle);
+			SecondPoint = PointHelper.GetRotatedPoint(SecondPoint, firstPoint, Angle);
+			ThirdPoint = PointHelper.GetRotatedPoint(ThirdPoint, firstPoint, Angle);
+			FourthPoint = PointHelper.GetRotatedPoint(FourthPoint, firstPoint, Angle);
+		}
+	}
+
+	public Typeface GetFontTypeface()
+	{
+		System.Windows.Media.FontFamily fontFamily = new System.Windows.Media.FontFamily(TextFont.FontFamily.Name);
+		System.Windows.FontStyle style = FontStyles.Normal;
+		FontWeight weight = FontWeights.Regular;
+		FontStretch normal = FontStretches.Normal;
+		if (TextFont.FontFamily.IsStyleAvailable(FontStyle))
+		{
+			switch (FontStyle)
+			{
+			case System.Drawing.FontStyle.Bold:
+				style = FontStyles.Normal;
+				weight = FontWeights.Bold;
+				break;
+			case System.Drawing.FontStyle.Italic:
+				style = FontStyles.Italic;
+				weight = FontWeights.Regular;
+				break;
+			}
+			return new Typeface(fontFamily, style, weight, normal);
+		}
+		return new Typeface(TextFont.FontFamily.Name);
+	}
+
+	public void ShiftFirstPointToMidpoint()
+	{
+		LineTool line = LineTool.GetLine(new LineParameter(FirstPoint, ThirdPoint));
+		double num = PointHelper.Distance(line.LineParam.StartPoint, line.LineParam.EndPoint) / 2.0;
+		FirstPoint = CircleHelper.PointOnCircleAtAngle(FirstPoint, 0.0 - num, line.LineParam.Angle);
+		CalculatePoints();
+	}
+
+	public void ShiftFirstPointToFourthPoint()
+	{
+		LineTool line = LineTool.GetLine(new LineParameter(FirstPoint, FourthPoint));
+		double num = PointHelper.Distance(line.LineParam.StartPoint, line.LineParam.EndPoint);
+		FirstPoint = CircleHelper.PointOnCircleAtAngle(FirstPoint, 0.0 - num, line.LineParam.Angle);
+		CalculatePoints();
+	}
+
+	protected override void DisposeInternal(bool disposing)
+	{
+		if (mFont != null)
+		{
+			mFont.Dispose();
+		}
+		base.DisposeInternal(disposing);
+	}
+}

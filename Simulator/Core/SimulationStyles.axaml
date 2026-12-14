@@ -1,0 +1,79 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <ControlTheme x:Key="SimulationProgressTrack" TargetType="RepeatButton">
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="Transparent">
+            <Border Height="3" CornerRadius="2" VerticalAlignment="Center" Background="{TemplateBinding Background}" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+
+  <Style Selector="TextBlock.simulation-caption">
+    <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.simulation-action">
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="Padding" Value="10,4" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Slider.simulation-slider:horizontal">
+    <Setter Property="Background" Value="{DynamicResource ThemeMuted}" />
+    <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid Background="Transparent">
+          <Border Height="3" CornerRadius="2" Margin="8,0" VerticalAlignment="Center" Background="{TemplateBinding Background}" />
+          <Track Name="PART_Track" Orientation="Horizontal" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                 Value="{TemplateBinding Value, Mode=TwoWay}" IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+            <Track.DecreaseButton>
+              <RepeatButton Name="PART_DecreaseButton" Theme="{StaticResource SimulationProgressTrack}" Background="{TemplateBinding Foreground}" />
+            </Track.DecreaseButton>
+            <Track.IncreaseButton>
+              <RepeatButton Name="PART_IncreaseButton" Theme="{StaticResource SimulationProgressTrack}" Background="Transparent" />
+            </Track.IncreaseButton>
+            <Thumb Width="20" Background="{TemplateBinding Foreground}" Cursor="SizeWestEast">
+              <Thumb.Template>
+                <ControlTemplate>
+                  <Border Background="Transparent">
+                    <Border Name="Handle" Height="13" Width="13" CornerRadius="7" Background="{TemplateBinding Background}"
+                            BorderBrush="{DynamicResource ThemeSurface}" BorderThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                  </Border>
+                </ControlTemplate>
+              </Thumb.Template>
+            </Thumb>
+          </Track>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Slider.simulation-slider /template/ Thumb:pointerover /template/ Border#Handle">
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeText}" />
+  </Style>
+  <Style Selector="RadioButton.simulation-choice">
+    <Setter Property="MinWidth" Value="40" />
+    <Setter Property="MinHeight" Value="34" />
+    <Setter Property="Padding" Value="7,3" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="Segment" Background="Transparent" CornerRadius="4" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="RadioButton.simulation-choice:pointerover /template/ Border#Segment">
+    <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
+  </Style>
+  <Style Selector="RadioButton.simulation-choice:checked /template/ Border#Segment">
+    <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource ThemeAccent}" />
+    <Setter Property="TextElement.FontWeight" Value="SemiBold" />
+  </Style>
+</Styles>

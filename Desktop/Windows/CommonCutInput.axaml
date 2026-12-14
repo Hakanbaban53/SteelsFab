@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SteelsCAM.Desktop.CommonCutInput" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Icon="/Assets/app.ico" WindowStartupLocation="CenterScreen" CanResize="False" Title="{DynamicResource CommonCutInput}" Height="300" Width="350" ShowInTaskbar="False" Background="{DynamicResource ThemeSurface}" Foreground="{DynamicResource ThemeText}">
+  <Window.Styles>
+    <Style Selector="Button">
+      <Setter Property="Margin" Value="5" />
+      <Setter Property="Width" Value="100" />
+    </Style>
+    <Style Selector="Image">
+      <Setter Property="Width" Value="150" />
+      <Setter Property="Height" Value="150" />
+    </Style>
+    <Style Selector="TextBlock">
+      <Setter Property="FontWeight" Value="UltraBold" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="TextAlignment" Value="Center" />
+    </Style>
+  </Window.Styles>
+  <StackPanel>
+    <HeaderedContentControl Name="grpCommonCutStrategy" Header="{DynamicResource SelectCommoncutStrategy}">
+      <HeaderedContentControl.Template>
+        <ControlTemplate>
+          <Grid Margin="4" RowDefinitions="Auto,Auto">
+            <Border Grid.Row="1" Margin="0,-6,0,0" BorderBrush="{DynamicResource ThemeBorder}"
+                    BorderThickness="1" CornerRadius="4" Padding="8,12,8,4">
+              <ContentPresenter Content="{TemplateBinding Content}" />
+            </Border>
+            <ContentPresenter Margin="9,0,0,0" Padding="4,0" HorizontalAlignment="Left"
+                              Content="{TemplateBinding Header}" Background="{DynamicResource ThemeSurface}" />
+          </Grid>
+        </ControlTemplate>
+      </HeaderedContentControl.Template>
+      <DockPanel LastChildFill="True">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Center">
+          <StackPanel Margin="5 5 2.5 5" Orientation="Vertical" HorizontalAlignment="Center">
+            <Image Source="/Assets/commoncut-strategy1.jpg" />
+            <TextBlock HorizontalAlignment="Center" Text="{DynamicResource Strategy1}" />
+            <RadioButton Name="rbtnStrategy1" IsChecked="True" HorizontalAlignment="Center" GroupName="CommonCut" />
+          </StackPanel>
+          <StackPanel Margin="2.5 5 5 5" Orientation="Vertical" HorizontalAlignment="Center">
+            <Image Source="/Assets/commoncut-strategy2.jpg" />
+            <TextBlock HorizontalAlignment="Center" Text="{DynamicResource Strategy2}" />
+            <RadioButton Name="rbtnStrategy2" HorizontalAlignment="Center" GroupName="CommonCut" />
+          </StackPanel>
+        </StackPanel>
+        <Border Margin="0 5 5 0" DockPanel.Dock="Bottom" CornerRadius="5" BorderBrush="{DynamicResource ThemeBorder}" Grid.Row="2" BorderThickness="1">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Name="btnOk" Content="{DynamicResource Ok}" Classes="application-dialog" Click="btnOk_Click" />
+            <Button Name="btnCancel" Content="{DynamicResource Cancel}" Classes="application-dialog" Click="btnCancel_Click" />
+          </StackPanel>
+        </Border>
+      </DockPanel>
+    </HeaderedContentControl>
+  </StackPanel>
+</Window>

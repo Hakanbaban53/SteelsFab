@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SteelsCAM.Desktop.FrmReportError" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="{DynamicResource ReportError}" Height="400" Width="400" WindowState="Normal" CanResize="False" WindowStartupLocation="CenterScreen" ShowInTaskbar="False" Icon="/Assets/app.ico" Background="{DynamicResource ThemeSurface}" Foreground="{DynamicResource ThemeText}" Loaded="WindowBase_Loaded">
+  <Grid Margin="5">
+    <DockPanel LastChildFill="True">
+      <Border Classes="round-dialog" DockPanel.Dock="Bottom">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button Classes="application-dialog" Name="btnNext" MinWidth="100" IsDefault="True" Content="{DynamicResource Next}" Click="btnNext_Click" />
+          <Button Classes="application-dialog" MinWidth="100" IsCancel="True" Click="btnCancel_Click" Margin="10,0,0,0" Content="{DynamicResource Cancel}" />
+        </StackPanel>
+      </Border>
+      <Border Classes="round-dialog">
+        <Grid Margin="1">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <TextBlock Margin="0,0,0,5">
+            <Run Text="{DynamicResource ErrorDescription}" /><Run Text=" :" /></TextBlock>
+          <TextBox Name="txtErrorDesc" Grid.Row="1" AcceptsReturn="True" />
+        </Grid>
+      </Border>
+    </DockPanel>
+  </Grid>
+</Window>

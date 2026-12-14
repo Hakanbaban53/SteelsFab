@@ -1,0 +1,18 @@
+<!-- librecad: line_far_point -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72.248892 72.248892">
+  <path d="m65.61592 4.2333336-30.33814 21.1666684" fill="none" stroke="currentColor" stroke-width="3.1789512" transform="matrix(1 0 0 -1 -0.035227 61.436162)" />
+  <path d="m16.775767 22.030677-9.272542 5.261838-.0325187-10.159946z" fill="currentColor" opacity="0.58" fill-rule="evenodd" transform="matrix(-0.84500762 -0.53475427 0.53475427 -0.84500762 55.090846 75.742949)" />
+  <path d="m16.775767 22.030677-9.272542 5.261838-.0325187-10.159946z" fill="none" stroke="currentColor" stroke-width="3.1789512" stroke-linecap="round" transform="matrix(-0.84500762 -0.53475427 0.53475427 -0.84500762 55.090846 75.742949)" />
+  <path d="m6.3432216 4.2333336 28.9345584 21.1666684" fill="none" stroke="currentColor" stroke-width="3.1789512" transform="matrix(1 0 0 -1 -0.035227 61.436162)" />
+  <path d="m16.775767 22.030677-9.272542 5.261838-.0325187-10.159946z" fill="currentColor" opacity="0.58" fill-rule="evenodd" transform="matrix(0.81459687 -0.58002753 -0.58002753 -0.81459687 17.927633 75.492181)" />
+  <path d="m16.775767 22.030677-9.272542 5.261838-.0325187-10.159946z" fill="none" stroke="currentColor" stroke-width="3.1789513" stroke-linecap="round" transform="matrix(0.81459687 -0.58002753 -0.58002753 -0.81459687 17.927633 75.492181)" />
+  <path d="m3.6362146 35.081729 66.1053534-.086171" fill="none" stroke="currentColor" stroke-width="3.1789512" />
+  <path d="m65.61592 4.2333336-30.33814 21.1666684" fill="none" stroke="currentColor" stroke-width="3.1789512" transform="matrix(1 0 0 1 0.656274 9.710333)" />
+  <path d="m16.775767 22.030677-9.272542 5.261838-.0325187-10.159946z" fill="currentColor" opacity="0.58" fill-rule="evenodd" transform="matrix(-0.84500762 0.53475427 0.53475427 0.84500762 55.782347 -4.596454)" />
+  <path d="m16.775767 22.030677-9.272542 5.261838-.0325187-10.159946z" fill="none" stroke="currentColor" stroke-width="3.1789512" stroke-linecap="round" transform="matrix(-0.84500762 0.53475427 0.53475427 0.84500762 55.782347 -4.596454)" />
+  <path d="m6.3432216 4.2333336 28.9345584 21.1666684" fill="none" stroke="currentColor" stroke-width="3.1789512" transform="matrix(1 0 0 1 0.656274 9.710333)" />
+  <path d="m16.775767 22.030677-9.272542 5.261838-.0325187-10.159946z" fill="currentColor" opacity="0.58" fill-rule="evenodd" transform="matrix(0.81459687 0.58002753 -0.58002753 0.81459687 18.619134 -4.345686)" />
+  <path d="m16.775767 22.030677-9.272542 5.261838-.0325187-10.159946z" fill="none" stroke="currentColor" stroke-width="3.1789513" stroke-linecap="round" transform="matrix(0.81459687 0.58002753 -0.58002753 0.81459687 18.619134 -4.345686)" />
+  <path d="M30.515353,35.432739 A5.644445,5.644445 0 1 0 41.804243,35.432739 A5.644445,5.644445 0 1 0 30.515353,35.432739 Z" fill="currentColor" opacity="0.58" />
+  <path d="M30.515353,35.432739 A5.644445,5.644445 0 1 0 41.804243,35.432739 A5.644445,5.644445 0 1 0 30.515353,35.432739 Z" fill="none" stroke="currentColor" stroke-width="3.1789512" stroke-dashoffset="8" stroke-linecap="square" />
+</svg>

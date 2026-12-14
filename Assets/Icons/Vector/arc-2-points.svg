@@ -1,0 +1,11 @@
+<!-- librecad: arc_2p_angle -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72.248892 72.248892">
+  <path d="m-53.613557 13.151476a45.15556 45.15556 0 0 1 39.157351 40.050065" fill="none" stroke="currentColor" stroke-width="3.1789512" stroke-dashoffset="1.6" transform="matrix(-0.06279197 -0.99802664 0.99802664 -0.06279197 0 0)" />
+  <path d="m62.706744 55.567719-42.376563 2.599908" fill="none" stroke="currentColor" opacity="0.58" stroke-width="3.1789512" />
+  <path d="M-65.118013,12.317333 A5.644445,5.644445 0 1 0 -53.829123,12.317333 A5.644445,5.644445 0 1 0 -65.118013,12.317333 Z" fill="currentColor" opacity="0.58" transform="matrix(-0.06279197 -0.99802664 0.99802664 -0.06279197 0 0)" />
+  <path d="M-65.118013,12.317333 A5.644445,5.644445 0 1 0 -53.829123,12.317333 A5.644445,5.644445 0 1 0 -65.118013,12.317333 Z" fill="none" stroke="currentColor" stroke-width="3.1789512" stroke-dashoffset="1.6" transform="matrix(-0.06279197 -0.99802664 0.99802664 -0.06279197 0 0)" />
+  <path d="M-19.864985,57.575108 A5.644445,5.644445 0 1 0 -8.576094999999999,57.575108 A5.644445,5.644445 0 1 0 -19.864985,57.575108 Z" fill="currentColor" opacity="0.58" transform="matrix(-0.06279197 -0.99802664 0.99802664 -0.06279197 0 0)" />
+  <path d="M-19.864985,57.575108 A5.644445,5.644445 0 1 0 -8.576094999999999,57.575108 A5.644445,5.644445 0 1 0 -19.864985,57.575108 Z" fill="none" stroke="currentColor" stroke-width="3.1789512" stroke-dashoffset="1.6" transform="matrix(-0.06279197 -0.99802664 0.99802664 -0.06279197 0 0)" />
+  <path d="m-58.886623 42.212037a23.531948 22.907734 0 0 1 16.571157 15.47185" fill="none" stroke="currentColor" opacity="0.58" stroke-dashoffset="1.6" stroke-width="3.1789512" transform="matrix(-0.06279197 -0.99802664 0.99802664 -0.06279197 0 0)" />
+  <path d="m61.505711 54.595296-2.370326-37.146596" fill="none" stroke="currentColor" opacity="0.58" stroke-width="3.1789512" />
+</svg>

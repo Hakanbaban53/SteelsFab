@@ -1,0 +1,48 @@
+<UserControl x:Class="SteelsCAM.Simulator.SimulationViewport"
+             xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontSize="13" Foreground="{DynamicResource ThemeText}" UseLayoutRounding="True">
+  <UserControl.Styles>
+    <StyleInclude Source="SimulationStyles.axaml" />
+  </UserControl.Styles>
+  <Grid Name="SceneLayout" ClipToBounds="True" Background="{DynamicResource ThemeCanvas}">
+    <Rectangle IsHitTestVisible="False" Opacity="0.58">
+      <Rectangle.Fill>
+        <DrawingBrush TileMode="Tile" DestinationRect="0,0,24,24" SourceRect="0,0,24,24">
+          <DrawingBrush.Drawing>
+            <GeometryDrawing Geometry="M 0,24 V 0 H 24">
+              <GeometryDrawing.Pen>
+                <Pen Brush="{DynamicResource ThemeBorder}" Thickness="0.75" />
+              </GeometryDrawing.Pen>
+            </GeometryDrawing>
+          </DrawingBrush.Drawing>
+        </DrawingBrush>
+      </Rectangle.Fill>
+    </Rectangle>
+    <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12" Padding="4"
+            Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" CornerRadius="7">
+      <StackPanel Orientation="Horizontal">
+        <RadioButton Name="TopView" GroupName="Projection" Content="{DynamicResource Sim2D}" Classes="simulation-choice"
+                     ToolTip.Tip="{DynamicResource SimTopView}" AutomationProperties.AutomationId="TopView" />
+        <RadioButton Name="OrbitView" GroupName="Projection" Content="{DynamicResource Sim3D}" Classes="simulation-choice"
+                     ToolTip.Tip="{DynamicResource SimOrbitView}" IsChecked="True" AutomationProperties.AutomationId="OrbitView" />
+        <Button Name="btnFitToScreen" Classes="application-dialog simulation-action" Margin="4,0,0,0" MinHeight="34"
+                Content="{DynamicResource SimFit}" AutomationProperties.AutomationId="btnFitToScreen" />
+      </StackPanel>
+    </Border>
+    <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="63,0,0,13" Padding="8,5"
+            Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" CornerRadius="5" IsHitTestVisible="False">
+      <TextBlock Name="TorchPosition" Classes="simulation-caption" FontFamily="Consolas,monospace"
+                 AutomationProperties.AutomationId="TorchPosition" />
+    </Border>
+    <Border Name="PlannedTraceLegend" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,76,13" Padding="8,5"
+            Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" CornerRadius="5" IsHitTestVisible="False">
+      <StackPanel Orientation="Horizontal">
+        <Rectangle Name="PlannedTraceSwatch" Width="12" Height="2" Margin="0,0,5,0" />
+        <TextBlock Classes="simulation-caption" Text="{DynamicResource SimToolpath}" />
+        <Line Name="PlannedTravelSwatch" StartPoint="0,1" EndPoint="14,1" StrokeThickness="1.4" StrokeDashArray="2,2"
+              VerticalAlignment="Center" Margin="9,0,4,0" />
+        <TextBlock Classes="simulation-caption" Text="{DynamicResource SimTravel}" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

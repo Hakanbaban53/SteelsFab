@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="SteelsCAM.Printing.Controls.WaitScreen.SmallWaitScreenView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Height="Auto" Width="Auto" BorderThickness="0" xmlns:waitscreen="clr-namespace:SteelsCAM.Printing.Controls.WaitScreen;assembly=SteelsCAM.Printing" IsVisibleChanged="HandleVisibleChanged">
+  <StackPanel Name="LayoutRoot" Background="#00FFFFFF" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+    <Canvas RenderTransformOrigin="0.5,0.5" HorizontalAlignment="Center" VerticalAlignment="Center" Width="24" Height="24" Loaded="HandleLoaded" Unloaded="HandleUnloaded">
+      <Ellipse Name="C0" Width="4" Height="4" Canvas.Left="0" Canvas.Top="0" Stretch="Fill" Fill="{DynamicResource ThemeText}" Opacity="1.0" />
+      <Ellipse Name="C1" Width="4" Height="4" Canvas.Left="0" Canvas.Top="0" Stretch="Fill" Fill="{DynamicResource ThemeText}" Opacity="0.9" />
+      <Ellipse Name="C2" Width="4" Height="4" Canvas.Left="0" Canvas.Top="0" Stretch="Fill" Fill="{DynamicResource ThemeText}" Opacity="0.4" />
+      <Ellipse Name="C3" Width="4" Height="4" Canvas.Left="0" Canvas.Top="0" Stretch="Fill" Fill="{DynamicResource ThemeText}" Opacity="0.7" />
+      <Ellipse Name="C4" Width="4" Height="4" Canvas.Left="0" Canvas.Top="0" Stretch="Fill" Fill="{DynamicResource ThemeText}" Opacity="0.6" />
+      <Ellipse Name="C5" Width="4" Height="4" Canvas.Left="0" Canvas.Top="0" Stretch="Fill" Fill="{DynamicResource ThemeText}" Opacity="0.5" />
+      <Ellipse Name="C6" Width="4" Height="4" Canvas.Left="0" Canvas.Top="0" Stretch="Fill" Fill="{DynamicResource ThemeText}" Opacity="0.4" />
+      <Ellipse Name="C7" Width="4" Height="4" Canvas.Left="0" Canvas.Top="0" Stretch="Fill" Fill="{DynamicResource ThemeText}" Opacity="0.3" />
+      <Ellipse Name="C8" Width="4" Height="4" Canvas.Left="0" Canvas.Top="0" Stretch="Fill" Fill="{DynamicResource ThemeText}" Opacity="0.2" />
+      <UIElement.RenderTransform>
+        <RotateTransform x:Name="SpinnerRotate" Angle="0" />
+      </UIElement.RenderTransform>
+    </Canvas>
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,56 @@
+<shape>
+<inputs>
+	<input name="L1" datatype="double" value="100"></input>
+	<input name="W1" datatype="double" value="100"></input>
+	<input name="R" datatype="double" value="5"></input>	
+	<input name="W2" datatype="double" value="50"></input>
+	
+	<input name="L2" datatype="double" value="50"></input>
+	
+	<input name="d1" datatype="double" value="30"></input>	
+	<input name="W3" datatype="double" value="10"></input>
+	<input name="L3" datatype="double" value="10"></input>
+	<input name="d2" datatype="double" value="10"></input>
+</inputs>
+<blocks>
+	<block name="x" function="" parameters="0"/>
+	<block name="y" function="" parameters="0"/>
+	
+	<block name="l1" function="input" parameters="L1"/>
+	<block name="W1" function="input" parameters="W1"/>
+	<block name="r" function="input" parameters="R"/>
+	<block name="count" function="" parameters="4"/>
+	
+	<block name="w2" function="input" parameters="w2"/>
+	<block name="l2" function="input" parameters="L2"/>
+	<block name="d1" function="input" parameters="d1" />
+	
+	<block name="w3" function="input" parameters="W3"/>
+	<block name="l3" function="input" parameters="L3"/>
+	<block name="d2" function="input" parameters="d2"/>
+</blocks>
+<object type="rectwithroundcorners">
+	<parameters>
+		<parameter name="radius" value="r"/>
+		<parameter name="width" value="l1"/>
+		<parameter name="height" value="w1"/>
+		<parameter name="count" value="count"/>
+	</parameters>
+</object>
+<object type="circle">
+	<parameters>
+		<parameter name="diameter" value="d1"/>
+		<parameter name="xcenter" value="l2"/>
+		<parameter name="ycenter" value="w2"/>
+	</parameters>
+</object>
+<object type="circleatrectanglecorner">
+	<parameters>
+		<parameter name="diameter" value="d2"/>
+		<parameter name="xcenter" value="l3"/>
+		<parameter name="ycenter" value="w3"/>
+		<parameter name="width" value="l1"/>
+		<parameter name="height" value="w1"/>
+	</parameters>
+</object>
+</shape>

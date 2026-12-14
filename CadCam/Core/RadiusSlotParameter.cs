@@ -1,0 +1,132 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using SteelsCAM.CadCam.ShapeHelpers;
+using ProtoBuf;
+
+namespace SteelsCAM.CadCam;
+
+[Serializable]
+[TypeConverter(typeof(PropertyTypeConvertor))]
+[Description("Expand to see the Oval Parameters")]
+[ProtoContract(SkipConstructor = true)]
+public class RadiusSlotParameter : IShapeParameter
+{
+	[ProtoMember(6, AsReference = true)]
+	private List<IDrawObject> mDrawingObjects = new List<IDrawObject>();
+
+	[ProtoMember(1)]
+	public UnitPoint CenterPoint { get; set; }
+
+	[ProtoMember(2)]
+	public double OuterRadius { get; set; }
+
+	[ProtoMember(3)]
+	public double InnerRadius { get; set; }
+
+	[ProtoMember(4)]
+	public double StartAngle { get; set; }
+
+	[ProtoMember(5)]
+	public double EndAngle { get; set; }
+
+	public List<IDrawObject> DrawingObjects
+	{
+		get
+		{
+			if (mDrawingObjects.Count == 0)
+			{
+				GenerateDrawingObjects();
+			}
+			return mDrawingObjects;
+		}
+	}
+
+	public override UnitPoint[] Points
+	{
+		get
+		{
+			List<UnitPoint> unitPoints = new List<UnitPoint>();
+			DrawingObjects.ForEach((IDrawObject p) =>
+			{
+				unitPoints.AddRange(p.ShapeParam.Points);
+			});
+			return unitPoints.ToArray();
+		}
+		set
+		{
+		}
+	}
+
+	public RadiusSlotParameter(RadiusSlotParameter ovalParam)
+		: this(ovalParam.CenterPoint, ovalParam.OuterRadius, ovalParam.InnerRadius, ovalParam.StartAngle, ovalParam.EndAngle)
+	{
+	}
+
+	public RadiusSlotParameter(UnitPoint centerPoint, double outerRadius, double innerRadius, double startAngle, double endAngle)
+	{
+		CenterPoint = centerPoint;
+		OuterRadius = outerRadius;
+		InnerRadius = innerRadius;
+		StartAngle = startAngle % 360.0;
+		EndAngle = endAngle % 360.0;
+	}
+
+	public RadiusSlotParameter(UnitPoint centerPoint)
+	{
+		CenterPoint = centerPoint;
+	}
+
+	[ProtoAfterDeserialization]
+	private void OnProtoDeserialized()
+	{
+		if (mDrawingObjects == null)
+		{
+			mDrawingObjects = new List<IDrawObject>();
+		}
+	}
+
+	public override void ChangeParameterOrder()
+	{
+	}
+
+	public override void SetPoint(int pointToChange, UnitPoint point)
+	{
+	}
+
+	public override void AddOffset(UnitPoint offset)
+	{
+		CenterPoint += offset;
+		DrawingObjects.ForEach((IDrawObject drawing) =>
+		{
+			drawing.ShapeParam.AddOffset(offset);
+		});
+	}
+
+	public override IShapeParameter CloneParameter()
+	{
+		RadiusSlotParameter radiusSlotParameter = new RadiusSlotParameter(this);
+		CloneExtraPropertiesTo(radiusSlotParameter);
+		return radiusSlotParameter;
+	}
+
+	private void GenerateDrawingObjects()
+	{
+		double num = (OuterRadius - InnerRadius) / 2.0;
+		double x = InnerRadius + num;
+		double num2 = ConversionHelper.RadiansToDegrees(Math.Atan2(num, x));
+		double sAngle = StartAngle + num2;
+		double eAngle = EndAngle - num2;
+		ArcTool arc = ArcTool.GetArc(new ArcParameter(CenterPoint, OuterRadius, sAngle, eAngle));
+		ArcTool arc2 = ArcTool.GetArc(new ArcParameter(CenterPoint, InnerRadius, sAngle, eAngle));
+		UnitPoint unitPoint = LineHelper.LineMidpoint(arc.ArcParam.StartPoint, arc2.ArcParam.StartPoint);
+		ArcTool arc3 = ArcTool.GetArc(new ArcParameter(unitPoint, num, LineHelper.LineAngle(unitPoint, arc2.ArcParam.StartPoint), LineHelper.LineAngle(unitPoint, arc.ArcParam.StartPoint)));
+		UnitPoint unitPoint2 = LineHelper.LineMidpoint(arc.ArcParam.EndPoint, arc2.ArcParam.EndPoint);
+		ArcTool arc4 = ArcTool.GetArc(new ArcParameter(unitPoint2, num, LineHelper.LineAngle(unitPoint2, arc.ArcParam.EndPoint), LineHelper.LineAngle(unitPoint2, arc2.ArcParam.EndPoint)));
+		mDrawingObjects.Clear();
+		mDrawingObjects.Add(arc);
+		mDrawingObjects.Add(arc2);
+		mDrawingObjects.Add(arc3);
+		mDrawingObjects.Add(arc4);
+	}
+}

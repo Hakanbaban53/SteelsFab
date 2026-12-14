@@ -1,0 +1,25 @@
+<shape>
+<inputs>
+	<input name="L" datatype="double" value="100"></input>
+	<input name="W" datatype="double" value="100"></input>
+	<input name="R" datatype="double" value="30"></input>
+	<input name="concave corners" datatype="double" value="4"></input>
+</inputs>
+<blocks>
+	<block name="x" function="" parameters="0"/>
+	<block name="y" function="" parameters="0"/>
+	
+	<block name="l" function="input" parameters="L"/>
+	<block name="w" function="input" parameters="W"/>
+	<block name="r" function="input" parameters="R"/>
+	<block name="count" function="input" parameters="concave corners"/>
+</blocks>
+<object type="rectwithconcavecorners">
+	<parameters>
+		<parameter name="radius" value="r"/>
+		<parameter name="width" value="l"/>
+		<parameter name="height" value="w"/>
+		<parameter name="count" value="count"/>
+	</parameters>
+</object>
+</shape>

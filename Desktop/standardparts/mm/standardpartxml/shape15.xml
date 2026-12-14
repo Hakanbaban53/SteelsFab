@@ -1,0 +1,62 @@
+<shape>
+<inputs>
+	<input name="r1" datatype="double" value="200"></input>
+	<input name="r2" datatype="double" value="400"></input>
+	<input name="a" datatype="double" value="100"></input>
+</inputs>
+<blocks>
+	<block name="x" function="" parameters="0" />
+	<block name="y" function="" parameters="0" />
+	<block name="sa" function="" parameters="0" />
+	
+	<block name="a" function="input" parameters="a" />
+	<block name="r1" function="input" parameters="r1" />
+	<block name="r2" function="input" parameters="r2" />
+
+	<block name="ea" function="getremaningangle" parameters="a" />
+	
+	<block name="x1" function="getxoncircle" parameters="x,y,r1,sa" />
+	<block name="y1" function="getyoncircle" parameters="x,y,r1,sa" />
+	<block name="x2" function="getxoncircle" parameters="x,y,r2,sa" />
+	<block name="y2" function="getyoncircle" parameters="x,y,r2,sa" />
+	
+	<block name="x3" function="getxoncircle" parameters="x,y,r1,ea" />
+	<block name="y3" function="getyoncircle" parameters="x,y,r1,ea" />
+	<block name="x4" function="getxoncircle" parameters="x,y,r2,ea" />
+	<block name="y4" function="getyoncircle" parameters="x,y,r2,ea" />
+</blocks>
+<object type="arc">
+	<parameters>
+		<parameter name="radius" value="r1"/>
+		<parameter name="sa" value="sa"/>
+		<parameter name="ea" value="ea"/>
+		<parameter name="x" value="y"/>
+		<parameter name="y" value="x"/>
+	</parameters>
+</object>
+<object type="arc">
+	<parameters>
+		<parameter name="radius" value="r2"/>
+		<parameter name="sa" value="sa"/>
+		<parameter name="ea" value="ea"/>
+		<parameter name="x" value="y"/>
+		<parameter name="y" value="x"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="x1"/>
+		<parameter name="y1" value="y1"/>
+		<parameter name="x2" value="x2"/>
+		<parameter name="y2" value="y2"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="x3"/>
+		<parameter name="y1" value="y3"/>
+		<parameter name="x2" value="x4"/>
+		<parameter name="y2" value="y4"/>
+	</parameters>
+</object>
+</shape>

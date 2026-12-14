@@ -1,0 +1,251 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using netDxf;
+using netDxf.Entities;
+using netDxf.Header;
+using SteelsCAM.CadCam.ShapeHelpers;
+
+namespace SteelsCAM.CadCam;
+
+public sealed class CadDrawing
+{
+	private readonly DxfDocument document;
+	private readonly bool legacy;
+	private readonly Dictionary<EntityObject, IDrawObject> nativeShapes = new();
+	private readonly Stack<(EntityObject[] Entities, bool Added, int Before, int After)> undo = new();
+	private readonly Stack<(EntityObject[] Entities, bool Added, int Before, int After)> redo = new();
+	private int revision;
+	private int nextRevision;
+	private int savedRevision;
+
+	public CadDrawing() : this(new DxfDocument(DxfVersion.AutoCad2000), legacy: true) { }
+	private CadDrawing(DxfDocument document, bool legacy = false)
+	{
+		this.document = document;
+		this.legacy = legacy;
+	}
+
+	public IEnumerable<EntityObject> Entities => document.Entities.All;
+	public bool IsDirty => revision != savedRevision;
+	public bool CanUndo => undo.Count != 0;
+	public bool CanRedo => redo.Count != 0;
+
+	public static CadDrawing Read(Stream stream, CancellationToken cancellationToken = default)
+	{
+		cancellationToken.ThrowIfCancellationRequested();
+		long start = stream.Position;
+		DxfVersion version = DxfDocument.CheckDxfFileVersion(stream, out bool binary);
+		stream.Position = start;
+		if (!binary && version < DxfVersion.AutoCad2000)
+			return new CadDrawing(ReadLegacy(stream, cancellationToken), legacy: true);
+
+		var document = DxfDocument.Load(stream) ?? throw new InvalidDataException("Could not read the DXF drawing.");
+		cancellationToken.ThrowIfCancellationRequested();
+		return new CadDrawing(document);
+	}
+
+	public static CadDrawing ReadFile(Stream stream, string name, CancellationToken cancellationToken = default)
+	{
+		if (!Path.GetExtension(name).Equals(".cca", StringComparison.OrdinalIgnoreCase))
+			return Read(stream, cancellationToken);
+
+		var drawing = new CadDrawing(new DxfDocument(DxfVersion.AutoCad2000));
+		foreach (var source in NativeDrawingFile.Read(stream, cancellationToken))
+		{
+			cancellationToken.ThrowIfCancellationRequested();
+			if (source == null)
+				throw new InvalidDataException("The CCA drawing contains an empty shape.");
+			var geometry = source.ToDxf();
+			drawing.document.AddEntity(geometry);
+			drawing.nativeShapes.Add(geometry, source);
+		}
+		return drawing;
+	}
+
+	public bool Save(string path)
+	{
+		if (Path.GetExtension(path).Equals(".cca", StringComparison.OrdinalIgnoreCase))
+		{
+			var current = document.Entities.All.ToHashSet();
+			var native = nativeShapes.Where(pair => current.Contains(pair.Key)).Select(pair => pair.Value).ToList();
+			var added = document.Entities.All.Where(entity => !nativeShapes.ContainsKey(entity))
+				.Select(entity => (Entity: entity, Shape: IDrawObject.FromDxf(entity))).ToArray();
+			native.AddRange(added.Select(pair => pair.Shape));
+			NativeDrawingFile.Save(path, native);
+			foreach (var pair in added)
+				nativeShapes.Add(pair.Entity, pair.Shape);
+		}
+		else if (legacy)
+		{
+			var r12 = DXFLibrary.Writer.CreateR12Document();
+			foreach (var entity in document.Entities.All)
+				r12.add(DxfGeometry.ToR12(entity));
+			DxfExportCompatibility.SaveR12(r12, path);
+		}
+		else if (!DxfExportCompatibility.Save(document, path))
+			return false;
+		savedRevision = revision;
+		return true;
+	}
+
+	public bool Draw(CommonEnums.eShape tool, UnitPoint first, UnitPoint second)
+	{
+		if (!double.IsFinite(first.X) || !double.IsFinite(first.Y) || !double.IsFinite(second.X)
+			|| !double.IsFinite(second.Y) || first.IsEqual(second))
+			return false;
+		EntityObject entity = tool switch
+		{
+			CommonEnums.eShape.Line => DxfGeometry.CreateLine(first, second),
+			CommonEnums.eShape.Circle => DxfGeometry.CreateCircle(first, ShapeHelpers.PointHelper.Distance(first, second)),
+			CommonEnums.eShape.Rectangle when first.X != second.X && first.Y != second.Y =>
+				new Polyline2D(new Vector2[] { DxfGeometry.ToVector(first), new(second.X, first.Y),
+					DxfGeometry.ToVector(second), new(first.X, second.Y) }, true),
+			_ => null
+		};
+		if (entity == null)
+			return false;
+		SetCuttingColor(entity);
+		document.AddEntity(entity);
+		Record([entity], added: true);
+		return true;
+	}
+
+	public static CadDrawing CreateStandardPart(StandardPartLibHelper.PartLibShape template, CommonEnums.eMeasurementUnit unit)
+	{
+		var drawing = new CadDrawing();
+		foreach (var contour in StandardPartLibHelper.Evaluate(template))
+		{
+			var points = contour.Points;
+			EntityObject entity = contour.Kind switch
+			{
+				CommonEnums.eShape.Line => DxfGeometry.CreateLine(points[0], points[1]),
+				CommonEnums.eShape.Circle => DxfGeometry.CreateCircle(points[0], contour.Radius),
+				CommonEnums.eShape.Arc => DxfGeometry.CreateArc(points[0], contour.Radius, contour.StartAngle, contour.EndAngle),
+				CommonEnums.eShape.Arc3 => CreateArc(points, unit),
+				CommonEnums.eShape.Rectangle => new Polyline2D(points.Select(DxfGeometry.ToVector), true),
+				CommonEnums.eShape.PolyLine => new Polyline2D(points.Take(points.Length - 1).Select(DxfGeometry.ToVector), true),
+				_ => throw new InvalidDataException("Unexpected standard part geometry.")
+			};
+			SetCuttingColor(entity);
+			drawing.document.AddEntity(entity);
+		}
+		return drawing;
+
+		static Arc CreateArc(UnitPoint[] points, CommonEnums.eMeasurementUnit unit)
+		{
+			var center = ArcHelper.GetCenterPointFrom3Points(points[0], points[1], points[2],
+				unit == CommonEnums.eMeasurementUnit.INCH ? ConversionHelper.GetFactorForMeasurementUnitConversion(CommonEnums.eMeasurementUnit.MM) : 1);
+			if (center.IsEmpty || center.IsNaN || center.IsNull)
+				throw new InvalidDataException("The standard part arc points are collinear.");
+			double start = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(center, points[0], 0));
+			double end = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(center, points[2], 0));
+			if (HitUtil.GetDirection(points) == CommonEnums.eRotationDirection.CW)
+				(start, end) = (end, start);
+			return DxfGeometry.CreateArc(center, PointHelper.Distance(center, points[0]), start, end);
+		}
+	}
+
+	internal void InsertStandardPart(CadDrawing part, UnitPoint offset)
+	{
+		var entities = part.Entities.Select(entity => (EntityObject)entity.Clone()).ToArray();
+		foreach (var entity in entities)
+			entity.TransformBy(Matrix3.Identity, new Vector3(offset.XWhole, offset.YWhole, 0));
+		Apply(entities, add: true);
+		Record(entities, added: true);
+	}
+
+	private static void SetCuttingColor(EntityObject entity) =>
+		entity.Color = new AciColor(new OperationInfo(CommonEnums.eOperationMode.Cutting).ToColorCode());
+
+	public bool Delete(EntityObject entity)
+	{
+		if (entity == null || !document.Entities.Remove(entity))
+			return false;
+		Record([entity], added: false);
+		return true;
+	}
+
+	public void Undo()
+	{
+		if (!undo.TryPop(out var edit))
+			return;
+		Apply(edit.Entities, !edit.Added);
+		revision = edit.Before;
+		redo.Push(edit);
+	}
+
+	public void Redo()
+	{
+		if (!redo.TryPop(out var edit))
+			return;
+		Apply(edit.Entities, edit.Added);
+		revision = edit.After;
+		undo.Push(edit);
+	}
+
+	private void Record(EntityObject[] entities, bool added)
+	{
+		int revisionAfter = ++nextRevision;
+		undo.Push((entities, added, revision, revisionAfter));
+		revision = revisionAfter;
+		redo.Clear();
+	}
+
+	private void Apply(EntityObject[] entities, bool add)
+	{
+		foreach (var entity in entities)
+		{
+			if (add)
+				document.AddEntity(entity);
+			else
+				document.Entities.Remove(entity);
+		}
+	}
+
+	private static DxfDocument ReadLegacy(Stream stream, CancellationToken token)
+	{
+		var imported = DXFLibrary.Reader.Read(stream, token);
+		var document = new DxfDocument(DxfVersion.AutoCad2000);
+		foreach (DXFLibrary.Entity source in imported.entities.method_12())
+		{
+			token.ThrowIfCancellationRequested();
+			(EntityObject Entity, short Color) converted = source switch
+			{
+				DXFLibrary.Line line => (DxfGeometry.CreateLine(new UnitPoint(line.StartX, line.StartY),
+					new UnitPoint(line.EndX, line.EndY)), line.Color),
+				DXFLibrary.Circle circle => (DxfGeometry.CreateCircle(DxfGeometry.ReadCenter(circle.X, circle.Y,
+					circle.ExtrusionX, circle.ExtrusionY, circle.ExtrusionZ), circle.Radius), circle.Color),
+				DXFLibrary.Arc arc => (ReadArc(arc), arc.Color),
+				DXFLibrary.PolyLine polyline => (ReadPolyline(polyline.Vertices, polyline.PolyLineFlag,
+					polyline.ExtrusionX, polyline.ExtrusionY, polyline.ExtrusionZ), polyline.Color),
+				DXFLibrary.LWPolyLine polyline => (ReadPolyline(polyline.Vertices, polyline.PolyLineFlag,
+					polyline.ExtrusionX, polyline.ExtrusionY, polyline.ExtrusionZ), polyline.Color),
+				_ => throw new InvalidDataException($"DXF entity {source.GetType().Name} is unavailable in the legacy importer.")
+			};
+			converted.Entity.Color = AciColor.FromCadIndex(Math.Clamp(converted.Color, (short)0, (short)256));
+			converted.Entity.SetDxfComment(source.Comment);
+			document.AddEntity(converted.Entity);
+		}
+		return document;
+
+		static Arc ReadArc(DXFLibrary.Arc arc)
+		{
+			var (center, first, last) = DxfGeometry.ReadArc(arc);
+			return DxfGeometry.CreateArc(center, arc.Radius, first, last);
+		}
+
+		static Polyline2D ReadPolyline(IEnumerable<DXFLibrary.Vertex> vertices, int flags, double nx, double ny, double nz)
+		{
+			if ((flags & 0x78) != 0)
+				throw new InvalidDataException("The legacy DXF polyline is not planar.");
+			var polyline = new Polyline2D(vertices.Select(v => new Polyline2DVertex(v.X, v.Y,
+				double.IsNaN(v.Bulge) ? 0 : v.Bulge)), (flags & 1) != 0);
+			if (nx != 0 || ny != 0 || nz != 0)
+				polyline.Normal = new Vector3(nx, ny, nz);
+			return polyline;
+		}
+	}
+}

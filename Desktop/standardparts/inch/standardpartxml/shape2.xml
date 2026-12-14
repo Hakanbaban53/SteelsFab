@@ -1,0 +1,41 @@
+<shape>
+<inputs>
+	<input name="d1" datatype="double" value="15.72"></input>
+	<input name="d2" datatype="double" value="11.79"></input>
+	<input name="d3" datatype="double" value="7.86"></input>
+	<input name="d4" datatype="double" value="1.965"></input>
+	<input name="circles repeat" datatype="int" value="8"></input>
+</inputs>
+<blocks>
+	<block name="x" function="" parameters="0"/>
+	<block name="y" function="" parameters="0"/>
+	<block name="d1" function="input" parameters="d1"/>
+	<block name="d2" function="input" parameters="d2"/>
+	<block name="d3" function="input" parameters="d3"/>
+	<block name="d4" function="input" parameters="d4"/>
+	<block name="circles repeat" function="input" parameters="circles repeat"/>
+</blocks>
+<object type="circle">
+	<parameters>
+		<parameter name="diameter" isdisplay="true" isinput="true" displayname="d1" value="d1"/>
+		<parameter name="xcenter" isdisplay="false" isinput="false" displayname="" value="x"/>
+		<parameter name="ycenter" isdisplay="false" isinput="false" displayname="" value="y"/>
+	</parameters>
+</object>
+<object type="circle">
+	<parameters>
+		<parameter name="diameter" isdisplay="true" isinput="true" displayname="d3" value="d3"/>
+		<parameter name="xcenter" isdisplay="false" isinput="false" displayname="" value="x"/>
+		<parameter name="ycenter" isdisplay="false" isinput="false" displayname="" value="y"/>
+	</parameters>
+</object>
+<object type="circleonorbit">
+	<parameters>
+		<parameter name="diameter" value="d4"/>
+		<parameter name="circles repeat" value="circles repeat"/>
+		<parameter name="orbitdiameter" value="d2"/>
+		<parameter name="xcenter" value="x"/>
+		<parameter name="ycenter" value="y"/>
+	</parameters>
+</object>
+</shape>

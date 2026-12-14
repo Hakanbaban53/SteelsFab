@@ -1,0 +1,276 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Numerics;
+
+namespace SteelsCAM.Pipe;
+
+internal static class PipeCatalogArt
+{
+    internal static PipePreviewPart[] Drawing(int template) =>
+        PipeTemplateModel.Build(template, PipeDrawingDefaults.Dimensions(template),
+            template == 9 ? PipeDrawingDefaults.VesselBranches() : Array.Empty<VesselRadialPipes>(),
+            Array.Empty<ExpertPipes>());
+
+    internal const int Width = 480;
+    internal const int Height = 248;
+    internal const float IsometricElevation = 24;
+    internal const float IsometricAzimuth = 32;
+
+    internal static int[] Render(PipePreviewPart[] model, bool dark) =>
+        Draw(new Raster(Width, Height), model, dark, Camera(IsometricElevation, IsometricAzimuth));
+
+    internal static (Vector3 Right, Vector3 Up, Vector3 Eye) Camera(double inclination, double rotation)
+    {
+        double elevation = inclination * Math.PI / 180;
+        double azimuth = rotation * Math.PI / 180;
+        float cosA = (float)Math.Cos(azimuth);
+        float sinA = (float)Math.Sin(azimuth);
+        float cosE = (float)Math.Cos(elevation);
+        float sinE = (float)Math.Sin(elevation);
+        return (new Vector3(cosA, 0, sinA), new Vector3(sinA * sinE, cosE, -cosA * sinE),
+            new Vector3(-sinA * cosE, sinE, cosA * cosE));
+    }
+
+    internal readonly record struct PreviewLines(Color Outline, Color Edge, Color Guide, Color Reference, Color ReferenceOutline, float Dpi);
+
+    internal static int[] Draw(Raster renderer, IReadOnlyList<PipePreviewPart> model, bool dark,
+        (Vector3 Right, Vector3 Up, Vector3 Eye) camera, float zoom = 1, float panX = 0, float panY = 0,
+        int selected = -1, bool wireframe = false, bool guides = false,
+        (Vector3 Center, float Radius)? assembly = null, PreviewLines? preview = null)
+    {
+        renderer.Clear();
+        int width = renderer.Width;
+        int height = renderer.Height;
+        var (right, up, eye) = camera;
+        var light = Vector3.Normalize(preview.HasValue ? -.45f * right + .75f * up + eye : new Vector3(-.45f, .8f, .75f));
+        var half = Vector3.Normalize(light + eye);
+        if (model.Count == 0)
+            return renderer.Pixels;
+
+        float scale;
+        float centerX;
+        float centerY;
+        if (assembly is { } frame)
+        {
+            var center = ToView(frame.Center);
+            centerX = center.X;
+            centerY = center.Y;
+            int size = Math.Min(width, height);
+            scale = Math.Max(1, size - 2 * Math.Min(22, size / 8)) / (2 * frame.Radius) * zoom;
+        }
+        else
+        {
+            var points = model.SelectMany(part => part.Vertices).Select(ToView).ToArray();
+            float minX = points.Min(point => point.X);
+            float maxX = points.Max(point => point.X);
+            float minY = points.Min(point => point.Y);
+            float maxY = points.Max(point => point.Y);
+            scale = Math.Min(Math.Max(1, width - 86f) / Math.Max(1e-7f, maxX - minX),
+                Math.Max(1, height - 34f) / Math.Max(1e-7f, maxY - minY)) * zoom;
+            centerX = (maxX + minX) / 2;
+            centerY = (maxY + minY) / 2;
+        }
+
+        // Resolve which surface is in front at each pixel. The order of the
+        // parts is immaterial, including at saddles and overlapping cutouts.
+        foreach (var part in model)
+        {
+            if (wireframe)
+                break;
+            var metal = Metal(part.MaterialIndex, dark);
+            var material = new Vector3(metal.R, metal.G, metal.B);
+            foreach (var quad in part.SurfaceQuads())
+            {
+                bool back = Vector3.Dot(quad.NormalAB + quad.NormalCD, eye) < 0;
+                float brightness = quad.Interior || back ? .56f : 1f;
+                var shadeAB = Shade(material, back ? -quad.NormalAB : quad.NormalAB, brightness);
+                var shadeCD = Shade(material, back ? -quad.NormalCD : quad.NormalCD, brightness);
+                var a = Project(quad.A);
+                var b = Project(quad.B);
+                var c = Project(quad.C);
+                var d = Project(quad.D);
+                renderer.Fill(a, b, c, shadeAB, shadeAB, shadeCD);
+                renderer.Fill(a, c, d, shadeAB, shadeCD, shadeCD);
+            }
+        }
+
+        foreach (var part in model)
+        {
+            Color metal = Metal(part.MaterialIndex, dark);
+            bool highlighted = selected >= 0 && part.SelectionKey == selected;
+            int rim = preview is { } palette
+                ? (highlighted ? palette.Outline : wireframe ? metal : palette.Edge).ToArgb()
+                : Pack(new Vector3(metal.R, metal.G, metal.B) * (dark ? .88f : .66f));
+            float thickness = highlighted ? 2.5f : 1.35f;
+            foreach (var loop in part.RimLoops(!preview.HasValue || wireframe || highlighted))
+            {
+                var previous = Project(loop[loop.Length - 1]);
+                foreach (var point in loop)
+                {
+                    var next = Project(point);
+                    renderer.Stroke(previous, next, rim, thickness);
+                    previous = next;
+                }
+            }
+            foreach (var edge in part.OpeningEdges)
+                renderer.Stroke(Project(edge[0]), Project(edge[1]), rim, thickness);
+            if (wireframe)
+                foreach (var (start, end) in part.WireSegments())
+                    renderer.Stroke(Project(start), Project(end), rim, thickness);
+        }
+        if (guides && !wireframe && preview is { } guidePalette)
+        {
+            float dpi = Math.Max(1, guidePalette.Dpi);
+            foreach (var guide in model.SelectMany(part => part.SurfaceGuides))
+            {
+                var start = Project(guide.Start);
+                var end = Project(guide.End);
+                if (guide.Reference)
+                {
+                    renderer.Stroke(start, end, guidePalette.ReferenceOutline.ToArgb(), 2 * dpi, dpi);
+                    renderer.Stroke(start, end, guidePalette.Reference.ToArgb(), dpi, dpi);
+                }
+                else
+                {
+                    renderer.Stroke(start, end, guidePalette.Guide.ToArgb(), dpi);
+                }
+            }
+        }
+        return renderer.Pixels;
+
+        Vector3 ToView(Vector3 point) => new(Vector3.Dot(right, point), Vector3.Dot(up, point), Vector3.Dot(eye, point));
+
+        Vector3 Project(Vector3 point)
+        {
+            var projected = ToView(point);
+            return new Vector3(width * .5f + panX + (projected.X - centerX) * scale,
+                height * .5f + panY - (projected.Y - centerY) * scale, projected.Z * scale);
+        }
+
+        Vector3 Shade(Vector3 material, Vector3 normal, float brightness)
+        {
+            float diffuse = Math.Max(0, Vector3.Dot(normal, light));
+            float reflection = (float)Math.Pow(Math.Max(0, Vector3.Dot(normal, half)), 20);
+            return (material * (.48f + diffuse * .62f) + new Vector3(reflection * 54)) * brightness;
+        }
+    }
+
+    internal static Color Metal(int index, bool dark) => index switch
+    {
+        1 => dark ? Color.FromArgb(105, 177, 220) : Color.FromArgb(60, 125, 172),
+        2 => dark ? Color.FromArgb(111, 189, 171) : Color.FromArgb(53, 132, 118),
+        3 => dark ? Color.FromArgb(226, 171, 118) : Color.FromArgb(169, 107, 56),
+        4 => dark ? Color.FromArgb(177, 160, 209) : Color.FromArgb(119, 102, 158),
+        _ => dark ? Color.FromArgb(163, 188, 213) : Color.FromArgb(99, 133, 161)
+    };
+
+    private static int Pack(Vector3 color) =>
+        unchecked((int)0xff000000) | (Channel(color.X) << 16) | (Channel(color.Y) << 8) | Channel(color.Z);
+
+    private static int Channel(float value) => Math.Min(255, Math.Max(0, (int)value));
+
+    internal sealed class Raster
+    {
+        private readonly int width;
+        private readonly int height;
+        private readonly float[] depth;
+        private readonly int[] pixels;
+
+        internal Raster(int width, int height)
+        {
+            this.width = width;
+            this.height = height;
+            depth = new float[checked(width * height)];
+            pixels = new int[depth.Length];
+        }
+
+        internal int Width => width;
+        internal int Height => height;
+        internal int[] Pixels => pixels;
+
+        internal void Clear()
+        {
+            Array.Fill(depth, float.NegativeInfinity);
+            Array.Clear(pixels);
+        }
+
+        internal void Fill(Vector3 a, Vector3 b, Vector3 c, Vector3 shadeA, Vector3 shadeB, Vector3 shadeC)
+        {
+            var ab = b - a;
+            var ac = c - a;
+            float area = ab.X * ac.Y - ab.Y * ac.X;
+            if (Math.Abs(area) < 1e-5f)
+                return;
+
+            int left = Math.Max(0, (int)Math.Floor(Math.Min(a.X, Math.Min(b.X, c.X))));
+            int right = Math.Min(width - 1, (int)Math.Ceiling(Math.Max(a.X, Math.Max(b.X, c.X))));
+            int top = Math.Max(0, (int)Math.Floor(Math.Min(a.Y, Math.Min(b.Y, c.Y))));
+            int bottom = Math.Min(height - 1, (int)Math.Ceiling(Math.Max(a.Y, Math.Max(b.Y, c.Y))));
+            float invArea = 1 / area;
+            Vector3 shadeAB = shadeB - shadeA;
+            Vector3 shadeAC = shadeC - shadeA;
+            for (int y = top; y <= bottom; y++)
+            {
+                float dy = y + .5f - a.Y;
+                int index = y * width + left;
+                for (int x = left; x <= right; x++, index++)
+                {
+                    float dx = x + .5f - a.X;
+                    float u = (dx * ac.Y - dy * ac.X) * invArea;
+                    float v = (ab.X * dy - ab.Y * dx) * invArea;
+                    if (u < -1e-5f || v < -1e-5f || u + v > 1.00001f)
+                        continue;
+                    float z = a.Z + u * ab.Z + v * ac.Z;
+                    if (z <= depth[index])
+                        continue;
+                    depth[index] = z;
+                    pixels[index] = Pack(shadeA + u * shadeAB + v * shadeAC);
+                }
+            }
+        }
+
+        internal void Stroke(Vector3 a, Vector3 b, int color, float thickness, float dashScale = 0)
+        {
+            var delta = b - a;
+            bool horizontal = Math.Abs(delta.X) >= Math.Abs(delta.Y);
+            int steps = Math.Max(1, (int)Math.Ceiling(horizontal ? Math.Abs(delta.X) : Math.Abs(delta.Y)));
+            float first = 0;
+            float last = 1;
+            if (!Clip(a.X, delta.X, width, ref first, ref last) || !Clip(a.Y, delta.Y, height, ref first, ref last))
+                return;
+            int count = (int)Math.Round(thickness, MidpointRounding.AwayFromZero);
+            int firstOffset = -count / 2;
+            for (int step = Math.Max(0, (int)(first * steps)); step <= Math.Min(steps, Math.Ceiling(last * steps)); step++)
+            {
+                if (dashScale > 0 && (int)(step / dashScale) % 8 >= 6)
+                    continue;
+                var point = a + delta * (step / (float)steps);
+                int x = (int)Math.Floor(point.X);
+                int y = (int)Math.Floor(point.Y);
+                for (int offset = firstOffset; offset < firstOffset + count; offset++)
+                {
+                    int px = horizontal ? x : x + offset;
+                    int py = horizontal ? y + offset : y;
+                    if ((uint)px >= (uint)width || (uint)py >= (uint)height)
+                        continue;
+                    int index = py * width + px;
+                    if (point.Z + .7f >= depth[index])
+                        pixels[index] = color;
+                }
+            }
+        }
+
+        private static bool Clip(float start, float delta, int size, ref float first, ref float last)
+        {
+            if (delta == 0)
+                return start >= 0 && start < size;
+            float begin = -start / delta;
+            float end = (size - start) / delta;
+            first = Math.Max(first, Math.Min(begin, end));
+            last = Math.Min(last, Math.Max(begin, end));
+            return first <= last;
+        }
+    }
+}

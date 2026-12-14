@@ -1,0 +1,82 @@
+<shape>
+<inputs>
+	<input name="W" datatype="double" value="38"></input>
+	<input name="L1" datatype="double" value="172"></input>
+	<input name="d" datatype="double" value="16.5"></input>
+	<input name="L2" datatype="double" value="118.5"></input>
+</inputs>
+<blocks>
+	<block name="x" function="" parameters="0"/>
+	<block name="y" function="" parameters="0"/>
+
+	
+	<block name="sa1" function="" parameters="90"/>
+	<block name="ea1" function="" parameters="270"/>
+	<block name="sa2" function="" parameters="270"/>
+	<block name="ea2" function="" parameters="90"/>
+	
+	<block name="w" function="input" parameters="W"/>
+	<block name="l1" function="input" parameters="L1"/>
+	<block name="l2" function="input" parameters="L2"/>
+	<block name="l1m" function="getlinemidpoint" parameters="L1"/>
+	<block name="l2m" function="getlinemidpoint" parameters="l2"/>
+
+	<block name="cx1" function="subtract" parameters="l1m,l2m"/>	
+	<block name="cy1" function="" parameters="19"/>
+	<block name="cx2" function="Add" parameters="l1m,l2m"/>
+	<block name="cy2" function="" parameters="19"/>
+	
+	<block name="r" function="getlinemidpoint" parameters="W"/>
+	<block name="cx" function="subtract" parameters="l1,r" />
+	<block name="d1" function="input" parameters="d" />
+	
+</blocks>
+<object type="arc">
+	<parameters>
+		<parameter name="radius" value="r"/>
+		<parameter name="sa" value="sa1"/>
+		<parameter name="ea" value="ea1"/>
+		<parameter name="x" value="r"/>
+		<parameter name="y" value="r"/>
+	</parameters>
+</object>
+<object type="arc">
+	<parameters>
+		<parameter name="radius" value="r"/>
+		<parameter name="sa" value="sa2"/>
+		<parameter name="ea" value="ea2"/>
+		<parameter name="x" value="cx"/>
+		<parameter name="y" value="r"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="r"/>
+		<parameter name="y1" value="y"/>
+		<parameter name="x2" value="cx"/>
+		<parameter name="y2" value="y"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="r"/>
+		<parameter name="y1" value="w"/>
+		<parameter name="x2" value="cx"/>
+		<parameter name="y2" value="w"/>
+	</parameters>
+</object>
+<object type="circle">
+	<parameters>
+		<parameter name="diameter" value="d1"/>
+		<parameter name="xcenter" value="cx1"/>
+		<parameter name="ycenter"  value="r"/>
+	</parameters>
+</object>
+<object type="circle">
+	<parameters>
+		<parameter name="diameter" value="d1"/>
+		<parameter name="xcenter"  value="cx2"/>
+		<parameter name="ycenter" value="r"/>
+	</parameters>
+</object>
+</shape>

@@ -1,0 +1,407 @@
+using System;
+using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAM.Lead;
+using SteelsCAM.CadCam.ShapeHelpers;
+
+internal class Class208
+{
+	private const double double_0 = 0.3;
+
+	private const double double_1 = 0.1;
+
+	internal const double double_2 = 90.0;
+
+	internal const double double_3 = 45.0;
+
+	internal const double double_4 = 25.0;
+
+	internal const double double_5 = 20.0;
+
+	internal static double smethod_0(Configuration configuration_0)
+	{
+		double num = smethod_1(configuration_0, bool_0: false);
+		double piercingHoleRadius = LeadHelper.GetPiercingHoleRadius(num);
+		return piercingHoleRadius * 2.0 * 2.0;
+	}
+
+	internal static double smethod_1(Configuration configuration_0, bool bool_0)
+	{
+		double result = configuration_0.LeadCuttingOffset;
+		if (configuration_0.IsLaserMachine)
+		{
+			result = smethod_2(bool_0);
+		}
+		return result;
+	}
+
+	internal static double smethod_2(bool bool_0)
+	{
+		if (bool_0)
+		{
+			return 0.3 * CommonConstants.MMScan;
+		}
+		return 0.1 * CommonConstants.MMScan;
+	}
+
+	internal static LeadFormulaOutput smethod_3(Class209 class209_0)
+	{
+		if (class209_0 == null)
+		{
+			return null;
+		}
+		if (class209_0.Boolean_0)
+		{
+			return smethod_8(class209_0);
+		}
+		return smethod_11(class209_0);
+	}
+
+	internal static LeadFormulaOutput smethod_4(Class209 class209_0)
+	{
+		if (class209_0 == null)
+		{
+			return null;
+		}
+		if (class209_0.Boolean_0)
+		{
+			return smethod_9(class209_0);
+		}
+		return smethod_12(class209_0);
+	}
+
+	internal static LeadFormulaOutput smethod_5(Class209 class209_0)
+	{
+		if (class209_0 == null)
+		{
+			return null;
+		}
+		if (class209_0.Boolean_0)
+		{
+			return smethod_10(class209_0);
+		}
+		return smethod_13(class209_0);
+	}
+
+	internal static double smethod_6(Configuration configuration_0, bool bool_0)
+	{
+		return smethod_1(configuration_0, bool_0) * 1.5 / 2.0;
+	}
+
+	internal static Tuple<double, double> smethod_7(bool bool_0, double double_6, double double_7, IDrawObject idrawObject_0)
+	{
+		double mMScan = CommonConstants.MMScan;
+		if (bool_0)
+		{
+			double num = smethod_14(idrawObject_0);
+			double num2 = num * 2.0;
+			if (num2 <= 3.0 * CommonConstants.MMScan)
+			{
+				double num3 = num / 2.0;
+				double num4 = Math.PI * 2.0 * num3 / 2.0;
+				if (num3.LessOrEqualsInPrecision4(double_6) || num4.LessOrEqualsInPrecision4(double_7))
+				{
+					double_6 = num3;
+					double_7 = num4;
+				}
+			}
+		}
+		else
+		{
+			double num5 = smethod_14(idrawObject_0) * 2.0;
+			if (num5.LessOrEqualsInPrecision4(25.0 * mMScan))
+			{
+				double_6 = num5 / 4.0;
+				double_7 = 0.79 * num5;
+			}
+		}
+		return Tuple.Create(double_6, double_7);
+	}
+
+	private static LeadFormulaOutput smethod_8(Class209 class209_0)
+	{
+		double num = 0.0;
+		double num2 = 0.0;
+		switch (class209_0.LeadFormulaType_0)
+		{
+		case CommonEnums.LeadFormulaType.Circle:
+			num2 = 2.0 * class209_0.Double_0;
+			num = num2 * 2.0 * 3.14 / 2.0 + class209_0.Double_1;
+			break;
+		case CommonEnums.LeadFormulaType.OnlyLine:
+			num = 2.0 * class209_0.Double_0 + class209_0.Double_1;
+			break;
+		case CommonEnums.LeadFormulaType.OnlyArc:
+			num2 = 3.0 * class209_0.Double_0;
+			num = num2 * 2.0 * 3.14 / 5.0 + class209_0.Double_1;
+			break;
+		}
+		LeadFormulaOutput leadFormulaOutput = new LeadFormulaOutput();
+		leadFormulaOutput.LeadIn = new LeadMeasurement(num, num2);
+		return leadFormulaOutput;
+	}
+
+	private static LeadFormulaOutput smethod_9(Class209 class209_0)
+	{
+		double num = 0.0;
+		double num2 = 0.0;
+		switch (class209_0.LeadFormulaType_0)
+		{
+		case CommonEnums.LeadFormulaType.Circle:
+			num2 = 2.0 * class209_0.Double_0;
+			num = num2 * 2.0 * 3.14 / 4.0 + class209_0.Double_1;
+			break;
+		case CommonEnums.LeadFormulaType.OnlyLine:
+			num = class209_0.Double_0 + class209_0.Double_1;
+			break;
+		case CommonEnums.LeadFormulaType.OnlyArc:
+			num2 = 3.0 * class209_0.Double_0;
+			num = 1.5 * class209_0.Double_0 + class209_0.Double_1;
+			break;
+		}
+		if (class209_0.Boolean_1)
+		{
+			num2 = 0.0;
+			num = 0.0;
+		}
+		LeadFormulaOutput leadFormulaOutput = new LeadFormulaOutput();
+		leadFormulaOutput.LeadOut = new LeadMeasurement(num, num2);
+		return leadFormulaOutput;
+	}
+
+	private static LeadFormulaOutput smethod_10(Class209 class209_0)
+	{
+		double num = 0.0;
+		double num2 = 0.0;
+		double num3 = 0.0;
+		double num4 = 0.0;
+		switch (class209_0.LeadFormulaType_0)
+		{
+		case CommonEnums.LeadFormulaType.LineLine:
+			num = 2.0 * class209_0.Double_0 + class209_0.Double_1;
+			num3 = class209_0.Double_0 + class209_0.Double_1;
+			break;
+		case CommonEnums.LeadFormulaType.LineArc:
+			num = 2.0 * class209_0.Double_0 + class209_0.Double_1;
+			if (class209_0.IDrawObject_1 != null)
+			{
+				num4 = smethod_14(class209_0.IDrawObject_1);
+			}
+			num3 = 1.5 * class209_0.Double_0 + class209_0.Double_1;
+			break;
+		case CommonEnums.LeadFormulaType.ArcLine:
+			if (class209_0.IDrawObject_0 != null)
+			{
+				num2 = smethod_14(class209_0.IDrawObject_0);
+			}
+			num = 2.0 * class209_0.Double_0 + class209_0.Double_1;
+			num3 = 1.5 * class209_0.Double_0 + class209_0.Double_1;
+			break;
+		case CommonEnums.LeadFormulaType.ArcArc:
+			num2 = 3.0 * class209_0.Double_0;
+			num = num2 * 2.0 * 3.14 / 5.0 + class209_0.Double_1;
+			num4 = 3.0 * class209_0.Double_0;
+			num3 = 1.5 * class209_0.Double_0 + class209_0.Double_1;
+			break;
+		case CommonEnums.LeadFormulaType.Circle:
+			num2 = 2.0 * class209_0.Double_0;
+			num = num2 * 2.0 * 3.14 / 2.0 + class209_0.Double_1;
+			num4 = 2.0 * class209_0.Double_0;
+			num3 = num4 * 2.0 * 3.14 / 4.0 + class209_0.Double_1;
+			break;
+		}
+		if (class209_0.Boolean_1)
+		{
+			num4 = 0.0;
+			num3 = 0.0;
+		}
+		LeadFormulaOutput leadFormulaOutput = new LeadFormulaOutput();
+		leadFormulaOutput.LeadIn = new LeadMeasurement(num, num2);
+		leadFormulaOutput.LeadOut = new LeadMeasurement(num3, num4);
+		return leadFormulaOutput;
+	}
+
+	private static LeadFormulaOutput smethod_11(Class209 class209_0)
+	{
+		double num = 0.0;
+		double num2 = 0.0;
+		double mMScan = CommonConstants.MMScan;
+		switch (class209_0.LeadFormulaType_0)
+		{
+		case CommonEnums.LeadFormulaType.OnlyLine:
+			num = 2.0 * class209_0.Double_0 + class209_0.Double_1;
+			break;
+		case CommonEnums.LeadFormulaType.Circle:
+		case CommonEnums.LeadFormulaType.OnlyArc:
+			num2 = 3.0 * class209_0.Double_0;
+			num = num2 * 2.0 * 3.14 / 5.0 + class209_0.Double_1;
+			if (class209_0.IDrawObject_0 == null)
+			{
+				break;
+			}
+			if (class209_0.Boolean_1)
+			{
+				double num3 = smethod_14(class209_0.IDrawObject_0);
+				double num4 = num3 * 2.0;
+				if (num4 <= 3.0 * CommonConstants.MMScan)
+				{
+					num2 = num3 / 2.0;
+					num = Math.PI * 2.0 * num2 / 2.0;
+				}
+			}
+			else
+			{
+				double num5 = smethod_14(class209_0.IDrawObject_0) * 2.0;
+				if (num5.LessOrEqualsInPrecision4(25.0 * mMScan))
+				{
+					num2 = num5 / 4.0;
+					num = 0.79 * num5;
+				}
+			}
+			break;
+		}
+		LeadFormulaOutput leadFormulaOutput = new LeadFormulaOutput();
+		leadFormulaOutput.LeadIn = new LeadMeasurement(num, num2);
+		return leadFormulaOutput;
+	}
+
+	private static LeadFormulaOutput smethod_12(Class209 class209_0)
+	{
+		double num = 0.0;
+		double num2 = 0.0;
+		double mMScan = CommonConstants.MMScan;
+		switch (class209_0.LeadFormulaType_0)
+		{
+		case CommonEnums.LeadFormulaType.OnlyLine:
+			num = mMScan;
+			break;
+		case CommonEnums.LeadFormulaType.Circle:
+		case CommonEnums.LeadFormulaType.OnlyArc:
+			num2 = mMScan;
+			num = mMScan;
+			break;
+		}
+		if (class209_0.Boolean_1)
+		{
+			num2 = 0.0;
+			num = 0.0;
+		}
+		LeadFormulaOutput leadFormulaOutput = new LeadFormulaOutput();
+		leadFormulaOutput.LeadOut = new LeadMeasurement(num, num2);
+		return leadFormulaOutput;
+	}
+
+	private static LeadFormulaOutput smethod_13(Class209 class209_0)
+	{
+		double num = 0.0;
+		double num2 = 0.0;
+		double num3 = 0.0;
+		double num4 = 0.0;
+		double mMScan = CommonConstants.MMScan;
+		switch (class209_0.LeadFormulaType_0)
+		{
+		case CommonEnums.LeadFormulaType.LineLine:
+			num = 2.0 * class209_0.Double_0 + class209_0.Double_1;
+			num3 = mMScan;
+			break;
+		case CommonEnums.LeadFormulaType.LineArc:
+			num = 2.0 * class209_0.Double_0 + class209_0.Double_1;
+			num4 = mMScan;
+			num3 = mMScan;
+			break;
+		case CommonEnums.LeadFormulaType.ArcLine:
+			num2 = 3.0 * class209_0.Double_0;
+			num = num2 * 2.0 * 3.14 / 5.0 + class209_0.Double_1;
+			if (class209_0.IDrawObject_0 != null)
+			{
+				if (class209_0.Boolean_1)
+				{
+					double num8 = smethod_14(class209_0.IDrawObject_0);
+					double num9 = num8 * 2.0;
+					if (num9 <= 3.0 * CommonConstants.MMScan)
+					{
+						num2 = num8 / 2.0;
+						num = Math.PI * 2.0 * num2 / 2.0;
+					}
+				}
+				else
+				{
+					double num10 = smethod_14(class209_0.IDrawObject_0) * 2.0;
+					if (num10.LessOrEqualsInPrecision4(25.0 * mMScan))
+					{
+						num2 = num10 / 4.0;
+						num = 0.79 * num10;
+					}
+				}
+			}
+			num3 = mMScan;
+			break;
+		case CommonEnums.LeadFormulaType.ArcArc:
+		case CommonEnums.LeadFormulaType.Circle:
+			num2 = 3.0 * class209_0.Double_0;
+			num = num2 * 2.0 * 3.14 / 5.0 + class209_0.Double_1;
+			if (class209_0.IDrawObject_0 != null)
+			{
+				if (class209_0.Boolean_1)
+				{
+					double num5 = smethod_14(class209_0.IDrawObject_0);
+					double num6 = num5 * 2.0;
+					if (num6 <= 3.0 * CommonConstants.MMScan)
+					{
+						num2 = num5 / 2.0;
+						num = Math.PI * 2.0 * num2 / 2.0;
+					}
+				}
+				else
+				{
+					double num7 = smethod_14(class209_0.IDrawObject_0) * 2.0;
+					if (num7.LessOrEqualsInPrecision4(25.0 * mMScan))
+					{
+						num2 = num7 / 4.0;
+						num = 0.79 * num7;
+					}
+				}
+			}
+			num4 = mMScan;
+			num3 = mMScan;
+			break;
+		}
+		if (class209_0.Boolean_1)
+		{
+			num4 = 0.0;
+			num3 = 0.0;
+		}
+		if (ApplicationInfo.IsPipeCAM() && Configuration.GetConfiguration().PipeZeroLeadInOut)
+		{
+			num = 0.0;
+			num2 = 0.0;
+			num4 = 0.0;
+			num3 = 0.0;
+		}
+		LeadFormulaOutput leadFormulaOutput = new LeadFormulaOutput();
+		leadFormulaOutput.LeadIn = new LeadMeasurement(num, num2);
+		leadFormulaOutput.LeadOut = new LeadMeasurement(num3, num4);
+		return leadFormulaOutput;
+	}
+
+	internal static double smethod_14(IDrawObject idrawObject_0)
+	{
+		if (idrawObject_0 == null)
+		{
+			return 0.0;
+		}
+		switch (idrawObject_0.ObjectType)
+		{
+		default:
+			return 0.0;
+		case CommonEnums.eShape.Curve:
+			return (idrawObject_0.ShapeParam as CurveParameter).Radius;
+		case CommonEnums.eShape.Arc3:
+			return (idrawObject_0.ShapeParam as Arc3Parameter).Radius;
+		case CommonEnums.eShape.Circle:
+			return (idrawObject_0.ShapeParam as CircleParameter).Radius;
+		case CommonEnums.eShape.Arc:
+		case CommonEnums.eShape.Arc2:
+			return (idrawObject_0.ShapeParam as ArcParameter).Radius;
+		}
+	}
+}

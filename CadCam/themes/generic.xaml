@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:cclib="clr-namespace:SteelsCAM.CadCam">
+  <ResourceDictionary.MergedDictionaries>
+    <cclib:SharedResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component\WPFCustomControlsLib\ZoomControl\Themes\Generic.xaml" />
+    <cclib:SharedResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component\WPFCustomControlsLib\DialogWindow\Themes\Generic.xaml" />
+    <cclib:SharedResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component\WPFCustomControlsLib\BusyIndicator\Themes\Generic.xaml" />
+    <cclib:SharedResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component\WPFCustomControlsLib\CustomDatePicker\Themes\Generic.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+  <Style x:Key="RoundBorder" TargetType="{x:Type Border}">
+    <Setter Property="Margin" Value="5" />
+    <Setter Property="Border.Padding" Value="5" />
+    <Setter Property="Border.CornerRadius" Value="3" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style x:Key="txtErrorNotifyStyle" TargetType="{x:Type TextBox}">
+    <Style.Triggers>
+      <Trigger Property="Validation.HasError" Value="True">
+        <Setter Property="FrameworkElement.ToolTip" Value="{Binding Path=(Validation.Errors)[0].ErrorContent, RelativeSource={RelativeSource Mode=Self}}" />
+      </Trigger>
+    </Style.Triggers>
+    <Setter Property="Validation.ErrorTemplate">
+      <Setter.Value>
+        <ControlTemplate>
+          <DockPanel Dock="Right">
+            <AdornedElementPlaceholder>
+              <Border BorderBrush="{DynamicResource ThemeDanger}" BorderThickness="1" />
+            </AdornedElementPlaceholder>
+            <TextBlock Margin="3" Text="*" Foreground="{DynamicResource ThemeDanger}" />
+          </DockPanel>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

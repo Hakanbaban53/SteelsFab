@@ -1,0 +1,201 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using SteelsCAM.CadCam;
+using SteelsCAM.DrawingGeometry;
+
+namespace SteelsCAM.Simulator;
+
+internal sealed class SimulationDocument
+{
+	private readonly PlaybackContour[] playback;
+	private readonly UnitPoint plotOffset;
+
+	internal SimulationDocument(string name, string codes, RectangleF canvas = default, RectangleF fallbackSheet = default)
+	{
+		Name = name;
+		using var reader = new StringReader(codes);
+		Job = EssiSimulationJob.Read(reader);
+		using var commands = new StringReader(codes);
+		var lines = new List<string>();
+		for (string line = commands.ReadLine(); line != null; line = commands.ReadLine())
+			lines.Add(line);
+		Lines = lines.ToArray();
+
+		var header = Job.Header;
+		var origin = header?.OriginPoint ?? default;
+		if (header != null)
+			canvas = RectangleF.FromLTRB(canvas.Left, canvas.Top, header.SheetWidth.GetValueOrDefault(), header.SheetHeight.GetValueOrDefault());
+		if (canvas.IsZero && Job.Contours.Count > 0)
+		{
+			var points = Job.Contours.SelectMany(contour => contour.Moves.SelectMany(Extents)
+				.Append(contour.LeadIn).Append(contour.LeadOut)).ToArray();
+			canvas = RectangleF.FromLTRB(points.Min(point => point.XWhole), points.Min(point => point.YWhole),
+				points.Max(point => point.XWhole) + 10, points.Max(point => point.YWhole) + 10);
+			canvas.Width += canvas.X;
+			canvas.Height += canvas.Y;
+		}
+		Sheet = canvas.IsZero ? fallbackSheet : canvas;
+		plotOffset = new UnitPoint(0, -(Sheet.Height + Sheet.Y));
+		Home = new UnitPoint(origin.XWhole, origin.YWhole - Sheet.Height);
+
+		Motions = new DrawingMotion[Job.Contours.Count][];
+		OpenContours = new bool[Job.Contours.Count];
+		Operations = new CommonEnums.eOperationMode[Job.Contours.Count];
+		playback = new PlaybackContour[Job.Contours.Count];
+		double previousFeed = -1;
+		for (int i = 0; i < Job.Contours.Count; i++)
+		{
+			var contour = Job.Contours[i];
+			OpenContours[i] = !contour.IsMarking && !IsClosed(contour.Moves);
+			bool lastOpenLinearContour = i == Job.Contours.Count - 1 && contour.Moves.All(move => !move.Center.HasValue);
+			var operation = contour.IsMarking ? CommonEnums.eOperationMode.Marking
+				: OpenContours[i] && !lastOpenLinearContour ? CommonEnums.eOperationMode.OpenShape
+				: CommonEnums.eOperationMode.Cutting;
+			Operations[i] = operation;
+			int travelLine = contour.TravelLine > 0 ? contour.TravelLine : contour.Moves[0].Line;
+			Motions[i] = ExpandMoves(contour, operation).ToArray();
+			double feed = 0;
+			if (contour.FeedRate > 0 && contour.FeedRate != previousFeed)
+			{
+				feed = contour.FeedRate;
+				previousFeed = feed;
+			}
+			var motions = Motions[i].Select(move => new PlaybackMotion(move.PointAt(0), move.PointAt(1), move.Length, move.Line,
+				move.IsLine, contour.IsMarking, move.IsCutting, move.Move.FeedOverride ?? 0, ReadBevel(move.Line))).ToArray();
+			playback[i] = new PlaybackContour(motions, travelLine, feed, contour.LeadIn + plotOffset);
+		}
+	}
+
+	internal string Name { get; }
+	internal string[] Lines { get; }
+	internal RectangleF Sheet { get; }
+	internal EssiSimulationJob Job { get; }
+	internal DrawingMotion[][] Motions { get; }
+	internal bool[] OpenContours { get; }
+	internal CommonEnums.eOperationMode[] Operations { get; }
+	internal UnitPoint Home { get; }
+
+	internal UnitPoint Entry(int contour) => playback[contour].Entry;
+
+	internal UnitPoint PreviewExit(int contour) => Job.Contours[contour].LeadOut + plotOffset;
+
+	internal SimulationTimeline BuildTimeline(PlaybackParameters parameters) =>
+		SimulationTimeline.Build(playback, Home, Lines.Length, parameters);
+
+	internal SimulationTimeline BuildTimeline(double speed) =>
+		BuildTimeline(new PlaybackParameters(speed, 15000, 6350, false, .5, 3, 12,
+			TimeSpan.FromSeconds(1.2), TimeSpan.FromSeconds(1.2)));
+
+	private IEnumerable<DrawingMotion> ExpandMoves(EssiSimulationContour contour, CommonEnums.eOperationMode operation)
+	{
+		foreach (var move in contour.Moves)
+		{
+			var mode = move.FeedOverride.HasValue ? CommonEnums.eOperationMode.CommoncutIgnore : operation;
+			if (Math.Abs(move.Sweep) > Math.PI + 1e-8)
+			{
+				yield return new DrawingMotion(move, 0, .5, plotOffset, mode);
+				yield return new DrawingMotion(move, .5, 1, plotOffset, mode);
+			}
+			else
+				yield return new DrawingMotion(move, 0, 1, plotOffset, mode);
+		}
+	}
+
+	private UnitPoint? ReadBevel(int line)
+	{
+		string command = Lines[line - 1];
+		int delimiter = command.LastIndexOf('#');
+		if (delimiter < 0)
+			return null;
+		var angles = command.AsSpan(delimiter + 1);
+		int sign = Math.Max(angles.LastIndexOf('+'), angles.LastIndexOf('-'));
+		if (sign > 0 &&
+			double.TryParse(angles[..sign], NumberStyles.Float, CultureInfo.InvariantCulture, out double azimuth) &&
+			double.TryParse(angles[sign..], NumberStyles.Float, CultureInfo.InvariantCulture, out double tilt))
+			return new UnitPoint(azimuth, tilt);
+		return null;
+	}
+
+	private static IEnumerable<UnitPoint> Extents(EssiSimulationMove move)
+	{
+		yield return move.Start;
+		yield return move.End;
+		if (move.Center is not { } center || move.Sweep == 0)
+			yield break;
+
+		double start = Math.Atan2(move.Start.YWhole - center.YWhole, move.Start.XWhole - center.XWhole);
+		double sweep = move.Sweep;
+		for (int i = 0; i < 4; i++)
+		{
+			double angle = i * Math.PI / 2;
+			double offset = sweep > 0 ? angle - start : start - angle;
+			offset = (offset % Math.Tau + Math.Tau) % Math.Tau;
+			if (offset < Math.Abs(sweep))
+				yield return new UnitPoint(center.XWhole + move.Radius * Math.Cos(angle), center.YWhole + move.Radius * Math.Sin(angle));
+		}
+	}
+
+	private static bool IsClosed(IReadOnlyList<EssiSimulationMove> moves)
+	{
+		UnitPoint? first = null;
+		UnitPoint? last = null;
+		bool closed = false;
+		foreach (var move in moves)
+		{
+			if (move.IsCircle)
+			{
+				closed = true;
+				continue;
+			}
+			if (move.Length <= 0)
+				continue;
+			if (!last.HasValue || !last.Value.IsConnected(move.Start, .1))
+			{
+				if (first.HasValue && !last.Value.IsConnected(first.Value, .1))
+					return false;
+				first = move.Start;
+			}
+			last = move.End;
+			if (last.Value.IsConnected(first.Value, .1))
+			{
+				closed = true;
+				first = last = null;
+			}
+		}
+		return closed && !first.HasValue;
+	}
+}
+
+internal readonly struct DrawingMotion(EssiSimulationMove move, double from, double to, UnitPoint offset,
+	CommonEnums.eOperationMode operation)
+{
+	internal EssiSimulationMove Move => move;
+	internal CommonEnums.eOperationMode Operation => operation;
+	internal int Line => move.Line;
+	internal double Length => move.Length * (to - from);
+	internal bool IsLine => !move.Center.HasValue;
+	internal bool IsCutting => operation is CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.OpenShape;
+	internal UnitPoint PointAt(double progress) => move.At(from + (to - from) * progress) + offset;
+
+	internal UnitPoint[] Sample(double distance)
+	{
+		var start = PointAt(0);
+		var end = PointAt(1);
+		if (IsLine)
+			return [start, end];
+
+		double sweepDegrees = Math.Abs(move.Sweep) * (to - from) * 180 / Math.PI;
+		double sectionsByDistance = Math.Ceiling(Length / distance);
+		int sections = (int)Math.Max(1, Math.Clamp(sectionsByDistance,
+			Math.Ceiling(sweepDegrees / 3), Math.Ceiling(sweepDegrees)));
+		var points = new UnitPoint[sections + 1];
+		points[0] = start;
+		points[^1] = end;
+		for (int i = 1; i < sections; i++)
+			points[i] = PointAt((double)i / sections);
+		return points;
+	}
+}

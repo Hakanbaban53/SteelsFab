@@ -1,0 +1,813 @@
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using SteelsCAM.CadCam.Command;
+using SteelsCAM.Data.Providers;
+using SteelsCAM.Data.Model;
+using SteelsCAM.Data.Storage;
+
+namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
+
+public partial class UcOptionDialog
+{
+    private bool autosaveWorkspace;
+    private bool synchronizingSettings;
+    private bool workspaceChanged;
+    private bool workspaceUnitChanged;
+    private Configuration.PreferenceSession preferenceSession;
+    private Configuration.PreferenceSession cuttingPreferenceSession;
+    private Action finishTextEdit;
+    private Action saveAngleList;
+    private Action saveExportDirectory;
+    private Action saveNestDirectory;
+    private readonly Dictionary<FrameworkElement, Action> refreshSettings = new();
+    private readonly List<Action> refreshLeadEditors = new();
+    public event EventHandler WorkspaceLanguageChanged;
+
+    private bool SettingsInTurkish => Configuration.GetConfiguration().CurrentLanguage == CommonEnums.eLanguare.Turkey;
+    private string SettingsText(string key) => SteelsCAM.Localization.LocalizedText.Get(key,
+        SettingsInTurkish ? System.Globalization.CultureInfo.GetCultureInfo("tr-TR") : null);
+
+    public void EnableAutosaveWorkspace()
+    {
+        autosaveWorkspace = true;
+        workflowActions.Visibility = Visibility.Collapsed;
+        btnNext.IsDefault = false;
+        btnUpdate.IsDefault = false;
+        settingsActions.Visibility = Visibility.Visible;
+        pdfOptionsHeading.Visibility = Visibility.Collapsed;
+        pdfNotesSection.SetBinding(VisibilityProperty, new System.Windows.Data.Binding(nameof(ItemsControl.HasItems))
+        {
+            Source = dgvShapeDetails,
+            Converter = new BooleanToVisibilityConverter()
+        });
+        tabControl.TabStripPlacement = Dock.Left;
+        tabControl.Template = (ControlTemplate)FindResource("SettingsWorkspaceTabs");
+        foreach (TabItem tab in tabControl.Items)
+        {
+            tab.Style = (Style)FindResource("SettingsCategory");
+            if (tab != tabPdfSettings && tab != tabDisplay)
+            {
+                var content = tab.Content;
+                if ((tab == tabObjectSnap || tab == tabTolerances || tab == tabFileManagement) && content is FrameworkElement page)
+                {
+                    page.ClearValue(WidthProperty);
+                    page.HorizontalAlignment = HorizontalAlignment.Stretch;
+                    page.Margin = new Thickness(0);
+                }
+                tab.Content = null;
+                tab.Content = new ScrollViewer
+                {
+                    Content = content,
+                    VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                    HorizontalScrollBarVisibility = ScrollBarVisibility.Auto
+                };
+            }
+        }
+    }
+
+    public bool FinishAutosaveWorkspace()
+    {
+        if (!autosaveWorkspace)
+        {
+            return false;
+        }
+        finishTextEdit?.Invoke();
+        if (workspaceChanged)
+        {
+            var active = Configuration.GetConfiguration();
+            IsShowBevelTopChanged = bool_2 != active.ShowBevelTopObjects;
+            IsShowBevelSideChanged = bool_3 != active.ShowBevelSideObjects;
+            IsShowBevelBottomChanged = bool_4 != active.ShowBevelBottomObjects;
+            eventHandler_0?.Invoke(this, EventArgs.Empty);
+        }
+        return true;
+    }
+
+    private void LoadAutosaveWorkspace()
+    {
+        if (!autosaveWorkspace || preferenceSession != null)
+        {
+            return;
+        }
+        TrySaveSetting(() => preferenceSession = new Configuration.PreferenceSession());
+        if (preferenceSession == null)
+        {
+            tabControl.IsEnabled = false;
+            return;
+        }
+        SetSettingsStatus(SettingsText("Settings.ChangesSaveAutomatically"));
+        UpdateWorkspaceResetHint();
+        if (CurrentApplicationMode == CommonEnums.eApplicationMode.CAM || CurrentApplicationMode == CommonEnums.eApplicationMode.PipeCam)
+        {
+            if (!TrySaveSetting(() => cuttingPreferenceSession = new Configuration.PreferenceSession(CurrentApplicationMode)))
+            {
+                tabLeadInLeadOut.IsEnabled = false;
+                tabSheetPositionType.IsEnabled = false;
+            }
+        }
+        else
+        {
+            cuttingPreferenceSession = preferenceSession;
+        }
+        BuildWorkspaceAppearance();
+        BuildWorkspacePages();
+        ConnectDisplaySettings();
+        ConnectReportSettings();
+        ConnectSnapSettings();
+        ConnectCuttingSettings();
+        ConnectTolerancesAndFiles();
+        if (tabLeadInLeadOut.IsEnabled && tabLeadInLeadOut.Visibility == Visibility.Visible && leadSettings.MaterialThicknessId >= 0)
+        {
+            ConnectLeadSettings(alternative: false);
+            ConnectLeadSettings(alternative: true);
+            leadSettings.RestoreWorkspaceFormulas = RestoreWorkspaceLeadFormulas;
+        }
+        dgvShapeDetails.RowEditEnding += PartNotesEdited;
+        dgvExShapeDetails.RowEditEnding += PartNotesEdited;
+    }
+
+    private void UpdateWorkspaceResetHint() => settingsResetHint.Text = SettingsText("Settings.ResetHint");
+
+    private void PartNotesEdited(object sender, DataGridRowEditEndingEventArgs e)
+    {
+        if (e.EditAction == DataGridEditAction.Commit)
+        {
+            Dispatcher.BeginInvoke(new Action(method_39));
+        }
+    }
+
+    private void SetSettingsStatus(string message, bool error = false)
+    {
+        settingsSaveStatus.Text = message;
+        settingsSaveStatus.ToolTip = null;
+        settingsSaveStatus.SetResourceReference(TextBlock.ForegroundProperty, error ? "ThemeDanger" : "ThemeMuted");
+    }
+
+    private bool TrySaveSetting(Action action)
+    {
+        try
+        {
+            action();
+            return true;
+        }
+        catch (Exception error) when (Configuration.IsSettingsStorageException(error))
+        {
+            SetSettingsStatus(SettingsText("Settings.SaveFailed"), error: true);
+            settingsSaveStatus.ToolTip = error.Message;
+        }
+        return false;
+    }
+
+    private void ShowInvalidSetting() =>
+        SetSettingsStatus(SettingsText("Settings.InvalidValue"), error: true);
+
+    private void Connect<T>(FrameworkElement editor, Func<T> readEditor, Action<T> writeEditor, Action<Action> onEdited,
+        Func<Configuration, T> read, Action<Configuration, T> write, Func<T> defaultValue = null, Func<T, bool> commit = null,
+        Configuration.PreferenceSession scope = null, Action onCommitted = null) =>
+        ConnectValidated(editor, () => (true, readEditor()), writeEditor, onEdited, read, write,
+            defaultValue, commit, scope, onCommitted);
+
+    private void ConnectValidated<T>(FrameworkElement editor, Func<(bool Valid, T Value)> readEditor,
+        Action<T> writeEditor, Action<Action> onEdited,
+        Func<Configuration, T> read, Action<Configuration, T> write, Func<T> defaultValue = null, Func<T, bool> commit = null,
+        Configuration.PreferenceSession scope = null, Action onCommitted = null)
+    {
+        scope ??= preferenceSession;
+        defaultValue ??= () => scope.Default(read);
+        bool customCommit = commit != null;
+        commit ??= scope.Edit(read, write);
+        T saved = read(Configuration.GetConfiguration());
+        var reset = AddResetMenu(editor);
+        var comparer = EqualityComparer<T>.Default;
+
+        void Save(Func<(bool Valid, T Value)> readValue, bool resetting = false)
+        {
+            if (synchronizingSettings)
+            {
+                return;
+            }
+            var (valid, value) = readValue();
+            bool changed = false;
+            if (!valid)
+            {
+                ShowInvalidSetting();
+            }
+            else if (!comparer.Equals(saved, value) && TrySaveSetting(() => changed = commit(value)))
+            {
+                saved = read(Configuration.GetConfiguration());
+                if (changed)
+                {
+                    workspaceChanged = true;
+                    onCommitted?.Invoke();
+                    SetSettingsStatus(workspaceUnitChanged && ReferenceEquals(editor, cmbMeasurementUnit)
+                        && tabLeadInLeadOut.Visibility == Visibility.Visible
+                        ? SettingsText("Settings.ReopenForNewLeadUnits")
+                        : SettingsText("Settings.Saved"));
+                }
+            }
+            if (resetting || !valid || !comparer.Equals(saved, value))
+            {
+                synchronizingSettings = true;
+                try { writeEditor(saved); }
+                finally { synchronizingSettings = false; }
+            }
+            reset.IsEnabled = !comparer.Equals(saved, defaultValue());
+        }
+
+        reset.IsEnabled = !comparer.Equals(saved, defaultValue());
+        reset.Click += (sender, args) => Save(() => (true, defaultValue()), resetting: true);
+        onEdited(() => Save(readEditor));
+        refreshSettings.Add(editor, () =>
+        {
+            if (!customCommit)
+            {
+                commit = scope.Edit(read, write);
+            }
+            saved = read(Configuration.GetConfiguration());
+            writeEditor(saved);
+            reset.IsEnabled = !comparer.Equals(saved, defaultValue());
+        });
+    }
+
+    private MenuItem AddResetMenu(FrameworkElement editor)
+    {
+        var reset = new MenuItem();
+        AutomationProperties.SetAutomationId(reset, editor.Name + "Reset");
+        var menu = editor.ContextMenu;
+        if (menu == null)
+        {
+            menu = new ContextMenu();
+            if (editor is TextBox)
+            {
+                foreach (var command in new[] { ApplicationCommands.Undo, ApplicationCommands.Cut, ApplicationCommands.Copy,
+                    ApplicationCommands.Paste, ApplicationCommands.SelectAll })
+                {
+                    menu.Items.Add(new MenuItem { Command = command, CommandTarget = editor });
+                }
+            }
+            editor.ContextMenu = menu;
+        }
+        if (menu.Items.Count > 0)
+        {
+            menu.Items.Add(new Separator());
+        }
+        menu.Opened += (sender, args) => reset.Header = SettingsText("Settings.ResetToDefault");
+        reset.Header = SettingsText("Settings.ResetToDefault");
+        menu.Items.Add(reset);
+        return reset;
+    }
+
+    private void Check(CheckBox editor, Func<Configuration, bool> read, Action<Configuration, bool> write,
+        Configuration.PreferenceSession scope = null, Action onCommitted = null)
+    {
+        Connect(editor, () => editor.IsChecked == true, value => editor.IsChecked = value, save =>
+        {
+            editor.Checked += (sender, args) => save();
+            editor.Unchecked += (sender, args) => save();
+        }, read, write, scope: scope, onCommitted: onCommitted);
+    }
+
+    private void Text<T>(TextBox editor, Func<string, (bool Valid, T Value)> parse,
+        Func<Configuration, T> read, Action<Configuration, T> write,
+        Action<Action> onExternalEdit = null, Configuration.PreferenceSession scope = null,
+        Func<T> defaultValue = null, Action onCommitted = null)
+    {
+        ConnectValidated(editor, () => parse(editor.Text), value => editor.Text = Convert.ToString(value, CultureInfo.CurrentCulture), save =>
+        {
+            onExternalEdit?.Invoke(save);
+            editor.GotKeyboardFocus += (sender, args) => finishTextEdit = save;
+            editor.LostKeyboardFocus += (sender, args) =>
+            {
+                finishTextEdit = null;
+                save();
+            };
+            editor.PreviewKeyDown += (sender, args) =>
+            {
+                if (args.Key == Key.Enter && !editor.AcceptsReturn)
+                {
+                    save();
+                    args.Handled = true;
+                }
+            };
+        }, read, write, defaultValue, scope: scope, onCommitted: onCommitted);
+    }
+
+    private static (bool Valid, double Value) ReadNumber(string text, double minimum = 0, double maximum = double.MaxValue)
+    {
+        bool valid = TryReadNumber(text, out double value) && value >= minimum && value <= maximum;
+        return (valid, value);
+    }
+
+    private static bool TryReadNumber(string text, out double value) =>
+        double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out value) ||
+        double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentUICulture, out value) ||
+        double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value);
+
+    private void Number(TextBox editor, Func<Configuration, double> read, Action<Configuration, double> write,
+        double minimum = 0, double maximum = double.MaxValue, Configuration.PreferenceSession scope = null) =>
+        Text(editor, text => ReadNumber(text, minimum, maximum), read, write, scope: scope);
+
+    private void Choice<T>(ComboBox editor, Func<T> readEditor, Action<T> writeEditor, Func<Configuration, T> read,
+        Action<Configuration, T> write, Func<T> defaultValue = null, Func<T, bool> commit = null,
+        Configuration.PreferenceSession scope = null, Action onCommitted = null)
+    {
+        Connect(editor, readEditor, writeEditor, save => editor.SelectionChanged += (sender, args) =>
+        {
+            if (editor.SelectedIndex >= 0)
+            {
+                save();
+            }
+        }, read, write, defaultValue, commit, scope, onCommitted);
+    }
+
+    private void ApplyWorkspaceLanguage()
+    {
+        currentLanguage = Configuration.GetConfiguration().CurrentLanguage.ToString();
+        ApplyOptionLanguage(currentLanguage);
+        leadSettings.SetLanguangeDictionary();
+        synchronizingSettings = true;
+        try
+        {
+            method_26(Resources);
+            cmbLanguage.SelectedValue = currentLanguage;
+        }
+        finally { synchronizingSettings = false; }
+        UpdateWorkspaceResetHint();
+        foreach (Action translate in translateWorkspaceLabels) translate();
+        UpdateFilenamePreview();
+        WorkspaceLanguageChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void ConnectDisplaySettings()
+    {
+        Check(chkShowRuler, s => s.IsRulerVisible, (s, v) => s.IsRulerVisible = v);
+        Check(chkShowCrossHairLines, s => s.IsCrossHairLinesVisible, (s, v) => s.IsCrossHairLinesVisible = v);
+        Check(chkIsFillPartsDisplay, s => s.IsFillPartsWithColor, (s, v) => s.IsFillPartsWithColor = v);
+        Check(chkReverseZoom, s => s.IsReverseZoom, (s, v) => s.IsReverseZoom = v);
+        Number(txtPointRadius, s => s.PointRadius, (s, v) => s.PointRadius = v);
+        Text(txtZoomFactor, ReadPositiveInteger, s => s.ZoomFactor, (s, v) => s.ZoomFactor = v);
+        Choice(cmbRulerStyle, () => cmbRulerStyle.SelectedIndex == 0 ? CommonEnums.RulerStyle.Thin : CommonEnums.RulerStyle.Thick,
+            value => cmbRulerStyle.SelectedIndex = value == CommonEnums.RulerStyle.Thin ? 0 : 1,
+            s => s.RulerStyle, (s, v) => s.RulerStyle = v);
+        Choice(cmbLanguage, () => (CommonEnums.eLanguare)Enum.Parse(typeof(CommonEnums.eLanguare), (string)cmbLanguage.SelectedValue),
+            value => cmbLanguage.SelectedValue = value.ToString(), s => s.CurrentLanguage, (s, v) => s.CurrentLanguage = v,
+            onCommitted: ApplyWorkspaceLanguage);
+        Choice(cmbMeasurementUnit, () => (CommonEnums.eMeasurementUnit)cmbMeasurementUnit.SelectedIndex,
+            value => cmbMeasurementUnit.SelectedIndex = (int)value, s => s.MeasurementUnit, null,
+            () => CommonEnums.eMeasurementUnit.MM, unit =>
+            {
+                if (!preferenceSession.CommitUnit(unit))
+                {
+                    return false;
+                }
+                synchronizingSettings = true;
+                try
+                {
+                    foreach (Action refresh in refreshSettings.Values)
+                    {
+                        refresh();
+                    }
+                }
+                finally { synchronizingSettings = false; }
+                workspaceUnitChanged = true;
+                leadSettings.IsEnabled = false;
+                return true;
+            });
+        Text(txtExportDirectoryPath, ReadDirectory, s => s.ExportDirectoryPath, (s, v) => s.ExportDirectoryPath = v,
+            onExternalEdit: save => saveExportDirectory = save);
+        Text(txtNestFileLocation, ReadDirectory, s => s.SheetStockHoldingDirectoryPath, (s, v) => s.SheetStockHoldingDirectoryPath = v,
+            onExternalEdit: save => saveNestDirectory = save);
+        ConnectCanvasColors();
+    }
+
+    private static (bool Valid, int Value) ReadPositiveInteger(string text) =>
+        (int.TryParse(text, out int value) && value > 0, value);
+
+    private static (bool Valid, string Value) ReadDirectory(string value)
+    {
+        string path = value.Trim();
+        return Directory.Exists(path) ? (true, Path.GetFullPath(path)) : (false, path);
+    }
+
+    private void ConnectReportSettings()
+    {
+        Text(txtCustomerName, value => (true, value), s => s.PdfExportSettings.CustomerName, (s, v) => s.PdfExportSettings.CustomerName = v);
+        Connect(cpPdfNumberColor, () => cpPdfNumberColor.SelectedColor.GetValueOrDefault(), value => cpPdfNumberColor.SelectedColor = value,
+            save => cpPdfNumberColor.SelectedColorChanged += (sender, args) => save(),
+            s => s.PdfExportSettings.NumbersFillColor, (s, v) => s.PdfExportSettings.NumbersFillColor = v);
+        Connect(cpExcelNumberColor, () => cpExcelNumberColor.SelectedColor.GetValueOrDefault(), value => cpExcelNumberColor.SelectedColor = value,
+            save => cpExcelNumberColor.SelectedColorChanged += (sender, args) => save(),
+            s => s.ExcelExportSettings.NumbersFillColor, (s, v) => s.ExcelExportSettings.NumbersFillColor = v);
+        ConnectReportChecks();
+        var resetLogo = AddResetMenu(btnLogo);
+        resetLogo.IsEnabled = !string.IsNullOrEmpty(Configuration.GetConfiguration().PdfExportSettings.GetCustomerLogoLocalValue());
+        resetLogo.Click += (sender, args) => SaveWorkspaceLogo(null, resetLogo);
+        workspaceLogoReset = resetLogo;
+    }
+
+    private MenuItem workspaceLogoReset;
+    private Func<string, bool> commitLogo;
+
+    private void SaveWorkspaceLogo(BitmapSource image, MenuItem reset = null)
+    {
+        commitLogo ??= preferenceSession.Edit(s => s.PdfExportSettings.GetCustomerLogoLocalValue(), (s, v) => s.PdfExportSettings.CustomerLogo = v);
+        TrySaveSetting(() =>
+        {
+            string path = string.Empty;
+            if (image != null)
+            {
+                var encoder = new BmpBitmapEncoder();
+                encoder.Frames.Add(BitmapFrame.Create(image));
+                using var buffer = new MemoryStream();
+                encoder.Save(buffer);
+                byte[] bytes = buffer.ToArray();
+                using var hash = System.Security.Cryptography.SHA256.Create();
+                string id = BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-", "");
+                path = Path.Combine(ApplicationExtensions.PdfReportData(), "logo-" + id + ".bmp");
+                if (!File.Exists(path))
+                {
+                    AtomicUserFile.Update(path, () => AtomicUserFile.Replace(path, output => output.Write(bytes, 0, bytes.Length)));
+                }
+            }
+            if (commitLogo(path))
+            {
+                workspaceChanged = true;
+                SetSettingsStatus(SettingsText("Settings.Saved"));
+            }
+            imgLogo.Source = Configuration.GetConfiguration().PdfExportSettings.LoadLogoPreview();
+            (reset ?? workspaceLogoReset).IsEnabled = path.Length > 0;
+        });
+    }
+
+    private void ConnectSnapSettings()
+    {
+        ConnectSnapChecks();
+        RadioPair(rbAutomatic, rbShiftToAcquire, s => s.SnapPointSettings.IsAcquisitionModeAutomatic,
+            (s, v) => s.SnapPointSettings.IsAcquisitionModeAutomatic = v);
+        RadioPair(rbTrackOrthogonalOnly, rbTrackAllPolarAngles, s => s.SnapPointSettings.TrackOrthogonallyOnly,
+            (s, v) => s.SnapPointSettings.TrackOrthogonallyOnly = v);
+        Number(txtPolarDistance, s => s.SnapPointSettings.PolarDistance, (s, v) => s.SnapPointSettings.PolarDistance = v);
+        Connect(lbIncrementTrackAngles, () => EncodeAngles(lbIncrementTrackAngles.Items.Cast<double>()), encoded =>
+        {
+            lbIncrementTrackAngles.Items.Clear();
+            foreach (double value in DecodeAngles(encoded))
+            {
+                lbIncrementTrackAngles.Items.Add(value);
+            }
+        }, save => saveAngleList = save, s => EncodeAngles(s.SnapPointSettings.IncrementAngles),
+            (s, v) => s.SnapPointSettings.IncrementAngles = DecodeAngles(v));
+    }
+
+    private static string EncodeAngles(IEnumerable<double> angles) => string.Join(";", (angles ?? Enumerable.Empty<double>())
+        .Select(value => value.ToString("R", CultureInfo.InvariantCulture)));
+
+    private static List<double> DecodeAngles(string angles) => angles.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
+        .Select(value => double.Parse(value, CultureInfo.InvariantCulture)).ToList();
+
+    private void RadioPair(ToggleButton first, ToggleButton second, Func<Configuration, bool> read, Action<Configuration, bool> write)
+    {
+        if (first is RadioButton firstRadio && second is RadioButton secondRadio)
+        {
+            firstRadio.GroupName = secondRadio.GroupName = first.Name;
+        }
+        Connect(first, () => first.IsChecked == true, value =>
+        {
+            first.IsChecked = value;
+            second.IsChecked = !value;
+        }, save =>
+        {
+            first.Checked += (sender, args) => save();
+            second.Checked += (sender, args) => save();
+        }, read, write);
+        second.ContextMenu = first.ContextMenu;
+    }
+
+    private void ConnectCuttingSettings()
+    {
+        Check(chkAllowLeadInOutPointOutsideCanvas, s => s.AllowLeadOutsideSheet, (s, v) => s.AllowLeadOutsideSheet = v);
+        Connect(udLeadThickness, () => udLeadThickness.Value ?? 0, value => udLeadThickness.Value = value,
+            save => udLeadThickness.ValueChanged += (sender, args) => save(), s => s.LeadInOutThickness,
+            (s, v) => s.LeadInOutThickness = v);
+        Check(chkShowTopBevelObjects, s => s.ShowBevelTopObjects, (s, v) => s.ShowBevelTopObjects = v);
+        Check(chkShowSideBevelObjects, s => s.ShowBevelSideObjects, (s, v) => s.ShowBevelSideObjects = v);
+        Check(chkShowBottomBevelObjects, s => s.ShowBevelBottomObjects, (s, v) => s.ShowBevelBottomObjects = v);
+        Check(chkFillPartsWithColor, s => s.IsFillPartsWithColor, (s, v) => s.IsFillPartsWithColor = v);
+        RadioPair(chkNewTorchType, chkOldTorchType, s => s.IsNewTorch, (s, v) => s.IsNewTorch = v);
+
+        if (cuttingPreferenceSession == null)
+        {
+            chkManualLeadInput.IsEnabled = chkZeroLeadInOut.IsEnabled = chkUseOffsetFromDatabase.IsEnabled =
+                txtCuttingOffset.IsEnabled = cmbSimulationKurf.IsEnabled = false;
+            return;
+        }
+        Check(chkManualLeadInput, s => s.UseManualLeadInLeadOutSettings, (s, v) => s.UseManualLeadInLeadOutSettings = v, cuttingPreferenceSession);
+        Check(chkZeroLeadInOut, s => s.PipeZeroLeadInOut, (s, v) => s.PipeZeroLeadInOut = v, cuttingPreferenceSession);
+        Check(chkUseOffsetFromDatabase, s => !s.UseOffsetFromDatabase, (s, v) =>
+        {
+            s.UseOffsetFromDatabase = !v;
+            s.CuttingOffset = CatalogKerf(s);
+        }, cuttingPreferenceSession, () => refreshSettings[txtCuttingOffset]());
+        Text(txtCuttingOffset, value => ReadNumber(value), s => s.CuttingOffset, (s, v) => s.CuttingOffset = v,
+            scope: cuttingPreferenceSession, defaultValue: () => CatalogKerf(Configuration.GetConfiguration()));
+        Choice(cmbSimulationKurf, () => double.TryParse(((ComboBoxItem)cmbSimulationKurf.SelectedItem).Content.ToString(), out double value) ? value : -1,
+            value => SetSimulationKerfInEditor(value), s => s.SimulationKerfIsReal ? -1 : s.SimulationKerf, (s, v) =>
+            {
+                s.SimulationKerfIsReal = v < 0;
+                s.SimulationKerf = v;
+            }, scope: cuttingPreferenceSession);
+    }
+
+    private static double CatalogKerf(Configuration settings) =>
+        new SteelsCAM.Data.MaterialThickness().GetOffSetValueforSelectedThicknessId(settings.MaterialThicknessId);
+
+    private void ConnectLeadSettings(bool alternative)
+    {
+        int thicknessId = leadSettings.MaterialThicknessId;
+        var row = leadSettings.GetLeadRow(alternative);
+        if (row == null)
+        {
+            return;
+        }
+        var defaults = MaterialDataProvider.ReadPackagedLeadSettings(row, thicknessId) ?? LeadFormulaDefaults();
+        var boxes = WorkspaceLeadEditors(row, alternative);
+        foreach (var field in boxes)
+        {
+            TextBox box = field.Value;
+            var reset = AddResetMenu(box);
+            double defaultValue = defaults[field.Key];
+            double saved = TryReadNumber(box.Text, out double initial) ? initial : defaultValue;
+            reset.IsEnabled = !saved.Equals(defaultValue);
+
+            void Save(bool restoreDefault)
+            {
+                if (synchronizingSettings)
+                {
+                    return;
+                }
+                var (valid, value) = restoreDefault ? (true, defaultValue) : ReadLeadNumber(field.Key, box.Text);
+                if (!valid)
+                {
+                    ShowInvalidSetting();
+                }
+                else if (!saved.Equals(value))
+                {
+                    box.Text = value.ToString(CultureInfo.CurrentCulture);
+                    if (method_10() && TrySaveSetting(() =>
+                        MaterialDataProvider.SaveLeadSetting(row, thicknessId, field.Key, value, defaults)))
+                    {
+                        saved = value;
+                        PublishWorkspaceLeadValues();
+                        workspaceChanged = true;
+                        SetSettingsStatus(SettingsText("Settings.Saved"));
+                    }
+                }
+                box.Text = saved.ToString(CultureInfo.CurrentCulture);
+                reset.IsEnabled = !saved.Equals(defaultValue);
+            }
+
+            box.LostKeyboardFocus += (sender, args) => { finishTextEdit = null; Save(false); };
+            box.GotKeyboardFocus += (sender, args) => finishTextEdit = () => Save(false);
+            box.PreviewKeyDown += (sender, args) =>
+            {
+                if (args.Key == Key.Enter)
+                {
+                    Save(false);
+                    args.Handled = true;
+                }
+            };
+            reset.Click += (sender, args) => Save(true);
+            refreshLeadEditors.Add(() =>
+            {
+                saved = Convert.ToDouble(row[field.Key], CultureInfo.InvariantCulture);
+                box.Text = saved.ToString(CultureInfo.CurrentCulture);
+                reset.IsEnabled = !saved.Equals(defaultValue);
+            });
+        }
+    }
+
+    private Dictionary<string, TextBox> WorkspaceLeadEditors(DataRow row, bool alternative) => row.Table.Columns.Cast<DataColumn>()
+        .Where(column => column.DataType == typeof(double))
+        .ToDictionary(column => column.ColumnName,
+            column => (TextBox)leadSettings.FindName((alternative ? "txtAlter" : "txtDefault") + column.ColumnName));
+
+    private void RestoreWorkspaceLeadFormulas()
+    {
+        var standard = (MaterialDataSet.MaterialLeadSettingsRow)leadSettings.GetLeadRow(false);
+        var alternative = (MaterialDataSet.MaterialAlternativeLeadSettingsRow)leadSettings.GetLeadRow(true);
+        if (standard == null || alternative == null || workspaceUnitChanged)
+        {
+            return;
+        }
+        var standardEditors = WorkspaceLeadEditors(standard, false);
+        var alternativeEditors = WorkspaceLeadEditors(alternative, true);
+        var previous = standardEditors.Values.Concat(alternativeEditors.Values).ToDictionary(editor => editor, editor => editor.Text);
+        bool saved = false;
+        synchronizingSettings = true;
+        try
+        {
+            leadSettings.LoadCalculatedLeadValues();
+            if (!TryReadLeadValues(standardEditors, out var standardValues) ||
+                !TryReadLeadValues(alternativeEditors, out var alternativeValues))
+            {
+                ShowInvalidSetting();
+                return;
+            }
+            saved = method_10() && TrySaveSetting(() => MaterialDataProvider.SaveCalculatedLeadValues(
+                standard, alternative, leadSettings.MaterialThicknessId, standardValues, alternativeValues));
+            if (saved)
+            {
+                foreach (Action refresh in refreshLeadEditors) refresh();
+                PublishWorkspaceLeadValues();
+                workspaceChanged = true;
+                SetSettingsStatus(SettingsText("Settings.CalculatedLeadValuesSaved"));
+            }
+        }
+        finally
+        {
+            if (!saved)
+            {
+                foreach (var value in previous) value.Key.Text = value.Value;
+            }
+            synchronizingSettings = false;
+        }
+    }
+
+    private static (bool Valid, double Value) ReadLeadNumber(string key, string text) =>
+        ReadNumber(text, key.EndsWith("Angle", StringComparison.Ordinal) ? -360 : 0);
+
+    private static bool TryReadLeadValues(Dictionary<string, TextBox> editors, out Dictionary<string, double> values)
+    {
+        values = new Dictionary<string, double>(editors.Count);
+        foreach (var editor in editors)
+        {
+            var (valid, value) = ReadLeadNumber(editor.Key, editor.Value.Text);
+            if (!valid)
+            {
+                return false;
+            }
+            values.Add(editor.Key, value);
+        }
+        return true;
+    }
+
+    private void PublishWorkspaceLeadValues()
+    {
+        var active = Configuration.GetConfiguration();
+        active.DefaultLeadSettings.InitializeSettingsFromDB(leadSettings.MaterialThicknessId, false, active.IsLaserMachine);
+        active.AlternativeLeadSettings.InitializeSettingsFromDB(leadSettings.MaterialThicknessId, true, active.IsLaserMachine);
+    }
+
+    private IReadOnlyDictionary<string, double> LeadFormulaDefaults()
+    {
+        var formula = leadSettings.ReadLeadFormulaValues() ?? new LeadValues();
+        int digits = Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM ? 1 : 3;
+        return new Dictionary<string, double>
+        {
+            ["OuterLeadInLineAngle"] = Math.Round(formula.OuterLeadInAngle, digits),
+            ["OuterLeadInLineLength"] = Math.Round(formula.OuterLeadInLength, digits),
+            ["OuterLeadInArcRadius"] = Math.Round(formula.OuterLeadInArcRadius, digits),
+            ["OuterLeadInArcLength"] = Math.Round(formula.OuterLeadInArcLength, digits),
+            ["OuterLeadOutLineAngle"] = Math.Round(formula.OuterLeadOutAngle, digits),
+            ["OuterLeadOutLineLength"] = Math.Round(formula.OuterLeadOutLength, digits),
+            ["OuterLeadOutArcRadius"] = Math.Round(formula.OuterLeadOutArcRadius, digits),
+            ["OuterLeadOutArcLength"] = Math.Round(formula.OuterLeadOutArcLength, digits),
+            ["InnerLeadInLineAngle"] = Math.Round(formula.InnerLeadInAngle, digits),
+            ["InnerLeadInLineLength"] = Math.Round(formula.InnerLeadInLength, digits),
+            ["InnerLeadInArcRadius"] = Math.Round(formula.InnerLeadInArcRadius, digits),
+            ["InnerLeadInArcLength"] = Math.Round(formula.InnerLeadInArcLength, digits),
+            ["InnerLeadOutLineAngle"] = Math.Round(formula.InnerLeadOutAngle, digits),
+            ["InnerLeadOutLineLength"] = Math.Round(formula.InnerLeadOutLength, digits),
+            ["InnerLeadOutArcRadius"] = Math.Round(formula.InnerLeadOutArcRadius, digits),
+            ["InnerLeadOutArcLength"] = Math.Round(formula.InnerLeadOutArcLength, digits)
+        };
+    }
+
+    private void SetSimulationKerfInEditor(double value)
+    {
+        foreach (ComboBoxItem item in cmbSimulationKurf.Items)
+        {
+            bool numeric = double.TryParse(item.Content.ToString(), out double width);
+            if (numeric ? width.Equals(value) : value < 0)
+            {
+                cmbSimulationKurf.SelectedItem = item;
+                return;
+            }
+        }
+    }
+
+    private void ConnectTolerancesAndFiles()
+    {
+        Number(txtEssiTolerance, s => s.EssiCodeXYTolerance, (s, v) => s.EssiCodeXYTolerance = v.RoundToSmallPrecision(), double.Epsilon);
+        Number(txtConvertToArcsTolerance, s => s.ConvertToArcsTolerance, (s, v) => s.ConvertToArcsTolerance = v, double.Epsilon);
+        Number(txtDetectErrorTolerance, s => s.ToleranceValue, (s, v) => s.ToleranceValue = v, double.Epsilon);
+        Number(txtReduceNodesTolerance, s => s.ReduceNodesTolerance, (s, v) => s.ReduceNodesTolerance = v, double.Epsilon);
+        Number(txtCAxis, s => s.PipeCAxis, (s, v) => s.PipeCAxis = v, -90, 450);
+        Number(txtDAxisMinvalue, s => s.PipeMinDAxis, (s, v) => s.PipeMinDAxis = v, double.MinValue);
+        Number(txtDAxisMaxvalue, s => s.PipeMaxDAxis, (s, v) => s.PipeMaxDAxis = v, double.MinValue);
+        if (cuttingPreferenceSession != null)
+        {
+            Number(txtDAIBValue, s => s.DAngleIncreaseByValue, (s, v) => s.DAngleIncreaseByValue = v,
+                double.Epsilon, scope: cuttingPreferenceSession);
+            Check(chkMergeLinesHavingSameDangle, s => s.MergeLinesHavingSameDAngle,
+                (s, v) => s.MergeLinesHavingSameDAngle = v, cuttingPreferenceSession);
+        }
+        else
+        {
+            txtDAIBValue.IsEnabled = chkMergeLinesHavingSameDangle.IsEnabled = false;
+        }
+        Number(txtSegmentLength, s => s.PipeSegmentLength, (s, v) => s.PipeSegmentLength = v, double.Epsilon);
+        Check(chkAddNumberCounterForFileName, s => s.PdfExportSettings.IsAddNumberCounterForFileName,
+            (s, v) => s.PdfExportSettings.IsAddNumberCounterForFileName = v, onCommitted: UpdateFilenamePreview);
+        Check(chkExcludeFirstfileFromCounting, s => s.PdfExportSettings.IsExcludeFirstFileFromCounting,
+            (s, v) => s.PdfExportSettings.IsExcludeFirstFileFromCounting = v, onCommitted: UpdateFilenamePreview);
+        Text(txtFileCounter, ReadPositiveInteger, s => s.PdfExportSettings.FileCounterV7,
+            (s, v) => s.PdfExportSettings.FileCounterV7 = v, onCommitted: UpdateFilenamePreview);
+        Text(txtSymbolBetweenFileNameAndNumber, text => (text.IndexOfAny(Path.GetInvalidFileNameChars()) < 0, text.Trim()),
+            s => s.PdfExportSettings.SymbolBetweenFileNameAndNumber ?? string.Empty,
+            (s, v) => s.PdfExportSettings.SymbolBetweenFileNameAndNumber = v, onCommitted: UpdateFilenamePreview);
+    }
+
+    private void ConnectCanvasColors()
+    {
+        CanvasColor(cpDwColor, "Drawing", s => s.DrawingColor, (s, v) => s.DrawingColor = v);
+        CanvasColor(cpBGColor, "Background", s => s.BackgroundColor, (s, v) => s.BackgroundColor = v);
+        CanvasColor(cpSelColor, "Selection", s => s.SelectedObjectColor, (s, v) => s.SelectedObjectColor = v);
+        CanvasColor(cpMarColor, "Marking", s => s.MarkingColor, (s, v) => s.MarkingColor = v);
+        CanvasColor(cpOpenShapeColor, "OpenShape", s => s.OpenShapeColor, (s, v) => s.OpenShapeColor = v);
+        CanvasColor(cpToolPathColor, "ToolPath", s => s.ToolPathColor, (s, v) => s.ToolPathColor = v);
+        CanvasColor(cpRemnantColor, "Remnant", s => s.RemnantColor, (s, v) => s.RemnantColor = v);
+        CanvasColor(cpInvalidRemnantColor, "InvalidRemnant", s => s.InvalidRemnantColor, (s, v) => s.InvalidRemnantColor = v);
+        CanvasColor(cpSnapPointColor, "SnapPoint", s => s.SnapPointColor, (s, v) => s.SnapPointColor = v);
+        CanvasColor(cpAcquiredSnapPointColor, "AcquiredSnapPoint", s => s.AcquiredSnapPointColor, (s, v) => s.AcquiredSnapPointColor = v);
+        CanvasColor(cpTrackLineColor, "TrackingLine", s => s.TrackLineColor, (s, v) => s.TrackLineColor = v);
+        CanvasColor(cpLeadInColor, "LeadIn", s => s.LeadInColor, (s, v) => s.LeadInColor = v);
+        CanvasColor(cpLeadOutColor, "LeadOut", s => s.LeadOutColor, (s, v) => s.LeadOutColor = v);
+        CanvasColor(cpDimensionColor, "Dimension", s => s.DimensionColor, (s, v) => s.DimensionColor = v);
+        CanvasColor(cpGuideLineColor, "GuideLine", s => s.GuideLineColor, (s, v) => s.GuideLineColor = v);
+        CanvasColor(cpPiercingHoleColor, "Piercing", s => s.PiercingHoleColor, (s, v) => s.PiercingHoleColor = v);
+        CanvasColor(cpBevelPiercingHoleColor, "BevelPiercing", s => s.BevelPiercingHoleColor, (s, v) => s.BevelPiercingHoleColor = v);
+        CanvasColor(cpZeroPiercingHoleColor, "ZeroPiercing", s => s.ZeroPiercingHoleColor, (s, v) => s.ZeroPiercingHoleColor = v);
+        CanvasColor(cpCrossHairLinesColor, "CrossHairLines", s => s.CrossHairLinesColor, (s, v) => s.CrossHairLinesColor = v);
+        CanvasColor(cpTopBevelColor, "TopBevel", s => s.TopBevelColor, (s, v) => s.TopBevelColor = v);
+        CanvasColor(cpBottomBevelColor, "BottomBevel", s => s.BottomBevelColor, (s, v) => s.BottomBevelColor = v);
+        CanvasColor(cpCutEdgeColor, "CutEdge", s => s.CutEdgeColor, (s, v) => s.CutEdgeColor = v);
+        CanvasColor(cpNotCutEdgeColor, "NotCutEdge", s => s.NotCutEdgeColor, (s, v) => s.NotCutEdgeColor = v);
+    }
+
+    private void ConnectReportChecks()
+    {
+        Check(chbIsFillColorAllowed, s => s.PdfExportSettings.IsFillColorAllowed, (s, v) => s.PdfExportSettings.IsFillColorAllowed = v);
+        Check(chbIsDrawToolPathAllowed, s => s.PdfExportSettings.IsDrawToolPathAllowed, (s, v) => s.PdfExportSettings.IsDrawToolPathAllowed = v);
+        Check(chbIsAddNumbersAllowed, s => s.PdfExportSettings.IsAddNumbersAllowed, (s, v) => s.PdfExportSettings.IsAddNumbersAllowed = v);
+        Check(chbShowCost, s => s.PdfExportSettings.ShowCuttingCost, (s, v) => s.PdfExportSettings.ShowCuttingCost = v);
+        Check(chbTotalCutList, s => s.PdfExportSettings.ShowTotalCutList, (s, v) => s.PdfExportSettings.ShowTotalCutList = v);
+        Check(chbShowExtraCutting, s => s.PdfExportSettings.ShowExtraCutting, (s, v) => s.PdfExportSettings.ShowExtraCutting = v);
+        Check(chbShowOnlyLeadGeneratedObjects, s => s.PdfExportSettings.ShowOnlyLeadGeneratedParts ?? true, (s, v) => s.PdfExportSettings.ShowOnlyLeadGeneratedParts = v);
+        Check(chbSavePdfSeparately, s => s.PdfExportSettings.SavePdfSeparately, (s, v) => s.PdfExportSettings.SavePdfSeparately = v);
+        Check(chbShowPartBarcode, s => s.PdfExportSettings.ShowPartBarcodeCode, (s, v) => s.PdfExportSettings.ShowPartBarcodeCode = v);
+        Check(chbPartCuttingTime, s => s.PdfExportSettings.ShowPartCuttingTime ?? true, (s, v) => s.PdfExportSettings.ShowPartCuttingTime = v);
+        Check(chbLeadInOutTime, s => s.PdfExportSettings.ShowLeadInOutCuttingTime ?? true, (s, v) => s.PdfExportSettings.ShowLeadInOutCuttingTime = v);
+        Check(chbRapidTraverseTime, s => s.PdfExportSettings.ShowRapidTraverseTime ?? true, (s, v) => s.PdfExportSettings.ShowRapidTraverseTime = v);
+        Check(chbPdfShowTotalJobList, s => s.PdfExportSettings.ShowTotalJobList, (s, v) => s.PdfExportSettings.ShowTotalJobList = v);
+        Check(chbExIsFillColorAllowed, s => s.ExcelExportSettings.IsFillColorAllowed, (s, v) => s.ExcelExportSettings.IsFillColorAllowed = v);
+        Check(chbExIsDrawToolPathAllowed, s => s.ExcelExportSettings.IsDrawToolPathAllowed, (s, v) => s.ExcelExportSettings.IsDrawToolPathAllowed = v);
+        Check(chbExIsAddNumbersAllowed, s => s.ExcelExportSettings.IsAddNumbersAllowed, (s, v) => s.ExcelExportSettings.IsAddNumbersAllowed = v);
+        Check(chbExShowCost, s => s.ExcelExportSettings.ShowCuttingCost, (s, v) => s.ExcelExportSettings.ShowCuttingCost = v);
+        Check(chbExTotalCutList, s => s.ExcelExportSettings.ShowTotalCutList, (s, v) => s.ExcelExportSettings.ShowTotalCutList = v);
+        Check(chbExShowExtraCutting, s => s.ExcelExportSettings.ShowExtraCutting, (s, v) => s.ExcelExportSettings.ShowExtraCutting = v);
+        Check(chbExShowOnlyLeadGeneratedObjects, s => s.ExcelExportSettings.ShowOnlyLeadGeneratedParts ?? true, (s, v) => s.ExcelExportSettings.ShowOnlyLeadGeneratedParts = v);
+        Check(chbExShowPartBarcode, s => s.ExcelExportSettings.ShowPartBarcodeCode, (s, v) => s.ExcelExportSettings.ShowPartBarcodeCode = v);
+        Check(chbExPartCuttingTime, s => s.ExcelExportSettings.ShowPartCuttingTime ?? true, (s, v) => s.ExcelExportSettings.ShowPartCuttingTime = v);
+        Check(chbExLeadInOutTime, s => s.ExcelExportSettings.ShowLeadInOutCuttingTime ?? true, (s, v) => s.ExcelExportSettings.ShowLeadInOutCuttingTime = v);
+        Check(chbExRapidTraverseTime, s => s.ExcelExportSettings.ShowRapidTraverseTime ?? true, (s, v) => s.ExcelExportSettings.ShowRapidTraverseTime = v);
+        Check(chbExShowTotalJobList, s => s.ExcelExportSettings.ShowTotalJobList, (s, v) => s.ExcelExportSettings.ShowTotalJobList = v);
+        Check(chbSaveExcelSeparately, s => s.ExcelExportSettings.SavePdfSeparately, (s, v) => s.ExcelExportSettings.SavePdfSeparately = v);
+    }
+
+    private void ConnectSnapChecks()
+    {
+        Check(cbVertexSnapPoint, s => s.SnapPointSettings.VertexSnapPointEnable, (s, v) => s.SnapPointSettings.VertexSnapPointEnable = v);
+        Check(cbMidSnapPoint, s => s.SnapPointSettings.MidPointSnapPointEnable, (s, v) => s.SnapPointSettings.MidPointSnapPointEnable = v);
+        Check(cbIntersectSnapPoint, s => s.SnapPointSettings.IntersectSnapPointEnable, (s, v) => s.SnapPointSettings.IntersectSnapPointEnable = v);
+        Check(cbCenterSnapPoint, s => s.SnapPointSettings.CenterSnapPointEnable, (s, v) => s.SnapPointSettings.CenterSnapPointEnable = v);
+        Check(cbQuadrantSnapPoint, s => s.SnapPointSettings.QuadrantSnapPointEnable, (s, v) => s.SnapPointSettings.QuadrantSnapPointEnable = v);
+        Check(cbDivisionSnapPoint, s => s.SnapPointSettings.DivisionSnapPointEnable, (s, v) => s.SnapPointSettings.DivisionSnapPointEnable = v);
+        Check(cbPerpendicularSnapPoint, s => s.SnapPointSettings.PerpendicularSnapPointEnable, (s, v) => s.SnapPointSettings.PerpendicularSnapPointEnable = v);
+        Check(cbTangentSnapPoint, s => s.SnapPointSettings.TangentSnapPointEnable, (s, v) => s.SnapPointSettings.TangentSnapPointEnable = v);
+        Check(cbNearestSnapPoint, s => s.SnapPointSettings.NearestSnapPointEnable, (s, v) => s.SnapPointSettings.NearestSnapPointEnable = v);
+        Check(cbNodeSnapPoint, s => s.SnapPointSettings.NodeSnapPointEnable, (s, v) => s.SnapPointSettings.NodeSnapPointEnable = v);
+        Check(cbTemporaryTrackSnapPoint, s => s.SnapPointSettings.TemporaryTrackSnapPointEnable, (s, v) => s.SnapPointSettings.TemporaryTrackSnapPointEnable = v);
+        Check(cbExtensionSnapPoint, s => s.SnapPointSettings.ExtensionSnapPointEnable, (s, v) => s.SnapPointSettings.ExtensionSnapPointEnable = v);
+    }
+}

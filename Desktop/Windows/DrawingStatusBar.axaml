@@ -1,0 +1,112 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SteelsCAM.Desktop.DrawingStatusBar" UseLayoutRounding="True">
+  <UserControl.Resources>
+    <StreamGeometry x:Key="ZoomWindowGlyph">M 2,6 V 2 H 6 M 10,2 H 14 V 6 M 14,10 V 14 H 10 M 6,14 H 2 V 10 M 6,8 H 10 M 8,6 V 10</StreamGeometry>
+    <StreamGeometry x:Key="FitToWindowGlyph">M 6,2 H 2 V 6 M 10,2 H 14 V 6 M 14,10 V 14 H 10 M 6,14 H 2 V 10 M 5,5 H 11 V 11 H 5 Z</StreamGeometry>
+    <StreamGeometry x:Key="ZoomOutGlyph">M 11,6.5 A 4.5,4.5 0 1 1 2,6.5 A 4.5,4.5 0 1 1 11,6.5 Z M 10,10 L 14,14 M 4.5,6.5 H 8.5</StreamGeometry>
+    <StreamGeometry x:Key="ZoomInGlyph">M 11,6.5 A 4.5,4.5 0 1 1 2,6.5 A 4.5,4.5 0 1 1 11,6.5 Z M 10,10 L 14,14 M 4.5,6.5 H 8.5 M 6.5,4.5 V 8.5</StreamGeometry>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector="TextBlock.coordinate">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
+      <Setter Property="FontFamily" Value="Consolas" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="MinWidth" Value="49" />
+      <Setter Property="TextAlignment" Value="Right" />
+    </Style>
+    <Style Selector="StackPanel#coordinates">
+      <Setter Property="Grid.RowSpan" Value="2" />
+    </Style>
+    <Style Selector=":is(UserControl).narrow StackPanel#coordinates">
+      <Setter Property="Grid.RowSpan" Value="1" />
+    </Style>
+    <Style Selector="TextBox#lblOperationStatus">
+      <Setter Property="Grid.Column" Value="1" />
+    </Style>
+    <Style Selector=":is(UserControl).narrow TextBox#lblOperationStatus">
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.ColumnSpan" Value="3" />
+    </Style>
+    <Style Selector="Grid#canvasZoomToolbar">
+      <Setter Property="Grid.Column" Value="2" />
+      <Setter Property="Grid.RowSpan" Value="2" />
+    </Style>
+    <Style Selector=":is(UserControl).narrow Grid#canvasZoomToolbar">
+      <Setter Property="Grid.Row" Value="2" />
+      <Setter Property="Grid.RowSpan" Value="1" />
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.ColumnSpan" Value="3" />
+    </Style>
+    <Style Selector=":is(Button).zoom-button">
+      <Setter Property="Width" Value="32" />
+      <Setter Property="Height" Value="32" />
+      <Setter Property="Margin" Value="0,0,4,0" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+      <Setter Property="ToolTip.Placement" Value="Top" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border x:Name="Frame" CornerRadius="4" BorderThickness="1"
+                  Background="{DynamicResource ThemeRaised}" BorderBrush="{DynamicResource ThemeBorder}">
+            <Path Data="{TemplateBinding Content}" Width="15" Height="15" Stretch="Uniform"
+                  HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="{TemplateBinding Foreground}"
+                  StrokeThickness="1.45" StrokeLineCap="Round" StrokeJoin="Round" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector=":is(Button).zoom-button:pointerover /template/ Border#Frame">
+      <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
+    </Style>
+    <Style Selector=":is(Button).zoom-button:pressed /template/ Border#Frame">
+      <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+    </Style>
+    <Style Selector=":is(Button).zoom-button:focus-visible /template/ Border#Frame">
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
+    </Style>
+    <Style Selector=":is(Button).zoom-button:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeDisabled}" />
+    </Style>
+    <Style Selector="RepeatButton.zoom-button">
+      <Setter Property="ClickMode" Value="Press" />
+    </Style>
+    <Style Selector=":is(UserControl).compact :is(Button).zoom-button">
+      <Setter Property="Width" Value="44" />
+      <Setter Property="Height" Value="44" />
+    </Style>
+  </UserControl.Styles>
+  <Border Name="statusBarBorder" BorderThickness="0,1,0,0"
+          BorderBrush="{DynamicResource ThemeBorder}" Background="{DynamicResource ThemeSurface}">
+    <Grid Name="gridStatusBar" MinHeight="34" Margin="8,3,5,3" RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*,Auto">
+      <StackPanel Name="coordinates" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
+        <TextBlock Text="X" Foreground="{DynamicResource ThemeMuted}" VerticalAlignment="Center" />
+        <TextBlock Name="lblCanvasCordX" Text="0" Margin="3,0,7,0" Classes="coordinate" />
+        <TextBlock Text="Y" Foreground="{DynamicResource ThemeMuted}" VerticalAlignment="Center" />
+        <TextBlock Name="lblCanvasCordY" Text="0" Margin="3,0,6,0" Classes="coordinate" />
+        <TextBlock Name="CanvasCoordinateUnit" Text="mm" Foreground="{DynamicResource ThemeMuted}" VerticalAlignment="Center" />
+      </StackPanel>
+      <TextBox Name="lblOperationStatus" AutomationProperties.AutomationId="lblOperationStatus" IsVisible="False" Classes="application-dialog"
+               Padding="3,2" MinHeight="0" MaxHeight="56" Margin="4,0" VerticalAlignment="Center"
+               IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+               Foreground="{DynamicResource ThemeAccent}" FontSize="12" Background="Transparent" BorderThickness="0"
+               ScrollViewer.VerticalScrollBarVisibility="Auto" />
+      <Grid Name="canvasZoomToolbar" HorizontalAlignment="Right" VerticalAlignment="Center" ColumnDefinitions="Auto,Auto,Auto,Auto,Auto">
+        <TextBlock Name="CanvasZoomReadout" AutomationProperties.AutomationId="CanvasZoomReadout" Margin="0,0,8,0" MinWidth="42" TextAlignment="Right"
+                   VerticalAlignment="Center" Foreground="{DynamicResource ThemeMuted}" FontSize="11" Text="100%" />
+        <Button Name="stbtnZoomWindow" Grid.Column="1" Classes="zoom-button"
+                AutomationProperties.AutomationId="stbtnZoomWindow" AutomationProperties.Name="{DynamicResource ZoomWindow}" ToolTip.Tip="{DynamicResource ZoomWindow}"
+                Content="{StaticResource ZoomWindowGlyph}" />
+        <Button Name="stbtnFitToWindow" Grid.Column="2" Classes="zoom-button"
+                AutomationProperties.AutomationId="stbtnFitToWindow" AutomationProperties.Name="{DynamicResource FitToWindow}" ToolTip.Tip="{DynamicResource FitToWindow}"
+                Content="{StaticResource FitToWindowGlyph}" />
+        <RepeatButton Name="btnZoomWindowZoomOut" Grid.Column="3" Classes="zoom-button"
+                      AutomationProperties.AutomationId="btnZoomWindowZoomOut" AutomationProperties.Name="{DynamicResource ZoomOut}" ToolTip.Tip="{DynamicResource ZoomOut}"
+                      Content="{StaticResource ZoomOutGlyph}" />
+        <RepeatButton Name="btnZoomWindowZoomIn" Grid.Column="4" Classes="zoom-button"
+                      AutomationProperties.AutomationId="btnZoomWindowZoomIn" AutomationProperties.Name="{DynamicResource ZoomIn}" ToolTip.Tip="{DynamicResource ZoomIn}"
+                      Content="{StaticResource ZoomInGlyph}" />
+        <TextBlock Name="lblCadPopupStatus" IsVisible="False" />
+      </Grid>
+    </Grid>
+  </Border>
+</UserControl>

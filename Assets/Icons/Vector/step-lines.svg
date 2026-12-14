@@ -1,0 +1,10 @@
+<!-- librecad: line_ortho_rel -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72.248892 72.248892">
+  <path d="m4.607312 5.231345h62.682362v62.687038h-62.682362z" fill="none" stroke="currentColor" opacity="0" stroke-linecap="square" stroke-width="0.77274705" />
+  <path d="m43.358286 10.532114v54.18667" fill="none" stroke="currentColor" stroke-width="3.1789512" />
+  <path d="m63.64664 52.376844h-54.1866705" fill="none" stroke="currentColor" stroke-width="3.1789512" />
+  <path d="m44.069126 42.705499a9.0311117 9.0311117 0 0 1 9.031112 9.031111h-9.031112z" fill="currentColor" opacity="0.58" />
+  <path d="m44.069126 42.705499a9.0311117 9.0311117 0 0 1 9.031112 9.031111h-9.031112z" fill="none" stroke="currentColor" stroke-width="3.1789512" stroke-dashoffset="8" stroke-linecap="square" />
+  <path d="M37.944872000000004,52.452637 A5.644445,5.644445 0 1 0 49.233762,52.452637 A5.644445,5.644445 0 1 0 37.944872000000004,52.452637 Z" fill="currentColor" opacity="0.58" />
+  <path d="M37.944872000000004,52.452637 A5.644445,5.644445 0 1 0 49.233762,52.452637 A5.644445,5.644445 0 1 0 37.944872000000004,52.452637 Z" fill="none" stroke="currentColor" stroke-width="3.1789512" stroke-dashoffset="8" stroke-linecap="square" />
+</svg>

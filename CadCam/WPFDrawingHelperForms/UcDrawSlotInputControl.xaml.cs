@@ -1,0 +1,398 @@
+using System;
+using System.CodeDom.Compiler;
+using System.Diagnostics;
+using System.Windows;
+using System.Windows.Input;
+using System.Windows.Markup;
+using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base;
+
+namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
+
+public partial class UcDrawSlotInputControl : UcDrawingInputControlBase, IComponentConnector
+{
+	private UnitPointProperty unitPointProperty_0;
+
+	private DoubleProperty doubleProperty_0;
+
+	private DoubleProperty doubleProperty_1;
+
+	private bool bool_0;
+
+	public UnitPointProperty StartPoint
+	{
+		get
+		{
+			return unitPointProperty_0;
+		}
+		private set
+		{
+			unitPointProperty_0 = value;
+			OnPropertyChanged("StartPoint");
+		}
+	}
+
+	public DoubleProperty SlotWidth
+	{
+		get
+		{
+			return doubleProperty_0;
+		}
+		private set
+		{
+			doubleProperty_0 = value;
+			OnPropertyChanged("SlotWidth");
+		}
+	}
+
+	public DoubleProperty SlotHeight
+	{
+		get
+		{
+			return doubleProperty_1;
+		}
+		private set
+		{
+			doubleProperty_1 = value;
+			OnPropertyChanged("SlotHeight");
+		}
+	}
+
+	private UcDrawSlotInputControl()
+	{
+		InitializeComponent();
+	}
+
+	public UcDrawSlotInputControl(CommandEnums.CommandStatusExtended commandStatusExtended_0)
+	{
+		InitializeComponent();
+		InitializeDrawingInputControl(commandStatusExtended_0);
+		DataContext = this;
+	}
+
+	private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
+	{
+		txtStartPointX.Focus();
+	}
+
+	private void txtStartPointX_LostFocus(object sender, RoutedEventArgs e)
+	{
+		method_7();
+	}
+
+	private void txtStartPointY_LostFocus(object sender, RoutedEventArgs e)
+	{
+		method_8();
+	}
+
+	private void txtWidth_LostFocus(object sender, RoutedEventArgs e)
+	{
+		method_9();
+	}
+
+	private void txtHeight_LostFocus(object sender, RoutedEventArgs e)
+	{
+		method_10();
+	}
+
+	protected override void InitializeDrawingInputControl(CommandEnums.CommandStatusExtended commandStatus)
+	{
+		method_0();
+		UpdateControl(commandStatus);
+	}
+
+	public override void OnKeyDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject, Key key)
+	{
+		if (key != Key.Return && key != Key.Return)
+		{
+			return;
+		}
+		switch (commandStatus)
+		{
+		case CommandEnums.CommandStatusExtended.Step2:
+		{
+			FrameworkElement focusedElement2 = GetFocusedElement();
+			if (focusedElement2 == null)
+			{
+				break;
+			}
+			if (focusedElement2.Equals(txtWidth))
+			{
+				MoveFocus(txtWidth, txtHeight, method_5());
+				if (SlotWidth.Status == CommandEnums.InputPropertyStatus.Locked)
+				{
+					MoveFocus(txtHeight, null);
+					SlotHeight.SetStatus(CommandEnums.InputPropertyStatus.Locked);
+				}
+			}
+			else if (focusedElement2.Equals(txtHeight))
+			{
+				MoveFocus(txtHeight, null);
+				if (SlotHeight.Status == CommandEnums.InputPropertyStatus.Locked)
+				{
+					SlotWidth.SetStatus(CommandEnums.InputPropertyStatus.Locked);
+				}
+			}
+			break;
+		}
+		case CommandEnums.CommandStatusExtended.None:
+		case CommandEnums.CommandStatusExtended.Step1:
+		{
+			FrameworkElement focusedElement = GetFocusedElement();
+			if (focusedElement == null)
+			{
+				break;
+			}
+			if (focusedElement.Equals(txtStartPointX))
+			{
+				MoveFocus(txtStartPointX, txtStartPointY, method_3());
+				if (StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked)
+				{
+					MoveFocus(txtStartPointY, txtWidth);
+					StartPoint.SetPointYStatus(CommandEnums.InputPropertyStatus.Locked);
+				}
+			}
+			else if (focusedElement.Equals(txtStartPointY))
+			{
+				MoveFocus(txtStartPointY, txtWidth, method_4());
+				if (StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked)
+				{
+					StartPoint.SetPointXStatus(CommandEnums.InputPropertyStatus.Locked);
+				}
+			}
+			break;
+		}
+		}
+	}
+
+	public override void OnMouseLeftButtonDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
+	{
+		StartPoint.SetPoint(mousePoint.XWhole, mousePoint.YWhole);
+		UpdateControl(commandStatus);
+	}
+
+	public override void OnCompleteAndRepeateNew(CommandEnums.CommandStatusExtended commandStatus)
+	{
+		method_0();
+		UpdateControl(commandStatus);
+	}
+
+	public override UnitPoint GetMousePoint(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
+	{
+		switch (commandStatus)
+		{
+		case CommandEnums.CommandStatusExtended.Step2:
+			if (drawingObject == null)
+			{
+				return mousePoint;
+			}
+			if (!(drawingObject.ShapeParam is OvalParameter ovalParameter))
+			{
+				return mousePoint;
+			}
+			if (SlotWidth.Status == CommandEnums.InputPropertyStatus.Locked && SlotHeight.Status == CommandEnums.InputPropertyStatus.Locked)
+			{
+				mousePoint = new UnitPoint(StartPoint.Point.X + SlotWidth.Value, StartPoint.Point.Y + SlotHeight.Value);
+			}
+			else if (SlotWidth.Status == CommandEnums.InputPropertyStatus.Locked && SlotHeight.Status == CommandEnums.InputPropertyStatus.Unlocked)
+			{
+				mousePoint = new UnitPoint(StartPoint.Point.X + SlotWidth.Value, mousePoint.Y);
+				SlotHeight.SetValue(StartPoint.Point.Y + Math.Abs(mousePoint.Y));
+			}
+			else if (SlotWidth.Status == CommandEnums.InputPropertyStatus.Unlocked && SlotHeight.Status == CommandEnums.InputPropertyStatus.Locked)
+			{
+				mousePoint = new UnitPoint(mousePoint.X, StartPoint.Point.Y + SlotHeight.Value);
+				SlotWidth.SetValue(StartPoint.Point.X + Math.Abs(mousePoint.X));
+			}
+			else
+			{
+				SlotWidth.SetValue(ovalParameter.Width);
+				SlotHeight.SetValue(ovalParameter.Height);
+			}
+			break;
+		case CommandEnums.CommandStatusExtended.None:
+		case CommandEnums.CommandStatusExtended.Step1:
+			StartPoint.SetPoint(mousePoint.XWhole, mousePoint.YWhole);
+			mousePoint = StartPoint.Point;
+			break;
+		}
+		SelectAllText(GetFocusedElement());
+		return mousePoint;
+	}
+
+	public override bool CanStartOnKeyDown()
+	{
+		if (StartPoint.Status.XStatus != CommandEnums.InputPropertyStatus.Locked && StartPoint.Status.YStatus != CommandEnums.InputPropertyStatus.Locked)
+		{
+			return false;
+		}
+		return true;
+	}
+
+	public override bool CanCompleteOnKeyDown()
+	{
+		if (SlotWidth.Status != CommandEnums.InputPropertyStatus.Locked && SlotHeight.Status != CommandEnums.InputPropertyStatus.Locked)
+		{
+			return false;
+		}
+		return true;
+	}
+
+	protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
+	{
+		method_2(bool_1: true);
+		method_1(Visibility.Collapsed);
+		switch (commandStatus)
+		{
+		case CommandEnums.CommandStatusExtended.Step1:
+			SetControlsVisibility(Visibility.Visible, txtStartPointX, txtStartPointY);
+			SetFocus(txtStartPointX);
+			break;
+		case CommandEnums.CommandStatusExtended.Step2:
+			method_1(Visibility.Visible);
+			EnableDisableControls(false, txtStartPointX, txtStartPointY);
+			SetFocus(txtWidth);
+			break;
+		}
+	}
+
+	private void method_0()
+	{
+		if (StartPoint == null)
+		{
+			StartPoint = new UnitPointProperty(txtStartPointX, txtStartPointY);
+		}
+		else
+		{
+			StartPoint.ResetStatus();
+		}
+		if (SlotWidth == null)
+		{
+			SlotWidth = new DoubleProperty(txtWidth);
+		}
+		else
+		{
+			SlotWidth.ResetStatus();
+		}
+		if (SlotHeight == null)
+		{
+			SlotHeight = new DoubleProperty(txtHeight);
+		}
+		else
+		{
+			SlotHeight.ResetStatus();
+		}
+	}
+
+	private void method_1(Visibility visibility_0)
+	{
+		txtStartPointX.Visibility = visibility_0;
+		txtStartPointY.Visibility = visibility_0;
+		txtWidth.Visibility = visibility_0;
+		txtHeight.Visibility = visibility_0;
+		Visibility = visibility_0;
+	}
+
+	private void method_2(bool bool_1)
+	{
+		txtStartPointX.IsEnabled = bool_1;
+		txtStartPointY.IsEnabled = bool_1;
+		txtWidth.IsEnabled = bool_1;
+		txtHeight.IsEnabled = bool_1;
+	}
+
+	private bool method_3()
+	{
+		if (!IsLostFocusEligible(txtStartPointX))
+		{
+			return false;
+		}
+		double double_ = txtStartPointX.Text.ConvertToDoubleSafe();
+		if ((unitPointProperty_0.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || unitPointProperty_0.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.X.EqualsInPrecision4(double_))
+		{
+			return true;
+		}
+		return false;
+	}
+
+	private bool method_4()
+	{
+		if (!IsLostFocusEligible(txtStartPointY))
+		{
+			return false;
+		}
+		double double_ = txtStartPointY.Text.ConvertToDoubleSafe();
+		if ((StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.Y.EqualsInPrecision4(double_))
+		{
+			return true;
+		}
+		return false;
+	}
+
+	private bool method_5()
+	{
+		if (!IsLostFocusEligible(txtWidth))
+		{
+			return false;
+		}
+		double double_ = txtWidth.Text.ConvertToDoubleSafe();
+		if ((SlotWidth.Status == CommandEnums.InputPropertyStatus.Unlocked || SlotWidth.Status == CommandEnums.InputPropertyStatus.Locked) && !SlotWidth.Value.EqualsInPrecision4(double_))
+		{
+			return true;
+		}
+		return false;
+	}
+
+	private bool method_6()
+	{
+		if (!IsLostFocusEligible(txtHeight))
+		{
+			return false;
+		}
+		double double_ = txtHeight.Text.ConvertToDoubleSafe();
+		if ((SlotHeight.Status == CommandEnums.InputPropertyStatus.Unlocked || SlotHeight.Status == CommandEnums.InputPropertyStatus.Locked) && !SlotHeight.Value.EqualsInPrecision4(double_))
+		{
+			return true;
+		}
+		return false;
+	}
+
+	private void method_7()
+	{
+		if (IsLostFocusEligible(txtStartPointX))
+		{
+			StartPoint.UpdatePointX();
+		}
+	}
+
+	private void method_8()
+	{
+		if (IsLostFocusEligible(txtStartPointY))
+		{
+			StartPoint.UpdatePointY();
+		}
+	}
+
+	private void method_9()
+	{
+		if (IsLostFocusEligible(txtWidth))
+		{
+			SlotWidth.UpdateValue();
+		}
+	}
+
+	private void method_10()
+	{
+		if (IsLostFocusEligible(txtHeight))
+		{
+			SlotHeight.UpdateValue();
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("PresentationBuildTasks", "4.0.0.0")]
+	internal Delegate method_11(Type type_0, string string_0)
+	{
+		return Delegate.CreateDelegate(type_0, this, string_0);
+	}
+}

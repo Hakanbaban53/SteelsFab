@@ -1,0 +1,29 @@
+<shape>
+<inputs>
+	<input name="D" datatype="double" value="30"></input>
+	<input name="R1" datatype="double" value="50"></input>
+	<input name="R2" datatype="double" value="40"></input>
+	<input name="L1" datatype="double" value="15.666"></input>
+	<input name="L2" datatype="double" value="13.588"></input>
+
+</inputs>
+<blocks>
+	<block name="x" function="" parameters="0"/>
+	<block name="y" function="" parameters="0"/>
+
+	<block name="d"  function="input"  parameters="D"/>	
+	<block name="r1" function="input" parameters="R1"/>	
+	<block name="l1" function="input" parameters="l1"/>	
+	<block name="r2" function="input" parameters="r2"/>	
+	<block name="l2" function="input" parameters="l2"/>	
+</blocks>
+<object type="Shape23">
+	<parameters>			
+		<parameter name="diameter" value="d"/>	
+		<parameter name="L1" value="l1"/>	
+		<parameter name="W1" value="r1"/>	
+		<parameter name="L2" value="l2"/>			
+		<parameter name="W2" value="r2"/>	
+	</parameters>
+</object>	
+</shape>

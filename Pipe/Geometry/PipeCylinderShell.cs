@@ -1,0 +1,214 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Numerics;
+
+namespace SteelsCAM.Pipe;
+
+internal readonly struct PipePreviewBranch(Vector3 origin, Vector3 axis, float length, float radius, float wall, int material, int key)
+{
+    internal readonly Vector3 Origin = origin;
+    internal readonly Vector3 Axis = axis;
+    internal readonly float Length = length;
+    internal readonly float Radius = radius;
+    internal readonly float Wall = wall;
+    internal readonly int Material = material;
+    internal readonly int Key = key;
+}
+
+internal sealed class PipeCylinderShell
+{
+    private readonly List<PipeSurfaceQuad> surfaces = new();
+    private readonly List<Vector3[]> openingEdges = new();
+    private readonly List<Vector3[]> wireLines = new();
+    private readonly List<PipeSurfaceGuide> surfaceGuides = new();
+    internal IReadOnlyList<PipeSurfaceGuide> SurfaceGuides => surfaceGuides;
+    internal IReadOnlyList<PipeSurfaceQuad> SurfaceQuads => surfaces;
+    internal IReadOnlyList<Vector3[]> OpeningEdges => openingEdges;
+    internal IReadOnlyList<Vector3[]> WireLines => wireLines;
+
+    internal PipeCylinderShell(Vector3 start, Vector3 end, float radius, float wall,
+        IReadOnlyList<PipePreviewBranch> branches, bool crossing, Func<Vector3, float> firstStation = null)
+    {
+        var axis = Vector3.Normalize(end - start);
+        float length = (end - start).Length();
+        var across = PipePreviewPart.RadialBase(axis);
+        var around = Vector3.Cross(axis, across);
+        AddLayer(radius, interior: false);
+        if (wall > 0)
+            AddLayer(radius - wall, interior: true);
+
+        void AddLayer(double layerRadius, bool interior)
+        {
+            var cuts = new List<Opening>();
+            foreach (var branch in branches)
+            {
+                var direction = Vector3.Normalize(branch.Axis);
+                float alignment = Vector3.Dot(axis, direction);
+                var lateral = direction - axis * alignment;
+                float sine = lateral.Length();
+                if (sine < 1e-5f)
+                    continue;
+
+                var facing = lateral / sine;
+                cuts.Add(new Opening(start, axis, across, around, layerRadius, branch, facing, sine, alignment, crossing));
+                if (crossing)
+                    cuts.Add(new Opening(start, axis, across, around, layerRadius, branch, -facing, -sine, alignment, true));
+            }
+
+            const int subdivisions = 360;
+            var divisions = Enumerable.Range(0, subdivisions + 1).Select(i => RadialVesselCut.Revolution * i / subdivisions)
+                .Concat(cuts.SelectMany(cut => cut.AngularSamples()))
+                .Distinct().OrderBy(angle => angle).ToArray();
+            var active = new List<(Opening Cut, double Start)>(cuts.Count);
+            for (int i = 1; i < divisions.Length; i++)
+            {
+                double before = divisions[i - 1];
+                double after = divisions[i];
+                double middle = (before + after) * .5;
+                if (after - before < 1e-9)
+                    continue;
+                active.Clear();
+                foreach (var cut in cuts)
+                {
+                    if (cut.TryGetStart(middle, length, out double station))
+                        active.Add((cut, station));
+                }
+                active.Sort((left, right) => left.Start.CompareTo(right.Start));
+                var radialBefore = across * (float)Math.Cos(before) + around * (float)Math.Sin(before);
+                var radialAfter = across * (float)Math.Cos(after) + around * (float)Math.Sin(after);
+                double previousBefore = firstStation?.Invoke(start + radialBefore * (float)layerRadius) ?? 0;
+                double previousAfter = firstStation?.Invoke(start + radialAfter * (float)layerRadius) ?? 0;
+                foreach (var (cut, _) in active)
+                {
+                    var left = cut.SpanAt(before, length);
+                    var right = cut.SpanAt(after, length);
+                    AddStrip(left.Start, right.Start);
+                    previousBefore = Math.Max(previousBefore, left.End);
+                    previousAfter = Math.Max(previousAfter, right.End);
+                }
+                AddStrip(length, length);
+
+                void AddStrip(double nextBefore, double nextAfter)
+                {
+                    double endBefore = Math.Max(previousBefore, nextBefore);
+                    double endAfter = Math.Max(previousAfter, nextAfter);
+                    if (endBefore <= previousBefore && endAfter <= previousAfter)
+                        return;
+
+                    Vector3 a = Point(endBefore, radialBefore);
+                    Vector3 b = Point(previousBefore, radialBefore);
+                    Vector3 c = Point(previousAfter, radialAfter);
+                    Vector3 d = Point(endAfter, radialAfter);
+                    if (interior)
+                        surfaces.Add(new PipeSurfaceQuad(b, a, d, c, -radialBefore, -radialAfter, interior: true));
+                    else
+                        surfaces.Add(new PipeSurfaceQuad(a, b, c, d, radialBefore, radialAfter));
+                    if (!interior && Math.Abs(Math.IEEERemainder(before, Math.PI / 4)) < 1e-9 && endBefore > previousBefore)
+                    {
+                        wireLines.Add(new[] { a, b });
+                        if (Math.Abs(Math.IEEERemainder(before, Math.PI / 2)) < 1e-9)
+                            surfaceGuides.Add(new PipeSurfaceGuide(a, b, Math.Abs(before - Math.PI * 1.5) < 1e-9));
+                    }
+                    if (previousBefore > 0 || previousAfter > 0)
+                        openingEdges.Add(new[] { b, c });
+                    if (endBefore < length || endAfter < length)
+                        openingEdges.Add(new[] { a, d });
+                }
+            }
+
+            Vector3 Point(double station, Vector3 radial) => start + axis * (float)station + radial * (float)layerRadius;
+        }
+    }
+
+    private sealed class Opening
+    {
+        private readonly double radius;
+        private readonly double branchRadius;
+        private readonly double branchLength;
+        private readonly double station;
+        private readonly double slope;
+        private readonly double halfScale;
+        private readonly double offset;
+        private readonly double azimuth;
+        private readonly double from;
+        private readonly double to;
+        private readonly double alignment;
+        private readonly double endDistanceAtOrigin;
+        private readonly double radialProjection;
+        private readonly bool limitByLength;
+
+        internal Opening(Vector3 start, Vector3 axis, Vector3 across, Vector3 around, double radius,
+            PipePreviewBranch branch, Vector3 facing, double signedSine, double alignment, bool limitByLength)
+        {
+            this.radius = radius;
+            this.alignment = alignment;
+            this.limitByLength = limitByLength;
+            branchRadius = branch.Radius;
+            branchLength = branch.Length;
+            radialProjection = signedSine;
+            var delta = branch.Origin - start;
+            slope = alignment / signedSine;
+            station = Vector3.Dot(delta, axis) - Vector3.Dot(delta, facing) * slope;
+            halfScale = 1 / Math.Abs(signedSine);
+            offset = Vector3.Dot(delta, Vector3.Cross(axis, facing));
+            azimuth = Math.Atan2(Vector3.Dot(facing, around), Vector3.Dot(facing, across));
+            endDistanceAtOrigin = -Vector3.Dot(delta, Vector3.Normalize(branch.Axis));
+            from = Math.Asin(Clamp((offset - branchRadius) / radius, -1, 1));
+            to = Math.Asin(Clamp((offset + branchRadius) / radius, -1, 1));
+        }
+
+        internal IEnumerable<double> AngularSamples()
+        {
+            if (from == to)
+                yield break;
+            const int subdivisions = 36;
+            for (int i = 0; i <= subdivisions; i++)
+                yield return RadialVesselCut.Normalize(azimuth + from + (to - from) * i / subdivisions);
+        }
+
+        internal bool TryGetStart(double angle, double bodyLength, out double start)
+        {
+            double relative = RelativeAngle(angle);
+            start = 0;
+            if (relative <= from || relative >= to)
+                return false;
+            var span = SpanAt(angle, bodyLength);
+            start = span.Start;
+            return span.End > span.Start;
+        }
+
+        internal (double Start, double End) SpanAt(double angle, double bodyLength)
+        {
+            double relative = Clamp(RelativeAngle(angle), from, to);
+            double radial = radius * Math.Cos(relative);
+            double sideways = radius * Math.Sin(relative) - offset;
+            double middle = station + radial * slope;
+            double half = Math.Sqrt(Math.Max(0, branchRadius * branchRadius - sideways * sideways)) * halfScale;
+            double low = middle - half;
+            double high = middle + half;
+            if (limitByLength)
+            {
+                double axial = endDistanceAtOrigin + radial * radialProjection;
+                if (Math.Abs(alignment) > 1e-6)
+                {
+                    double near = -axial / alignment;
+                    double far = (branchLength - axial) / alignment;
+                    low = Math.Max(low, Math.Min(near, far));
+                    high = Math.Min(high, Math.Max(near, far));
+                }
+                else if (axial < 0 || axial > branchLength)
+                {
+                    high = low = middle;
+                }
+            }
+            low = Clamp(low, 0, bodyLength);
+            high = Clamp(high, 0, bodyLength);
+            return (low, Math.Max(low, high));
+        }
+
+        private double RelativeAngle(double angle) => Math.IEEERemainder(angle - azimuth, RadialVesselCut.Revolution);
+    }
+
+    private static double Clamp(double value, double minimum, double maximum) => Math.Min(maximum, Math.Max(minimum, value));
+}

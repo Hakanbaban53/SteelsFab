@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base:WindowBase x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.FrmInputDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:my="clr-namespace:System.Windows.Forms.Integration;assembly=WindowsFormsIntegration" xmlns:Base="clr-namespace:SteelsCAM.CadCam.WPFDrawingHelperForms.Base" xmlns:cclib="clr-namespace:SteelsCAM.CadCam" KeyDown="Window_KeyDown" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Title="{DynamicResource Title}" Height="300" Width="350" Icon="/SteelsCAM.CadCam;component/WPFDrawingHelperForms/Images/Logo128.ico" ResourceName="FrmInputDialog" ResourceFilePath="pack://application:,,,/SteelsCAM.CadCam;component/WPFDrawingHelperForms/Resources/FrmInputDialog/" ShowInTaskbar="False" xmlns:wpfdrawinghelperforms="clr-namespace:SteelsCAM.CadCam.WPFDrawingHelperForms;assembly=SteelsCAM.CadCam" xmlns:base="clr-namespace:SteelsCAM.CadCam.WPFDrawingHelperForms.Base">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <cclib:SharedResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/WPFDrawingHelperForms/Resources/FrmInputDialog/FrmInputDialog.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <DockPanel>
+    <Grid DockPanel.Dock="Bottom" Width="150" Margin="5">
+      <Grid.RowDefinitions>
+        <RowDefinition />
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="75" />
+        <ColumnDefinition Width="75" />
+      </Grid.ColumnDefinitions>
+      <Button Name="btnOK" Grid.Column="0" Width="70" IsDefault="True" Content="{DynamicResource Ok}" Click="btnApply_Click" />
+      <Button Name="btnApply" Grid.Column="0" Visibility="Collapsed" Width="70" IsDefault="True" Content="{DynamicResource Apply}" Click="btnApply_Click" />
+      <Button Name="btnCancel" Grid.Column="1" Width="70" Content="{DynamicResource Cancel}" Click="btnCancel_Click" />
+    </Grid>
+    <my:WindowsFormsHost Name="winFormPropertygridHost" />
+  </DockPanel>
+</base:WindowBase>

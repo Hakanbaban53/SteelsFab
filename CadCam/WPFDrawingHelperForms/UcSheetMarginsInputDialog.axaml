@@ -1,0 +1,30 @@
+<base:PropertyDialogPanel xmlns="https://github.com/avaloniaui" xmlns:base="using:SteelsCAM.CadCam.WPFDrawingHelperForms.Base" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.UcSheetMarginsInputDialog" Loaded="UcTextToolsInputDialog_Loaded" MinWidth="350" x:CompileBindings="False">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Height="8" IsHitTestVisible="False" />
+    <Grid x:Name="propertyGrid" Grid.Row="1" Classes="property-grid">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource Top}" Tag="txtTop" Classes="property-label" x:Name="tbTop" PointerPressed="FrameworkElement_MouseDown" />
+      <base:PropertyInputBox x:Name="txtTop" GotFocus="FrameworkElement_GotFocus" LostFocus="FrameworkElement_LostFocus" Grid.Row="0" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=Top, Mode=TwoWay, UpdateSourceTrigger=Explicit}" AllowNegative="False" DefaultToOne="True" Classes="application-dialog property-value" />
+      <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource Bottom}" Tag="txtBottom" Classes="property-label" x:Name="tbBottom" PointerPressed="FrameworkElement_MouseDown" />
+      <base:PropertyInputBox x:Name="txtBottom" GotFocus="FrameworkElement_GotFocus" LostFocus="FrameworkElement_LostFocus" Grid.Row="1" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=Bottom, Mode=TwoWay, UpdateSourceTrigger=Explicit}" AllowNegative="False" DefaultToOne="True" Classes="application-dialog property-value" />
+      <TextBlock Grid.Row="2" Grid.Column="0" Text="{DynamicResource Left}" Tag="txtLeft" Classes="property-label" x:Name="tbLeft" PointerPressed="FrameworkElement_MouseDown" />
+      <base:PropertyInputBox x:Name="txtLeft" GotFocus="FrameworkElement_GotFocus" LostFocus="FrameworkElement_LostFocus" Grid.Row="2" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=Left, Mode=TwoWay, UpdateSourceTrigger=Explicit}" AllowNegative="False" DefaultToOne="True" Classes="application-dialog property-value" />
+      <TextBlock Grid.Row="3" Grid.Column="0" Text="{DynamicResource Right}" Tag="txtRight" Classes="property-label" x:Name="tbRight" PointerPressed="FrameworkElement_MouseDown" />
+      <base:PropertyInputBox x:Name="txtRight" GotFocus="FrameworkElement_GotFocus" LostFocus="FrameworkElement_LostFocus" Grid.Row="3" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=Right, Mode=TwoWay, UpdateSourceTrigger=Explicit}" AllowNegative="False" DefaultToOne="True" Classes="application-dialog property-value" />
+    </Grid>
+  </Grid>
+</base:PropertyDialogPanel>

@@ -1,0 +1,68 @@
+using System;
+using System.Windows.Forms;
+using SteelsCAM.CadCam.CAM.Lead;
+using SteelsCAM.CadCam.WPFCanvas;
+
+namespace SteelsCAM.CadCam.Command;
+
+public class ClearAllCommand : BaseCommand
+{
+	private DeleteCommand deleteCommand_0 = new DeleteCommand();
+
+	public ClearAllCommand(EventHandler eventHandler_0)
+	{
+		deleteCommand_0.OnManualNestingPartRemoved += eventHandler_0;
+	}
+
+	public override void Execute()
+	{
+		if (CanExecute())
+		{
+			CurrentCanvas.DisableMouseMove();
+			method_0();
+			CurrentCanvas.EnableMouseMove();
+		}
+	}
+
+	private void method_0()
+	{
+		DialogResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("WANT_TO_REMOVE_ALL_OBJECTS"), CommonFunction.GetUIMessage("CLEAR_ALL"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
+		if (dialogResult == DialogResult.No)
+		{
+			CurrentCanvas.SetCommand(new NoneCommand());
+			return;
+		}
+		if (CurrentCanvas is WPFCadCanvas)
+		{
+			CurrentCanvas.ClearAll();
+		}
+		else
+		{
+			WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+			deleteCommand_0.CurrentCanvas = CurrentCanvas;
+			deleteCommand_0.DeleteAllObjets();
+			smethod_0(wPFCamCanvas.ToolPath);
+			wPFCamCanvas.DeleteAllRemnant();
+			wPFCamCanvas.DeleteAllTextMarkShapes();
+			wPFCamCanvas.ToolPath.Clear();
+			WPFManualNesting.ClearAll();
+			wPFCamCanvas.DoInvalidate();
+		}
+		CurrentCanvas.SetCommand(new NoneCommand());
+	}
+
+	private static void smethod_0(ToolPath toolPath_0)
+	{
+		if (toolPath_0 == null || toolPath_0 == null || toolPath_0.Count <= 0)
+		{
+			return;
+		}
+		for (int num = toolPath_0.Count - 1; num > 0; num--)
+		{
+			if (toolPath_0[num] is RemnantLeadPoint)
+			{
+				toolPath_0.RemoveAt(num);
+			}
+		}
+	}
+}

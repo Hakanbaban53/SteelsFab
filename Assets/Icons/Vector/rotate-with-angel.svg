@@ -1,0 +1,10 @@
+<!-- librecad: rotate -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72.248892 72.248892">
+  <path d="M12.417777999999998,54.186668 A5.644445,5.644445 0 1 0 23.706668,54.186668 A5.644445,5.644445 0 1 0 12.417777999999998,54.186668 Z" fill="currentColor" opacity="0.5684" />
+  <path d="M12.417777999999998,54.186668 A5.644445,5.644445 0 1 0 23.706668,54.186668 A5.644445,5.644445 0 1 0 12.417777999999998,54.186668 Z" fill="none" stroke="currentColor" opacity="0.98" stroke-width="3.1789512" stroke-dashoffset="6" stroke-linejoin="bevel" />
+  <path d="m55.315559 49.671114a30.480004 30.480002 0 0 0 -30.480002-30.480002" fill="none" stroke="currentColor" stroke-width="3.1789512" />
+  <path d="m29.003773 14.620914-5.142473 5.071661" fill="none" stroke="currentColor" stroke-width="3.1789512" />
+  <path d="m29.242569 23.649227-4.915085-4.692526" fill="none" stroke="currentColor" stroke-width="3.1789512" />
+  <path d="m28.222225 37.253338h36.124447v24.835558h-36.124447z" fill="none" stroke="currentColor" stroke-width="3.1789512" />
+  <path d="m-44.028435 10.159949h36.126213v24.835609h-36.126213z" fill="none" stroke="currentColor" stroke-width="3.1789512" transform="matrix(6.12323399574e-17 -1 1 6.12323399574e-17 0 0)" />
+</svg>

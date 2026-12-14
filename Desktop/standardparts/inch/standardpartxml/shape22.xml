@@ -1,0 +1,17 @@
+<shape>
+<inputs>
+	<input name="L" datatype="double" value="400"></input>
+
+</inputs>
+<blocks>
+	<block name="x" function="" parameters="0"/>
+	<block name="y" function="" parameters="0"/>
+
+	<block name="l" function="input" parameters="L"/>	
+</blocks>
+<object type="Shape22">
+	<parameters>			
+		<parameter name="length" value="l"/>	
+	</parameters>
+</object>	
+</shape>

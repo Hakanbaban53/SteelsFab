@@ -1,0 +1,8 @@
+<!-- librecad: circle_center_point -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72.248892 72.248892">
+  <path d="M10.159942999999998,36.124447 A25.964447,25.964447 0 1 0 62.088837,36.124447 A25.964447,25.964447 0 1 0 10.159942999999998,36.124447 Z" fill="none" stroke="currentColor" stroke-width="3.1789512" stroke-dashoffset="3.996267" stroke-linecap="round" />
+  <path d="M30.479907,36.124454 A5.644445,5.644445 0 1 0 41.768797,36.124454 A5.644445,5.644445 0 1 0 30.479907,36.124454 Z" fill="currentColor" opacity="0.58" />
+  <path d="M30.479907,36.124454 A5.644445,5.644445 0 1 0 41.768797,36.124454 A5.644445,5.644445 0 1 0 30.479907,36.124454 Z" fill="none" stroke="currentColor" stroke-width="3.1789512" stroke-dashoffset="8" stroke-linecap="square" />
+  <path d="M30.479907,10.160026 A5.644445,5.644445 0 1 0 41.768797,10.160026 A5.644445,5.644445 0 1 0 30.479907,10.160026 Z" fill="currentColor" opacity="0.58" />
+  <path d="M30.479907,10.160026 A5.644445,5.644445 0 1 0 41.768797,10.160026 A5.644445,5.644445 0 1 0 30.479907,10.160026 Z" fill="none" stroke="currentColor" stroke-width="3.1789512" stroke-dashoffset="8" stroke-linecap="square" />
+</svg>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SteelsCAM.CadCam.FrmQuadrantObjectsViewer" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:loc="clr-namespace:SteelsCAM.CadCam" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:WPFDrawingHelperForms="clr-namespace:SteelsCAM.CadCam.WPFDrawingHelperForms" Title="{loc:LocalizedText Cad.QuadrantObjects}" Height="600" Width="600" xmlns:caduilib="clr-namespace:SteelsCAM.CadCam;assembly=SteelsCAM.CadCam" Loaded="Window_Loaded">
+  <Grid>
+    <WPFDrawingHelperForms:UcPreviewImage x:Name="imgPreview" Margin="1" />
+  </Grid>
+</Window>

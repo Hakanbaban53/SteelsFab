@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base:WindowBase x:Class="SteelsCAM.Desktop.StandardPartGallery" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:my1="clr-namespace:SteelsCAM.CadCam.WPFDrawingHelperForms;assembly=SteelsCAM.CadCam" xmlns:Base="clr-namespace:SteelsCAM.CadCam.WPFDrawingHelperForms.Base;assembly=SteelsCAM.CadCam" xmlns:cclib="clr-namespace:SteelsCAM.CadCam;assembly=SteelsCAM.CadCam" Title="{DynamicResource StandardPartsGallery}" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" ResourceName="AddStandardPart" ResourceFilePath="pack://application:,,,/Resources/AddStandardPart/" Height="630" Width="840" Icon="pack://application:,,,/Images/Logo128.ico" ShowInTaskbar="False" xmlns:wpfui="clr-namespace:SteelsCAM.Desktop" xmlns:base="clr-namespace:SteelsCAM.CadCam.WPFDrawingHelperForms.Base;assembly=SteelsCAM.CadCam" Loaded="Window_Loaded" Closing="method_11">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <cclib:SharedResourceDictionary Source="pack://application:,,,/Resources/AddStandardPart/AddStandardPart.xaml" />
+        <cclib:SharedResourceDictionary Source="pack://application:,,,/Resources/AddPart/AddPart.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <SolidColorBrush x:Key="BorderSolidBrush" Color="{DynamicResource ThemeBorderColor}" />
+      <Style x:Key="borderStyle" TargetType="{x:Type Border}">
+        <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Margin" Value="2" />
+        <Setter Property="Border.CornerRadius" Value="2" />
+      </Style>
+      <Style x:Key="{x:Type Button}" TargetType="{x:Type Button}" BasedOn="{StaticResource ThemeButtonStyle}">
+        <Setter Property="Width" Value="100" />
+        <Setter Property="Margin" Value="1" />
+      </Style>
+      <Style x:Key="ShapeNameStyle" TargetType="{x:Type DataGridColumnHeader}" BasedOn="{StaticResource ThemeDataGridColumnHeaderStyle}">
+        <Setter Property="Content" Value="{DynamicResource ShapeName}" />
+      </Style>
+      <Style x:Key="QuantityStyle" TargetType="{x:Type DataGridColumnHeader}" BasedOn="{StaticResource ThemeDataGridColumnHeaderStyle}">
+        <Setter Property="Content" Value="{DynamicResource Quantity}" />
+      </Style>
+      <Style x:Key="WidthStyle" TargetType="{x:Type DataGridColumnHeader}" BasedOn="{StaticResource ThemeDataGridColumnHeaderStyle}">
+        <Setter Property="Content" Value="{DynamicResource Width}" />
+      </Style>
+      <Style x:Key="LengthStyle" TargetType="{x:Type DataGridColumnHeader}" BasedOn="{StaticResource ThemeDataGridColumnHeaderStyle}">
+        <Setter Property="Content" Value="{DynamicResource Length}" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition />
+      <RowDefinition Name="rowAddedParts" />
+      <RowDefinition Height="30" />
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition />
+    </Grid.ColumnDefinitions>
+    <GroupBox Header="{DynamicResource StandardParts}" Grid.Row="0" Grid.RowSpan="2">
+      <ScrollViewer>
+        <WrapPanel Name="mainPanel" ScrollViewer.VerticalScrollBarVisibility="Visible" Orientation="Horizontal" />
+      </ScrollViewer>
+    </GroupBox>
+    <GroupBox Visibility="Collapsed" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Header="{DynamicResource NestingShapes}" Margin="0 5 5 5">
+      <DataGrid Name="dgvShapeDetails" ScrollViewer.CanContentScroll="True" HorizontalAlignment="Left" AutoGenerateColumns="False" CanUserAddRows="False" VerticalGridLinesBrush="{StaticResource BorderSolidBrush}" HorizontalGridLinesBrush="{StaticResource BorderSolidBrush}">
+        <FrameworkElement.ContextMenu>
+          <ContextMenu>
+            <MenuItem Name="cmiSetQtySelParts" Header="{DynamicResource SetThisQuantityToAllSelectedParts}" Click="cmiSetQtySelParts_Click" />
+            <MenuItem Name="cmiSetQtyAllParts" Header="{DynamicResource SetThisQuantityToAllParts}" Click="cmiSetQtyAllParts_Click" />
+          </ContextMenu>
+        </FrameworkElement.ContextMenu>
+        <DataGrid.Columns>
+          <DataGridTemplateColumn Width="SizeToCells" IsReadOnly="True">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <my1:UcPreviewImage Height="50" Width="100" DrawingShapes="{Binding DrawingShapes}" />
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTextColumn HeaderStyle="{StaticResource ShapeNameStyle}" Width="48*" IsReadOnly="True" Binding="{Binding ShapeName, Mode=TwoWay}" />
+          <DataGridTextColumn HeaderStyle="{StaticResource QuantityStyle}" Width="12*" Binding="{Binding Quantity, Mode=TwoWay}" />
+          <DataGridTextColumn HeaderStyle="{StaticResource WidthStyle}" Width="15*" IsReadOnly="True" Binding="{Binding Width, Mode=TwoWay}" />
+          <DataGridTextColumn HeaderStyle="{StaticResource LengthStyle}" Width="15*" IsReadOnly="True" Binding="{Binding Height, Mode=TwoWay}" />
+        </DataGrid.Columns>
+      </DataGrid>
+    </GroupBox>
+    <Border Name="pnlEdit" Grid.Row="2" Style="{StaticResource borderStyle}">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Name="btnOk" Content="{DynamicResource Ok}" Visibility="Collapsed" IsDefault="True" Click="btnOk_Click" />
+        <Button Name="btnCancel" IsCancel="True" Content="{DynamicResource Cancel}" Click="btnCancel_Click" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</base:WindowBase>

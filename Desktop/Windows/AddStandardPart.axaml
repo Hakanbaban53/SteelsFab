@@ -1,0 +1,92 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SteelsCAM.Desktop.AddStandardPart"
+        Title="{DynamicResource AddStandardPart}" Width="808" Height="596"
+        WindowStartupLocation="CenterOwner" CanResize="False" ShowInTaskbar="False"
+        Background="{DynamicResource ThemeWindow}" UseLayoutRounding="True"
+        Icon="avares://SteelsCAM/Assets/app.ico" Loaded="Window_Loaded">
+  <Window.Styles>
+    <Style Selector="Border.section-card">
+      <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="16" />
+    </Style>
+    <Style Selector="TextBlock.section-heading">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="0,0,0,12" />
+    </Style>
+    <Style Selector="TextBox.dimension-field">
+      <Setter Property="MinHeight" Value="30" />
+      <Setter Property="Padding" Value="8,2" />
+      <Setter Property="TextAlignment" Value="Right" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Margin" Value="0,0,0,6" />
+    </Style>
+    <Style Selector="Button.dialog-action">
+      <Setter Property="MinWidth" Value="88" />
+      <Setter Property="MinHeight" Value="32" />
+      <Setter Property="Padding" Value="14,4" />
+    </Style>
+  </Window.Styles>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid Margin="16">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="16" />
+        <ColumnDefinition Width="292" />
+      </Grid.ColumnDefinitions>
+      <Border Classes="section-card">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Top" Classes="section-heading" Text="{DynamicResource Preview}" />
+          <Border Background="{DynamicResource ThemeCanvas}" BorderBrush="{DynamicResource ThemeBorder}"
+                  BorderThickness="1" CornerRadius="6" Padding="22">
+            <Grid x:Name="PreviewViewport" SizeChanged="PreviewViewport_SizeChanged">
+              <Image x:Name="imgPart" Stretch="Uniform" AutomationProperties.Name="{DynamicResource Preview}" />
+              <TextBlock x:Name="NoDataMessage" Text="{DynamicResource NoDataFound}" IsVisible="False"
+                         Foreground="{DynamicResource ThemeDanger}" FontSize="15"
+                         HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Grid>
+          </Border>
+        </DockPanel>
+      </Border>
+      <Border Grid.Column="2" Classes="section-card">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Top" Classes="section-heading" Text="{DynamicResource Dimensions}" />
+          <Border x:Name="DiagramFrame" DockPanel.Dock="Top" IsVisible="False" Background="{DynamicResource ThemeCanvas}" BorderBrush="{DynamicResource ThemeBorder}"
+                  BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,14">
+            <Image x:Name="imgShape" MaxHeight="178" Stretch="Uniform"
+                   AutomationProperties.Name="{DynamicResource Dimensions}" />
+          </Border>
+          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+            <Grid x:Name="pnlProperty">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="100" />
+              </Grid.ColumnDefinitions>
+            </Grid>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </Grid>
+    <Border Grid.Row="1" Classes="notice-footer" Padding="16,10">
+      <DockPanel LastChildFill="False">
+        <Button x:Name="btnSetAsDefault" Classes="application-dialog dialog-action"
+                Content="{DynamicResource SetasDefault}" Click="btnSetAsDefault_Click" />
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <Button x:Name="btnCancel" Classes="application-dialog dialog-action"
+                  Content="{DynamicResource Cancel}" IsCancel="True" Click="btnCancel_Click" />
+          <Button x:Name="btnAdd" Classes="application-dialog dialog-action" Margin="8,0,0,0"
+                  Background="{DynamicResource ThemeSelected}" BorderBrush="{DynamicResource ThemeAccent}"
+                  FontWeight="SemiBold" Content="{DynamicResource Add}" IsDefault="True" Click="btnAdd_Click" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>

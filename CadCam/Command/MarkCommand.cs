@@ -1,0 +1,51 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Forms;
+using SteelsCAM.CadCam.UndoRedo;
+
+namespace SteelsCAM.CadCam.Command;
+
+public class MarkCommand : BaseCommand
+{
+	public override void Execute()
+	{
+		if (CanExecute())
+		{
+			method_0();
+			CurrentCanvas.SetCommand(new NoneCommand());
+		}
+	}
+
+	public override bool CanExecute()
+	{
+		if (CurrentCanvas == null)
+		{
+			return false;
+		}
+		if (CurrentCanvas.DataModel.SelectedCount == 0)
+		{
+			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			CurrentCanvas.SetCommand(new NoneCommand());
+			return false;
+		}
+		return true;
+	}
+
+	private void method_0()
+	{
+		List<IDrawObject> list = CurrentCanvas.DataModel.SelectedObjects.ToList();
+		if (list.Count == 0)
+		{
+			return;
+		}
+		List<CommonEnums.eOperationMode> list2 = new List<CommonEnums.eOperationMode>();
+		foreach (IDrawObject item in list)
+		{
+			list2.Add(item.OperationMode.Mode);
+			item.SetOperationMode((item.OperationMode.Mode != CommonEnums.eOperationMode.Marking) ? CommonEnums.eOperationMode.Marking : CommonEnums.eOperationMode.Cutting);
+		}
+		CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoOperationMode(list, list2));
+		CurrentCanvas.DataModel.DeselectedAllShapes();
+		CurrentCanvas.DoInvalidate();
+	}
+}

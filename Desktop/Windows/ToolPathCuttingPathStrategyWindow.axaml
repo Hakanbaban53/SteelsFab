@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SteelsCAM.Desktop.ToolPathCuttingPathStrategyWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="{DynamicResource Title}" WindowStartupLocation="CenterOwner" CanResize="False"
+    SizeToContent="WidthAndHeight" ShowInTaskbar="False" Icon="/Assets/app.ico"
+    Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
+  <Window.Resources>
+      <ControlTemplate x:Key="MarkingPartPreview" TargetType="TemplatedControl">
+        <Viewbox>
+          <Canvas Width="48" Height="22">
+            <Rectangle Width="47" Height="21" Canvas.Left="0.5" Canvas.Top="0.5" RadiusX="2" RadiusY="2"
+                       Fill="{DynamicResource ThemeSheet}" Stroke="{TemplateBinding Foreground}" />
+            <Path Stroke="{TemplateBinding Foreground}" StrokeThickness="1.2" StrokeJoin="Round"
+                  Data="M 4,15 V 7 L 7,12 L 10,7 V 15 M 12,15 L 15,7 L 18,15 M 13,12 H 17 M 20,15 V 7 H 23 Q 26,7 26,9 Q 26,11 23,11 H 20 M 23,11 L 26,15 M 28,15 V 7 M 33,7 L 28,12 L 33,15" />
+            <Ellipse Width="7" Height="7" Canvas.Left="36" Canvas.Top="7.5"
+                     Fill="{DynamicResource ThemeCanvas}" Stroke="{TemplateBinding Foreground}" />
+          </Canvas>
+        </Viewbox>
+      </ControlTemplate>
+      <ControlTemplate x:Key="MarkingSheetPreview" TargetType="TemplatedControl">
+        <Border Background="{DynamicResource ThemeCanvas}" BorderBrush="{DynamicResource ThemeMuted}"
+                BorderThickness="1" CornerRadius="3" Padding="4">
+          <UniformGrid Rows="2" Columns="2">
+            <TemplatedControl Focusable="False" Margin="1" Template="{StaticResource MarkingPartPreview}" Foreground="{TemplateBinding Foreground}" />
+            <TemplatedControl Focusable="False" Margin="1" Template="{StaticResource MarkingPartPreview}" Foreground="{TemplateBinding Foreground}" />
+            <TemplatedControl Focusable="False" Margin="1" Template="{StaticResource MarkingPartPreview}" Foreground="{TemplateBinding Foreground}" />
+            <TemplatedControl Focusable="False" Margin="1" Template="{StaticResource MarkingPartPreview}" Foreground="{TemplateBinding Foreground}" />
+          </UniformGrid>
+        </Border>
+      </ControlTemplate>
+  </Window.Resources>
+  <StackPanel Margin="16" Width="480">
+    <RadioButton Name="rbtnApplyForThisSheetOnly" Classes="radio-card"
+                 AutomationProperties.Name="{DynamicResource AllShapesMarkingThenCut}">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Width="236" Margin="12,0,0,0" Orientation="Horizontal" IsHitTestVisible="False">
+          <TemplatedControl Width="112" Height="62" Focusable="False" Foreground="{DynamicResource ThemeSuccess}" Template="{StaticResource MarkingSheetPreview}" />
+        </StackPanel>
+        <TextBlock Text="{DynamicResource AllShapesMarkingThenCut}" TextWrapping="Wrap" VerticalAlignment="Center" />
+      </DockPanel>
+    </RadioButton>
+    <RadioButton Name="rbtnApplyForAllSheets" Margin="0,8,0,0" Classes="radio-card"
+                 AutomationProperties.Name="{DynamicResource AllSheetsMarkingThenCut}">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Width="236" Margin="12,0,0,0" Orientation="Horizontal" IsHitTestVisible="False">
+          <TemplatedControl Width="112" Height="62" Focusable="False" Foreground="{DynamicResource ThemeSuccess}" Template="{StaticResource MarkingSheetPreview}" />
+          <TemplatedControl Width="112" Height="62" Margin="12,0,0,0" Focusable="False" Foreground="{DynamicResource ThemeMuted}" Template="{StaticResource MarkingSheetPreview}" />
+        </StackPanel>
+        <TextBlock Text="{DynamicResource AllSheetsMarkingThenCut}" TextWrapping="Wrap" VerticalAlignment="Center" />
+      </DockPanel>
+    </RadioButton>
+    <StackPanel Margin="0,16,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button Classes="application-dialog" Name="btnApply" MinWidth="90" MinHeight="29" Content="{DynamicResource Apply}" IsDefault="True" Click="btnApply_Click" />
+      <Button Classes="application-dialog" Name="btnCancel" MinWidth="90" MinHeight="29" Margin="8,0,0,0" Content="{DynamicResource Cancel}" IsCancel="True" Click="btnCancel_Click" />
+    </StackPanel>
+  </StackPanel>
+</Window>

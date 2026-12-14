@@ -1,0 +1,55 @@
+<Window x:Class="SteelsCAM.Desktop.FlyCutOptionWindow"
+        xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:icons="clr-namespace:SteelsCAM.Appearance;assembly=SteelsCAM.CadCam"
+        WindowStartupLocation="CenterScreen" WindowDecorations="None" CanResize="False" SizeToContent="WidthAndHeight"
+        ShowInTaskbar="False" Title="{DynamicResource FlyCutTitle}" KeyDown="Window_KeyDown"
+        Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
+  <Grid>
+    <Border BorderBrush="{DynamicResource ThemeBorder}" Background="{DynamicResource ThemeSurface}" BorderThickness="2" CornerRadius="3">
+      <Grid Margin="5">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition />
+        </Grid.RowDefinitions>
+        <Label Grid.Row="0" Margin="15" Grid.ColumnSpan="2" FontSize="20" Content="{DynamicResource flycutdescription}" />
+        <RadioButton Name="rbtnXCuttingDirection" Grid.Row="1" Margin="10" VerticalAlignment="Center" VerticalContentAlignment="Center" HorizontalAlignment="Left">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <icons:AvaloniaCommandIcon Name="imgXCuttingDirection" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" Margin="10" IconName="strategy-horizontal-alternate" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" PointerReleased="imgXCuttingDirection_MouseLeftButtonUp" />
+            <Label Grid.Row="0" Grid.Column="1" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{DynamicResource XAxisCuttingDirection}" />
+          </Grid>
+        </RadioButton>
+        <RadioButton Name="rbtnYCuttingDirection" Grid.Row="2" Margin="10" VerticalContentAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Left">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <icons:AvaloniaCommandIcon Name="imgYCuttingDirection" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" Margin="10" IconName="strategy-vertical-alternate" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" PointerReleased="imgYCuttingDirection_MouseLeftButtonUp" />
+            <Label Grid.Row="0" Grid.Column="1" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{DynamicResource YAxisCuttingDirection}" />
+          </Grid>
+        </RadioButton>
+        <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Button Classes="application-dialog" Name="btnApply" Margin="5" Padding="5" MinWidth="70" Content="{DynamicResource Apply}" IsDefault="True" Click="btnApply_Click" />
+          <Button Classes="application-dialog" Name="btnCancel" Margin="5" Padding="5" MinWidth="70" Content="{DynamicResource Cancel}" Click="btnCancel_Click" />
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

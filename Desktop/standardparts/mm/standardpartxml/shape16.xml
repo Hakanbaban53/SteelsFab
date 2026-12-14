@@ -1,0 +1,61 @@
+<shape>
+<inputs>
+	<input name="L" datatype="double" value="60"></input>
+	<input name="W" datatype="double" value="50"></input>
+	<input name="D" datatype="double" value="60"></input>
+</inputs>
+<blocks>
+	<block name="x" function="" parameters="0"/>
+	<block name="y" function="" parameters="0"/>
+
+	<block name="l" function="input" parameters="L" />
+	<block name="w" function="input" parameters="W"/>
+	<block name="d" function="input" parameters="D"/>
+
+	<block name="cx" function="getlinemidpoint" parameters="L"/>
+	<block name="cy" function="input" parameters="W"/>
+	<block name="r" function="getlinemidpoint" parameters="D"/>
+	
+	<block name="sa" function="GetTangentAngleOnCircle" parameters="cx,cy,r,x,y"/>
+	<block name="ea" function="GetTangentAngleOnCircle" parameters="cx,cy,r,l,y"/>
+	
+	<block name="x1" function="getxtangentpointoncircle" parameters="cx,cy,r,x,y" />
+	<block name="y1" function="getytangentpointoncircle" parameters="cx,cy,r,x,y" />
+
+	<block name="x2" function="getxtangentpointoncircle" parameters="cx,cy,r,l,y" />
+	<block name="y2" function="getytangentpointoncircle" parameters="cx,cy,r,l,y" />
+</blocks>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="x"/>
+		<parameter name="y1" value="y"/>
+		<parameter name="x2" value="l"/>
+		<parameter name="y2" value="y"/>
+	</parameters>
+</object>
+<object type="arc">
+	<parameters>
+		<parameter name="radius" value="r"/>
+		<parameter name="sa" value="sa"/>
+		<parameter name="ea" value="ea"/>
+		<parameter name="x" value="cx"/>
+		<parameter name="y" value="cy"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="x"/>
+		<parameter name="y1" value="y"/>
+		<parameter name="x2" value="x1"/>
+		<parameter name="y2" value="y1"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="l"/>
+		<parameter name="y1" value="y"/>
+		<parameter name="x2" value="x2"/>
+		<parameter name="y2" value="y2"/>
+	</parameters>
+</object>
+</shape>

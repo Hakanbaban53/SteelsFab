@@ -1,0 +1,96 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Avalonia;
+using Avalonia.Media;
+using SteelsCAM.CadCam.Directx2D;
+
+namespace SteelsCAM.CadCam;
+
+public class TemporaryLayerGeometry : LayerGeometryBase
+{
+	private readonly CanvasOperationPaths paths = new();
+	private IReadOnlyList<IDrawObject> importedObjects = [];
+
+	public TemporaryLayerGeometry(RenderTargetD2D target, ICanvas canvas, ICanvasLayer layer)
+		: base(target, canvas, layer)
+	{
+	}
+
+	public override void Draw()
+	{
+		var target = renderTarget;
+		DrawPreview(target, target.ViewTransform, 1f);
+	}
+
+	internal override void DrawOnBitmap(DrawingContext context, DisplayColors colors, float strokeWidth)
+	{
+		if (layerToDraw.IsDirty)
+			UpdatePaths();
+		using var options = context.PushRenderOptions(new RenderOptions { EdgeMode = EdgeMode.Antialias });
+		DrawPaths(context, colors, strokeWidth);
+		layerToDraw.IsSelectionDirty = false;
+	}
+
+	public override void DeleteDrawObject(IDrawObject objectToDelete, bool createOrUpdateGeometry = true) =>
+		layerToDraw.IsDirty = true;
+
+	public override void Clear()
+	{
+		paths.Clear();
+		layerToDraw.ClearSelectedObjects();
+		importedObjects = [];
+	}
+
+	public override bool CanDraw() => layerToDraw.Objects.Any() || importedObjects.Count > 0;
+
+	public void ImportObjects(List<IDrawObject> objects)
+	{
+		if (objects is not { Count: > 0 })
+			return;
+
+		importedObjects = objects;
+		layerToDraw.IsDirty = true;
+	}
+
+	internal void DrawPreview(RenderTargetD2D target, Matrix viewTransform, float opacity)
+	{
+		if (layerToDraw.IsDirty)
+			UpdatePaths();
+		float strokeWidth = target.StrokeWidth;
+		if (paths.GetBounds(strokeWidth) is not Rect bounds)
+			return;
+		var colors = target.DisplayBrush.DisplayColor;
+		target.DrawAvaloniaLayer(bounds, context => DrawPaths(context, colors, strokeWidth),
+			EdgeMode.Antialias, viewTransform, opacity);
+		layerToDraw.IsSelectionDirty = false;
+	}
+
+	private void DrawPaths(DrawingContext context, DisplayColors colors, double strokeWidth) =>
+		paths.Draw(context, strokeWidth, colors.GetBrush(colors.SelectedObjectColor),
+			colors.GetBrush(colors.MarkingColor), colors.GetBrush(colors.OpenShapeColor));
+
+	private void UpdatePaths()
+	{
+		paths.Clear();
+		foreach (var item in layerToDraw.Objects.Concat(importedObjects))
+		{
+			var group = paths.GetGroup(item.OperationMode.Mode);
+			if (group == null)
+				continue;
+
+			try
+			{
+				var geometry = CanvasContour.CreateGeometry(item);
+				if (geometry != null)
+					group.Children.Add(geometry);
+				item.ShapeParam.SetDirty(isDirty: false);
+			}
+			catch (Exception exception)
+			{
+				ExceptionHelper.LogError(exception);
+			}
+		}
+		layerToDraw.IsDirty = false;
+	}
+}

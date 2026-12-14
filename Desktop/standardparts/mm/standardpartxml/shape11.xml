@@ -1,0 +1,55 @@
+<shape>
+<inputs>
+	<input name="L" datatype="double" value="60"></input>
+	<input name="W" datatype="double" value="40"></input>
+</inputs>
+<blocks>
+	<block name="x" function="" parameters="0"/>
+	<block name="y" function="" parameters="0"/>
+	
+	<block name="sa1" function="" parameters="90"/>
+	<block name="ea1" function="" parameters="270"/>
+	<block name="sa2" function="" parameters="270"/>
+	<block name="ea2" function="" parameters="90"/>
+	
+	<block name="l" function="input" parameters="L"/>
+	<block name="w" function="input" parameters="W"/>
+
+	<block name="r" function="getlinemidpoint" parameters="W"/>
+	<block name="cx" function="subtract" parameters="l,r" />
+</blocks>
+<object type="arc">
+	<parameters>
+		<parameter name="radius" value="r"/>
+		<parameter name="sa" value="sa1"/>
+		<parameter name="ea" value="ea1"/>
+		<parameter name="x" value="r"/>
+		<parameter name="y" value="r"/>
+	</parameters>
+</object>
+<object type="arc">
+	<parameters>
+		<parameter name="radius" value="r"/>
+		<parameter name="sa" value="sa2"/>
+		<parameter name="ea" value="ea2"/>
+		<parameter name="x" value="cx"/>
+		<parameter name="y" value="r"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="r"/>
+		<parameter name="y1" value="y"/>
+		<parameter name="x2" value="cx"/>
+		<parameter name="y2" value="y"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="r"/>
+		<parameter name="y1" value="w"/>
+		<parameter name="x2" value="cx"/>
+		<parameter name="y2" value="w"/>
+	</parameters>
+</object>
+</shape>

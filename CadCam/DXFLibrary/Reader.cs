@@ -1,0 +1,652 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Globalization;
+using System.IO;
+using System.Runtime.CompilerServices;
+using System.Text;
+using System.Threading;
+using SteelsCAM.CadCam;
+
+namespace DXFLibrary;
+
+public partial class Reader
+{
+	private const string string_0 = "ENDSEC";
+	private static readonly Encoding LegacyEncoding = CodePagesEncodingProvider.Instance.GetEncoding(1252);
+
+	private List<string> list_0 = new List<string>();
+
+	public Document D = new Document();
+
+	private bool bool_0;
+
+	private int int_0 = 100000;
+
+	private int int_1;
+
+	private Stream stream_0;
+
+	private StreamReader streamReader_0;
+	private bool leaveOpen;
+
+	private CancellationToken cancellationToken_0;
+
+	[CompilerGenerated]
+	private int int_2;
+
+
+	public int FileLineNumber => (int_1 - 1) * int_0 + CurrentLineNumber;
+
+	public int CurrentLineNumber
+	{
+		[CompilerGenerated]
+		get
+		{
+			return int_2;
+		}
+		[CompilerGenerated]
+		set
+		{
+			int_2 = value;
+		}
+	}
+
+	public string CurrentLineString => CurrentLineStringWithoutTrim.Trim();
+
+	public string CurrentLineStringWithoutTrim
+	{
+		get
+		{
+			if (CurrentLineNumber >= list_0.Count)
+			{
+				CurrentLineNumber -= list_0.Count;
+				if (bool_0 || !ReadLines())
+				{
+					throw new InvalidDataException("The DXF file ended before its EOF marker.");
+				}
+			}
+			return list_0[CurrentLineNumber];
+		}
+	}
+
+	public string NextLineString
+	{
+		get
+		{
+			int num = CurrentLineNumber + 1;
+			if (num >= list_0.Count)
+			{
+				CurrentLineNumber = list_0.Count - CurrentLineNumber - 1;
+				string item = list_0[list_0.Count - 1];
+				if (bool_0 || !ReadLines())
+				{
+					throw new InvalidDataException("The DXF file ended before its EOF marker.");
+				}
+				if (CurrentLineNumber == 0)
+				{
+					list_0.Insert(0, item);
+				}
+			}
+			if (CurrentLineNumber + 1 >= list_0.Count)
+			{
+				throw new InvalidDataException("The DXF file ended before its EOF marker.");
+			}
+			return list_0[CurrentLineNumber + 1];
+		}
+	}
+
+	public void Initialize(string string_1)
+	{
+		stream_0 = new FileStream(string_1, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+		ReadLines();
+	}
+
+	public static Document Read(Stream stream, CancellationToken cancellationToken = default)
+	{
+		if (stream == null)
+			throw new ArgumentNullException(nameof(stream));
+		var reader = new Reader { stream_0 = stream, leaveOpen = true };
+		try
+		{
+			cancellationToken.ThrowIfCancellationRequested();
+			reader.ReadLines();
+			reader.ReadDXF(cancellationToken);
+			cancellationToken.ThrowIfCancellationRequested();
+			return reader.D;
+		}
+		finally
+		{
+			reader.CloseFile();
+		}
+	}
+
+	public bool ReadLines()
+	{
+		if (bool_0)
+		{
+			return false;
+		}
+		if (streamReader_0 == null)
+		{
+			streamReader_0 = new StreamReader(stream_0, LegacyEncoding, true, 1024, leaveOpen);
+		}
+		list_0.Clear();
+		for (int i = 0; i < int_0; i++)
+		{
+			string text = streamReader_0.ReadLine();
+			if (text != null)
+			{
+				if (!string.IsNullOrEmpty(text.Trim()))
+				{
+					list_0.Add(text);
+				}
+				continue;
+			}
+			CloseFile();
+			break;
+		}
+		if (list_0.Count > 0)
+		{
+			int_1++;
+		}
+		return list_0.Count > 0;
+	}
+
+	public void CloseFile()
+	{
+		if (streamReader_0 != null)
+		{
+			streamReader_0.Dispose();
+			streamReader_0 = null;
+		}
+		if (stream_0 != null)
+		{
+			if (!leaveOpen)
+				stream_0.Dispose();
+			stream_0 = null;
+		}
+		bool_0 = true;
+	}
+
+	public void ReadDXF()
+	{
+		method_0(null);
+	}
+
+	public void ReadDXF(CancellationToken cancellationToken_1)
+	{
+		cancellationToken_0 = cancellationToken_1;
+		method_0(null);
+	}
+
+	private void method_0(Element element_0)
+	{
+		while (true)
+		{
+			if (cancellationToken_0.IsCancellationRequested)
+			{
+				return;
+			}
+			if (IsStartElement())
+			{
+				if (IsSectionByNextLine(CommonEnums.eDXFSections.SECTION))
+				{
+					IncreaseCurrentLineNumberBy2();
+					Element element = Section.ReadSection(this);
+					if (element != null)
+					{
+						if (element.GetType() == typeof(Header))
+						{
+							D.SetHeader(Header.ReadHeader(this, (Header)element));
+						}
+						else if (element.GetType() == typeof(Tables))
+						{
+							D.SetTables(Tables.ReadTables(this, (Tables)element));
+						}
+						else if (element.GetType() == typeof(Blocks))
+						{
+							D.SetBlocks(Blocks.ReadBlocks(this, (Blocks)element));
+						}
+						else if (element.GetType() == typeof(Entities))
+						{
+							D.SetEntities(Entities.ReadEntities(this, (Entities)element));
+						}
+						else if (element.GetType() == typeof(Objects))
+						{
+							D.SetObjects(Objects.ReadObjects(this, (Objects)element));
+						}
+					}
+				}
+				else if (IsSectionByNextLine(CommonEnums.eDXFSections.EOF))
+				{
+					return;
+				}
+				IncreaseCurrentLineNumberBy1();
+			}
+			else
+			{
+				if (!method_1())
+				{
+					break;
+				}
+				IncreaseCurrentLineNumberBy1();
+				D.CreatedBy = CurrentLineString;
+				IncreaseCurrentLineNumberBy1();
+			}
+		}
+		ReportInvalidFormat();
+	}
+
+	partial void ReportInvalidFormat();
+	partial void ReportReadError(Exception error);
+
+	internal static float ReadSingle(string value) => float.Parse(value, NumberStyles.Float, CultureInfo.InvariantCulture);
+	internal static double ReadDouble(string value) => double.Parse(value, NumberStyles.Float, CultureInfo.InvariantCulture);
+	internal static bool TryReadSingle(string value, out float number) =>
+		float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out number);
+	internal static bool TryReadDouble(string value, out double number) =>
+		double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out number);
+
+	private bool method_1()
+	{
+		return CurrentLineString == "999";
+	}
+
+	public bool IsSectionByNextLine(CommonEnums.eDXFSections eDXFSections_0)
+	{
+		return NextLineString == eDXFSections_0.ToString();
+	}
+
+	public bool IsSectionByCurrentLine(CommonEnums.eDXFSections eDXFSections_0)
+	{
+		string text = eDXFSections_0.ToString();
+		if (CurrentLineString.Length == text.Length)
+		{
+			return CurrentLineString == text;
+		}
+		return false;
+	}
+
+	public bool IsElementNumberOnCurrentLine(CommonEnums.eDXFSections eDXFSections_0)
+	{
+		string currentLineString = CurrentLineString;
+		int num = (int)eDXFSections_0;
+		return currentLineString == num.ToString();
+	}
+
+	public bool IsStartElement()
+	{
+		return CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.START_ELEMENT_0));
+	}
+
+	public void ThrowExceptionIfEOFBeforeExpected()
+	{
+		if (IsSectionByCurrentLine(CommonEnums.eDXFSections.EOF))
+		{
+			throw new InvalidDataException("The DXF section ended before ENDSEC.");
+		}
+	}
+
+	public bool IsEndSection()
+	{
+		return CurrentLineString == "ENDSEC";
+	}
+
+	public bool IsExtendedData()
+	{
+		if (Expressions.NumericRegex.IsMatch(CurrentLineString))
+		{
+			if (!int.TryParse(CurrentLineString, out var result))
+			{
+				return false;
+			}
+			if (result > 999 && result < 1072)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public void IncreaseCurrentLineNumberBy2()
+	{
+		CurrentLineNumber += 2;
+	}
+
+	public void IncreaseCurrentLineNumberBy1()
+	{
+		CurrentLineNumber++;
+	}
+
+	public string GetLayerName()
+	{
+		string result = string.Empty;
+		if (CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.LAYER_8)))
+		{
+			IncreaseCurrentLineNumberBy1();
+			result = Convert.ToString(CurrentLineString);
+		}
+		return result;
+	}
+
+	public PointF GetStartXY()
+	{
+		if (CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.X_10)))
+		{
+			IncreaseCurrentLineNumberBy1();
+			double num = ReadSingle(CurrentLineString);
+			IncreaseCurrentLineNumberBy2();
+			double num2 = ReadSingle(CurrentLineString);
+			IncreaseCurrentLineNumberBy1();
+			if (CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.Z_30)))
+			{
+				IncreaseCurrentLineNumberBy2();
+			}
+			return new PointF((float)num, (float)num2);
+		}
+		return new PointF(float.NaN, float.NaN);
+	}
+
+	public PointF GetEndXY()
+	{
+		if (CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.X_11)))
+		{
+			IncreaseCurrentLineNumberBy1();
+			double num = ReadSingle(CurrentLineString);
+			IncreaseCurrentLineNumberBy2();
+			double num2 = ReadSingle(CurrentLineString);
+			if (CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.Z_31)))
+			{
+				IncreaseCurrentLineNumberBy2();
+			}
+			return new PointF((float)num, (float)num2);
+		}
+		return new PointF(float.NaN, float.NaN);
+	}
+
+	public PointF GetEllipseParameter()
+	{
+		if (CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.START_PARAM)))
+		{
+			IncreaseCurrentLineNumberBy1();
+			ReadSingle(CurrentLineString);
+			IncreaseCurrentLineNumberBy2();
+			ReadSingle(CurrentLineString);
+			return PointF.Empty;
+		}
+		return new PointF(float.NaN, float.NaN);
+	}
+
+	public PointF GetAngleXY()
+	{
+		if (CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.START_ANGLE_50)))
+		{
+			IncreaseCurrentLineNumberBy1();
+			double num = ReadSingle(CurrentLineString);
+			IncreaseCurrentLineNumberBy2();
+			double num2 = ReadSingle(CurrentLineString);
+			return new PointF((float)num, (float)num2);
+		}
+		return new PointF(float.NaN, float.NaN);
+	}
+
+	public double GetR()
+	{
+		double result = 0.0;
+		if (CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.RADIUS_40)))
+		{
+			IncreaseCurrentLineNumberBy1();
+			result = ReadSingle(CurrentLineString);
+		}
+		return result;
+	}
+
+	public double GetExtrusionDirectionX()
+	{
+		double result = 0.0;
+		if (CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_X_210)))
+		{
+			IncreaseCurrentLineNumberBy1();
+			result = ReadSingle(CurrentLineString);
+		}
+		return result;
+	}
+
+	public double GetExtrusionDirectionY()
+	{
+		double result = 0.0;
+		if (CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_Y_220)))
+		{
+			IncreaseCurrentLineNumberBy1();
+			result = ReadSingle(CurrentLineString);
+		}
+		return result;
+	}
+
+	public double GetExtrusionDirectionZ()
+	{
+		double result = 1.0;
+		if (CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_Z_230)))
+		{
+			IncreaseCurrentLineNumberBy1();
+			result = ReadSingle(CurrentLineString);
+		}
+		return result;
+	}
+
+	public short GetColor()
+	{
+		short result = 0;
+		if (CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.COLOR_62)))
+		{
+			IncreaseCurrentLineNumberBy1();
+			result = Convert.ToInt16(CurrentLineString);
+		}
+		return result;
+	}
+
+	public PointF GetLineWidth()
+	{
+		if (CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.RADIUS_40)))
+		{
+			IncreaseCurrentLineNumberBy1();
+			double num = ReadSingle(CurrentLineString);
+			IncreaseCurrentLineNumberBy2();
+			double num2 = ReadSingle(CurrentLineString);
+			return new PointF((float)num, (float)num2);
+		}
+		return new PointF(float.NaN, float.NaN);
+	}
+
+	public PointF GetDimentionStartXY_old()
+	{
+		if (CurrentLineString == Convert.ToString(13))
+		{
+			IncreaseCurrentLineNumberBy1();
+			double num = ReadSingle(CurrentLineString);
+			IncreaseCurrentLineNumberBy2();
+			double num2 = ReadSingle(CurrentLineString);
+			if (CurrentLineString == Convert.ToString(33))
+			{
+				IncreaseCurrentLineNumberBy2();
+			}
+			return new PointF((float)num, (float)num2);
+		}
+		return new PointF(float.NaN, float.NaN);
+	}
+
+	public PointF GetDimensionStartXY()
+	{
+		if (CurrentLineString == Convert.ToString(13))
+		{
+			IncreaseCurrentLineNumberBy1();
+			double num = ReadSingle(CurrentLineString);
+			IncreaseCurrentLineNumberBy2();
+			double num2 = ReadSingle(CurrentLineString);
+			return new PointF((float)num, (float)num2);
+		}
+		return new PointF(float.NaN, float.NaN);
+	}
+
+	public PointF GetDimentionEndXY_old()
+	{
+		if (CurrentLineString == Convert.ToString(14))
+		{
+			IncreaseCurrentLineNumberBy1();
+			double num = ReadSingle(CurrentLineString);
+			IncreaseCurrentLineNumberBy2();
+			double num2 = ReadSingle(CurrentLineString);
+			if (CurrentLineString == Convert.ToString(34))
+			{
+				IncreaseCurrentLineNumberBy2();
+			}
+			return new PointF((float)num, (float)num2);
+		}
+		return new PointF(float.NaN, float.NaN);
+	}
+
+	public PointF GetDimensionEndXY()
+	{
+		if (CurrentLineString == Convert.ToString(14))
+		{
+			IncreaseCurrentLineNumberBy1();
+			double num = ReadSingle(CurrentLineString);
+			IncreaseCurrentLineNumberBy2();
+			double num2 = ReadSingle(CurrentLineString);
+			return new PointF((float)num, (float)num2);
+		}
+		return new PointF(float.NaN, float.NaN);
+	}
+
+	public PointF GetDimentionLinePoint_old()
+	{
+		if (CurrentLineString == Convert.ToString(10))
+		{
+			IncreaseCurrentLineNumberBy1();
+			double num = ReadSingle(CurrentLineString);
+			IncreaseCurrentLineNumberBy2();
+			double num2 = ReadSingle(CurrentLineString);
+			if (CurrentLineString == Convert.ToString(30))
+			{
+				IncreaseCurrentLineNumberBy2();
+			}
+			return new PointF((float)num, (float)num2);
+		}
+		return new PointF(float.NaN, float.NaN);
+	}
+
+	public PointF GetDimensionLinePoint()
+	{
+		if (CurrentLineString == Convert.ToString(10))
+		{
+			IncreaseCurrentLineNumberBy1();
+			double num = ReadSingle(CurrentLineString);
+			IncreaseCurrentLineNumberBy2();
+			double num2 = ReadSingle(CurrentLineString);
+			return new PointF((float)num, (float)num2);
+		}
+		return new PointF(float.NaN, float.NaN);
+	}
+
+	public PointF GetDimentionTextMidPoint_old()
+	{
+		if (CurrentLineString == Convert.ToString(11))
+		{
+			IncreaseCurrentLineNumberBy1();
+			double num = ReadSingle(CurrentLineString);
+			IncreaseCurrentLineNumberBy2();
+			double num2 = ReadSingle(CurrentLineString);
+			if (CurrentLineString == Convert.ToString(33))
+			{
+				IncreaseCurrentLineNumberBy2();
+			}
+			return new PointF((float)num, (float)num2);
+		}
+		return new PointF(float.NaN, float.NaN);
+	}
+
+	public PointF GetDimensionTextMidPoint()
+	{
+		if (CurrentLineString == Convert.ToString(11))
+		{
+			IncreaseCurrentLineNumberBy1();
+			double num = ReadSingle(CurrentLineString);
+			IncreaseCurrentLineNumberBy2();
+			double num2 = ReadSingle(CurrentLineString);
+			return new PointF((float)num, (float)num2);
+		}
+		return new PointF(float.NaN, float.NaN);
+	}
+
+	public PointF GetXYPoint()
+	{
+		IncreaseCurrentLineNumberBy1();
+		double num = ReadSingle(CurrentLineString);
+		IncreaseCurrentLineNumberBy2();
+		double num2 = ReadSingle(CurrentLineString);
+		return new PointF((float)num, (float)num2);
+	}
+
+	public void GetPointsFromComment(string string_1, out PointF pointF_0, out PointF pointF_1, out PointF pointF_2)
+	{
+		pointF_0 = (pointF_1 = (pointF_2 = PointF.Empty));
+		if (string.IsNullOrEmpty(string_1))
+		{
+			return;
+		}
+		char[] char_ = new char[2] { ':', ',' };
+		try
+		{
+			string[] array = string_1.Split(new char[1] { '|' }, StringSplitOptions.RemoveEmptyEntries);
+			if (array.Length <= 0)
+			{
+				return;
+			}
+			if (array.Length > 0)
+			{
+				string[] array2 = method_2(array[0], char_);
+				if (array2?.Length >= 3)
+				{
+					float x = ReadSingle(array2[1]);
+					float y = ReadSingle(array2[2]);
+					pointF_0 = new PointF(x, y);
+				}
+			}
+			if (array.Length > 1)
+			{
+				string[] array3 = method_2(array[1], char_);
+				if (array3?.Length >= 3)
+				{
+					float x2 = ReadSingle(array3[1]);
+					float y2 = ReadSingle(array3[2]);
+					pointF_1 = new PointF(x2, y2);
+				}
+			}
+			if (array.Length > 2)
+			{
+				string[] array4 = method_2(array[2], char_);
+				if (array4?.Length >= 3)
+				{
+					float x3 = ReadSingle(array4[1]);
+					float y3 = ReadSingle(array4[2]);
+					pointF_2 = new PointF(x3, y3);
+				}
+			}
+		}
+		catch (FormatException error)
+		{
+			ReportReadError(error);
+		}
+	}
+
+	private string[] method_2(string string_1, char[] char_0)
+	{
+		if (!string.IsNullOrEmpty(string_1))
+		{
+			return string_1.Split(char_0, StringSplitOptions.RemoveEmptyEntries);
+		}
+		return null;
+	}
+
+}

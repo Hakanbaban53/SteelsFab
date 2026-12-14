@@ -1,0 +1,9 @@
+<!-- librecad: line_tangent_pc -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72.248892 72.248892">
+  <path d="m4.607312 5.231345h62.682362v62.687038h-62.682362z" fill="none" stroke="currentColor" opacity="0" stroke-linecap="square" stroke-width="0.77274705" />
+  <path d="M25.964541,49.671143 A12.417779,12.417779 0 1 0 50.800099,49.671143 A12.417779,12.417779 0 1 0 25.964541,49.671143 Z" fill="none" stroke="currentColor" stroke-width="3.1789512" stroke-dashoffset="8" stroke-linecap="square" />
+  <path d="m29.351111 40.640003 22.577779-22.57778" fill="none" stroke="currentColor" stroke-width="3.1789512" />
+  <path d="M50.799963000000005,13.546693 A5.644445,5.644445 0 1 0 62.088853,13.546693 A5.644445,5.644445 0 1 0 50.799963000000005,13.546693 Z" fill="currentColor" opacity="0.58" />
+  <path d="M50.799963000000005,13.546693 A5.644445,5.644445 0 1 0 62.088853,13.546693 A5.644445,5.644445 0 1 0 50.799963000000005,13.546693 Z" fill="none" stroke="currentColor" stroke-width="3.1789512" stroke-dashoffset="8" stroke-linecap="square" />
+  <path d="m6.773348 63.217763 22.577782-22.57778" fill="none" stroke="currentColor" stroke-width="3.1789512" stroke-dasharray="4.515556 4.515556" />
+</svg>

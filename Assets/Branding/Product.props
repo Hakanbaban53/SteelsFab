@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <ApplicationName>Steel's CAM</ApplicationName>
+    <ApplicationExecutableName>SteelsCAM</ApplicationExecutableName>
+    <ApplicationProfileName>SteelsCAM</ApplicationProfileName>
+    <ApplicationRelease>0.1.2</ApplicationRelease>
+    <ApplicationPublisher>Zarestia-Dev</ApplicationPublisher>
+    <ApplicationRepositoryUrl>https://github.com/Zarestia-Dev</ApplicationRepositoryUrl>
+  </PropertyGroup>
+</Project>

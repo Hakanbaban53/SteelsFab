@@ -1,0 +1,29 @@
+using System;
+using Avalonia;
+
+namespace SteelsCAM.CadCam.WPFCustomControlsLib.RulerControl;
+
+internal static class RulerTracking
+{
+	internal static Rect GetBand(Rect bounds, enumOrientation orientation, double origin, double pointer)
+	{
+		if (bounds.Width <= 0 || bounds.Height <= 0 || !double.IsFinite(origin) || !double.IsFinite(pointer))
+		{
+			return default;
+		}
+
+		bool horizontal = orientation == enumOrientation.orHorizontal;
+		double minimum = horizontal ? bounds.Left : bounds.Top;
+		double maximum = horizontal ? bounds.Right : bounds.Bottom;
+		double start = Math.Max(minimum, Math.Min(origin, pointer));
+		double end = Math.Min(maximum, Math.Max(origin, pointer));
+		if (end <= start)
+		{
+			return default;
+		}
+
+		return horizontal
+			? new Rect(start, bounds.Top, end - start, bounds.Height)
+			: new Rect(bounds.Left, start, bounds.Width, end - start);
+	}
+}

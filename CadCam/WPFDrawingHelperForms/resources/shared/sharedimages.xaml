@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:cclib="clr-namespace:SteelsCAM.CadCam" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Image x:Key="HMirror32x32" Width="32" Height="32" Source="{cclib:SvgCommandIcon mirror-h, 32}" />
+  <Image x:Key="VMirror32x32" Width="32" Height="32" Source="{cclib:SvgCommandIcon mirror-v, 32}" />
+  <Image x:Key="RotateCW32x32" Width="32" Height="32" Source="{cclib:SvgCommandIcon rotate-clockwise, 32}" />
+  <Image x:Key="RotateCCW32x32" Width="32" Height="32" Source="{cclib:SvgCommandIcon rotate-anticlockwise, 32}" />
+</ResourceDictionary>

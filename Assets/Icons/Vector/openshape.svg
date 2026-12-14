@@ -1,0 +1,10 @@
+<!-- librecad: line_gap -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72.248892 72.248892">
+  <path d="m4.607312 5.231345h62.682362v62.687038h-62.682362z" fill="none" stroke="currentColor" opacity="0" stroke-linecap="square" stroke-width="0.77274705" />
+  <path d="m6.6653978 65.050531 14.8003012-15.23869" fill="none" stroke="currentColor" stroke-width="3.004893" />
+  <path d="m41.994675 29.686015 26.32301-26.9986742" fill="none" stroke="currentColor" stroke-width="3.1789512" />
+  <path d="M25.620462999999997,39.623234 A5.644445,5.644445 0 1 0 36.909352999999996,39.623234 A5.644445,5.644445 0 1 0 25.620462999999997,39.623234 Z" fill="currentColor" opacity="0.58" />
+  <path d="M25.620462999999997,39.623234 A5.644445,5.644445 0 1 0 36.909352999999996,39.623234 A5.644445,5.644445 0 1 0 25.620462999999997,39.623234 Z" fill="none" stroke="currentColor" stroke-dashoffset="8" stroke-linecap="square" stroke-width="3.1789512" />
+  <path d="m13.201732 31.904786 19.627758-25.7963933 2.602999 1.9349544-9.346545 12.2839949 1.668342 3.163358c-4.517452 5.135179-10.685828 10.353039-14.552554 8.414086z" fill="currentColor" opacity="0.58" fill-rule="evenodd" />
+  <path d="m13.201732 31.904786 19.627758-25.7963933 2.602999 1.9349544-9.346545 12.2839949 1.668342 3.163358c-4.517452 5.135179-10.685828 10.353039-14.552554 8.414086z" fill="none" stroke="currentColor" stroke-width="2.294045" />
+</svg>

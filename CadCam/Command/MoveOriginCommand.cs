@@ -1,0 +1,164 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Windows.Forms;
+using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.DrawingGeometry;
+
+namespace SteelsCAM.CadCam.Command;
+
+public class MoveOriginCommand : BaseCommand
+{
+	private List<CloseShapeTool> list_0;
+
+	[CompilerGenerated]
+	private OriginDetails originDetails_0;
+
+	private OriginDetails _OriginDetails
+	{
+		[CompilerGenerated]
+		get
+		{
+			return originDetails_0;
+		}
+		[CompilerGenerated]
+		set
+		{
+			originDetails_0 = value;
+		}
+	}
+
+	public MoveOriginCommand()
+	{
+		method_3();
+		CaptureSnapPoint = true;
+		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
+	}
+
+	public override void Execute()
+	{
+		if (CanExecute())
+		{
+			ShowCommandStatus();
+			method_0();
+		}
+	}
+
+	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
+	{
+		if (CanExecute())
+		{
+			if (commandSenderType == CommandEnums.CommandSenderType.MouseDown && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
+			{
+				_OriginDetails.PickOriginPoint = false;
+				_OriginDetails.NewOriginPoint = mousePoint;
+				CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
+				ShowCommandStatus();
+				method_0();
+			}
+			ShowCommandStatus();
+			CurrentCanvas.DoInvalidate();
+		}
+	}
+
+	public override bool CanExecute()
+	{
+		return CurrentCanvas is WPFCamCanvas;
+	}
+
+	public override void Cancel()
+	{
+		method_3();
+	}
+
+	public List<CloseShapeTool> GetSheetCloseShapes()
+	{
+		return list_0;
+	}
+
+	public override void ShowCommandStatus()
+	{
+		string string_ = string.Empty;
+		string empty = string.Empty;
+		switch (CurrentCommandStatusExtended)
+		{
+		case CommandEnums.CommandStatusExtended.Step1:
+			string_ = CurrentCanvas.GetStatusBarMessage("INPUT_VARIABLES");
+			break;
+		case CommandEnums.CommandStatusExtended.Step2:
+			string_ = CurrentCanvas.GetStatusBarMessage("SELECT_REFERENCE_POINT");
+			break;
+		}
+		CurrentCanvas.SetStatusBarMessage(empty, string_);
+	}
+
+	private void method_0()
+	{
+		if (_OriginDetails == null)
+		{
+			_OriginDetails = new OriginDetails(CurrentCanvas.OriginPoint);
+		}
+		FrmPropertyGridDialog frmPropertyGridDialog = new FrmPropertyGridDialog(CommonEnums.PropertyGridUserControlType.MoveOrigin, _OriginDetails);
+		if (!frmPropertyGridDialog.ShowModal())
+		{
+			method_3();
+			CurrentCanvas.SetCommand(new NoneCommand());
+			return;
+		}
+		_OriginDetails = (OriginDetails)frmPropertyGridDialog.GetModifiedData();
+		if (_OriginDetails == null)
+		{
+			method_3();
+			CurrentCanvas.SetCommand(new NoneCommand());
+		}
+		else if (_OriginDetails.PickOriginPoint)
+		{
+			CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
+			list_0 = method_1();
+		}
+		else if (method_2())
+		{
+			CurrentCanvas.UpdateOriginPoint(_OriginDetails.NewOriginPoint);
+			method_3();
+			CurrentCanvas.SetCommand(new NoneCommand());
+			CurrentCanvas.DoInvalidate();
+		}
+		else
+		{
+			Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_ORIGIN_POINT"), CommonFunction.GetUIMessage("ORIGIN_POINT"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			method_0();
+		}
+	}
+
+	private List<CloseShapeTool> method_1()
+	{
+		List<UsedPortionTool> list = CurrentCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>().ToList();
+		return RemnantHelper.smethod_37(CurrentCanvas.CanvasRect, list);
+	}
+
+	private bool method_2()
+	{
+		RectangleF canvasRect = CurrentCanvas.CanvasRect;
+		UnitPoint newOriginPoint = _OriginDetails.NewOriginPoint;
+		if (!(newOriginPoint.X < canvasRect.Left) && newOriginPoint.X <= canvasRect.Right)
+		{
+			if (!(newOriginPoint.Y < canvasRect.Top) && newOriginPoint.Y <= canvasRect.Bottom)
+			{
+				return true;
+			}
+			return false;
+		}
+		return false;
+	}
+
+	private void method_3()
+	{
+		_OriginDetails = null;
+		list_0 = null;
+		if (CurrentCanvas != null)
+		{
+			CurrentCanvas.ClearSuggestedSnapPoint();
+		}
+	}
+}

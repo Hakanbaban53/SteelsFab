@@ -1,0 +1,95 @@
+<shape>
+<inputs>
+	<input name="w" datatype="double" value="200"></input>
+	<input name="l1" datatype="double" value="100"></input>
+	<input name="l2" datatype="double" value="200"></input>
+</inputs>
+<blocks>
+	<block name="x" function="" parameters="0"/>
+	<block name="y" function="" parameters="0"/>
+
+	<block name="sa" function="" parameters="0"/>
+	<block name="ea" function="" parameters="180"/>
+
+	<block name="w" function="input" parameters="W" />
+	<block name="l1" function="input" parameters="l1"/>
+	<block name="l2" function="input" parameters="l2"/>
+
+	<block name="cx" function="getlinemidpoint" parameters="l2"/>
+	<block name="cy" function="input" parameters="W"/>
+
+	<block name="mp1" function="getlinemidpoint" parameters="l1" />
+
+	<block name="x1" function="getxoncircle" parameters="cx,cy,cx,sa" />
+	<block name="x2" function="getxoncircle" parameters="cx,cy,mp1,sa" />
+	<block name="x3" function="getxoncircle" parameters="cx,cy,mp1,ea" />
+</blocks>
+<object type="arc">
+	<parameters>
+		<parameter name="radius" value="cx"/>
+		<parameter name="sa" value="sa"/>
+		<parameter name="ea" value="ea"/>
+		<parameter name="x" value="cx"/>
+		<parameter name="y" value="cy"/>
+	</parameters>
+</object>
+<object type="arc">
+	<parameters>
+		<parameter name="radius" value="mp1"/>
+		<parameter name="sa" value="sa"/>
+		<parameter name="ea" value="ea"/>
+		<parameter name="x" value="cx"/>
+		<parameter name="y" value="cy"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="x1"/>
+		<parameter name="y1" value="cy"/>
+		<parameter name="x2" value="x1"/>
+		<parameter name="y2" value="y"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="x2"/>
+		<parameter name="y1" value="cy"/>
+		<parameter name="x2" value="x2"/>
+		<parameter name="y2" value="y"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="x3"/>
+		<parameter name="y1" value="cy"/>
+		<parameter name="x2" value="x3"/>
+		<parameter name="y2" value="y"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="x"/>
+		<parameter name="y1" value="cy"/>
+		<parameter name="x2" value="x"/>
+		<parameter name="y2" value="y"/>
+	</parameters>
+</object>
+
+<object type="line">
+	<parameters>
+		<parameter name="x1" isdisplay="false" isinput="true" displayname="" value="x"/>
+		<parameter name="y1" isdisplay="false" isinput="false" displayname="" value="y"/>
+		<parameter name="x2" isdisplay="false" isinput="true" displayname="" value="x3"/>
+		<parameter name="y2" isdisplay="false" isinput="false" displayname="" value="y"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" isdisplay="false" isinput="true" displayname="" value="x2"/>
+		<parameter name="y1" isdisplay="false" isinput="false" displayname="" value="y"/>
+		<parameter name="x2" isdisplay="false" isinput="true" displayname="" value="x1"/>
+		<parameter name="y2" isdisplay="false" isinput="false" displayname="" value="y"/>
+	</parameters>
+</object>
+
+</shape>

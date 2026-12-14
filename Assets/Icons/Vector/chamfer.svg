@@ -1,0 +1,8 @@
+<!-- librecad: bevel -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <path d="m96 36h-60v184h184v-60" fill="none" stroke="currentColor" stroke-width="11.264" />
+  <path d="m120 36h100v100" fill="none" stroke="currentColor" stroke-dasharray="8 16" stroke-width="11.264" />
+  <path d="m80 16 160 160" fill="none" stroke="currentColor" stroke-width="11.264" />
+  <path d="m85.861487 50.142711 120.000003 119.999999" fill="currentColor" opacity="0.58" fill-rule="evenodd" />
+  <path d="m85.861487 50.142711 120.000003 119.999999" fill="none" stroke="currentColor" opacity="0.58" stroke-width="32" />
+</svg>

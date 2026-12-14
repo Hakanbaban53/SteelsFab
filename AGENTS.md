@@ -1,0 +1,42 @@
+# AGENTS.md
+
+## Project
+
+Steel's CAM is a desktop application for CAD drawing, CAM nesting and toolpaths, pipe developments, and cut simulation. Build the projects in this repository with the SDK in `global.json`.
+
+- `Desktop/` owns the application entry point and main workspace. `CadCam/`, `Pipe/`, `Printing/`, and `Simulator/` own their respective features.
+- `Data/` owns material data and profile persistence. `Localization/` owns the shared strings. `Assets/` owns shared branding, command icons, and visual resources.
+
+## Code and UI
+
+- Make focused changes in the owning project. Reuse the existing geometry, file readers, writers, commands, and shared resources. Keep platform UI and rendering code outside file formats and geometry calculations.
+- Prefer Avalonia APIs for portable UI capabilities, including drawing and imaging. Use platform APIs when an Avalonia equivalent is unavailable or cannot preserve the required behavior. Keep existing cross-platform geometry primitives in shared geometry and file contracts.
+- Translate each existing WPF window or control and its handlers from the owning source. Keep the same layout, groups, labels, command results, keyboard and pointer interactions, and file compatibility. Do not create replacement shells, screens, panels, or dialogs from scratch in Avalonia folders. Compare the translated view with the original WPF view using the same input, theme, and window size.
+- Remove superseded WPF screens, code, assets, and dependencies after their Avalonia replacements are verified. The completed migration must build and run through Avalonia on Windows, Linux, and macOS.
+- Put user-visible strings in the existing localization resources. Reuse shared colors and icons. Keep inputs and actions reachable at the minimum supported window size.
+- Use a stable package version. If a newer version removes a required API, document the specific API and the compatible version. Test package upgrades against the features and files that use them.
+- Inspect the diff before handing off. Keep unrelated refactors, formatting changes, generated files, and binaries out of the change.
+
+## Running the application
+
+From the repository root on Windows, build the solution and run `dotnet run --project Desktop/SteelsCAM.Desktop.csproj -c Release --no-build`. Before a manual session, set `STEELSCAM_PROFILE_ROOT` to an absolute temporary directory.
+
+## Tests
+
+- Add or update regression tests for changes in geometry, validation, parsing, serialization, profile storage, or command state. Cover representative valid input and the failure or boundary case affected by the change.
+- Keep small format fixtures close to their tests. For compatibility changes, read files produced by the existing application and verify their content as well as a save-and-reopen round trip.
+- Direct profile and output writes to per-test temporary directories. For a manual run, set `STEELSCAM_PROFILE_ROOT` to an absolute temporary directory before launching the application.
+- For UI changes, open the actual window and exercise the affected action in light and dark themes. Check keyboard focus, resizing, and the result in the workspace. Record the platform and any path you could only verify by building.
+
+## Local and CI checks
+
+```shell
+dotnet build SteelsCAM.sln -c Release -warnaserror
+dotnet build Tests/SteelsCAM.Tests.csproj -c Release -warnaserror
+dotnet test --project Tests/SteelsCAM.Tests.csproj -c Release
+git diff --check
+```
+
+## Cross-platform CI
+
+The GitHub Actions workflow uses the SDK from `global.json`. During migration, the Windows runner builds the full solution and all three runners build or consume the portable projects and run the existing test suite. Switch Linux and macOS to the full solution once the Avalonia application builds on both runners. Run source builds unless the task explicitly requests release packaging.

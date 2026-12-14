@@ -1,0 +1,373 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows;
+using SteelsCAM.CadCam.ShapeHelpers;
+using ProtoBuf;
+
+namespace SteelsCAM.CadCam;
+
+[Serializable]
+[ProtoContract(SkipConstructor = true)]
+public sealed class RadiusDimensionParameter : DimensionParameterV7
+{
+	[ProtoMember(1, AsReference = true)]
+	private IDrawObject _TargetChildObject;
+
+	[ProtoMember(2)]
+	private UnitPoint _CenterPoint;
+
+	[ProtoMember(3)]
+	private UnitPoint _PointOnTargetObject;
+
+	public UnitPoint PointOnTargetObject => _PointOnTargetObject;
+
+	public UnitPoint CenterPoint => _CenterPoint;
+
+	[ProtoMember(4)]
+	public UnitPoint Step1point { get; set; }
+
+	[ProtoMember(5)]
+	public UnitPoint Step3point { get; set; }
+
+	public RadiusDimensionParameter(UnitPoint mousePoint, IDrawObject targetObject)
+	{
+		DimensionOwnerDetails = new List<DimensionOwnerDetail>
+		{
+			new DimensionOwnerDetail(targetObject, GetTargetPoints(targetObject))
+		};
+		SetDimensionOwnerType(targetObject);
+		MousePoint = mousePoint;
+		DimensionObjects = GetDimensionObjects();
+	}
+
+	public RadiusDimensionParameter(UnitPoint mousePoint, IDrawObject targetParentObject, IDrawObject targetChildObject)
+	{
+		DimensionOwnerDetails = new List<DimensionOwnerDetail>
+		{
+			new DimensionOwnerDetail(targetParentObject, GetTargetPoints(targetParentObject, targetChildObject))
+		};
+		_TargetChildObject = targetChildObject?.Clone();
+		SetDimensionOwnerType(targetParentObject);
+		MousePoint = mousePoint;
+		DimensionObjects = GetDimensionObjects();
+	}
+
+	public RadiusDimensionParameter(UnitPoint mousePoint, UnitPoint targetPoint1, UnitPoint targetPoint2, List<IDrawObject> dimensionObjects)
+	{
+		MousePoint = mousePoint;
+		DimensionOwnerType = CommonEnums.DimensionOwnerType.NoOwner;
+		DimensionOwnerDetails = new List<DimensionOwnerDetail>
+		{
+			new DimensionOwnerDetail(null, new List<UnitPoint> { targetPoint1, targetPoint2 })
+		};
+		DimensionObjects = dimensionObjects;
+		SetDimensionTextAndFillMode();
+	}
+
+	private RadiusDimensionParameter(CommonEnums.DimensionOwnerType dimensionOwnerType, UnitPoint mousePoint, IDrawObject targetChildObject, List<DimensionOwnerDetail> dimensionData)
+	{
+		_TargetChildObject = targetChildObject?.Clone();
+		MousePoint = mousePoint;
+		DimensionOwnerType = dimensionOwnerType;
+		DimensionOwnerDetails = dimensionData;
+		DimensionObjects = GetDimensionObjects();
+	}
+
+	protected override List<IDrawObject> GetDimensionObjects()
+	{
+		if (DimensionOwnerDetails.IsNullOrEmpty())
+		{
+			return null;
+		}
+		DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+		if (dimensionOwnerDetail != null && !dimensionOwnerDetail.Points.IsNullOrEmpty())
+		{
+			if (dimensionOwnerDetail.OwnerObject.ObjectType != CommonEnums.eShape.CAMShape && dimensionOwnerDetail.OwnerObject.ObjectType != CommonEnums.eShape.JoinTool)
+			{
+				return GetRadiusDimensionObjects(dimensionOwnerDetail.Points.First(), dimensionOwnerDetail.OwnerObject);
+			}
+			return GetRadiusDimensionObjects(dimensionOwnerDetail.Points.First(), _TargetChildObject);
+		}
+		return null;
+	}
+
+	public override IShapeParameter CloneParameter()
+	{
+		RadiusDimensionParameter radiusDimensionParameter = new RadiusDimensionParameter(DimensionOwnerType, MousePoint, _TargetChildObject, CloneDimensionOwnerDetails());
+		CloneExtraPropertiesTo(radiusDimensionParameter);
+		radiusDimensionParameter._PointOnTargetObject = PointOnTargetObject;
+		radiusDimensionParameter.Step1point = Step1point;
+		radiusDimensionParameter.Step3point = Step3point;
+		return radiusDimensionParameter;
+	}
+
+	public override void UpdateDimensionParameter(UnitPoint mousePoint)
+	{
+		MousePoint = mousePoint;
+		Step3point = mousePoint;
+		DimensionObjects = GetDimensionObjects();
+	}
+
+	public override void MoveDimensionParameter(UnitPoint offset, bool moveForcefully)
+	{
+		if (DimensionOwnerDetails.IsNullOrEmpty())
+		{
+			return;
+		}
+		DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+		if (dimensionOwnerDetail == null || dimensionOwnerDetail.Points.IsNullOrEmpty())
+		{
+			return;
+		}
+		UnitPoint unitPoint = dimensionOwnerDetail.Points.First();
+		if (!unitPoint.IsEmpty)
+		{
+			unitPoint += offset;
+			dimensionOwnerDetail.Points[0] = unitPoint;
+			MousePoint += offset;
+			Step1point += offset;
+			Step3point += offset;
+			if (dimensionOwnerDetail.OwnerObject.ObjectType != CommonEnums.eShape.CAMShape && dimensionOwnerDetail.OwnerObject.ObjectType != CommonEnums.eShape.JoinTool)
+			{
+				DimensionObjects = GetRadiusDimensionObjects(unitPoint, dimensionOwnerDetail.OwnerObject);
+				return;
+			}
+			_TargetChildObject.Move(offset);
+			DimensionObjects = GetRadiusDimensionObjects(unitPoint, _TargetChildObject);
+		}
+	}
+
+	public override void MoveDimensionParameter(UnitPoint offset, List<DimensionOwnerDetail> participatedOwnerDetails)
+	{
+		if (participatedOwnerDetails.IsNullOrEmpty())
+		{
+			return;
+		}
+		DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+		DimensionOwnerDetail dimensionOwnerDetail2 = participatedOwnerDetails.FirstOrDefault();
+		if (IsNullOrEmpty(dimensionOwnerDetail2))
+		{
+			return;
+		}
+		UnitPoint unitPoint = dimensionOwnerDetail2.Points.First();
+		if (!unitPoint.IsEmpty)
+		{
+			unitPoint += offset;
+			dimensionOwnerDetail2.Points[0] = unitPoint;
+			if (!IsNullOrEmpty(dimensionOwnerDetail))
+			{
+				dimensionOwnerDetail.Points[0] = unitPoint;
+			}
+			MousePoint += offset;
+			Step1point += offset;
+			Step3point += offset;
+			if (dimensionOwnerDetail2.OwnerObject.ObjectType != CommonEnums.eShape.CAMShape && dimensionOwnerDetail2.OwnerObject.ObjectType != CommonEnums.eShape.JoinTool)
+			{
+				DimensionObjects = GetRadiusDimensionObjects(unitPoint, dimensionOwnerDetail2.OwnerObject);
+				return;
+			}
+			_TargetChildObject.Move(offset);
+			DimensionObjects = GetRadiusDimensionObjects(unitPoint, _TargetChildObject);
+		}
+	}
+
+	public override void RotateDimensionParameter(double degree, UnitPoint referencePoint)
+	{
+		if (DimensionOwnerDetails.IsNullOrEmpty())
+		{
+			return;
+		}
+		DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+		if (dimensionOwnerDetail == null || dimensionOwnerDetail.Points.IsNullOrEmpty())
+		{
+			return;
+		}
+		UnitPoint unitPoint_ = dimensionOwnerDetail.Points.First();
+		if (!unitPoint_.IsEmpty)
+		{
+			unitPoint_ = PointHelper.GetRotatedPoint(unitPoint_, referencePoint, degree);
+			dimensionOwnerDetail.Points[0] = unitPoint_;
+			MousePoint = PointHelper.GetRotatedPoint(MousePoint, referencePoint, degree);
+			Step1point = PointHelper.GetRotatedPoint(Step1point, referencePoint, degree);
+			Step3point = PointHelper.GetRotatedPoint(Step3point, referencePoint, degree);
+			if (dimensionOwnerDetail.OwnerObject.ObjectType != CommonEnums.eShape.CAMShape && dimensionOwnerDetail.OwnerObject.ObjectType != CommonEnums.eShape.JoinTool)
+			{
+				DimensionObjects = GetRadiusDimensionObjects(unitPoint_, dimensionOwnerDetail.OwnerObject);
+				return;
+			}
+			_TargetChildObject.RotateShape(degree, referencePoint);
+			DimensionObjects = GetRadiusDimensionObjects(unitPoint_, _TargetChildObject);
+		}
+	}
+
+	public override void RotateDimensionParameter(double degree, UnitPoint referencePoint, List<DimensionOwnerDetail> participatedOwnerDetails)
+	{
+		if (participatedOwnerDetails.IsNullOrEmpty())
+		{
+			return;
+		}
+		DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+		DimensionOwnerDetail dimensionOwnerDetail2 = participatedOwnerDetails.FirstOrDefault();
+		if (IsNullOrEmpty(dimensionOwnerDetail2))
+		{
+			return;
+		}
+		UnitPoint unitPoint_ = dimensionOwnerDetail2.Points.First();
+		if (!unitPoint_.IsEmpty)
+		{
+			unitPoint_ = PointHelper.GetRotatedPoint(unitPoint_, referencePoint, degree);
+			dimensionOwnerDetail2.Points[0] = unitPoint_;
+			if (!IsNullOrEmpty(dimensionOwnerDetail))
+			{
+				dimensionOwnerDetail.Points[0] = unitPoint_;
+			}
+			MousePoint = PointHelper.GetRotatedPoint(MousePoint, referencePoint, degree);
+			Step1point = PointHelper.GetRotatedPoint(Step1point, referencePoint, degree);
+			Step3point = PointHelper.GetRotatedPoint(Step3point, referencePoint, degree);
+			if (dimensionOwnerDetail2.OwnerObject.ObjectType != CommonEnums.eShape.CAMShape && dimensionOwnerDetail2.OwnerObject.ObjectType != CommonEnums.eShape.JoinTool)
+			{
+				DimensionObjects = GetRadiusDimensionObjects(unitPoint_, dimensionOwnerDetail2.OwnerObject);
+				return;
+			}
+			_TargetChildObject.RotateShape(degree, referencePoint);
+			DimensionObjects = GetRadiusDimensionObjects(unitPoint_, _TargetChildObject);
+		}
+	}
+
+	private List<IDrawObject> GetRadiusDimensionObjects(UnitPoint centerPoint, IDrawObject targetObject)
+	{
+		if (targetObject == null)
+		{
+			return null;
+		}
+		double num = ShapeHelper.smethod_87(targetObject);
+		List<IDrawObject> list = new List<IDrawObject>();
+		UnitPoint unitPoint = CircleHelper.PointOnCircle(centerPoint, num, ConversionHelper.DegressToRadians(LineHelper.LineAngle(centerPoint, MousePoint)));
+		double num2 = LineHelper.LineAngle(MousePoint, unitPoint);
+		double num3 = 0.0;
+		if (num2 != 0.0 && num2 != 180.0)
+		{
+			if ((num2 > 0.0 && num2 < 90.0) || (num2 > 270.0 && num2 < 360.0))
+			{
+				num3 = 180.0;
+			}
+			else if (num2 == 90.0 || num2 == 270.0 || (num2 > 90.0 && num2 < 180.0) || (num2 > 180.0 && num2 < 270.0))
+			{
+				num3 = 0.0;
+			}
+		}
+		else
+		{
+			num3 = 90.0;
+		}
+		double dimensionTailLineLength = GetDimensionTailLineLength();
+		UnitPoint unitPoint2 = HitUtil.LineEndpoint(MousePoint, ConversionHelper.DegressToRadians(num3), dimensionTailLineLength, bool_0: false);
+		List<UnitPoint> list2 = new List<UnitPoint>();
+		list2.Add(unitPoint2);
+		list2.Add(MousePoint);
+		list2.Add(unitPoint);
+		PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(list2));
+		list.Add(polyLine);
+		IDrawObject arrow = GetArrow(unitPoint, MousePoint);
+		list.Add(arrow);
+		if (targetObject.ObjectType != CommonEnums.eShape.Circle)
+		{
+			bool flag = true;
+			double num4 = 0.0;
+			double num5 = 0.0;
+			CommonEnums.eArc3PDirection eArc3PDirection = CommonEnums.eArc3PDirection.kCW;
+			switch (targetObject.ObjectType)
+			{
+			case CommonEnums.eShape.Curve:
+			{
+				CurveParameter curveParameter = targetObject.ShapeParam as CurveParameter;
+				num4 = curveParameter.StartAngle;
+				num5 = curveParameter.EndAngle;
+				eArc3PDirection = curveParameter.Direction;
+				flag = ArcHelper.IsPointOnCurve(curveParameter, unitPoint);
+				break;
+			}
+			case CommonEnums.eShape.Arc3:
+			{
+				ArcParameter arcParameter2 = (targetObject.ShapeParam as Arc3Parameter).GetArcParameter();
+				num4 = arcParameter2.StartAngle;
+				num5 = arcParameter2.EndAngle;
+				eArc3PDirection = arcParameter2.Direction;
+				flag = ArcHelper.IsPointOnArc(arcParameter2, unitPoint);
+				break;
+			}
+			case CommonEnums.eShape.Arc:
+			case CommonEnums.eShape.Arc2:
+			{
+				ArcParameter arcParameter = targetObject.ShapeParam as ArcParameter;
+				num4 = arcParameter.StartAngle;
+				num5 = arcParameter.EndAngle;
+				eArc3PDirection = arcParameter.Direction;
+				flag = ArcHelper.IsPointOnArc(arcParameter, unitPoint);
+				break;
+			}
+			}
+			if (!flag)
+			{
+				double num6 = Math.Abs(num4 - num5) % 360.0;
+				if (num6 != 0.0)
+				{
+					CurveParameter curveParameter2 = new CurveParameter(centerPoint, num, num4, num5);
+					curveParameter2.Direction = ((eArc3PDirection != CommonEnums.eArc3PDirection.kCCW) ? eArc3PDirection : CommonEnums.eArc3PDirection.kCW);
+					CurveTool curve = CurveTool.GetCurve(curveParameter2);
+					list.Add(curve);
+				}
+			}
+		}
+		string dimensionText = $"{'R'} {Math.Round(num, 4)}";
+		Rect dimensionTextBoundingBox = GetDimensionTextBoundingBox(dimensionText);
+		UnitPoint startPoint = unitPoint2;
+		if (num3 == 0.0)
+		{
+			startPoint = new UnitPoint(unitPoint2.X + dimensionTextBoundingBox.Height / 2.0, unitPoint2.Y + dimensionTextBoundingBox.Height / 2.0);
+		}
+		else if (num3 == 90.0)
+		{
+			startPoint = new UnitPoint(unitPoint2.X - dimensionTextBoundingBox.Width / 2.0, unitPoint2.Y + dimensionTextBoundingBox.Height + dimensionTextBoundingBox.Height / 2.0);
+		}
+		else if (num3 == 180.0)
+		{
+			startPoint = new UnitPoint(unitPoint2.X - (dimensionTextBoundingBox.Width + dimensionTextBoundingBox.Height / 2.0), unitPoint2.Y + dimensionTextBoundingBox.Height / 2.0);
+		}
+		IDrawObject dimensionText2 = GetDimensionText(startPoint, dimensionText);
+		if (dimensionText2 != null)
+		{
+			list.Add(dimensionText2);
+		}
+		_CenterPoint = centerPoint;
+		_PointOnTargetObject = unitPoint;
+		DimensionText = dimensionText;
+		return list;
+	}
+
+	public override void AddOffset(UnitPoint offset)
+	{
+		base.AddOffset(offset);
+		Step1point += offset;
+		Step3point += offset;
+		_PointOnTargetObject += offset;
+	}
+
+	public void UpdatedParameterForImportedDimension(IDrawObject targetParentObject, IDrawObject targetChildObject)
+	{
+		DimensionOwnerDetails = new List<DimensionOwnerDetail>
+		{
+			new DimensionOwnerDetail(targetParentObject, GetTargetPoints(targetParentObject, targetChildObject))
+		};
+		_TargetChildObject = targetChildObject?.Clone();
+		SetDimensionOwnerType(targetParentObject);
+		MousePoint = Step3point;
+		DimensionObjects = GetDimensionObjects();
+	}
+
+	internal void SetPointOntarget(UnitPoint pointOnTarget)
+	{
+		_PointOnTargetObject = pointOnTarget;
+	}
+}

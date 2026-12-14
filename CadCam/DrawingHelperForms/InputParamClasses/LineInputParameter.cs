@@ -1,0 +1,170 @@
+using System.Collections.Generic;
+using SteelsCAM.CadCam.ShapeHelpers;
+
+namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
+
+public class LineInputParameter : BaseInputParameterV2
+{
+	private double _length;
+
+	private double _angle;
+
+	private double _Xs;
+
+	private double _Ys;
+
+	private double _Xe;
+
+	private double _Ye;
+
+	[LocCategory("")]
+	[LocalizedDisplayName("Length")]
+	public double Length
+	{
+		get
+		{
+			if (ParameterHelper.IsValidStartEndPoint(Xs, Ys, Xe, Ye))
+			{
+				_length = PointHelper.Distance(new UnitPoint(Xs, Ys), new UnitPoint(Xe, Ye), bool_0: true).RoundToSmallPrecision();
+			}
+			return _length;
+		}
+		set
+		{
+			_length = value;
+			if (ParameterHelper.IsValidStartPoint(Xs, Ys) && ParameterHelper.IsValidValue(_angle))
+			{
+				UnitPoint unitPoint = HitUtil.LineEndpointFloating(new UnitPoint(Xs, Ys), ConversionHelper.DegressToRadians(_angle), value, bool_0: false);
+				Xe = unitPoint.XWhole;
+				Ye = unitPoint.YWhole;
+			}
+			OnChange("Length");
+		}
+	}
+
+	[LocCategory("")]
+	[LocalizedDisplayName("Angle")]
+	public double Angle
+	{
+		get
+		{
+			if (ParameterHelper.IsValidStartEndPoint(Xs, Ys, Xe, Ye))
+			{
+				_angle = LineHelper.LineAngle(new UnitPoint(Xs, Ys), new UnitPoint(Xe, Ye)).RoundToSmallPrecision();
+			}
+			return _angle;
+		}
+		set
+		{
+			_angle = value;
+			if (ParameterHelper.IsValidStartPoint(Xs, Ys) && ParameterHelper.IsValidValue(value) && ParameterHelper.IsValidValue(_length))
+			{
+				UnitPoint unitPoint = HitUtil.LineEndpointFloating(new UnitPoint(Xs, Ys), ConversionHelper.DegressToRadians(value), _length, bool_0: false);
+				Xe = unitPoint.XWhole;
+				Ye = unitPoint.YWhole;
+			}
+			OnChange("Angle");
+		}
+	}
+
+	[LocalizedDisplayName("StartPoint", "-X")]
+	[LocCategory("COORDINATES")]
+	public double Xs
+	{
+		get
+		{
+			return _Xs;
+		}
+		set
+		{
+			_Xs = value;
+			OnChange("Xs");
+		}
+	}
+
+	[LocCategory("COORDINATES")]
+	[LocalizedDisplayName("StartPoint", "-Y")]
+	public double Ys
+	{
+		get
+		{
+			return _Ys;
+		}
+		set
+		{
+			_Ys = value;
+			OnChange("Ys");
+		}
+	}
+
+	[LocalizedDisplayName("EndPoint", "-X")]
+	[LocCategory("COORDINATES")]
+	public double Xe
+	{
+		get
+		{
+			return _Xe;
+		}
+		set
+		{
+			_Xe = value;
+			OnChange("Xe");
+			OnChange("Angle");
+			OnChange("Length");
+		}
+	}
+
+	[LocalizedDisplayName("EndPoint", "-Y")]
+	[LocCategory("COORDINATES")]
+	public double Ye
+	{
+		get
+		{
+			return _Ye;
+		}
+		set
+		{
+			_Ye = value;
+			OnChange("Ye");
+			OnChange("Angle");
+			OnChange("Length");
+		}
+	}
+
+	public LineInputParameter(LineParameter lineParam)
+	{
+		Angle = lineParam.Angle;
+		Length = lineParam.Length;
+		Xs = lineParam.StartPoint.XWhole;
+		Ys = lineParam.StartPoint.YWhole;
+		Ye = lineParam.EndPoint.YWhole;
+		Xe = lineParam.EndPoint.XWhole;
+	}
+
+	public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate)
+	{
+		foreach (IDrawObject item in shapesToUpdate)
+		{
+			if (item.ObjectType == CommonEnums.eShape.Line)
+			{
+				LineParameter lineParameter = (LineParameter)item.ShapeParam;
+				double double_ = (ParameterHelper.IsValidValue(Xs) ? Xs : lineParameter.StartPoint.XWhole);
+				double double_2 = (ParameterHelper.IsValidValue(Ys) ? Ys : lineParameter.StartPoint.YWhole);
+				double double_3 = (ParameterHelper.IsValidValue(Xe) ? Xe : lineParameter.EndPoint.XWhole);
+				double double_4 = (ParameterHelper.IsValidValue(Ye) ? Ye : lineParameter.EndPoint.YWhole);
+				lineParameter.StartPoint = new UnitPoint(double_, double_2);
+				lineParameter.EndPoint = new UnitPoint(double_3, double_4);
+				if (ParameterHelper.IsValidValue(Angle))
+				{
+					lineParameter.Angle = Angle;
+				}
+				if (ParameterHelper.IsValidValue(Length))
+				{
+					lineParameter.Length = Length;
+				}
+				item.ShapeParam = lineParameter;
+				item.UpdateInRTree();
+			}
+		}
+	}
+}

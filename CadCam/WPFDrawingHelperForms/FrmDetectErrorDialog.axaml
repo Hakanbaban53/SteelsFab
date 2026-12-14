@@ -1,0 +1,26 @@
+<Window x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.FrmDetectErrorDialog"
+    xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Opened="WindowBase_Loaded" WindowStartupLocation="CenterScreen" CanResize="False"
+    UseLayoutRounding="True" SizeToContent="WidthAndHeight" ShowInTaskbar="False"
+    Title="{DynamicResource DetectError}" Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
+  <StackPanel Margin="14" MinWidth="300">
+    <Grid ColumnDefinitions="Auto,*,Auto">
+      <Label Target="{Binding #txtTolerance}" Content="{DynamicResource Tolerance}" FontWeight="SemiBold"
+             VerticalAlignment="Center" Padding="0" Margin="0,0,12,0" Foreground="{DynamicResource ThemeText}" />
+      <TextBox x:Name="txtTolerance" Grid.Column="1" MinWidth="84" MinHeight="28"
+               Classes="application-dialog" Padding="6,2" VerticalContentAlignment="Center"
+               TextAlignment="Left" TextChanged="Tolerance_TextChanged" LostFocus="Tolerance_LostFocus" />
+      <TextBlock x:Name="tbMeasurementUnit" Grid.Column="2" VerticalAlignment="Center" Margin="8,0,0,0"
+                 Foreground="{DynamicResource ThemeMuted}" />
+    </Grid>
+    <TextBlock x:Name="txtToleranceHint" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{DynamicResource ThemeMuted}" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+      <Button x:Name="btnStartDetecting" Classes="application-dialog" MinWidth="70" MinHeight="28"
+              Content="{DynamicResource StartDetecting}" IsDefault="True" Click="btnStartDetecting_Click" />
+      <Button x:Name="btnFixError" Classes="application-dialog" MinWidth="70" MinHeight="28"
+              Margin="8,0,0,0" Content="{DynamicResource FixError}" Click="btnFixError_Click" />
+      <Button x:Name="btnNo" Classes="application-dialog" MinWidth="70" MinHeight="28"
+              Margin="8,0,0,0" Content="{DynamicResource Cancel}" IsCancel="True" Click="btnNo_Click" />
+    </StackPanel>
+  </StackPanel>
+</Window>

@@ -1,0 +1,1489 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.CadCam.UndoRedo;
+
+namespace SteelsCAM.CadCam.Command;
+
+public class TrimCommand : BaseCommand
+{
+	[CompilerGenerated]
+	private sealed class Class2014
+	{
+		public List<UnitPoint> list_0;
+
+		public void method_0(IDrawObject idrawObject_0)
+		{
+			list_0.Add((idrawObject_0.ShapeParam as LineParameter).StartPoint);
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class Class2015
+	{
+		public List<UnitPoint> list_0;
+
+		public void method_0(IDrawObject idrawObject_0)
+		{
+			list_0.Add((idrawObject_0.ShapeParam as LineParameter).StartPoint);
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class Class2016
+	{
+		public List<UnitPoint> list_0;
+
+		public void method_0(IDrawObject idrawObject_0)
+		{
+			list_0.Add((idrawObject_0.ShapeParam as LineParameter).StartPoint);
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class Class2017
+	{
+		public List<IDrawObject> list_0;
+
+		public LineTool lineTool_0;
+
+		public List<UnitPoint> list_1;
+
+		public List<UnitPoint> list_2;
+
+		public TrimCommand trimCommand_0;
+
+		public void _003CPerformPolylineTrim_003Eb__f(IShapeParameter p)
+		{
+			list_0.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, p));
+		}
+
+		public bool method_0(UnitPoint unitPoint_0)
+		{
+			return trimCommand_0.method_17(unitPoint_0, lineTool_0.LineParam.StartPoint);
+		}
+
+		public bool method_1(UnitPoint unitPoint_0)
+		{
+			return trimCommand_0.method_17(unitPoint_0, lineTool_0.LineParam.EndPoint);
+		}
+
+		public bool method_2(UnitPoint unitPoint_0)
+		{
+			return trimCommand_0.method_17(unitPoint_0, lineTool_0.LineParam.StartPoint);
+		}
+
+		public bool method_3(UnitPoint unitPoint_0)
+		{
+			return trimCommand_0.method_17(unitPoint_0, lineTool_0.LineParam.EndPoint);
+		}
+
+		public bool method_4(UnitPoint unitPoint_0)
+		{
+			return trimCommand_0.method_17(unitPoint_0, lineTool_0.LineParam.StartPoint);
+		}
+
+		public bool method_5(UnitPoint unitPoint_0)
+		{
+			return trimCommand_0.method_17(unitPoint_0, lineTool_0.LineParam.EndPoint);
+		}
+
+		public bool method_6(UnitPoint unitPoint_0)
+		{
+			return trimCommand_0.method_17(unitPoint_0, lineTool_0.LineParam.StartPoint);
+		}
+
+		public bool method_7(UnitPoint unitPoint_0)
+		{
+			return trimCommand_0.method_17(unitPoint_0, lineTool_0.LineParam.EndPoint);
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class Class2018
+	{
+		public Class2017 class2017_0;
+
+		public LineTool line;
+
+		public bool method_0(UnitPoint unitPoint_0)
+		{
+			return class2017_0.trimCommand_0.method_17(unitPoint_0, line.LineParam.StartPoint);
+		}
+
+		public bool method_1(UnitPoint unitPoint_0)
+		{
+			return class2017_0.trimCommand_0.method_17(unitPoint_0, line.LineParam.EndPoint);
+		}
+
+		public bool method_2(UnitPoint unitPoint_0)
+		{
+			return unitPoint_0.IsEqual(line.LineParam.StartPoint);
+		}
+
+		public bool method_3(UnitPoint unitPoint_0)
+		{
+			return unitPoint_0.IsEqual(line.LineParam.StartPoint);
+		}
+
+		public bool method_4(UnitPoint unitPoint_0)
+		{
+			return class2017_0.trimCommand_0.method_17(unitPoint_0, line.LineParam.EndPoint);
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class Class2019
+	{
+		public Class2017 class2017_0;
+
+		public LineTool line;
+
+		public bool method_0(UnitPoint unitPoint_0)
+		{
+			return class2017_0.trimCommand_0.method_17(unitPoint_0, line.LineParam.StartPoint);
+		}
+
+		public bool method_1(UnitPoint unitPoint_0)
+		{
+			return class2017_0.trimCommand_0.method_17(unitPoint_0, line.LineParam.EndPoint);
+		}
+
+		public bool method_2(UnitPoint unitPoint_0)
+		{
+			return class2017_0.trimCommand_0.method_17(unitPoint_0, line.LineParam.StartPoint);
+		}
+
+		public bool method_3(UnitPoint unitPoint_0)
+		{
+			return class2017_0.trimCommand_0.method_17(unitPoint_0, line.LineParam.EndPoint);
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class Class2020
+	{
+		public Class2017 class2017_0;
+
+		public LineTool line;
+
+		public bool method_0(UnitPoint unitPoint_0)
+		{
+			return class2017_0.trimCommand_0.method_17(unitPoint_0, line.LineParam.StartPoint);
+		}
+
+		public bool method_1(UnitPoint unitPoint_0)
+		{
+			return class2017_0.trimCommand_0.method_17(unitPoint_0, line.LineParam.EndPoint);
+		}
+
+		public bool method_2(UnitPoint unitPoint_0)
+		{
+			return class2017_0.trimCommand_0.method_17(unitPoint_0, line.LineParam.StartPoint);
+		}
+
+		public bool method_3(UnitPoint unitPoint_0)
+		{
+			return class2017_0.trimCommand_0.method_17(unitPoint_0, line.LineParam.EndPoint);
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class Class2021
+	{
+		public Class2017 class2017_0;
+
+		public LineTool line;
+
+		public bool method_0(UnitPoint unitPoint_0)
+		{
+			return class2017_0.trimCommand_0.method_17(unitPoint_0, line.LineParam.StartPoint);
+		}
+
+		public bool method_1(UnitPoint unitPoint_0)
+		{
+			return class2017_0.trimCommand_0.method_17(unitPoint_0, line.LineParam.EndPoint);
+		}
+
+		public bool method_2(UnitPoint unitPoint_0)
+		{
+			return class2017_0.trimCommand_0.method_17(unitPoint_0, line.LineParam.StartPoint);
+		}
+
+		public bool method_3(UnitPoint unitPoint_0)
+		{
+			return class2017_0.trimCommand_0.method_17(unitPoint_0, line.LineParam.EndPoint);
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class Class2022
+	{
+		public Class2017 class2017_0;
+
+		public int int_0;
+
+		public bool method_0(UnitPoint unitPoint_0)
+		{
+			return class2017_0.trimCommand_0.method_17(unitPoint_0, class2017_0.list_1[int_0]);
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class Class2023
+	{
+		public Class2017 class2017_0;
+
+		public int int_0;
+
+		public bool method_0(UnitPoint unitPoint_0)
+		{
+			return class2017_0.trimCommand_0.method_17(unitPoint_0, class2017_0.list_2[int_0]);
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class Class2024
+	{
+		public LineTool lineTool_0;
+
+		public double method_0(UnitPoint unitPoint_0)
+		{
+			return PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0);
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class Class2025
+	{
+		public CurveParameter selectedCurveParam;
+
+		public double method_0(UnitPoint unitPoint_0)
+		{
+			return LineHelper.LineAngle(selectedCurveParam.CenterPoint, unitPoint_0);
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class Class2026
+	{
+		public CircleParameter selectedCircleParam;
+
+		public double method_0(UnitPoint unitPoint_0)
+		{
+			return LineHelper.LineAngle(selectedCircleParam.CenterPoint, unitPoint_0);
+		}
+	}
+
+	[CompilerGenerated]
+	private IDrawObject idrawObject_0;
+
+	[CompilerGenerated]
+	private List<IDrawObject> list_0;
+
+	[CompilerGenerated]
+	private static Predicate<List<UnitPoint>> predicate_0;
+
+	[CompilerGenerated]
+	private static Func<double, double> func_0;
+
+	[CompilerGenerated]
+	private static Func<double, double> func_1;
+
+	public IDrawObject SelectedObjectToTrim
+	{
+		[CompilerGenerated]
+		get
+		{
+			return idrawObject_0;
+		}
+		[CompilerGenerated]
+		set
+		{
+			idrawObject_0 = value;
+		}
+	}
+
+	public List<IDrawObject> CuttingObjects
+	{
+		[CompilerGenerated]
+		get
+		{
+			return list_0;
+		}
+		[CompilerGenerated]
+		set
+		{
+			list_0 = value;
+		}
+	}
+
+	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
+	{
+		ShowCommandStatus();
+	}
+
+	public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
+	{
+		if (CanExecute())
+		{
+			method_0(hitList, mousePoint);
+		}
+	}
+
+	public override void ShowCommandStatus()
+	{
+		string string_ = string.Empty;
+		string statusBarMessage = CurrentCanvas.GetStatusBarMessage("TRIM");
+		switch (CurrentCommandStatusExtended)
+		{
+		case CommandEnums.CommandStatusExtended.OperationFailed:
+			string_ = CurrentCanvas.GetStatusBarMessage("OPERATION_FAILED");
+			break;
+		case CommandEnums.CommandStatusExtended.Step1:
+			string_ = CurrentCanvas.GetStatusBarMessage("SELECT_UNWANTED_OBJECTS");
+			break;
+		}
+		CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
+	}
+
+	public TrimCommand()
+	{
+		CuttingObjects = new List<IDrawObject>();
+		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
+	}
+
+	private void method_0(IEnumerable<IDrawObject> ienumerable_0, UnitPoint unitPoint_1)
+	{
+		if (ienumerable_0.Count() != 0)
+		{
+			MousePoint = unitPoint_1;
+			SelectedObjectToTrim = ienumerable_0.First();
+			CuttingObjects = CurrentCanvas.DataModel.DrawingObjects.ToList();
+			CuttingObjects.Remove(SelectedObjectToTrim);
+			if (!CuttingObjects.Contains(SelectedObjectToTrim))
+			{
+				CurrentCanvas.DataModel.RemoveFromSelectedObjectList(SelectedObjectToTrim);
+				CurrentCanvas.DataModel.ClearMouseHoverList();
+				method_1();
+			}
+		}
+	}
+
+	private void method_1()
+	{
+		CuttingObjects = GetObjectInLineCurveForm(CuttingObjects);
+		switch (SelectedObjectToTrim.ObjectType)
+		{
+		case CommonEnums.eShape.Line:
+			method_3();
+			break;
+		case CommonEnums.eShape.Rectangle:
+			method_6();
+			break;
+		case CommonEnums.eShape.Ellipse:
+			method_9();
+			break;
+		case CommonEnums.eShape.PolyLine:
+			method_8();
+			break;
+		case CommonEnums.eShape.Polygon:
+			method_7();
+			break;
+		case CommonEnums.eShape.Arc2:
+		case CommonEnums.eShape.Arc3:
+			method_4();
+			break;
+		case CommonEnums.eShape.Circle:
+		case CommonEnums.eShape.Arc:
+		case CommonEnums.eShape.Curve:
+			method_5();
+			break;
+		case CommonEnums.eShape.Spline:
+			method_2();
+			break;
+		case CommonEnums.eShape.Text:
+		case CommonEnums.eShape.ClosedShape:
+		case CommonEnums.eShape.LeadInLeadOut:
+		case CommonEnums.eShape.CAMShape:
+		case CommonEnums.eShape.CuttingTool:
+		case CommonEnums.eShape.BezierCurve:
+		case CommonEnums.eShape.PolyBezierCurve:
+		case CommonEnums.eShape.Remnant:
+		case CommonEnums.eShape.Dimension:
+		case CommonEnums.eShape.Insert:
+			break;
+		}
+	}
+
+	private void method_2()
+	{
+		SplineTool splineTool = SelectedObjectToTrim as SplineTool;
+		List<UnitPoint> splinePoints = splineTool.SplineParam.SplinePoints;
+		PolyLineTool polyLine = PolyLineTool.GetPolyLine(splinePoints.ToArray());
+		List<IDrawObject> list = new List<IDrawObject>();
+		list.Add(polyLine);
+		List<IDrawObject> ienumerable_ = CorrectContourCommand.CorrectShapesForCam(list);
+		List<IDrawObject> list_ = GetObjectInLineCurveForm(ienumerable_).ToList();
+		method_10(list_, polyLine);
+	}
+
+	private void method_3()
+	{
+		List<LineParameter> list = method_12(SelectedObjectToTrim as LineTool);
+		if (list.Count == 0)
+		{
+			return;
+		}
+		int num = -1;
+		for (int i = 0; i < list.Count; i++)
+		{
+			LineParameter line = list[i];
+			if (LineHelper.IsPointInLine(line, MousePoint, CurrentCanvas.MCoOrdinateSystem.CurrentHitWidth))
+			{
+				num = i;
+				break;
+			}
+		}
+		List<LineParameter> list2 = list.Take(num).ToList();
+		List<LineParameter> list3 = list.Skip(num + 1).ToList();
+		if (list2.Count == 0 && list3.Count == 0)
+		{
+			return;
+		}
+		CurrentCanvas.DataModel.UndoRedoBuffer.CanCapture = false;
+		CurrentCanvas.DataModel.DeleteObject(SelectedObjectToTrim);
+		List<IDrawObject> list4 = new List<IDrawObject>();
+		list4.Add(SelectedObjectToTrim);
+		List<IDrawObject> list5 = new List<IDrawObject>();
+		if (list2.Count > 0)
+		{
+			if (list2.Count == 1)
+			{
+				LineTool lineTool = ShapeFactory.CreateShape(CommonEnums.eShape.Line, list2[0]) as LineTool;
+				CurrentCanvas.DataModel.AddObject(lineTool);
+				lineTool.IsSelected = false;
+				list5.Add(lineTool);
+			}
+			else
+			{
+				LineParameter shapeParam = new LineParameter(list2[0].StartPoint, list2.Last().EndPoint);
+				LineTool lineTool2 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, shapeParam) as LineTool;
+				CurrentCanvas.DataModel.AddObject(lineTool2);
+				lineTool2.IsSelected = false;
+				list5.Add(lineTool2);
+			}
+		}
+		if (list3.Count > 0)
+		{
+			if (list3.Count == 1)
+			{
+				LineTool lineTool3 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, list3[0]) as LineTool;
+				CurrentCanvas.DataModel.AddObject(lineTool3);
+				lineTool3.IsSelected = false;
+				list5.Add(lineTool3);
+			}
+			else
+			{
+				LineParameter shapeParam2 = new LineParameter(list3[0].StartPoint, list3.Last().EndPoint);
+				LineTool lineTool4 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, shapeParam2) as LineTool;
+				CurrentCanvas.DataModel.AddObject(lineTool4);
+				lineTool4.IsSelected = false;
+				list5.Add(lineTool4);
+			}
+		}
+		method_19(list5, list4);
+		CurrentCanvas.DoInvalidate();
+	}
+
+	private void method_4()
+	{
+		CommonEnums.eShape objectType = SelectedObjectToTrim.ObjectType;
+		if (objectType != CommonEnums.eShape.Arc2 && objectType != CommonEnums.eShape.Arc3)
+		{
+			return;
+		}
+		Arc3Tool arc3Tool = SelectedObjectToTrim as Arc3Tool;
+		List<Arc3Parameter> list = method_14(arc3Tool);
+		if (list.Count == 0)
+		{
+			return;
+		}
+		int num = -1;
+		for (int i = 0; i < list.Count; i++)
+		{
+			Arc3Parameter arc3Parameter = list[i];
+			double currentHitWidth = CurrentCanvas.MCoOrdinateSystem.CurrentHitWidth;
+			if (ArcHelper.IsPointOnArc(arc3Parameter.GetArcParameter(), MousePoint, currentHitWidth))
+			{
+				num = i;
+				break;
+			}
+		}
+		List<Arc3Parameter> list2 = list.Take(num).ToList();
+		List<Arc3Parameter> list3 = list.Skip(num + 1).ToList();
+		if (list2.Count == 0 && list3.Count == 0)
+		{
+			return;
+		}
+		CurrentCanvas.DataModel.UndoRedoBuffer.CanCapture = false;
+		CurrentCanvas.DataModel.DeleteObject(SelectedObjectToTrim);
+		List<IDrawObject> list4 = new List<IDrawObject>();
+		list4.Add(SelectedObjectToTrim);
+		List<IDrawObject> list5 = new List<IDrawObject>();
+		double radius = list[0].Radius;
+		UnitPoint centerPoint = list[0].CenterPoint;
+		if (list2.Count > 0)
+		{
+			if (list2.Count == 1)
+			{
+				Arc3Tool arc3Tool2 = ShapeFactory.CreateShape(objectType, list2[0]) as Arc3Tool;
+				CurrentCanvas.DataModel.AddObject(arc3Tool2);
+				arc3Tool2.IsSelected = false;
+				list5.Add(arc3Tool2);
+			}
+			else
+			{
+				Arc3Parameter shapeParam = new Arc3Parameter(arc3Tool.Arc3Param.Arc3Type, centerPoint, radius, list2[0].StartAngle, list2.Last().EndAngle, list2[0].Direction);
+				Arc3Tool arc3Tool3 = ShapeFactory.CreateShape(objectType, shapeParam) as Arc3Tool;
+				CurrentCanvas.DataModel.AddObject(arc3Tool3);
+				arc3Tool3.IsSelected = false;
+				list5.Add(arc3Tool3);
+			}
+		}
+		if (list3.Count > 0)
+		{
+			if (list3.Count == 1)
+			{
+				Arc3Tool arc3Tool4 = ShapeFactory.CreateShape(objectType, list3[0]) as Arc3Tool;
+				CurrentCanvas.DataModel.AddObject(arc3Tool4);
+				arc3Tool4.IsSelected = false;
+				list5.Add(arc3Tool4);
+			}
+			else
+			{
+				Arc3Parameter shapeParam2 = new Arc3Parameter(arc3Tool.Arc3Param.Arc3Type, centerPoint, radius, list3[0].StartAngle, list3.Last().EndAngle, list3[0].Direction);
+				Arc3Tool arc3Tool5 = ShapeFactory.CreateShape(objectType, shapeParam2) as Arc3Tool;
+				CurrentCanvas.DataModel.AddObject(arc3Tool5);
+				arc3Tool5.IsSelected = false;
+				list5.Add(arc3Tool5);
+			}
+		}
+		method_19(list5, list4);
+		CurrentCanvas.DoInvalidate();
+	}
+
+	private void method_5()
+	{
+		List<ArcParameter> list = new List<ArcParameter>();
+		list = SelectedObjectToTrim.ObjectType switch
+		{
+			CommonEnums.eShape.Circle => method_16(SelectedObjectToTrim as CircleTool), 
+			CommonEnums.eShape.Arc => method_13(SelectedObjectToTrim as ArcTool), 
+			_ => method_15(SelectedObjectToTrim as CurveTool), 
+		};
+		if (list.Count == 0)
+		{
+			return;
+		}
+		int num = -1;
+		for (int i = 0; i < list.Count; i++)
+		{
+			ArcParameter arc = list[i];
+			double currentHitWidth = CurrentCanvas.MCoOrdinateSystem.CurrentHitWidth;
+			if (ArcHelper.IsPointOnArc(arc, MousePoint, currentHitWidth))
+			{
+				num = i;
+				break;
+			}
+		}
+		List<ArcParameter> list2 = list.Take(num).ToList();
+		List<ArcParameter> list3 = list.Skip(num + 1).ToList();
+		if (list2.Count == 0 && list3.Count == 0)
+		{
+			return;
+		}
+		CurrentCanvas.DataModel.UndoRedoBuffer.CanCapture = false;
+		CurrentCanvas.DataModel.DeleteObject(SelectedObjectToTrim);
+		List<IDrawObject> list4 = new List<IDrawObject>();
+		list4.Add(SelectedObjectToTrim);
+		List<IDrawObject> list5 = new List<IDrawObject>();
+		double radius = list[0].Radius;
+		UnitPoint centerPoint = list[0].CenterPoint;
+		if (list2.Count > 0)
+		{
+			if (list2.Count == 1)
+			{
+				ArcTool arcTool = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, list2[0]) as ArcTool;
+				CurrentCanvas.DataModel.AddObject(arcTool);
+				arcTool.IsSelected = false;
+				list5.Add(arcTool);
+			}
+			else
+			{
+				ArcParameter shapeParam = new ArcParameter(centerPoint, radius, list2[0].StartAngle, list2.Last().EndAngle);
+				ArcTool arcTool2 = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, shapeParam) as ArcTool;
+				CurrentCanvas.DataModel.AddObject(arcTool2);
+				arcTool2.IsSelected = false;
+				list5.Add(arcTool2);
+			}
+		}
+		if (list3.Count > 0)
+		{
+			if (list3.Count == 1)
+			{
+				ArcTool arcTool3 = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, list3[0]) as ArcTool;
+				CurrentCanvas.DataModel.AddObject(arcTool3);
+				arcTool3.IsSelected = false;
+				list5.Add(arcTool3);
+			}
+			else
+			{
+				ArcParameter shapeParam2 = new ArcParameter(centerPoint, radius, list3[0].StartAngle, list3.Last().EndAngle);
+				ArcTool arcTool4 = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, shapeParam2) as ArcTool;
+				CurrentCanvas.DataModel.AddObject(arcTool4);
+				arcTool4.IsSelected = false;
+				list5.Add(arcTool4);
+			}
+		}
+		method_19(list5, list4);
+		CurrentCanvas.DoInvalidate();
+	}
+
+	private void method_6()
+	{
+		RectangleTool item = SelectedObjectToTrim as RectangleTool;
+		List<IDrawObject> list = new List<IDrawObject>();
+		list.Add(item);
+		List<IDrawObject> ienumerable_ = list;
+		List<IDrawObject> objectInLineCurveForm = GetObjectInLineCurveForm(ienumerable_);
+		List<UnitPoint> list_0 = new List<UnitPoint>();
+		objectInLineCurveForm.ForEach((IDrawObject idrawObject_0) =>
+		{
+			list_0.Add((idrawObject_0.ShapeParam as LineParameter).StartPoint);
+		});
+		list_0.Add(list_0[0]);
+		PolyLineTool polyLineTool_ = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list_0)) as PolyLineTool;
+		method_10(objectInLineCurveForm, polyLineTool_);
+	}
+
+	private void method_7()
+	{
+		PolygonTool item = SelectedObjectToTrim as PolygonTool;
+		List<IDrawObject> list = new List<IDrawObject>();
+		list.Add(item);
+		List<IDrawObject> ienumerable_ = list;
+		List<IDrawObject> objectInLineCurveForm = GetObjectInLineCurveForm(ienumerable_);
+		List<UnitPoint> list_0 = new List<UnitPoint>();
+		objectInLineCurveForm.ForEach((IDrawObject idrawObject_0) =>
+		{
+			list_0.Add((idrawObject_0.ShapeParam as LineParameter).StartPoint);
+		});
+		list_0.Add(list_0[0]);
+		PolyLineTool polyLineTool_ = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list_0)) as PolyLineTool;
+		method_10(objectInLineCurveForm, polyLineTool_);
+	}
+
+	private void method_8()
+	{
+		PolyLineTool polyLineTool = SelectedObjectToTrim as PolyLineTool;
+		List<IDrawObject> list = new List<IDrawObject>();
+		list.Add(polyLineTool);
+		List<IDrawObject> ienumerable_ = list;
+		List<IDrawObject> list_ = GetObjectInLineCurveForm(ienumerable_).ToList();
+		method_10(list_, polyLineTool);
+	}
+
+	private void method_9()
+	{
+		EllipseTool item = SelectedObjectToTrim as EllipseTool;
+		List<IDrawObject> list = new List<IDrawObject>();
+		list.Add(item);
+		List<IDrawObject> ienumerable_ = list;
+		List<IDrawObject> objectInLineCurveForm = GetObjectInLineCurveForm(ienumerable_);
+		List<UnitPoint> list_0 = new List<UnitPoint>();
+		objectInLineCurveForm.ForEach((IDrawObject idrawObject_0) =>
+		{
+			list_0.Add((idrawObject_0.ShapeParam as LineParameter).StartPoint);
+		});
+		list_0.Add(list_0[0]);
+		PolyLineTool polyLineTool_ = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list_0)) as PolyLineTool;
+		method_10(objectInLineCurveForm, polyLineTool_);
+	}
+
+	private void method_10(List<IDrawObject> list_1, PolyLineTool polyLineTool_0)
+	{
+		ShapeHelper.ArrangeShapesInStartEndFormat(ref list_1);
+		List<IShapeParameter> list = new List<IShapeParameter>();
+		for (int i = 0; i < list_1.Count; i++)
+		{
+			LineTool lineTool = list_1[i] as LineTool;
+			List<LineParameter> list2 = method_12(lineTool);
+			if (list2.Count == 0)
+			{
+				list.Add(lineTool.LineParam);
+			}
+			else
+			{
+				list.AddRange(list2);
+			}
+		}
+		if (list.Count < 2)
+		{
+			return;
+		}
+		List<IDrawObject> list_2 = new List<IDrawObject>();
+		list.ForEach((IShapeParameter p) =>
+		{
+			list_2.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, p));
+		});
+		int num = -1;
+		for (int num2 = 0; num2 < list_2.Count; num2++)
+		{
+			LineTool lineTool2 = list_2[num2] as LineTool;
+			if (lineTool2.GetPointInShape(CurrentCanvas, MousePoint))
+			{
+				num = num2;
+				break;
+			}
+		}
+		if (num == -1)
+		{
+			return;
+		}
+		LineTool lineTool_0 = list_2[num] as LineTool;
+		int num3 = num;
+		for (int num4 = num - 1; num4 >= 0; num4--)
+		{
+			LineTool line = list_2[num4] as LineTool;
+			if (!line.LineParam.IsConnected(lineTool_0.LineParam, CommonConstants.MeetTolerance))
+			{
+				break;
+			}
+			if (polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, lineTool_0.LineParam.StartPoint)))
+			{
+				if (method_17(line.LineParam.StartPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, line.LineParam.StartPoint)))
+				{
+					lineTool_0 = line;
+					num3 = num4;
+					continue;
+				}
+				if (method_17(line.LineParam.EndPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, line.LineParam.EndPoint)))
+				{
+					lineTool_0 = line;
+					num3 = num4;
+					continue;
+				}
+			}
+			if (!polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, lineTool_0.LineParam.EndPoint)))
+			{
+				break;
+			}
+			if (method_17(line.LineParam.StartPoint, lineTool_0.LineParam.EndPoint) && polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => unitPoint_0.IsEqual(line.LineParam.StartPoint)) && polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => unitPoint_0.IsEqual(line.LineParam.StartPoint)))
+			{
+				lineTool_0 = line;
+				num3 = num4;
+				continue;
+			}
+			if (!method_17(line.LineParam.EndPoint, lineTool_0.LineParam.EndPoint) || !polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, line.LineParam.EndPoint)))
+			{
+				break;
+			}
+			lineTool_0 = line;
+			num3 = num4;
+		}
+		if (num3 == 0)
+		{
+			for (int num5 = list_2.Count - 1; num5 > num3; num5--)
+			{
+				LineTool line2 = list_2[num5] as LineTool;
+				if (!line2.LineParam.IsConnected(lineTool_0.LineParam, CommonConstants.MeetTolerance))
+				{
+					break;
+				}
+				if (polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, lineTool_0.LineParam.StartPoint)))
+				{
+					if (method_17(line2.LineParam.StartPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, line2.LineParam.StartPoint)))
+					{
+						lineTool_0 = list_2[num5] as LineTool;
+						list_2.RemoveAt(num5);
+						continue;
+					}
+					if (method_17(line2.LineParam.EndPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, line2.LineParam.EndPoint)))
+					{
+						lineTool_0 = list_2[num5] as LineTool;
+						list_2.RemoveAt(num5);
+						continue;
+					}
+				}
+				if (!polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, lineTool_0.LineParam.EndPoint)))
+				{
+					break;
+				}
+				if (method_17(line2.LineParam.StartPoint, lineTool_0.LineParam.EndPoint) && polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, line2.LineParam.StartPoint)))
+				{
+					lineTool_0 = list_2[num5] as LineTool;
+					list_2.RemoveAt(num5);
+					continue;
+				}
+				if (!method_17(line2.LineParam.EndPoint, lineTool_0.LineParam.EndPoint) || !polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, line2.LineParam.EndPoint)))
+				{
+					break;
+				}
+				lineTool_0 = list_2[num5] as LineTool;
+				list_2.RemoveAt(num5);
+			}
+		}
+		if (num > list_2.Count - 1)
+		{
+			return;
+		}
+		int num6 = num;
+		lineTool_0 = list_2[num] as LineTool;
+		for (int num7 = num + 1; num7 < list_2.Count; num7++)
+		{
+			LineTool line3 = list_2[num7] as LineTool;
+			if (!line3.LineParam.IsConnected(lineTool_0.LineParam, CommonConstants.MeetTolerance))
+			{
+				break;
+			}
+			if (polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, lineTool_0.LineParam.StartPoint)))
+			{
+				if (method_17(line3.LineParam.StartPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, line3.LineParam.StartPoint)))
+				{
+					lineTool_0 = line3;
+					num6 = num7;
+					continue;
+				}
+				if (method_17(line3.LineParam.EndPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, line3.LineParam.EndPoint)))
+				{
+					lineTool_0 = line3;
+					num6 = num7;
+					continue;
+				}
+			}
+			if (!polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, lineTool_0.LineParam.EndPoint)))
+			{
+				break;
+			}
+			if (method_17(line3.LineParam.StartPoint, lineTool_0.LineParam.EndPoint) && polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, line3.LineParam.StartPoint)))
+			{
+				lineTool_0 = line3;
+				num6 = num7;
+				continue;
+			}
+			if (!method_17(line3.LineParam.EndPoint, lineTool_0.LineParam.EndPoint) || !polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, line3.LineParam.EndPoint)))
+			{
+				break;
+			}
+			lineTool_0 = line3;
+			num6 = num7;
+		}
+		if (num6 == list_2.Count - 1)
+		{
+			int num8;
+			for (num8 = 0; num8 < num3; num8++)
+			{
+				LineTool line4 = list_2[num8] as LineTool;
+				if (!line4.LineParam.IsConnected(lineTool_0.LineParam, CommonConstants.MeetTolerance))
+				{
+					break;
+				}
+				if (polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, lineTool_0.LineParam.StartPoint)))
+				{
+					if (method_17(line4.LineParam.StartPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, line4.LineParam.StartPoint)))
+					{
+						lineTool_0 = list_2[num8] as LineTool;
+						list_2.RemoveAt(num8);
+						if (num3 > num8)
+						{
+							num3--;
+						}
+						num8--;
+						continue;
+					}
+					if (method_17(line4.LineParam.EndPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, line4.LineParam.EndPoint)))
+					{
+						lineTool_0 = list_2[num8] as LineTool;
+						list_2.RemoveAt(num8);
+						if (num3 > num8)
+						{
+							num3--;
+						}
+						num8--;
+						continue;
+					}
+				}
+				if (!polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, lineTool_0.LineParam.EndPoint)))
+				{
+					break;
+				}
+				if (method_17(line4.LineParam.StartPoint, lineTool_0.LineParam.EndPoint) && polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, line4.LineParam.StartPoint)))
+				{
+					lineTool_0 = list_2[num8] as LineTool;
+					list_2.RemoveAt(num8);
+					if (num3 > num8)
+					{
+						num3--;
+					}
+					num8--;
+					continue;
+				}
+				if (!method_17(line4.LineParam.EndPoint, lineTool_0.LineParam.EndPoint) || !polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, line4.LineParam.EndPoint)))
+				{
+					break;
+				}
+				lineTool_0 = list_2[num8] as LineTool;
+				list_2.RemoveAt(num8);
+				if (num3 > num8)
+				{
+					num3--;
+				}
+				num8--;
+			}
+			num6 = list_2.Count - 1;
+		}
+		List<UnitPoint> list_3 = new List<UnitPoint>();
+		for (int num9 = 0; num9 < num3; num9++)
+		{
+			LineTool lineTool3 = list_2[num9] as LineTool;
+			list_3.Add(lineTool3.LineParam.StartPoint);
+			if (num9 == num3 - 1)
+			{
+				list_3.Add(lineTool3.LineParam.EndPoint);
+			}
+		}
+		int int_0;
+		for (int_0 = 1; int_0 < list_3.Count - 1; int_0++)
+		{
+			if (!polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, list_3[int_0])))
+			{
+				list_3.RemoveAt(int_0);
+				int_0--;
+			}
+		}
+		List<UnitPoint> list_4 = new List<UnitPoint>();
+		for (int num10 = num6 + 1; num10 < list_2.Count; num10++)
+		{
+			LineTool lineTool4 = list_2[num10] as LineTool;
+			list_4.Add(lineTool4.LineParam.StartPoint);
+			if (num10 == list_2.Count - 1)
+			{
+				list_4.Add(lineTool4.LineParam.EndPoint);
+			}
+		}
+		int int_1;
+		for (int_1 = 1; int_1 < list_4.Count - 1; int_1++)
+		{
+			if (!polyLineTool_0.PolyLineParam.Points.Any((UnitPoint unitPoint_0) => method_17(unitPoint_0, list_4[int_1])))
+			{
+				list_4.RemoveAt(int_1);
+				int_1--;
+			}
+		}
+		if (list_3.Count != 0 || list_4.Count != 0)
+		{
+			method_11(new List<List<UnitPoint>> { list_3, list_4 });
+		}
+	}
+
+	private void method_11(IEnumerable<List<UnitPoint>> ienumerable_0)
+	{
+		CurrentCanvas.DataModel.UndoRedoBuffer.CanCapture = false;
+		CurrentCanvas.DataModel.DeleteObject(SelectedObjectToTrim);
+		List<IDrawObject> list = new List<IDrawObject>();
+		list.Add(SelectedObjectToTrim);
+		List<IDrawObject> list2 = new List<IDrawObject>();
+		if (SelectedObjectToTrim.ObjectType == CommonEnums.eShape.Ellipse)
+		{
+			EllipseParameter ellipseParameter = SelectedObjectToTrim.ShapeParam as EllipseParameter;
+			UnitPoint centerPoint = ellipseParameter.CenterPoint;
+			List<List<UnitPoint>> list3 = ienumerable_0.ToList();
+			list3.RemoveAll((List<UnitPoint> list_1) => list_1.Count == 0);
+			if (list3.Count > 1)
+			{
+				List<UnitPoint> list4 = list3.Last();
+				List<UnitPoint> list5 = list3.First();
+				if (list4.Last().IsConnected(list5.First()))
+				{
+					list4.AddRange(list5);
+					list3.RemoveAt(0);
+				}
+			}
+			foreach (List<UnitPoint> item in list3)
+			{
+				if (item.Count != 0)
+				{
+					double num = LineHelper.LineAngle(centerPoint, item.First());
+					double num2 = LineHelper.LineAngle(centerPoint, item.Last());
+					if (num.Round() != num2.Round())
+					{
+						double startAngleR = (num - ellipseParameter.Angle) * (Math.PI / 180.0);
+						double endangleR = (num2 - ellipseParameter.Angle) * (Math.PI / 180.0);
+						EllipseParameter shapeParam = new EllipseParameter(centerPoint, ellipseParameter.XRadius, ellipseParameter.YRadius, ellipseParameter.Angle, startAngleR, endangleR);
+						EllipseTool ellipseTool = ShapeFactory.CreateShape(CommonEnums.eShape.Ellipse, shapeParam) as EllipseTool;
+						CurrentCanvas.DataModel.AddObject(ellipseTool);
+						ellipseTool.IsSelected = false;
+						list2.Add(ellipseTool);
+					}
+				}
+			}
+		}
+		else
+		{
+			foreach (List<UnitPoint> item2 in ienumerable_0)
+			{
+				if (item2.Count != 0)
+				{
+					PolyLineParameter shapeParam2 = new PolyLineParameter(item2);
+					IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, shapeParam2);
+					CurrentCanvas.DataModel.AddObject(drawObject);
+					drawObject.IsSelected = false;
+					list2.Add(drawObject);
+				}
+			}
+		}
+		method_19(list2, list);
+		CurrentCanvas.DoInvalidate();
+	}
+
+	public static List<IDrawObject> GetObjectInLineCurveForm(IEnumerable<IDrawObject> ienumerable_0)
+	{
+		IEnumerable<IShapeParameter> lineCurvesLightWeightWithoutOrder = CloseShapeTool.GetLineCurvesLightWeightWithoutOrder(ienumerable_0.ToList().GetFilterCloseShapeIDrawObjects());
+		List<IDrawObject> list = new List<IDrawObject>();
+		foreach (IShapeParameter item2 in lineCurvesLightWeightWithoutOrder)
+		{
+			if (item2 is LineParameter)
+			{
+				IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Line, item2 as LineParameter);
+				list.Add(item);
+			}
+			else if (item2 is LightLineParameter)
+			{
+				LightLineParameter lightLineParameter = item2 as LightLineParameter;
+				IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(lightLineParameter.X1, lightLineParameter.Y1), new UnitPoint(lightLineParameter.X2, lightLineParameter.Y2)));
+				list.Add(item);
+			}
+			else if (item2 is ArcParameter)
+			{
+				IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, item2 as ArcParameter);
+				list.Add(item);
+			}
+			else if (item2 is Arc3Parameter)
+			{
+				IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Arc3, item2 as Arc3Parameter);
+				list.Add(item);
+			}
+			else if (item2 is CurveParameter)
+			{
+				IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, item2 as CurveParameter);
+				list.Add(item);
+			}
+			else if (item2 is LightCurveParameter)
+			{
+				LightCurveParameter lightCurveParameter = item2 as LightCurveParameter;
+				IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, lightCurveParameter.GetCurveParameter());
+				list.Add(item);
+			}
+			else if (item2 is CircleParameter)
+			{
+				IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Circle, item2 as CircleParameter);
+				list.Add(item);
+			}
+		}
+		return list;
+	}
+
+	private List<LineParameter> method_12(LineTool lineTool_1)
+	{
+		List<UnitPoint> list = new List<UnitPoint>();
+		foreach (IDrawObject cuttingObject in CuttingObjects)
+		{
+			int num = 0;
+			UnitPoint iP = UnitPoint.Null;
+			UnitPoint iP2 = UnitPoint.Null;
+			UnitPoint ciP = UnitPoint.Null;
+			UnitPoint ciP2 = UnitPoint.Null;
+			switch (cuttingObject.ObjectType)
+			{
+			case CommonEnums.eShape.Line:
+			{
+				LineParameter lineParameter = cuttingObject.ShapeParam as LineParameter;
+				UnitPoint unitPoint = LineHelper.LinesIntersectPoint(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint, lineParameter.StartPoint, lineParameter.EndPoint);
+				if (unitPoint == UnitPoint.Empty)
+				{
+					if (LineHelper.IsPointInLine(lineTool_1.LineParam, lineParameter.StartPoint, CommonConstants.IntersectionTestTolerance))
+					{
+						unitPoint = lineParameter.StartPoint;
+					}
+					else
+					{
+						if (!LineHelper.IsPointInLine(lineTool_1.LineParam, lineParameter.EndPoint, CommonConstants.IntersectionTestTolerance))
+						{
+							break;
+						}
+						unitPoint = lineParameter.EndPoint;
+					}
+				}
+				if (!method_17(unitPoint, lineTool_1.LineParam.StartPoint) && !method_17(unitPoint, lineTool_1.LineParam.EndPoint))
+				{
+					num = 1;
+					iP = unitPoint;
+				}
+				break;
+			}
+			case CommonEnums.eShape.Circle:
+			{
+				CircleParameter circle = cuttingObject.ShapeParam as CircleParameter;
+				num = IntersectionHelper.CircleLineIntersection(circle, lineTool_1.LineParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2, ref ciP, ref ciP2);
+				break;
+			}
+			case CommonEnums.eShape.Arc:
+			case CommonEnums.eShape.Curve:
+			{
+				CurveParameter arc = ((cuttingObject.ObjectType != CommonEnums.eShape.Arc) ? (cuttingObject.ShapeParam as CurveParameter) : (cuttingObject.ShapeParam as ArcParameter).GetCurveParameter());
+				num = IntersectionHelper.CurveLineIntersection(arc, lineTool_1.LineParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
+				if (num > 0 && (method_17(iP, lineTool_1.LineParam.StartPoint) || method_17(iP, lineTool_1.LineParam.EndPoint)))
+				{
+					num--;
+					iP = iP2;
+				}
+				if (num > 0 && (method_17(iP2, lineTool_1.LineParam.StartPoint) || method_17(iP2, lineTool_1.LineParam.EndPoint)))
+				{
+					num--;
+				}
+				break;
+			}
+			}
+			if (num != 0)
+			{
+				list.Add(iP);
+				if (num == 2)
+				{
+					list.Add(iP2);
+				}
+			}
+		}
+		List<LineParameter> list2 = new List<LineParameter>();
+		List<UnitPoint> list3 = list.OrderBy((UnitPoint unitPoint_0) => PointHelper.Distance(lineTool_1.LineParam.StartPoint, unitPoint_0)).ToList();
+		list3.Insert(0, lineTool_1.LineParam.StartPoint);
+		list3.Add(lineTool_1.LineParam.EndPoint);
+		for (int num2 = 0; num2 < list3.Count - 1; num2++)
+		{
+			UnitPoint p = list3[num2];
+			UnitPoint p2 = list3[num2 + 1];
+			list2.Add(new LineParameter(p, p2));
+		}
+		return list2;
+	}
+
+	private List<ArcParameter> method_13(ArcTool arcTool_0)
+	{
+		CurveTool curveTool_ = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, arcTool_0.ArcParam.GetCurveParameter()) as CurveTool;
+		return method_15(curveTool_);
+	}
+
+	private List<Arc3Parameter> method_14(Arc3Tool arc3Tool_0)
+	{
+		CurveTool curveTool_ = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, arc3Tool_0.Arc3Param.GetCurveParameter()) as CurveTool;
+		List<ArcParameter> list = method_15(curveTool_);
+		List<Arc3Parameter> list2 = new List<Arc3Parameter>();
+		CommonEnums.eArc3Type arc3Type = arc3Tool_0.Arc3Param.Arc3Type;
+		for (int i = 0; i < list.Count; i++)
+		{
+			ArcParameter param = list[i];
+			Arc3Parameter item = ArcHelper.ConvertArcParamToArc3Param(arc3Type, param);
+			list2.Add(item);
+		}
+		return list2;
+	}
+
+	private List<ArcParameter> method_15(CurveTool curveTool_0)
+	{
+		List<UnitPoint> list = new List<UnitPoint>();
+		CurveParameter selectedCurveParam = curveTool_0.CurveParam;
+		foreach (IDrawObject cuttingObject in CuttingObjects)
+		{
+			int num = 0;
+			UnitPoint iP = UnitPoint.Null;
+			UnitPoint iP2 = UnitPoint.Null;
+			UnitPoint c = UnitPoint.Null;
+			UnitPoint c2 = UnitPoint.Null;
+			switch (cuttingObject.ObjectType)
+			{
+			case CommonEnums.eShape.Line:
+			{
+				LineParameter lineParameter = cuttingObject.ShapeParam as LineParameter;
+				num = IntersectionHelper.CurveLineIntersection(selectedCurveParam, lineParameter, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
+				if (num != 0)
+				{
+					break;
+				}
+				iP = UnitPoint.Null;
+				iP2 = UnitPoint.Null;
+				if (ArcHelper.IsPointOnCurve(selectedCurveParam, lineParameter.StartPoint))
+				{
+					iP = lineParameter.StartPoint;
+					num = 1;
+				}
+				if (ArcHelper.IsPointOnCurve(selectedCurveParam, lineParameter.EndPoint))
+				{
+					if (num == 0)
+					{
+						iP = lineParameter.EndPoint;
+						num++;
+					}
+					else
+					{
+						iP2 = lineParameter.EndPoint;
+						num++;
+					}
+				}
+				break;
+			}
+			case CommonEnums.eShape.Circle:
+			{
+				CircleParameter second = cuttingObject.ShapeParam as CircleParameter;
+				num = IntersectionHelper.CurveCircleIntersection(selectedCurveParam, second, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2, ref c, ref c2);
+				break;
+			}
+			case CommonEnums.eShape.Arc:
+			case CommonEnums.eShape.Curve:
+			{
+				CurveParameter first = ((cuttingObject.ObjectType != CommonEnums.eShape.Arc) ? (cuttingObject.ShapeParam as CurveParameter) : (cuttingObject.ShapeParam as ArcParameter).GetCurveParameter());
+				num = IntersectionHelper.CurveCurveIntersection(first, selectedCurveParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
+				break;
+			}
+			}
+			if (num > 0 && (method_17(iP, selectedCurveParam.StartPoint) || method_17(iP, selectedCurveParam.EndPoint)))
+			{
+				num--;
+				iP = iP2;
+			}
+			if (num > 0 && (method_17(iP2, selectedCurveParam.StartPoint) || method_17(iP2, selectedCurveParam.EndPoint)))
+			{
+				num--;
+			}
+			if (num != 0)
+			{
+				list.Add(iP);
+				if (num == 2)
+				{
+					list.Add(iP2);
+				}
+			}
+		}
+		List<ArcParameter> list2 = new List<ArcParameter>();
+		List<double> list3 = list.Select((UnitPoint unitPoint_0) => LineHelper.LineAngle(selectedCurveParam.CenterPoint, unitPoint_0)).ToList();
+		if (list3.Count == 0)
+		{
+			return list2;
+		}
+		ArcParameter arcParameter = ((selectedCurveParam.Direction == CommonEnums.eArc3PDirection.kCW) ? new ArcParameter(selectedCurveParam.CenterPoint, selectedCurveParam.Radius, selectedCurveParam.EndAngle, selectedCurveParam.StartAngle) : new ArcParameter(selectedCurveParam.CenterPoint, selectedCurveParam.Radius, selectedCurveParam.StartAngle, selectedCurveParam.EndAngle));
+		if (arcParameter.Direction == CommonEnums.eArc3PDirection.kCW)
+		{
+			arcParameter.Direction = CommonEnums.eArc3PDirection.kCCW;
+		}
+		if (arcParameter.EndAngle < arcParameter.StartAngle)
+		{
+			arcParameter.EndAngle += 360.0;
+		}
+		double num2 = arcParameter.StartAngle.Round(2);
+		double num3 = arcParameter.EndAngle.Round(2);
+		for (int num4 = 0; num4 < list3.Count; num4++)
+		{
+			double num5 = list3[num4].Round(2);
+			if (num5 < num2 && num5 + 360.0 <= num3)
+			{
+				list3[num4] += 360.0;
+			}
+		}
+		List<double> list4 = list3.OrderBy((double double_0) => double_0).ToList();
+		double num6 = 0.019;
+		if (list4[0].Round(2) == arcParameter.StartAngle.Round(2))
+		{
+			double num7 = list4[0];
+			if (num7 > arcParameter.StartAngle)
+			{
+				double arcLenght = ArcHelper.GetArcLenght(new ArcParameter(arcParameter.CenterPoint, arcParameter.Radius, arcParameter.StartAngle, num7));
+				if (arcLenght.RoundToThreePrecision() > num6)
+				{
+					list4.Insert(0, arcParameter.StartAngle);
+				}
+				else
+				{
+					list4[0] = arcParameter.StartAngle;
+				}
+			}
+		}
+		else
+		{
+			list4.Insert(0, arcParameter.StartAngle);
+		}
+		if (list4.Last().Round(2) == arcParameter.EndAngle.Round(2))
+		{
+			double num8 = list4.Last();
+			if (num8 < arcParameter.EndAngle)
+			{
+				double arcLenght2 = ArcHelper.GetArcLenght(new ArcParameter(arcParameter.CenterPoint, arcParameter.Radius, num8, arcParameter.EndAngle));
+				if (arcLenght2.RoundToThreePrecision() > num6)
+				{
+					list4.Add(arcParameter.EndAngle);
+				}
+				else
+				{
+					list4[list4.Count - 1] = arcParameter.EndAngle;
+				}
+			}
+		}
+		else
+		{
+			list4.Add(arcParameter.EndAngle);
+		}
+		for (int num9 = 0; num9 < list4.Count - 1; num9++)
+		{
+			double sAngle = list4[num9];
+			double eAngle = list4[num9 + 1];
+			list2.Add(new ArcParameter(arcParameter.CenterPoint, arcParameter.Radius, sAngle, eAngle));
+		}
+		return list2;
+	}
+
+	private List<ArcParameter> method_16(CircleTool circleTool_0)
+	{
+		List<UnitPoint> list = new List<UnitPoint>();
+		CircleParameter selectedCircleParam = circleTool_0.CircleParam;
+		foreach (IDrawObject cuttingObject in CuttingObjects)
+		{
+			int num = 0;
+			UnitPoint iP = UnitPoint.Null;
+			UnitPoint iP2 = UnitPoint.Null;
+			UnitPoint c = UnitPoint.Null;
+			UnitPoint c2 = UnitPoint.Null;
+			switch (cuttingObject.ObjectType)
+			{
+			case CommonEnums.eShape.Line:
+			{
+				LineParameter lineParameter = cuttingObject.ShapeParam as LineParameter;
+				num = IntersectionHelper.CircleLineIntersection(selectedCircleParam, lineParameter, CommonConstants.LineIntersectionTestTolerance, ref iP, ref iP2, ref c, ref c2);
+				if (num != 0)
+				{
+					break;
+				}
+				if (CircleHelper.IsPointInCircle(selectedCircleParam.CenterPoint, selectedCircleParam.Radius, lineParameter.StartPoint, CurrentCanvas.MCoOrdinateSystem.CurrentHitWidth))
+				{
+					iP = lineParameter.StartPoint;
+					num++;
+				}
+				if (CircleHelper.IsPointInCircle(selectedCircleParam.CenterPoint, selectedCircleParam.Radius, lineParameter.EndPoint, CurrentCanvas.MCoOrdinateSystem.CurrentHitWidth))
+				{
+					if (num == 0)
+					{
+						iP = lineParameter.EndPoint;
+						num++;
+					}
+					else
+					{
+						iP2 = lineParameter.EndPoint;
+						num++;
+					}
+				}
+				break;
+			}
+			case CommonEnums.eShape.Circle:
+			{
+				CircleParameter movingCircle = cuttingObject.ShapeParam as CircleParameter;
+				num = IntersectionHelper.CircleCircleIntersection(selectedCircleParam, movingCircle, ref iP, ref iP2);
+				if (num > 0)
+				{
+					num = 2;
+				}
+				break;
+			}
+			case CommonEnums.eShape.Arc:
+			case CommonEnums.eShape.Curve:
+			{
+				CurveParameter first = ((cuttingObject.ObjectType != CommonEnums.eShape.Arc) ? (cuttingObject.ShapeParam as CurveParameter) : (cuttingObject.ShapeParam as ArcParameter).GetCurveParameter());
+				num = IntersectionHelper.CurveCircleIntersection(first, selectedCircleParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2, ref c, ref c2);
+				break;
+			}
+			}
+			if (num != 0)
+			{
+				list.Add(iP);
+				if (num == 2)
+				{
+					list.Add(iP2);
+				}
+			}
+		}
+		List<ArcParameter> list2 = new List<ArcParameter>();
+		if (list.Count < 2)
+		{
+			return list2;
+		}
+		List<double> source = list.Select((UnitPoint unitPoint_0) => LineHelper.LineAngle(selectedCircleParam.CenterPoint, unitPoint_0)).ToList();
+		List<double> source2 = source.OrderBy((double double_0) => double_0).ToList();
+		source2 = source2.Distinct().ToList();
+		double num3;
+		double num4;
+		for (int num2 = 0; num2 < source2.Count - 1; num2++)
+		{
+			num3 = source2[num2];
+			num4 = source2[num2 + 1];
+			if (num3 % 360.0 != num4 % 360.0)
+			{
+				list2.Add(new ArcParameter(selectedCircleParam.CenterPoint, selectedCircleParam.Radius, num3, num4));
+			}
+		}
+		num3 = source2.Last();
+		num4 = source2.First();
+		if (num3 > num4)
+		{
+			num4 += 360.0;
+		}
+		list2.Add(new ArcParameter(selectedCircleParam.CenterPoint, selectedCircleParam.Radius, num3, num4));
+		return list2;
+	}
+
+	private bool method_17(UnitPoint unitPoint_1, UnitPoint unitPoint_2)
+	{
+		return unitPoint_1.IsConnected(unitPoint_2, CommonConstants.IntersectionTestTolerance);
+	}
+
+	private void method_18()
+	{
+	}
+
+	private void method_19(List<IDrawObject> list_1, List<IDrawObject> list_2)
+	{
+		CurrentCanvas.DataModel.UndoRedoBuffer.CanCapture = true;
+		UndoRedoAdd item = new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, list_1);
+		UndoRedoRemove item2 = new UndoRedoRemove(CurrentCanvas.DataModel.ActiveLayer, list_2);
+		List<IUndoRedoBase> list = new List<IUndoRedoBase>();
+		list.Add(item);
+		list.Add(item2);
+		List<IUndoRedoBase> ienumerable_ = list;
+		CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBunch(ienumerable_));
+	}
+
+	[CompilerGenerated]
+	private static bool smethod_0(List<UnitPoint> list_1)
+	{
+		return list_1.Count == 0;
+	}
+
+	[CompilerGenerated]
+	private static double smethod_1(double double_0)
+	{
+		return double_0;
+	}
+
+	[CompilerGenerated]
+	private static double smethod_2(double double_0)
+	{
+		return double_0;
+	}
+}

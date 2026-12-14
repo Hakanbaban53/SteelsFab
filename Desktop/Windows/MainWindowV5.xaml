@@ -1,0 +1,957 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Fluent:RibbonWindow x:Class="SteelsCAM.Desktop.MainWindowV5" xmlns:WPFCADCanvasControl="clr-namespace:SteelsCAM.CadCam.WPFCanvas;assembly=SteelsCAM.CadCam" xmlns:WPFCAMCanvasControl="clr-namespace:SteelsCAM.CadCam.WPFCanvas;assembly=SteelsCAM.CadCam" xmlns:WPFCustomRulerControl="clr-namespace:SteelsCAM.CadCam.WPFCustomControlsLib.RulerControl;assembly=SteelsCAM.CadCam" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:loc="clr-namespace:SteelsCAM.CadCam;assembly=SteelsCAM.CadCam" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:Fluent="clr-namespace:Fluent;assembly=Fluent" xmlns:WPFCustomZoomControl="clr-namespace:SteelsCAM.CadCam.WPFCustomControlsLib.ZoomControl;assembly=SteelsCAM.CadCam" xmlns:extToolkitControls="clr-namespace:Xceed.Wpf.Toolkit;assembly=DotNetProjects.Wpf.Extended.Toolkit" xmlns:ZoomControl="clr-namespace:SteelsCAM.CadCam.WPFCustomControlsLib.ZoomControl;assembly=SteelsCAM.CadCam" xmlns:WPFCustomBusyIndicator="clr-namespace:SteelsCAM.CadCam.WPFCustomControlsLib.BusyIndicator.Implementation;assembly=SteelsCAM.CadCam" xmlns:WPFDrawingHelperForms="clr-namespace:SteelsCAM.CadCam.WPFDrawingHelperForms;assembly=SteelsCAM.CadCam" xmlns:PersistToggleButton="clr-namespace:SteelsCAM.CadCam.WPFCustomControlsLib.ToggleButton;assembly=SteelsCAM.CadCam" xmlns:cc="clr-namespace:SteelsCAM.CadCam.WPFCustomControlsLib.NumericTextBox;assembly=SteelsCAM.CadCam" xmlns:my="clr-namespace:SteelsCAM.Desktop" xmlns:DirectX="clr-namespace:SteelsCAM.CadCam.Directx2D;assembly=SteelsCAM.CadCam" xmlns:System="clr-namespace:System;assembly=mscorlib" xmlns:cclib="clr-namespace:SteelsCAM.CadCam;assembly=SteelsCAM.CadCam" xmlns:product="clr-namespace:SteelsCAM.Data;assembly=SteelsCAM.Data" x:Name="MainWindow1" Height="600" Width="800" Title="{x:Static product:ProductIdentity.Name}" Icon="pack://application:,,,/Images/Logo/Logo.ico" IsIconVisible="False" AllowDrop="True" WindowState="Maximized" Loaded="MainWindow1_Loaded" DragEnter="MainWindow1_DragEnter" ContentRendered="MainWindow1_ContentRendered" Drop="MainWindow1_Drop" Closing="MainWindow1_Closing" SizeChanged="MainWindow1_SizeChanged" StateChanged="MainWindow1_StateChanged">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/controltemplates/mainwindow/leftpanelbuttonanddropdownbuttoncontroltemplate.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/controltemplates/mainwindow/partpanelbuttontemplate.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/controltemplates/mainwindow/separatepartpanelbuttontemplate.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/RibbonThemes/Common.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/RibbonThemes/ApplicationModeButtons.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/RibbonThemes/RibbonVisibilityButton.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/RibbonThemes/AppearancePicker.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/WPFDrawingHelperForms/Resources/Shared/SharedImages.xaml" />
+        <cclib:SharedResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/WPFCustomControlsLib/BusyIndicator/Themes/CommonStyle.xaml" />
+        <cclib:SharedResourceDictionary Source="pack://application:,,,/Resources/MainWindow/MainWindow.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <my:InverseBooleanConverter x:Key="inverseBooleanConverter" />
+      <Style x:Key="DrawingPopupStyle" TargetType="{x:Type WPFDrawingHelperForms:BasePopup}">
+        <Style.Triggers>
+          <MultiDataTrigger>
+            <MultiDataTrigger.Conditions>
+              <Condition Binding="{Binding IsActive}" Value="True" />
+              <Condition Binding="{Binding ElementName=DrawingWorkspace, Path=IsVisible}" Value="True" />
+            </MultiDataTrigger.Conditions>
+            <Setter Property="IsActive" Value="True" />
+          </MultiDataTrigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="DrawingBusyPopupStyle" TargetType="{x:Type WPFCustomBusyIndicator:BusyIndicatorPopup}" BasedOn="{StaticResource DrawingPopupStyle}">
+        <Style.Triggers>
+          <MultiDataTrigger>
+            <MultiDataTrigger.Conditions>
+              <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsInUse}" Value="True" />
+              <Condition Binding="{Binding ElementName=DrawingWorkspace, Path=IsVisible}" Value="True" />
+            </MultiDataTrigger.Conditions>
+            <Setter Property="IsOpen" Value="True" />
+          </MultiDataTrigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="ToolTipHeaderStyle" TargetType="{x:Type FrameworkElement}">
+        <Setter Property="FrameworkElement.ToolTip" Value="{Binding Path=Header, RelativeSource={RelativeSource Mode=Self}}" />
+      </Style>
+      <ControlTemplate x:Key="TwoLineLabelControlTemplateModified" TargetType="{x:Type Fluent:TwoLineLabel}">
+        <StackPanel Name="stackPanel" Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center">
+          <AccessText Name="PART_TextRun" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          <StackPanel Name="stackPanel1" Height="12" Margin="0" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <AccessText Name="PART_TextRun2" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <FrameworkElement.Style>
+                <Style TargetType="{x:Type AccessText}">
+                  <Style.Triggers>
+                    <Trigger Property="Text" Value="">
+                      <Setter Property="Visibility" Value="Collapsed" />
+                    </Trigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </AccessText>
+            <FrameworkElement.Style>
+              <Style TargetType="{x:Type StackPanel}">
+                <Style.Triggers>
+                  <DataTrigger Value="" Binding="{Binding ElementName=PART_TextRun2, Path=Text}">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </FrameworkElement.Style>
+          </StackPanel>
+        </StackPanel>
+        <ControlTemplate.Triggers>
+          <Trigger Property="Fluent:TwoLineLabel.HasTwoLines" Value="False">
+            <Setter TargetName="stackPanel" Property="StackPanel.Orientation" Value="Horizontal" />
+            <Setter TargetName="stackPanel" Property="FrameworkElement.HorizontalAlignment" Value="Left" />
+            <Setter TargetName="stackPanel" Property="FrameworkElement.VerticalAlignment" Value="Center" />
+            <Setter TargetName="stackPanel1" Property="FrameworkElement.Margin" Value="3,0,0,0" />
+            <Setter TargetName="stackPanel1" Property="FrameworkElement.VerticalAlignment" Value="Center" />
+          </Trigger>
+          <Trigger Property="Fluent:TwoLineLabel.HasGlyph" Value="False" />
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+      <DataTemplate x:Key="BusyIndicatorButtonsContentTemplate">
+        <Grid>
+          <Button Name="biBtnCancel" Content="{DynamicResource Cancel}" HorizontalAlignment="Center" Margin="2 0 0 0" Click="method_167" />
+        </Grid>
+      </DataTemplate>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <DockPanel Name="MainPanel" LastChildFill="True">
+    <extToolkitControls:MagnifierManager.Magnifier>
+      <extToolkitControls:Magnifier Name="magnifier" BorderBrush="{DynamicResource ThemeDanger}" Visibility="Hidden" BorderThickness="1" Radius="150" ZoomFactor="0.1" />
+    </extToolkitControls:MagnifierManager.Magnifier>
+    <Fluent:Ribbon Name="ribbonMain1" DockPanel.Dock="Top" IsQuickAccessToolBarVisible="False" CanCustomizeQuickAccessToolBar="False" AutomaticStateManagement="False" SelectedTabIndex="0" IsDisplayOptionsButtonVisible="False" CanCustomizeRibbon="False" CanQuickAccessLocationChanging="False" ShowQuickAccessToolBarAboveRibbon="False" IsQuickAccessToolBarMenuDropDownVisible="False" ContentHeight="0" SelectedTabChanged="ribbonMain1_SelectedTabChanged">
+      <Fluent:Ribbon.ToolBarItems>
+        <Fluent:DropDownButton Name="ribbonHelpMenu" Style="{StaticResource RibbonUtilityMenuStyle}" LargeIcon="{cclib:SvgCommandIcon help, 32}">
+          <Fluent:DropDownButton.Icon>
+            <Image Source="{cclib:SvgCommandIcon help, 16}" Width="16" Height="16">
+              <Image.RenderTransform>
+                <TranslateTransform X="-3" />
+              </Image.RenderTransform>
+            </Image>
+          </Fluent:DropDownButton.Icon>
+          <Fluent:Gallery Name="pnlHelpToolsTitleBar" ItemContainerStyle="{StaticResource CommandGalleryItemStyle}" Orientation="Vertical">
+            <Fluent:MenuItem Name="menuWelcomeDialog" Icon="{cclib:SvgCommandIcon newfeatures, 16}" Header="{DynamicResource NewFeatures}" Click="btnWelcomeDialog_Click" />
+            <Fluent:MenuItem Icon="{cclib:SvgCommandIcon tutorial, 16}" Header="{DynamicResource Tutorial}" Click="btnTutoruial_Click" />
+            <Fluent:MenuItem Header="{DynamicResource ReportError}" Icon="{cclib:SvgCommandIcon reporterror, 16}" Click="btnReportError_Click" />
+            <Fluent:MenuItem Icon="{cclib:SvgCommandIcon about, 16}" Header="{DynamicResource About}" Click="btnAbout_Click" />
+          </Fluent:Gallery>
+        </Fluent:DropDownButton>
+        <Fluent:DropDownButton Name="themeMenu" Style="{StaticResource RibbonUtilityMenuStyle}"
+                               AutomationProperties.Name="{DynamicResource Appearance}">
+          <Fluent:DropDownButton.Icon>
+            <Path Name="themeGlyph" Data="{StaticResource AppearanceSystemGlyph}" Width="16" Height="16"
+                  Stretch="Uniform" Stroke="{DynamicResource ThemeText}" StrokeThickness="1.45"
+                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round">
+              <Path.RenderTransform>
+                <TranslateTransform X="-3" />
+              </Path.RenderTransform>
+            </Path>
+          </Fluent:DropDownButton.Icon>
+          <Fluent:DropDownButton.ToolTip>
+            <ToolTip>
+              <TextBlock><Run Text="{DynamicResource Appearance}" /><Run Text=" · " /><Run Name="themeTooltipMode" /></TextBlock>
+            </ToolTip>
+          </Fluent:DropDownButton.ToolTip>
+          <Fluent:MenuItem Name="themeSystem" Style="{StaticResource AppearanceOptionStyle}"
+                           Header="{DynamicResource AppearanceSystem}" Tag="{StaticResource AppearanceSystemGlyph}" Click="ThemeMenu_Click" />
+          <Fluent:MenuItem Name="themeLight" Style="{StaticResource AppearanceOptionStyle}"
+                           Header="{DynamicResource AppearanceLight}" Tag="{StaticResource AppearanceLightGlyph}" Click="ThemeMenu_Click" />
+          <Fluent:MenuItem Name="themeDark" Style="{StaticResource AppearanceOptionStyle}"
+                           Header="{DynamicResource AppearanceDark}" Tag="{StaticResource AppearanceDarkGlyph}" Click="ThemeMenu_Click" />
+        </Fluent:DropDownButton>
+        <ToggleButton>
+          <ToggleButton.Style>
+            <Style TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource RibbonVisibilityButtonStyle}">
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding ElementName=tabPipe, Path=IsSelected}" Value="True">
+                  <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </ToggleButton.Style>
+        </ToggleButton>
+      </Fluent:Ribbon.ToolBarItems>
+      <Fluent:Ribbon.Menu>
+        <Fluent:ApplicationMenu Name="fileMenu" Tag="pack://application:,,,/Images/Logo/Logo.ico" Foreground="{DynamicResource ThemeText}" Background="#3e7ddb" RightPaneWidth="0" Header="{loc:LocalizedText Diagnostics.Test}" Focusable="False" IsHitTestVisible="False" Visibility="Collapsed" />
+      </Fluent:Ribbon.Menu>
+      <Fluent:RibbonTabItem Name="tabCAD" Header="CAD" ToolTip="{DynamicResource CAD}" Style="{StaticResource ApplicationModeTabStyle}" IsSelected="True" />
+      <Fluent:RibbonTabItem Name="tabNewCam" Header="CAM" Style="{StaticResource ApplicationModeTabStyle}" />
+      <Fluent:RibbonTabItem Name="tabPipe" Header="{DynamicResource PipeModule}" Style="{StaticResource ApplicationModeTabStyle}" />
+    </Fluent:Ribbon>
+    <Border Name="TopCommandBar" DockPanel.Dock="Top" Padding="5,3" Background="{DynamicResource ThemeRaised}"
+            BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,1" UseLayoutRounding="True">
+      <Border.Style>
+        <Style TargetType="Border">
+          <Style.Triggers>
+            <DataTrigger Binding="{Binding IsMinimized, ElementName=ribbonMain1}" Value="True"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
+            <DataTrigger Binding="{Binding IsSelected, ElementName=tabPipe}" Value="True"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
+          </Style.Triggers>
+        </Style>
+      </Border.Style>
+      <StackPanel>
+        <ContentControl Name="TopFullHost" HorizontalContentAlignment="Stretch" IsTabStop="False">
+          <Grid Name="TopFullTools">
+            <WrapPanel Name="TopCadTools">
+              <HeaderedContentControl Style="{StaticResource TopCommandGroup}" Header="{DynamicResource DrawingTools}">
+                <WrapPanel Orientation="Horizontal">
+                  <PersistToggleButton:PersistToggleButton Name="btnLine" Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="Line" Header="{DynamicResource Line}" Icon="{cclib:SvgCommandIcon line, 16}" LargeIcon="{cclib:SvgCommandIcon line, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnLine_Click" />
+                  <PersistToggleButton:PersistToggleButton Name="btnRectangle" Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="Rectangle" Header="{DynamicResource Rectangle}" Icon="{cclib:SvgCommandIcon rectangle, 16}" LargeIcon="{cclib:SvgCommandIcon rectangle, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnRectangle_Click" />
+                  <PersistToggleButton:PersistToggleButton Name="btnCircle" Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="Circle" Header="{DynamicResource Circle}" Icon="{cclib:SvgCommandIcon circle, 16}" LargeIcon="{cclib:SvgCommandIcon circle, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnCircle_Click" />
+                  <Fluent:DropDownButton Name="TopArc" Header="{DynamicResource Arc}" Icon="{cclib:SvgCommandIcon arc, 16}"
+                                         Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelDropDownButtonControlTemplate}"
+                                         AutomationProperties.Name="{DynamicResource Arc}" ToolTip="{DynamicResource Arc}">
+                    <PersistToggleButton:PersistToggleButton Name="btnArc" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="Arc" Header="{DynamicResource Arc}" Icon="{cclib:SvgCommandIcon arc, 16}" LargeIcon="{cclib:SvgCommandIcon arc, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnArc_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="btnArc2" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="Arc" Header="{DynamicResource Arc}" Icon="{cclib:SvgCommandIcon arc-2-points, 16}" LargeIcon="{cclib:SvgCommandIcon arc-2-points, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnArc2_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="btnArc3" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="Arc" Header="{DynamicResource Arc}" Icon="{cclib:SvgCommandIcon arc-3-points, 16}" LargeIcon="{cclib:SvgCommandIcon arc-3-points, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnArc3_Click" />
+                  </Fluent:DropDownButton>
+                  <Fluent:DropDownButton Name="TopShapes" Header="{DynamicResource TopOtherShapes}" Icon="{cclib:SvgCommandIcon polygon, 16}"
+                                         Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelDropDownButtonControlTemplate}"
+                                         AutomationProperties.Name="{DynamicResource TopOtherShapes}" ToolTip="{DynamicResource TopOtherShapes}">
+                    <PersistToggleButton:PersistToggleButton Name="btnSpline" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="Spline" Header="{DynamicResource Spline}" Icon="{cclib:SvgCommandIcon spline, 16}" LargeIcon="{cclib:SvgCommandIcon spline, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnSpline_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="btnPolygon" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="Polygon" Header="{DynamicResource Polygon}" Icon="{cclib:SvgCommandIcon polygon, 16}" LargeIcon="{cclib:SvgCommandIcon polygon, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnPolygon_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="btnPoint" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="Point" Header="{DynamicResource Point}" Icon="{cclib:SvgCommandIcon point, 16}" LargeIcon="{cclib:SvgCommandIcon point, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnPoint_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="btnEllipse" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="Ellipse" Header="{DynamicResource Ellipse}" Icon="{cclib:SvgCommandIcon ellipse, 16}" LargeIcon="{cclib:SvgCommandIcon ellipse, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnEllipse_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="btnOval" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="Capsule" Header="{DynamicResource Capsule}" Icon="{cclib:SvgCommandIcon capsule, 16}" LargeIcon="{cclib:SvgCommandIcon capsule, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnOval_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="btnRadiusSlot" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="RadiusSlot" Header="{DynamicResource RadiusSlot}" Icon="{cclib:SvgCommandIcon radius-slot, 16}" LargeIcon="{cclib:SvgCommandIcon radius-slot, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnRadiusSlot_Click" />
+                  </Fluent:DropDownButton>
+                </WrapPanel>
+              </HeaderedContentControl>
+              <HeaderedContentControl Style="{StaticResource TopCommandGroup}" Header="{DynamicResource ModifyingTools}">
+                <WrapPanel Orientation="Horizontal">
+                  <PersistToggleButton:PersistToggleButton Name="btnTrim" Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="Trim" Header="{DynamicResource Trim}" Icon="{cclib:SvgCommandIcon trim, 16}" LargeIcon="{cclib:SvgCommandIcon trim, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnTrim_Click" />
+                  <PersistToggleButton:PersistToggleButton Name="btnExtended" Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="Extend" Header="{DynamicResource Extend}" Icon="{cclib:SvgCommandIcon extend, 16}" LargeIcon="{cclib:SvgCommandIcon extend, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnExtended_Click" />
+                  <PersistToggleButton:PersistToggleButton Name="btnOffsetShape" Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="Offset" Header="{DynamicResource Offset}" Icon="{cclib:SvgCommandIcon offset-shape, 16}" LargeIcon="{cclib:SvgCommandIcon offset-shape, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnOffsetShape_Click" />
+                  <PersistToggleButton:PersistToggleButton Name="btnJoin" Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="Join" Header="{DynamicResource Join}" Icon="{cclib:SvgCommandIcon chain, 16}" LargeIcon="{cclib:SvgCommandIcon chain, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnJoin_Click" />
+                  <Fluent:DropDownButton Name="TopEdit" Header="{DynamicResource TopOtherEdit}" Icon="{cclib:SvgCommandIcon scale, 16}"
+                                         Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelDropDownButtonControlTemplate}"
+                                         AutomationProperties.Name="{DynamicResource TopOtherEdit}" ToolTip="{DynamicResource TopOtherEdit}">
+                    <PersistToggleButton:PersistToggleButton Name="btnScale" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="Scale" Header="{DynamicResource Scale}" Icon="{cclib:SvgCommandIcon scale, 16}" LargeIcon="{cclib:SvgCommandIcon scale, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnScale_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="btnChamferLines" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="ChamferLines" Header="{DynamicResource ChamferLines}" Icon="{cclib:SvgCommandIcon chamfer, 16}" LargeIcon="{cclib:SvgCommandIcon chamfer, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnChamferLines_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="btnStepLines" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="StepLines" Header="{DynamicResource StepLines}" Icon="{cclib:SvgCommandIcon step-lines, 16}" LargeIcon="{cclib:SvgCommandIcon step-lines, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnStepLines_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="btnRoundCornerLines" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="RoundCorner" Header="{DynamicResource RoundCorner}" Icon="{cclib:SvgCommandIcon roundcorner, 16}" LargeIcon="{cclib:SvgCommandIcon roundcorner, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnRoundCornerLines_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="btnExplode" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="Explode" Header="{DynamicResource Explode}" Icon="{cclib:SvgCommandIcon explode, 16}" LargeIcon="{cclib:SvgCommandIcon explode, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnExplode_Click" />
+                  </Fluent:DropDownButton>
+                </WrapPanel>
+              </HeaderedContentControl>
+              <HeaderedContentControl Style="{StaticResource TopCommandGroup}" Header="{DynamicResource TopControlGroup}">
+                <WrapPanel Orientation="Horizontal">
+                  <PersistToggleButton:PersistToggleButton Name="btnStandardShapeLib" Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="ShapeLibrary" Header="{DynamicResource ShapeLibrary}" Icon="{cclib:SvgCommandIcon shape-library, 16}" LargeIcon="{cclib:SvgCommandIcon shape-library, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnStandardShapeLib_Click" />
+                  <Fluent:DropDownButton Name="TopText" Header="{DynamicResource TextTools}" Icon="{cclib:SvgCommandIcon text, 16}"
+                                         Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelDropDownButtonControlTemplate}"
+                                         AutomationProperties.Name="{DynamicResource TextTools}" ToolTip="{DynamicResource TextTools}">
+                    <PersistToggleButton:PersistToggleButton Name="btnText" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="TextTools" Header="{DynamicResource TextTools}" Icon="{cclib:SvgCommandIcon text, 16}" LargeIcon="{cclib:SvgCommandIcon text, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnText_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="btnTextVector" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="TextToVector" Header="{DynamicResource TextToVector}" Icon="{cclib:SvgCommandIcon text-vector, 16}" LargeIcon="{cclib:SvgCommandIcon text-vector, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnTextVector_Click" />
+                  </Fluent:DropDownButton>
+                  <PersistToggleButton:PersistToggleButton Name="btnMarking" Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="MarkUnmark" Header="{DynamicResource MarkUnmark}" Icon="{cclib:SvgCommandIcon mark, 16}" LargeIcon="{cclib:SvgCommandIcon mark, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnMarking_Click" />
+                  <Fluent:DropDownButton Name="TopCheck" Header="{DynamicResource TopContourCheck}" Icon="{cclib:SvgCommandIcon detecterror, 16}"
+                                         Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelDropDownButtonControlTemplate}"
+                                         AutomationProperties.Name="{DynamicResource TopContourCheck}" ToolTip="{DynamicResource TopContourCheck}">
+                    <PersistToggleButton:PersistToggleButton Name="btnOpenShape" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="OpenCloseShape" Header="{DynamicResource OpenCloseShape}" Icon="{cclib:SvgCommandIcon openshape, 16}" LargeIcon="{cclib:SvgCommandIcon openshape, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnOpenShape_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="btnCheckShape" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="DetectError" Header="{DynamicResource DetectError}" Icon="{cclib:SvgCommandIcon detecterror, 16}" LargeIcon="{cclib:SvgCommandIcon detecterror, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnCheckShape_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="btnCorrectContour" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="ReduceNodes" Header="{DynamicResource ReduceNodes}" Icon="{cclib:SvgCommandIcon reducenodes, 16}" LargeIcon="{cclib:SvgCommandIcon reducenodes, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnCorrectContour_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="btnConvertToArcs" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAD" HeaderResourceKey="ConvertToArcs" Header="{DynamicResource ConvertToArcs}" Icon="{cclib:SvgCommandIcon converttoarcs, 16}" LargeIcon="{cclib:SvgCommandIcon converttoarcs, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnConvertToArcs_Click" />
+                  </Fluent:DropDownButton>
+                </WrapPanel>
+              </HeaderedContentControl>
+              <Fluent:Button Name="TopCadSettings" Header="{DynamicResource Settings}" AutomationProperties.Name="{DynamicResource Settings}"
+                             Margin="7,2,7,0" Icon="{cclib:SvgCommandIcon setting, 16}" Style="{StaticResource TopCommandButton}"
+                             Template="{StaticResource TopActionTemplate}" Click="method_188" />
+              <StackPanel Visibility="Collapsed">
+                <PersistToggleButton:PersistToggleButton Name="btnNoneCAD" GroupName="CAD" Visibility="Collapsed" />
+                <PersistToggleButton:PersistToggleButton Name="btnNoneCAM" GroupName="CAM" Visibility="Collapsed" />
+                <PersistToggleButton:PersistToggleButton Name="btnNoneLeftMenu" GroupName="LeftMenu" Visibility="Collapsed" />
+                <PersistToggleButton:PersistToggleButton Name="btnTrimExtended" GroupName="CAD" Visibility="Collapsed" SizeDefinition="Large,Middle,Small" Header="{DynamicResource TrimExtended}" Icon="{cclib:SvgCommandIcon trim, 16}" LargeIcon="{cclib:SvgCommandIcon trim, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnTrimExtended_Click" />
+                <PersistToggleButton:PersistToggleButton Name="btnShapeProperty" GroupName="CAD" Visibility="Collapsed" SizeDefinition="Large,Middle,Small" HeaderResourceKey="ShowShapeProperties" Header="{DynamicResource ShowShapeProperties}" Icon="{cclib:SvgCommandIcon shape-properties, 16}" LargeIcon="{cclib:SvgCommandIcon shape-properties, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnShapeProperty_Click" />
+                <PersistToggleButton:PersistToggleButton Name="btnHorizontalDimension" GroupName="CAD" SizeDefinition="Large,Middle,Small" Header="{DynamicResource HorizontalDimension}" Icon="{cclib:SvgCommandIcon h-dimension, 16}" LargeIcon="{cclib:SvgCommandIcon h-dimension, 32}" Visibility="Collapsed" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="qabtnHDimension_Click" />
+                <PersistToggleButton:PersistToggleButton Name="btnVerticalDimension" GroupName="CAD" SizeDefinition="Large,Middle,Small" Header="{DynamicResource VerticalDimension}" Icon="{cclib:SvgCommandIcon v-dimension, 16}" LargeIcon="{cclib:SvgCommandIcon v-dimension, 32}" Visibility="Collapsed" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="qabtnVDimension_Click" />
+                <PersistToggleButton:PersistToggleButton Name="btnCADMirrorVertical" GroupName="CAD" SizeDefinition="Large,Middle,Small" Header="{DynamicResource MirrorVertical}" Icon="{cclib:SvgCommandIcon mirror-v, 16}" LargeIcon="{cclib:SvgCommandIcon mirror-v, 32}" Visibility="Collapsed" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="qabtnVMirror_Click" />
+                <PersistToggleButton:PersistToggleButton Name="btnCADMirrorHorizontal" GroupName="CAD" SizeDefinition="Large,Middle,Small" Header="{DynamicResource MirrorHorizontal}" Icon="{cclib:SvgCommandIcon mirror-h, 16}" LargeIcon="{cclib:SvgCommandIcon mirror-h, 32}" Visibility="Collapsed" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="qabtnHMirror_Click" />
+                <PersistToggleButton:PersistToggleButton Name="btnShapeDimension" GroupName="CAD" Visibility="Collapsed" SizeDefinition="Middle,Small" Header="{DynamicResource ShapeDimension}" Icon="{cclib:SvgCommandIcon v-dimension, 16}" LargeIcon="{cclib:SvgCommandIcon v-dimension, 32}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnShapeDimension_Click" />
+              </StackPanel>
+            </WrapPanel>
+            <WrapPanel Name="grpCamTools" Visibility="Collapsed">
+              <HeaderedContentControl Style="{StaticResource TopCommandGroup}" Header="{DynamicResource TopCutPathGroup}">
+                <WrapPanel Orientation="Horizontal">
+                  <PersistToggleButton:PersistToggleButton Name="btnAutoToolPah" Style="{StaticResource TopPrimaryCommand}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAM" Header="{DynamicResource AutoToolPath}" Icon="{cclib:SvgCommandIcon auto-toolpath, 16}" LargeIcon="{cclib:SvgCommandIcon auto-toolpath, 32}" ToolTip="{Binding Header, RelativeSource={RelativeSource Self}}" Click="btnAutoToolPah_Click" />
+                  <Fluent:DropDownButton Name="btnToolPath" Header="{DynamicResource TopCutPathOptions}" Icon="{cclib:SvgCommandIcon auto-toolpath, 16}"
+                                         Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelDropDownButtonControlTemplate}"
+                                         AutomationProperties.Name="{DynamicResource TopCutPathOptions}" ToolTip="{DynamicResource TopCutPathOptions}">
+                    <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+                      <Grid Background="{DynamicResource ThemeSurface}" Width="Auto">
+                        <Grid.RowDefinitions>
+                          <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <WrapPanel Margin="4" Orientation="Horizontal">
+                          <PersistToggleButton:PersistToggleButton Name="btnCleanToolPath" GroupName="CAM" Header="{DynamicResource CleanToolPath}" Icon="{cclib:SvgCommandIcon clean-toolpath, 16}" LargeIcon="{cclib:SvgCommandIcon clean-toolpath, 32}" Click="btnCleanToolPath_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnManualCutOrer" GroupName="CAM" Header="{DynamicResource ManualCutOrder}" Icon="{cclib:SvgCommandIcon manual-cut, 16}" LargeIcon="{cclib:SvgCommandIcon manual-cut, 32}" Click="btnManualCutOrer_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnManualPartCutOrer" GroupName="CAM" Header="{DynamicResource ManualAutoToolPathForPart}" Icon="{cclib:SvgCommandIcon manual-part-cut, 16}" LargeIcon="{cclib:SvgCommandIcon manual-part-cut, 32}" Click="btnManualPartCutOrer_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnModifyLeadWithDialog" GroupName="CAM" Header="{DynamicResource ExtendLeadUsingDialog}" Visibility="Collapsed" Icon="{cclib:SvgCommandIcon modify-lead-with-dialog, 16}" LargeIcon="{cclib:SvgCommandIcon modify-lead-with-dialog, 32}" Click="btnModifyLeadWithDialog_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnLeadSettings" GroupName="CAM" Visibility="Collapsed" Header="{DynamicResource LeadSettings}" Icon="{cclib:SvgCommandIcon leadin-out-icon, 16}" LargeIcon="{cclib:SvgCommandIcon leadin-out-icon, 32}" Click="btnLeadSettings_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnRepeatOnIdenicalParts" GroupName="CAM" Visibility="Collapsed" Header="{DynamicResource RepeatOnIdenticalParts}" Icon="{cclib:SvgCommandIcon repeat-on-identicalparts, 16}" LargeIcon="{cclib:SvgCommandIcon repeat-on-identicalparts, 32}" Click="btnRepeatOnIdenicalParts_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnMoveLead" GroupName="CAM" Visibility="Collapsed" Header="{DynamicResource MoveLead}" Icon="{cclib:SvgCommandIcon move-lead, 16}" LargeIcon="{cclib:SvgCommandIcon move-lead, 32}" Click="btnMoveLead_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnToolPathCuttingStrategy" GroupName="CAM" Visibility="Visible" Header="{DynamicResource CuttingStrategy}" ToolTip="{DynamicResource CuttingStrategy}" Icon="{cclib:SvgCommandIcon cutting-path-strategy, 16}" LargeIcon="{cclib:SvgCommandIcon cutting-path-strategy, 32}" Click="btnToolPathCuttingStrategy_Click" />
+                        </WrapPanel>
+                      </Grid>
+                    </Border>
+                  </Fluent:DropDownButton>
+                  <Fluent:DropDownButton Name="TopLeadMenu" Header="{DynamicResource TopLeads}" Icon="{cclib:SvgCommandIcon modify-lead, 16}"
+                                         Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelDropDownButtonControlTemplate}"
+                                         AutomationProperties.Name="{DynamicResource TopLeads}" ToolTip="{DynamicResource TopLeads}">
+                    <PersistToggleButton:PersistToggleButton Name="btnModifyLead" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAM" Header="{DynamicResource ExtendLead}" Icon="{cclib:SvgCommandIcon modify-lead, 16}" LargeIcon="{cclib:SvgCommandIcon modify-lead, 32}" ToolTip="{Binding Header, RelativeSource={RelativeSource Self}}" Click="btnModifyLead_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="btnConvertLead" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAM" Header="{DynamicResource ConvertToLineArc}" Icon="{cclib:SvgCommandIcon convert-to-line-arc, 16}" LargeIcon="{cclib:SvgCommandIcon convert-to-line-arc, 32}" ToolTip="{Binding Header, RelativeSource={RelativeSource Self}}" Click="btnConvertLead_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="btnDeleteLead" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAM" Header="{DynamicResource DeleteLead}" Icon="{cclib:SvgCommandIcon delete-lead, 16}" LargeIcon="{cclib:SvgCommandIcon delete-lead, 32}" ToolTip="{Binding Header, RelativeSource={RelativeSource Self}}" Click="btnDeleteLead_Click" />
+                  </Fluent:DropDownButton>
+                </WrapPanel>
+              </HeaderedContentControl>
+              <HeaderedContentControl Style="{StaticResource TopCommandGroup}" Header="{DynamicResource TopStockGroup}">
+                <WrapPanel Orientation="Horizontal">
+                  <Fluent:DropDownButton Name="btnConnectPart" Header="{DynamicResource TopConnect}" Icon="{cclib:SvgCommandIcon connect-parts-automatically, 16}"
+                                         Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelDropDownButtonControlTemplate}"
+                                         AutomationProperties.Name="{DynamicResource TopConnect}" ToolTip="{DynamicResource TopConnect}">
+                    <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+                      <Grid Background="{DynamicResource ThemeSurface}" Width="Auto">
+                        <Grid.RowDefinitions>
+                          <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <WrapPanel Margin="4" Orientation="Horizontal">
+                          <PersistToggleButton:PersistToggleButton Name="btnConnectPartsAutomatically" GroupName="CAM" Header="{DynamicResource ConnectShape}" Icon="{cclib:SvgCommandIcon connect-parts-automatically, 16}" LargeIcon="{cclib:SvgCommandIcon connect-parts-automatically, 32}" Click="btnConnectPartsAutomatically_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnConnectPartsManually" GroupName="CAM" Header="{DynamicResource ManualConnectShape}" Icon="{cclib:SvgCommandIcon connect-parts-manually, 16}" LargeIcon="{cclib:SvgCommandIcon connect-parts-manually, 32}" Click="btnConnectPartsManually_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnDeleteConnectedParts" GroupName="CAM" Header="{DynamicResource DeletePartConnection}" Icon="{cclib:SvgCommandIcon delete-part-connection, 16}" LargeIcon="{cclib:SvgCommandIcon delete-part-connection, 32}" Click="btnDeleteConnectedParts_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnDeleteConnectedPartsAll" GroupName="CAM" Header="{DynamicResource DeletePartConnectionAll}" Icon="{cclib:SvgCommandIcon delete-part-connection-all, 16}" LargeIcon="{cclib:SvgCommandIcon delete-part-connection-all, 32}" Click="btnDeleteConnectedPartsAll_Click" />
+                        </WrapPanel>
+                      </Grid>
+                    </Border>
+                  </Fluent:DropDownButton>
+                  <Fluent:DropDownButton Name="btnCommonCuts" Header="{DynamicResource TopCommon}" Icon="{cclib:SvgCommandIcon commoncutbyselection, 16}"
+                                         Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelDropDownButtonControlTemplate}"
+                                         AutomationProperties.Name="{DynamicResource TopCommon}" ToolTip="{DynamicResource TopCommon}">
+                    <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+                      <Grid Background="{DynamicResource ThemeSurface}" Width="Auto">
+                        <Grid.RowDefinitions>
+                          <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <WrapPanel Margin="4" Orientation="Horizontal">
+                          <PersistToggleButton:PersistToggleButton Name="btnAutoCommonCut" GroupName="CAM" Visibility="Collapsed" Header="{DynamicResource AutoCommonCut}" Icon="{cclib:SvgCommandIcon auto-common-cut, 16}" LargeIcon="{cclib:SvgCommandIcon auto-common-cut, 32}" Click="btnAutoCommonCut_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnCommonCutBySelection" GroupName="CAM" Header="{DynamicResource CommonCut}" Icon="{cclib:SvgCommandIcon commoncutbyselection, 16}" LargeIcon="{cclib:SvgCommandIcon commoncutbyselection, 32}" Click="btnCommonCutBySelection_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnRectangularCommonCut" GroupName="CAM" Header="{DynamicResource RectangularCommonCut}" Icon="{cclib:SvgCommandIcon rectangular-common-cut, 16}" LargeIcon="{cclib:SvgCommandIcon rectangular-common-cut, 32}" Click="btnRectangularCommonCut_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnCommonCutExplode" GroupName="CAM" Header="{DynamicResource CommoncutExplode}" Icon="{cclib:SvgCommandIcon explode, 16}" LargeIcon="{cclib:SvgCommandIcon explode, 32}" Click="btnCommonCutExplode_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnCommonCutByPattern" GroupName="CAM" Visibility="Collapsed" Header="{DynamicResource CommoncutDefinePattern}" Icon="{cclib:SvgCommandIcon commonculeadtbypattern, 16}" LargeIcon="{cclib:SvgCommandIcon commonculeadtbypattern, 32}" Click="btnCommonCutByPattern_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnCommonCutByPatternPathRemove" GroupName="CAM" Visibility="Collapsed" Header="{DynamicResource DeletePattern}" Icon="{cclib:SvgCommandIcon single-delete-pattern, 16}" LargeIcon="{cclib:SvgCommandIcon single-delete-pattern, 32}" Click="btnCommonCutByPatternPathRemove_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnCommonCutByPatternRemove" GroupName="CAM" Visibility="Collapsed" Header="{DynamicResource DeleteAllPattern}" Icon="{cclib:SvgCommandIcon delete-all-pattern, 16}" LargeIcon="{cclib:SvgCommandIcon delete-all-pattern, 32}" Click="btnCommonCutByPatternRemove_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnCommonCutBySelectionToolPath" GroupName="CAM" Header="{DynamicResource GenerateToolPath}" Icon="{cclib:SvgCommandIcon cutting-path-strategy, 16}" LargeIcon="{cclib:SvgCommandIcon cutting-path-strategy, 32}" Click="btnCommonCutBySelectionToolPath_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnCommonCut" GroupName="CAM" Visibility="Collapsed" Header="{DynamicResource ManualCommonCut}" Icon="{cclib:SvgCommandIcon comon-cut, 16}" LargeIcon="{cclib:SvgCommandIcon comon-cut, 32}" Click="btnCommonCut_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnAutoCommonCutPartCutOrer" GroupName="CAM" Visibility="Collapsed" Header="{DynamicResource AutoCommonCutCuttingOrder}" Icon="{cclib:SvgCommandIcon autocommomcutcuttingorder, 16}" LargeIcon="{cclib:SvgCommandIcon autocommomcutcuttingorder, 32}" Click="btnAutoCommonCutPartCutOrer_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnManualCommonCutPartCutOrer" GroupName="CAM" Visibility="Collapsed" Header="{DynamicResource ManualCommonCutCuttingOrder}" Icon="{cclib:SvgCommandIcon manual-part-cut, 16}" LargeIcon="{cclib:SvgCommandIcon manual-part-cut, 32}" Click="btnManualCommonCutPartCutOrer_Click" />
+                        </WrapPanel>
+                      </Grid>
+                    </Border>
+                  </Fluent:DropDownButton>
+                  <Fluent:DropDownButton Name="btnRemnantTools" Header="{DynamicResource TopRemnant}" Icon="{cclib:SvgCommandIcon stockmanagment, 16}"
+                                         Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelDropDownButtonControlTemplate}"
+                                         AutomationProperties.Name="{DynamicResource TopRemnant}" ToolTip="{DynamicResource TopRemnant}">
+                    <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+                      <Grid Background="{DynamicResource ThemeSurface}" Width="Auto">
+                        <Grid.RowDefinitions>
+                          <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <WrapPanel Margin="4" Orientation="Horizontal">
+                          <PersistToggleButton:PersistToggleButton Name="btnAutoRemnant" GroupName="CAM" Header="{DynamicResource AutoRemnant}" SizeDefinition="Large,Middle,Small" Icon="{cclib:SvgCommandIcon auto-remnant, 16}" LargeIcon="{cclib:SvgCommandIcon auto-remnant, 32}" Click="btnAutoRemnant_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnManualRemnant" GroupName="CAM" Header="{DynamicResource ManualRemnant}" SizeDefinition="Large,Middle,Small" Icon="{cclib:SvgCommandIcon manual-remnant, 16}" LargeIcon="{cclib:SvgCommandIcon manual-remnant, 32}" Click="btnManualRemnant_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnSaveRemnant" GroupName="CAM" Header="{DynamicResource SaveRemnant}" SizeDefinition="Large,Middle,Small" Icon="{cclib:SvgCommandIcon save-remnant, 16}" LargeIcon="{cclib:SvgCommandIcon save-remnant, 32}" Click="btnSaveRemnant_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnDeleteRemnant" GroupName="CAM" Header="{DynamicResource DeleteRemnant}" SizeDefinition="Large,Middle,Small" Icon="{cclib:SvgCommandIcon delete-remnant, 16}" LargeIcon="{cclib:SvgCommandIcon delete-remnant, 32}" Click="btnDeleteRemnant_Click" />
+                          <PersistToggleButton:PersistToggleButton Name="btnDeleteRemnantAll" GroupName="CAM" Header="{DynamicResource DeleteRemnantAll}" SizeDefinition="Large,Middle,Small" Icon="{cclib:SvgCommandIcon delete-remnant, 16}" LargeIcon="{cclib:SvgCommandIcon delete-remnant, 32}" Click="btnDeleteRemnantAll_Click" />
+                        </WrapPanel>
+                      </Grid>
+                    </Border>
+                  </Fluent:DropDownButton>
+                </WrapPanel>
+              </HeaderedContentControl>
+              <HeaderedContentControl Style="{StaticResource TopCommandGroup}" Header="{DynamicResource TopCutDetails}">
+                <WrapPanel Orientation="Horizontal">
+                  <Fluent:DropDownButton Name="btnMicroJoints" Header="{DynamicResource TopMicro}" Icon="{cclib:SvgCommandIcon micro-joint, 16}"
+                                         Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelDropDownButtonControlTemplate}"
+                                         AutomationProperties.Name="{DynamicResource TopMicro}" ToolTip="{DynamicResource TopMicro}">
+                    <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+                      <Grid Background="{DynamicResource ThemeSurface}" Width="Auto">
+                        <Grid.RowDefinitions>
+                          <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <WrapPanel Margin="4" Orientation="Horizontal">
+                          <Grid>
+                            <Grid.ColumnDefinitions>
+                              <ColumnDefinition Width="*" />
+                              <ColumnDefinition Width="*" />
+                              <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                              <RowDefinition Height="*" />
+                              <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <PersistToggleButton:PersistToggleButton Name="btnMicroJoint" Grid.Row="0" Grid.Column="0" GroupName="CAM" Header="{DynamicResource MicroJoint}" Icon="{cclib:SvgCommandIcon micro-joint, 16}" LargeIcon="{cclib:SvgCommandIcon micro-joint, 32}" Click="btnMicroJoint_Click" />
+                            <PersistToggleButton:PersistToggleButton Name="btnDeleteMicroJoint" Grid.Row="0" Grid.Column="1" GroupName="CAM" Header="{DynamicResource DeleteMicroJoint}" Icon="{cclib:SvgCommandIcon delete-micro-joint, 16}" LargeIcon="{cclib:SvgCommandIcon delete-micro-joint, 32}" Click="btnDeleteMicroJoint_Click" />
+                            <PersistToggleButton:PersistToggleButton Name="btnDeleteMicroJointAll" Grid.Row="0" Grid.Column="2" GroupName="CAM" Header="{DynamicResource DeleteAllMj}" Icon="{cclib:SvgCommandIcon delete-micro-joint-all, 16}" LargeIcon="{cclib:SvgCommandIcon delete-micro-joint-all, 32}" Click="btnDeleteMicroJointAll_Click" />
+                            <Fluent:GalleryPanel Name="glryPnlMicroJointLen" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Focusable="False">
+                              <Border>
+                                <Grid>
+                                  <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="auto" />
+                                    <ColumnDefinition Width="auto" />
+                                  </Grid.ColumnDefinitions>
+                                  <Grid.RowDefinitions>
+                                    <RowDefinition Height="auto" />
+                                    <RowDefinition Height="auto" />
+                                  </Grid.RowDefinitions>
+                                  <CheckBox Name="chkUseMicroJointThicknessFromDatabase" Grid.Row="0" Grid.ColumnSpan="2" Margin="5" VerticalAlignment="Center" Content="{DynamicResource UseMicroJointThicknessFromDatabase}" Checked="chkUseMicroJointThicknessFromDatabase_Unchecked" Unchecked="chkUseMicroJointThicknessFromDatabase_Unchecked" />
+                                  <TextBlock Margin="8 0 0 0" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" Text="{DynamicResource Microjointlength}" />
+                                  <Fluent:TextBox Name="txtMicroJointLenght" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center" Width="50.0" LostKeyboardFocus="txtMicroJointLenght_LostKeyboardFocus" />
+                                </Grid>
+                              </Border>
+                            </Fluent:GalleryPanel>
+                          </Grid>
+                        </WrapPanel>
+                      </Grid>
+                    </Border>
+                  </Fluent:DropDownButton>
+                  <Fluent:DropDownButton Name="TopCutOptions" Header="{DynamicResource TopMoreCut}" Icon="{cclib:SvgCommandIcon bevel, 16}"
+                                         Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelDropDownButtonControlTemplate}"
+                                         AutomationProperties.Name="{DynamicResource TopMoreCut}" ToolTip="{DynamicResource TopMoreCut}">
+                    <Fluent:DropDownButton Name="btnLoops" Header="{DynamicResource TopLoops}" Icon="{cclib:SvgCommandIcon roundcorner, 16}"
+                                           Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelDropDownButtonControlTemplate}"
+                                           AutomationProperties.Name="{DynamicResource TopLoops}" ToolTip="{DynamicResource TopLoops}">
+                      <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+                        <Grid Background="{DynamicResource ThemeSurface}" Width="Auto">
+                          <Grid.RowDefinitions>
+                            <RowDefinition />
+                          </Grid.RowDefinitions>
+                          <WrapPanel Margin="4" Orientation="Horizontal">
+                            <PersistToggleButton:PersistToggleButton Name="btnAutoLoop" GroupName="CAM" Header="{DynamicResource AutoLoop}" Icon="{cclib:SvgCommandIcon auto-round-cut, 16}" LargeIcon="{cclib:SvgCommandIcon auto-round-cut, 32}" Click="btnAutoLoop_Click" />
+                            <PersistToggleButton:PersistToggleButton Name="btnManualLoop" GroupName="CAM" Header="{DynamicResource ManualLoop}" Icon="{cclib:SvgCommandIcon manually-round-cut, 16}" LargeIcon="{cclib:SvgCommandIcon manually-round-cut, 32}" Click="btnManualLoop_Click" />
+                            <PersistToggleButton:PersistToggleButton Name="btnModifyLoop" GroupName="CAM" Header="{DynamicResource ModifyLoop}" Icon="{cclib:SvgCommandIcon modify-loop, 16}" LargeIcon="{cclib:SvgCommandIcon modify-loop, 32}" Click="btnModifyLoop_Click" />
+                            <PersistToggleButton:PersistToggleButton Name="btnDeleteLoop" GroupName="CAM" Header="{DynamicResource DeleteLoop}" Icon="{cclib:SvgCommandIcon delete-round-cut, 16}" LargeIcon="{cclib:SvgCommandIcon delete-round-cut, 32}" Click="btnDeleteLoop_Click" />
+                            <PersistToggleButton:PersistToggleButton Name="btnDeleteLoops" GroupName="CAM" Header="{DynamicResource DeleteAllLoop}" Icon="{cclib:SvgCommandIcon delete-loop-all, 16}" LargeIcon="{cclib:SvgCommandIcon delete-loop-all, 32}" Click="btnDeleteLoops_Click" />
+                          </WrapPanel>
+                        </Grid>
+                      </Border>
+                    </Fluent:DropDownButton>
+                    <Fluent:DropDownButton Name="btnBevelOperations" Header="{DynamicResource TopBevel}" Icon="{cclib:SvgCommandIcon bevel, 16}"
+                                           Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelDropDownButtonControlTemplate}"
+                                           AutomationProperties.Name="{DynamicResource TopBevel}" ToolTip="{DynamicResource TopBevel}">
+                      <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+                        <Grid Background="{DynamicResource ThemeSurface}" Width="Auto">
+                          <Grid.RowDefinitions>
+                            <RowDefinition />
+                          </Grid.RowDefinitions>
+                          <WrapPanel Margin="4" Orientation="Horizontal">
+                            <StackPanel Orientation="Horizontal" Margin="0 2 0 2" VerticalAlignment="Top">
+                              <PersistToggleButton:PersistToggleButton Name="btnBevel" GroupName="CAM" Header="{DynamicResource Bevel}" Icon="{cclib:SvgCommandIcon bevel, 16}" LargeIcon="{cclib:SvgCommandIcon bevel, 32}" Click="btnBevel_Click" />
+                              <PersistToggleButton:PersistToggleButton Name="btnSelectBevelEdge" GroupName="CAM" Header="{DynamicResource SelectEdge}" Icon="{cclib:SvgCommandIcon mouse-right-click, 16}" LargeIcon="{cclib:SvgCommandIcon mouse-right-click, 32}" Click="btnSelectBevelEdge_Click" />
+                              <PersistToggleButton:PersistToggleButton Name="btnManualCutOnlyBevelEdge" GroupName="CAM" Header="{DynamicResource OnlyEdgeBevel}" Icon="{cclib:SvgCommandIcon bevel-edge-lead, 16}" LargeIcon="{cclib:SvgCommandIcon bevel-edge-lead, 32}" Click="btnManualCutOnlyBevelEdge_Click" />
+                              <PersistToggleButton:PersistToggleButton Name="btnLastCutEdge" GroupName="CAM" Header="{DynamicResource LastCutEdge}" Icon="{cclib:SvgCommandIcon last-cut-edge, 16}" LargeIcon="{cclib:SvgCommandIcon last-cut-edge, 32}" Click="btnLastCutEdge_Click" />
+                              <PersistToggleButton:PersistToggleButton Name="btnBevelDelete" GroupName="CAM" Header="{DynamicResource DeleteBevel}" Icon="{cclib:SvgCommandIcon delete-bevel, 16}" LargeIcon="{cclib:SvgCommandIcon delete-bevel, 32}" Click="btnBevelDelete_Click" />
+                              <PersistToggleButton:PersistToggleButton Name="btnBevelPiercing" GroupName="CAM" Visibility="Collapsed" Header="{DynamicResource BevelPiercing}" Icon="{cclib:SvgCommandIcon bevel-piercing, 16}" LargeIcon="{cclib:SvgCommandIcon bevel-piercing, 32}" Click="btnBevelPiercing_Click" />
+                              <PersistToggleButton:PersistToggleButton Name="btnExtendBevel" Visibility="Collapsed" GroupName="CAM" Header="{DynamicResource ExtendBevel}" Icon="{cclib:SvgCommandIcon bevel, 16}" LargeIcon="{cclib:SvgCommandIcon bevel, 32}" Click="btnExtendBevel_Click" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="5 2 5 5" HorizontalAlignment="Left" VerticalAlignment="Center">
+                              <Grid>
+                                <Grid.ColumnDefinitions>
+                                  <ColumnDefinition Width="Auto" />
+                                  <ColumnDefinition Width="Auto" />
+                                  <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                  <RowDefinition Height="Auto" />
+                                  <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Rectangle Grid.RowSpan="2" Grid.Column="0" VerticalAlignment="Stretch" Width="1" Height="100" Margin="5 0 5 0" Stroke="{DynamicResource ThemeBorder}" />
+                                <TextBlock Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Text="{DynamicResource BevelCuttingSequence}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <WPFDrawingHelperForms:UcBevelCuttingSequence Name="ucBevelCuttingSequence" Grid.Row="1" Grid.Column="2" xmlns:base="clr-namespace:SteelsCAM.CadCam.WPFDrawingHelperForms.Base;assembly=SteelsCAM.CadCam" TargetApplicationMode="CAM" CurrentApplicationMode="CAM" SaveCuttingSequenceOnSelectionChanged="True" Configuration="{Binding ElementName=camCanvas, Path=ConfigurationSettings, UpdateSourceTrigger=PropertyChanged}" CuttingSequence="{Binding ElementName=camCanvas, Path=CuttingSequence, UpdateSourceTrigger=PropertyChanged}" />
+                              </Grid>
+                            </StackPanel>
+                          </WrapPanel>
+                        </Grid>
+                      </Border>
+                    </Fluent:DropDownButton>
+                    <PersistToggleButton:PersistToggleButton Name="btnDeleteTextMark" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource LeftPanelButtonControlTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" GroupName="CAM" Header="{DynamicResource DeleteTextMark}" Icon="{cclib:SvgCommandIcon textmarkdelete, 16}" LargeIcon="{cclib:SvgCommandIcon textmarkdelete, 32}" ToolTip="{Binding Header, RelativeSource={RelativeSource Self}}" Click="btnDeleteTextMark_Click" />
+                  </Fluent:DropDownButton>
+                </WrapPanel>
+              </HeaderedContentControl>
+              <HeaderedContentControl Style="{StaticResource TopCommandGroup}" Header="{DynamicResource TopControlGroup}">
+                <WrapPanel Orientation="Horizontal">
+                  <Fluent:Button Name="btnSimulation" Style="{StaticResource TopCommandButton}" Template="{StaticResource TopActionTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" Header="{DynamicResource Simulation}" Content="{DynamicResource Simulation}" LargeIcon="{cclib:SvgCommandIcon simulation, 32}" Icon="{cclib:SvgCommandIcon simulation, 16}" ToolTip="{Binding Header, RelativeSource={RelativeSource Self}}" Click="btnSimulation_Click" />
+                  <Fluent:Button Name="btnSimulationEssi" Style="{StaticResource TopCommandButton}" Template="{StaticResource TopActionTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" Header="{DynamicResource TopMpg}" Content="{DynamicResource SimulateMPGFile}" LargeIcon="{cclib:SvgCommandIcon simulation, 32}" Icon="{cclib:SvgCommandIcon simulation, 16}" ToolTip="{Binding Header, RelativeSource={RelativeSource Self}}" Click="btnSimulationEssi_Click" />
+                </WrapPanel>
+              </HeaderedContentControl>
+              <Fluent:DropDownButton Name="TopCamManagement" Header="{DynamicResource TopManagement}" Icon="{cclib:SvgCommandIcon database, 16}" Margin="7,2,7,0"
+                                     Style="{StaticResource TopCommandButton}" Template="{StaticResource LeftPanelDropDownButtonControlTemplate}"
+                                     AutomationProperties.Name="{DynamicResource TopManagement}" ToolTip="{DynamicResource TopManagement}">
+                <Fluent:Button Name="btnStockManagment" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource TopActionTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" Header="{DynamicResource Stockmanagment}" ToolTip="{DynamicResource Stockmanagment}" Icon="{cclib:SvgCommandIcon stockmanagment, 16}" LargeIcon="{cclib:SvgCommandIcon stockmanagment, 32}" Click="btnStockManagment_Click" />
+                <Fluent:Button Name="btnMaterialMgmt" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource TopActionTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" Header="{DynamicResource MaterialManagement}" ToolTip="{DynamicResource MaterialManagement}" Icon="{cclib:SvgCommandIcon database, 16}" LargeIcon="{cclib:SvgCommandIcon database, 32}" Click="btnMaterialMgmt_Click" />
+                <Fluent:Button Name="btnCost" Style="{StaticResource LeftMenuButtonStyle}" Template="{StaticResource TopActionTemplate}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" Header="{DynamicResource Cost}" ToolTip="{DynamicResource Cost}" Icon="{cclib:SvgCommandIcon cost, 16}" LargeIcon="{cclib:SvgCommandIcon cost, 32}" Click="btnCost_Click" />
+                <Fluent:Button Name="TopCamSettings" Header="{DynamicResource Settings}" AutomationProperties.Name="{DynamicResource Settings}"
+                               Icon="{cclib:SvgCommandIcon setting, 16}" Style="{StaticResource LeftMenuButtonStyle}"
+                               Template="{StaticResource TopActionTemplate}" Click="method_188" />
+              </Fluent:DropDownButton>
+              <StackPanel Visibility="Collapsed">
+                <Fluent:RibbonToolBar>
+                  <Fluent:RibbonToolBar.LayoutDefinitions>
+                    <Fluent:RibbonToolBarLayoutDefinition Size="Large">
+                      <Fluent:RibbonToolBarRow>
+                        <Fluent:RibbonToolBarControlDefinition Target="lblRotationAngle" />
+                        <Fluent:RibbonToolBarControlDefinition Target="txtRotationAngle" Width="60" />
+                      </Fluent:RibbonToolBarRow>
+                      <Fluent:RibbonToolBarRow>
+                        <Fluent:RibbonToolBarControlDefinition Target="stackPanelBevelObjectsVisibility" />
+                      </Fluent:RibbonToolBarRow>
+                      <Fluent:RibbonToolBarRow>
+                        <Fluent:RibbonToolBarControlDefinition Target="lblExportDirectory" />
+                        <Fluent:RibbonToolBarControlDefinition Target="txtExportDirectoryPath" Width="100" />
+                        <Fluent:RibbonToolBarControlDefinition Target="btnExportDirctoryBrowse" Size="Middle" />
+                      </Fluent:RibbonToolBarRow>
+                    </Fluent:RibbonToolBarLayoutDefinition>
+                  </Fluent:RibbonToolBar.LayoutDefinitions>
+                  <Label Name="lblRotationAngle" Content="{DynamicResource RotationAngle}" />
+                  <Fluent:TextBox Name="txtRotationAngle" Width="100" VerticalContentAlignment="Center" LostKeyboardFocus="txtRotationAngle_LostKeyboardFocus" PreviewTextInput="txtRotationAngle_PreviewTextInput" />
+                  <Label Name="lblExportDirectory" Visibility="Collapsed" Content="{DynamicResource ExportDirectory}" />
+                  <Fluent:TextBox Name="txtExportDirectoryPath" Visibility="Collapsed" Width="100" IsEnabled="False" ToolTip="{Binding Path=Text, RelativeSource={RelativeSource Self}}" />
+                  <Fluent:Button Name="btnExportDirctoryBrowse" Visibility="Collapsed" Icon="{cclib:SvgCommandIcon export-directory, 16}" Click="btnExportDirctoryBrowse_Click" />
+                </Fluent:RibbonToolBar>
+              </StackPanel>
+              <StackPanel Visibility="Collapsed">
+                <Button Name="btnTestSimulation" Content="{DynamicResource TestSimulationFile}" Visibility="Collapsed" Click="btnTestSimulation_Click" />
+                <Fluent:Button Name="btnRotateShape" ToolTip="{DynamicResource RotateShape}" Icon="{cclib:SvgCommandIcon rotate, 16}" LargeIcon="{cclib:SvgCommandIcon rotate, 32}" Visibility="Collapsed" Click="btnRotateShape_Click" />
+                <Fluent:Button Name="btnRotateWithAngle" ToolTip="{DynamicResource RotateWithAngle}" Icon="{cclib:SvgCommandIcon rotate-with-angel, 16}" LargeIcon="{cclib:SvgCommandIcon rotate-with-angel, 32}" Visibility="Collapsed" Click="btnRotateWithAngle_Click" />
+                <Fluent:Button Name="btnMirrorVertical" ToolTip="{DynamicResource MirrorVertical}" Icon="{cclib:SvgCommandIcon mirror-v, 16}" LargeIcon="{cclib:SvgCommandIcon mirror-v, 32}" Visibility="Collapsed" Click="qabtnVMirror_Click" />
+                <Fluent:Button Name="btnMirrorHorizontal" ToolTip="{DynamicResource MirrorHorizontal}" Icon="{cclib:SvgCommandIcon mirror-h, 16}" LargeIcon="{cclib:SvgCommandIcon mirror-h, 32}" Visibility="Collapsed" Click="qabtnHMirror_Click" />
+                <Fluent:Button Name="btnCopyAsArray" ToolTip="{DynamicResource CopyAsArray}" Icon="{cclib:SvgCommandIcon copy-as-array, 16}" LargeIcon="{cclib:SvgCommandIcon copy-as-array, 32}" Visibility="Collapsed" Click="qabtnCopyAsArray_Click" />
+                <Fluent:Button Name="btnMakeGroup" ToolTip="{DynamicResource MakeGroup}" Icon="{cclib:SvgCommandIcon make-group, 16}" LargeIcon="{cclib:SvgCommandIcon make-group, 32}" Visibility="Collapsed" Click="qabtnMakeGroup_Click" />
+              </StackPanel>
+            </WrapPanel>
+          </Grid>
+        </ContentControl>
+        <UniformGrid Name="TopTouchStrip" Visibility="Collapsed" Rows="1" />
+        <Popup Name="TopToolsPopup" Placement="Bottom" PlacementTarget="{Binding ElementName=TopTouchStrip}" AllowsTransparency="True">
+          <Border Name="TopToolsSurface" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}"
+                  BorderThickness="1" CornerRadius="7" Padding="5">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="310">
+              <ContentControl Name="TopPopupHost" HorizontalContentAlignment="Stretch" IsTabStop="False" />
+            </ScrollViewer>
+          </Border>
+        </Popup>
+      </StackPanel>
+    </Border>
+    <Grid>
+      <Grid Name="DrawingWorkspace" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <ContentControl Name="LeftDockHost" Grid.Column="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsTabStop="False">
+        <Border Name="gridButtonGalleryContainer" Background="{DynamicResource ThemeRaised}"
+                UseLayoutRounding="True" SnapsToDevicePixels="True">
+          <Border.Style>
+            <Style TargetType="Border">
+              <Setter Property="Width" Value="156" />
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding IsChecked, ElementName=LeftToolsCompact}" Value="True">
+                  <Setter Property="Width" Value="54" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </Border.Style>
+          <DockPanel Margin="5,4,4,4">
+            <ToggleButton Name="LeftToolsCompact" DockPanel.Dock="Top" Height="31"
+                          FocusVisualStyle="{DynamicResource RibbonKeyboardFocusVisual}">
+              <ToggleButton.Style>
+                <Style TargetType="ToggleButton">
+                  <Setter Property="ToolTip" Value="{DynamicResource LeftToolsCollapse}" />
+                  <Setter Property="AutomationProperties.Name" Value="{DynamicResource LeftToolsCollapse}" />
+                  <Setter Property="Template">
+                    <Setter.Value>
+                      <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="surface" Background="Transparent" CornerRadius="5" Padding="8,0">
+                          <Grid>
+                            <TextBlock x:Name="caption" Text="{DynamicResource LeftToolsCaption}" FontSize="12" FontWeight="SemiBold"
+                                       VerticalAlignment="Center" Foreground="{DynamicResource ThemeText}" />
+                            <Path x:Name="chevron" HorizontalAlignment="Right" VerticalAlignment="Center" Data="M3,0 L0,3 L3,6" Stroke="{DynamicResource ThemeMuted}" />
+                          </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="surface" Property="Background" Value="{DynamicResource ThemeHover}" /></Trigger>
+                          <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="caption" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="chevron" Property="HorizontalAlignment" Value="Center" />
+                            <Setter TargetName="chevron" Property="Data" Value="M0,0 L3,3 L0,6" />
+                          </Trigger>
+                        </ControlTemplate.Triggers>
+                      </ControlTemplate>
+                    </Setter.Value>
+                  </Setter>
+                  <Style.Triggers>
+                    <Trigger Property="IsChecked" Value="True">
+                      <Setter Property="ToolTip" Value="{DynamicResource LeftToolsExpand}" />
+                      <Setter Property="AutomationProperties.Name" Value="{DynamicResource LeftToolsExpand}" />
+                    </Trigger>
+                  </Style.Triggers>
+                </Style>
+              </ToggleButton.Style>
+            </ToggleButton>
+            <ScrollViewer Name="LeftToolScroll" Style="{StaticResource LeftToolScrollViewer}"
+                          VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" IsTabStop="False">
+              <StackPanel>
+              <Border Style="{StaticResource LeftToolGroup}">
+                <StackPanel>
+                  <TextBlock Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{StaticResource LeftToolHeading}" Text="{DynamicResource LeftToolsFile}" />
+                  <PersistToggleButton:PersistToggleButton Name="qabtnNew" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" IsMomentary="True" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource New}" Header="{DynamicResource LPB_New}" Icon="{cclib:SvgCommandIcon new, 16}" LargeIcon="{cclib:SvgCommandIcon new, 32}" Click="qabtnNew_Click" />
+                  <PersistToggleButton:PersistToggleButton Name="btnNewJob" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Visibility="Collapsed" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" IsMomentary="True" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource NewJob}" Header="{DynamicResource NewJob}" Icon="{cclib:SvgCommandIcon new-job, 16}" LargeIcon="{cclib:SvgCommandIcon new-job, 32}" Click="btnNewJob_Click" />
+                  <PersistToggleButton:PersistToggleButton Name="qabtnOpen" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" IsMomentary="True" SizeDefinition="Large,Middle,Small" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource Open}" HeaderResourceKey="LPB_Open" Header="{DynamicResource LPB_Open}" Icon="{cclib:SvgCommandIcon open, 16}" LargeIcon="{cclib:SvgCommandIcon open, 32}" Click="qabtnOpen_Click" />
+                  <PersistToggleButton:PersistToggleButton Name="qabtnSave" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" IsMomentary="True" HeaderResourceKey="LPB_Save" Header="{DynamicResource LPB_Save}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource Save}" Icon="{cclib:SvgCommandIcon save, 16}" LargeIcon="{cclib:SvgCommandIcon save, 32}" Click="qabtnSave_Click" />
+                  <Fluent:DropDownButton Name="LeftFileActions" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelDropDownButtonControlTemplate}"
+                                         Header="{DynamicResource LeftToolsMore}" AutomationProperties.Name="{DynamicResource LeftToolsMore}" ToolTip="{DynamicResource LeftToolsMore}" Icon="{StaticResource LeftToolsMoreIcon}">
+                    <PersistToggleButton:PersistToggleButton Name="qabtnSaveAs" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" IsMomentary="True" HeaderResourceKey="LPB_SaveAs" Header="{DynamicResource LPB_SaveAs}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource SaveAs}" Icon="{cclib:SvgCommandIcon saveas, 16}" LargeIcon="{cclib:SvgCommandIcon saveas, 32}" Click="qabtnSaveAs_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="qabtnPrint" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" IsMomentary="True" HeaderResourceKey="LPB_Print" Header="{DynamicResource LPB_Print}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource Print}" Icon="{cclib:SvgCommandIcon printer, 16}" LargeIcon="{cclib:SvgCommandIcon printer, 32}" Click="qabtnPrint_Click" />
+                  </Fluent:DropDownButton>
+                  <UniformGrid>
+                    <UniformGrid.Style>
+                      <Style TargetType="UniformGrid">
+                        <Setter Property="Columns" Value="2" />
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding IsChecked, ElementName=LeftToolsCompact}" Value="True">
+                            <Setter Property="Columns" Value="1" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </UniformGrid.Style>
+                    <PersistToggleButton:PersistToggleButton Name="qabtnUndo" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftToolHistoryButton}" Template="{DynamicResource LeftPanelButtonControlTemplate}" IsMomentary="True" HeaderResourceKey="LPB_Undo" Header="{DynamicResource LPB_Undo}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource Undo}" Icon="{cclib:SvgCommandIcon undo, 16}" LargeIcon="{cclib:SvgCommandIcon undo, 32}" Click="qabtnUndo_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="qabtnRedo" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftToolHistoryButton}" Template="{DynamicResource LeftPanelButtonControlTemplate}" IsMomentary="True" HeaderResourceKey="LPB_Redo" Header="{DynamicResource LPB_Redo}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource Redo}" Icon="{cclib:SvgCommandIcon redo, 16}" LargeIcon="{cclib:SvgCommandIcon redo, 32}" Click="qabtnRedo_Click" />
+                  </UniformGrid>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource LeftToolGroup}">
+                <StackPanel>
+                  <TextBlock Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{StaticResource LeftToolHeading}" Text="{DynamicResource LeftToolsEdit}" />
+                  <PersistToggleButton:PersistToggleButton Name="qabtnSelectShape" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" HeaderResourceKey="LPB_SelectShape" Header="{DynamicResource LPB_SelectShape}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource SelectShape}" Icon="{cclib:SvgCommandIcon select-shape, 16}" LargeIcon="{cclib:SvgCommandIcon select-shape, 32}" Click="qabtnSelectShape_Click" />
+                  <PersistToggleButton:PersistToggleButton Name="qabtnMoveShape" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" IsMomentary="True" HeaderResourceKey="LPB_MoveShape" Header="{DynamicResource LPB_MoveShape}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource MoveShape}" Icon="{cclib:SvgCommandIcon move, 16}" LargeIcon="{cclib:SvgCommandIcon move, 32}" Click="qabtnMoveShape_Click" />
+                  <PersistToggleButton:PersistToggleButton Name="qabtnCopyShape" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" HeaderResourceKey="LPB_CopyShape" Header="{DynamicResource LPB_CopyShape}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource CopyShape}" Icon="{cclib:SvgCommandIcon copy-shape, 16}" LargeIcon="{cclib:SvgCommandIcon copy-shape, 32}" Click="qabtnCopyShape_Click" />
+                  <PersistToggleButton:PersistToggleButton Name="qabtnDeleteShape" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" HeaderResourceKey="LPB_DeleteShape" Header="{DynamicResource LPB_DeleteShape}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource DeleteShape}" Icon="{cclib:SvgCommandIcon deletered, 16}" LargeIcon="{cclib:SvgCommandIcon deletered, 32}" Click="qabtnDeleteShape_Click" />
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource LeftToolGroup}">
+                <StackPanel>
+                  <TextBlock Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{StaticResource LeftToolHeading}" Text="{DynamicResource LeftToolsTransform}" />
+                  <PersistToggleButton:PersistToggleButton Name="qabtnRotateWithAngleCAD" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" HeaderResourceKey="LPB_RotateShape" Header="{DynamicResource LPB_RotateShape}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource Rotate}" Icon="{cclib:SvgCommandIcon rotate, 16}" LargeIcon="{cclib:SvgCommandIcon rotate, 32}" Click="qabtnRotateWithAngleCAD_Click" />
+                  <Fluent:DropDownButton Name="LeftRotateCam" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Visibility="Collapsed" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelDropDownButtonControlTemplate}"
+                                         Header="{DynamicResource LPB_RotateShape}" AutomationProperties.Name="{DynamicResource LPB_RotateShape}" ToolTip="{DynamicResource LPB_RotateShape}" Icon="{cclib:SvgCommandIcon rotate, 16}">
+                    <StackPanel Margin="4">
+                      <Label Content="{DynamicResource LeftToolsAngle}" Target="{Binding ElementName=LeftCamAngle}" Padding="2,0,2,3" Foreground="{DynamicResource ThemeText}" />
+                      <TextBox Name="LeftCamAngle" AutomationProperties.Name="{DynamicResource LeftToolsAngle}" MinHeight="28" Padding="4,2"
+                               Background="{DynamicResource ThemeSurface}" Foreground="{DynamicResource ThemeText}" BorderBrush="{DynamicResource ThemeBorder}"
+                               Loaded="LeftCamAngle_Loaded" PreviewKeyDown="LeftCamAngle_PreviewKeyDown" />
+                      <TextBlock Name="LeftCamAngleError" Text="{DynamicResource LeftToolsAngleError}" Foreground="{DynamicResource ThemeText}"
+                                 Margin="2,4" TextWrapping="Wrap" Visibility="Collapsed" />
+                      <PersistToggleButton:PersistToggleButton Name="qabtnRotateWithAngleCAM" IsMomentary="True" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" Header="{DynamicResource LPB_RotateShape}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource Rotate}" Icon="{cclib:SvgCommandIcon rotate, 16}" LargeIcon="{cclib:SvgCommandIcon rotate, 32}" Click="qabtnRotateWithAngleCAM_Click" />
+                    </StackPanel>
+                  </Fluent:DropDownButton>
+                  <PersistToggleButton:PersistToggleButton Name="qabtnVMirrorCad" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" HeaderResourceKey="LPB_Mirror" Header="{DynamicResource LPB_Mirror}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource Mirror}" Icon="{cclib:SvgCommandIcon mirror-v, 16}" LargeIcon="{cclib:SvgCommandIcon mirror-v, 32}" Click="qabtnVMirrorCad_Click" />
+                  <Fluent:DropDownButton Name="LeftMirrorCam" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Visibility="Collapsed" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelDropDownButtonControlTemplate}"
+                                         Header="{DynamicResource LPB_Mirror}" AutomationProperties.Name="{DynamicResource LPB_Mirror}" ToolTip="{DynamicResource LPB_Mirror}" Icon="{cclib:SvgCommandIcon mirror-v, 16}">
+                    <PersistToggleButton:PersistToggleButton Name="qabtnHMirror" IsMomentary="True" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" Header="{DynamicResource LPB_MirrorHorizontal}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource MirrorHorizontal}" Icon="{cclib:SvgCommandIcon mirror-h, 16}" LargeIcon="{cclib:SvgCommandIcon mirror-h, 32}" Click="qabtnHMirror_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="qabtnVMirror" IsMomentary="True" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" Header="{DynamicResource LPB_MirrorVertical}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource MirrorVertical}" Icon="{cclib:SvgCommandIcon mirror-v, 16}" LargeIcon="{cclib:SvgCommandIcon mirror-v, 32}" Click="qabtnVMirror_Click" />
+                  </Fluent:DropDownButton>
+                  <PersistToggleButton:PersistToggleButton Name="qabtnCopyAsArray" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" SizeDefinition="Large,Middle,Small" HeaderResourceKey="LPB_CopyAsArray" Header="{DynamicResource LPB_CopyAsArray}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource CopyAsArray}" Icon="{cclib:SvgCommandIcon copy-as-array, 16}" LargeIcon="{cclib:SvgCommandIcon copy-as-array, 32}" Click="qabtnCopyAsArray_Click" />
+                  <Fluent:DropDownButton Name="LeftDimensions" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelDropDownButtonControlTemplate}"
+                                         Header="{DynamicResource LPB_Dimensions}" AutomationProperties.Name="{DynamicResource LPB_Dimensions}" ToolTip="{DynamicResource LPB_Dimensions}" Icon="{cclib:SvgCommandIcon dimensions, 16}">
+                    <PersistToggleButton:PersistToggleButton Name="qabtnSmartDimension" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" HeaderResourceKey="LPB_SmartDimension" Header="{DynamicResource LPB_SmartDimension}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource SmartDimension}" Icon="{cclib:SvgCommandIcon smart-dimensions, 16}" LargeIcon="{cclib:SvgCommandIcon smart-dimensions, 32}" Click="qabtnSmartDimension_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="qabtnLinearDimension" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" Header="{DynamicResource LPB_LinearDimension}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource LinearDimension}" Icon="{cclib:SvgCommandIcon linear-dimension, 16}" LargeIcon="{cclib:SvgCommandIcon linear-dimension, 32}" Click="qabtnLinearDimension_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="qabtnHDimension" Visibility="Collapsed" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" Header="{DynamicResource LPB_HorizontalDimension}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource HorizontalDimension}" Icon="{cclib:SvgCommandIcon h-dimension, 16}" LargeIcon="{cclib:SvgCommandIcon h-dimension, 32}" Click="qabtnHDimension_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="qabtnVDimension" Visibility="Collapsed" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" Header="{DynamicResource LPB_VerticalDimension}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource VerticalDimension}" Icon="{cclib:SvgCommandIcon v-dimension, 16}" LargeIcon="{cclib:SvgCommandIcon v-dimension, 32}" Click="qabtnVDimension_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="qabtnAlignedDimension" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" HeaderResourceKey="LPB_AlignedDimension" Header="{DynamicResource LPB_AlignedDimension}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource AlignedDimension}" Icon="{cclib:SvgCommandIcon aligned-dimension, 16}" LargeIcon="{cclib:SvgCommandIcon aligned-dimension, 32}" Click="qabtnAlignedDimension_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="qabtnAngularDimension" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" HeaderResourceKey="LPB_AngularDimension" Header="{DynamicResource LPB_AngularDimension}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource AngularDimension}" Icon="{cclib:SvgCommandIcon angular-dimension, 16}" LargeIcon="{cclib:SvgCommandIcon angular-dimension, 32}" Click="qabtnAngularDimension_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="qabtnDiameterDimension" Visibility="Collapsed" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" Header="{DynamicResource LPB_DiameterDimension}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource DiameterDimension}" Icon="{cclib:SvgCommandIcon d-dimension, 16}" LargeIcon="{cclib:SvgCommandIcon d-dimension, 32}" Click="qabtnDiameterDimension_Click" />
+                  </Fluent:DropDownButton>
+                  <PersistToggleButton:PersistToggleButton Name="qabtnMark" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" Header="{DynamicResource LPB_Mark}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource LPB_Mark}" Icon="{cclib:SvgCommandIcon mark, 16}" LargeIcon="{cclib:SvgCommandIcon mark, 32}" Click="qabtnMark_Click" />
+                </StackPanel>
+              </Border>
+              <Border Name="LeftNestingTools" Visibility="Collapsed" Style="{StaticResource LeftToolGroup}">
+                <StackPanel>
+                  <TextBlock Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{StaticResource LeftToolHeading}" Text="{DynamicResource LeftToolsNesting}" />
+                  <PersistToggleButton:PersistToggleButton Name="btnAddPart" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" IsMomentary="True" Header="{DynamicResource AddPart}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource AddPart}" Icon="{cclib:SvgCommandIcon add-part, 16}" LargeIcon="{cclib:SvgCommandIcon add-part, 32}" Click="btnAddPart_Click" />
+                  <PersistToggleButton:PersistToggleButton Name="btnAutonestRemaningShape" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" Header="{DynamicResource LPB_AutonestRemainingShape}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource AutonestRemainingShape}" Icon="{cclib:SvgCommandIcon autonest-remaining-shapes, 16}" LargeIcon="{cclib:SvgCommandIcon autonest-remaining-shapes, 32}" Click="btnAutonestRemaningShape_Click" />
+                  <PersistToggleButton:PersistToggleButton Name="qabtnMakeGroup" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" Header="{DynamicResource LPB_MakeGroup}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource MakeGroup}" Icon="{cclib:SvgCommandIcon make-group, 16}" LargeIcon="{cclib:SvgCommandIcon make-group, 32}" Click="qabtnMakeGroup_Click" />
+                  <PersistToggleButton:PersistToggleButton Name="btnMoveOrigin" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" Header="{DynamicResource MoveOrigin}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource MoveOrigin}" Icon="{cclib:SvgCommandIcon move-origin, 16}" LargeIcon="{cclib:SvgCommandIcon move-origin, 32}" Click="btnMoveOrigin_Click" />
+                  <PersistToggleButton:PersistToggleButton Name="btnSaveSheetStock" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" IsMomentary="True" Header="{DynamicResource SaveNesting}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource SaveNesting}" Icon="{cclib:SvgCommandIcon save-sheet-stockholding, 16}" LargeIcon="{cclib:SvgCommandIcon save-sheet-stockholding, 32}" Visibility="Collapsed" Click="btnSaveSheetStock_Click" />
+                  <PersistToggleButton:PersistToggleButton Name="btnOpenSheetStock" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" IsMomentary="True" Header="{DynamicResource OpenNesting}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource OpenNesting}" Icon="{cclib:SvgCommandIcon open-sheet-stockholding, 16}" LargeIcon="{cclib:SvgCommandIcon open-sheet-stockholding, 32}" Visibility="Collapsed" Click="btnOpenSheetStock_Click" />
+                </StackPanel>
+              </Border>
+              <Border Name="LeftCuttingTools" Visibility="Collapsed" Style="{StaticResource LeftToolGroup}">
+                <StackPanel>
+                  <TextBlock Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{StaticResource LeftToolHeading}" Text="{DynamicResource LeftToolsCutting}" />
+                  <Fluent:DropDownButton Name="LeftCutEdge" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelDropDownButtonControlTemplate}"
+                                         Header="{DynamicResource LeftToolsEdge}" AutomationProperties.Name="{DynamicResource LeftToolsEdge}" ToolTip="{DynamicResource LeftToolsEdge}" Icon="{cclib:SvgCommandIcon cut-edge, 16}">
+                    <PersistToggleButton:PersistToggleButton Name="btnCutEdge" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" Header="{DynamicResource LPB_CutEdge}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource LPB_CutEdge}" Icon="{cclib:SvgCommandIcon cut-edge, 16}" LargeIcon="{cclib:SvgCommandIcon cut-edge, 32}" Click="btnCutEdge_Click" />
+                    <PersistToggleButton:PersistToggleButton Name="btnNotCutEdge" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" Header="{DynamicResource LPB_NotCutEdge}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource LPB_NotCutEdge}" Icon="{cclib:SvgCommandIcon not-cut-edge, 16}" LargeIcon="{cclib:SvgCommandIcon not-cut-edge, 32}" Click="btnNotCutEdge_Click" />
+                  </Fluent:DropDownButton>
+                  <PersistToggleButton:PersistToggleButton Name="qabtnChangeCuttingDirection" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" Header="{DynamicResource LeftToolsDirection}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{DynamicResource CuttingDirection}" Icon="{cclib:SvgCommandIcon changecuttingdirection, 16}" LargeIcon="{cclib:SvgCommandIcon changecuttingdirection, 32}" Click="qabtnChangeCuttingDirection_Click" />
+                  <PersistToggleButton:PersistToggleButton Name="btnTextMarkCam" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" Style="{DynamicResource LeftMenuButtonStyle}" Template="{DynamicResource LeftPanelButtonControlTemplate}" GroupName="LeftMenu" HeaderResourceKey="TextTools" Header="{DynamicResource LeftToolsTextMark}" SizeDefinition="Large,Middle,Small" Icon="{cclib:SvgCommandIcon text-vector, 16}" LargeIcon="{cclib:SvgCommandIcon text-vector, 32}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}, TargetNullValue=''}" ToolTip="{Binding Path=Header, RelativeSource={x:Static RelativeSource.Self}}" Click="btnTextMarkCam_Click" />
+                </StackPanel>
+              </Border>
+                  <PersistToggleButton:PersistToggleButton Name="qabtnExit" Tag="{Binding IsChecked, ElementName=LeftToolsCompact}" GroupName="LeftMenu" Height="40" AutomationProperties.Name="{DynamicResource Exit}" ToolTip="{DynamicResource Exit}" Visibility="Collapsed" Icon="{cclib:SvgCommandIcon close, 16}" LargeIcon="{cclib:SvgCommandIcon close, 32}" Click="qabtnExit_Click" />
+              </StackPanel>
+            </ScrollViewer>
+          </DockPanel>
+        </Border>
+      </ContentControl>
+      <Border Name="BottomTools" Grid.Row="1" Grid.ColumnSpan="2" Visibility="Collapsed" Padding="3"
+              Background="{DynamicResource ThemeRaised}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0">
+        <UniformGrid Rows="1">
+          <ContentControl Name="BottomSelect" HorizontalContentAlignment="Stretch" IsTabStop="False" />
+          <ContentControl Name="BottomMove" HorizontalContentAlignment="Stretch" IsTabStop="False" />
+          <Grid>
+            <ContentControl Name="BottomCadRotate" HorizontalContentAlignment="Stretch" IsTabStop="False" />
+            <ContentControl Name="BottomCamRotate" HorizontalContentAlignment="Stretch" IsTabStop="False" />
+          </Grid>
+          <ContentControl Name="BottomDimensions" HorizontalContentAlignment="Stretch" IsTabStop="False" />
+          <Fluent:Button Name="BottomMore" Header="{DynamicResource LeftToolsCaption}" Icon="{StaticResource LeftToolsMoreIcon}"
+                         Style="{StaticResource TouchCommandButton}" Template="{StaticResource TouchActionTemplate}"
+                         AutomationProperties.Name="{DynamicResource LeftToolsCaption}" Click="BottomMore_Click" />
+        </UniformGrid>
+      </Border>
+      <Popup Name="BottomToolsPopup" Placement="Top" PlacementTarget="{Binding ElementName=BottomTools}" AllowsTransparency="True">
+        <Border Name="BottomToolsSurface" Background="{DynamicResource ThemeRaised}" BorderBrush="{DynamicResource ThemeBorder}"
+                BorderThickness="1" CornerRadius="7" MaxHeight="440">
+          <ContentControl Name="BottomPopupHost" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsTabStop="False" />
+        </Border>
+      </Popup>
+      <Grid Name="gridCanvasContainer" Row="0" Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" MinHeight="40" MaxHeight="125" />
+        </Grid.RowDefinitions>
+        <DockPanel Grid.Row="0" Grid.Column="0" LastChildFill="True" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+          <Grid>
+            <DockPanel Name="CadDockPanel" LastChildFill="True">
+              <Grid Name="InnerCadDockPanel" DockPanel.Dock="Bottom" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="*" />
+                  <RowDefinition Name="hRulerRow" Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Name="vRulerColumn" Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <WPFCustomRulerControl:RulerControl Name="hruler" Grid.Row="1" Grid.ColumnSpan="2" HorizontalAlignment="Left" VerticalAlignment="Bottom" Orientation="orHorizontal" ScaleMode="smPixels" RulerAlignment="raTopOrLeft" IsVerticalNumbers="False" ClipToBounds="True" Visibility="Visible" Height="{Binding Path=RulerSize, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}" Width="{Binding ElementName=MainWindow1, Path=ActualWidth, Mode=OneWay}" ZoomFactor="{Binding ElementName=zoomControl, Path=Zoom, Mode=OneWay}" ZoomCanvas="{Binding ElementName=cadCanvasDxHost, Mode=OneWay}" BackColor="{DynamicResource ThemeSurfaceColor}" ForeColor="{DynamicResource ThemeMutedColor}" />
+                <WPFCustomRulerControl:RulerControl Name="vruler" Grid.Row="0" Grid.RowSpan="2" HorizontalAlignment="Left" VerticalAlignment="Top" Orientation="orVertical" ScaleMode="smPixels" RulerAlignment="raBottomOrRight" IsVerticalNumbers="True" ClipToBounds="True" Width="{Binding Path=RulerSize, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}" Height="{Binding ElementName=CadDockPanel, Path=ActualHeight, Mode=OneWay}" ZoomFactor="{Binding ElementName=zoomControl, Path=Zoom, Mode=OneWay}" ZoomCanvas="{Binding ElementName=cadCanvasDxHost, Mode=OneWay}" BackColor="{DynamicResource ThemeSurfaceColor}" ForeColor="{DynamicResource ThemeMutedColor}" />
+                <DockPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch" LastChildFill="True" Grid.Row="0" Grid.Column="1">
+                  <StackPanel Name="spDynamicControl" Visibility="Collapsed" DockPanel.Dock="Top" Background="{DynamicResource QuickAccessToolBarInnerBackgroundBrush}" MinHeight="26">
+                    <ContentControl Name="dynamicControlContainer" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0 1" />
+                  </StackPanel>
+                  <WPFCustomBusyIndicator:BusyIndicator Name="cadBusyIndicator" IsBusy="False" Height="Auto" Width="Auto" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ElapsedTimeHeader="{DynamicResource ElapsedTime}" OverlayStyle="{StaticResource OverlayStyle}" ProgressBarStyle="{StaticResource ProgressBarStyle}" ButtonsContentTemplate="{DynamicResource BusyIndicatorButtonsContentTemplate}">
+                    <ContentControl>
+                      <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                        <Grid.RowDefinitions>
+                          <RowDefinition Height="*" />
+                          <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Decorator Name="cadCanvasDxHost" Grid.Row="0" Height="auto" Width="auto" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                        <ZoomControl:ZoomControl Name="zoomControl" Visibility="Collapsed" Grid.Row="0" AnimationLength="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{DynamicResource ThemeCanvas}" Height="auto" Width="auto" MaxZoom="{StaticResource MaxZoom}" MinZoom="{StaticResource MinZoom}" ZoomDeltaMultiplier="{StaticResource ZoomDeltaMultiplier}" MaxZoomDelta="{StaticResource MaxZoomDelta}" ZoomCanvas="{Binding ElementName=cadCanvas}" Cursor="{Binding ElementName=cadCanvas, Path=Cursor}" ContextMenuOpening="zoomControl_ContextMenuOpening">
+                          <WPFCAMCanvasControl:WPFCadCanvas Name="cadCanvas" HorizontalAlignment="Left" VerticalAlignment="Top" CurrentApplicationMode="{Binding CurrentAppMode}" />
+                        </ZoomControl:ZoomControl>
+                      </Grid>
+                    </ContentControl>
+                  </WPFCustomBusyIndicator:BusyIndicator>
+                </DockPanel>
+              </Grid>
+            </DockPanel>
+            <DockPanel Name="CamDockPanel" LastChildFill="True" Visibility="Collapsed">
+              <Decorator Name="camWorkspacePanelHost" Panel.ZIndex="1000" DockPanel.Dock="Bottom" />
+              <WPFCustomBusyIndicator:BusyIndicator Name="camBusyIndicator" IsBusy="False" Height="auto" Width="auto" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ElapsedTimeHeader="{DynamicResource ElapsedTime}" OverlayStyle="{StaticResource OverlayStyle}" ProgressBarStyle="{StaticResource ProgressBarStyle}" ButtonsContentTemplate="{DynamicResource BusyIndicatorButtonsContentTemplate}">
+                <ContentControl>
+                  <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Decorator Name="camCanvasDxHost" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                    <ZoomControl:ZoomControl Name="CamZoomControl" Grid.Column="0" Visibility="Collapsed" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" AnimationLength="0" Background="{DynamicResource ThemeCanvas}" MaxZoom="{StaticResource MaxZoom}" MinZoom="{StaticResource MinZoom}" ZoomDeltaMultiplier="{StaticResource ZoomDeltaMultiplier}" MaxZoomDelta="{StaticResource MaxZoomDelta}" FitToWindowOffset="50,50" Height="auto" Width="auto" AllowDrop="True" MouseMove="CamVruler_MouseMove" MeasurementChanged="method_15" ZoomingChanged="method_16" MouseEnter="CamZoomControl_MouseEnter" MouseLeave="CamZoomControl_MouseLeave">
+                      <WPFCAMCanvasControl:WPFCamCanvas Name="camCanvas" HorizontalAlignment="Left" VerticalAlignment="Top" CurrentApplicationMode="{Binding CurrentAppMode}" ContextMenuOpening="camCanvas_ContextMenuOpening" />
+                      <ZoomControl:ZoomControl.BottomRuler>
+                        <WPFCustomRulerControl:FixSizedRulerControlV7 Name="CamHruler" Visibility="Visible" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Bottom" Orientation="orHorizontal" ScaleMode="smPixels" RulerAlignment="raTopOrLeft" ClipToBounds="False" Height="{Binding Path=RulerSize, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}" ZoomCanvas="{Binding ElementName=camCanvas, Mode=OneWay}" MouseMove="CamVruler_MouseMove" BackColor="{DynamicResource ThemeSurfaceColor}" ForeColor="{DynamicResource ThemeMutedColor}" />
+                      </ZoomControl:ZoomControl.BottomRuler>
+                      <ZoomControl:ZoomControl.LeftRuler>
+                        <WPFCustomRulerControl:FixSizedRulerControlV7 Name="CamVruler" Visibility="Visible" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Left" Orientation="orVertical" ScaleMode="smPixels" RulerAlignment="raBottomOrRight" ClipToBounds="False" Width="{Binding Path=RulerSize, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}" ZoomCanvas="{Binding ElementName=camCanvas, Mode=OneWay}" MouseMove="CamVruler_MouseMove" BackColor="{DynamicResource ThemeSurfaceColor}" ForeColor="{DynamicResource ThemeMutedColor}" />
+                      </ZoomControl:ZoomControl.LeftRuler>
+                    </ZoomControl:ZoomControl>
+                    <WPFDrawingHelperForms:InputControlPopup Name="gridSheetControlPanelPopup" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" TargetApplicationMode="CAM" Placement="Relative" CurrentApplicationMode="{Binding CurrentAppMode}" Style="{StaticResource DrawingPopupStyle}" PlacementTarget="{Binding ElementName=camCanvasDxHost}">
+                      <Popup.Child>
+                        <Grid Name="gridSheetControlPanel" Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                          <FrameworkElement.Resources>
+                            <ResourceDictionary>
+                              <Style x:Key="SheetControlButtonStyle" TargetType="{x:Type Button}">
+                                <Setter Property="Width" Value="40" />
+                                <Setter Property="Height" Value="40" />
+                                <Setter Property="Margin" Value="0 0 0 3" />
+                              </Style>
+                            </ResourceDictionary>
+                          </FrameworkElement.Resources>
+                          <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                          </Grid.RowDefinitions>
+                          <Button Name="btnMirrorSheetH" Grid.Row="0" Content="{StaticResource HMirror32x32}" ToolTip="{DynamicResource HorizontalMirror}" Style="{StaticResource SheetControlButtonStyle}" Click="btnMirrorSheetH_Click" />
+                          <Button Name="btnMirrorSheetV" Grid.Row="1" Content="{StaticResource VMirror32x32}" ToolTip="{DynamicResource VerticalMirror}" Style="{StaticResource SheetControlButtonStyle}" Click="btnMirrorSheetV_Click" />
+                          <Button Name="btnRotateSheetCW" Grid.Row="2" Content="{StaticResource RotateCW32x32}" ToolTip="{DynamicResource RotateClockWise}" Style="{StaticResource SheetControlButtonStyle}" Click="btnRotateSheetCW_Click" />
+                          <Button Name="btnRotateSheetCCW" Grid.Row="3" Content="{StaticResource RotateCCW32x32}" ToolTip="{DynamicResource RotateCounterClockWise}" Style="{StaticResource SheetControlButtonStyle}" Click="btnRotateSheetCCW_Click" />
+                        </Grid>
+                      </Popup.Child>
+                    </WPFDrawingHelperForms:InputControlPopup>
+                  </Grid>
+                </ContentControl>
+              </WPFCustomBusyIndicator:BusyIndicator>
+            </DockPanel>
+            <Canvas Name="cursorCanvas" />
+            <WPFDrawingHelperForms:InputControlPopup Name="cursorTooltipPopup" TargetApplicationMode="CAD" Placement="Relative" CurrentApplicationMode="{Binding CurrentAppMode}" Style="{StaticResource DrawingPopupStyle}" PlacementTarget="{Binding ElementName=cadCanvasDxHost}" />
+            <WPFDrawingHelperForms:InputControlPopup Name="cursorImagePopup" TargetApplicationMode="CAD" IsHitTestVisible="True" Placement="Relative" CurrentApplicationMode="{Binding CurrentAppMode}" Style="{StaticResource DrawingPopupStyle}" PlacementTarget="{Binding ElementName=cadCanvasDxHost}" />
+            <WPFDrawingHelperForms:InputControlPopup Name="imageOpacityPopup" TargetApplicationMode="CAD" Placement="Relative" CurrentApplicationMode="{Binding CurrentAppMode}" Style="{StaticResource DrawingPopupStyle}" PlacementTarget="{Binding ElementName=cadCanvasDxHost}">
+              <WPFDrawingHelperForms:UcImageOpacity Name="ucImageOpacity" Visibility="Visible" HorizontalAlignment="Right" SizeChanged="ucImageOpacity_SizeChanged" />
+            </WPFDrawingHelperForms:InputControlPopup>
+            <WPFDrawingHelperForms:DrawingInputControlPopup Name="drawingInputControlPopup" TargetApplicationMode="CAD" Placement="Relative" CurrentApplicationMode="{Binding CurrentAppMode}" Style="{StaticResource DrawingPopupStyle}" PlacementTarget="{Binding ElementName=cadCanvasDxHost}" />
+            <WPFCustomBusyIndicator:BusyIndicatorPopup Name="cadBusyIndicatorPopup" TargetApplicationMode="CAD" Placement="Relative" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" CurrentApplicationMode="{Binding CurrentAppMode}" IsInUse="{Binding ElementName=cadDxBusyIndicator, Path=IsBusy, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DrawingBusyPopupStyle}" PlacementTarget="{Binding ElementName=cadCanvasDxHost}">
+              <WPFCustomBusyIndicator:BusyIndicator Name="cadDxBusyIndicator" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ElapsedTimeHeader="{DynamicResource ElapsedTime}" OverlayStyle="{StaticResource OverlayStyle}" ProgressBarStyle="{StaticResource ProgressBarStyle}" Height="{Binding ElementName=cadCanvasDxHost, Path=ActualHeight}" Width="{Binding ElementName=cadCanvasDxHost, Path=ActualWidth}">
+                <WPFCustomBusyIndicator:BusyIndicator.ButtonsContentTemplate>
+                  <DataTemplate>
+                    <Grid>
+                      <Button Content="{DynamicResource Cancel}" HorizontalAlignment="Center" Margin="2 0 0 0" Click="method_168" />
+                    </Grid>
+                  </DataTemplate>
+                </WPFCustomBusyIndicator:BusyIndicator.ButtonsContentTemplate>
+              </WPFCustomBusyIndicator:BusyIndicator>
+            </WPFCustomBusyIndicator:BusyIndicatorPopup>
+            <WPFCustomBusyIndicator:BusyIndicatorPopup Name="camBusyIndicatorPopup" AllowsTransparency="True" TargetApplicationMode="CAM" Placement="Relative" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" CurrentApplicationMode="{Binding CurrentAppMode}" IsInUse="{Binding ElementName=camDxBusyIndicator, Path=IsProgressVisible, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DrawingBusyPopupStyle}" PlacementTarget="{Binding ElementName=camCanvasDxHost}">
+              <WPFCustomBusyIndicator:BusyIndicator Name="camDxBusyIndicator" IsBusy="False" DisplayAfter="00:00:00.350" ElapsedTimeVisibility="Collapsed" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ElapsedTimeHeader="{DynamicResource ElapsedTime}" OverlayStyle="{StaticResource OverlayStyle}" ProgressBarStyle="{StaticResource ProgressBarStyle}" Height="{Binding ElementName=camCanvasDxHost, Path=ActualHeight}" Width="{Binding ElementName=camCanvasDxHost, Path=ActualWidth}">
+                <WPFCustomBusyIndicator:BusyIndicator.ButtonsContentTemplate>
+                  <DataTemplate>
+                    <Grid>
+                      <Button Content="{DynamicResource Cancel}" HorizontalAlignment="Center" Margin="2 0 0 0" Click="method_169" />
+                    </Grid>
+                  </DataTemplate>
+                </WPFCustomBusyIndicator:BusyIndicator.ButtonsContentTemplate>
+              </WPFCustomBusyIndicator:BusyIndicator>
+            </WPFCustomBusyIndicator:BusyIndicatorPopup>
+          </Grid>
+        </DockPanel>
+        <GridSplitter Grid.Row="1" Grid.Column="0" Height="3" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
+                      HorizontalAlignment="Stretch" DragCompleted="method_295" PreviewMouseLeftButtonDown="method_294">
+          <GridSplitter.Template>
+            <ControlTemplate TargetType="{x:Type GridSplitter}">
+              <Border Background="Transparent">
+                <Border x:Name="Grip" Height="1" Background="{DynamicResource ThemeBorder}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="Grip" Property="Background" Value="{DynamicResource ThemeAccent}" />
+                </Trigger>
+                <Trigger Property="IsDragging" Value="True">
+                  <Setter TargetName="Grip" Property="Background" Value="{DynamicResource ThemeAccent}" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </GridSplitter.Template>
+        </GridSplitter>
+        <Grid Grid.Row="2" Grid.Column="0">
+          <Decorator Name="statusBarHost" />
+          <ToggleButton Name="stbtnMagnifier" Visibility="Collapsed" ToolTip="{DynamicResource Magnify}" Click="stbtnMagnifier_Click">
+            <Image Source="{cclib:SvgCommandIcon magnifier, 16}" />
+          </ToggleButton>
+          <Slider Name="zoomSlider" Minimum="5" Maximum="5000" IsDirectionReversed="False" SmallChange="5"
+                  LargeChange="5" TickFrequency="5" Visibility="Collapsed" />
+        </Grid>
+      </Grid>
+      </Grid>
+      <DockPanel Name="PipeWorkspacePanel" DataContext="{x:Null}" Visibility="Collapsed" Background="{DynamicResource ThemeCanvas}">
+        <Border DockPanel.Dock="Top" Padding="12,6" Background="{DynamicResource ThemeSurface}"
+                BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,0,0,1" UseLayoutRounding="True">
+          <Border.Resources>
+            <Style x:Key="PipeHeaderButton" TargetType="{x:Type Button}" BasedOn="{StaticResource ThemeButtonStyle}">
+              <Setter Property="Height" Value="32" />
+              <Setter Property="VerticalAlignment" Value="Top" />
+              <Setter Property="VerticalContentAlignment" Value="Center" />
+              <Setter Property="HorizontalContentAlignment" Value="Center" />
+              <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
+              <Setter Property="Padding" Value="11,0" />
+            </Style>
+            <Style x:Key="PipeDrawingTab" TargetType="{x:Type TabItem}">
+              <Setter Property="Height" Value="32" />
+              <Setter Property="MaxWidth" Value="{Binding ViewportWidth, RelativeSource={RelativeSource AncestorType={x:Type ScrollViewer}}}" />
+              <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}" />
+              <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
+              <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+              <Setter Property="Padding" Value="11,0" />
+              <Setter Property="Margin" Value="0,0,4,0" />
+              <Setter Property="FocusVisualStyle" Value="{DynamicResource RibbonKeyboardFocusVisual}" />
+              <Setter Property="Template">
+                <Setter.Value>
+                  <ControlTemplate TargetType="{x:Type TabItem}">
+                    <Border x:Name="TabSurface" CornerRadius="4" BorderThickness="1"
+                            Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                            Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                      <ContentPresenter ContentSource="Header" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                      <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="TabSurface" Property="Background" Value="{DynamicResource ThemeHover}" />
+                      </Trigger>
+                      <Trigger Property="IsSelected" Value="True">
+                        <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+                        <Setter TargetName="TabSurface" Property="Background" Value="{DynamicResource ThemeSelected}" />
+                        <Setter TargetName="TabSurface" Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
+                      </Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate>
+                </Setter.Value>
+              </Setter>
+            </Style>
+          </Border.Resources>
+          <DockPanel>
+            <Button Name="PipeCatalogButton" DockPanel.Dock="Left" Content="{Binding CatalogTitle}" Margin="0,0,8,0"
+                    Click="PipeCatalogButton_Click">
+              <Button.Style>
+                <Style TargetType="{x:Type Button}" BasedOn="{StaticResource PipeHeaderButton}">
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsCatalogSelected}" Value="True">
+                      <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+                      <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </Button.Style>
+            </Button>
+            <Button Name="PipeCloseButton" DockPanel.Dock="Right" Content="×" Margin="8,0,0,0"
+                    Padding="0" Width="32" FontSize="17"
+                    ToolTip="{DynamicResource PipeCloseEditor}" AutomationProperties.Name="{DynamicResource PipeCloseEditor}"
+                    Click="PipeCloseEditor_Click">
+              <Button.Style>
+                <Style TargetType="{x:Type Button}" BasedOn="{StaticResource PipeHeaderButton}">
+                  <Setter Property="Visibility" Value="Collapsed" />
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding CanCloseSelectedPage}" Value="True">
+                      <Setter Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </Button.Style>
+            </Button>
+            <TabControl Name="PipePageTabs" ItemsSource="{Binding Drawings}"
+                        SelectedItem="{Binding SelectedDrawing, Mode=TwoWay}" SelectionChanged="PipePageTabs_SelectionChanged"
+                        SizeChanged="PipePageTabs_SizeChanged"
+                        ItemContainerStyle="{StaticResource PipeDrawingTab}"
+                        AutomationProperties.Name="{DynamicResource PipeModule}">
+              <TabControl.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding Title}" MaxWidth="180" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}" />
+                    <Ellipse Width="6" Height="6" Margin="7,0,0,0" Fill="{DynamicResource ThemeWarning}"
+                             ToolTip="{DynamicResource PipeDraftPending}">
+                      <Ellipse.Style>
+                        <Style TargetType="{x:Type Ellipse}">
+                          <Setter Property="Visibility" Value="Collapsed" />
+                          <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasDraft}" Value="True">
+                              <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                          </Style.Triggers>
+                        </Style>
+                      </Ellipse.Style>
+                    </Ellipse>
+                  </StackPanel>
+                </DataTemplate>
+              </TabControl.ItemTemplate>
+              <TabControl.Template>
+                <ControlTemplate TargetType="{x:Type TabControl}">
+                  <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Focusable="False">
+                    <StackPanel IsItemsHost="True" Orientation="Horizontal" KeyboardNavigation.TabNavigation="Once" />
+                  </ScrollViewer>
+                </ControlTemplate>
+              </TabControl.Template>
+            </TabControl>
+          </DockPanel>
+        </Border>
+        <WindowsFormsHost Name="pipeHost" />
+      </DockPanel>
+    </Grid>
+  </DockPanel>
+</Fluent:RibbonWindow>

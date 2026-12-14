@@ -1,0 +1,40 @@
+<shape>
+<inputs>
+	<input name="W1" datatype="double" value="4.72"></input>
+	<input name="W2" datatype="double" value="1.58"></input>
+	<input name="L1" datatype="double" value="4.72"></input>
+	<input name="L2" datatype="double" value="1.58"></input>
+	<input name="D" datatype="double" value="1.1811"></input>
+</inputs>
+<blocks>
+	<block name="x" function="" parameters="0"/>
+	<block name="y" function="" parameters="0"/>
+
+	<block name="d" function="input" parameters="D"/>
+	
+	<block name="w1" function="input" parameters="W1"/>
+	<block name="w2" function="input" parameters="W2"/>
+	<block name="l1" function="input" parameters="L1"/>
+	<block name="l2" function="input" parameters="L2"/>
+	
+	<block name="cx" function="getlinemidpoint" parameters="L1"/>
+	<block name="cY" function="getlinemidpoint" parameters="W1"/>
+	
+</blocks>
+
+<object type="circle">
+	<parameters>
+		<parameter name="diameter"  value="d"/>
+		<parameter name="xcenter" value="cx"/>
+		<parameter name="ycenter" value="cy"/>
+	</parameters>
+</object>
+<object type="plussymbol">
+	<parameters>
+		<parameter name="W1" value="W1"/>
+		<parameter name="W2" value="W2"/>
+		<parameter name="L1" value="L1"/>
+		<parameter name="L2" value="L2"/>	
+	</parameters>
+</object>
+</shape>

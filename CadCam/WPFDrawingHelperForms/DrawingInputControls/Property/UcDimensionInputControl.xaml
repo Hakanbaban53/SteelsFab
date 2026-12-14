@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base:UcDrawingPropertyInputControlBase x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Property.UcDimensionInputControl" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:base="clr-namespace:SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base" xmlns:customtextbox="clr-namespace:SteelsCAM.CadCam.WPFCustomControlsLib.NumericTextBox" xmlns:cclib="clr-namespace:SteelsCAM.CadCam" xmlns:Converters="clr-namespace:SteelsCAM.CadCam.Converters" xmlns:InputControls="clr-namespace:SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls" xmlns:validationRules="clr-namespace:SteelsCAM.CadCam.ValidationRules" Loaded="UcDrawingInputControlBase_Loaded" xmlns:base1="clr-namespace:SteelsCAM.CadCam.WPFDrawingHelperForms.Base" ResourceFilePath="pack://application:,,,/SteelsCAM.CadCam;component/WPFDrawingHelperForms/DrawingInputControls/Resources/UcDimensionInputControl/" Height="Auto" Width="Auto" xmlns:property="clr-namespace:SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Property;assembly=SteelsCAM.CadCam">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <cclib:SharedResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/WPFDrawingHelperForms/DrawingInputControls/Styles/DrawingInputControlStyle.xaml" />
+        <cclib:SharedResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/WPFDrawingHelperForms/DrawingInputControls/Resources/UcDimensionInputControl/UcDimensionInputControl.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Converters:DoubleToStringConverter x:Key="doubleTostringOrDefaultConverter" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Border Style="{StaticResource ControlBorder}">
+      <Grid Margin="3">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Name="a" Grid.Row="0" Grid.Column="0" Text="{DynamicResource FirstPoint}" Style="{StaticResource TextBlockBaseStyle}" Visibility="{Binding ElementName=txtFirstPointX, Path=Visibility, Mode=OneWay}" />
+        <customtextbox:CustomTextBox x:Name="txtFirstPointX" Grid.Row="0" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=InputParameter.Xs, Mode=TwoWay, NotifyOnSourceUpdated=True, Converter={StaticResource doubleTostringOrDefaultConverter}}" />
+        <customtextbox:CustomTextBox x:Name="txtFirstPointY" Grid.Row="0" Grid.Column="2" TextAlignment="Left" Text="{Binding Path=InputParameter.Ys, Mode=TwoWay, Converter={StaticResource doubleTostringOrDefaultConverter}}" />
+        <Button Name="BtnFirstPoint" Grid.Row="0" Grid.Column="3" Margin="2" ToolTip="{DynamicResource SelectObject}" Click="BtnFirstPoint_Click">
+          <Image Source="{cclib:SvgCommandIcon pencil-edit, 20}" Height="20" Width="20" />
+        </Button>
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource SecondPoint}" Style="{StaticResource TextBlockBaseStyle}" Visibility="{Binding ElementName=txtSecondPointX, Path=Visibility, Mode=OneWay}" />
+        <customtextbox:CustomTextBox x:Name="txtSecondPointX" Grid.Row="1" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=InputParameter.Xe, Mode=TwoWay, Converter={StaticResource doubleTostringOrDefaultConverter}}" />
+        <customtextbox:CustomTextBox x:Name="txtSecondPointY" Grid.Row="1" Grid.Column="2" TextAlignment="Left" Text="{Binding Path=InputParameter.Ye, Mode=TwoWay, Converter={StaticResource doubleTostringOrDefaultConverter}}" />
+        <Button Name="BtnSecondPoint" Grid.Row="1" Grid.Column="3" Margin="2" ToolTip="{DynamicResource SelectObject}" Click="BtnSecondPoint_Click">
+          <Image Source="{cclib:SvgCommandIcon pencil-edit, 20}" Height="20" Width="20" />
+        </Button>
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="{DynamicResource LocationPoint}" Style="{StaticResource TextBlockBaseStyle}" Visibility="{Binding ElementName=txtLocationPointX, Path=Visibility, Mode=OneWay}" />
+        <customtextbox:CustomTextBox x:Name="txtLocationPointX" Grid.Row="2" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=InputParameter.XLocationPoint, Mode=TwoWay, Converter={StaticResource doubleTostringOrDefaultConverter}}" />
+        <customtextbox:CustomTextBox x:Name="txtLocationPointY" Grid.Row="2" Grid.Column="2" TextAlignment="Left" Text="{Binding Path=InputParameter.YLocationPoint, Mode=TwoWay, Converter={StaticResource doubleTostringOrDefaultConverter}}" />
+        <Button Name="BtnThirdPoint" Grid.Row="2" Grid.Column="3" Margin="3" ToolTip="{DynamicResource SelectPoint}" Click="BtnThirdPoint_Click">
+          <Image Source="{cclib:SvgCommandIcon pencil-edit, 20}" Height="20" Width="20" />
+        </Button>
+      </Grid>
+    </Border>
+  </Grid>
+</base:UcDrawingPropertyInputControlBase>

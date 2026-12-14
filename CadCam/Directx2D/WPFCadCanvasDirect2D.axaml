@@ -1,0 +1,8 @@
+<local:WPFCanvasDirect2D xmlns="https://github.com/avaloniaui"
+                         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                         xmlns:local="using:SteelsCAM.CadCam.Directx2D"
+                         x:Class="SteelsCAM.CadCam.Directx2D.WPFCadCanvasDirect2D">
+  <DockPanel LastChildFill="True">
+    <Decorator Name="host" />
+  </DockPanel>
+</local:WPFCanvasDirect2D>

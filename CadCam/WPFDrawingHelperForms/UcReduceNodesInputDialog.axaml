@@ -1,0 +1,24 @@
+<base:PropertyDialogPanel xmlns="https://github.com/avaloniaui" xmlns:base="using:SteelsCAM.CadCam.WPFDrawingHelperForms.Base" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.UcReduceNodesInputDialog" Loaded="ReduceNodes_Loaded" MinWidth="340" x:CompileBindings="False">
+  <StackPanel Margin="14,14,14,9">
+    <Grid x:Name="propertyGrid">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBlock x:Name="tbNodesNumber" Text="{DynamicResource NodesNumber}" Tag="txtNodesNumber" Classes="reduce-nodes-label" PointerPressed="FrameworkElement_MouseDown" />
+      <TextBox x:Name="txtNodesNumber" Grid.Column="1" Text="{Binding NodesCount, Mode=OneWay}" AutomationProperties.LabeledBy="{Binding ElementName=tbNodesNumber}" GotFocus="FrameworkElement_GotFocus" LostFocus="FrameworkElement_LostFocus" Classes="application-dialog reduce-nodes-count" />
+      <TextBlock x:Name="tbContoursNumber" Grid.Row="1" Text="{DynamicResource ContoursNumber}" Tag="txtContoursNumber" Classes="reduce-nodes-label" PointerPressed="FrameworkElement_MouseDown" />
+      <TextBox x:Name="txtContoursNumber" Grid.Row="1" Grid.Column="1" Text="{Binding ContoursCount, Mode=OneWay}" AutomationProperties.LabeledBy="{Binding ElementName=tbContoursNumber}" GotFocus="FrameworkElement_GotFocus" LostFocus="FrameworkElement_LostFocus" Classes="application-dialog reduce-nodes-count" />
+      <TextBlock x:Name="tbTolerance" Grid.Row="2" Text="{DynamicResource Tolerance}" Tag="txtTolerance" Margin="0,8,12,0" Classes="reduce-nodes-label" PointerPressed="FrameworkElement_MouseDown" />
+      <base:PropertyInputBox x:Name="txtTolerance" Grid.Row="2" Grid.Column="1" MinHeight="28" MinWidth="84" Margin="0,8,0,0" TextAlignment="Left" VerticalContentAlignment="Center" Padding="6,2" Text="{Binding Tolerance, Mode=TwoWay, UpdateSourceTrigger=Explicit}" AutomationProperties.LabeledBy="{Binding ElementName=tbTolerance}" GotFocus="FrameworkElement_GotFocus" LostFocus="FrameworkElement_LostFocus" AllowNegative="False" DefaultToOne="True" Classes="application-dialog" />
+      <TextBlock x:Name="tbMeasurementUnit" Grid.Row="2" Grid.Column="2" VerticalAlignment="Center" Margin="8,8,0,0" Foreground="{DynamicResource ThemeMuted}" />
+    </Grid>
+    <TextBlock x:Name="txtFieldHint" TextWrapping="Wrap" Margin="4,8,0,0" Foreground="{DynamicResource ThemeMuted}" />
+  </StackPanel>
+</base:PropertyDialogPanel>

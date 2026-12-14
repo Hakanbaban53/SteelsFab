@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base:UserControlBase x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.UcStockSheetSaveDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:SteelsCAM.CadCam.WPFDrawingHelperForms" xmlns:Base="clr-namespace:SteelsCAM.CadCam.WPFDrawingHelperForms.Base" xmlns:validators="clr-namespace:SteelsCAM.CadCam.ValidationRules" xmlns:cclib="clr-namespace:SteelsCAM.CadCam" x:Name="frmMain" Loaded="frmMain_Loaded" UseLayoutRounding="True" ResourceName="UcStockSheetSaveDialog" ResourceFilePath="pack://application:,,,/SteelsCAM.CadCam;component/WPFDrawingHelperForms/Resources/UcStockSheetSaveDialog/" xmlns:base="clr-namespace:SteelsCAM.CadCam.WPFDrawingHelperForms.Base">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <cclib:SharedResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/WPFDrawingHelperForms/Resources/UcStockSheetSaveDialog/UcStockSheetSaveDialog.xaml" />
+        <cclib:SharedResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component\Themes\Generic.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/WPFDrawingHelperForms/Resources/Shared/SharedImages.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="dlgButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="MinWidth" Value="75" />
+        <Setter Property="Margin" Value="2.5" />
+      </Style>
+      <Style x:Key="mrButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Margin" Value="0 0 3 0" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <DockPanel LastChildFill="True">
+    <Border DockPanel.Dock="Top" Style="{DynamicResource RoundBorder}" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+      <Grid HorizontalAlignment="Center">
+        <Grid.RowDefinitions>
+          <RowDefinition />
+          <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="auto" />
+          <ColumnDefinition Width="200" />
+        </Grid.ColumnDefinitions>
+        <Label Content="{DynamicResource SheetCode}" VerticalAlignment="Center" />
+        <Label Grid.Row="1" Content="{DynamicResource UserData}" VerticalAlignment="Center" />
+        <TextBox Name="txtSheetCode" Grid.Column="1" Height="25" VerticalContentAlignment="Center">
+          <Binding Path="Code" UpdateSourceTrigger="PropertyChanged">
+            <Binding.ValidationRules>
+              <validators:EmptyStringValidationRule />
+            </Binding.ValidationRules>
+          </Binding>
+        </TextBox>
+        <TextBox Grid.Row="1" Grid.Column="1" Margin="0 3" Height="25" VerticalContentAlignment="Center" Text="{Binding Path=UserData}" />
+      </Grid>
+    </Border>
+    <Grid Margin="5" DockPanel.Dock="Right" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+      <Grid>
+        <local:UcStockSheetImage x:Name="imgPrev" ShowSheetSize="True" SetSheetPosition="True" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#00FFFFFF" Height="375" Width="600" SheetInfo="{Binding Path=SelectedStockSheetInfo}" />
+        <DockPanel Margin="3 0 0 3" HorizontalAlignment="Stretch" VerticalAlignment="Bottom">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Stretch" DockPanel.Dock="Left">
+            <Button Name="btnMirrorH" Content="{StaticResource HMirror32x32}" ToolTip="{DynamicResource HorizontalMirror}" Style="{StaticResource mrButtonStyle}" Click="btnMirrorH_Click" />
+            <Button Name="btnMirrorV" Content="{StaticResource VMirror32x32}" ToolTip="{DynamicResource VerticalMirror}" Style="{StaticResource mrButtonStyle}" Click="btnMirrorV_Click" />
+            <Button Name="btnRotateCW" Content="{StaticResource RotateCW32x32}" ToolTip="{DynamicResource RotateClockWise}" Style="{StaticResource mrButtonStyle}" Click="btnRotateCW_Click" />
+            <Button Name="btnRotateCCW" Content="{StaticResource RotateCCW32x32}" ToolTip="{DynamicResource RotateCounterClockWise}" Style="{StaticResource mrButtonStyle}" Click="btnRotateCCW_Click" />
+            <FrameworkElement.Resources>
+              <ResourceDictionary>
+                <Style x:Key="{x:Type Button}" TargetType="{x:Type Button}">
+                  <Setter Property="Margin" Value="5" />
+                </Style>
+              </ResourceDictionary>
+            </FrameworkElement.Resources>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Width="Auto" Height="Auto" HorizontalAlignment="Right" VerticalAlignment="Bottom" DockPanel.Dock="Right">
+            <Button Name="btnOK" IsDefault="True" Content="{DynamicResource Save}" Height="Auto" HorizontalAlignment="Stretch" Padding="2" Margin="0 0 3 0" Click="btnOK_Click">
+              <FrameworkElement.Style>
+                <Style TargetType="{x:Type Button}">
+                  <Setter Property="MinWidth" Value="75" />
+                  <Style.Triggers>
+                    <DataTrigger Value="True" Binding="{Binding Path=(Validation.HasError), ElementName=txtSheetCode}">
+                      <Setter Property="IsEnabled" Value="False" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </Button>
+            <Button Name="btnCancel" Content="{DynamicResource Cancel}" IsCancel="True" Height="Auto" HorizontalAlignment="Stretch" Padding="2" Margin="0 0 3 0" Click="btnCancel_Click" />
+          </StackPanel>
+        </DockPanel>
+        <FrameworkElement.Resources>
+          <ResourceDictionary>
+            <Style x:Key="{x:Type Button}" BasedOn="{StaticResource dlgButtonStyle}" TargetType="{x:Type Button}" />
+          </ResourceDictionary>
+        </FrameworkElement.Resources>
+        <Panel.Background>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FFB3CCEC" Offset="0" />
+            <GradientStop Color="#FF658ABB" Offset="1" />
+          </LinearGradientBrush>
+        </Panel.Background>
+      </Grid>
+    </Grid>
+  </DockPanel>
+</base:UserControlBase>

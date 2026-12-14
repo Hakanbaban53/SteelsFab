@@ -1,0 +1,70 @@
+<shape>
+<inputs>
+	<input name="l" datatype="double" value="400"></input>
+	<input name="W" datatype="double" value="250"></input>
+	<input name="r" datatype="double" value="100"></input>
+	<input name="d" datatype="double" value="150"></input>
+</inputs>
+<blocks>
+	<block name="x" function="" parameters="0"/>
+	<block name="y" function="" parameters="0"/>
+
+	<block name="w" function="input" parameters="W"/>
+	<block name="l" function="input" parameters="l"/>
+	<block name="r" function="input" parameters="r"/>
+	<block name="d" function="input" parameters="d"/>
+
+	<block name="cx" function="getlinemidpoint" parameters="l"/>
+	<block name="cy" function="input" parameters="w"/>
+
+	<block name="ea" function="gettangentangleoncircle" parameters="cx,cy,r,x,y" />
+	<block name="sa" function="gettangentangleoncircle" parameters="cx,cy,r,l,y" />
+
+	<block name="x1" function="getxtangentpointoncircle" parameters="cx,cy,r,x,y" />
+	<block name="y1" function="getytangentpointoncircle" parameters="cx,cy,r,x,y" />
+
+	<block name="x2" function="getxtangentpointoncircle" parameters="cx,cy,r,l,y" />
+	<block name="y2" function="getytangentpointoncircle" parameters="cx,cy,r,l,y" />
+
+</blocks>
+<object type="circle">
+	<parameters>
+		<parameter name="diameter" value="d"/>
+		<parameter name="xcenter" value="cx"/>
+		<parameter name="ycenter" value="cy"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="x"/>
+		<parameter name="y1" value="y"/>
+		<parameter name="x2" value="l"/>
+		<parameter name="y2" value="y"/>
+	</parameters>
+</object>
+<object type="arc">
+	<parameters>
+		<parameter name="radius" value="r"/>
+		<parameter name="sa" value="sa"/>
+		<parameter name="ea" value="ea"/>
+		<parameter name="x" value="cx"/>
+		<parameter name="y" value="cy"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="x"/>
+		<parameter name="y1" value="y"/>
+		<parameter name="x2" value="x1"/>
+		<parameter name="y2" value="y1"/>
+	</parameters>
+</object>
+<object type="line">
+	<parameters>
+		<parameter name="x1" value="l"/>
+		<parameter name="y1" value="y"/>
+		<parameter name="x2" value="x2"/>
+		<parameter name="y2" value="y2"/>
+	</parameters>
+</object>
+</shape>

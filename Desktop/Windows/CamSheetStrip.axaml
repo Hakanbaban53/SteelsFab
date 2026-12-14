@@ -1,0 +1,8 @@
+<UserControl x:Class="SteelsCAM.Desktop.CamSheetStrip"
+             xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             UseLayoutRounding="True">
+  <ScrollViewer Name="svSheets" Padding="10,4" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"
+                Background="{DynamicResource ThemeSurface}">
+    <StackPanel Name="pnlMultiSheet" Orientation="Horizontal" />
+  </ScrollViewer>
+</UserControl>

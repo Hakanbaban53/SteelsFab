@@ -1,0 +1,528 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Windows.Forms;
+using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.CadCam.WPFCanvas;
+
+namespace SteelsCAM.CadCam.Command;
+
+public class DimensionCommand : BaseCommand
+{
+	private string string_0 = string.Empty;
+
+	private string string_1 = string.Empty;
+
+	private CommonEnums.DimensionType dimensionType_0 = CommonEnums.DimensionType.Horizontal;
+
+	[CompilerGenerated]
+	private bool bool_3;
+
+	[CompilerGenerated]
+	private static Func<IDrawObject, bool> func_0;
+
+	private bool IsDimensionCommandCompleted
+	{
+		[CompilerGenerated]
+		get
+		{
+			return bool_3;
+		}
+		[CompilerGenerated]
+		set
+		{
+			bool_3 = value;
+		}
+	}
+
+	private DimensionParameter CommandParam { get; set; }
+
+	public CommonEnums.DimensionType DimensionType => dimensionType_0;
+
+	public DimensionCommand()
+	{
+		CaptureSnapPoint = true;
+		CommandParam = new DimensionParameter();
+	}
+
+	public DimensionCommand(CommandEnums.CommandType commandType_0)
+	{
+		CaptureSnapPoint = true;
+		CommandParam = new DimensionParameter();
+		switch (commandType_0)
+		{
+		case CommandEnums.CommandType.DimensionPolar:
+			dimensionType_0 = CommonEnums.DimensionType.Align;
+			break;
+		case CommandEnums.CommandType.DimensionAngular:
+			dimensionType_0 = CommonEnums.DimensionType.Angular;
+			break;
+		case CommandEnums.CommandType.DimensionDiameter:
+			dimensionType_0 = CommonEnums.DimensionType.Diameter;
+			break;
+		case CommandEnums.CommandType.DimensionHorizontal:
+			dimensionType_0 = CommonEnums.DimensionType.Horizontal;
+			break;
+		case CommandEnums.CommandType.DimensionVertical:
+			dimensionType_0 = CommonEnums.DimensionType.Vertical;
+			break;
+		}
+	}
+
+	public void SetCurrentCommandStatusInitially()
+	{
+		ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
+	}
+
+	public override void Execute()
+	{
+		if (CanExecute())
+		{
+			method_0();
+			CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
+		}
+	}
+
+	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
+	{
+		if (CanExecute())
+		{
+			MousePoint = mousePoint;
+			switch (commandSenderType)
+			{
+			case CommandEnums.CommandSenderType.MouseMove:
+				method_2(MousePoint);
+				break;
+			case CommandEnums.CommandSenderType.MouseUp:
+				method_0();
+				break;
+			}
+			ShowCommandStatus(CurrentCommandStatusExtended);
+		}
+	}
+
+	public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
+	{
+		if (CanExecute())
+		{
+			MousePoint = mousePoint;
+			switch (commandSenderType)
+			{
+			case CommandEnums.CommandSenderType.MouseMove:
+				method_2(MousePoint);
+				break;
+			case CommandEnums.CommandSenderType.MouseUp:
+				method_0();
+				break;
+			}
+			ShowCommandStatus(CurrentCommandStatusExtended);
+		}
+	}
+
+	public override void Cancel()
+	{
+		if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3 && CurrentCanvas.NewDrawingObject != null && CurrentCanvas.NewDrawingObject.ObjectType == CommonEnums.eShape.Dimension)
+		{
+			IDrawObject drawObject = CurrentCanvas.DataModel.BackgroundLayer.Objects.Where((IDrawObject idrawObject_0) => idrawObject_0.Id == CurrentCanvas.NewDrawingObject.Id).FirstOrDefault();
+			if (drawObject != null)
+			{
+				CurrentCanvas.DataModel.DeleteObject(drawObject);
+			}
+		}
+	}
+
+	public override void ShowCommandStatus()
+	{
+		string string_ = string.Empty;
+		string string_2 = string.Empty;
+		switch (DimensionType)
+		{
+		case CommonEnums.DimensionType.Horizontal:
+			string_2 = CurrentCanvas.GetStatusBarMessage("HORIZONTAL_DIMENSION");
+			switch (CurrentCommandStatusExtended)
+			{
+			case CommandEnums.CommandStatusExtended.OperationFailed:
+				string_ = CurrentCanvas.GetStatusBarMessage("OPERATION_FAILED");
+				break;
+			case CommandEnums.CommandStatusExtended.Step1:
+				string_ = CurrentCanvas.GetStatusBarMessage("SELECT_START_POINT");
+				break;
+			case CommandEnums.CommandStatusExtended.Step2:
+				string_ = CurrentCanvas.GetStatusBarMessage("SELECT_SECOND_POINT");
+				break;
+			case CommandEnums.CommandStatusExtended.Step3:
+				string_2 = string.Empty;
+				string_ = string.Empty;
+				break;
+			}
+			break;
+		case CommonEnums.DimensionType.Vertical:
+			string_2 = CurrentCanvas.GetStatusBarMessage("VERTICAL_DIMENSION");
+			switch (CurrentCommandStatusExtended)
+			{
+			case CommandEnums.CommandStatusExtended.OperationFailed:
+				string_ = CurrentCanvas.GetStatusBarMessage("OPERATION_FAILED");
+				break;
+			case CommandEnums.CommandStatusExtended.Step1:
+				string_ = CurrentCanvas.GetStatusBarMessage("SELECT_START_POINT");
+				break;
+			case CommandEnums.CommandStatusExtended.Step2:
+				string_ = CurrentCanvas.GetStatusBarMessage("SELECT_SECOND_POINT");
+				break;
+			case CommandEnums.CommandStatusExtended.Step3:
+				string_2 = string.Empty;
+				string_ = string.Empty;
+				break;
+			}
+			break;
+		case CommonEnums.DimensionType.Align:
+			string_2 = CurrentCanvas.GetStatusBarMessage("POLAR_DIMENSION");
+			switch (CurrentCommandStatusExtended)
+			{
+			case CommandEnums.CommandStatusExtended.OperationFailed:
+				string_ = CurrentCanvas.GetStatusBarMessage("OPERATION_FAILED");
+				break;
+			case CommandEnums.CommandStatusExtended.Step1:
+				string_ = CurrentCanvas.GetStatusBarMessage("SELECT_START_POINT");
+				break;
+			case CommandEnums.CommandStatusExtended.Step2:
+				string_ = CurrentCanvas.GetStatusBarMessage("SELECT_SECOND_POINT");
+				break;
+			case CommandEnums.CommandStatusExtended.Step3:
+				string_2 = string.Empty;
+				string_ = string.Empty;
+				break;
+			}
+			break;
+		case CommonEnums.DimensionType.Angular:
+			string_2 = CurrentCanvas.GetStatusBarMessage("ANGULAR_DIMENSION");
+			switch (CurrentCommandStatusExtended)
+			{
+			case CommandEnums.CommandStatusExtended.OperationFailed:
+				string_ = CurrentCanvas.GetStatusBarMessage("OPERATION_FAILED");
+				break;
+			case CommandEnums.CommandStatusExtended.Step1:
+				string_ = CurrentCanvas.GetStatusBarMessage("SELECT_FIRST_OBJECT");
+				break;
+			case CommandEnums.CommandStatusExtended.Step2:
+				string_ = CurrentCanvas.GetStatusBarMessage("SELECT_SECOND_OBJECT");
+				break;
+			case CommandEnums.CommandStatusExtended.Step3:
+				string_ = string.Empty;
+				string_2 = string.Empty;
+				break;
+			}
+			break;
+		case CommonEnums.DimensionType.Diameter:
+			string_2 = CurrentCanvas.GetStatusBarMessage("DIAMETER_DIMENSION");
+			switch (CurrentCommandStatusExtended)
+			{
+			case CommandEnums.CommandStatusExtended.OperationFailed:
+				string_ = CurrentCanvas.GetStatusBarMessage("OPERATION_FAILED");
+				break;
+			case CommandEnums.CommandStatusExtended.Step1:
+				string_ = CurrentCanvas.GetStatusBarMessage("SELECT_OBJECT");
+				break;
+			case CommandEnums.CommandStatusExtended.Step3:
+				string_ = string.Empty;
+				string_2 = string.Empty;
+				break;
+			}
+			break;
+		}
+		CurrentCanvas.SetStatusBarMessage(string_2, string_);
+	}
+
+	private void method_0()
+	{
+		UnitPoint unitPoint = MousePoint;
+		switch (CurrentCommandStatusExtended)
+		{
+		case CommandEnums.CommandStatusExtended.Step1:
+			switch (DimensionType)
+			{
+			case CommonEnums.DimensionType.Horizontal:
+			case CommonEnums.DimensionType.Vertical:
+			case CommonEnums.DimensionType.Align:
+			{
+				IDrawObject drawObject3 = method_1(unitPoint);
+				if (drawObject3 != null)
+				{
+					string_0 = drawObject3.Id;
+				}
+				if (CurrentCanvas.SnapPoint != null && CurrentCanvas.SnapPoint.Type != CommonEnums.SnapPointType.GridSnapPoint)
+				{
+					unitPoint = CurrentCanvas.SnapPoint.SnapPoint;
+				}
+				CommandParam.Point1 = unitPoint;
+				ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
+				break;
+			}
+			case CommonEnums.DimensionType.Angular:
+			{
+				IDrawObject drawObject2 = method_1(unitPoint);
+				if (drawObject2 != null)
+				{
+					string_0 = drawObject2.Id;
+					double hitWidth = CurrentCanvas.MCoOrdinateSystem.GetHitWidth();
+					drawObject2 = AngularDimensionHelper.GetLineObjectFromIdrawObject(drawObject2, unitPoint, hitWidth);
+					if (drawObject2 != null)
+					{
+						drawObject2 = ShapeHelper.CloneDrawingObjectWithSameId(drawObject2);
+						CommandParam.Object1 = drawObject2;
+						ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
+					}
+				}
+				break;
+			}
+			case CommonEnums.DimensionType.Diameter:
+			{
+				IDrawObject drawObject = method_1(unitPoint);
+				if (drawObject != null)
+				{
+					if (drawObject.ObjectType != CommonEnums.eShape.Arc && drawObject.ObjectType != CommonEnums.eShape.Curve && drawObject.ObjectType != CommonEnums.eShape.Circle)
+					{
+						Common.ShowMessage(CommonFunction.GetUIMessage("SPECIFY_CURVED_OBJECT"), CommonFunction.GetUIMessage("DIAMETER_DIMENSION"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+						break;
+					}
+					drawObject = ShapeHelper.CloneDrawingObjectWithSameId(drawObject);
+					CommandParam.Object1 = drawObject;
+					string_0 = drawObject.Id;
+					ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
+				}
+				break;
+			}
+			case CommonEnums.DimensionType.Diagonal:
+				break;
+			}
+			break;
+		case CommandEnums.CommandStatusExtended.Step2:
+			switch (DimensionType)
+			{
+			case CommonEnums.DimensionType.Horizontal:
+			case CommonEnums.DimensionType.Vertical:
+			case CommonEnums.DimensionType.Align:
+			{
+				IDrawObject drawObject5 = method_1(unitPoint);
+				if (drawObject5 != null)
+				{
+					string_1 = drawObject5.Id;
+				}
+				if (CurrentCanvas.SnapPoint != null)
+				{
+					unitPoint = CurrentCanvas.SnapPoint.SnapPoint;
+				}
+				CommandParam.Point2 = unitPoint;
+				ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
+				break;
+			}
+			case CommonEnums.DimensionType.Angular:
+			{
+				IDrawObject drawObject4 = method_1(unitPoint);
+				if (drawObject4 != null)
+				{
+					string_1 = drawObject4.Id;
+					drawObject4 = AngularDimensionHelper.GetLineObjectFromIdrawObject(drawObject4, unitPoint, CurrentCanvas.MCoOrdinateSystem.GetHitWidth());
+					if (drawObject4 != null)
+					{
+						drawObject4 = ShapeHelper.CloneDrawingObjectWithSameId(drawObject4);
+						CommandParam.Object2 = drawObject4;
+						ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
+					}
+				}
+				break;
+			}
+			case CommonEnums.DimensionType.Diagonal:
+				break;
+			}
+			break;
+		case CommandEnums.CommandStatusExtended.Step3:
+			IsDimensionCommandCompleted = true;
+			CurrentCanvas.NewDrawingObject = null;
+			CurrentCanvas.DataModel.BackgroundLayer.Objects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.eShape.ErrorTool).ToList().ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
+			method_2(unitPoint);
+			CurrentCanvas.NewDrawingObject = null;
+			CommandParam = new DimensionParameter();
+			ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
+			break;
+		}
+	}
+
+	private IDrawObject method_1(UnitPoint unitPoint_1)
+	{
+		if (CurrentCanvas is WPFCadCanvas)
+		{
+			foreach (IDrawObject activeDrawingObject in CurrentCanvas.DataModel.ActiveDrawingObjects)
+			{
+				if (activeDrawingObject.PointInObject(CurrentCanvas, unitPoint_1))
+				{
+					return activeDrawingObject;
+				}
+			}
+		}
+		else if (CurrentCanvas is WPFCamCanvas)
+		{
+			List<IDrawObject> hitObjects = CurrentCanvas.DataModel.GetHitObjects(CurrentCanvas, CurrentCanvas.DataModel.ActiveLayer, unitPoint_1);
+			if (hitObjects.IsNullOrEmpty())
+			{
+				return null;
+			}
+			CAMShapeTool cAMShapeTool = hitObjects.First() as CAMShapeTool;
+			foreach (IDrawObject drawingObject in cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects)
+			{
+				if (drawingObject.PointInObject(CurrentCanvas, unitPoint_1))
+				{
+					return drawingObject;
+				}
+			}
+			foreach (CloseShapeTool closedShapeInnerObject in cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects)
+			{
+				if (!closedShapeInnerObject.PointInObject(CurrentCanvas, unitPoint_1))
+				{
+					continue;
+				}
+				foreach (IDrawObject drawingObject2 in closedShapeInnerObject.CloseShapeParam.DrawingObjects)
+				{
+					if (drawingObject2.PointInObject(CurrentCanvas, unitPoint_1))
+					{
+						return drawingObject2;
+					}
+				}
+			}
+		}
+		return null;
+	}
+
+	private void method_2(UnitPoint unitPoint_1)
+	{
+		if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step3)
+		{
+			CurrentCanvas.DoInvalidate();
+			return;
+		}
+		if (CurrentCanvas.NewDrawingObject != null)
+		{
+			CurrentCanvas.DataModel.DeleteObject(CurrentCanvas.NewDrawingObject);
+		}
+		switch (dimensionType_0)
+		{
+		case CommonEnums.DimensionType.Horizontal:
+		case CommonEnums.DimensionType.Vertical:
+		case CommonEnums.DimensionType.Align:
+		{
+			IDrawObject drawObject3 = method_3(unitPoint_1);
+			if (drawObject3 == null)
+			{
+				return;
+			}
+			CurrentCanvas.NewDrawingObject = drawObject3;
+			break;
+		}
+		case CommonEnums.DimensionType.Angular:
+		{
+			IDrawObject drawObject2 = method_4(unitPoint_1);
+			if (drawObject2 == null)
+			{
+				Common.ShowMessage(CommonFunction.GetUIMessage("LINES_ARE_PARALLEL"), CommonFunction.GetUIMessage("ANGULAR_DIMENSION"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				CurrentCanvas.SetCommand(new DimensionCommand(CommandEnums.CommandType.DimensionAngular));
+				CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
+				SetCurrentCommandStatusInitially();
+				return;
+			}
+			CurrentCanvas.NewDrawingObject = drawObject2;
+			break;
+		}
+		case CommonEnums.DimensionType.Diameter:
+		{
+			IDrawObject drawObject = method_4(unitPoint_1);
+			if (drawObject == null)
+			{
+				Common.ShowMessage(CommonFunction.GetUIMessage("SPECIFY_CURVED_OBJECT"), CommonFunction.GetUIMessage("DIAMETER_DIMENSION"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				CurrentCanvas.SetCommand(new DimensionCommand(CommandEnums.CommandType.DimensionDiameter));
+				CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
+				SetCurrentCommandStatusInitially();
+				return;
+			}
+			CurrentCanvas.NewDrawingObject = drawObject;
+			break;
+		}
+		}
+		if (IsDimensionCommandCompleted)
+		{
+			IsDimensionCommandCompleted = false;
+			CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.InactiveLayer, CurrentCanvas.NewDrawingObject);
+		}
+		else
+		{
+			CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.BackgroundLayer, CurrentCanvas.NewDrawingObject);
+		}
+		CurrentCanvas.NewDrawingObject.CompleteDrawingOperation();
+		CurrentCanvas.DoInvalidate();
+	}
+
+	private IDrawObject method_3(UnitPoint unitPoint_1)
+	{
+		SteelsCAM.CadCam.DimensionParameter dimensionParameter = new SteelsCAM.CadCam.DimensionParameter(CommandParam.Point1, CommandParam.Point2, unitPoint_1, dimensionType_0);
+		if (dimensionParameter == null)
+		{
+			return null;
+		}
+		if (!string.IsNullOrEmpty(string_0))
+		{
+			dimensionParameter.AssociatedIDrawObjects.Add(string_0);
+		}
+		if (!string.IsNullOrEmpty(string_1))
+		{
+			dimensionParameter.AssociatedIDrawObjects.Add(string_1);
+		}
+		dimensionParameter.AssociatedIDrawObjects = dimensionParameter.AssociatedIDrawObjects.Distinct().ToList();
+		return ShapeFactory.CreateShape(CommonEnums.eShape.Dimension, dimensionParameter);
+	}
+
+	private IDrawObject method_4(UnitPoint unitPoint_1)
+	{
+		SteelsCAM.CadCam.DimensionParameter dimensionParameter = new SteelsCAM.CadCam.DimensionParameter(CommandParam.Object1, CommandParam.Object2, unitPoint_1, dimensionType_0);
+		if (dimensionParameter.DimensionObjects.IsNullOrEmpty())
+		{
+			return null;
+		}
+		if (!string.IsNullOrEmpty(string_0))
+		{
+			dimensionParameter.AssociatedIDrawObjects.Add(string_0);
+		}
+		if (!string.IsNullOrEmpty(string_1))
+		{
+			dimensionParameter.AssociatedIDrawObjects.Add(string_1);
+		}
+		dimensionParameter.AssociatedIDrawObjects = dimensionParameter.AssociatedIDrawObjects.Distinct().ToList();
+		return ShapeFactory.CreateShape(CommonEnums.eShape.Dimension, dimensionParameter);
+	}
+
+	private IDrawObject method_5(UnitPoint unitPoint_1)
+	{
+		SteelsCAM.CadCam.DimensionParameter dimensionParameter = new SteelsCAM.CadCam.DimensionParameter(CommandParam.Object1, unitPoint_1, dimensionType_0);
+		if (dimensionParameter.DimensionObjects.IsNullOrEmpty())
+		{
+			return null;
+		}
+		if (!string.IsNullOrEmpty(string_0))
+		{
+			dimensionParameter.AssociatedIDrawObjects.Add(string_0);
+		}
+		dimensionParameter.AssociatedIDrawObjects = dimensionParameter.AssociatedIDrawObjects.Distinct().ToList();
+		return ShapeFactory.CreateShape(CommonEnums.eShape.Dimension, dimensionParameter);
+	}
+
+	[CompilerGenerated]
+	private bool method_6(IDrawObject idrawObject_0)
+	{
+		return idrawObject_0.Id == CurrentCanvas.NewDrawingObject.Id;
+	}
+
+	[CompilerGenerated]
+	private static bool smethod_0(IDrawObject idrawObject_0)
+	{
+		return idrawObject_0.ObjectType != CommonEnums.eShape.ErrorTool;
+	}
+}

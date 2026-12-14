@@ -1,0 +1,264 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using Avalonia;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.ShapeHelpers;
+using Shape = SteelsCAM.CadCam.CommonEnums.eShape;
+using Operation = SteelsCAM.CadCam.CommonEnums.eOperationMode;
+
+namespace SteelsCAM.CadCam;
+
+internal static class CanvasObjectDrawing
+{
+	internal static DrawingGroup Record(IEnumerable<IDrawObject> objects, IBrush brush, float strokeWidth)
+	{
+		var drawing = new DrawingGroup();
+		using var context = drawing.Open();
+		var pen = new Pen(brush, strokeWidth);
+		foreach (var item in objects)
+			Draw(context, item, pen);
+		return drawing;
+	}
+
+	internal static void Draw(DrawingContext context, IDrawObject item, IPen pen)
+	{
+		switch (item)
+		{
+			case ImageTool image:
+				image.DrawRaster(context, rotate: false);
+				return;
+			case CAMShapeTool cam:
+				DrawCamPart(context, cam, pen);
+				return;
+			case DimensionToolV7 dimension:
+				foreach (var component in dimension.DimensionParameter.DimensionObjects ?? [])
+				{
+					if (component is CloseShapeTool)
+						DrawGeometry(context, component, pen.Brush, null);
+					else
+						Draw(context, component, pen);
+				}
+				return;
+			case PointTool point when CanvasContour.CreateGeometry(point) is { } marker:
+				if (marker is EllipseGeometry)
+					context.DrawGeometry(pen.Brush, null, marker);
+				else
+					context.DrawGeometry(null, pen, marker);
+				return;
+			case JoinTool join:
+				DrawChildren(join.JointToolParameter.DrawingObjects);
+				return;
+			case InsertTool insert:
+				DrawChildren(((InsertParameter)insert.ShapeParam).InsertObjects);
+				return;
+			case OvalTool oval:
+				DrawChildren(((OvalParameter)oval.ShapeParam).DrawingObjects);
+				return;
+			case RadiusSlotTool slot:
+				DrawChildren(slot.RadiusSlotParameter.DrawingObjects);
+				return;
+			case MTextTool mtext:
+				DrawChildren(mtext.MTextParam?.lstShapePolyLines);
+				return;
+			case TextTool { TextParam.lstShapePolyLines: { Count: > 0 } } text:
+				DrawGeometry(context, text, text.TextParam.FillText ? pen.Brush : null,
+					text.TextParam.FillText ? null : pen);
+				return;
+			case TextTool:
+			case PointTool:
+			case null:
+				return;
+		}
+		if (item.ObjectType == Shape.Dimension)
+			return;
+
+		DrawGeometry(context, item, null, pen);
+		if (item is SplineTool spline && item.IsSelected &&
+			CanvasContour.DescribePoints(spline.SplineParam.ControlPoints) is { } controlPolygon)
+			context.DrawGeometry(null, new Pen(DisplayColors.ErrorBrush, pen.Thickness, DashStyle.Dash), controlPolygon.CreateGeometry());
+
+		void DrawChildren(IEnumerable<IDrawObject> children)
+		{
+			if (children == null)
+				return;
+			foreach (var child in children)
+				Draw(context, child, pen);
+		}
+	}
+
+	private static void DrawCamPart(DrawingContext context, CAMShapeTool part, IPen pen)
+	{
+		if (part.CAMShapeParam.ClosedShapeOuterLayer != null)
+		{
+			if (part.IsShadowShape)
+			{
+				var color = Common.DefaultShadowShapeColor;
+				var shadow = new Pen(new SolidColorBrush(Color.FromArgb(color.A, color.R, color.G, color.B)), pen.Thickness);
+				DrawGeometry(context, part, null, shadow);
+			}
+			else
+			{
+				var fill = CamGeometry.PartBrush(new Dictionary<string, IBrush>(), part.DrawingFillColor);
+				DrawGeometry(context, part, fill, pen);
+			}
+		}
+		var parameter = part.CAMShapeParam;
+		DrawContours(parameter.MarkingShapes);
+		DrawContours(parameter.OpenShapes);
+		DrawContours(parameter.CommonCutObjects);
+
+		void DrawContours(IEnumerable<IDrawObject> objects)
+		{
+			if (objects != null && CanvasContour.CreateGeometry(objects) is { } contours)
+				context.DrawGeometry(null, pen, contours);
+		}
+	}
+
+	private static void DrawGeometry(DrawingContext context, IDrawObject item, IBrush fill, IPen pen)
+	{
+		if (CanvasContour.CreateGeometry(item) is { } geometry)
+			context.DrawGeometry(fill, pen, geometry);
+	}
+
+	internal static RenderTargetBitmap RenderSheetPreview(SheetInfo sheet, Size viewport, Vector dpi,
+		Configuration settings, bool rotated = false)
+	{
+		if (sheet == null || viewport.Width <= 0 || viewport.Height <= 0)
+			return null;
+
+		var size = sheet.SheetSize;
+		var bounds = new Rect(0, -size.Height, size.Width, size.Height);
+		double width = rotated ? size.Height : size.Width;
+		double height = rotated ? size.Width : size.Height;
+		const double drawingMargin = 50;
+		float scale = (float)Math.Min(viewport.Width / (width + drawingMargin), viewport.Height / (height + drawingMargin));
+		if (size.Width <= 0 || size.Height <= 0 || !CanvasViewport.IsValidScale(scale))
+			return null;
+
+		var pixels = PixelSize.FromSizeWithDpi(viewport, dpi);
+		if (pixels.Width <= 0 || pixels.Height <= 0)
+			return null;
+
+		var colors = new DisplayColors(settings, screen: true);
+		float strokeWidth = 1f / scale;
+		var objects = sheet.ActiveLayer?.Objects;
+		var usedPortions = (sheet.InformerLayer?.Objects ?? []).OfType<UsedPortionTool>()
+			.Concat((objects ?? []).OfType<UsedPortionTool>()).Distinct().ToList();
+		var transform = Matrix.CreateTranslation(-bounds.Center.X, -bounds.Center.Y) * Matrix.CreateScale(scale, scale);
+		if (rotated)
+			transform *= Matrix.CreateRotation(-Math.PI / 2);
+		transform *= Matrix.CreateTranslation(viewport.Width / 2, viewport.Height / 2);
+
+		var bitmap = new RenderTargetBitmap(pixels, dpi);
+		try
+		{
+			using var context = bitmap.CreateDrawingContext();
+			using (context.PushTransform(transform))
+			{
+				Display.DrawCamSheet(context, Display.CreateCamSheetGeometry(bounds, usedPortions), colors, strokeWidth);
+				var dimensions = new Pen(colors.GetBrush(colors.DimensionColor), strokeWidth);
+				foreach (var dimension in sheet.GetAllDimensionShapes() ?? [])
+					Draw(context, dimension, dimensions);
+
+				var shapes = new List<CamGeometry>();
+				foreach (var item in objects ?? [])
+				{
+					if (item is UsedPortionTool)
+						continue;
+					if (item is CAMShapeTool part)
+					{
+						var shape = new CamGeometry(part);
+						shape.CreateCamGeometry();
+						if (sheet.ToolPath != null)
+							shape.SetBevelGeometry(sheet.ToolPath);
+						shapes.Add(shape);
+						continue;
+					}
+
+					var ink = item.OperationMode.Mode switch
+					{
+						Operation.Marking => colors.MarkingColor,
+						Operation.OpenShape => colors.OpenShapeColor,
+						_ => colors.DrawingColor,
+					};
+					Draw(context, item, new Pen(colors.GetBrush(ink), strokeWidth));
+				}
+				CamLayerGeometry.DrawParts(context, shapes, settings, colors, strokeWidth);
+				sheet.ToolPath?.GetToolPathGeometryDrawingObjects()?.CreateDrawing(colors, strokeWidth,
+					Configuration.GetConfiguration().LeadInOutThickness).Draw(context);
+				sheet.RemnantTool?.DrawOverview(context, colors, strokeWidth, scale);
+				CamLayerGeometry.DrawAnnotations(context, sheet.RemnantTools, sheet.RemnantTextMarkTools,
+					colors, strokeWidth, scale);
+			}
+
+			if (sheet.ToolPath?.ParentCamCanvas != null)
+			{
+				var position = CanvasContour.ToContourPoint(sheet.OriginPoint).Transform(transform);
+				using var offset = context.PushTransform(Matrix.CreateTranslation(position.X, position.Y));
+				var brush = colors.GetBrush(colors.OriginPointColor);
+				context.DrawGeometry(brush, new Pen(brush), CanvasMarkerGeometry.GetSnapPoint(CommonEnums.SnapPointType.OriginSnapPoint));
+			}
+			return bitmap;
+		}
+		catch
+		{
+			bitmap.Dispose();
+			throw;
+		}
+	}
+
+	internal static RenderTargetBitmap RenderPreview(List<IDrawObject> objects, int width, int height,
+		CancellationToken cancellationToken = default, bool screen = false, bool operationColors = false)
+	{
+		if (width <= 0 || height <= 0 || cancellationToken.IsCancellationRequested)
+			return null;
+
+		RenderTargetBitmap bitmap = null;
+		try
+		{
+			var bounds = RectangleHelper.GetFullBoundingRectangle(objects);
+			double scale = Math.Min(width / bounds.Width, height / bounds.Height);
+			if (double.IsPositiveInfinity(scale))
+				scale = 1;
+			if (!double.IsFinite(scale) || scale <= 0)
+				return null;
+			var center = RectangleHelper.RectangleCenterPoint(bounds);
+			var transform = Matrix.CreateScale(scale, scale)
+				* Matrix.CreateTranslation(width / 2 - center.X * scale, height / 2 + center.Y * scale);
+			var colors = new DisplayColors(Configuration.GetConfiguration(), screen);
+			bitmap = new RenderTargetBitmap(new PixelSize(width, height), new Vector(96, 96));
+			using (var context = bitmap.CreateDrawingContext())
+			{
+				context.FillRectangle(colors.GetBrush(colors.BackgroundColor), new Rect(0, 0, width, height));
+				using var view = context.PushTransform(transform);
+				foreach (var item in objects)
+				{
+					if (cancellationToken.IsCancellationRequested)
+						break;
+					var ink = item.OperationMode.Mode switch
+					{
+						Operation.Marking => operationColors ? Colors.Green : colors.MarkingColor,
+						Operation.OpenShape => operationColors ? Colors.Red : colors.OpenShapeColor,
+						_ when operationColors => Colors.Blue,
+						_ when item is DimensionToolV7 => colors.DimensionColor,
+						_ => colors.DrawingColor,
+					};
+					Draw(context, item, new Pen(colors.GetBrush(ink), 1 / scale));
+				}
+			}
+			if (!cancellationToken.IsCancellationRequested)
+				return bitmap;
+		}
+		catch (Exception exception)
+		{
+			ExceptionHelper.LogError(exception);
+		}
+		bitmap?.Dispose();
+		return null;
+	}
+}

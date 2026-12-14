@@ -1,0 +1,7 @@
+<!-- librecad: snap_intersection -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72.248892 72.248892">
+  <path d="m14.675556 57.573337 42.89778-42.897781" fill="none" stroke="currentColor" stroke-width="3.1789512" />
+  <path d="m57.573337 57.573337-42.897781-42.89778" fill="none" stroke="currentColor" stroke-width="3.1789512" />
+  <path d="M30.480002000000002,36.124447 A5.644445,5.644445 0 1 0 41.768892,36.124447 A5.644445,5.644445 0 1 0 30.480002000000002,36.124447 Z" fill="currentColor" opacity="0.58" />
+  <path d="M30.480002000000002,36.124447 A5.644445,5.644445 0 1 0 41.768892,36.124447 A5.644445,5.644445 0 1 0 30.480002000000002,36.124447 Z" fill="none" stroke="currentColor" stroke-width="3.1789512" stroke-dashoffset="20" stroke-linecap="round" />
+</svg>

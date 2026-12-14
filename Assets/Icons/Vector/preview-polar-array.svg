@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path d="M51 32 a19 19 0 1 1 -38 0 a19 19 0 1 1 38 0 Z" fill="none" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.38" stroke-dasharray="1.8 3"/>
+  <path d="M26 32H38 M32 26V38 M32 24V19" fill="none" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.57"/>
+  <path d="M33.55 32 a1.55 1.55 0 1 1 -3.1 0 a1.55 1.55 0 1 1 3.1 0 Z" fill="currentColor" opacity="0.34"/>
+  <path d="M51.6 22.5 a3.1 3.1 0 1 1 -6.2 0 a3.1 3.1 0 1 1 6.2 0 Z M51.6 41.5 a3.1 3.1 0 1 1 -6.2 0 a3.1 3.1 0 1 1 6.2 0 Z M35.1 51 a3.1 3.1 0 1 1 -6.2 0 a3.1 3.1 0 1 1 6.2 0 Z M18.6 41.5 a3.1 3.1 0 1 1 -6.2 0 a3.1 3.1 0 1 1 6.2 0 Z M18.6 22.5 a3.1 3.1 0 1 1 -6.2 0 a3.1 3.1 0 1 1 6.2 0 Z" fill="#4188D5" opacity="0.21"/>
+  <path d="M51.6 22.5 a3.1 3.1 0 1 1 -6.2 0 a3.1 3.1 0 1 1 6.2 0 Z M51.6 41.5 a3.1 3.1 0 1 1 -6.2 0 a3.1 3.1 0 1 1 6.2 0 Z M35.1 51 a3.1 3.1 0 1 1 -6.2 0 a3.1 3.1 0 1 1 6.2 0 Z M18.6 41.5 a3.1 3.1 0 1 1 -6.2 0 a3.1 3.1 0 1 1 6.2 0 Z M18.6 22.5 a3.1 3.1 0 1 1 -6.2 0 a3.1 3.1 0 1 1 6.2 0 Z" fill="none" stroke="#4188D5" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35.6 13 a3.6 3.6 0 1 1 -7.2 0 a3.6 3.6 0 1 1 7.2 0 Z" fill="currentColor" opacity="0.16"/>
+  <path d="M35.6 13 a3.6 3.6 0 1 1 -7.2 0 a3.6 3.6 0 1 1 7.2 0 Z" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39 8q10 2.6 16 12 m-6-2 6 2 .1-6" fill="none" stroke="#4188D5" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

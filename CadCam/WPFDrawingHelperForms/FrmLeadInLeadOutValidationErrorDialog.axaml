@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.FrmLeadInLeadOutValidationErrorDialog"
+        xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        KeyDown="Window_KeyDown" WindowStartupLocation="CenterScreen" CanResize="False"
+        Title="{DynamicResource Title}" Height="350" Width="445" ShowInTaskbar="False"
+        Icon="/Assets/app.ico" Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="6*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TextBlock Grid.Row="0" Grid.Column="0" Margin="10" TextWrapping="Wrap" HorizontalAlignment="Stretch" VerticalAlignment="Center" TextAlignment="Left" Text="{DynamicResource DialogBoxMessage}" />
+    <Canvas Name="sheetMarginCanvas" Width="403" Height="200" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0" Grid.Row="1">
+      <TextBlock Name="lblTopMargin" TextWrapping="Wrap" Text="{DynamicResource TopMargin}" ZIndex="1" Canvas.Left="40" Canvas.Top="26" />
+      <TextBlock Name="lblLeftMargin" TextWrapping="Wrap" Text="{DynamicResource LeftMargin}" ZIndex="1" Canvas.Left="5" Canvas.Top="105" />
+      <TextBlock Name="lblRightMargin" TextWrapping="Wrap" Text="{DynamicResource RightMargin}" ZIndex="1" Canvas.Left="201" Canvas.Top="18" />
+      <TextBlock Name="lblPartSpacing" TextWrapping="Wrap" Text="{DynamicResource PartSpacing}" ZIndex="1" Canvas.Left="94" Canvas.Top="172" />
+      <TextBlock Name="lblBottomMargin" TextWrapping="Wrap" Text="{DynamicResource BottomMargin}" ZIndex="1" Canvas.Left="261" Canvas.Top="67" />
+      <Image Source="/Assets/sheetmargin.jpg" Width="403" Height="200" />
+    </Canvas>
+    <StackPanel Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10">
+      <Button Classes="application-dialog" Name="btnYes" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5" MinWidth="70" Content="{DynamicResource Yes}" IsDefault="True" Click="btnYes_Click" />
+      <Button Classes="application-dialog" Name="btnNo" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5" MinWidth="70" Content="{DynamicResource No}" Click="btnNo_Click" />
+    </StackPanel>
+  </Grid>
+</Window>

@@ -1,0 +1,136 @@
+using System;
+using System.ComponentModel;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Media.Imaging;
+using Avalonia.Threading;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Converters;
+
+namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
+
+public partial class UcPartInfo : UserControl
+{
+	private INotifyPropertyChanged observedPart;
+	private IPartInfo GenericPartInfo => DataContext as IPartInfo;
+
+	public event Action<IPartInfo> PartSelected;
+	public event Action<IPartInfo> PartDeleted;
+	public event Action<FrmEditPartQuantityDialog> EditPartRequested;
+
+	public UcPartInfo()
+	{
+		InitializeComponent();
+		DataContextChanged += (_, _) =>
+		{
+			if (IsLoaded)
+				method_0();
+		};
+		Unloaded += (_, _) =>
+		{
+			ObservePart(null);
+			SetPreview(null, false);
+		};
+	}
+
+	private void UserControl_Loaded(object sender, RoutedEventArgs e) => method_0();
+
+	private void UserControl_MouseLeftButtonDown(object sender, PointerPressedEventArgs e)
+	{
+		if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+			PartSelected?.Invoke(GenericPartInfo);
+	}
+
+	private void btnPlace_Click(object sender, RoutedEventArgs e) => PartSelected?.Invoke(GenericPartInfo);
+
+	private void method_0()
+	{
+		ObservePart(GenericPartInfo as INotifyPropertyChanged);
+		UpdateCardButtons();
+		RefreshPreview();
+	}
+
+	private void ObservePart(INotifyPropertyChanged part)
+	{
+		if (observedPart != null)
+			observedPart.PropertyChanged -= OnPartChanged;
+		observedPart = part;
+		if (observedPart != null)
+			observedPart.PropertyChanged += OnPartChanged;
+	}
+
+	private void OnPartChanged(object sender, PropertyChangedEventArgs e)
+	{
+		if (!Dispatcher.UIThread.CheckAccess())
+		{
+			Dispatcher.UIThread.Post(() => OnPartChanged(sender, e));
+			return;
+		}
+		if (!IsLoaded || !ReferenceEquals(sender, GenericPartInfo))
+			return;
+
+		if (string.IsNullOrEmpty(e.PropertyName) || e.PropertyName is nameof(IPartInfo.Exclude) or nameof(IPartInfo.RemainingParts))
+			UpdateCardButtons();
+		if (string.IsNullOrEmpty(e.PropertyName) || e.PropertyName is nameof(IPartInfo.Part) or nameof(BasePartInfo.PreviewParts))
+			RefreshPreview();
+	}
+
+	private void UpdateCardButtons()
+	{
+		var part = GenericPartInfo;
+		bool single = part is SinglePartInfo;
+		btnEdit.IsVisible = single;
+		btnDelete.IsVisible = !single;
+		PartQuantities.Opacity = single ? 1 : 0;
+		btnPlace.Classes.Set("excluded", part?.Exclude == true);
+		btnPlace.IsEnabled = part != null && !part.Exclude && (!single || part.RemainingParts > 0);
+	}
+
+	internal void RefreshPreview()
+	{
+		if (PartSizeCaption != null)
+			PartSizeCaption.Text = PartSizeToString.Format(GenericPartInfo?.Part, brackets: true);
+		var shapes = (GenericPartInfo as BasePartInfo)?.PreviewParts;
+		if (shapes == null && GenericPartInfo?.Part is { } part)
+			shapes = [part];
+		var bitmap = shapes is { Count: > 0 }
+			? CanvasObjectDrawing.RenderPreview(shapes, (int)imgPreviewCanvas.Width, (int)imgPreviewCanvas.Height, screen: true)
+			: null;
+		SetPreview(bitmap, shapes is not { Count: > 0 });
+	}
+
+	private void SetPreview(Bitmap bitmap, bool showNoData)
+	{
+		var previous = imgPreviewCanvas.Source as Bitmap;
+		imgPreviewCanvas.Source = bitmap;
+		previous?.Dispose();
+		tbNoDataMessage.IsVisible = showNoData;
+	}
+
+	private void btnEdit_Click(object sender, RoutedEventArgs e)
+	{
+		if (GenericPartInfo is not { } part || EditPartRequested == null)
+			return;
+		// Open the modal window after the embedded button finishes the pointer gesture.
+		Dispatcher.UIThread.Post(() => EditPart(part));
+	}
+
+	private void EditPart(IPartInfo part)
+	{
+		var frmEditPartQuantityDialog = new FrmEditPartQuantityDialog(part);
+		EditPartRequested(frmEditPartQuantityDialog);
+		if (!frmEditPartQuantityDialog.IsCancel)
+		{
+			part.TotalParts = frmEditPartQuantityDialog.PartInfo.TotalParts;
+			if (part is SinglePartInfo)
+				part.Exclude = frmEditPartQuantityDialog.PartInfo.Exclude;
+		}
+	}
+
+	private void btnDelete_Click(object sender, RoutedEventArgs e)
+	{
+		imgPreviewCanvas.Opacity = 0;
+		PartDeleted?.Invoke(GenericPartInfo);
+	}
+}

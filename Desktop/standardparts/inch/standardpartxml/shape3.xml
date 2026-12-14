@@ -1,0 +1,21 @@
+<shape>
+  <inputs>
+    <input name="W" datatype="double" value="7.86"></input>
+    <input name="l" datatype="double" value="7.86"></input>
+  </inputs>
+  <blocks>
+    <block name="x" function="" parameters="0"/>
+    <block name="y" function="" parameters="0"/>
+
+    <block name="w" function="input" parameters="W"/>
+    <block name="l" function="input" parameters="l"/>
+  </blocks>
+  <object type="rectangle">
+    <parameters>
+      <parameter name="height" value="w"/>
+      <parameter name="width" value="l"/>
+      <parameter name="x" value="x"/>
+      <parameter name="y" value="y"/>
+    </parameters>
+  </object>
+</shape>

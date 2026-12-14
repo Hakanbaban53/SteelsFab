@@ -1,0 +1,8 @@
+<local:WPFCanvasDirect2D xmlns="https://github.com/avaloniaui"
+                         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                         xmlns:local="using:SteelsCAM.CadCam.Directx2D"
+                         x:Class="SteelsCAM.CadCam.Directx2D.WPFCamCanvasDirect2D" Background="#00FFFFFF">
+  <Grid Margin="0,0,0,25">
+    <Decorator Name="host" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+  </Grid>
+</local:WPFCanvasDirect2D>

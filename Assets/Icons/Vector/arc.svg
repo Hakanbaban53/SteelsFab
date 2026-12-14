@@ -1,0 +1,8 @@
+<!-- librecad: arc_center_point_angle -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72.248892 72.248892">
+  <path d="m14.67551 12.417797a45.15556 45.15556 0 0 1 45.155559 45.15556" fill="none" stroke="currentColor" stroke-width="3.1789512" stroke-dashoffset="1.6" />
+  <path d="M9.031087,57.573402 A5.644445,5.644445 0 1 0 20.319977,57.573402 A5.644445,5.644445 0 1 0 9.031087,57.573402 Z" fill="currentColor" opacity="0.58" />
+  <path d="M9.031087,57.573402 A5.644445,5.644445 0 1 0 20.319977,57.573402 A5.644445,5.644445 0 1 0 9.031087,57.573402 Z" fill="none" stroke="currentColor" stroke-width="3.1789512" stroke-dashoffset="1.6" />
+  <path d="m14.675554 20.320003v-15.8044472" fill="none" stroke="currentColor" stroke-width="3.1789512" />
+  <path d="m51.928856 57.5733h15.804441" fill="none" stroke="currentColor" stroke-width="3.1789512" />
+</svg>
