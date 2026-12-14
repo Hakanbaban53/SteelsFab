@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
-using System.Windows.Media;
-using System.Windows.Media.Media3D;
+using System.Numerics;
+using SteelsCAM.CadCam.Scene3D;
 using TriangleNet.Geometry;
 using TriangleNet.Meshing;
 using TriangleNet.Topology;
@@ -134,7 +134,7 @@ public class Surface3DHelper
 		}
 	}
 
-	public MeshGeometry3D CreateSurface(Surface3DHelperData surface3DHelperData_0)
+	internal SceneMesh CreateSurface(Surface3DHelperData surface3DHelperData_0)
 	{
 		try
 		{
@@ -153,19 +153,19 @@ public class Surface3DHelper
 			method_0(polygon, surface3DHelperData_0);
 			GenericMesher genericMesher = new GenericMesher();
 			IMesh mesh = genericMesher.Triangulate(polygon);
-			List<Point3D> list = new List<Point3D>();
+			List<Vector3> positions = new(mesh.Vertices.Count);
 			foreach (Vertex vertex in mesh.Vertices)
 			{
-				list.Add(new Point3D(vertex.X, vertex.Y, surface3DHelperData_0.ZValue));
+				positions.Add(new Vector3((float)vertex.X, (float)vertex.Y, (float)surface3DHelperData_0.ZValue));
 			}
-			Int32Collection int32Collection = new Int32Collection();
+			List<int> indices = new(mesh.Triangles.Count * 3);
 			foreach (TriangleNet.Topology.Triangle triangle in mesh.Triangles)
 			{
-				int32Collection.Add(triangle.GetVertexID(0));
-				int32Collection.Add(triangle.GetVertexID(1));
-				int32Collection.Add(triangle.GetVertexID(2));
+				indices.Add(triangle.GetVertexID(0));
+				indices.Add(triangle.GetVertexID(1));
+				indices.Add(triangle.GetVertexID(2));
 			}
-			return method_2(list, int32Collection);
+			return new SceneMesh(positions.ToArray(), [], indices.ToArray());
 		}
 		catch (Exception exception_)
 		{
@@ -208,33 +208,4 @@ public class Surface3DHelper
 		polygon_0.Holes.Add(new TriangleNet.Geometry.Point(anyPointInside.X, anyPointInside.Y));
 	}
 
-	public ModelVisual3D CreateModelVisual3D(MeshGeometry3D meshGeometry3D_0, Material material_0, Material material_1)
-	{
-		GeometryModel3D geometryModel3D = new GeometryModel3D();
-		geometryModel3D.Material = material_0;
-		geometryModel3D.BackMaterial = material_1;
-		geometryModel3D.Geometry = meshGeometry3D_0;
-		ModelVisual3D modelVisual3D = new ModelVisual3D();
-		modelVisual3D.Content = geometryModel3D;
-		return modelVisual3D;
-	}
-
-	public GeometryModel3D CreateGeometryModel3D(MeshGeometry3D meshGeometry3D_0, Material material_0, Material material_1)
-	{
-		GeometryModel3D geometryModel3D = new GeometryModel3D();
-		geometryModel3D.Material = material_0;
-		geometryModel3D.BackMaterial = material_1;
-		geometryModel3D.Geometry = meshGeometry3D_0;
-		geometryModel3D.Freeze();
-		return geometryModel3D;
-	}
-
-	private MeshGeometry3D method_2(List<Point3D> list_0, Int32Collection int32Collection_0)
-	{
-		return new MeshGeometry3D
-		{
-			Positions = new Point3DCollection(list_0),
-			TriangleIndices = int32Collection_0
-		};
-	}
 }

@@ -81,18 +81,50 @@ public partial class UcOptionDialog
         };
         picker.SetResourceReference(ColorPicker.DropDownBackgroundProperty, "ThemeSurface");
         RegisterName(picker.Name, picker);
-        var labelText = WorkspaceLabel(label);
-        labelText.SetBinding(ToolTipProperty, new System.Windows.Data.Binding(nameof(TextBlock.Text)) { Source = labelText });
-        AutomationProperties.SetLabeledBy(picker, labelText);
-        var row = new DockPanel { Margin = new Thickness(0, 2, 12, 2), MinHeight = 29 };
-        DockPanel.SetDock(picker, Dock.Right);
-        row.Children.Add(picker);
-        row.Children.Add(labelText);
-        workspaceColors.Children.Add(row);
+        AddWorkspaceColorRow(picker, label);
+        if (ReferenceEquals(previousEditor, cpBGColor))
+            picker.SelectedColorChanged += (_, _) => cpBGColorGallery.SelectedColor = picker.SelectedColor;
         previousEditor.Visibility = Visibility.Collapsed;
 
         Connect(picker, () => picker.SelectedColor.GetValueOrDefault(), value => picker.SelectedColor = value,
             save => picker.SelectedColorChanged += (sender, args) => save(), read, write);
+    }
+
+    private void CanvasColor(Avalonia.Controls.ColorPicker picker, string label, Func<Configuration, Color> read,
+        Action<Configuration, Color> write)
+    {
+        objectSnapSettings.snapColorPickers.Children.Remove(picker);
+        var content = (Avalonia.Controls.StackPanel)picker.Content;
+        content.Children.RemoveAt(1);
+        picker.Margin = default;
+        picker.MinWidth = 0;
+        picker.Width = 54;
+        picker.Height = 27;
+        DialogHelper.ApplyThemeResources(picker, TryFindResource);
+        DialogHelper.ApplyLocalizedResources(picker, "ucoptiondialog");
+        var host = new SteelsCAM.CadCam.Directx2D.WpfAvaloniaHost(picker, focusableContent: true)
+        {
+            Width = 54,
+            Height = 27,
+            Margin = new Thickness(6, 0, 0, 0),
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        AddWorkspaceColorRow(host, label);
+
+        Connect(picker, () => ReadPickerColor(picker), value => picker.Color = ToPickerColor(value),
+            save => picker.ColorChanged += (_, _) => save(), read, write);
+    }
+
+    private void AddWorkspaceColorRow(FrameworkElement editor, string label)
+    {
+        var labelText = WorkspaceLabel(label);
+        labelText.SetBinding(ToolTipProperty, new System.Windows.Data.Binding(nameof(TextBlock.Text)) { Source = labelText });
+        AutomationProperties.SetLabeledBy(editor, labelText);
+        var row = new DockPanel { Margin = new Thickness(0, 2, 12, 2), MinHeight = 29 };
+        DockPanel.SetDock(editor, Dock.Right);
+        row.Children.Add(editor);
+        row.Children.Add(labelText);
+        workspaceColors.Children.Add(row);
     }
 
     private static Border WorkspaceCard(string key, Panel body) => WorkspaceCard(WorkspaceLabel(key), body);

@@ -7,7 +7,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
-using System.Windows.Media.Media3D;
+using System.Numerics;
+using SteelsCAM.CadCam.Scene3D;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.DrawingGeometry;
@@ -929,16 +930,9 @@ public class Preview3DBevelHelper
 		return list8;
 	}
 
-	public static PerspectiveCamera GetDefaultPerspectiveCamera()
-	{
-		PerspectiveCamera perspectiveCamera = new PerspectiveCamera();
-		perspectiveCamera.FieldOfView = 60.0;
-		perspectiveCamera.NearPlaneDistance = 0.125;
-		perspectiveCamera.Position = new Point3D(2521.148, -1432.062, 615.151);
-		perspectiveCamera.UpDirection = new Vector3D(-0.2, 0.2, 1.0);
-		perspectiveCamera.LookDirection = new Vector3D(-2093.643, 1575.211, -752.092);
-		return perspectiveCamera;
-	}
+	internal static ViewportCamera GetDefaultPerspectiveCamera() =>
+		new(new(2521.148f, -1432.062f, 615.151f), new(-2093.643f, 1575.211f, -752.092f),
+			new(-0.2f, 0.2f, 1), FieldOfView: 60);
 
 	private static void smethod_0(WPFCommonCanvas wpfcommonCanvas_1, CAMShapeTool camshapeTool_1, int int_0, double double_2, double double_3)
 	{
@@ -4484,15 +4478,21 @@ public class Preview3DBevelHelper
 		Directory.CreateDirectory(string_2);
 	}
 
-	public static List<MeshGeometry3D> Get3DMeshGeometries()
+	internal static List<SceneMesh> Get3DMeshGeometries()
 	{
-		return smethod_56();
+		var meshes = smethod_56(smethod_53(), out bool topValid, out bool bottomValid);
+		IsTopBevelProper &= topValid;
+		IsBottomBevelProper &= bottomValid;
+		return meshes;
 	}
 
-	public static ModelVisual3D CreateModelVisual3D(MeshGeometry3D meshGeometry3D_0, Material material_0, Material material_1)
+	internal static Func<List<SceneMesh>> Prepare3DMeshGeneration()
 	{
-		Surface3DHelper surface3DHelper = new Surface3DHelper();
-		return surface3DHelper.CreateModelVisual3D(meshGeometry3D_0, material_0, material_1);
+		if (!IsTopBevelProper || !IsBottomBevelProper)
+			return null;
+
+		var contours = smethod_53();
+		return () => smethod_56(contours, out _, out _);
 	}
 
 	private static Class1312 smethod_53()
@@ -4623,66 +4623,52 @@ public class Preview3DBevelHelper
 		return num;
 	}
 
-	private static List<MeshGeometry3D> smethod_56()
+	private static List<SceneMesh> smethod_56(Class1312 contours, out bool topValid, out bool bottomValid)
 	{
-		List<MeshGeometry3D> list = new List<MeshGeometry3D>();
-		var meshBuilder_ = new MeshGeometry3D();
-		MeshGeometry3D meshGeometry3D = null;
-		Class1312 @class = smethod_53();
-		int num = @class.List_0.Count - 1;
-		if (num > 0)
+		topValid = true;
+		bottomValid = true;
+		List<SceneMesh> meshes = [];
+		int last = contours.List_0.Count - 1;
+		if (last > 0)
 		{
-			meshGeometry3D = smethod_58(@class.List_0, @class.List_1, bool_4: true);
-			if (meshGeometry3D == null)
+			var top = smethod_58(contours.List_0, contours.List_1, bool_4: true);
+			if (top == null)
 			{
-				IsTopBevelProper = false;
+				topValid = false;
 				return null;
 			}
-			meshGeometry3D.Freeze();
-			list.Add(meshGeometry3D);
-			for (int i = 0; i < num; i++)
+
+			var bottom = smethod_58(contours.List_0, contours.List_1, bool_4: false);
+			if (bottom == null)
 			{
-				smethod_59(@class.List_0[i], @class.List_0[i + 1], meshBuilder_);
-			}
-			smethod_59(@class.List_0.Last(), @class.List_0.First(), meshBuilder_);
-			meshGeometry3D = smethod_58(@class.List_0, @class.List_1, bool_4: false);
-			if (meshGeometry3D == null)
-			{
-				IsBottomBevelProper = false;
+				bottomValid = false;
 				return null;
 			}
-			meshGeometry3D.Freeze();
-			list.Add(meshGeometry3D);
+
+			meshes.Add(top);
+			meshes.Add(bottom);
+			meshes.Add(smethod_57(contours.List_0));
 		}
-		@class.List_0.Clear();
-		smethod_57(list, meshBuilder_);
-		meshBuilder_ = null;
-		foreach (List<Class1313> item in @class.List_1)
+
+		foreach (var inner in contours.List_1)
 		{
-			if (item.Count - 1 > 0)
-			{
-				meshBuilder_ = new MeshGeometry3D();
-				Class1313 class1313_ = item.First();
-				while (item.Count > 1)
-				{
-					smethod_59(item[0], item[1], meshBuilder_);
-					item.RemoveAt(0);
-				}
-				smethod_59(item.Last(), class1313_, meshBuilder_);
-				smethod_57(list, meshBuilder_);
-				meshBuilder_ = null;
-			}
+			if (inner.Count > 1)
+				meshes.Add(smethod_57(inner));
 		}
-		return list;
+		return meshes;
 	}
 
-	private static void smethod_57(List<MeshGeometry3D> list_1, MeshGeometry3D meshBuilder_0)
+	private static SceneMesh smethod_57(List<Class1313> contour)
 	{
-		meshBuilder_0.Freeze();
-		list_1.Add(meshBuilder_0);
+		List<Vector3> positions = new(contour.Count * 12);
+		List<int> indices = new(contour.Count * 18);
+		for (int i = 1; i < contour.Count; i++)
+			smethod_59(contour[i - 1], contour[i], positions, indices);
+		smethod_59(contour[^1], contour[0], positions, indices);
+		return new SceneMesh(positions.ToArray(), [], indices.ToArray());
 	}
 
-	private static MeshGeometry3D smethod_58(List<Class1313> list_1, List<List<Class1313>> list_2, bool bool_4)
+	private static SceneMesh smethod_58(List<Class1313> list_1, List<List<Class1313>> list_2, bool bool_4)
 	{
 		Class1313 @class = list_1.FirstOrDefault();
 		if (@class == null)
@@ -4737,43 +4723,41 @@ public class Preview3DBevelHelper
 		return surface3DHelper.CreateSurface(surface3DHelperData_);
 	}
 
-	private static void smethod_59(Class1313 class1313_0, Class1313 class1313_1, MeshGeometry3D meshBuilder_0)
+	private static void smethod_59(Class1313 class1313_0, Class1313 class1313_1, List<Vector3> positions, List<int> indices)
 	{
-		Point3D point3D_ = new Point3D(class1313_0.Point_2.X, class1313_0.Point_2.Y, 0.0);
-		Point3D point3D_2 = new Point3D(class1313_1.Point_2.X, class1313_1.Point_2.Y, 0.0);
-		Point3D point3D_3 = new Point3D(class1313_1.Point_0.X, class1313_1.Point_0.Y, class1313_1.Class1314_0.Double_2);
-		Point3D point3D_4 = new Point3D(class1313_0.Point_0.X, class1313_0.Point_0.Y, class1313_0.Class1314_0.Double_2);
-		Point3D point3D_5 = new Point3D(class1313_0.Point_0.X, class1313_0.Point_0.Y, class1313_0.Class1314_0.Double_2);
-		Point3D point3D_6 = new Point3D(class1313_1.Point_0.X, class1313_1.Point_0.Y, class1313_1.Class1314_0.Double_2);
-		Point3D point3D_7 = new Point3D(class1313_1.Point_0.X, class1313_1.Point_0.Y, class1313_1.Class1314_0.Double_1 + class1313_1.Class1314_0.Double_2);
-		Point3D point3D_8 = new Point3D(class1313_0.Point_0.X, class1313_0.Point_0.Y, class1313_0.Class1314_0.Double_1 + class1313_0.Class1314_0.Double_2);
-		Point3D point3D_9 = new Point3D(class1313_0.Point_0.X, class1313_0.Point_0.Y, class1313_0.Class1314_0.Double_2 + class1313_0.Class1314_0.Double_1);
-		Point3D point3D_10 = new Point3D(class1313_1.Point_0.X, class1313_1.Point_0.Y, class1313_1.Class1314_0.Double_2 + class1313_1.Class1314_0.Double_1);
-		Point3D point3D_11 = new Point3D(class1313_1.Point_1.X, class1313_1.Point_1.Y, class1313_1.Class1314_0.Double_1 + class1313_1.Class1314_0.Double_2 + class1313_1.Class1314_0.Double_0);
-		Point3D point3D_12 = new Point3D(class1313_0.Point_1.X, class1313_0.Point_1.Y, class1313_0.Class1314_0.Double_1 + class1313_0.Class1314_0.Double_2 + class1313_0.Class1314_0.Double_0);
-		smethod_60(point3D_, point3D_2, point3D_3, point3D_4, meshBuilder_0);
-		smethod_60(point3D_5, point3D_6, point3D_7, point3D_8, meshBuilder_0);
-		smethod_60(point3D_9, point3D_10, point3D_11, point3D_12, meshBuilder_0);
+		Vector3 point3D_ = ToVertex(class1313_0.Point_2.X, class1313_0.Point_2.Y, 0.0);
+		Vector3 point3D_2 = ToVertex(class1313_1.Point_2.X, class1313_1.Point_2.Y, 0.0);
+		Vector3 point3D_3 = ToVertex(class1313_1.Point_0.X, class1313_1.Point_0.Y, class1313_1.Class1314_0.Double_2);
+		Vector3 point3D_4 = ToVertex(class1313_0.Point_0.X, class1313_0.Point_0.Y, class1313_0.Class1314_0.Double_2);
+		Vector3 point3D_5 = ToVertex(class1313_0.Point_0.X, class1313_0.Point_0.Y, class1313_0.Class1314_0.Double_2);
+		Vector3 point3D_6 = ToVertex(class1313_1.Point_0.X, class1313_1.Point_0.Y, class1313_1.Class1314_0.Double_2);
+		Vector3 point3D_7 = ToVertex(class1313_1.Point_0.X, class1313_1.Point_0.Y, class1313_1.Class1314_0.Double_1 + class1313_1.Class1314_0.Double_2);
+		Vector3 point3D_8 = ToVertex(class1313_0.Point_0.X, class1313_0.Point_0.Y, class1313_0.Class1314_0.Double_1 + class1313_0.Class1314_0.Double_2);
+		Vector3 point3D_9 = ToVertex(class1313_0.Point_0.X, class1313_0.Point_0.Y, class1313_0.Class1314_0.Double_2 + class1313_0.Class1314_0.Double_1);
+		Vector3 point3D_10 = ToVertex(class1313_1.Point_0.X, class1313_1.Point_0.Y, class1313_1.Class1314_0.Double_2 + class1313_1.Class1314_0.Double_1);
+		Vector3 point3D_11 = ToVertex(class1313_1.Point_1.X, class1313_1.Point_1.Y, class1313_1.Class1314_0.Double_1 + class1313_1.Class1314_0.Double_2 + class1313_1.Class1314_0.Double_0);
+		Vector3 point3D_12 = ToVertex(class1313_0.Point_1.X, class1313_0.Point_1.Y, class1313_0.Class1314_0.Double_1 + class1313_0.Class1314_0.Double_2 + class1313_0.Class1314_0.Double_0);
+		smethod_60(point3D_, point3D_2, point3D_3, point3D_4, positions, indices);
+		smethod_60(point3D_5, point3D_6, point3D_7, point3D_8, positions, indices);
+		smethod_60(point3D_9, point3D_10, point3D_11, point3D_12, positions, indices);
 	}
 
-	private static void smethod_60(Point3D point3D_0, Point3D point3D_1, Point3D point3D_2, Point3D point3D_3, MeshGeometry3D meshBuilder_0)
+	private static void smethod_60(Vector3 point3D_0, Vector3 point3D_1, Vector3 point3D_2, Vector3 point3D_3, List<Vector3> positions, List<int> indices)
 	{
-		int index = meshBuilder_0.Positions.Count;
-		meshBuilder_0.Positions.Add(point3D_0);
-		meshBuilder_0.Positions.Add(point3D_1);
-		meshBuilder_0.Positions.Add(point3D_2);
-		meshBuilder_0.Positions.Add(point3D_3);
-		meshBuilder_0.TextureCoordinates.Add(new Point(0, 1));
-		meshBuilder_0.TextureCoordinates.Add(new Point(1, 1));
-		meshBuilder_0.TextureCoordinates.Add(new Point(1, 0));
-		meshBuilder_0.TextureCoordinates.Add(new Point(0, 0));
-		meshBuilder_0.TriangleIndices.Add(index);
-		meshBuilder_0.TriangleIndices.Add(index + 1);
-		meshBuilder_0.TriangleIndices.Add(index + 2);
-		meshBuilder_0.TriangleIndices.Add(index + 2);
-		meshBuilder_0.TriangleIndices.Add(index + 3);
-		meshBuilder_0.TriangleIndices.Add(index);
+		int index = positions.Count;
+		positions.Add(point3D_0);
+		positions.Add(point3D_1);
+		positions.Add(point3D_2);
+		positions.Add(point3D_3);
+		indices.Add(index);
+		indices.Add(index + 1);
+		indices.Add(index + 2);
+		indices.Add(index + 2);
+		indices.Add(index + 3);
+		indices.Add(index);
 	}
+
+	private static Vector3 ToVertex(double x, double y, double z) => new((float)x, (float)y, (float)z);
 
 	private static void smethod_61(CloseShapeTool closeShapeTool_0)
 	{

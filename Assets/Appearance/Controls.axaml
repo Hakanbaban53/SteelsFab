@@ -56,6 +56,82 @@
   <Style Selector="TextBox.application-dialog.invalid /template/ Border#PART_BorderElement">
     <Setter Property="BorderBrush" Value="{DynamicResource ThemeDanger}" />
   </Style>
+  <Style Selector="Border.sheet-settings">
+    <Setter Property="Background" Value="{DynamicResource ThemeWindow}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="10,8" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+  </Style>
+  <Style Selector="Label.sheet-settings">
+    <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+    <Setter Property="Padding" Value="0,0,10,0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="ComboBox.sheet-settings">
+    <Setter Property="Margin" Value="0,3" />
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="MinWidth" Value="75" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="TextBox.sheet-settings">
+    <Setter Property="Margin" Value="0,3" />
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="Padding" Value="6,2" />
+    <Setter Property="TextAlignment" Value="Right" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="HeaderedContentControl.application-dialog">
+    <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="7" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" CornerRadius="5">
+          <DockPanel>
+            <ContentPresenter Content="{TemplateBinding Header}" Margin="0,0,0,5" DockPanel.Dock="Top" />
+            <ContentPresenter Content="{TemplateBinding Content}" />
+          </DockPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ColorPicker.canvas-color /template/ DropDownButton">
+    <Setter Property="AutomationProperties.AutomationId" Value="{Binding Name, RelativeSource={RelativeSource TemplatedParent}}" />
+    <Setter Property="AutomationProperties.Name" Value="{Binding (AutomationProperties.Name), RelativeSource={RelativeSource TemplatedParent}}" />
+  </Style>
+  <Style Selector="Border.settings-card">
+    <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="13,11,13,10" />
+    <Setter Property="Margin" Value="0,0,0,12" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+  </Style>
+  <Style Selector="TextBlock.settings-note">
+    <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}" />
+  </Style>
+  <Style Selector="TextBlock.settings-label">
+    <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+  </Style>
+  <Style Selector="HeaderedContentControl.settings-group">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid RowDefinitions="Auto,*">
+          <Border Grid.RowSpan="2" Margin="0,9,0,0" BorderBrush="{DynamicResource ThemeBorder}"
+                  BorderThickness="1" CornerRadius="3" />
+          <Border Margin="9,0" Padding="4,0" HorizontalAlignment="Left" Background="{DynamicResource ThemeWindow}">
+            <ContentPresenter Content="{TemplateBinding Header}" />
+          </Border>
+          <ContentPresenter Grid.Row="1" Margin="6,4,6,6" Content="{TemplateBinding Content}" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
   <Style Selector="RadioButton.radio-card">
     <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
     <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />

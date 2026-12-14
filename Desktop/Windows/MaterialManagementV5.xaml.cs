@@ -16,6 +16,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Markup;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
 using SteelsCAM.CadCam.WPFDrawingHelperForms.Base;
 using SteelsCAM.CommonResources;
@@ -303,10 +304,24 @@ public partial class MaterialManagementV5 : WindowBase, IComponentConnector, ISt
 		}
 	}
 
+	private readonly UcLeadSettings leadSettings;
+
 	public MaterialManagementV5()
 	{
 		MaterialDataProvider.ResetDataSet();
 		InitializeComponent();
+		leadSettings = new UcLeadSettings { MinWidth = 540, IsLineArcSelectionVisible = false };
+		var leadSettingsScroll = new Avalonia.Controls.ScrollViewer
+		{
+			Content = leadSettings,
+			VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
+			HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto
+		};
+		leadSettingsHost.Child = new WpfAvaloniaHost(leadSettingsScroll, focusableContent: true);
+		void ApplyLeadTheme(object sender, EventArgs args) => DialogHelper.ApplyThemeResources(leadSettings, TryFindResource);
+		ApplyLeadTheme(this, EventArgs.Empty);
+		AppTheme.Changed += ApplyLeadTheme;
+		Closed += (_, _) => AppTheme.Changed -= ApplyLeadTheme;
 		InitializeMaterialGrids();
 	}
 

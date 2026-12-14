@@ -57,8 +57,6 @@ public static class AppTheme
 		Apply();
 
 		EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(WindowLoaded));
-		EventManager.RegisterClassHandler(typeof(Image), FrameworkElement.LoadedEvent, new RoutedEventHandler(ThemeIcon.Loaded));
-		EventManager.RegisterClassHandler(typeof(Image), FrameworkElement.UnloadedEvent, new RoutedEventHandler(ThemeIcon.Unloaded));
 		SystemEvents.UserPreferenceChanged += WindowsPreferenceChanged;
 		app.Exit += ApplicationExit;
 	}

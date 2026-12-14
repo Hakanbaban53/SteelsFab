@@ -20,9 +20,9 @@ using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Media.Media3D;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.Scene3D;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms.Base;
@@ -30,6 +30,11 @@ using SteelsCAM.CommonResources;
 using SteelsCAM.Data;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.DrawingGeometry;
+using Av = Avalonia.Controls;
+using SheetComboBox = Avalonia.Controls.ComboBox;
+using SheetTextBox = Avalonia.Controls.TextBox;
+using SheetSelectionChangedEventArgs = Avalonia.Controls.SelectionChangedEventArgs;
+using WpfAvaloniaHost = SteelsCAM.CadCam.Directx2D.WpfAvaloniaHost;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
@@ -435,7 +440,7 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		}
 	}
 
-	public double DistanceBwShapes => double.Parse(txtDistanceBetweenShapes.Text);
+	public double DistanceBwShapes => ReadNumber(txtDistanceBetweenShapes.Text).Value;
 
 	public double CuttingOffset => double.Parse(txtCuttingOffset.Text);
 
@@ -598,20 +603,194 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		}
 	}
 
+	private readonly SheetSizeSettings sheetSizeSettings;
+	private readonly SheetMarginSettings sheetMarginSettings;
+	private readonly BevelSettings bevelSettings;
+	private readonly SimulationSettings simulationSettings;
+	private readonly ToleranceSettings toleranceSettings;
+	private readonly FileNamingSettings fileNamingSettings;
+	private readonly LeadInOutSettings leadInOutSettings;
+	private readonly ObjectSnapSettings objectSnapSettings;
+	private Av.CheckBox cbVertexSnapPoint => objectSnapSettings.cbVertexSnapPoint;
+	private Av.CheckBox cbMidSnapPoint => objectSnapSettings.cbMidSnapPoint;
+	private Av.CheckBox cbIntersectSnapPoint => objectSnapSettings.cbIntersectSnapPoint;
+	private Av.CheckBox cbCenterSnapPoint => objectSnapSettings.cbCenterSnapPoint;
+	private Av.CheckBox cbQuadrantSnapPoint => objectSnapSettings.cbQuadrantSnapPoint;
+	private Av.CheckBox cbDivisionSnapPoint => objectSnapSettings.cbDivisionSnapPoint;
+	private Av.CheckBox cbPerpendicularSnapPoint => objectSnapSettings.cbPerpendicularSnapPoint;
+	private Av.CheckBox cbTangentSnapPoint => objectSnapSettings.cbTangentSnapPoint;
+	private Av.CheckBox cbNearestSnapPoint => objectSnapSettings.cbNearestSnapPoint;
+	private Av.CheckBox cbNodeSnapPoint => objectSnapSettings.cbNodeSnapPoint;
+	private Av.CheckBox cbTemporaryTrackSnapPoint => objectSnapSettings.cbTemporaryTrackSnapPoint;
+	private Av.CheckBox cbExtensionSnapPoint => objectSnapSettings.cbExtensionSnapPoint;
+	private Av.RadioButton rbAutomatic => objectSnapSettings.rbAutomatic;
+	private Av.RadioButton rbShiftToAcquire => objectSnapSettings.rbShiftToAcquire;
+	private Av.RadioButton rbTrackOrthogonalOnly => objectSnapSettings.rbTrackOrthogonalOnly;
+	private Av.RadioButton rbTrackAllPolarAngles => objectSnapSettings.rbTrackAllPolarAngles;
+	private Av.TextBox txtPolarDistance => objectSnapSettings.txtPolarDistance;
+	private Av.TextBox txtIncrementAngle => objectSnapSettings.txtIncrementAngle;
+	private Av.ListBox lbIncrementTrackAngles => objectSnapSettings.lbIncrementTrackAngles;
+	private Av.ColorPicker cpSnapPointColor => objectSnapSettings.cpSnapPointColor;
+	private Av.ColorPicker cpAcquiredSnapPointColor => objectSnapSettings.cpAcquiredSnapPointColor;
+	private Av.ColorPicker cpTrackLineColor => objectSnapSettings.cpTrackLineColor;
+	private UcLeadSettings leadSettings => leadInOutSettings.leadSettings;
+	private Av.CheckBox chkUseOffsetFromDatabase => leadInOutSettings.chkUseOffsetFromDatabase;
+	private Av.CheckBox chkAllowLeadInOutPointOutsideCanvas => leadInOutSettings.chkAllowLeadInOutPointOutsideCanvas;
+	private Av.CheckBox chkZeroLeadInOut => leadInOutSettings.chkZeroLeadInOut;
+	private Av.CheckBox chkManualLeadInput => leadInOutSettings.chkManualLeadInput;
+	private Av.CheckBox chkUseLeadSettingsFromDB => leadInOutSettings.chkUseLeadSettingsFromDB;
+	private Av.TextBox txtCuttingOffset => leadInOutSettings.txtCuttingOffset;
+	private Av.NumericUpDown udLeadThickness => leadInOutSettings.udLeadThickness;
+	private readonly OuterCuttingStrategySettings outerCuttingStrategySettings;
+	private readonly InnerCuttingStrategySettings innerCuttingStrategySettings;
+	private readonly Av.UserControl[] avaloniaSettingsPages;
+	private Av.RadioButton rbtnOuterStrategy1 => outerCuttingStrategySettings.rbtnOuterStrategy1;
+	private Av.RadioButton rbtnOuterStrategy2 => outerCuttingStrategySettings.rbtnOuterStrategy2;
+	private Av.RadioButton rbtnOuterStrategy3 => outerCuttingStrategySettings.rbtnOuterStrategy3;
+	private Av.RadioButton rbtnOuterStrategy4 => outerCuttingStrategySettings.rbtnOuterStrategy4;
+	private Av.RadioButton rbOuterXPlusYPlus => outerCuttingStrategySettings.rbOuterXPlusYPlus;
+	private Av.RadioButton rbOuterXPlusYMinus => outerCuttingStrategySettings.rbOuterXPlusYMinus;
+	private Av.RadioButton rbOuterXMinusYPlus => outerCuttingStrategySettings.rbOuterXMinusYPlus;
+	private Av.RadioButton rbOuterXMinusYMinus => outerCuttingStrategySettings.rbOuterXMinusYMinus;
+	private Av.RadioButton rbtnInnerStrategy1 => innerCuttingStrategySettings.rbtnInnerStrategy1;
+	private Av.RadioButton rbtnInnerStrategy2 => innerCuttingStrategySettings.rbtnInnerStrategy2;
+	private Av.RadioButton rbtnInnerStrategy3 => innerCuttingStrategySettings.rbtnInnerStrategy3;
+	private Av.RadioButton rbtnInnerStrategy4 => innerCuttingStrategySettings.rbtnInnerStrategy4;
+	private Av.RadioButton rbtnInnerStrategy5 => innerCuttingStrategySettings.rbtnInnerStrategy5;
+	private Av.RadioButton rbInnerXPlusYPlus => innerCuttingStrategySettings.rbInnerXPlusYPlus;
+	private Av.RadioButton rbInnerXPlusYMinus => innerCuttingStrategySettings.rbInnerXPlusYMinus;
+	private Av.RadioButton rbInnerXMinusYPlus => innerCuttingStrategySettings.rbInnerXMinusYPlus;
+	private Av.RadioButton rbInnerXMinusYMinus => innerCuttingStrategySettings.rbInnerXMinusYMinus;
+	private Av.StackPanel pnlCommonCutStrategy => outerCuttingStrategySettings.pnlCommonCutStrategy;
+	private Av.RadioButton rbtnPartCut => outerCuttingStrategySettings.rbtnPartCut;
+	private Av.RadioButton rbtnSliceCut => outerCuttingStrategySettings.rbtnSliceCut;
+	private Av.CheckBox chkGenerateLeadOppositeToCuttingStrategy => outerCuttingStrategySettings.chkGenerateLeadOppositeToCuttingStrategy;
+	private Av.TextBox txtWorkDistance => bevelSettings.txtWorkDistance;
+	private Av.CheckBox chkHeightControl => bevelSettings.chkHeightControl;
+	private Av.CheckBox chkShowTopBevelObjects => bevelSettings.chkShowTopBevelObjects;
+	private Av.CheckBox chkShowSideBevelObjects => bevelSettings.chkShowSideBevelObjects;
+	private Av.CheckBox chkShowBottomBevelObjects => bevelSettings.chkShowBottomBevelObjects;
+	private Av.CheckBox chkFillPartsWithColor => bevelSettings.chkFillPartsWithColor;
+	private Av.RadioButton chkNewTorchType => bevelSettings.chkNewTorchType;
+	private Av.RadioButton chkOldTorchType => bevelSettings.chkOldTorchType;
+	private Av.ComboBox cmbSimulationKurf => simulationSettings.cmbSimulationKurf;
+	private Av.TextBox txtEssiTolerance => simulationSettings.txtEssiTolerance;
+	private Av.Grid grdPipeFields => simulationSettings.grdPipeFields;
+	private Av.TextBox txtCAxis => simulationSettings.txtCAxis;
+	private Av.TextBox txtDAxisMinvalue => simulationSettings.txtDAxisMinvalue;
+	private Av.TextBox txtDAxisMaxvalue => simulationSettings.txtDAxisMaxvalue;
+	private Av.TextBox txtSegmentLength => simulationSettings.txtSegmentLength;
+	private Av.TextBox txtDAIBValue => simulationSettings.txtDAIBValue;
+	private Av.CheckBox chkMergeLinesHavingSameDangle => simulationSettings.chkMergeLinesHavingSameDangle;
+	private Av.TextBox txtConvertToArcsTolerance => toleranceSettings.txtConvertToArcsTolerance;
+	private Av.TextBox txtDetectErrorTolerance => toleranceSettings.txtDetectErrorTolerance;
+	private Av.TextBox txtReduceNodesTolerance => toleranceSettings.txtReduceNodesTolerance;
+	private Av.CheckBox chkAddNumberCounterForFileName => fileNamingSettings.chkAddNumberCounterForFileName;
+	private Av.CheckBox chkExcludeFirstfileFromCounting => fileNamingSettings.chkExcludeFirstfileFromCounting;
+	private Av.TextBox txtFileCounter => fileNamingSettings.txtFileCounter;
+	private Av.TextBox txtSymbolBetweenFileNameAndNumber => fileNamingSettings.txtSymbolBetweenFileNameAndNumber;
+	private Av.TextBlock tbkInvalidFileNameChar => fileNamingSettings.tbkInvalidFileNameChar;
+	private Uc3DPartPreview uc3DPartPreview => sheetSizeSettings.uc3DPartPreview;
+	private SheetComboBox cmbMachine => sheetSizeSettings.cmbMachine;
+	private SheetComboBox cmbMateril => sheetSizeSettings.cmbMateril;
+	private SheetComboBox cmbMaterilType => sheetSizeSettings.cmbMaterilType;
+	private SheetComboBox cmbThickness => sheetSizeSettings.cmbThickness;
+	private SheetTextBox txtSheetWidth => sheetSizeSettings.txtSheetWidth;
+	private SheetTextBox txtSheetHeight => sheetSizeSettings.txtSheetHeight;
+	private SheetTextBox txtSheetTopMargin => sheetMarginSettings.txtSheetTopMargin;
+	private SheetTextBox txtSheetBottomMargin => sheetMarginSettings.txtSheetBottomMargin;
+	private SheetTextBox txtSheetLeftMargin => sheetMarginSettings.txtSheetLeftMargin;
+	private SheetTextBox txtSheetRightMargin => sheetMarginSettings.txtSheetRightMargin;
+	private SheetTextBox txtDistanceBetweenShapes => sheetMarginSettings.txtDistanceBetweenShapes;
+
 	public UcOptionDialog()
 	{
 		InitializeComponent();
-		foreach (Image diagram in new[] { imgStretegy, imgInnerStretegy, imgInnerStrategyIcon })
+		sheetSizeSettings = new SheetSizeSettings();
+		sheetMarginSettings = new SheetMarginSettings();
+		sheetSizeSettingsHost.Child = new WpfAvaloniaHost(sheetSizeSettings, focusableContent: true);
+		sheetMarginSettingsHost.Child = new WpfAvaloniaHost(sheetMarginSettings, focusableContent: true);
+		bevelSettings = new BevelSettings();
+		bevelSettingsHost.Child = new WpfAvaloniaHost(bevelSettings, focusableContent: true);
+		simulationSettings = new SimulationSettings();
+		simulationSettingsHost.Child = new WpfAvaloniaHost(simulationSettings, focusableContent: true);
+		toleranceSettings = new ToleranceSettings();
+		toleranceSettingsHost.Child = new WpfAvaloniaHost(toleranceSettings, focusableContent: true);
+		fileNamingSettings = new FileNamingSettings();
+		fileNamingSettingsHost.Child = new WpfAvaloniaHost(fileNamingSettings, focusableContent: true);
+		objectSnapSettings = new ObjectSnapSettings();
+		objectSnapSettingsHost.Child = new WpfAvaloniaHost(objectSnapSettings, focusableContent: true);
+		objectSnapSettings.btnAddAngle.Click += btnAddAngle_Click;
+		objectSnapSettings.btnDeleteAngle.Click += btnDeleteAngle_Click;
+		cpBGColorGallery.SelectedColorChanged += SnapBackgroundColorChanged;
+		leadInOutSettings = new LeadInOutSettings();
+		leadInOutSettingsHost.Child = new WpfAvaloniaHost(leadInOutSettings, focusableContent: true);
+		chkUseOffsetFromDatabase.IsCheckedChanged += chkUseOffsetFromDatabase_Unchecked;
+		chkZeroLeadInOut.IsCheckedChanged += chkZeroLeadInOut_Checked;
+		chkManualLeadInput.IsCheckedChanged += chkManualLeadInput_Checked;
+		chkUseLeadSettingsFromDB.IsCheckedChanged += chkUseLeadSettingsFromDB_Unchecked;
+		outerCuttingStrategySettings = new OuterCuttingStrategySettings();
+		outerCuttingStrategySettingsHost.Child = new WpfAvaloniaHost(outerCuttingStrategySettings, focusableContent: true);
+		innerCuttingStrategySettings = new InnerCuttingStrategySettings();
+		innerCuttingStrategySettingsHost.Child = new WpfAvaloniaHost(innerCuttingStrategySettings, focusableContent: true);
+		avaloniaSettingsPages = [sheetSizeSettings, sheetMarginSettings, bevelSettings, simulationSettings,
+			toleranceSettings, fileNamingSettings, leadInOutSettings, outerCuttingStrategySettings, innerCuttingStrategySettings, objectSnapSettings];
+		chkFillPartsWithColor.IsCheckedChanged += (sender, args) =>
 		{
-			diagram.Loaded += ThemeIcon.Loaded;
-			diagram.Unloaded += ThemeIcon.Unloaded;
-		}
+			if (chkFillPartsWithColor.IsChecked == true)
+				chkFillPartsWithColor_Checked(sender, new RoutedEventArgs());
+			else
+				chkFillPartsWithColor_Unchecked(sender, new RoutedEventArgs());
+		};
+		txtSymbolBetweenFileNameAndNumber.AddHandler(Av.TextBox.TextInputEvent,
+			txtSymbolBetweenFileNameAndNumber_PreviewTextInput, Avalonia.Interactivity.RoutingStrategies.Tunnel);
+		cmbMachine.SelectionChanged += cmbMachine_SelectionChanged;
+		cmbMateril.SelectionChanged += cmbMateril_SelectionChanged;
+		cmbMaterilType.SelectionChanged += cmbMaterilType_SelectionChanged;
+		cmbThickness.SelectionChanged += cmbThickness_SelectionChanged;
+		txtSheetWidth.TextChanging += SheetSizeChanged;
+		txtSheetHeight.TextChanging += SheetSizeChanged;
+		sheetSizeSettings.btnSheetStock.Click += (sender, _) => btnSheetStock_Click(sender, new RoutedEventArgs());
+		sheetSizeSettings.btnImportDxf.Click += (sender, _) => btnImportDxf_Click(sender, new RoutedEventArgs());
+		RefreshAvaloniaSettingsTheme(this, EventArgs.Empty);
+		Loaded += (_, _) => AppTheme.Changed += RefreshAvaloniaSettingsTheme;
+		Unloaded += (_, _) => AppTheme.Changed -= RefreshAvaloniaSettingsTheme;
 		txtSheetHeight.Text = double_0.ToString();
 		txtSheetWidth.Text = double_1.ToString();
 		SheetHeight = double_0;
 		SheetWidth = double_1;
-		method_35();
 		DataContext = this;
+	}
+
+	private void RefreshAvaloniaSettingsTheme(object sender, EventArgs args)
+	{
+		foreach (var page in avaloniaSettingsPages)
+			DialogHelper.ApplyThemeResources(page, TryFindResource);
+		if (autosaveWorkspace)
+		{
+			DialogHelper.ApplyThemeResources(cpSnapPointColor, TryFindResource);
+			DialogHelper.ApplyThemeResources(cpAcquiredSnapPointColor, TryFindResource);
+			DialogHelper.ApplyThemeResources(cpTrackLineColor, TryFindResource);
+		}
+		uc3DPartPreview.RefreshTheme(TryFindResource);
+	}
+
+	public override void SetLanguangeDictionary()
+	{
+		base.SetLanguangeDictionary();
+		foreach (var page in avaloniaSettingsPages)
+			DialogHelper.ApplyLocalizedResources(page, "ucoptiondialog");
+		leadSettings.RefreshLanguage();
+		if (autosaveWorkspace)
+		{
+			DialogHelper.ApplyLocalizedResources(cpSnapPointColor, "ucoptiondialog");
+			DialogHelper.ApplyLocalizedResources(cpAcquiredSnapPointColor, "ucoptiondialog");
+			DialogHelper.ApplyLocalizedResources(cpTrackLineColor, "ucoptiondialog");
+		}
+		simulationSettings.Resources["MergeSameDAngle"] = SteelsCAM.Localization.LocalizedText.Get("Cam.MergeSameDAngle");
+		fileNamingSettings.Resources["InvalidText"] = SteelsCAM.Localization.LocalizedText.Get("Common.InvalidText");
+		if (cmbSimulationKurf.Items.FirstOrDefault() is Av.ComboBoxItem actualKerf)
+			actualKerf.Content = simulationSettings.Resources["Real"];
 	}
 
 	private void method_0()
@@ -635,7 +814,6 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		txtSheetWidth.Text = SheetWidth.ToString(CultureInfo.InvariantCulture);
 		txtSheetHeight.Text = SheetHeight.ToString(CultureInfo.InvariantCulture);
 		cmbLanguage.SelectionChanged += cmbLanguage_SelectionChanged;
-		method_33();
 		method_2();
 		method_41();
 		_CanGenerate3DSheet = true;
@@ -724,7 +902,7 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 				break;
 			case CommonEnums.OptionDialogTabs.OuterCuttingPathStrategy:
 				tabOuterCuttingPathStrategy.Visibility = Visibility.Visible;
-				pnlCommonCutStrategy.Visibility = Visibility.Collapsed;
+				pnlCommonCutStrategy.IsVisible = false;
 				break;
 			case CommonEnums.OptionDialogTabs.InnerCuttingPathStrategy:
 				tabInnerCuttingPathStrategy.Visibility = Visibility.Visible;
@@ -740,7 +918,7 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 				break;
 			case CommonEnums.OptionDialogTabs.CuttingPathStrategyWithCommonCut:
 				tabOuterCuttingPathStrategy.Visibility = Visibility.Visible;
-				pnlCommonCutStrategy.Visibility = Visibility.Visible;
+				pnlCommonCutStrategy.IsVisible = true;
 				break;
 			case CommonEnums.OptionDialogTabs.All:
 				method_1(Visibility.Visible);
@@ -770,6 +948,18 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 	public void MakeTabDisableForInput(int int_0)
 	{
 		TabItem tabItem = tabControl.Items[int_0] as TabItem;
+		if (tabItem == tabSheetSize)
+		{
+			foreach (var field in new Avalonia.Controls.Control[] { txtSheetWidth, txtSheetHeight, cmbMachine, cmbMateril, cmbMaterilType, cmbThickness })
+				field.IsEnabled = false;
+			return;
+		}
+		if (tabItem == tabSheetMargins)
+		{
+			foreach (var field in new[] { txtSheetTopMargin, txtSheetBottomMargin, txtSheetLeftMargin, txtSheetRightMargin, txtDistanceBetweenShapes })
+				field.IsEnabled = false;
+			return;
+		}
 		foreach (System.Windows.Controls.TextBox item in smethod_0<System.Windows.Controls.TextBox>(tabItem.Content as DependencyObject))
 		{
 			item.IsEnabled = false;
@@ -791,6 +981,9 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 
 	public bool TrySaveAllConfig()
 	{
+		if (!ValidateSheetMargins())
+			return false;
+
 		if (!Configuration.TryCommitSettings(() =>
 		{
 			Configuration draft = Configuration.Clone();
@@ -847,7 +1040,7 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 			cmbSimulationKurf.SelectedIndex = 0;
 			return;
 		}
-		foreach (ComboBoxItem item in (IEnumerable)cmbSimulationKurf.Items)
+		foreach (Av.ComboBoxItem item in cmbSimulationKurf.Items)
 		{
 			if (item.Content.ToString() == configuration_0.SimulationKerf.ToString())
 			{
@@ -860,13 +1053,12 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 	private void method_3()
 	{
 		cmbSimulationKurf.Items.Clear();
-		ComboBoxItem comboBoxItem = new ComboBoxItem();
-		comboBoxItem.SetResourceReference(ContentControl.ContentProperty, "Real");
+		var comboBoxItem = new Av.ComboBoxItem { Content = simulationSettings.Resources["Real"] };
 		cmbSimulationKurf.Items.Add(comboBoxItem);
 		CommonEnums.eMeasurementUnit eMeasurementUnit_ = (CommonEnums.eMeasurementUnit)Enum.Parse(typeof(CommonEnums.eMeasurementUnit), cmbMeasurementUnit.SelectedItem.ToString());
 		for (int i = 1; i < 6; i++)
 		{
-			ComboBoxItem comboBoxItem2 = new ComboBoxItem();
+			var comboBoxItem2 = new Av.ComboBoxItem();
 			comboBoxItem2.Content = ShapeHelper.GetConvertedSimulationKerf(i, eMeasurementUnit_).ToString();
 			cmbSimulationKurf.Items.Add(comboBoxItem2);
 		}
@@ -910,15 +1102,15 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 			configuration.UseLeadSettingsFromDatabase = true;
 			configuration.DoNotShowUseManualLeadInLeadOutSettingsWarning = bool_5;
 			configuration.UseManualLeadInLeadOutSettings = chkManualLeadInput.IsChecked.Value;
-			configuration.LeadInOutThickness = udLeadThickness.Value.Value;
+			configuration.LeadInOutThickness = (double?)udLeadThickness.Value ?? configuration.LeadInOutThickness;
 		}
-		configuration.SheetLeftMargin = Convert.ToDouble(txtSheetLeftMargin.Text);
-		configuration.SheetTopMargin = Convert.ToDouble(txtSheetTopMargin.Text);
-		configuration.SheetRightMargin = Convert.ToDouble(txtSheetRightMargin.Text);
-		configuration.SheetBottomMargin = Convert.ToDouble(txtSheetBottomMargin.Text);
-		configuration.DistanceBetweenShapes = Convert.ToDouble(txtDistanceBetweenShapes.Text);
-		configuration.SheetWidth = Convert.ToDouble(txtSheetWidth.Text);
-		configuration.SheetHeight = Convert.ToDouble(txtSheetHeight.Text);
+		configuration.SheetLeftMargin = ReadNumber(txtSheetLeftMargin.Text).Value;
+		configuration.SheetTopMargin = ReadNumber(txtSheetTopMargin.Text).Value;
+		configuration.SheetRightMargin = ReadNumber(txtSheetRightMargin.Text).Value;
+		configuration.SheetBottomMargin = ReadNumber(txtSheetBottomMargin.Text).Value;
+		configuration.DistanceBetweenShapes = ReadNumber(txtDistanceBetweenShapes.Text).Value;
+		configuration.SheetWidth = SheetWidth;
+		configuration.SheetHeight = SheetHeight;
 		if (chkUseOffsetFromDatabase.IsChecked == true)
 		{
 			configuration.CuttingOffset = txtCuttingOffset.Text.Trim().ConvertToDoubleSafe();
@@ -1034,9 +1226,9 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		configuration.ToolPathColor = cpToolPathColorGallery.SelectedColor ?? configuration.ToolPathColor;
 		configuration.RemnantColor = cpRemnantColorGallery.SelectedColor ?? configuration.RemnantColor;
 		configuration.InvalidRemnantColor = cpInvalidRemnantColorGallery.SelectedColor ?? configuration.InvalidRemnantColor;
-		configuration.SnapPointColor = cpSnapPointColorGallery.SelectedColor ?? configuration.SnapPointColor;
-		configuration.AcquiredSnapPointColor = cpAcquiredSnapPointColorGallery.SelectedColor ?? configuration.AcquiredSnapPointColor;
-		configuration.TrackLineColor = cpTrackLineColorGallery.SelectedColor ?? configuration.TrackLineColor;
+		configuration.SnapPointColor = ReadPickerColor(cpSnapPointColor);
+		configuration.AcquiredSnapPointColor = ReadPickerColor(cpAcquiredSnapPointColor);
+		configuration.TrackLineColor = ReadPickerColor(cpTrackLineColor);
 		configuration.LeadInColor = cpLeadInColorGallery.SelectedColor ?? configuration.LeadInColor;
 		configuration.LeadOutColor = cpLeadOutColorGallery.SelectedColor ?? configuration.LeadOutColor;
 		configuration.DimensionColor = cpDimensionColorGallery.SelectedColor ?? configuration.DimensionColor;
@@ -1093,7 +1285,7 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		configuration.PdfExportSettings.IsAddNumberCounterForFileName = chkAddNumberCounterForFileName.IsChecked ?? true;
 		configuration.PdfExportSettings.IsExcludeFirstFileFromCounting = chkExcludeFirstfileFromCounting.IsChecked ?? false;
 		configuration.PdfExportSettings.FileCounterV7 = (string.IsNullOrEmpty(txtFileCounter.Text.Trim()) ? 1 : (Convert.ToInt32(txtFileCounter.Text.Trim()).Equals(0) ? 1 : Convert.ToInt32(txtFileCounter.Text.Trim())));
-		configuration.PdfExportSettings.SymbolBetweenFileNameAndNumber = txtSymbolBetweenFileNameAndNumber.Text.Trim();
+		configuration.PdfExportSettings.SymbolBetweenFileNameAndNumber = txtSymbolBetweenFileNameAndNumber.Text?.Trim() ?? string.Empty;
 		configuration.ExcelExportSettings = PdfExportSettings.GetDefaultPdfExportSettings();
 		configuration.ExcelExportSettings.IsFillColorAllowed = chbExIsFillColorAllowed.IsChecked ?? false;
 		configuration.ExcelExportSettings.IsDrawToolPathAllowed = chbExIsDrawToolPathAllowed.IsChecked ?? false;
@@ -1165,7 +1357,7 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		}
 		double cuttingOffset = configuration.CuttingOffset;
 		double result = 0.0;
-		object content = (cmbSimulationKurf.SelectedItem as ComboBoxItem).Content;
+		object content = (cmbSimulationKurf.SelectedItem as Av.ComboBoxItem).Content;
 		bool flag = double.TryParse(content.ToString(), out result);
 		configuration.SimulationKerf = (flag ? result : cuttingOffset);
 		configuration.SimulationKerfIsReal = !flag;
@@ -1224,7 +1416,7 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 			configuration_0.UseLeadSettingsFromDatabase = true;
 		}
 		chkUseLeadSettingsFromDB.IsChecked = configuration_0.UseLeadSettingsFromDatabase;
-		udLeadThickness.Value = configuration_0.LeadInOutThickness;
+		udLeadThickness.Value = (decimal)configuration_0.LeadInOutThickness;
 		txtCuttingOffset.Text = Convert.ToString(configuration_0.CuttingOffset);
 		txtCuttingOffset.IsEnabled = !configuration_0.UseOffsetFromDatabase;
 		txtDAIBValue.Text = configuration_0.DAngleIncreaseByValue.ToString();
@@ -1320,9 +1512,9 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		cpToolPathColorGallery.SelectedColor = configuration_0.ToolPathColor;
 		cpRemnantColorGallery.SelectedColor = configuration_0.RemnantColor;
 		cpInvalidRemnantColorGallery.SelectedColor = configuration_0.InvalidRemnantColor;
-		cpSnapPointColorGallery.SelectedColor = configuration_0.SnapPointColor;
-		cpTrackLineColorGallery.SelectedColor = configuration_0.TrackLineColor;
-		cpAcquiredSnapPointColorGallery.SelectedColor = configuration_0.AcquiredSnapPointColor;
+		cpSnapPointColor.Color = ToPickerColor(configuration_0.SnapPointColor);
+		cpTrackLineColor.Color = ToPickerColor(configuration_0.TrackLineColor);
+		cpAcquiredSnapPointColor.Color = ToPickerColor(configuration_0.AcquiredSnapPointColor);
 		cpLeadInColorGallery.SelectedColor = configuration_0.LeadInColor;
 		cpLeadOutColorGallery.SelectedColor = configuration_0.LeadOutColor;
 		cpDimensionColorGallery.SelectedColor = configuration_0.DimensionColor;
@@ -1490,9 +1682,8 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		chkZeroLeadInOut.IsChecked = configuration_0.PipeZeroLeadInOut;
 		if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam))
 		{
-			System.Windows.Controls.CheckBox checkBox = chkZeroLeadInOut;
-			grdPipeFields.Visibility = Visibility.Visible;
-			checkBox.Visibility = Visibility.Visible;
+			grdPipeFields.IsVisible = true;
+			chkZeroLeadInOut.IsVisible = true;
 			method_37(!(chkZeroLeadInOut.IsChecked ?? true));
 		}
 		txtConvertToArcsTolerance.Text = configuration_0.ConvertToArcsTolerance.ToString();
@@ -1501,83 +1692,6 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		if (flag)
 		{
 			Configuration.Save(configuration_0);
-		}
-	}
-
-	private void method_7()
-	{
-		MaterialMaster materialMaster = new MaterialMaster();
-		DataSet dataSet = materialMaster.LoadAllRecords();
-		if (dataSet != null && dataSet.Tables.Count != 0)
-		{
-			cmbMateril.DataContext = null;
-			cmbMateril.ItemsSource = null;
-			cmbMateril.Items.Clear();
-			cmbMateril.DataContext = dataSet;
-			cmbMateril.SetBinding(ItemsControl.ItemsSourceProperty, new System.Windows.Data.Binding
-			{
-				Source = dataSet.Tables[0]
-			});
-			cmbMateril.DisplayMemberPath = "MaterialName";
-			cmbMateril.SelectedValuePath = "MaterialId";
-			if (Configuration.GetConfiguration().MaterialId == 0)
-			{
-				cmbMateril.SelectedIndex = 0;
-			}
-			else
-			{
-				cmbMateril.SelectedValue = Configuration.GetConfiguration().MaterialId;
-			}
-			int int_ = Convert.ToInt32(cmbMateril.SelectedValue);
-			method_8(int_);
-		}
-	}
-
-	private void method_8(int int_0)
-	{
-		MaterialType materialType = new MaterialType();
-		DataSet dataSet = materialType.FetchByMaterialID(int_0);
-		if (dataSet != null && dataSet.Tables.Count > 0)
-		{
-			cmbMaterilType.SetBinding(ItemsControl.ItemsSourceProperty, new System.Windows.Data.Binding
-			{
-				Source = dataSet.Tables[0]
-			});
-			cmbMaterilType.DisplayMemberPath = "MaterialTypeName";
-			cmbMaterilType.SelectedValuePath = "MaterialTypeId";
-			if (Configuration.GetConfiguration().MaterialTypeId == 0)
-			{
-				cmbMaterilType.SelectedIndex = 0;
-			}
-			else
-			{
-				cmbMaterilType.SelectedValue = Configuration.GetConfiguration().MaterialTypeId;
-			}
-			method_9();
-		}
-	}
-
-	private void method_9()
-	{
-		int int_ = Convert.ToInt32(cmbMaterilType.SelectedValue);
-		MaterialThickness materialThickness = new MaterialThickness();
-		DataSet dataSet = materialThickness.FetchByMaterialTypeID(int_);
-		if (dataSet != null && dataSet.Tables.Count != 0)
-		{
-			cmbThickness.SetBinding(ItemsControl.ItemsSourceProperty, new System.Windows.Data.Binding
-			{
-				Source = dataSet.Tables[0]
-			});
-			cmbThickness.DisplayMemberPath = "Thickness";
-			cmbThickness.SelectedValuePath = "MaterialThicknessId";
-			if (Configuration.GetConfiguration().MaterialThicknessId == 0)
-			{
-				cmbThickness.SelectedIndex = 0;
-			}
-			else
-			{
-				cmbThickness.SelectedValue = Configuration.GetConfiguration().MaterialThicknessId;
-			}
 		}
 	}
 
@@ -1673,15 +1787,6 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		method_2();
 	}
 
-	private bool method_14()
-	{
-		if (Validation.GetErrors(txtSheetHeight).Count <= 0)
-		{
-			return Validation.GetErrors(txtSheetWidth).Count <= 0;
-		}
-		return false;
-	}
-
 	private void btnNext_Click(object sender, RoutedEventArgs e)
 	{
 		method_15(tabControl.SelectedIndex, bool_16: true);
@@ -1748,11 +1853,9 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 			return true;
 		}
 		object obj = tabControl.Items[int_0];
-		if (obj != null && obj == tabSheetSize)
-		{
+		if (obj == tabSheetSize)
 			return method_17();
-		}
-		return true;
+		return obj != tabSheetMargins || ValidateSheetMargins();
 	}
 
 	private bool method_17()
@@ -1781,16 +1884,28 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 			Common.ShowMessage(string.Format("{0} {1}", FindResource("Thickness").ToString(), FindResource("Required").ToString()), CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
 			return false;
 		}
-		if (double.TryParse(txtSheetWidth.Text, out double width) && width > 0 && width < double.PositiveInfinity &&
-			double.TryParse(txtSheetHeight.Text, out double height) && height > 0 && height < double.PositiveInfinity)
-		{
+		if (ReadSheetDimension(txtSheetWidth).Valid && ReadSheetDimension(txtSheetHeight).Valid)
 			return true;
-		}
-		string message = Configuration.GetConfiguration().CurrentLanguage == CommonEnums.eLanguare.Turkey
-			? "Sac genişliği ve yüksekliği için pozitif bir sayı girin."
-			: "Enter a positive number for the sheet width and height.";
-		Common.ShowMessage(message, CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+		Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_PROPERTY_VALUE_MESSAGE"),
+			CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
 		return false;
+	}
+
+	private bool ValidateSheetMargins()
+	{
+		foreach (var field in new[] { txtSheetTopMargin, txtSheetBottomMargin, txtSheetLeftMargin, txtSheetRightMargin, txtDistanceBetweenShapes })
+		{
+			bool valid = ReadNumber(field.Text).Valid;
+			field.Classes.Set("invalid", !valid);
+			if (!valid)
+			{
+				tabSheetMargins.IsSelected = true;
+				DialogHelper.ReportInvalidNumber(field);
+				return false;
+			}
+		}
+		return true;
 	}
 
 	private bool method_18()
@@ -1875,7 +1990,7 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		}
 	}
 
-	private void cmbMachine_SelectionChanged(object sender, SelectionChangedEventArgs e)
+	private void cmbMachine_SelectionChanged(object sender, SheetSelectionChangedEventArgs e)
 	{
 		if (CurrentMachineId >= 0)
 		{
@@ -1884,7 +1999,7 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		cmbMateril.SelectedIndex = 0;
 	}
 
-	private void cmbMateril_SelectionChanged(object sender, SelectionChangedEventArgs e)
+	private void cmbMateril_SelectionChanged(object sender, SheetSelectionChangedEventArgs e)
 	{
 		if (CurrentMaterialId >= 0)
 		{
@@ -1893,7 +2008,7 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		cmbMaterilType.SelectedIndex = 0;
 	}
 
-	private void cmbMaterilType_SelectionChanged(object sender, SelectionChangedEventArgs e)
+	private void cmbMaterilType_SelectionChanged(object sender, SheetSelectionChangedEventArgs e)
 	{
 		if (CurrentMaterialId >= 0 && CurrentMaterialTypeId >= 0)
 		{
@@ -1915,7 +2030,7 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		}
 	}
 
-	private void cmbThickness_SelectionChanged(object sender, SelectionChangedEventArgs e)
+	private void cmbThickness_SelectionChanged(object sender, SheetSelectionChangedEventArgs e)
 	{
 		if (cmbThickness.SelectedValue != null)
 		{
@@ -1979,7 +2094,7 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		SetLanguangeDictionary();
 	}
 
-	private void chkUseLeadSettingsFromDB_Unchecked(object sender, RoutedEventArgs e)
+	private void chkUseLeadSettingsFromDB_Unchecked(object sender, Avalonia.Interactivity.RoutedEventArgs e)
 	{
 		Configuration configuration = Configuration.GetConfiguration();
 		bool flag = chkUseLeadSettingsFromDB.IsChecked == false;
@@ -1994,7 +2109,7 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		}
 	}
 
-	private void chkUseOffsetFromDatabase_Unchecked(object sender, RoutedEventArgs e)
+	private void chkUseOffsetFromDatabase_Unchecked(object sender, Avalonia.Interactivity.RoutedEventArgs e)
 	{
 		if (cmbThickness.SelectedValue == null)
 		{
@@ -2008,20 +2123,20 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 				DialogResult dialogResult = Common.ShowMessage(obj.ToString(), CustomResourceManager.GetUIMessage("Warning"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 				if (dialogResult == DialogResult.Cancel)
 				{
-					chkUseOffsetFromDatabase.Unchecked -= chkUseOffsetFromDatabase_Unchecked;
+					chkUseOffsetFromDatabase.IsCheckedChanged -= chkUseOffsetFromDatabase_Unchecked;
 					chkUseOffsetFromDatabase.IsChecked = false;
-					chkUseOffsetFromDatabase.Unchecked += chkUseOffsetFromDatabase_Unchecked;
+					chkUseOffsetFromDatabase.IsCheckedChanged += chkUseOffsetFromDatabase_Unchecked;
 				}
 				else
 				{
 					txtCuttingOffset.IsEnabled = true;
-					txtCuttingOffset.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#A6E3C1"));
+					txtCuttingOffset.Classes.Set("manual-kerf", true);
 				}
 			}
 			else
 			{
 				txtCuttingOffset.IsEnabled = true;
-				txtCuttingOffset.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#A6E3C1"));
+				txtCuttingOffset.Classes.Set("manual-kerf", true);
 			}
 		}
 		else
@@ -2029,7 +2144,7 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 			MaterialThickness materialThickness = new MaterialThickness();
 			txtCuttingOffset.Text = materialThickness.GetOffSetValueByThicknessIdAndTypeId(Convert.ToInt32(cmbMaterilType.SelectedValue), Convert.ToInt32(cmbThickness.SelectedValue)).ToString();
 			txtCuttingOffset.IsEnabled = false;
-			txtCuttingOffset.Background = Brushes.White;
+			txtCuttingOffset.Classes.Set("manual-kerf", false);
 		}
 	}
 
@@ -2075,11 +2190,11 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 			}
 			if (chkUseOffsetFromDatabase.IsChecked == true)
 			{
-				chkUseOffsetFromDatabase_Unchecked(chkUseOffsetFromDatabase, e);
+				chkUseOffsetFromDatabase_Unchecked(chkUseOffsetFromDatabase, null);
 			}
 			if (chkUseLeadSettingsFromDB.IsChecked == true)
 			{
-				chkUseLeadSettingsFromDB_Unchecked(chkUseLeadSettingsFromDB, e);
+				chkUseLeadSettingsFromDB_Unchecked(chkUseLeadSettingsFromDB, null);
 			}
 			List<UsedPortionTool> list = new List<UsedPortionTool>();
 			if (stockSheetInfo_0 is StockUsedSheetInfo)
@@ -2344,147 +2459,6 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		bitmapEncoder_0.Save(stream);
 	}
 
-	private void method_33()
-	{
-		try
-		{
-			string empty = string.Empty;
-			if (rbtnOuterStrategy1.IsChecked == true)
-			{
-				empty = "1/Strategy1";
-			}
-			else if (rbtnOuterStrategy2.IsChecked == true)
-			{
-				empty = "2/Strategy2";
-			}
-			else
-			{
-				empty = ((rbtnOuterStrategy3.IsChecked != true) ? "4/Strategy4" : "3/Strategy3");
-			}
-			if (rbOuterXPlusYPlus.IsChecked == true)
-			{
-				empty += "-Left-Top";
-			}
-			else if (rbOuterXPlusYMinus.IsChecked == true)
-			{
-				empty += "-Left-Bottom";
-			}
-			else if (rbOuterXMinusYPlus.IsChecked == true)
-			{
-				empty += "-Right-Top";
-			}
-			else if (rbOuterXMinusYMinus.IsChecked == true)
-			{
-				empty += "-Right-Bottom";
-			}
-			empty += ".png";
-			string uriString = $"pack://application:,,,/SteelsCAM.CadCam;component/WPFDrawingHelperForms/Images/Cutting-Strategy/{empty}";
-			imgStretegy.Source = new BitmapImage(new Uri(uriString));
-		}
-		catch (Exception exception_)
-		{
-			ExceptionHelper.LogError("Strategy File Name mismatch", exception_);
-		}
-	}
-
-	private void method_34()
-	{
-		try
-		{
-			string empty = string.Empty;
-			if (rbtnInnerStrategy1.IsChecked == true)
-			{
-				empty = "1/Strategy1";
-			}
-			else if (rbtnInnerStrategy2.IsChecked == true)
-			{
-				empty = "2/Strategy2";
-			}
-			else if (rbtnInnerStrategy3.IsChecked == true)
-			{
-				empty = "3/Strategy3";
-			}
-			else
-			{
-				empty = ((rbtnInnerStrategy4.IsChecked != true) ? "5/Strategy5" : "4/Strategy4");
-			}
-			if (rbInnerXPlusYPlus.IsChecked == true)
-			{
-				empty += "-Left-Top";
-			}
-			else if (rbInnerXPlusYMinus.IsChecked == true)
-			{
-				empty += "-Left-Bottom";
-			}
-			else if (rbInnerXMinusYPlus.IsChecked == true)
-			{
-				empty += "-Right-Top";
-			}
-			else if (rbInnerXMinusYMinus.IsChecked == true)
-			{
-				empty += "-Right-Bottom";
-			}
-			empty += ".png";
-			string uriString = $"pack://application:,,,/SteelsCAM.CadCam;component/WPFDrawingHelperForms/Images/Inner-Cutting-Strategy/{empty}";
-			imgInnerStretegy.Source = new BitmapImage(new Uri(uriString));
-		}
-		catch (Exception exception_)
-		{
-			ExceptionHelper.LogError("Strategy File Name mismatch", exception_);
-		}
-	}
-
-	private void method_35()
-	{
-		rbtnOuterStrategy1.Checked += rbOuterXMinusYMinus_Checked;
-		rbtnOuterStrategy2.Checked += rbOuterXMinusYMinus_Checked;
-		rbtnOuterStrategy3.Checked += rbOuterXMinusYMinus_Checked;
-		rbtnOuterStrategy4.Checked += rbOuterXMinusYMinus_Checked;
-		rbOuterXPlusYPlus.Checked += rbOuterXMinusYMinus_Checked;
-		rbOuterXPlusYMinus.Checked += rbOuterXMinusYMinus_Checked;
-		rbOuterXMinusYPlus.Checked += rbOuterXMinusYMinus_Checked;
-		rbOuterXMinusYMinus.Checked += rbOuterXMinusYMinus_Checked;
-		rbtnInnerStrategy1.Checked += rbInnerXMinusYMinus_Checked;
-		rbtnInnerStrategy2.Checked += rbInnerXMinusYMinus_Checked;
-		rbtnInnerStrategy3.Checked += rbInnerXMinusYMinus_Checked;
-		rbtnInnerStrategy4.Checked += rbInnerXMinusYMinus_Checked;
-		rbtnInnerStrategy5.Checked += rbInnerXMinusYMinus_Checked;
-		rbInnerXPlusYPlus.Checked += rbInnerXMinusYMinus_Checked;
-		rbInnerXPlusYMinus.Checked += rbInnerXMinusYMinus_Checked;
-		rbInnerXMinusYPlus.Checked += rbInnerXMinusYMinus_Checked;
-		rbInnerXMinusYMinus.Checked += rbInnerXMinusYMinus_Checked;
-	}
-
-	private void rbOuterXMinusYMinus_Checked(object sender, RoutedEventArgs e)
-	{
-		method_33();
-	}
-
-	private void rbInnerXMinusYMinus_Checked(object sender, RoutedEventArgs e)
-	{
-		method_34();
-	}
-
-	private void imgXPlusYPlusSelection2_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-	{
-		rbOuterXPlusYPlus.IsChecked = true;
-	}
-
-	private void imgXPlusYMinusSelection2_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-	{
-		rbOuterXPlusYMinus.IsChecked = true;
-	}
-
-	private void imgXMinusYPlusSelection2_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-	{
-		rbOuterXMinusYPlus.IsChecked = true;
-	}
-
-	private void imgXMinusYMinusSelection2_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-	{
-		rbOuterXMinusYMinus.IsChecked = true;
-	}
-
 	private void method_36(bool bool_16)
 	{
 		cbVertexSnapPoint.IsChecked = bool_16;
@@ -2510,38 +2484,27 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		chkFillPartsWithColor.IsChecked = false;
 	}
 
-	private void imgPartByPartCut_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-	{
-		rbtnPartCut.IsChecked = true;
-	}
-
-	private void imgSliceCut_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-	{
-		rbtnSliceCut.IsChecked = true;
-	}
-
 	private void method_37(bool bool_16)
 	{
 		leadSettings.IsEnabled = bool_16;
 		chkManualLeadInput.IsEnabled = bool_16;
-		LeadInLineThickness.IsEnabled = bool_16;
+		udLeadThickness.IsEnabled = bool_16;
 	}
 
-	private void chkZeroLeadInOut_Checked(object sender, RoutedEventArgs e)
+	private void chkZeroLeadInOut_Checked(object sender, Avalonia.Interactivity.RoutedEventArgs e)
 	{
 		bool flag = chkZeroLeadInOut.IsChecked ?? true;
 		method_37(!flag);
 	}
 
-	private void chkZeroLeadInOut_Unchecked(object sender, RoutedEventArgs e)
+	private void chkManualLeadInput_Checked(object sender, Avalonia.Interactivity.RoutedEventArgs e)
 	{
-		bool flag = chkZeroLeadInOut.IsChecked ?? true;
-		method_37(!flag);
-	}
+		if (chkManualLeadInput.IsChecked != true)
+		{
+			method_38(false);
+			return;
+		}
 
-	private void chkManualLeadInput_Checked(object sender, RoutedEventArgs e)
-	{
-		chkManualLeadInput.Unchecked -= chkManualLeadInput_Unchecked;
 		bool_5 = false;
 		if (bool_6)
 		{
@@ -2549,23 +2512,13 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 			DialogResult dialogResult = Common.ShowMessage(obj.ToString(), CustomResourceManager.GetUIMessage("Warning"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 			if (dialogResult == DialogResult.Cancel)
 			{
+				chkManualLeadInput.IsCheckedChanged -= chkManualLeadInput_Checked;
 				chkManualLeadInput.IsChecked = false;
-			}
-			else
-			{
-				method_38(chkManualLeadInput.IsChecked.Value);
+				chkManualLeadInput.IsCheckedChanged += chkManualLeadInput_Checked;
+				return;
 			}
 		}
-		else
-		{
-			method_38(chkManualLeadInput.IsChecked.Value);
-		}
-		chkManualLeadInput.Unchecked += chkManualLeadInput_Unchecked;
-	}
-
-	private void chkManualLeadInput_Unchecked(object sender, RoutedEventArgs e)
-	{
-		method_38(chkManualLeadInput.IsChecked.Value);
+		method_38(true);
 	}
 
 	private void method_38(bool bool_16)
@@ -2647,44 +2600,64 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		}
 	}
 
-	private void btnAddAngle_Click(object sender, RoutedEventArgs e)
+	private static Avalonia.Media.Color ToPickerColor(Color color) =>
+		Avalonia.Media.Color.FromArgb(color.A, color.R, color.G, color.B);
+
+	private static Color ReadPickerColor(Av.ColorPicker picker)
 	{
-		if (txtIncrementAngle != null && !string.IsNullOrEmpty(txtIncrementAngle.Text))
-		{
-			double num = Convert.ToDouble(txtIncrementAngle.Text.Trim()) % 360.0;
-			if (num < 0.0)
-			{
-				num = 360.0 - Math.Abs(num);
-			}
-			if (lbIncrementTrackAngles.Items != null && lbIncrementTrackAngles.Items.Count > 0 && lbIncrementTrackAngles.Items.Contains(num))
-			{
-				Common.ShowMessage(FindResource("AngleAlreadyPresent").ToString(), CommonFunction.GetUIMessage("INVALID"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				txtIncrementAngle.Clear();
-				txtIncrementAngle.Focus();
-				return;
-			}
-			lbIncrementTrackAngles.Items.Add(num);
-			lbIncrementTrackAngles.Items.SortDescriptions.Clear();
-			lbIncrementTrackAngles.Items.SortDescriptions.Add(new SortDescription
-			{
-				Direction = ListSortDirection.Ascending
-			});
-			saveAngleList?.Invoke();
-			txtIncrementAngle.Clear();
-			txtIncrementAngle.Focus();
-		}
+		var color = picker.Color;
+		return Color.FromArgb(color.A, color.R, color.G, color.B);
 	}
 
-	private void btnDeleteAngle_Click(object sender, RoutedEventArgs e)
+	private void SnapBackgroundColorChanged(object sender, RoutedEventArgs e)
 	{
-		if (lbIncrementTrackAngles != null && lbIncrementTrackAngles.Items != null && lbIncrementTrackAngles.Items.Count != 0 && lbIncrementTrackAngles.SelectedItems != null)
+		if (cpBGColorGallery.SelectedColor is Color color)
+			objectSnapSettings.CanvasBackground = ToPickerColor(color);
+	}
+
+	private void btnAddAngle_Click(object sender, Avalonia.Interactivity.RoutedEventArgs e)
+	{
+		if (string.IsNullOrEmpty(txtIncrementAngle.Text))
+			return;
+
+		if (!double.TryParse(txtIncrementAngle.Text.Trim(), out double angle) || !double.IsFinite(angle))
 		{
-			while (lbIncrementTrackAngles.SelectedItems.Count > 0)
-			{
-				lbIncrementTrackAngles.Items.Remove(lbIncrementTrackAngles.SelectedItems[0]);
-			}
+			DialogHelper.ReportInvalidNumber(txtIncrementAngle);
+			return;
+		}
+
+		double normalized = angle % 360.0;
+		if (normalized < 0.0)
+			normalized = 360.0 - Math.Abs(normalized);
+
+		DialogHelper.ClearInvalidNumber(txtIncrementAngle);
+		var angles = lbIncrementTrackAngles.Items;
+		if (angles.Contains(normalized))
+		{
+			Common.ShowMessage(FindResource("AngleAlreadyPresent").ToString(), CommonFunction.GetUIMessage("INVALID"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+		}
+		else
+		{
+			var selected = lbIncrementTrackAngles.SelectedItems.Cast<object>().ToArray();
+			var sorted = angles.Cast<double>().Append(normalized).OrderBy(value => value).ToArray();
+			angles.Clear();
+			foreach (double value in sorted)
+				angles.Add(value);
+			foreach (object value in selected)
+				lbIncrementTrackAngles.SelectedItems.Add(value);
 			saveAngleList?.Invoke();
 		}
+		txtIncrementAngle.Clear();
+		txtIncrementAngle.Focus();
+	}
+
+	private void btnDeleteAngle_Click(object sender, Avalonia.Interactivity.RoutedEventArgs e)
+	{
+		var selected = lbIncrementTrackAngles.SelectedItems.Cast<object>().ToArray();
+		foreach (object value in selected)
+			lbIncrementTrackAngles.Items.Remove(value);
+		if (selected.Length > 0)
+			saveAngleList?.Invoke();
 	}
 
 	private void cmbMeasurementUnit_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -2714,9 +2687,9 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		}
 		if (camshapeTool_1 == null)
 		{
-			double num = txtSheetWidth.Text.ConvertToDoubleSafe();
-			double num2 = txtSheetHeight.Text.ConvertToDoubleSafe();
-			if (num <= 0.0 || !(num2 > 0.0))
+			var (widthValid, num) = ReadSheetDimension(txtSheetWidth);
+			var (heightValid, num2) = ReadSheetDimension(txtSheetHeight);
+			if (!widthValid || !heightValid)
 			{
 				return;
 			}
@@ -2729,14 +2702,9 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 			}
 		}
 		double value = ((KeyValuePair<int, double>)cmbThickness.SelectedItem).Value;
-		uc3DPartPreview.SetPerspectiveCamera(new PerspectiveCamera
-		{
-			FieldOfView = 60.0,
-			NearPlaneDistance = 0.125,
-			Position = new Point3D(182.756, -3103.562, 2362.488),
-			UpDirection = new Vector3D(0.005, 0.664, 0.8),
-			LookDirection = new Vector3D(-185.859, 2768.987, -2328.278)
-		});
+		uc3DPartPreview.SetPerspectiveCamera(new ViewportCamera(
+			new(182.756f, -3103.562f, 2362.488f), new(-185.859f, 2768.987f, -2328.278f),
+			new(0.005f, 0.664f, 0.8f), FieldOfView: 60));
 		uc3DPartPreview.LoadPart(CamCanvas, new BevelOffsetInput
 		{
 			SideHeight = value,
@@ -2745,10 +2713,23 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		}, camshapeTool_1, value, null);
 	}
 
-	private void SheetSizeChanged(object sender, TextChangedEventArgs e)
+	private void SheetSizeChanged(object sender, Avalonia.Controls.TextChangingEventArgs e)
 	{
+		var field = (SheetTextBox)sender;
+		var (valid, value) = ReadSheetDimension(field);
+		field.Classes.Set("invalid", !valid);
+		if (!valid)
+			return;
+
+		if (field == txtSheetWidth)
+			SheetWidth = value;
+		else
+			SheetHeight = value;
 		method_40(_SheetCamShape);
 	}
+
+	private static (bool Valid, double Value) ReadSheetDimension(SheetTextBox field) =>
+		ReadNumber(field.Text, double.Epsilon, Math.Ceiling(CommonConstants.GetMaximumSheetLength()));
 
 	private void method_41()
 	{
@@ -2770,9 +2751,9 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		return $"{char_0:c}";
 	}
 
-	private void txtSymbolBetweenFileNameAndNumber_PreviewTextInput(object sender, TextCompositionEventArgs e)
+	private void txtSymbolBetweenFileNameAndNumber_PreviewTextInput(object sender, Avalonia.Input.TextInputEventArgs e)
 	{
-		if (InvalidFileNameChar.Any((char char_0) => char_0.ToString().Contains(e.Text)))
+		if ((e.Text?.IndexOfAny(InvalidFileNameChar) ?? -1) >= 0)
 		{
 			e.Handled = true;
 		}
@@ -2789,6 +2770,9 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 	public void Dispose()
 	{
 		method_43();
+		AppTheme.Changed -= RefreshAvaloniaSettingsTheme;
+		cpBGColorGallery.SelectedColorChanged -= SnapBackgroundColorChanged;
+		uc3DPartPreview.Dispose();
 		Preview3DBevelHelper.Dispose();
 		BindingOperations.ClearAllBindings(this);
 	}
@@ -2799,82 +2783,10 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 		{
 			cmbLanguage.SelectionChanged -= cmbLanguage_SelectionChanged;
 		}
-		if (chkUseOffsetFromDatabase != null)
-		{
-			chkUseOffsetFromDatabase.Unchecked -= chkUseOffsetFromDatabase_Unchecked;
-		}
-		if (rbtnOuterStrategy1 != null)
-		{
-			rbtnOuterStrategy1.Checked -= rbOuterXMinusYMinus_Checked;
-		}
-		if (rbtnOuterStrategy2 != null)
-		{
-			rbtnOuterStrategy2.Checked -= rbOuterXMinusYMinus_Checked;
-		}
-		if (rbtnOuterStrategy3 != null)
-		{
-			rbtnOuterStrategy3.Checked -= rbOuterXMinusYMinus_Checked;
-		}
-		if (rbtnOuterStrategy4 != null)
-		{
-			rbtnOuterStrategy4.Checked -= rbOuterXMinusYMinus_Checked;
-		}
-		if (rbOuterXPlusYPlus != null)
-		{
-			rbOuterXPlusYPlus.Checked -= rbOuterXMinusYMinus_Checked;
-		}
-		if (rbOuterXPlusYMinus != null)
-		{
-			rbOuterXPlusYMinus.Checked -= rbOuterXMinusYMinus_Checked;
-		}
-		if (rbOuterXMinusYPlus != null)
-		{
-			rbOuterXMinusYPlus.Checked -= rbOuterXMinusYMinus_Checked;
-		}
-		if (rbOuterXMinusYMinus != null)
-		{
-			rbOuterXMinusYMinus.Checked -= rbOuterXMinusYMinus_Checked;
-		}
-		if (rbtnInnerStrategy1 != null)
-		{
-			rbtnInnerStrategy1.Checked -= rbInnerXMinusYMinus_Checked;
-		}
-		if (rbtnInnerStrategy2 != null)
-		{
-			rbtnInnerStrategy2.Checked -= rbInnerXMinusYMinus_Checked;
-		}
-		if (rbtnInnerStrategy3 != null)
-		{
-			rbtnInnerStrategy3.Checked -= rbInnerXMinusYMinus_Checked;
-		}
-		if (rbtnInnerStrategy4 != null)
-		{
-			rbtnInnerStrategy4.Checked -= rbInnerXMinusYMinus_Checked;
-		}
-		if (rbtnInnerStrategy5 != null)
-		{
-			rbtnInnerStrategy5.Checked -= rbInnerXMinusYMinus_Checked;
-		}
-		if (rbInnerXPlusYPlus != null)
-		{
-			rbInnerXPlusYPlus.Checked -= rbInnerXMinusYMinus_Checked;
-		}
-		if (rbInnerXPlusYMinus != null)
-		{
-			rbInnerXPlusYMinus.Checked -= rbInnerXMinusYMinus_Checked;
-		}
-		if (rbInnerXMinusYPlus != null)
-		{
-			rbInnerXMinusYPlus.Checked -= rbInnerXMinusYMinus_Checked;
-		}
-		if (rbInnerXMinusYMinus != null)
-		{
-			rbInnerXMinusYMinus.Checked -= rbInnerXMinusYMinus_Checked;
-		}
-		if (chkManualLeadInput != null)
-		{
-			chkManualLeadInput.Unchecked -= chkManualLeadInput_Unchecked;
-		}
+		chkUseOffsetFromDatabase.IsCheckedChanged -= chkUseOffsetFromDatabase_Unchecked;
+		chkZeroLeadInOut.IsCheckedChanged -= chkZeroLeadInOut_Checked;
+		chkManualLeadInput.IsCheckedChanged -= chkManualLeadInput_Checked;
+		chkUseLeadSettingsFromDB.IsCheckedChanged -= chkUseLeadSettingsFromDB_Unchecked;
 	}
 
 	[DebuggerNonUserCode]
@@ -2894,17 +2806,5 @@ public partial class UcOptionDialog : UserControlBase, INotifyPropertyChanged, I
 	private static bool smethod_2(CommonEnums.OptionDialogTabs optionDialogTabs_0)
 	{
 		return optionDialogTabs_0 == CommonEnums.OptionDialogTabs.All;
-	}
-
-	[CompilerGenerated]
-	private void method_45(double double_4)
-	{
-		lbIncrementTrackAngles.Items.Add(double_4);
-	}
-
-	[CompilerGenerated]
-	private void method_46(double double_4)
-	{
-		lbIncrementTrackAngles.Items.Add(double_4);
 	}
 }

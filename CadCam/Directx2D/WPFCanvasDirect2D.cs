@@ -23,8 +23,6 @@ public class WPFCanvasDirect2D : UserControl
 
 	public delegate void delOnMouseMoveHanldle(object sender, EventArgs e);
 
-	public delegate void DelegateOpenContextMenu();
-
 	private bool bool_0;
 
 	protected bool _IsBitmapRefreshRequired;
@@ -35,7 +33,7 @@ public class WPFCanvasDirect2D : UserControl
 
 	private delOnMouseMoveHanldle delOnMouseMoveHanldle_0;
 
-	public DelegateOpenContextMenu OpenCADContextMenu;
+	internal Action OpenContextMenu { get; set; }
 
 	public static readonly StyledProperty<WPFCommonCanvas> CurrentCanvasProperty =
 		AvaloniaProperty.Register<WPFCanvasDirect2D, WPFCommonCanvas>(nameof(CurrentCanvas));
@@ -416,10 +414,8 @@ public class WPFCanvasDirect2D : UserControl
 
 	protected virtual void CanvasD2D_OnMouseRightUp(object sender, EventArgs e)
 	{
-		if (CurrentCanvas?.CurrentCommand is not ZoomCommand && OpenCADContextMenu != null)
-		{
-			OpenCADContextMenu();
-		}
+		if (CurrentCanvas?.CurrentCommand is not ZoomCommand)
+			OpenContextMenu?.Invoke();
 	}
 
 	protected virtual void CanvasD2D_OnMouseMiddleDown(object sender, EventArgs e)

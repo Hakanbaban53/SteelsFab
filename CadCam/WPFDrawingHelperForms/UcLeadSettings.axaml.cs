@@ -1,23 +1,19 @@
 using System;
-using System.CodeDom.Compiler;
 using System.Data;
-using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Markup;
-using System.Windows.Media;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFDrawingHelperForms.Base;
 using SteelsCAM.Data;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Data.Model;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
-public partial class UcLeadSettings : UserControlBase, IComponentConnector
+public partial class UcLeadSettings : UserControl
 {
 	private MaterialLeadSettingsDataProvider materialLeadSettingsDataProvider_0;
 
@@ -25,7 +21,8 @@ public partial class UcLeadSettings : UserControlBase, IComponentConnector
 
 	private bool bool_0;
 
-	public static readonly DependencyProperty IsLineArcSelectionVisibleProperty = DependencyProperty.Register("IsLineArcSelectionVisible", typeof(bool), typeof(UcLeadSettings), new UIPropertyMetadata(true));
+	public static readonly StyledProperty<bool> IsLineArcSelectionVisibleProperty =
+		AvaloniaProperty.Register<UcLeadSettings, bool>(nameof(IsLineArcSelectionVisible), true);
 
 	private MaterialDataSet.MaterialLeadSettingsRow materialLeadSettingsRow_0;
 
@@ -104,7 +101,6 @@ public partial class UcLeadSettings : UserControlBase, IComponentConnector
 		set
 		{
 			bool_0 = value;
-			method_0();
 		}
 	}
 
@@ -154,7 +150,7 @@ public partial class UcLeadSettings : UserControlBase, IComponentConnector
 	{
 		get
 		{
-			return (bool)GetValue(IsLineArcSelectionVisibleProperty);
+			return GetValue(IsLineArcSelectionVisibleProperty);
 		}
 		set
 		{
@@ -165,7 +161,10 @@ public partial class UcLeadSettings : UserControlBase, IComponentConnector
 	public UcLeadSettings()
 	{
 		InitializeComponent();
+		RefreshLanguage();
 	}
+
+	internal void RefreshLanguage() => DialogHelper.ApplyLocalizedResources(this, "ucoptiondialog");
 
 	private void btnRestoreFormulaValues_Click(object sender, RoutedEventArgs e)
 	{
@@ -350,47 +349,7 @@ public partial class UcLeadSettings : UserControlBase, IComponentConnector
 		}
 	}
 
-	public void UpdateTextBoxBackground(bool bool_2)
-	{
-		object obj = (bool_2 ? ColorConverter.ConvertFromString("#A6E3C1") : ColorConverter.ConvertFromString("#FFFFFFFF"));
-		SolidColorBrush background = new SolidColorBrush((Color)obj);
-		txtDefaultOuterLeadInLineAngle.Background = background;
-		txtDefaultOuterLeadInLineLength.Background = background;
-		txtDefaultOuterLeadInArcRadius.Background = background;
-		txtDefaultOuterLeadInArcLength.Background = background;
-		txtDefaultOuterLeadOutLineAngle.Background = background;
-		txtDefaultOuterLeadOutLineLength.Background = background;
-		txtDefaultOuterLeadOutArcRadius.Background = background;
-		txtDefaultOuterLeadOutArcLength.Background = background;
-		txtDefaultInnerLeadInLineAngle.Background = background;
-		txtDefaultInnerLeadInLineLength.Background = background;
-		txtDefaultInnerLeadInArcRadius.Background = background;
-		txtDefaultInnerLeadInArcLength.Background = background;
-		txtDefaultInnerLeadOutLineAngle.Background = background;
-		txtDefaultInnerLeadOutLineLength.Background = background;
-		txtDefaultInnerLeadOutArcRadius.Background = background;
-		txtDefaultInnerLeadOutArcLength.Background = background;
-		txtAlterOuterLeadInLineAngle.Background = background;
-		txtAlterOuterLeadInLineLength.Background = background;
-		txtAlterOuterLeadInArcRadius.Background = background;
-		txtAlterOuterLeadInArcLength.Background = background;
-		txtAlterOuterLeadOutLineAngle.Background = background;
-		txtAlterOuterLeadOutLineLength.Background = background;
-		txtAlterOuterLeadOutArcRadius.Background = background;
-		txtAlterOuterLeadOutArcLength.Background = background;
-		txtAlterInnerLeadInLineAngle.Background = background;
-		txtAlterInnerLeadInLineLength.Background = background;
-		txtAlterInnerLeadInArcRadius.Background = background;
-		txtAlterInnerLeadInArcLength.Background = background;
-		txtAlterInnerLeadOutLineAngle.Background = background;
-		txtAlterInnerLeadOutLineLength.Background = background;
-		txtAlterInnerLeadOutArcRadius.Background = background;
-		txtAlterInnerLeadOutArcLength.Background = background;
-	}
-
-	private void method_0()
-	{
-	}
+	public void UpdateTextBoxBackground(bool manual) => Classes.Set("manual-lead-value", manual);
 
 	private void method_1()
 	{
@@ -851,10 +810,4 @@ public partial class UcLeadSettings : UserControlBase, IComponentConnector
 		return false;
 	}
 
-	[DebuggerNonUserCode]
-	[GeneratedCode("PresentationBuildTasks", "4.0.0.0")]
-	internal Delegate method_8(Type type_0, string string_0)
-	{
-		return Delegate.CreateDelegate(type_0, this, string_0);
-	}
 }

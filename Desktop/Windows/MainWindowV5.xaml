@@ -334,7 +334,7 @@
                                 </Grid.RowDefinitions>
                                 <Rectangle Grid.RowSpan="2" Grid.Column="0" VerticalAlignment="Stretch" Width="1" Height="100" Margin="5 0 5 0" Stroke="{DynamicResource ThemeBorder}" />
                                 <TextBlock Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Text="{DynamicResource BevelCuttingSequence}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                <WPFDrawingHelperForms:UcBevelCuttingSequence Name="ucBevelCuttingSequence" Grid.Row="1" Grid.Column="2" xmlns:base="clr-namespace:SteelsCAM.CadCam.WPFDrawingHelperForms.Base;assembly=SteelsCAM.CadCam" TargetApplicationMode="CAM" CurrentApplicationMode="CAM" SaveCuttingSequenceOnSelectionChanged="True" Configuration="{Binding ElementName=camCanvas, Path=ConfigurationSettings, UpdateSourceTrigger=PropertyChanged}" CuttingSequence="{Binding ElementName=camCanvas, Path=CuttingSequence, UpdateSourceTrigger=PropertyChanged}" />
+                                <Decorator Name="bevelCuttingSequenceHost" Grid.Row="1" Grid.Column="2" />
                               </Grid>
                             </StackPanel>
                           </WrapPanel>
@@ -641,7 +641,7 @@
                     <ColumnDefinition Width="Auto" />
                   </Grid.ColumnDefinitions>
                   <Decorator Name="camCanvasDxHost" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
-                  <WPFCAMCanvasControl:WPFCamCanvas Name="camCanvas" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top" CurrentApplicationMode="{Binding CurrentAppMode}" ContextMenuOpening="camCanvas_ContextMenuOpening" />
+                  <WPFCAMCanvasControl:WPFCamCanvas Name="camCanvas" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top" CurrentApplicationMode="{Binding CurrentAppMode}" />
                 </Grid>
               </ContentControl>
             </DockPanel>

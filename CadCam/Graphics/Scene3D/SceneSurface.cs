@@ -16,6 +16,9 @@ namespace SteelsCAM.CadCam.Scene3D;
 
 public sealed class SceneSurface : Control, IDisposable
 {
+	public static readonly StyledProperty<IBrush> BackgroundProperty =
+		Panel.BackgroundProperty.AddOwner<SceneSurface>();
+
 	private readonly SceneRasterizer rasterizer = new();
 	private readonly ViewportInteraction interaction;
 	private readonly List<SceneMeshInstance> lastMeshes = [];
@@ -32,6 +35,8 @@ public sealed class SceneSurface : Control, IDisposable
 	private readonly record struct SceneOverlay(ViewportCamera Camera, ViewportProjection Projection,
 		bool ShowTarget, bool ShowAxes, bool ShowCube, Color LabelColor);
 
+	static SceneSurface() => AffectsRender<SceneSurface>(BackgroundProperty);
+
 	public SceneSurface()
 	{
 		Focusable = true;
@@ -41,11 +46,34 @@ public sealed class SceneSurface : Control, IDisposable
 	}
 
 	internal Size ViewSize => Bounds.Size;
+	public IBrush Background
+	{
+		get => GetValue(BackgroundProperty);
+		set => SetValue(BackgroundProperty, value);
+	}
+
 	internal List<SceneMeshInstance> Meshes { get; } = [];
 	internal List<SceneLight> Lights { get; } = [];
 	internal Vector3 AmbientLight { get; set; }
 	internal Color CoordinateSystemLabelForeground { get; set; } = Colors.Black;
+	internal bool ShowCoordinateSystem { get; set; } = true;
+	internal bool ShowCameraTarget { get; set; }
+	internal (string Text, Vector3 Position)[] SceneLabels { get; set; } = [];
 	internal event EventHandler CameraChanged;
+
+	internal void AddDefaultLights()
+	{
+		Lights.Add(new SceneLight(Vector3.Normalize(new Vector3(1, 1, 1)), LightColor(180)));
+		Lights.Add(new SceneLight(Vector3.Normalize(new Vector3(-1, 1, 0.1f)), LightColor(120)));
+		Lights.Add(new SceneLight(Vector3.Normalize(new Vector3(-0.1f, -1, 1)), LightColor(60)));
+		Lights.Add(new SceneLight(Vector3.Normalize(new Vector3(-0.1f, -0.1f, -1)), LightColor(50)));
+		AmbientLight = LightColor(30);
+
+		static Vector3 LightColor(byte level) => SceneMaterial.LinearRgb(Color.FromRgb(level, level, level));
+	}
+
+	internal void AddMesh(SceneMesh mesh, SceneMaterial material) =>
+		Meshes.Add(new SceneMeshInstance(mesh, Matrix4x4.Identity, material, material));
 
 	internal ViewportCamera Pose
 	{
@@ -188,10 +216,11 @@ public sealed class SceneSurface : Control, IDisposable
 			lastProjection = projection;
 			lastAmbient = AmbientLight;
 		}
-		UpdateOverlays(Pose, Pose.Projection(ViewSize), false, true, ShowViewCube, CoordinateSystemLabelForeground, []);
+		UpdateOverlays(Pose, Pose.Projection(ViewSize), ShowCameraTarget, ShowCoordinateSystem, ShowViewCube,
+			CoordinateSystemLabelForeground, SceneLabels);
 	}
 
-	internal unsafe void UpdateFrame(PixelSize size, ViewportProjection projection, IReadOnlyList<SceneMeshInstance> meshes,
+	private unsafe void UpdateFrame(PixelSize size, ViewportProjection projection, IReadOnlyList<SceneMeshInstance> meshes,
 		IReadOnlyList<SceneLight> lights, Vector3 ambient)
 	{
 		if (Frame?.PixelSize != size)
@@ -209,7 +238,7 @@ public sealed class SceneSurface : Control, IDisposable
 		InvalidateVisual();
 	}
 
-	internal void UpdateOverlays(ViewportCamera camera, ViewportProjection projection, bool showTarget,
+	private void UpdateOverlays(ViewportCamera camera, ViewportProjection projection, bool showTarget,
 		bool showAxes, bool showCube, Color labelColor, (string Text, Vector3 Position)[] sceneLabels)
 	{
 		var next = new SceneOverlay(camera, projection, showTarget, showAxes, showCube, labelColor);
@@ -230,7 +259,7 @@ public sealed class SceneSurface : Control, IDisposable
 	{
 		base.Render(context);
 		var bounds = new Rect(Bounds.Size);
-		context.FillRectangle(Brushes.Transparent, bounds);
+		context.FillRectangle(Background ?? Brushes.Transparent, bounds);
 		if (Frame != null)
 			context.DrawImage(Frame, bounds);
 		if (overlay.ShowAxes)

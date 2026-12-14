@@ -171,7 +171,7 @@ internal sealed class WpfAvaloniaHost : HwndHost
 
 	private Control FindTabStop(bool first)
 	{
-		var tabStops = content.GetVisualDescendants().OfType<Control>()
+		var tabStops = content.GetSelfAndVisualDescendants().OfType<Control>()
 			.Where(control => control.Focusable && control.IsTabStop
 				&& control.IsEffectivelyVisible && control.IsEffectivelyEnabled);
 		return first ? tabStops.FirstOrDefault() : tabStops.LastOrDefault();

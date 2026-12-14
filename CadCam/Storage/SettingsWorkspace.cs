@@ -15,6 +15,7 @@ using SteelsCAM.CadCam.Command;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Data.Model;
 using SteelsCAM.Data.Storage;
+using Av = Avalonia.Controls;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
@@ -30,7 +31,7 @@ public partial class UcOptionDialog
     private Action saveAngleList;
     private Action saveExportDirectory;
     private Action saveNestDirectory;
-    private readonly Dictionary<FrameworkElement, Action> refreshSettings = new();
+    private readonly Dictionary<object, Action> refreshSettings = new();
     private readonly List<Action> refreshLeadEditors = new();
     public event EventHandler WorkspaceLanguageChanged;
 
@@ -53,18 +54,15 @@ public partial class UcOptionDialog
         });
         tabControl.TabStripPlacement = Dock.Left;
         tabControl.Template = (ControlTemplate)FindResource("SettingsWorkspaceTabs");
+        objectSnapSettings.snapSettingsLayout.MaxWidth = double.PositiveInfinity;
+        objectSnapSettings.snapSettingsLayout.Margin = default;
         foreach (TabItem tab in tabControl.Items)
         {
             tab.Style = (Style)FindResource("SettingsCategory");
-            if (tab != tabPdfSettings && tab != tabDisplay)
+            if (tab != tabPdfSettings && tab != tabDisplay &&
+                tab.Content is not Decorator { Child: SteelsCAM.CadCam.Directx2D.WpfAvaloniaHost })
             {
                 var content = tab.Content;
-                if ((tab == tabObjectSnap || tab == tabTolerances || tab == tabFileManagement) && content is FrameworkElement page)
-                {
-                    page.ClearValue(WidthProperty);
-                    page.HorizontalAlignment = HorizontalAlignment.Stretch;
-                    page.Margin = new Thickness(0);
-                }
                 tab.Content = null;
                 tab.Content = new ScrollViewer
                 {
@@ -172,13 +170,13 @@ public partial class UcOptionDialog
     private void ShowInvalidSetting() =>
         SetSettingsStatus(SettingsText("Settings.InvalidValue"), error: true);
 
-    private void Connect<T>(FrameworkElement editor, Func<T> readEditor, Action<T> writeEditor, Action<Action> onEdited,
+    private void Connect<T>(object editor, Func<T> readEditor, Action<T> writeEditor, Action<Action> onEdited,
         Func<Configuration, T> read, Action<Configuration, T> write, Func<T> defaultValue = null, Func<T, bool> commit = null,
         Configuration.PreferenceSession scope = null, Action onCommitted = null) =>
         ConnectValidated(editor, () => (true, readEditor()), writeEditor, onEdited, read, write,
             defaultValue, commit, scope, onCommitted);
 
-    private void ConnectValidated<T>(FrameworkElement editor, Func<(bool Valid, T Value)> readEditor,
+    private void ConnectValidated<T>(object editor, Func<(bool Valid, T Value)> readEditor,
         Action<T> writeEditor, Action<Action> onEdited,
         Func<Configuration, T> read, Action<Configuration, T> write, Func<T> defaultValue = null, Func<T, bool> commit = null,
         Configuration.PreferenceSession scope = null, Action onCommitted = null)
@@ -188,8 +186,8 @@ public partial class UcOptionDialog
         bool customCommit = commit != null;
         commit ??= scope.Edit(read, write);
         T saved = read(Configuration.GetConfiguration());
-        var reset = AddResetMenu(editor);
         var comparer = EqualityComparer<T>.Default;
+        Action<bool> setResetEnabled = null;
 
         void Save(Func<(bool Valid, T Value)> readValue, bool resetting = false)
         {
@@ -222,11 +220,21 @@ public partial class UcOptionDialog
                 try { writeEditor(saved); }
                 finally { synchronizingSettings = false; }
             }
-            reset.IsEnabled = !comparer.Equals(saved, defaultValue());
+            setResetEnabled(!comparer.Equals(saved, defaultValue()));
         }
 
-        reset.IsEnabled = !comparer.Equals(saved, defaultValue());
-        reset.Click += (sender, args) => Save(() => (true, defaultValue()), resetting: true);
+        void Reset() => Save(() => (true, defaultValue()), resetting: true);
+        if (editor is Av.Control avaloniaEditor)
+        {
+            setResetEnabled = AddResetMenu(avaloniaEditor, Reset);
+        }
+        else
+        {
+            var reset = AddResetMenu((FrameworkElement)editor);
+            reset.Click += (_, _) => Reset();
+            setResetEnabled = enabled => reset.IsEnabled = enabled;
+        }
+        setResetEnabled(!comparer.Equals(saved, defaultValue()));
         onEdited(() => Save(readEditor));
         refreshSettings.Add(editor, () =>
         {
@@ -236,7 +244,7 @@ public partial class UcOptionDialog
             }
             saved = read(Configuration.GetConfiguration());
             writeEditor(saved);
-            reset.IsEnabled = !comparer.Equals(saved, defaultValue());
+            setResetEnabled(!comparer.Equals(saved, defaultValue()));
         });
     }
 
@@ -268,6 +276,36 @@ public partial class UcOptionDialog
         return reset;
     }
 
+    private Action<bool> AddResetMenu(Av.Control editor, Action onReset)
+    {
+        var reset = new Av.MenuItem { Header = SettingsText("Settings.ResetToDefault") };
+        Avalonia.Automation.AutomationProperties.SetAutomationId(reset, editor.Name + "Reset");
+        var menu = editor.ContextMenu ?? new Av.ContextMenu { Placement = Av.PlacementMode.Pointer };
+        if (editor is Av.TextBox box && menu.Items.Count == 0)
+        {
+            AddTextCommand(ApplicationCommands.Undo, box.Undo, () => box.CanUndo);
+            AddTextCommand(ApplicationCommands.Cut, box.Cut, () => box.CanCut);
+            AddTextCommand(ApplicationCommands.Copy, box.Copy, () => box.CanCopy);
+            AddTextCommand(ApplicationCommands.Paste, box.Paste, () => box.CanPaste);
+            AddTextCommand(ApplicationCommands.SelectAll, box.SelectAll, () => !string.IsNullOrEmpty(box.Text));
+        }
+        if (menu.Items.Count > 0)
+            menu.Items.Add(new Av.Separator());
+        menu.Opened += (_, _) => reset.Header = SettingsText("Settings.ResetToDefault");
+        reset.Click += (_, _) => onReset();
+        menu.Items.Add(reset);
+        editor.ContextMenu = menu;
+        return enabled => reset.IsEnabled = enabled;
+
+        void AddTextCommand(RoutedUICommand command, Action invoke, Func<bool> canInvoke)
+        {
+            var item = new Av.MenuItem { Header = command.Text };
+            menu.Opened += (_, _) => item.IsEnabled = canInvoke();
+            item.Click += (_, _) => invoke();
+            menu.Items.Add(item);
+        }
+    }
+
     private void Check(CheckBox editor, Func<Configuration, bool> read, Action<Configuration, bool> write,
         Configuration.PreferenceSession scope = null, Action onCommitted = null)
     {
@@ -277,6 +315,11 @@ public partial class UcOptionDialog
             editor.Unchecked += (sender, args) => save();
         }, read, write, scope: scope, onCommitted: onCommitted);
     }
+
+    private void Check(Av.CheckBox editor, Func<Configuration, bool> read, Action<Configuration, bool> write,
+        Configuration.PreferenceSession scope = null, Action onCommitted = null) =>
+        Connect(editor, () => editor.IsChecked == true, value => editor.IsChecked = value,
+            save => editor.IsCheckedChanged += (_, _) => save(), read, write, scope: scope, onCommitted: onCommitted);
 
     private void Text<T>(TextBox editor, Func<string, (bool Valid, T Value)> parse,
         Func<Configuration, T> read, Action<Configuration, T> write,
@@ -303,6 +346,28 @@ public partial class UcOptionDialog
         }, read, write, defaultValue, scope: scope, onCommitted: onCommitted);
     }
 
+    private void Text<T>(Av.TextBox editor, Func<string, (bool Valid, T Value)> parse, Func<Configuration, T> read,
+        Action<Configuration, T> write, Configuration.PreferenceSession scope = null, Func<T> defaultValue = null, Action onCommitted = null)
+    {
+        ConnectValidated(editor, () => parse(editor.Text ?? string.Empty), value => editor.Text = Convert.ToString(value, CultureInfo.CurrentCulture), save =>
+        {
+            editor.GotFocus += (_, _) => finishTextEdit = save;
+            editor.LostFocus += (_, _) =>
+            {
+                finishTextEdit = null;
+                save();
+            };
+            editor.AddHandler(Av.TextBox.KeyDownEvent, (_, args) =>
+            {
+                if (args.Key == Avalonia.Input.Key.Enter && !editor.AcceptsReturn)
+                {
+                    save();
+                    args.Handled = true;
+                }
+            }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
+        }, read, write, defaultValue: defaultValue, scope: scope, onCommitted: onCommitted);
+    }
+
     private static (bool Valid, double Value) ReadNumber(string text, double minimum = 0, double maximum = double.MaxValue)
     {
         bool valid = TryReadNumber(text, out double value) && value >= minimum && value <= maximum;
@@ -315,6 +380,10 @@ public partial class UcOptionDialog
         double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value);
 
     private void Number(TextBox editor, Func<Configuration, double> read, Action<Configuration, double> write,
+        double minimum = 0, double maximum = double.MaxValue, Configuration.PreferenceSession scope = null) =>
+        Text(editor, text => ReadNumber(text, minimum, maximum), read, write, scope: scope);
+
+    private void Number(Av.TextBox editor, Func<Configuration, double> read, Action<Configuration, double> write,
         double minimum = 0, double maximum = double.MaxValue, Configuration.PreferenceSession scope = null) =>
         Text(editor, text => ReadNumber(text, minimum, maximum), read, write, scope: scope);
 
@@ -335,7 +404,6 @@ public partial class UcOptionDialog
     {
         currentLanguage = Configuration.GetConfiguration().CurrentLanguage.ToString();
         ApplyOptionLanguage(currentLanguage);
-        leadSettings.SetLanguangeDictionary();
         synchronizingSettings = true;
         try
         {
@@ -475,20 +543,16 @@ public partial class UcOptionDialog
     private static List<double> DecodeAngles(string angles) => angles.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
         .Select(value => double.Parse(value, CultureInfo.InvariantCulture)).ToList();
 
-    private void RadioPair(ToggleButton first, ToggleButton second, Func<Configuration, bool> read, Action<Configuration, bool> write)
+    private void RadioPair(Av.RadioButton first, Av.RadioButton second, Func<Configuration, bool> read, Action<Configuration, bool> write)
     {
-        if (first is RadioButton firstRadio && second is RadioButton secondRadio)
-        {
-            firstRadio.GroupName = secondRadio.GroupName = first.Name;
-        }
         Connect(first, () => first.IsChecked == true, value =>
         {
             first.IsChecked = value;
             second.IsChecked = !value;
         }, save =>
         {
-            first.Checked += (sender, args) => save();
-            second.Checked += (sender, args) => save();
+            first.IsCheckedChanged += (_, _) => { if (first.IsChecked == true) save(); };
+            second.IsCheckedChanged += (_, _) => { if (second.IsChecked == true) save(); };
         }, read, write);
         second.ContextMenu = first.ContextMenu;
     }
@@ -496,14 +560,23 @@ public partial class UcOptionDialog
     private void ConnectCuttingSettings()
     {
         Check(chkAllowLeadInOutPointOutsideCanvas, s => s.AllowLeadOutsideSheet, (s, v) => s.AllowLeadOutsideSheet = v);
-        Connect(udLeadThickness, () => udLeadThickness.Value ?? 0, value => udLeadThickness.Value = value,
+        Connect(udLeadThickness, () => (double?)udLeadThickness.Value ?? 0, value => udLeadThickness.Value = (decimal)value,
             save => udLeadThickness.ValueChanged += (sender, args) => save(), s => s.LeadInOutThickness,
             (s, v) => s.LeadInOutThickness = v);
         Check(chkShowTopBevelObjects, s => s.ShowBevelTopObjects, (s, v) => s.ShowBevelTopObjects = v);
         Check(chkShowSideBevelObjects, s => s.ShowBevelSideObjects, (s, v) => s.ShowBevelSideObjects = v);
         Check(chkShowBottomBevelObjects, s => s.ShowBevelBottomObjects, (s, v) => s.ShowBevelBottomObjects = v);
         Check(chkFillPartsWithColor, s => s.IsFillPartsWithColor, (s, v) => s.IsFillPartsWithColor = v);
-        RadioPair(chkNewTorchType, chkOldTorchType, s => s.IsNewTorch, (s, v) => s.IsNewTorch = v);
+        Connect(chkNewTorchType, () => chkNewTorchType.IsChecked == true, value =>
+        {
+            chkNewTorchType.IsChecked = value;
+            chkOldTorchType.IsChecked = !value;
+        }, save =>
+        {
+            chkNewTorchType.IsCheckedChanged += (_, _) => { if (chkNewTorchType.IsChecked == true) save(); };
+            chkOldTorchType.IsCheckedChanged += (_, _) => { if (chkOldTorchType.IsChecked == true) save(); };
+        }, s => s.IsNewTorch, (s, v) => s.IsNewTorch = v);
+        chkOldTorchType.ContextMenu = chkNewTorchType.ContextMenu;
 
         if (cuttingPreferenceSession == null)
         {
@@ -520,8 +593,12 @@ public partial class UcOptionDialog
         }, cuttingPreferenceSession, () => refreshSettings[txtCuttingOffset]());
         Text(txtCuttingOffset, value => ReadNumber(value), s => s.CuttingOffset, (s, v) => s.CuttingOffset = v,
             scope: cuttingPreferenceSession, defaultValue: () => CatalogKerf(Configuration.GetConfiguration()));
-        Choice(cmbSimulationKurf, () => double.TryParse(((ComboBoxItem)cmbSimulationKurf.SelectedItem).Content.ToString(), out double value) ? value : -1,
-            value => SetSimulationKerfInEditor(value), s => s.SimulationKerfIsReal ? -1 : s.SimulationKerf, (s, v) =>
+        Connect(cmbSimulationKurf, () => double.TryParse(((Av.ComboBoxItem)cmbSimulationKurf.SelectedItem).Content.ToString(), out double value) ? value : -1,
+            SetSimulationKerfInEditor, save => cmbSimulationKurf.SelectionChanged += (_, _) =>
+            {
+                if (cmbSimulationKurf.SelectedIndex >= 0)
+                    save();
+            }, s => s.SimulationKerfIsReal ? -1 : s.SimulationKerf, (s, v) =>
             {
                 s.SimulationKerfIsReal = v < 0;
                 s.SimulationKerf = v;
@@ -543,63 +620,73 @@ public partial class UcOptionDialog
         var boxes = WorkspaceLeadEditors(row, alternative);
         foreach (var field in boxes)
         {
-            TextBox box = field.Value;
-            var reset = AddResetMenu(box);
+            Av.TextBox box = field.Value;
             double defaultValue = defaults[field.Key];
             double saved = TryReadNumber(box.Text, out double initial) ? initial : defaultValue;
-            reset.IsEnabled = !saved.Equals(defaultValue);
+            Action<bool> setResetEnabled = null;
+            bool saving = false;
 
             void Save(bool restoreDefault)
             {
-                if (synchronizingSettings)
+                if (synchronizingSettings || saving)
                 {
                     return;
                 }
-                var (valid, value) = restoreDefault ? (true, defaultValue) : ReadLeadNumber(field.Key, box.Text);
-                if (!valid)
+
+                saving = true;
+                try
                 {
-                    ShowInvalidSetting();
-                }
-                else if (!saved.Equals(value))
-                {
-                    box.Text = value.ToString(CultureInfo.CurrentCulture);
-                    if (method_10() && TrySaveSetting(() =>
-                        MaterialDataProvider.SaveLeadSetting(row, thicknessId, field.Key, value, defaults)))
+                    var (valid, value) = restoreDefault ? (true, defaultValue) : ReadLeadNumber(field.Key, box.Text);
+                    if (!valid)
                     {
-                        saved = value;
-                        PublishWorkspaceLeadValues();
-                        workspaceChanged = true;
-                        SetSettingsStatus(SettingsText("Settings.Saved"));
+                        ShowInvalidSetting();
                     }
+                    else if (!saved.Equals(value))
+                    {
+                        box.Text = value.ToString(CultureInfo.CurrentCulture);
+                        if (method_10() && TrySaveSetting(() =>
+                            MaterialDataProvider.SaveLeadSetting(row, thicknessId, field.Key, value, defaults)))
+                        {
+                            saved = value;
+                            PublishWorkspaceLeadValues();
+                            workspaceChanged = true;
+                            SetSettingsStatus(SettingsText("Settings.Saved"));
+                        }
+                    }
+                    box.Text = saved.ToString(CultureInfo.CurrentCulture);
+                    setResetEnabled(!saved.Equals(defaultValue));
                 }
-                box.Text = saved.ToString(CultureInfo.CurrentCulture);
-                reset.IsEnabled = !saved.Equals(defaultValue);
+                finally
+                {
+                    saving = false;
+                }
             }
 
-            box.LostKeyboardFocus += (sender, args) => { finishTextEdit = null; Save(false); };
-            box.GotKeyboardFocus += (sender, args) => finishTextEdit = () => Save(false);
-            box.PreviewKeyDown += (sender, args) =>
+            setResetEnabled = AddResetMenu(box, () => Save(true));
+            setResetEnabled(!saved.Equals(defaultValue));
+            box.LostFocus += (sender, args) => { finishTextEdit = null; Save(false); };
+            box.GotFocus += (sender, args) => finishTextEdit = () => Save(false);
+            box.AddHandler(Av.TextBox.KeyDownEvent, (_, args) =>
             {
-                if (args.Key == Key.Enter)
+                if (args.Key == Avalonia.Input.Key.Enter)
                 {
                     Save(false);
                     args.Handled = true;
                 }
-            };
-            reset.Click += (sender, args) => Save(true);
+            }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
             refreshLeadEditors.Add(() =>
             {
                 saved = Convert.ToDouble(row[field.Key], CultureInfo.InvariantCulture);
                 box.Text = saved.ToString(CultureInfo.CurrentCulture);
-                reset.IsEnabled = !saved.Equals(defaultValue);
+                setResetEnabled(!saved.Equals(defaultValue));
             });
         }
     }
 
-    private Dictionary<string, TextBox> WorkspaceLeadEditors(DataRow row, bool alternative) => row.Table.Columns.Cast<DataColumn>()
+    private Dictionary<string, Av.TextBox> WorkspaceLeadEditors(DataRow row, bool alternative) => row.Table.Columns.Cast<DataColumn>()
         .Where(column => column.DataType == typeof(double))
         .ToDictionary(column => column.ColumnName,
-            column => (TextBox)leadSettings.FindName((alternative ? "txtAlter" : "txtDefault") + column.ColumnName));
+            column => Av.ControlExtensions.FindControl<Av.TextBox>(leadSettings, (alternative ? "txtAlter" : "txtDefault") + column.ColumnName));
 
     private void RestoreWorkspaceLeadFormulas()
     {
@@ -646,7 +733,7 @@ public partial class UcOptionDialog
     private static (bool Valid, double Value) ReadLeadNumber(string key, string text) =>
         ReadNumber(text, key.EndsWith("Angle", StringComparison.Ordinal) ? -360 : 0);
 
-    private static bool TryReadLeadValues(Dictionary<string, TextBox> editors, out Dictionary<string, double> values)
+    private static bool TryReadLeadValues(Dictionary<string, Av.TextBox> editors, out Dictionary<string, double> values)
     {
         values = new Dictionary<string, double>(editors.Count);
         foreach (var editor in editors)
@@ -695,7 +782,7 @@ public partial class UcOptionDialog
 
     private void SetSimulationKerfInEditor(double value)
     {
-        foreach (ComboBoxItem item in cmbSimulationKurf.Items)
+        foreach (Av.ComboBoxItem item in cmbSimulationKurf.Items)
         {
             bool numeric = double.TryParse(item.Content.ToString(), out double width);
             if (numeric ? width.Equals(value) : value < 0)

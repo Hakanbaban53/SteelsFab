@@ -51,6 +51,8 @@ using SteelsCAM.Data;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.DrawingGeometry;
 using Fluent;
+using CanvasContextMenu = Avalonia.Controls.ContextMenu;
+using CanvasMenuItem = Avalonia.Controls.MenuItem;
 
 namespace SteelsCAM.Desktop;
 
@@ -1568,7 +1570,9 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private readonly WPFCadCanvasDirect2D cadCanvasDx;
 	private readonly WPFCamCanvasDirect2D camCanvasDx;
+	private readonly UcBevelCuttingSequence ucBevelCuttingSequence;
 	private UcImageOpacity ucImageOpacity => cadCanvasDx.ImageOpacityControl;
+	private CanvasContextMenu canvasContextMenu;
 	private readonly RulerControl hruler;
 	private readonly RulerControl vruler;
 	private PipeWorkspaceHeader pipeWorkspaceHeader;
@@ -1593,6 +1597,13 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		vrulerHost.Child = new WpfAvaloniaHost(vruler);
 		cadCanvasDxHost.Child = new WpfAvaloniaHost(cadCanvasDx, focusableContent: true);
 		camCanvasDxHost.Child = new WpfAvaloniaHost(camCanvasDx, focusableContent: true);
+		ucBevelCuttingSequence = new UcBevelCuttingSequence { SaveCuttingSequenceOnSelectionChanged = true };
+		bevelCuttingSequenceHost.Child = new WpfAvaloniaHost(ucBevelCuttingSequence, sizeToContent: true);
+		bevelCuttingSequenceHost.IsVisibleChanged += (_, _) =>
+		{
+			if (bevelCuttingSequenceHost.IsVisible)
+				RefreshBevelCuttingSequence();
+		};
 		InitializeStatusBar();
 		InitializeCamWorkspacePanel();
 		InitializeResponsiveCommands();
@@ -1651,6 +1662,14 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		camCanvas.ConfigurationSettings.BevelSetting.BevelCuttingSequence = list_2;
 		Configuration.Save(camCanvas.ConfigurationSettings);
 		Configuration.ReadAndUpdateLastJobConfig();
+	}
+
+	private void RefreshBevelCuttingSequence()
+	{
+		DialogHelper.ApplyThemeResources(ucBevelCuttingSequence, TryFindResource);
+		ucBevelCuttingSequence.Configuration = camCanvas.ConfigurationSettings;
+		ucBevelCuttingSequence.CuttingSequence = camCanvas.CuttingSequence;
+		ucBevelCuttingSequence.UpdateControl();
 	}
 
 	private static readonly DependencyProperty IsCamBusyProperty = DependencyProperty.Register(
@@ -1823,9 +1842,9 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		cadCanvas.HandleMouseLeftButtonUpCallBack += method_301;
 		method_304();
 		cadCanvasDx.CustomMouseMove += method_13;
-		cadCanvasDx.OpenCADContextMenu = OpenCADContextMenu;
+		cadCanvasDx.OpenContextMenu = OpenCADContextMenu;
 		camCanvasDx.CustomMouseMove += method_13;
-		camCanvasDx.OpenCADContextMenu = OpenCAMContextMenu;
+		camCanvasDx.OpenContextMenu = OpenCAMContextMenu;
 		BevelOffset.CurrentCanvas = camCanvas;
 		var applicationProperties = System.Windows.Application.Current.Properties;
 		if (applicationProperties["ArbitraryArgName"] is string path)
@@ -1994,21 +2013,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		}
 		if (e.Key == Key.Escape)
 		{
-			if (spDynamicControl.Visibility == Visibility.Visible)
-			{
-				method_196();
-			}
-			method_3();
-			if (cadCanvasDxHost.ContextMenu != null)
-			{
-				cadCanvasDxHost.ContextMenu.IsOpen = false;
-				cadCanvasDxHost.ContextMenu = null;
-			}
-			if (camCanvasDxHost.ContextMenu != null)
-			{
-				camCanvasDxHost.ContextMenu.IsOpen = false;
-				camCanvasDxHost.ContextMenu = null;
-			}
+			DismissDrawingOverlays();
 		}
 		else if (e.Key == Key.Z && Keyboard.Modifiers == ModifierKeys.Control)
 		{
@@ -2124,6 +2129,14 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		{
 			btnTestSimulation.Visibility = Visibility.Collapsed;
 		}
+	}
+
+	private void DismissDrawingOverlays()
+	{
+		if (spDynamicControl.Visibility == Visibility.Visible)
+			method_196();
+		method_3();
+		canvasContextMenu?.Close();
 	}
 
 	private bool method_23(System.Windows.Input.KeyEventArgs keyEventArgs_0)
@@ -6680,6 +6693,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 	private void OnAppThemeChanged(object sender, EventArgs e)
 	{
 		RefreshRibbonResources();
+		DialogHelper.ApplyThemeResources(ucBevelCuttingSequence, TryFindResource);
 		RefreshDrawingSurfaceResources();
 		UpdateCanvasTheme();
 		RefreshStatusBarResources();
@@ -6743,7 +6757,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			}
 		}
 		glryPnlMicroJointLen.ResumeUpdatesRefresh();
-		ucBevelCuttingSequence.UpdateControl();
+		RefreshBevelCuttingSequence();
 		RefreshRibbonResources();
 		ucImageOpacity.SetLanguangeDictionary();
 		eLanguare_0 = language;
@@ -8103,260 +8117,132 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	public void OpenCADContextMenu()
 	{
-		cadCanvasDxHost.ContextMenu = null;
-		bool bool_ = CurrentCommand != null && !(CurrentCommand is NoneCommand) && !(CurrentCommand is SelectCommand);
-		cadCanvasDxHost.ContextMenu = method_203(bool_);
-		if (cadCanvasDxHost.ContextMenu == null)
+		canvasContextMenu?.Close();
+		bool commandInProgress = CurrentCommand is not (null or NoneCommand or SelectCommand);
+		cadCanvas.DisableMouseMove();
+		OpenCanvasContextMenu(cadCanvasDx, method_203(commandInProgress), () =>
 		{
 			cadCanvas.EnableMouseMove();
-			FocusDrawingInput();
-		}
-		else
-		{
-			cadCanvas.DisableMouseMove();
-			cadCanvasDxHost.ContextMenu.Closed += method_200;
-			cadCanvasDxHost.ContextMenu.PlacementTarget = cadCanvasDxHost;
-			cadCanvasDxHost.ContextMenu.Placement = PlacementMode.MousePoint;
-			cadCanvasDxHost.ContextMenu.IsOpen = true;
-		}
+			if (IsActive)
+				FocusDrawingInput();
+		});
 	}
 
 	public void OpenCAMContextMenu()
 	{
-		camCanvasDxHost.ContextMenu = null;
-		if (CurrentCommand != null && !(CurrentCommand is MoveCommand) && !(CurrentCommand is RotateCommand) && !(CurrentCommand is ManualNestingCommand) && !(CurrentCommand is CopyCommand) && !(CurrentCommand is CopyAsArrayCommand) && !(CurrentCommand is ZoomCommand))
+		canvasContextMenu?.Close();
+		if (CurrentCommand is null or MoveCommand or RotateCommand or ManualNestingCommand or CopyCommand or CopyAsArrayCommand or ZoomCommand)
+			return;
+		if (CurrentCommand is NoneCommand)
+			method_1(new SelectCommand());
+		bool hasToolPath = camCanvas.ToolPath.Any(point => point is not OriginLeadPoint);
+		camCanvas.DisableMouseMove();
+		OpenCanvasContextMenu(camCanvasDx, method_204(hasToolPath), camCanvas.EnableMouseMove);
+	}
+
+	private void OpenCanvasContextMenu(WPFCanvasDirect2D surface, CanvasContextMenu menu, Action onClose)
+	{
+		canvasContextMenu = menu;
+		menu.Closed += (_, _) =>
 		{
-			if (CurrentCommand is NoneCommand)
+			if (canvasContextMenu == menu)
+				canvasContextMenu = null;
+			onClose();
+		};
+		menu.Open(surface);
+		if (!menu.IsOpen && canvasContextMenu == menu)
+		{
+			canvasContextMenu = null;
+			onClose();
+		}
+	}
+
+	private CanvasContextMenu CreateCanvasContextMenu()
+	{
+		var menu = new CanvasContextMenu { Placement = Avalonia.Controls.PlacementMode.Pointer };
+		DialogHelper.ApplyThemeResources(menu, TryFindResource);
+		menu.Background = (Avalonia.Media.IBrush)menu.Resources["ThemeSurface"];
+		menu.BorderBrush = (Avalonia.Media.IBrush)menu.Resources["ThemeBorder"];
+		menu.Foreground = (Avalonia.Media.IBrush)menu.Resources["ThemeText"];
+		return menu;
+	}
+
+	private void AddCanvasMenuItem(Avalonia.Controls.ItemsControl menu, object header, RoutedEventHandler command,
+		bool enabled = true, string iconName = null)
+	{
+		var item = new CanvasMenuItem { Header = header, IsEnabled = enabled };
+		if (iconName != null && menu is CanvasContextMenu contextMenu)
+		{
+			item.Icon = new AvaloniaCommandIcon
 			{
-				method_1(new SelectCommand());
-			}
-			bool bool_ = method_202();
-			camCanvasDxHost.ContextMenu = method_204(bool_);
-			if (camCanvasDxHost.ContextMenu == null)
-			{
-				camCanvas.EnableMouseMove();
-				return;
-			}
-			camCanvas.DisableMouseMove();
-			camCanvasDxHost.ContextMenu.Closed += method_201;
-			camCanvasDxHost.ContextMenu.PlacementTarget = camCanvasDxHost;
-			camCanvasDxHost.ContextMenu.Placement = PlacementMode.MousePoint;
-			camCanvasDxHost.ContextMenu.IsOpen = true;
+				IconName = iconName,
+				Foreground = contextMenu.Foreground,
+				Width = 16,
+				Height = 16
+			};
 		}
+		item.Click += (_, _) => Dispatcher.BeginInvoke(new Action(() => command(this, new RoutedEventArgs())));
+		menu.Items.Add(item);
 	}
 
-	private void method_200(object sender, RoutedEventArgs e)
+	private CanvasContextMenu method_203(bool commandInProgress)
 	{
-		cadCanvas.EnableMouseMove();
-		FocusDrawingInput();
+		var menu = CreateCanvasContextMenu();
+		if (commandInProgress)
+		{
+			AddCanvasMenuItem(menu, FindResource("Enter"), method_228, cadCanvas.CurrentCommand.CanCompleteExecution);
+			AddCanvasMenuItem(menu, FindResource("Cancel"), CancelCommand, cadCanvas.CurrentCommand.CanCancelExecution);
+			menu.Items.Add(new Avalonia.Controls.Separator());
+		}
+		else if (persistToggleButton_0 != null)
+		{
+			string repeat = $"{FindResource("Repeat")} {FindResource(persistToggleButton_0.HeaderResourceKey)}".Trim();
+			AddCanvasMenuItem(menu, repeat, method_229);
+			menu.Items.Add(new Avalonia.Controls.Separator());
+		}
+
+		bool ready = !commandInProgress;
+		AddCanvasMenuItem(menu, FindResource("LPB_DeleteShape"), qabtnDeleteShape_Click, ready, "deletered");
+		AddCanvasMenuItem(menu, FindResource("ZoomWindowContextMenu"), stbtnZoomWindow_Click, ready, "zoomwindow");
+		AddCanvasMenuItem(menu, FindResource("Undo"), qabtnUndo_Click, ready, "undo");
+		AddCanvasMenuItem(menu, FindResource("Redo"), qabtnRedo_Click, ready, "redo");
+		AddCanvasMenuItem(menu, FindResource("LPB_MoveShape"), qabtnMoveShape_Click, ready, "move");
+		AddCanvasMenuItem(menu, FindResource("CopyShapeContextMenu"), qabtnCopyShape_Click, ready, "copy-shape");
+		AddCanvasMenuItem(menu, FindResource("LPB_RotateShape"), qabtnRotateWithAngleCAD_Click, ready, "rotate");
+		AddCanvasMenuItem(menu, FindResource("SmartDimensionContextMenu"), qabtnSmartDimension_Click, ready, "smart-dimensions");
+		AddCanvasMenuItem(menu, FindResource("Calculator"), method_231, ready, "calculator");
+		menu.Items.Add(new Avalonia.Controls.Separator());
+		object snapStatus = FindResource(cadCanvas.ConfigurationSettings.SnapPointSettings.SnapPointEnable ? "On" : "Off");
+		AddCanvasMenuItem(menu, $"{FindResource("ObjectSnap")} : {snapStatus}", method_230, ready);
+		AddCanvasMenuItem(menu, FindResource("Properties"), method_88, cadCanvas.DataModel.SelectedCount > 0);
+		return menu;
 	}
 
-	private void method_201(object sender, RoutedEventArgs e)
+	private CanvasContextMenu method_204(bool hasToolPath)
 	{
-		camCanvas.EnableMouseMove();
+		var menu = CreateCanvasContextMenu();
+		method_205(menu);
+		string selectionKey = camCanvas.IsBevelEdgeSelectionModeOn ? "SelectObject" : "SelectEdge";
+		AddCanvasMenuItem(menu, FindResource(selectionKey), btnSelectBevelEdge_Click, !hasToolPath, "mouse-right-click");
+		AddCanvasMenuItem(menu, btnModifyLead.Header, btnModifyLead_Click, hasToolPath, "modify-lead");
+		AddCanvasMenuItem(menu, FindResource("ConvertToLineArc"), method_235, hasToolPath, "convert-to-line-arc");
+		AddCanvasMenuItem(menu, FindResource("DeleteLeadInOut"), btnDeleteLead_Click, hasToolPath, "delete-lead");
+		AddCanvasMenuItem(menu, FindResource("LastCutEdge"), method_236, hasToolPath, "last-cut-edge");
+		AddCanvasMenuItem(menu, FindResource("OnlyEdgeBevel"), btnManualCutOnlyBevelEdge_Click, iconName: "bevel-edge-lead");
+		return menu;
 	}
 
-	private void camCanvas_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+	private void method_205(CanvasContextMenu menu)
 	{
-		camCanvas.ContextMenu = null;
-		if (CurrentCommand != null && !(CurrentCommand is MoveCommand) && !(CurrentCommand is RotateCommand) && !(CurrentCommand is ManualNestingCommand) && !(CurrentCommand is CopyCommand) && !(CurrentCommand is CopyAsArrayCommand) && !(CurrentCommand is ZoomCommand))
-		{
-			if (CurrentCommand is NoneCommand)
-			{
-				method_1(new SelectCommand());
-			}
-			bool bool_ = method_202();
-			camCanvas.ContextMenu = method_204(bool_);
-			e.Handled = true;
-		}
-	}
+		if (!PartSelectionHelper.IsCommandEligible(camCanvas.CurrentCommand))
+			return;
 
-	private bool method_202()
-	{
-		if (camCanvas == null)
-		{
-			return false;
-		}
-		if (camCanvas.ToolPath.Where((LeadPoint leadPoint_0) => !(leadPoint_0 is OriginLeadPoint)).Count() > 0)
-		{
-			return true;
-		}
-		return false;
-	}
-
-	private System.Windows.Controls.ContextMenu method_203(bool bool_6)
-	{
-		Fluent.ContextMenu contextMenu = new Fluent.ContextMenu();
-		contextMenu.IsOpen = true;
-		Fluent.ContextMenu contextMenu2 = contextMenu;
-		contextMenu2.Closed += method_206;
-		if (bool_6)
-		{
-			Fluent.MenuItem menuItem = new Fluent.MenuItem();
-			menuItem.IsEnabled = bool_6 && cadCanvas.CurrentCommand.CanCompleteExecution;
-			menuItem.Header = FindResource("Enter").ToString();
-			menuItem.Click += method_228;
-			contextMenu2.Items.Add(menuItem);
-			Fluent.MenuItem menuItem2 = new Fluent.MenuItem();
-			menuItem2.IsEnabled = bool_6 && cadCanvas.CurrentCommand.CanCancelExecution;
-			menuItem2.Header = FindResource("Cancel").ToString();
-			menuItem2.Click += CancelCommand;
-			contextMenu2.Items.Add(menuItem2);
-			contextMenu2.Items.Add(new Separator());
-		}
-		if (!bool_6 && persistToggleButton_0 != null)
-		{
-			Fluent.MenuItem menuItem3 = new Fluent.MenuItem();
-			menuItem3.Header = string.Format("{0} {1}", FindResource("Repeat").ToString(), FindResource(persistToggleButton_0.HeaderResourceKey).ToString()).Trim();
-			menuItem3.Click += method_229;
-			contextMenu2.Items.Add(menuItem3);
-			contextMenu2.Items.Add(new Separator());
-		}
-		Fluent.MenuItem menuItem4 = new Fluent.MenuItem();
-		menuItem4.IsEnabled = !bool_6;
-		menuItem4.Header = FindResource("LPB_DeleteShape").ToString();
-		menuItem4.Icon = CreateCommandMenuIcon("deletered");
-		menuItem4.Click += qabtnDeleteShape_Click;
-		contextMenu2.Items.Add(menuItem4);
-		Fluent.MenuItem menuItem5 = new Fluent.MenuItem();
-		menuItem5.IsEnabled = !bool_6;
-		menuItem5.Header = FindResource("ZoomWindowContextMenu").ToString();
-		menuItem5.Icon = CreateCommandMenuIcon("zoomwindow");
-		menuItem5.Click += stbtnZoomWindow_Click;
-		contextMenu2.Items.Add(menuItem5);
-		Fluent.MenuItem menuItem6 = new Fluent.MenuItem();
-		menuItem6.IsEnabled = !bool_6;
-		menuItem6.Header = FindResource("Undo").ToString();
-		menuItem6.Icon = CreateCommandMenuIcon("undo");
-		menuItem6.Click += qabtnUndo_Click;
-		contextMenu2.Items.Add(menuItem6);
-		Fluent.MenuItem menuItem7 = new Fluent.MenuItem();
-		menuItem7.IsEnabled = !bool_6;
-		menuItem7.Header = FindResource("Redo").ToString();
-		menuItem7.Icon = CreateCommandMenuIcon("redo");
-		menuItem7.Click += qabtnRedo_Click;
-		contextMenu2.Items.Add(menuItem7);
-		Fluent.MenuItem menuItem8 = new Fluent.MenuItem();
-		menuItem8.IsEnabled = !bool_6;
-		menuItem8.Header = FindResource("LPB_MoveShape").ToString();
-		menuItem8.Icon = CreateCommandMenuIcon("move");
-		menuItem8.Click += qabtnMoveShape_Click;
-		contextMenu2.Items.Add(menuItem8);
-		Fluent.MenuItem menuItem9 = new Fluent.MenuItem();
-		menuItem9.IsEnabled = !bool_6;
-		menuItem9.Header = FindResource("CopyShapeContextMenu").ToString();
-		menuItem9.Icon = CreateCommandMenuIcon("copy-shape");
-		menuItem9.Click += qabtnCopyShape_Click;
-		contextMenu2.Items.Add(menuItem9);
-		Fluent.MenuItem menuItem10 = new Fluent.MenuItem();
-		menuItem10.IsEnabled = !bool_6;
-		menuItem10.Header = FindResource("LPB_RotateShape").ToString();
-		menuItem10.Icon = CreateCommandMenuIcon("rotate");
-		menuItem10.Click += qabtnRotateWithAngleCAD_Click;
-		contextMenu2.Items.Add(menuItem10);
-		Fluent.MenuItem menuItem11 = new Fluent.MenuItem();
-		menuItem11.IsEnabled = !bool_6;
-		menuItem11.Header = FindResource("SmartDimensionContextMenu").ToString();
-		menuItem11.Icon = CreateCommandMenuIcon("smart-dimensions");
-		menuItem11.Click += qabtnSmartDimension_Click;
-		contextMenu2.Items.Add(menuItem11);
-		Fluent.MenuItem menuItem12 = new Fluent.MenuItem();
-		menuItem12.IsEnabled = !bool_6;
-		menuItem12.Header = FindResource("Calculator").ToString();
-		menuItem12.Icon = CreateCommandMenuIcon("calculator");
-		menuItem12.Click += method_231;
-		contextMenu2.Items.Add(menuItem12);
-		contextMenu2.Items.Add(new Separator());
-		Fluent.MenuItem menuItem13 = new Fluent.MenuItem();
-		menuItem13.IsEnabled = !bool_6;
-		menuItem13.Header = string.Format("{0} : {1}", FindResource("ObjectSnap").ToString(), cadCanvas.ConfigurationSettings.SnapPointSettings.SnapPointEnable ? FindResource("On").ToString() : FindResource("Off").ToString());
-		menuItem13.Click += method_230;
-		contextMenu2.Items.Add(menuItem13);
-		Fluent.MenuItem menuItem14 = new Fluent.MenuItem();
-		menuItem14.IsEnabled = cadCanvas.DataModel.SelectedCount > 0;
-		menuItem14.Header = FindResource("Properties").ToString();
-		menuItem14.Click += method_88;
-		contextMenu2.Items.Add(menuItem14);
-		return contextMenu2;
-	}
-
-	private System.Windows.Controls.ContextMenu method_204(bool bool_6)
-	{
-		bool flag = true;
-		Fluent.ContextMenu contextMenu = new Fluent.ContextMenu();
-		contextMenu.IsOpen = true;
-		Fluent.ContextMenu contextMenu2 = contextMenu;
-		method_205(contextMenu2);
-		Fluent.MenuItem menuItem = new Fluent.MenuItem();
-		menuItem.IsEnabled = !bool_6;
-		menuItem.Header = (camCanvas.IsBevelEdgeSelectionModeOn ? FindResource("SelectObject").ToString() : FindResource("SelectEdge").ToString());
-		menuItem.Icon = CreateCommandMenuIcon("mouse-right-click");
-		menuItem.Click += btnSelectBevelEdge_Click;
-		contextMenu2.Items.Add(menuItem);
-		Fluent.MenuItem menuItem2 = new Fluent.MenuItem();
-		menuItem2.IsEnabled = bool_6;
-		menuItem2.Header = btnModifyLead.Header;
-		menuItem2.Icon = new System.Windows.Controls.Image { Source = (ImageSource)btnModifyLead.Icon };
-		menuItem2.Click += btnModifyLead_Click;
-		contextMenu2.Items.Add(menuItem2);
-		Fluent.MenuItem menuItem3 = new Fluent.MenuItem();
-		menuItem3.IsEnabled = bool_6;
-		menuItem3.Header = FindResource("ConvertToLineArc").ToString();
-		menuItem3.Icon = CreateCommandMenuIcon("convert-to-line-arc");
-		menuItem3.Click += method_235;
-		contextMenu2.Items.Add(menuItem3);
-		Fluent.MenuItem menuItem4 = new Fluent.MenuItem();
-		menuItem4.IsEnabled = bool_6;
-		menuItem4.Header = FindResource("DeleteLeadInOut").ToString();
-		menuItem4.Icon = new System.Windows.Controls.Image { Source = (ImageSource)btnDeleteLead.Icon };
-		menuItem4.Click += btnDeleteLead_Click;
-		contextMenu2.Items.Add(menuItem4);
-		if (flag)
-		{
-			Fluent.MenuItem menuItem5 = new Fluent.MenuItem();
-			menuItem5.IsEnabled = bool_6;
-			menuItem5.Header = FindResource("LastCutEdge").ToString();
-			menuItem5.Icon = CreateCommandMenuIcon("last-cut-edge");
-			menuItem5.Click += method_236;
-			contextMenu2.Items.Add(menuItem5);
-		}
-		if (flag)
-		{
-			Fluent.MenuItem menuItem6 = new Fluent.MenuItem();
-			menuItem6.Header = FindResource("OnlyEdgeBevel").ToString();
-			menuItem6.Icon = CreateCommandMenuIcon("bevel-edge-lead");
-			menuItem6.Click += btnManualCutOnlyBevelEdge_Click;
-			contextMenu2.Items.Add(menuItem6);
-		}
-		return contextMenu2;
-	}
-
-	private void method_205(Fluent.ContextMenu contextMenu_0)
-	{
-		if (contextMenu_0 != null && PartSelectionHelper.IsCommandEligible(camCanvas.CurrentCommand))
-		{
-			Fluent.MenuItem menuItem = new Fluent.MenuItem();
-			menuItem.Header = FindResource("SelectionMode");
-			Fluent.MenuItem menuItem2 = new Fluent.MenuItem();
-			menuItem2.Header = FindResource("Part");
-			menuItem2.Click += method_207;
-			menuItem.Items.Add(menuItem2);
-			Fluent.MenuItem menuItem3 = new Fluent.MenuItem();
-			menuItem3.Header = FindResource("Contour");
-			menuItem3.Click += method_208;
-			menuItem.Items.Add(menuItem3);
-			Fluent.MenuItem menuItem4 = new Fluent.MenuItem();
-			menuItem4.Header = FindResource("Edge");
-			menuItem4.Click += method_209;
-			menuItem.Items.Add(menuItem4);
-			contextMenu_0.Items.Add(menuItem);
-			contextMenu_0.Items.Add(new Separator());
-		}
-	}
-
-	private void method_206(object sender, RoutedEventArgs e)
-	{
-		cadCanvas.EnableMouseMove();
+		var selectionMenu = new CanvasMenuItem { Header = FindResource("SelectionMode") };
+		AddCanvasMenuItem(selectionMenu, FindResource("Part"), method_207);
+		AddCanvasMenuItem(selectionMenu, FindResource("Contour"), method_208);
+		AddCanvasMenuItem(selectionMenu, FindResource("Edge"), method_209);
+		menu.Items.Add(selectionMenu);
+		menu.Items.Add(new Avalonia.Controls.Separator());
 	}
 
 	private void method_207(object sender, RoutedEventArgs e)
@@ -8372,11 +8258,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 	private void method_209(object sender, RoutedEventArgs e)
 	{
 		PartSelectionHelper.ChangeSelectionMode(CommonEnums.SelectionMode.Edge, camCanvas.CurrentCommand);
-	}
-
-	private static System.Windows.Controls.Image CreateCommandMenuIcon(string name)
-	{
-		return new System.Windows.Controls.Image { Source = SvgCommandIcons.Get(name, 16) };
 	}
 
 	private void method_221(object sender, RoutedEventArgs e)
@@ -8489,10 +8370,9 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void CancelCommand(object sender, RoutedEventArgs e)
 	{
-		OnPreviewKeyDown(new System.Windows.Input.KeyEventArgs(InputManager.Current.PrimaryKeyboardDevice, new HwndSource(0, 0, 0, 0, 0, string.Empty, IntPtr.Zero), 0, Key.Escape)
-		{
-			RoutedEvent = Keyboard.KeyDownEvent
-		});
+		DismissDrawingOverlays();
+		cadCanvas.HandleDrawingKeyDown(Avalonia.Input.Key.Escape, Avalonia.Input.KeyModifiers.None);
+		method_304();
 		cadCanvas.EnableMouseMove();
 		method_286(cadCanvas.CurrentCommand);
 	}
@@ -8589,7 +8469,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		camCanvas.CurrentCommand.Execute();
 		if (!bevelCommand.IsCanceled)
 		{
-			ucBevelCuttingSequence.UpdateControl();
+			RefreshBevelCuttingSequence();
 		}
 	}
 

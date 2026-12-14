@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:input="using:SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls"
+             x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.FileNamingSettings"
+             Foreground="{DynamicResource ThemeText}" x:CompileBindings="False">
+  <StackPanel MaxWidth="800" HorizontalAlignment="Left">
+    <Grid Margin="5 15 5 5">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal">
+        <CheckBox Name="chkAddNumberCounterForFileName" Margin="5" Content="{DynamicResource AddNumberCounterForFileName}" />
+        <TextBlock Text="(star1.mpg,star2.mpg,star3.mpg)" Foreground="{DynamicResource ThemeDanger}" Margin="0 5 5 5" />
+      </StackPanel>
+      <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal">
+        <CheckBox Name="chkExcludeFirstfileFromCounting" Margin="5" Content="{DynamicResource ExcludeFirstFileNameFromCounting}" />
+        <TextBlock Text="(star.mpg,star1.mpg,star2.mpg)" Foreground="{DynamicResource ThemeDanger}" Margin="0 5 5 5" />
+      </StackPanel>
+      <TextBlock Margin="5" Grid.Row="2" Grid.Column="0" Text="{DynamicResource StartCountingFileNameFromNumber}" />
+      <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal">
+        <input:DrawingNumericTextBox Classes="application-dialog" x:Name="txtFileCounter" AutomationProperties.Name="{DynamicResource StartCountingFileNameFromNumber}" Margin="5" Width="50" IsInputNonZeroPositiveOnly="True" TextBoxType="Int" />
+        <TextBlock Text="(star1880.mpg,star1881.mpg,star1882.mpg)" Foreground="{DynamicResource ThemeDanger}" Margin="0 5 5 5" />
+      </StackPanel>
+      <TextBlock Margin="5" Grid.Row="3" Grid.Column="0" Text="{DynamicResource AddSymbolBetweenFileNameandNumbers}" />
+      <StackPanel Orientation="Horizontal" Grid.Row="3" Grid.Column="1">
+        <TextBox Classes="application-dialog" Name="txtSymbolBetweenFileNameAndNumber" AutomationProperties.Name="{DynamicResource AddSymbolBetweenFileNameandNumbers}" Margin="5" Width="50" TextAlignment="Right" />
+        <TextBlock Text="(star--1880.mpg, star--1881.mpg, star--1882.mpg)" Foreground="{DynamicResource ThemeDanger}" Margin="0 5 5 5" />
+        <TextBlock Name="tbkInvalidFileNameChar" Text="{DynamicResource InvalidText}" Foreground="{DynamicResource ThemeDanger}" Margin="0 5 5 5" />
+        <TextBlock Text="{DynamicResource AreNotAllowed}" Foreground="{DynamicResource ThemeDanger}" />
+      </StackPanel>
+    </Grid>
+  </StackPanel>
+</UserControl>

@@ -78,6 +78,8 @@ public class App : System.Windows.Application
 		ApplyTheme();
 		AppTheme.Changed += (_, _) => ApplyTheme();
 		application.Styles.Add(new FluentTheme());
+		var colorPickerTheme = new Uri("avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml");
+		application.Styles.Add(new StyleInclude(colorPickerTheme) { Source = colorPickerTheme });
 		application.Styles.Add(new StyleInclude(new Uri("avares://" + typeof(App).Assembly.GetName().Name + "/"))
 		{
 			Source = new Uri("Appearance/Controls.axaml", UriKind.Relative)

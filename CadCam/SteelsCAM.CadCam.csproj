@@ -19,7 +19,7 @@
   <PropertyGroup>
     <RootNamespace />
   </PropertyGroup>
-  <ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
     <Page Remove="Directx2D\WPFCadCanvasDirect2D.xaml" />
     <Page Remove="Directx2D\WPFCamCanvasDirect2D.xaml" />
     <Page Remove="WPFDrawingHelperForms\DrawingInputControls\Property\UcArcInputControl.xaml" />
@@ -34,7 +34,6 @@
     <Page Remove="WPFDrawingHelperForms\DrawingInputControls\UcLinePropertyInputControl.xaml" />
     <Page Remove="WPFDrawingHelperForms\DrawingInputControls\UcSplinePropertyInputControl.xaml" />
     <Page Remove="WPFDrawingHelperForms\EssiGenerationTypeDialog.xaml" />
-    <Page Remove="WPFDrawingHelperForms\FrmBevelInputDialogWithPriview.xaml" />
     <Page Remove="WPFDrawingHelperForms\FrmInputDialog.xaml" />
     <Page Remove="WPFDrawingHelperForms\FrmInputDialogV2.xaml" />
     <Page Remove="WPFDrawingHelperForms\FrmManualCommonCutInputDialog.xaml" />
@@ -51,11 +50,9 @@
     <Page Remove="WPFDrawingHelperForms\FrmVectorTextDialog.xaml" />
     <Page Remove="WPFDrawingHelperForms\OpenFileDialogWithPreview.xaml" />
     <Page Remove="WPFDrawingHelperForms\SaveFileDialogWithPreview.xaml" />
-    <Page Remove="WPFDrawingHelperForms\Uc3DPartPreview.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcArc3PropertyInputControl.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcArcPropertyInputControl.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcBevelCutProcessDialog.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcBevelCuttingSequence.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcCircleInputControl.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcCirclePropertyInputControl.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcDesktopFolderBrowser.xaml" />
@@ -63,7 +60,6 @@
     <Page Remove="WPFDrawingHelperForms\UcExplorerTree.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcFileExplorer.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcGalleryPart.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcLeadSettings.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcMarkingOptionWindow.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcOptionDialog.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcPartPreview.xaml" />
@@ -107,7 +103,6 @@
     <Page Include="WPFDrawingHelperForms\DrawingInputControls\UcLinePropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/uclinepropertyinputcontrol.xaml" />
     <Page Include="WPFDrawingHelperForms\DrawingInputControls\UcSplinePropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/ucsplinepropertyinputcontrol.xaml" />
     <Page Include="WPFDrawingHelperForms\EssiGenerationTypeDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/essigenerationtypedialog.xaml" />
-    <Page Include="WPFDrawingHelperForms\FrmBevelInputDialogWithPriview.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/frmbevelinputdialogwithpriview.xaml" />
     <Page Include="WPFDrawingHelperForms\FrmInputDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/frminputdialog.xaml" />
     <Page Include="WPFDrawingHelperForms\FrmInputDialogV2.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/frminputdialogv2.xaml" />
     <Page Include="WPFDrawingHelperForms\FrmManualCommonCutInputDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/frmmanualcommoncutinputdialog.xaml" />
@@ -124,11 +119,9 @@
     <Page Include="WPFDrawingHelperForms\FrmVectorTextDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/frmvectortextdialog.xaml" />
     <Page Include="WPFDrawingHelperForms\OpenFileDialogWithPreview.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/openfiledialogwithpreview.xaml" />
     <Page Include="WPFDrawingHelperForms\SaveFileDialogWithPreview.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/savefiledialogwithpreview.xaml" />
-    <Page Include="WPFDrawingHelperForms\Uc3DPartPreview.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/uc3dpartpreview.xaml" />
     <Page Include="WPFDrawingHelperForms\UcArc3PropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/ucarc3propertyinputcontrol.xaml" />
     <Page Include="WPFDrawingHelperForms\UcArcPropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/ucarcpropertyinputcontrol.xaml" />
     <Page Include="WPFDrawingHelperForms\UcBevelCutProcessDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucbevelcutprocessdialog.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcBevelCuttingSequence.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucbevelcuttingsequence.xaml" />
     <Page Include="WPFDrawingHelperForms\UcCircleInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/propertyv2/uccircleinputcontrol.xaml" />
     <Page Include="WPFDrawingHelperForms\UcCirclePropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/uccirclepropertyinputcontrol.xaml" />
     <Page Include="WPFDrawingHelperForms\UcDesktopFolderBrowser.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucdesktopfolderbrowser.xaml" />
@@ -136,7 +129,6 @@
     <Page Include="WPFDrawingHelperForms\UcExplorerTree.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucexplorertree.xaml" />
     <Page Include="WPFDrawingHelperForms\UcFileExplorer.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucfileexplorer.xaml" />
     <Page Include="WPFDrawingHelperForms\UcGalleryPart.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucgallerypart.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcLeadSettings.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucleadsettings.xaml" />
     <Page Include="WPFDrawingHelperForms\UcMarkingOptionWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucmarkingoptionwindow.xaml" />
     <Page Include="WPFDrawingHelperForms\UcOptionDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucoptiondialog.xaml" />
     <Page Include="WPFDrawingHelperForms\UcPartPreview.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucpartpreview.xaml" />
@@ -178,72 +170,41 @@
     <Resource Include="fonts\stencil.ttf" LogicalName="fonts\stencil.ttf" />
     <Resource Include="..\Assets\Icons\Interface\bevelcutprocess\fewpiercing.png" LogicalName="wpfdrawinghelperforms/images/bevelcutprocess/fewpiercing.png" />
     <Resource Include="..\Assets\Icons\Interface\bevelcutprocess\onepiercing.png" LogicalName="wpfdrawinghelperforms/images/bevelcutprocess/onepiercing.png" />
-    <Resource Include="..\Assets\Icons\Interface\bevelpreiview.png" LogicalName="wpfdrawinghelperforms/images/bevelpreiview.png" />
-    <Resource Include="..\Assets\Icons\Interface\cutting-strategy\1-strategy1-left-bottom.png" LogicalName="wpfdrawinghelperforms/images/cutting-strategy/1/strategy1-left-bottom.png" />
-    <Resource Include="..\Assets\Icons\Interface\cutting-strategy\1-strategy1-left-top.png" LogicalName="wpfdrawinghelperforms/images/cutting-strategy/1/strategy1-left-top.png" />
-    <Resource Include="..\Assets\Icons\Interface\cutting-strategy\1-strategy1-right-bottom.png" LogicalName="wpfdrawinghelperforms/images/cutting-strategy/1/strategy1-right-bottom.png" />
-    <Resource Include="..\Assets\Icons\Interface\cutting-strategy\1-strategy1-right-top.png" LogicalName="wpfdrawinghelperforms/images/cutting-strategy/1/strategy1-right-top.png" />
-    <Resource Include="..\Assets\Icons\Interface\cutting-strategy\2-strategy2-left-bottom.png" LogicalName="wpfdrawinghelperforms/images/cutting-strategy/2/strategy2-left-bottom.png" />
-    <Resource Include="..\Assets\Icons\Interface\cutting-strategy\2-strategy2-left-top.png" LogicalName="wpfdrawinghelperforms/images/cutting-strategy/2/strategy2-left-top.png" />
-    <Resource Include="..\Assets\Icons\Interface\cutting-strategy\2-strategy2-right-bottom.png" LogicalName="wpfdrawinghelperforms/images/cutting-strategy/2/strategy2-right-bottom.png" />
-    <Resource Include="..\Assets\Icons\Interface\cutting-strategy\2-strategy2-right-top.png" LogicalName="wpfdrawinghelperforms/images/cutting-strategy/2/strategy2-right-top.png" />
-    <Resource Include="..\Assets\Icons\Interface\cutting-strategy\3-strategy3-left-bottom.png" LogicalName="wpfdrawinghelperforms/images/cutting-strategy/3/strategy3-left-bottom.png" />
-    <Resource Include="..\Assets\Icons\Interface\cutting-strategy\3-strategy3-left-top.png" LogicalName="wpfdrawinghelperforms/images/cutting-strategy/3/strategy3-left-top.png" />
-    <Resource Include="..\Assets\Icons\Interface\cutting-strategy\3-strategy3-right-bottom.png" LogicalName="wpfdrawinghelperforms/images/cutting-strategy/3/strategy3-right-bottom.png" />
-    <Resource Include="..\Assets\Icons\Interface\cutting-strategy\3-strategy3-right-top.png" LogicalName="wpfdrawinghelperforms/images/cutting-strategy/3/strategy3-right-top.png" />
-    <Resource Include="..\Assets\Icons\Interface\cutting-strategy\4-strategy4-left-bottom.png" LogicalName="wpfdrawinghelperforms/images/cutting-strategy/4/strategy4-left-bottom.png" />
-    <Resource Include="..\Assets\Icons\Interface\cutting-strategy\4-strategy4-left-top.png" LogicalName="wpfdrawinghelperforms/images/cutting-strategy/4/strategy4-left-top.png" />
-    <Resource Include="..\Assets\Icons\Interface\cutting-strategy\4-strategy4-right-bottom.png" LogicalName="wpfdrawinghelperforms/images/cutting-strategy/4/strategy4-right-bottom.png" />
-    <Resource Include="..\Assets\Icons\Interface\cutting-strategy\4-strategy4-right-top.png" LogicalName="wpfdrawinghelperforms/images/cutting-strategy/4/strategy4-right-top.png" />
     <Resource Include="..\Assets\Icons\Interface\errorimage.gif" LogicalName="wpfdrawinghelperforms/images/errorimage.gif" />
-    <Resource Include="..\Assets\Icons\Interface\inner-cutting-strategy\1-strategy1-left-bottom.png" LogicalName="wpfdrawinghelperforms/images/inner-cutting-strategy/1/strategy1-left-bottom.png" />
-    <Resource Include="..\Assets\Icons\Interface\inner-cutting-strategy\1-strategy1-left-top.png" LogicalName="wpfdrawinghelperforms/images/inner-cutting-strategy/1/strategy1-left-top.png" />
-    <Resource Include="..\Assets\Icons\Interface\inner-cutting-strategy\1-strategy1-right-bottom.png" LogicalName="wpfdrawinghelperforms/images/inner-cutting-strategy/1/strategy1-right-bottom.png" />
-    <Resource Include="..\Assets\Icons\Interface\inner-cutting-strategy\1-strategy1-right-top.png" LogicalName="wpfdrawinghelperforms/images/inner-cutting-strategy/1/strategy1-right-top.png" />
-    <Resource Include="..\Assets\Icons\Interface\inner-cutting-strategy\2-strategy2-left-bottom.png" LogicalName="wpfdrawinghelperforms/images/inner-cutting-strategy/2/strategy2-left-bottom.png" />
-    <Resource Include="..\Assets\Icons\Interface\inner-cutting-strategy\2-strategy2-left-top.png" LogicalName="wpfdrawinghelperforms/images/inner-cutting-strategy/2/strategy2-left-top.png" />
-    <Resource Include="..\Assets\Icons\Interface\inner-cutting-strategy\2-strategy2-right-bottom.png" LogicalName="wpfdrawinghelperforms/images/inner-cutting-strategy/2/strategy2-right-bottom.png" />
-    <Resource Include="..\Assets\Icons\Interface\inner-cutting-strategy\2-strategy2-right-top.png" LogicalName="wpfdrawinghelperforms/images/inner-cutting-strategy/2/strategy2-right-top.png" />
-    <Resource Include="..\Assets\Icons\Interface\inner-cutting-strategy\3-strategy3-left-bottom.png" LogicalName="wpfdrawinghelperforms/images/inner-cutting-strategy/3/strategy3-left-bottom.png" />
-    <Resource Include="..\Assets\Icons\Interface\inner-cutting-strategy\3-strategy3-left-top.png" LogicalName="wpfdrawinghelperforms/images/inner-cutting-strategy/3/strategy3-left-top.png" />
-    <Resource Include="..\Assets\Icons\Interface\inner-cutting-strategy\3-strategy3-right-bottom.png" LogicalName="wpfdrawinghelperforms/images/inner-cutting-strategy/3/strategy3-right-bottom.png" />
-    <Resource Include="..\Assets\Icons\Interface\inner-cutting-strategy\3-strategy3-right-top.png" LogicalName="wpfdrawinghelperforms/images/inner-cutting-strategy/3/strategy3-right-top.png" />
-    <Resource Include="..\Assets\Icons\Interface\inner-cutting-strategy\4-strategy4-left-bottom.png" LogicalName="wpfdrawinghelperforms/images/inner-cutting-strategy/4/strategy4-left-bottom.png" />
-    <Resource Include="..\Assets\Icons\Interface\inner-cutting-strategy\4-strategy4-left-top.png" LogicalName="wpfdrawinghelperforms/images/inner-cutting-strategy/4/strategy4-left-top.png" />
-    <Resource Include="..\Assets\Icons\Interface\inner-cutting-strategy\4-strategy4-right-bottom.png" LogicalName="wpfdrawinghelperforms/images/inner-cutting-strategy/4/strategy4-right-bottom.png" />
-    <Resource Include="..\Assets\Icons\Interface\inner-cutting-strategy\4-strategy4-right-top.png" LogicalName="wpfdrawinghelperforms/images/inner-cutting-strategy/4/strategy4-right-top.png" />
-    <Resource Include="..\Assets\Icons\Interface\inner-cutting-strategy\5-strategy5-left-bottom.png" LogicalName="wpfdrawinghelperforms/images/inner-cutting-strategy/5/strategy5-left-bottom.png" />
-    <Resource Include="..\Assets\Icons\Interface\inner-cutting-strategy\5-strategy5-left-top.png" LogicalName="wpfdrawinghelperforms/images/inner-cutting-strategy/5/strategy5-left-top.png" />
-    <Resource Include="..\Assets\Icons\Interface\inner-cutting-strategy\5-strategy5-right-bottom.png" LogicalName="wpfdrawinghelperforms/images/inner-cutting-strategy/5/strategy5-right-bottom.png" />
-    <Resource Include="..\Assets\Icons\Interface\inner-cutting-strategy\5-strategy5-right-top.png" LogicalName="wpfdrawinghelperforms/images/inner-cutting-strategy/5/strategy5-right-top.png" />
     <Resource Include="..\Assets\Icons\Product\app.ico" LogicalName="wpfdrawinghelperforms/images/logo128.ico" />
     <Resource Include="..\Assets\Icons\Product\logo-128.png" LogicalName="wpfdrawinghelperforms/images/logo128.png" />
     <Resource Include="..\Assets\Icons\Interface\pipecontainer.png" LogicalName="wpfdrawinghelperforms/images/pipecontainer.png" />
     <Resource Include="..\Assets\Icons\Interface\pipecuttingdirection.png" LogicalName="wpfdrawinghelperforms/images/pipecuttingdirection.png" />
     <Resource Include="..\Assets\Icons\Interface\pipemargincontainer.png" LogicalName="wpfdrawinghelperforms/images/pipemargincontainer.png" />
-    <Resource Include="..\Assets\Icons\Interface\samplesheet.jpg" LogicalName="wpfdrawinghelperforms/images/samplesheet.jpg" />
     <Resource Include="..\Assets\Icons\Interface\sheetmargin.jpg" LogicalName="wpfdrawinghelperforms/images/sheetmargin.jpg" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.2.1" />
     <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
     <ProjectReference Include="..\Resources\SteelsCAM.CommonResources.csproj" />
     <ProjectReference Include="..\Data\SteelsCAM.Data.csproj" />
     <ProjectReference Include="..\Localization\SteelsCAM.Localization.csproj" />
+    <AvaloniaResource Include="../Assets/Icons/Vector/deletered.svg;../Assets/Icons/Vector/zoomwindow.svg;../Assets/Icons/Vector/undo.svg;../Assets/Icons/Vector/redo.svg;../Assets/Icons/Vector/move.svg;../Assets/Icons/Vector/copy-shape.svg;../Assets/Icons/Vector/rotate.svg;../Assets/Icons/Vector/smart-dimensions.svg;../Assets/Icons/Vector/calculator.svg;../Assets/Icons/Vector/mouse-right-click.svg;../Assets/Icons/Vector/modify-lead.svg;../Assets/Icons/Vector/convert-to-line-arc.svg;../Assets/Icons/Vector/delete-lead.svg;../Assets/Icons/Vector/last-cut-edge.svg;../Assets/Icons/Vector/bevel-edge-lead.svg" Link="CommandIcons/%(Filename)%(Extension)" />
+    <AvaloniaResource Include="../Assets/Icons/Vector/strategy-vertical.svg;../Assets/Icons/Vector/strategy-vertical-alternate.svg;../Assets/Icons/Vector/strategy-horizontal.svg;../Assets/Icons/Vector/strategy-horizontal-alternate.svg;../Assets/Icons/Vector/strategy-around-contour.svg;../Assets/Icons/Vector/x-right-icon.svg;../Assets/Icons/Vector/x-left-icon.svg;../Assets/Icons/Vector/y-top.svg;../Assets/Icons/Vector/y-bottom.svg;../Assets/Icons/Vector/preview-common-cut-part.svg;../Assets/Icons/Vector/preview-common-cut-slice.svg" Link="CommandIcons/%(Filename)%(Extension)" />
+    <AvaloniaResource Include="../Assets/Icons/Interface/cutting-strategy/*.png" Link="Assets/CuttingStrategy/%(Filename)%(Extension)" />
+    <AvaloniaResource Include="../Assets/Icons/Interface/inner-cutting-strategy/*.png" Link="Assets/InnerCuttingStrategy/%(Filename)%(Extension)" />
+    <AvaloniaResource Include="../Assets/Icons/Vector/temporary-track.svg;../Assets/Icons/Vector/end-point.svg;../Assets/Icons/Vector/mid-point.svg;../Assets/Icons/Vector/center.svg;../Assets/Icons/Vector/node.svg;../Assets/Icons/Vector/quadrant.svg;../Assets/Icons/Vector/intersection.svg;../Assets/Icons/Vector/perpendicular.svg;../Assets/Icons/Vector/tangent.svg;../Assets/Icons/Vector/nearest.svg;../Assets/Icons/Vector/extension.svg;../Assets/Icons/Vector/division-snap.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Product/app.ico" Link="Assets/%(Filename)%(Extension)" />
+    <AvaloniaResource Include="../Assets/Icons/Interface/bevelpreiview.png" Link="Assets/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Cursors/crosshair84x84.png;../Assets/Icons/Cursors/Direct2D/Arrow-Dx.png;../Assets/Icons/Cursors/Direct2D/Rotate32x32.png;../Assets/Icons/Cursors/Direct2D/DefaultArrow32x32.png" Link="Cursors/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Interface/part-selected.png;../Assets/Icons/Interface/part-sameposition.png;../Assets/Icons/Interface/part-all.png" Link="Assets/%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
     <AvaloniaResource Include="../Assets/Icons/Vector/preview-round-corner.svg;../Assets/Icons/Vector/preview-triangle-corner.svg;../Assets/Icons/Vector/preview-rectangular-array.svg;../Assets/Icons/Vector/preview-polar-array.svg" Link="CommandIcons/%(Filename)%(Extension)" />
-    <AvaloniaResource Include="../Assets/Icons/Vector/detecterror.svg;../Assets/Icons/Vector/x-right-icon.svg" Link="CommandIcons/%(Filename)%(Extension)" />
+    <AvaloniaResource Include="../Assets/Icons/Vector/detecterror.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Vector/help.svg;../Assets/Icons/Vector/newfeatures.svg;../Assets/Icons/Vector/tutorial.svg;../Assets/Icons/Vector/reporterror.svg;../Assets/Icons/Vector/about.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Vector/mirror-h.svg;../Assets/Icons/Vector/mirror-v.svg;../Assets/Icons/Vector/rotate-clockwise.svg;../Assets/Icons/Vector/rotate-anticlockwise.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Interface/sheetmargin.jpg" Link="Assets/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Interface/radiusslot.png" Link="Assets/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Interface/flagicons/*.svg" Link="CommandIcons/CurrencyFlags/%(Filename)%(Extension)" />
     <AvaloniaResource Include="fonts/stencil.ttf" />
-    <AvaloniaResource Include="../Assets/Icons/Vector/preview-gap-error.svg;../Assets/Icons/Vector/preview-intersection-error.svg;../Assets/Icons/Vector/preview-overlap-error.svg;../Assets/Icons/Vector/preview-outer-contour-error.svg;../Assets/Icons/Vector/strategy-horizontal-alternate.svg;../Assets/Icons/Vector/strategy-vertical-alternate.svg" Link="CommandIcons/%(Filename)%(Extension)" />
+    <AvaloniaResource Include="../Assets/Icons/Vector/preview-gap-error.svg;../Assets/Icons/Vector/preview-intersection-error.svg;../Assets/Icons/Vector/preview-overlap-error.svg;../Assets/Icons/Vector/preview-outer-contour-error.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Interface/*applyforthispartonly*.jpg;../Assets/Icons/Interface/*applytosamepositionparts*.jpg;../Assets/Icons/Interface/*applytoallidenticalparts*.jpg" Link="Assets/%(Filename)%(Extension)" />
     <Compile Remove="ImportExport/CadDrawing.cs;CAM/Sheets/CamSheetDocument.cs" />
     <Compile Remove="ImportExport/NativeDrawing.Geometry.cs;ImportExport/NativeDrawingFile.cs" />
@@ -252,7 +213,9 @@
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
     <AvaloniaXaml Remove="Directx2D/WPFCadCanvasDirect2D.axaml;Directx2D/WPFCamCanvasDirect2D.axaml" />
+    <AvaloniaXaml Remove="WPFDrawingHelperForms/LeadInOutSettings.axaml;WPFDrawingHelperForms/UcLeadSettings.axaml" />
     <AvaloniaXaml Remove="WPFDrawingHelperForms/FrmConsumableCostManagment.axaml;WPFDrawingHelperForms/FrmStockSheetCreateModify.axaml;WPFDrawingHelperForms/FrmStockSheetSelection.axaml" />
+    <AvaloniaXaml Remove="WPFDrawingHelperForms/SheetSizeSettings.axaml;WPFDrawingHelperForms/SheetMarginSettings.axaml;WPFDrawingHelperForms/BevelSettings.axaml;WPFDrawingHelperForms/SimulationSettings.axaml;WPFDrawingHelperForms/ToleranceSettings.axaml;WPFDrawingHelperForms/FileNamingSettings.axaml;WPFDrawingHelperForms/Uc3DPartPreview.axaml;WPFDrawingHelperForms/FrmBevelInputDialogWithPriview.axaml;WPFDrawingHelperForms/UcBevelCuttingSequence.axaml" />
     <AvaloniaXaml Remove="WPFDrawingHelperForms/FrmCAMShapeErrorDialog.axaml;WPFDrawingHelperForms/FrmDeleteBevelInputDialog.axaml;WPFDrawingHelperForms/FrmRadiusSlotInputDialog.axaml;WPFDrawingHelperForms/FrmInvalidCAxisMessageBox.axaml" />
     <AvaloniaXaml Remove="WPFDrawingHelperForms/UcChamferInputDialog.axaml" />
     <AvaloniaXaml Remove="WPFDrawingHelperForms/**/UcDraw*InputControl.axaml;WPFDrawingHelperForms/**/UcEdit*InputControl.axaml;WPFDrawingHelperForms/DrawingInputControls/UcMoveCopyInputControl.axaml;WPFDrawingHelperForms/DrawingInputControls/UcRotateInputControl.axaml;WPFDrawingHelperForms/DrawingInputControls/styles/DrawingInputControlStyle.axaml" />
@@ -276,6 +239,10 @@
     <AvaloniaXaml Remove="WPFDrawingHelperForms/FrmPropertyGridDialog.axaml" />
     <AvaloniaXaml Remove="WPFDrawingHelperForms/FrmEditPartQuantityDialog.axaml;WPFDrawingHelperForms/FrmLeadInLeadOutValidationErrorDialog.axaml;WPFDrawingHelperForms/FrmCopyAsArrayDialog.axaml;WPFDrawingHelperForms/FrmDetectErrorDialog.axaml;WPFDrawingHelperForms/FrmLoopSettingDialog.axaml;WPFDrawingHelperForms/UcMouseRightClickTip.axaml" />
     <Compile Include="WPFDrawingHelperForms/FrmPartsSelectionDialog.axaml.cs" />
+    <Compile Include="WPFDrawingHelperForms/OuterCuttingStrategySettings.axaml.cs;WPFDrawingHelperForms/InnerCuttingStrategySettings.axaml.cs" />
+    <Compile Include="WPFDrawingHelperForms/ObjectSnapSettings.axaml.cs;WPFDrawingHelperForms/DrawingInputControls/DrawingNumericTextBox.cs" />
+    <Compile Include="WPFCustomControlsLib/NumericTextBox/NumericTextValidation.cs;WPFCustomControlsLib/NumericTextBox/NumericTextBoxType.cs" />
+    <Compile Include="../Assets/Appearance/AvaloniaCommandIcon.cs;../Assets/Appearance/CommandIconSvg.cs;../Assets/Appearance/ThemeIcon.cs" Link="Appearance/%(Filename)%(Extension)" />
     <Compile Include="DXFLibrary/*.cs" Exclude="DXFLibrary/*.Windows.cs" />
     <Compile Include="Graphics/Scene3D/SceneRasterizer.cs;Graphics/Scene3D/SceneSurface.cs;Graphics/Scene3D/ViewportCamera.cs;Graphics/Scene3D/ViewportGizmos.cs;Graphics/Scene3D/ViewportInteraction.cs;Graphics/Scene3D/ViewportProjection.cs" />
     <Compile Include="WPFDrawingHelperForms/MachineCode.cs;WPFDrawingHelperForms/SimulationMachineCodePreviewViewModel.cs;WPFDrawingHelperForms/UcSimulationMachineCodePreview.axaml.cs" />

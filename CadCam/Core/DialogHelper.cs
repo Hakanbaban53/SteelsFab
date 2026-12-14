@@ -112,7 +112,7 @@ public partial class DialogHelper
 		findResource ??= System.Windows.Application.Current.TryFindResource;
 		foreach (string key in new[] { "ThemeSurface", "ThemeRaised", "ThemeText", "ThemeMuted",
 			"ThemeBorder", "ThemeHover", "ThemeSelected", "ThemeAccent", "ThemeAccentFill", "ThemeDisabled", "ThemeInput",
-			"ThemeWindow", "ThemeSheet", "ThemeCanvas", "ThemeSuccess", "ThemeDanger", "ThemeWarning", "ThemeOnAccent" })
+			"ThemeWindow", "ThemeSheet", "ThemePreviewSheet", "ThemeCanvas", "ThemeSuccess", "ThemeDanger", "ThemeWarning", "ThemeOnAccent" })
 		{
 			if (findResource(key) is System.Windows.Media.SolidColorBrush brush)
 			{

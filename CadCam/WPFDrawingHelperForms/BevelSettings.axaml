@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:input="using:SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls"
+             x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.BevelSettings"
+             Foreground="{DynamicResource ThemeText}" x:CompileBindings="False">
+  <StackPanel MaxWidth="650" HorizontalAlignment="Left">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <Label Name="lblWorkDistance" Grid.Row="0" Grid.Column="0" IsVisible="False" Content="{DynamicResource WorkDistance}" VerticalAlignment="Center" />
+      <input:DrawingNumericTextBox Classes="application-dialog" x:Name="txtWorkDistance" IsVisible="False" IsInputPositiveOnly="True" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="5" Width="50" />
+      <CheckBox Name="chkHeightControl" Grid.Row="1" Grid.Column="0" IsVisible="False" Content="{DynamicResource HeightControl}" Margin="5" />
+      <HeaderedContentControl Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="5 15">
+        <HeaderedContentControl.Header>
+          <TextBlock Text="{DynamicResource ShowBevel}" FontWeight="Bold" />
+        </HeaderedContentControl.Header>
+        <StackPanel Name="stackPanelBevelObjectsVisibility" Orientation="Vertical" Margin="5 5 0 0">
+          <CheckBox Name="chkShowTopBevelObjects" Margin="0 4 0 4 " Content="{DynamicResource ShowTopBevelObjects}" />
+          <CheckBox Name="chkShowSideBevelObjects" Margin="0 4 0 4 " Content="{DynamicResource ShowSideBevelObjects}" />
+          <CheckBox Name="chkShowBottomBevelObjects" Margin="0 4 0 4 " Content="{DynamicResource ShowBottomBevelObjects}" />
+          <CheckBox Name="chkFillPartsWithColor" Margin="0 4 0 4 " Content="{DynamicResource FillPartsWithColor}" />
+        </StackPanel>
+      </HeaderedContentControl>
+      <HeaderedContentControl Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Margin="5 15">
+        <HeaderedContentControl.Header>
+          <TextBlock Text="{DynamicResource TorchSelection}" FontWeight="Bold" />
+        </HeaderedContentControl.Header>
+        <StackPanel Name="stackPanelTorchVisibility" Orientation="Vertical" Margin="5 5 0 0">
+          <RadioButton Name="chkNewTorchType" GroupName="TorchType" Margin="0 4 0 4 " Content="{DynamicResource NewTorchType}" />
+          <RadioButton Name="chkOldTorchType" GroupName="TorchType" Margin="0 4 0 4 " Content="{DynamicResource OldTorchType}" />
+        </StackPanel>
+      </HeaderedContentControl>
+    </Grid>
+  </StackPanel>
+</UserControl>
