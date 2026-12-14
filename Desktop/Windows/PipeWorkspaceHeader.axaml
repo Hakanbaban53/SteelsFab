@@ -1,0 +1,92 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:SteelsCAM.Desktop"
+             xmlns:pipe="using:SteelsCAM.Pipe"
+             x:Class="SteelsCAM.Desktop.PipeWorkspaceHeader"
+             x:DataType="pipe:PipeWorkspace"
+             Foreground="{DynamicResource ThemeText}">
+  <UserControl.Styles>
+    <Style Selector="Button.application-dialog">
+      <Setter Property="Height" Value="32" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
+      <Setter Property="Padding" Value="11,0" />
+    </Style>
+    <Style Selector="Button.catalog.selected">
+      <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
+    </Style>
+  </UserControl.Styles>
+  <Border Padding="12,6" Background="{DynamicResource ThemeSurface}"
+          BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,0,0,1" UseLayoutRounding="True">
+    <DockPanel>
+      <Button Name="PipeCatalogButton" Classes="application-dialog catalog"
+              Classes.selected="{CompiledBinding IsCatalogSelected}" DockPanel.Dock="Left"
+              Content="{CompiledBinding CatalogTitle}" Margin="0,0,8,0" Click="PipeCatalogButton_Click" />
+      <Button Name="PipeCloseButton" Classes="application-dialog" DockPanel.Dock="Right"
+              Content="×" Margin="8,0,0,0" Padding="0" Width="32" FontSize="17"
+              IsVisible="{CompiledBinding CanCloseSelectedPage}" Click="PipeCloseEditor_Click" />
+      <local:WorkspaceTabs Name="PipePageTabs" ItemsSource="{CompiledBinding Drawings}"
+                  SelectedItem="{CompiledBinding SelectedDrawing, Mode=TwoWay}"
+                  SelectionChanged="PipePageTabs_SelectionChanged" SizeChanged="PipePageTabs_SizeChanged">
+        <TabControl.ItemContainerTheme>
+          <ControlTheme TargetType="TabItem" x:CompileBindings="False">
+            <Setter Property="Height" Value="32" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Focusable" Value="True" />
+            <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}" />
+            <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+            <Setter Property="Padding" Value="11,0" />
+            <Setter Property="Margin" Value="0,0,4,0" />
+            <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+            <Setter Property="Template">
+              <ControlTemplate>
+                <Border Name="TabSurface" CornerRadius="4" BorderThickness="1"
+                        Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                        Padding="{TemplateBinding Padding}">
+                  <ContentPresenter Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                    VerticalAlignment="Center" />
+                </Border>
+              </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover /template/ Border#TabSurface">
+              <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
+            </Style>
+            <Style Selector="^:selected">
+              <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+              <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+              <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
+            </Style>
+            <Style Selector="^:focus-visible /template/ Border#TabSurface">
+              <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
+            </Style>
+          </ControlTheme>
+        </TabControl.ItemContainerTheme>
+        <TabControl.ItemTemplate>
+          <DataTemplate>
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="{Binding Title}" MaxWidth="180" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Title}" />
+              <Ellipse Width="6" Height="6" Margin="7,0,0,0" Fill="{DynamicResource ThemeWarning}"
+                       IsVisible="{Binding HasDraft}" ToolTip.Tip="{DynamicResource PipeDraftPending}" />
+            </StackPanel>
+          </DataTemplate>
+        </TabControl.ItemTemplate>
+        <TabControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" KeyboardNavigation.TabNavigation="Once" />
+          </ItemsPanelTemplate>
+        </TabControl.ItemsPanel>
+        <TabControl.Template>
+          <ControlTemplate>
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Focusable="False">
+              <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+            </ScrollViewer>
+          </ControlTemplate>
+        </TabControl.Template>
+      </local:WorkspaceTabs>
+    </DockPanel>
+  </Border>
+</UserControl>

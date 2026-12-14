@@ -2617,4 +2617,3 @@ public class WPFCamCanvas : WPFCommonCanvas
 		return snapPointData_0.SnapPoint.SnapPoint.EqualsInPrecision4(DefaultOriginPoint);
 	}
 }
-                    

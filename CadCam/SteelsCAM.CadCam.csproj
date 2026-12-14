@@ -293,6 +293,8 @@
   <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
     <AvaloniaResource Include="../Assets/Icons/Vector/preview-round-corner.svg;../Assets/Icons/Vector/preview-triangle-corner.svg;../Assets/Icons/Vector/preview-rectangular-array.svg;../Assets/Icons/Vector/preview-polar-array.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Vector/detecterror.svg;../Assets/Icons/Vector/x-right-icon.svg" Link="CommandIcons/%(Filename)%(Extension)" />
+    <AvaloniaResource Include="../Assets/Icons/Vector/help.svg;../Assets/Icons/Vector/newfeatures.svg;../Assets/Icons/Vector/tutorial.svg;../Assets/Icons/Vector/reporterror.svg;../Assets/Icons/Vector/about.svg" Link="CommandIcons/%(Filename)%(Extension)" />
+    <AvaloniaResource Include="../Assets/Icons/Vector/mirror-h.svg;../Assets/Icons/Vector/mirror-v.svg;../Assets/Icons/Vector/rotate-clockwise.svg;../Assets/Icons/Vector/rotate-anticlockwise.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Interface/sheetmargin.jpg" Link="Assets/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Interface/radiusslot.png" Link="Assets/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Interface/flagicons/*.svg" Link="CommandIcons/CurrencyFlags/%(Filename)%(Extension)" />
@@ -338,7 +340,7 @@
     <Compile Include="Core/Configuration.Simulation.cs;Core/BevelSetting.cs;Storage/ConfigurationOverrides.cs" />
     <Compile Include="../Assets/Appearance/WindowsThemeSettings.cs" Link="Appearance/WindowsThemeSettings.cs" />
     <Compile Include="Directx2D/CanvasDirect2D.cs;Directx2D/RenderTargetD2D.cs;Directx2D/DisplayBrushes.cs;Directx2D/DisplayColors.cs" />
-    <Compile Include="WPFCustomControlsLib/RulerControl/SheetRulerDrawing.cs;WPFCustomControlsLib/RulerControl/RulerTracking.cs;WPFCustomControlsLib/RulerControl/enumOrientation.cs;WPFCustomControlsLib/RulerControl/enumRulerAlignment.cs" />
+    <Compile Include="WPFCustomControlsLib/RulerControl/RulerControl.cs;WPFCustomControlsLib/RulerControl/SheetRulerDrawing.cs;WPFCustomControlsLib/RulerControl/RulerTracking.cs;WPFCustomControlsLib/RulerControl/enumOrientation.cs;WPFCustomControlsLib/RulerControl/enumRulerAlignment.cs" />
     <Compile Include="Core/CommonEnums.cs;Core/Expressions.cs;Core/OCSToWCSUtil.cs;Core/OperationInfo.cs;ShapeHelpers/ConversionHelper.cs;Exception0.cs" />
     <Compile Include="Graphics/Geometry/*.cs" />
     <Compile Include="Core/UnitPoint.cs;Core/LocalizedDescriptionAttribute.cs;Core/LocalizedDisplayNameAttribute.cs;Core/PropertyTypeConvertor.cs;Core/DecimalValueConverter.cs;Core/DxfExportCompatibility.cs;Class2123.cs" />

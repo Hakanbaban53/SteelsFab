@@ -8,8 +8,6 @@
         <ResourceDictionary Source="pack://application:,,,/controltemplates/mainwindow/separatepartpanelbuttontemplate.xaml" />
         <ResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/RibbonThemes/Common.xaml" />
         <ResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/RibbonThemes/ApplicationModeButtons.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/RibbonThemes/RibbonVisibilityButton.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/RibbonThemes/AppearancePicker.xaml" />
         <ResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/WPFDrawingHelperForms/Resources/Shared/SharedImages.xaml" />
         <cclib:SharedResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/WPFCustomControlsLib/BusyIndicator/Themes/CommonStyle.xaml" />
         <cclib:SharedResourceDictionary Source="pack://application:,,,/Resources/MainWindow/MainWindow.xaml" />
@@ -88,75 +86,9 @@
     <extToolkitControls:MagnifierManager.Magnifier>
       <extToolkitControls:Magnifier Name="magnifier" BorderBrush="{DynamicResource ThemeDanger}" Visibility="Hidden" BorderThickness="1" Radius="150" ZoomFactor="0.1" />
     </extToolkitControls:MagnifierManager.Magnifier>
-    <Fluent:Ribbon Name="ribbonMain1" DockPanel.Dock="Top" IsQuickAccessToolBarVisible="False" CanCustomizeQuickAccessToolBar="False" AutomaticStateManagement="False" SelectedTabIndex="0" IsDisplayOptionsButtonVisible="False" CanCustomizeRibbon="False" CanQuickAccessLocationChanging="False" ShowQuickAccessToolBarAboveRibbon="False" IsQuickAccessToolBarMenuDropDownVisible="False" ContentHeight="0" SelectedTabChanged="ribbonMain1_SelectedTabChanged">
-      <Fluent:Ribbon.ToolBarItems>
-        <Fluent:DropDownButton Name="ribbonHelpMenu" Style="{StaticResource RibbonUtilityMenuStyle}" LargeIcon="{cclib:SvgCommandIcon help, 32}">
-          <Fluent:DropDownButton.Icon>
-            <Image Source="{cclib:SvgCommandIcon help, 16}" Width="16" Height="16">
-              <Image.RenderTransform>
-                <TranslateTransform X="-3" />
-              </Image.RenderTransform>
-            </Image>
-          </Fluent:DropDownButton.Icon>
-          <Fluent:Gallery Name="pnlHelpToolsTitleBar" ItemContainerStyle="{StaticResource CommandGalleryItemStyle}" Orientation="Vertical">
-            <Fluent:MenuItem Name="menuWelcomeDialog" Icon="{cclib:SvgCommandIcon newfeatures, 16}" Header="{DynamicResource NewFeatures}" Click="btnWelcomeDialog_Click" />
-            <Fluent:MenuItem Icon="{cclib:SvgCommandIcon tutorial, 16}" Header="{DynamicResource Tutorial}" Click="btnTutoruial_Click" />
-            <Fluent:MenuItem Header="{DynamicResource ReportError}" Icon="{cclib:SvgCommandIcon reporterror, 16}" Click="btnReportError_Click" />
-            <Fluent:MenuItem Icon="{cclib:SvgCommandIcon about, 16}" Header="{DynamicResource About}" Click="btnAbout_Click" />
-          </Fluent:Gallery>
-        </Fluent:DropDownButton>
-        <Fluent:DropDownButton Name="themeMenu" Style="{StaticResource RibbonUtilityMenuStyle}"
-                               AutomationProperties.Name="{DynamicResource Appearance}">
-          <Fluent:DropDownButton.Icon>
-            <Path Name="themeGlyph" Data="{StaticResource AppearanceSystemGlyph}" Width="16" Height="16"
-                  Stretch="Uniform" Stroke="{DynamicResource ThemeText}" StrokeThickness="1.45"
-                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round">
-              <Path.RenderTransform>
-                <TranslateTransform X="-3" />
-              </Path.RenderTransform>
-            </Path>
-          </Fluent:DropDownButton.Icon>
-          <Fluent:DropDownButton.ToolTip>
-            <ToolTip>
-              <TextBlock><Run Text="{DynamicResource Appearance}" /><Run Text=" · " /><Run Name="themeTooltipMode" /></TextBlock>
-            </ToolTip>
-          </Fluent:DropDownButton.ToolTip>
-          <Fluent:MenuItem Name="themeSystem" Style="{StaticResource AppearanceOptionStyle}"
-                           Header="{DynamicResource AppearanceSystem}" Tag="{StaticResource AppearanceSystemGlyph}" Click="ThemeMenu_Click" />
-          <Fluent:MenuItem Name="themeLight" Style="{StaticResource AppearanceOptionStyle}"
-                           Header="{DynamicResource AppearanceLight}" Tag="{StaticResource AppearanceLightGlyph}" Click="ThemeMenu_Click" />
-          <Fluent:MenuItem Name="themeDark" Style="{StaticResource AppearanceOptionStyle}"
-                           Header="{DynamicResource AppearanceDark}" Tag="{StaticResource AppearanceDarkGlyph}" Click="ThemeMenu_Click" />
-        </Fluent:DropDownButton>
-        <ToggleButton>
-          <ToggleButton.Style>
-            <Style TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource RibbonVisibilityButtonStyle}">
-              <Style.Triggers>
-                <DataTrigger Binding="{Binding ElementName=tabPipe, Path=IsSelected}" Value="True">
-                  <Setter Property="Visibility" Value="Collapsed" />
-                </DataTrigger>
-              </Style.Triggers>
-            </Style>
-          </ToggleButton.Style>
-        </ToggleButton>
-      </Fluent:Ribbon.ToolBarItems>
-      <Fluent:Ribbon.Menu>
-        <Fluent:ApplicationMenu Name="fileMenu" Tag="pack://application:,,,/Images/Logo/Logo.ico" Foreground="{DynamicResource ThemeText}" Background="#3e7ddb" RightPaneWidth="0" Header="{loc:LocalizedText Diagnostics.Test}" Focusable="False" IsHitTestVisible="False" Visibility="Collapsed" />
-      </Fluent:Ribbon.Menu>
-      <Fluent:RibbonTabItem Name="tabCAD" Header="CAD" ToolTip="{DynamicResource CAD}" Style="{StaticResource ApplicationModeTabStyle}" IsSelected="True" />
-      <Fluent:RibbonTabItem Name="tabNewCam" Header="CAM" Style="{StaticResource ApplicationModeTabStyle}" />
-      <Fluent:RibbonTabItem Name="tabPipe" Header="{DynamicResource PipeModule}" Style="{StaticResource ApplicationModeTabStyle}" />
-    </Fluent:Ribbon>
+    <Decorator Name="ribbonHost" DockPanel.Dock="Top" />
     <Border Name="TopCommandBar" DockPanel.Dock="Top" Padding="5,3" Background="{DynamicResource ThemeRaised}"
             BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,1" UseLayoutRounding="True">
-      <Border.Style>
-        <Style TargetType="Border">
-          <Style.Triggers>
-            <DataTrigger Binding="{Binding IsMinimized, ElementName=ribbonMain1}" Value="True"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
-            <DataTrigger Binding="{Binding IsSelected, ElementName=tabPipe}" Value="True"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
-          </Style.Triggers>
-        </Style>
-      </Border.Style>
       <StackPanel>
         <ContentControl Name="TopFullHost" HorizontalContentAlignment="Stretch" IsTabStop="False">
           <Grid Name="TopFullTools">
@@ -712,8 +644,8 @@
                   <ColumnDefinition Name="vRulerColumn" Width="Auto" />
                   <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <WPFCustomRulerControl:RulerControl Name="hruler" Grid.Row="1" Grid.ColumnSpan="2" HorizontalAlignment="Left" VerticalAlignment="Bottom" Orientation="orHorizontal" ScaleMode="smPixels" RulerAlignment="raTopOrLeft" IsVerticalNumbers="False" ClipToBounds="True" Visibility="Visible" Height="{Binding Path=RulerSize, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}" Width="{Binding ElementName=MainWindow1, Path=ActualWidth, Mode=OneWay}" ZoomFactor="{Binding ElementName=zoomControl, Path=Zoom, Mode=OneWay}" ZoomCanvas="{Binding ElementName=cadCanvasDxHost, Mode=OneWay}" BackColor="{DynamicResource ThemeSurfaceColor}" ForeColor="{DynamicResource ThemeMutedColor}" />
-                <WPFCustomRulerControl:RulerControl Name="vruler" Grid.Row="0" Grid.RowSpan="2" HorizontalAlignment="Left" VerticalAlignment="Top" Orientation="orVertical" ScaleMode="smPixels" RulerAlignment="raBottomOrRight" IsVerticalNumbers="True" ClipToBounds="True" Width="{Binding Path=RulerSize, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}" Height="{Binding ElementName=CadDockPanel, Path=ActualHeight, Mode=OneWay}" ZoomFactor="{Binding ElementName=zoomControl, Path=Zoom, Mode=OneWay}" ZoomCanvas="{Binding ElementName=cadCanvasDxHost, Mode=OneWay}" BackColor="{DynamicResource ThemeSurfaceColor}" ForeColor="{DynamicResource ThemeMutedColor}" />
+                <Decorator Name="hrulerHost" Grid.Row="1" Grid.ColumnSpan="2" HorizontalAlignment="Left" VerticalAlignment="Bottom" ClipToBounds="True" Visibility="Visible" Height="{Binding Path=RulerSize, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}" Width="{Binding ElementName=MainWindow1, Path=ActualWidth, Mode=OneWay}" />
+                <Decorator Name="vrulerHost" Grid.Row="0" Grid.RowSpan="2" HorizontalAlignment="Left" VerticalAlignment="Top" ClipToBounds="True" Width="{Binding Path=RulerSize, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}" Height="{Binding ElementName=CadDockPanel, Path=ActualHeight, Mode=OneWay}" />
                 <DockPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch" LastChildFill="True" Grid.Row="0" Grid.Column="1">
                   <StackPanel Name="spDynamicControl" Visibility="Collapsed" DockPanel.Dock="Top" Background="{DynamicResource QuickAccessToolBarInnerBackgroundBrush}" MinHeight="26">
                     <ContentControl Name="dynamicControlContainer" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0 1" />
@@ -754,31 +686,6 @@
                         <WPFCustomRulerControl:FixSizedRulerControlV7 Name="CamVruler" Visibility="Visible" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Left" Orientation="orVertical" ScaleMode="smPixels" RulerAlignment="raBottomOrRight" ClipToBounds="False" Width="{Binding Path=RulerSize, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}" ZoomCanvas="{Binding ElementName=camCanvas, Mode=OneWay}" MouseMove="CamVruler_MouseMove" BackColor="{DynamicResource ThemeSurfaceColor}" ForeColor="{DynamicResource ThemeMutedColor}" />
                       </ZoomControl:ZoomControl.LeftRuler>
                     </ZoomControl:ZoomControl>
-                    <WPFDrawingHelperForms:InputControlPopup Name="gridSheetControlPanelPopup" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" TargetApplicationMode="CAM" Placement="Relative" CurrentApplicationMode="{Binding CurrentAppMode}" Style="{StaticResource DrawingPopupStyle}" PlacementTarget="{Binding ElementName=camCanvasDxHost}">
-                      <Popup.Child>
-                        <Grid Name="gridSheetControlPanel" Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center">
-                          <FrameworkElement.Resources>
-                            <ResourceDictionary>
-                              <Style x:Key="SheetControlButtonStyle" TargetType="{x:Type Button}">
-                                <Setter Property="Width" Value="40" />
-                                <Setter Property="Height" Value="40" />
-                                <Setter Property="Margin" Value="0 0 0 3" />
-                              </Style>
-                            </ResourceDictionary>
-                          </FrameworkElement.Resources>
-                          <Grid.RowDefinitions>
-                            <RowDefinition />
-                            <RowDefinition />
-                            <RowDefinition />
-                            <RowDefinition />
-                          </Grid.RowDefinitions>
-                          <Button Name="btnMirrorSheetH" Grid.Row="0" Content="{StaticResource HMirror32x32}" ToolTip="{DynamicResource HorizontalMirror}" Style="{StaticResource SheetControlButtonStyle}" Click="btnMirrorSheetH_Click" />
-                          <Button Name="btnMirrorSheetV" Grid.Row="1" Content="{StaticResource VMirror32x32}" ToolTip="{DynamicResource VerticalMirror}" Style="{StaticResource SheetControlButtonStyle}" Click="btnMirrorSheetV_Click" />
-                          <Button Name="btnRotateSheetCW" Grid.Row="2" Content="{StaticResource RotateCW32x32}" ToolTip="{DynamicResource RotateClockWise}" Style="{StaticResource SheetControlButtonStyle}" Click="btnRotateSheetCW_Click" />
-                          <Button Name="btnRotateSheetCCW" Grid.Row="3" Content="{StaticResource RotateCCW32x32}" ToolTip="{DynamicResource RotateCounterClockWise}" Style="{StaticResource SheetControlButtonStyle}" Click="btnRotateSheetCCW_Click" />
-                        </Grid>
-                      </Popup.Child>
-                    </WPFDrawingHelperForms:InputControlPopup>
                   </Grid>
                 </ContentControl>
               </WPFCustomBusyIndicator:BusyIndicator>
@@ -843,114 +750,11 @@
       </Grid>
       </Grid>
       <DockPanel Name="PipeWorkspacePanel" DataContext="{x:Null}" Visibility="Collapsed" Background="{DynamicResource ThemeCanvas}">
-        <Border DockPanel.Dock="Top" Padding="12,6" Background="{DynamicResource ThemeSurface}"
-                BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,0,0,1" UseLayoutRounding="True">
-          <Border.Resources>
-            <Style x:Key="PipeHeaderButton" TargetType="{x:Type Button}" BasedOn="{StaticResource ThemeButtonStyle}">
-              <Setter Property="Height" Value="32" />
-              <Setter Property="VerticalAlignment" Value="Top" />
-              <Setter Property="VerticalContentAlignment" Value="Center" />
-              <Setter Property="HorizontalContentAlignment" Value="Center" />
-              <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
-              <Setter Property="Padding" Value="11,0" />
-            </Style>
-            <Style x:Key="PipeDrawingTab" TargetType="{x:Type TabItem}">
-              <Setter Property="Height" Value="32" />
-              <Setter Property="MaxWidth" Value="{Binding ViewportWidth, RelativeSource={RelativeSource AncestorType={x:Type ScrollViewer}}}" />
-              <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}" />
-              <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
-              <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
-              <Setter Property="Padding" Value="11,0" />
-              <Setter Property="Margin" Value="0,0,4,0" />
-              <Setter Property="FocusVisualStyle" Value="{DynamicResource RibbonKeyboardFocusVisual}" />
-              <Setter Property="Template">
-                <Setter.Value>
-                  <ControlTemplate TargetType="{x:Type TabItem}">
-                    <Border x:Name="TabSurface" CornerRadius="4" BorderThickness="1"
-                            Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                            Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
-                      <ContentPresenter ContentSource="Header" VerticalAlignment="Center" />
-                    </Border>
-                    <ControlTemplate.Triggers>
-                      <Trigger Property="IsMouseOver" Value="True">
-                        <Setter TargetName="TabSurface" Property="Background" Value="{DynamicResource ThemeHover}" />
-                      </Trigger>
-                      <Trigger Property="IsSelected" Value="True">
-                        <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
-                        <Setter TargetName="TabSurface" Property="Background" Value="{DynamicResource ThemeSelected}" />
-                        <Setter TargetName="TabSurface" Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
-                      </Trigger>
-                    </ControlTemplate.Triggers>
-                  </ControlTemplate>
-                </Setter.Value>
-              </Setter>
-            </Style>
-          </Border.Resources>
-          <DockPanel>
-            <Button Name="PipeCatalogButton" DockPanel.Dock="Left" Content="{Binding CatalogTitle}" Margin="0,0,8,0"
-                    Click="PipeCatalogButton_Click">
-              <Button.Style>
-                <Style TargetType="{x:Type Button}" BasedOn="{StaticResource PipeHeaderButton}">
-                  <Style.Triggers>
-                    <DataTrigger Binding="{Binding IsCatalogSelected}" Value="True">
-                      <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
-                      <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
-                    </DataTrigger>
-                  </Style.Triggers>
-                </Style>
-              </Button.Style>
-            </Button>
-            <Button Name="PipeCloseButton" DockPanel.Dock="Right" Content="×" Margin="8,0,0,0"
-                    Padding="0" Width="32" FontSize="17"
-                    ToolTip="{DynamicResource PipeCloseEditor}" AutomationProperties.Name="{DynamicResource PipeCloseEditor}"
-                    Click="PipeCloseEditor_Click">
-              <Button.Style>
-                <Style TargetType="{x:Type Button}" BasedOn="{StaticResource PipeHeaderButton}">
-                  <Setter Property="Visibility" Value="Collapsed" />
-                  <Style.Triggers>
-                    <DataTrigger Binding="{Binding CanCloseSelectedPage}" Value="True">
-                      <Setter Property="Visibility" Value="Visible" />
-                    </DataTrigger>
-                  </Style.Triggers>
-                </Style>
-              </Button.Style>
-            </Button>
-            <TabControl Name="PipePageTabs" ItemsSource="{Binding Drawings}"
-                        SelectedItem="{Binding SelectedDrawing, Mode=TwoWay}" SelectionChanged="PipePageTabs_SelectionChanged"
-                        SizeChanged="PipePageTabs_SizeChanged"
-                        ItemContainerStyle="{StaticResource PipeDrawingTab}"
-                        AutomationProperties.Name="{DynamicResource PipeModule}">
-              <TabControl.ItemTemplate>
-                <DataTemplate>
-                  <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="{Binding Title}" MaxWidth="180" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}" />
-                    <Ellipse Width="6" Height="6" Margin="7,0,0,0" Fill="{DynamicResource ThemeWarning}"
-                             ToolTip="{DynamicResource PipeDraftPending}">
-                      <Ellipse.Style>
-                        <Style TargetType="{x:Type Ellipse}">
-                          <Setter Property="Visibility" Value="Collapsed" />
-                          <Style.Triggers>
-                            <DataTrigger Binding="{Binding HasDraft}" Value="True">
-                              <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                          </Style.Triggers>
-                        </Style>
-                      </Ellipse.Style>
-                    </Ellipse>
-                  </StackPanel>
-                </DataTemplate>
-              </TabControl.ItemTemplate>
-              <TabControl.Template>
-                <ControlTemplate TargetType="{x:Type TabControl}">
-                  <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Focusable="False">
-                    <StackPanel IsItemsHost="True" Orientation="Horizontal" KeyboardNavigation.TabNavigation="Once" />
-                  </ScrollViewer>
-                </ControlTemplate>
-              </TabControl.Template>
-            </TabControl>
-          </DockPanel>
-        </Border>
-        <WindowsFormsHost Name="pipeHost" />
+        <Decorator Name="pipeWorkspaceHeaderHost" DockPanel.Dock="Top" />
+        <Grid>
+          <Decorator Name="pipeCatalogHost" />
+          <WindowsFormsHost Name="pipeHost" Visibility="Collapsed" />
+        </Grid>
       </DockPanel>
     </Grid>
   </DockPanel>

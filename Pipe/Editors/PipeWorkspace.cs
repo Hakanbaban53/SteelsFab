@@ -46,7 +46,10 @@ public sealed class PipeWorkspace : UserControl, INotifyPropertyChanged
         this.dark = dark;
         Pages = new ReadOnlyObservableCollection<Page>(pages);
         Drawings = new ReadOnlyObservableCollection<Page>(drawings);
-        catalogPage = AddPage(new partsFrm(OpenEditor), catalogText, canClose: false);
+        CatalogView = new PipeTemplateCatalog();
+        CatalogView.OpenEditor += OpenTemplate;
+        catalogPage = new Page(null, catalogText, canClose: false);
+        pages.Add(catalogPage);
         SelectedPage = catalogPage;
         ApplyTheme(dark);
     }
@@ -55,6 +58,7 @@ public sealed class PipeWorkspace : UserControl, INotifyPropertyChanged
 
     public ReadOnlyObservableCollection<Page> Pages { get; }
     public ReadOnlyObservableCollection<Page> Drawings { get; }
+    public PipeTemplateCatalog CatalogView { get; }
     public string CatalogTitle => catalogPage.Title;
     public bool IsCatalogSelected => SelectedPage == catalogPage;
 
@@ -79,13 +83,13 @@ public sealed class PipeWorkspace : UserControl, INotifyPropertyChanged
             {
                 return;
             }
-            if (selectedPage?.Form.IsDisposed == false)
+            if (selectedPage?.Form is { IsDisposed: false } previous)
             {
-                selectedPage.Form.Hide();
+                previous.Hide();
             }
             selectedPage = value;
-            value.Form.Show();
-            value.Form.BringToFront();
+            value.Form?.Show();
+            value.Form?.BringToFront();
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedPage)));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CanCloseSelectedPage)));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedDrawing)));
@@ -110,9 +114,29 @@ public sealed class PipeWorkspace : UserControl, INotifyPropertyChanged
         dark = isDark;
         WinFormsTheme.Apply(this, dark);
         BackColor = PipeAppearance.Canvas;
-        foreach (var page in pages)
+        foreach (var page in drawings)
             ApplyPagePalette(page.Form);
         Invalidate(invalidateChildren: true);
+    }
+
+    private void OpenTemplate(PipeCatalogTemplate template)
+    {
+        if (template.ConnectionTemplate is { } connection)
+        {
+            Form editor = connection switch
+            {
+                PipeConnection.Template.Axial => new differentpipecs(),
+                PipeConnection.Template.Radial => new vesselpipe(),
+                PipeConnection.Template.Expert => new expertduz(),
+                _ => new planepipe()
+            };
+            OpenEditor(editor, template.Title, null);
+        }
+        else
+        {
+            var editor = new cizimFrm();
+            OpenEditor(editor, template.Title, () => editor.setSecim(template.Drawing));
+        }
     }
 
     private void OpenEditor(Form editor, string title, Action initialize)
@@ -164,8 +188,6 @@ public sealed class PipeWorkspace : UserControl, INotifyPropertyChanged
     private static void ApplyPagePalette(Form form)
     {
         form.BackColor = PipeAppearance.Canvas;
-        if (form is partsFrm catalog)
-            catalog.ApplyCatalogTheme();
         if (form.Controls["PipeEditorPanels"] is PipeEditorPanels panels)
             panels.ApplyPalette();
     }
@@ -204,5 +226,15 @@ public sealed class PipeWorkspace : UserControl, INotifyPropertyChanged
         }
         pages.RemoveAt(index);
         drawings.Remove(page);
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing && CatalogView != null)
+        {
+            CatalogView.OpenEditor -= OpenTemplate;
+            CatalogView.ReleaseArtwork();
+        }
+        base.Dispose(disposing);
     }
 }

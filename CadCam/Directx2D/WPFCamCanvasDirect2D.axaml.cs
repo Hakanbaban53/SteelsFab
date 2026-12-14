@@ -16,7 +16,7 @@ using SteelsCAM.CadCam.WPFCustomControlsLib.RulerControl;
 using AvRect = Avalonia.Rect;
 using Bitmap = Avalonia.Media.Imaging.Bitmap;
 using DrawingGroup = Avalonia.Media.DrawingGroup;
-using SystemFonts = System.Windows.SystemFonts;
+using AvPoint = Avalonia.Point;
 
 namespace SteelsCAM.CadCam.Directx2D;
 
@@ -45,6 +45,16 @@ public partial class WPFCamCanvasDirect2D : WPFCanvasDirect2D
 	private DrawingGroup verticalRuler;
 
 	private UnitPoint rulerOrigin;
+
+	internal event Action<CommonEnums.eFlipType> SheetMirrorRequested;
+	internal event Action<CommonEnums.eRotationDirection> SheetRotationRequested;
+
+	internal void SetSheetControlsVisible(bool visible) => gridSheetControlPanel.IsVisible = visible;
+
+	private void btnMirrorSheetH_Click(object sender, RoutedEventArgs e) => SheetMirrorRequested?.Invoke(CommonEnums.eFlipType.YFlip);
+	private void btnMirrorSheetV_Click(object sender, RoutedEventArgs e) => SheetMirrorRequested?.Invoke(CommonEnums.eFlipType.XFlip);
+	private void btnRotateSheetCW_Click(object sender, RoutedEventArgs e) => SheetRotationRequested?.Invoke(CommonEnums.eRotationDirection.CW);
+	private void btnRotateSheetCCW_Click(object sender, RoutedEventArgs e) => SheetRotationRequested?.Invoke(CommonEnums.eRotationDirection.CCW);
 
 	private Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> dictionary_0 = new Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase>();
 
@@ -243,13 +253,13 @@ public partial class WPFCamCanvasDirect2D : WPFCanvasDirect2D
 							}
 							MovingCamShapeData manualNestingMovingCamShapeData = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData;
 							UnitPoint movingStartPoint = manualNestingMovingCamShapeData.MovingStartPoint;
-							System.Windows.Point point = PointToScreen(new System.Windows.Point(movingStartPoint.XWhole, movingStartPoint.YWhole));
+							AvPoint point = PointToScreen(new AvPoint(movingStartPoint.XWhole, movingStartPoint.YWhole));
 							double num = ConversionHelper.DegressToRadians(0.0 - manualNestingMovingCamShapeData.RotationAngle);
 							UnitPoint rotationReferencePoint = manualNestingMovingCamShapeData.RotationReferencePoint;
-							System.Windows.Point point2 = PointToScreen(new System.Windows.Point(rotationReferencePoint.XWhole, rotationReferencePoint.YWhole));
+							AvPoint point2 = PointToScreen(new AvPoint(rotationReferencePoint.XWhole, rotationReferencePoint.YWhole));
 							Matrix3x2 matrix3x = Matrix3x2.CreateRotation((float)num, new Vector2((float)point2.X, (float)point2.Y));
 							UnitPoint unitPoint = movingStartPoint + manualNestingMovingCamShapeData.Offset;
-							System.Windows.Point point3 = PointToScreen(new System.Windows.Point(unitPoint.XWhole, unitPoint.YWhole));
+							AvPoint point3 = PointToScreen(new AvPoint(unitPoint.XWhole, unitPoint.YWhole));
 							var vector = point3 - point;
 							Matrix3x2 matrix3x2 = Matrix3x2.CreateTranslation((float)vector.X, (float)vector.Y);
 							Matrix3x2 transform3 = transform2 * matrix3x2 * matrix3x;
@@ -271,12 +281,12 @@ public partial class WPFCamCanvasDirect2D : WPFCanvasDirect2D
 						}
 						MovingCamShapeData manualNestingMovingCamShapeData2 = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData;
 						UnitPoint movingStartPoint2 = manualNestingMovingCamShapeData2.MovingStartPoint;
-						System.Windows.Point point4 = PointToScreen(new System.Windows.Point(movingStartPoint2.XWhole, movingStartPoint2.YWhole));
+						AvPoint point4 = PointToScreen(new AvPoint(movingStartPoint2.XWhole, movingStartPoint2.YWhole));
 						double num2 = ConversionHelper.DegressToRadians(0.0 - manualNestingMovingCamShapeData2.RotationAngle);
 						if (bool_2)
 						{
 							UnitPoint shadowRotationReferencePoint = manualNestingMovingCamShapeData2.ShadowRotationReferencePoint;
-							System.Windows.Point point5 = PointToScreen(new System.Windows.Point(shadowRotationReferencePoint.XWhole, shadowRotationReferencePoint.YWhole));
+							AvPoint point5 = PointToScreen(new AvPoint(shadowRotationReferencePoint.XWhole, shadowRotationReferencePoint.YWhole));
 							Matrix3x2 matrix3x3 = Matrix3x2.CreateRotation((float)num2, new Vector2((float)point5.X, (float)point5.Y));
 							UnitPoint unitPoint2 = movingStartPoint2 + manualNestingMovingCamShapeData2.ShadowOffset;
 							Vector2 vector2;
@@ -292,7 +302,7 @@ public partial class WPFCamCanvasDirect2D : WPFCanvasDirect2D
 							RectangleF rectangleF2 = new RectangleF(vector2.X, vector2.Y, rectangleF_5.Width, rectangleF_5.Height);
 							Matrix3x2 transform4 = transform2 * matrix3x3;
 							UnitPoint rotationReferencePoint2 = manualNestingMovingCamShapeData2.RotationReferencePoint;
-							System.Windows.Point point6 = PointToScreen(new System.Windows.Point(rotationReferencePoint2.XWhole, rotationReferencePoint2.YWhole));
+							AvPoint point6 = PointToScreen(new AvPoint(rotationReferencePoint2.XWhole, rotationReferencePoint2.YWhole));
 							Matrix3x2 matrix3x4 = Matrix3x2.CreateRotation((float)num2, new Vector2((float)point6.X, (float)point6.Y));
 							UnitPoint unitPoint4 = movingStartPoint2 + manualNestingMovingCamShapeData2.Offset;
 							Vector2 vector3;
@@ -322,18 +332,18 @@ public partial class WPFCamCanvasDirect2D : WPFCanvasDirect2D
 						else
 						{
 							UnitPoint shadowRotationReferencePoint2 = manualNestingMovingCamShapeData2.ShadowRotationReferencePoint;
-							System.Windows.Point point7 = PointToScreen(new System.Windows.Point(shadowRotationReferencePoint2.XWhole, shadowRotationReferencePoint2.YWhole));
+							AvPoint point7 = PointToScreen(new AvPoint(shadowRotationReferencePoint2.XWhole, shadowRotationReferencePoint2.YWhole));
 							Matrix3x2 matrix3x5 = Matrix3x2.CreateRotation((float)num2, new Vector2((float)point7.X, (float)point7.Y));
 							UnitPoint unitPoint6 = movingStartPoint2 + manualNestingMovingCamShapeData2.ShadowOffset;
-							System.Windows.Point point8 = PointToScreen(new System.Windows.Point(unitPoint6.XWhole, unitPoint6.YWhole));
+							AvPoint point8 = PointToScreen(new AvPoint(unitPoint6.XWhole, unitPoint6.YWhole));
 							var vector4 = point8 - point4;
 							Matrix3x2 matrix3x6 = Matrix3x2.CreateTranslation((float)vector4.X, (float)vector4.Y);
 							Matrix3x2 transform6 = transform2 * matrix3x6 * matrix3x5;
 							UnitPoint rotationReferencePoint3 = manualNestingMovingCamShapeData2.RotationReferencePoint;
-							System.Windows.Point point9 = PointToScreen(new System.Windows.Point(rotationReferencePoint3.XWhole, rotationReferencePoint3.YWhole));
+							AvPoint point9 = PointToScreen(new AvPoint(rotationReferencePoint3.XWhole, rotationReferencePoint3.YWhole));
 							Matrix3x2 matrix3x7 = Matrix3x2.CreateRotation((float)num2, new Vector2((float)point9.X, (float)point9.Y));
 							UnitPoint unitPoint7 = movingStartPoint2 + manualNestingMovingCamShapeData2.Offset;
-							System.Windows.Point point10 = PointToScreen(new System.Windows.Point(unitPoint7.XWhole, unitPoint7.YWhole));
+							AvPoint point10 = PointToScreen(new AvPoint(unitPoint7.XWhole, unitPoint7.YWhole));
 							var vector5 = point10 - point4;
 							Matrix3x2 matrix3x8 = Matrix3x2.CreateTranslation((float)vector5.X, (float)vector5.Y);
 							Matrix3x2 transform7 = transform2 * matrix3x8 * matrix3x7;
@@ -641,20 +651,14 @@ public partial class WPFCamCanvasDirect2D : WPFCanvasDirect2D
 		}
 
 		var settings = canvas.ConfigurationSettings;
-		var colors = new ThemeColors(AppTheme.IsDark);
-		var background = FromRgb(colors.Surface);
-		var foreground = FromRgb(colors.Muted);
-		var ink = CanvasTheme.Ink(foreground, background);
-		var rulerBackground = Avalonia.Media.Color.FromArgb(background.A, background.R, background.G, background.B);
-		var rulerForeground = Avalonia.Media.Color.FromArgb(ink.A, ink.R, ink.G, ink.B);
-		var typeface = new Avalonia.Media.Typeface(new Avalonia.Media.FontFamily(SystemFonts.CaptionFontFamily.Source),
+		var colors = new ThemeColors(ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark);
+		var rulerBackground = Avalonia.Media.Color.FromUInt32(0xFF000000 | colors.Surface);
+		var rulerForeground = Avalonia.Media.Color.FromUInt32(0xFF000000 | colors.Muted);
+		var typeface = new Avalonia.Media.Typeface(FontFamily,
 			weight: Avalonia.Media.FontWeight.Thin);
 		double fontSize = settings.RulerStyle == CommonEnums.RulerStyle.Thick ? 12 : 11;
 		int rulerSize = settings.GetRulerSize();
 		float_1 = rulerSize / zoom;
-
-		static System.Windows.Media.Color FromRgb(uint value) =>
-			System.Windows.Media.Color.FromRgb((byte)(value >> 16), (byte)(value >> 8), (byte)value);
 
 		var viewport = canvas.ViewPort;
 		if (bool_4)
@@ -759,4 +763,15 @@ public partial class WPFCamCanvasDirect2D : WPFCanvasDirect2D
 		{
 			context.DrawRectangle(pen, rectangle);
 			context.FillRectangle(brush, rectangle);
-		}, Avalonia.Media.Edge
+		}, Avalonia.Media.EdgeMode.Antialias);
+	}
+
+	public override void ResetToNew()
+	{
+		method_20();
+		CanvasD2D.bitmaps.method_0();
+	}
+
+	internal void UpdateSheetViewport() => UpdateViewPort();
+
+}

@@ -1,8 +1,37 @@
 <local:WPFCanvasDirect2D xmlns="https://github.com/avaloniaui"
                          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                          xmlns:local="using:SteelsCAM.CadCam.Directx2D"
+                         xmlns:icons="using:SteelsCAM.Appearance"
                          x:Class="SteelsCAM.CadCam.Directx2D.WPFCamCanvasDirect2D" Background="#00FFFFFF">
-  <Grid Margin="0,0,0,25">
-    <Decorator Name="host" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+  <Grid>
+    <Decorator Name="host" Margin="0,0,0,25" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+    <StackPanel Name="gridSheetControlPanel" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0" IsVisible="False">
+      <StackPanel.Styles>
+        <Style Selector="Button">
+          <Setter Property="Width" Value="40" />
+          <Setter Property="Height" Value="40" />
+          <Setter Property="Margin" Value="0,0,0,3" />
+          <Setter Property="Padding" Value="3" />
+          <Setter Property="HorizontalContentAlignment" Value="Center" />
+          <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+      </StackPanel.Styles>
+      <Button Name="btnMirrorSheetH" Classes="application-dialog" ToolTip.Tip="{DynamicResource HorizontalMirror}"
+              AutomationProperties.Name="{DynamicResource HorizontalMirror}" Click="btnMirrorSheetH_Click">
+        <icons:AvaloniaCommandIcon IconName="mirror-h" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
+      </Button>
+      <Button Name="btnMirrorSheetV" Classes="application-dialog" ToolTip.Tip="{DynamicResource VerticalMirror}"
+              AutomationProperties.Name="{DynamicResource VerticalMirror}" Click="btnMirrorSheetV_Click">
+        <icons:AvaloniaCommandIcon IconName="mirror-v" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
+      </Button>
+      <Button Name="btnRotateSheetCW" Classes="application-dialog" ToolTip.Tip="{DynamicResource RotateClockWise}"
+              AutomationProperties.Name="{DynamicResource RotateClockWise}" Click="btnRotateSheetCW_Click">
+        <icons:AvaloniaCommandIcon IconName="rotate-clockwise" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
+      </Button>
+      <Button Name="btnRotateSheetCCW" Classes="application-dialog" ToolTip.Tip="{DynamicResource RotateCounterClockWise}"
+              AutomationProperties.Name="{DynamicResource RotateCounterClockWise}" Click="btnRotateSheetCCW_Click">
+        <icons:AvaloniaCommandIcon IconName="rotate-anticlockwise" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
+      </Button>
+    </StackPanel>
   </Grid>
 </local:WPFCanvasDirect2D>

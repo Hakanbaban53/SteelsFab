@@ -700,17 +700,17 @@ public class FixSizedRulerControlV7 : FrameworkElement
 		double height;
 		if (horizontal)
 		{
-			var left = host.PointToScreen(new Point(Math.Max(viewport.Left, 0), 0));
-			var right = host.PointToScreen(new Point(Math.Min(viewport.Right, canvas.Width), 0));
-			cropX = left.X - host.PointToScreen(new Point(0, 0)).X;
+			var left = host.PointToScreen(new Avalonia.Point(Math.Max(viewport.Left, 0), 0));
+			var right = host.PointToScreen(new Avalonia.Point(Math.Min(viewport.Right, canvas.Width), 0));
+			cropX = left.X - host.PointToScreen(new Avalonia.Point(0, 0)).X;
 			width = right.X - left.X;
 			height = Height;
 		}
 		else
 		{
-			var top = host.PointToScreen(new Point(0, -Math.Min(viewport.Bottom, canvas.Height)));
-			var bottom = host.PointToScreen(new Point(0, -Math.Max(viewport.Top, 0)));
-			cropY = host.PointToScreen(new Point(0, -canvas.Height)).Y - top.Y;
+			var top = host.PointToScreen(new Avalonia.Point(0, -Math.Min(viewport.Bottom, canvas.Height)));
+			var bottom = host.PointToScreen(new Avalonia.Point(0, -Math.Max(viewport.Top, 0)));
+			cropY = host.PointToScreen(new Avalonia.Point(0, -canvas.Height)).Y - top.Y;
 			width = Width;
 			height = Math.Abs(bottom.Y - top.Y);
 		}

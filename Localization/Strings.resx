@@ -6195,6 +6195,12 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.German" xml:space="preserve">
     <value>Deutsch</value>
   </data>
+  <data name="Wpf.mainwindow.HideRibbonToolTip" xml:space="preserve">
+    <value>Hide the ribbon</value>
+  </data>
+  <data name="Wpf.mainwindow.ShowRibbonToolTip" xml:space="preserve">
+    <value>Show the ribbon</value>
+  </data>
   <data name="Wpf.mainwindow.Help" xml:space="preserve">
     <value>HELP</value>
   </data>

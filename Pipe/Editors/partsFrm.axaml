@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SteelsCAM.Pipe.PipeTemplateCatalog"
+             Background="{DynamicResource PipeCatalogCanvas}">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Background="{DynamicResource PipeCatalogSurface}" Padding="16,12,16,8">
+      <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+        <TextBlock Name="title" FontSize="25" FontWeight="Bold" VerticalAlignment="Center" Margin="6,0"
+                   Foreground="{DynamicResource PipeCatalogInk}" />
+        <Grid Name="filters" Grid.Column="1" ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto">
+          <TextBlock Name="searchLabel" Foreground="{DynamicResource PipeCatalogMuted}" />
+          <TextBox Name="PipeTemplateSearch" Grid.Row="1" Margin="0,4,8,0" CornerRadius="6"
+                   Background="{DynamicResource PipeCatalogInput}" BorderBrush="{DynamicResource PipeCatalogBorder}"
+                   AutomationProperties.AutomationId="PipeTemplateSearch" />
+          <ComboBox Name="PipeTemplateFilter" Grid.Row="1" Grid.Column="1" Width="128" Margin="0,4,0,0" CornerRadius="6"
+                    Background="{DynamicResource PipeCatalogInput}" BorderBrush="{DynamicResource PipeCatalogBorder}"
+                    HorizontalContentAlignment="Stretch" AutomationProperties.AutomationId="PipeTemplateFilter" />
+          <TextBlock Name="PipeTemplateCount" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" Margin="10,4,0,0"
+                     Foreground="{DynamicResource PipeCatalogMuted}" AutomationProperties.AutomationId="PipeTemplateCount" />
+        </Grid>
+      </Grid>
+    </Border>
+    <ScrollViewer Name="scroller" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <Grid Margin="14">
+        <Grid Name="PipeTemplateGrid" MaxWidth="1440" AutomationProperties.AutomationId="PipeTemplateGrid" />
+        <TextBlock Name="empty" Margin="14" Foreground="{DynamicResource PipeCatalogMuted}" IsVisible="False" />
+      </Grid>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

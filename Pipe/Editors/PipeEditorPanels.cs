@@ -11,8 +11,9 @@ internal sealed class PipeEditorPanels : Panel
     private const int TabletWidth = 730;
     private const int DesktopWidth = 1240;
     private readonly Panel dimensions;
-    private readonly PipeModelPane model;
+    private readonly PipeAvaloniaHost modelHost;
     private readonly PipeDevelopmentPane development;
+    private readonly PipeAvaloniaHost developmentHost;
     private readonly FlowLayoutPanel navigation;
     private readonly ThemedFormsButton dimensionsButton;
     private readonly ThemedFormsButton modelButton;
@@ -22,8 +23,9 @@ internal sealed class PipeEditorPanels : Panel
 
     internal PipeEditorPanels(Control parameters, PipeModelPane model, PipeDevelopmentPane development)
     {
-        this.model = model;
+        modelHost = new PipeAvaloniaHost(model) { Name = "PipeModelHost", TabIndex = 2 };
         this.development = development;
+        developmentHost = new PipeAvaloniaHost(development) { Name = "PipeDevelopmentHost", TabIndex = 3 };
         Name = "PipeEditorPanels";
         SetStyle(ControlStyles.OptimizedDoubleBuffer, true);
 
@@ -32,9 +34,6 @@ internal sealed class PipeEditorPanels : Panel
         FormsControlStyle.ClipRoundedCorners(parameters, 7);
         dimensions.Controls.Add(parameters);
         dimensions.TabIndex = 1;
-        model.Dock = development.Dock = DockStyle.None;
-        model.TabIndex = 2;
-        development.TabIndex = 3;
 
         navigation = PipeEditorLayout.Toolbar();
         navigation.Name = "PipeViewSelector";
@@ -45,7 +44,7 @@ internal sealed class PipeEditorPanels : Panel
         modelButton = ModeButton("ShowPipeAssembly", PipeText("3DAssembly"), () => { showDimensions = false; showModel = true; });
         developmentButton = ModeButton("ShowPipeDevelopment", PipeText("2DPattern"), () => { showDimensions = false; showModel = false; });
         navigation.Controls.AddRange(new Control[] { dimensionsButton, modelButton, developmentButton });
-        Controls.AddRange(new Control[] { navigation, dimensions, model, development });
+        Controls.AddRange(new Control[] { navigation, dimensions, modelHost, developmentHost });
         SizeChanged += (_, _) => Reflow();
         DpiChangedAfterParent += (_, _) => Reflow();
         Reflow();
@@ -102,13 +101,13 @@ internal sealed class PipeEditorPanels : Panel
 
             navigation.Bounds = new Rectangle(previewsX, gutter, previewsWidth, navHeight);
             dimensions.Bounds = new Rectangle(gutter, dimensionsTop, sidebarWidth, Math.Max(0, Height - dimensionsTop - gutter));
-            model.Bounds = new Rectangle(previewsX, viewTop, modelWidth, viewHeight);
-            development.Bounds = wide
+            modelHost.Bounds = new Rectangle(previewsX, viewTop, modelWidth, viewHeight);
+            developmentHost.Bounds = wide
                 ? new Rectangle(previewsX + modelWidth + gutter, viewTop, Math.Max(0, previewsWidth - modelWidth - gutter), viewHeight)
-                : model.Bounds;
+                : modelHost.Bounds;
             dimensions.Visible = !narrow || showDimensions;
-            model.Visible = wide || ((!narrow || !showDimensions) && showModel);
-            development.Visible = wide || ((!narrow || !showDimensions) && !showModel);
+            modelHost.Visible = wide || ((!narrow || !showDimensions) && showModel);
+            developmentHost.Visible = wide || ((!narrow || !showDimensions) && !showModel);
             SetActive(dimensionsButton, narrow && showDimensions);
             SetActive(modelButton, (!narrow || !showDimensions) && showModel);
             SetActive(developmentButton, (!narrow || !showDimensions) && !showModel);

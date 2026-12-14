@@ -1,16 +1,26 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Drawing.Imaging;
 using System.Numerics;
 using System.Runtime.InteropServices;
-using System.Windows.Forms;
+using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Automation.Peers;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform;
+using Avalonia.Styling;
+using Avalonia.VisualTree;
+using SteelsCAM.Appearance;
+using RasterColor = System.Drawing.Color;
 
 namespace SteelsCAM.Pipe;
 
 internal sealed class PipePreviewControl : Control
 {
+    private static readonly Cursor OrbitCursor = new(StandardCursorType.Hand);
+    private static readonly Cursor PanCursor = new(StandardCursorType.SizeAll);
     internal const float IsometricElevation = PipeCatalogArt.IsometricElevation;
     internal const float IsometricAzimuth = PipeCatalogArt.IsometricAzimuth;
     internal IReadOnlyList<PipePreviewPart> Model { get; private set; } = Array.Empty<PipePreviewPart>();
@@ -21,10 +31,11 @@ internal sealed class PipePreviewControl : Control
     private float zoom = 1;
     private Vector2 pan;
     private Point dragFrom;
-    private MouseButtons dragButton;
+    private IPointer dragPointer;
+    private PointerUpdateKind dragButton;
     private bool wireframe;
     private bool showOrientation = true;
-    private Bitmap frame;
+    private WriteableBitmap frame;
     private PipeCatalogArt.Raster raster;
     internal int HighlightedPart { get; private set; } = -1;
     internal event Action OrbitChanged;
@@ -37,13 +48,11 @@ internal sealed class PipePreviewControl : Control
     internal PipePreviewControl()
     {
         Name = "glControl1";
-        AccessibleName = PipeEditorText.PipeText("3DAssemblyView");
-        Size = new Size(360, 220);
-        Margin = new Padding(0);
-        Dock = DockStyle.Fill;
-        TabStop = true;
-        SetStyle(ControlStyles.ResizeRedraw | ControlStyles.OptimizedDoubleBuffer | ControlStyles.AllPaintingInWmPaint
-            | ControlStyles.UserPaint | ControlStyles.Selectable | ControlStyles.StandardDoubleClick | ControlStyles.StandardClick, true);
+        AutomationProperties.SetAutomationId(this, Name);
+        AutomationProperties.SetName(this, PipeEditorText.PipeText("3DAssemblyView"));
+        ClipToBounds = true;
+        Focusable = true;
+        ActualThemeVariantChanged += (_, _) => InvalidateVisual();
     }
 
     internal void SetModel(params PipePreviewPart[] model)
@@ -54,7 +63,7 @@ internal sealed class PipePreviewControl : Control
         if (firstModel)
             Fit();
         else
-            Invalidate();
+            InvalidateVisual();
     }
 
     internal void SetView(float elevation, float azimuth)
@@ -66,7 +75,7 @@ internal sealed class PipePreviewControl : Control
         pitch = nextPitch;
         yaw = nextYaw;
         ViewChanged?.Invoke();
-        Invalidate();
+        InvalidateVisual();
     }
 
     internal void SetOrientation(bool value)
@@ -74,13 +83,13 @@ internal sealed class PipePreviewControl : Control
         if (showOrientation == value)
             return;
         showOrientation = value;
-        Invalidate();
+        InvalidateVisual();
     }
 
     internal void SetWireframe(bool value)
     {
         wireframe = value;
-        Invalidate();
+        InvalidateVisual();
     }
 
     internal void Highlight(int part)
@@ -88,106 +97,99 @@ internal sealed class PipePreviewControl : Control
         if (HighlightedPart == part)
             return;
         HighlightedPart = part;
-        Invalidate();
+        InvalidateVisual();
     }
 
     internal void Fit()
     {
         zoom = 1;
         pan = Vector2.Zero;
-        Invalidate();
+        InvalidateVisual();
     }
 
-    protected override void OnPaintBackground(PaintEventArgs e)
+    public override void Render(DrawingContext context)
     {
-        if (ClientSize.Width == 0 || ClientSize.Height == 0)
+        var bounds = new Rect(Bounds.Size);
+        if (bounds.Width <= 0 || bounds.Height <= 0)
             return;
-        using var backdrop = new LinearGradientBrush(ClientRectangle, PipeAppearance.StudioGlow,
-            PipeAppearance.Canvas, LinearGradientMode.Vertical);
-        e.Graphics.FillRectangle(backdrop, ClientRectangle);
-    }
 
-    protected override void OnPaint(PaintEventArgs e)
-    {
-        if (Width > 0 && Height > 0 && Model.Count > 0)
+        bool dark = ActualThemeVariant == ThemeVariant.Dark;
+        var colors = new ThemeColors(dark);
+        context.FillRectangle(new LinearGradientBrush
         {
-            if (frame?.Width != Width || frame.Height != Height)
+            StartPoint = new RelativePoint(0.5, 0, RelativeUnit.Relative),
+            EndPoint = new RelativePoint(0.5, 1, RelativeUnit.Relative),
+            GradientStops =
             {
-                frame?.Dispose();
-                frame = new Bitmap(Width, Height, PixelFormat.Format32bppPArgb);
-                raster = new PipeCatalogArt.Raster(Width, Height);
+                new GradientStop(PipeCatalogCard.ColorFromRgb(dark ? 0x213042u : 0xE5EFFAu), 0),
+                new GradientStop(PipeCatalogCard.ColorFromRgb(colors.Canvas), 1)
             }
+        }, bounds);
+        if (Model.Count == 0)
+            return;
 
-            var camera = PipeCatalogArt.Camera(pitch, yaw);
-            var lines = new PipeCatalogArt.PreviewLines(PipeAppearance.Outline, PipeAppearance.Secondary,
-                PipeAppearance.Guide, PipeAppearance.GuideReference, PipeAppearance.GuideOutline, DeviceDpi / 96f);
-            var pixels = PipeCatalogArt.Draw(raster, Model, PipeAppearance.IsDark, camera, zoom, pan.X, pan.Y,
-                HighlightedPart, wireframe, showOrientation, (center, radius), lines);
-            var buffer = frame.LockBits(ClientRectangle, ImageLockMode.WriteOnly, PixelFormat.Format32bppPArgb);
-            try
-            {
-                for (int y = 0; y < Height; y++)
-                    Marshal.Copy(pixels, y * Width, buffer.Scan0 + y * buffer.Stride, Width);
-            }
-            finally
-            {
-                frame.UnlockBits(buffer);
-            }
-            e.Graphics.DrawImageUnscaled(frame, 0, 0);
-            if (showOrientation)
-                DrawOrientationAxes(e.Graphics, camera.Right, camera.Up);
-        }
-        base.OnPaint(e);
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        if (disposing)
+        float dpi = (float)(TopLevel.GetTopLevel(this)?.RenderScaling ?? 1);
+        var size = PixelSize.FromSize(bounds.Size, dpi);
+        if (frame?.PixelSize != size)
         {
             frame?.Dispose();
-            frame = null;
-            raster = null;
+            frame = new WriteableBitmap(size, new Avalonia.Vector(96 * dpi, 96 * dpi), PixelFormat.Bgra8888, AlphaFormat.Premul);
+            raster = new PipeCatalogArt.Raster(size.Width, size.Height);
         }
-        base.Dispose(disposing);
+
+        var camera = PipeCatalogArt.Camera(pitch, yaw);
+        var lines = new PipeCatalogArt.PreviewLines(
+            RasterColor.FromArgb(unchecked((int)(0xFF000000u | colors.Text))),
+            RasterColor.FromArgb(unchecked((int)(0xFF000000u | colors.Muted))),
+            dark ? RasterColor.FromArgb(80, 110, 135) : RasterColor.FromArgb(201, 219, 232),
+            RasterColor.FromArgb(255, 202, 119), RasterColor.FromArgb(62, 39, 18), dpi);
+        var pixels = PipeCatalogArt.Draw(raster, Model, dark, camera, zoom, pan.X * dpi, pan.Y * dpi,
+            HighlightedPart, wireframe, showOrientation, (center, radius), lines);
+        using (var buffer = frame.Lock())
+        {
+            for (int y = 0; y < size.Height; y++)
+                Marshal.Copy(pixels, y * size.Width, buffer.Address + y * buffer.RowBytes, size.Width);
+        }
+        context.DrawImage(frame, bounds);
+        if (showOrientation)
+            DrawOrientationAxes(context, camera.Right, camera.Up, colors);
     }
 
-    private void DrawOrientationAxes(Graphics graphics, Vector3 right, Vector3 up)
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
-        float dpi = DeviceDpi / 96f;
-        float x = 35 * dpi;
-        float y = Height - 35 * dpi;
-        float length = 22 * dpi;
-        float diskRadius = length * 1.45f;
-        var state = graphics.Save();
-        try
-        {
-            graphics.SmoothingMode = SmoothingMode.AntiAlias;
-            using var surface = new SolidBrush(PipeAppearance.Surface);
-            graphics.FillEllipse(surface, x - diskRadius, y - diskRadius, 2 * diskRadius, 2 * diskRadius);
-            DrawAxis(Vector3.UnitX, PipeAppearance.Red, 'X');
-            DrawAxis(Vector3.UnitY, PipeAppearance.Green, 'Y');
-            DrawAxis(Vector3.UnitZ, PipeAppearance.Blue, 'Z');
-        }
-        finally
-        {
-            graphics.Restore(state);
-        }
+        base.OnDetachedFromVisualTree(e);
+        frame?.Dispose();
+        frame = null;
+        raster = null;
+    }
 
-        void DrawAxis(Vector3 axis, Color color, char label)
+    private void DrawOrientationAxes(DrawingContext context, Vector3 right, Vector3 up, ThemeColors colors)
+    {
+        const float x = 35;
+        double y = Bounds.Height - 35;
+        const float length = 22;
+        const float diskRadius = length * 1.45f;
+        context.DrawEllipse(new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Surface)),
+            null, new Point(x, y), diskRadius, diskRadius);
+        DrawAxis(Vector3.UnitX, colors.Danger, 'X');
+        DrawAxis(Vector3.UnitY, colors.Success, 'Y');
+        DrawAxis(Vector3.UnitZ, colors.Accent, 'Z');
+
+        void DrawAxis(Vector3 axis, uint color, char label)
         {
             var direction = new Vector2(Vector3.Dot(right, axis), Vector3.Dot(up, axis));
             if (direction.LengthSquared() < 0.012f)
                 return;
             float tipX = x + direction.X * length;
-            float tipY = y - direction.Y * length;
-            var labelPosition = Vector2.Normalize(direction) * (7 * dpi);
+            double tipY = y - direction.Y * length;
+            var labelPosition = Vector2.Normalize(direction) * 7;
             float tx = tipX + labelPosition.X;
-            float ty = tipY - labelPosition.Y;
+            double ty = tipY - labelPosition.Y;
             if (Math.Abs(pitch) < 12 && label != 'Y')
-                ty -= (label == 'X' ? -6 : 6) * dpi;
-            float h = 2.5f * dpi;
-            using var pen = new Pen(color, Math.Max(1.25f, dpi));
-            graphics.DrawLine(pen, x, y, tipX, tipY);
+                ty -= label == 'X' ? -6 : 6;
+            const float h = 2.5f;
+            var pen = new Pen(new SolidColorBrush(PipeCatalogCard.ColorFromRgb(color)), 1.25);
+            context.DrawLine(pen, new Point(x, y), new Point(tipX, tipY));
             switch (label)
             {
                 case 'X':
@@ -207,39 +209,45 @@ internal sealed class PipePreviewControl : Control
             }
 
             void Stroke(float x0, float y0, float x1, float y1) =>
-                graphics.DrawLine(pen, tx + x0, ty - y0, tx + x1, ty - y1);
+                context.DrawLine(pen, new Point(tx + x0, ty - y0), new Point(tx + x1, ty - y1));
         }
     }
 
-    protected override void OnMouseEnter(EventArgs e)
+    protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
-        base.OnMouseEnter(e);
-        if (FindForm()?.ActiveControl is not TextBoxBase)
-            Focus();
+        base.OnPointerPressed(e);
+        Focus(NavigationMethod.Pointer);
+        var point = e.GetCurrentPoint(this);
+        var button = point.Properties.PointerUpdateKind;
+        if (button == PointerUpdateKind.LeftButtonPressed && e.ClickCount == 2)
+        {
+            Fit();
+            e.Handled = true;
+            return;
+        }
+        if (e.ClickCount != 1 || button is not (PointerUpdateKind.LeftButtonPressed
+            or PointerUpdateKind.MiddleButtonPressed or PointerUpdateKind.RightButtonPressed))
+            return;
+        dragFrom = point.Position;
+        dragButton = button;
+        dragPointer = e.Pointer;
+        dragPointer.Capture(this);
+        Cursor = IsOrbit(e.KeyModifiers) ? OrbitCursor : PanCursor;
+        e.Handled = true;
     }
 
-    protected override void OnMouseDown(MouseEventArgs e)
-    {
-        base.OnMouseDown(e);
-        Focus();
-        if (e.Button is not (MouseButtons.Left or MouseButtons.Middle or MouseButtons.Right) || e.Clicks > 1)
-            return;
-        dragFrom = e.Location;
-        dragButton = e.Button;
-        Capture = true;
-        Cursor = IsOrbit ? Cursors.Hand : Cursors.SizeAll;
-    }
+    private bool IsOrbit(KeyModifiers modifiers) =>
+        dragButton == PointerUpdateKind.LeftButtonPressed && (modifiers & KeyModifiers.Shift) == 0;
 
-    private bool IsOrbit => dragButton == MouseButtons.Left && (ModifierKeys & Keys.Shift) == 0;
-
-    protected override void OnMouseMove(MouseEventArgs e)
+    protected override void OnPointerMoved(PointerEventArgs e)
     {
-        base.OnMouseMove(e);
-        if (dragButton == MouseButtons.None || !Capture)
+        base.OnPointerMoved(e);
+        if (dragPointer != e.Pointer)
             return;
-        float dx = e.X - dragFrom.X;
-        float dy = e.Y - dragFrom.Y;
-        if (IsOrbit)
+        var position = e.GetPosition(this);
+        float dx = (float)(position.X - dragFrom.X);
+        float dy = (float)(position.Y - dragFrom.Y);
+        if (IsOrbit(e.KeyModifiers))
         {
             SetView(pitch + dy * 0.55f, yaw + dx * 0.55f);
             OrbitChanged?.Invoke();
@@ -248,65 +256,77 @@ internal sealed class PipePreviewControl : Control
         {
             pan += new Vector2(dx, dy);
         }
-        dragFrom = e.Location;
-        Invalidate();
+        dragFrom = position;
+        InvalidateVisual();
+        e.Handled = true;
     }
 
-    protected override void OnMouseUp(MouseEventArgs e)
+    protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
-        base.OnMouseUp(e);
-        if (e.Button == dragButton)
-            Capture = false;
+        base.OnPointerReleased(e);
+        if (dragPointer != e.Pointer)
+            return;
+        var released = e.GetCurrentPoint(this).Properties.PointerUpdateKind;
+        if ((dragButton, released) is (PointerUpdateKind.LeftButtonPressed, PointerUpdateKind.LeftButtonReleased)
+            or (PointerUpdateKind.MiddleButtonPressed, PointerUpdateKind.MiddleButtonReleased)
+            or (PointerUpdateKind.RightButtonPressed, PointerUpdateKind.RightButtonReleased))
+        {
+            dragPointer.Capture(null);
+            e.Handled = true;
+        }
     }
 
-    protected override void OnMouseCaptureChanged(EventArgs e)
+    protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
     {
-        base.OnMouseCaptureChanged(e);
-        dragButton = MouseButtons.None;
-        Cursor = Cursors.Default;
+        base.OnPointerCaptureLost(e);
+        dragPointer = null;
+        Cursor = null;
     }
 
-    protected override void OnMouseDoubleClick(MouseEventArgs e)
+    protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
     {
-        base.OnMouseDoubleClick(e);
-        if (e.Button == MouseButtons.Left)
-            Fit();
-    }
-
-    protected override void OnMouseWheel(MouseEventArgs e)
-    {
-        base.OnMouseWheel(e);
-        ZoomAt(e.Location, (float)Math.Pow(1.18, e.Delta / 120.0));
+        base.OnPointerWheelChanged(e);
+        ZoomAt(e.GetPosition(this), (float)Math.Pow(1.18, e.Delta.Y));
+        e.Handled = true;
     }
 
     private void ZoomAt(Point point, float factor)
     {
         float next = Math.Max(0.15f, Math.Min(30, zoom * factor));
-        var cursor = new Vector2(point.X - Width * 0.5f, point.Y - Height * 0.5f);
+        var offset = point - new Rect(Bounds.Size).Center;
+        var cursor = new Vector2((float)offset.X, (float)offset.Y);
         pan = cursor - (cursor - pan) * (next / zoom);
         zoom = next;
-        Invalidate();
+        InvalidateVisual();
     }
 
-    internal void ZoomBy(float factor) => ZoomAt(new Point(Width / 2, Height / 2), factor);
+    internal void ZoomBy(float factor) => ZoomAt(new Rect(Bounds.Size).Center, factor);
 
-    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    protected override void OnKeyDown(KeyEventArgs e)
     {
-        switch (keyData)
+        base.OnKeyDown(e);
+        if (e.KeyModifiers != KeyModifiers.None)
+            return;
+        switch (e.Key)
         {
-            case Keys.Home: Fit(); return true;
-            case Keys.Left: SetView(pitch, yaw - 10); break;
-            case Keys.Right: SetView(pitch, yaw + 10); break;
-            case Keys.Up: SetView(pitch - 10, yaw); break;
-            case Keys.Down: SetView(pitch + 10, yaw); break;
-            case Keys.Add:
-            case Keys.Oemplus: ZoomAt(new Point(Width / 2, Height / 2), 1.18f); return true;
-            case Keys.Subtract:
-            case Keys.OemMinus: ZoomAt(new Point(Width / 2, Height / 2), 1 / 1.18f); return true;
-            default: return base.ProcessCmdKey(ref msg, keyData);
+            case Key.Home: Fit(); break;
+            case Key.Left: SetView(pitch, yaw - 10); OrbitChanged?.Invoke(); break;
+            case Key.Right: SetView(pitch, yaw + 10); OrbitChanged?.Invoke(); break;
+            case Key.Up: SetView(pitch - 10, yaw); OrbitChanged?.Invoke(); break;
+            case Key.Down: SetView(pitch + 10, yaw); OrbitChanged?.Invoke(); break;
+            case Key.Add:
+            case Key.OemPlus: ZoomBy(1.18f); break;
+            case Key.Subtract:
+            case Key.OemMinus: ZoomBy(1 / 1.18f); break;
+            default: return;
         }
-        OrbitChanged?.Invoke();
-        Invalidate();
-        return true;
+        e.Handled = true;
+    }
+
+    protected override AutomationPeer OnCreateAutomationPeer() => new PreviewPeer(this);
+
+    private sealed class PreviewPeer(PipePreviewControl view) : ControlAutomationPeer(view)
+    {
+        protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Pane;
     }
 }

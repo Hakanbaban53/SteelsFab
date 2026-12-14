@@ -16,14 +16,16 @@ internal sealed class WpfAvaloniaHost : HwndHost
 	private readonly Control content;
 	private readonly bool sizeToContent;
 	private readonly bool acceptsDrop;
+	private readonly bool focusableContent;
 	private EmbeddableControlRoot root;
 
-	internal WpfAvaloniaHost(Control content, bool sizeToContent = false, bool acceptsDrop = false)
+	internal WpfAvaloniaHost(Control content, bool sizeToContent = false, bool acceptsDrop = false, bool focusableContent = false)
 	{
 		this.content = content;
 		this.sizeToContent = sizeToContent;
 		this.acceptsDrop = acceptsDrop;
-		if (sizeToContent)
+		this.focusableContent = focusableContent || sizeToContent;
+		if (this.focusableContent)
 		{
 			Focusable = true;
 			KeyboardNavigation.SetIsTabStop(this, true);
@@ -83,6 +85,13 @@ internal sealed class WpfAvaloniaHost : HwndHost
 		if (content is not (CanvasDirect2D or WPFCanvasDirect2D))
 		{
 			const int tab = 0x09;
+			if (message.message == keyDown && modifiers == ModifierKeys.None
+				&& KeyInterop.KeyFromVirtualKey(message.wParam.ToInt32()) is Key.Left or Key.Right or Key.Home or Key.End
+				&& root?.FocusManager?.GetFocusedElement() is Avalonia.Controls.TabItem)
+			{
+				DispatchMessage(ref message);
+				return true;
+			}
 			if (message.message == keyDown && message.wParam.ToInt32() == tab && root?.FocusManager is { } focus)
 			{
 				bool backwards = (modifiers & ModifierKeys.Shift) != 0;
@@ -111,7 +120,7 @@ internal sealed class WpfAvaloniaHost : HwndHost
 	protected override bool TabIntoCore(TraversalRequest request)
 	{
 		bool last = request.FocusNavigationDirection is FocusNavigationDirection.Last or FocusNavigationDirection.Previous;
-		if (!sizeToContent || root == null || FindTabStop(first: !last) is not { } stop)
+		if (!focusableContent || root == null || FindTabStop(first: !last) is not { } stop)
 			return base.TabIntoCore(request);
 
 		SetFocus(Handle);
@@ -130,7 +139,7 @@ internal sealed class WpfAvaloniaHost : HwndHost
 	{
 		const int getAutomationObject = 0x003d;
 		// Keep the embedded controls' own UI Automation provider available to Windows.
-		if (sizeToContent && message == getAutomationObject)
+		if (focusableContent && message == getAutomationObject)
 		{
 			handled = false;
 			return IntPtr.Zero;
@@ -144,6 +153,8 @@ internal sealed class WpfAvaloniaHost : HwndHost
 	[DllImport("user32.dll")]
 	private static extern IntPtr SetFocus(IntPtr window);
 
+	[DllImport("user32.dll", EntryPoint = "DispatchMessageW")]
+	private static extern IntPtr DispatchMessage(ref MSG message);
 
 	[DllImport("ole32.dll")]
 	private static extern int RevokeDragDrop(IntPtr handle);

@@ -409,10 +409,10 @@ public class WPFCanvasDirect2D : UserControl
 		return new System.Drawing.Point((int)canvasPointFromScreenPoint.X, (int)canvasPointFromScreenPoint.Y);
 	}
 
-	public virtual System.Windows.Point PointFromScreen(System.Windows.Point point_0)
+	public virtual Avalonia.Point PointFromScreen(Avalonia.Point point_0)
 	{
 		Vector2 canvasPointFromScreenPoint = CanvasD2D.GetCanvasPointFromScreenPoint(new Vector2((float)point_0.X, (float)point_0.Y));
-		return new System.Windows.Point(canvasPointFromScreenPoint.X, canvasPointFromScreenPoint.Y);
+		return new Avalonia.Point(canvasPointFromScreenPoint.X, canvasPointFromScreenPoint.Y);
 	}
 
 	public virtual System.Drawing.Point PointToScreen(System.Drawing.Point point_0)
@@ -421,10 +421,10 @@ public class WPFCanvasDirect2D : UserControl
 		return new System.Drawing.Point((int)screenPointFromCanvasPoint.X, (int)screenPointFromCanvasPoint.Y);
 	}
 
-	public virtual System.Windows.Point PointToScreen(System.Windows.Point point_0)
+	public virtual Avalonia.Point PointToScreen(Avalonia.Point point_0)
 	{
 		Vector2 screenPointFromCanvasPoint = CanvasD2D.GetScreenPointFromCanvasPoint(new Vector2((float)point_0.X, (float)point_0.Y));
-		return new System.Windows.Point(screenPointFromCanvasPoint.X, screenPointFromCanvasPoint.Y);
+		return new Avalonia.Point(screenPointFromCanvasPoint.X, screenPointFromCanvasPoint.Y);
 	}
 
 	public virtual void FitToWindow(List<IDrawObject> list_0)
@@ -618,3 +618,8 @@ public class WPFCanvasDirect2D : UserControl
 	private void method_2()
 	{
 		if (CurrentCanvas != null)
+		{
+			CanvasD2D.DoInvalidate();
+		}
+	}
+}

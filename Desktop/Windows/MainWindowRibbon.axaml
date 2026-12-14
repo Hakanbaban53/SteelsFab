@@ -1,0 +1,130 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:SteelsCAM.Desktop"
+             xmlns:icons="clr-namespace:SteelsCAM.Appearance;assembly=SteelsCAM.CadCam"
+             x:Class="SteelsCAM.Desktop.MainWindowRibbon"
+             Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
+  <UserControl.Resources>
+    <StreamGeometry x:Key="AppearanceSystemGlyph">M 3,3 H 15 Q 16,3 16,4 V 11 Q 16,12 15,12 H 3 Q 2,12 2,11 V 4 Q 2,3 3,3 Z M 9,12 V 15 M 6,15 H 12</StreamGeometry>
+    <StreamGeometry x:Key="AppearanceLightGlyph">M 12.5,9 A 3.5,3.5 0 1 1 5.5,9 A 3.5,3.5 0 1 1 12.5,9 Z M 9,1.5 V 3 M 9,15 V 16.5 M 1.5,9 H 3 M 15,9 H 16.5 M 3.7,3.7 L 4.8,4.8 M 13.2,13.2 L 14.3,14.3 M 3.7,14.3 L 4.8,13.2 M 13.2,4.8 L 14.3,3.7</StreamGeometry>
+    <StreamGeometry x:Key="AppearanceDarkGlyph">M 15.8,11 A 7,7 0 1 1 7,2.2 A 6.3,6.3 0 0 0 15.8,11 Z</StreamGeometry>
+    <StreamGeometry x:Key="HideRibbonGlyph">M 0,4 L 5,0 L 10,4</StreamGeometry>
+    <StreamGeometry x:Key="ShowRibbonGlyph">M 0,0 L 5,4 L 10,0</StreamGeometry>
+    <ControlTheme x:Key="ApplicationModeTabStyle" TargetType="TabItem">
+      <Setter Property="MinWidth" Value="96" />
+      <Setter Property="Height" Value="28" />
+      <Setter Property="Focusable" Value="True" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Padding" Value="16,3" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid Background="Transparent">
+            <ContentPresenter Content="{TemplateBinding Header}" Padding="{TemplateBinding Padding}"
+                              HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+            <Border Name="SelectionLine" Margin="16,0" Height="2" VerticalAlignment="Bottom" />
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:selected">
+        <Setter Property="FontWeight" Value="SemiBold" />
+      </Style>
+      <Style Selector="^:selected /template/ Border#SelectionLine">
+        <Setter Property="Background" Value="{DynamicResource ThemeAccent}" />
+      </Style>
+    </ControlTheme>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector="Button.utility, ToggleButton.utility">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="6,2" />
+      <Setter Property="CornerRadius" Value="3" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Height" Value="28" />
+    </Style>
+    <Style Selector="Button.utility:pointerover /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.utility:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
+    </Style>
+    <Style Selector="ToggleButton.utility:checked /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+    </Style>
+    <Style Selector="MenuItem.appearance">
+      <Setter Property="MinWidth" Value="160" />
+      <Setter Property="MinHeight" Value="30" />
+    </Style>
+  </UserControl.Styles>
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="4" Margin="4,0,2,0">
+      <Button Name="ribbonHelpMenu" Classes="utility" Width="48"
+              AutomationProperties.Name="{DynamicResource Help}" ToolTip.Tip="{DynamicResource Help}">
+        <StackPanel Orientation="Horizontal" Spacing="4">
+          <icons:AvaloniaCommandIcon IconName="help" Width="16" Height="16" Foreground="{DynamicResource ThemeText}" />
+          <Path Data="M 0,0 L 3,3 L 6,0" Stroke="{DynamicResource ThemeText}" StrokeThickness="1.2" VerticalAlignment="Center" />
+        </StackPanel>
+        <Button.Flyout>
+          <MenuFlyout Placement="BottomEdgeAlignedRight">
+            <MenuItem Name="menuWelcomeDialog" Header="{DynamicResource NewFeatures}" Click="btnWelcomeDialog_Click">
+              <MenuItem.Icon><icons:AvaloniaCommandIcon IconName="newfeatures" Width="16" Height="16" Foreground="{DynamicResource ThemeText}" /></MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource Tutorial}" Click="btnTutoruial_Click">
+              <MenuItem.Icon><icons:AvaloniaCommandIcon IconName="tutorial" Width="16" Height="16" Foreground="{DynamicResource ThemeText}" /></MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource ReportError}" Click="btnReportError_Click">
+              <MenuItem.Icon><icons:AvaloniaCommandIcon IconName="reporterror" Width="16" Height="16" Foreground="{DynamicResource ThemeText}" /></MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource About}" Click="btnAbout_Click">
+              <MenuItem.Icon><icons:AvaloniaCommandIcon IconName="about" Width="16" Height="16" Foreground="{DynamicResource ThemeText}" /></MenuItem.Icon>
+            </MenuItem>
+          </MenuFlyout>
+        </Button.Flyout>
+      </Button>
+      <Button Name="themeMenu" Classes="utility" Width="48" AutomationProperties.Name="{DynamicResource Appearance}">
+        <StackPanel Orientation="Horizontal" Spacing="4">
+          <Path Name="themeGlyph" Width="16" Height="16" Stretch="Uniform" Data="{StaticResource AppearanceSystemGlyph}"
+                Stroke="{DynamicResource ThemeText}" StrokeThickness="1.45" StrokeLineCap="Round" StrokeJoin="Round" />
+          <Path Data="M 0,0 L 3,3 L 6,0" Stroke="{DynamicResource ThemeText}" StrokeThickness="1.2" VerticalAlignment="Center" />
+        </StackPanel>
+        <Button.Flyout>
+          <MenuFlyout Placement="BottomEdgeAlignedRight">
+            <MenuItem Name="themeSystem" Classes="appearance" Tag="System" ToggleType="Radio" GroupName="Appearance"
+                      Header="{DynamicResource AppearanceSystem}" Click="ThemeMenu_Click">
+              <MenuItem.Icon><Path Width="16" Height="16" Stretch="Uniform" Data="{StaticResource AppearanceSystemGlyph}"
+                                   Stroke="{DynamicResource ThemeMuted}" StrokeThickness="1.4" /></MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Name="themeLight" Classes="appearance" Tag="Light" ToggleType="Radio" GroupName="Appearance"
+                      Header="{DynamicResource AppearanceLight}" Click="ThemeMenu_Click">
+              <MenuItem.Icon><Path Width="16" Height="16" Stretch="Uniform" Data="{StaticResource AppearanceLightGlyph}"
+                                   Stroke="{DynamicResource ThemeMuted}" StrokeThickness="1.4" /></MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Name="themeDark" Classes="appearance" Tag="Dark" ToggleType="Radio" GroupName="Appearance"
+                      Header="{DynamicResource AppearanceDark}" Click="ThemeMenu_Click">
+              <MenuItem.Icon><Path Width="16" Height="16" Stretch="Uniform" Data="{StaticResource AppearanceDarkGlyph}"
+                                   Stroke="{DynamicResource ThemeMuted}" StrokeThickness="1.4" /></MenuItem.Icon>
+            </MenuItem>
+          </MenuFlyout>
+        </Button.Flyout>
+      </Button>
+      <ToggleButton Name="RibbonVisibilityButton" Classes="utility" Width="34" Margin="0,0,4,0" IsCheckedChanged="RibbonVisibilityChanged">
+        <Path Name="RibbonChevron" Data="{StaticResource HideRibbonGlyph}" Stroke="{DynamicResource ThemeText}"
+              StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round" />
+      </ToggleButton>
+    </StackPanel>
+    <local:WorkspaceTabs Name="ModeTabs" SelectedIndex="0">
+      <TabControl.Template>
+        <ControlTemplate>
+          <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+        </ControlTemplate>
+      </TabControl.Template>
+      <TabControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <StackPanel Orientation="Horizontal" KeyboardNavigation.TabNavigation="Once" />
+        </ItemsPanelTemplate>
+      </TabControl.ItemsPanel>
+      <TabItem Name="tabCAD" Header="CAD" ToolTip.Tip="{DynamicResource CAD}" Theme="{StaticResource ApplicationModeTabStyle}" />
+      <TabItem Name="tabNewCam" Header="CAM" Theme="{StaticResource ApplicationModeTabStyle}" />
+      <TabItem Name="tabPipe" Header="{DynamicResource PipeModule}" Theme="{StaticResource ApplicationModeTabStyle}" />
+    </local:WorkspaceTabs>
+  </DockPanel>
+</UserControl>

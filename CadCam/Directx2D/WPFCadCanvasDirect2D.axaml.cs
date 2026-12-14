@@ -13,7 +13,7 @@ using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using Bitmap = Avalonia.Media.Imaging.Bitmap;
-using Point = System.Windows.Point;
+using Point = Avalonia.Point;
 
 namespace SteelsCAM.CadCam.Directx2D;
 
@@ -273,7 +273,7 @@ public partial class WPFCadCanvasDirect2D : WPFCanvasDirect2D
 				var angle = -ConversionHelper.DegressToRadians(guide.LineParam.Angle);
 				if (command is MirrorCadCommand)
 					angle *= 2;
-				var rotation = Avalonia.Matrix.CreateRotation(angle, new Avalonia.Point(screenPivot.X, screenPivot.Y));
+				var rotation = Avalonia.Matrix.CreateRotation(angle, screenPivot);
 				preview.DrawPreview(target, view * rotation, opacity);
 			}
 		}

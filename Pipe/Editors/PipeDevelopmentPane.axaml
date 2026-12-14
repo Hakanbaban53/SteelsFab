@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:SteelsCAM.Pipe"
+             x:Class="SteelsCAM.Pipe.PipeDevelopmentPane"
+             Background="{DynamicResource PipePaneSurface}" Foreground="{DynamicResource PipePaneText}">
+  <UserControl.Styles>
+    <Style Selector="Button">
+      <Setter Property="MinHeight" Value="32" />
+      <Setter Property="Background" Value="{DynamicResource PipePaneInput}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource PipePaneBorder}" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="10,2" />
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="10">
+    <TextBlock Name="heading" FontSize="15" FontWeight="Bold" Margin="0,2,0,7" />
+    <WrapPanel Grid.Row="1" Orientation="Horizontal">
+      <ComboBox Name="pieces" Width="158" Height="32" Margin="0,3,7,3" CornerRadius="6"
+                Background="{DynamicResource PipePaneInput}" BorderBrush="{DynamicResource PipePaneBorder}"
+                AutomationProperties.AutomationId="DevelopmentPart">
+        <ComboBox.ItemTemplate>
+          <DataTemplate x:DataType="local:PipeDevelopment">
+            <TextBlock Text="{CompiledBinding Name}" />
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+      <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,3,4,3">
+        <Button Name="zoomOut" MinWidth="32" Content="−" />
+        <Button Name="zoomIn" MinWidth="32" Content="+" />
+        <Button Name="fit" AutomationProperties.AutomationId="FitDevelopment" />
+      </StackPanel>
+      <Button Name="export" Margin="0,3,4,3" AutomationProperties.AutomationId="ExportDevelopment" />
+    </WrapPanel>
+    <Border Grid.Row="2" Margin="0,5,0,0" Padding="3" CornerRadius="8" BorderThickness="1"
+            Background="{DynamicResource PipePaneCanvas}" BorderBrush="{DynamicResource PipePaneBorder}">
+      <local:PipeDevelopmentView Name="View" />
+    </Border>
+    <TextBlock Grid.Row="3" Name="status" Foreground="{DynamicResource PipePaneMuted}" Margin="0,7,0,0"
+               TextTrimming="CharacterEllipsis" />
+  </Grid>
+</UserControl>

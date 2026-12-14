@@ -194,8 +194,7 @@ public abstract class BaseCommand : ICommand
 		}
 		return CurrentCanvas.Type switch
 		{
-			CommonEnums.CanvasType.CAD => WPFCommon.GetParentWindow(CurrentCanvas.DirectXCanvas), 
-			CommonEnums.CanvasType.CAM => WPFCommon.GetParentWindow(CurrentCanvas), 
+			CommonEnums.CanvasType.CAD or CommonEnums.CanvasType.CAM => WPFCommon.GetParentWindow(CurrentCanvas),
 			_ => null, 
 		};
 	}

@@ -3587,7 +3587,8 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 	{
 		if (DirectXCanvas != null)
 		{
-			return DirectXCanvas.PointToScreen(point_0);
+			var screenPoint = DirectXCanvas.PointToScreen(new Avalonia.Point(point_0.X, point_0.Y));
+			return new System.Windows.Point(screenPoint.X, screenPoint.Y);
 		}
 		return base.PointToScreen(point_0);
 	}

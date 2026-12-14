@@ -15,14 +15,4 @@
     </Setter>
   </Style>
 
-  <Style x:Key="ApplicationModeTabStyle" TargetType="{x:Type fluent:RibbonTabItem}">
-    <Setter Property="MinWidth" Value="96" />
-    <Setter Property="HeaderPadding" Value="16,3" />
-    <Setter Property="FontSize" Value="13" />
-    <Style.Triggers>
-      <Trigger Property="IsSelected" Value="True">
-        <Setter Property="FontWeight" Value="SemiBold" />
-      </Trigger>
-    </Style.Triggers>
-  </Style>
 </ResourceDictionary>

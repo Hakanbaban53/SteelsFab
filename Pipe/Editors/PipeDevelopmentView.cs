@@ -1,29 +1,35 @@
 using System;
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Windows.Forms;
+using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Automation.Peers;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Media;
+using Avalonia.Media.TextFormatting;
+using Avalonia.Styling;
+using SteelsCAM.Appearance;
 
 namespace SteelsCAM.Pipe;
 
 internal sealed class PipeDevelopmentView : Control
 {
+    private static readonly Cursor PanCursor = new(StandardCursorType.SizeAll);
     private PipeDevelopment drawing;
-    private PointF pan;
+    private Vector pan;
     private double zoom = 1;
     private Point dragFrom;
-    private GraphicsPath[] paths = Array.Empty<GraphicsPath>();
+    private IPointer dragPointer;
+    private StreamGeometry[] paths = [];
 
-    internal PipeDevelopmentView()
+    public PipeDevelopmentView()
     {
-        SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer
-            | ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
-        Dock = DockStyle.Fill;
-        TabStop = true;
-        Name = "DevelopmentView";
-        AccessibleName = PipeEditorText.PipeText("2DDevelopment");
+        ClipToBounds = true;
+        Focusable = true;
+        AutomationProperties.SetAutomationId(this, "DevelopmentView");
+        AutomationProperties.SetName(this, PipeEditorText.PipeText("2DDevelopment"));
+        ActualThemeVariantChanged += (_, _) => InvalidateVisual();
     }
 
-    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
     internal PipeDevelopment Drawing
     {
         get => drawing;
@@ -39,198 +45,204 @@ internal sealed class PipeDevelopmentView : Control
 
     internal void Fit()
     {
-        pan = PointF.Empty;
+        pan = default;
         zoom = 1;
-        Invalidate();
+        InvalidateVisual();
     }
 
-    internal PointF Project(double x, double y)
+    private double DrawingScale(Size size)
     {
-        return Project(x, y, DrawingScale());
-    }
-
-    private double DrawingScale()
-    {
-        double padding = Math.Min(32 * DeviceDpi / 96.0, Math.Min(Width, Height) * 0.2);
-        double scaleX = drawing.Width > 0 ? Math.Max(1, Width - padding * 2) / drawing.Width : double.PositiveInfinity;
-        double scaleY = drawing.Height > 0 ? Math.Max(1, Height - padding * 2) / drawing.Height : double.PositiveInfinity;
+        double padding = Math.Min(32, Math.Min(size.Width, size.Height) * 0.2);
+        double scaleX = drawing.Width > 0 ? Math.Max(1, size.Width - padding * 2) / drawing.Width : double.PositiveInfinity;
+        double scaleY = drawing.Height > 0 ? Math.Max(1, size.Height - padding * 2) / drawing.Height : double.PositiveInfinity;
         return Math.Min(scaleX, scaleY) * zoom;
     }
 
-    private PointF Project(double x, double y, double scale)
+    public override void Render(DrawingContext context)
     {
-        return new PointF((float)(Width * 0.5 + pan.X + (x - drawing.MinX - drawing.Width * 0.5) * scale),
-            (float)(Height * 0.5 + pan.Y - (y - drawing.MinY - drawing.Height * 0.5) * scale));
-    }
-
-    protected override void OnPaint(PaintEventArgs e)
-    {
-        var graphics = e.Graphics;
-        graphics.Clear(PipeAppearance.Canvas);
+        var bounds = new Rect(Bounds.Size);
+        bool dark = ActualThemeVariant == ThemeVariant.Dark;
+        var colors = new ThemeColors(dark);
+        context.FillRectangle(new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Canvas)), bounds);
         if (drawing == null)
         {
-            TextRenderer.DrawText(graphics, PipeEditorText.PipeText("SelectCalculateToPreviewTheDevelopment"), Font, ClientRectangle, PipeAppearance.Secondary,
-                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak);
+            using var text = new TextLayout(PipeEditorText.PipeText("SelectCalculateToPreviewTheDevelopment"),
+                Typeface.Default, 12, new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Muted)),
+                TextAlignment.Center, TextWrapping.Wrap, maxWidth: bounds.Width);
+            text.Draw(context, new Point(0, (bounds.Height - text.Height) / 2));
             return;
         }
 
-        double scale = DrawingScale();
-        using var grid = new Pen(Color.FromArgb(PipeAppearance.IsDark ? 102 : 120, PipeAppearance.Grid));
-        int step = Math.Max(1, 24 * DeviceDpi / 96);
-        for (int x = Width / 2 % step; x < Width; x += step)
-            graphics.DrawLine(grid, x, 0, x, Height);
-        for (int y = Height / 2 % step; y < Height; y += step)
-            graphics.DrawLine(grid, 0, y, Width, y);
-        grid.Color = PipeAppearance.Grid;
-        grid.DashStyle = DashStyle.Dash;
-        var origin = Project(0, 0, scale);
-        if (origin.X >= 0 && origin.X <= Width)
-            graphics.DrawLine(grid, origin.X, 0, origin.X, Height);
-        if (origin.Y >= 0 && origin.Y <= Height)
-            graphics.DrawLine(grid, 0, origin.Y, Width, origin.Y);
-        graphics.SmoothingMode = SmoothingMode.AntiAlias;
-        var state = graphics.Save();
-        graphics.TranslateTransform(Width * 0.5f + pan.X, Height * 0.5f + pan.Y);
-        graphics.ScaleTransform((float)scale, (float)scale);
-        using var stroke = new Pen(PipeAppearance.Outline, (float)(Math.Max(1.3, DeviceDpi / 80.0) / scale));
+        var gridColor = PipeCatalogCard.ColorFromRgb(colors.Grid);
+        var grid = new Pen(new SolidColorBrush(gridColor, (dark ? 102 : 120) / 255.0));
+        const int step = 24;
+        for (double x = bounds.Width / 2 % step; x < bounds.Width; x += step)
+            context.DrawLine(grid, new Point(x, 0), new Point(x, bounds.Height));
+        for (double y = bounds.Height / 2 % step; y < bounds.Height; y += step)
+            context.DrawLine(grid, new Point(0, y), new Point(bounds.Width, y));
+
+        double scale = DrawingScale(bounds.Size);
+        Point translation = bounds.Center + pan;
+        var origin = translation + new Vector(-(drawing.MinX + drawing.Width * 0.5) * scale,
+            (drawing.MinY + drawing.Height * 0.5) * scale);
+        var axis = new Pen(new SolidColorBrush(gridColor), dashStyle: DashStyle.Dash);
+        if (origin.X >= 0 && origin.X <= bounds.Width)
+            context.DrawLine(axis, new Point(origin.X, 0), new Point(origin.X, bounds.Height));
+        if (origin.Y >= 0 && origin.Y <= bounds.Height)
+            context.DrawLine(axis, new Point(0, origin.Y), new Point(bounds.Width, origin.Y));
+
+        using var transform = context.PushTransform(Matrix.CreateScale(scale, scale) *
+            Matrix.CreateTranslation(translation.X, translation.Y));
         for (int color = 0; color < paths.Length; color++)
         {
             if (paths[color] is not { } path)
                 continue;
-            stroke.Color = color switch
+            uint rgb = color switch
             {
-                1 => PipeAppearance.Secondary,
-                2 => PipeAppearance.Blue,
-                3 => PipeAppearance.Green,
-                4 => PipeAppearance.Yellow,
-                _ => PipeAppearance.Outline
+                1 => colors.Muted,
+                2 => colors.Accent,
+                3 => colors.Success,
+                4 => colors.Warning,
+                _ => colors.Text
             };
-            stroke.DashStyle = color == 1 ? DashStyle.Dash : DashStyle.Solid;
-            graphics.DrawPath(stroke, path);
+            var stroke = new Pen(new SolidColorBrush(PipeCatalogCard.ColorFromRgb(rgb)), 1.3 / scale,
+                color == 1 ? DashStyle.Dash : null);
+            context.DrawGeometry(null, stroke, path);
         }
-        graphics.Restore(state);
     }
 
     private void CachePaths()
     {
-        foreach (var path in paths)
-            path?.Dispose();
-        paths = drawing == null ? Array.Empty<GraphicsPath>() : new GraphicsPath[5];
+        paths = drawing == null ? [] : new StreamGeometry[5];
         if (drawing == null)
             return;
 
         double centerX = drawing.MinX + drawing.Width * 0.5;
         double centerY = drawing.MinY + drawing.Height * 0.5;
-        foreach (var line in drawing.Lines)
+        for (int color = 0; color < paths.Length; color++)
         {
-            int color = line.GetRenk is >= 1 and <= 4 ? line.GetRenk : 0;
-            var path = paths[color] ??= new GraphicsPath();
-            path.StartFigure();
-            path.AddLine((float)(line.GetStartPointX - centerX), (float)(centerY - line.GetStartPointY),
-                (float)(line.GetEndPointX - centerX), (float)(centerY - line.GetEndPointY));
+            var path = new StreamGeometry();
+            using (var geometry = path.Open())
+            {
+                foreach (var line in drawing.Lines)
+                {
+                    int lineColor = line.GetRenk is >= 1 and <= 4 ? line.GetRenk : 0;
+                    if (lineColor != color)
+                        continue;
+                    geometry.BeginFigure(new Point(line.GetStartPointX - centerX, centerY - line.GetStartPointY), isFilled: false);
+                    geometry.LineTo(new Point(line.GetEndPointX - centerX, centerY - line.GetEndPointY));
+                    geometry.EndFigure(isClosed: false);
+                }
+            }
+            paths[color] = path;
         }
     }
 
-    protected override void Dispose(bool disposing)
+    protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
-        if (disposing)
-            foreach (var path in paths)
-                path?.Dispose();
-        base.Dispose(disposing);
-    }
-
-    protected override void OnMouseEnter(EventArgs e)
-    {
-        base.OnMouseEnter(e);
-        // WinForms routes wheel input to the focused control. Avoid taking focus from a parameter field.
-        if (FindForm()?.ActiveControl is not TextBoxBase)
-            Focus();
-    }
-
-    protected override void OnMouseDown(MouseEventArgs e)
-    {
-        base.OnMouseDown(e);
-        Focus();
-        if (drawing == null || e.Button is not (MouseButtons.Left or MouseButtons.Middle) || e.Clicks > 1)
-            return;
-        dragFrom = e.Location;
-        Capture = true;
-        Cursor = Cursors.SizeAll;
-    }
-
-    protected override void OnMouseMove(MouseEventArgs e)
-    {
-        base.OnMouseMove(e);
-        if (!Capture)
-            return;
-        pan = new PointF(pan.X + e.X - dragFrom.X, pan.Y + e.Y - dragFrom.Y);
-        dragFrom = e.Location;
-        Invalidate();
-    }
-
-    protected override void OnMouseUp(MouseEventArgs e)
-    {
-        base.OnMouseUp(e);
-        Capture = false;
-    }
-
-    protected override void OnMouseCaptureChanged(EventArgs e)
-    {
-        base.OnMouseCaptureChanged(e);
-        Cursor = Cursors.Default;
-    }
-
-    protected override void OnMouseDoubleClick(MouseEventArgs e)
-    {
-        base.OnMouseDoubleClick(e);
-        if (e.Button == MouseButtons.Left)
+        base.OnPointerPressed(e);
+        Focus(NavigationMethod.Pointer);
+        var button = e.GetCurrentPoint(this).Properties.PointerUpdateKind;
+        if (button == PointerUpdateKind.LeftButtonPressed && e.ClickCount == 2)
+        {
             Fit();
-    }
-
-    protected override void OnMouseWheel(MouseEventArgs e)
-    {
-        base.OnMouseWheel(e);
-        if (drawing != null)
-            ZoomAt(e.Location, Math.Pow(1.18, e.Delta / 120.0));
-    }
-
-    internal void ZoomAt(Point point, double factor)
-    {
-        if (drawing == null)
+            e.Handled = true;
             return;
-        double nextZoom = Math.Max(0.1, Math.Min(80, zoom * factor));
-        double ratio = nextZoom / zoom;
-        double dx = point.X - Width * 0.5;
-        double dy = point.Y - Height * 0.5;
-        pan = new PointF((float)(dx - (dx - pan.X) * ratio), (float)(dy - (dy - pan.Y) * ratio));
-        zoom = nextZoom;
-        Invalidate();
-    }
-
-    internal void ZoomBy(double factor) => ZoomAt(new Point(Width / 2, Height / 2), factor);
-
-    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
-    {
-        switch (keyData)
-        {
-            case Keys.Home: Fit(); return true;
-            case Keys.Left: Shift(18, 0); return true;
-            case Keys.Right: Shift(-18, 0); return true;
-            case Keys.Up: Shift(0, 18); return true;
-            case Keys.Down: Shift(0, -18); return true;
-            case Keys.Add:
-            case Keys.Oemplus: ZoomAt(new Point(Width / 2, Height / 2), 1.18); return true;
-            case Keys.Subtract:
-            case Keys.OemMinus: ZoomAt(new Point(Width / 2, Height / 2), 1 / 1.18); return true;
-            default: return base.ProcessCmdKey(ref msg, keyData);
         }
+        if (drawing == null || button is not (PointerUpdateKind.LeftButtonPressed or PointerUpdateKind.MiddleButtonPressed) || e.ClickCount != 1)
+            return;
+
+        dragFrom = e.GetPosition(this);
+        dragPointer = e.Pointer;
+        dragPointer.Capture(this);
+        Cursor = PanCursor;
+        e.Handled = true;
     }
-    private void Shift(float x, float y)
+
+    protected override void OnPointerMoved(PointerEventArgs e)
+    {
+        base.OnPointerMoved(e);
+        if (dragPointer != e.Pointer)
+            return;
+        var position = e.GetPosition(this);
+        pan += position - dragFrom;
+        dragFrom = position;
+        InvalidateVisual();
+        e.Handled = true;
+    }
+
+    protected override void OnPointerReleased(PointerReleasedEventArgs e)
+    {
+        base.OnPointerReleased(e);
+        if (dragPointer != e.Pointer || e.InitialPressMouseButton is not (MouseButton.Left or MouseButton.Middle))
+            return;
+        dragPointer.Capture(null);
+        e.Handled = true;
+    }
+
+    protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
+    {
+        base.OnPointerCaptureLost(e);
+        dragPointer = null;
+        Cursor = null;
+    }
+
+    protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
+    {
+        base.OnPointerWheelChanged(e);
+        if (drawing == null)
+            return;
+        ZoomAt(e.GetPosition(this), Math.Pow(1.18, e.Delta.Y));
+        e.Handled = true;
+    }
+
+    private void ZoomAt(Point point, double factor)
     {
         if (drawing == null)
             return;
-        pan = new PointF(pan.X + x, pan.Y + y);
-        Invalidate();
+        double nextZoom = Math.Clamp(zoom * factor, 0.1, 80);
+        double ratio = nextZoom / zoom;
+        Vector offset = point - new Rect(Bounds.Size).Center;
+        pan = offset - (offset - pan) * ratio;
+        zoom = nextZoom;
+        InvalidateVisual();
     }
 
+    internal void ZoomBy(double factor) => ZoomAt(new Rect(Bounds.Size).Center, factor);
+
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (e.KeyModifiers != KeyModifiers.None)
+            return;
+        switch (e.Key)
+        {
+            case Key.Home: Fit(); break;
+            case Key.Left: Shift(18, 0); break;
+            case Key.Right: Shift(-18, 0); break;
+            case Key.Up: Shift(0, 18); break;
+            case Key.Down: Shift(0, -18); break;
+            case Key.Add:
+            case Key.OemPlus: ZoomBy(1.18); break;
+            case Key.Subtract:
+            case Key.OemMinus: ZoomBy(1 / 1.18); break;
+            default: return;
+        }
+        e.Handled = true;
+    }
+
+    private void Shift(double x, double y)
+    {
+        if (drawing == null)
+            return;
+        pan += new Vector(x, y);
+        InvalidateVisual();
+    }
+
+    protected override AutomationPeer OnCreateAutomationPeer() => new DevelopmentPeer(this);
+
+    private sealed class DevelopmentPeer(PipeDevelopmentView view) : ControlAutomationPeer(view)
+    {
+        protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Pane;
+    }
 }
