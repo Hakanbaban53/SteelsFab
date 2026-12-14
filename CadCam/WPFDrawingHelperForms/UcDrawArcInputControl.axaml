@@ -1,0 +1,37 @@
+<drawing:UcArcInputControlBase xmlns="https://github.com/avaloniaui"
+         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+         xmlns:drawing="using:SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base"
+         xmlns:input="using:SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls"
+         xmlns:converters="using:SteelsCAM.CadCam.Converters"
+         xmlns:panel="using:SteelsCAM.CadCam.WPFDrawingHelperForms"
+         x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.UcDrawArcInputControl" x:DataType="panel:UcDrawArcInputControl"
+         ResourceName="UcArcInputControl" Loaded="UcDrawingInputControlBase_Loaded">
+  <drawing:UcArcInputControlBase.Resources>
+    <converters:DrawingInputLockConverter x:Key="drawingInputLockConverter" />
+    <converters:DrawingInputPrecisionConverter x:Key="roundToPrecisionConverter" />
+  </drawing:UcArcInputControlBase.Resources>
+  <Border Classes="drawing-input-border">
+    <Grid Margin="3">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource CenterPoint}" Classes="drawing-input-label" IsVisible="{Binding ElementName=txtCenterPointX, Path=IsVisible, Mode=OneWay}" />
+      <input:DrawingNumericTextBox x:Name="txtCenterPointX" LostFocus="txtCenterPointX_LostFocus" Grid.Row="0" Grid.Column="1" TextAlignment="Left" IsLocked="{Binding Path=CenterPoint.Status.XStatus, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=CenterPoint.Point.XWhole, Mode=OneWay, Converter={StaticResource roundToPrecisionConverter}}" />
+      <input:DrawingNumericTextBox x:Name="txtCenterPointY" LostFocus="txtCenterPointY_LostFocus" Grid.Row="0" Grid.Column="2" TextAlignment="Left" IsLocked="{Binding Path=CenterPoint.Status.YStatus, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=CenterPoint.Point.YWhole, Mode=OneWay, Converter={StaticResource roundToPrecisionConverter}}" />
+      <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource Radius}" Classes="drawing-input-label" IsVisible="{Binding ElementName=txtRadius, Path=IsVisible, Mode=OneWay}" />
+      <input:DrawingNumericTextBox x:Name="txtRadius" LostFocus="txtRadius_LostFocus" Grid.Row="1" Grid.Column="1" TextAlignment="Left" IsInputNonZeroPositiveOnly="True" IsLocked="{Binding Path=Radius.Status, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=Radius.Value, Mode=OneWay, Converter={StaticResource roundToPrecisionConverter}}" />
+      <TextBlock Grid.Row="2" Grid.Column="0" Text="{DynamicResource StartAngle}" Classes="drawing-input-label" IsVisible="{Binding ElementName=txtStartAngle, Path=IsVisible, Mode=OneWay}" />
+      <input:DrawingNumericTextBox x:Name="txtStartAngle" LostFocus="txtStartAngle_LostFocus" Grid.Row="2" Grid.Column="1" TextAlignment="Left" IsLocked="{Binding Path=StartAngle.Status, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=StartAngle.Value, Mode=OneWay, Converter={StaticResource roundToPrecisionConverter}}" />
+      <TextBlock Grid.Row="3" Grid.Column="0" Text="{DynamicResource EndAngle}" Classes="drawing-input-label" IsVisible="{Binding ElementName=txtEndAngle, Path=IsVisible, Mode=OneWay}" />
+      <input:DrawingNumericTextBox x:Name="txtEndAngle" LostFocus="txtEndAngle_LostFocus" Grid.Row="3" Grid.Column="1" TextAlignment="Left" IsLocked="{Binding Path=EndAngle.Status, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=EndAngle.Value, Mode=OneWay, Converter={StaticResource roundToPrecisionConverter}}" />
+    </Grid>
+  </Border>
+</drawing:UcArcInputControlBase>

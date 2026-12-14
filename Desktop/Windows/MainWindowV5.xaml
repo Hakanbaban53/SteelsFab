@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Fluent:RibbonWindow x:Class="SteelsCAM.Desktop.MainWindowV5" xmlns:WPFCADCanvasControl="clr-namespace:SteelsCAM.CadCam.WPFCanvas;assembly=SteelsCAM.CadCam" xmlns:WPFCAMCanvasControl="clr-namespace:SteelsCAM.CadCam.WPFCanvas;assembly=SteelsCAM.CadCam" xmlns:WPFCustomRulerControl="clr-namespace:SteelsCAM.CadCam.WPFCustomControlsLib.RulerControl;assembly=SteelsCAM.CadCam" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:loc="clr-namespace:SteelsCAM.CadCam;assembly=SteelsCAM.CadCam" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:Fluent="clr-namespace:Fluent;assembly=Fluent" xmlns:WPFCustomZoomControl="clr-namespace:SteelsCAM.CadCam.WPFCustomControlsLib.ZoomControl;assembly=SteelsCAM.CadCam" xmlns:extToolkitControls="clr-namespace:Xceed.Wpf.Toolkit;assembly=DotNetProjects.Wpf.Extended.Toolkit" xmlns:ZoomControl="clr-namespace:SteelsCAM.CadCam.WPFCustomControlsLib.ZoomControl;assembly=SteelsCAM.CadCam" xmlns:WPFCustomBusyIndicator="clr-namespace:SteelsCAM.CadCam.WPFCustomControlsLib.BusyIndicator.Implementation;assembly=SteelsCAM.CadCam" xmlns:WPFDrawingHelperForms="clr-namespace:SteelsCAM.CadCam.WPFDrawingHelperForms;assembly=SteelsCAM.CadCam" xmlns:PersistToggleButton="clr-namespace:SteelsCAM.CadCam.WPFCustomControlsLib.ToggleButton;assembly=SteelsCAM.CadCam" xmlns:cc="clr-namespace:SteelsCAM.CadCam.WPFCustomControlsLib.NumericTextBox;assembly=SteelsCAM.CadCam" xmlns:my="clr-namespace:SteelsCAM.Desktop" xmlns:DirectX="clr-namespace:SteelsCAM.CadCam.Directx2D;assembly=SteelsCAM.CadCam" xmlns:System="clr-namespace:System;assembly=mscorlib" xmlns:cclib="clr-namespace:SteelsCAM.CadCam;assembly=SteelsCAM.CadCam" xmlns:product="clr-namespace:SteelsCAM.Data;assembly=SteelsCAM.Data" x:Name="MainWindow1" Height="600" Width="800" Title="{x:Static product:ProductIdentity.Name}" Icon="pack://application:,,,/Images/Logo/Logo.ico" IsIconVisible="False" AllowDrop="True" WindowState="Maximized" Loaded="MainWindow1_Loaded" DragEnter="MainWindow1_DragEnter" ContentRendered="MainWindow1_ContentRendered" Drop="MainWindow1_Drop" Closing="MainWindow1_Closing" SizeChanged="MainWindow1_SizeChanged" StateChanged="MainWindow1_StateChanged">
+<Fluent:RibbonWindow x:Class="SteelsCAM.Desktop.MainWindowV5" xmlns:WPFCAMCanvasControl="clr-namespace:SteelsCAM.CadCam.WPFCanvas;assembly=SteelsCAM.CadCam" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:loc="clr-namespace:SteelsCAM.CadCam;assembly=SteelsCAM.CadCam" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:Fluent="clr-namespace:Fluent;assembly=Fluent" xmlns:WPFDrawingHelperForms="clr-namespace:SteelsCAM.CadCam.WPFDrawingHelperForms;assembly=SteelsCAM.CadCam" xmlns:PersistToggleButton="clr-namespace:SteelsCAM.CadCam.WPFCustomControlsLib.ToggleButton;assembly=SteelsCAM.CadCam" xmlns:cc="clr-namespace:SteelsCAM.CadCam.WPFCustomControlsLib.NumericTextBox;assembly=SteelsCAM.CadCam" xmlns:my="clr-namespace:SteelsCAM.Desktop" xmlns:DirectX="clr-namespace:SteelsCAM.CadCam.Directx2D;assembly=SteelsCAM.CadCam" xmlns:System="clr-namespace:System;assembly=mscorlib" xmlns:cclib="clr-namespace:SteelsCAM.CadCam;assembly=SteelsCAM.CadCam" xmlns:product="clr-namespace:SteelsCAM.Data;assembly=SteelsCAM.Data" x:Name="MainWindow1" Height="600" Width="800" Title="{x:Static product:ProductIdentity.Name}" Icon="pack://application:,,,/Images/Logo/Logo.ico" IsIconVisible="False" AllowDrop="True" WindowState="Maximized" Loaded="MainWindow1_Loaded" DragEnter="MainWindow1_DragEnter" ContentRendered="MainWindow1_ContentRendered" Drop="MainWindow1_Drop" Closing="MainWindow1_Closing" SizeChanged="MainWindow1_SizeChanged" StateChanged="MainWindow1_StateChanged">
   <FrameworkElement.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -9,32 +9,9 @@
         <ResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/RibbonThemes/Common.xaml" />
         <ResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/RibbonThemes/ApplicationModeButtons.xaml" />
         <ResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/WPFDrawingHelperForms/Resources/Shared/SharedImages.xaml" />
-        <cclib:SharedResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component/WPFCustomControlsLib/BusyIndicator/Themes/CommonStyle.xaml" />
         <cclib:SharedResourceDictionary Source="pack://application:,,,/Resources/MainWindow/MainWindow.xaml" />
       </ResourceDictionary.MergedDictionaries>
       <my:InverseBooleanConverter x:Key="inverseBooleanConverter" />
-      <Style x:Key="DrawingPopupStyle" TargetType="{x:Type WPFDrawingHelperForms:BasePopup}">
-        <Style.Triggers>
-          <MultiDataTrigger>
-            <MultiDataTrigger.Conditions>
-              <Condition Binding="{Binding IsActive}" Value="True" />
-              <Condition Binding="{Binding ElementName=DrawingWorkspace, Path=IsVisible}" Value="True" />
-            </MultiDataTrigger.Conditions>
-            <Setter Property="IsActive" Value="True" />
-          </MultiDataTrigger>
-        </Style.Triggers>
-      </Style>
-      <Style x:Key="DrawingBusyPopupStyle" TargetType="{x:Type WPFCustomBusyIndicator:BusyIndicatorPopup}" BasedOn="{StaticResource DrawingPopupStyle}">
-        <Style.Triggers>
-          <MultiDataTrigger>
-            <MultiDataTrigger.Conditions>
-              <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsInUse}" Value="True" />
-              <Condition Binding="{Binding ElementName=DrawingWorkspace, Path=IsVisible}" Value="True" />
-            </MultiDataTrigger.Conditions>
-            <Setter Property="IsOpen" Value="True" />
-          </MultiDataTrigger>
-        </Style.Triggers>
-      </Style>
       <Style x:Key="ToolTipHeaderStyle" TargetType="{x:Type FrameworkElement}">
         <Setter Property="FrameworkElement.ToolTip" Value="{Binding Path=Header, RelativeSource={RelativeSource Mode=Self}}" />
       </Style>
@@ -75,17 +52,9 @@
           <Trigger Property="Fluent:TwoLineLabel.HasGlyph" Value="False" />
         </ControlTemplate.Triggers>
       </ControlTemplate>
-      <DataTemplate x:Key="BusyIndicatorButtonsContentTemplate">
-        <Grid>
-          <Button Name="biBtnCancel" Content="{DynamicResource Cancel}" HorizontalAlignment="Center" Margin="2 0 0 0" Click="method_167" />
-        </Grid>
-      </DataTemplate>
     </ResourceDictionary>
   </FrameworkElement.Resources>
   <DockPanel Name="MainPanel" LastChildFill="True">
-    <extToolkitControls:MagnifierManager.Magnifier>
-      <extToolkitControls:Magnifier Name="magnifier" BorderBrush="{DynamicResource ThemeDanger}" Visibility="Hidden" BorderThickness="1" Radius="150" ZoomFactor="0.1" />
-    </extToolkitControls:MagnifierManager.Magnifier>
     <Decorator Name="ribbonHost" DockPanel.Dock="Top" />
     <Border Name="TopCommandBar" DockPanel.Dock="Top" Padding="5,3" Background="{DynamicResource ThemeRaised}"
             BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,1" UseLayoutRounding="True">
@@ -650,75 +619,32 @@
                   <StackPanel Name="spDynamicControl" Visibility="Collapsed" DockPanel.Dock="Top" Background="{DynamicResource QuickAccessToolBarInnerBackgroundBrush}" MinHeight="26">
                     <ContentControl Name="dynamicControlContainer" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0 1" />
                   </StackPanel>
-                  <WPFCustomBusyIndicator:BusyIndicator Name="cadBusyIndicator" IsBusy="False" Height="Auto" Width="Auto" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ElapsedTimeHeader="{DynamicResource ElapsedTime}" OverlayStyle="{StaticResource OverlayStyle}" ProgressBarStyle="{StaticResource ProgressBarStyle}" ButtonsContentTemplate="{DynamicResource BusyIndicatorButtonsContentTemplate}">
-                    <ContentControl>
-                      <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-                        <Grid.RowDefinitions>
-                          <RowDefinition Height="*" />
-                          <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <Decorator Name="cadCanvasDxHost" Grid.Row="0" Height="auto" Width="auto" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
-                        <ZoomControl:ZoomControl Name="zoomControl" Visibility="Collapsed" Grid.Row="0" AnimationLength="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{DynamicResource ThemeCanvas}" Height="auto" Width="auto" MaxZoom="{StaticResource MaxZoom}" MinZoom="{StaticResource MinZoom}" ZoomDeltaMultiplier="{StaticResource ZoomDeltaMultiplier}" MaxZoomDelta="{StaticResource MaxZoomDelta}" ZoomCanvas="{Binding ElementName=cadCanvas}" Cursor="{Binding ElementName=cadCanvas, Path=Cursor}" ContextMenuOpening="zoomControl_ContextMenuOpening">
-                          <WPFCAMCanvasControl:WPFCadCanvas Name="cadCanvas" HorizontalAlignment="Left" VerticalAlignment="Top" CurrentApplicationMode="{Binding CurrentAppMode}" />
-                        </ZoomControl:ZoomControl>
-                      </Grid>
-                    </ContentControl>
-                  </WPFCustomBusyIndicator:BusyIndicator>
+                  <ContentControl>
+                    <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                      <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                      </Grid.RowDefinitions>
+                      <Decorator Name="cadCanvasDxHost" Grid.Row="0" Height="auto" Width="auto" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                      <WPFCAMCanvasControl:WPFCadCanvas Name="cadCanvas" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top" CurrentApplicationMode="{Binding CurrentAppMode}" />
+                    </Grid>
+                  </ContentControl>
                 </DockPanel>
               </Grid>
             </DockPanel>
             <DockPanel Name="CamDockPanel" LastChildFill="True" Visibility="Collapsed">
               <Decorator Name="camWorkspacePanelHost" Panel.ZIndex="1000" DockPanel.Dock="Bottom" />
-              <WPFCustomBusyIndicator:BusyIndicator Name="camBusyIndicator" IsBusy="False" Height="auto" Width="auto" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ElapsedTimeHeader="{DynamicResource ElapsedTime}" OverlayStyle="{StaticResource OverlayStyle}" ProgressBarStyle="{StaticResource ProgressBarStyle}" ButtonsContentTemplate="{DynamicResource BusyIndicatorButtonsContentTemplate}">
-                <ContentControl>
-                  <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-                    <Grid.ColumnDefinitions>
-                      <ColumnDefinition Width="*" />
-                      <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <Decorator Name="camCanvasDxHost" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
-                    <ZoomControl:ZoomControl Name="CamZoomControl" Grid.Column="0" Visibility="Collapsed" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" AnimationLength="0" Background="{DynamicResource ThemeCanvas}" MaxZoom="{StaticResource MaxZoom}" MinZoom="{StaticResource MinZoom}" ZoomDeltaMultiplier="{StaticResource ZoomDeltaMultiplier}" MaxZoomDelta="{StaticResource MaxZoomDelta}" FitToWindowOffset="50,50" Height="auto" Width="auto" AllowDrop="True" MouseMove="CamVruler_MouseMove" MeasurementChanged="method_15" ZoomingChanged="method_16" MouseEnter="CamZoomControl_MouseEnter" MouseLeave="CamZoomControl_MouseLeave">
-                      <WPFCAMCanvasControl:WPFCamCanvas Name="camCanvas" HorizontalAlignment="Left" VerticalAlignment="Top" CurrentApplicationMode="{Binding CurrentAppMode}" ContextMenuOpening="camCanvas_ContextMenuOpening" />
-                      <ZoomControl:ZoomControl.BottomRuler>
-                        <WPFCustomRulerControl:FixSizedRulerControlV7 Name="CamHruler" Visibility="Visible" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Bottom" Orientation="orHorizontal" ScaleMode="smPixels" RulerAlignment="raTopOrLeft" ClipToBounds="False" Height="{Binding Path=RulerSize, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}" ZoomCanvas="{Binding ElementName=camCanvas, Mode=OneWay}" MouseMove="CamVruler_MouseMove" BackColor="{DynamicResource ThemeSurfaceColor}" ForeColor="{DynamicResource ThemeMutedColor}" />
-                      </ZoomControl:ZoomControl.BottomRuler>
-                      <ZoomControl:ZoomControl.LeftRuler>
-                        <WPFCustomRulerControl:FixSizedRulerControlV7 Name="CamVruler" Visibility="Visible" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Left" Orientation="orVertical" ScaleMode="smPixels" RulerAlignment="raBottomOrRight" ClipToBounds="False" Width="{Binding Path=RulerSize, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}" ZoomCanvas="{Binding ElementName=camCanvas, Mode=OneWay}" MouseMove="CamVruler_MouseMove" BackColor="{DynamicResource ThemeSurfaceColor}" ForeColor="{DynamicResource ThemeMutedColor}" />
-                      </ZoomControl:ZoomControl.LeftRuler>
-                    </ZoomControl:ZoomControl>
-                  </Grid>
-                </ContentControl>
-              </WPFCustomBusyIndicator:BusyIndicator>
+              <ContentControl>
+                <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <Decorator Name="camCanvasDxHost" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                  <WPFCAMCanvasControl:WPFCamCanvas Name="camCanvas" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top" CurrentApplicationMode="{Binding CurrentAppMode}" ContextMenuOpening="camCanvas_ContextMenuOpening" />
+                </Grid>
+              </ContentControl>
             </DockPanel>
-            <Canvas Name="cursorCanvas" />
-            <WPFDrawingHelperForms:InputControlPopup Name="cursorTooltipPopup" TargetApplicationMode="CAD" Placement="Relative" CurrentApplicationMode="{Binding CurrentAppMode}" Style="{StaticResource DrawingPopupStyle}" PlacementTarget="{Binding ElementName=cadCanvasDxHost}" />
-            <WPFDrawingHelperForms:InputControlPopup Name="cursorImagePopup" TargetApplicationMode="CAD" IsHitTestVisible="True" Placement="Relative" CurrentApplicationMode="{Binding CurrentAppMode}" Style="{StaticResource DrawingPopupStyle}" PlacementTarget="{Binding ElementName=cadCanvasDxHost}" />
-            <WPFDrawingHelperForms:InputControlPopup Name="imageOpacityPopup" TargetApplicationMode="CAD" Placement="Relative" CurrentApplicationMode="{Binding CurrentAppMode}" Style="{StaticResource DrawingPopupStyle}" PlacementTarget="{Binding ElementName=cadCanvasDxHost}">
-              <WPFDrawingHelperForms:UcImageOpacity Name="ucImageOpacity" Visibility="Visible" HorizontalAlignment="Right" SizeChanged="ucImageOpacity_SizeChanged" />
-            </WPFDrawingHelperForms:InputControlPopup>
-            <WPFDrawingHelperForms:DrawingInputControlPopup Name="drawingInputControlPopup" TargetApplicationMode="CAD" Placement="Relative" CurrentApplicationMode="{Binding CurrentAppMode}" Style="{StaticResource DrawingPopupStyle}" PlacementTarget="{Binding ElementName=cadCanvasDxHost}" />
-            <WPFCustomBusyIndicator:BusyIndicatorPopup Name="cadBusyIndicatorPopup" TargetApplicationMode="CAD" Placement="Relative" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" CurrentApplicationMode="{Binding CurrentAppMode}" IsInUse="{Binding ElementName=cadDxBusyIndicator, Path=IsBusy, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DrawingBusyPopupStyle}" PlacementTarget="{Binding ElementName=cadCanvasDxHost}">
-              <WPFCustomBusyIndicator:BusyIndicator Name="cadDxBusyIndicator" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ElapsedTimeHeader="{DynamicResource ElapsedTime}" OverlayStyle="{StaticResource OverlayStyle}" ProgressBarStyle="{StaticResource ProgressBarStyle}" Height="{Binding ElementName=cadCanvasDxHost, Path=ActualHeight}" Width="{Binding ElementName=cadCanvasDxHost, Path=ActualWidth}">
-                <WPFCustomBusyIndicator:BusyIndicator.ButtonsContentTemplate>
-                  <DataTemplate>
-                    <Grid>
-                      <Button Content="{DynamicResource Cancel}" HorizontalAlignment="Center" Margin="2 0 0 0" Click="method_168" />
-                    </Grid>
-                  </DataTemplate>
-                </WPFCustomBusyIndicator:BusyIndicator.ButtonsContentTemplate>
-              </WPFCustomBusyIndicator:BusyIndicator>
-            </WPFCustomBusyIndicator:BusyIndicatorPopup>
-            <WPFCustomBusyIndicator:BusyIndicatorPopup Name="camBusyIndicatorPopup" AllowsTransparency="True" TargetApplicationMode="CAM" Placement="Relative" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" CurrentApplicationMode="{Binding CurrentAppMode}" IsInUse="{Binding ElementName=camDxBusyIndicator, Path=IsProgressVisible, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DrawingBusyPopupStyle}" PlacementTarget="{Binding ElementName=camCanvasDxHost}">
-              <WPFCustomBusyIndicator:BusyIndicator Name="camDxBusyIndicator" IsBusy="False" DisplayAfter="00:00:00.350" ElapsedTimeVisibility="Collapsed" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ElapsedTimeHeader="{DynamicResource ElapsedTime}" OverlayStyle="{StaticResource OverlayStyle}" ProgressBarStyle="{StaticResource ProgressBarStyle}" Height="{Binding ElementName=camCanvasDxHost, Path=ActualHeight}" Width="{Binding ElementName=camCanvasDxHost, Path=ActualWidth}">
-                <WPFCustomBusyIndicator:BusyIndicator.ButtonsContentTemplate>
-                  <DataTemplate>
-                    <Grid>
-                      <Button Content="{DynamicResource Cancel}" HorizontalAlignment="Center" Margin="2 0 0 0" Click="method_169" />
-                    </Grid>
-                  </DataTemplate>
-                </WPFCustomBusyIndicator:BusyIndicator.ButtonsContentTemplate>
-              </WPFCustomBusyIndicator:BusyIndicator>
-            </WPFCustomBusyIndicator:BusyIndicatorPopup>
           </Grid>
         </DockPanel>
         <GridSplitter Grid.Row="1" Grid.Column="0" Height="3" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
@@ -741,11 +667,6 @@
         </GridSplitter>
         <Grid Grid.Row="2" Grid.Column="0">
           <Decorator Name="statusBarHost" />
-          <ToggleButton Name="stbtnMagnifier" Visibility="Collapsed" ToolTip="{DynamicResource Magnify}" Click="stbtnMagnifier_Click">
-            <Image Source="{cclib:SvgCommandIcon magnifier, 16}" />
-          </ToggleButton>
-          <Slider Name="zoomSlider" Minimum="5" Maximum="5000" IsDirectionReversed="False" SmallChange="5"
-                  LargeChange="5" TickFrequency="5" Visibility="Collapsed" />
         </Grid>
       </Grid>
       </Grid>

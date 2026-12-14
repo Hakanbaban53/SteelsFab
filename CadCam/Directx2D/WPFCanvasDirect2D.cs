@@ -10,7 +10,9 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.WPFDrawingHelperForms;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.Directx2D;
@@ -229,7 +231,69 @@ public class WPFCanvasDirect2D : UserControl
 		Loaded += WPFCanvasDirect2D_Loaded;
 	}
 
-	protected void AttachDrawingSurface(Decorator host) => host.Child = CanvasD2D;
+	internal BusyIndicatorManager ProgressOverlay { get; private set; }
+	private UcCursorImage cursorOverlay;
+	private UcCursorToolTip cursorToolTipOverlay;
+
+	protected void AttachDrawingSurface(Decorator host, BusyIndicatorManager progressOverlay)
+	{
+		host.Child = CanvasD2D;
+		ProgressOverlay = progressOverlay;
+		ProgressOverlay.BusyChanged += (_, _) => host.IsEnabled = !ProgressOverlay.IsBusy;
+	}
+
+	protected void AttachCursorOverlay(UcCursorImage image, UcCursorToolTip toolTip = null)
+	{
+		cursorOverlay = image;
+		cursorToolTipOverlay = toolTip;
+	}
+
+	internal void SetCursorImage(CommonEnums.CursorType type) => cursorOverlay?.SetCursorImage(type);
+
+	internal void ShowCursorImage(UnitPoint position, string text)
+	{
+		if (cursorOverlay == null)
+			return;
+		SetCursor(CommonEnums.CursorType.Blank);
+		HideCursorToolTip();
+		var location = GetCursorLocation(position);
+		Canvas.SetLeft(cursorOverlay, location.X - cursorOverlay.Hotspot.X);
+		Canvas.SetTop(cursorOverlay, location.Y - cursorOverlay.Hotspot.Y);
+		cursorOverlay.SetToolTip(text);
+		cursorOverlay.IsVisible = true;
+	}
+
+	internal void HideCursorImage()
+	{
+		if (cursorOverlay == null)
+			return;
+		cursorOverlay.IsVisible = false;
+		SetCursor(CurrentCanvas.GetCursorType());
+	}
+
+	internal void ShowCursorToolTip(UnitPoint position, string text)
+	{
+		if (cursorToolTipOverlay == null || cursorOverlay.IsVisible)
+			return;
+		var location = GetCursorLocation(position);
+		Canvas.SetLeft(cursorToolTipOverlay, location.X);
+		Canvas.SetTop(cursorToolTipOverlay, location.Y);
+		cursorToolTipOverlay.SetToolTip(text);
+		cursorToolTipOverlay.IsVisible = true;
+	}
+
+	internal void HideCursorToolTip()
+	{
+		if (cursorToolTipOverlay != null)
+			cursorToolTipOverlay.IsVisible = false;
+	}
+
+	protected Avalonia.Point GetCursorLocation(UnitPoint position)
+	{
+		var point = CanvasD2D.GetScreenPointFromCanvasPoint(new Vector2((float)position.X, (float)position.Y));
+		double scale = TopLevel.GetTopLevel(CanvasD2D)?.RenderScaling ?? 1;
+		return new Avalonia.Point(point.X / scale, point.Y / scale);
+	}
 
 	private void WPFCanvasDirect2D_Loaded(object sender, RoutedEventArgs e)
 	{
@@ -343,11 +407,16 @@ public class WPFCanvasDirect2D : UserControl
 
 	protected virtual void CanvasD2D_OnMouseRightDown(object sender, EventArgs e)
 	{
+		if (CurrentCanvas?.CurrentCommand is ZoomCommand zoom)
+		{
+			UpdatePointerPosition();
+			zoom.Execute(MousePoint, CommandEnums.CommandSenderType.MouseDownRight);
+		}
 	}
 
 	protected virtual void CanvasD2D_OnMouseRightUp(object sender, EventArgs e)
 	{
-		if (OpenCADContextMenu != null)
+		if (CurrentCanvas?.CurrentCommand is not ZoomCommand && OpenCADContextMenu != null)
 		{
 			OpenCADContextMenu();
 		}
@@ -527,6 +596,12 @@ public class WPFCanvasDirect2D : UserControl
 			delegateOnMeasurementChange_0();
 		}
 		DoInvalidate();
+	}
+
+	public void ZoomAt(UnitPoint drawingPoint, bool zoomIn)
+	{
+		var pointer = CanvasD2D.GetScreenPointFromCanvasPoint(new Vector2((float)drawingPoint.X, (float)drawingPoint.Y));
+		Zoom(pointer.X, pointer.Y, zoomIn ? 40f : -40f);
 	}
 
 	protected RectangleF CalculateViewportForPan(UnitPoint unitPoint_2, out RectangleF rectangleF_0, bool allowRotation = true)

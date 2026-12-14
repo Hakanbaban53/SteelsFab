@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -161,9 +160,9 @@ public class RemnantTool : IDrawObject
 		return RemnantParam.Remnant.GetNearestPointOnShape(referencePoint, type);
 	}
 
-	public override void OnKeyDown(ICanvas canvas, KeyEventArgs e)
+	public override void OnKeyDown(ICanvas canvas, Avalonia.Input.Key key)
 	{
-		if (e.KeyCode == Keys.Return)
+		if (key == Avalonia.Input.Key.Enter)
 		{
 			IsSelected = false;
 			RemnantParam.Remnant.PolyLineParam.PolylinePoints.RemoveAt(RemnantParam.Remnant.PolyLineParam.PolylinePoints.Count - 1);

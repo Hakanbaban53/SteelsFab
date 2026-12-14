@@ -39,6 +39,7 @@ public class CanvasDirect2D : Control
 	private Vector2 lastPointer;
 	private bool hasPointer;
 	private bool hasInitialView;
+	private SteelsCAM.DrawingGeometry.RectangleF? pendingFit;
 	private bool isReadyForRendering;
 	private Cursor canvasCursor;
 	private CommonEnums.CursorType currentCursorType = CommonEnums.CursorType.DefaultArrow;
@@ -56,6 +57,7 @@ public class CanvasDirect2D : Control
 	public RenderTargetD2D RenderTargetD2D => renderTarget;
 	public bool IsReverseZoom { get; set; }
 	internal Color BackgroundColor { get; set; } = Colors.Transparent;
+	internal bool FocusOnPointerEntry { get; set; } = true;
 
 	public bool IsReadyForRendering
 	{
@@ -125,6 +127,8 @@ public class CanvasDirect2D : Control
 		if (size.Width <= 0 || size.Height <= 0)
 			return false;
 
+		if (pendingFit is { } fitBounds)
+			SetFitToWindow(fitBounds);
 		var pixelSize = new PixelSize(size.Width, size.Height);
 		if (renderTarget.Size == pixelSize || (renderTarget.IsReady && DisableResize))
 			return true;
@@ -151,7 +155,7 @@ public class CanvasDirect2D : Control
 	protected override void OnPointerEntered(PointerEventArgs e)
 	{
 		base.OnPointerEntered(e);
-		if (!IsFocused)
+		if (FocusOnPointerEntry && !IsFocused)
 			Focus();
 	}
 
@@ -368,6 +372,12 @@ public class CanvasDirect2D : Control
 
 	public void SetFitToWindow(SteelsCAM.DrawingGeometry.RectangleF rectangleF_1)
 	{
+		if (ClientSize.Width <= 0 || ClientSize.Height <= 0)
+		{
+			pendingFit = rectangleF_1;
+			return;
+		}
+		pendingFit = null;
 		if (CanvasViewport.Fit(rectangleF_1, ClientSize.Width, ClientSize.Height) is { } transform)
 		{
 			SetViewTransform(transform);
@@ -382,6 +392,7 @@ public class CanvasDirect2D : Control
 
 	public void SetDefaultTransform(Vector2 vector2_3)
 	{
+		pendingFit = null;
 		SetViewTransform(Matrix3x2.CreateTranslation(vector2_3.X, ClientSize.Height - vector2_3.Y));
 	}
 

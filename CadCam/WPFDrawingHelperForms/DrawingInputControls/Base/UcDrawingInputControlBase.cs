@@ -1,114 +1,37 @@
-using System;
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using System.Threading;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
+using System.Globalization;
+using System.Linq;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.VisualTree;
 using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.WPFDrawingHelperForms.Base;
+using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base;
 
-public class UcDrawingInputControlBase : UserControlBase, INotifyPropertyChanged
+public class UcDrawingInputControlBase : UserControl, INotifyPropertyChanged
 {
-	public delegate void DelegateHandlePreviewKeyDown(KeyEventArgs keyEventArgs_0);
+	public new event PropertyChangedEventHandler PropertyChanged;
 
-	[CompilerGenerated]
-	private sealed class Class2372
-	{
-		public Visibility visibility_0;
-
-		public void method_0(FrameworkElement frameworkElement_0)
-		{
-			frameworkElement_0.Visibility = visibility_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2373
-	{
-		public bool bool_0;
-
-		public void method_0(FrameworkElement frameworkElement_0)
-		{
-			frameworkElement_0.IsEnabled = bool_0;
-		}
-	}
-
-	private DelegateHandlePreviewKeyDown delegateHandlePreviewKeyDown_0;
-
-	private PropertyChangedEventHandler propertyChangedEventHandler_0;
-
-	public event PropertyChangedEventHandler PropertyChanged
-	{
-		add
-		{
-			PropertyChangedEventHandler propertyChangedEventHandler = propertyChangedEventHandler_0;
-			PropertyChangedEventHandler propertyChangedEventHandler2;
-			do
-			{
-				propertyChangedEventHandler2 = propertyChangedEventHandler;
-				PropertyChangedEventHandler value2 = (PropertyChangedEventHandler)Delegate.Combine(propertyChangedEventHandler2, value);
-				propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
-			}
-			while ((object)propertyChangedEventHandler != propertyChangedEventHandler2);
-		}
-		remove
-		{
-			PropertyChangedEventHandler propertyChangedEventHandler = propertyChangedEventHandler_0;
-			PropertyChangedEventHandler propertyChangedEventHandler2;
-			do
-			{
-				propertyChangedEventHandler2 = propertyChangedEventHandler;
-				PropertyChangedEventHandler value2 = (PropertyChangedEventHandler)Delegate.Remove(propertyChangedEventHandler2, value);
-				propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
-			}
-			while ((object)propertyChangedEventHandler != propertyChangedEventHandler2);
-		}
-	}
-
-	public event DelegateHandlePreviewKeyDown HandlePreviewKeyDown
-	{
-		add
-		{
-			DelegateHandlePreviewKeyDown delegateHandlePreviewKeyDown = delegateHandlePreviewKeyDown_0;
-			DelegateHandlePreviewKeyDown delegateHandlePreviewKeyDown2;
-			do
-			{
-				delegateHandlePreviewKeyDown2 = delegateHandlePreviewKeyDown;
-				DelegateHandlePreviewKeyDown value2 = (DelegateHandlePreviewKeyDown)Delegate.Combine(delegateHandlePreviewKeyDown2, value);
-				delegateHandlePreviewKeyDown = Interlocked.CompareExchange(ref delegateHandlePreviewKeyDown_0, value2, delegateHandlePreviewKeyDown2);
-			}
-			while ((object)delegateHandlePreviewKeyDown != delegateHandlePreviewKeyDown2);
-		}
-		remove
-		{
-			DelegateHandlePreviewKeyDown delegateHandlePreviewKeyDown = delegateHandlePreviewKeyDown_0;
-			DelegateHandlePreviewKeyDown delegateHandlePreviewKeyDown2;
-			do
-			{
-				delegateHandlePreviewKeyDown2 = delegateHandlePreviewKeyDown;
-				DelegateHandlePreviewKeyDown value2 = (DelegateHandlePreviewKeyDown)Delegate.Remove(delegateHandlePreviewKeyDown2, value);
-				delegateHandlePreviewKeyDown = Interlocked.CompareExchange(ref delegateHandlePreviewKeyDown_0, value2, delegateHandlePreviewKeyDown2);
-			}
-			while ((object)delegateHandlePreviewKeyDown != delegateHandlePreviewKeyDown2);
-		}
-	}
+	public string ResourceName { get; set; }
 
 	public UcDrawingInputControlBase()
 	{
 		IsHitTestVisible = false;
-		FocusManager.SetIsFocusScope(this, value: true);
 		KeyboardNavigation.SetTabNavigation(this, KeyboardNavigationMode.Cycle);
 	}
 
-	private void UcDrawingInputControlBase_PreviewKeyDown(object sender, KeyEventArgs e)
+	public void SetLanguangeDictionary()
 	{
-		if (e.Key == Key.Escape && delegateHandlePreviewKeyDown_0 != null)
-		{
-			delegateHandlePreviewKeyDown_0(e);
-		}
+		foreach (var label in LocalizedText.GetSection("Wpf." + ResourceName.ToLowerInvariant(), CultureInfo.CurrentUICulture))
+			Resources[label.Key] = label.Value;
+	}
+
+	internal void FocusInput()
+	{
+		if (IsEffectivelyVisible && !IsKeyboardFocusWithin)
+			this.GetVisualDescendants().OfType<TextBox>()
+				.FirstOrDefault(field => field.IsEffectivelyVisible && field.IsEffectivelyEnabled)?.Focus();
 	}
 
 	protected virtual void InitializeDrawingInputControl(CommandEnums.CommandStatusExtended commandStatus)
@@ -119,33 +42,21 @@ public class UcDrawingInputControlBase : UserControlBase, INotifyPropertyChanged
 	{
 	}
 
-	protected void SetControlsVisibility(Visibility visibility_0, params FrameworkElement[] frameworkElement_0)
+	protected void SetControlsVisibility(bool visible, params Control[] controls)
 	{
-		if (!frameworkElement_0.IsNullOrEmpty())
-		{
-			if (visibility_0 == Visibility.Visible)
-			{
-				Visibility = visibility_0;
-			}
-			frameworkElement_0.ToList().ForEach((FrameworkElement frameworkElement) =>
-			{
-				frameworkElement.Visibility = visibility_0;
-			});
-		}
+		if (visible)
+			IsVisible = true;
+		foreach (var control in controls)
+			control.IsVisible = visible;
 	}
 
-	protected void EnableDisableControls(bool bool_0, params FrameworkElement[] frameworkElement_0)
+	protected void EnableDisableControls(bool enabled, params Control[] controls)
 	{
-		if (!frameworkElement_0.IsNullOrEmpty())
-		{
-			frameworkElement_0.ToList().ForEach((FrameworkElement frameworkElement) =>
-			{
-				frameworkElement.IsEnabled = bool_0;
-			});
-		}
+		foreach (var control in controls)
+			control.IsEnabled = enabled;
 	}
 
-	public virtual void OnKeyDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject, Key key)
+	public virtual void OnKeyDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject, Avalonia.Input.Key key)
 	{
 	}
 
@@ -169,13 +80,8 @@ public class UcDrawingInputControlBase : UserControlBase, INotifyPropertyChanged
 	{
 	}
 
-	protected void OnPropertyChanged(string string_0)
-	{
-		if (propertyChangedEventHandler_0 != null)
-		{
-			propertyChangedEventHandler_0(this, new PropertyChangedEventArgs(string_0));
-		}
-	}
+	protected void OnPropertyChanged(string propertyName) =>
+		PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
 	public virtual bool CanStartOnMouseLeftButtonDown()
 	{
@@ -207,67 +113,28 @@ public class UcDrawingInputControlBase : UserControlBase, INotifyPropertyChanged
 		return UnitPoint.Empty;
 	}
 
-	protected FrameworkElement GetFocusedElement()
+	protected Control GetFocusedElement() => TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() as Control;
+
+	protected void SetFocus(Control control) => control?.Focus();
+
+	protected void MoveFocus(Control current, Control next, NavigationDirection direction = NavigationDirection.Next) =>
+		MoveFocus(current, next, true, direction);
+
+	protected void MoveFocus(Control current, Control next, bool showNext, NavigationDirection direction = NavigationDirection.Next)
 	{
-		IInputElement focusedElement = Keyboard.FocusedElement;
-		if (focusedElement != null && focusedElement is FrameworkElement)
-		{
-			return focusedElement as FrameworkElement;
-		}
-		return null;
+		if (current == null)
+			return;
+		if (showNext && next != null)
+			next.IsVisible = true;
+		TopLevel.GetTopLevel(this)?.FocusManager?.TryMoveFocus(direction, new FindNextElementOptions { FocusedElement = current });
 	}
 
-	protected void SetFocus(FrameworkElement frameworkElement_0)
-	{
-		if (frameworkElement_0 != null)
-		{
-			FrameworkElement focusedElement = GetFocusedElement();
-			if (focusedElement == null || !focusedElement.Equals(frameworkElement_0))
-			{
-				frameworkElement_0.Focus();
-			}
-		}
-	}
+	protected bool IsLostFocusEligible(Control control) => control?.IsEnabled == true;
 
-	protected void MoveFocus(FrameworkElement frameworkElement_0, FrameworkElement frameworkElement_1, FocusNavigationDirection focusNavigationDirection_0 = FocusNavigationDirection.Next)
+	protected void SelectAllText(Control control)
 	{
-		if (frameworkElement_0 != null)
-		{
-			if (frameworkElement_1 != null && frameworkElement_1.Visibility != Visibility.Visible)
-			{
-				frameworkElement_1.Visibility = Visibility.Visible;
-			}
-			frameworkElement_0.MoveFocus(new TraversalRequest(focusNavigationDirection_0));
-		}
-	}
-
-	protected void MoveFocus(FrameworkElement frameworkElement_0, FrameworkElement frameworkElement_1, bool bool_0, FocusNavigationDirection focusNavigationDirection_0 = FocusNavigationDirection.Next)
-	{
-		if (frameworkElement_0 != null)
-		{
-			if (bool_0 && frameworkElement_1 != null && frameworkElement_1.Visibility != Visibility.Visible)
-			{
-				frameworkElement_1.Visibility = Visibility.Visible;
-			}
-			frameworkElement_0.MoveFocus(new TraversalRequest(focusNavigationDirection_0));
-		}
-	}
-
-	protected bool IsLostFocusEligible(FrameworkElement frameworkElement_0)
-	{
-		if (frameworkElement_0 != null && frameworkElement_0.IsEnabled)
-		{
-			return true;
-		}
-		return false;
-	}
-
-	protected void SelectAllText(FrameworkElement frameworkElement_0)
-	{
-		if (frameworkElement_0 != null && frameworkElement_0 is TextBox textBox)
-		{
+		if (control is TextBox textBox)
 			textBox.SelectAll();
-		}
 	}
 
 	protected virtual void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)

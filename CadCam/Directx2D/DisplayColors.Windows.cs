@@ -14,11 +14,11 @@ public partial class DisplayColors
 	{
 		brushes.Clear();
 		UsesScreenColors = screen;
-		var background = screen ? CanvasTheme.Background(configuration_0) : configuration_0.BackgroundColor;
-		Color Ink(System.Windows.Media.Color color) => FromWpf(screen ? CanvasTheme.Ink(color, background) : color);
-		BackgroundColor = FromWpf(background);
-		SheetColor = screen ? FromWpf(CanvasTheme.Sheet(background)) : BackgroundColor;
-		GridColor = screen ? FromWpf(CanvasTheme.Grid(background)) : Colors.Transparent;
+		var configuredBackground = CanvasTheme.ToDrawingColor(configuration_0.BackgroundColor);
+		BackgroundColor = screen ? CanvasTheme.Background(configuredBackground, AppTheme.IsDark) : configuredBackground;
+		SheetColor = screen ? CanvasTheme.Sheet(BackgroundColor) : BackgroundColor;
+		GridColor = screen ? CanvasTheme.Grid(BackgroundColor) : Colors.Transparent;
+		Color Ink(System.Windows.Media.Color color) => ResolveInk(CanvasTheme.ToDrawingColor(color));
 		DrawingColor = Ink(configuration_0.DrawingColor);
 		SelectedObjectColor = Ink(configuration_0.SelectedObjectColor);
 		SelectedPartFill = new ImmutableSolidColorBrush(SelectedObjectColor, 0.28);
@@ -45,17 +45,6 @@ public partial class DisplayColors
 		ShadowShapeColor = Ink(Common.DefaultShadowShapeColor);
 		CommonCutColor = Ink(Common.DefaultCommonCutColor);
 		NodePointBorderColor = Ink(Common.DefaultNodePointBorderColor);
-		OriginPointColor = Ink(System.Windows.Media.Colors.Red);
+		OriginPointColor = ResolveInk(Colors.Red);
 	}
-
-	internal IBrush GetStrokeCasing(Color stroke)
-	{
-		if (!UsesScreenColors || stroke.A < byte.MaxValue)
-			return null;
-		var rgb = System.Windows.Media.Color.FromRgb(stroke.R, stroke.G, stroke.B);
-		return CanvasTheme.Ink(System.Windows.Media.Colors.Black, rgb) == System.Windows.Media.Colors.Black
-			? Brushes.Black : Brushes.White;
-	}
-
-	private static Color FromWpf(System.Windows.Media.Color color) => Color.FromArgb(color.A, color.R, color.G, color.B);
 }

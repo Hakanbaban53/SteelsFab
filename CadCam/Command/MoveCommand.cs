@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows;
 using System.Windows.Forms;
-using System.Windows.Input;
+using Key = Avalonia.Input.Key;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Command.CommandParameter;
@@ -597,7 +597,7 @@ public class MoveCommand : BaseCommand
 
 	public override void Complete()
 	{
-		method_2(Key.Return);
+		method_2(Key.Enter);
 	}
 
 	public override void Cancel()
@@ -724,9 +724,9 @@ public class MoveCommand : BaseCommand
 
 	private void method_2(Key key_0)
 	{
-		if ((key_0 == Key.Return || key_0 == Key.Return) && ucDrawingInputControlBase_0 != null)
+		if (key_0 == Key.Enter && ucDrawingInputControlBase_0 != null)
 		{
-			ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, CommandParam.MousePoint, null, Key.Return);
+			ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, CommandParam.MousePoint, null, Key.Enter);
 			if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
 			{
 				method_1(CommandParam.MousePoint);

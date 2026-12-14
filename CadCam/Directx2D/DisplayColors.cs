@@ -45,6 +45,15 @@ public partial class DisplayColors
 	public Color NodePointBorderColor { get; private set; }
 	public Color OriginPointColor { get; private set; }
 
+	private Color ResolveInk(Color configured) => UsesScreenColors ? CanvasTheme.Ink(configured, BackgroundColor) : configured;
+
+	internal IBrush GetStrokeCasing(Color stroke)
+	{
+		if (!UsesScreenColors || stroke.A < byte.MaxValue)
+			return null;
+		return CanvasTheme.Ink(Colors.Black, stroke) == Colors.Black ? Brushes.Black : Brushes.White;
+	}
+
 	internal IBrush GetBrush(Color color)
 	{
 		if (!brushes.TryGetValue(color, out var brush))

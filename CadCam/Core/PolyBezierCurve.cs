@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Windows;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.DrawingGeometry;
@@ -168,9 +167,9 @@ public class PolyBezierCurve : IDrawObject
 		throw new NotImplementedException();
 	}
 
-	public override void OnKeyDown(ICanvas canvas, KeyEventArgs e)
+	public override void OnKeyDown(ICanvas canvas, Avalonia.Input.Key key)
 	{
-		if (e.KeyCode == Keys.Return)
+		if (key == Avalonia.Input.Key.Enter)
 		{
 			IsSelected = false;
 			PolybezierCurveParam.PolyBezierPoints.RemoveAt(PolybezierCurveParam.PolyBezierPoints.Count - 1);

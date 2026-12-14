@@ -9,9 +9,12 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base;
 using Bitmap = Avalonia.Media.Imaging.Bitmap;
 using Point = Avalonia.Point;
 
@@ -36,10 +39,43 @@ public partial class WPFCadCanvasDirect2D : WPFCanvasDirect2D
 
 	private bool bool_2;
 
+	public UcImageOpacity ImageOpacityControl => ucImageOpacity;
+	internal UcDrawingInputControlBase DrawingInputControl => drawingInputHost.Content as UcDrawingInputControlBase;
+
+	public void SetDrawingInput(UcDrawingInputControlBase control)
+	{
+		var previous = DrawingInputControl;
+		if (previous == control)
+			return;
+		bool restoreCanvasFocus = control == null && previous?.IsKeyboardFocusWithin == true;
+		drawingInputHost.Content = control;
+		CanvasD2D.FocusOnPointerEntry = control == null;
+		if (restoreCanvasFocus)
+			CanvasD2D.Focus();
+	}
+
+	public void PositionDrawingInput(UnitPoint drawingPoint)
+	{
+		if (DrawingInputControl is not { } control)
+			return;
+		const double clearance = 10;
+		Point point = GetCursorLocation(drawingPoint);
+		double panelWidth = drawingInputHost.Bounds.Width;
+		if (point.Y <= drawingInputHost.Bounds.Height + clearance)
+		{
+			if (drawingInputHost.HorizontalAlignment == HorizontalAlignment.Left && point.X <= panelWidth + clearance)
+				drawingInputHost.HorizontalAlignment = HorizontalAlignment.Right;
+			else if (drawingInputHost.HorizontalAlignment == HorizontalAlignment.Right && point.X >= Bounds.Width - panelWidth - clearance)
+				drawingInputHost.HorizontalAlignment = HorizontalAlignment.Left;
+		}
+		control.IsVisible = true;
+	}
+
 	public WPFCadCanvasDirect2D()
 	{
 		InitializeComponent();
-		AttachDrawingSurface(host);
+		AttachDrawingSurface(host, cadDxBusyIndicator);
+		AttachCursorOverlay(cursorImage, cursorToolTip);
 		Loaded -= WPFCadCanvasDirect2D_Loaded;
 		Loaded += WPFCadCanvasDirect2D_Loaded;
 	}

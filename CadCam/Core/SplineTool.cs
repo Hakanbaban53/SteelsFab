@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
@@ -37,9 +36,9 @@ public class SplineTool : IDrawObject
 		ShapeParam = new SplineParameter(splineParameter_0);
 	}
 
-	public override void OnKeyDown(ICanvas canvas, KeyEventArgs e)
+	public override void OnKeyDown(ICanvas canvas, Avalonia.Input.Key key)
 	{
-		if (e.KeyCode == Keys.Return)
+		if (key == Avalonia.Input.Key.Enter)
 		{
 			IsSelected = false;
 			if (!SplineParam.Points.Last().IsEqual(mLastMouseDownPoint))

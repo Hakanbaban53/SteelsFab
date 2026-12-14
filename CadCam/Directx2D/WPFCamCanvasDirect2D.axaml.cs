@@ -63,7 +63,9 @@ public partial class WPFCamCanvasDirect2D : WPFCanvasDirect2D
 	{
 		InitializeComponent();
 		CanvasD2D.AppMode = "CAM";
-		AttachDrawingSurface(host);
+		AttachDrawingSurface(host, camDxBusyIndicator);
+		cursorImage.IsCam = true;
+		AttachCursorOverlay(cursorImage);
 		Loaded -= WPFCamCanvasDirect2D_Loaded;
 		Loaded += WPFCamCanvasDirect2D_Loaded;
 		DataContext = this;

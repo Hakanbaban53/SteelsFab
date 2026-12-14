@@ -1,8 +1,21 @@
 <local:WPFCanvasDirect2D xmlns="https://github.com/avaloniaui"
                          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                          xmlns:local="using:SteelsCAM.CadCam.Directx2D"
+                         xmlns:cursor="using:SteelsCAM.CadCam.WPFDrawingHelperForms"
                          x:Class="SteelsCAM.CadCam.Directx2D.WPFCadCanvasDirect2D">
-  <DockPanel LastChildFill="True">
+  <local:WPFCanvasDirect2D.Styles>
+    <StyleInclude Source="avares://SteelsCAM.CadCam/WPFDrawingHelperForms/DrawingInputControls/styles/DrawingInputControlStyle.axaml" />
+  </local:WPFCanvasDirect2D.Styles>
+  <Grid>
     <Decorator Name="host" />
-  </DockPanel>
+    <Canvas IsHitTestVisible="False" ClipToBounds="True">
+      <cursor:UcCursorImage Name="cursorImage" />
+      <cursor:UcCursorToolTip Name="cursorToolTip" />
+    </Canvas>
+    <ContentControl Name="drawingInputHost" IsHitTestVisible="False"
+                    HorizontalAlignment="Left" VerticalAlignment="Top" />
+    <cursor:UcImageOpacity Name="ucImageOpacity" IsVisible="False"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+    <local:BusyIndicatorManager Name="cadDxBusyIndicator" ShowElapsedTime="True" />
+  </Grid>
 </local:WPFCanvasDirect2D>

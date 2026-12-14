@@ -1,7 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFCustomControlsLib.ZoomControl;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam;
@@ -21,8 +20,6 @@ public class CoOrdinateHelper
 	private double double_1 = 1.0;
 
 	private int int_0 = 100;
-
-	private ZoomControl zoomControl_0;
 
 	[CompilerGenerated]
 	private WPFCommonCanvas wpfcommonCanvas_0;

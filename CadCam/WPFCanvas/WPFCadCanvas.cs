@@ -7,15 +7,12 @@ using System.Windows.Input;
 using System.Windows.Media;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCustomControlsLib.ZoomControl;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.WPFCanvas;
 
 public class WPFCadCanvas : WPFCommonCanvas
 {
-	public delegate void DelegateShowCursorToolTip(Point point_0, string string_0);
-
 	[CompilerGenerated]
 	private sealed class Class2297
 	{
@@ -37,8 +34,6 @@ public class WPFCadCanvas : WPFCommonCanvas
 			return isnapPoint_1.SnapPoint.EqualsInPrecision4(isnapPoint_0.SnapPoint);
 		}
 	}
-
-	public DelegateShowCursorToolTip ShowCursorToolTip;
 
 	[CompilerGenerated]
 	private List<TemporaryTrackPointData> list_0;
@@ -117,11 +112,6 @@ public class WPFCadCanvas : WPFCommonCanvas
 		base.OnRender(drawingContext);
 		using var screenColors = Display.UseScreenColors(ConfigurationSettings);
 		Display.SetDrawingContext(ref drawingContext);
-		if (Parent is ZoomControl { ScaleTransform: not null } zoomControl)
-		{
-			Transform transform_ = zoomControl.ScaleTransform.Inverse as Transform;
-			Display.PushTransform(transform_);
-		}
 		UpdateViewPort();
 		smethod_23(drawingContext);
 		DrawLayersAndObjects();
@@ -165,7 +155,6 @@ public class WPFCadCanvas : WPFCommonCanvas
 			}
 		}
 		DrawIfNewObject();
-		Display.PopTransform();
 	}
 
 	public void DrawSnapPointsDirect2d(Action<ISnapPoint> action_0)
@@ -301,18 +290,12 @@ public class WPFCadCanvas : WPFCommonCanvas
 
 	public override void SetCursorAndImage()
 	{
-		if (HideCursorImage != null)
-		{
-			HideCursorImage();
-		}
+		DirectXCanvas?.HideCursorImage();
 		if (!(CurrentCommand is OpenFileCommand) && !(CurrentCommand is UndoRedoCommand))
 		{
 			CommonEnums.CursorType cursorType = GetCursorType();
 			SetCursor(cursorType);
-			if (SetCursorImage != null)
-			{
-				SetCursorImage(cursorType);
-			}
+			DirectXCanvas?.SetCursorImage(cursorType);
 		}
 	}
 
@@ -452,9 +435,9 @@ public class WPFCadCanvas : WPFCommonCanvas
 		{
 			text = ((!string.IsNullOrEmpty(text)) ? string.Format("{0} | {1}: {2}{3}", text, CommonFunction.GetUIMessage("ANGLE"), double_0.ToString(), '°') : string.Format("{0}: {1}{2}", CommonFunction.GetUIMessage("ANGLE"), double_0.ToString(), '°'));
 		}
-		if (ShowCursorToolTip != null && !string.IsNullOrEmpty(text))
+		if (!string.IsNullOrEmpty(text))
 		{
-			ShowCursorToolTip(MousePoint.DrawingPoint, text);
+			DirectXCanvas?.ShowCursorToolTip(MousePoint, text);
 		}
 	}
 

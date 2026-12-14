@@ -112,32 +112,6 @@ public class NumericTextBox : TextBox
 		base.OnGotFocus(e);
 	}
 
-	protected virtual bool AreAllValidNumericChars(string str, NumericTextBoxType textBoxType)
-	{
-		if (str.Length == 0)
-		{
-			return false;
-		}
-		if ((IsInputPositiveOnly || IsInputNonZeroPositiveOnly) && str[0] == '-')
-		{
-			return false;
-		}
-		if (str.Length == 1 && !char.IsNumber(str[0]))
-		{
-			str += "0";
-		}
-		double result2;
-		if (textBoxType == NumericTextBoxType.Int)
-		{
-			if (!int.TryParse(str, out var result) || (textBoxType == NumericTextBoxType.Int && IsInputNonZeroPositiveOnly && result <= 0))
-			{
-				return false;
-			}
-		}
-		else if (!double.TryParse(str, out result2) || (textBoxType == NumericTextBoxType.Int && IsInputNonZeroPositiveOnly && !(result2 > 0.0)))
-		{
-			return false;
-		}
-		return true;
-	}
+	protected virtual bool AreAllValidNumericChars(string str, NumericTextBoxType textBoxType) =>
+		NumericTextValidation.IsValid(str, textBoxType, IsInputPositiveOnly, IsInputNonZeroPositiveOnly);
 }

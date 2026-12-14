@@ -1,0 +1,30 @@
+<drawing:UcRotateInputControlBase xmlns="https://github.com/avaloniaui"
+         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+         xmlns:drawing="using:SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base"
+         xmlns:input="using:SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls"
+         xmlns:converters="using:SteelsCAM.CadCam.Converters"
+         x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.UcRotateInputControl" x:DataType="input:UcRotateInputControl"
+         ResourceName="UcRotateInputControl" Loaded="UcDrawingInputControlBase_Loaded">
+  <drawing:UcRotateInputControlBase.Resources>
+    <converters:DrawingInputLockConverter x:Key="drawingInputLockConverter" />
+    <converters:DrawingInputPrecisionConverter x:Key="roundToPrecisionConverter" />
+  </drawing:UcRotateInputControlBase.Resources>
+  <Border Classes="drawing-input-border">
+    <Grid Margin="3">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource ReferencePoint}" Classes="drawing-input-label" IsVisible="{Binding ElementName=txtReferencePointX, Path=IsVisible, Mode=OneWay}" />
+      <input:DrawingNumericTextBox x:Name="txtReferencePointX" LostFocus="txtReferencePointX_LostFocus" Grid.Row="0" Grid.Column="1" TextAlignment="Left" IsLocked="{Binding Path=ReferencePoint.Status.XStatus, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=ReferencePoint.Point.X, Mode=OneWay}" />
+      <input:DrawingNumericTextBox x:Name="txtReferencePointY" LostFocus="txtReferencePointY_LostFocus" Grid.Row="0" Grid.Column="2" TextAlignment="Left" IsLocked="{Binding Path=ReferencePoint.Status.YStatus, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=ReferencePoint.Point.Y, Mode=OneWay}" />
+      <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource Angle}" Classes="drawing-input-label" IsVisible="{Binding ElementName=txtAngle, Path=IsVisible, Mode=OneWay}" />
+      <input:DrawingNumericTextBox x:Name="txtAngle" LostFocus="txtAngle_LostFocus" Grid.Row="1" Grid.Column="1" TextAlignment="Left" IsLocked="{Binding Path=Angle.Status, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=Angle.Value, Mode=OneWay}" />
+    </Grid>
+  </Border>
+</drawing:UcRotateInputControlBase>

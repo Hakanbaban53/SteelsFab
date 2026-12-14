@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using System.Windows.Input;
+using Avalonia.Input;
 using SteelsCAM.CadCam.WPFCanvas;
 
 namespace SteelsCAM.CadCam.Command;

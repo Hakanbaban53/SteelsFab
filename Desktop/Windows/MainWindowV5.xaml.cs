@@ -40,11 +40,9 @@ using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFCustomControlsLib.BusyIndicator.Implementation;
 using SteelsCAM.CadCam.WPFCustomControlsLib.NumericTextBox;
 using SteelsCAM.CadCam.WPFCustomControlsLib.RulerControl;
 using SteelsCAM.CadCam.WPFCustomControlsLib.ToggleButton;
-using SteelsCAM.CadCam.WPFCustomControlsLib.ZoomControl;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
 using SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls;
 using SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base;
@@ -56,7 +54,7 @@ using Fluent;
 
 namespace SteelsCAM.Desktop;
 
-public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPropertyChanged, IStyleConnector
+public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPropertyChanged
 {
 	[CompilerGenerated]
 	private sealed class Class96
@@ -1110,8 +1108,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private bool bool_0;
 
-	private IEnumerable<BasePopup> ienumerable_0;
-
 	private IBusyIndicator ibusyIndicator_0;
 
 	private IBusyIndicator ibusyIndicator_1;
@@ -1136,17 +1132,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private UcPipeOptionDialog ucPipeOptionDialog_0;
 
-	private UcCursorImage ucCursorImage_0;
-
-	private UcCursorImage ucCursorImage_1;
-
-	private UcCursorToolTip ucCursorToolTip_0;
-
-	private UcCursorToolTip ucCursorToolTip_1;
-
 	private UcDrawingInputControlBase ucDrawingInputControlBase_0;
-
-	private CommonEnums.DrawingInputControlLocation drawingInputControlLocation_0;
 
 	private CommonEnums.eLanguare eLanguare_0 = Configuration.GetConfiguration().CurrentLanguage;
 
@@ -1180,18 +1166,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		}));
 
 	private bool startupDrawingTipHandled;
-
-	private int int_0;
-
-	private Stack<double> stack_0 = new Stack<double>();
-
-	private Stack<double> stack_1 = new Stack<double>();
-
-	private Stack<double> stack_2 = new Stack<double>();
-
-	private Stack<double> stack_3 = new Stack<double>();
-
-	private bool bool_4;
 
 	private bool bool_5;
 
@@ -1547,7 +1521,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 	{
 		method_190();
 		method_197();
-		method_292();
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
 			cadCanvas.DataModel.ClearTemporaryLayer();
@@ -1564,7 +1537,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 	{
 		method_190();
 		method_197();
-		method_292();
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
 			cadCanvas.DataModel.ClearTemporaryLayer();
@@ -1596,6 +1568,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private readonly WPFCadCanvasDirect2D cadCanvasDx;
 	private readonly WPFCamCanvasDirect2D camCanvasDx;
+	private UcImageOpacity ucImageOpacity => cadCanvasDx.ImageOpacityControl;
 	private readonly RulerControl hruler;
 	private readonly RulerControl vruler;
 	private PipeWorkspaceHeader pipeWorkspaceHeader;
@@ -1609,7 +1582,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		camCanvasDx = new WPFCamCanvasDirect2D { CurrentCanvas = camCanvas };
 		camCanvasDx.SheetMirrorRequested += method_298;
 		camCanvasDx.SheetRotationRequested += method_299;
-		RefreshCamSheetControlsResources();
+		RefreshDrawingSurfaceResources();
 		cadCanvas.DirectXCanvas = cadCanvasDx;
 		camCanvas.DirectXCanvas = camCanvasDx;
 		var rulerFont = new Avalonia.Media.FontFamily(System.Windows.SystemFonts.CaptionFontFamily.Source);
@@ -1618,7 +1591,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		vruler = new RulerControl(cadCanvasDx.CanvasD2D, enumOrientation.orVertical, rulerFont);
 		hrulerHost.Child = new WpfAvaloniaHost(hruler);
 		vrulerHost.Child = new WpfAvaloniaHost(vruler);
-		cadCanvasDxHost.Child = new WpfAvaloniaHost(cadCanvasDx);
+		cadCanvasDxHost.Child = new WpfAvaloniaHost(cadCanvasDx, focusableContent: true);
 		camCanvasDxHost.Child = new WpfAvaloniaHost(camCanvasDx, focusableContent: true);
 		InitializeStatusBar();
 		InitializeCamWorkspacePanel();
@@ -1629,7 +1602,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		CloseLeftPopupAfterClick(LeftDimensions, qabtnSmartDimension, qabtnLinearDimension, qabtnHDimension,
 			qabtnVDimension, qabtnAlignedDimension, qabtnAngularDimension, qabtnDiameterDimension);
 		CloseLeftPopupAfterClick(LeftCutEdge, btnCutEdge, btnNotCutEdge);
-		CamZoomControl.ZoomCanvas = camCanvas;
 		pipeHost.PropertyMap.Remove(nameof(Background));
 		ApplicationExtensions.BaseOwner = this;
 		list_0 = new List<UcSheetInfo>();
@@ -1638,10 +1610,11 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		Closed += (_, _) =>
 		{
 			AppTheme.Changed -= OnAppThemeChanged;
+			cadCanvasDx.ProgressOverlay.IsBusy = false;
+			camCanvasDx.ProgressOverlay.IsBusy = false;
 			pipeHost.Dispose();
 		};
 		method_24();
-		method_26();
 		method_27();
 		method_29();
 		cadCanvas.UpdateConfiguration();
@@ -1650,7 +1623,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		camCanvas.OnUpdateSheetPreview += method_80;
 		ucBevelCuttingSequence.OnChangeCuttingSequence += method_4;
 		method_144(cadCanvas.ConfigurationSettings.CurrentLanguage);
-		method_259(camCanvas.ConfigurationSettings.SheetPosition);
 		Configuration configuration = Configuration.GetConfiguration();
 		string text = ApplicationExtensions.NestedJobsDirectory(camCanvas.ConfigurationSettings.ExportDirectoryPath);
 		if (text != camCanvas.ConfigurationSettings.ExportDirectoryPath)
@@ -1696,16 +1668,9 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void method_5()
 	{
-		ibusyIndicator_0 = new BusyIndicatorManager(cadDxBusyIndicator);
-		ibusyIndicator_1 = new BusyIndicatorManager(camDxBusyIndicator);
-		var busy = new System.Windows.Data.MultiBinding
-		{
-			Converter = new SteelsCAM.CadCam.Converters.MultipleBoolConverter(),
-			Mode = System.Windows.Data.BindingMode.OneWay
-		};
-		busy.Bindings.Add(new System.Windows.Data.Binding(nameof(camBusyIndicator.IsBusy)) { Source = camBusyIndicator });
-		busy.Bindings.Add(new System.Windows.Data.Binding(nameof(camDxBusyIndicator.IsBusy)) { Source = camDxBusyIndicator });
-		SetBinding(IsCamBusyProperty, busy);
+		ibusyIndicator_0 = cadCanvasDx.ProgressOverlay;
+		ibusyIndicator_1 = camCanvasDx.ProgressOverlay;
+		camCanvasDx.ProgressOverlay.BusyChanged += (_, _) => SetValue(IsCamBusyProperty, ibusyIndicator_1.IsBusy);
 		btnAddPart.SetBinding(IsEnabledProperty, new System.Windows.Data.Binding(nameof(CanAddCamPart)) { Source = this });
 	}
 
@@ -1718,16 +1683,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			return;
 		}
 		camCanvas.DoInvalidate();
-		if (camCanvas.ViewPortSP.X <= 0.0)
-		{
-			CamVruler.ForceRulerReDraw();
-			CamVruler.InvalidateVisual();
-		}
-		if (camCanvas.ViewPortSP.Y >= 0.0)
-		{
-			CamHruler.ForceRulerReDraw();
-			CamHruler.InvalidateVisual();
-		}
 	}
 
 	private void cadCanvas_OnCanvasInvalidated(object sender, EventArgs e)
@@ -1861,12 +1816,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 	private void MainWindow1_Loaded(object sender, RoutedEventArgs e)
 	{
 		Configuration configuration = Configuration.GetConfiguration();
-		zoomControl.SetValue(ZoomControl.TranslateXProperty, zoomControl.TranslateX + 50.0);
-		zoomControl.SetValue(ZoomControl.TranslateYProperty, zoomControl.TranslateY + zoomControl.ActualHeight - 50.0);
-		zoomControl.CalculateScaleFactorOnMouseWheel = method_290;
-		CamZoomControl.CalculateScaleFactorOnMouseWheel = method_290;
 		method_100(bool_6: true);
-		method_12(CommonEnums.eApplicationMode.CAD);
 		TemporaryTrackSnapPointHelper.InitializeCursorCrossHairLines(cadCanvas);
 		ucImageOpacity.HandleImageOpacitySliderValueChanged += method_302;
 		ucImageOpacity.HandleApplyResetImageOpacityDelegate += method_303;
@@ -1947,24 +1897,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		}
 	}
 
-	private void method_12(CommonEnums.eApplicationMode eApplicationMode_0)
-	{
-		switch (eApplicationMode_0)
-		{
-		case CommonEnums.eApplicationMode.CAD:
-			cursorTooltipPopup.Child = ucCursorToolTip_0;
-			cursorImagePopup.Child = ucCursorImage_0;
-			break;
-		case CommonEnums.eApplicationMode.CAM:
-		case CommonEnums.eApplicationMode.PipeCam:
-			cursorTooltipPopup.Child = ucCursorToolTip_1;
-			cursorImagePopup.Child = ucCursorImage_1;
-			break;
-		case CommonEnums.eApplicationMode.PipeCad:
-			break;
-		}
-	}
-
 	private void method_13(object sender, EventArgs e)
 	{
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
@@ -1992,46 +1924,9 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		}
 	}
 
-	private void CamVruler_MouseMove(object sender, System.Windows.Input.MouseEventArgs e)
-	{
-		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
-		{
-			return;
-		}
-		var snap = camCanvas.SnapPoint;
-		var position = snap == null || snap.SnapPoint.IsEmpty ? e.GetPosition(camCanvas) : snap.SnapPoint.DrawingPoint;
-		CamHruler.MouseTrackLine = CamHruler.ScaleMode == enumScaleMode.smCentimetres ? DipHelper.DipToCm(position.X) : DipHelper.DipToInch(position.X);
-		CamVruler.MouseTrackLine = CamVruler.ScaleMode == enumScaleMode.smCentimetres ? DipHelper.DipToCm(position.Y) : DipHelper.DipToInch(position.Y);
-		double x = Math.Round(camCanvas.MousePoint.X - camCanvas.OriginPoint.X, 3);
-		double y = Math.Round(camCanvas.MousePoint.Y - camCanvas.OriginPoint.Y, 3);
-		method_14(x, y, camCanvas.ConfigurationSettings.MeasurementUnit);
-	}
-
 	private void method_14(double double_5, double double_6, CommonEnums.eMeasurementUnit eMeasurementUnit_1)
 	{
 		drawingStatusBar.SetCoordinates(double_5.ToString("0.###", CultureInfo.CurrentUICulture), double_6.ToString("0.###", CultureInfo.CurrentUICulture), eMeasurementUnit_1 == CommonEnums.eMeasurementUnit.INCH ? "in" : "mm");
-	}
-
-	private void method_15(object sender, EventArgs e)
-	{
-		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
-		{
-			cadCanvasDx.DoInvalidate();
-			RefreshCadRulers();
-			UpdateBottomZoom();
-			return;
-		}
-		camCanvas.DoInvalidate();
-		if (camCanvas.ViewPortSP.X <= 0.0)
-		{
-			CamVruler.ForceRulerReDraw();
-			CamVruler.InvalidateVisual();
-		}
-		if (camCanvas.ViewPortSP.Y >= 0.0)
-		{
-			CamHruler.ForceRulerReDraw();
-			CamHruler.InvalidateVisual();
-		}
 	}
 
 	private void RefreshCadRulers()
@@ -2042,18 +1937,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		}
 		hruler.InvalidateVisual();
 		vruler.InvalidateVisual();
-	}
-
-	private void method_16(object sender, EventArgs e)
-	{
-		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
-		{
-			cadCanvas.DoInvalidate();
-		}
-		else
-		{
-			camCanvas.DoInvalidate();
-		}
 	}
 
 	private void method_17()
@@ -2088,42 +1971,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		}
 	}
 
-	private void method_18(object sender, RoutedEventArgs e)
-	{
-		zoomSlider.Value += Convert.ToDouble(FindResource("ZoomFactor"));
-	}
-
-	private void method_19(object sender, RoutedEventArgs e)
-	{
-		zoomSlider.Value -= Convert.ToDouble(FindResource("ZoomFactor"));
-	}
-
-	private void method_20(object sender, RoutedEventArgs e)
-	{
-		method_22(bool_6: true, e);
-	}
-
-	private void method_21(object sender, RoutedEventArgs e)
-	{
-		method_22(bool_6: false, e);
-	}
-
-	private void method_22(bool bool_6, RoutedEventArgs routedEventArgs_0)
-	{
-		Visibility visibility = ((!bool_6) ? Visibility.Collapsed : Visibility.Visible);
-		if (hrulerHost != null && vrulerHost != null)
-		{
-			hrulerHost.Visibility = visibility;
-			vrulerHost.Visibility = visibility;
-		}
-		if (CamHruler != null && CamVruler != null)
-		{
-			CamHruler.Visibility = visibility;
-			CamVruler.Visibility = visibility;
-			method_15(this, routedEventArgs_0);
-		}
-	}
-
 	protected override void OnPreviewKeyDown(System.Windows.Input.KeyEventArgs e)
 	{
 		base.OnPreviewKeyDown(e);
@@ -2147,13 +1994,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		}
 		if (e.Key == Key.Escape)
 		{
-			method_292();
-			if (magnifier.Visibility == Visibility.Visible)
-			{
-				magnifier.Visibility = Visibility.Hidden;
-				stbtnMagnifier.IsChecked = false;
-				e.Handled = true;
-			}
 			if (spDynamicControl.Visibility == Visibility.Visible)
 			{
 				method_196();
@@ -2185,7 +2025,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 				}
 				else
 				{
-					method_1(new ZoomCommand(zoomControl));
+					method_1(new ZoomCommand());
 				}
 			}
 			else if (camCanvas.CurrentCommand is ZoomCommand)
@@ -2194,7 +2034,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			}
 			else
 			{
-				method_1(new ZoomCommand(CamZoomControl));
+				method_1(new ZoomCommand());
 			}
 			e.Handled = true;
 		}
@@ -2327,19 +2167,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 	private void method_24()
 	{
 		method_25();
-		CamZoomControl.SetBinding(ZoomControl.RulerSizeProperty, new System.Windows.Data.Binding("RulerSize")
-		{
-			Source = this
-		});
-		hruler.InvalidateVisual();
-		vruler.InvalidateVisual();
-		zoomSlider.Value = zoomControl.Zoom * 100.0;
-		CamHruler.ZoomCanvas = camCanvas;
-		CamVruler.ZoomCanvas = camCanvas;
-		CamHruler.ForceRulerReDraw();
-		CamHruler.InvalidateVisual();
-		CamVruler.ForceRulerReDraw();
-		CamVruler.InvalidateVisual();
+		RefreshCadRulers();
 	}
 
 	private void method_25()
@@ -2348,68 +2176,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		RulerSize = method_28(rulerStyle);
 		hruler.SetFontSize(rulerStyle);
 		vruler.SetFontSize(rulerStyle);
-		CamHruler.SetFontSize(rulerStyle);
-		CamVruler.SetFontSize(rulerStyle);
-	}
-
-	private void method_26()
-	{
-		ucCursorImage_0 = new UcCursorImage(CommonEnums.eApplicationMode.CAD, cadCanvas)
-		{
-			Visibility = Visibility.Collapsed
-		};
-		ucCursorToolTip_0 = new UcCursorToolTip
-		{
-			Visibility = Visibility.Collapsed
-		};
-		if (cadCanvas.ShowCursorImage == null)
-		{
-			WPFCadCanvas wPFCadCanvas = cadCanvas;
-			wPFCadCanvas.ShowCursorImage = (WPFCommonCanvas.DelegateShowCursorImage)Delegate.Combine(wPFCadCanvas.ShowCursorImage, new WPFCommonCanvas.DelegateShowCursorImage(method_260));
-		}
-		if (cadCanvas.HideCursorImage == null)
-		{
-			WPFCadCanvas wPFCadCanvas2 = cadCanvas;
-			wPFCadCanvas2.HideCursorImage = (WPFCommonCanvas.DelegateHideCursorImage)Delegate.Combine(wPFCadCanvas2.HideCursorImage, new WPFCommonCanvas.DelegateHideCursorImage(method_264));
-		}
-		if (cadCanvas.SetCursorImage == null)
-		{
-			WPFCadCanvas wPFCadCanvas3 = cadCanvas;
-			wPFCadCanvas3.SetCursorImage = (WPFCommonCanvas.DelegateSetCursorImage)Delegate.Combine(wPFCadCanvas3.SetCursorImage, new WPFCommonCanvas.DelegateSetCursorImage(method_267));
-		}
-		if (cadCanvas.ShowCursorToolTip == null)
-		{
-			WPFCadCanvas wPFCadCanvas4 = cadCanvas;
-			wPFCadCanvas4.ShowCursorToolTip = (WPFCadCanvas.DelegateShowCursorToolTip)Delegate.Combine(wPFCadCanvas4.ShowCursorToolTip, new WPFCadCanvas.DelegateShowCursorToolTip(method_270));
-		}
-		if (cadCanvas.HideCursorToolTip == null)
-		{
-			WPFCadCanvas wPFCadCanvas5 = cadCanvas;
-			wPFCadCanvas5.HideCursorToolTip = (WPFCommonCanvas.DelegateHideCursorToolTip)Delegate.Combine(wPFCadCanvas5.HideCursorToolTip, new WPFCommonCanvas.DelegateHideCursorToolTip(method_273));
-		}
-		ucCursorImage_1 = new UcCursorImage(CommonEnums.eApplicationMode.CAM, camCanvas)
-		{
-			Visibility = Visibility.Collapsed
-		};
-		ucCursorToolTip_1 = new UcCursorToolTip
-		{
-			Visibility = Visibility.Collapsed
-		};
-		if (camCanvas.ShowCursorImage == null)
-		{
-			WPFCamCanvas wPFCamCanvas = camCanvas;
-			wPFCamCanvas.ShowCursorImage = (WPFCommonCanvas.DelegateShowCursorImage)Delegate.Combine(wPFCamCanvas.ShowCursorImage, new WPFCommonCanvas.DelegateShowCursorImage(method_261));
-		}
-		if (camCanvas.HideCursorImage == null)
-		{
-			WPFCamCanvas wPFCamCanvas2 = camCanvas;
-			wPFCamCanvas2.HideCursorImage = (WPFCommonCanvas.DelegateHideCursorImage)Delegate.Combine(wPFCamCanvas2.HideCursorImage, new WPFCommonCanvas.DelegateHideCursorImage(method_265));
-		}
-		if (camCanvas.SetCursorImage == null)
-		{
-			WPFCamCanvas wPFCamCanvas3 = camCanvas;
-			wPFCamCanvas3.SetCursorImage = (WPFCommonCanvas.DelegateSetCursorImage)Delegate.Combine(wPFCamCanvas3.SetCursorImage, new WPFCommonCanvas.DelegateSetCursorImage(method_268));
-		}
 	}
 
 	private void method_27()
@@ -2611,15 +2377,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		cadCanvas.SetCurrentCommandPostfixResourceKey(btnConvertToArcs.HeaderResourceKey);
 	}
 
-	private void method_34()
-	{
-		cadBusyIndicator.Dispatcher.EnsureUIThread(() =>
-		{
-			cadBusyIndicator.IsBusy = false;
-			cadBusyIndicator.ProgressPercentage = 0.0;
-		});
-	}
-
 	private void method_35(object sender, RoutedEventArgs e)
 	{
 		method_1(new LineToArcCommand());
@@ -2761,7 +2518,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		};
 		nestingTaskContext_0.NestingCompleted += (NestingTaskContext.NestingCompletedEventArgument nestingCompletedEventArgument_0) =>
 		{
-			cadBusyIndicator.Dispatcher.EnsureUIThread(() =>
+			Dispatcher.EnsureUIThread(() =>
 			{
 				ibusyIndicator_0.IsBusy = false;
 			});
@@ -2878,7 +2635,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			};
 			nestingTaskContext_0.NestingCompleted += (NestingTaskContext.NestingCompletedEventArgument nestingCompletedEventArgument_0) =>
 			{
-				cadBusyIndicator.Dispatcher.EnsureUIThread(() =>
+				Dispatcher.EnsureUIThread(() =>
 				{
 					ibusyIndicator_0.IsBusy = false;
 				});
@@ -2927,7 +2684,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			};
 			nestingTaskContext_0.NestingCompleted += (NestingTaskContext.NestingCompletedEventArgument nestingCompletedEventArgument_0) =>
 			{
-				cadBusyIndicator.Dispatcher.EnsureUIThread(() =>
+				Dispatcher.EnsureUIThread(() =>
 				{
 					ibusyIndicator_0.IsBusy = false;
 				});
@@ -3224,20 +2981,12 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			CurrentAppMode = CommonEnums.eApplicationMode.CAD;
 			CamDockPanel.Visibility = Visibility.Collapsed;
 			CadDockPanel.Visibility = Visibility.Visible;
-			System.Windows.Data.Binding binding = new System.Windows.Data.Binding("ZoomPercentage");
-			binding.ConverterParameter = zoomControl;
-			binding.Converter = new ZoomPercentageConverter();
-			binding.Source = zoomControl;
-			binding.Mode = BindingMode.TwoWay;
-			zoomSlider.BeginInit();
-			zoomSlider.SetBinding(RangeBase.ValueProperty, binding);
-			zoomSlider.EndInit();
-			method_15(this, e);
+			UpdateBottomZoom();
+			RefreshCadRulers();
 			UpdateDocumentTitle();
 			UpdateLeftToolsForMode(isCam: false);
 			cadCanvas.SetCursorAndImage();
-			method_314();
-			method_12(CurrentAppMode);
+			FocusDrawingInput();
 			method_100();
 			break;
 		}
@@ -3247,16 +2996,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			CurrentAppMode = CommonEnums.eApplicationMode.CAM;
 			CadDockPanel.Visibility = Visibility.Collapsed;
 			CamDockPanel.Visibility = Visibility.Visible;
-			System.Windows.Data.Binding binding = new System.Windows.Data.Binding("ZoomPercentage");
-			binding.ConverterParameter = CamZoomControl;
-			binding.Converter = new ZoomPercentageConverter();
-			binding.Source = CamZoomControl;
-			binding.Mode = BindingMode.TwoWay;
-			zoomSlider.BeginInit();
-			zoomSlider.SetBinding(RangeBase.ValueProperty, binding);
-			zoomSlider.EndInit();
-			CamHruler.ForceRulerReDraw();
-			CamVruler.ForceRulerReDraw();
+			UpdateBottomZoom();
 			if (camCanvas.DataModel.DrawingObjects.Count > 0)
 			{
 				method_134(bool_6: true);
@@ -3275,8 +3015,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			qabtnCopyAsArray.IsEnabled = true;
 			UpdateLeftToolsForMode(isCam: true);
 			camCanvas.SetCursorAndImage();
-			method_314();
-			method_12(CurrentAppMode);
+			FocusDrawingInput();
 			method_100();
 			method_17();
 			break;
@@ -3912,7 +3651,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			};
 			frmOptionDialog_0.ShowDialog();
 			txtMicroJointLenght.Text = Math.Round(camCanvas.ConfigurationSettings.MicroJointLength, (camCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 2 : 3).ToString();
-			method_259(camCanvas.ConfigurationSettings.SheetPosition);
 		}
 		else
 		{
@@ -3957,13 +3695,12 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 				method_11();
 			};
 			frmPipeOptionDialog_0.ShowDialog();
-			method_259(camCanvas.ConfigurationSettings.SheetPosition);
 		}
 	}
 
 	private void btnAddPart_Click(object sender, RoutedEventArgs e)
 	{
-		if (SelectedPanel == null || camBusyIndicator.IsBusy || camDxBusyIndicator.IsBusy)
+		if (SelectedPanel == null || IsCamBusy)
 		{
 			return;
 		}
@@ -4110,7 +3847,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		method_161();
 		camCanvas.DisableMouseMove();
 		method_146(cadCanvas.ConfigurationSettings.CurrentLanguage);
-		camBusyIndicator.MessageContent = string.Empty;
 		Stopwatch stopwatch = new Stopwatch();
 		TaskScheduler taskScheduler_ = TaskScheduler.FromCurrentSynchronizationContext();
 		method_326();
@@ -4230,7 +3966,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		{
 			nestingCompletedEventArgument_0.StopWatch.Stop();
 			camCanvas.EnableMouseMove();
-			camBusyIndicator.Dispatcher.EnsureUIThread(() =>
+			Dispatcher.EnsureUIThread(() =>
 			{
 				method_60(addPart_0, nestingCompletedEventArgument_0.StopWatch.Elapsed, nestingCompletedEventArgument_0.IsOutOfSheet);
 			}, DispatcherPriority.Send);
@@ -4628,7 +4364,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			nestingCompletedEventArgument_0.StopWatch.Stop();
 			Dictionary<SinglePartInfo, int> dictionary_0 = PartPanelHelper.GetSinglePartInfosFromCamShapes(list, camCanvas);
 			camCanvas.EnableMouseMove();
-			camBusyIndicator.Dispatcher.EnsureUIThread(() =>
+			Dispatcher.EnsureUIThread(() =>
 			{
 				method_63(dictionary_0, nestingCompletedEventArgument_0);
 				btnAutonestRemaningShape.IsEnabled = true;
@@ -4644,7 +4380,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			nestingCompletedEventArgument_0.StopWatch.Stop();
 			Dictionary<SinglePartInfo, int> dictionary_0 = PartPanelHelper.GetSinglePartInfosFromCamShapes(list, camCanvas);
 			camCanvas.EnableMouseMove();
-			camBusyIndicator.Dispatcher.EnsureUIThread(() =>
+			Dispatcher.EnsureUIThread(() =>
 			{
 				method_63(dictionary_0, nestingCompletedEventArgument_0);
 			});
@@ -4980,16 +4716,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 	{
 		method_78();
 		method_79(ucSheetInfo_1);
-		if (camCanvas.ViewPortSP.X <= 0.0)
-		{
-			CamVruler.ForceRulerReDraw();
-			CamVruler.InvalidateVisual();
-		}
-		if (camCanvas.ViewPortSP.Y >= 0.0)
-		{
-			CamHruler.ForceRulerReDraw();
-			CamHruler.InvalidateVisual();
-		}
+		camCanvasDx.UpdateRuler();
 		camCanvas.CalculateRemnantSheetArea();
 		camCanvas.ClearStatusBarMessage();
 	}
@@ -5232,46 +4959,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			WPFManualNesting.ClearAll();
 			break;
 		}
-	}
-
-	private void stbtnMagnifier_Click(object sender, RoutedEventArgs e)
-	{
-		magnifier.ZoomFactor = 0.1;
-		if (stbtnMagnifier.IsChecked == true)
-		{
-			magnifier.Visibility = Visibility.Visible;
-		}
-		else
-		{
-			magnifier.Visibility = Visibility.Hidden;
-		}
-	}
-
-	private void CamZoomControl_MouseEnter(object sender, System.Windows.Input.MouseEventArgs e)
-	{
-		if (stbtnMagnifier.IsChecked == true)
-		{
-			magnifier.Visibility = Visibility.Visible;
-		}
-		object target = typeof(KeyboardNavigation).InvokeMember("Current", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.GetProperty, null, null, null);
-		object obj = typeof(KeyboardNavigation).InvokeMember("GetActiveElement", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.InvokeMethod, null, target, new object[1] { zoomControl });
-		if (obj is IInputElement element)
-		{
-			Keyboard.Focus(element);
-		}
-		else if (ucDrawingInputControlBase_0 != null)
-		{
-			Keyboard.Focus(ucDrawingInputControlBase_0);
-		}
-		else
-		{
-			Keyboard.Focus(e.Source as IInputElement);
-		}
-	}
-
-	private void CamZoomControl_MouseLeave(object sender, System.Windows.Input.MouseEventArgs e)
-	{
-		magnifier.Visibility = Visibility.Hidden;
 	}
 
 	private void btnAutoToolPah_Click(object sender, RoutedEventArgs e)
@@ -6053,20 +5740,15 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			}
 			if (configuration.MeasurementUnit != eMeasurementUnit_0 || bool_6)
 			{
-				method_162(configuration.MeasurementUnit, bool_6);
+				method_162(configuration.MeasurementUnit);
 				eMeasurementUnit_0 = configuration.MeasurementUnit;
 			}
 			DistanceBwShapes = camCanvas.ConfigurationSettings.DistanceBetweenShapes.ToString();
 			method_101(configuration);
 			txtRotationAngle.Text = configuration.RotationAngle.ToString();
-			if (configuration.IsRulerVisible)
-			{
-				method_20(this, null);
-			}
-			else
-			{
-				method_21(this, null);
-			}
+			var rulerVisibility = configuration.IsRulerVisible ? Visibility.Visible : Visibility.Collapsed;
+			hrulerHost.Visibility = rulerVisibility;
+			vrulerHost.Visibility = rulerVisibility;
 			SteelsCAM.CadCam.WPFCanvas.Display.ResetDrawingColors();
 			UpdateCanvasTheme();
 
@@ -6716,7 +6398,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void MainWindow1_Closing(object sender, CancelEventArgs e)
 	{
-		if (cadBusyIndicator.IsBusy || camBusyIndicator.IsBusy)
+		if (ibusyIndicator_0?.IsBusy == true || IsCamBusy)
 		{
 			e.Cancel = Common.ShowMessage(this, (string)FindResource("AppCloseConfirmationMessageForPendingTask"),
 				ProductIdentity.Name, MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) != System.Windows.Forms.DialogResult.Yes;
@@ -6998,7 +6680,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 	private void OnAppThemeChanged(object sender, EventArgs e)
 	{
 		RefreshRibbonResources();
-		RefreshCamSheetControlsResources();
+		RefreshDrawingSurfaceResources();
 		UpdateCanvasTheme();
 		RefreshStatusBarResources();
 		RefreshCamWorkspaceResources();
@@ -7011,18 +6693,19 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		(pipeHost.Child as SteelsCAM.Pipe.PipeWorkspace)?.ApplyTheme(AppTheme.IsDark);
 	}
 
-	private void RefreshCamSheetControlsResources()
+	private void RefreshDrawingSurfaceResources()
 	{
+		DialogHelper.ApplyThemeResources(cadCanvasDx, TryFindResource);
 		DialogHelper.ApplyThemeResources(camCanvasDx, TryFindResource);
 		DialogHelper.ApplyLocalizedResources(camCanvasDx, "mainwindow");
+		cadCanvasDx.ProgressOverlay.RefreshText();
+		camCanvasDx.ProgressOverlay.RefreshText();
 	}
 
 	private void UpdateCanvasTheme()
 	{
 		var cadSettings = cadCanvas.ConfigurationSettings;
 		var camSettings = camCanvas.ConfigurationSettings;
-		zoomControl.Background = CanvasTheme.BackgroundBrush(cadSettings);
-		CamZoomControl.Background = CanvasTheme.BackgroundBrush(camSettings);
 		var rulerPalette = new ThemeColors(AppTheme.IsDark);
 		var rulerSurface = System.Windows.Media.Color.FromRgb((byte)(rulerPalette.Surface >> 16), (byte)(rulerPalette.Surface >> 8), (byte)rulerPalette.Surface);
 		var rulerBackground = ToAvaloniaColor(rulerSurface);
@@ -7034,7 +6717,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 		static Avalonia.Media.Color ToAvaloniaColor(System.Windows.Media.Color color) =>
 			Avalonia.Media.Color.FromArgb(color.A, color.R, color.G, color.B);
-		CamHruler.TrackLineColor = CamVruler.TrackLineColor = CanvasTheme.Ink(camSettings.CrossHairLinesColor, camSettings);
 		cadCanvasDx.RefreshTheme();
 		camCanvasDx.RefreshTheme();
 		cadCanvas.DoInvalidate();
@@ -7050,7 +6732,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		}
 
 		method_142();
-		RefreshCamSheetControlsResources();
+		RefreshDrawingSurfaceResources();
 		RefreshStatusBarResources();
 		RefreshCamWorkspaceResources();
 		foreach (Gallery item in WPFCommon.GetTypedLogicalChild<Gallery>(grpCamTools))
@@ -7360,73 +7042,29 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		method_1(new NoneCommand());
 	}
 
-	private void method_162(CommonEnums.eMeasurementUnit eMeasurementUnit_1, bool bool_6)
+	private void method_162(CommonEnums.eMeasurementUnit measurementUnit)
 	{
-		CommonEnums.eMeasurementUnit currentMeasurementUnit = CommonConstants.CurrentMeasurementUnit;
-		method_163(eMeasurementUnit_1);
-		WPFCommonCanvas wPFCommonCanvas;
-		ZoomControl camZoomControl;
-		ZoomControl camZoomControl2;
-		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
-		{
-			wPFCommonCanvas = cadCanvas;
-			camZoomControl = zoomControl;
-			camZoomControl2 = CamZoomControl;
-		}
-		else
-		{
-			wPFCommonCanvas = camCanvas;
-			camZoomControl = CamZoomControl;
-			camZoomControl2 = zoomControl;
-		}
-		switch (eMeasurementUnit_1)
+		var previousUnit = CommonConstants.CurrentMeasurementUnit;
+		method_163(measurementUnit);
+		var origin = cadCanvasDx.PointToScreen(new Avalonia.Point(0, 0));
+		switch (measurementUnit)
 		{
 		case CommonEnums.eMeasurementUnit.MM:
-			if (currentMeasurementUnit == CommonEnums.eMeasurementUnit.INCH)
+			if (previousUnit == CommonEnums.eMeasurementUnit.INCH)
 			{
-				System.Drawing.Point point2 = cadCanvasDx.PointToScreen(new System.Drawing.Point(0, 0));
-				float zoomValue = cadCanvasDx.GetZoomValue();
-				float num = (zoomValue - 1f) / zoomValue * 100f;
-				cadCanvasDx.Zoom(point2.X, point2.Y, 0f - num);
-			}
-			camZoomControl.ScaleByFactor = 0.05;
-			camZoomControl2.ScaleByFactor = 0.05;
-			if (!bool_6)
-			{
-				System.Windows.Point point_2 = wPFCommonCanvas.TranslatePoint(new System.Windows.Point(0.0, 0.0), camZoomControl);
-				camZoomControl.DoZoomByMeasurementFactor(point_2, 0.06102374409473229);
-				camZoomControl2.DoZoomByMeasurementFactor(point_2, 0.06102374409473229);
-				camZoomControl.MinZoom /= 25.4;
-				camZoomControl.MaxZoom /= 25.4;
-				camZoomControl2.MinZoom /= 25.4;
-				camZoomControl2.MaxZoom /= 25.4;
+				float scale = cadCanvasDx.GetZoomValue();
+				cadCanvasDx.Zoom((float)origin.X, (float)origin.Y, (1f - scale) / scale * 100f);
 			}
 			MaterialDataProvider.SetDbForMm();
-			cadCanvas.DoInvalidate();
-			camCanvas.DoInvalidate();
 			break;
 		case CommonEnums.eMeasurementUnit.INCH:
-		{
-			if (currentMeasurementUnit == CommonEnums.eMeasurementUnit.MM)
-			{
-				System.Drawing.Point point = cadCanvasDx.PointToScreen(new System.Drawing.Point(0, 0));
-				cadCanvasDx.Zoom(point.X, point.Y, 2540f);
-			}
-			System.Windows.Point point_ = wPFCommonCanvas.TranslatePoint(new System.Windows.Point(0.0, 0.0), camZoomControl);
-			camZoomControl.DoZoomByMeasurementFactor(point_, 16.387064);
-			camZoomControl2.DoZoomByMeasurementFactor(point_, 16.387064);
-			camZoomControl.ScaleByFactor = 1.6;
-			camZoomControl2.ScaleByFactor = 1.6;
-			camZoomControl.MinZoom *= 25.4;
-			camZoomControl.MaxZoom *= 25.4;
-			camZoomControl2.MinZoom *= 25.4;
-			camZoomControl2.MaxZoom *= 25.4;
+			if (previousUnit == CommonEnums.eMeasurementUnit.MM)
+				cadCanvasDx.Zoom((float)origin.X, (float)origin.Y, 2540f);
 			MaterialDataProvider.SetDbForInch();
-			cadCanvas.DoInvalidate();
-			camCanvas.DoInvalidate();
 			break;
 		}
-		}
+		cadCanvas.DoInvalidate();
+		camCanvas.DoInvalidate();
 	}
 
 	private void method_163(CommonEnums.eMeasurementUnit eMeasurementUnit_1)
@@ -7521,27 +7159,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAM || CurrentAppMode == CommonEnums.eApplicationMode.PipeCam)
 		{
 			camCanvas.SetCurrentCommandFromPreviousCommand();
-		}
-	}
-
-	private void method_167(object sender, RoutedEventArgs e)
-	{
-		nestingTaskContext_0.CancelTask();
-	}
-
-	private void method_168(object sender, RoutedEventArgs e)
-	{
-		if (ibusyIndicator_0 != null)
-		{
-			ibusyIndicator_0.Cancel();
-		}
-	}
-
-	private void method_169(object sender, RoutedEventArgs e)
-	{
-		if (ibusyIndicator_1 != null)
-		{
-			ibusyIndicator_1.Cancel();
 		}
 	}
 
@@ -8179,7 +7796,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void method_188(object sender, RoutedEventArgs e)
 	{
-		CommonEnums.SheetPosition sheetPosition = camCanvas.ConfigurationSettings.SheetPosition;
 		CommonEnums.eMeasurementUnit measurementUnit = camCanvas.ConfigurationSettings.MeasurementUnit;
 		bool isFillPartsWithColor = camCanvas.ConfigurationSettings.IsFillPartsWithColor;
 		List<CommonEnums.OptionDialogTabs> list = new List<CommonEnums.OptionDialogTabs>();
@@ -8247,10 +7863,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		if (camCanvas.ToolPath != null)
 		{
 			camCanvas.ToolPath.UpdateToolPathDrawing();
-		}
-		if (sheetPosition != camCanvas.ConfigurationSettings.SheetPosition)
-		{
-			method_259(camCanvas.ConfigurationSettings.SheetPosition);
 		}
 		if (measurementUnit != camCanvas.ConfigurationSettings.MeasurementUnit)
 		{
@@ -8491,15 +8103,13 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	public void OpenCADContextMenu()
 	{
-		drawingInputControlPopup.DisableFocus();
 		cadCanvasDxHost.ContextMenu = null;
 		bool bool_ = CurrentCommand != null && !(CurrentCommand is NoneCommand) && !(CurrentCommand is SelectCommand);
 		cadCanvasDxHost.ContextMenu = method_203(bool_);
 		if (cadCanvasDxHost.ContextMenu == null)
 		{
 			cadCanvas.EnableMouseMove();
-			drawingInputControlPopup.EnableFocus();
-			drawingInputControlPopup.FocusControl();
+			FocusDrawingInput();
 		}
 		else
 		{
@@ -8538,22 +8148,12 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 	private void method_200(object sender, RoutedEventArgs e)
 	{
 		cadCanvas.EnableMouseMove();
-		drawingInputControlPopup.EnableFocus();
-		drawingInputControlPopup.FocusControl();
+		FocusDrawingInput();
 	}
 
 	private void method_201(object sender, RoutedEventArgs e)
 	{
 		camCanvas.EnableMouseMove();
-	}
-
-	private void zoomControl_ContextMenuOpening(object sender, ContextMenuEventArgs e)
-	{
-		cadCanvas.ContextMenu = null;
-		bool bool_ = CurrentCommand != null && !(CurrentCommand is NoneCommand) && !(CurrentCommand is SelectCommand);
-		cadCanvas.ContextMenu = method_203(bool_);
-		cadCanvas.DisableMouseMove();
-		e.Handled = true;
 	}
 
 	private void camCanvas_ContextMenuOpening(object sender, ContextMenuEventArgs e)
@@ -9599,7 +9199,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			nestingCompletedEventArgument_0.StopWatch.Stop();
 			Dictionary<SinglePartInfo, int> dictionary_0 = PartPanelHelper.GetSinglePartInfosFromCamShapes(list, camCanvas);
 			camCanvas.EnableMouseMove();
-			camBusyIndicator.Dispatcher.EnsureUIThread(() =>
+			Dispatcher.EnsureUIThread(() =>
 			{
 				method_63(dictionary_0, nestingCompletedEventArgument_0);
 			});
@@ -9629,285 +9229,30 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		return true;
 	}
 
-	private void method_259(CommonEnums.SheetPosition sheetPosition_0)
-	{
-		if (CamZoomControl != null)
-		{
-			RotateTransform rotateTransformForSheetPosition = SheetHelper.GetRotateTransformForSheetPosition(sheetPosition_0);
-			CamZoomControl.LayoutTransform = rotateTransformForSheetPosition;
-			CamZoomControl.Mode = ZoomControlModes.Fill;
-			CamZoomControl.ZoomToFill();
-		}
-	}
-
-	private void method_260(CommonEnums.eApplicationMode eApplicationMode_0, System.Windows.Point point_0, string string_1)
-	{
-		if (ucCursorImage_0 == null)
-		{
-			ucCursorImage_0 = new UcCursorImage(CommonEnums.eApplicationMode.CAD, cadCanvas);
-		}
-		if (eApplicationMode_0 == CommonEnums.eApplicationMode.CAD)
-		{
-			cadCanvasDx.SetCursor(CommonEnums.CursorType.Blank);
-		}
-		else
-		{
-			camCanvasDx.SetCursor(CommonEnums.CursorType.Blank);
-		}
-		if (ucCursorToolTip_0 != null && ucCursorToolTip_0.Visibility == Visibility.Visible)
-		{
-			method_273();
-		}
-		point_0 = ToWpfPoint(cadCanvasDx.PointToScreen(new Avalonia.Point(point_0.X, 0.0 - point_0.Y)));
-		method_275();
-		cursorImagePopup.HorizontalOffset = point_0.X - ucCursorImage_0.WidthCenter;
-		cursorImagePopup.VerticalOffset = point_0.Y - ucCursorImage_0.HeightCenter;
-		ucCursorImage_0.Visibility = Visibility.Visible;
-		ucCursorImage_0.SetToolTip(string_1);
-	}
-
-	private static System.Windows.Point ToWpfPoint(Avalonia.Point point) => new(point.X, point.Y);
-
-	private void method_261(CommonEnums.eApplicationMode eApplicationMode_0, System.Windows.Point point_0, string string_1)
-	{
-		if (ucCursorImage_1 == null)
-		{
-			ucCursorImage_1 = new UcCursorImage(CommonEnums.eApplicationMode.CAM, camCanvas);
-		}
-		if (eApplicationMode_0 == CommonEnums.eApplicationMode.CAD)
-		{
-			cadCanvasDx.SetCursor(CommonEnums.CursorType.Blank);
-		}
-		else
-		{
-			camCanvasDx.SetCursor(CommonEnums.CursorType.Blank);
-		}
-		if (ucCursorToolTip_1 != null && ucCursorToolTip_1.Visibility == Visibility.Visible)
-		{
-			method_274();
-		}
-		point_0 = ToWpfPoint(camCanvasDx.PointToScreen(new Avalonia.Point(point_0.X, 0.0 - point_0.Y)));
-		method_275();
-		if (int_0 == 0)
-		{
-			int_0 = camCanvas.ConfigurationSettings.GetRulerSize();
-		}
-		cursorImagePopup.HorizontalOffset = point_0.X - ucCursorImage_1.WidthCenter - (double)(CommonConstants.IsRulerVisibleOnStartup ? int_0 : 0);
-		cursorImagePopup.VerticalOffset = point_0.Y - ucCursorImage_1.HeightCenter;
-		ucCursorImage_1.Visibility = Visibility.Visible;
-		ucCursorImage_1.SetToolTip(string_1);
-	}
-
-	private void method_262(CommonEnums.eApplicationMode eApplicationMode_0, System.Windows.Point point_0, string string_1)
-	{
-		if (ucCursorImage_1 == null)
-		{
-			ucCursorImage_1 = new UcCursorImage(CommonEnums.eApplicationMode.CAM, camCanvas);
-		}
-		if (eApplicationMode_0 == CommonEnums.eApplicationMode.CAD)
-		{
-			cadCanvasDx.SetCursor(CommonEnums.CursorType.Blank);
-		}
-		else
-		{
-			camCanvasDx.SetCursor(CommonEnums.CursorType.Blank);
-		}
-		if (ucCursorToolTip_1 != null && ucCursorToolTip_1.Visibility == Visibility.Visible)
-		{
-			method_274();
-		}
-		point_0 = ToWpfPoint(camCanvasDx.PointToScreen(new Avalonia.Point(point_0.X, 0.0 - point_0.Y)));
-		method_275();
-		cursorImagePopup.HorizontalOffset = point_0.X - ucCursorImage_1.WidthCenter;
-		cursorImagePopup.VerticalOffset = point_0.Y - ucCursorImage_1.HeightCenter;
-		ucCursorImage_1.Visibility = Visibility.Visible;
-		ucCursorImage_1.SetToolTip(string_1);
-	}
-
-	private void method_263(CommonEnums.eApplicationMode eApplicationMode_0, System.Windows.Point point_0, string string_1)
-	{
-		if (ucCursorImage_1 == null)
-		{
-			ucCursorImage_1 = new UcCursorImage(CommonEnums.eApplicationMode.CAM, camCanvas);
-		}
-		point_0 = camCanvas.TranslatePoint(point_0, this);
-		System.Windows.Point point = cursorCanvas.TranslatePoint(default, this);
-		Canvas.SetLeft(ucCursorImage_1, point_0.X - point.X - ucCursorImage_1.WidthCenter);
-		Canvas.SetTop(ucCursorImage_1, point_0.Y - point.Y - ucCursorImage_1.HeightCenter);
-		camCanvas.Cursor = System.Windows.Input.Cursors.None;
-		if (ucCursorToolTip_1 != null && ucCursorToolTip_1.Visibility == Visibility.Visible)
-		{
-			ucCursorToolTip_1.Visibility = Visibility.Collapsed;
-		}
-		ucCursorImage_1.Visibility = Visibility.Visible;
-		ucCursorImage_1.SetToolTip(string_1);
-	}
-
-	private void method_264()
-	{
-		method_276();
-		ucCursorImage_0.Visibility = Visibility.Collapsed;
-		CommonEnums.CursorType cursorType = cadCanvas.GetCursorType();
-		cadCanvasDx.SetCursor(cursorType);
-	}
-
-	private void method_265()
-	{
-		method_276();
-		ucCursorImage_1.Visibility = Visibility.Collapsed;
-		CommonEnums.CursorType cursorType = camCanvas.GetCursorType();
-		camCanvasDx.SetCursor(cursorType);
-	}
-
-	private void method_266()
-	{
-		ucCursorImage_1.Visibility = Visibility.Collapsed;
-		CommonEnums.CursorType cursorType = camCanvas.GetCursorType();
-		camCanvas.SetCursor(cursorType);
-	}
-
-	private void method_267(CommonEnums.CursorType cursorType_0)
-	{
-		if (ucCursorImage_0 != null)
-		{
-			ucCursorImage_0.SetCursorImage(cursorType_0);
-		}
-	}
-
-	private void method_268(CommonEnums.CursorType cursorType_0)
-	{
-		if (ucCursorImage_1 != null)
-		{
-			ucCursorImage_1.SetCursorImage(cursorType_0);
-		}
-	}
-
-	private void method_269(System.Windows.Point point_0, string string_1)
-	{
-		if (ucCursorToolTip_0 == null)
-		{
-			ucCursorToolTip_0 = new UcCursorToolTip();
-		}
-		if (ucCursorImage_0 != null && ucCursorImage_0.Visibility == Visibility.Visible)
-		{
-			ucCursorToolTip_0.Visibility = Visibility.Collapsed;
-			return;
-		}
-		point_0 = cadCanvas.TranslatePoint(point_0, this);
-		System.Windows.Point point = cursorCanvas.TranslatePoint(default, this);
-		Canvas.SetLeft(ucCursorToolTip_0, point_0.X - point.X);
-		Canvas.SetTop(ucCursorToolTip_0, point_0.Y - point.Y);
-		ucCursorToolTip_0.SetToolTip(string_1);
-		ucCursorToolTip_0.Visibility = Visibility.Visible;
-	}
-
-	private void method_270(System.Windows.Point point_0, string string_1)
-	{
-		if (ucCursorToolTip_0 == null)
-		{
-			ucCursorToolTip_0 = new UcCursorToolTip();
-		}
-		if (ucCursorImage_0 != null && ucCursorImage_0.Visibility == Visibility.Visible)
-		{
-			method_273();
-			return;
-		}
-		point_0 = ToWpfPoint(cadCanvasDx.PointToScreen(new Avalonia.Point(point_0.X, 0.0 - point_0.Y)));
-		method_277();
-		cursorTooltipPopup.HorizontalOffset = point_0.X;
-		cursorTooltipPopup.VerticalOffset = point_0.Y;
-		ucCursorToolTip_0.SetToolTip(string_1);
-		ucCursorToolTip_0.Visibility = Visibility.Visible;
-	}
-
-	private void method_271(System.Windows.Point point_0, string string_1)
-	{
-		if (ucCursorToolTip_1 == null)
-		{
-			ucCursorToolTip_1 = new UcCursorToolTip();
-		}
-		if (ucCursorImage_0 != null && ucCursorImage_1.Visibility == Visibility.Visible)
-		{
-			method_274();
-			return;
-		}
-		point_0 = ToWpfPoint(camCanvasDx.PointToScreen(new Avalonia.Point(point_0.X, 0.0 - point_0.Y)));
-		method_277();
-		cursorTooltipPopup.HorizontalOffset = point_0.X;
-		cursorTooltipPopup.VerticalOffset = point_0.Y;
-		ucCursorToolTip_1.SetToolTip(string_1);
-		ucCursorToolTip_1.Visibility = Visibility.Visible;
-	}
-
-	private void method_272()
-	{
-		ucCursorToolTip_0.Visibility = Visibility.Collapsed;
-	}
-
-	private void method_273()
-	{
-		method_278();
-		ucCursorToolTip_0.Visibility = Visibility.Collapsed;
-	}
-
-	private void method_274()
-	{
-		method_278();
-		ucCursorToolTip_1.Visibility = Visibility.Collapsed;
-	}
-
-	private void method_275()
-	{
-		cursorImagePopup.IsOpen = true;
-		cursorImagePopup.IsInUse = true;
-	}
-
-	private void method_276()
-	{
-		cursorImagePopup.IsOpen = false;
-		cursorImagePopup.IsInUse = false;
-	}
-
-	private void method_277()
-	{
-		cursorTooltipPopup.IsOpen = true;
-		cursorTooltipPopup.IsInUse = true;
-	}
-
-	private void method_278()
-	{
-		cursorTooltipPopup.IsOpen = false;
-		cursorTooltipPopup.IsInUse = false;
-	}
-
 	private void method_279(CommonEnums.eCommandType eCommandType_0, CommandEnums.CommandStatusExtended commandStatusExtended_0 = CommandEnums.CommandStatusExtended.Step1)
 	{
 		ucDrawingInputControlBase_0 = DrawingInputControlHelper.GetOtherInputControl(eCommandType_0, commandStatusExtended_0);
-		if (ucDrawingInputControlBase_0 != null)
-		{
-			method_281();
-		}
+		method_281();
 	}
 
 	private void method_280(CommonEnums.eShape eShape_0, CommonEnums.eCommandType eCommandType_0, CommandEnums.CommandStatusExtended commandStatusExtended_0 = CommandEnums.CommandStatusExtended.Step1)
 	{
 		ucDrawingInputControlBase_0 = DrawingInputControlHelper.GetDrawingInputControl(eShape_0, eCommandType_0, commandStatusExtended_0);
-		if (ucDrawingInputControlBase_0 != null)
-		{
-			method_281();
-		}
+		method_281();
 	}
 
 	private void method_281()
 	{
+		cadCanvasDx.SetDrawingInput(ucDrawingInputControlBase_0);
 		if (ucDrawingInputControlBase_0 != null)
-		{
-			ucDrawingInputControlBase_0.Focus();
-			ucDrawingInputControlBase_0.HandlePreviewKeyDown += OnPreviewKeyDown;
-			drawingInputControlPopup.IsOpen = true;
-			drawingInputControlPopup.IsInUse = true;
-			drawingInputControlPopup.Child = ucDrawingInputControlBase_0;
-		}
+			Dispatcher.BeginInvoke(new Action(FocusDrawingInput), DispatcherPriority.Input);
+	}
+
+	private void FocusDrawingInput()
+	{
+		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD && ucDrawingInputControlBase_0?.IsVisible == true
+			&& cadCanvasDxHost.Child is WpfAvaloniaHost host)
+			host.FocusDrawingInput();
 	}
 
 	private UcDrawingInputControlBase method_282()
@@ -9915,82 +9260,19 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		return ucDrawingInputControlBase_0;
 	}
 
-	private void method_283(System.Windows.Point point_0)
+	private void method_284(UnitPoint point)
 	{
-		if (ucDrawingInputControlBase_0 != null && CurrentAppMode == CommonEnums.eApplicationMode.CAD && DrawingInputControlHelper.CanShowDrawingInputControl(cadCanvas.CurrentCommand))
-		{
-			point_0 = ToWpfPoint(cadCanvasDx.PointToScreen(new Avalonia.Point(point_0.X, 0.0 - point_0.Y)));
-			int num = 10;
-			SteelsCAM.DrawingGeometry.RectangleF rectangleF = new SteelsCAM.DrawingGeometry.RectangleF(point_0.X + 10.0, point_0.Y - ucDrawingInputControlBase_0.ActualHeight - 10.0, ucDrawingInputControlBase_0.ActualWidth, ucDrawingInputControlBase_0.ActualHeight);
-			System.Windows.Point point = new System.Windows.Point(cadCanvasDxHost.ActualWidth, 0.0);
-			bool flag = rectangleF.Right >= point.X;
-			bool flag2 = rectangleF.Top <= point.Y;
-			double num2 = 0.0;
-			double num3 = 0.0;
-			if (flag && flag2)
-			{
-				num2 = point_0.X - (ucDrawingInputControlBase_0.ActualWidth + (double)num);
-				num3 = point_0.Y + (double)num;
-			}
-			else if (flag && !flag2)
-			{
-				num2 = point_0.X - (ucDrawingInputControlBase_0.ActualWidth + (double)num);
-				num3 = point_0.Y - (ucDrawingInputControlBase_0.ActualHeight + (double)num);
-			}
-			else if (!flag && flag2)
-			{
-				num2 = point_0.X + (double)num;
-				num3 = point_0.Y + (double)num;
-			}
-			else
-			{
-				num2 = point_0.X + (double)num;
-				num3 = point_0.Y - (ucDrawingInputControlBase_0.ActualHeight + (double)num);
-			}
-			drawingInputControlPopup.HorizontalOffset = num2;
-			drawingInputControlPopup.VerticalOffset = num3;
-			ucDrawingInputControlBase_0.Visibility = Visibility.Visible;
-		}
-	}
-
-	private void method_284(System.Windows.Point point_0)
-	{
-		if (ucDrawingInputControlBase_0 == null || CurrentAppMode != CommonEnums.eApplicationMode.CAD || !DrawingInputControlHelper.CanShowDrawingInputControl(cadCanvas.CurrentCommand))
-		{
-			return;
-		}
-		point_0 = ToWpfPoint(cadCanvasDx.PointToScreen(new Avalonia.Point(point_0.X, 0.0 - point_0.Y)));
-		int num = 10;
-		SteelsCAM.DrawingGeometry.RectangleF rectangleF = SteelsCAM.DrawingGeometry.RectangleF.Null;
-		double actualHeight = ucDrawingInputControlBase_0.ActualHeight;
-		double actualWidth = ucDrawingInputControlBase_0.ActualWidth;
-		double actualWidth2 = cadCanvasDxHost.ActualWidth;
-		switch (drawingInputControlLocation_0)
-		{
-		case CommonEnums.DrawingInputControlLocation.LeftTopCorner:
-			if (new SteelsCAM.DrawingGeometry.RectangleF(0.0, 0.0, actualWidth + (double)num, actualHeight + (double)num).ContainsInPrecision(point_0.X, point_0.Y, 1))
-			{
-				drawingInputControlLocation_0 = CommonEnums.DrawingInputControlLocation.RightTopCorner;
-				drawingInputControlPopup.HorizontalOffset = actualWidth2 - actualWidth;
-			}
-			break;
-		case CommonEnums.DrawingInputControlLocation.RightTopCorner:
-			if (new SteelsCAM.DrawingGeometry.RectangleF(actualWidth2 - actualWidth - (double)num, 0.0, actualWidth, actualHeight + (double)num).ContainsInPrecision(point_0.X, point_0.Y, 1))
-			{
-				drawingInputControlLocation_0 = CommonEnums.DrawingInputControlLocation.LeftTopCorner;
-				drawingInputControlPopup.HorizontalOffset -= drawingInputControlPopup.HorizontalOffset;
-			}
-			break;
-		}
-		ucDrawingInputControlBase_0.Visibility = Visibility.Visible;
+		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD
+			&& DrawingInputControlHelper.CanShowDrawingInputControl(cadCanvas.CurrentCommand))
+			cadCanvasDx.PositionDrawingInput(point);
 	}
 
 	private void method_285()
 	{
+		if (ucDrawingInputControlBase_0 == null)
+			return;
 		ucDrawingInputControlBase_0 = null;
-		drawingInputControlPopup.IsOpen = false;
-		drawingInputControlPopup.IsInUse = false;
-		drawingInputControlPopup.Child = null;
+		cadCanvasDx.SetDrawingInput(null);
 	}
 
 	private void method_286(SteelsCAM.CadCam.Command.ICommand icommand_0)
@@ -10001,196 +9283,25 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		}
 	}
 
-	private void method_287()
-	{
-		if (ucDrawingInputControlBase_0 != null)
-		{
-			if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
-			{
-				ucDrawingInputControlBase_0.Visibility = Visibility.Visible;
-			}
-			else
-			{
-				ucDrawingInputControlBase_0.Visibility = Visibility.Collapsed;
-			}
-		}
-	}
-
 	private void btnZoomWindowZoomIn_Click(object sender, RoutedEventArgs e)
 	{
-		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
-		{
-			var point = cadCanvasDx.PointToScreen(new Avalonia.Point(cadCanvasDx.LastMouseWheelPoint.X, cadCanvasDx.LastMouseWheelPoint.Y));
-			cadCanvasDx.Zoom((float)point.X, (float)point.Y);
-		}
-		else if (CurrentAppMode != CommonEnums.eApplicationMode.CAM && CurrentAppMode != CommonEnums.eApplicationMode.PipeCam)
-		{
-			ZoomControl zoomControl = ((CurrentAppMode == CommonEnums.eApplicationMode.CAD) ? this.zoomControl : CamZoomControl);
-			method_289(zoomControl, bool_6: true);
-			double num = zoomControl.ScaleByFactor * 100.0 * zoomControl.MeasurementFactor;
-			if (!(zoomControl.ZoomPercentage >= 5000.0))
-			{
-				zoomControl.ZoomPercentage += num;
-			}
-		}
-		else
-		{
-			var point2 = camCanvasDx.PointToScreen(new Avalonia.Point(camCanvasDx.LastMouseWheelPoint.X, camCanvasDx.LastMouseWheelPoint.Y));
-			camCanvasDx.Zoom((float)point2.X, (float)point2.Y);
-		}
+		WPFCanvasDirect2D surface = CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvasDx : camCanvasDx;
+		surface.ZoomAt(surface.LastMouseWheelPoint, zoomIn: true);
 	}
 
 	private void btnZoomWindowZoomOut_Click(object sender, RoutedEventArgs e)
 	{
-		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
-		{
-			var point = cadCanvasDx.PointToScreen(new Avalonia.Point(cadCanvasDx.LastMouseWheelPoint.X, cadCanvasDx.LastMouseWheelPoint.Y));
-			cadCanvasDx.Zoom((float)point.X, (float)point.Y, -40f);
-		}
-		else if (CurrentAppMode != CommonEnums.eApplicationMode.CAM && CurrentAppMode != CommonEnums.eApplicationMode.PipeCam)
-		{
-			ZoomControl zoomControl = ((CurrentAppMode == CommonEnums.eApplicationMode.CAD) ? this.zoomControl : CamZoomControl);
-			method_289(zoomControl, bool_6: false);
-			double num = zoomControl.ScaleByFactor * 100.0 * zoomControl.MeasurementFactor;
-			if (!(zoomControl.ZoomPercentage <= num))
-			{
-				zoomControl.ZoomPercentage -= num;
-			}
-		}
-		else
-		{
-			var point2 = camCanvasDx.PointToScreen(new Avalonia.Point(camCanvasDx.LastMouseWheelPoint.X, camCanvasDx.LastMouseWheelPoint.Y));
-			camCanvasDx.Zoom((float)point2.X, (float)point2.Y, -40f);
-		}
-	}
-
-	private bool method_288()
-	{
-		if (!Keyboard.IsKeyDown(Key.LeftCtrl))
-		{
-			return Keyboard.IsKeyDown(Key.RightCtrl);
-		}
-		return true;
-	}
-
-	private void method_289(ZoomControl zoomControl_0, bool bool_6)
-	{
-		int zoomFactor = zoomControl_0.ZoomCanvas.ConfigurationSettings.ZoomFactor;
-		Stack<double> stack = ((CurrentAppMode == CommonEnums.eApplicationMode.CAD) ? stack_0 : stack_2);
-		Stack<double> stack2 = ((CurrentAppMode == CommonEnums.eApplicationMode.CAD) ? stack_1 : stack_3);
-		if (method_288())
-		{
-			bool_4 = true;
-			zoomControl_0.ScaleByFactor = 0.05;
-			return;
-		}
-		if (bool_6)
-		{
-			if (stack.Count > 0)
-			{
-				zoomControl_0.ScaleByFactor = stack.Pop();
-			}
-			else if (stack2.Count == 0)
-			{
-				stack2.Push(zoomControl_0.ScaleByFactor);
-			}
-			else if (zoomControl_0.Zoom < zoomControl_0.MaxZoom)
-			{
-				double num = zoomControl_0.ScaleByFactor;
-				if (bool_4)
-				{
-					num = stack2.First();
-				}
-				double num2 = num + num * (double)zoomFactor / 100.0;
-				if (num2 > zoomControl_0.MaxZoom)
-				{
-					num2 = zoomControl_0.MaxZoom;
-				}
-				zoomControl_0.ScaleByFactor = num2;
-				stack2.Push(zoomControl_0.ScaleByFactor);
-			}
-		}
-		else if (stack2.Count > 0)
-		{
-			zoomControl_0.ScaleByFactor = stack2.Pop();
-		}
-		else if (stack.Count == 0)
-		{
-			stack.Push(zoomControl_0.ScaleByFactor);
-		}
-		else if (zoomControl_0.Zoom > zoomControl_0.MinZoom)
-		{
-			double num3 = zoomControl_0.ScaleByFactor;
-			if (bool_4)
-			{
-				num3 = stack.First();
-			}
-			double num4 = num3 + num3 * (double)zoomFactor / 100.0;
-			if (num4 < zoomControl_0.MinZoom)
-			{
-				num4 = zoomControl_0.MinZoom;
-			}
-			zoomControl_0.ScaleByFactor = num4;
-			stack.Push(zoomControl_0.ScaleByFactor);
-		}
-		bool_4 = false;
-	}
-
-	private void method_290(ZoomControl zoomControl_0, int int_1)
-	{
-		bool bool_ = method_291(int_1, zoomControl_0.ZoomCanvas.ConfigurationSettings.IsReverseZoom);
-		method_289(zoomControl_0, bool_);
-	}
-
-	private bool method_291(int int_1, bool bool_6)
-	{
-		bool flag = int_1 < 0;
-		if (bool_6)
-		{
-			return !flag;
-		}
-		return flag;
-	}
-
-	private void method_292()
-	{
-		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
-		{
-			if (stack_0.Count > 0)
-			{
-				zoomControl.ScaleByFactor = stack_0.Last();
-			}
-			else if (stack_1.Count > 0)
-			{
-				zoomControl.ScaleByFactor = stack_1.Last();
-			}
-			stack_0.Clear();
-			stack_1.Clear();
-		}
-		else
-		{
-			if (stack_2.Count > 0)
-			{
-				CamZoomControl.ScaleByFactor = stack_2.Last();
-			}
-			else if (stack_3.Count > 0)
-			{
-				CamZoomControl.ScaleByFactor = stack_3.Last();
-			}
-			stack_2.Clear();
-			stack_3.Clear();
-		}
+		WPFCanvasDirect2D surface = CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvasDx : camCanvasDx;
+		surface.ZoomAt(surface.LastMouseWheelPoint, zoomIn: false);
 	}
 
 	private void method_294(object sender, MouseButtonEventArgs e)
 	{
-		method_297(bool_6: true);
 		CanvasDirect2D.DisableResizing();
 	}
 
 	private void method_295(object sender, DragCompletedEventArgs e)
 	{
-		method_297(bool_6: false);
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
 			CanvasDirect2D.EnableResizing(cadCanvasDx.CanvasD2D);
@@ -10203,20 +9314,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		}
 	}
 
-
-	private void method_297(bool bool_6)
-	{
-		try
-		{
-			bool isHitTestVisible = !bool_6;
-			zoomControl.IsHitTestVisible = isHitTestVisible;
-			CamZoomControl.IsHitTestVisible = isHitTestVisible;
-		}
-		catch (Exception exception_)
-		{
-			ExceptionHelper.LogError(exception_);
-		}
-	}
 
 	private void method_298(CommonEnums.eFlipType eFlipType_0)
 	{
@@ -10304,29 +9401,8 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void method_304()
 	{
-		if (method_306())
-		{
-			imageOpacityPopup.IsOpen = true;
-			imageOpacityPopup.IsInUse = true;
-			ucImageOpacity.Visibility = Visibility.Visible;
-		}
-		else
-		{
-			imageOpacityPopup.IsOpen = false;
-			imageOpacityPopup.IsInUse = false;
-			ucImageOpacity.Visibility = Visibility.Collapsed;
-		}
+		ucImageOpacity.IsVisible = method_306();
 		method_307();
-	}
-
-	private void method_305()
-	{
-		if (imageOpacityPopup.IsOpen && imageOpacityPopup.Child != null && imageOpacityPopup.PlacementTarget is FrameworkElement frameworkElement)
-		{
-			FrameworkElement frameworkElement2 = imageOpacityPopup.Child as FrameworkElement;
-			imageOpacityPopup.HorizontalOffset = frameworkElement.ActualWidth - frameworkElement2.ActualWidth;
-			imageOpacityPopup.VerticalOffset = frameworkElement.ActualHeight - frameworkElement2.ActualHeight;
-		}
 	}
 
 	private bool method_306()
@@ -10348,7 +9424,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void method_307()
 	{
-		if (ucImageOpacity.Visibility != Visibility.Collapsed)
+		if (ucImageOpacity.IsVisible)
 		{
 			ImageTool imageTool = cadCanvas.DataModel.SelectedObjects.OfType<ImageTool>().FirstOrDefault();
 			if (imageTool != null)
@@ -10397,11 +9473,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		}
 	}
 
-	private void ucImageOpacity_SizeChanged(object sender, SizeChangedEventArgs e)
-	{
-		method_305();
-	}
-
 	private void method_311(PersistToggleButton persistToggleButton_1)
 	{
 		persistToggleButton_0 = persistToggleButton_1;
@@ -10412,93 +9483,12 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		ApplyResponsiveCommandLayout(e.NewSize.Width);
 		if (e.WidthChanged)
 			ribbonMain1?.SetCompact(e.NewSize.Width < 420);
-		if (!IsLoaded || IsPipeWorkspaceSelected)
-		{
-			return;
-		}
-		System.Windows.Point point_ = ToWpfPoint(cadCanvasDx.PointFromScreen(new Avalonia.Point(cadCanvasDxHost.ActualWidth / 2.0, cadCanvasDxHost.ActualHeight / 2.0)));
-		point_.Y = 0.0 - point_.Y;
-		method_284(point_);
-		method_305();
 	}
 
 	private void MainWindow1_StateChanged(object sender, EventArgs e)
 	{
-		if (!IsLoaded)
-		{
-			return;
-		}
-		if (IsPipeWorkspaceSelected)
-		{
-			if (WindowState != WindowState.Minimized)
-			{
-				UseOpaquePipeClientArea();
-			}
-			return;
-		}
-		IEnumerable<BasePopup> enumerable = method_315();
-		if (enumerable.IsNullOrEmpty())
-		{
-			return;
-		}
-		foreach (BasePopup item in enumerable)
-		{
-			item.OnWindowStateChanged(WindowState);
-		}
-	}
-
-	private void method_312(bool bool_6, BusyIndicatorPopup busyIndicatorPopup_0)
-	{
-		if (!IsPipeWorkspaceSelected && busyIndicatorPopup_0 != null && busyIndicatorPopup_0.Child != null && busyIndicatorPopup_0.IsInUse)
-		{
-			method_313(bool_6, busyIndicatorPopup_0);
-		}
-	}
-
-	private void method_313(bool bool_6, Popup popup_0)
-	{
-		popup_0.SetCurrentValue(Popup.IsOpenProperty, bool_6);
-		if (popup_0.IsOpen)
-		{
-			popup_0.Child.Focus();
-		}
-	}
-
-	private void method_314()
-	{
-		if (!IsLoaded || IsPipeWorkspaceSelected)
-		{
-			return;
-		}
-		IEnumerable<BasePopup> enumerable = method_315();
-		if (enumerable.IsNullOrEmpty())
-		{
-			return;
-		}
-		foreach (BasePopup item in enumerable)
-		{
-			if (item.IsEligible())
-			{
-				if (!item.IsOpen)
-				{
-					item.SetCurrentValue(Popup.IsOpenProperty, true);
-					item.Child.Focus();
-				}
-			}
-			else if (item.IsOpen)
-			{
-				item.SetCurrentValue(Popup.IsOpenProperty, false);
-			}
-		}
-	}
-
-	private IEnumerable<BasePopup> method_315()
-	{
-		if (ienumerable_0.IsNullOrEmpty())
-		{
-			ienumerable_0 = WPFCommon.GetTypedChild<BasePopup>(this);
-		}
-		return ienumerable_0;
+		if (IsLoaded && IsPipeWorkspaceSelected && WindowState != WindowState.Minimized)
+			UseOpaquePipeClientArea();
 	}
 
 	private void method_316(CommonEnums.eApplicationMode eApplicationMode_0)
@@ -10637,13 +9627,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 	}
 
 	[CompilerGenerated]
-	private void method_329()
-	{
-		cadBusyIndicator.IsBusy = false;
-		cadBusyIndicator.ProgressPercentage = 0.0;
-	}
-
-	[CompilerGenerated]
 	private void method_330(double double_5, string string_1, string string_2)
 	{
 		if (!string.IsNullOrEmpty(string_1))
@@ -10659,7 +9642,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 	[CompilerGenerated]
 	private void method_331(NestingTaskContext.NestingCompletedEventArgument nestingCompletedEventArgument_0)
 	{
-		cadBusyIndicator.Dispatcher.EnsureUIThread(() =>
+		Dispatcher.EnsureUIThread(() =>
 		{
 			ibusyIndicator_0.IsBusy = false;
 		});
@@ -10708,7 +9691,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 	[CompilerGenerated]
 	private void method_336(NestingTaskContext.NestingCompletedEventArgument nestingCompletedEventArgument_0)
 	{
-		cadBusyIndicator.Dispatcher.EnsureUIThread(() =>
+		Dispatcher.EnsureUIThread(() =>
 		{
 			ibusyIndicator_0.IsBusy = false;
 		});
@@ -10751,7 +9734,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 	[CompilerGenerated]
 	private void method_340(NestingTaskContext.NestingCompletedEventArgument nestingCompletedEventArgument_0)
 	{
-		cadBusyIndicator.Dispatcher.EnsureUIThread(() =>
+		Dispatcher.EnsureUIThread(() =>
 		{
 			ibusyIndicator_0.IsBusy = false;
 		});

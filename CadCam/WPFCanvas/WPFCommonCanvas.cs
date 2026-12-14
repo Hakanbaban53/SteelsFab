@@ -20,12 +20,12 @@ using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ExceptionHandling;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCustomControlsLib.RulerControl;
-using SteelsCAM.CadCam.WPFCustomControlsLib.ZoomControl;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
 using SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base;
 using SteelsCAM.CommonResources;
 using SteelsCAM.DrawingGeometry;
+using DrawingKey = Avalonia.Input.Key;
+using DrawingKeyModifiers = Avalonia.Input.KeyModifiers;
 
 namespace SteelsCAM.CadCam.WPFCanvas;
 
@@ -33,25 +33,16 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 {
 	public delegate void MouseLeftButtonUpCallBackDelegate();
 
-	public delegate void DelegateShowCursorImage(CommonEnums.eApplicationMode eApplicationMode_0, System.Windows.Point point_0, string string_0 = "");
-
-	public delegate void DelegateHideCursorImage();
-
-	public delegate void DelegateSetCursorImage(CommonEnums.CursorType cursorType_0);
-
-	public delegate void DelegateHideCursorToolTip();
-
 	public delegate void DelegateSetDrawingInputControl(CommonEnums.eShape eShape_0, CommonEnums.eCommandType eCommandType_0, CommandEnums.CommandStatusExtended commandStatusExtended_0);
 
 	public delegate void DelegateSetOtherInputControl(CommonEnums.eCommandType eCommandType_0, CommandEnums.CommandStatusExtended commandStatusExtended_0);
 
 	public delegate UcDrawingInputControlBase DelegateGetDrawingInputControl();
 
-	public delegate void DelegateShowDrawingInputControl(System.Windows.Point point_0);
+	public delegate void DelegateShowDrawingInputControl(UnitPoint point_0);
 
 	public delegate void DelegateHideDrawingInputControl();
 
-	public delegate void DelOnKeyDown(System.Windows.Input.KeyEventArgs keyEventArgs_0);
 
 	public delegate void DelOnMouseWhell(System.Windows.Input.MouseEventArgs mouseEventArgs_0);
 
@@ -223,14 +214,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 
 	public static readonly DependencyProperty OriginPointProperty = DependencyProperty.Register("OriginPoint", typeof(UnitPoint), typeof(WPFCommonCanvas), new FrameworkPropertyMetadata(new UnitPoint(0.0, 0.0), FrameworkPropertyMetadataOptions.AffectsRender));
 
-	public DelegateShowCursorImage ShowCursorImage;
-
-	public DelegateHideCursorImage HideCursorImage;
-
-	public DelegateSetCursorImage SetCursorImage;
-
-	public DelegateHideCursorToolTip HideCursorToolTip;
-
 	public DelegateSetDrawingInputControl SetDrawingInputControl;
 
 	public DelegateSetOtherInputControl SetOtherInputControl;
@@ -297,7 +280,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 
 	public System.Windows.Size MCanvasSize = new System.Windows.Size(0.0, 0.0);
 
-	public DelOnKeyDown CallKeyDown;
 
 	public DelOnMouseWhell CallMouseWhell;
 
@@ -344,9 +326,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 
 	[CompilerGenerated]
 	private SteelsCAM.DrawingGeometry.RectangleF rectangleF_0;
-
-	[CompilerGenerated]
-	private CancellationToken cancellationToken_0;
 
 	[CompilerGenerated]
 	private SteelsCAM.DrawingGeometry.RectangleF rectangleF_1;
@@ -731,19 +710,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		}
 	}
 
-	public CancellationToken CancellationToken
-	{
-		[CompilerGenerated]
-		get
-		{
-			return cancellationToken_0;
-		}
-		[CompilerGenerated]
-		set
-		{
-			cancellationToken_0 = value;
-		}
-	}
+	public CancellationToken CancellationToken { get; set; }
 
 	public SteelsCAM.DrawingGeometry.RectangleF CanvasRectangle
 	{
@@ -913,7 +880,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 
 	public WPFCommonCanvas()
 	{
-		CallKeyDown = OnKeyDown;
 		CurrentUICulture = Thread.CurrentThread.CurrentUICulture;
 		string_2 = GetUIMessage("DEFAULT_FILE_NAME");
 		MCoOrdinateSystem = new CoOrdinateHelper(this);
@@ -3481,9 +3447,9 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 				unitPoint_ = method_38(unitPoint_);
 				MousePoint = unitPoint_;
 				CurrentCommand.Execute(MousePoint, CommandEnums.CommandSenderType.MouseMove);
-				if (HideCursorToolTip != null && !DataModel.SnapPointLayer.Objects.Any((IDrawObject idrawObject_0) => idrawObject_0.IsMouseHover))
+				if (!DataModel.SnapPointLayer.Objects.Any((IDrawObject idrawObject_0) => idrawObject_0.IsMouseHover))
 				{
-					HideCursorToolTip();
+					DirectXCanvas?.HideCursorToolTip();
 				}
 				method_40();
 			}
@@ -3601,11 +3567,18 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 	protected override void OnKeyUp(System.Windows.Input.KeyEventArgs e)
 	{
 		base.OnKeyUp(e);
-		if ((e.Key == Key.LeftCtrl || e.Key == Key.RightCtrl) && this is WPFCadCanvas && ConfigurationSettings.IsCrossHairLinesVisible)
+		HandleDrawingKeyUp(ToDrawingKey(e.Key));
+	}
+
+	internal void HandleDrawingKeyUp(DrawingKey key)
+	{
+		if (key is not (DrawingKey.LeftCtrl or DrawingKey.RightCtrl))
+			return;
+		if (this is WPFCadCanvas && ConfigurationSettings.IsCrossHairLinesVisible)
 		{
 			DoInvalidate();
 		}
-		if (CurrentCommand is SelectCommand && this is WPFCamCanvas && (e.Key == Key.LeftCtrl || e.Key == Key.RightCtrl) && DataModel.SelectedCount > 0)
+		if (CurrentCommand is SelectCommand && this is WPFCamCanvas && DataModel.SelectedCount > 0)
 		{
 			SelectCommand selectCommand = CurrentCommand as SelectCommand;
 			if ((this as WPFCamCanvas).IsBevelEdgeSelectionModeOn && selectCommand != null && selectCommand.ParentCommand == null)
@@ -3625,7 +3598,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		}
 	}
 
-	private bool method_31(Key key_0)
+	private bool method_31(DrawingKey key_0)
 	{
 		List<IDrawObject> list = DataModel.SelectedObjects.ToList();
 		if (list.Count == 0)
@@ -3641,16 +3614,16 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		{
 		default:
 			return false;
-		case Key.Left:
+		case DrawingKey.Left:
 			double_ = 0.0 - num;
 			break;
-		case Key.Up:
+		case DrawingKey.Up:
 			double_2 = num;
 			break;
-		case Key.Right:
+		case DrawingKey.Right:
 			double_ = num;
 			break;
-		case Key.Down:
+		case DrawingKey.Down:
 			double_2 = 0.0 - num;
 			break;
 		}
@@ -3676,22 +3649,60 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 	protected override void OnKeyDown(System.Windows.Input.KeyEventArgs e)
 	{
 		base.OnKeyDown(e);
-		if ((!(CurrentCommand is DrawCommand) || (MCurrentShape != CommonEnums.eShape.PolyLine && MCurrentShape != CommonEnums.eShape.PolyBezierCurve && MCurrentShape != CommonEnums.eShape.Spline)) && CurrentCommand is MoveCommand && Keyboard.Modifiers == ModifierKeys.Control)
+		var key = ToDrawingKey(e.Key == Key.System ? e.SystemKey : e.Key);
+		var modifiers = DrawingKeyModifiers.None;
+		if (Keyboard.Modifiers.HasFlag(ModifierKeys.Control))
+			modifiers |= DrawingKeyModifiers.Control;
+		if (Keyboard.Modifiers.HasFlag(ModifierKeys.Shift))
+			modifiers |= DrawingKeyModifiers.Shift;
+		if (Keyboard.Modifiers.HasFlag(ModifierKeys.Alt))
+			modifiers |= DrawingKeyModifiers.Alt;
+		if (Keyboard.Modifiers.HasFlag(ModifierKeys.Windows))
+			modifiers |= DrawingKeyModifiers.Meta;
+
+		if (e.Key == Key.System)
+		{
+			HandleDrawingKeyDown(e.SystemKey == Key.F10 ? DrawingKey.F10 : DrawingKey.None, modifiers);
+			e.Handled = true;
+			return;
+		}
+		e.Handled |= HandleDrawingKeyDown(key, modifiers);
+	}
+
+	private static DrawingKey ToDrawingKey(Key key) => key switch
+	{
+		Key.Escape => DrawingKey.Escape,
+		Key.Return => DrawingKey.Enter,
+		Key.A => DrawingKey.A,
+		Key.D => DrawingKey.D,
+		Key.End => DrawingKey.End,
+		Key.Home => DrawingKey.Home,
+		Key.Left => DrawingKey.Left,
+		Key.Up => DrawingKey.Up,
+		Key.Right => DrawingKey.Right,
+		Key.Down => DrawingKey.Down,
+		Key.Delete => DrawingKey.Delete,
+		Key.LeftShift => DrawingKey.LeftShift,
+		Key.RightShift => DrawingKey.RightShift,
+		Key.LeftCtrl => DrawingKey.LeftCtrl,
+		Key.RightCtrl => DrawingKey.RightCtrl,
+		Key.F8 => DrawingKey.F8,
+		Key.F9 => DrawingKey.F9,
+		_ => DrawingKey.None
+	};
+
+	internal bool HandleDrawingKeyDown(DrawingKey key, DrawingKeyModifiers modifiers)
+	{
+		if ((!(CurrentCommand is DrawCommand) || (MCurrentShape != CommonEnums.eShape.PolyLine && MCurrentShape != CommonEnums.eShape.PolyBezierCurve && MCurrentShape != CommonEnums.eShape.Spline)) && CurrentCommand is MoveCommand && modifiers == DrawingKeyModifiers.Control)
 		{
 			SetCommand(new SelectCommand());
 			CurrentCommand.Execute();
 		}
-		switch (e.Key)
+		switch (key)
 		{
-		case Key.Escape:
-			if (HideCursorImage != null)
-			{
-				HideCursorImage();
-			}
-			if (HideCursorToolTip != null)
-			{
-				HideCursorToolTip();
-			}
+		case DrawingKey.Escape:
+			DirectXCanvas?.HideCursorImage();
+			DirectXCanvas?.HideCursorToolTip();
 			if (HideDrawingInputControl != null)
 			{
 				HideDrawingInputControl();
@@ -3709,26 +3720,26 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 			SetCurrentOperationStatus(CommonEnums.eOperationStatus.None);
 			Focus();
 			EnableMouseMove();
-			e.Handled = true;
-			break;
-		case Key.Return:
+			return true;
+		case DrawingKey.Enter:
+			bool completedRemnant = false;
 			if (!(CurrentCommand is TrimCommand) && !(CurrentCommand is ExtendCommand))
 			{
 				if (this is WPFCamCanvas && CurrentCommand is RemnantCommand)
 				{
 					RemnantCommand remnantCommand = CurrentCommand as RemnantCommand;
 					remnantCommand.CompleteCurrentRemnant();
-					e.Handled = true;
+					completedRemnant = true;
 				}
-				CurrentCommand.Execute(MousePoint, CommandEnums.KeySenderType.KeyDown, e.Key);
+				CurrentCommand.Execute(MousePoint, CommandEnums.KeySenderType.KeyDown, key);
 			}
 			else
 			{
 				CurrentCommand.Execute();
 			}
-			break;
-		case Key.A:
-			if (Keyboard.Modifiers != ModifierKeys.Control)
+			return completedRemnant;
+		case DrawingKey.A:
+			if (modifiers != DrawingKeyModifiers.Control)
 			{
 				break;
 			}
@@ -3747,59 +3758,50 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 				}
 				DoInvalidate();
 			}
-			e.Handled = true;
-			break;
-		case Key.End:
+			return true;
+		case DrawingKey.End:
 			RotateShapesOnKeyPress(isReverseRotate: true);
-			e.Handled = true;
-			break;
-		case Key.Home:
+			return true;
+		case DrawingKey.Home:
 			RotateShapesOnKeyPress(isReverseRotate: false);
-			e.Handled = true;
-			break;
-		case Key.Left:
-		case Key.Up:
-		case Key.Right:
-		case Key.Down:
-			e.Handled = method_31(e.Key);
-			break;
-		case Key.Delete:
+			return true;
+		case DrawingKey.Left:
+		case DrawingKey.Up:
+		case DrawingKey.Right:
+		case DrawingKey.Down:
+			return method_31(key);
+		case DrawingKey.Delete:
 		{
 			DeleteCommand deleteCommand = new DeleteCommand();
 			deleteCommand.OnManualNestingPartRemoved += eventHandler_0;
 			SetCommand(deleteCommand);
 			CurrentCommand.Execute();
 			SetCommand(new NoneCommand());
-			e.Handled = true;
-			break;
+			return true;
 		}
-		case Key.D:
-			if (Keyboard.Modifiers == ModifierKeys.Control)
+		case DrawingKey.D:
+			if (modifiers == DrawingKeyModifiers.Control)
 			{
 				if (CurrentCommand is TrimExtendCommand)
 				{
 					SetCurrentOperationStatus(CommandEnums.CommandStatus.TrimCompleted);
 					SetCommand(new NoneCommand());
-					e.Handled = true;
+					return true;
 				}
 				else if (CurrentCommand is LineToArcCommand)
 				{
 					SetCurrentOperationStatus(CommandEnums.CommandStatus.LineToArcSelectionDone);
 					SetCommand(new NoneCommand());
-					e.Handled = true;
+					return true;
 				}
 			}
 			break;
-		case Key.System:
-			if (e.SystemKey == Key.F10)
-			{
-				TemporaryTrackSnapPointHelper.smethod_8(this);
-				(CurrentCommand as BaseCommand).ShowCommandStatus();
-			}
-			e.Handled = true;
-			break;
-		case Key.LeftShift:
-		case Key.RightShift:
+		case DrawingKey.F10:
+			TemporaryTrackSnapPointHelper.smethod_8(this);
+			(CurrentCommand as BaseCommand).ShowCommandStatus();
+			return true;
+		case DrawingKey.LeftShift:
+		case DrawingKey.RightShift:
 			if (this is WPFCadCanvas)
 			{
 				CanRotateWithInterval = !CanRotateWithInterval;
@@ -3809,17 +3811,16 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 					TemporaryTrackSnapPointHelper.smethod_1(this, SnapPoint, MousePoint);
 				}
 			}
-			e.Handled = true;
-			break;
-		case Key.LeftCtrl:
-		case Key.RightCtrl:
+			return true;
+		case DrawingKey.LeftCtrl:
+		case DrawingKey.RightCtrl:
 			if (this is WPFCadCanvas cadCanvas && ConfigurationSettings.IsCrossHairLinesVisible)
 			{
 				TemporaryTrackSnapPointHelper.InitializeCursorCrossHairLines(cadCanvas);
 				DoInvalidate();
 			}
 			break;
-		case Key.F8:
+		case DrawingKey.F8:
 			if (this is WPFCadCanvas)
 			{
 				CanDrawStraight = !CanDrawStraight;
@@ -3829,13 +3830,12 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 			{
 				CanDrawStraight = !CanDrawStraight;
 			}
-			e.Handled = true;
-			break;
-		case Key.F9:
+			return true;
+		case DrawingKey.F9:
 			TemporaryTrackSnapPointHelper.smethod_0(this);
-			e.Handled = true;
-			break;
+			return true;
 		}
+		return false;
 	}
 
 	public System.Drawing.SizeF GetMCanvasSizeInSizeF()
@@ -4154,10 +4154,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		if (isnapPoint_2 != null && isnapPoint_2.IsAcquired)
 		{
 			isnapPoint_2.IsAcquired = false;
-			if (HideCursorImage != null)
-			{
-				HideCursorImage();
-			}
+			DirectXCanvas?.HideCursorImage();
 		}
 	}
 
@@ -4249,10 +4246,10 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		unitPoint_1 = SnapPoint.SnapPoint;
 		if (flag)
 		{
-			if (ShowCursorImage != null)
+			if (DirectXCanvas != null)
 			{
 				SnapPoint.IsAcquired = true;
-				ShowCursorImage(eApplicationMode, SnapPoint.SnapPoint.DrawingPoint, SnapPoint.Text);
+				DirectXCanvas.ShowCursorImage(SnapPoint.SnapPoint, SnapPoint.Text);
 			}
 			if (eApplicationMode == CommonEnums.eApplicationMode.CAD && method_37())
 			{
@@ -4368,42 +4365,15 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		{
 			OriginPoint = unitPoint_1;
 			if (DirectXCanvas is WPFCamCanvasDirect2D camSurface)
-			{
 				camSurface.SetRulerOrigin(unitPoint_1);
-				return;
-			}
-			FixSizedRulerControlV7 attachedRuler = GetAttachedRuler(enumOrientation.orHorizontal);
-			if (attachedRuler != null)
-			{
-				FixSizedRulerControlV7 attachedRuler2 = GetAttachedRuler(enumOrientation.orVertical);
-				if (attachedRuler2 != null)
-				{
-					attachedRuler.OriginOffset = unitPoint_1.X;
-					attachedRuler2.OriginOffset = unitPoint_1.Y;
-				}
-			}
 		});
-	}
-
-	public virtual FixSizedRulerControlV7 GetAttachedRuler(enumOrientation type)
-	{
-		ZoomControl typedParent = WPFCommon.GetTypedParent<ZoomControl>(this);
-		if (typedParent == null)
-		{
-			return null;
-		}
-		if (type == enumOrientation.orHorizontal)
-		{
-			return typedParent.LeftRuler as FixSizedRulerControlV7;
-		}
-		return typedParent.BottomRuler as FixSizedRulerControlV7;
 	}
 
 	private void method_40()
 	{
 		if (ShowDrawingInputControl != null && SnapPoint != null)
 		{
-			ShowDrawingInputControl(SnapPoint.SnapPoint.DrawingPoint);
+			ShowDrawingInputControl(SnapPoint.SnapPoint);
 		}
 		else if (HideDrawingInputControl != null)
 		{

@@ -5,7 +5,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
@@ -89,9 +88,9 @@ public partial class PolyLineTool : IDrawObject
 		SteelsCAM.CadCam.WPFCanvas.Display.QuickDrawPolyLine(PolyLineParam.PolylinePoints.Select((UnitPoint unitPoint_0) => unitPoint_0.DrawingPoint));
 	}
 
-	public override void OnKeyDown(ICanvas canvas, KeyEventArgs e)
+	public override void OnKeyDown(ICanvas canvas, Avalonia.Input.Key key)
 	{
-		if (e.KeyCode == Keys.Return)
+		if (key == Avalonia.Input.Key.Enter)
 		{
 			IsSelected = false;
 			PolyLineParam.PolylinePoints.RemoveAt(PolyLineParam.PolylinePoints.Count - 1);

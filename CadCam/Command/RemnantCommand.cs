@@ -717,7 +717,7 @@ public class RemnantCommand : BaseCommand
 		{
 			return;
 		}
-		camCanvas.RemnantShape.OnKeyDown(camCanvas, new KeyEventArgs(Keys.Return));
+		camCanvas.RemnantShape.OnKeyDown(camCanvas, Avalonia.Input.Key.Enter);
 		if (!RemnantHelper.smethod_38(camCanvas.RemnantShape))
 		{
 			camCanvas.RemnantShape = null;

@@ -49,6 +49,8 @@ internal sealed class WpfAvaloniaHost : HwndHost
 			root = view;
 			if (sizeToContent)
 				InvalidateMeasure();
+			if (content is WPFCadCanvasDirect2D)
+				ComponentDispatcher.ThreadFilterMessage += ForwardCanvasEditorKey;
 			return new HandleRef(this, handle);
 		}
 		catch
@@ -70,10 +72,50 @@ internal sealed class WpfAvaloniaHost : HwndHost
 
 	protected override void DestroyWindowCore(HandleRef window)
 	{
+		if (content is WPFCadCanvasDirect2D)
+			ComponentDispatcher.ThreadFilterMessage -= ForwardCanvasEditorKey;
 		root.StopRendering();
 		root.Content = null;
 		root.Dispose();
 		root = null;
+	}
+
+	internal void FocusDrawingInput()
+	{
+		if (Handle != IntPtr.Zero && content is WPFCadCanvasDirect2D cad
+			&& cad.DrawingInputControl is { IsEffectivelyVisible: true } input)
+		{
+			SetFocus(Handle);
+			input.FocusInput();
+		}
+	}
+
+	private void ForwardCanvasEditorKey(ref MSG message, ref bool handled)
+	{
+		const int keyDown = 0x0100;
+		const int keyUp = 0x0101;
+		if (handled || message.hwnd != Handle || message.message is not (keyDown or keyUp)
+			|| content is not WPFCadCanvasDirect2D cad
+			|| root?.FocusManager?.GetFocusedElement() is not Control focused)
+			return;
+
+		if (cad.DrawingInputControl is { } input && input.IsVisualAncestorOf(focused))
+		{
+			if (!TranslateAcceleratorCore(ref message, Keyboard.Modifiers))
+			{
+				TranslateMessage(ref message);
+				DispatchMessage(ref message);
+			}
+			handled = true;
+		}
+		else if (Keyboard.Modifiers == ModifierKeys.None && cad.ImageOpacityControl.IsVisualAncestorOf(focused)
+			&& KeyInterop.KeyFromVirtualKey(message.wParam.ToInt32()) is Key.Left or Key.Right or Key.Up or Key.Down
+			or Key.PageUp or Key.PageDown or Key.Home or Key.End or Key.Space or Key.Enter)
+		{
+			// Deliver the key before the WPF window routes it to CAD commands.
+			DispatchMessage(ref message);
+			handled = true;
+		}
 	}
 
 	protected override bool TranslateAcceleratorCore(ref MSG message, ModifierKeys modifiers)
@@ -155,6 +197,9 @@ internal sealed class WpfAvaloniaHost : HwndHost
 
 	[DllImport("user32.dll", EntryPoint = "DispatchMessageW")]
 	private static extern IntPtr DispatchMessage(ref MSG message);
+
+	[DllImport("user32.dll")]
+	private static extern bool TranslateMessage(ref MSG message);
 
 	[DllImport("ole32.dll")]
 	private static extern int RevokeDragDrop(IntPtr handle);

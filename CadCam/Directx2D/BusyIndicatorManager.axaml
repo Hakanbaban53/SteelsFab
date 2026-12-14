@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SteelsCAM.CadCam.Directx2D.BusyIndicatorManager"
+             ClipToBounds="True" IsVisible="False">
+  <Grid>
+    <Border Background="{DynamicResource ThemeWindow}" Opacity="0.38" />
+    <Border Name="ProgressCard" Background="{DynamicResource ThemeSurface}"
+            BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" CornerRadius="8"
+            Width="352" Padding="16" HorizontalAlignment="Center" VerticalAlignment="Center"
+            PointerPressed="ProgressCard_PointerPressed" PointerMoved="ProgressCard_PointerMoved"
+            PointerReleased="ProgressCard_PointerReleased">
+      <StackPanel>
+        <TextBlock Name="ProgressTitle" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"
+                   Foreground="{DynamicResource ThemeText}" />
+        <TextBlock Name="ProgressDetails" Margin="0,5,0,0" TextWrapping="Wrap"
+                   Foreground="{DynamicResource ThemeMuted}" IsVisible="False" />
+        <ProgressBar Name="OperationProgress" Margin="0,12,0,0" Height="5" Background="{DynamicResource ThemeRaised}"
+                     Foreground="{DynamicResource ThemeAccent}" BorderThickness="0" />
+        <DockPanel Margin="0,7,0,0" LastChildFill="False">
+          <TextBlock Name="ProgressPercent" DockPanel.Dock="Left" Foreground="{DynamicResource ThemeMuted}" />
+          <TextBlock Name="ElapsedTime" DockPanel.Dock="Right" Foreground="{DynamicResource ThemeMuted}" IsVisible="False" />
+        </DockPanel>
+        <Button Name="CancelOperation" Classes="application-dialog" HorizontalAlignment="Center"
+                Margin="2,8,0,0" Click="CancelOperation_Click" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

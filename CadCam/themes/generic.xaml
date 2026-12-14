@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:cclib="clr-namespace:SteelsCAM.CadCam">
   <ResourceDictionary.MergedDictionaries>
-    <cclib:SharedResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component\WPFCustomControlsLib\ZoomControl\Themes\Generic.xaml" />
     <cclib:SharedResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component\WPFCustomControlsLib\DialogWindow\Themes\Generic.xaml" />
     <cclib:SharedResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component\WPFCustomControlsLib\BusyIndicator\Themes\Generic.xaml" />
     <cclib:SharedResourceDictionary Source="pack://application:,,,/SteelsCAM.CadCam;component\WPFCustomControlsLib\CustomDatePicker\Themes\Generic.xaml" />

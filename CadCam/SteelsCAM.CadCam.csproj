@@ -31,12 +31,7 @@
     <Page Remove="WPFDrawingHelperForms\DrawingInputControls\Property\UcRectangleInputControl.xaml" />
     <Page Remove="WPFDrawingHelperForms\DrawingInputControls\Property\UcSplineInputControl.xaml" />
     <Page Remove="WPFDrawingHelperForms\DrawingInputControls\UcButtonsControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\DrawingInputControls\UcDrawLineInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\DrawingInputControls\UcEditLineInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\DrawingInputControls\UcEditMultipleDrawingObjectInputControl.xaml" />
     <Page Remove="WPFDrawingHelperForms\DrawingInputControls\UcLinePropertyInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\DrawingInputControls\UcMoveCopyInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\DrawingInputControls\UcRotateInputControl.xaml" />
     <Page Remove="WPFDrawingHelperForms\DrawingInputControls\UcSplinePropertyInputControl.xaml" />
     <Page Remove="WPFDrawingHelperForms\EssiGenerationTypeDialog.xaml" />
     <Page Remove="WPFDrawingHelperForms\FrmBevelInputDialogWithPriview.xaml" />
@@ -63,33 +58,11 @@
     <Page Remove="WPFDrawingHelperForms\UcBevelCuttingSequence.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcCircleInputControl.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcCirclePropertyInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcCursorImage.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcCursorToolTip.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcDesktopFolderBrowser.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcDrawArc2InputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcDrawArc3InputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcDrawArcInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcDrawCircleInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcDrawEllipseInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcDrawPointInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcDrawPolygonInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcDrawRadiusSlotInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcDrawRectangleInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcDrawSlotInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcDrawSplineInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcEditArc2InputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcEditArcInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcEditCircleInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcEditEllipseInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcEditPointInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcEditPolygonInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcEditRectangleInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcEditSplineInputControl.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcEllipsePropertyInputControl.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcExplorerTree.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcFileExplorer.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcGalleryPart.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcImageOpacity.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcLeadSettings.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcMarkingOptionWindow.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcOptionDialog.xaml" />
@@ -117,7 +90,6 @@
     <Page Remove="wpfcustomcontrolslib\customdatepicker\themes\generic.xaml" />
     <Page Remove="wpfcustomcontrolslib\dialogwindow\themes\generic.xaml" />
     <Page Remove="wpfcustomcontrolslib\numerictextbox\themes\numerictextboxwithlockcontroltemplate.xaml" />
-    <Page Remove="wpfcustomcontrolslib\zoomcontrol\themes\generic.xaml" />
     <Page Remove="wpfdrawinghelperforms\drawinginputcontrols\styles\drawinginputcontrolstyle.xaml" />
     <Page Remove="wpfdrawinghelperforms\resources\shared\sharedimages.xaml" />
     <Page Remove="wpfdrawinghelperforms\resources\ucoptiondialog\layout.xaml" />
@@ -132,12 +104,7 @@
     <Page Include="WPFDrawingHelperForms\DrawingInputControls\Property\UcRectangleInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/propertyv2/ucrectangleinputcontrol.xaml" />
     <Page Include="WPFDrawingHelperForms\DrawingInputControls\Property\UcSplineInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/propertyv2/ucsplineinputcontrol.xaml" />
     <Page Include="WPFDrawingHelperForms\DrawingInputControls\UcButtonsControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/other/ucbuttonscontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\DrawingInputControls\UcDrawLineInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/draw/ucdrawlineinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\DrawingInputControls\UcEditLineInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/edit/uceditlineinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\DrawingInputControls\UcEditMultipleDrawingObjectInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/edit/uceditmultipledrawingobjectinputcontrol.xaml" />
     <Page Include="WPFDrawingHelperForms\DrawingInputControls\UcLinePropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/uclinepropertyinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\DrawingInputControls\UcMoveCopyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/other/ucmovecopyinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\DrawingInputControls\UcRotateInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/other/ucrotateinputcontrol.xaml" />
     <Page Include="WPFDrawingHelperForms\DrawingInputControls\UcSplinePropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/ucsplinepropertyinputcontrol.xaml" />
     <Page Include="WPFDrawingHelperForms\EssiGenerationTypeDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/essigenerationtypedialog.xaml" />
     <Page Include="WPFDrawingHelperForms\FrmBevelInputDialogWithPriview.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/frmbevelinputdialogwithpriview.xaml" />
@@ -164,33 +131,11 @@
     <Page Include="WPFDrawingHelperForms\UcBevelCuttingSequence.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucbevelcuttingsequence.xaml" />
     <Page Include="WPFDrawingHelperForms\UcCircleInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/propertyv2/uccircleinputcontrol.xaml" />
     <Page Include="WPFDrawingHelperForms\UcCirclePropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/uccirclepropertyinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcCursorImage.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/uccursorimage.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcCursorToolTip.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/uccursortooltip.xaml" />
     <Page Include="WPFDrawingHelperForms\UcDesktopFolderBrowser.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucdesktopfolderbrowser.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcDrawArc2InputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/draw/ucdrawarc2inputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcDrawArc3InputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/draw/ucdrawarc3inputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcDrawArcInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/draw/ucdrawarcinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcDrawCircleInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/draw/ucdrawcircleinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcDrawEllipseInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/draw/ucdrawellipseinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcDrawPointInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/draw/ucdrawpointinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcDrawPolygonInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/draw/ucdrawpolygoninputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcDrawRadiusSlotInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/draw/ucdrawradiusslotinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcDrawRectangleInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/draw/ucdrawrectangleinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcDrawSlotInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/draw/ucdrawslotinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcDrawSplineInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/draw/ucdrawsplineinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcEditArc2InputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/edit/uceditarc2inputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcEditArcInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/edit/uceditarcinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcEditCircleInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/edit/uceditcircleinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcEditEllipseInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/edit/uceditellipseinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcEditPointInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/edit/uceditpointinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcEditPolygonInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/edit/uceditpolygoninputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcEditRectangleInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/edit/uceditrectangleinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcEditSplineInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/edit/uceditsplineinputcontrol.xaml" />
     <Page Include="WPFDrawingHelperForms\UcEllipsePropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/ucellipsepropertyinputcontrol.xaml" />
     <Page Include="WPFDrawingHelperForms\UcExplorerTree.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucexplorertree.xaml" />
     <Page Include="WPFDrawingHelperForms\UcFileExplorer.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucfileexplorer.xaml" />
     <Page Include="WPFDrawingHelperForms\UcGalleryPart.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucgallerypart.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcImageOpacity.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucimageopacity.xaml" />
     <Page Include="WPFDrawingHelperForms\UcLeadSettings.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucleadsettings.xaml" />
     <Page Include="WPFDrawingHelperForms\UcMarkingOptionWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucmarkingoptionwindow.xaml" />
     <Page Include="WPFDrawingHelperForms\UcOptionDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucoptiondialog.xaml" />
@@ -218,7 +163,6 @@
     <Page Include="wpfcustomcontrolslib\customdatepicker\themes\generic.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfcustomcontrolslib\customdatepicker\themes\generic.xaml" />
     <Page Include="wpfcustomcontrolslib\dialogwindow\themes\generic.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfcustomcontrolslib\dialogwindow\themes\generic.xaml" />
     <Page Include="wpfcustomcontrolslib\numerictextbox\themes\numerictextboxwithlockcontroltemplate.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfcustomcontrolslib\numerictextbox\themes\numerictextboxwithlockcontroltemplate.xaml" />
-    <Page Include="wpfcustomcontrolslib\zoomcontrol\themes\generic.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfcustomcontrolslib\zoomcontrol\themes\generic.xaml" />
     <Page Include="wpfdrawinghelperforms\drawinginputcontrols\styles\drawinginputcontrolstyle.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms\drawinginputcontrols\styles\drawinginputcontrolstyle.xaml" />
     <Page Include="wpfdrawinghelperforms\resources\shared\sharedimages.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms\resources\shared\sharedimages.xaml" />
     <Page Include="wpfdrawinghelperforms\resources\ucoptiondialog\layout.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms\resources\ucoptiondialog\layout.xaml" />
@@ -287,7 +231,7 @@
     <ProjectReference Include="..\Data\SteelsCAM.Data.csproj" />
     <ProjectReference Include="..\Localization\SteelsCAM.Localization.csproj" />
     <AvaloniaResource Include="../Assets/Icons/Product/app.ico" Link="Assets/%(Filename)%(Extension)" />
-    <AvaloniaResource Include="../Assets/Icons/Cursors/crosshair84x84.png;../Assets/Icons/Cursors/Direct2D/Arrow-Dx.png;../Assets/Icons/Cursors/Direct2D/Rotate32x32.png" Link="Cursors/%(Filename)%(Extension)" />
+    <AvaloniaResource Include="../Assets/Icons/Cursors/crosshair84x84.png;../Assets/Icons/Cursors/Direct2D/Arrow-Dx.png;../Assets/Icons/Cursors/Direct2D/Rotate32x32.png;../Assets/Icons/Cursors/Direct2D/DefaultArrow32x32.png" Link="Cursors/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Interface/part-selected.png;../Assets/Icons/Interface/part-sameposition.png;../Assets/Icons/Interface/part-all.png" Link="Assets/%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
@@ -311,6 +255,7 @@
     <AvaloniaXaml Remove="WPFDrawingHelperForms/FrmConsumableCostManagment.axaml;WPFDrawingHelperForms/FrmStockSheetCreateModify.axaml;WPFDrawingHelperForms/FrmStockSheetSelection.axaml" />
     <AvaloniaXaml Remove="WPFDrawingHelperForms/FrmCAMShapeErrorDialog.axaml;WPFDrawingHelperForms/FrmDeleteBevelInputDialog.axaml;WPFDrawingHelperForms/FrmRadiusSlotInputDialog.axaml;WPFDrawingHelperForms/FrmInvalidCAxisMessageBox.axaml" />
     <AvaloniaXaml Remove="WPFDrawingHelperForms/UcChamferInputDialog.axaml" />
+    <AvaloniaXaml Remove="WPFDrawingHelperForms/**/UcDraw*InputControl.axaml;WPFDrawingHelperForms/**/UcEdit*InputControl.axaml;WPFDrawingHelperForms/DrawingInputControls/UcMoveCopyInputControl.axaml;WPFDrawingHelperForms/DrawingInputControls/UcRotateInputControl.axaml;WPFDrawingHelperForms/DrawingInputControls/styles/DrawingInputControlStyle.axaml" />
     <AvaloniaXaml Remove="WPFDrawingHelperForms/UcSheetInfo.axaml" />
     <AvaloniaXaml Remove="WPFDrawingHelperForms/UcPartInfo.axaml" />
     <AvaloniaXaml Remove="WPFDrawingHelperForms/UcConnectPartInputDialog.axaml" />
@@ -339,7 +284,10 @@
     <Compile Include="Core/ConfigMeasurementUnitConverter.cs" />
     <Compile Include="Core/Configuration.Simulation.cs;Core/BevelSetting.cs;Storage/ConfigurationOverrides.cs" />
     <Compile Include="../Assets/Appearance/WindowsThemeSettings.cs" Link="Appearance/WindowsThemeSettings.cs" />
+    <Compile Include="../Assets/Appearance/CanvasTheme.cs;../Assets/Appearance/ThemeColors.cs" Link="Appearance/%(Filename)%(Extension)" />
     <Compile Include="Directx2D/CanvasDirect2D.cs;Directx2D/RenderTargetD2D.cs;Directx2D/DisplayBrushes.cs;Directx2D/DisplayColors.cs" />
+    <Compile Include="Directx2D/BusyIndicatorManager.axaml.cs;Directx2D/IBusyIndicator.cs" />
+    <Compile Include="WPFDrawingHelperForms/UcCursorImage.axaml.cs;WPFDrawingHelperForms/UcCursorToolTip.axaml.cs;WPFDrawingHelperForms/UcImageOpacity.axaml.cs" />
     <Compile Include="WPFCustomControlsLib/RulerControl/RulerControl.cs;WPFCustomControlsLib/RulerControl/SheetRulerDrawing.cs;WPFCustomControlsLib/RulerControl/RulerTracking.cs;WPFCustomControlsLib/RulerControl/enumOrientation.cs;WPFCustomControlsLib/RulerControl/enumRulerAlignment.cs" />
     <Compile Include="Core/CommonEnums.cs;Core/Expressions.cs;Core/OCSToWCSUtil.cs;Core/OperationInfo.cs;ShapeHelpers/ConversionHelper.cs;Exception0.cs" />
     <Compile Include="Graphics/Geometry/*.cs" />

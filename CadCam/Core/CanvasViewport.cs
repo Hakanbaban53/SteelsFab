@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam;
 internal static class CanvasViewport
 {
 	private const float MinScale = 0.001f;
-	private const float MaxScale = 25000f;
+	internal const float MaxScale = 25000f;
 
 	internal static bool IsValidScale(float scale) => scale > 0f && !float.IsInfinity(scale) && !float.IsInfinity(1f / scale);
 

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Input;
+using Avalonia.Input;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base;
@@ -244,7 +244,7 @@ public class EditNodeCommandV7 : BaseCommand
 
 	public override void Complete()
 	{
-		method_17(Key.Return);
+		method_17(Key.Enter);
 	}
 
 	public override void Cancel()
@@ -741,14 +741,14 @@ public class EditNodeCommandV7 : BaseCommand
 
 	private void method_17(Key key_0)
 	{
-		if ((key_0 != Key.Return && key_0 != Key.Return) || ucDrawingInputControlBase_0 == null || (class997_0 == null && class996_0 == null))
+		if (key_0 != Key.Enter || ucDrawingInputControlBase_0 == null || (class997_0 == null && class996_0 == null))
 		{
 			return;
 		}
 		Class997 @class = (bool_3 ? class997_0 : class996_0.Class997_0);
 		if (@class != null)
 		{
-			ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, @class.IDrawObject_0, Key.Return);
+			ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, @class.IDrawObject_0, Key.Enter);
 			if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
 			{
 				method_7();

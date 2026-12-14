@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-using System.Windows.Input;
+using Avalonia.Input;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
@@ -154,7 +154,7 @@ public class RotateCadCommand : BaseCommand
 
 	public override void Complete()
 	{
-		method_10(Key.Return);
+		method_10(Key.Enter);
 	}
 
 	public override void Cancel()
@@ -543,9 +543,9 @@ public class RotateCadCommand : BaseCommand
 
 	private void method_9(Key key_0)
 	{
-		if ((key_0 == Key.Return || key_0 == Key.Return) && ucDrawingInputControlBase_0 != null)
+		if (key_0 == Key.Enter && ucDrawingInputControlBase_0 != null)
 		{
-			ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, null, Key.Return);
+			ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, null, Key.Enter);
 			if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
 			{
 				method_7();
@@ -563,9 +563,9 @@ public class RotateCadCommand : BaseCommand
 
 	private void method_10(Key key_0)
 	{
-		if ((key_0 == Key.Return || key_0 == Key.Return) && ucDrawingInputControlBase_0 != null)
+		if (key_0 == Key.Enter && ucDrawingInputControlBase_0 != null)
 		{
-			ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, null, Key.Return);
+			ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, null, Key.Enter);
 			if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
 			{
 				method_8();

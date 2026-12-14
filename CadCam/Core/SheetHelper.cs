@@ -4,14 +4,13 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
 using System.Windows.Media;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFCustomControlsLib.ZoomControl;
+using SteelsCAM.CadCam.Directx2D;
 
 namespace SteelsCAM.CadCam;
 
@@ -352,7 +351,7 @@ public class SheetHelper
 				{
 					SaveSheet(sheetInfo_);
 				}
-				smethod_1(wpfcamCanvas_0);
+				RefreshSheetRulers(wpfcamCanvas_0);
 			}
 		}
 		else
@@ -411,7 +410,7 @@ public class SheetHelper
 				{
 					SaveSheet(sheetInfo_);
 				}
-				smethod_1(wpfcamCanvas_0);
+				RefreshSheetRulers(wpfcamCanvas_0);
 			}
 		}
 		else
@@ -430,26 +429,16 @@ public class SheetHelper
 		}
 	}
 
-	private static void smethod_1(WPFCamCanvas wpfcamCanvas_0)
+	private static void RefreshSheetRulers(WPFCamCanvas canvas)
 	{
-		try
+		canvas.Dispatcher.EnsureUIThreadSync(() =>
 		{
-			if (wpfcamCanvas_0.Parent is ZoomControl zoomControl)
+			if (canvas.DirectXCanvas is WPFCamCanvasDirect2D camSurface)
 			{
-				if (zoomControl.BottomRuler != null)
-				{
-					(zoomControl.BottomRuler as FrameworkElement).InvalidateVisual();
-				}
-				if (zoomControl.LeftRuler != null)
-				{
-					(zoomControl.LeftRuler as FrameworkElement).InvalidateVisual();
-				}
+				camSurface.UpdateRuler();
+				camSurface.DoInvalidate();
 			}
-		}
-		catch (Exception exception_)
-		{
-			ExceptionHelper.LogError(exception_);
-		}
+		});
 	}
 
 	public static void SaveEmptyObjectsToFile(string string_0, SizeF? nullable_0)

@@ -7,7 +7,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Forms;
 using System.Windows.Input;
@@ -21,7 +20,6 @@ using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCustomControlsLib.ZoomControl;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
 using SteelsCAM.DrawingGeometry;
 using Microsoft.Win32;
@@ -44,19 +42,6 @@ public class WPFCamCanvas : WPFCommonCanvas
 	private bool applyingPartSort;
 	private DispatcherOperation pendingPartSort;
 	private readonly HashSet<INotifyPropertyChanged> observedParts = new HashSet<INotifyPropertyChanged>();
-
-	[CompilerGenerated]
-	private sealed class Class2299
-	{
-		public Transform transform_0;
-
-		public WPFCamCanvas wpfcamCanvas_0;
-
-		public void method_0()
-		{
-			wpfcamCanvas_0.canvasRenderEngine_0.Render(wpfcamCanvas_0, transform_0);
-		}
-	}
 
 	[CompilerGenerated]
 	private sealed class Class2300
@@ -263,8 +248,6 @@ public class WPFCamCanvas : WPFCommonCanvas
 
 	public Point ViewPortEP;
 
-	private CanvasRenderEngine canvasRenderEngine_0 = new CanvasRenderEngine();
-
 	private Geometry geometry_0;
 
 	public bool isManualNesting;
@@ -289,9 +272,6 @@ public class WPFCamCanvas : WPFCommonCanvas
 
 	[CompilerGenerated]
 	private List<TextMarkTool> list_1;
-
-	[CompilerGenerated]
-	private DrawingGroup drawingGroup_0;
 
 	[CompilerGenerated]
 	private ObservableCollection<IPartInfo> observableCollection_0;
@@ -449,20 +429,6 @@ public class WPFCamCanvas : WPFCommonCanvas
 		set
 		{
 			list_1 = value;
-		}
-	}
-
-	public DrawingGroup CanvasDrawing
-	{
-		[CompilerGenerated]
-		get
-		{
-			return drawingGroup_0;
-		}
-		[CompilerGenerated]
-		set
-		{
-			drawingGroup_0 = value;
 		}
 	}
 
@@ -879,23 +845,6 @@ public class WPFCamCanvas : WPFCommonCanvas
 		return 60;
 	}
 
-	protected override void OnRender(DrawingContext drawingContext)
-	{
-		try
-		{
-			base.OnRender(drawingContext);
-			if (LicenseManager.UsageMode != LicenseUsageMode.Designtime && CanvasDrawing != null)
-			{
-				Display.IsFillCamShapes = ConfigurationSettings.IsFillPartsWithColor;
-				drawingContext.DrawDrawing(CanvasDrawing);
-			}
-		}
-		catch (Exception exception_)
-		{
-			ExceptionHelper.LogError(exception_);
-		}
-	}
-
 	internal override void OnMouseLeftButtonDownDoubleClick(PointF position)
 	{
 		if (CurrentCommand is ModifyLeadParentCommand)
@@ -953,85 +902,6 @@ public class WPFCamCanvas : WPFCommonCanvas
 		}
 	}
 
-	public bool DrawCanvasImage(ref DrawingContext drawingContext_0)
-	{
-		try
-		{
-			if (LicenseManager.UsageMode != LicenseUsageMode.Designtime)
-			{
-				using var screenColors = Display.UseScreenColors(ConfigurationSettings);
-				Display.SetDrawingContext(ref drawingContext_0);
-				if (Parent is ZoomControl { ScaleTransform: not null } zoomControl)
-				{
-					Transform transform_ = zoomControl.ScaleTransform.Inverse as Transform;
-					Display.PushTransform(transform_);
-				}
-				if (CancellationToken.IsCancellationRequested)
-				{
-					return false;
-				}
-				method_49(drawingContext_0);
-				if (CancellationToken.IsCancellationRequested)
-				{
-					return false;
-				}
-				DrawLayersAndObjects();
-				method_47();
-				DrawIfNewObject();
-				DrawOriginPoint();
-				if (CancellationToken.IsCancellationRequested)
-				{
-					return false;
-				}
-				if (SnapPoint != null)
-				{
-					SnapPoint.DrawGeometry(this);
-				}
-				if (SuggestedSnapPoint != null)
-				{
-					SuggestedSnapPoint.DrawGeometry(this);
-				}
-				if (ToolPath != null)
-				{
-					ToolPath.DrawLeadPoints(this);
-				}
-				if (RemnantShape != null)
-				{
-					RemnantShape.DrawShapeWithNodes(RemnantShape.IsValidRemnant ? CommonEnums.eDrawingColorType.RemnantColor : CommonEnums.eDrawingColorType.InvalidRemnantColor, this);
-				}
-				if (RemnantShapes != null)
-				{
-					foreach (RemnantTool remnantShape in RemnantShapes)
-					{
-						remnantShape?.DrawShapeWithNodes(remnantShape.IsValidRemnant ? CommonEnums.eDrawingColorType.RemnantColor : CommonEnums.eDrawingColorType.InvalidRemnantColor, this);
-					}
-				}
-				if (SelectionRectangle != null)
-				{
-					SelectionRectangle.Draw();
-				}
-				Display.PopTransform();
-			}
-		}
-		catch (Exception exception_)
-		{
-			ExceptionHelper.LogError(exception_);
-		}
-		return true;
-	}
-
-	private void method_47()
-	{
-		if (!IsBevelEdgeSelectionModeOn || DataModel == null || DataModel.SelectedCount == 0)
-		{
-			return;
-		}
-		foreach (IDrawObject selectedObject in DataModel.SelectedObjects)
-		{
-			selectedObject.DrawShape(CommonEnums.eDrawingColorType.BevelSelectedObjectColor, this);
-		}
-	}
-
 	private Geometry method_48()
 	{
 		Rect rect = new Rect(0.0, 0.0 - Height, Width, Height);
@@ -1048,56 +918,6 @@ public class WPFCamCanvas : WPFCommonCanvas
 			geometry = Geometry.Combine(geometry, geometry2, GeometryCombineMode.Exclude, Transform.Identity);
 		}
 		return geometry;
-	}
-
-	private void method_49(DrawingContext drawingContext_0)
-	{
-		Rect transformedRectangle = Display.GetTransformedRectangle(new Rect(0.0, 0.0 - Height, Width, Height), bool_2: false);
-		if (DataModel.InformerDrawingObjects.Count == 0)
-		{
-			drawingContext_0.DrawRectangle(CanvasTheme.SheetBrush(ConfigurationSettings), new Pen(new SolidColorBrush(CanvasTheme.Ink(Colors.Black, ConfigurationSettings)), 0.5), transformedRectangle);
-			return;
-		}
-		Geometry geometry = new RectangleGeometry(transformedRectangle);
-		IEnumerable<UsedPortionTool> source = DataModel.InformerDrawingObjects.OfType<UsedPortionTool>();
-		foreach (UsedPortionTool item in source.ToList())
-		{
-			Geometry geometry2 = item.CloseShapesGeometryFrozen.Clone();
-			geometry2.Transform = Display.CurrentTransform as Transform;
-			geometry = Geometry.Combine(geometry, geometry2, GeometryCombineMode.Exclude, Transform.Identity);
-		}
-		drawingContext_0.DrawGeometry(CanvasTheme.SheetBrush(ConfigurationSettings), new Pen(new SolidColorBrush(CanvasTheme.Ink(Colors.Black, ConfigurationSettings)), 0.5), geometry);
-	}
-
-	public void InvalidateVisualEx()
-	{
-		Transform transform_0 = null;
-		if (Parent is ZoomControl { ScaleTransform: not null } zoomControl)
-		{
-			Transform scaleTransform = zoomControl.ScaleTransform;
-			if (!(zoomControl.ScaleTransform.Inverse is Transform transform))
-			{
-				transform_0 = null;
-			}
-			else
-			{
-				transform.Freeze();
-				transform_0 = transform;
-			}
-			Point point = zoomControl.TranslatePoint(new Point(0.0, zoomControl.ActualHeight), this);
-			Point point2 = zoomControl.TranslatePoint(new Point(zoomControl.ActualWidth, 0.0), this);
-			double num = point2.X - point.X;
-			double num2 = point.Y - point2.Y;
-			ViewPort = new RectangleF(point.X, 0.0 - point.Y, num, num2);
-			Rect gparam_ = new Rect(point, point2);
-			gparam_ = Display.GetTransformedRectangle(gparam_, scaleTransform, bool_2: false);
-			ViewPortSP = point;
-			ViewPortEP = point2;
-		}
-		Task.Factory.StartNew(() =>
-		{
-			canvasRenderEngine_0.Render(this, transform_0);
-		});
 	}
 
 	private void method_50()
@@ -2298,16 +2118,10 @@ public class WPFCamCanvas : WPFCommonCanvas
 
 	public override void SetCursorAndImage()
 	{
-		if (HideCursorImage != null)
-		{
-			HideCursorImage();
-		}
+		DirectXCanvas?.HideCursorImage();
 		CommonEnums.CursorType cursorType = GetCursorType();
 		SetCursor(cursorType);
-		if (SetCursorImage != null)
-		{
-			SetCursorImage(cursorType);
-		}
+		DirectXCanvas?.SetCursorImage(cursorType);
 	}
 
 	public override CommonEnums.CursorType GetCursorType()

@@ -1,14 +1,12 @@
 using System;
 using System.Collections.Generic;
-using System.Windows;
-using System.Windows.Media;
-using System.Windows.Media.Media3D;
+using Avalonia.Media;
 using SteelsCAM.Appearance;
 
 namespace SteelsCAM.CadCam;
 
 /// <summary>Display colors for interactive canvases, independent of document and export settings.</summary>
-public static class CanvasTheme
+public static partial class CanvasTheme
 {
 	private static readonly Color LegacyBackground = Color.FromRgb(239, 239, 239);
 	private static readonly ThemeColors Light = new(false);
@@ -18,12 +16,8 @@ public static class CanvasTheme
 	[ThreadStatic]
 	private static Dictionary<(Color Ink, Color Background), Color> inkCache;
 
-	public static Color Background(Configuration configuration) => Background(configuration.BackgroundColor, AppTheme.IsDark);
-
 	public static Color Background(Color configured, bool dark) =>
 		configured == LegacyBackground ? (dark ? DarkBackground : LightBackground) : configured;
-
-	public static SolidColorBrush BackgroundBrush(Configuration configuration) => new(Background(configuration));
 
 	public static Color Sheet(Color background) => background == DarkBackground ? FromRgb(Dark.Sheet)
 		: background == LightBackground ? FromRgb(Light.Sheet) : background;
@@ -38,29 +32,6 @@ public static class CanvasTheme
 	}
 
 	private static Color FromRgb(uint value) => Color.FromRgb((byte)(value >> 16), (byte)(value >> 8), (byte)value);
-
-	public static SolidColorBrush SheetBrush(Configuration configuration) => new(Sheet(Background(configuration)));
-
-	public static void TrackSimulationSheet(Window window, GeometryModel3D face)
-	{
-		void Update(object sender, EventArgs args)
-		{
-			if (face.Material is DiffuseMaterial { Brush: SolidColorBrush brush } && !brush.IsFrozen)
-			{
-				brush.Color = Sheet(Background(Configuration.GetConfiguration()));
-			}
-		}
-
-		window.Loaded += (sender, args) =>
-		{
-			AppTheme.Changed -= Update;
-			AppTheme.Changed += Update;
-			Update(sender, args);
-		};
-		window.Unloaded += (_, _) => AppTheme.Changed -= Update;
-	}
-
-	public static Color Ink(Color configured, Configuration configuration) => Ink(configured, Background(configuration));
 
 	public static Color Ink(Color configured, Color background)
 	{

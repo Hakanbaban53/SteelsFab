@@ -2,8 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
-using System.Windows.Input;
+using Avalonia.Input;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
@@ -105,7 +104,7 @@ public class DrawCommand : BaseCommand
 
 	public override void Complete()
 	{
-		method_9(Key.Return);
+		method_9(Key.Enter);
 	}
 
 	public override void Cancel()
@@ -674,7 +673,7 @@ public class DrawCommand : BaseCommand
 
 	private void method_9(Key key_0)
 	{
-		if (key_0 == Key.Return || key_0 == Key.Return)
+		if (key_0 == Key.Enter)
 		{
 			if (CurrentCanvas.NewDrawingObject == null)
 			{
@@ -888,7 +887,7 @@ public class DrawCommand : BaseCommand
 			if (ucDrawingInputControlBase_0 != null)
 			{
 				ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key_0);
-				if ((key_0 == Key.Return || key_0 == Key.Return) && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1 && ucDrawingInputControlBase_0.CanStartOnMouseLeftButtonDown())
+				if (key_0 == Key.Enter && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1 && ucDrawingInputControlBase_0.CanStartOnMouseLeftButtonDown())
 				{
 					CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
 				}
@@ -1168,7 +1167,7 @@ public class DrawCommand : BaseCommand
 			}
 			else if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown() && CurrentCanvas.NewDrawingObject is SplineTool splineTool)
 			{
-				splineTool.OnKeyDown(CurrentCanvas, new System.Windows.Forms.KeyEventArgs(Keys.Return));
+				splineTool.OnKeyDown(CurrentCanvas, Key.Enter);
 				method_21();
 				ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
 				if (ucDrawingInputControlBase_0 != null)
@@ -1180,7 +1179,7 @@ public class DrawCommand : BaseCommand
 		case CommonEnums.eShape.Circle:
 			if (ucDrawingInputControlBase_0 != null)
 			{
-				ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Return);
+				ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Enter);
 				if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
 				{
 					method_6();
@@ -1191,7 +1190,7 @@ public class DrawCommand : BaseCommand
 		case CommonEnums.eShape.Oval:
 			if (ucDrawingInputControlBase_0 != null)
 			{
-				ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Return);
+				ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Enter);
 				if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
 				{
 					method_6();
@@ -1212,7 +1211,7 @@ public class DrawCommand : BaseCommand
 		case CommonEnums.eShape.PolyLine:
 			if (ucDrawingInputControlBase_0 != null)
 			{
-				ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Return);
+				ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Enter);
 				if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
 				{
 					method_6();
@@ -1226,7 +1225,7 @@ public class DrawCommand : BaseCommand
 		case CommonEnums.eShape.Polygon:
 			if (ucDrawingInputControlBase_0 != null)
 			{
-				ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Return);
+				ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Enter);
 				if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
 				{
 					method_6();
@@ -1247,7 +1246,7 @@ public class DrawCommand : BaseCommand
 		case CommonEnums.eShape.Arc3:
 			if (ucDrawingInputControlBase_0 != null)
 			{
-				ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Return);
+				ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Enter);
 				if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown() || ucDrawingInputControlBase_0.CanContinueOnKeyDown(CurrentCommandStatusExtended))
 				{
 					method_6();

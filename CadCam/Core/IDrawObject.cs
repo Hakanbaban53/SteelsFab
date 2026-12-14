@@ -660,7 +660,7 @@ public abstract partial class IDrawObject : IDisposable
 	{
 	}
 
-	public virtual void OnKeyDown(ICanvas canvas, KeyEventArgs e)
+	public virtual void OnKeyDown(ICanvas canvas, Avalonia.Input.Key key)
 	{
 	}
 
