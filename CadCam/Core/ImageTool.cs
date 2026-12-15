@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
-using System.Windows.Media;
 using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
@@ -82,16 +80,6 @@ public class ImageTool : IDrawObject
 		throw new NotImplementedException();
 	}
 
-	public override void Draw(ICanvas canvas)
-	{
-		method_2(canvas);
-	}
-
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		method_2(canvas);
-	}
-
 	public override void DrawDx(RenderTargetD2D target, ICanvas canvas)
 	{
 		method_0(target, canvas, target.StrokeWidth);
@@ -100,11 +88,6 @@ public class ImageTool : IDrawObject
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		method_0(target, canvas, strokeWidth);
-	}
-
-	public override void QuickDraw(ICanvas canvas)
-	{
-		method_2(canvas);
 	}
 
 	public override string GetInfoAsString()
@@ -253,32 +236,50 @@ public class ImageTool : IDrawObject
 
 	internal void DrawRaster(AvMedia.DrawingContext context, AvMedia.IPen outline = null, bool rotate = true)
 	{
+		if (GetRaster(rotate) is not { } raster)
+			return;
+		using var transform = context.PushTransform(raster.Rotation);
+		if (raster.Fill != null)
+			context.FillRectangle(raster.Fill, raster.Bounds);
+		if (outline != null)
+			context.DrawRectangle(outline, raster.Bounds);
+	}
+
+	internal AvMedia.Drawing RecordRaster()
+	{
+		if (GetRaster(rotate: true) is not { Fill: not null } raster)
+			return null;
+		return new AvMedia.DrawingGroup
+		{
+			Transform = new AvMedia.MatrixTransform(raster.Rotation),
+			Children = { new AvMedia.GeometryDrawing { Brush = raster.Fill, Geometry = new AvMedia.RectangleGeometry(raster.Bounds) } }
+		};
+	}
+
+	private (Av.Rect Bounds, Av.Matrix Rotation, AvMedia.ImageBrush Fill)? GetRaster(bool rotate)
+	{
 		var parameter = ImageParameter;
 		if (parameter?.CanvasImage is not { } bitmap)
-			return;
+			return null;
 
 		var rectangle = parameter.FixedBoundingRectangle;
 		var bounds = new Av.Rect(rectangle.X, -rectangle.Bottom, rectangle.Width, rectangle.Height);
 		if (bounds.Width <= 0 || bounds.Height <= 0)
-			return;
+			return null;
 		var angle = parameter.RotationAngle;
 		var rotation = rotate && !double.IsNaN(angle)
 			? Av.Matrix.CreateRotation(ConversionHelper.DegressToRadians(angle),
 				CanvasContour.ToContourPoint(parameter.DisplayBoundingRectangle.GetCenterPoint()))
 			: Av.Matrix.Identity;
-		using var transform = context.PushTransform(rotation);
-		if (parameter.Opacity.GreaterOrEqualsInPrecision4(0.05))
-		{
-			var fill = new AvMedia.ImageBrush(bitmap) { Stretch = AvMedia.Stretch.Fill, Opacity = parameter.Opacity };
-			context.FillRectangle(fill, bounds);
-		}
-		if (outline != null)
-			context.DrawRectangle(outline, bounds);
+		var fill = parameter.Opacity.GreaterOrEqualsInPrecision4(0.05)
+			? new AvMedia.ImageBrush(bitmap) { Stretch = AvMedia.Stretch.Fill, Opacity = parameter.Opacity }
+			: null;
+		return (bounds, rotation, fill);
 	}
 
 	private void method_0(RenderTargetD2D target, ICanvas canvas, float float_0)
 	{
-		if (ImageParameter?.Image == null)
+		if (ImageParameter?.CanvasImage == null)
 		{
 			return;
 		}
@@ -322,77 +323,6 @@ public class ImageTool : IDrawObject
 		}
 	}
 
-	private void method_2(ICanvas icanvas_0)
-	{
-		if (ImageParameter == null)
-		{
-			return;
-		}
-		SetMouseHover(isTrue: false);
-		if (icanvas_0 is WPFCadCanvas && !IsSelected && !IsMouseHover)
-		{
-			SetMouseHover(ShapeFinder.smethod_21(icanvas_0, this, (icanvas_0 as WPFCadCanvas).MousePoint));
-		}
-		ImageParameter imageParameter = ImageParameter;
-		if (imageParameter.Opacity.GreaterOrEqualsInPrecision4(0.05))
-		{
-			SteelsCAM.CadCam.WPFCanvas.Display.DrawImage(imageParameter.Image, imageParameter.FixedBoundingRectangle.X, 0.0 - imageParameter.FixedBoundingRectangle.Bottom, imageParameter.FixedBoundingRectangle.Width, imageParameter.FixedBoundingRectangle.Height, imageParameter.Opacity, method_4());
-		}
-		if (IsSelected || IsMouseHover)
-		{
-			SteelsCAM.CadCam.WPFCanvas.Display.DrawRectangle(imageParameter.DisplayBoundingRectangle.ShapeParam.Points.Select((UnitPoint unitPoint_0) => unitPoint_0.DrawingPoint).ToList(), CommonEnums.eDrawingColorType.SelectedObjectColor);
-			method_3(icanvas_0);
-		}
-	}
-
-	private void method_3(ICanvas icanvas_0)
-	{
-		if (!(icanvas_0 is WPFCadCanvas))
-		{
-			return;
-		}
-		WPFCadCanvas wPFCadCanvas = icanvas_0 as WPFCadCanvas;
-		if (!CanDrawCADSnapPoints(wPFCadCanvas) || !CanDrawCADSnapPointsForCurrentObject() || !wPFCadCanvas.CanDrawNonCalculativeSnapPoints(this))
-		{
-			return;
-		}
-		List<ISnapPoint> snapPoints = GetSnapPoints(CommonEnums.SnapPointMode.NonCalculative, icanvas_0, icanvas_0.ConfigurationSettings.SnapPointSettings, wPFCadCanvas.MousePoint, wPFCadCanvas.NewDrawingObject);
-		if (snapPoints.IsNullOrEmpty())
-		{
-			return;
-		}
-		for (int i = 0; i < snapPoints.Count; i++)
-		{
-			if (snapPoints[i] != null)
-			{
-				if (wPFCadCanvas.SnapPoint != null && snapPoints[i].SnapPoint.EqualsInPrecision4(wPFCadCanvas.SnapPoint.SnapPoint))
-				{
-					snapPoints[i].IsAcquired = wPFCadCanvas.SnapPoint.IsAcquired;
-				}
-				snapPoints[i].DrawGeometry(icanvas_0);
-			}
-		}
-	}
-
-	private TransformGroup method_4()
-	{
-		if (double.IsNaN(ImageParameter.RotationAngle))
-		{
-			return null;
-		}
-		System.Windows.Point gparam_ = ImageParameter.DisplayBoundingRectangle.GetCenterPoint().DrawingPoint;
-		if (SteelsCAM.CadCam.WPFCanvas.Display.CurrentTransform != null)
-		{
-			gparam_ = SteelsCAM.CadCam.WPFCanvas.Display.GetTransformedPoint(gparam_);
-		}
-		TransformGroup transformGroup = new TransformGroup();
-		transformGroup.Children = new TransformCollection
-		{
-			new RotateTransform(ImageParameter.RotationAngle, gparam_.X, gparam_.Y)
-		};
-		return transformGroup;
-	}
-
 	[CompilerGenerated]
 	private static double smethod_0(UnitPoint unitPoint_0)
 	{
@@ -417,9 +347,4 @@ public class ImageTool : IDrawObject
 		return unitPoint_0.YWhole;
 	}
 
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_4(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
 }

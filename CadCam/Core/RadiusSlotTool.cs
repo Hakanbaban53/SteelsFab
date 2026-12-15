@@ -14,19 +14,6 @@ namespace SteelsCAM.CadCam;
 public class RadiusSlotTool : IDrawObject
 {
 	[CompilerGenerated]
-	private sealed class Class1356
-	{
-		public CommonEnums.eDrawingColorType eDrawingColorType_0;
-
-		public ICanvas icanvas_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.DrawShape(eDrawingColorType_0, icanvas_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class1358
 	{
 		public ICanvas icanvas_0;
@@ -137,14 +124,6 @@ public class RadiusSlotTool : IDrawObject
 			return CommonEnums.eDrawObjectMouseDown.Continue;
 		}
 		return CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
-	}
-
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		RadiusSlotParameter.DrawingObjects.ForEach((IDrawObject idrawObject_0) =>
-		{
-			idrawObject_0.DrawShape(colorType, canvas);
-		});
 	}
 
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)

@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using System.Windows.Media.Imaging;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
@@ -407,8 +406,8 @@ public class OpenFileCommand : BaseCommand
 
 	private void method_2()
 	{
-		BitmapImage bitmapImage = new BitmapImage(new Uri(ImportFiles.First()));
-		BoundingRectangle = new RectangleF(0.0, 0.0, bitmapImage.Width, bitmapImage.Height);
+		var size = Class1276.GetCadImageSize(ImportFiles.First());
+		BoundingRectangle = new RectangleF(0.0, 0.0, size.Width, size.Height);
 	}
 
 	private void method_5()

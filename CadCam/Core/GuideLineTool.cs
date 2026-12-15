@@ -26,19 +26,6 @@ public class GuideLineTool : LineTool
 		return guideLineTool;
 	}
 
-	public override void Draw(ICanvas canvas)
-	{
-		if (!ShapeParam.HasEmptyPoint)
-		{
-			DrawShape(CommonEnums.eDrawingColorType.GuideLineColor, canvas);
-		}
-	}
-
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		SteelsCAM.CadCam.WPFCanvas.Display.DrawLine(LineParam.StartPoint.DrawingPoint, LineParam.EndPoint.DrawingPoint, colorType);
-	}
-
 	public override void DrawDx(RenderTargetD2D target, ICanvas canvas)
 	{
 		if (!ShapeParam.HasEmptyPoint)

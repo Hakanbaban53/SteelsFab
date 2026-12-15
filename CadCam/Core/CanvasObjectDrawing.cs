@@ -27,19 +27,28 @@ internal static class CanvasObjectDrawing
 		return drawing;
 	}
 
-	internal static DrawingGroup RecordPrint(IEnumerable<IDrawObject> objects, ToolPath toolPath, RectangleF bounds, Configuration settings)
+	internal static (DrawingGroup Drawing, Size Size) RecordPrint(IEnumerable<IDrawObject> objects, ToolPath toolPath,
+		RectangleF bounds, Configuration settings)
 	{
 		double scale = settings.MeasurementUnit == CommonEnums.eMeasurementUnit.MM ? 96.0 / 25.4 : 96.0;
 		var size = new Size(Math.Max(1.0, bounds.Width * scale), Math.Max(1.0, bounds.Height * scale));
 		var colors = new DisplayColors(settings);
 		float strokeWidth = (float)(1.0 / scale);
-		var drawing = new DrawingGroup();
-		using var context = drawing.Open();
-		context.FillRectangle(Brushes.Transparent, new Rect(size));
-		using var view = context.PushTransform(Matrix.CreateScale(scale, scale) * Matrix.CreateTranslation(-bounds.Left * scale, bounds.Bottom * scale));
+		var drawing = new DrawingGroup
+		{
+			Transform = new MatrixTransform(Matrix.CreateScale(scale, scale) *
+				Matrix.CreateTranslation(-bounds.Left * scale, bounds.Bottom * scale))
+		};
+		Action<IBrush, IPen, Geometry> addGeometry = (fill, pen, geometry) =>
+			drawing.Children.Add(new GeometryDrawing { Brush = fill, Pen = pen, Geometry = geometry });
+		Action<ImageTool> addImage = image =>
+		{
+			if (image.RecordRaster() is { } raster)
+				drawing.Children.Add(raster);
+		};
 		foreach (var item in objects)
 		{
-			if (item is not ImageTool && item.ShapeParam.HasEmptyPoint)
+			if (item is not ImageTool && (item.ShapeParam.HasEmptyPoint || item.OperationMode.Mode == Operation.MicroJoint))
 				continue;
 			bool selected = item.IsSelected;
 			item.IsSelected = false;
@@ -49,8 +58,9 @@ internal static class CanvasObjectDrawing
 				{
 					var shape = new CamGeometry(part, retainFigures: true);
 					shape.CreateCamGeometry();
-					shape.SetBevelGeometry(toolPath ?? new ToolPath());
-					shape.DrawPrint(context, colors, strokeWidth, settings.IsFillPartsWithColor);
+					if (part.CAMShapeParam.ClosedShapeOuterLayer != null)
+						shape.SetBevelGeometry(toolPath);
+					shape.DrawPrint(addGeometry, colors, strokeWidth, settings.IsFillPartsWithColor);
 					continue;
 				}
 
@@ -62,41 +72,47 @@ internal static class CanvasObjectDrawing
 					_ when item.OperationMode.Mode == Operation.OpenShape => colors.OpenShapeColor,
 					_ => colors.DrawingColor,
 				};
-				Draw(context, item, new Pen(colors.GetBrush(ink), strokeWidth), settings.IsFillPartsWithColor, retainFigures: true);
+				Draw(item, new Pen(colors.GetBrush(ink), strokeWidth), addGeometry, addImage,
+					settings.IsFillPartsWithColor, retainFigures: true);
 			}
 			finally
 			{
 				item.IsSelected = selected;
 			}
 		}
-		toolPath?.GetToolPathGeometryDrawingObjects()?.CreateDrawing(colors, strokeWidth, settings.LeadInOutThickness, retainFigures: true).Draw(context);
-		return drawing;
+		if (toolPath?.GetToolPathGeometryDrawingObjects() is { } paths)
+			drawing.Children.Add(paths.CreateDrawing(colors, strokeWidth, settings.LeadInOutThickness, retainFigures: true));
+		return (drawing, size);
 	}
 
-	internal static void Draw(DrawingContext context, IDrawObject item, IPen pen, bool fillCamParts = true, bool retainFigures = false)
+	internal static void Draw(DrawingContext context, IDrawObject item, IPen pen, bool fillCamParts = true) =>
+		Draw(item, pen, context.DrawGeometry, image => image.DrawRaster(context, rotate: false), fillCamParts, retainFigures: false);
+
+	private static void Draw(IDrawObject item, IPen pen, Action<IBrush, IPen, Geometry> drawGeometry,
+		Action<ImageTool> drawImage, bool fillCamParts, bool retainFigures)
 	{
 		switch (item)
 		{
 			case ImageTool image:
-				image.DrawRaster(context, rotate: retainFigures);
+				drawImage(image);
 				return;
 			case CAMShapeTool cam:
-				DrawCamPart(context, cam, pen, fillCamParts, retainFigures: retainFigures);
+				DrawCamPart(drawGeometry, cam, pen, fillCamParts, null, null, retainFigures);
 				return;
 			case DimensionToolV7 dimension:
 				foreach (var component in dimension.DimensionParameter.DimensionObjects ?? [])
 				{
 					if (component is CloseShapeTool)
-						DrawGeometry(context, component, pen.Brush, null, retainFigures);
+						DrawGeometry(drawGeometry, component, pen.Brush, null, retainFigures);
 					else
-						Draw(context, component, pen, fillCamParts, retainFigures);
+						Draw(component, pen, drawGeometry, drawImage, fillCamParts, retainFigures);
 				}
 				return;
 			case DimensionTool dimension:
 				DrawChildren(dimension.DimensionParam.DimensionObjects);
 				return;
 			case RemnantTool remnant:
-				Draw(context, remnant.RemnantParam.Remnant, pen, fillCamParts, retainFigures);
+				Draw(remnant.RemnantParam.Remnant, pen, drawGeometry, drawImage, fillCamParts, retainFigures);
 				return;
 			case TextMarkTool mark:
 				foreach (var outline in mark.TextMarkToolParam.TextMarkCloseShapes)
@@ -104,9 +120,9 @@ internal static class CanvasObjectDrawing
 				return;
 			case PointTool point when CanvasContour.CreateGeometry(point, retainFigures) is { } marker:
 				if (marker is EllipseGeometry)
-					context.DrawGeometry(pen.Brush, null, marker);
+					drawGeometry(pen.Brush, null, marker);
 				else
-					context.DrawGeometry(null, pen, marker);
+					drawGeometry(null, pen, marker);
 				return;
 			case JoinTool join:
 				DrawChildren(join.JointToolParameter.DrawingObjects);
@@ -124,7 +140,7 @@ internal static class CanvasObjectDrawing
 				DrawChildren(mtext.MTextParam?.lstShapePolyLines);
 				return;
 			case TextTool { TextParam.lstShapePolyLines: { Count: > 0 } } text:
-				DrawGeometry(context, text, text.TextParam.FillText ? pen.Brush : null,
+				DrawGeometry(drawGeometry, text, text.TextParam.FillText ? pen.Brush : null,
 					text.TextParam.FillText ? null : pen, retainFigures);
 				return;
 			case TextTool:
@@ -135,22 +151,26 @@ internal static class CanvasObjectDrawing
 		if (item.ObjectType == Shape.Dimension)
 			return;
 
-		DrawGeometry(context, item, null, pen, retainFigures);
+		DrawGeometry(drawGeometry, item, null, pen, retainFigures);
 		if (item is SplineTool spline && item.IsSelected &&
 			CanvasContour.DescribePoints(spline.SplineParam.ControlPoints) is { } controlPolygon)
-			context.DrawGeometry(null, new Pen(DisplayColors.ErrorBrush, pen.Thickness, DashStyle.Dash), controlPolygon.CreateGeometry(retainFigures));
+			drawGeometry(null, new Pen(DisplayColors.ErrorBrush, pen.Thickness, DashStyle.Dash), controlPolygon.CreateGeometry(retainFigures));
 
 		void DrawChildren(IEnumerable<IDrawObject> children)
 		{
 			if (children == null)
 				return;
 			foreach (var child in children)
-				Draw(context, child, pen, fillCamParts, retainFigures);
+				Draw(child, pen, drawGeometry, drawImage, fillCamParts, retainFigures);
 		}
 	}
 
 	internal static void DrawCamPart(DrawingContext context, CAMShapeTool part, IPen pen, bool fillCamParts,
-		DisplayColors operationColors = null, IBrush fillOverride = null, bool retainFigures = false)
+		DisplayColors operationColors = null, IBrush fillOverride = null) =>
+		DrawCamPart(context.DrawGeometry, part, pen, fillCamParts, operationColors, fillOverride, retainFigures: false);
+
+	private static void DrawCamPart(Action<IBrush, IPen, Geometry> drawGeometry, CAMShapeTool part, IPen pen,
+		bool fillCamParts, DisplayColors operationColors, IBrush fillOverride, bool retainFigures)
 	{
 		if (part.CAMShapeParam.ClosedShapeOuterLayer != null)
 		{
@@ -158,12 +178,12 @@ internal static class CanvasObjectDrawing
 			{
 				var color = DisplayColors.DefaultShadowShapeColor;
 				var shadow = new Pen(new SolidColorBrush(color), pen.Thickness);
-				DrawGeometry(context, part, null, shadow, retainFigures);
+				DrawGeometry(drawGeometry, part, null, shadow, retainFigures);
 			}
 			else
 			{
 				var fill = fillCamParts ? fillOverride ?? CamGeometry.PartBrush(new Dictionary<string, IBrush>(), part.DrawingFillColor) : null;
-				DrawGeometry(context, part, fill, pen, retainFigures);
+				DrawGeometry(drawGeometry, part, fill, pen, retainFigures);
 			}
 		}
 		var parameter = part.CAMShapeParam;
@@ -174,14 +194,15 @@ internal static class CanvasObjectDrawing
 		void DrawContours(IEnumerable<IDrawObject> objects, Color? color)
 		{
 			if (objects != null && CanvasContour.CreateGeometry(objects, retainFigures) is { } contours)
-				context.DrawGeometry(null, color is { } ink ? new Pen(operationColors.GetBrush(ink), pen.Thickness) : pen, contours);
+				drawGeometry(null, color is { } ink ? new Pen(operationColors.GetBrush(ink), pen.Thickness) : pen, contours);
 		}
 	}
 
-	private static void DrawGeometry(DrawingContext context, IDrawObject item, IBrush fill, IPen pen, bool retainFigures)
+	private static void DrawGeometry(Action<IBrush, IPen, Geometry> drawGeometry, IDrawObject item,
+		IBrush fill, IPen pen, bool retainFigures)
 	{
 		if (CanvasContour.CreateGeometry(item, retainFigures) is { } geometry)
-			context.DrawGeometry(fill, pen, geometry);
+			drawGeometry(fill, pen, geometry);
 	}
 
 	internal static RenderTargetBitmap RenderSheetPreview(SheetInfo sheet, Size viewport, Vector dpi,

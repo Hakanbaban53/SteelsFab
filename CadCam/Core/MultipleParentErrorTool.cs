@@ -16,18 +16,6 @@ public class MultipleParentErrorTool : ErrorToolV7
 		return new MultipleParentErrorTool(multipleParentErrorParameter_0);
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		if (MultipleParentErrorParameter == null || MultipleParentErrorParameter.ErrorDrawingObjects.IsNullOrEmpty())
-		{
-			return;
-		}
-		foreach (IDrawObject errorDrawingObject in MultipleParentErrorParameter.ErrorDrawingObjects)
-		{
-			errorDrawingObject.DrawShape(CommonEnums.eDrawingColorType.ErrorColor, canvas);
-		}
-	}
-
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		if (MultipleParentErrorParameter == null || MultipleParentErrorParameter.ErrorDrawingObjects.IsNullOrEmpty())

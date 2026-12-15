@@ -42,47 +42,6 @@ public partial class JoinTool : IDrawObject
 	}
 
 	[CompilerGenerated]
-	private sealed class Class1366
-	{
-		public JoinTool joinTool_0;
-
-		public CommonEnums.eDrawingColorType eDrawingColorType_0;
-
-		public ICanvas icanvas_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			IDrawObject drawObject = idrawObject_0.Clone();
-			if (!joinTool_0.GeometryOffset.IsZero)
-			{
-				drawObject.ShapeParam.AddOffset(joinTool_0.GeometryOffset);
-			}
-			if (drawObject.ObjectType == CommonEnums.eShape.Spline && joinTool_0.IsSelected)
-			{
-				bool isSelected = drawObject.IsSelected;
-				drawObject.IsSelected = true;
-				drawObject.DrawShape(eDrawingColorType_0, icanvas_0);
-				drawObject.IsSelected = isSelected;
-			}
-			else
-			{
-				drawObject.DrawShape(eDrawingColorType_0, icanvas_0);
-			}
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1368
-	{
-		public ICanvas icanvas_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.QuickDrawShape(icanvas_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class1369
 	{
 		public StreamWriter streamWriter_0;
@@ -392,29 +351,6 @@ public partial class JoinTool : IDrawObject
 		throw new Exception("The method or operation is not implemented.");
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		JointToolParameter.DrawingObjects.ForEach((IDrawObject idrawObject_0) =>
-		{
-			IDrawObject drawObject = idrawObject_0.Clone();
-			if (!GeometryOffset.IsZero)
-			{
-				drawObject.ShapeParam.AddOffset(GeometryOffset);
-			}
-			if (drawObject.ObjectType == CommonEnums.eShape.Spline && IsSelected)
-			{
-				bool isSelected = drawObject.IsSelected;
-				drawObject.IsSelected = true;
-				drawObject.DrawShape(colorType, canvas);
-				drawObject.IsSelected = isSelected;
-			}
-			else
-			{
-				drawObject.DrawShape(colorType, canvas);
-			}
-		});
-	}
-
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		JointToolParameter.DrawingObjects.ForEach((IDrawObject idrawObject_0) =>
@@ -435,14 +371,6 @@ public partial class JoinTool : IDrawObject
 			{
 				drawObject.DrawShapeDx(target, canvas, lineBrush, strokeStyle, strokeWidth);
 			}
-		});
-	}
-
-	public override void QuickDrawShape(ICanvas canvas)
-	{
-		JointToolParameter.DrawingObjects.ForEach((IDrawObject idrawObject_0) =>
-		{
-			idrawObject_0.QuickDrawShape(canvas);
 		});
 	}
 

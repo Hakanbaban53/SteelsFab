@@ -126,7 +126,6 @@ public class ToolPathGeometryDrawingObjects
 	{
 		float leadWidth = leadThickness > 0.0 ? (float)leadThickness * strokeWidth : strokeWidth;
 		var drawing = new DrawingGroup();
-		using var context = drawing.Open();
 
 		AddPiercingHoles(ZeroLeadInPiercingHoleDrawObjects, colors.ZeroPiercingHoleColor);
 		AddPiercingHoles(PiercingHoleDrawObjects, colors.PiercingHoleColor);
@@ -142,7 +141,7 @@ public class ToolPathGeometryDrawingObjects
 				return;
 			var fill = colors.GetBrush(color);
 			foreach (var hole in objects.Cast<CircleTool>())
-				context.DrawGeometry(fill, null, DescribeCircle(hole.CircleParam).CreateGeometry(retainFigures));
+				AddGeometry(fill, null, DescribeCircle(hole.CircleParam).CreateGeometry(retainFigures));
 		}
 
 		void AddStrokes(List<IDrawObject> objects, Color color, float width)
@@ -155,12 +154,15 @@ public class ToolPathGeometryDrawingObjects
 				width = Math.Max(width, 2f * strokeWidth);
 				var casingPen = new Pen(casing, width + 2f * strokeWidth);
 				foreach (var path in paths)
-					context.DrawGeometry(null, casingPen, path);
+					AddGeometry(null, casingPen, path);
 			}
 			var pen = new Pen(colors.GetBrush(color), width);
 			foreach (var path in paths)
-				context.DrawGeometry(null, pen, path);
+				AddGeometry(null, pen, path);
 		}
+
+		void AddGeometry(IBrush brush, IPen pen, Geometry geometry) =>
+			drawing.Children.Add(new GeometryDrawing { Brush = brush, Pen = pen, Geometry = geometry });
 	}
 
 	private static Geometry CreateToolPathGeometry(IDrawObject item, bool retainFigures)

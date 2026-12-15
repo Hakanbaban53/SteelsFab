@@ -36,10 +36,6 @@ public interface ICanvasLayer
 
 	void DeleteGuideObject(IDrawObject guideObject);
 
-	void Draw(ICanvas canvas);
-
-	void QuickDraw(ICanvas canvas);
-
 	void Insert(int index, IDrawObject drawObject);
 
 	void RemoveAt(int index);

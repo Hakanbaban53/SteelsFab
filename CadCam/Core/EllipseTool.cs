@@ -61,21 +61,6 @@ public partial class EllipseTool : IDrawObject
 		return CommonEnums.eDrawObjectMouseDown.Continue;
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		if (!EllipseParam.IsFullEllipse)
-		{
-			UnitPoint startPoint = EllipseParam.StartPoint;
-			UnitPoint endPoint = EllipseParam.EndPoint;
-			System.Windows.Point drawingPoint = EllipseParam.CenterPoint.DrawingPoint;
-			SteelsCAM.CadCam.WPFCanvas.Display.DrawEllipticalArc(drawingPoint.X, drawingPoint.Y, EllipseParam.XRadius, EllipseParam.YRadius, startPoint.DrawingPoint, endPoint.DrawingPoint, EllipseParam.Angle, CommonEnums.eArc3PDirection.kCCW, EllipseParam.SweepAngleR, SteelsCAM.CadCam.WPFCanvas.Display.PenFromEnum(colorType));
-		}
-		else
-		{
-			SteelsCAM.CadCam.WPFCanvas.Display.DrawEllipse(EllipseParam.XRadius, EllipseParam.YRadius, EllipseParam.CenterPoint.DrawingPoint.X, EllipseParam.CenterPoint.DrawingPoint.Y, EllipseParam.Angle, colorType);
-		}
-	}
-
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		UnitPoint centerPoint = EllipseParam.CenterPoint;
@@ -109,11 +94,6 @@ public partial class EllipseTool : IDrawObject
 			return num * (Math.PI / 180.0);
 		}
 		return num2 * (Math.PI / 180.0);
-	}
-
-	public override void QuickDrawShape(ICanvas canvas)
-	{
-		SteelsCAM.CadCam.WPFCanvas.Display.QuickDrawEllipse(EllipseParam.XRadius, EllipseParam.YRadius, EllipseParam.CenterPoint.X, EllipseParam.CenterPoint.Y, EllipseParam.Angle);
 	}
 
 	public override string GetInfoAsString()

@@ -55,33 +55,6 @@ public class PolyBezierCurve : IDrawObject
 		return CommonEnums.eDrawObjectMouseDown.Continue;
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		if (PolybezierCurveParam.PolyBezierPoints.Count >= 2)
-		{
-			System.Windows.Point drawingPoint = PolybezierCurveParam.PolyBezierPoints[0].DrawingPoint;
-			for (int i = 1; i < PolybezierCurveParam.PolyBezierPoints.Count - 3; i += 3)
-			{
-				Display.DrawBezierCurve(drawingPoint, PolybezierCurveParam.PolyBezierPoints[i].DrawingPoint, PolybezierCurveParam.PolyBezierPoints[i + 1].DrawingPoint, PolybezierCurveParam.PolyBezierPoints[i + 2].DrawingPoint, colorType);
-				drawingPoint = PolybezierCurveParam.PolyBezierPoints[i + 2].DrawingPoint;
-			}
-		}
-	}
-
-	public override void QuickDrawShape(ICanvas canvas)
-	{
-		if (PolybezierCurveParam.PolyBezierPoints.Count >= 2)
-		{
-			System.Windows.Point drawingPoint = PolybezierCurveParam.PolyBezierPoints[0].DrawingPoint;
-			int num = PolybezierCurveParam.PolyBezierPoints.Count - 3;
-			for (int i = 1; i < num; i += 3)
-			{
-				Display.QuickDrawBezier(drawingPoint, PolybezierCurveParam.PolyBezierPoints[i].DrawingPoint, PolybezierCurveParam.PolyBezierPoints[i + 1].DrawingPoint, PolybezierCurveParam.PolyBezierPoints[i + 2].DrawingPoint);
-				drawingPoint = PolybezierCurveParam.PolyBezierPoints[i + 2].DrawingPoint;
-			}
-		}
-	}
-
 	public override string GetInfoAsString()
 	{
 		string text = "PolyBezierCurve:";

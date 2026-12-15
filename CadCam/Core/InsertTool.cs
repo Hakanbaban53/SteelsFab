@@ -123,27 +123,11 @@ public class InsertTool : IDrawObject
 		throw new NotImplementedException();
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		foreach (IDrawObject insertObject in InsertParam.InsertObjects)
-		{
-			insertObject.DrawShape(colorType, canvas);
-		}
-	}
-
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		foreach (IDrawObject insertObject in InsertParam.InsertObjects)
 		{
 			insertObject.DrawShapeDx(target, canvas, lineBrush, strokeStyle, strokeWidth);
-		}
-	}
-
-	public override void QuickDrawShape(ICanvas canvas)
-	{
-		foreach (IDrawObject insertObject in InsertParam.InsertObjects)
-		{
-			insertObject.QuickDrawShape(canvas);
 		}
 	}
 

@@ -20,19 +20,6 @@ namespace SteelsCAM.CadCam;
 public class MTextTool : IDrawObject
 {
 	[CompilerGenerated]
-	private sealed class Class2462
-	{
-		public CommonEnums.eDrawingColorType eDrawingColorType_0;
-
-		public ICanvas icanvas_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.DrawShape(eDrawingColorType_0, icanvas_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class2464
 	{
 		public ICanvas icanvas_0;
@@ -129,17 +116,6 @@ public class MTextTool : IDrawObject
 		return PointToEdit;
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		if (MTextParam.lstShapePolyLines.Count > 0)
-		{
-			MTextParam.lstShapePolyLines.ForEach((IDrawObject idrawObject_0) =>
-			{
-				idrawObject_0.DrawShape(colorType, canvas);
-			});
-		}
-	}
-
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		if (MTextParam.lstShapePolyLines.Count > 0)
@@ -149,18 +125,6 @@ public class MTextTool : IDrawObject
 				idrawObject_0.DrawShapeDx(target, canvas, lineBrush, strokeStyle, strokeWidth);
 			});
 		}
-	}
-
-	public override void QuickDrawShape(ICanvas canvas)
-	{
-		var text = MTextParam;
-		var bounds = TextTool.DrawQuickOutline(canvas, text.Text, text.TextFont.FamilyName, CadFontStyle.Regular, text.FontSize,
-			text.FirstPoint, text.Angle > 0.0 ? Angle : 0.0, IsSelected, text.lstShapePolyLines);
-		if (bounds is not { } area)
-			return;
-		text.SecondPoint = canvas.CoOrdinateSys.ToUnit(new PointF(area.Right, area.Top));
-		text.ThirdPoint = canvas.CoOrdinateSys.ToUnit(new PointF(area.Right, area.Bottom));
-		text.FourthPoint = canvas.CoOrdinateSys.ToUnit(new PointF(area.Left, area.Bottom));
 	}
 
 	public override void RotateShape(double degree, UnitPoint referencePoint)

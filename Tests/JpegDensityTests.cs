@@ -1,0 +1,44 @@
+using System;
+using System.IO;
+using SteelsCAM.CadCam;
+using Xunit;
+
+namespace SteelsCAM.Tests;
+
+public sealed class JpegDensityTests
+{
+    [Theory]
+    [InlineData(1, 72, 96, 72.0, 96.0)]
+    [InlineData(2, 100, 80, 254.0, 203.2)]
+    public void ReadsExplicitJfifDensity(byte units, byte horizontal, byte vertical, double x, double y)
+    {
+        byte[] header = [0xff, 0xd8, 0xff, 0xe0, 0, 16, 74, 70, 73, 70, 0, 1, 1, units, 0, horizontal, 0, vertical, 0, 0];
+        using var stream = new MemoryStream(header);
+
+        var density = JpegDensity.Read(stream);
+
+        Assert.NotNull(density);
+        Assert.Equal(x, density.Value.X, 4);
+        Assert.Equal(y, density.Value.Y, 4);
+    }
+
+    [Fact]
+    public void ReadsExifDensityAheadOfJfifDensity()
+    {
+        const string jfif = "FFD8FFE000104A46494600010101004800480000";
+        const string littleEndianExif = "FFE1004A45786966000049492A000800000003001A01050001000000320000001B010500010000003A00000028010300010000000200000000000000F000000001000000C000000001000000";
+        using var stream = new MemoryStream(Convert.FromHexString(jfif + littleEndianExif));
+
+        Assert.Equal((240.0, 192.0), JpegDensity.Read(stream));
+    }
+
+    [Theory]
+    [InlineData("FFD8FFE000104A46494600010100000100010000")]
+    [InlineData("FFD8FFE10048457869660000")]
+    public void LeavesDensityUnsetWhenItIsUnspecifiedOrTruncated(string header)
+    {
+        using var stream = new MemoryStream(Convert.FromHexString(header));
+
+        Assert.Null(JpegDensity.Read(stream));
+    }
+}

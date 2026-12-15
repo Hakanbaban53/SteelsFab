@@ -223,8 +223,6 @@ public abstract partial class IDrawObject : IDisposable
 
 	public abstract CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus();
 
-	public abstract void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas);
-
 	public abstract string GetInfoAsString();
 
 	public abstract RectangleF GetRectangle();
@@ -311,89 +309,6 @@ public abstract partial class IDrawObject : IDisposable
 		return string.Format("{0}|{1}", "MarkGroupId", mGroupId);
 	}
 
-	public virtual void Draw(ICanvas canvas)
-	{
-		if (ShapeParam.HasEmptyPoint)
-		{
-			return;
-		}
-		if (canvas is WPFCadCanvas && !IsSelected && !IsMouseHover)
-		{
-			IsMouseHover = ShapeFinder.smethod_21(canvas, this, (canvas as WPFCadCanvas).MousePoint);
-		}
-		if (!IsSelected && !IsMouseHover)
-		{
-			switch (OperationMode.Mode)
-			{
-			case CommonEnums.eOperationMode.Marking:
-				DrawShape(CommonEnums.eDrawingColorType.MarkingColor, canvas);
-				break;
-			case CommonEnums.eOperationMode.OpenShape:
-				DrawShape(CommonEnums.eDrawingColorType.OpenShapeColor, canvas);
-				break;
-			default:
-				DrawShape(CommonEnums.eDrawingColorType.DrawingColor, canvas);
-				break;
-			case CommonEnums.eOperationMode.MicroJoint:
-				break;
-			}
-			return;
-		}
-		DrawShape(CommonEnums.eDrawingColorType.SelectedObjectColor, canvas);
-		if (canvas is WPFCadCanvas)
-		{
-			WPFCadCanvas wPFCadCanvas = canvas as WPFCadCanvas;
-			if (!CanDrawCADSnapPoints(wPFCadCanvas) || !CanDrawCADSnapPointsForCurrentObject() || !wPFCadCanvas.CanDrawNonCalculativeSnapPoints(this))
-			{
-				return;
-			}
-			List<ISnapPoint> snapPoints = GetSnapPoints(CommonEnums.SnapPointMode.NonCalculative, canvas, canvas.ConfigurationSettings.SnapPointSettings, wPFCadCanvas.MousePoint, wPFCadCanvas.NewDrawingObject);
-			if (snapPoints.IsNullOrEmpty())
-			{
-				return;
-			}
-			for (int i = 0; i < snapPoints.Count; i++)
-			{
-				if (snapPoints[i] != null)
-				{
-					if (wPFCadCanvas.SnapPoint != null && snapPoints[i].SnapPoint.EqualsInPrecision4(wPFCadCanvas.SnapPoint.SnapPoint))
-					{
-						snapPoints[i].IsAcquired = wPFCadCanvas.SnapPoint.IsAcquired;
-					}
-					snapPoints[i].DrawGeometry(canvas);
-				}
-			}
-		}
-		else
-		{
-			if (!(canvas is WPFCamCanvas))
-			{
-				return;
-			}
-			WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
-			if (!CanDrawCAMSnapPointsForCurrentObject(wPFCamCanvas))
-			{
-				return;
-			}
-			List<ISnapPoint> snapPoints2 = GetSnapPoints(CommonEnums.SnapPointMode.NonCalculative, canvas, canvas.ConfigurationSettings.SnapPointSettings, wPFCamCanvas.MousePoint, wPFCamCanvas.NewDrawingObject);
-			if (snapPoints2.IsNullOrEmpty())
-			{
-				return;
-			}
-			for (int j = 0; j < snapPoints2.Count; j++)
-			{
-				if (snapPoints2[j] != null)
-				{
-					if (wPFCamCanvas.SnapPoint != null && snapPoints2[j].SnapPoint.EqualsInPrecision4(wPFCamCanvas.SnapPoint.SnapPoint))
-					{
-						snapPoints2[j].IsAcquired = wPFCamCanvas.SnapPoint.IsAcquired;
-					}
-					snapPoints2[j].DrawGeometry(canvas);
-				}
-			}
-		}
-	}
-
 	public virtual void DrawDx(RenderTargetD2D target, ICanvas canvas)
 	{
 		if (ShapeParam.HasEmptyPoint)
@@ -476,28 +391,6 @@ public abstract partial class IDrawObject : IDisposable
 	public virtual void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		SteelsCAM.CadCam.Directx2D.Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, ShapeParam.Points.ToList(), IsCloseShape);
-	}
-
-	public virtual void QuickDraw(ICanvas canvas)
-	{
-		Configuration.GetConfiguration();
-		if (ShapeParam.HasEmptyPoint)
-		{
-			return;
-		}
-		QuickDrawShape(canvas);
-		if (ShowNodePoint)
-		{
-			UnitPoint[] points = ShapeParam.Points;
-			foreach (UnitPoint unitPoint_ in points)
-			{
-				DrawUtils.QuickDrawNode(canvas, unitPoint_);
-			}
-		}
-	}
-
-	public virtual void QuickDrawShape(ICanvas canvas)
-	{
 	}
 
 	protected bool CanDrawCADSnapPoints(WPFCadCanvas cadCanvas)

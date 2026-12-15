@@ -595,7 +595,6 @@ public class RemnantCommand : BaseCommand
 			finally
 			{
 				SaveSheetStockEvent -= method_7;
-				Display.IsFillCamShapes = configuration_0.IsFillPartsWithColor;
 			}
 		}
 		else

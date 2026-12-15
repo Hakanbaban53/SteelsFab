@@ -6,7 +6,6 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
@@ -145,9 +144,6 @@ public static class Display
 
 	[CompilerGenerated]
 	private static System.Windows.Media.Color color_25;
-
-	[CompilerGenerated]
-	private static bool bool_1;
 
 	[CompilerGenerated]
 	private static DrawingContext drawingContext_0;
@@ -606,20 +602,6 @@ public static class Display
 		set
 		{
 			color_25 = value;
-		}
-	}
-
-	public static bool IsFillCamShapes
-	{
-		[CompilerGenerated]
-		get
-		{
-			return bool_1;
-		}
-		[CompilerGenerated]
-		set
-		{
-			bool_1 = value;
 		}
 	}
 
@@ -2163,60 +2145,6 @@ public static class Display
 		DisplayDrawingContext.DrawGeometry(null, ScreenPen(pen_32), geometry);
 	}
 
-	public static void DrawCamShapeExtended(CAMShapeTool camshapeTool_0, bool bool_2)
-	{
-		PathGeometry shapePathGeometry = ShapeHelper.GetShapePathGeometry(camshapeTool_0);
-		if (CurrentTransform != null)
-		{
-			shapePathGeometry.Transform = CurrentTransform as Transform;
-		}
-		shapePathGeometry.FillRule = FillRule.EvenOdd;
-		System.Windows.Media.Brush brush = smethod_23(camshapeTool_0.DrawingFillColor);
-		if (!bool_2)
-		{
-			brush = smethod_23(ShapeHelper.TransparentColor);
-		}
-		DisplayDrawingContext.DrawGeometry(brush, ScreenPen(DrawingPen), shapePathGeometry);
-		camshapeTool_0.CAMShapeParam.MarkingShapes.ForEach((CloseShapeTool closeShapeTool_0) =>
-		{
-			closeShapeTool_0.DrawShape(CommonEnums.eDrawingColorType.MarkingColor, null);
-		});
-		camshapeTool_0.CAMShapeParam.OpenShapes.ForEach((CloseShapeTool closeShapeTool_0) =>
-		{
-			closeShapeTool_0.DrawShape(CommonEnums.eDrawingColorType.OpenShapeColor, null);
-		});
-		camshapeTool_0.CAMShapeParam.CommonCutObjects.ForEach((IDrawObject idrawObject_0) =>
-		{
-			idrawObject_0.DrawShape(CommonEnums.eDrawingColorType.CommonCutColor, null);
-		});
-	}
-
-	public static void DrawCamShapeExtendedWithOpacity(CAMShapeTool camshapeTool_0)
-	{
-		PathGeometry shapePathGeometry = ShapeHelper.GetShapePathGeometry(camshapeTool_0);
-		if (CurrentTransform != null)
-		{
-			shapePathGeometry.Transform = CurrentTransform as Transform;
-		}
-		shapePathGeometry.FillRule = FillRule.EvenOdd;
-		System.Windows.Media.Brush brush = smethod_23(camshapeTool_0.DrawingFillColor);
-		brush = System.Windows.SystemColors.InactiveBorderBrush;
-		System.Windows.Media.Pen pen = new System.Windows.Media.Pen(DrawingPen.Brush, DrawingPen.Thickness);
-		DisplayDrawingContext.DrawGeometry(brush, ScreenPen(pen), shapePathGeometry);
-		camshapeTool_0.CAMShapeParam.MarkingShapes.ForEach((CloseShapeTool closeShapeTool_0) =>
-		{
-			closeShapeTool_0.DrawShape(CommonEnums.eDrawingColorType.MarkingColor, null);
-		});
-		camshapeTool_0.CAMShapeParam.OpenShapes.ForEach((CloseShapeTool closeShapeTool_0) =>
-		{
-			closeShapeTool_0.DrawShape(CommonEnums.eDrawingColorType.OpenShapeColor, null);
-		});
-		camshapeTool_0.CAMShapeParam.CommonCutObjects.ForEach((IDrawObject idrawObject_0) =>
-		{
-			idrawObject_0.DrawShape(CommonEnums.eDrawingColorType.CommonCutColor, null);
-		});
-	}
-
 	public static void DrawText(SteelsCAM.DrawingGeometry.PointF pointF_0, SteelsCAM.DrawingGeometry.PointF pointF_1, string string_0, Font font_0, double double_4, SteelsCAM.DrawingGeometry.PointF pointF_2, System.Windows.Media.Color color_26)
 	{
 		DrawText(pointF_0.X, pointF_0.Y, pointF_1.X, pointF_1.Y, string_0, font_0, double_4, pointF_2.X, pointF_2.Y, color_26);
@@ -2318,84 +2246,6 @@ public static class Display
 		return streamGeometry;
 	}
 
-	public static void DrawImage(string string_0, double double_4, double double_5, double double_6, double double_7)
-	{
-		BitmapImage bitmapImage = new BitmapImage(new Uri(string_0));
-		if (CurrentTransform != null)
-		{
-			System.Windows.Point transformedPoint = GetTransformedPoint(new System.Windows.Point(double_4, double_5));
-			System.Windows.Point transformedPoint2 = GetTransformedPoint(new System.Windows.Point(double_6, double_7));
-			DisplayDrawingContext.DrawImage(bitmapImage, new Rect(transformedPoint.X, transformedPoint.Y, Math.Abs(transformedPoint2.X), Math.Abs(transformedPoint2.Y)));
-		}
-		else
-		{
-			DisplayDrawingContext.DrawImage(bitmapImage, new Rect(double_4, double_5, bitmapImage.Width, bitmapImage.Height));
-		}
-	}
-
-	public static void DrawImage(string string_0, CAMShapeTool camshapeTool_0)
-	{
-		UnitPoint unitPoint = new UnitPoint(camshapeTool_0.BoundingBox.Left, camshapeTool_0.BoundingBox.Bottom);
-		double width = camshapeTool_0.BoundingBox.Width;
-		double height = camshapeTool_0.BoundingBox.Height;
-		double x = unitPoint.DrawingPoint.X;
-		double y = unitPoint.DrawingPoint.Y;
-		BitmapImage bitmapImage = new BitmapImage(new Uri(string_0));
-		if (CurrentTransform != null)
-		{
-			Rect transformedRectangle = GetTransformedRectangle(new Rect(x, y, width, height), bool_2: false);
-			DisplayDrawingContext.DrawImage(bitmapImage, transformedRectangle);
-		}
-		else
-		{
-			DisplayDrawingContext.DrawImage(bitmapImage, new Rect(x, y, bitmapImage.Width, bitmapImage.Height));
-		}
-	}
-
-	public static void DrawImage(ImageSource imageSource_0, double double_4, double double_5, double double_6, double double_7)
-	{
-		if (CurrentTransform != null)
-		{
-			System.Windows.Point transformedPoint = GetTransformedPoint(new System.Windows.Point(double_4, double_5));
-			System.Windows.Point transformedPoint2 = GetTransformedPoint(new System.Windows.Point(double_6, double_7));
-			DisplayDrawingContext.DrawImage(imageSource_0, new Rect(transformedPoint.X, transformedPoint.Y, Math.Abs(transformedPoint2.X), Math.Abs(transformedPoint2.Y)));
-		}
-		else
-		{
-			DisplayDrawingContext.DrawImage(imageSource_0, new Rect(double_4, double_5, imageSource_0.Width, imageSource_0.Height));
-		}
-	}
-
-	public static void DrawImage(ImageSource imageSource_0, double double_4, double double_5, double double_6, double double_7, double double_8 = 1.0, TransformGroup transformGroup_0 = null)
-	{
-		if (transformGroup_0 != null)
-		{
-			DisplayDrawingContext.PushTransform(transformGroup_0);
-		}
-		if (double_8 != 1.0)
-		{
-			DisplayDrawingContext.PushOpacity(double_8);
-		}
-		if (CurrentTransform != null)
-		{
-			System.Windows.Point transformedPoint = GetTransformedPoint(new System.Windows.Point(double_4, double_5));
-			System.Windows.Point transformedPoint2 = GetTransformedPoint(new System.Windows.Point(double_6, double_7));
-			DisplayDrawingContext.DrawImage(imageSource_0, new Rect(transformedPoint.X, transformedPoint.Y, Math.Abs(transformedPoint2.X), Math.Abs(transformedPoint2.Y)));
-		}
-		else
-		{
-			DisplayDrawingContext.DrawImage(imageSource_0, new Rect(double_4, double_5, imageSource_0.Width, imageSource_0.Height));
-		}
-		if (double_8 != 1.0)
-		{
-			DisplayDrawingContext.Pop();
-		}
-		if (transformGroup_0 != null)
-		{
-			DisplayDrawingContext.Pop();
-		}
-	}
-
 	private static Geometry smethod_21(IEnumerable<System.Windows.Point> ienumerable_0, Transform transform_0)
 	{
 		StreamGeometry streamGeometry = new StreamGeometry();
@@ -2450,39 +2300,4 @@ public static class Display
 		return new BrushConverter().ConvertFromString(string_0) as System.Windows.Media.Brush;
 	}
 
-	[CompilerGenerated]
-	private static void smethod_24(CloseShapeTool closeShapeTool_0)
-	{
-		closeShapeTool_0.DrawShape(CommonEnums.eDrawingColorType.MarkingColor, null);
-	}
-
-	[CompilerGenerated]
-	private static void smethod_25(CloseShapeTool closeShapeTool_0)
-	{
-		closeShapeTool_0.DrawShape(CommonEnums.eDrawingColorType.OpenShapeColor, null);
-	}
-
-	[CompilerGenerated]
-	private static void smethod_26(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.DrawShape(CommonEnums.eDrawingColorType.CommonCutColor, null);
-	}
-
-	[CompilerGenerated]
-	private static void smethod_27(CloseShapeTool closeShapeTool_0)
-	{
-		closeShapeTool_0.DrawShape(CommonEnums.eDrawingColorType.MarkingColor, null);
-	}
-
-	[CompilerGenerated]
-	private static void smethod_28(CloseShapeTool closeShapeTool_0)
-	{
-		closeShapeTool_0.DrawShape(CommonEnums.eDrawingColorType.OpenShapeColor, null);
-	}
-
-	[CompilerGenerated]
-	private static void smethod_29(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.DrawShape(CommonEnums.eDrawingColorType.CommonCutColor, null);
-	}
 }

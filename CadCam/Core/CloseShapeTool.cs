@@ -56,50 +56,6 @@ public partial class CloseShapeTool : IDrawObject
 	}
 
 	[CompilerGenerated]
-	private sealed class Class2476
-	{
-		public CloseShapeTool closeShapeTool_0;
-
-		public CommonEnums.eDrawingColorType eDrawingColorType_0;
-
-		public ICanvas icanvas_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			IDrawObject drawObject = idrawObject_0.Clone();
-			if (!closeShapeTool_0.GeometryOffset.IsZero)
-			{
-				drawObject.ShapeParam.AddOffset(closeShapeTool_0.GeometryOffset);
-			}
-			drawObject.DrawShape(eDrawingColorType_0, icanvas_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2477
-	{
-		public CommonEnums.eDrawingColorType eDrawingColorType_0;
-
-		public ICanvas icanvas_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.DrawShape(eDrawingColorType_0, icanvas_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2478
-	{
-		public ICanvas icanvas_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.QuickDrawShape(icanvas_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class2479
 	{
 		public double double_0;
@@ -1442,35 +1398,6 @@ public partial class CloseShapeTool : IDrawObject
 	public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
 	{
 		throw new Exception("The method or operation is not implemented.");
-	}
-
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		CloseShapeParam.DrawingObjects.ForEach((IDrawObject idrawObject_0) =>
-		{
-			IDrawObject drawObject = idrawObject_0.Clone();
-			if (!GeometryOffset.IsZero)
-			{
-				drawObject.ShapeParam.AddOffset(GeometryOffset);
-			}
-			drawObject.DrawShape(colorType, canvas);
-		});
-	}
-
-	public void DrawShape_OLD(CommonEnums.eDrawingColorType eDrawingColorType_0, ICanvas icanvas_0)
-	{
-		CloseShapeParam.DrawingObjects.ForEach((IDrawObject idrawObject_0) =>
-		{
-			idrawObject_0.DrawShape(eDrawingColorType_0, icanvas_0);
-		});
-	}
-
-	public override void QuickDrawShape(ICanvas canvas)
-	{
-		CloseShapeParam.DrawingObjects.ForEach((IDrawObject idrawObject_0) =>
-		{
-			idrawObject_0.QuickDrawShape(canvas);
-		});
 	}
 
 	public override string GetInfoAsString()

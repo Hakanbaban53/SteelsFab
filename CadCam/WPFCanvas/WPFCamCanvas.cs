@@ -902,18 +902,6 @@ public class WPFCamCanvas : WPFCommonCanvas
 		return geometry;
 	}
 
-	private void method_50()
-	{
-		List<CloseShapeTool> list = (from idrawObject_0 in DataModel.DrawingObjects
-			where idrawObject_0.ObjectType == CommonEnums.eShape.CAMShape
-			where ((CAMShapeTool)idrawObject_0).OffsettedPart != null
-			select ((CAMShapeTool)idrawObject_0).OffsettedPart).ToList();
-		foreach (CloseShapeTool item in list)
-		{
-			item.QuickDraw(this);
-		}
-	}
-
 	private void method_51()
 	{
 		IEnumerable<IDrawObject> enumerable = DataModel.DrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.ClosedShape);

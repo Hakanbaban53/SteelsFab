@@ -74,11 +74,6 @@ public class SplineTool : IDrawObject
 		return CommonEnums.eDrawObjectMouseDown.Continue;
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		SteelsCAM.CadCam.WPFCanvas.Display.DrawSpline(SplineParam.SplinePoints.ConvertAll((UnitPoint unitPoint_0) => unitPoint_0.DrawingPoint), SplineParam.ControlPoints.ConvertAll((UnitPoint unitPoint_0) => unitPoint_0.DrawingPoint), colorType, IsSelected);
-	}
-
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		SteelsCAM.CadCam.Directx2D.Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, SplineParam.SplinePoints, closed: false);
@@ -86,11 +81,6 @@ public class SplineTool : IDrawObject
 		{
 			SteelsCAM.CadCam.Directx2D.Display.Instance.DrawConnectedPoints(target, target.DisplayBrush.ErrorBrush, Avalonia.Media.DashStyle.Dash, strokeWidth, SplineParam.ControlPoints, closed: false);
 		}
-	}
-
-	public override void QuickDrawShape(ICanvas canvas)
-	{
-		SteelsCAM.CadCam.WPFCanvas.Display.QuickDrawSpline(SplineParam.SplinePoints.ConvertAll((UnitPoint unitPoint_0) => unitPoint_0.DrawingPoint), SplineParam.ControlPoints.ConvertAll((UnitPoint unitPoint_0) => unitPoint_0.DrawingPoint), IsSelected);
 	}
 
 	public override string GetInfoAsString()

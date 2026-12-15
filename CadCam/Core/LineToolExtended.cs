@@ -97,19 +97,9 @@ public class LineToolExtended : IDrawObject
 		return PointToEdit;
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		SteelsCAM.CadCam.WPFCanvas.Display.DrawLine(LineExtendedParam.StartPoint.DrawingPoint, LineExtendedParam.EndPoint.DrawingPoint, colorType);
-	}
-
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		SteelsCAM.CadCam.Directx2D.Display.Instance.DrawLine(target, lineBrush, strokeStyle, strokeWidth, LineExtendedParam.StartPoint, LineExtendedParam.EndPoint);
-	}
-
-	public override void QuickDrawShape(ICanvas canvas)
-	{
-		SteelsCAM.CadCam.WPFCanvas.Display.QuickDrawLine(LineExtendedParam.StartPoint.DrawingPoint, LineExtendedParam.EndPoint.DrawingPoint);
 	}
 
 	public override UnitPoint Minimum()

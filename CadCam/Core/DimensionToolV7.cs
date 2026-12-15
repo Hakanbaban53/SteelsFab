@@ -108,45 +108,11 @@ public class DimensionToolV7 : IDrawObject
 		throw new NotImplementedException();
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		if (DimensionParameter.DimensionObjects.IsNullOrEmpty())
-		{
-			return;
-		}
-		foreach (IDrawObject dimensionObject in DimensionParameter.DimensionObjects)
-		{
-			if (dimensionObject is CloseShapeTool)
-			{
-				string text = SteelsCAM.CadCam.WPFCanvas.Display.DimensionColor.ToString();
-				System.Windows.Media.Brush brush_ = SteelsCAM.CadCam.WPFCanvas.Display.BrushFromEnum(CommonEnums.eDrawingColorType.DimensionColor, text.ToString());
-				System.Windows.Media.Geometry closeShapeGeometry = (dimensionObject as CloseShapeTool).CloseShapeGeometry;
-				SteelsCAM.CadCam.WPFCanvas.Display.DrawGeometry(closeShapeGeometry.Clone(), CommonEnums.eDrawingColorType.DimensionColor, brush_);
-			}
-			else
-			{
-				dimensionObject.DrawShape(CommonEnums.eDrawingColorType.DimensionColor, canvas);
-			}
-		}
-	}
-
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		var colors = target.DisplayBrush.DisplayColor;
 		var drawing = CanvasObjectDrawing.Record([this], colors.GetBrush(colors.DimensionColor), strokeWidth);
 		target.DrawAvaloniaLayer(drawing, strokeWidth, Avalonia.Media.EdgeMode.Antialias);
-	}
-
-	public override void QuickDrawShape(ICanvas canvas)
-	{
-		if (DimensionParameter.DimensionObjects.IsNullOrEmpty())
-		{
-			return;
-		}
-		foreach (IDrawObject dimensionObject in DimensionParameter.DimensionObjects)
-		{
-			dimensionObject.QuickDrawShape(canvas);
-		}
 	}
 
 	public override string GetInfoAsString()

@@ -192,14 +192,6 @@ public class TextMarkTool : IDrawObject
 		throw new NotImplementedException();
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		if (MarkingShapesGeometry != null)
-		{
-			Display.DrawGeometry(MarkingShapesGeometry, CommonEnums.eDrawingColorType.MarkingColor, bool_2: false);
-		}
-	}
-
 	public override string GetInfoAsString()
 	{
 		throw new NotImplementedException();

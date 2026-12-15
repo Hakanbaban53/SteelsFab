@@ -27,17 +27,9 @@ public partial class TrackArcTool : ArcTool
 		return smethod_0(CommonEnums.TrackingTypes.ExtentionTracking, arcParameter_0, bool_0: false, bool_1: true);
 	}
 
-	public override void Draw(ICanvas canvas) =>
-		DrawTracking(canvas, () => DrawShape(CommonEnums.eDrawingColorType.TrackLineColor, canvas));
-
 	public override void DrawDx(RenderTargetD2D target, ICanvas canvas) =>
 		DrawTracking(canvas, () => SteelsCAM.CadCam.Directx2D.Display.DrawTrackingPath(target, CanvasContour.DescribeArc(ArcParam).CreateGeometry(),
 			CommonEnums.eDrawingColorType.TrackLineColor));
-
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		SteelsCAM.CadCam.WPFCanvas.Display.DrawTrackArc(ArcParam.StartPoint.DrawingPoint, ArcParam.EndPoint.DrawingPoint, ArcParam.Radius, ArcParam.Direction, ArcParam.SweepAngle, colorType);
-	}
 
 	protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
 	{

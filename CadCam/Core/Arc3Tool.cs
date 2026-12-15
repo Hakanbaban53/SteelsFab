@@ -60,17 +60,6 @@ public partial class Arc3Tool : IDrawObject
 		return CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		Arc3Parameter arc3Param = Arc3Param;
-		bool flag = arc3Param.IsPointsInLine();
-		arc3Param.GetSweep(arc3Param.StartAngle, arc3Param.EndAngle, arc3Param.Direction);
-		if (!flag && arc3Param.Radius > 0.0 && arc3Param.Radius < 100000000.0)
-		{
-			SteelsCAM.CadCam.WPFCanvas.Display.DrawArc(arc3Param.P1.DrawingPoint, arc3Param.P3.DrawingPoint, arc3Param.Radius, arc3Param.Direction, arc3Param.SweepAngle, colorType);
-		}
-	}
-
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		Arc3Parameter arc3Param = Arc3Param;

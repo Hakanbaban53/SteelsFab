@@ -14,17 +14,6 @@ namespace SteelsCAM.CadCam;
 public class ErrorToolV7 : IDrawObject
 {
 	[CompilerGenerated]
-	private sealed class Class1341
-	{
-		public ICanvas icanvas_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.DrawShape(CommonEnums.eDrawingColorType.ErrorColor, icanvas_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private ErrorToolType errorToolType_0;
 
 	public ErrorToolType ErrorToolType
@@ -83,25 +72,6 @@ public class ErrorToolV7 : IDrawObject
 	public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
 	{
 		throw new NotImplementedException();
-	}
-
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		if (ErrorParameter == null)
-		{
-			return;
-		}
-		if (ErrorParameter.OuterDrawingObject != null)
-		{
-			SteelsCAM.CadCam.WPFCanvas.Display.DrawGeometryWithOpacity(ErrorParameter.OuterDrawingObjectGeometry.Clone(), CommonEnums.eDrawingColorType.ErrorColor, FillColor, Opacity);
-		}
-		if (!ErrorParameter.InnerDrawingObjects.IsNullOrEmpty())
-		{
-			ErrorParameter.InnerDrawingObjects.ForEach((IDrawObject idrawObject_0) =>
-			{
-				idrawObject_0.DrawShape(CommonEnums.eDrawingColorType.ErrorColor, canvas);
-			});
-		}
 	}
 
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)

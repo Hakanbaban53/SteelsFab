@@ -140,14 +140,6 @@ public class UsedPortionTool : CAMShapeTool, IStaticObject
 		IsSelected = false;
 	}
 
-	public override void Draw(ICanvas canvas)
-	{
-	}
-
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-	}
-
 	public override void Move(UnitPoint offSet)
 	{
 		UsedIDrawObjs.ForEach((IDrawObject idrawObject_0) =>

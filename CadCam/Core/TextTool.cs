@@ -24,19 +24,6 @@ namespace SteelsCAM.CadCam;
 [ProtoContract(SkipConstructor = true)]
 public class TextTool : IDrawObject
 {
-	[CompilerGenerated]
-	private sealed class Class2522
-	{
-		public CommonEnums.eDrawingColorType eDrawingColorType_0;
-
-		public ICanvas icanvas_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.DrawShape(eDrawingColorType_0, icanvas_0);
-		}
-	}
-
 	public TextParameter TextParam => (TextParameter)ShapeParam;
 
 	public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Text;
@@ -123,35 +110,6 @@ public class TextTool : IDrawObject
 		return PointToEdit;
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		if (TextParam.lstShapePolyLines.Count > 0)
-		{
-			if (!TextParam.FillText)
-			{
-				TextParam.lstShapePolyLines.ForEach((IDrawObject idrawObject_0) =>
-				{
-					idrawObject_0.DrawShape(colorType, canvas);
-				});
-				return;
-			}
-			System.Windows.Media.Geometry textGeometry = GetTextGeometry();
-			if (textGeometry.IsEmpty())
-			{
-				return;
-			}
-			if (colorType == CommonEnums.eDrawingColorType.DrawingColor)
-			{
-				SteelsCAM.CadCam.WPFCanvas.Display.DrawGeometry(textGeometry, CommonEnums.eDrawingColorType.DrawingColor, SteelsCAM.CadCam.WPFCanvas.Display.PenFromEnum(CommonEnums.eDrawingColorType.DrawingColor).Brush, TextParam.FillText);
-			}
-			else
-			{
-				SteelsCAM.CadCam.WPFCanvas.Display.DrawGeometry(textGeometry, colorType, SteelsCAM.CadCam.WPFCanvas.Display.PenFromEnum(colorType).Brush, TextParam.FillText);
-			}
-		}
-		_ = Debugger.IsAttached;
-	}
-
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		var drawing = CanvasObjectDrawing.Record([this], lineBrush, strokeWidth);
@@ -197,44 +155,6 @@ public class TextTool : IDrawObject
 			return System.Windows.Media.Geometry.Empty;
 		}
 		return System.Windows.Media.Geometry.Empty;
-	}
-
-	public override void QuickDrawShape(ICanvas canvas)
-	{
-		var text = TextParam;
-		var bounds = DrawQuickOutline(canvas, text.Text, text.TextFont.FamilyName, TextParam.FontStyle, text.FontSize,
-			text.FirstPoint, text.Angle > 0.0 ? Angle : 0.0, IsSelected, text.lstShapePolyLines);
-		if (bounds is not { } area)
-			return;
-		text.SecondPoint = canvas.CoOrdinateSys.ToUnit(new PointF(area.Right, area.Top));
-		text.ThirdPoint = canvas.CoOrdinateSys.ToUnit(new PointF(area.Right, area.Bottom));
-		text.FourthPoint = canvas.CoOrdinateSys.ToUnit(new PointF(area.Left, area.Bottom));
-	}
-
-	internal static Avalonia.Rect? DrawQuickOutline(ICanvas canvas, string text, string family, CadFontStyle style,
-		double height, UnitPoint anchor, double angle, bool selected, List<IDrawObject> polylines)
-	{
-		polylines.Clear();
-		using var outline = TextHelper.GetOutline(text, family, 1.0, style);
-		var bounds = outline.TightBounds;
-		if (bounds.Height <= 0 || !double.IsFinite(height) || height <= 0)
-			return null;
-
-		var screen = canvas.CoOrdinateSys.ToScreenPoint(anchor);
-		double scale = height / bounds.Height;
-		var transform = Matrix.CreateScale(scale, scale) * Matrix.CreateTranslation(screen.X, screen.Y);
-		foreach (var contour in TextHelper.FlattenOutline(outline, transform))
-		{
-			var points = contour.Select(point => canvas.CoOrdinateSys.ToUnit(new PointF(point.X, point.Y))).ToArray();
-			var shape = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(points));
-			if (angle != 0.0)
-				shape.RotateShape(angle, shape.GetCenterPoint());
-			shape.ShowNodePoint = false;
-			shape.IsSelected = selected;
-			polylines.Add(shape);
-			shape.Draw(canvas);
-		}
-		return new Avalonia.Rect(bounds.Left * scale + screen.X, bounds.Top * scale + screen.Y, bounds.Width * scale, height);
 	}
 
 	public override void RotateShape(double degree, UnitPoint referencePoint)

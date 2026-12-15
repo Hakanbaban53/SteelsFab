@@ -1,5 +1,3 @@
-using System.Drawing;
-
 internal class Class2228
 {
 	private readonly int int_0;
@@ -41,10 +39,10 @@ internal class Class2228
 		int_1 = int_7;
 		int_4 = int_8;
 		int_5 = int_9;
-		using Bitmap bitmap = new Bitmap(string_0);
-		int_2 = bitmap.Width;
-		int_3 = bitmap.Height;
-		float_1 = bitmap.HorizontalResolution;
-		float_0 = bitmap.VerticalResolution;
+		var (pixels, dpi) = Class1276.ReadImageMetrics(string_0);
+		int_2 = pixels.Width;
+		int_3 = pixels.Height;
+		float_1 = (float)dpi.X;
+		float_0 = (float)dpi.Y;
 	}
 }

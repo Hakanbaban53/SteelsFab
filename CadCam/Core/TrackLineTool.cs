@@ -41,9 +41,6 @@ public partial class TrackLineTool : LineTool
 	public override void DrawDx(RenderTargetD2D target, ICanvas canvas) =>
 		DrawTracking(canvas, color => SteelsCAM.CadCam.Directx2D.Display.DrawTrackingPath(target, CanvasContour.CreateGeometry(this), color));
 
-	public override void Draw(ICanvas canvas) =>
-		DrawTracking(canvas, color => DrawShape(color, canvas));
-
 	private void DrawTracking(ICanvas canvas, Action<CommonEnums.eDrawingColorType> draw)
 	{
 		if (ShapeParam.HasEmptyPoint)
@@ -62,11 +59,6 @@ public partial class TrackLineTool : LineTool
 			DrawExtension(cadCanvas, draw);
 			break;
 		}
-	}
-
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		SteelsCAM.CadCam.WPFCanvas.Display.DrawTrackLine(LineParam.StartPoint.DrawingPoint, LineParam.EndPoint.DrawingPoint, colorType);
 	}
 
 	protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)

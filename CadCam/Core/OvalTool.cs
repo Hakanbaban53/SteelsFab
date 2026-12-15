@@ -19,19 +19,6 @@ namespace SteelsCAM.CadCam;
 public class OvalTool : IDrawObject
 {
 	[CompilerGenerated]
-	private sealed class Class1379
-	{
-		public CommonEnums.eDrawingColorType eDrawingColorType_0;
-
-		public ICanvas icanvas_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.DrawShape(eDrawingColorType_0, icanvas_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class1381
 	{
 		public ICanvas icanvas_0;
@@ -130,14 +117,6 @@ public class OvalTool : IDrawObject
 			return CommonEnums.eDrawObjectMouseDown.Continue;
 		}
 		return CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
-	}
-
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		OvalParam.DrawingObjects.ForEach((IDrawObject idrawObject_0) =>
-		{
-			idrawObject_0.DrawShape(colorType, canvas);
-		});
 	}
 
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)

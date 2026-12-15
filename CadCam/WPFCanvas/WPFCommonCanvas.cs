@@ -9,7 +9,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows;
-using System.Windows.Media.Imaging;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ExceptionHandling;
@@ -2876,11 +2875,10 @@ public abstract class WPFCommonCanvas : ICanvas
 			Common.ShowMessage("FILE_NOT_FOUND", "IMAGE", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
-		BitmapImage bitmapImage = new BitmapImage(new Uri(string_4));
-		SteelsCAM.DrawingGeometry.RectangleF rectangleF = new SteelsCAM.DrawingGeometry.RectangleF(0.0, 0.0, bitmapImage.Width, bitmapImage.Height);
+		var size = Class1276.GetCadImageSize(string_4);
 		SelectionRectangle = new SelectionRectangle(new UnitPoint(0.0, 0.0))
 		{
-			EndPoint = MousePoint + new UnitPoint(rectangleF.Width, rectangleF.Height)
+			EndPoint = MousePoint + new UnitPoint(size.Width, size.Height)
 		};
 		if (File.Exists(string_4))
 		{
@@ -3840,18 +3838,6 @@ public abstract class WPFCommonCanvas : ICanvas
 	private static bool smethod_14(IDrawObject idrawObject_0)
 	{
 		return idrawObject_0.IsSelected;
-	}
-
-	[CompilerGenerated]
-	private void method_44(ICanvasLayer icanvasLayer_0)
-	{
-		icanvasLayer_0.Draw(this);
-	}
-
-	[CompilerGenerated]
-	private void method_45(ICanvasLayer icanvasLayer_0)
-	{
-		icanvasLayer_0.QuickDraw(this);
 	}
 
 	[CompilerGenerated]

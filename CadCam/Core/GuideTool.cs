@@ -102,31 +102,6 @@ public class GuideTool : IDrawObject
 		throw new NotImplementedException();
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		if (GuideParam.GuideObjects == null)
-		{
-			return;
-		}
-		foreach (IDrawObject guideObject in GuideParam.GuideObjects)
-		{
-			if (guideObject is CAMShapeTool)
-			{
-				CAMShapeTool cAMShapeTool = guideObject as CAMShapeTool;
-				SteelsCAM.CadCam.WPFCanvas.Display.DrawGeometryWithOpacity(cAMShapeTool.CloseShapesGeometry, CommonEnums.eDrawingColorType.DrawingColor, cAMShapeTool.DrawingFillColor);
-			}
-			else if (guideObject is CloseShapeTool)
-			{
-				CloseShapeTool closeShapeTool = guideObject as CloseShapeTool;
-				SteelsCAM.CadCam.WPFCanvas.Display.DrawGeometryWithOpacity(closeShapeTool.CloseShapeGeometry, CommonEnums.eDrawingColorType.DrawingColor, "Yellow");
-			}
-			else
-			{
-				guideObject?.DrawShape(CommonEnums.eDrawingColorType.DrawingColor, canvas);
-			}
-		}
-	}
-
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		if (GuideParam.GuideObjects == null)
@@ -148,14 +123,6 @@ public class GuideTool : IDrawObject
 				context.DrawGeometry(null, pen, geometry);
 				context.DrawGeometry(fill, null, geometry);
 			}, Avalonia.Media.EdgeMode.Antialias);
-		}
-	}
-
-	public override void QuickDrawShape(ICanvas canvas)
-	{
-		foreach (IDrawObject guideObject in GuideParam.GuideObjects)
-		{
-			guideObject.QuickDrawShape(canvas);
 		}
 	}
 

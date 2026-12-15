@@ -7467,7 +7467,6 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		}
 		if (isFillPartsWithColor != camCanvas.ConfigurationSettings.IsFillPartsWithColor)
 		{
-			SteelsCAM.CadCam.WPFCanvas.Display.IsFillCamShapes = camCanvas.ConfigurationSettings.IsFillPartsWithColor;
 			List<IPartInfo> list3 = camCanvas.PartsCollection.ToList();
 			camCanvas.PartsCollection.Clear();
 			list3.ForEach((IPartInfo ipartInfo_0) =>

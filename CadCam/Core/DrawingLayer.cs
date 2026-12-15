@@ -117,45 +117,6 @@ public partial class DrawingLayer : ICanvasLayer
 		_IsDirty = true;
 	}
 
-	public void Draw(ICanvas canvas)
-	{
-		int num = 0;
-		while (true)
-		{
-			if (num < mlstIdrawObjects.Count)
-			{
-				if (!canvas.CancellationToken.IsCancellationRequested)
-				{
-					mlstIdrawObjects[num].Draw(canvas);
-					num++;
-					continue;
-				}
-				break;
-			}
-			if (Type != CommonEnums.CanvasLayers.TemporaryLayer)
-			{
-				break;
-			}
-			for (int i = 0; i < _guideObjects.Count; i++)
-			{
-				if (canvas.CancellationToken.IsCancellationRequested)
-				{
-					break;
-				}
-				_guideObjects[i].Draw(canvas);
-			}
-			break;
-		}
-	}
-
-	public void QuickDraw(ICanvas canvas)
-	{
-		for (int i = 0; i < mlstIdrawObjects.Count; i++)
-		{
-			mlstIdrawObjects[i].QuickDraw(canvas);
-		}
-	}
-
 	public void DeleteObject(IDrawObject drawobject)
 	{
 		if (drawobject != null)

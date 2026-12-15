@@ -110,19 +110,9 @@ public partial class LineTool : IDrawObject
 		return PointToEdit;
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		SteelsCAM.CadCam.WPFCanvas.Display.DrawLine(LineParam.StartPoint.DrawingPoint, LineParam.EndPoint.DrawingPoint, colorType);
-	}
-
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		SteelsCAM.CadCam.Directx2D.Display.Instance.DrawLine(target, lineBrush, strokeStyle, strokeWidth, LineParam.StartPoint, LineParam.EndPoint);
-	}
-
-	public override void QuickDrawShape(ICanvas canvas)
-	{
-		SteelsCAM.CadCam.WPFCanvas.Display.QuickDrawLine(LineParam.StartPoint.DrawingPoint, LineParam.EndPoint.DrawingPoint);
 	}
 
 	public override UnitPoint GetCenterPoint()

@@ -56,24 +56,6 @@ public class RemnantTool : IDrawObject
 		return RemnantParam.Remnant.GetMouseDownDrawingStatus();
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		RemnantParam.Remnant.DrawShape(colorType, canvas);
-	}
-
-	public void DrawShapeWithNodes(CommonEnums.eDrawingColorType eDrawingColorType_0, ICanvas icanvas_0)
-	{
-		RemnantParam.Remnant.DrawShape(eDrawingColorType_0, icanvas_0);
-		if (ShowNodePoint)
-		{
-			UnitPoint[] points = ShapeParam.Points;
-			foreach (UnitPoint unitPoint_ in points)
-			{
-				DrawUtils.DrawNode(icanvas_0, unitPoint_);
-			}
-		}
-	}
-
 	internal void DrawOverview(Avalonia.Media.DrawingContext context, DisplayColors colors, float strokeWidth, float viewScale)
 	{
 		var polyline = RemnantParam.Remnant;
@@ -98,11 +80,6 @@ public class RemnantTool : IDrawObject
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		RemnantParam.Remnant.DrawShapeDx(target, canvas, lineBrush, strokeStyle, strokeWidth);
-	}
-
-	public override void QuickDrawShape(ICanvas canvas)
-	{
-		RemnantParam.Remnant.QuickDrawShape(canvas);
 	}
 
 	public override string GetInfoAsString()

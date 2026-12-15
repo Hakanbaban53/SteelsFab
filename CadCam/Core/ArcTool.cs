@@ -66,19 +66,9 @@ public partial class ArcTool : IDrawObject
 		return CommonEnums.eDrawObjectMouseDown.Continue;
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		SteelsCAM.CadCam.WPFCanvas.Display.DrawArc(ArcParam.StartPoint.DrawingPoint, ArcParam.EndPoint.DrawingPoint, ArcParam.Radius, ArcParam.Direction, ArcParam.SweepAngle, colorType);
-	}
-
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		SteelsCAM.CadCam.Directx2D.Display.Instance.DrawArcByDirection(target, lineBrush, strokeStyle, strokeWidth, ArcParam.StartPoint, ArcParam.EndPoint, (float)ArcParam.Radius, (float)ArcParam.SweepAngle, ArcParam.Direction);
-	}
-
-	public override void QuickDrawShape(ICanvas canvas)
-	{
-		SteelsCAM.CadCam.WPFCanvas.Display.QuickDrawArc(ArcParam.StartPoint.DrawingPoint, ArcParam.EndPoint.DrawingPoint, ArcParam.Radius, ArcParam.Direction, ArcParam.SweepAngle);
 	}
 
 	public override string GetInfoAsString()

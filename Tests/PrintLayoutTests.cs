@@ -31,4 +31,21 @@ public sealed class PrintLayoutTests
         var layout = new VisualPaginator(drawing, 1, new Size(180, 100), new Thickness(10), showPageNumbers);
 
         Assert.Equal(1, layout.HorizontalPageCount);
-        Asser
+        Assert.Equal(pageCount, layout.PageCount);
+    }
+
+    [Fact]
+    public void PrintGeometryRetainsArcsAndTheClosedContour()
+    {
+        var contour = new CanvasContour(new Point(0, 0),
+            [new(new Point(10, 0)), new(new Point(0, 0), 5, Clockwise: true)], isClosed: true);
+
+        var path = Assert.IsType<PathGeometry>(contour.CreateGeometry(retainFigures: true));
+        var figure = Assert.Single(path.Figures);
+        Assert.True(figure.IsClosed);
+        Assert.Equal(new Point(10, 0), Assert.IsType<LineSegment>(figure.Segments[0]).Point);
+        var arc = Assert.IsType<ArcSegment>(figure.Segments[1]);
+        Assert.Equal(new Size(5, 5), arc.Size);
+        Assert.Equal(SweepDirection.Clockwise, arc.SweepDirection);
+    }
+}

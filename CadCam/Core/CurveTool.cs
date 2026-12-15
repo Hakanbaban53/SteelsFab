@@ -66,16 +66,6 @@ public class CurveTool : IDrawObject
 		return CommonEnums.eDrawObjectMouseDown.Continue;
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		CurveParameter curveParam = CurveParam;
-		if (CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
-		{
-			SteelsCAM.CadCam.WPFCanvas.Display.DrawArc(curveParam.EndPoint.DrawingPoint, curveParam.StartPoint.DrawingPoint, curveParam.Radius, CommonEnums.eArc3PDirection.kCCW, curveParam.SweepAngle, colorType);
-		}
-		SteelsCAM.CadCam.WPFCanvas.Display.DrawArc(curveParam.StartPoint.DrawingPoint, curveParam.EndPoint.DrawingPoint, curveParam.Radius, curveParam.Direction, curveParam.SweepAngle, colorType);
-	}
-
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		if (CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
@@ -86,16 +76,6 @@ public class CurveTool : IDrawObject
 		{
 			SteelsCAM.CadCam.Directx2D.Display.Instance.DrawArc(target, lineBrush, strokeStyle, strokeWidth, CurveParam.StartPoint, CurveParam.EndPoint, (float)CurveParam.Radius, (float)CurveParam.SweepAngle);
 		}
-	}
-
-	public override void QuickDrawShape(ICanvas canvas)
-	{
-		CurveParameter curveParam = CurveParam;
-		if (CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
-		{
-			SteelsCAM.CadCam.WPFCanvas.Display.QuickDrawArc(curveParam.EndPoint.DrawingPoint, curveParam.StartPoint.DrawingPoint, curveParam.Radius, CommonEnums.eArc3PDirection.kCCW, curveParam.SweepAngle);
-		}
-		SteelsCAM.CadCam.WPFCanvas.Display.QuickDrawArc(curveParam.StartPoint.DrawingPoint, curveParam.EndPoint.DrawingPoint, curveParam.Radius, curveParam.Direction, curveParam.SweepAngle);
 	}
 
 	public override string GetInfoAsString()

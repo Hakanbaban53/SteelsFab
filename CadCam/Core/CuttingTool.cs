@@ -196,28 +196,6 @@ public class CuttingTool : IDrawObject
 		return CommonEnums.eDrawObjectMouseDown.Done;
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		UnitPoint[] points = CuttingToolParam.CAMShape.CAMShapeParam.ClosedShapeOuterLayer.GetPolylinePoints(isAllPoints: true);
-		Display.FillPolygon(Array.ConvertAll(points, (UnitPoint unitPoint_0) => unitPoint_0.DrawingPoint), colorType);
-		CuttingToolParam.CAMShape.CAMShapeParam.ClosedShapeInnerObjects.ForEach((CloseShapeTool closeShapeTool_0) =>
-		{
-			points = closeShapeTool_0.GetPolylinePoints(isAllPoints: true);
-			Display.FillPolygon(Array.ConvertAll(points, (UnitPoint unitPoint_0) => unitPoint_0.DrawingPoint), colorType);
-		});
-	}
-
-	public override void QuickDrawShape(ICanvas canvas)
-	{
-		UnitPoint[] points = CuttingToolParam.CAMShape.CAMShapeParam.ClosedShapeOuterLayer.GetPolylinePoints(isAllPoints: true);
-		Display.FillPolygon(Array.ConvertAll(points, (UnitPoint unitPoint_0) => unitPoint_0.DrawingPoint), CommonEnums.eDrawingColorType.DrawingColor);
-		CuttingToolParam.CAMShape.CAMShapeParam.ClosedShapeInnerObjects.ForEach((CloseShapeTool closeShapeTool_0) =>
-		{
-			points = closeShapeTool_0.GetPolylinePoints(isAllPoints: true);
-			Display.FillPolygon(Array.ConvertAll(points, (UnitPoint unitPoint_0) => unitPoint_0.DrawingPoint), CommonEnums.eDrawingColorType.DrawingColor);
-		});
-	}
-
 	public override string GetInfoAsString()
 	{
 		return "Cutting tool shape.";

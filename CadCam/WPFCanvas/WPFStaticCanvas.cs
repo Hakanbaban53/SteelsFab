@@ -253,7 +253,7 @@ public class WPFStaticCanvas : ICanvas
 			{
 				using (context.PushTransform(transform))
 				{
-					var uncutFill = hasLead ? null : new AvMedia.SolidColorBrush(CanvasTheme.ToDrawingColor(SystemColors.InactiveBorderColor));
+					var uncutFill = hasLead ? null : new AvMedia.SolidColorBrush(AvMedia.Color.FromRgb(244, 247, 252));
 					CanvasObjectDrawing.DrawCamPart(context, part, partPen, settings.IsFillColorAllowed, colors, uncutFill);
 				}
 				if (!settings.IsAddNumbersAllowed)

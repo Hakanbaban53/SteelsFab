@@ -60,16 +60,6 @@ public class BezierCurve : IDrawObject
 		return CommonEnums.eDrawObjectMouseDown.Done;
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		Display.DrawBezierCurve(BezierCurveParam.StartPoint.DrawingPoint, BezierCurveParam.ControlPoint1.DrawingPoint, BezierCurveParam.ControlPoint2.DrawingPoint, BezierCurveParam.EndPoint.DrawingPoint, colorType);
-	}
-
-	public override void QuickDrawShape(ICanvas canvas)
-	{
-		Display.QuickDrawBezier(BezierCurveParam.StartPoint.DrawingPoint, BezierCurveParam.ControlPoint1.DrawingPoint, BezierCurveParam.ControlPoint2.DrawingPoint, BezierCurveParam.EndPoint.DrawingPoint);
-	}
-
 	public override string GetInfoAsString()
 	{
 		return $"BezierCurve : StartPoint= {(float)BezierCurveParam.StartPoint.X},{(float)BezierCurveParam.StartPoint.Y} | EndPoint= {(float)BezierCurveParam.EndPoint.X},{(float)BezierCurveParam.EndPoint.Y} | Control Point1= {BezierCurveParam.ControlPoint1.X},{BezierCurveParam.ControlPoint1.Y} | Control Point2= {BezierCurveParam.ControlPoint2.X},{BezierCurveParam.ControlPoint2.Y}";

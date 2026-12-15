@@ -137,26 +137,6 @@ public class DimensionTool : IDrawObject
 		throw new NotImplementedException();
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		if (DimensionParam.DimensionObjects == null)
-		{
-			return;
-		}
-		foreach (IDrawObject dimensionObject in DimensionParam.DimensionObjects)
-		{
-			dimensionObject.DrawShape(CommonEnums.eDrawingColorType.DimensionColor, canvas);
-		}
-	}
-
-	public override void QuickDrawShape(ICanvas canvas)
-	{
-		foreach (IDrawObject dimensionObject in DimensionParam.DimensionObjects)
-		{
-			dimensionObject.QuickDrawShape(canvas);
-		}
-	}
-
 	public override string GetInfoAsString()
 	{
 		return $"{DimensionParam.DimensionType}: First Point:{DimensionParam.DimensionReferencePoint1} Second Point: {DimensionParam.DimensionReferencePoint2} Dimension Value: {DimensionParam.DimensionText}";

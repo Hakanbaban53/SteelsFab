@@ -66,22 +66,6 @@ public class PointTool : IDrawObject
 		return CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		if (isPointAsLine)
-		{
-			UnitPoint unitPoint = new UnitPoint(PointParam.Point.XWhole - pointRadius, PointParam.Point.YWhole);
-			UnitPoint unitPoint2 = new UnitPoint(PointParam.Point.XWhole + pointRadius, PointParam.Point.YWhole);
-			SteelsCAM.CadCam.WPFCanvas.Display.DrawLine(unitPoint.DrawingPoint, unitPoint2.DrawingPoint, colorType);
-		}
-		else
-		{
-			Vector vector = PointParam.Point.DrawingPoint - new System.Windows.Point(pointRadius, pointRadius);
-			double num = pointRadius * 2.0;
-			SteelsCAM.CadCam.WPFCanvas.Display.FillRoundRectangle(new Rect(vector.X, vector.Y, num, num), pointRadius, bool_2: false, colorType);
-		}
-	}
-
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		if (isPointAsLine)

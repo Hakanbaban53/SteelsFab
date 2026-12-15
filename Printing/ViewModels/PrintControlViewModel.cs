@@ -18,6 +18,7 @@ public sealed class PrintControlViewModel : APrintControlViewModel
 	private double _scale;
 
 	public Drawing Drawing { get; init; }
+	internal Rect DrawingBounds { get; init; }
 
 	public ICommand ApplyFitToPaperCommand { get; }
 	public ICommand ApplyFitToScaleRatioCommand { get; }
@@ -50,7 +51,7 @@ public sealed class PrintControlViewModel : APrintControlViewModel
 
 		Size printSize = GetPrintSize(CurrentPaper, PageOrientation);
 		Thickness margin = GetPrinterMargins(printSize);
-		var bounds = Drawing.GetBounds();
+		var bounds = DrawingBounds;
 		double scale = _scale;
 		if (_fitToPaper)
 		{

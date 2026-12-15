@@ -100,9 +100,9 @@ public class PrintCommand : BaseCommand
 			}
 			rectangleF = RectangleHelper.GetFullBoundingRectangle(list_0);
 		}
-		var drawing = CanvasObjectDrawing.RecordPrint(list_0, (CurrentCanvas as WPFCamCanvas)?.ToolPath,
+		var (drawing, size) = CanvasObjectDrawing.RecordPrint(list_0, (CurrentCanvas as WPFCamCanvas)?.ToolPath,
 			rectangleF, CurrentCanvas.ConfigurationSettings);
-		var preview = PrintControlFactory.Create(drawing);
+		var preview = PrintControlFactory.Create(drawing, size);
 		preview.Icon = ApplicationExtensions.BaseOwner?.Icon;
 		DialogHelper.ApplyDialogResources(preview);
 		DialogHelper.ShowAvaloniaDialog(null, preview);

@@ -1,6 +1,9 @@
 using System;
 using System.IO;
-using System.Windows.Media.Imaging;
+using Avalonia;
+using Avalonia.Media.Imaging;
+using PdfSharp.Drawing;
+using SteelsCAM.CadCam;
 
 internal class Class1276
 {
@@ -36,8 +39,35 @@ internal class Class1276
 		}
 	}
 
-	public static BitmapImage smethod_2(string string_0)
+	internal static Size GetCadImageSize(string path)
 	{
-		return new BitmapImage(new Uri(string_0));
+		var (pixels, dpi) = ReadImageMetrics(path);
+		return pixels.ToSizeWithDpi(dpi);
+	}
+
+	internal static (PixelSize Pixels, Vector Dpi) ReadImageMetrics(string path)
+	{
+		using var stream = File.OpenRead(path);
+		bool jpeg = stream.ReadByte() == 0xff && stream.ReadByte() == 0xd8;
+		stream.Position = 0;
+		if (!jpeg && !string.Equals(Path.GetExtension(path), ".gif", StringComparison.OrdinalIgnoreCase))
+		{
+			try
+			{
+				// Avalonia's Skia decoder assigns 96 DPI to file-backed bitmaps.
+				using var source = XImage.FromStream(stream);
+				return (new PixelSize(source.PixelWidth, source.PixelHeight),
+					new Vector(source.HorizontalResolution, source.VerticalResolution));
+			}
+			catch (InvalidOperationException)
+			{
+				stream.Position = 0;
+			}
+		}
+
+		var jpegDpi = jpeg ? JpegDensity.Read(stream) : null;
+		stream.Position = 0;
+		using var bitmap = new Bitmap(stream);
+		return (bitmap.PixelSize, jpegDpi is { } density ? new Vector(density.X, density.Y) : bitmap.Dpi);
 	}
 }

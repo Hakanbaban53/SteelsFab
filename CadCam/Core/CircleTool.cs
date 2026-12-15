@@ -60,19 +60,9 @@ public partial class CircleTool : IDrawObject
 		return CommonEnums.eDrawObjectMouseDown.Continue;
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		SteelsCAM.CadCam.WPFCanvas.Display.DrawCircle(CircleParam.CenterPoint.DrawingPoint, CircleParam.Radius, colorType);
-	}
-
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		SteelsCAM.CadCam.Directx2D.Display.Instance.DrawCircle(target, lineBrush, strokeStyle, strokeWidth, CircleParam.CenterPoint, (float)CircleParam.Radius);
-	}
-
-	public override void QuickDrawShape(ICanvas canvas)
-	{
-		SteelsCAM.CadCam.WPFCanvas.Display.QuickDrawCircle(CircleParam.CenterPoint.DrawingPoint, CircleParam.Radius);
 	}
 
 	public override string GetInfoAsString()

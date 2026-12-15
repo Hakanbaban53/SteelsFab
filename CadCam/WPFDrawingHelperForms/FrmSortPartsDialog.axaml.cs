@@ -12,7 +12,6 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.WPFCanvas;
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
 public partial class FrmSortPartsDialog : Window
@@ -2619,7 +2618,6 @@ public partial class FrmSortPartsDialog : Window
 	private void method_54(bool bool_4)
 	{
 		_Configuration.IsFillPartsWithColor = bool_4;
-		Display.IsFillCamShapes = bool_4;
 	}
 
 	private void method_55(Color color_0)

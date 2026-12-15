@@ -85,10 +85,10 @@ public class CamGeometry
 		}
 		List<IDrawObject> list = new List<IDrawObject>();
 		list.AddRange(closeShapeTool_1.CloseShapeParam.DrawingObjects);
-		LeadPoint leadPoint = toolPath_0.FindLeadPointByCloseShapeID(closeShapeTool_1.Id);
+		LeadPoint leadPoint = toolPath_0?.FindLeadPointByCloseShapeID(closeShapeTool_1.Id);
 		if (leadPoint == null)
 		{
-			leadPoint = toolPath_0.FindLeadPointByCloseShapeID(closeShapeTool_0.Id);
+			leadPoint = toolPath_0?.FindLeadPointByCloseShapeID(closeShapeTool_0.Id);
 			if (leadPoint != null && leadPoint is LastCutCloseShapeLeadPoint)
 			{
 				List<IDrawObject> list2 = new List<IDrawObject>();
@@ -226,26 +226,26 @@ public class CamGeometry
 
 	internal void DrawShape(DrawingContext context, Configuration settings, DisplayColors colors, float strokeWidth,
 		bool screenColors, IBrush fill) =>
-		DrawShape(context, colors, strokeWidth, screenColors, fill,
+		DrawShape(context.DrawGeometry, colors, strokeWidth, screenColors, fill,
 			(settings.IsFillPartsWithColor, settings.ShowBevelSideObjects, settings.ShowBevelTopObjects, settings.ShowBevelBottomObjects));
 
 	internal void DrawPreview(DrawingContext context, DisplayColors colors, float strokeWidth, bool fillShape)
 	{
 		var fill = fillShape ? PartBrush(new Dictionary<string, IBrush>(), CamShape.DrawingFillColor) : null;
-		DrawShape(context, colors, strokeWidth, screenColors: true, fill, (fillShape, true, true, true));
+		DrawShape(context.DrawGeometry, colors, strokeWidth, screenColors: true, fill, (fillShape, true, true, true));
 		DrawMicroJoints(context, colors, strokeWidth);
 	}
 
-	internal void DrawPrint(DrawingContext context, DisplayColors colors, float strokeWidth, bool fillShape)
+	internal void DrawPrint(Action<IBrush, IPen, Geometry> drawGeometry, DisplayColors colors, float strokeWidth, bool fillShape)
 	{
 		var fill = CamShape.IsShadowShape || !fillShape ? null : PartBrush(new Dictionary<string, IBrush>(), CamShape.DrawingFillColor);
-		DrawShape(context, colors, strokeWidth, screenColors: false, fill, (fillShape, true, true, true));
-		Draw(context, CreateGeometry(CamShape.CAMShapeParam.CommonCutObjects, _retainFigures),
+		DrawShape(drawGeometry, colors, strokeWidth, screenColors: false, fill, (fillShape, true, true, true));
+		Draw(drawGeometry, CreateGeometry(CamShape.CAMShapeParam.CommonCutObjects, _retainFigures),
 			new Pen(colors.GetBrush(colors.CommonCutColor), strokeWidth));
-		DrawMicroJoints(context, colors, strokeWidth);
+		DrawMicroJoints(drawGeometry, colors, strokeWidth);
 	}
 
-	private void DrawShape(DrawingContext context, DisplayColors colors, float strokeWidth, bool screenColors,
+	private void DrawShape(Action<IBrush, IPen, Geometry> drawGeometry, DisplayColors colors, float strokeWidth, bool screenColors,
 		IBrush fill, (bool Fill, bool Side, bool Top, bool Bottom) options)
 	{
 		bool interactiveSelection = screenColors && CamShape.IsSelected;
@@ -256,19 +256,19 @@ public class CamGeometry
 				: CamShape.IsSelected && (!filled || screenColors) ? colors.SelectedObjectColor : colors.DrawingColor;
 			var outlineWidth = interactiveSelection ? 1.75f * strokeWidth : strokeWidth;
 			var highlight = interactiveSelection && filled ? colors.SelectedPartFill : null;
-			Draw(context, CloseShape, fill: filled ? fill : null);
-			Draw(context, CloseShape, fill: highlight);
+			Draw(drawGeometry, CloseShape, fill: filled ? fill : null);
+			Draw(drawGeometry, CloseShape, fill: highlight);
 			Stroke(CloseShape, outline, outlineWidth);
 
 			if (filled && !CamShape.IsSelected && outerBevelFaces != null)
-				DrawBevelFaces(context);
+				DrawBevelFaces(drawGeometry);
 
 			Stroke(CutEdge, colors.CutEdgeColor, 1.75f * strokeWidth);
 			Stroke(NoCutEdge, colors.NotCutEdgeColor, 1.75f * strokeWidth);
 			Stroke(Marking, colors.MarkingColor, strokeWidth);
 			Stroke(Open, colors.OpenShapeColor, strokeWidth);
-			Draw(context, markingPoints, fill: colors.GetBrush(colors.MarkingColor));
-			Draw(context, openPoints, fill: colors.GetBrush(colors.OpenShapeColor));
+			Draw(drawGeometry, markingPoints, fill: colors.GetBrush(colors.MarkingColor));
+			Draw(drawGeometry, openPoints, fill: colors.GetBrush(colors.OpenShapeColor));
 		}
 		if (options.Bottom)
 			Stroke(BottomBevel, colors.BottomBevelColor, strokeWidth);
@@ -280,26 +280,30 @@ public class CamGeometry
 			if (geometry == null)
 				return;
 			if (screenColors && filled && options.Side && colors.GetStrokeCasing(color) is { } casing)
-				Draw(context, geometry, new Pen(casing, width + 1.5f * strokeWidth));
-			Draw(context, geometry, new Pen(colors.GetBrush(color), width));
+				Draw(drawGeometry, geometry, new Pen(casing, width + 1.5f * strokeWidth));
+			Draw(drawGeometry, geometry, new Pen(colors.GetBrush(color), width));
 		}
 	}
 
-	internal void DrawMicroJoints(DrawingContext context, DisplayColors colors, float strokeWidth)
+	internal void DrawMicroJoints(DrawingContext context, DisplayColors colors, float strokeWidth) =>
+		DrawMicroJoints(context.DrawGeometry, colors, strokeWidth);
+
+	private void DrawMicroJoints(Action<IBrush, IPen, Geometry> drawGeometry, DisplayColors colors, float strokeWidth)
 	{
-		Draw(context, Microjoint, new Pen(colors.GetBrush(colors.BackgroundColor), strokeWidth));
-		Draw(context, MicroJointArrows, new Pen(colors.GetBrush(CamShape.IsSelected ? colors.BackgroundColor : colors.SelectedObjectColor), strokeWidth));
+		Draw(drawGeometry, Microjoint, new Pen(colors.GetBrush(colors.BackgroundColor), strokeWidth));
+		Draw(drawGeometry, MicroJointArrows, new Pen(colors.GetBrush(CamShape.IsSelected ? colors.BackgroundColor : colors.SelectedObjectColor), strokeWidth));
 	}
 
 	internal void DrawOutline(DrawingContext context, DisplayColors colors, float strokeWidth, IBrush fill)
 	{
 		var outline = CamShape.IsShadowShape ? colors.ShadowShapeColor : colors.DrawingColor;
-		Draw(context, CloseShape, new Pen(colors.GetBrush(outline), strokeWidth), fill);
-		Draw(context, Microjoint, new Pen(colors.GetBrush(colors.BackgroundColor), strokeWidth));
-		Draw(context, CutEdge, new Pen(colors.GetBrush(colors.CutEdgeColor), strokeWidth));
-		Draw(context, NoCutEdge, new Pen(colors.GetBrush(colors.NotCutEdgeColor), strokeWidth));
-		Draw(context, Marking, new Pen(colors.GetBrush(colors.MarkingColor), strokeWidth));
-		Draw(context, Open, new Pen(colors.GetBrush(colors.OpenShapeColor), strokeWidth));
+		var drawGeometry = (Action<IBrush, IPen, Geometry>)context.DrawGeometry;
+		Draw(drawGeometry, CloseShape, new Pen(colors.GetBrush(outline), strokeWidth), fill);
+		Draw(drawGeometry, Microjoint, new Pen(colors.GetBrush(colors.BackgroundColor), strokeWidth));
+		Draw(drawGeometry, CutEdge, new Pen(colors.GetBrush(colors.CutEdgeColor), strokeWidth));
+		Draw(drawGeometry, NoCutEdge, new Pen(colors.GetBrush(colors.NotCutEdgeColor), strokeWidth));
+		Draw(drawGeometry, Marking, new Pen(colors.GetBrush(colors.MarkingColor), strokeWidth));
+		Draw(drawGeometry, Open, new Pen(colors.GetBrush(colors.OpenShapeColor), strokeWidth));
 	}
 
 	internal static IBrush PartBrush(Dictionary<string, IBrush> brushes, string text)
@@ -332,10 +336,10 @@ public class CamGeometry
 		}
 	}
 
-	private static void Draw(DrawingContext context, Geometry geometry, IPen pen = null, IBrush fill = null)
+	private static void Draw(Action<IBrush, IPen, Geometry> drawGeometry, Geometry geometry, IPen pen = null, IBrush fill = null)
 	{
 		if (geometry != null && (pen != null || fill != null))
-			context.DrawGeometry(fill, pen, geometry);
+			drawGeometry(fill, pen, geometry);
 	}
 
 	private void UpdateBounds()
@@ -382,7 +386,7 @@ public class CamGeometry
 		innerBevelFaces = inner.Select(pair => CreateInnerBevelFace(pair[0], pair[1])).ToList();
 	}
 
-	private void DrawBevelFaces(DrawingContext context)
+	private void DrawBevelFaces(Action<IBrush, IPen, Geometry> drawGeometry)
 	{
 		var fill = ParsePartColor(CamShape.DrawingFillColor);
 		var baseColor = System.Drawing.Color.FromArgb(fill.A, fill.R, fill.G, fill.B);
@@ -392,22 +396,22 @@ public class CamGeometry
 		var palest = DisplayColors.LightenPartFill(paler);
 		if (CamShape.CAMShapeParam.ClosedShapeOuterLayer.IsCircle)
 		{
-			Draw(context, CloseShape, fill: Gradient(light, baseColor));
+			Draw(drawGeometry, CloseShape, fill: Gradient(light, baseColor));
 		}
 		else
 		{
 			var colors = new[] { Solid(lighter), Solid(paler), Solid(palest) };
 			var top = Solid(baseColor);
 			for (int i = 0; i < outerBevelFaces.Count; i++)
-				Draw(context, outerBevelFaces[i], fill: i == 0 ? top : colors[i % 3]);
+				Draw(drawGeometry, outerBevelFaces[i], fill: i == 0 ? top : colors[i % 3]);
 		}
 		if (innerBevelFaces.Count != 0)
 		{
 			var innerFill = Gradient(baseColor, palest);
 			foreach (var face in innerBevelFaces)
-				Draw(context, face, fill: innerFill);
+				Draw(drawGeometry, face, fill: innerFill);
 		}
-		Draw(context, bottomFace, fill: Solid(light));
+		Draw(drawGeometry, bottomFace, fill: Solid(light));
 
 		static SolidColorBrush Solid(System.Drawing.Color color) => new(ToColor(color));
 		static Color ToColor(System.Drawing.Color color) => Color.FromArgb(color.A, color.R, color.G, color.B);

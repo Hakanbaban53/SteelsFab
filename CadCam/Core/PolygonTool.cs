@@ -112,24 +112,11 @@ public class PolygonTool : IDrawObject
 		PolygonParam.PolygonPoints.Add(PolygonParam.CenterPoint);
 	}
 
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		PolygonParam.InclinedAngle = LineHelper.LineAngle(PolygonParam.CenterPoint, PolygonParam.PolygonPoints[0]);
-		method_0(PolygonParam.PolygonPoints[0]);
-		SteelsCAM.CadCam.WPFCanvas.Display.DrawPolygon(PolygonParam.PolygonPoints.ConvertAll((UnitPoint unitPoint_0) => unitPoint_0.DrawingPoint).Take(PolygonParam.PolygonPoints.Count - 1), colorType);
-	}
-
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		PolygonParam.InclinedAngle = LineHelper.LineAngle(PolygonParam.CenterPoint, PolygonParam.PolygonPoints[0]);
 		method_0(PolygonParam.PolygonPoints[0]);
 		SteelsCAM.CadCam.Directx2D.Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, PolygonParam.PolygonPoints.Take(PolygonParam.PolygonPoints.Count - 1).ToList(), closed: true);
-	}
-
-	public override void QuickDrawShape(ICanvas canvas)
-	{
-		method_0(PolygonParam.PolygonPoints[0]);
-		SteelsCAM.CadCam.WPFCanvas.Display.QuickDrawPolygon(PolygonParam.PolygonPoints.ConvertAll((UnitPoint unitPoint_0) => unitPoint_0.DrawingPoint).Take(PolygonParam.PolygonPoints.Count - 1));
 	}
 
 	public override string GetInfoAsString()

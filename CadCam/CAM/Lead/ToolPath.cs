@@ -4,7 +4,6 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
-using System.Windows.Media;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
@@ -189,31 +188,6 @@ public class ToolPath : Collection<LeadPoint>
 	}
 
 	[CompilerGenerated]
-	private sealed class Class1691
-	{
-		public ICanvas icanvas_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			if (idrawObject_0.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel)
-			{
-				if (idrawObject_0.ShapeParam.Bevel.BottomOffsetValue > 0.0)
-				{
-					idrawObject_0.DrawShape(CommonEnums.eDrawingColorType.BottomBevelColor, icanvas_0);
-				}
-				else if (idrawObject_0.ShapeParam.Bevel.TopOffsetValue > 0.0)
-				{
-					idrawObject_0.DrawShape(CommonEnums.eDrawingColorType.TopBevelColor, icanvas_0);
-				}
-			}
-			else
-			{
-				idrawObject_0.DrawShape(CommonEnums.eDrawingColorType.DrawingColor, icanvas_0);
-			}
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class1692
 	{
 		public string string_0;
@@ -319,24 +293,6 @@ public class ToolPath : Collection<LeadPoint>
 
 	[NonSerialized]
 	private bool _isToolPathDirty;
-
-	[NonSerialized]
-	private Geometry _toolPathGeometry;
-
-	[NonSerialized]
-	private Geometry _leadInGeometry;
-
-	[NonSerialized]
-	private Geometry _leadOutGeometry;
-
-	[NonSerialized]
-	private Geometry _piercingHoleGeometry;
-
-	[NonSerialized]
-	private Geometry _bevelPiercingHoleGeometry;
-
-	[NonSerialized]
-	private Geometry _zeroLeadInPiercingHoleGeometry;
 
 	private Dictionary<string, LeadPoint> _originalDrawingObjects;
 
@@ -1067,31 +1023,9 @@ public class ToolPath : Collection<LeadPoint>
 		return true;
 	}
 
-	public void UpdateToolPathWPFDrawing()
-	{
-		if (Count > 1)
-		{
-			ToolPathGeometries toolPathGeometry = ShapeHelper.GetToolPathGeometry(this.ToList(), method_0(BevelCuttingType.Side), method_0(BevelCuttingType.Top), method_0(BevelCuttingType.Bottom));
-			if (toolPathGeometry != null)
-			{
-				_toolPathGeometry = toolPathGeometry.ToolPathGeometry;
-				_leadInGeometry = toolPathGeometry.LeadInGeometry;
-				_leadOutGeometry = toolPathGeometry.LeadOutGeometry;
-				_piercingHoleGeometry = toolPathGeometry.PiercingHoleGeometry;
-				_bevelPiercingHoleGeometry = toolPathGeometry.BevelPiercingHoleGeometry;
-				_zeroLeadInPiercingHoleGeometry = toolPathGeometry.ZeroLeadInPiercingHoleGeometry;
-			}
-		}
-		else
-		{
-			_toolPathGeometry = null;
-		}
-	}
-
 	public void UpdateToolPathDrawing()
 	{
 		_isToolPathDirty = true;
-		_toolPathGeometry = null;
 	}
 
 	public void SetDrawingDirtyFlag(bool bool_0)
@@ -1114,70 +1048,6 @@ public class ToolPath : Collection<LeadPoint>
 			_toolPathGeometryDrawingObjects = null;
 		}
 		return _toolPathGeometryDrawingObjects;
-	}
-
-	public void DrawLeadPoints(ICanvas icanvas_0)
-	{
-		if (Count < 1)
-		{
-			return;
-		}
-		if (_toolPathGeometry == null)
-		{
-			UpdateToolPathWPFDrawing();
-		}
-		if (_toolPathGeometry == null)
-		{
-			return;
-		}
-		Display.DrawGeometry(_toolPathGeometry.Clone(), CommonEnums.eDrawingColorType.ToolPathColor, bool_2: true);
-		string string_ = new BrushConverter().ConvertTo(Brushes.Red, typeof(string)) as string;
-		Display.DrawGeometry(_piercingHoleGeometry.Clone(), CommonEnums.eDrawingColorType.PiercingHoleColor, string_);
-		string string_2 = Display.ColorFromEnum(CommonEnums.eDrawingColorType.BevelPiercingHoleColor).ToString();
-		Display.DrawGeometry(_bevelPiercingHoleGeometry.Clone(), CommonEnums.eDrawingColorType.BevelPiercingHoleColor, string_2);
-		string string_3 = Display.ColorFromEnum(CommonEnums.eDrawingColorType.ZeroPiercingHoleColor).ToString();
-		Display.DrawGeometry(_zeroLeadInPiercingHoleGeometry.Clone(), CommonEnums.eDrawingColorType.ZeroPiercingHoleColor, string_3);
-		foreach (LeadPoint item in Items.Skip(1))
-		{
-			if (!(item is OuterCloseShapeLeadPoint) && !(item is MicroJointCloseShapeLeadPoint))
-			{
-				continue;
-			}
-			bool flag = item.DrawObjects.Any((IDrawObject idrawObject_0) => idrawObject_0.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel);
-			List<IDrawObject> list = item.DrawObjects;
-			if (item is MicroJointCloseShapeLeadPoint)
-			{
-				MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint = item as MicroJointCloseShapeLeadPoint;
-				if (flag = microJointCloseShapeLeadPoint.MicroJointLeadPoints.Any((MicroJointLeadPoint microJointLeadPoint_0) => microJointLeadPoint_0.DrawObjects.Any((IDrawObject idrawObject_0) => idrawObject_0.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel)))
-				{
-					list = microJointCloseShapeLeadPoint.MicroJointLeadPoints.SelectMany((MicroJointLeadPoint microJointLeadPoint_0) => microJointLeadPoint_0.DrawObjects).ToList();
-				}
-			}
-			if (!flag || !method_0(BevelCuttingType.Side))
-			{
-				continue;
-			}
-			list.ForEach((IDrawObject idrawObject_0) =>
-			{
-				if (idrawObject_0.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel)
-				{
-					if (idrawObject_0.ShapeParam.Bevel.BottomOffsetValue > 0.0)
-					{
-						idrawObject_0.DrawShape(CommonEnums.eDrawingColorType.BottomBevelColor, icanvas_0);
-					}
-					else if (idrawObject_0.ShapeParam.Bevel.TopOffsetValue > 0.0)
-					{
-						idrawObject_0.DrawShape(CommonEnums.eDrawingColorType.TopBevelColor, icanvas_0);
-					}
-				}
-				else
-				{
-					idrawObject_0.DrawShape(CommonEnums.eDrawingColorType.DrawingColor, icanvas_0);
-				}
-			});
-		}
-		Display.DrawGeometry(_leadInGeometry.Clone(), CommonEnums.eDrawingColorType.LeadInColor, bool_2: true);
-		Display.DrawGeometry(_leadOutGeometry.Clone(), CommonEnums.eDrawingColorType.LeadOutColor, bool_2: true);
 	}
 
 	public int FindLeadInOutPointByCloseShapeID(string string_0)
@@ -1340,7 +1210,6 @@ public class ToolPath : Collection<LeadPoint>
 
 	public void SetGeometryNull()
 	{
-		_toolPathGeometry = null;
 		_toolPathGeometryDrawingObjects = null;
 	}
 

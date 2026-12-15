@@ -1,11 +1,10 @@
 using System;
 using System.IO;
 using System.Linq;
-using System.Windows.Media.Imaging;
+using Avalonia.Media.Imaging;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 using ProtoBuf;
-using CanvasBitmap = Avalonia.Media.Imaging.Bitmap;
 
 namespace SteelsCAM.CadCam;
 
@@ -34,10 +33,11 @@ public class ImageParameter : IShapeParameter
 	[ProtoMember(7, AsReference = true)]
 	private RectangleTool _DisplayBoundingRectangle { get; set; }
 
-	private BitmapImage _Image { get; set; }
+	[NonSerialized]
+	private byte[] imageData;
 
 	[NonSerialized]
-	private CanvasBitmap canvasImage;
+	private Bitmap canvasImage;
 
 	public double Opacity => _Opacity;
 
@@ -51,9 +51,19 @@ public class ImageParameter : IShapeParameter
 
 	public RectangleTool DisplayBoundingRectangle => _DisplayBoundingRectangle;
 
-	public BitmapImage Image => _Image;
-
-	internal CanvasBitmap CanvasImage => _Image == null ? null : canvasImage ??= new CanvasBitmap(FilePath);
+	internal Bitmap CanvasImage
+	{
+		get
+		{
+			if (canvasImage == null && (imageData != null || File.Exists(FilePath)))
+			{
+				imageData ??= File.ReadAllBytes(FilePath);
+				using var stream = new MemoryStream(imageData, writable: false);
+				canvasImage = new Bitmap(stream);
+			}
+			return canvasImage;
+		}
+	}
 
 	public override UnitPoint[] Points
 	{
@@ -75,18 +85,20 @@ public class ImageParameter : IShapeParameter
 		_FilePath = filePath;
 		_FixedBoundingRectangle = boundingRectangle;
 		_DisplayBoundingRectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(boundingRectangle.Location), boundingRectangle.Width, boundingRectangle.Height));
-		_Image = Class1276.smethod_2(filePath);
+		imageData = File.ReadAllBytes(filePath);
+		using var stream = new MemoryStream(imageData, writable: false);
+		canvasImage = new Bitmap(stream);
 	}
 
-	private ImageParameter(string string_0, string string_1, double double_0, double double_1, RectangleF rectangleF_0, RectangleTool rectangleTool_0, BitmapImage bitmapImage_0)
+	private ImageParameter(ImageParameter source)
 	{
-		_Opacity = double_0;
-		_RotationAngle = double_1;
-		_FileName = string_0;
-		_FilePath = string_1;
-		_FixedBoundingRectangle = rectangleF_0;
-		_DisplayBoundingRectangle = rectangleTool_0;
-		_Image = bitmapImage_0;
+		_Opacity = source._Opacity;
+		_RotationAngle = source._RotationAngle;
+		_FileName = source._FileName;
+		_FilePath = source._FilePath;
+		_FixedBoundingRectangle = source._FixedBoundingRectangle;
+		_DisplayBoundingRectangle = (RectangleTool)source._DisplayBoundingRectangle.Clone();
+		imageData = source.imageData;
 	}
 
 	public override void ChangeParameterOrder()
@@ -159,7 +171,7 @@ public class ImageParameter : IShapeParameter
 
 	public override IShapeParameter CloneParameter()
 	{
-		ImageParameter imageParameter = new ImageParameter(_FileName, FilePath, _Opacity, _RotationAngle, FixedBoundingRectangle, DisplayBoundingRectangle.Clone() as RectangleTool, Image.Clone());
+		var imageParameter = new ImageParameter(this);
 		CloneExtraPropertiesTo(imageParameter);
 		return imageParameter;
 	}
@@ -176,6 +188,7 @@ public class ImageParameter : IShapeParameter
 	{
 		canvasImage?.Dispose();
 		canvasImage = null;
+		imageData = null;
 		base.DisposeInternal(disposing);
 	}
 }

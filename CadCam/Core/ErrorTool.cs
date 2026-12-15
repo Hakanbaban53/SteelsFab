@@ -12,17 +12,6 @@ namespace SteelsCAM.CadCam;
 
 public class ErrorTool : IDrawObject
 {
-	[CompilerGenerated]
-	private sealed class Class2203
-	{
-		public ICanvas icanvas_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.DrawShape(CommonEnums.eDrawingColorType.ErrorColor, icanvas_0);
-		}
-	}
-
 	private bool bool_0;
 
 	private CommonEnums.eDrawingColorType eDrawingColorType_0 = CommonEnums.eDrawingColorType.SelectedObjectColor;
@@ -110,29 +99,6 @@ public class ErrorTool : IDrawObject
 	public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
 	{
 		throw new NotImplementedException();
-	}
-
-	public override void DrawShape(CommonEnums.eDrawingColorType colorType, ICanvas canvas)
-	{
-		if (ErrorType == ErrorToolType.Overlapping)
-		{
-			if (ErrorParam.ShapesToCheckError.FirstOrDefault() != null)
-			{
-				ErrorParam.ShapesToCheckError.First().DrawShape(CommonEnums.eDrawingColorType.OverlappingColor, canvas);
-			}
-			method_0(canvas, ErrorParam.ShapesToDrawError);
-		}
-		else if (ErrorType == ErrorToolType.MultipleParent)
-		{
-			ErrorParam.ShapesToCheckError.ForEach((IDrawObject idrawObject_0) =>
-			{
-				idrawObject_0.DrawShape(CommonEnums.eDrawingColorType.ErrorColor, canvas);
-			});
-		}
-		else
-		{
-			method_0(canvas, ErrorParam.ShapesToDrawError);
-		}
 	}
 
 	private void method_0(ICanvas icanvas_0, List<IDrawObject> list_0)

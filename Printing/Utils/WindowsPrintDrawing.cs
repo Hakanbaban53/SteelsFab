@@ -42,12 +42,17 @@ internal static class WindowsPrintDrawing
 		{
 			PathGeometry path => path.Figures is { Count: > 0 } ? Wpf.Geometry.Parse(path.ToString()) : new Wpf.PathGeometry(),
 			LineGeometry line => new Wpf.LineGeometry(ConvertPoint(line.StartPoint), ConvertPoint(line.EndPoint)),
-			RectangleGeometry rectangle => new Wpf.RectangleGeometry(ConvertRect(rectangle.Rect)),
+			RectangleGeometry rectangle => new Wpf.RectangleGeometry(ConvertRect(rectangle.Rect), rectangle.RadiusX, rectangle.RadiusY),
 			EllipseGeometry ellipse => new Wpf.EllipseGeometry(ConvertRect(ellipse.Rect)),
 			GeometryGroup group => ConvertGeometryGroup(group),
 			_ => throw new NotSupportedException($"Unsupported print geometry: {source.GetType().Name}")
 		};
-		geometry.Transform = ConvertTransform(source.Transform);
+		if (source.Transform is { } transform && !transform.Value.IsIdentity)
+		{
+			if (geometry.IsFrozen)
+				geometry = geometry.Clone();
+			geometry.Transform = ConvertTransform(transform);
+		}
 		return geometry;
 	}
 
