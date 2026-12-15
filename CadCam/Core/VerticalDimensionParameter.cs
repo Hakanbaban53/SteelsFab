@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows;
 using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
@@ -759,7 +758,7 @@ public sealed class VerticalDimensionParameter : DimensionParameterV7
 		double num = LineHelper.LineAngle(unitPoint, unitPoint2);
 		UnitPoint unitPoint_ = LineHelper.LineMidpoint(unitPoint, unitPoint2);
 		string dimensionText = GetDimensionText(startPoint, endPoint);
-		Rect dimensionTextBoundingBox = GetDimensionTextBoundingBox(dimensionText);
+		var dimensionTextBoundingBox = GetDimensionTextBounds(dimensionText);
 		UnitPoint startPoint2 = new UnitPoint(unitPoint_.X - dimensionTextBoundingBox.Width / 2.0, unitPoint_.Y + dimensionTextBoundingBox.Height / 2.0);
 		double num2 = dimensionTextBoundingBox.Height / 2.0 + 1.0 * CommonConstants.MMScan;
 		UnitPoint unitPoint3 = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num + 180.0), num2, bool_0: false);

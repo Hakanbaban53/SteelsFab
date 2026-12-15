@@ -1,5 +1,5 @@
 using Avalonia.Controls;
-using System.Windows.Media;
+using Avalonia.Media;
 using SteelsCAM.Printing.ViewModels;
 using SteelsCAM.Printing.Views;
 
@@ -7,11 +7,11 @@ namespace SteelsCAM.Printing.Utils;
 
 public static class PrintControlFactory
 {
-	public static Window Create(DrawingVisual drawingVisual)
+	public static Window Create(Drawing drawing)
 	{
 		return new PrintControlViewModel(new PrintControlView())
 		{
-			DrawingVisual = drawingVisual
+			Drawing = drawing
 		}.CreatePrintPreviewWindow();
 	}
 }

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
 using SteelsCAM.CadCam.Command.CommandHelper;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
@@ -259,7 +258,7 @@ public class AngularDimensionHelper
 		LineTool arrowLine3 = CommonDimensionHelper.GetArrowLine(curve.CurveParam.EndPoint, curve.CurveParam.EndAngle - 90.0, CommonDimensionHelper.ArrowAngle, num);
 		LineTool arrowLine4 = CommonDimensionHelper.GetArrowLine(curve.CurveParam.EndPoint, curve.CurveParam.EndAngle - 90.0, 0.0 - CommonDimensionHelper.ArrowAngle, num);
 		string text = $"{num13.ToString()} {'°'}";
-		Rect textBoundingBox = CommonDimensionHelper.GetTextBoundingBox(text, dimensionTextSize);
+		var textBoundingBox = CommonDimensionHelper.GetTextSize(text, dimensionTextSize);
 		UnitPoint unitPoint2 = new UnitPoint(curve.CurveParam.ArcCenter.X - textBoundingBox.Width / 2.0, curve.CurveParam.ArcCenter.Y + textBoundingBox.Height / 2.0);
 		TextParameter textParameter = CommonDimensionHelper.GetTextParameter(unitPoint2, text, dimensionTextSize);
 		double arcSweepAngle = ArcHelper.GetArcSweepAngle(num12, textBoundingBox.Width + 4.0 * CommonConstants.MMScan);

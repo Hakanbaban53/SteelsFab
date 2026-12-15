@@ -1,17 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using System.Windows;
+using Matrix = Avalonia.Matrix;
 using System.Windows.Media;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CommonResources;
 using SteelsCAM.DrawingGeometry;
 using netDxf;
@@ -36,17 +34,6 @@ public class TextTool : IDrawObject
 		public void method_0(IDrawObject idrawObject_0)
 		{
 			idrawObject_0.DrawShape(eDrawingColorType_0, icanvas_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2524
-	{
-		public ICanvas icanvas_0;
-
-		public UnitPoint method_0(System.Windows.Point point_0)
-		{
-			return icanvas_0.CoOrdinateSys.ToUnit(new PointF(point_0.X, point_0.Y));
 		}
 	}
 
@@ -171,70 +158,6 @@ public class TextTool : IDrawObject
 		target.DrawAvaloniaLayer(drawing, strokeWidth, Avalonia.Media.EdgeMode.Antialias);
 	}
 
-	public void DrawShape_OLD(CommonEnums.eDrawingColorType eDrawingColorType_0, ICanvas icanvas_0)
-	{
-		TextParam.lstShapePolyLines.Clear();
-		Typeface fontTypeface = TextParam.GetFontTypeface();
-		FormattedText formattedText = new FormattedText(TextParam.Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, fontTypeface, 1.0, Brushes.Yellow, 1.0);
-		double emSize = TextParam.FontSize / formattedText.Extent;
-		FormattedText formattedText2 = new FormattedText(TextParam.Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, fontTypeface, emSize, Brushes.Yellow, 1.0);
-		UnitPoint unitPoint = new UnitPoint(TextParam.FirstPoint.Point);
-		System.Windows.Media.Geometry geometry = formattedText2.BuildGeometry(new System.Windows.Point(unitPoint.X, unitPoint.Y));
-		System.Windows.Media.PathGeometry flattenedPathGeometry = geometry.GetOutlinedPathGeometry().GetFlattenedPathGeometry();
-		Rect bounds = flattenedPathGeometry.Bounds;
-		RectangleF boundingRect = GetBoundingRect();
-		UnitPoint unitPoint2 = new UnitPoint(boundingRect.Left + boundingRect.Width / 2.0, boundingRect.Top + boundingRect.Height / 2.0);
-		unitPoint2 = PointHelper.GetRotatedPoint(unitPoint2, unitPoint2, TextParam.Angle);
-		TextParam.SecondPoint = new UnitPoint(icanvas_0.CoOrdinateSys.ToUnit(new PointF(bounds.Right, bounds.Top)));
-		TextParam.ThirdPoint = new UnitPoint(icanvas_0.CoOrdinateSys.ToUnit(new PointF(bounds.Right, bounds.Bottom)));
-		TextParam.FourthPoint = new UnitPoint(icanvas_0.CoOrdinateSys.ToUnit(new PointF(bounds.Left, bounds.Bottom)));
-		UnitPoint item = UnitPoint.Empty;
-		foreach (PathFigure figure in flattenedPathGeometry.Figures)
-		{
-			PathSegmentCollection segments = figure.Segments;
-			if (item.IsEmpty)
-			{
-				item = icanvas_0.CoOrdinateSys.ToUnit(new PointF(figure.StartPoint.X, figure.StartPoint.Y));
-			}
-			foreach (System.Windows.Media.PathSegment item3 in segments)
-			{
-				if (item3 is PolyLineSegment)
-				{
-					PointCollection points = ((PolyLineSegment)item3).Points;
-					List<UnitPoint> list = new List<UnitPoint>();
-					list.Add(item);
-					for (int i = 0; i < points.Count; i++)
-					{
-						UnitPoint item2 = icanvas_0.CoOrdinateSys.ToUnit(new PointF(points[i].X, points[i].Y));
-						list.Add(item2);
-					}
-					IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list.ToArray()));
-					if (TextParam.Angle > 0.0)
-					{
-						drawObject.RotateShape(TextParam.Angle, unitPoint2);
-					}
-					drawObject.ShowNodePoint = false;
-					drawObject.IsSelected = IsSelected;
-					TextParam.lstShapePolyLines.Add(drawObject);
-					item = list[list.Count - 1];
-				}
-				else
-				{
-					Common.ShowMessage(string.Concat("Segment: ", item3, " is not implemented please contact Software Vender"));
-				}
-			}
-			item = UnitPoint.Empty;
-		}
-		foreach (IDrawObject lstShapePolyLine in TextParam.lstShapePolyLines)
-		{
-			lstShapePolyLine.Draw(icanvas_0);
-		}
-		if (Debugger.IsAttached)
-		{
-			CircleTool.GetCircle(new CircleParameter(unitPoint2, 2.0)).DrawShape(CommonEnums.eDrawingColorType.ToolPathColor, icanvas_0);
-		}
-	}
-
 	public System.Windows.Media.Geometry GetTextGeometry()
 	{
 		if (TextParam != null && TextParam.lstShapePolyLines.Count != 0)
@@ -278,56 +201,40 @@ public class TextTool : IDrawObject
 
 	public override void QuickDrawShape(ICanvas canvas)
 	{
-		TextParam.lstShapePolyLines.Clear();
-		Typeface fontTypeface = TextParam.GetFontTypeface();
-		FormattedText formattedText = new FormattedText(TextParam.Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, fontTypeface, 1.0, Brushes.Yellow, 1.0);
-		double emSize = TextParam.FontSize / formattedText.Extent;
-		FormattedText formattedText2 = new FormattedText(TextParam.Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, fontTypeface, emSize, Brushes.Yellow, 1.0);
-		UnitPoint unitPoint = new UnitPoint(canvas.CoOrdinateSys.ToScreenPoint(TextParam.FirstPoint));
-		System.Windows.Media.Geometry geometry = formattedText2.BuildGeometry(new System.Windows.Point(unitPoint.X, unitPoint.Y));
-		System.Windows.Media.PathGeometry flattenedPathGeometry = geometry.GetOutlinedPathGeometry().GetFlattenedPathGeometry();
-		Rect bounds = flattenedPathGeometry.Bounds;
-		TextParam.SecondPoint = new UnitPoint(canvas.CoOrdinateSys.ToUnit(new PointF(bounds.Right, bounds.Top)));
-		TextParam.ThirdPoint = new UnitPoint(canvas.CoOrdinateSys.ToUnit(new PointF(bounds.Right, bounds.Bottom)));
-		TextParam.FourthPoint = new UnitPoint(canvas.CoOrdinateSys.ToUnit(new PointF(bounds.Left, bounds.Bottom)));
-		UnitPoint item = UnitPoint.Empty;
-		foreach (PathFigure figure in flattenedPathGeometry.Figures)
+		var text = TextParam;
+		var bounds = DrawQuickOutline(canvas, text.Text, text.TextFont.FamilyName, TextParam.FontStyle, text.FontSize,
+			text.FirstPoint, text.Angle > 0.0 ? Angle : 0.0, IsSelected, text.lstShapePolyLines);
+		if (bounds is not { } area)
+			return;
+		text.SecondPoint = canvas.CoOrdinateSys.ToUnit(new PointF(area.Right, area.Top));
+		text.ThirdPoint = canvas.CoOrdinateSys.ToUnit(new PointF(area.Right, area.Bottom));
+		text.FourthPoint = canvas.CoOrdinateSys.ToUnit(new PointF(area.Left, area.Bottom));
+	}
+
+	internal static Avalonia.Rect? DrawQuickOutline(ICanvas canvas, string text, string family, CadFontStyle style,
+		double height, UnitPoint anchor, double angle, bool selected, List<IDrawObject> polylines)
+	{
+		polylines.Clear();
+		using var outline = TextHelper.GetOutline(text, family, 1.0, style);
+		var bounds = outline.TightBounds;
+		if (bounds.Height <= 0 || !double.IsFinite(height) || height <= 0)
+			return null;
+
+		var screen = canvas.CoOrdinateSys.ToScreenPoint(anchor);
+		double scale = height / bounds.Height;
+		var transform = Matrix.CreateScale(scale, scale) * Matrix.CreateTranslation(screen.X, screen.Y);
+		foreach (var contour in TextHelper.FlattenOutline(outline, transform))
 		{
-			PathSegmentCollection segments = figure.Segments;
-			if (item.IsEmpty)
-			{
-				item = canvas.CoOrdinateSys.ToUnit(new PointF(figure.StartPoint.X, figure.StartPoint.Y));
-			}
-			foreach (System.Windows.Media.PathSegment item2 in segments)
-			{
-				if (item2 is PolyLineSegment)
-				{
-					PointCollection points = ((PolyLineSegment)item2).Points;
-					List<UnitPoint> list = new List<UnitPoint>();
-					list.Add(item);
-					List<UnitPoint> list2 = list;
-					list2.AddRange(points.Select((System.Windows.Point point_0) => canvas.CoOrdinateSys.ToUnit(new PointF(point_0.X, point_0.Y))));
-					IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list2.ToArray()));
-					if (TextParam.Angle > 0.0)
-					{
-						drawObject.RotateShape(Angle, drawObject.GetCenterPoint());
-					}
-					drawObject.ShowNodePoint = false;
-					drawObject.IsSelected = IsSelected;
-					TextParam.lstShapePolyLines.Add(drawObject);
-					foreach (IDrawObject lstShapePolyLine in TextParam.lstShapePolyLines)
-					{
-						lstShapePolyLine.Draw(canvas);
-					}
-					item = list2[list2.Count - 1];
-				}
-				else
-				{
-					Common.ShowMessage(string.Concat("Segment: ", item2, " is not implemented please contact Software Vender"));
-				}
-			}
-			item = UnitPoint.Empty;
+			var points = contour.Select(point => canvas.CoOrdinateSys.ToUnit(new PointF(point.X, point.Y))).ToArray();
+			var shape = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(points));
+			if (angle != 0.0)
+				shape.RotateShape(angle, shape.GetCenterPoint());
+			shape.ShowNodePoint = false;
+			shape.IsSelected = selected;
+			polylines.Add(shape);
+			shape.Draw(canvas);
 		}
+		return new Avalonia.Rect(bounds.Left * scale + screen.X, bounds.Top * scale + screen.Y, bounds.Width * scale, height);
 	}
 
 	public override void RotateShape(double degree, UnitPoint referencePoint)
@@ -410,53 +317,11 @@ public class TextTool : IDrawObject
 
 	public void CalculatePoints()
 	{
-		double fontSize = TextParam.FontSize;
-		Typeface fontTypeface = TextParam.GetFontTypeface();
-		FormattedText formattedText = new FormattedText(TextParam.Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, fontTypeface, fontSize, Brushes.Yellow, 1.0);
-		UnitPoint unitPoint = new UnitPoint(TextParam.FirstPoint);
-		System.Windows.Media.Geometry geometry = formattedText.BuildGeometry(new System.Windows.Point(unitPoint.X, unitPoint.Y));
-		System.Windows.Media.PathGeometry flattenedPathGeometry = geometry.GetOutlinedPathGeometry().GetFlattenedPathGeometry();
 		TextParam.MidPoint12 = LineHelper.LineMidpoint(ShapeParam.Points[0], ShapeParam.Points[1]);
 		TextParam.MidPoint23 = LineHelper.LineMidpoint(ShapeParam.Points[3], ShapeParam.Points[0]);
 		TextParam.MidPoint34 = LineHelper.LineMidpoint(ShapeParam.Points[1], ShapeParam.Points[2]);
 		TextParam.MidPoint41 = LineHelper.LineMidpoint(ShapeParam.Points[2], ShapeParam.Points[3]);
-		UnitPoint item = UnitPoint.Empty;
-		foreach (PathFigure figure in flattenedPathGeometry.Figures)
-		{
-			PathSegmentCollection segments = figure.Segments;
-			if (item.IsEmpty)
-			{
-				item = new UnitPoint(figure.StartPoint.X, figure.StartPoint.Y);
-			}
-			foreach (System.Windows.Media.PathSegment item3 in segments)
-			{
-				if (item3 is PolyLineSegment)
-				{
-					PointCollection points = ((PolyLineSegment)item3).Points;
-					List<UnitPoint> list = new List<UnitPoint>();
-					list.Add(item);
-					for (int i = 0; i < points.Count; i++)
-					{
-						UnitPoint item2 = new UnitPoint(points[i].X, points[i].Y);
-						list.Add(item2);
-					}
-					IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list.ToArray()));
-					if (TextParam.Angle > 0.0)
-					{
-						drawObject.RotateShape(TextParam.Angle, drawObject.GetCenterPoint());
-					}
-					drawObject.ShowNodePoint = false;
-					drawObject.IsSelected = IsSelected;
-					TextParam.lstShapePolyLines.Add(drawObject);
-					item = list[list.Count - 1];
-				}
-				else
-				{
-					Common.ShowMessage(string.Concat("Segment: ", item3, " is not implemented please contact Software Vender"));
-				}
-			}
-			item = UnitPoint.Empty;
-		}
+		TextParam.CalculatePoints();
 	}
 
 	public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
@@ -467,17 +332,6 @@ public class TextTool : IDrawObject
 	public override List<EndPointsInfo> GetEndPointsInfo()
 	{
 		return new List<EndPointsInfo>();
-	}
-
-	public Rect GetTextBoundingBox(string string_0, double double_0)
-	{
-		Typeface fontTypeface = TextParam.GetFontTypeface();
-		FormattedText formattedText = new FormattedText(string_0, CultureInfo.GetCultureInfo("en-US"), FlowDirection.LeftToRight, fontTypeface, 1.0, Brushes.Yellow, 1.0);
-		double_0 /= formattedText.Extent;
-		FormattedText formattedText2 = new FormattedText(string_0, CultureInfo.GetCultureInfo("en-US"), FlowDirection.LeftToRight, fontTypeface, double_0, Brushes.Yellow, 1.0);
-		System.Windows.Media.Geometry geometry = formattedText2.BuildGeometry(new System.Windows.Point(0.0, 0.0));
-		System.Windows.Media.PathGeometry flattenedPathGeometry = geometry.GetOutlinedPathGeometry().GetFlattenedPathGeometry();
-		return flattenedPathGeometry.Bounds;
 	}
 
 	public List<IDrawObject> GetTextVectors()

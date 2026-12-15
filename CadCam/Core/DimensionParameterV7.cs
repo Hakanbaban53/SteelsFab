@@ -1,9 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
-using System.Windows;
-using System.Windows.Media;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCustomControlsLib.RulerControl;
 using ProtoBuf;
@@ -226,27 +223,8 @@ public class DimensionParameterV7 : IShapeParameter
 		return string.Empty;
 	}
 
-	protected Rect GetDimensionTextBoundingBox(string dimensionText)
-	{
-		double dimensionTextSize = GetDimensionTextSize();
-		FontFamily fontFamily = new FontFamily("Microsoft Sans Serif");
-		FontStyle normal = FontStyles.Normal;
-		FontWeight regular = FontWeights.Regular;
-		FontStretch normal2 = FontStretches.Normal;
-		Typeface typeface = new Typeface(fontFamily, normal, regular, normal2);
-		double emSize = DipHelper.PtToDip(1.0);
-		FormattedText formattedText = new FormattedText(dimensionText, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, emSize, Brushes.Yellow, 1.0);
-		Geometry geometry = formattedText.BuildGeometry(new Point(0.0, 0.0));
-		SkewTransform value = new SkewTransform(0.0, 0.0);
-		double num = dimensionTextSize / geometry.Bounds.Height;
-		ScaleTransform value2 = new ScaleTransform(1.0 * num, num);
-		TransformGroup transformGroup = new TransformGroup();
-		transformGroup.Children.Add(value);
-		transformGroup.Children.Add(value2);
-		geometry.Transform = transformGroup;
-		PathGeometry flattenedPathGeometry = geometry.GetOutlinedPathGeometry().GetFlattenedPathGeometry();
-		return flattenedPathGeometry.Bounds;
-	}
+	protected Avalonia.Size GetDimensionTextBounds(string dimensionText) =>
+		CommonDimensionHelper.GetTextSize(dimensionText, GetDimensionTextSize());
 
 	protected IDrawObject GetDimensionText(UnitPoint startPoint, string dimensionText)
 	{

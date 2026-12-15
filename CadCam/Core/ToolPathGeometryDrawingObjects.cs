@@ -122,7 +122,7 @@ public class ToolPathGeometryDrawingObjects
 		ZeroLeadInPiercingHoleDrawObjects = new List<IDrawObject>();
 	}
 
-	internal DrawingGroup CreateDrawing(DisplayColors colors, float strokeWidth, double leadThickness)
+	internal DrawingGroup CreateDrawing(DisplayColors colors, float strokeWidth, double leadThickness, bool retainFigures = false)
 	{
 		float leadWidth = leadThickness > 0.0 ? (float)leadThickness * strokeWidth : strokeWidth;
 		var drawing = new DrawingGroup();
@@ -142,14 +142,14 @@ public class ToolPathGeometryDrawingObjects
 				return;
 			var fill = colors.GetBrush(color);
 			foreach (var hole in objects.Cast<CircleTool>())
-				context.DrawGeometry(fill, null, DescribeCircle(hole.CircleParam).CreateGeometry());
+				context.DrawGeometry(fill, null, DescribeCircle(hole.CircleParam).CreateGeometry(retainFigures));
 		}
 
 		void AddStrokes(List<IDrawObject> objects, Color color, float width)
 		{
 			if (objects.Count == 0)
 				return;
-			var paths = objects.Select(CreateToolPathGeometry).ToArray();
+			var paths = objects.Select(item => CreateToolPathGeometry(item, retainFigures)).ToArray();
 			if (colors.GetStrokeCasing(color) is { } casing)
 			{
 				width = Math.Max(width, 2f * strokeWidth);
@@ -163,10 +163,10 @@ public class ToolPathGeometryDrawingObjects
 		}
 	}
 
-	private static Geometry CreateToolPathGeometry(IDrawObject item)
+	private static Geometry CreateToolPathGeometry(IDrawObject item, bool retainFigures)
 	{
 		if (item is LineTool line)
 			return new LineGeometry(ToContourPoint(line.LineParam.StartPoint), ToContourPoint(line.LineParam.EndPoint));
-		return DescribeArc(((ArcTool)item).ArcParam).CreateGeometry();
+		return DescribeArc(((ArcTool)item).ArcParam).CreateGeometry(retainFigures);
 	}
 }

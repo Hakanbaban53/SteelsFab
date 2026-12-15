@@ -1,0 +1,116 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Avalonia;
+using Avalonia.Media;
+using SkiaSharp;
+using SteelsCAM.CadCam.ShapeHelpers;
+
+namespace SteelsCAM.CadCam.CAMHelper;
+
+internal static class ShapeClippingHelper
+{
+	internal static List<List<UnitPoint>> Union(UnitPoint[] first, UnitPoint[] second)
+	{
+		// Skia uses single-precision vertices. Keep their origin on the drawing.
+		var origin = first[0];
+		using var firstPath = CreatePolygon(first, origin);
+		using var secondPath = CreatePolygon(second, origin);
+		using var result = firstPath.Op(secondPath, SKPathOp.Union);
+		if (result == null)
+			throw new InvalidOperationException("Could not combine the stock sheet contours.");
+
+		return GetContours(result, Matrix.CreateTranslation(origin.XWhole, origin.YWhole));
+	}
+
+	internal static SKPath Rectangle(Rect bounds)
+	{
+		var path = new SKPath();
+		path.AddRect(new SKRect((float)bounds.Left, (float)bounds.Top, (float)bounds.Right, (float)bounds.Bottom));
+		return path;
+	}
+
+	internal static SKPath CreatePath(IEnumerable<CanvasContour> contours)
+	{
+		var path = new SKPath { FillType = SKPathFillType.EvenOdd };
+		foreach (var contour in contours)
+			contour.AppendFilledPath(path);
+		return path;
+	}
+
+	internal static void Exclude(SKPath source, SKPath cut)
+	{
+		if (!source.Op(cut, SKPathOp.Difference, source))
+			throw new InvalidOperationException("Could not subtract the stock sheet contour.");
+	}
+
+	internal static SKPath Widen(SKPath path, double width, SKStrokeJoin join = SKStrokeJoin.Miter)
+	{
+		using var pen = new SKPaint
+		{
+			Style = SKPaintStyle.Stroke,
+			StrokeWidth = (float)width,
+			StrokeCap = SKStrokeCap.Butt,
+			StrokeJoin = join,
+			StrokeMiter = 10
+		};
+		return pen.GetFillPath(path);
+	}
+
+	internal static bool IsInside(SKPath shape, SKPath container)
+	{
+		if (shape.IsEmpty || !container.TightBounds.Contains(shape.TightBounds))
+			return false;
+
+		using var outside = shape.Op(container, SKPathOp.Difference);
+		if (outside is not { IsEmpty: true })
+			return false;
+		if (shape.TightBounds != container.TightBounds)
+			return true;
+
+		using var remainder = container.Op(shape, SKPathOp.Difference);
+		return remainder is { IsEmpty: false };
+	}
+
+	internal static Geometry ToGeometry(SKPath path) =>
+		path.IsEmpty ? new StreamGeometry() :
+			Geometry.Parse((path.FillType == SKPathFillType.EvenOdd ? "F0 " : "F1 ") + path.ToSvgPathData());
+
+	internal static List<List<UnitPoint>> GetStockContours(SKPath path, double scale = 1) =>
+		GetContours(path, Matrix.CreateScale(scale, -scale));
+
+	internal static double GetArea(SKPath path)
+	{
+		using var simplified = path.Simplify();
+		using var winding = simplified?.ToWinding();
+		if (winding == null)
+			throw new InvalidOperationException("Could not measure the stock sheet contour.");
+
+		double twiceArea = 0;
+		foreach (var contour in TextHelper.FlattenOutline(winding, Matrix.Identity))
+		{
+			var origin = contour[0];
+			for (int i = 1; i < contour.Count; i++)
+			{
+				var start = contour[i - 1] - origin;
+				var end = contour[i] - origin;
+				twiceArea += start.X * end.Y - end.X * start.Y;
+			}
+		}
+		return Math.Abs(twiceArea) / 2;
+	}
+
+	private static List<List<UnitPoint>> GetContours(SKPath path, Matrix transform) =>
+		TextHelper.FlattenOutline(path, transform)
+			.Select(contour => contour.Select(point => new UnitPoint(Math.Round(point.X, 3), Math.Round(point.Y, 3))).ToList())
+			.ToList();
+
+	private static SKPath CreatePolygon(UnitPoint[] points, UnitPoint origin)
+	{
+		var vertices = points.Select(point => new SKPoint(
+			(float)(point.XWhole - origin.XWhole), (float)(point.YWhole - origin.YWhole))).ToArray();
+		var polygon = new SKPath { FillType = SKPathFillType.EvenOdd };
+		polygon.AddPoly(vertices, close: true);
+		return polygon;
+	}
+}

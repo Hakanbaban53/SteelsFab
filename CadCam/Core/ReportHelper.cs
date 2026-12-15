@@ -7,7 +7,6 @@ using System.Resources;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
-using System.Windows.Media;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;
@@ -1749,11 +1748,9 @@ public class ReportHelper
 				{
 					continue;
 				}
-				List<CloseShapeTool> list2 = new List<CloseShapeTool>();
-				list2.Add(closeShapeTool);
-				list2.Add(closeShapeTool2);
-				List<CloseShapeTool> list_1 = list2;
-				List<CloseShapeTool> boundingCloseShapes = WpfShapeClippingHelper.GetBoundingCloseShapes(list_1, GeometryCombineMode.Union);
+				var contours = ShapeClippingHelper.Union(closeShapeTool.GetPolylinePoints(isAllPoints: true),
+					closeShapeTool2.GetPolylinePoints(isAllPoints: true));
+				var boundingCloseShapes = CloseShapeTool.CreateCloseShapesFromContours(contours, simplifyTolerance: 1f);
 				CloseShapeTool closeShapeTool3 = boundingCloseShapes.FirstOrDefault();
 				if (closeShapeTool3 != null)
 				{
@@ -2252,22 +2249,19 @@ public class ReportHelper
 			{
 				continue;
 			}
-			Geometry geometry = @class.CloseShapeTool_0.CloseShapeGeometry.Clone();
+			using var geometry = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(@class.CloseShapeTool_0));
 			for (int j = 0; j < list_0.Count; j++)
 			{
 				UsedPortionTool usedPortionTool = list_0[j];
 				if (usedPortionTool != null)
 				{
-					Geometry geometry2 = usedPortionTool.CloseShapesGeometry.Clone();
-					if (!geometry2.IsEmpty())
-					{
-						geometry = Geometry.Combine(geometry, geometry2, GeometryCombineMode.Exclude, Transform.Identity);
-					}
+					using var cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(usedPortionTool));
+					ShapeClippingHelper.Exclude(geometry, cut);
 				}
 			}
-			if (!geometry.IsEmpty())
+			if (!geometry.IsEmpty)
 			{
-				double area = geometry.GetArea();
+				double area = ShapeClippingHelper.GetArea(geometry);
 				double num2 = SheetHelper.CalculateWeight(area, double_2, double_3, eMeasurementUnit_0);
 				num += num2;
 			}

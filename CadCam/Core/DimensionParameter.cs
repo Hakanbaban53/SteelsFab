@@ -1,8 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
-using System.Windows;
-using System.Windows.Media;
 using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
@@ -314,20 +311,6 @@ public class DimensionParameter : IShapeParameter
 		return Math.Abs(value);
 	}
 
-	public Rect GetTextBoundingBox(string text, double fontSize)
-	{
-		FontFamily fontFamily = new FontFamily("Microsoft Sans Serif");
-		FontStyle normal = FontStyles.Normal;
-		FontWeight regular = FontWeights.Regular;
-		FontStretch normal2 = FontStretches.Normal;
-		Typeface typeface = new Typeface(fontFamily, normal, regular, normal2);
-		// Measure the drawing text at the system DPI, as the legacy constructor did.
-		double pixelsPerDip = (float)VisualTreeHelper.GetDpi(new DrawingVisual()).PixelsPerDip;
-		FormattedText formattedText = new FormattedText(text, CultureInfo.GetCultureInfo("en-US"), FlowDirection.LeftToRight, typeface, 1.0, Brushes.Yellow, pixelsPerDip);
-		fontSize /= formattedText.Extent;
-		FormattedText formattedText2 = new FormattedText(text, CultureInfo.GetCultureInfo("en-US"), FlowDirection.LeftToRight, typeface, fontSize, Brushes.Yellow, pixelsPerDip);
-		Geometry geometry = formattedText2.BuildGeometry(new Point(0.0, 0.0));
-		PathGeometry flattenedPathGeometry = geometry.GetOutlinedPathGeometry().GetFlattenedPathGeometry();
-		return flattenedPathGeometry.Bounds;
-	}
+	internal Avalonia.Size GetTextSize(string text, double fontSize) =>
+		CommonDimensionHelper.GetTextSize(text, fontSize);
 }

@@ -1,102 +1,75 @@
 using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Windows;
-using System.Windows.Documents;
-using System.Windows.Media;
+using Avalonia;
+using Avalonia.Media;
 
 namespace SteelsCAM.Printing.Paginators;
 
-internal sealed class VisualPaginator(DrawingVisual source, Size printSize, Thickness printerMargins) : DocumentPaginator
+internal sealed class VisualPaginator
 {
 	private const double PageNumberFooterHeight = 24.0;
+	private readonly Matrix _scaleTransform;
 
-	private readonly List<DrawingVisual> _pages = new();
-	private Rect _contentFrame;
-	private bool _showPageMarkers;
+	public Size PageSize { get; }
+	public Rect ContentFrame { get; }
+	public int HorizontalPageCount { get; }
+	public int PageCount { get; }
+	public bool ShowPageNumbers { get; }
 
-	public int HorizontalPageCount { get; private set; }
-	public override int PageCount => _pages.Count;
-	public override bool IsPageCountValid => true;
-	public override IDocumentPaginatorSource Source => null;
-
-	public override Size PageSize
+	public VisualPaginator(Rect sourceBounds, double scale, Size paper, Thickness printerMargins, bool showPageNumbers)
 	{
-		get => printSize;
-		set { }
+		PageSize = paper;
+		ShowPageNumbers = showPageNumbers;
+		var margins = GetContentMargins(printerMargins, showPageNumbers);
+		var contentSize = new Size(paper.Width - margins.Left - margins.Right, paper.Height - margins.Top - margins.Bottom);
+		if (!double.IsFinite(scale) || scale <= 0)
+			throw new ArgumentOutOfRangeException(nameof(scale));
+		if (!double.IsFinite(contentSize.Width) || !double.IsFinite(contentSize.Height)
+			|| contentSize.Width <= 0 || contentSize.Height <= 0)
+			throw new ArgumentOutOfRangeException(nameof(paper));
+
+		ContentFrame = new Rect(new Point(margins.Left, margins.Top), contentSize);
+		_scaleTransform = Matrix.CreateTranslation(-sourceBounds.X, -sourceBounds.Y) * Matrix.CreateScale(scale, scale);
+		HorizontalPageCount = GetTileCount(sourceBounds.Width * scale, contentSize.Width);
+		PageCount = checked(HorizontalPageCount * GetTileCount(sourceBounds.Height * scale, contentSize.Height));
 	}
 
-	public void Initialize(bool isMarkPageNumbers)
-	{
-		_showPageMarkers = isMarkPageNumbers;
-		Thickness margins = GetContentMargins(printerMargins, isMarkPageNumbers);
-		var contentSize = new Size(printSize.Width - (margins.Left + margins.Right),
-			printSize.Height - (margins.Top + margins.Bottom));
-		_contentFrame = new Rect(new Point(margins.Left, margins.Top), contentSize);
-		Rect bounds = source.Drawing.Bounds;
-		HorizontalPageCount = GetTileCount(bounds.Width, contentSize.Width);
-		int verticalPageCount = GetTileCount(bounds.Height, contentSize.Height);
-		var framePen = new Pen(Brushes.Black, 0.0);
+	internal static Thickness GetContentMargins(Thickness margins, bool showPageNumbers) => showPageNumbers
+		? new Thickness(margins.Left, margins.Top, margins.Right, margins.Bottom + PageNumberFooterHeight)
+		: margins;
 
-		_pages.Clear();
-		for (int row = 0; row < verticalPageCount; row++)
-		{
-			float top = (float)(row * contentSize.Height);
-			for (int column = 0; column < HorizontalPageCount; column++)
-			{
-				float left = (float)(column * contentSize.Width);
-				var pageBounds = new Rect(new Point(left, top), contentSize);
-				var visual = new DrawingVisual();
-				using (DrawingContext context = visual.RenderOpen())
-				{
-					context.DrawRectangle(null, framePen, _contentFrame);
-					context.PushTransform(new TranslateTransform(margins.Left - left, margins.Top - top));
-					context.PushClip(new RectangleGeometry(pageBounds));
-					context.DrawDrawing(source.Drawing);
-				}
-				_pages.Add(visual);
-			}
-		}
+	internal Matrix GetSourceTransform(int pageNumber)
+	{
+		int column = pageNumber % HorizontalPageCount;
+		int row = pageNumber / HorizontalPageCount;
+		return _scaleTransform * Matrix.CreateTranslation(ContentFrame.Left - column * ContentFrame.Width,
+			ContentFrame.Top - row * ContentFrame.Height);
 	}
 
-	internal static Thickness GetContentMargins(Thickness margins, bool showPageNumbers)
+	internal Point GetPageNumberOrigin(Size textSize) => new(Math.Max(ContentFrame.Left, ContentFrame.Right - textSize.Width),
+		ContentFrame.Bottom + (PageNumberFooterHeight - textSize.Height) / 2);
+
+	internal Drawing CreatePageDrawing(int pageNumber, Drawing source)
 	{
-		if (showPageNumbers)
+		var page = new DrawingGroup();
+		using var context = page.Open();
+		using (context.PushClip(ContentFrame))
+		using (context.PushTransform(GetSourceTransform(pageNumber)))
+			source.Draw(context);
+
+		if (ShowPageNumbers)
 		{
-			margins.Bottom += PageNumberFooterHeight;
+			var label = new FormattedText($"{pageNumber + 1}/{PageCount}", CultureInfo.CurrentCulture,
+				FlowDirection.LeftToRight, new Typeface("Verdana"), 15, Brushes.Black);
+			context.DrawText(label, GetPageNumberOrigin(new Size(label.Width, label.Height)));
 		}
-		return margins;
+		return page;
 	}
 
 	private static int GetTileCount(double content, double printable)
 	{
-		// WPF visual bounds can round a drawing fitted to the page slightly past the paper edge.
+		// A drawing fitted to the page can round slightly past the paper edge.
 		const double layoutTolerance = 1.0 / 1024.0;
-		return Math.Max(1, (int)Math.Ceiling((content - layoutTolerance) / printable));
-	}
-
-	public override DocumentPage GetPage(int pageNumber)
-	{
-		if (pageNumber < 0 || pageNumber >= PageCount)
-		{
-			return DocumentPage.Missing;
-		}
-
-		DrawingVisual visual = _pages[pageNumber];
-		if (_showPageMarkers)
-		{
-			var numbered = new DrawingVisual();
-			using (DrawingContext context = numbered.RenderOpen())
-			{
-				context.DrawDrawing(visual.Drawing);
-				var label = new FormattedText($"{pageNumber + 1}/{PageCount}", CultureInfo.CurrentCulture,
-					FlowDirection.LeftToRight, new Typeface("Verdana"), 15.0, Brushes.Black, 1.0);
-				var position = new Point(Math.Max(_contentFrame.Left, _contentFrame.Right - label.Width),
-					_contentFrame.Bottom + (PageNumberFooterHeight - label.Height) / 2.0);
-				context.DrawText(label, position);
-			}
-			visual = numbered;
-		}
-		return new DocumentPage(visual, PageSize, _contentFrame, _contentFrame);
+		return Math.Max(1, checked((int)Math.Ceiling((content - layoutTolerance) / printable)));
 	}
 }

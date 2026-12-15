@@ -3,7 +3,9 @@ using System.IO;
 using System.Linq;
 using netDxf.Entities;
 using ProtoBuf;
+using SkiaSharp;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.ShapeHelpers;
 using Xunit;
 
 namespace SteelsCAM.Tests;
@@ -11,6 +13,25 @@ namespace SteelsCAM.Tests;
 public sealed class NativeDrawingTests
 {
 	internal static string Fixture => Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "workspace.CCA");
+
+	[Fact]
+	public void FlatteningGlyphOutlineKeepsCurvedHoleAndClosesBothContours()
+	{
+		using var path = new SKPath();
+		path.AddRect(new SKRect(0, 0, 12, 10));
+		path.AddOval(new SKRect(3, 2, 9, 8), SKPathDirection.CounterClockwise);
+
+		var transform = Avalonia.Matrix.CreateScale(2, 3) * Avalonia.Matrix.CreateTranslation(100, 200);
+		var contours = TextHelper.FlattenOutline(path, transform);
+
+		Assert.Equal(2, contours.Count);
+		Assert.All(contours, contour => Assert.Equal(contour[0], contour[^1]));
+		Assert.Equal(5, contours[0].Count);
+		Assert.Contains(new Avalonia.Point(124, 230), contours[0]);
+		Assert.True(contours[1].Count > 8);
+		Assert.Equal(106, contours[1].Min(point => point.X), 3);
+		Assert.Equal(224, contours[1].Max(point => point.Y), 3);
+	}
 
 	[Theory]
 	[InlineData("Arial:12.5:Bold, Italic", "Arial", 12.5f, CadFontStyle.Bold | CadFontStyle.Italic, "Arial:12.5:Bold, Italic")]

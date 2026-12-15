@@ -1,8 +1,11 @@
 using System;
 using System.IO;
 using System.Linq;
+using Avalonia;
 using ProtoBuf;
+using SkiaSharp;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.RotatingCalipers;
 using SteelsCAM.DrawingGeometry;
 using Xunit;
@@ -52,5 +55,83 @@ public sealed class CadGeometryTests
         var origin = new RectangleF(0, 0, 10, 10);
         Assert.True(origin.IntersectsWith(new RectangleF(10, 2, 5, 1)));
         Assert.False(origin.IntersectsWith(new RectangleF(10.001, 2, 5, 1)));
+    }
+
+    [Theory]
+    [InlineData(0, 5, 1, 150)]
+    [InlineData(0, 15, 2, 200)]
+    [InlineData(100_000_000, 5, 1, 150)]
+    public void StockContourUnionKeepsEachClosedRegion(int originX, int secondX, int regionCount, double expectedArea)
+    {
+        var contours = ShapeClippingHelper.Union(Rectangle(originX), Rectangle(originX + secondX));
+
+        Assert.Equal(regionCount, contours.Count);
+        Assert.All(contours, contour => Assert.Equal(contour[0], contour[^1]));
+        Assert.Equal(expectedArea, contours.Sum(contour => Math.Abs(contour.Zip(contour.Skip(1),
+            (start, end) => (start.XWhole - originX) * end.YWhole - (end.XWhole - originX) * start.YWhole).Sum()) / 2));
+        Assert.All(contours.SelectMany(contour => contour), point => Assert.InRange(point.YWhole, -20, -10));
+
+        static UnitPoint[] Rectangle(double x) =>
+            [new(x, -20), new(x + 10, -20), new(x + 10, -10), new(x, -10), new(x, -20)];
+    }
+
+    [Fact]
+    public void StockSheetClippingKeepsACircularOpeningAndUsesCadCoordinatesForLabels()
+    {
+        using var sheet = ShapeClippingHelper.Rectangle(new Rect(0, -50, 100, 50));
+        var opening = new CanvasContour(new Point(50, -25), [], new Size(10, 8));
+        using var cut = ShapeClippingHelper.CreatePath([opening]);
+        Assert.True(ShapeClippingHelper.IsInside(cut, sheet));
+        Assert.False(ShapeClippingHelper.IsInside(sheet, sheet));
+        ShapeClippingHelper.Exclude(sheet, cut);
+
+        Assert.True(sheet.Contains(2, -2));
+        Assert.False(sheet.Contains(50, -25));
+        Assert.False(ShapeClippingHelper.IsInside(cut, sheet));
+        var contours = ShapeClippingHelper.GetStockContours(sheet, scale: 2);
+        Assert.Equal(2, contours.Count);
+        Assert.All(contours, contour => Assert.Equal(contour[0], contour[^1]));
+        Assert.Equal(100, contours.SelectMany(contour => contour).Max(point => point.YWhole));
+    }
+
+    [Fact]
+    public void StockSheetClippingCanRemoveTheEntireSheet()
+    {
+        using var sheet = ShapeClippingHelper.Rectangle(new Rect(0, -30, 90, 30));
+        using var cut = ShapeClippingHelper.Rectangle(new Rect(-10, -40, 110, 50));
+        ShapeClippingHelper.Exclude(sheet, cut);
+
+        Assert.True(sheet.IsEmpty);
+        Assert.Empty(ShapeClippingHelper.GetStockContours(sheet));
+    }
+
+    [Fact]
+    public void WidenedRemnantCutSplitsTheSheetAtTheSpecifiedWidth()
+    {
+        using var sheet = ShapeClippingHelper.Rectangle(new Rect(0, -10, 10, 10));
+        using var centerLine = new SKPath();
+        centerLine.MoveTo(4, -11);
+        centerLine.LineTo(4, 1);
+
+        using var kerf = ShapeClippingHelper.Widen(centerLine, width: 0.5);
+        Assert.Equal(new SKRect(3.75f, -11, 4.25f, 1), kerf.TightBounds);
+        ShapeClippingHelper.Exclude(sheet, kerf);
+
+        var pieces = ShapeClippingHelper.GetStockContours(sheet)
+            .OrderBy(contour => contour.Min(point => point.XWhole)).ToArray();
+        Assert.Equal(2, pieces.Length);
+        Assert.Equal(3.75, pieces[0].Max(point => point.XWhole));
+        Assert.Equal(4.25, pieces[1].Min(point => point.XWhole));
+        Assert.Equal(95, ShapeClippingHelper.GetArea(sheet));
+    }
+
+    [Fact]
+    public void StockAreaSubtractsAHoleWithTheSameDirectionAsTheOuterContour()
+    {
+        using var sheet = new SKPath { FillType = SKPathFillType.EvenOdd };
+        sheet.AddRect(new SKRect(0, 0, 100, 50));
+        sheet.AddRect(new SKRect(30, 10, 40, 20));
+
+        Assert.Equal(4900, ShapeClippingHelper.GetArea(sheet));
     }
 }

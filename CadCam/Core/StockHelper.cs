@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
 using System.Windows.Media;
 using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
@@ -32,9 +32,6 @@ public class StockHelper
 
 		[CompilerGenerated]
 		private StockUsedSheetInfo stockUsedSheetInfo_0;
-
-		[CompilerGenerated]
-		private Geometry geometry_0;
 
 		[CompilerGenerated]
 		private List<TextMarkTool> list_2;
@@ -92,20 +89,6 @@ public class StockHelper
 			set
 			{
 				stockUsedSheetInfo_0 = value;
-			}
-		}
-
-		public Geometry TotalUsedSheetGeometry
-		{
-			[CompilerGenerated]
-			get
-			{
-				return geometry_0;
-			}
-			[CompilerGenerated]
-			set
-			{
-				geometry_0 = value;
 			}
 		}
 
@@ -414,108 +397,6 @@ public class StockHelper
 		return StockUsedPortionInfo.CreateNew(list_1, list_0);
 	}
 
-	public static StockUsedSheetInfo CreateDummyUsedSheetInfo(WPFCamCanvas wpfcamCanvas_0)
-	{
-		if (wpfcamCanvas_0.DataModel.ActiveDrawingObjects.Count == 0)
-		{
-			return null;
-		}
-		UsedPortionTool usedPortionTool = new UsedPortionTool();
-		List<UnitPoint> source = wpfcamCanvas_0.RemnantShape.RemnantParam.Points.ToList();
-		CloseShapeTool closeShapeTool = RemnantHelper.smethod_18(wpfcamCanvas_0);
-		if (closeShapeTool == null)
-		{
-			return null;
-		}
-		usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer = closeShapeTool;
-		usedPortionTool.UsedIDrawObjs.AddRange(from idrawObject_0 in wpfcamCanvas_0.GetCamShapes().SelectMany((CAMShapeTool camshapeTool_0) => camshapeTool_0.GetDrawingObjects())
-			select idrawObject_0.Clone());
-		usedPortionTool.UpdateShapeLocation();
-		List<UsedPortionTool> list = (from usedPortionTool_0 in wpfcamCanvas_0.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()
-			select usedPortionTool_0.Clone() as UsedPortionTool).ToList();
-		StockUsedSheetInfo stockUsedSheetInfo = new StockUsedSheetInfo();
-		stockUsedSheetInfo.MeasurementUnit = wpfcamCanvas_0.ConfigurationSettings.MeasurementUnit;
-		StockUsedSheetInfo stockUsedSheetInfo2 = stockUsedSheetInfo;
-		list.Add(usedPortionTool);
-		stockUsedSheetInfo2.UsedPortionInfo = CreateUsedPortionInfo(list);
-		RectangleF rectangleF = new RectangleF(0.0, 0.0 - wpfcamCanvas_0.Height, wpfcamCanvas_0.Width, wpfcamCanvas_0.Height);
-		RectangleGeometry rectangleGeometry = new RectangleGeometry(new Rect(new Point(rectangleF.X, rectangleF.Y), new Size(rectangleF.Width, rectangleF.Height)));
-		rectangleGeometry.Transform = Display.CurrentTransform as Transform;
-		Geometry geometry = rectangleGeometry;
-		foreach (UsedPortionTool item in list)
-		{
-			Geometry geometry2 = item.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeGeometry.Clone();
-			geometry2.Transform = Display.CurrentTransform as Transform;
-			geometry = Geometry.Combine(geometry, geometry2, GeometryCombineMode.Exclude, Transform.Identity);
-		}
-		Rect bounds = geometry.Bounds;
-		stockUsedSheetInfo2.Height = bounds.Height.Round(2);
-		stockUsedSheetInfo2.Width = bounds.Width.Round(2);
-		source.ToList();
-		RectangleF rectangleF2 = new RectangleF(bounds.Left, 0.0 - bounds.Top - bounds.Height, bounds.Width, bounds.Height);
-		UnitPoint unitPoint = new UnitPoint(0.0, 0.0) - new UnitPoint(rectangleF2.Left, rectangleF2.Top);
-		List<UsedPortionTool> list2 = list.ToList();
-		for (int num = 0; num < list2.Count; num++)
-		{
-			UsedPortionTool usedPortionTool2 = list2[num];
-			if (!(usedPortionTool2.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.FirstOrDefault() is PolyLineTool polyLineTool))
-			{
-				continue;
-			}
-			List<UnitPoint> polylinePoints = polyLineTool.PolyLineParam.PolylinePoints;
-			int count = polylinePoints.Count;
-			for (int num2 = 0; num2 < polylinePoints.Count; num2++)
-			{
-				UnitPoint value = polylinePoints[num2];
-				value += unitPoint;
-				if (value.Y < 0.0)
-				{
-					value.Y = 0.0;
-				}
-				polylinePoints[num2] = value;
-				if (value.X.LessThanInP4(0.0))
-				{
-					polylinePoints.RemoveAt(num2);
-					num2--;
-				}
-				else
-				{
-					polylinePoints[num2] = value;
-				}
-			}
-			if (count > polylinePoints.Count && polylinePoints.Count > 1)
-			{
-				UnitPoint unitPoint2 = polylinePoints.First();
-				UnitPoint unitPoint3 = polylinePoints.Last();
-				if (unitPoint2.X > unitPoint3.X)
-				{
-					polylinePoints.Reverse();
-					unitPoint2 = polylinePoints.First();
-					unitPoint3 = polylinePoints.Last();
-				}
-				if (!unitPoint2.X.EqualsInPrecision4(0.0))
-				{
-					polylinePoints.Insert(0, new UnitPoint(0.0, unitPoint2.YWhole));
-				}
-				if (!unitPoint3.X.EqualsInPrecision4(0.0))
-				{
-					polylinePoints.Add(new UnitPoint(0.0, unitPoint3.YWhole));
-				}
-				polylinePoints.Add(polylinePoints.First());
-			}
-			usedPortionTool2.CAMShapeParam.ClosedShapeOuterLayer = CloseShapeTool.CreateCloseShapeFromDrawObject(polyLineTool);
-			double num3 = 1.0 * CommonConstants.MMScan;
-			if (usedPortionTool2.CAMShapeParam.ClosedShapeOuterLayer.BoundingBox.Area() < num3)
-			{
-				list2.RemoveAt(num);
-				num--;
-			}
-		}
-		stockUsedSheetInfo2.UsedPortionInfo = null;
-		stockUsedSheetInfo2.UsedPortionInfo = CreateUsedPortionInfo(list2);
-		return stockUsedSheetInfo2;
-	}
-
 	private static List<IDrawObject> smethod_2(List<IDrawObject> list_0, CloseShapeTool closeShapeTool_0)
 	{
 		if (list_0 != null && closeShapeTool_0 != null)
@@ -644,55 +525,6 @@ public class StockHelper
 		return new RectangleF(num, num2, num3 - num, num4 - num2);
 	}
 
-	private static void smethod_6(List<UnitPoint> list_0, Size size_0, UnitPoint unitPoint_0)
-	{
-		UnitPoint unitPoint_1 = list_0.First();
-		UnitPoint unitPoint_2 = list_0.Last();
-		List<LineTool> list = new List<LineTool>();
-		list.Add(LineTool.GetLine(new LineParameter(new UnitPoint(0.0, 0.0), new UnitPoint(0.0, size_0.Height))));
-		list.Add(LineTool.GetLine(new LineParameter(new UnitPoint(0.0, size_0.Height), new UnitPoint(size_0.Width, size_0.Height))));
-		list.Add(LineTool.GetLine(new LineParameter(new UnitPoint(size_0.Width, size_0.Height), new UnitPoint(size_0.Width, 0.0))));
-		list.Add(LineTool.GetLine(new LineParameter(new UnitPoint(size_0.Width, 0.0), new UnitPoint(0.0, 0.0))));
-		List<LineTool> list2 = list;
-		List<UnitPoint> list3 = new List<UnitPoint>();
-		LineTool lineTool = list2.FirstOrDefault((LineTool lineTool_0) => LineHelper.IsPointInLine(lineTool_0.LineParam, unitPoint_2, CommonConstants.IntersectionTestTolerance));
-		LineTool lineTool2 = list2.FirstOrDefault((LineTool lineTool_0) => LineHelper.IsPointInLine(lineTool_0.LineParam, unitPoint_1, CommonConstants.IntersectionTestTolerance));
-		if (lineTool == lineTool2)
-		{
-			return;
-		}
-		List<UnitPoint> list4 = new List<UnitPoint>();
-		list4.AddRange(list_0);
-		list4.Add(unitPoint_0);
-		if (ShapeHelper.GetDirection(list4) != CommonEnums.eArc3PDirection.kCCW)
-		{
-			int num = list2.IndexOf(lineTool);
-			int num2 = list2.IndexOf(lineTool2);
-			list3.Add(lineTool.LineParam.EndPoint);
-			int num3 = (num + 1) % list2.Count;
-			while (num3 != num && num3 != num2)
-			{
-				list3.Add(list2[num3].LineParam.EndPoint);
-				num3++;
-				num3 %= list2.Count;
-			}
-		}
-		else
-		{
-			int num2 = list2.IndexOf(lineTool);
-			int num = list2.IndexOf(lineTool2);
-			list3.Add(lineTool.LineParam.StartPoint);
-			int num4 = (num + 1) % list2.Count;
-			while (num4 != num && num4 != num2)
-			{
-				list3.Add(list2[num4].LineParam.StartPoint);
-				num4++;
-				num4 %= list2.Count;
-			}
-		}
-		list_0.AddRange(list3);
-	}
-
 	public static bool SaveStockUsedSheet(WPFCamCanvas wpfcamCanvas_0, SaveRemnantInput saveRemnantInput_0)
 	{
 		if (!smethod_3(wpfcamCanvas_0, saveRemnantInput_0))
@@ -811,12 +643,8 @@ public class StockHelper
 		if (list_0 != null && list_0.Count != 0)
 		{
 			List<IDrawObject> list_1 = wpfcamCanvas_0.GetCamShapes().SelectMany((CAMShapeTool camshapeTool_0) => camshapeTool_0.GetDrawingObjects()).ToList();
-			RectangleF rectangleF = new RectangleF(0.0, 0.0 - wpfcamCanvas_0.Height, wpfcamCanvas_0.Width, wpfcamCanvas_0.Height);
-			RectangleGeometry rectangleGeometry = new RectangleGeometry(new Rect(new Point(rectangleF.X, rectangleF.Y), new Size(rectangleF.Width, rectangleF.Height)));
-			rectangleGeometry.Transform = Display.CurrentTransform as Transform;
 			List<CloseShapeTool> list2 = new List<CloseShapeTool>();
 			List<StockUsedSheetInfo> list3 = new List<StockUsedSheetInfo>();
-			Geometry geometry = rectangleGeometry.Clone();
 			for (int num = 0; num < list_0.Count; num++)
 			{
 				RemnantHelper.Class2260 @class = list_0[num];
@@ -827,7 +655,6 @@ public class StockHelper
 				{
 					continue;
 				}
-				geometry = Geometry.Combine(geometry, closeShapeTool_.CloseShapeGeometry.Clone(), GeometryCombineMode.Exclude, Transform.Identity);
 				RectangleF boundingBox = closeShapeTool_.BoundingBox;
 				List<UsedPortionTool> list5 = new List<UsedPortionTool>();
 				List<UsedPortionTool> list6 = smethod_10(list_2, list_1);
@@ -868,16 +695,15 @@ public class StockHelper
 			StockUsedSheetInfo oldStockUsedSheetInfo = null;
 			if (list != null && list.Count > 0)
 			{
-				Geometry geometry2 = rectangleGeometry.Clone();
+				using var remaining = ShapeClippingHelper.Rectangle(new Avalonia.Rect(0, -wpfcamCanvas_0.Height,
+					wpfcamCanvas_0.Width, wpfcamCanvas_0.Height));
 				foreach (UsedPortionTool item2 in list)
 				{
-					Geometry geometry3 = item2.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeGeometry.Clone();
-					geometry3.Transform = Display.CurrentTransform as Transform;
-					geometry2 = Geometry.Combine(geometry2, geometry3, GeometryCombineMode.Exclude, Transform.Identity);
-					geometry = Geometry.Combine(geometry, geometry3, GeometryCombineMode.Union, Transform.Identity);
+					using var cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(item2.CAMShapeParam.ClosedShapeOuterLayer));
+					ShapeClippingHelper.Exclude(remaining, cut);
 				}
-				Rect bounds = geometry2.Bounds;
-				RectangleF rectangleF2 = new RectangleF(bounds.Left, 0.0 - bounds.Top - bounds.Height, bounds.Width, bounds.Height);
+				var bounds = remaining.TightBounds;
+				RectangleF rectangleF2 = new RectangleF(bounds.Left, -bounds.Bottom, bounds.Width, bounds.Height);
 				UnitPoint unitPoint = new UnitPoint(0.0, 0.0) - new UnitPoint(rectangleF2.Left.RoundToThreePrecision(), rectangleF2.Top.RoundToThreePrecision());
 				List<UsedPortionTool> list7 = list.ToList();
 				for (int num2 = 0; num2 < list7.Count; num2++)
@@ -939,8 +765,8 @@ public class StockHelper
 				StockUsedSheetInfo stockUsedSheetInfo3 = new StockUsedSheetInfo();
 				stockUsedSheetInfo3.MeasurementUnit = wpfcamCanvas_0.ConfigurationSettings.MeasurementUnit;
 				stockUsedSheetInfo3.UsedPortionInfo = CreateUsedPortionInfo(list7);
-				stockUsedSheetInfo3.Height = bounds.Height.Round(2);
-				stockUsedSheetInfo3.Width = bounds.Width.Round(2);
+				stockUsedSheetInfo3.Height = Math.Round(bounds.Height, 2);
+				stockUsedSheetInfo3.Width = Math.Round(bounds.Width, 2);
 				oldStockUsedSheetInfo = stockUsedSheetInfo3;
 			}
 			if (!wpfcamCanvas_0.RemanantMarkingTexts.IsNullOrEmpty())
@@ -952,7 +778,6 @@ public class StockHelper
 			dummyUsedSheetInfo.ReusableCloseShapes = list2;
 			dummyUsedSheetInfo.LatestStockUsedSheetInfos = list3;
 			dummyUsedSheetInfo.OldStockUsedSheetInfo = oldStockUsedSheetInfo;
-			dummyUsedSheetInfo.TotalUsedSheetGeometry = geometry;
 			dummyUsedSheetInfo.RemnantMarkingTextInfos = wpfcamCanvas_0.RemanantMarkingTexts;
 			return dummyUsedSheetInfo;
 		}

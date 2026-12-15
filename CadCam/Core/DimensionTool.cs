@@ -1,17 +1,11 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using System.Windows;
-using System.Windows.Media;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.DrawingGeometry;
 using netDxf;
-using netDxf.Blocks;
 using netDxf.Entities;
 using DXFLibrary;
 using ProtoBuf;
@@ -152,65 +146,6 @@ public class DimensionTool : IDrawObject
 		foreach (IDrawObject dimensionObject in DimensionParam.DimensionObjects)
 		{
 			dimensionObject.DrawShape(CommonEnums.eDrawingColorType.DimensionColor, canvas);
-		}
-	}
-
-	private void method_0(TextParameter textParameter_0, ICanvas icanvas_0)
-	{
-		textParameter_0.lstShapePolyLines.Clear();
-		// An unattached visual provides the system DPI used by the legacy text constructor.
-		double pixelsPerDip = (float)VisualTreeHelper.GetDpi(new DrawingVisual()).PixelsPerDip;
-		Typeface typeface = new Typeface(textParameter_0.TextFont.FamilyName);
-		FormattedText formattedText = new FormattedText(textParameter_0.Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, 1.0, System.Windows.Media.Brushes.Yellow, pixelsPerDip);
-		double emSize = textParameter_0.FontSize / formattedText.Extent;
-		FormattedText formattedText2 = new FormattedText(textParameter_0.Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, emSize, System.Windows.Media.Brushes.Yellow, pixelsPerDip);
-		UnitPoint unitPoint = new UnitPoint(icanvas_0.CoOrdinateSys.ToScreenPoint(textParameter_0.FirstPoint));
-		Geometry geometry = formattedText2.BuildGeometry(new System.Windows.Point(unitPoint.X, unitPoint.Y));
-		PathGeometry flattenedPathGeometry = geometry.GetOutlinedPathGeometry().GetFlattenedPathGeometry();
-		Rect bounds = flattenedPathGeometry.Bounds;
-		textParameter_0.SecondPoint = new UnitPoint(icanvas_0.CoOrdinateSys.ToUnit(new SteelsCAM.DrawingGeometry.PointF(bounds.Right, bounds.Top)));
-		textParameter_0.ThirdPoint = new UnitPoint(icanvas_0.CoOrdinateSys.ToUnit(new SteelsCAM.DrawingGeometry.PointF(bounds.Right, bounds.Bottom)));
-		textParameter_0.FourthPoint = new UnitPoint(icanvas_0.CoOrdinateSys.ToUnit(new SteelsCAM.DrawingGeometry.PointF(bounds.Left, bounds.Bottom)));
-		UnitPoint item = UnitPoint.Empty;
-		foreach (PathFigure figure in flattenedPathGeometry.Figures)
-		{
-			PathSegmentCollection segments = figure.Segments;
-			if (item.IsEmpty)
-			{
-				item = icanvas_0.CoOrdinateSys.ToUnit(new SteelsCAM.DrawingGeometry.PointF(figure.StartPoint.X, figure.StartPoint.Y));
-			}
-			foreach (PathSegment item3 in segments)
-			{
-				if (item3 is PolyLineSegment)
-				{
-					PointCollection points = ((PolyLineSegment)item3).Points;
-					List<UnitPoint> list = new List<UnitPoint>();
-					list.Add(item);
-					for (int i = 0; i < points.Count; i++)
-					{
-						UnitPoint item2 = icanvas_0.CoOrdinateSys.ToUnit(new SteelsCAM.DrawingGeometry.PointF(points[i].X, points[i].Y));
-						list.Add(item2);
-					}
-					IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list.ToArray()));
-					if (textParameter_0.Angle > 0.0)
-					{
-						drawObject.RotateShape(Angle, drawObject.GetCenterPoint());
-					}
-					drawObject.ShowNodePoint = false;
-					drawObject.IsSelected = false;
-					textParameter_0.lstShapePolyLines.Add(drawObject);
-					foreach (IDrawObject lstShapePolyLine in textParameter_0.lstShapePolyLines)
-					{
-						lstShapePolyLine.Draw(icanvas_0);
-					}
-					item = list[list.Count - 1];
-				}
-				else
-				{
-					Common.ShowMessage(string.Concat("Segment: ", item3, " is not implemented please contact Software Vender"));
-				}
-			}
-			item = UnitPoint.Empty;
 		}
 	}
 
@@ -701,7 +636,7 @@ public class DimensionTool : IDrawObject
 		{
 			TextParameter textParam = textTool.TextParam;
 			double dimensionTextSize = CommonDimensionHelper.GetDimensionTextSize();
-			Rect textBoundingBox = DimensionParam.GetTextBoundingBox(textParam.Text, dimensionTextSize);
+			var textBoundingBox = DimensionParam.GetTextSize(textParam.Text, dimensionTextSize);
 			UnitPoint unitPoint = new UnitPoint(textParam.FirstPoint.X + textBoundingBox.Width / 2.0, textParam.FirstPoint.Y - textBoundingBox.Height / 2.0);
 			if (!(DimensionParam.DimensionObjects.FirstOrDefault((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Curve) is CurveTool curveTool))
 			{

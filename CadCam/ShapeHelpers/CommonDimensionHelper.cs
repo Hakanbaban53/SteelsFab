@@ -1,10 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
-using System.Windows.Media;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFCustomControlsLib.RulerControl;
 
@@ -132,25 +129,13 @@ public class CommonDimensionHelper
 		return num.ToString();
 	}
 
-	public static Rect GetTextBoundingBox(string string_0, double double_4)
+	internal static Avalonia.Size GetTextSize(string text, double height)
 	{
-		FontFamily fontFamily = new FontFamily("Microsoft Sans Serif");
-		FontStyle normal = FontStyles.Normal;
-		FontWeight regular = FontWeights.Regular;
-		FontStretch normal2 = FontStretches.Normal;
-		Typeface typeface = new Typeface(fontFamily, normal, regular, normal2);
-		double emSize = DipHelper.PtToDip(1.0);
-		FormattedText formattedText = new FormattedText(string_0, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, emSize, Brushes.Yellow, 1.0);
-		Geometry geometry = formattedText.BuildGeometry(new Point(0.0, 0.0));
-		SkewTransform value = new SkewTransform(0.0, 0.0);
-		double num = double_4 / geometry.Bounds.Height;
-		ScaleTransform value2 = new ScaleTransform(1.0 * num, num);
-		TransformGroup transformGroup = new TransformGroup();
-		transformGroup.Children.Add(value);
-		transformGroup.Children.Add(value2);
-		geometry.Transform = transformGroup;
-		PathGeometry flattenedPathGeometry = geometry.GetOutlinedPathGeometry().GetFlattenedPathGeometry();
-		return flattenedPathGeometry.Bounds;
+		using var outline = TextHelper.GetOutline(text, CadFont.DefaultFamily, DipHelper.PtToDip(1.0), CadFontStyle.Regular);
+		var bounds = outline.TightBounds;
+		if (bounds.Height <= 0 || !double.IsFinite(height) || height <= 0)
+			return default;
+		return new Avalonia.Size(bounds.Width * (height / bounds.Height), height);
 	}
 
 	public static TextParameter GetTextParameter(UnitPoint StartPoint, string Text, double FontSize)

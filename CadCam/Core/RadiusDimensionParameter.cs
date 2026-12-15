@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows;
 using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
@@ -321,7 +320,7 @@ public sealed class RadiusDimensionParameter : DimensionParameterV7
 			}
 		}
 		string dimensionText = $"{'R'} {Math.Round(num, 4)}";
-		Rect dimensionTextBoundingBox = GetDimensionTextBoundingBox(dimensionText);
+		var dimensionTextBoundingBox = GetDimensionTextBounds(dimensionText);
 		UnitPoint startPoint = unitPoint2;
 		if (num3 == 0.0)
 		{

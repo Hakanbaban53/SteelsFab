@@ -4,9 +4,9 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using System.Windows;
-using System.Windows.Media;
+using SkiaSharp;
 using SteelsCAM.CadCam.CAM.Lead;
+using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.DrawingGeometry;
@@ -264,9 +264,6 @@ public class RemnantHelper
 	private static Func<SteelsCAM.DrawingGeometry.RectangleF, double> func_6;
 
 	[CompilerGenerated]
-	private static Func<UnitPoint, System.Windows.Point> func_7;
-
-	[CompilerGenerated]
 	private static Func<CloseShapeTool, bool> func_8;
 
 	[CompilerGenerated]
@@ -428,7 +425,7 @@ public class RemnantHelper
 	{
 		double_0 = 10.0 * CommonConstants.MMScan;
 		SteelsCAM.DrawingGeometry.RectangleF rectangleF_1 = rectangleF_0;
-		System.Windows.Size size_ = new System.Windows.Size(rectangleF_1.Width, rectangleF_1.Height);
+		var size_ = new Avalonia.Size(rectangleF_1.Width, rectangleF_1.Height);
 		Configuration configuration = Configuration.GetConfiguration();
 		List<UnitPoint> list = smethod_0(list_0, configuration, rectangleF_1);
 		if (list == null)
@@ -507,7 +504,7 @@ public class RemnantHelper
 	{
 		double_0 = 10.0 * CommonConstants.MMScan;
 		SteelsCAM.DrawingGeometry.RectangleF rectangleF_1 = rectangleF_0;
-		System.Windows.Size size_ = new System.Windows.Size(rectangleF_1.Width, rectangleF_1.Height);
+		var size_ = new Avalonia.Size(rectangleF_1.Width, rectangleF_1.Height);
 		Configuration configuration = Configuration.GetConfiguration();
 		List<UnitPoint> list = smethod_0(list_0, configuration, rectangleF_1);
 		if (list == null)
@@ -979,7 +976,7 @@ public class RemnantHelper
 		return list_0;
 	}
 
-	private static PolyLineTool smethod_14(List<UnitPoint> list_0, System.Windows.Size size_0, UnitPoint unitPoint_0)
+	private static PolyLineTool smethod_14(List<UnitPoint> list_0, Avalonia.Size size_0, UnitPoint unitPoint_0)
 	{
 		for (int i = 0; i < list_0.Count - 1; i++)
 		{
@@ -1170,66 +1167,17 @@ public class RemnantHelper
 	{
 		if (list_0 != null && list_0.Count != 0)
 		{
-			Configuration configuration = Configuration.GetConfiguration();
-			bool flag = configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH;
-			flag = false;
-			double num = 25.4;
-			double num2 = 0.0393;
-			ScaleTransform scaleTransform = new ScaleTransform(num, num);
-			ScaleTransform transform = new ScaleTransform(num2, num2);
-			double num3 = configuration.CuttingOffset;
-			if (num3 < 0.1)
-			{
-				num3 = 0.1;
-			}
-			CAMShapeTool cAMShapeTool = smethod_36(rectangleF_0, Avalonia.Media.Colors.White);
-			if (!list_2.IsNullOrEmpty())
-			{
-				Geometry geometry = cAMShapeTool.CloseShapesGeometry.Clone();
-				for (int i = 0; i < list_2.Count; i++)
-				{
-					UsedPortionTool usedPortionTool = list_2[i];
-					if (usedPortionTool != null)
-					{
-						Geometry geometry2 = usedPortionTool.CloseShapesGeometry.Clone();
-						if (!geometry2.IsEmpty())
-						{
-							geometry = Geometry.Combine(geometry, geometry2, GeometryCombineMode.Exclude, Transform.Identity);
-						}
-					}
-				}
-				if (!geometry.IsEmpty())
-				{
-					cAMShapeTool.CloseShapesGeometry = geometry;
-				}
-			}
-			Geometry geometry3 = cAMShapeTool.CloseShapesGeometry.Clone();
-			_ = geometry3.Bounds.Size;
-			if (flag)
-			{
-				geometry3.Transform = scaleTransform;
-			}
+			double num3 = Math.Max(0.1, Configuration.GetConfiguration().CuttingOffset);
+			using var remaining = CreateStockBoundary(GetDrawingBounds(rectangleF_0), list_2, keepCoveredSheet: true);
 			foreach (RemnantTool item2 in list_1)
 			{
 				if (item2 != null && item2.IsValidRemnant)
 				{
-					PathGeometry pathGeometry = smethod_21(item2.RemnantParam.Points.ToList(), num3, flag ? scaleTransform : null, CommonConstants.MMScan);
-					if (!pathGeometry.IsEmpty())
-					{
-						geometry3 = Geometry.Combine(geometry3.Clone(), pathGeometry, GeometryCombineMode.Exclude, Transform.Identity);
-					}
+					using var kerf = CreateRemnantKerf(item2.RemnantParam.Points, num3 / 2.0, CommonConstants.MMScan);
+					ShapeClippingHelper.Exclude(remaining, kerf);
 				}
 			}
-			if (geometry3.IsEmpty())
-			{
-				return null;
-			}
-			if (flag)
-			{
-				geometry3.Transform = transform;
-				num3 = configuration.CuttingOffset;
-			}
-			List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapeUsingGeometry(geometry3);
+			List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(remaining));
 			if (list.IsNullOrEmpty())
 			{
 				return null;
@@ -1294,6 +1242,33 @@ public class RemnantHelper
 		return null;
 	}
 
+	private static Avalonia.Rect GetDrawingBounds(RectangleF bounds) =>
+		new(bounds.Left, -bounds.Bottom, bounds.Width, bounds.Height);
+
+	internal static SKPath CreateStockBoundary(Avalonia.Rect bounds, List<UsedPortionTool> usedPortions, bool keepCoveredSheet = false)
+	{
+		var remaining = ShapeClippingHelper.Rectangle(bounds);
+		try
+		{
+			foreach (var portion in usedPortions ?? [])
+			{
+				if (portion == null)
+					continue;
+				using var cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(portion));
+				ShapeClippingHelper.Exclude(remaining, cut);
+			}
+			if (!keepCoveredSheet || !remaining.IsEmpty)
+				return remaining;
+		}
+		catch
+		{
+			remaining.Dispose();
+			throw;
+		}
+		remaining.Dispose();
+		return ShapeClippingHelper.Rectangle(bounds);
+	}
+
 	private static void smethod_20(List<CloseShapeTool> list_0, List<CloseShapeTool> list_1)
 	{
 		if (list_0.IsNullOrEmpty())
@@ -1309,18 +1284,15 @@ public class RemnantHelper
 			}
 			List<CloseShapeTool> list = list_0.Take(i).ToList();
 			list.AddRange(list_0.Skip(i + 1).ToList());
+			using var region = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(closeShapeTool));
 			for (int j = 0; j < list.Count; j++)
 			{
 				CloseShapeTool closeShapeTool2 = list[j];
 				if (closeShapeTool2 != null)
 				{
-					CloseShapeTool closeShapeTool3 = closeShapeTool;
-					closeShapeTool3 = closeShapeTool.CloseShapeGeometry.FillContainsWithDetail(closeShapeTool2.CloseShapeGeometry) switch
-					{
-						IntersectionDetail.FullyInside => closeShapeTool, 
-						IntersectionDetail.FullyContains => closeShapeTool2, 
-						_ => null, 
-					};
+					using var other = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(closeShapeTool2));
+					var closeShapeTool3 = ShapeClippingHelper.IsInside(region, other) ? closeShapeTool :
+						ShapeClippingHelper.IsInside(other, region) ? closeShapeTool2 : null;
 					if (closeShapeTool3 != null)
 					{
 						list_0.Remove(closeShapeTool3);
@@ -1341,13 +1313,14 @@ public class RemnantHelper
 			{
 				continue;
 			}
+			using var region = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(closeShapeTool4));
 			for (int l = 0; l < list_1.Count; l++)
 			{
 				CloseShapeTool closeShapeTool5 = list_1[l];
 				if (closeShapeTool5 != null)
 				{
-					IntersectionDetail intersectionDetail = closeShapeTool4.CloseShapeGeometry.FillContainsWithDetail(closeShapeTool5.CloseShapeGeometry);
-					if (intersectionDetail == IntersectionDetail.FullyInside)
+					using var other = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(closeShapeTool5));
+					if (ShapeClippingHelper.IsInside(region, other))
 					{
 						k--;
 						list_0.Remove(closeShapeTool4);
@@ -1358,36 +1331,20 @@ public class RemnantHelper
 		}
 	}
 
-	private static PathGeometry smethod_21(List<UnitPoint> list_0, double double_1, ScaleTransform scaleTransform_0, double double_2)
+	private static SKPath CreateRemnantKerf(IEnumerable<UnitPoint> points, double width, double extension)
 	{
-		list_0 = list_0.Distinct().ToList();
-		UnitPoint unitPoint = list_0[0];
-		UnitPoint unitPoint_ = list_0[1];
-		UnitPoint unitPoint2 = list_0[list_0.Count - 1];
-		UnitPoint unitPoint_2 = list_0[list_0.Count - 2];
-		list_0[0] = HitUtil.LineEndpointFloating(unitPoint, LineHelper.LineAngleR(unitPoint_, unitPoint, 0.0), double_2, bool_0: false);
-		list_0[list_0.Count - 1] = HitUtil.LineEndpointFloating(unitPoint2, LineHelper.LineAngleR(unitPoint_2, unitPoint2, 0.0), double_2, bool_0: false);
-		list_0.Reverse();
-		List<System.Windows.Point> list = list_0.Select((UnitPoint unitPoint3) => unitPoint3.DrawingPoint).ToList();
-		PathFigure pathFigure = new PathFigure();
-		pathFigure.IsClosed = false;
-		pathFigure.IsFilled = true;
-		pathFigure.StartPoint = list.First();
-		PathFigure pathFigure2 = pathFigure;
-		for (int num = 1; num < list.Count; num++)
-		{
-			LineSegment lineSegment = new LineSegment();
-			lineSegment.Point = list[num];
-			pathFigure2.Segments.Add(lineSegment);
-		}
-		PathGeometry pathGeometry = new PathGeometry();
-		pathGeometry.Figures = new PathFigureCollection();
-		pathGeometry.Figures.Add(pathFigure2);
-		if (scaleTransform_0 != null)
-		{
-			pathGeometry.Transform = scaleTransform_0;
-		}
-		return pathGeometry.GetWidenedPathGeometry(new System.Windows.Media.Pen(System.Windows.Media.Brushes.Black, double_1 / 2.0));
+		var trace = points.Distinct().ToList();
+		if (trace.Count < 2)
+			return new SKPath();
+
+		var start = trace[0];
+		var end = trace[^1];
+		trace[0] = HitUtil.LineEndpointFloating(start, LineHelper.LineAngleR(trace[1], start, 0.0), extension, bool_0: false);
+		trace[^1] = HitUtil.LineEndpointFloating(end, LineHelper.LineAngleR(trace[^2], end, 0.0), extension, bool_0: false);
+		trace.Reverse();
+		using var path = new SKPath();
+		path.AddPoly(trace.Select(point => new SKPoint((float)point.XWhole, (float)-point.YWhole)).ToArray(), close: false);
+		return ShapeClippingHelper.Widen(path, width);
 	}
 
 	private static CloseShapeTool smethod_22(CloseShapeTool closeShapeTool_0, double double_1)
@@ -1396,13 +1353,14 @@ public class RemnantHelper
 		{
 			return null;
 		}
-		Geometry geometry = closeShapeTool_0.CloseShapeGeometry.Clone();
-		PathGeometry outlinedPathGeometry = geometry.GetWidenedPathGeometry(new System.Windows.Media.Pen(System.Windows.Media.Brushes.Black, double_1 / 2.0)).GetOutlinedPathGeometry();
-		if (outlinedPathGeometry.IsEmpty())
+		using var region = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(closeShapeTool_0));
+		using var stroke = ShapeClippingHelper.Widen(region, double_1 / 2.0);
+		using var outlinedPath = stroke.Simplify();
+		if (outlinedPath == null || outlinedPath.IsEmpty)
 		{
 			return null;
 		}
-		List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapeUsingGeometry(outlinedPathGeometry);
+		List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(outlinedPath));
 		if (list != null && list.Count != 0)
 		{
 			return (from closeShapeTool in list
@@ -1415,10 +1373,14 @@ public class RemnantHelper
 
 	private static bool smethod_23(CloseShapeTool closeShapeTool_0, List<UnitPoint> list_0)
 	{
-		double tolerance = 0.01;
+		const double tolerance = 0.01;
+		using var region = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(closeShapeTool_0));
+		using var edge = ShapeClippingHelper.Widen(region, tolerance * 2, SKStrokeJoin.Round);
 		foreach (UnitPoint item in list_0)
 		{
-			if (closeShapeTool_0.CloseShapeGeometry.FillContains(item.DrawingPoint, tolerance, ToleranceType.Absolute))
+			float x = (float)item.XWhole;
+			float y = (float)-item.YWhole;
+			if (region.Contains(x, y) || edge.Contains(x, y))
 			{
 				return false;
 			}
@@ -1781,46 +1743,9 @@ public class RemnantHelper
 
 	internal static List<CloseShapeTool> smethod_37(SteelsCAM.DrawingGeometry.RectangleF rectangleF_0, List<UsedPortionTool> list_0)
 	{
-		Configuration configuration = Configuration.GetConfiguration();
-		bool flag = configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH;
-		flag = false;
-		double num = 25.4;
-		double num2 = 0.0393;
-		ScaleTransform transform = new ScaleTransform(num, num);
-		new ScaleTransform(num2, num2);
-		CAMShapeTool cAMShapeTool = smethod_36(rectangleF_0, Avalonia.Media.Colors.White);
-		if (!list_0.IsNullOrEmpty())
-		{
-			Geometry geometry = cAMShapeTool.CloseShapesGeometry.Clone();
-			for (int i = 0; i < list_0.Count; i++)
-			{
-				UsedPortionTool usedPortionTool = list_0[i];
-				if (usedPortionTool != null)
-				{
-					Geometry geometry2 = usedPortionTool.CloseShapesGeometry.Clone();
-					if (!geometry2.IsEmpty())
-					{
-						geometry = Geometry.Combine(geometry, geometry2, GeometryCombineMode.Exclude, Transform.Identity);
-					}
-				}
-			}
-			if (!geometry.IsEmpty())
-			{
-				cAMShapeTool.CloseShapesGeometry = geometry;
-			}
-		}
-		Geometry geometry3 = cAMShapeTool.CloseShapesGeometry.Clone();
-		_ = geometry3.Bounds.Size;
-		if (flag)
-		{
-			geometry3.Transform = transform;
-		}
-		List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapeUsingGeometry(geometry3);
-		if (list.IsNullOrEmpty())
-		{
-			return null;
-		}
-		return list.ToList();
+		using var remaining = CreateStockBoundary(GetDrawingBounds(rectangleF_0), list_0, keepCoveredSheet: true);
+		var contours = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(remaining));
+		return contours.Count == 0 ? null : contours;
 	}
 
 	internal static bool smethod_38(RemnantTool remnantTool_0)
@@ -1833,18 +1758,20 @@ public class RemnantHelper
 		return false;
 	}
 
-	internal static TextTool smethod_39(Geometry geometry_0, SteelsCAM.DrawingGeometry.RectangleF rectangleF_0, bool bool_0, double double_1 = 1.0)
+	internal static TextTool CreateStockSizeLabel(SKPath region, SteelsCAM.DrawingGeometry.RectangleF sheetSize, double scale = 1.0)
 	{
-		if (geometry_0.IsEmpty())
+		if (region.IsEmpty)
 		{
 			return null;
 		}
-		List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapeUsingGeometry(geometry_0);
+		List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(region, scale));
 		if (list.IsNullOrEmpty())
 		{
 			return null;
 		}
-		SteelsCAM.DrawingGeometry.RectangleF rectangleF = RectangleHelper.GetRectangleF(geometry_0.Bounds);
+		var bounds = region.TightBounds;
+		var rectangleF = new SteelsCAM.DrawingGeometry.RectangleF(bounds.Left * scale, Math.Abs(bounds.Top * scale),
+			bounds.Width * scale, bounds.Height * scale);
 		CloseShapeTool closeShapeTool = list.First();
 		if (list.Count > 1)
 		{
@@ -1872,7 +1799,7 @@ public class RemnantHelper
 		line.LineParam.EndPoint = list2.Last();
 		unitPoint_ = LineHelper.LineMidpoint(line.LineParam.StartPoint, line.LineParam.EndPoint);
 		double num = Math.Min(rectangleF.Width, rectangleF.Height) / (12.0 * mMScan);
-		string t = $"{rectangleF_0.Width.Round()} X {rectangleF_0.Height.Round()} {Configuration.GetConfiguration().MeasurementUnit}";
+		string t = $"{sheetSize.Width.Round()} X {sheetSize.Height.Round()} {Configuration.GetConfiguration().MeasurementUnit}";
 		TextParameter textParameter_ = new TextParameter(new UnitPoint(0.0, num), t, 0.0, 0.0, new CadFont(CadFont.DefaultFamily, 10f), CadFontStyle.Regular, num, 0.0, 1.0);
 		TextTool text = TextTool.GetText(textParameter_);
 		SteelsCAM.DrawingGeometry.RectangleF rectangle = text.GetRectangle();
@@ -1915,8 +1842,8 @@ public class RemnantHelper
 		{
 			num8 -= Math.Abs(num12);
 		}
-		double num13 = 80.0 * mMScan * double_1;
-		double num14 = 35.0 * mMScan * double_1;
+		double num13 = 80.0 * mMScan * scale;
+		double num14 = 35.0 * mMScan * scale;
 		if (num8 < num14)
 		{
 			num8 = num14;
@@ -1931,7 +1858,7 @@ public class RemnantHelper
 		UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(rectangle);
 		UnitPoint offSet = new UnitPoint(unitPoint_.X - unitPoint.X, unitPoint_.Y - unitPoint.Y);
 		text.Move(offSet);
-		text.TextParam.FillText = bool_0;
+		text.TextParam.FillText = true;
 		return text;
 	}
 
@@ -2005,31 +1932,12 @@ public class RemnantHelper
 			}
 		}
 		double piercingHoleRadius = LeadHelper.GetPiercingHoleRadius(double_1);
-		CAMShapeTool cAMShapeTool = smethod_36(rectangleF_0, Avalonia.Media.Colors.White);
-		List<List<IDrawObject>> list3 = new List<List<IDrawObject>>();
-		if (list_1 != null && list_1.Count > 0)
-		{
-			Geometry geometry = cAMShapeTool.CloseShapesGeometry.Clone();
-			for (int num2 = 0; num2 < list_1.Count; num2++)
-			{
-				UsedPortionTool usedPortionTool = list_1[num2];
-				if (usedPortionTool != null)
-				{
-					Geometry geometry2 = usedPortionTool.CloseShapesGeometry.Clone();
-					if (!geometry2.IsEmpty())
-					{
-						geometry = Geometry.Combine(geometry, geometry2, GeometryCombineMode.Exclude, Transform.Identity);
-						list3.Add(ShapeHelper.ConvertShapesToLinesAndCurves(usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.ToList()));
-					}
-				}
-			}
-			if (!geometry.IsEmpty())
-			{
-				cAMShapeTool.CloseShapesGeometry = geometry;
-			}
-		}
-		Geometry geometry_ = cAMShapeTool.CloseShapesGeometry.Clone();
-		CAMShapeTool cAMShapeTool2 = smethod_60(geometry_);
+		using var remaining = CreateStockBoundary(GetDrawingBounds(rectangleF_0), list_1, keepCoveredSheet: true);
+		var list3 = (list_1 ?? [])
+			.Select(portion => portion?.CAMShapeParam.ClosedShapeOuterLayer?.CloseShapeParam.DrawingObjects)
+			.Where(objects => objects is { Count: > 0 })
+			.Select(objects => ShapeHelper.ConvertShapesToLinesAndCurves(objects.ToList())).ToList();
+		CAMShapeTool cAMShapeTool2 = CreateCamShapeFromStock(remaining);
 		if (cAMShapeTool2 == null)
 		{
 			return list;
@@ -2811,9 +2719,9 @@ public class RemnantHelper
 		return PolylineHelper.DividePolyLineToLines(polyLineTool_);
 	}
 
-	internal static CAMShapeTool smethod_60(Geometry geometry_0)
+	internal static CAMShapeTool CreateCamShapeFromStock(SKPath remaining)
 	{
-		List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapeUsingGeometry(geometry_0);
+		List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(remaining));
 		if (list.IsNullOrEmpty())
 		{
 			return null;
@@ -2916,12 +2824,6 @@ public class RemnantHelper
 	private static double smethod_68(SteelsCAM.DrawingGeometry.RectangleF rectangleF_0)
 	{
 		return rectangleF_0.Right;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_69(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
 	}
 
 	[CompilerGenerated]

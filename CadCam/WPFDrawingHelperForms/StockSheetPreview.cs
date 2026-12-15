@@ -4,14 +4,12 @@ using System.Linq;
 using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
+using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.DrawingGeometry;
-using Wpf = System.Windows.Media;
-using Display = SteelsCAM.CadCam.Directx2D.Display;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
@@ -67,7 +65,8 @@ internal sealed class StockSheetPreview
 
 		var configuration = Configuration.GetConfiguration();
 		var colors = new DisplayColors(configuration, screen: true);
-		var geometry = Display.CreateCamSheetGeometry(sheet, usedPortions ?? []);
+		using var remaining = RemnantHelper.CreateStockBoundary(sheet, usedPortions);
+		var geometry = ShapeClippingHelper.ToGeometry(remaining);
 		var target = new RenderTargetBitmap(pixels, dpi);
 		try
 		{
@@ -76,7 +75,7 @@ internal sealed class StockSheetPreview
 			var outline = colors.GetBrush(colors.DrawingColor);
 			context.DrawGeometry(colors.GetBrush(colors.SheetColor), new Pen(outline, 1 / scale), geometry);
 			if (showSheetSize)
-				DrawSheetSize(context, outline, usedPortions, width, height, scale);
+				DrawSheetSize(context, outline, remaining, width, height, scale);
 			if (RemnantTextTools != null)
 			{
 				var pen = new Pen(colors.GetBrush(colors.MarkingColor), 1 / scale);
@@ -104,21 +103,14 @@ internal sealed class StockSheetPreview
 		return transform * Matrix.CreateTranslation(viewport.Width / 2, viewport.Height / 2);
 	}
 
-	private static void DrawSheetSize(DrawingContext context, IBrush brush, List<UsedPortionTool> usedPortions,
+	private static void DrawSheetSize(DrawingContext context, IBrush brush, SkiaSharp.SKPath remaining,
 		double width, double height, double scale)
 	{
-		Wpf.Geometry remaining = new Wpf.RectangleGeometry(new System.Windows.Rect(0, -height * scale, width * scale, height * scale));
-		foreach (var portion in usedPortions ?? [])
-		{
-			var cut = portion.CloseShapesGeometry.Clone();
-			cut.Transform = new Wpf.ScaleTransform(scale, scale);
-			remaining = Wpf.Geometry.Combine(remaining, cut, Wpf.GeometryCombineMode.Exclude, Wpf.Transform.Identity);
-		}
-		var label = RemnantHelper.smethod_39(remaining, new RectangleF(0, 0, width, height), bool_0: true, scale);
-		if (label?.GetTextGeometry() is not { } geometry || geometry.IsEmpty())
+		var label = RemnantHelper.CreateStockSizeLabel(remaining, new RectangleF(0, 0, width, height), scale);
+		if (label == null || CanvasContour.CreateGeometry(label) is not { } geometry)
 			return;
 		using var unscaled = context.PushTransform(Matrix.CreateScale(1 / scale, 1 / scale));
-		context.DrawGeometry(brush, null, WPFStaticCanvas.ToAvaloniaPath(geometry));
+		context.DrawGeometry(brush, null, geometry);
 	}
 
 	internal List<TextMarkTool> GetRemnantTextTools(List<RemnantTextMarkInfo> list_2)

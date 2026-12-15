@@ -193,8 +193,10 @@ internal static class TextHelper
 		{
 			var chord = end - start;
 			var offset = point - start;
-			double fraction = chord.SquaredLength == 0 ? 0 : Math.Clamp((offset.X * chord.X + offset.Y * chord.Y) / chord.SquaredLength, 0, 1);
-			return (offset - chord * fraction).Length;
+			double squaredLength = chord.X * chord.X + chord.Y * chord.Y;
+			double fraction = squaredLength == 0 ? 0 : Math.Clamp((offset.X * chord.X + offset.Y * chord.Y) / squaredLength, 0, 1);
+			var distance = offset - chord * fraction;
+			return double.Hypot(distance.X, distance.Y);
 		}
 	}
 }

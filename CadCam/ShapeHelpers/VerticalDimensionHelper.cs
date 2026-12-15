@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Windows;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
 
@@ -31,7 +30,7 @@ public class VerticalDimensionHelper
 		LineTool arrowLine3 = CommonDimensionHelper.GetArrowLine(dimensionLine2.LineParam.EndPoint, angle, 0.0 - CommonDimensionHelper.ArrowAngle, 0.0 - dimensionArrowLength);
 		LineTool arrowLine4 = CommonDimensionHelper.GetArrowLine(dimensionLine2.LineParam.EndPoint, angle, CommonDimensionHelper.ArrowAngle, 0.0 - dimensionArrowLength);
 		string dimensionValue = CommonDimensionHelper.GetDimensionValue(unitPoint_0, unitPoint_1, dimensionType_0);
-		Rect textBoundingBox = CommonDimensionHelper.GetTextBoundingBox(dimensionValue, dimensionTextSize);
+		var textBoundingBox = CommonDimensionHelper.GetTextSize(dimensionValue, dimensionTextSize);
 		UnitPoint unitPoint = new UnitPoint(connectingLine.MidPoint.X - textBoundingBox.Width / 2.0, connectingLine.MidPoint.Y + textBoundingBox.Height / 2.0);
 		TextParameter textParameter = CommonDimensionHelper.GetTextParameter(unitPoint, dimensionValue, dimensionTextSize);
 		double num = textBoundingBox.Height / 2.0 + 1.0 * CommonConstants.MMScan;

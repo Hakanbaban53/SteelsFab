@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows;
 using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
@@ -732,7 +731,7 @@ public sealed class AngularDimensionParameter : DimensionParameterV7
 			list.Add(GetDimensionLine(tuple.Item2.IsOppositeLine, tuple.Item2.Number, dimensionCurveRadius, curveParameter2.EndPoint, intersectionPoint, startPoint1, endPoint1, startPoint2, endPoint2));
 		}
 		string dimensionText = GetDimensionText(tuple.Item1.Angle, tuple.Item2.Angle);
-		Rect dimensionTextBoundingBox = GetDimensionTextBoundingBox(dimensionText);
+		var dimensionTextBoundingBox = GetDimensionTextBounds(dimensionText);
 		UnitPoint startPoint3 = new UnitPoint(curveParameter2.ArcCenter.X - dimensionTextBoundingBox.Width / 2.0, curveParameter2.ArcCenter.Y + dimensionTextBoundingBox.Height / 2.0);
 		if ((ArcHelper.GetCurveLenght(curveParameter2) < dimensionTextBoundingBox.Width + 2.0 * GetMinBirdgeLineLength()) ? true : false)
 		{

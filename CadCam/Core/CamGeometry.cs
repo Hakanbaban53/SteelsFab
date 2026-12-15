@@ -12,6 +12,7 @@ namespace SteelsCAM.CadCam;
 
 public class CamGeometry
 {
+	private readonly bool _retainFigures;
 	private Geometry bottomFace;
 	private List<Geometry> outerBevelFaces;
 	private List<Geometry> innerBevelFaces;
@@ -30,9 +31,10 @@ public class CamGeometry
 	private Geometry MicroJointArrows { get; set; }
 	internal CAMShapeTool CamShape { get; }
 
-	public CamGeometry(CAMShapeTool shape)
+	public CamGeometry(CAMShapeTool shape, bool retainFigures = false)
 	{
 		CamShape = shape;
+		_retainFigures = retainFigures;
 	}
 
 	public void CreateCamGeometry()
@@ -70,8 +72,8 @@ public class CamGeometry
 				list2.AddRange(list6);
 			}
 		}
-		BottomBevel = CreateGeometry(list);
-		TopBevel = CreateGeometry(list2);
+		BottomBevel = CreateGeometry(list, _retainFigures);
+		TopBevel = CreateGeometry(list2, _retainFigures);
 		UpdateBounds();
 	}
 
@@ -179,22 +181,22 @@ public class CamGeometry
 				}
 			}
 		}
-		CloseShape = CreateGeometry(camShape);
-		Marking = CreateGeometry(camShape.CAMShapeParam.MarkingShapes);
-		Open = CreateGeometry(camShape.CAMShapeParam.OpenShapes);
+		CloseShape = CreateGeometry(camShape, _retainFigures);
+		Marking = CreateGeometry(camShape.CAMShapeParam.MarkingShapes, _retainFigures);
+		Open = CreateGeometry(camShape.CAMShapeParam.OpenShapes, _retainFigures);
 		markingPoints = CreateGeometry(
 			camShape.CAMShapeParam.MarkingShapes.Where(shape => shape.CloseShapeParam.DrawingObjects is [var marker]
 				&& marker.ObjectTypePresentingFor == CommonEnums.eShape.Point && marker.ObjectType == CommonEnums.eShape.Circle)
-				.SelectMany(shape => shape.CloseShapeParam.DrawingObjects));
+				.SelectMany(shape => shape.CloseShapeParam.DrawingObjects), _retainFigures);
 		openPoints = CreateGeometry(
 			(OpenShapeHelper.GetOpenShapesForPointTool(camShape.CAMShapeParam.OpenShapes) ?? [])
-				.SelectMany(shape => shape.CloseShapeParam.DrawingObjects));
-		Microjoint = CreateGeometry(list);
-		CutEdge = CreateGeometry(list2);
-		NoCutEdge = CreateGeometry(list3);
+				.SelectMany(shape => shape.CloseShapeParam.DrawingObjects), _retainFigures);
+		Microjoint = CreateGeometry(list, _retainFigures);
+		CutEdge = CreateGeometry(list2, _retainFigures);
+		NoCutEdge = CreateGeometry(list3, _retainFigures);
 		if (list4.Any())
 		{
-			MicroJointArrows = CreateGeometry(list4);
+			MicroJointArrows = CreateGeometry(list4, _retainFigures);
 		}
 	}
 
@@ -231,6 +233,15 @@ public class CamGeometry
 	{
 		var fill = fillShape ? PartBrush(new Dictionary<string, IBrush>(), CamShape.DrawingFillColor) : null;
 		DrawShape(context, colors, strokeWidth, screenColors: true, fill, (fillShape, true, true, true));
+		DrawMicroJoints(context, colors, strokeWidth);
+	}
+
+	internal void DrawPrint(DrawingContext context, DisplayColors colors, float strokeWidth, bool fillShape)
+	{
+		var fill = CamShape.IsShadowShape || !fillShape ? null : PartBrush(new Dictionary<string, IBrush>(), CamShape.DrawingFillColor);
+		DrawShape(context, colors, strokeWidth, screenColors: false, fill, (fillShape, true, true, true));
+		Draw(context, CreateGeometry(CamShape.CAMShapeParam.CommonCutObjects, _retainFigures),
+			new Pen(colors.GetBrush(colors.CommonCutColor), strokeWidth));
 		DrawMicroJoints(context, colors, strokeWidth);
 	}
 
@@ -366,7 +377,7 @@ public class CamGeometry
 		var outer = new List<List<Preview3DBevelHelper.PointsData>>();
 		var inner = new List<List<List<Preview3DBevelHelper.PointsData>>>();
 		var camShapes = Preview3DBevelHelper.GetCamShapes(CamShape, ref outer, ref inner);
-		bottomFace = CanvasContour.CreateGeometry(camShapes[1]);
+		bottomFace = CanvasContour.CreateGeometry(camShapes[1], _retainFigures);
 		outerBevelFaces = CreateOuterBevelFaces(outer[0], outer[1]);
 		innerBevelFaces = inner.Select(pair => CreateInnerBevelFace(pair[0], pair[1])).ToList();
 	}
@@ -408,16 +419,15 @@ public class CamGeometry
 		};
 	}
 
-	private static Geometry CreateFace(IReadOnlyList<Point> vertices)
+	private static PathFigure CreateFaceFigure(IReadOnlyList<Point> vertices) => new()
 	{
-		var path = new StreamGeometry();
-		using var context = path.Open();
-		context.BeginFigure(vertices[0], isFilled: true);
-		foreach (var vertex in vertices.Skip(1))
-			context.LineTo(vertex);
-		context.EndFigure(isClosed: true);
-		return path;
-	}
+		StartPoint = vertices[0],
+		IsFilled = true,
+		IsClosed = true,
+		Segments = { new PolyLineSegment { Points = new Points(vertices.Skip(1)) } }
+	};
+
+	private static Geometry CreateFace(IReadOnlyList<Point> vertices) => new PathGeometry { Figures = { CreateFaceFigure(vertices) } };
 
 
 	private static List<Geometry> CreateOuterBevelFaces(List<Preview3DBevelHelper.PointsData> list_4, List<Preview3DBevelHelper.PointsData> list_5)
@@ -500,8 +510,7 @@ public class CamGeometry
 
 	private static Geometry CreateInnerBevelFace(List<Preview3DBevelHelper.PointsData> list_4, List<Preview3DBevelHelper.PointsData> list_5)
 	{
-		var pathGeometry = new StreamGeometry();
-		using var context = pathGeometry.Open();
+		var pathGeometry = new PathGeometry();
 		for (int num = 0; num < list_4.Count; num++)
 		{
 			Preview3DBevelHelper.PointsData pointsData = list_4[num];
@@ -535,10 +544,7 @@ public class CamGeometry
 			}
 			Point point = list[0];
 			list.Add(point);
-			context.BeginFigure(point, isFilled: true);
-			foreach (var vertex in list)
-				context.LineTo(vertex);
-			context.EndFigure(isClosed: true);
+			pathGeometry.Figures.Add(CreateFaceFigure(list));
 		}
 		return pathGeometry;
 	}

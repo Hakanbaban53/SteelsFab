@@ -4,10 +4,9 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using System.Windows;
-using System.Windows.Media;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -20,40 +19,6 @@ namespace SteelsCAM.CadCam.WPFCanvas;
 
 public class WPFStaticCanvas : ICanvas
 {
-	internal static AvMedia.StreamGeometry ToAvaloniaPath(Geometry geometry)
-	{
-		var path = geometry.GetFlattenedPathGeometry();
-		var result = new AvMedia.StreamGeometry();
-		using var context = result.Open();
-		context.SetFillRule(path.FillRule == FillRule.Nonzero
-			? AvMedia.FillRule.NonZero : AvMedia.FillRule.EvenOdd);
-
-		Av.Point ConvertPoint(Point point)
-		{
-			point = path.Transform?.Transform(point) ?? point;
-			return new Av.Point(point.X, point.Y);
-		}
-
-		foreach (var figure in path.Figures)
-		{
-			context.BeginFigure(ConvertPoint(figure.StartPoint), figure.IsFilled);
-			foreach (var segment in figure.Segments)
-			{
-				if (segment is PolyLineSegment polyline)
-				{
-					foreach (var point in polyline.Points)
-						context.LineTo(ConvertPoint(point));
-				}
-				else if (segment is LineSegment line)
-				{
-					context.LineTo(ConvertPoint(line.Point));
-				}
-			}
-			context.EndFigure(figure.IsClosed);
-		}
-		return result;
-	}
-
 	[CompilerGenerated]
 	private CoOrdinateHelper coOrdinateHelper_0;
 
@@ -176,57 +141,6 @@ public class WPFStaticCanvas : ICanvas
 		return new CAMShapeTool(list_);
 	}
 
-	// WPF uses 96 device-independent pixels per inch. The print source stays vector
-	// throughout layout, preview zoom and submission to the printer.
-	internal static DrawingVisual GetPrintDrawing(List<IDrawObject> shapes, ToolPath toolPath, RectangleF bounds,
-		CommonEnums.eMeasurementUnit unit)
-	{
-		double scale = unit == CommonEnums.eMeasurementUnit.MM ? 96.0 / 25.4 : 96.0;
-		var size = new Size(Math.Max(1.0, bounds.Width * scale), Math.Max(1.0, bounds.Height * scale));
-		return DrawShapeVisual(shapes, toolPath, new ScaleTransform(scale, scale),
-			new TranslateTransform(-bounds.X * scale, (bounds.Height + bounds.Y) * scale), size);
-	}
-
-	private static DrawingVisual DrawShapeVisual(List<IDrawObject> shapes, ToolPath toolPath,
-		ScaleTransform scale, TranslateTransform translation, Size? printSize = null)
-	{
-		var visual = new DrawingVisual();
-		GeneralTransform previousTransform = Display.CurrentTransform;
-		using DrawingContext context = visual.RenderOpen();
-		if (printSize.HasValue)
-		{
-			context.DrawRectangle(Brushes.Transparent, null, new Rect(printSize.Value));
-		}
-		context.PushTransform(translation);
-		var previous = Display.SwapDrawingContext(context, false);
-		Display.CurrentTransform = scale;
-		try
-		{
-			var canvas = new WPFStaticCanvas();
-			foreach (IDrawObject shape in shapes)
-			{
-				bool selected = shape.IsSelected;
-				shape.IsSelected = false;
-				try
-				{
-					shape.Draw(canvas);
-				}
-				finally
-				{
-					shape.IsSelected = selected;
-				}
-			}
-			toolPath?.DrawLeadPoints(canvas);
-		}
-		finally
-		{
-			context.Pop();
-			Display.SetDrawingContext(previous.Context, previous.FreezeGeometry);
-			Display.CurrentTransform = previousTransform;
-		}
-		return visual;
-	}
-
 	internal static AvImaging.Bitmap GetBitmapImageFromCamShapesForPdf(WPFCamCanvas canvas,
 		Av.Size imageSize, SizeF sheetSize, PdfExportSettings settings, bool showDimensions)
 	{
@@ -277,15 +191,15 @@ public class WPFStaticCanvas : ICanvas
 				var hatchOutline = new AvMedia.Pen(AvMedia.Brushes.Black, 1);
 				foreach (var region in regions ?? [])
 				{
-					Geometry outline = region.CloseShapeTool_0.CloseShapeGeometry;
+					using var outline = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(region.CloseShapeTool_0));
 					foreach (var used in usedPortions)
 					{
-						var usedGeometry = used.CloseShapesGeometry;
-						if (usedGeometry.FillContainsWithDetail(outline) == IntersectionDetail.FullyInside)
-							outline = Geometry.Combine(outline, usedGeometry, GeometryCombineMode.Exclude, Transform.Identity);
+						using var cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(used));
+						if (ShapeClippingHelper.IsInside(cut, outline))
+							ShapeClippingHelper.Exclude(outline, cut);
 					}
 
-					var regionPath = ToAvaloniaPath(outline);
+					var regionPath = ShapeClippingHelper.ToGeometry(outline);
 					regionPath.Transform = new AvMedia.MatrixTransform(transform);
 					context.DrawGeometry(hatch, hatchOutline, regionPath);
 				}

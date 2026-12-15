@@ -3,6 +3,8 @@ using System.Linq;
 using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Media;
+using Avalonia.Skia;
+using SkiaSharp;
 #if WINDOWS
 using SteelsCAM.CadCam.ShapeHelpers;
 #endif
@@ -20,14 +22,35 @@ internal sealed class CanvasContour(Point start, IReadOnlyList<CanvasContour.Seg
 	internal Matrix? Transform { get; } = transform;
 	internal IReadOnlyList<Segment> Segments { get; } = segments;
 
-	internal Geometry CreateGeometry()
+	internal Geometry CreateGeometry(bool retainFigures = false)
 	{
 		Geometry geometry = EllipseRadii is Size radii
 			? new EllipseGeometry(new Rect(Start.X - radii.Width, Start.Y - radii.Height, radii.Width * 2, radii.Height * 2))
-			: CreatePath();
+			: retainFigures ? CreateFigurePath() : CreatePath();
 		if (Transform is Matrix matrix)
 			geometry.Transform = new MatrixTransform(matrix);
 		return geometry;
+	}
+
+	private PathGeometry CreateFigurePath()
+	{
+		var figure = new PathFigure { StartPoint = Start, IsFilled = true, IsClosed = IsClosed };
+		foreach (var segment in Segments)
+		{
+			if (segment.Radius is float radius)
+			{
+				figure.Segments.Add(new ArcSegment
+				{
+					Point = segment.End,
+					Size = new Size(radius, segment.RadiusY ?? radius),
+					IsLargeArc = segment.IsLargeArc,
+					SweepDirection = segment.Clockwise ? SweepDirection.Clockwise : SweepDirection.CounterClockwise
+				});
+			}
+			else
+				figure.Segments.Add(new LineSegment { Point = segment.End });
+		}
+		return new PathGeometry { Figures = { figure } };
 	}
 
 	private StreamGeometry CreatePath()
@@ -47,18 +70,47 @@ internal sealed class CanvasContour(Point start, IReadOnlyList<CanvasContour.Seg
 		return path;
 	}
 
+	internal void AppendFilledPath(SKPath path)
+	{
+		using var contour = new SKPath();
+		if (EllipseRadii is Size radii)
+		{
+			contour.AddOval(new SKRect((float)(Start.X - radii.Width), (float)(Start.Y - radii.Height),
+				(float)(Start.X + radii.Width), (float)(Start.Y + radii.Height)));
+		}
+		else
+		{
+			contour.MoveTo((float)Start.X, (float)Start.Y);
+			foreach (var segment in Segments)
+			{
+				float x = (float)segment.End.X;
+				float y = (float)segment.End.Y;
+				if (segment.Radius is float radius)
+					contour.ArcTo(radius, segment.RadiusY ?? radius, 0, segment.IsLargeArc ? SKPathArcSize.Large : SKPathArcSize.Small,
+						segment.Clockwise ? SKPathDirection.Clockwise : SKPathDirection.CounterClockwise, x, y);
+				else
+					contour.LineTo(x, y);
+			}
+			contour.Close();
+		}
+		if (Transform is Matrix transform)
+			contour.Transform(transform.ToSKMatrix());
+		path.AddPath(contour);
+	}
+
 #if WINDOWS
-	internal static Geometry CreateGeometry(IDrawObject item) => CreateGeometry(DescribeCadContours(item));
+	internal static Geometry CreateGeometry(IDrawObject item, bool retainFigures = false) =>
+		CreateGeometry(DescribeCadContours(item), retainFigures);
 
-	internal static Geometry CreateGeometry(IEnumerable<IDrawObject> objects) =>
-		CreateGeometry(objects.Where(item => item != null).SelectMany(DescribeCadContours));
+	internal static Geometry CreateGeometry(IEnumerable<IDrawObject> objects, bool retainFigures = false) =>
+		CreateGeometry(objects.Where(item => item != null).SelectMany(DescribeCadContours), retainFigures);
 
-	private static Geometry CreateGeometry(IEnumerable<CanvasContour> contours)
+	private static Geometry CreateGeometry(IEnumerable<CanvasContour> contours, bool retainFigures)
 	{
 		using var enumerator = contours.GetEnumerator();
 		if (!enumerator.MoveNext())
 			return null;
-		var first = enumerator.Current.CreateGeometry();
+		var first = enumerator.Current.CreateGeometry(retainFigures);
 		if (!enumerator.MoveNext())
 			return first;
 
@@ -66,7 +118,7 @@ internal sealed class CanvasContour(Point start, IReadOnlyList<CanvasContour.Seg
 		group.Children.Add(first);
 		do
 		{
-			group.Children.Add(enumerator.Current.CreateGeometry());
+			group.Children.Add(enumerator.Current.CreateGeometry(retainFigures));
 		}
 		while (enumerator.MoveNext());
 		return group;

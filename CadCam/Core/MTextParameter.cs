@@ -1,12 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Globalization;
+using System.Linq;
 using System.Runtime.Serialization;
-using System.Windows;
-using System.Windows.Media;
+using Avalonia;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.DrawingGeometry;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam;
@@ -312,15 +310,11 @@ public class MTextParameter : IShapeParameter
 		FourthPoint = P1;
 		Text = T1;
 		FontSize = F1;
-		double fontSize = FontSize;
-		FormattedText formattedText = new FormattedText(Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(TextFont.FamilyName), fontSize, System.Windows.Media.Brushes.Yellow, 1.0);
-		UnitPoint unitPoint = new UnitPoint(FourthPoint);
-		Geometry geometry = formattedText.BuildGeometry(new System.Windows.Point(unitPoint.X, unitPoint.Y));
-		PathGeometry flattenedPathGeometry = geometry.GetFlattenedPathGeometry();
-		Rect bounds = flattenedPathGeometry.Bounds;
-		SecondPoint = new UnitPoint(bounds.Right, bounds.Top + bounds.Height);
-		ThirdPoint = new UnitPoint(bounds.Right, bounds.Top);
-		FirstPoint = new UnitPoint(bounds.Left, bounds.Top + bounds.Height);
+		using var outline = TextHelper.GetOutline(Text, TextFont.FamilyName, FontSize, CadFontStyle.Regular);
+		var bounds = outline.TightBounds;
+		SecondPoint = new UnitPoint(FourthPoint.XWhole + bounds.Right, FourthPoint.YWhole + bounds.Bottom);
+		ThirdPoint = new UnitPoint(FourthPoint.XWhole + bounds.Right, FourthPoint.YWhole + bounds.Top);
+		FirstPoint = new UnitPoint(FourthPoint.XWhole + bounds.Left, FourthPoint.YWhole + bounds.Bottom);
 		Angle = A1;
 		ScalePoint = S1;
 		CalculatePoints();
@@ -445,55 +439,29 @@ public class MTextParameter : IShapeParameter
 	public void CalculatePoints()
 	{
 		lstShapePolyLines.Clear();
-		double fontSize = FontSize;
-		FormattedText formattedText = new FormattedText(Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(TextFont.FamilyName), fontSize, System.Windows.Media.Brushes.Yellow, 1.0);
-		UnitPoint unitPoint = new UnitPoint(FirstPoint.Point);
-		Geometry geometry = formattedText.BuildGeometry(new System.Windows.Point(unitPoint.X, unitPoint.Y));
-		PathGeometry flattenedPathGeometry = geometry.GetOutlinedPathGeometry().GetFlattenedPathGeometry();
-		Rect bounds = flattenedPathGeometry.Bounds;
-		UnitPoint unitPoint2 = FirstPoint - new UnitPoint(bounds.X, 0.0 - bounds.Y);
-		flattenedPathGeometry.Transform = new TranslateTransform(unitPoint2.XWhole, 0.0 - unitPoint2.YWhole);
-		flattenedPathGeometry = flattenedPathGeometry.GetFlattenedPathGeometry();
-		bounds = flattenedPathGeometry.Bounds;
-		UnitPoint referencePoint = new UnitPoint(bounds.Left + bounds.Width / 2.0, bounds.Top + bounds.Height / 2.0);
-		SecondPoint = new UnitPoint(bounds.Right, 0.0 - bounds.Top);
-		ThirdPoint = new UnitPoint(bounds.Right, 0.0 - bounds.Bottom);
-		FourthPoint = new UnitPoint(bounds.Left, 0.0 - bounds.Bottom);
-		UnitPoint item = UnitPoint.Empty;
-		foreach (PathFigure figure in flattenedPathGeometry.Figures)
+		if (FirstPoint.IsNaN)
+			return;
+
+		using var outline = TextHelper.GetOutline(Text, TextFont.FamilyName, FontSize, CadFontStyle.Regular);
+		if (outline.IsEmpty)
+			return;
+
+		var bounds = outline.TightBounds;
+		double left = FirstPoint.XWhole;
+		double top = FirstPoint.YWhole;
+		var transform = Matrix.CreateTranslation(left - bounds.Left, -top - bounds.Top);
+		var referencePoint = new UnitPoint(left + bounds.Width / 2, -top + bounds.Height / 2);
+		SecondPoint = new UnitPoint(left + bounds.Width, top);
+		ThirdPoint = new UnitPoint(left + bounds.Width, top - bounds.Height);
+		FourthPoint = new UnitPoint(left, top - bounds.Height);
+		foreach (var contour in TextHelper.FlattenOutline(outline, transform))
 		{
-			PathSegmentCollection segments = figure.Segments;
-			if (item.IsEmpty)
-			{
-				item = new UnitPoint(figure.StartPoint.X, 0.0 - figure.StartPoint.Y);
-			}
-			foreach (PathSegment item3 in segments)
-			{
-				if (item3 is PolyLineSegment)
-				{
-					PointCollection points = ((PolyLineSegment)item3).Points;
-					List<UnitPoint> list = new List<UnitPoint>();
-					list.Add(item);
-					for (int i = 0; i < points.Count; i++)
-					{
-						UnitPoint item2 = new UnitPoint(points[i].X, 0.0 - points[i].Y);
-						list.Add(item2);
-					}
-					IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list.ToArray()));
-					if (Angle > 0.0)
-					{
-						drawObject.RotateShape(Angle, referencePoint);
-					}
-					drawObject.ShowNodePoint = false;
-					lstShapePolyLines.Add(drawObject);
-					item = list[list.Count - 1];
-				}
-				else
-				{
-					Common.ShowMessage(string.Concat("Segment: ", item3, " is not implemented please contact Software Vender"));
-				}
-			}
-			item = UnitPoint.Empty;
+			var points = contour.Select(point => new UnitPoint(point.X, -point.Y)).ToArray();
+			var drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(points));
+			if (Angle != 0.0)
+				drawObject.RotateShape(Angle, referencePoint);
+			drawObject.ShowNodePoint = false;
+			lstShapePolyLines.Add(drawObject);
 		}
 	}
 }

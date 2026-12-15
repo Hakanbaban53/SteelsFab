@@ -2,9 +2,9 @@ using System;
 using System.Drawing.Printing;
 using System.Globalization;
 using System.Printing;
-using System.Windows;
 using System.Windows.Input;
-using System.Windows.Media;
+using Avalonia;
+using Avalonia.Media;
 using Prism.Commands;
 using SteelsCAM.Printing.Paginators;
 using SteelsCAM.Printing.Views;
@@ -17,7 +17,7 @@ public sealed class PrintControlViewModel : APrintControlViewModel
 	private string _scaleRatio;
 	private double _scale;
 
-	public DrawingVisual DrawingVisual { get; init; }
+	public Drawing Drawing { get; init; }
 
 	public ICommand ApplyFitToPaperCommand { get; }
 	public ICommand ApplyFitToScaleRatioCommand { get; }
@@ -43,17 +43,17 @@ public sealed class PrintControlViewModel : APrintControlViewModel
 
 	protected override void ReloadPreview()
 	{
-		if (CurrentPaper == null || DrawingVisual?.Drawing == null)
+		if (CurrentPaper == null || Drawing == null)
 		{
 			return;
 		}
 
 		Size printSize = GetPrintSize(CurrentPaper, PageOrientation);
 		Thickness margin = GetPrinterMargins(printSize);
+		var bounds = Drawing.GetBounds();
 		double scale = _scale;
 		if (_fitToPaper)
 		{
-			Rect bounds = DrawingVisual.Drawing.Bounds;
 			Thickness contentMargin = VisualPaginator.GetContentMargins(margin, IsMarkPageNumbers);
 			scale = Math.Min(
 				(printSize.Width - contentMargin.Left - contentMargin.Right) / bounds.Width,
@@ -61,23 +61,14 @@ public sealed class PrintControlViewModel : APrintControlViewModel
 			_scale = scale;
 			ScaleRatio = scale.ToString("G4", CultureInfo.CurrentCulture);
 		}
-		ReloadPreview(scale, margin, PageOrientation, CurrentPaper);
-	}
-
-	private void ReloadPreview(double scale, Thickness margin, PageOrientation pageOrientation, PaperSize paperSize)
-	{
 		try
 		{
-			Size printSize = GetPrintSize(paperSize, pageOrientation);
-			var paginator = new VisualPaginator(GetScaledVisual(scale), printSize, margin);
-			paginator.Initialize(IsMarkPageNumbers);
-			Paginator = paginator;
+			var paginator = new VisualPaginator(bounds, scale, printSize, margin, IsMarkPageNumbers);
 			ApproaxNumberOfPages = paginator.PageCount;
-			DisplayPagePreviewsAll(paginator, paginator.HorizontalPageCount);
+			DisplayPagePreviewsAll(paginator, Drawing);
 		}
 		catch (Exception)
 		{
-			Paginator = null;
 			ApproaxNumberOfPages = 0;
 			ClearPagePreviews();
 		}
@@ -104,23 +95,6 @@ public sealed class PrintControlViewModel : APrintControlViewModel
 		{
 		}
 		return default;
-	}
-
-	private DrawingVisual GetScaledVisual(double scale)
-	{
-		Rect bounds = DrawingVisual.Drawing.Bounds;
-		if (scale == 1.0 && bounds.X == 0.0 && bounds.Y == 0.0)
-		{
-			return DrawingVisual;
-		}
-		DrawingVisual drawingVisual = new DrawingVisual();
-		using (DrawingContext drawingContext = drawingVisual.RenderOpen())
-		{
-			drawingContext.PushTransform(new ScaleTransform(scale, scale));
-			drawingContext.PushTransform(new TranslateTransform(-bounds.X, -bounds.Y));
-			drawingContext.DrawDrawing(DrawingVisual.Drawing);
-		}
-		return drawingVisual;
 	}
 
 	public static Size GetPrintSize(PaperSize paper, PageOrientation orientation)

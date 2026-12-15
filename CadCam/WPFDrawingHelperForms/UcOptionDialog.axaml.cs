@@ -9,7 +9,6 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Windows.Media;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
@@ -2137,26 +2136,11 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 			{
 				list = StockHelper.CreateUsedPortionTools(stockSheetInfo_0 as StockUsedSheetInfo);
 			}
-			RectangleF rectangleF = new RectangleF(0.0, 0.0 - stockSheetInfo_0.Height, stockSheetInfo_0.Width, stockSheetInfo_0.Height);
-			RectangleGeometry rectangleGeometry = new RectangleGeometry(new System.Windows.Rect(rectangleF.X, rectangleF.Y, rectangleF.Width, rectangleF.Height));
-			rectangleGeometry.Transform = Display.CurrentTransform as Transform;
-			Geometry geometry = rectangleGeometry;
-			if (list != null)
+			var sheet = new Avalonia.Rect(0, -stockSheetInfo_0.Height, stockSheetInfo_0.Width, stockSheetInfo_0.Height);
+			using var remaining = RemnantHelper.CreateStockBoundary(sheet, list);
+			if (!remaining.IsEmpty)
 			{
-				for (int i = 0; i < list.Count; i++)
-				{
-					UsedPortionTool usedPortionTool = list[i];
-					if (usedPortionTool != null)
-					{
-						Geometry geometry2 = usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeGeometry.Clone();
-						geometry2.Transform = Display.CurrentTransform as Transform;
-						geometry = Geometry.Combine(geometry, geometry2, GeometryCombineMode.Exclude, Transform.Identity);
-					}
-				}
-			}
-			if (!geometry.IsEmpty())
-			{
-				CAMShapeTool cAMShapeTool = RemnantHelper.smethod_60(geometry);
+				CAMShapeTool cAMShapeTool = RemnantHelper.CreateCamShapeFromStock(remaining);
 				if (cAMShapeTool != null)
 				{
 					_CanGenerate3DSheet = true;
@@ -2243,21 +2227,11 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		stockUsedSheetInfo.MeasurementUnit = Configuration.GetConfiguration().MeasurementUnit;
 		stockUsedSheetInfo.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(list2);
 		StockUsedSheetInfo stockUsedSheetInfo2 = stockUsedSheetInfo;
-		RectangleGeometry rectangleGeometry = new RectangleGeometry(new System.Windows.Rect(rectangleF.X, rectangleF.Y, rectangleF.Width, rectangleF.Height));
-		rectangleGeometry.Transform = Display.CurrentTransform as Transform;
-		Geometry geometry = rectangleGeometry;
-		for (int k = 0; k < list2.Count; k++)
-		{
-			UsedPortionTool usedPortionTool = list2[k];
-			if (usedPortionTool != null)
-			{
-				Geometry geometry2 = usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeGeometry.Clone();
-				geometry2.Transform = Display.CurrentTransform as Transform;
-				geometry = Geometry.Combine(geometry, geometry2, GeometryCombineMode.Exclude, Transform.Identity);
-			}
-		}
-		stockUsedSheetInfo2.Height = geometry.Bounds.Height.Round(2);
-		stockUsedSheetInfo2.Width = geometry.Bounds.Width.Round(2);
+		var sheet = new Avalonia.Rect(rectangleF.X, rectangleF.Y, rectangleF.Width, rectangleF.Height);
+		using var remaining = RemnantHelper.CreateStockBoundary(sheet, list2);
+		var bounds = remaining.TightBounds;
+		stockUsedSheetInfo2.Height = Math.Round(bounds.Height, 2);
+		stockUsedSheetInfo2.Width = Math.Round(bounds.Width, 2);
 		stockUsedSheetInfo2.UsedPortionInfo = null;
 		StockUsedPortionInfo stockUsedPortionInfo = (stockUsedSheetInfo2.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(list2));
 		RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(stockUsedPortionInfo.UsedSheetDrawObjs.ToList());

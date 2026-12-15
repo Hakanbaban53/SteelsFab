@@ -4,16 +4,15 @@ using System.Drawing.Printing;
 using System.Linq;
 using System.Printing;
 using System.Threading.Tasks;
-using System.Windows.Documents;
 using System.Windows.Input;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
-using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Prism.Commands;
 using Prism.Mvvm;
 using SteelsCAM.Localization;
+using SteelsCAM.Printing.Paginators;
 using SteelsCAM.Printing.Utils;
 using SteelsCAM.Printing.Views;
 
@@ -33,11 +32,10 @@ public abstract class APrintControlViewModel : BindableBase
 	private bool _isLoadingPrinterOptions;
 	private bool _isLoadingPreview;
 	private int _pageCount;
-	private readonly List<Bitmap> _previewBitmaps = [];
-
-	protected DocumentPaginator Paginator;
+	private VisualPaginator _printLayout;
+	private Drawing _printDrawing;
 	protected PrintControlView PrintControlView { get; }
-	protected readonly PrintUtility PrintUtility = new();
+	private readonly PrintUtility _printUtility = new();
 
 	public IReadOnlyList<PrintQueue> Printers
 	{
@@ -190,8 +188,8 @@ public abstract class APrintControlViewModel : BindableBase
 		ResetScale();
 		try
 		{
-			var printers = PrintUtility.GetPrinters().ToList();
-			PrintQueue defaultPrinter = PrintUtility.GetDefaultPrintQueue(string.Empty);
+			var printers = _printUtility.GetPrinters().ToList();
+			PrintQueue defaultPrinter = _printUtility.GetDefaultPrintQueue(string.Empty);
 			if (defaultPrinter != null && printers.All(printer => printer.FullName != defaultPrinter.FullName))
 				printers.Add(defaultPrinter);
 
@@ -200,7 +198,7 @@ public abstract class APrintControlViewModel : BindableBase
 				?? printers.FirstOrDefault();
 			if (printer != null)
 			{
-				var ticket = PrintUtility.GetUserPrintTicket(printer.FullName) ?? printer.UserPrintTicket;
+				var ticket = _printUtility.GetUserPrintTicket(printer.FullName) ?? printer.UserPrintTicket;
 				SetPrinterProperties(printer, ticket);
 				HasPrinterError = false;
 				return;
@@ -227,7 +225,7 @@ public abstract class APrintControlViewModel : BindableBase
 			await Dispatcher.Yield(DispatcherPriority.Background);
 			bool printerChanged = printer.FullName != CurrentPrinter?.FullName;
 			var ticket = printerChanged
-				? PrintUtility.GetUserPrintTicket(printer.FullName) ?? printer.UserPrintTicket
+				? _printUtility.GetUserPrintTicket(printer.FullName) ?? printer.UserPrintTicket
 				: printer.UserPrintTicket;
 			if (paper != null || orientation.HasValue)
 			{
@@ -247,7 +245,7 @@ public abstract class APrintControlViewModel : BindableBase
 			SetPrinterProperties(printer, ticket);
 			HasPrinterError = false;
 			ReloadPreview();
-			PrintUtility.SaveUserPrintTicket(printer);
+			_printUtility.SaveUserPrintTicket(printer);
 		}
 		catch (Exception)
 		{
@@ -261,7 +259,7 @@ public abstract class APrintControlViewModel : BindableBase
 
 	private void SetPrinterProperties(PrintQueue printer, PrintTicket ticket)
 	{
-		var papers = PrintUtility.GetPaperSizes(printer.FullName);
+		var papers = _printUtility.GetPaperSizes(printer.FullName);
 		printer.UserPrintTicket = ticket;
 		CurrentPrinter = printer;
 		PaperSizes = papers;
@@ -292,7 +290,7 @@ public abstract class APrintControlViewModel : BindableBase
 
 	private async void ExecutePrint()
 	{
-		if (!CanPrint || Paginator is not { PageCount: > 0 } document)
+		if (!CanPrint || _printLayout is not { PageCount: > 0 } layout)
 			return;
 
 		PrintQueue printer = CurrentPrinter;
@@ -300,13 +298,8 @@ public abstract class APrintControlViewModel : BindableBase
 		HasPrinterError = false;
 		try
 		{
-			var dialog = new System.Windows.Controls.PrintDialog
-			{
-				PrintQueue = printer,
-				PrintTicket = printer.UserPrintTicket
-			};
 			await Dispatcher.Yield(DispatcherPriority.Background);
-			dialog.PrintDocument(document, PrintControlView.PreviewLabel);
+			PrintUtility.SubmitDocument(printer, layout, _printDrawing, PrintControlView.PreviewLabel);
 		}
 		catch (System.Printing.PrintingCanceledException)
 		{
@@ -324,33 +317,30 @@ public abstract class APrintControlViewModel : BindableBase
 
 	protected void ClearPagePreviews()
 	{
+		_printLayout = null;
+		_printDrawing = null;
 		PrintControlView.GetPagePreviewContainer().Children.Clear();
-		foreach (var bitmap in _previewBitmaps)
-			bitmap.Dispose();
-		_previewBitmaps.Clear();
 	}
 
-	protected void DisplayPagePreviewsAll(DocumentPaginator paginator, int columns)
+	private protected void DisplayPagePreviewsAll(VisualPaginator paginator, Drawing drawing)
 	{
 		ClearPagePreviews();
 		StackPanel container = PrintControlView.GetPagePreviewContainer();
-		var drawing = new PrintPageDrawing(_previewBitmaps);
+		var size = paginator.PageSize;
 		StackPanel row = null;
 		for (int i = 0; i < paginator.PageCount; i++)
 		{
-			if (i % columns == 0)
+			if (i % paginator.HorizontalPageCount == 0)
 			{
 				row = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal };
 				container.Children.Add(row);
 			}
 
-			DocumentPage page = paginator.GetPage(i);
-			var size = new Size(page.Size.Width, page.Size.Height);
 			var image = new Image
 			{
 				Width = size.Width,
 				Height = size.Height,
-				Source = drawing.GetImage((System.Windows.Media.DrawingVisual)page.Visual, size)
+				Source = new DrawingImage { Drawing = paginator.CreatePageDrawing(i, drawing), Viewbox = new Rect(size) }
 			};
 			row.Children.Add(new Border
 			{
@@ -361,6 +351,8 @@ public abstract class APrintControlViewModel : BindableBase
 				Child = image
 			});
 		}
+		_printLayout = paginator;
+		_printDrawing = drawing;
 		PrintControlView.UpdatePreviewZoom();
 	}
 }

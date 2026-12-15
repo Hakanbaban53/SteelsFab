@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Windows;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
 
@@ -75,7 +74,7 @@ public class DiameterDimensionHelper
 		{
 			text = $"{'Ø'} {Math.Round(curveTool.CurveParam.Radius * 2.0, 4).ToString()}";
 		}
-		Rect textBoundingBox = CommonDimensionHelper.GetTextBoundingBox(text, dimensionTextSize);
+		var textBoundingBox = CommonDimensionHelper.GetTextSize(text, dimensionTextSize);
 		UnitPoint unitPoint = lineTool.LineParam.StartPoint;
 		TextParameter textParameter = CommonDimensionHelper.GetTextParameter(unitPoint, text, dimensionTextSize);
 		double num2 = 0.0;

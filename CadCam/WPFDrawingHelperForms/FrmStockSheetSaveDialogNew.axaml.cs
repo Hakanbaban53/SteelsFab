@@ -6,9 +6,9 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using System.Windows.Media;
+using SkiaSharp;
+using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.Directx2D;
-using SteelsCAM.CadCam.WPFCanvas;
 using AvMedia = Avalonia.Media;
 using SteelsCAM.DrawingGeometry;
 
@@ -24,7 +24,7 @@ public partial class FrmStockSheetSaveDialogNew : Window
 		private CAMShapeTool camshapeTool_0;
 
 		[CompilerGenerated]
-		private Geometry geometry_0;
+		private SKPath geometry_0;
 
 		[CompilerGenerated]
 		private List<UsedPortionTool> list_0;
@@ -49,7 +49,7 @@ public partial class FrmStockSheetSaveDialogNew : Window
 			}
 		}
 
-		public Geometry Geometry_0
+		public SKPath Geometry_0
 		{
 			[CompilerGenerated]
 			get
@@ -232,7 +232,7 @@ public partial class FrmStockSheetSaveDialogNew : Window
 			if (SaveSheetStockDelegate?.Invoke(_SelectedStockSheetDetail.StockUsedSheetInfo_0, false) == true)
 			{
 				method_8();
-				_SelectedStockSheetDetail.CAMShapeTool_0.DrawingFillColor = Brushes.LightYellow.ToString();
+				_SelectedStockSheetDetail.CAMShapeTool_0.DrawingFillColor = AvMedia.Colors.LightYellow.ToString("X", null);
 				method_2(_DummyUsedSheetInfo.SheetRectangle);
 			}
 		}
@@ -251,6 +251,13 @@ public partial class FrmStockSheetSaveDialogNew : Window
 	}
 
 	private void btnClose_Click(object sender, RoutedEventArgs e) => Close();
+
+	protected override void OnClosed(EventArgs e)
+	{
+		foreach (var detail in _StockSheetDetails ?? [])
+			detail.Geometry_0.Dispose();
+		base.OnClosed(e);
+	}
 
 	private void frmMain_KeyDown(object sender, KeyEventArgs e)
 	{
@@ -294,7 +301,6 @@ public partial class FrmStockSheetSaveDialogNew : Window
 		{
 			list_ = StockHelper.CreateUsedPortionTools(oldStockUsedSheetInfo);
 		}
-		List<Geometry> list = new List<Geometry>();
 		foreach (StockUsedSheetInfo item in latestStockUsedSheetInfos)
 		{
 			List<UsedPortionTool> list2 = StockHelper.CreateUsedPortionTools(item);
@@ -311,7 +317,10 @@ public partial class FrmStockSheetSaveDialogNew : Window
 			Class2419 @class = new Class2419();
 			@class.CAMShapeTool_0 = cAMShapeTool;
 			Class2419 class2 = @class;
-			Geometry geometry = cAMShapeTool.CloseShapesGeometry.Clone();
+			var geometry = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool));
+			class2.Geometry_0 = geometry;
+			class2.StockUsedSheetInfo_0 = item;
+			_StockSheetDetails.Add(class2);
 			CloseShapeTool closeShapeTool_0 = null;
 			int num = latestStockUsedSheetInfos.IndexOf(item);
 			if (num != -1 && reusableCloseShapes != null)
@@ -321,7 +330,8 @@ public partial class FrmStockSheetSaveDialogNew : Window
 			foreach (UsedPortionTool item2 in list2)
 			{
 				class2.List_0.Add(item2);
-				geometry = method_4(geometry, item2.CloseShapesGeometry);
+				using var cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(item2));
+				ShapeClippingHelper.Exclude(geometry, cut);
 			}
 			if (closeShapeTool_0 != null)
 			{
@@ -330,7 +340,8 @@ public partial class FrmStockSheetSaveDialogNew : Window
 				{
 					foreach (CloseShapeTool item3 in list3)
 					{
-						geometry = method_4(geometry, item3.CloseShapeGeometry);
+						using var cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(item3));
+						ShapeClippingHelper.Exclude(geometry, cut);
 					}
 				}
 			}
@@ -340,31 +351,26 @@ public partial class FrmStockSheetSaveDialogNew : Window
 				class2.List_0.AddRange(list4);
 				foreach (UsedPortionTool item4 in list4)
 				{
-					geometry = method_4(geometry, item4.CloseShapesGeometry);
+					using var cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(item4));
+					ShapeClippingHelper.Exclude(geometry, cut);
 				}
 				item.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(class2.List_0);
 			}
-			class2.CAMShapeTool_0.CloseShapesGeometry = geometry;
-			if (geometry.IsEmpty() && list2.IsNullOrEmpty() && list4.IsNullOrEmpty())
+			if (geometry.IsEmpty && list2.IsNullOrEmpty() && list4.IsNullOrEmpty())
 			{
-				geometry = cAMShapeTool.CloseShapesGeometry.Clone();
-				class2.CAMShapeTool_0.CloseShapesGeometry = geometry;
+				geometry.Dispose();
+				class2.Geometry_0 = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool));
 			}
-			class2.Geometry_0 = geometry;
-			class2.StockUsedSheetInfo_0 = item;
-			_StockSheetDetails.Add(class2);
-			list.Add(geometry.Clone());
 		}
-		for (int num2 = 0; num2 < list.Count; num2++)
+		foreach (var detail in _StockSheetDetails)
 		{
-			Geometry geometry_ = list[num2];
-			List<CloseShapeTool> ienumerable_ = CloseShapeTool.CreateCloseShapeUsingGeometry(geometry_);
-			if (ienumerable_.IsNullOrEmpty() || (latestStockUsedSheetInfos == null && num2 >= latestStockUsedSheetInfos.Count))
+			var contours = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(detail.Geometry_0));
+			if (contours.Count == 0)
 			{
 				continue;
 			}
-			StockUsedSheetInfo stockUsedSheetInfo = latestStockUsedSheetInfos[num2];
-			CloseShapeTool closeShapeTool = RemnantHelper.smethod_61(stockUsedSheetInfo.RemainingSheetBoundingBox, ienumerable_);
+			var stockUsedSheetInfo = detail.StockUsedSheetInfo_0;
+			CloseShapeTool closeShapeTool = RemnantHelper.smethod_61(stockUsedSheetInfo.RemainingSheetBoundingBox, contours);
 			if (closeShapeTool == null)
 			{
 				continue;
@@ -374,12 +380,14 @@ public partial class FrmStockSheetSaveDialogNew : Window
 			{
 				continue;
 			}
-			PathGeometry pathGeometry = Geometry.Combine(cAMShapeTool2.CloseShapesGeometry.Clone(), closeShapeTool.CloseShapeGeometry.Clone(), GeometryCombineMode.Exclude, Transform.Identity);
-			if (pathGeometry.IsEmpty())
+			using var pathGeometry = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool2));
+			using var outer = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(closeShapeTool));
+			ShapeClippingHelper.Exclude(pathGeometry, outer);
+			if (pathGeometry.IsEmpty)
 			{
 				continue;
 			}
-			List<CloseShapeTool> list5 = CloseShapeTool.CreateCloseShapeUsingGeometry(pathGeometry);
+			List<CloseShapeTool> list5 = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(pathGeometry));
 			if (list5 == null || list5.Count == 0)
 			{
 				continue;
@@ -389,35 +397,37 @@ public partial class FrmStockSheetSaveDialogNew : Window
 			{
 				continue;
 			}
-			Geometry geometry2 = cAMShapeTool2.CloseShapesGeometry.Clone();
+			using var geometry2 = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool2));
 			foreach (CloseShapeTool item5 in list5)
 			{
 				UsedPortionTool usedPortionTool = new UsedPortionTool();
 				usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer = item5;
 				usedPortionTool.UpdateShapeLocation();
 				list6.Add(usedPortionTool);
-				geometry2 = method_4(geometry2, item5.CloseShapeGeometry);
+				using var cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(item5));
+				ShapeClippingHelper.Exclude(geometry2, cut);
 			}
 			foreach (UsedPortionTool item6 in list6)
 			{
-				IntersectionDetail intersectionDetail = item6.CloseShapesGeometry.FillContainsWithDetail(geometry2);
-				if (intersectionDetail == IntersectionDetail.FullyInside)
+				using var cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(item6));
+				if (ShapeClippingHelper.IsInside(cut, geometry2))
 				{
-					geometry2 = method_4(geometry2, item6.CloseShapesGeometry);
+					ShapeClippingHelper.Exclude(geometry2, cut);
 				}
 			}
-			if (_StockSheetDetails != null && num2 < _StockSheetDetails.Count && !geometry2.IsEmpty())
+			if (!geometry2.IsEmpty)
 			{
-				_StockSheetDetails[num2].CAMShapeTool_0.CloseShapesGeometry = geometry2;
-				_StockSheetDetails[num2].Geometry_0 = geometry2;
+				detail.Geometry_0.Dispose();
+				detail.Geometry_0 = new SKPath(geometry2);
 			}
 			stockUsedSheetInfo.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(list6);
 		}
 		foreach (Class2419 stockSheetDetail in _StockSheetDetails)
 		{
-			if (stockSheetDetail != null && !stockSheetDetail.Geometry_0.IsEmpty())
+			if (!stockSheetDetail.Geometry_0.IsEmpty)
 			{
-				stockSheetDetail.TextTool_0 = RemnantHelper.smethod_39(stockSheetDetail.Geometry_0.Clone(), stockSheetDetail.StockUsedSheetInfo_0.RemainingSheetBoundingBox, bool_0: true);
+				stockSheetDetail.TextTool_0 = RemnantHelper.CreateStockSizeLabel(stockSheetDetail.Geometry_0,
+					stockSheetDetail.StockUsedSheetInfo_0.RemainingSheetBoundingBox);
 			}
 		}
 	}
@@ -451,8 +461,8 @@ public partial class FrmStockSheetSaveDialogNew : Window
 				var fill = string.Equals(fillColor, defaultFill, StringComparison.Ordinal)
 					? colors.GetBrush(colors.SheetColor)
 					: CamGeometry.PartBrush(partBrushes, fillColor);
-				if (!stockSheetDetail.Geometry_0.IsEmpty())
-					context.DrawGeometry(fill, outline, WPFStaticCanvas.ToAvaloniaPath(stockSheetDetail.Geometry_0));
+				if (!stockSheetDetail.Geometry_0.IsEmpty)
+					context.DrawGeometry(fill, outline, ShapeClippingHelper.ToGeometry(stockSheetDetail.Geometry_0));
 				if (stockSheetDetail.TextTool_0 is { } label)
 				{
 					var ink = fill is AvMedia.ISolidColorBrush solid
@@ -487,13 +497,6 @@ public partial class FrmStockSheetSaveDialogNew : Window
 		return stockUsedSheetInfo_0;
 	}
 
-	private Geometry method_4(Geometry geometry_0, Geometry geometry_1)
-	{
-		Geometry geometry = geometry_0.Clone();
-		Geometry geometry2 = geometry_1.Clone();
-		return Geometry.Combine(geometry, geometry2, GeometryCombineMode.Exclude, Transform.Identity);
-	}
-
 	private List<UsedPortionTool> method_5(CloseShapeTool closeShapeTool_0, List<UsedPortionTool> list_1)
 	{
 		if (list_1.IsNullOrEmpty())
@@ -517,8 +520,8 @@ public partial class FrmStockSheetSaveDialogNew : Window
 	{
 		foreach (Class2419 stockSheetDetail in _StockSheetDetails)
 		{
-			Geometry geometry_ = stockSheetDetail.Geometry_0;
-			if (!geometry_.IsEmpty() && geometry_.FillContains(unitPoint_0.DrawingPoint, 0.0, ToleranceType.Absolute))
+			var geometry = stockSheetDetail.Geometry_0;
+			if (geometry.Contains((float)unitPoint_0.XWhole, (float)-unitPoint_0.YWhole))
 			{
 				return stockSheetDetail;
 			}
@@ -536,12 +539,11 @@ public partial class FrmStockSheetSaveDialogNew : Window
 		CAMShapeTool cAMShapeTool = RemnantHelper.smethod_36(class2419_1.StockUsedSheetInfo_0.RemainingSheetBoundingBox, Avalonia.Media.Colors.White);
 		if (cAMShapeTool != null)
 		{
-			Geometry geometry = class2419_1.Geometry_0.Clone();
-			geometry.Transform = null;
-			PathGeometry pathGeometry = Geometry.Combine(cAMShapeTool.CloseShapesGeometry.Clone(), geometry, GeometryCombineMode.Exclude, Transform.Identity);
-			if (!pathGeometry.IsEmpty())
+			using var pathGeometry = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool));
+			ShapeClippingHelper.Exclude(pathGeometry, class2419_1.Geometry_0);
+			if (!pathGeometry.IsEmpty)
 			{
-				List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapeUsingGeometry(pathGeometry);
+				List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(pathGeometry));
 				if (list != null && list.Count > 0)
 				{
 					List<UsedPortionTool> list2 = StockHelper.smethod_10(list, null);
@@ -561,7 +563,6 @@ public partial class FrmStockSheetSaveDialogNew : Window
 		_SelectedStockSheetDetail = new Class2419
 		{
 			TextTool_0 = class2419_1.TextTool_0,
-			Geometry_0 = class2419_1.Geometry_0.Clone(),
 			CAMShapeTool_0 = class2419_1.CAMShapeTool_0,
 			StockUsedSheetInfo_0 = stockUsedSheetInfo_,
 			List_0 = class2419_1.List_0.Select((UsedPortionTool usedPortionTool_0) => usedPortionTool_0.Clone() as UsedPortionTool).ToList()

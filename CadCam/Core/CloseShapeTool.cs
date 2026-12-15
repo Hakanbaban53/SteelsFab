@@ -2455,54 +2455,25 @@ public partial class CloseShapeTool : IDrawObject
 		return closeShapeTool;
 	}
 
-	public static List<CloseShapeTool> CreateCloseShapeFromGeometry(PathGeometry pathGeometry_0)
+	internal static List<CloseShapeTool> CreateCloseShapesFromContours(IEnumerable<List<UnitPoint>> contours, float simplifyTolerance = 0)
 	{
-		PathGeometry outlinedPathGeometry = pathGeometry_0.Clone().GetOutlinedPathGeometry();
-		List<CloseShapeTool> list = new List<CloseShapeTool>();
-		UnitPoint empty = UnitPoint.Empty;
-		List<IDrawObject> list2 = new List<IDrawObject>();
-		foreach (PathFigure figure in outlinedPathGeometry.Figures)
+		var shapes = new List<CloseShapeTool>();
+		foreach (var contour in contours)
 		{
-			List<UnitPoint> list3 = new List<UnitPoint>();
-			PathSegmentCollection segments = figure.Segments;
-			if (empty.IsEmpty)
+			var points = contour;
+			if (simplifyTolerance > 0)
 			{
-				empty = new UnitPoint(figure.StartPoint.X.RoundToThreePrecision(), 0.0 - figure.StartPoint.Y.RoundToThreePrecision());
+				var origin = contour[0];
+				var relativePoints = contour.Select(point => point - origin).ToList();
+				var simplified = FPSimplifyHelper.Simplify(relativePoints, simplifyTolerance).Select(point => point + origin).ToList();
+				if (simplified.Count >= 4)
+					points = simplified;
 			}
-			foreach (PathSegment item3 in segments)
-			{
-				if (item3 is PolyLineSegment)
-				{
-					PointCollection points = ((PolyLineSegment)item3).Points;
-					for (int i = 0; i < points.Count; i++)
-					{
-						UnitPoint item = new UnitPoint(points[i].X.RoundToThreePrecision(), 0.0 - points[i].Y.RoundToThreePrecision());
-						list3.Add(item);
-					}
-				}
-				else if (item3 is LineSegment)
-				{
-					System.Windows.Point point = ((LineSegment)item3).Point;
-					list3.Add(new UnitPoint(point.X.RoundToThreePrecision(), 0.0 - point.Y.RoundToThreePrecision()));
-				}
-				else
-				{
-					Common.ShowMessage(string.Concat("Segment: ", item3, " is not implemented please contact Software Vender"));
-				}
-			}
-			float float_ = 1f;
-			list3 = FPSimplifyHelper.Simplify(list3, float_).ToList();
-			if (!list3.First().IsEqual(list3.Last()))
-			{
-				list3.Add(list3.First());
-			}
-			PolyLineTool item2 = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list3.ToArray())) as PolyLineTool;
-			list2.Add(item2);
-			list.Add(CreateCloseShapeFromShapes(list2));
-			list2.Clear();
-			empty = UnitPoint.Empty;
+
+			var polyline = PolyLineTool.GetPolyLine(points.ToArray());
+			shapes.Add(CreateCloseShapeFromShapes([polyline]));
 		}
-		return list;
+		return shapes;
 	}
 
 	public static List<CloseShapeTool> CreateCloseShapeUsingGeometry(PathGeometry pathGeometry_0)

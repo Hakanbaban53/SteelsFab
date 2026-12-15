@@ -1,14 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Globalization;
 using System.Linq;
 using System.Runtime.Serialization;
-using System.Windows;
-using System.Windows.Media;
+using Avalonia.Skia;
+using SkiaSharp;
+using Matrix = Avalonia.Matrix;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCustomControlsLib.RulerControl;
-using SteelsCAM.DrawingGeometry;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam;
@@ -547,89 +546,53 @@ public class TextParameter : IShapeParameter
 			return;
 		}
 		lstShapePolyLines.Clear();
-		Typeface fontTypeface = GetFontTypeface();
-		double emSize = DipHelper.PtToDip(1.0);
-		FormattedText formattedText = new FormattedText(Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, fontTypeface, emSize, System.Windows.Media.Brushes.Yellow, 1.0);
-		TextDecorationCollection textDecorationCollection = new TextDecorationCollection();
-		if (FontStyle == CadFontStyle.Strikeout && TextHelper.IsStyleAvailable(TextFont.FamilyName, FontStyle))
-		{
-			textDecorationCollection.Add(TextDecorations.Strikethrough);
-		}
-		else if (FontStyle == CadFontStyle.Underline && TextHelper.IsStyleAvailable(TextFont.FamilyName, FontStyle))
-		{
-			textDecorationCollection.Add(TextDecorations.Underline);
-		}
-		formattedText.SetTextDecorations(textDecorationCollection);
-		UnitPoint unitPoint = new UnitPoint(FirstPoint.Point);
-		if (unitPoint.IsNaN)
-		{
+		if (FirstPoint.IsNaN)
 			return;
-		}
-		Geometry geometry = formattedText.BuildGeometry(new System.Windows.Point(unitPoint.X, unitPoint.Y));
-		SkewTransform value = new SkewTransform(0.0 - ObliqueAngle, 0.0);
-		double num = FontSize / geometry.Bounds.Height;
-		ScaleTransform scaleTransform = new ScaleTransform(XScaleFactor * num, num);
-		TransformGroup transformGroup = new TransformGroup();
-		transformGroup.Children.Add(value);
-		transformGroup.Children.Add(scaleTransform);
-		geometry.Transform = transformGroup;
-		double num2 = geometry.Bounds.Width.RoundToThreePrecision();
-		if (isManualTextWidth && TextWidth > 0.0 && TextWidth != num2)
+
+		double emSize = DipHelper.PtToDip(1.0);
+		using var outline = TextHelper.GetOutline(Text, TextFont.FamilyName, emSize, FontStyle);
+		if (outline.IsEmpty || outline.TightBounds.Height <= 0)
+			return;
+
+		double scale = FontSize / outline.TightBounds.Height;
+		var skew = Matrix.CreateSkew(ConversionHelper.DegressToRadians(-ObliqueAngle), 0);
+		var transform = skew * Matrix.CreateScale(XScaleFactor * scale, scale);
+		using var measured = new SKPath(outline);
+		measured.Transform(transform.ToSKMatrix());
+		var bounds = measured.TightBounds;
+		double width = ((double)bounds.Width).RoundToThreePrecision();
+		if (isManualTextWidth && TextWidth > 0.0 && TextWidth != width)
 		{
-			scaleTransform.ScaleX = 1.0;
-			double num3 = geometry.Bounds.Width.RoundToThreePrecision();
-			XScaleFactor = TextWidth / num3;
-			scaleTransform.ScaleX = XScaleFactor;
+			using var unscaledWidth = new SKPath(outline);
+			unscaledWidth.Transform((skew * Matrix.CreateScale(1, scale)).ToSKMatrix());
+			double baseWidth = ((double)unscaledWidth.TightBounds.Width).RoundToThreePrecision();
+			if (baseWidth > 0)
+			{
+				XScaleFactor = TextWidth / baseWidth;
+				transform = skew * Matrix.CreateScale(XScaleFactor, scale);
+				using var adjusted = new SKPath(outline);
+				adjusted.Transform(transform.ToSKMatrix());
+				bounds = adjusted.TightBounds;
+			}
 		}
 		else
 		{
-			TextWidth = num2;
+			TextWidth = width;
 		}
-		PathGeometry flattenedPathGeometry = geometry.GetFlattenedPathGeometry(0.001, ToleranceType.Absolute);
-		Rect bounds = flattenedPathGeometry.Bounds;
-		UnitPoint unitPoint2 = FirstPoint - new UnitPoint(bounds.X, 0.0 - bounds.Y);
-		flattenedPathGeometry.Transform = new TranslateTransform(unitPoint2.XWhole, 0.0 - unitPoint2.YWhole);
-		flattenedPathGeometry = flattenedPathGeometry.GetFlattenedPathGeometry();
-		bounds = flattenedPathGeometry.Bounds;
+
 		UnitPoint firstPoint = FirstPoint;
-		SecondPoint = new UnitPoint(bounds.Right, 0.0 - bounds.Top);
-		ThirdPoint = new UnitPoint(bounds.Right, 0.0 - bounds.Bottom);
-		FourthPoint = new UnitPoint(bounds.Left, 0.0 - bounds.Bottom);
-		UnitPoint item = UnitPoint.Empty;
-		foreach (PathFigure figure in flattenedPathGeometry.Figures)
+		transform *= Matrix.CreateTranslation(firstPoint.XWhole - bounds.Left, -firstPoint.YWhole - bounds.Top);
+		SecondPoint = new UnitPoint(firstPoint.XWhole + bounds.Width, firstPoint.YWhole);
+		ThirdPoint = new UnitPoint(firstPoint.XWhole + bounds.Width, firstPoint.YWhole - bounds.Height);
+		FourthPoint = new UnitPoint(firstPoint.XWhole, firstPoint.YWhole - bounds.Height);
+		foreach (var contour in TextHelper.FlattenOutline(outline, transform))
 		{
-			PathSegmentCollection segments = figure.Segments;
-			if (item.IsEmpty)
-			{
-				item = new UnitPoint(figure.StartPoint.X, 0.0 - figure.StartPoint.Y);
-			}
-			foreach (PathSegment item3 in segments)
-			{
-				if (item3 is PolyLineSegment)
-				{
-					PointCollection points = ((PolyLineSegment)item3).Points;
-					List<UnitPoint> list = new List<UnitPoint>();
-					list.Add(item);
-					for (int i = 0; i < points.Count; i++)
-					{
-						UnitPoint item2 = new UnitPoint(points[i].X, 0.0 - points[i].Y);
-						list.Add(item2);
-					}
-					IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list.ToArray()));
-					if (Angle != 0.0)
-					{
-						drawObject.RotateShape(Angle, firstPoint);
-					}
-					drawObject.ShowNodePoint = false;
-					lstShapePolyLines.Add(drawObject);
-					item = list[list.Count - 1];
-				}
-				else
-				{
-					Common.ShowMessage(string.Concat("Segment: ", item3, " is not implemented please contact Software Vender"));
-				}
-			}
-			item = UnitPoint.Empty;
+			var points = contour.Select(point => new UnitPoint(point.X, -point.Y)).ToArray();
+			var drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(points));
+			if (Angle != 0.0)
+				drawObject.RotateShape(Angle, firstPoint);
+			drawObject.ShowNodePoint = false;
+			lstShapePolyLines.Add(drawObject);
 		}
 		if (Angle != 0.0)
 		{
@@ -638,30 +601,6 @@ public class TextParameter : IShapeParameter
 			ThirdPoint = PointHelper.GetRotatedPoint(ThirdPoint, firstPoint, Angle);
 			FourthPoint = PointHelper.GetRotatedPoint(FourthPoint, firstPoint, Angle);
 		}
-	}
-
-	public Typeface GetFontTypeface()
-	{
-		System.Windows.Media.FontFamily fontFamily = new System.Windows.Media.FontFamily(TextFont.FamilyName);
-		System.Windows.FontStyle style = FontStyles.Normal;
-		FontWeight weight = FontWeights.Regular;
-		FontStretch normal = FontStretches.Normal;
-		if (TextHelper.IsStyleAvailable(TextFont.FamilyName, FontStyle))
-		{
-			switch (FontStyle)
-			{
-			case CadFontStyle.Bold:
-				style = FontStyles.Normal;
-				weight = FontWeights.Bold;
-				break;
-			case CadFontStyle.Italic:
-				style = FontStyles.Italic;
-				weight = FontWeights.Regular;
-				break;
-			}
-			return new Typeface(fontFamily, style, weight, normal);
-		}
-		return new Typeface(TextFont.FamilyName);
 	}
 
 	public void ShiftFirstPointToMidpoint()
