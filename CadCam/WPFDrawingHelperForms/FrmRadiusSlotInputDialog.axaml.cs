@@ -2,9 +2,9 @@ using System;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using SteelsCAM.Appearance;
 using SteelsCAM.CadCam.Command;
-using WinForms = System.Windows.Forms;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
@@ -94,5 +94,5 @@ public partial class FrmRadiusSlotInputDialog : Window
 
 	private void method_3(string resourceName) =>
 		DialogHelper.ShowMessage(this, (string)Resources[resourceName],
-			CommonFunction.GetUIMessage("INVALID"), WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Exclamation);
+			CommonFunction.GetUIMessage("INVALID"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 }

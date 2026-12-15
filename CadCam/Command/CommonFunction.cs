@@ -6,7 +6,7 @@ using System.Linq;
 using System.Reflection;
 using System.Resources;
 using System.Threading;
-using System.Windows.Forms;
+using Avalonia.Input;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CommonResources;
 
@@ -66,8 +66,8 @@ public static class CommonFunction
 
 	public static void HandleSelection(ICollection<IDrawObject> icollection_0, WPFCommonCanvas wpfcommonCanvas_0)
 	{
-		bool flag = Control.ModifierKeys == Keys.Shift;
-		bool flag2 = Control.ModifierKeys == Keys.Control;
+		bool flag = wpfcommonCanvas_0.InputModifiers == KeyModifiers.Shift;
+		bool flag2 = wpfcommonCanvas_0.InputModifiers == KeyModifiers.Control;
 		bool flag3 = false;
 		int num = 0;
 		if (icollection_0 != null)
@@ -120,51 +120,19 @@ public static class CommonFunction
 
 	public static bool GetOutputDirectory(CommandEnums.OutputFileType outputFileType_0, string string_0, ref string string_1, ref string string_2)
 	{
-		SaveFileDialog saveFileDialog2;
-		switch (outputFileType_0)
+		var extension = outputFileType_0 switch
 		{
-		default:
-		{
-			SaveFileDialog saveFileDialog5 = new SaveFileDialog();
-			saveFileDialog5.AddExtension = false;
-			saveFileDialog5.InitialDirectory = string_0;
-			saveFileDialog2 = saveFileDialog5;
-			break;
-		}
-		case CommandEnums.OutputFileType.DXF:
-		{
-			SaveFileDialog saveFileDialog4 = new SaveFileDialog();
-			saveFileDialog4.AddExtension = false;
-			saveFileDialog4.InitialDirectory = string_0;
-			saveFileDialog4.Filter = "DXF Files .DXF|*.DXF";
-			saveFileDialog2 = saveFileDialog4;
-			break;
-		}
-		case CommandEnums.OutputFileType.ESSI:
-		{
-			SaveFileDialog saveFileDialog3 = new SaveFileDialog();
-			saveFileDialog3.AddExtension = false;
-			saveFileDialog3.InitialDirectory = string_0;
-			saveFileDialog3.Filter = "ESSI Files .mpg|*.mpg";
-			saveFileDialog2 = saveFileDialog3;
-			break;
-		}
-		case CommandEnums.OutputFileType.GCode:
-		{
-			SaveFileDialog saveFileDialog = new SaveFileDialog();
-			saveFileDialog.AddExtension = false;
-			saveFileDialog.InitialDirectory = string_0;
-			saveFileDialog.Filter = "CAM Files .CAM|*.CAM";
-			saveFileDialog2 = saveFileDialog;
-			break;
-		}
-		}
-		if (saveFileDialog2.ShowDialog() != DialogResult.OK)
-		{
+			CommandEnums.OutputFileType.DXF => CommonEnums.FileExtension.DXF,
+			CommandEnums.OutputFileType.ESSI => CommonEnums.FileExtension.ESSI,
+			CommandEnums.OutputFileType.GCode => CommonEnums.FileExtension.GCODE,
+			_ => throw new ArgumentOutOfRangeException(nameof(outputFileType_0))
+		};
+		string fileName = FileManager.SelectSaveFile(string_0, string.Empty, extension);
+		if (fileName == null)
 			return false;
-		}
-		string_1 = Path.GetDirectoryName(saveFileDialog2.FileName);
-		string_2 += Path.GetFileNameWithoutExtension(saveFileDialog2.FileName);
+
+		string_1 = Path.GetDirectoryName(fileName);
+		string_2 += Path.GetFileNameWithoutExtension(fileName);
 		return true;
 	}
 
@@ -190,10 +158,5 @@ public static class CommonFunction
 			ExceptionHelper.LogError(exception_);
 		}
 		return text;
-	}
-
-	public static string GetAsmVersion()
-	{
-		return Application.ProductVersion;
 	}
 }

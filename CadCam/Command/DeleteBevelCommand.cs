@@ -2,12 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -258,7 +259,7 @@ public class DeleteBevelCommand : BaseCommand
 			if (!method_26(camCanvas.DataModel.SelectedObjects.ToList()))
 			{
 				method_29();
-				Common.ShowMessage(CurrentCanvas.GetUIMessage("BEVEL_IS_REQUIRE_TO_PERFORM_DELETE_BEVEL"), CurrentCanvas.GetUIMessage("BEVEL"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				Common.ShowMessage(CurrentCanvas.GetUIMessage("BEVEL_IS_REQUIRE_TO_PERFORM_DELETE_BEVEL"), CurrentCanvas.GetUIMessage("BEVEL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 				return;
 			}
 			camshapeTool_0 = (from cAMShapeTool2 in camCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
@@ -276,7 +277,7 @@ public class DeleteBevelCommand : BaseCommand
 			if (!BevelShapeHelper.HasAnyBevelCloseShape(camshapeTool_0))
 			{
 				method_29();
-				Common.ShowMessage(CurrentCanvas.GetUIMessage("BEVEL_IS_REQUIRE_TO_PERFORM_DELETE_BEVEL"), CurrentCanvas.GetUIMessage("BEVEL"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				Common.ShowMessage(CurrentCanvas.GetUIMessage("BEVEL_IS_REQUIRE_TO_PERFORM_DELETE_BEVEL"), CurrentCanvas.GetUIMessage("BEVEL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 				return;
 			}
 			int_0 = 2;

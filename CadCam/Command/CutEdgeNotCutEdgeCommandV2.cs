@@ -2,11 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.WPFCanvas;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -341,7 +342,7 @@ public class CutEdgeNotCutEdgeCommandV2 : BaseCommand
 		}
 		if (flag3)
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("THIS_COMMAND_IS_FOR_STRAIGHT_CUT_ONLY"), CommonFunction.GetUIMessage(_IsCutEdgeMode ? "CUT_EDGE" : "NOT_CUT_EDGE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			Common.ShowMessage(CommonFunction.GetUIMessage("THIS_COMMAND_IS_FOR_STRAIGHT_CUT_ONLY"), CommonFunction.GetUIMessage(_IsCutEdgeMode ? "CUT_EDGE" : "NOT_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		}
 	}
 
@@ -458,7 +459,7 @@ public class CutEdgeNotCutEdgeCommandV2 : BaseCommand
 		{
 			if (!bool_3)
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CommonFunction.GetUIMessage(_IsCutEdgeMode ? "CUT_EDGE" : "NOT_CUT_EDGE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				Common.ShowMessage(CommonFunction.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CommonFunction.GetUIMessage(_IsCutEdgeMode ? "CUT_EDGE" : "NOT_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			}
 			bool_3 = true;
 			wPFCamCanvas.DoInvalidate();
@@ -488,7 +489,7 @@ public class CutEdgeNotCutEdgeCommandV2 : BaseCommand
 		{
 			if (!bool_4)
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("THIS_COMMAND_IS_FOR_STRAIGHT_CUT_ONLY"), CommonFunction.GetUIMessage(_IsCutEdgeMode ? "CUT_EDGE" : "NOT_CUT_EDGE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				Common.ShowMessage(CommonFunction.GetUIMessage("THIS_COMMAND_IS_FOR_STRAIGHT_CUT_ONLY"), CommonFunction.GetUIMessage(_IsCutEdgeMode ? "CUT_EDGE" : "NOT_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			}
 			bool_4 = true;
 			wPFCamCanvas.DoInvalidate();
@@ -639,7 +640,7 @@ public class CutEdgeNotCutEdgeCommandV2 : BaseCommand
 		{
 			return false;
 		}
-		Common.ShowMessage(CommonFunction.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CommonFunction.GetUIMessage(_IsCutEdgeMode ? "CUT_EDGE" : "NOT_CUT_EDGE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+		Common.ShowMessage(CommonFunction.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CommonFunction.GetUIMessage(_IsCutEdgeMode ? "CUT_EDGE" : "NOT_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		return true;
 	}
 
@@ -660,7 +661,7 @@ public class CutEdgeNotCutEdgeCommandV2 : BaseCommand
 		{
 			return false;
 		}
-		Common.ShowMessage(CommonFunction.GetUIMessage("THIS_COMMAND_IS_FOR_STRAIGHT_CUT_ONLY"), CommonFunction.GetUIMessage(_IsCutEdgeMode ? "CUT_EDGE" : "NOT_CUT_EDGE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+		Common.ShowMessage(CommonFunction.GetUIMessage("THIS_COMMAND_IS_FOR_STRAIGHT_CUT_ONLY"), CommonFunction.GetUIMessage(_IsCutEdgeMode ? "CUT_EDGE" : "NOT_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		return true;
 	}
 
@@ -679,7 +680,7 @@ public class CutEdgeNotCutEdgeCommandV2 : BaseCommand
 		{
 			return false;
 		}
-		Common.ShowMessage(CommonFunction.GetUIMessage("THIS_COMMAND_IS_FOR_STRAIGHT_CUT_ONLY"), CommonFunction.GetUIMessage(_IsCutEdgeMode ? "CUT_EDGE" : "NOT_CUT_EDGE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+		Common.ShowMessage(CommonFunction.GetUIMessage("THIS_COMMAND_IS_FOR_STRAIGHT_CUT_ONLY"), CommonFunction.GetUIMessage(_IsCutEdgeMode ? "CUT_EDGE" : "NOT_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		return true;
 	}
 

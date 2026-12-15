@@ -3,13 +3,15 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CommonResources;
 using SteelsCAM.DrawingGeometry;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms;
 
@@ -467,7 +469,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 									}
 									Dispatcher.UIThread.Invoke(() =>
 									{
-										Common.ShowMessage(CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+										Common.ShowMessage(CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 									});
 									wPFCamCanvas.isManualNesting = true;
 									return new List<CAMShapeTool>();
@@ -670,7 +672,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 										wPFCamCanvas.CurrentSheetName = method_7(wPFCamCanvas);
 										return new List<CAMShapeTool>();
 									}
-									Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.UseLargerSheet"), SteelsCAM.Localization.LocalizedText.Get("Cam.OutOfSheet"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+									Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.UseLargerSheet"), SteelsCAM.Localization.LocalizedText.Get("Cam.OutOfSheet"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 									return new List<CAMShapeTool>();
 								}
 								list_4.Clear();
@@ -1044,7 +1046,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 										}
 										Dispatcher.UIThread.EnsureUIThread(() =>
 										{
-											Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.UseLargerSheet"), SteelsCAM.Localization.LocalizedText.Get("Cam.OutOfSheet"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+											Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.UseLargerSheet"), SteelsCAM.Localization.LocalizedText.Get("Cam.OutOfSheet"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 										});
 										return new List<CAMShapeTool>();
 									}
@@ -1315,7 +1317,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 	{
 		if (!bool_0)
 		{
-			return Common.ShowMessage(MessageContainer.Offset_Failed_Should_Continue_Processing, MessageContainer.Offset_Failure_Warning, MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.Yes;
+			return Common.ShowMessage(MessageContainer.Offset_Failed_Should_Continue_Processing, MessageContainer.Offset_Failure_Warning, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == MessageBoxResult.Yes;
 		}
 		return true;
 	}
@@ -2002,7 +2004,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 	[CompilerGenerated]
 	private static void smethod_13()
 	{
-		Common.ShowMessage(CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+		Common.ShowMessage(CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 	}
 
 	[CompilerGenerated]
@@ -2062,7 +2064,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 	[CompilerGenerated]
 	private static void smethod_23()
 	{
-		Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.UseLargerSheet"), SteelsCAM.Localization.LocalizedText.Get("Cam.OutOfSheet"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+		Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.UseLargerSheet"), SteelsCAM.Localization.LocalizedText.Get("Cam.OutOfSheet"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 	}
 
 	[CompilerGenerated]

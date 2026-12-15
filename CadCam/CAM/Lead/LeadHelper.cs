@@ -2,9 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
-using System.Windows.Forms;
-using System.Windows.Input;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -13,6 +10,9 @@ using SteelsCAM.CadCam.WPFDrawingHelperForms;
 using SteelsCAM.CommonResources;
 using SteelsCAM.Data;
 using SteelsCAM.DrawingGeometry;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam.CAM.Lead;
 
@@ -1375,7 +1375,7 @@ public class LeadHelper
 	private static bool smethod_3()
 	{
 		bool confirmed = Common.ShowMessage(mCamCanvas.GetUIMessage("LEAD_IN_POINT_OR_LEAD_OUT_POINT_OUTSIDE_OF_CANVAS"),
-			mCamCanvas.GetUIMessage("Warning"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == System.Windows.Forms.DialogResult.Yes;
+			mCamCanvas.GetUIMessage("Warning"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == MessageBoxResult.Yes;
 		Class205.bool_0 = Class205.bool_2 = confirmed;
 		Class205.bool_1 = true;
 		return confirmed;
@@ -1394,20 +1394,20 @@ public class LeadHelper
 		if (mLeadWillDistortShapes)
 		{
 			mLeadWillDistortShapes = false;
-			Window window = null;
+			Avalonia.Controls.Window window = null;
 			if (wpfcommonCanvas_0 != null)
 			{
-				window = WPFCommon.GetParentWindow(wpfcommonCanvas_0);
+				window = wpfcommonCanvas_0.GetOwnerWindow();
 			}
 			string uIMessage = CustomResourceManager.GetUIMessage("Warning");
 			string string_ = string.Format("{0}{1}{2}", CustomResourceManager.GetUIMessage("LEAD_IN_LEAD_OUT_WILL_DISTORT_SHAPES"), Environment.NewLine, CustomResourceManager.GetUIMessage("EDIT_LEAD_IN_LEAD_OUT_MANUALLY"));
 			if (window == null)
 			{
-				Common.ShowMessage(string_, uIMessage, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				Common.ShowMessage(string_, uIMessage, MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 			}
 			else
 			{
-				Common.ShowMessage(window, string_, uIMessage, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				DialogHelper.ShowMessage(window, string_, uIMessage, MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 			}
 		}
 	}
@@ -2836,7 +2836,7 @@ public class LeadHelper
 		Class205.bool_2 = true;
 		Class205.bool_1 = true;
 		Class205.bool_0 = true;
-		Class206.bool_3 = result == System.Windows.Forms.DialogResult.Yes;
+		Class206.bool_3 = result == MessageBoxResult.Yes;
 		return true;
 	}
 
@@ -7004,18 +7004,18 @@ public class LeadHelper
 		if (bool_0)
 		{
 			bool_0 = false;
-			Window window = null;
+			Avalonia.Controls.Window window = null;
 			if (wpfcommonCanvas_0 != null)
 			{
-				window = WPFCommon.GetParentWindow(wpfcommonCanvas_0);
+				window = wpfcommonCanvas_0.GetOwnerWindow();
 			}
 			if (window == null)
 			{
-				Common.ShowMessage(CustomResourceManager.GetUIMessage("LEAD_CAN_NOT_BE_GENERATE_DUE_TO_INTERSECTION"), CustomResourceManager.GetUIMessage("Warning"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				Common.ShowMessage(CustomResourceManager.GetUIMessage("LEAD_CAN_NOT_BE_GENERATE_DUE_TO_INTERSECTION"), CustomResourceManager.GetUIMessage("Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 			}
 			else
 			{
-				Common.ShowMessage(window, CustomResourceManager.GetUIMessage("LEAD_CAN_NOT_BE_GENERATE_DUE_TO_INTERSECTION"), CustomResourceManager.GetUIMessage("Warning"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				DialogHelper.ShowMessage(window, CustomResourceManager.GetUIMessage("LEAD_CAN_NOT_BE_GENERATE_DUE_TO_INTERSECTION"), CustomResourceManager.GetUIMessage("Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 			}
 		}
 	}

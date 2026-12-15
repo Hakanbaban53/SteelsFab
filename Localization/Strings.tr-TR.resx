@@ -7672,4 +7672,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.wpfsimulation.Stop" xml:space="preserve">
     <value>Dur</value>
   </data>
+  <data name="FileDialog.ZipArchive" xml:space="preserve">
+    <value>ZIP arşivi (*.zip)</value>
+  </data>
 </root>

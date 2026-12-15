@@ -1,13 +1,10 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
 using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Forms;
 using System.Windows.Media;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Command;
@@ -1610,7 +1607,7 @@ public partial class CAMShapeTool : IDrawObject
 			bool_ = wPFCamCanvas.ConfigurationSettings.ShowBevelTopObjects;
 			bool_2 = wPFCamCanvas.ConfigurationSettings.ShowBevelBottomObjects;
 		}
-		else if (canvas is WPFPreviewCanvas || canvas is WPFStaticCanvas)
+		else if (canvas is WPFStaticCanvas)
 		{
 			flag = true;
 			bool_ = true;
@@ -1641,11 +1638,6 @@ public partial class CAMShapeTool : IDrawObject
 		{
 			WPFCamCanvas wPFCamCanvas2 = canvas as WPFCamCanvas;
 			method_26(wPFCamCanvas2.ToolPath, flag, bool_, bool_2);
-			method_32(flag);
-		}
-		else if (canvas is WPFPreviewCanvas)
-		{
-			method_26(new ToolPath(), flag, bool_, bool_2);
 			method_32(flag);
 		}
 		else if (canvas is WPFStaticCanvas)
@@ -1687,10 +1679,10 @@ public partial class CAMShapeTool : IDrawObject
 			}
 			mBrushesToUse = new List<System.Windows.Media.Brush>();
 			System.Drawing.Color color = ((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(DrawingFillColor)).ToDrawingColor();
-			System.Windows.Media.Color color2 = ControlPaint.Light(color).ToMediaColor();
-			System.Windows.Media.Color color3 = ControlPaint.Light(color2.ToDrawingColor()).ToMediaColor();
-			System.Windows.Media.Color color4 = ControlPaint.Light(color3.ToDrawingColor()).ToMediaColor();
-			System.Windows.Media.Color color5 = ControlPaint.Light(color4.ToDrawingColor()).ToMediaColor();
+			System.Windows.Media.Color color2 = DisplayColors.LightenPartFill(color).ToMediaColor();
+			System.Windows.Media.Color color3 = DisplayColors.LightenPartFill(color2.ToDrawingColor()).ToMediaColor();
+			System.Windows.Media.Color color4 = DisplayColors.LightenPartFill(color3.ToDrawingColor()).ToMediaColor();
+			System.Windows.Media.Color color5 = DisplayColors.LightenPartFill(color4.ToDrawingColor()).ToMediaColor();
 			mBaseBrush = new System.Windows.Media.SolidColorBrush(color.ToMediaColor());
 			System.Windows.Media.SolidColorBrush solidColorBrush = new System.Windows.Media.SolidColorBrush(color2);
 			System.Windows.Media.SolidColorBrush solidColorBrush2 = new System.Windows.Media.SolidColorBrush(color3);
@@ -2947,10 +2939,6 @@ public partial class CAMShapeTool : IDrawObject
 	public override List<EndPointsInfo> GetEndPointsInfo()
 	{
 		throw new NotImplementedException();
-	}
-
-	public override void OnMouseMove(ICanvas canvas, UnitPoint point, MouseEventArgs e)
-	{
 	}
 
 	public CAMShapeTool Offset(double double_0, bool bool_0, bool bool_1 = false)

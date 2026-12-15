@@ -58,6 +58,7 @@ public class CanvasDirect2D : Control
 	public bool IsReverseZoom { get; set; }
 	internal Color BackgroundColor { get; set; } = Colors.Transparent;
 	internal bool FocusOnPointerEntry { get; set; } = true;
+	internal KeyModifiers InputModifiers { get; set; }
 
 	public bool IsReadyForRendering
 	{
@@ -78,6 +79,8 @@ public class CanvasDirect2D : Control
 	public event EventHandler OnMouseMoveHandle;
 	public event EventHandler OnMouseWheelHandle;
 	public event EventHandler OnMouseLeftDown;
+
+	internal PointerPressedEventArgs CurrentPointerPress { get; private set; }
 	public event EventHandler OnMouseMiddleDown;
 	public event EventHandler OnMouseRightDown;
 	public event EventHandler OnMouseLeftUp;
@@ -155,12 +158,14 @@ public class CanvasDirect2D : Control
 	protected override void OnPointerEntered(PointerEventArgs e)
 	{
 		base.OnPointerEntered(e);
+		InputModifiers = e.KeyModifiers;
 		if (FocusOnPointerEntry && !IsFocused)
 			Focus();
 	}
 
 	private Vector2 GetPointer(PointerEventArgs e)
 	{
+		InputModifiers = e.KeyModifiers;
 		var position = e.GetPosition(this);
 		var scaling = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
 		return new Vector2((float)(position.X * scaling), (float)(position.Y * scaling));
@@ -183,8 +188,17 @@ public class CanvasDirect2D : Control
 			PointerUpdateKind.RightButtonPressed => MouseButton.Right,
 			_ => MouseButton.None,
 		};
-		if (PressPointer(GetPointer(e), button, e.ClickCount, () => e.Pointer.Capture(this)))
-			e.Handled = true;
+		var previous = CurrentPointerPress;
+		CurrentPointerPress = e;
+		try
+		{
+			if (PressPointer(GetPointer(e), button, e.ClickCount, () => e.Pointer.Capture(this)))
+				e.Handled = true;
+		}
+		finally
+		{
+			CurrentPointerPress = previous;
+		}
 	}
 
 	protected override void OnPointerReleased(PointerReleasedEventArgs e)
@@ -438,6 +452,7 @@ public class CanvasDirect2D : Control
 			CommonEnums.CursorType.Crosshair => LoadCursor("crosshair84x84.png", new PixelPoint(42, 42)),
 			CommonEnums.CursorType.ArrowWithSquare => LoadCursor("Arrow-Dx.png", new PixelPoint(4, 4)),
 			CommonEnums.CursorType.Move => new Cursor(StandardCursorType.SizeAll),
+			CommonEnums.CursorType.Hand => new Cursor(StandardCursorType.Hand),
 			CommonEnums.CursorType.Rotate => LoadCursor("Rotate32x32.png", new PixelPoint(16, 16)),
 			_ => new Cursor(StandardCursorType.Arrow),
 		};

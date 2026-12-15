@@ -7580,4 +7580,7 @@
   <data name="Wpf.wpfsimulation.Stop" xml:space="preserve">
     <value>Стоп</value>
   </data>
+  <data name="FileDialog.ZipArchive" xml:space="preserve">
+    <value>Архив ZIP (*.zip)</value>
+  </data>
 </root>

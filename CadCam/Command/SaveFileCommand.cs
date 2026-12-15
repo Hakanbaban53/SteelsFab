@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -130,7 +131,7 @@ public class SaveFileCommand : BaseCommand
 		catch (Exception ex)
 		{
 			ExceptionHelper.LogError(ex);
-			Common.ShowMessageRemoveInFuture(ex.Message, "DXF_FILE_EXPORT", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(ex.Message, "DXF_FILE_EXPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 	}
 

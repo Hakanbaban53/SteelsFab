@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
+using Avalonia.Input;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
@@ -112,7 +112,7 @@ public class TrimExtendCommand : BaseCommand
 			CurrentOperationStatus = CommandEnums.CommandStatus.TrimExtendSelectTrimToLine;
 			return true;
 		}
-		if (Control.ModifierKeys == Keys.Shift)
+		if (CurrentCanvas.InputModifiers == KeyModifiers.Shift)
 		{
 			foreach (LineTool item2 in ilist_0.Where((LineTool lineTool_0) => !trimOperationArgs.Data.OriginalLines.ContainsKey(lineTool_0)))
 			{
@@ -120,7 +120,7 @@ public class TrimExtendCommand : BaseCommand
 			}
 			return true;
 		}
-		if (Control.ModifierKeys == Keys.Control)
+		if (CurrentCanvas.InputModifiers == KeyModifiers.Control)
 		{
 			foreach (LineTool item3 in ilist_0)
 			{

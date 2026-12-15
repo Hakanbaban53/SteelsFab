@@ -91,7 +91,8 @@ internal static class CanvasObjectDrawing
 		}
 	}
 
-	private static void DrawCamPart(DrawingContext context, CAMShapeTool part, IPen pen, bool fillCamParts)
+	internal static void DrawCamPart(DrawingContext context, CAMShapeTool part, IPen pen, bool fillCamParts,
+		DisplayColors operationColors = null, IBrush fillOverride = null)
 	{
 		if (part.CAMShapeParam.ClosedShapeOuterLayer != null)
 		{
@@ -103,19 +104,19 @@ internal static class CanvasObjectDrawing
 			}
 			else
 			{
-				var fill = fillCamParts ? CamGeometry.PartBrush(new Dictionary<string, IBrush>(), part.DrawingFillColor) : null;
+				var fill = fillCamParts ? fillOverride ?? CamGeometry.PartBrush(new Dictionary<string, IBrush>(), part.DrawingFillColor) : null;
 				DrawGeometry(context, part, fill, pen);
 			}
 		}
 		var parameter = part.CAMShapeParam;
-		DrawContours(parameter.MarkingShapes);
-		DrawContours(parameter.OpenShapes);
-		DrawContours(parameter.CommonCutObjects);
+		DrawContours(parameter.MarkingShapes, operationColors?.MarkingColor);
+		DrawContours(parameter.OpenShapes, operationColors?.OpenShapeColor);
+		DrawContours(parameter.CommonCutObjects, operationColors?.CommonCutColor);
 
-		void DrawContours(IEnumerable<IDrawObject> objects)
+		void DrawContours(IEnumerable<IDrawObject> objects, Color? color)
 		{
 			if (objects != null && CanvasContour.CreateGeometry(objects) is { } contours)
-				context.DrawGeometry(null, pen, contours);
+				context.DrawGeometry(null, color is { } ink ? new Pen(operationColors.GetBrush(ink), pen.Thickness) : pen, contours);
 		}
 	}
 

@@ -53,7 +53,7 @@ public partial class FrmPropertyGridDialog : Window
 		btnApply.IsVisible = btnApply.IsDefault = useApplyButton;
 	}
 
-	public bool ShowModal(System.Windows.Window owner = null)
+	public bool ShowModal(Window owner = null)
 	{
 		DialogHelper.ShowAvaloniaDialog(owner, this);
 		return accepted;

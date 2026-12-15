@@ -4,10 +4,10 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Compat;
-using Microsoft.Win32;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Logging;
 
@@ -24,22 +24,19 @@ public static class ReportErrorHelper
 
 	public static void ReportError(string string_0)
 	{
-		Microsoft.Win32.SaveFileDialog saveFileDialog = new Microsoft.Win32.SaveFileDialog();
-		saveFileDialog.DefaultExt = ".zip";
-		saveFileDialog.FileName = string.Format("SteelsCAM_ErrorReport_{0}.zip", DateTime.Now.ToString("ddMMyyy_HHmmss"));
-		saveFileDialog.Filter = "Zip Archive (*.zip)|*.zip";
-		Microsoft.Win32.SaveFileDialog saveFileDialog2 = saveFileDialog;
-		if (saveFileDialog2.ShowDialog() ?? false)
+		string suggestedName = $"SteelsCAM_ErrorReport_{DateTime.Now:ddMMyyy_HHmmss}.zip";
+		string fileName = FileManager.SelectSaveFile(null, suggestedName, CommonEnums.FileExtension.Zip);
+		if (fileName != null)
 		{
 			try
 			{
-				smethod_0(saveFileDialog2.FileName, string_0);
+				smethod_0(fileName, string_0);
 				Common.ShowMessage(CommonFunction.GetUIMessage("ERROR_REPORT_GENERATED"), CommonFunction.GetUIMessage("ERROR_REPORT"));
 			}
 			catch (Exception exception_)
 			{
 				ExceptionHelper.LogError(exception_);
-				Common.ShowMessage(CommonFunction.GetUIMessage("ERROR_REPORT_GENERATION_FAILED"), CommonFunction.GetUIMessage("ERROR_REPORT"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				Common.ShowMessage(CommonFunction.GetUIMessage("ERROR_REPORT_GENERATION_FAILED"), CommonFunction.GetUIMessage("ERROR_REPORT"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			}
 		}
 	}

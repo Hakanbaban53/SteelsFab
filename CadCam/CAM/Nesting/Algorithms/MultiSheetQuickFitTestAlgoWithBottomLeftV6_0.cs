@@ -4,22 +4,17 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Forms;
-using System.Windows.Threading;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.DrawingGeometry;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms;
 
 public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_0 : INestingAlgorithm, INestingAlgorithmV6
 {
-	private enum Enum16
-	{
-
-	}
 
 	private class Class1699
 	{
@@ -573,7 +568,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_0 : INestingAlgorithm, I
 
 		public void method_0()
 		{
-			Common.ShowMessage(camCanvas.Parent as Window, CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			DialogHelper.ShowMessage(camCanvas.GetOwnerWindow(), CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 	}
 
@@ -3139,17 +3134,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_0 : INestingAlgorithm, I
 			{
 				continue;
 			}
-			if (!wpfcamCanvas_0.CheckAccess())
-			{
-				wpfcamCanvas_0.Dispatcher.Invoke(DispatcherPriority.Send, (Action)(() =>
-				{
-					Common.ShowMessage(wpfcamCanvas_0.Parent as Window, CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
-				}));
-			}
-			else
-			{
-				Common.ShowMessage(wpfcamCanvas_0.Parent as Window, CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
-			}
+			DialogHelper.ShowMessage(wpfcamCanvas_0.GetOwnerWindow(), CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			if (wpfcamCanvas_0.IsAddPart)
 			{
 				string currentSheetName = wpfcamCanvas_0.CurrentSheetName;

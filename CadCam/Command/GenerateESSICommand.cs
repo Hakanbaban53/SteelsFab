@@ -6,12 +6,13 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Windows;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.Data;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -152,8 +153,8 @@ public class GenerateESSICommand : BaseCommand
 		camCanvas = (WPFCamCanvas)CurrentCanvas;
 		if (camCanvas.ToolPath.Count < 2)
 		{
-			Window parentWindow = WPFCommon.GetParentWindow(CurrentCanvas);
-			Common.ShowMessage(parentWindow, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"), CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
+			DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"), CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 		else
 		{
@@ -208,9 +209,9 @@ public class GenerateESSICommand : BaseCommand
 			string_ = Path.Combine(exportDirectory, FileManager.GetFileNameWithoutExtension(exportFileNameOnly) + "-1.pdf");
 		}
 		bool reportSaved = ReportHelper.CreateSheetReport(name, string_, camCanvas, list, configuration.PdfExportSettings, configuration.ExcelExportSettings);
-		Window parentWindow = WPFCommon.GetParentWindow(CurrentCanvas);
-		Common.ShowMessage(parentWindow, CommonFunction.GetUIMessage(reportSaved ? "FILES_SAVED" : "MPG_SAVED_PDF_FAILED"),
-			string.Empty, MessageBoxButtons.OK, reportSaved ? MessageBoxIcon.Asterisk : MessageBoxIcon.Warning);
+		Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
+		DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage(reportSaved ? "FILES_SAVED" : "MPG_SAVED_PDF_FAILED"),
+			string.Empty, MessageBoxButtons.Ok, reportSaved ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
 	}
 
 	private void method_1()
@@ -222,8 +223,8 @@ public class GenerateESSICommand : BaseCommand
 		string exportFileNameOnly = ExportFileNameOnly;
 		StockHelper.UpdateSheetStock(camCanvas, bool_0: false);
 		method_2(exportDirectory, exportFileNameOnly);
-		Window parentWindow = WPFCommon.GetParentWindow(CurrentCanvas);
-		Common.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+		Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
+		DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 	}
 
 	private List<string> method_2(string string_3, string string_4)
@@ -303,8 +304,8 @@ public class GenerateESSICommand : BaseCommand
 		{
 			method_5(string_);
 		}
-		Window parentWindow = WPFCommon.GetParentWindow(CurrentCanvas);
-		Common.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+		Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
+		DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 	}
 
 	private void method_4(string string_3)

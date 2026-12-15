@@ -3,12 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CommonResources;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -852,8 +854,8 @@ public class ConnectPartsManuallyCommand : BaseCommand
 		LineTool connectionLine2 = connectionData_0.ConnectionLine2;
 		if (!ConnectPartCommandHelper.IsValidConnection(connectionLine, connectionLine2, camshapeTool_2, camshapeTool_3, CurrentCanvas as WPFCamCanvas))
 		{
-			DialogResult dialogResult = Common.ShowMessage(CustomResourceManager.GetUIMessage("INVALID_PART_CONNECTION_MESSAGE"), CustomResourceManager.GetUIMessage("INVALID_PART_CONNECTION"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-			if (dialogResult == DialogResult.No || dialogResult == DialogResult.Cancel)
+			MessageBoxResult dialogResult = Common.ShowMessage(CustomResourceManager.GetUIMessage("INVALID_PART_CONNECTION_MESSAGE"), CustomResourceManager.GetUIMessage("INVALID_PART_CONNECTION"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+			if (dialogResult == MessageBoxResult.No || dialogResult == MessageBoxResult.Cancel)
 			{
 				return;
 			}
@@ -2231,8 +2233,8 @@ public class ConnectPartsManuallyCommand : BaseCommand
 		}
 		if (!ConnectPartCommandHelper.IsValidConnection(lineTool, lineTool2, camshapeTool_2, camshapeTool_3, CurrentCanvas as WPFCamCanvas))
 		{
-			DialogResult dialogResult = Common.ShowMessage(CustomResourceManager.GetUIMessage("INVALID_PART_CONNECTION_MESSAGE"), CustomResourceManager.GetUIMessage("INVALID_PART_CONNECTION"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-			if (dialogResult == DialogResult.No || dialogResult == DialogResult.Cancel)
+			MessageBoxResult dialogResult = Common.ShowMessage(CustomResourceManager.GetUIMessage("INVALID_PART_CONNECTION_MESSAGE"), CustomResourceManager.GetUIMessage("INVALID_PART_CONNECTION"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+			if (dialogResult == MessageBoxResult.No || dialogResult == MessageBoxResult.Cancel)
 			{
 				return;
 			}
@@ -3038,8 +3040,8 @@ public class ConnectPartsManuallyCommand : BaseCommand
 		}
 		if (!ConnectPartCommandHelper.IsValidConnection(lineTool, lineTool2, camshapeTool_2, camshapeTool_3, CurrentCanvas as WPFCamCanvas))
 		{
-			DialogResult dialogResult = Common.ShowMessage(CustomResourceManager.GetUIMessage("INVALID_PART_CONNECTION_MESSAGE"), CustomResourceManager.GetUIMessage("INVALID_PART_CONNECTION"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-			if (dialogResult == DialogResult.No || dialogResult == DialogResult.Cancel)
+			MessageBoxResult dialogResult = Common.ShowMessage(CustomResourceManager.GetUIMessage("INVALID_PART_CONNECTION_MESSAGE"), CustomResourceManager.GetUIMessage("INVALID_PART_CONNECTION"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+			if (dialogResult == MessageBoxResult.No || dialogResult == MessageBoxResult.Cancel)
 			{
 				return;
 			}

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
-using System.Windows.Input;
 using System.Windows.Media;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -39,12 +38,6 @@ public class WPFCadCanvas : WPFCommonCanvas
 	private List<TemporaryTrackPointData> list_0;
 
 	[CompilerGenerated]
-	private Cursor cursor_1;
-
-	[CompilerGenerated]
-	private Cursor cursor_2;
-
-	[CompilerGenerated]
 	private static Converter<UnitPoint, Point> converter_0;
 
 	public override CommonEnums.CanvasType Type => CommonEnums.CanvasType.CAD;
@@ -63,34 +56,6 @@ public class WPFCadCanvas : WPFCommonCanvas
 		}
 	}
 
-	private Cursor _CrossHairCursor
-	{
-		[CompilerGenerated]
-		get
-		{
-			return cursor_1;
-		}
-		[CompilerGenerated]
-		set
-		{
-			cursor_1 = value;
-		}
-	}
-
-	private Cursor _ArrowWithSquareCursor
-	{
-		[CompilerGenerated]
-		get
-		{
-			return cursor_2;
-		}
-		[CompilerGenerated]
-		set
-		{
-			cursor_2 = value;
-		}
-	}
-
 	public void AddCadImage(string string_4, RectangleF rectangleF_2)
 	{
 		ImageTool imageTool = ImageTool.GetImageTool(new ImageParameter(string_4, rectangleF_2));
@@ -99,62 +64,6 @@ public class WPFCadCanvas : WPFCommonCanvas
 			imageTool.IsSelected = false;
 			DataModel.AddObject(DataModel.ImageLayer, imageTool);
 		}
-	}
-
-	public WPFCadCanvas()
-	{
-		_CrossHairCursor = CursorHelper.GetCursor(CommonEnums.CursorType.Crosshair);
-		_ArrowWithSquareCursor = CursorHelper.GetCursor(CommonEnums.CursorType.ArrowWithSquare);
-	}
-
-	protected override void OnRender(DrawingContext drawingContext)
-	{
-		base.OnRender(drawingContext);
-		using var screenColors = Display.UseScreenColors(ConfigurationSettings);
-		Display.SetDrawingContext(ref drawingContext);
-		UpdateViewPort();
-		smethod_23(drawingContext);
-		DrawLayersAndObjects();
-		if (SnapPoint != null)
-		{
-			SnapPoint.DrawGeometry(this);
-		}
-		if (SuggestedSnapPoint != null)
-		{
-			SuggestedSnapPoint.DrawGeometry(this);
-		}
-		if (SelectionRectangle != null)
-		{
-			SelectionRectangle.Draw();
-		}
-		if (TemporaryTrackPointData != null)
-		{
-			List<ISnapPoint> list = new List<ISnapPoint>();
-			for (int i = 0; i < TemporaryTrackPointData.Count; i++)
-			{
-				TemporaryTrackPointData temporaryTrackPointData = TemporaryTrackPointData[i];
-				if (temporaryTrackPointData == null || temporaryTrackPointData.TemporaryTrackPoints.IsNullOrEmpty())
-				{
-					continue;
-				}
-				List<ISnapPoint> temporaryTrackPoints = temporaryTrackPointData.TemporaryTrackPoints;
-				for (int j = 0; j < temporaryTrackPoints.Count; j++)
-				{
-					ISnapPoint isnapPoint_0 = temporaryTrackPoints[j];
-					if (isnapPoint_0 != null && !list.Exists((ISnapPoint snapPoint) => snapPoint.SnapPoint.EqualsInPrecision4(isnapPoint_0.SnapPoint)))
-					{
-						isnapPoint_0.IsAcquired = false;
-						if (SnapPoint != null && isnapPoint_0.SnapPoint.EqualsInPrecision4(SnapPoint.SnapPoint))
-						{
-							isnapPoint_0.IsAcquired = SnapPoint.IsAcquired;
-						}
-						isnapPoint_0.DrawGeometry(this);
-						list.Add(isnapPoint_0);
-					}
-				}
-			}
-		}
-		DrawIfNewObject();
 	}
 
 	public void DrawSnapPointsDirect2d(Action<ISnapPoint> action_0)
@@ -195,45 +104,6 @@ public class WPFCadCanvas : WPFCommonCanvas
 				}
 			}
 		}
-	}
-
-	private static void smethod_23(DrawingContext drawingContext_0)
-	{
-		_ = Brushes.Blue;
-		Pen pen = new Pen(Brushes.Blue, 1.0);
-		Rect rectangle = new Rect(0.0, 0.0, 0.0, 0.0);
-		new Point(0.0, 0.0);
-		Point point = new Point(-5.0, 0.0);
-		Point point2 = new Point(100.0, 0.0);
-		Point point3 = new Point(90.0, -10.0);
-		Point point4 = new Point(90.0, 10.0);
-		Point point5 = new Point(105.0, 10.0);
-		Point point6 = new Point(125.0, -10.0);
-		Point point7 = new Point(0.0, 5.0);
-		Point point8 = new Point(0.0, -100.0);
-		Point point9 = new Point(-10.0, -90.0);
-		Point point10 = new Point(10.0, -90.0);
-		Point point11 = new Point(105.0, -10.0);
-		Point point12 = new Point(125.0, 10.0);
-		Point point13 = new Point(0.0, -120.0);
-		Point point14 = new Point(-10.0, -130.0);
-		Point point15 = new Point(0.0, -120.0);
-		Point point16 = new Point(10.0, -130.0);
-		Point point17 = new Point(0.0, -120.0);
-		Point point18 = new Point(0.0, -102.0);
-		rectangle.Inflate(5.0, 5.0);
-		drawingContext_0.DrawRectangle(null, pen, rectangle);
-		drawingContext_0.DrawLine(pen, point, point2);
-		drawingContext_0.DrawLine(pen, point2, point3);
-		drawingContext_0.DrawLine(pen, point2, point4);
-		drawingContext_0.DrawLine(pen, point5, point6);
-		drawingContext_0.DrawLine(pen, point11, point12);
-		drawingContext_0.DrawLine(pen, point7, point8);
-		drawingContext_0.DrawLine(pen, point8, point9);
-		drawingContext_0.DrawLine(pen, point8, point10);
-		drawingContext_0.DrawLine(pen, point13, point14);
-		drawingContext_0.DrawLine(pen, point15, point16);
-		drawingContext_0.DrawLine(pen, point17, point18);
 	}
 
 	internal override void OnMouseLeftButtonDownDoubleClick(PointF position)

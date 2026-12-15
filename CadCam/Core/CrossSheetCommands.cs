@@ -5,6 +5,9 @@ namespace SteelsCAM.CadCam;
 
 public class CrossSheetCommands
 {
+	internal static readonly Avalonia.Input.DataFormat<byte[]> DragFormat =
+		Avalonia.Input.DataFormat.CreateBytesApplicationFormat("steelscam-cam-parts");
+
 	public enum Status : byte
 	{
 		NotStarted,

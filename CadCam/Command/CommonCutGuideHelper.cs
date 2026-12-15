@@ -244,13 +244,13 @@ public class CommonCutGuideHelper
 
 	public static void SetArrowCursor(WPFCommonCanvas wpfcommonCanvas_0)
 	{
-		wpfcommonCanvas_0.Cursor = Cursors.Arrow;
+		wpfcommonCanvas_0.DirectXCanvas?.SetCursor(CommonEnums.CursorType.DefaultArrow);
 		wpfcommonCanvas_0.DoInvalidate();
 	}
 
 	public static void SetHandCursor(WPFCommonCanvas wpfcommonCanvas_0)
 	{
-		wpfcommonCanvas_0.Cursor = Cursors.Hand;
+		wpfcommonCanvas_0.DirectXCanvas?.SetCursor(CommonEnums.CursorType.Hand);
 		wpfcommonCanvas_0.DoInvalidate();
 	}
 

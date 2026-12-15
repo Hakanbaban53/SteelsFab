@@ -2,9 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -111,7 +113,7 @@ public class MirrorCadCommand : BaseCommand
 		}
 		if (CurrentCanvas.DataModel.SelectedCount == 0)
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			CurrentCanvas.SetCommand(new NoneCommand());
 			return false;
 		}
@@ -238,8 +240,8 @@ public class MirrorCadCommand : BaseCommand
 			{
 				DimensionUpdateHelper.UpdateDimensions(CurrentCanvas, list_0, CommonEnums.eCommandType.Mirror);
 			}
-			DialogResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_KEEP_ORIGINAL_SHAPES"), CommonFunction.GetUIMessage("MIRROR"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-			if (dialogResult == DialogResult.No)
+			MessageBoxResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_KEEP_ORIGINAL_SHAPES"), CommonFunction.GetUIMessage("MIRROR"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+			if (dialogResult == MessageBoxResult.No)
 			{
 				if (bool_4)
 				{

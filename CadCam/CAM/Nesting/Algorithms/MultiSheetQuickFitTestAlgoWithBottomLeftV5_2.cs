@@ -4,13 +4,12 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Forms;
-using System.Windows.Threading;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.DrawingGeometry;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms;
 
@@ -125,7 +124,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 
 		public void method_0()
 		{
-			Common.ShowMessage(camCanvas.Parent as Window, CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			DialogHelper.ShowMessage(camCanvas.GetOwnerWindow(), CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 	}
 
@@ -136,7 +135,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 
 		public void method_0()
 		{
-			Common.ShowMessage(camCanvas.Parent as Window, CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			DialogHelper.ShowMessage(camCanvas.GetOwnerWindow(), CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 	}
 
@@ -1670,17 +1669,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 			{
 				continue;
 			}
-			if (!camCanvas.CheckAccess())
-			{
-				camCanvas.Dispatcher.Invoke(DispatcherPriority.Send, (Action)(() =>
-				{
-					Common.ShowMessage(camCanvas.Parent as Window, CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
-				}));
-			}
-			else
-			{
-				Common.ShowMessage(camCanvas.Parent as Window, CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
-			}
+			DialogHelper.ShowMessage(camCanvas.GetOwnerWindow(), CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return new List<CAMShapeTool>();
 		}
 		return method_29(camCanvas, list_10);
@@ -1720,17 +1709,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 			{
 				continue;
 			}
-			if (!camCanvas.CheckAccess())
-			{
-				camCanvas.Dispatcher.Invoke(DispatcherPriority.Send, (Action)(() =>
-				{
-					Common.ShowMessage(camCanvas.Parent as Window, CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
-				}));
-			}
-			else
-			{
-				Common.ShowMessage(camCanvas.Parent as Window, CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
-			}
+			DialogHelper.ShowMessage(camCanvas.GetOwnerWindow(), CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			string text = list_11[int_6];
 			List<CAMShapeTool> list2 = new List<CAMShapeTool>();
 			int num = 1;

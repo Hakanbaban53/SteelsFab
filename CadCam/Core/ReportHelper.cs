@@ -8,9 +8,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
 using System.Windows;
-using System.Windows.Forms;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;
@@ -658,40 +656,6 @@ public class ReportHelper
 	}
 
 	[CompilerGenerated]
-	private sealed class Class2564
-	{
-		public List<string> list_0;
-
-		public bool bool_0;
-
-		public Class2542 class2542_0;
-
-		public string string_0;
-
-		public void method_0(CAMShapeTool camshapeTool_0)
-		{
-			string text = string_0 + class2542_0.method_0(camshapeTool_0.Id);
-			string text2 = ApplicationExtensions.TempPreviewImagesDirectory() + "\\" + text + ".png";
-			JpegBitmapEncoder jpegBitmapEncoder = new JpegBitmapEncoder
-			{
-				QualityLevel = 90,
-				Frames = { BitmapFrame.Create(WPFStaticCanvas.GetBitmapImageFromCamShapeForPdf(camshapeTool_0, new Size(50.0, 50.0), bool_0)) }
-			};
-			byte[] buffer;
-			using (MemoryStream memoryStream = new MemoryStream())
-			{
-				jpegBitmapEncoder.Save(memoryStream);
-				buffer = memoryStream.ToArray();
-			}
-			FileStream output = new FileStream(text2, FileMode.Create, FileAccess.ReadWrite);
-			BinaryWriter binaryWriter = new BinaryWriter(output);
-			binaryWriter.Write(buffer);
-			binaryWriter.Close();
-			list_0.Add(text2);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class2565
 	{
 		public UnitPoint unitPoint_0;
@@ -1050,7 +1014,8 @@ public class ReportHelper
 					SheetHelper.LoadCanvasFromSheetInfo(sheetInfo_0, wPFCamCanvas);
 					wPFCamCanvas.SetFitToScreen();
 					wPFCamCanvas.DoInvalidate();
-					System.Windows.Forms.Application.DoEvents();
+					if (Avalonia.Threading.Dispatcher.UIThread.CheckAccess())
+						Avalonia.Threading.Dispatcher.UIThread.RunJobs(Avalonia.Threading.DispatcherPriority.Render);
 				}
 			});
 			List<PartInfo> list = smethod_3(wpfcamCanvas_0, list_4);
@@ -1355,7 +1320,7 @@ public class ReportHelper
 				}
 			}
 		}
-		string text = ApplicationExtensions.TempPreviewImagesDirectory() + "\\" + DateTime.Now.Ticks + ".png";
+		string text = Path.Combine(ApplicationExtensions.TempPreviewImagesDirectory(), DateTime.Now.Ticks + ".png");
 		smethod_42(wpfcamCanvas_0, text, pdfExportSettings_0);
 		if (flag)
 		{
@@ -2870,50 +2835,26 @@ public class ReportHelper
 		return num;
 	}
 
-	private static void smethod_42(WPFCamCanvas wpfcamCanvas_0, string string_2, PdfExportSettings pdfExportSettings_0)
+	private static void smethod_42(WPFCamCanvas canvas, string path, PdfExportSettings settings)
 	{
-		JpegBitmapEncoder jpegBitmapEncoder = new JpegBitmapEncoder();
-		jpegBitmapEncoder.QualityLevel = 90;
-		SizeF sizeF_ = new SizeF(Configuration.GetConfiguration().SheetWidth, Configuration.GetConfiguration().SheetHeight);
-		jpegBitmapEncoder.Frames.Add(BitmapFrame.Create(WPFStaticCanvas.GetBitmapImageFromCamShapesForPdf(wpfcamCanvas_0, new Size(1270.0, 530.0), sizeF_, pdfExportSettings_0, bool_0: true)));
-		byte[] buffer;
-		using (MemoryStream memoryStream = new MemoryStream())
-		{
-			jpegBitmapEncoder.Save(memoryStream);
-			buffer = memoryStream.ToArray();
-		}
-		FileStream output = new FileStream(string_2, FileMode.Create, FileAccess.ReadWrite);
-		BinaryWriter binaryWriter = new BinaryWriter(output);
-		binaryWriter.Write(buffer);
-		binaryWriter.Close();
+		using var bitmap = WPFStaticCanvas.GetBitmapImageFromCamShapesForPdf(canvas,
+			new Avalonia.Size(1270, 530), canvas.CanvasRect.Size, settings, showDimensions: true);
+		bitmap.Save(path, new Avalonia.Media.Imaging.JpegBitmapEncoderOptions { Quality = 90 });
 	}
 
-	private static List<string> smethod_43(List<IPartInfo> list_0, WPFCamCanvas wpfcamCanvas_0, bool bool_0, Class2542 class2542_0, string string_2 = null)
+	private static List<string> smethod_43(List<IPartInfo> parts, WPFCamCanvas canvas, bool fill,
+		Class2542 indices, string filePrefix = null)
 	{
-		List<string> list_1 = new List<string>();
-		list_0.Select((IPartInfo ipartInfo_0) => ipartInfo_0.Part).Cast<CAMShapeTool>().ToList()
-			.ForEach((CAMShapeTool camshapeTool_0) =>
-			{
-				string text = string_2 + class2542_0.method_0(camshapeTool_0.Id);
-				string text2 = ApplicationExtensions.TempPreviewImagesDirectory() + "\\" + text + ".png";
-				JpegBitmapEncoder jpegBitmapEncoder = new JpegBitmapEncoder
-				{
-					QualityLevel = 90,
-					Frames = { BitmapFrame.Create(WPFStaticCanvas.GetBitmapImageFromCamShapeForPdf(camshapeTool_0, new Size(50.0, 50.0), bool_0)) }
-				};
-				byte[] buffer;
-				using (MemoryStream memoryStream = new MemoryStream())
-				{
-					jpegBitmapEncoder.Save(memoryStream);
-					buffer = memoryStream.ToArray();
-				}
-				FileStream output = new FileStream(text2, FileMode.Create, FileAccess.ReadWrite);
-				BinaryWriter binaryWriter = new BinaryWriter(output);
-				binaryWriter.Write(buffer);
-				binaryWriter.Close();
-				list_1.Add(text2);
-			});
-		return list_1;
+		var paths = new List<string>();
+		foreach (var part in parts.Select(info => info.Part).Cast<CAMShapeTool>())
+		{
+			string name = filePrefix + indices.method_0(part.Id);
+			string path = Path.Combine(ApplicationExtensions.TempPreviewImagesDirectory(), name + ".png");
+			using var bitmap = WPFStaticCanvas.GetBitmapImageFromCamShapeForPdf(part, new Avalonia.PixelSize(50, 50), fill);
+			bitmap.Save(path, new Avalonia.Media.Imaging.JpegBitmapEncoderOptions { Quality = 90 });
+			paths.Add(path);
+		}
+		return paths;
 	}
 
 	private static string smethod_44(CAMShapeTool camshapeTool_0)
@@ -3034,7 +2975,8 @@ public class ReportHelper
 			SheetHelper.LoadCanvasFromSheetInfo(sheetInfo_0, wpfcamCanvas_0);
 			wpfcamCanvas_0.SetFitToScreen();
 			wpfcamCanvas_0.DoInvalidate();
-			System.Windows.Forms.Application.DoEvents();
+			if (Avalonia.Threading.Dispatcher.UIThread.CheckAccess())
+				Avalonia.Threading.Dispatcher.UIThread.RunJobs(Avalonia.Threading.DispatcherPriority.Render);
 		}
 	}
 

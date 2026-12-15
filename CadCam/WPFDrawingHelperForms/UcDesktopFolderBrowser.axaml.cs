@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -13,11 +12,10 @@ using Avalonia.Media.Imaging;
 using Avalonia.Styling;
 using SteelsCAM.Appearance;
 using SteelsCAM.CadCam.Command;
-using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
-using DialogResult = System.Windows.Forms.DialogResult;
-using MessageBoxButtons = System.Windows.Forms.MessageBoxButtons;
-using MessageBoxIcon = System.Windows.Forms.MessageBoxIcon;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
@@ -49,7 +47,6 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 	public bool ShowPreview { get; set; } = true;
 	public bool AllowFolderOperations { get; set; }
 	public bool AllowFolderDeletion { get; set; } = true;
-	internal System.Windows.Window DialogOwner { get; set; }
 	internal Task PreviewCompletion { get; private set; } = Task.CompletedTask;
 	internal bool PreviewHasDrawing => drawingObjects?.Count > 0;
 
@@ -314,7 +311,7 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 			return true;
 		}
 		ShowMessage(CommonFunction.GetUIMessage("INVALID_DIRECTORY_PATH"),
-			CommonFunction.GetUIMessage("DIRECTORY_PATH_ERROR"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			CommonFunction.GetUIMessage("DIRECTORY_PATH_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 		txtPathInfo.Focus();
 		return false;
 	}
@@ -332,7 +329,7 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 			if (string.IsNullOrWhiteSpace(name) || name.Trim() is "." or ".." || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
 			{
 				ShowMessage(CommonFunction.GetUIMessage("FOLDER_CONTAINS_INVALID_CHARACTERS"),
-					CommonFunction.GetUIMessage("INVALID"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+					CommonFunction.GetUIMessage("INVALID"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 				continue;
 			}
 			string path = Path.Combine(directory, name);
@@ -353,7 +350,7 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 		var answer = ShowMessage(
 			CommonFunction.GetUIMessage("DO_YOU_WANT_TO_DELETE_SELECTED_FOLDER") + Environment.NewLine + directory,
 			CommonFunction.GetUIMessage("DELETE_FOLDER"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-		if (answer != DialogResult.Yes || !RunFolderOperation(() => Directory.Delete(directory, recursive: true)))
+		if (answer != MessageBoxResult.Yes || !RunFolderOperation(() => Directory.Delete(directory, recursive: true)))
 			return;
 
 		SetDefaultDirectory();
@@ -375,14 +372,13 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 		{
 			ExceptionHelper.LogError(error);
 			ShowMessage(CommonFunction.GetUIMessage("FOLDER_ACCESS_DENIED"),
-				CommonFunction.GetUIMessage("ACCESS_DENIED"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				CommonFunction.GetUIMessage("ACCESS_DENIED"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 			return false;
 		}
 	}
 
-	private DialogResult ShowMessage(string text, string title, MessageBoxButtons buttons, MessageBoxIcon icon) =>
-		TopLevel.GetTopLevel(this) is Window owner ? DialogHelper.ShowMessage(owner, text, title, buttons, icon)
-			: Common.ShowMessage(DialogOwner, text, title, buttons, icon);
+	private MessageBoxResult ShowMessage(string text, string title, MessageBoxButtons buttons, MessageBoxIcon icon) =>
+		DialogHelper.ShowMessage(TopLevel.GetTopLevel(this) as Window, text, title, buttons, icon);
 
 	private void Folder_ContextRequested(object sender, ContextRequestedEventArgs e)
 	{

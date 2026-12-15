@@ -1,10 +1,8 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
 
@@ -158,6 +156,15 @@ public class FileManager
 			case CommonEnums.FileExtension.LXD:
 				dictionary.Add(item, string.Format("LXD Files {0} (*{0})", ".LXD"));
 				break;
+			case CommonEnums.FileExtension.LegacyCca:
+				dictionary.Add(item, "CADCAM Files .CCA (*.CCA)");
+				break;
+			case CommonEnums.FileExtension.Zip:
+				dictionary.Add(item, SteelsCAM.Localization.LocalizedText.Get("FileDialog.ZipArchive"));
+				break;
+			case CommonEnums.FileExtension.LogoImage:
+				dictionary.Add(item, "*.jpeg, *.png, *.jpg, *.gif");
+				break;
 			}
 		}
 		return dictionary;
@@ -179,6 +186,9 @@ public class FileManager
 			CommonEnums.FileExtension.PIPE => ".PIPE", 
 			CommonEnums.FileExtension.NC => ".NC", 
 			CommonEnums.FileExtension.LXD => ".LXD", 
+			CommonEnums.FileExtension.LegacyCca => ".CCA",
+			CommonEnums.FileExtension.Zip => ".zip",
+			CommonEnums.FileExtension.LogoImage => ".jpeg|*.png|*.jpg|*.gif",
 			_ => string.Empty, 
 		};
 	}
@@ -272,7 +282,7 @@ public class FileManager
 			return null;
 
 		var configuration = Configuration.GetConfiguration();
-		using var dialog = new OpenFileDialogWithPreview(configuration.OpenFileDialogFolderPath, types);
+		using var dialog = new OpenFileDialogWithPreview(configuration.OpenFileDialogFolderPath, allowMultiple: false, types);
 		return dialog.OpenForSelection() ? dialog.SelectedFiles[0] : null;
 	}
 

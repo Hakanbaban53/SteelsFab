@@ -3,12 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.DrawingGeometry;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -694,7 +696,7 @@ public class CommonCutBySelectionCommand : BaseCommand
 
 	private CAMShapeTool camshapeTool_2;
 
-	private Window window_0;
+	private Avalonia.Controls.Window window_0;
 
 	[CompilerGenerated]
 	private static Predicate<IDrawObject> predicate_0;
@@ -897,7 +899,7 @@ public class CommonCutBySelectionCommand : BaseCommand
 	[CompilerGenerated]
 	private static Func<int, bool> func_51;
 
-	private Window ParentWindow
+	private Avalonia.Controls.Window ParentWindow
 	{
 		get
 		{
@@ -966,7 +968,7 @@ public class CommonCutBySelectionCommand : BaseCommand
 		}
 		if (!method_8(camshapeTool_0, camshapeTool_1, lineTool_1, lineTool_2))
 		{
-			Common.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_HAS_MICROJOINT"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_HAS_MICROJOINT"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			return;
 		}
 		bool flag = method_14(lineTool_1, LineHelper.LineMidpoint(lineTool_2.LineParam.StartPoint, lineTool_2.LineParam.EndPoint));
@@ -1129,7 +1131,7 @@ public class CommonCutBySelectionCommand : BaseCommand
 		{
 			if (bool_4)
 			{
-				Common.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_ON_SELECTED_EDGES"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_ON_SELECTED_EDGES"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			}
 			method_5(list_1, lineTool_3, lineTool_4, mode, mode2, unitPoint_1, unitPoint_0);
 			return false;
@@ -1138,7 +1140,7 @@ public class CommonCutBySelectionCommand : BaseCommand
 		{
 			if (bool_4)
 			{
-				Common.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_INTERSECTION_WITH_OTHERS"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_INTERSECTION_WITH_OTHERS"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			}
 			method_5(list_1, lineTool_3, lineTool_4, mode, mode2, unitPoint_1, unitPoint_0);
 			return false;
@@ -1155,7 +1157,7 @@ public class CommonCutBySelectionCommand : BaseCommand
 		{
 			if (bool_4)
 			{
-				Common.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET_OR_INTERSECT_WITH"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET_OR_INTERSECT_WITH"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			}
 			method_5(list_1, lineTool_3, lineTool_4, mode, mode2, unitPoint_1, unitPoint_0);
 			return false;
@@ -1269,22 +1271,22 @@ public class CommonCutBySelectionCommand : BaseCommand
 		{
 			if (CommonCutLeadPatternSelectionHelper.IsPatternExist(list4))
 			{
-				Common.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_HAS_PATTERN"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_HAS_PATTERN"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 				return false;
 			}
 			if (CommonCutLeadPatternSelectionHelper.IsPatternExist(list2))
 			{
-				Common.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_HAS_PATTERN"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_HAS_PATTERN"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 				return false;
 			}
 			if (!list2.Any((CAMShapeTool cAMShapeTool) => BevelShapeHelper.HasAnyBevelCloseShapeForCommonCut(cAMShapeTool)) && !list4.Any((CAMShapeTool cAMShapeTool) => BevelShapeHelper.HasAnyBevelCloseShapeForCommonCut(cAMShapeTool)))
 			{
 				return true;
 			}
-			Common.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_HAS_BEVEL"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_HAS_BEVEL"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			return false;
 		}
-		Common.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_LEAD_ALREADY_EXISTS"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+		DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_LEAD_ALREADY_EXISTS"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		return false;
 	}
 
@@ -2234,14 +2236,14 @@ public class CommonCutBySelectionCommand : BaseCommand
 		List<CAMShapeTool> list = wPFCamCanvas.DataModel.ActiveDrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.IsSelected).Cast<CAMShapeTool>().ToList();
 		if (list.Count == 0)
 		{
-			Common.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
 		list = list.Where((CAMShapeTool camshapeTool_3) => camshapeTool_3.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId).ToList();
 		if (list != null && list.Count != 0)
 		{
-			DialogResult dialogResult = Common.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_EXPLODE_CONFIRMATION_MESSAGE"), CommonFunction.GetUIMessage("COMMONCUT_EXPLODE"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-			if (dialogResult != DialogResult.Yes)
+			MessageBoxResult dialogResult = DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_EXPLODE_CONFIRMATION_MESSAGE"), CommonFunction.GetUIMessage("COMMONCUT_EXPLODE"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+			if (dialogResult != MessageBoxResult.Yes)
 			{
 				return;
 			}
@@ -2280,7 +2282,7 @@ public class CommonCutBySelectionCommand : BaseCommand
 		}
 		else
 		{
-			Common.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("SHAPES_ARE_ALREADY_EXPLODED"), CommonFunction.GetUIMessage("Explode"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("SHAPES_ARE_ALREADY_EXPLODED"), CommonFunction.GetUIMessage("Explode"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			wPFCamCanvas.DataModel.RemoveSelectedObjects();
 		}
 	}
@@ -2291,7 +2293,7 @@ public class CommonCutBySelectionCommand : BaseCommand
 		List<CAMShapeTool> list = wPFCamCanvas.DataModel.ActiveDrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.IsSelected).Cast<CAMShapeTool>().ToList();
 		if (list.Count == 0)
 		{
-			Common.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
 		list = list.Where((CAMShapeTool camshapeTool_3) => camshapeTool_3.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId).ToList();

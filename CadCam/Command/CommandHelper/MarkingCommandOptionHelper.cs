@@ -2,11 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.WPFCanvas;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam.Command.CommandHelper;
 
@@ -2163,8 +2165,8 @@ public class MarkingCommandOptionHelper
 			string string_0 = item.Item1;
 			if (flag && !flag2)
 			{
-				DialogResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_MARKING_ONLEAD"), string.Empty, MessageBoxButtons.YesNo, MessageBoxIcon.Asterisk);
-				if (dialogResult == DialogResult.No)
+				MessageBoxResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_MARKING_ONLEAD"), string.Empty, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+				if (dialogResult == MessageBoxResult.No)
 				{
 					flag2 = false;
 					return false;
@@ -2189,8 +2191,8 @@ public class MarkingCommandOptionHelper
 			{
 				if (flag && !flag2)
 				{
-					DialogResult dialogResult2 = Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_MARKING_ONLEAD"), string.Empty, MessageBoxButtons.YesNo, MessageBoxIcon.Asterisk);
-					if (dialogResult2 == DialogResult.No)
+					MessageBoxResult dialogResult2 = Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_MARKING_ONLEAD"), string.Empty, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+					if (dialogResult2 == MessageBoxResult.No)
 					{
 						flag2 = false;
 						return false;
@@ -2229,8 +2231,8 @@ public class MarkingCommandOptionHelper
 			string string_0 = item.Item1;
 			if (flag && !flag2)
 			{
-				DialogResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_MARKING_ONLEAD"), string.Empty, MessageBoxButtons.YesNo, MessageBoxIcon.Asterisk);
-				if (dialogResult == DialogResult.No)
+				MessageBoxResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_MARKING_ONLEAD"), string.Empty, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+				if (dialogResult == MessageBoxResult.No)
 				{
 					flag2 = false;
 					return false;
@@ -2256,8 +2258,8 @@ public class MarkingCommandOptionHelper
 				IDrawObject drawObject = item.Item2[num];
 				if (flag && !flag2)
 				{
-					DialogResult dialogResult2 = Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_MARKING_ONLEAD"), string.Empty, MessageBoxButtons.YesNo, MessageBoxIcon.Asterisk);
-					if (dialogResult2 == DialogResult.No)
+					MessageBoxResult dialogResult2 = Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_MARKING_ONLEAD"), string.Empty, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+					if (dialogResult2 == MessageBoxResult.No)
 					{
 						flag2 = false;
 						return false;
@@ -2308,7 +2310,7 @@ public class MarkingCommandOptionHelper
 				item.Item2.RemoveRange(0, item.Item2.Count);
 				if (flag && !flag2)
 				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_MARKING_ONLEAD_INFO"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+					Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_MARKING_ONLEAD_INFO"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 					flag2 = true;
 					flag = false;
 				}
@@ -2318,7 +2320,7 @@ public class MarkingCommandOptionHelper
 			{
 				if (flag && !flag2)
 				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_MARKING_ONLEAD_INFO"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+					Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_MARKING_ONLEAD_INFO"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 					flag2 = true;
 					flag = false;
 				}
@@ -2367,7 +2369,7 @@ public class MarkingCommandOptionHelper
 				item.Item2.Clear();
 				if (flag && !flag2)
 				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_MARKING_ONLEAD_INFO"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+					Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_MARKING_ONLEAD_INFO"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 					flag2 = true;
 					flag = false;
 				}
@@ -2378,7 +2380,7 @@ public class MarkingCommandOptionHelper
 				IDrawObject drawObject = item.Item2[num];
 				if (flag && !flag2)
 				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_MARKING_ONLEAD_INFO"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+					Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_MARKING_ONLEAD_INFO"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 					flag2 = true;
 					flag = false;
 				}

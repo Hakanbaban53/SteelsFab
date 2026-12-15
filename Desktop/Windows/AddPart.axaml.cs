@@ -13,7 +13,6 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SteelsCAM.Localization;
@@ -598,38 +597,6 @@ public partial class AddPart : Window
 		public void method_0(int int_0)
 		{
 			double_0[int_0] = Utils.CalculatePerimeter(list_0[int_0]);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class93
-	{
-		public List<IDrawObject> list_0;
-
-		public List<IDrawObject> list_1;
-
-		public void method_0()
-		{
-			PleaseWaitDialog pleaseWaitDialog = new PleaseWaitDialog
-			{
-				ShowInTaskbar = false
-			};
-			Task task = new Task(() =>
-			{
-				list_0 = ErrorDisplayCommand.CorrectObjectsForCloseshape(list_1, 0.001);
-			});
-			Stopwatch stopwatch = Stopwatch.StartNew();
-			task.Start();
-			while (task.Status != TaskStatus.RanToCompletion && stopwatch.Elapsed.Seconds < 5)
-			{
-			}
-			task.Wait();
-			pleaseWaitDialog.Close();
-		}
-
-		public void method_1()
-		{
-			list_0 = ErrorDisplayCommand.CorrectObjectsForCloseshape(list_1, 0.001);
 		}
 	}
 
@@ -1308,36 +1275,17 @@ public partial class AddPart : Window
 		method_24();
 	}
 
-	private async void btnBrowseFiles_Click(object sender, RoutedEventArgs e)
+	private void btnBrowseFiles_Click(object sender, RoutedEventArgs e)
 	{
 		string initialDirectory = string.IsNullOrWhiteSpace(wPFExplorerTree1.SelectedImagePath)
 			? CurrentConfiguration.OpenFileDialogFolderPath
 			: wPFExplorerTree1.SelectedImagePath;
 		var types = SupportedPartFileTypes();
-		var filters = FileManager.GetFilters(types).Select(entry => new FilePickerFileType(entry.Value)
-		{
-			Patterns = FileManager.GetSearchPattern(entry.Key).Split('|')
-		}).ToList();
-		if (types.Length > 1)
-		{
-			filters.Insert(0, new FilePickerFileType(LocalizedText.Get("FileDialog.SupportedFiles"))
-			{
-				Patterns = filters.SelectMany(filter => filter.Patterns).ToArray()
-			});
-		}
-
-		var folder = Directory.Exists(initialDirectory)
-			? await StorageProvider.TryGetFolderFromPathAsync(new Uri(Path.GetFullPath(initialDirectory))) : null;
-		var selection = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
-		{
-			AllowMultiple = true,
-			SuggestedStartLocation = folder,
-			FileTypeFilter = filters
-		});
-		if (FormClosed || selection.Count == 0)
+		using var dialog = new OpenFileDialogWithPreview(initialDirectory, allowMultiple: true, types);
+		if (!dialog.OpenForSelection(this) || FormClosed)
 			return;
 
-		var files = selection.Select(file => file.TryGetLocalPath()).ToList();
+		var files = dialog.SelectedFiles;
 		if (files.Any(path => !File.Exists(path) || !FileManager.HasSupportedExtension(path, types)))
 		{
 			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("INVALID_OPERATION"), Title,
@@ -2900,36 +2848,6 @@ public partial class AddPart : Window
 		if (list != null && list.Count > 0)
 		{
 			return list;
-		}
-		return list_2;
-	}
-
-	private static List<IDrawObject> smethod_5(List<IDrawObject> list_2)
-	{
-		List<IDrawObject> list_3 = null;
-		Task task = new Task(() =>
-		{
-			PleaseWaitDialog pleaseWaitDialog = new PleaseWaitDialog
-			{
-				ShowInTaskbar = false
-			};
-			Task task2 = new Task(() =>
-			{
-				list_3 = ErrorDisplayCommand.CorrectObjectsForCloseshape(list_2, 0.001);
-			});
-			Stopwatch stopwatch = Stopwatch.StartNew();
-			task2.Start();
-			while (task2.Status != TaskStatus.RanToCompletion && stopwatch.Elapsed.Seconds < 5)
-			{
-			}
-			task2.Wait();
-			pleaseWaitDialog.Close();
-		});
-		task.Start();
-		task.Wait();
-		if (list_3 != null && list_3.Count > 0)
-		{
-			return list_3;
 		}
 		return list_2;
 	}

@@ -4,11 +4,12 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -76,8 +77,8 @@ public class GenerateGCodeCommandV7 : GenerateFileBaseCommand
 			CamCanvas = (WPFCamCanvas)CurrentCanvas;
 			if (CamCanvas.ToolPath.Count < 2)
 			{
-				Window parentWindow = WPFCommon.GetParentWindow(CurrentCanvas);
-				Common.ShowMessage(parentWindow, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"), CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
+				DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"), CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			}
 			else if (ExportHelper.IsValidToExport(CamCanvas))
 			{
@@ -120,8 +121,8 @@ public class GenerateGCodeCommandV7 : GenerateFileBaseCommand
 				method_3(string_1, sheetInfo_0.ToolPath);
 			}
 		}, bool_0: true);
-		Window parentWindow = WPFCommon.GetParentWindow(CurrentCanvas);
-		Common.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+		Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
+		DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 	}
 
 	private void method_3(string string_3, ToolPath toolPath_0)

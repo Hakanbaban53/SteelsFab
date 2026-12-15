@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
@@ -11,6 +10,8 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CommonResources;
 using SteelsCAM.DrawingGeometry;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 internal class Class1542
 {
@@ -1109,7 +1110,7 @@ internal class Class1542
 			if (list2.Count > list5.Count)
 			{
 				camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects = list3;
-				Common.ShowMessage(CustomResourceManager.GetUIMessage("AUTO_COMMON_CUT_LEAD_GENERATION_FAILED"), CustomResourceManager.GetUIMessage("AUTO_COMMON_CUT_LEAD_GENERATION_CAPTION"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				Common.ShowMessage(CustomResourceManager.GetUIMessage("AUTO_COMMON_CUT_LEAD_GENERATION_FAILED"), CustomResourceManager.GetUIMessage("AUTO_COMMON_CUT_LEAD_GENERATION_CAPTION"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 				return null;
 			}
 			foreach (Class1548 item in list2)

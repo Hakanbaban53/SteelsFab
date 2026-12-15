@@ -5,7 +5,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Forms;
 using System.Windows.Media;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAMHelper;
@@ -13,6 +12,8 @@ using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ExceptionHandling;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.DrawingGeometry;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
 
@@ -2080,7 +2081,7 @@ public partial class ShapeHelper
 	{
 		if (wpfcadCanvas_0.DataModel.SelectedCount == 0)
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return false;
 		}
 		List<IDrawObject> list = new List<IDrawObject>(wpfcadCanvas_0.DataModel.SelectedObjects);
@@ -2095,25 +2096,25 @@ public partial class ShapeHelper
 				CAMShapeTool cAMShapeTool = new CAMShapeTool(closedShapes, MarkingHelper.GetMarkingShapes(wpfcadCanvas_0.DataModel.SelectedObjects.ToList()), OpenShapeHelper.GetOpenShapes(wpfcadCanvas_0.DataModel.SelectedObjects.ToList()), null, bool_0: true);
 				if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
 				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("SHAPE_IS_CLOSED"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+					Common.ShowMessage(CommonFunction.GetUIMessage("SHAPE_IS_CLOSED"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 					return true;
 				}
-				Common.ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				Common.ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				return false;
 			}
 			catch (CustomException ex)
 			{
 				_ = ex.Shapes;
-				Common.ShowMessage(ex.Message, CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				Common.ShowMessage(ex.Message, CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				return false;
 			}
 			catch (Exception)
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				Common.ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				return false;
 			}
 		}
-		Common.ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+		Common.ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		return false;
 	}
 

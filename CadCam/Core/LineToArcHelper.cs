@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Windows.Forms;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam;
@@ -35,7 +34,7 @@ public class LineToArcHelper
 		{
 			if (!(lineParameter_0.EndPoint == lineParameter_1.EndPoint))
 			{
-				MessageBox.Show(lineParameter_0.ToString() + "\n" + lineParameter_1.ToString() + "\nLine 1 and Line 2 above are not connected lines");
+				Common.ShowMessage(lineParameter_0.ToString() + "\n" + lineParameter_1.ToString() + "\nLine 1 and Line 2 above are not connected lines");
 				return result;
 			}
 			unitPoint_ = lineParameter_0.StartPoint;

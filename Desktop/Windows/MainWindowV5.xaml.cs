@@ -1468,10 +1468,8 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		InitializeComponent();
 		SetInterfaceCulture(Configuration.GetConfiguration().CurrentLanguage);
 		DialogHelper.ApplyLocalizedResources(this, "mainwindow");
-		cadCanvas.BeginInit();
-		camCanvas.BeginInit();
-		cadCanvas.EndInit();
-		camCanvas.EndInit();
+		cadCanvas.Initialize();
+		camCanvas.Initialize();
 		AddHandler(KeyDownEvent, HandleWorkspaceKeyDown, Avalonia.Interactivity.RoutingStrategies.Tunnel);
 		AddHandler(KeyUpEvent, HandleWorkspaceKeyUp, Avalonia.Interactivity.RoutingStrategies.Tunnel);
 		sideTools = new MainWindowSideTools();
@@ -1840,6 +1838,9 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 	private void HandleWorkspaceKeyDown(object sender, Avalonia.Input.KeyEventArgs e)
 	{
 		bool drawingHasFocus = DrawingHasFocus(e.Source);
+		if (drawingHasFocus)
+			(CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvasDx.CanvasD2D : camCanvasDx.CanvasD2D)
+				.InputModifiers = e.KeyModifiers;
 		bool isWindowShortcut = e.KeyModifiers.HasFlag(DrawingModifiers.Control)
 			|| e.Key is DrawingKey.F1 or DrawingKey.F4;
 		if (!drawingHasFocus && !isWindowShortcut)
@@ -1997,8 +1998,12 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 	private void HandleWorkspaceKeyUp(object sender, Avalonia.Input.KeyEventArgs e)
 	{
 		if (DrawingHasFocus(e.Source))
+		{
+			(CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvasDx.CanvasD2D : camCanvasDx.CanvasD2D)
+				.InputModifiers = e.KeyModifiers;
 			(CurrentAppMode == CommonEnums.eApplicationMode.CAD ? (WPFCommonCanvas)cadCanvas : camCanvas)
 				.HandleDrawingKeyUp(e.Key);
+		}
 	}
 
 	private void method_24()

@@ -6,7 +6,6 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
     <UseWPF>True</UseWPF>
-    <UseWindowsForms>True</UseWindowsForms>
   </PropertyGroup>
   <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0'">
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>

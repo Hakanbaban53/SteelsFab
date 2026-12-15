@@ -7,16 +7,14 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
-using Avalonia.Platform.Storage;
-using SteelsCAM.Appearance;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.DrawingGeometry;
-using DialogResult = System.Windows.Forms.DialogResult;
-using MessageBoxButtons = System.Windows.Forms.MessageBoxButtons;
-using MessageBoxIcon = System.Windows.Forms.MessageBoxIcon;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
@@ -45,7 +43,7 @@ public partial class FrmStockSheetSelection : Window
 
 	private string TextFor(string key) => (string)Resources[key];
 
-	private DialogResult ShowMessage(string message, string title, MessageBoxButtons buttons, MessageBoxIcon icon) =>
+	private MessageBoxResult ShowMessage(string message, string title, MessageBoxButtons buttons, MessageBoxIcon icon) =>
 		DialogHelper.ShowMessage(this, message, title, buttons, icon);
 
 	private void ThemeChanged(object sender, EventArgs args) => RefreshPreview();
@@ -118,21 +116,17 @@ public partial class FrmStockSheetSelection : Window
 		var configuration = Configuration.GetConfigurationCloned();
 		try
 		{
-			string directory = configuration.ExportDirectoryPath.Trim();
-			var start = Directory.Exists(directory)
-				? await StorageProvider.TryGetFolderFromPathAsync(new Uri(Path.GetFullPath(directory))) : null;
-			var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+			using var dialog = new SaveFileDialogWithPreview(CommonEnums.eApplicationMode.CAM, CommonEnums.FileExtension.EXCEL)
 			{
 				Title = TextFor("ExportExcel"),
-				SuggestedFileName = method_1(configuration),
-				SuggestedStartLocation = start,
-				DefaultExtension = "xlsx",
-				FileTypeChoices = [new FilePickerFileType("Excel (*.xlsx)") { Patterns = ["*.xlsx"] }],
-				ShowOverwritePrompt = true,
-			});
-			if (file?.TryGetLocalPath() is not { } path)
+				FileName = method_1(configuration),
+				InitialDirectory = configuration.ExportDirectoryPath.Trim(),
+				SelectPathOnly = true
+			};
+			if (!dialog.ShowForSave(this))
 				return;
 
+			string path = dialog.GetFilePath();
 			bool saved;
 			isExporting = true;
 			busyIndicator.IsVisible = true;
@@ -141,14 +135,14 @@ public partial class FrmStockSheetSelection : Window
 			saved = await Task.Run(() => new ExcelStockSheetReportHelper().CreateSheetPlan(path, entries, headers));
 			if (IsVisible)
 				ShowMessage(CommonFunction.GetUIMessage(saved ? "FILES_SAVED" : "OPERATION_FAILED"),
-					TextFor("ExportExcel"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+					TextFor("ExportExcel"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		}
 		catch (Exception error)
 		{
 			ExceptionHelper.LogError(error);
 			if (IsVisible)
 				ShowMessage(CommonFunction.GetUIMessage("OPERATION_FAILED"), TextFor("ExportExcel"),
-					MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+					MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		}
 		finally
 		{
@@ -229,7 +223,7 @@ public partial class FrmStockSheetSelection : Window
 		if (!method_3(machineMastersMachineNames, out bool_, out string_))
 		{
 			string uIMessage = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE");
-			ShowMessage(string.Format(uIMessage, SelectedStockSheetInfo.MachineName, SelectedStockSheetInfo.MachineId), CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			ShowMessage(string.Format(uIMessage, SelectedStockSheetInfo.MachineName, SelectedStockSheetInfo.MachineId), CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 			return false;
 		}
 		bool bool_2 = false;
@@ -238,7 +232,7 @@ public partial class FrmStockSheetSelection : Window
 		if (!method_4(materialMasterByMachineId, SelectedStockSheetInfo, out bool_2, out string_2))
 		{
 			string uIMessage2 = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE4");
-			ShowMessage(string.Format(uIMessage2, SelectedStockSheetInfo.MaterialName, SelectedStockSheetInfo.MachineName, SelectedStockSheetInfo.MachineId, SelectedStockSheetInfo.MaterialId), CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			ShowMessage(string.Format(uIMessage2, SelectedStockSheetInfo.MaterialName, SelectedStockSheetInfo.MachineName, SelectedStockSheetInfo.MachineId, SelectedStockSheetInfo.MaterialId), CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 			return false;
 		}
 		SelectedStockSheetInfo.method_0(materialMasterByMachineId);
@@ -266,8 +260,8 @@ public partial class FrmStockSheetSelection : Window
 				{
 					string_3 = string.Format(string.Concat(uIMessage3, "\n", uIMessage6, " : ", obj2, " : {0} \n\n", uIMessage7, " : ", obj2, " : {1} \n\n", uIMessage4, "\n", uIMessage5), string_2, SelectedStockSheetInfo.MaterialName);
 				}
-				DialogResult dialogResult = ShowMessage(string_3, CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-				if (dialogResult == DialogResult.No || dialogResult == DialogResult.Cancel)
+				MessageBoxResult dialogResult = ShowMessage(string_3, CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+				if (dialogResult == MessageBoxResult.No || dialogResult == MessageBoxResult.Cancel)
 				{
 					return false;
 				}
@@ -281,7 +275,7 @@ public partial class FrmStockSheetSelection : Window
 		if (!method_5(materialTypeNames, SelectedStockSheetInfo))
 		{
 			string uIMessage8 = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE5");
-			ShowMessage(string.Format(uIMessage8, SelectedStockSheetInfo.MaterialName, SelectedStockSheetInfo.MaterialThickness), CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			ShowMessage(string.Format(uIMessage8, SelectedStockSheetInfo.MaterialName, SelectedStockSheetInfo.MaterialThickness), CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 		}
 		SelectedStockSheetInfo.method_2(materialTypeNames);
 		return true;
@@ -342,7 +336,7 @@ public partial class FrmStockSheetSelection : Window
 		}
 		if (SelectedStockSheetInfo.MeasurementUnit != Configuration.GetConfiguration().MeasurementUnit)
 		{
-			ShowMessage(CommonFunction.GetUIMessage("STOCK_SHEET_DOES_NOT_MATCH_MEASUREMENT_UNIT"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			ShowMessage(CommonFunction.GetUIMessage("STOCK_SHEET_DOES_NOT_MATCH_MEASUREMENT_UNIT"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 		else if (!method_2())
 		{
@@ -350,15 +344,15 @@ public partial class FrmStockSheetSelection : Window
 		}
 		else if (bool_0)
 		{
-			switch (ShowMessage(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_SAVE_SHEET_CHANGES"), Title, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation))
+			switch (ShowMessage(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_SAVE_SHEET_CHANGES"), Title, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning))
 			{
-			case DialogResult.Yes:
+			case MessageBoxResult.Yes:
 				if (method_6())
 				{
 					Accept();
 				}
 				break;
-			case DialogResult.No:
+			case MessageBoxResult.No:
 				Accept();
 				break;
 			}
@@ -430,7 +424,7 @@ public partial class FrmStockSheetSelection : Window
 		int index = stockManager_0.StockSheetInfos.IndexOf(SelectedStockSheetInfo);
 		stockManager_0.StockSheetInfos[index] = SelectedStockSheetInfo;
 		stockManager_0.Save();
-		ShowMessage(CommonFunction.GetUIMessage("SHEET_INFO_SAVED"), Title, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+		ShowMessage(CommonFunction.GetUIMessage("SHEET_INFO_SAVED"), Title, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		return true;
 	}
 

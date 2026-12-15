@@ -4,11 +4,12 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -183,8 +184,8 @@ public class GenerateDXFCommand : BaseCommand
 			string string_3 = Path.Combine(string_2, $"{string_1}{int_0 + 1}.dxf");
 			method_2(string_3);
 		}, bool_0: true);
-		Window parentWindow = WPFCommon.GetParentWindow(CurrentCanvas);
-		Common.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+		Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
+		DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 	}
 
 	[Obsolete]

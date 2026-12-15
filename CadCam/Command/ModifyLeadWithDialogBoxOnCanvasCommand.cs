@@ -2,10 +2,12 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -276,8 +278,8 @@ public class ModifyLeadWithDialogBoxOnCanvasCommand : BaseCommand
 				return;
 			}
 		}
-		DialogResult dialogResult = Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.ContinueWithInvalidLead"), SteelsCAM.Localization.LocalizedText.Get("Cam.InvalidLead"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-		if (dialogResult == DialogResult.No)
+		MessageBoxResult dialogResult = Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.ContinueWithInvalidLead"), SteelsCAM.Localization.LocalizedText.Get("Cam.InvalidLead"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+		if (dialogResult == MessageBoxResult.No)
 		{
 			leadPoint_0 = leadPoint_1;
 		}

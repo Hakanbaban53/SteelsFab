@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.Directx2D;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -51,7 +52,7 @@ public class ConvertToArcsCommand : BaseCommand
 
 		public void method_1()
 		{
-			Common.ShowMessage(convertToArcsCommand_0.ParentWindow, string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_0, convertToArcsCommand_0.int_1) + Environment.NewLine + Environment.NewLine + string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_ARCS"), int_1) + Environment.NewLine + string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_LINES"), int_2), CommonFunction.GetUIMessage("CONVERT_TO_ARCS"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(convertToArcsCommand_0.ParentWindow, string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_0, convertToArcsCommand_0.int_1) + Environment.NewLine + Environment.NewLine + string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_ARCS"), int_1) + Environment.NewLine + string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_LINES"), int_2), CommonFunction.GetUIMessage("CONVERT_TO_ARCS"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		}
 	}
 
@@ -158,7 +159,7 @@ public class ConvertToArcsCommand : BaseCommand
 		}
 	}
 
-	private Window window_0;
+	private Avalonia.Controls.Window window_0;
 
 	public DelUpdateCount UpdateContourAndNodeCount;
 
@@ -219,7 +220,7 @@ public class ConvertToArcsCommand : BaseCommand
 	[CompilerGenerated]
 	private static Predicate<IDrawObject> predicate_1;
 
-	private Window ParentWindow
+	private Avalonia.Controls.Window ParentWindow
 	{
 		get
 		{
@@ -406,7 +407,7 @@ public class ConvertToArcsCommand : BaseCommand
 		CurrentCanvas.DoInvalidate();
 		CurrentCanvas.Dispatcher.EnsureUIThread(() =>
 		{
-			Common.ShowMessage(ParentWindow, string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_0, this.int_1) + Environment.NewLine + Environment.NewLine + string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_ARCS"), int_1) + Environment.NewLine + string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_LINES"), int_2), CommonFunction.GetUIMessage("CONVERT_TO_ARCS"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(ParentWindow, string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_0, this.int_1) + Environment.NewLine + Environment.NewLine + string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_ARCS"), int_1) + Environment.NewLine + string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_LINES"), int_2), CommonFunction.GetUIMessage("CONVERT_TO_ARCS"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		});
 	}
 

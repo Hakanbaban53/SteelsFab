@@ -25,8 +25,6 @@ public sealed class App : Application
 	{
 		AppDomain.CurrentDomain.UnhandledException += (_, e) => ExceptionHelper.LogError(e.ExceptionObject as Exception);
 		TaskScheduler.UnobservedTaskException += (_, e) => ExceptionHelper.LogError(e.Exception);
-		System.Windows.Forms.Application.EnableVisualStyles();
-		System.Windows.Forms.Application.SetCompatibleTextRenderingDefault(false);
 
 		try
 		{
@@ -125,7 +123,7 @@ public sealed class App : Application
 		if (language != null)
 		{
 			CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
-			System.Windows.Forms.Application.CurrentInputLanguage = System.Windows.Forms.InputLanguage.FromCulture(CultureInfo.CurrentUICulture);
+			WindowsInputLanguage.Apply(CultureInfo.CurrentUICulture);
 		}
 	}
 

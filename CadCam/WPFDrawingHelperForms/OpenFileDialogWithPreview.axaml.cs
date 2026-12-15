@@ -8,6 +8,8 @@ using Avalonia.Interactivity;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.Localization;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
@@ -31,7 +33,7 @@ public partial class OpenFileDialogWithPreview : Window, IDisposable
 	}
 
 	public OpenFileDialogWithPreview(params CommonEnums.FileExtension[] extensions)
-		: this(null, false, extensions)
+		: this(canvas: null, fileSystemOnly: false, extensions)
 	{
 	}
 
@@ -40,11 +42,11 @@ public partial class OpenFileDialogWithPreview : Window, IDisposable
 	{
 	}
 
-	internal OpenFileDialogWithPreview(string directory, params CommonEnums.FileExtension[] extensions)
-		: this(null, true, extensions)
+	internal OpenFileDialogWithPreview(string directory, bool allowMultiple, params CommonEnums.FileExtension[] extensions)
+		: this(canvas: null, fileSystemOnly: true, extensions)
 	{
 		initialDirectory = directory;
-		wPFExplorerTree1.SetSelectionMode(SelectionMode.Single);
+		wPFExplorerTree1.SetSelectionMode(allowMultiple ? SelectionMode.Multiple : SelectionMode.Single);
 		wPFExplorerTree1.OpenPath = OpenTypedFile;
 	}
 
@@ -116,7 +118,7 @@ public partial class OpenFileDialogWithPreview : Window, IDisposable
 			.Any(pattern => string.Equals(pattern.TrimStart('*'), extension, StringComparison.OrdinalIgnoreCase)))
 		{
 			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("INVALID_OPERATION"), Title,
-				System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Warning);
+				MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 			return true;
 		}
 		path = Path.GetFullPath(path);

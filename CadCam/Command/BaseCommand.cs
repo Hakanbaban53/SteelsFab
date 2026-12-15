@@ -186,18 +186,7 @@ public abstract class BaseCommand : ICommand
 	{
 	}
 
-	protected Window GetParentWindow()
-	{
-		if (CurrentCanvas == null)
-		{
-			return null;
-		}
-		return CurrentCanvas.Type switch
-		{
-			CommonEnums.CanvasType.CAD or CommonEnums.CanvasType.CAM => WPFCommon.GetParentWindow(CurrentCanvas),
-			_ => null, 
-		};
-	}
+	protected Avalonia.Controls.Window GetParentWindow() => CurrentCanvas?.GetOwnerWindow();
 
 	public virtual void ShowCommandStatus()
 	{

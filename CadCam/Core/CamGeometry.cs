@@ -369,10 +369,10 @@ public class CamGeometry
 	private void DrawBevelFaces(DrawingContext context)
 	{
 		var baseColor = ((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(CamShape.DrawingFillColor)).ToDrawingColor();
-		var light = System.Windows.Forms.ControlPaint.Light(baseColor);
-		var lighter = System.Windows.Forms.ControlPaint.Light(light);
-		var paler = System.Windows.Forms.ControlPaint.Light(lighter);
-		var palest = System.Windows.Forms.ControlPaint.Light(paler);
+		var light = DisplayColors.LightenPartFill(baseColor);
+		var lighter = DisplayColors.LightenPartFill(light);
+		var paler = DisplayColors.LightenPartFill(lighter);
+		var palest = DisplayColors.LightenPartFill(paler);
 		if (CamShape.CAMShapeParam.ClosedShapeOuterLayer.IsCircle)
 		{
 			Draw(context, CloseShape, fill: Gradient(light, baseColor));

@@ -1,8 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <AssemblyName>SteelsCAM.CommonResources</AssemblyName>
-    <TargetFrameworks>net11.0</TargetFrameworks>
-    <TargetFrameworks Condition="'$(BuildWindowsDesktopTargets)' == 'true'">net11.0-windows;net11.0</TargetFrameworks>
+    <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
   <PropertyGroup>
     <LangVersion>12.0</LangVersion>
@@ -11,9 +10,6 @@
   </PropertyGroup>
   <PropertyGroup>
     <RootNamespace />
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
-    <UseWindowsForms>true</UseWindowsForms>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\Localization\SteelsCAM.Localization.csproj" />

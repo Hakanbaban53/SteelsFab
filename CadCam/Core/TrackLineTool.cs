@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Forms;
+using Avalonia.Input;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -252,7 +252,7 @@ public partial class TrackLineTool : LineTool
 		{
 			return false;
 		}
-		if (Control.ModifierKeys != Keys.Control)
+		if (wpfcadCanvas_0.InputModifiers != KeyModifiers.Control)
 		{
 			return false;
 		}

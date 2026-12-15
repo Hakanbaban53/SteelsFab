@@ -3,9 +3,9 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using SteelsCAM.Appearance;
 using SteelsCAM.CadCam.Command;
-using WinForms = System.Windows.Forms;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
@@ -62,7 +62,7 @@ public partial class FrmDeleteBevelInputDialog : Window
 			if (kerf < 0.0)
 			{
 				DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"),
-					CommonFunction.GetUIMessage("BEVEL"), WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Exclamation);
+					CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 				return;
 			}
 		}
@@ -72,7 +72,7 @@ public partial class FrmDeleteBevelInputDialog : Window
 			if (kerf2 < 0.0)
 			{
 				DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"),
-					CommonFunction.GetUIMessage("BEVEL"), WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Exclamation);
+					CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 				return;
 			}
 		}

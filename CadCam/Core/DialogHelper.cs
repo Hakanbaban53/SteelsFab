@@ -1,12 +1,5 @@
-using System;
-using System.Runtime.InteropServices;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Threading;
-using SteelsCAM.Appearance;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
-using WinForms = System.Windows.Forms;
 
 namespace SteelsCAM.CadCam;
 
@@ -45,121 +38,10 @@ public partial class DialogHelper
 		return frmInputDialogV.Accepted ? gparam_0 : null;
 	}
 
-	internal static WinForms.DialogResult ShowMessage(Avalonia.Controls.Window owner, string text, string title,
-		WinForms.MessageBoxButtons buttons, WinForms.MessageBoxIcon icon)
-	{
-		if (!Dispatcher.UIThread.CheckAccess())
-			return Dispatcher.UIThread.Invoke(() => ShowMessage(owner, text, title, buttons, icon));
-
-		CommonEnums.MessageBoxButtons? dialogButtons = buttons switch
-		{
-			WinForms.MessageBoxButtons.OK => CommonEnums.MessageBoxButtons.Ok,
-			WinForms.MessageBoxButtons.OKCancel => CommonEnums.MessageBoxButtons.OkCancel,
-			WinForms.MessageBoxButtons.YesNo => CommonEnums.MessageBoxButtons.YesNo,
-			WinForms.MessageBoxButtons.YesNoCancel => CommonEnums.MessageBoxButtons.YesNoCancel,
-			_ => null
-		};
-		if (dialogButtons == null)
-			return NativeDialogs.Show(owner.TryGetPlatformHandle()?.Handle ?? IntPtr.Zero, text, title, buttons, icon);
-
-		var dialogIcon = icon switch
-		{
-			WinForms.MessageBoxIcon.Information => CommonEnums.MessageBoxIcon.Information,
-			WinForms.MessageBoxIcon.Question => CommonEnums.MessageBoxIcon.Question,
-			WinForms.MessageBoxIcon.Warning => CommonEnums.MessageBoxIcon.Warning,
-			WinForms.MessageBoxIcon.Error => CommonEnums.MessageBoxIcon.Error,
-			_ => CommonEnums.MessageBoxIcon.None
-		};
-		return ShowMessage(owner, text, title, dialogButtons.Value, dialogIcon) switch
-		{
-			CommonEnums.MessageBoxResult.Ok => WinForms.DialogResult.OK,
-			CommonEnums.MessageBoxResult.Yes => WinForms.DialogResult.Yes,
-			CommonEnums.MessageBoxResult.No => WinForms.DialogResult.No,
-			_ => WinForms.DialogResult.Cancel
-		};
-	}
-
 	internal static Task<string> SelectDirectoryAsync(Avalonia.Controls.Window owner, string title,
 		string initialDirectory, bool allowNewFolder = true)
 	{
 		var dialog = new FolderSelectionDialog(title, initialDirectory, allowNewFolder);
 		return dialog.ShowDialog<string>(owner);
 	}
-
-	public static void ShowAvaloniaDialog(System.Windows.Window owner, Avalonia.Controls.Window dialog)
-	{
-		if (owner == null && ApplicationExtensions.BaseOwner is { IsVisible: true } main)
-		{
-			ShowOwnedAvaloniaDialog(main, dialog);
-			return;
-		}
-		var ownerHandle = owner == null ? IntPtr.Zero : AttachAvaloniaOwner(owner, dialog);
-		var frame = new DispatcherFrame();
-		void EndFrameOnClose(object sender, EventArgs e) => frame.Continue = false;
-		void EndFrameOnHide(object sender, AvaloniaPropertyChangedEventArgs e)
-		{
-			if (e.Property == Avalonia.Controls.Window.IsVisibleProperty && !dialog.IsVisible)
-				frame.Continue = false;
-		}
-		dialog.Closed += EndFrameOnClose;
-		dialog.PropertyChanged += EndFrameOnHide;
-
-		bool restoreOwner = ownerHandle != IntPtr.Zero && !EnableWindow(ownerHandle, false);
-		try
-		{
-			dialog.Show();
-			if (dialog.IsVisible)
-				Dispatcher.UIThread.PushFrame(frame);
-		}
-		finally
-		{
-			dialog.Closed -= EndFrameOnClose;
-			dialog.PropertyChanged -= EndFrameOnHide;
-			if (restoreOwner)
-				EnableWindow(ownerHandle, true);
-			owner?.Activate();
-		}
-	}
-
-	internal static void ShowAvaloniaWindow(System.Windows.Window owner, Avalonia.Controls.Window window)
-	{
-		if (owner == null && ApplicationExtensions.BaseOwner is { IsVisible: true } main)
-		{
-			window.Show(main);
-			return;
-		}
-		if (owner != null)
-		{
-			AttachAvaloniaOwner(owner, window);
-			void CloseWindow(object sender, EventArgs args) => window.Close();
-			owner.Closed += CloseWindow;
-			window.Closed += (_, _) => owner.Closed -= CloseWindow;
-		}
-		window.Show();
-	}
-
-	private static nint AttachAvaloniaOwner(System.Windows.Window owner, Avalonia.Controls.Window window)
-	{
-		var ownerHandle = new System.Windows.Interop.WindowInteropHelper(owner).Handle;
-		SetWindowLongPtr(window.TryGetPlatformHandle().Handle, -8, ownerHandle); // GWLP_HWNDPARENT
-		if (window.WindowStartupLocation == Avalonia.Controls.WindowStartupLocation.CenterOwner)
-		{
-			void CenterOnOwner(object sender, EventArgs e)
-			{
-				window.Opened -= CenterOnOwner;
-				var center = owner.PointToScreen(new System.Windows.Point(owner.ActualWidth / 2, owner.ActualHeight / 2));
-				window.Position = new PixelPoint((int)(center.X - window.Bounds.Width * window.RenderScaling / 2),
-					(int)(center.Y - window.Bounds.Height * window.RenderScaling / 2));
-			}
-			window.Opened += CenterOnOwner;
-		}
-		return ownerHandle;
-	}
-
-	[DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")]
-	private static extern nint SetWindowLongPtr(nint window, int index, nint value);
-
-	[DllImport("user32.dll")]
-	[return: MarshalAs(UnmanagedType.Bool)]
-	private static extern bool EnableWindow(nint window, [MarshalAs(UnmanagedType.Bool)] bool enable);
 }

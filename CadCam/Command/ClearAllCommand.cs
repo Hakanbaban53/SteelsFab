@@ -1,7 +1,9 @@
 using System;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.WPFCanvas;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -26,8 +28,8 @@ public class ClearAllCommand : BaseCommand
 
 	private void method_0()
 	{
-		DialogResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("WANT_TO_REMOVE_ALL_OBJECTS"), CommonFunction.GetUIMessage("CLEAR_ALL"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-		if (dialogResult == DialogResult.No)
+		MessageBoxResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("WANT_TO_REMOVE_ALL_OBJECTS"), CommonFunction.GetUIMessage("CLEAR_ALL"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+		if (dialogResult == MessageBoxResult.No)
 		{
 			CurrentCanvas.SetCommand(new NoneCommand());
 			return;

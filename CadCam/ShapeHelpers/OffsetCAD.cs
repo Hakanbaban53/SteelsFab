@@ -2,9 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.WPFCanvas;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
 
@@ -163,7 +164,7 @@ public class OffsetCAD
 		}
 		if (camshapeTool_0 == null)
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
 		CAMShapeTool cAMShapeTool = smethod_1(camshapeTool_0, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, out var bool_);
@@ -190,7 +191,7 @@ public class OffsetCAD
 		CAMShapeTool cAMShapeTool = wpfcommonCanvas_0.CreateCAMShape();
 		if (cAMShapeTool == null)
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
 		CAMShapeTool cAMShapeTool2 = smethod_1(cAMShapeTool, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, out var bool_);

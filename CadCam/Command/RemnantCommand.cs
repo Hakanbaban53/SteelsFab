@@ -3,13 +3,15 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
 using SteelsCAM.DrawingGeometry;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -569,8 +571,8 @@ public class RemnantCommand : BaseCommand
 		{
 			if (camCanvas.RemnantShapes.Any((RemnantTool remnantTool_0) => !remnantTool_0.IsValidRemnant))
 			{
-				DialogResult dialogResult = Common.ShowMessage(string.Format("{0} {1}", CommonFunction.GetUIMessage("INVALID_REMNANT_EXIST_ON_SHEET"), CommonFunction.GetUIMessage("DO_YOU_WANT_TO_CONTINUE")), CommonFunction.GetUIMessage("REMNANT"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-				if (dialogResult != DialogResult.Yes)
+				MessageBoxResult dialogResult = Common.ShowMessage(string.Format("{0} {1}", CommonFunction.GetUIMessage("INVALID_REMNANT_EXIST_ON_SHEET"), CommonFunction.GetUIMessage("DO_YOU_WANT_TO_CONTINUE")), CommonFunction.GetUIMessage("REMNANT"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+				if (dialogResult != MessageBoxResult.Yes)
 				{
 					return;
 				}
@@ -579,7 +581,7 @@ public class RemnantCommand : BaseCommand
 			StockHelper.DummyUsedSheetInfo dummyUsedSheetInfo = StockHelper.smethod_7(camCanvas);
 			if (dummyUsedSheetInfo == null)
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				Common.ShowMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				return;
 			}
 			updateSheetStock = false;
@@ -598,7 +600,7 @@ public class RemnantCommand : BaseCommand
 		}
 		else
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("REMNANT_IS_REQUIRED"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(CommonFunction.GetUIMessage("REMNANT_IS_REQUIRED"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 	}
 
@@ -614,7 +616,7 @@ public class RemnantCommand : BaseCommand
 			Common.ShowMessage(CommonFunction.GetUIMessage("REMAINING_SHEET_SAVED_TO_STOCK"));
 			return true;
 		}
-		Common.ShowMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+		Common.ShowMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		return false;
 	}
 

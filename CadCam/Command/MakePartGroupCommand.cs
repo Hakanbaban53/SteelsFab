@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.WPFCanvas;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -17,14 +18,14 @@ public class MakePartGroupCommand : BaseCommand
 		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
 		if (wPFCamCanvas.DataModel.SelectedCount == 0)
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			new NoneCommand().Execute();
 			return;
 		}
 		List<CAMShapeTool> list = wPFCamCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().ToList();
 		if (!PartPanelHelper.IsValidShapesGrouping(list, wPFCamCanvas))
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("INSUFFICIENT_GROUPING_PARTS"), CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(CommonFunction.GetUIMessage("INSUFFICIENT_GROUPING_PARTS"), CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			new NoneCommand().Execute();
 			return;
 		}

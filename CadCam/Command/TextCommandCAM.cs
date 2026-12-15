@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -11,6 +10,9 @@ using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
 using SteelsCAM.DrawingGeometry;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -541,7 +543,7 @@ public class TextCommandCAM : BaseCommand
 		{
 			if (wPFCamCanvas.DataModel.SelectedCount == 0 && (wPFCamCanvas.RemnantShapes.IsNullOrEmpty() || wPFCamCanvas.RemnantShapes.Where((RemnantTool remnantTool_0) => remnantTool_0.IsValidRemnant).ToList().IsNullOrEmpty()))
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				CurrentCanvas.SetCommand(new SelectCommand());
 				return false;
 			}
@@ -578,7 +580,7 @@ public class TextCommandCAM : BaseCommand
 			}
 			if (!(cAMShapeTool.ShapeParam as CAMShapeParameter).ClosedShapeOuterLayer.IsPointInsideUsingWpfGeometry(unitPoint))
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("MARKING_OUT_OF_SHAPE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				Common.ShowMessage(CommonFunction.GetUIMessage("MARKING_OUT_OF_SHAPE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				return;
 			}
 			TextToolInputData textToolInputData = (TextToolInputData)InputParam;
@@ -741,7 +743,7 @@ public class TextCommandCAM : BaseCommand
 				if (!method_2(wpfcamCanvas_0, list, out markingFailtype_) && markingFailtype_ != MarkingFailtype.None)
 				{
 					string string_ = ((markingFailtype_ == MarkingFailtype.MarkingTextFailed) ? CommonFunction.GetUIMessage("REMNANT_MARKING_NOT_ALLOW") : CommonFunction.GetUIMessage("MARKING_OUT_OF_REMNANT"));
-					Common.ShowMessage(string_, CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+					Common.ShowMessage(string_, CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 					list.ToList();
 					list.Clear();
 					ShowCommandStatus(CommandEnums.CommandStatusExtended.OperationFailed);
@@ -929,7 +931,7 @@ public class TextCommandCAM : BaseCommand
 			{
 				if (markingFailtype_0 == MarkingFailtype.MarkingShapeIsBigger)
 				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("MARKING_NOTFIT"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+					Common.ShowMessage(CommonFunction.GetUIMessage("MARKING_NOTFIT"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 					List<CloseShapeTool> list_2 = list_0.ToList();
 					camshapeTool_0.CAMShapeParam.MarkingShapes.RemoveAll((CloseShapeTool closeShapeTool_0) => list_2.Any((CloseShapeTool closeShapeTool) => closeShapeTool.Id == closeShapeTool_0.Id));
 					list_0.Clear();
@@ -938,8 +940,8 @@ public class TextCommandCAM : BaseCommand
 				}
 				if (markingFailtype_0 == MarkingFailtype.MarkingShapeInterSectWithHole)
 				{
-					DialogResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("MARKING_INTERSECT_HOLE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
-					if (dialogResult == DialogResult.Cancel)
+					MessageBoxResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("MARKING_INTERSECT_HOLE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.OkCancel, MessageBoxIcon.Warning);
+					if (dialogResult == MessageBoxResult.Cancel)
 					{
 						List<CloseShapeTool> list_3 = list_0.ToList();
 						camshapeTool_0.CAMShapeParam.MarkingShapes.RemoveAll((CloseShapeTool closeShapeTool_0) => list_3.Any((CloseShapeTool closeShapeTool) => closeShapeTool.Id == closeShapeTool_0.Id));
@@ -949,7 +951,7 @@ public class TextCommandCAM : BaseCommand
 				}
 				else if (markingFailtype_0 == MarkingFailtype.MarkingShapeIsOutOfShape)
 				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("MARKING_OUT_OF_SHAPE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+					Common.ShowMessage(CommonFunction.GetUIMessage("MARKING_OUT_OF_SHAPE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 					List<CloseShapeTool> list_4 = list_0.ToList();
 					camshapeTool_0.CAMShapeParam.MarkingShapes.RemoveAll((CloseShapeTool closeShapeTool_0) => list_4.Any((CloseShapeTool closeShapeTool) => closeShapeTool.Id == closeShapeTool_0.Id));
 					list_0.Clear();
@@ -1004,7 +1006,7 @@ public class TextCommandCAM : BaseCommand
 				camshapeTool_0.RotateShape(num, camshapeTool_0.CenterOfGravityPoint);
 				if (markingFailtype_0 == MarkingFailtype.MarkingShapeIsBigger)
 				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("MARKING_NOTFIT"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+					Common.ShowMessage(CommonFunction.GetUIMessage("MARKING_NOTFIT"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 					List<CloseShapeTool> list_2 = list_0.ToList();
 					camshapeTool_0.CAMShapeParam.MarkingShapes.RemoveAll((CloseShapeTool closeShapeTool_0) => list_2.Any((CloseShapeTool closeShapeTool) => closeShapeTool.Id == closeShapeTool_0.Id));
 					list_0.Clear();
@@ -1013,8 +1015,8 @@ public class TextCommandCAM : BaseCommand
 				}
 				if (markingFailtype_0 == MarkingFailtype.MarkingShapeInterSectWithHole)
 				{
-					DialogResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("MARKING_INTERSECT_HOLE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
-					if (dialogResult == DialogResult.Cancel)
+					MessageBoxResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("MARKING_INTERSECT_HOLE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.OkCancel, MessageBoxIcon.Warning);
+					if (dialogResult == MessageBoxResult.Cancel)
 					{
 						List<CloseShapeTool> list_3 = list_0.ToList();
 						camshapeTool_0.CAMShapeParam.MarkingShapes.RemoveAll((CloseShapeTool closeShapeTool_0) => list_3.Any((CloseShapeTool closeShapeTool) => closeShapeTool.Id == closeShapeTool_0.Id));
@@ -1024,7 +1026,7 @@ public class TextCommandCAM : BaseCommand
 				}
 				else if (markingFailtype_0 == MarkingFailtype.MarkingShapeIsOutOfShape)
 				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("MARKING_OUT_OF_SHAPE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+					Common.ShowMessage(CommonFunction.GetUIMessage("MARKING_OUT_OF_SHAPE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 					List<CloseShapeTool> list_4 = list_0.ToList();
 					camshapeTool_0.CAMShapeParam.MarkingShapes.RemoveAll((CloseShapeTool closeShapeTool_0) => list_4.Any((CloseShapeTool closeShapeTool) => closeShapeTool.Id == closeShapeTool_0.Id));
 					list_0.Clear();

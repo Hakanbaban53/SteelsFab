@@ -5,9 +5,9 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows;
-using System.Windows.Forms;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 
@@ -1098,7 +1098,7 @@ public static class Display
 		pen_5 = null;
 		pen_6 = null;
 		mFillBrushEven = System.Windows.Media.Brushes.LightPink;
-		mFillBrushOdd = new SolidColorBrush(ControlPaint.Light(System.Windows.Media.Brushes.LightPink.Color.ToDrawingColor()).ToMediaColor());
+		mFillBrushOdd = new SolidColorBrush(DisplayColors.LightenPartFill(System.Drawing.Color.LightPink).ToMediaColor());
 		DrawingVisual drawingVisual = new DrawingVisual();
 		DisplayDrawingContext = drawingVisual.RenderOpen();
 		ResetDrawingColors();

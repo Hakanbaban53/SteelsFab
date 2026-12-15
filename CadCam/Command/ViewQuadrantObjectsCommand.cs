@@ -1,9 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -30,7 +31,7 @@ public class ViewQuadrantObjectsCommand : BaseCommand
 	{
 		if (CurrentCanvas == null)
 		{
-			Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cad.CanvasNotFound"), SteelsCAM.Localization.LocalizedText.Get("Cad.QuadrantObjects"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cad.CanvasNotFound"), SteelsCAM.Localization.LocalizedText.Get("Cad.QuadrantObjects"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return false;
 		}
 		return true;
@@ -61,7 +62,7 @@ public class ViewQuadrantObjectsCommand : BaseCommand
 		{
 			if (quadrant_0 == null)
 			{
-				Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cad.QuadrantNotFound"), SteelsCAM.Localization.LocalizedText.Get("Cad.QuadrantObjects"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cad.QuadrantNotFound"), SteelsCAM.Localization.LocalizedText.Get("Cad.QuadrantObjects"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				return;
 			}
 			FrmQuadrantObjectsViewer frmQuadrantObjectsViewer = new FrmQuadrantObjectsViewer(method_3());

@@ -36,16 +36,21 @@ public partial class DialogHelper
 		if (!Dispatcher.UIThread.CheckAccess())
 			return Dispatcher.UIThread.Invoke(() => ShowMessage(owner, text, title, buttons, icon));
 
+		var dialog = new FrmMessageBoxExtended(text, title ?? ProductIdentity.Name, buttons, icon);
+		ApplyDialogResources(dialog);
+		ShowAvaloniaDialog(owner, dialog);
+		return dialog.Outcome;
+	}
+
+	public static void ShowAvaloniaDialog(Window owner, Window dialog)
+	{
 		if (owner is not { IsVisible: true }
 			&& Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
 		{
 			owner = desktop.Windows.FirstOrDefault(window => window.IsActive && window.IsVisible) ?? desktop.MainWindow;
 		}
 
-		var dialog = new FrmMessageBoxExtended(text, title ?? ProductIdentity.Name, buttons, icon);
-		ApplyDialogResources(dialog);
 		ShowOwnedAvaloniaDialog(owner is { IsVisible: true } ? owner : null, dialog);
-		return dialog.Outcome;
 	}
 
 	internal static void ShowOwnedAvaloniaDialog(Window owner, Window dialog, bool allowHide = false)

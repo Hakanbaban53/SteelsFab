@@ -5,11 +5,12 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Windows;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -238,12 +239,12 @@ public class SaveFileCommandV7 : BaseCommand
 		}
 		catch (IOException ex)
 		{
-			Common.ShowMessageRemoveInFuture(ex.Message, "EXPORT_ERROR", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(ex.Message, "EXPORT_ERROR", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 		catch (Exception ex2)
 		{
 			ExceptionHelper.LogError(ex2);
-			Common.ShowMessageRemoveInFuture(ex2.Message, "EXPORT_ERROR", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(ex2.Message, "EXPORT_ERROR", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 		finally
 		{
@@ -299,13 +300,13 @@ public class SaveFileCommandV7 : BaseCommand
 		StringBuilder stringBuilder = new StringBuilder();
 		stringBuilder.AppendLine(fileName + " " + saveFileDialogWithPreview_0.ResourceText("FileAlreadyExists"));
 		stringBuilder.AppendLine(saveFileDialogWithPreview_0.ResourceText("DoYouWantToReplaceIt"));
-		DialogResult dialogResult = DialogHelper.ShowMessage(saveFileDialogWithPreview_0, stringBuilder.ToString(), saveFileDialogWithPreview_0.ResourceText("ConfirmSave"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-		if (dialogResult == DialogResult.Yes)
+		MessageBoxResult dialogResult = DialogHelper.ShowMessage(saveFileDialogWithPreview_0, stringBuilder.ToString(), saveFileDialogWithPreview_0.ResourceText("ConfirmSave"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+		if (dialogResult == MessageBoxResult.Yes)
 		{
 			return true;
 		}
 		dialogResult = DialogHelper.ShowMessage(saveFileDialogWithPreview_0, saveFileDialogWithPreview_0.ResourceText("AddNumberCounterForFileName"), saveFileDialogWithPreview_0.ResourceText("ConfirmSave"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-		if (dialogResult == DialogResult.No)
+		if (dialogResult == MessageBoxResult.No)
 		{
 			return false;
 		}

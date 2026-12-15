@@ -15,6 +15,8 @@ using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CommonResources;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Localization;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
@@ -848,7 +850,7 @@ public partial class UcPipeOptionDialog : UserControl, INotifyPropertyChanged
 	{
 		if (TopLevel.GetTopLevel(this) is Window owner)
 			DialogHelper.ShowMessage(owner, $"{Resources[key]} {Resources["Required"]}", CommonFunction.GetUIMessage("Warning"),
-				System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Hand);
+				MessageBoxButtons.Ok, MessageBoxIcon.Error);
 	}
 
 	private void method_9()

@@ -655,7 +655,10 @@ public class CommonEnums
 		IMAGE,
 		PIPE,
 		NC,
-		LXD
+		LXD,
+		LegacyCca,
+		Zip,
+		LogoImage
 	}
 
 	public enum CursorType
@@ -667,7 +670,8 @@ public class CommonEnums
 		Rotate,
 		HourGlass,
 		DefaultArrow,
-		Blank
+		Blank,
+		Hand
 	}
 
 	public enum SnapPointType

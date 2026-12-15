@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.UndoRedo;
-using ProtoBuf;
 
 namespace SteelsCAM.CadCam;
 
@@ -250,7 +249,10 @@ public partial class DrawingLayer : ICanvasLayer
 	{
 		if (_CanUpdate)
 		{
-			RTree.Clear();
+			if (_RTree == null)
+				_RTree = new RTree();
+			else
+				_RTree.Clear();
 		}
 	}
 

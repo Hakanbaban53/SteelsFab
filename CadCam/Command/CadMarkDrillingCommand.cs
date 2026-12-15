@@ -2,9 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -110,14 +111,14 @@ public class CadMarkDrillingCommand : CadMarkingCommand
 			select circleTool_0).ToList();
 		if (list.IsNullOrEmpty())
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			Common.ShowMessage(CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			return;
 		}
 		List<IDrawObject> source = CurrentCanvas.DataModel.ActiveDrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.IsMarkingCommandApplied).ToList();
 		List<PointTool> list2 = source.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Point && idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking).Cast<PointTool>().ToList();
 		if (list2.IsNullOrEmpty())
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			Common.ShowMessage(CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			return;
 		}
 		List<IDrawObject> list3 = new List<IDrawObject>();
@@ -133,7 +134,7 @@ public class CadMarkDrillingCommand : CadMarkingCommand
 		}
 		if (list3.IsNullOrEmpty())
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			Common.ShowMessage(CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		}
 		else
 		{
@@ -149,7 +150,7 @@ public class CadMarkDrillingCommand : CadMarkingCommand
 			select circleTool_0).ToList();
 		if (list.IsNullOrEmpty())
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			Common.ShowMessage(CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			return;
 		}
 		List<IDrawObject> source = CurrentCanvas.DataModel.ActiveDrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.IsMarkingCommandApplied).ToList();
@@ -196,7 +197,7 @@ public class CadMarkDrillingCommand : CadMarkingCommand
 		}
 		if (list.IsNullOrEmpty())
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			Common.ShowMessage(CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			return;
 		}
 		List<CircleTool> list4 = list.Where((CircleTool circleTool_0) => circleTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking).ToList();
@@ -205,7 +206,7 @@ public class CadMarkDrillingCommand : CadMarkingCommand
 			list.RemoveAll((CircleTool circleTool_0) => circleTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking);
 			if (list.IsNullOrEmpty())
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				Common.ShowMessage(CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 				return;
 			}
 		}

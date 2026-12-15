@@ -2,10 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -153,7 +154,7 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 				}
 				if (selectedLeadPoint == null || selectedLeadPoint.OriginalLeadPoint == null)
 				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("SHAPE_HAS_NO_LEAD"), CommonFunction.GetUIMessage("GENERATE_TOOLPATH"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+					Common.ShowMessage(CommonFunction.GetUIMessage("SHAPE_HAS_NO_LEAD"), CommonFunction.GetUIMessage("GENERATE_TOOLPATH"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 					CurrentCanvas.SetCommand(new NoneCommand());
 					return;
 				}
@@ -167,7 +168,7 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 				SelectedLeadPoint leadPointBasedOnLeadDrawingObjects = LeadSelectionHelper.GetLeadPointBasedOnLeadDrawingObjects(wPFCamCanvas, unitPoint_1);
 				if (leadPointBasedOnLeadDrawingObjects == null)
 				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("SHAPE_HAS_NO_LEAD"), CommonFunction.GetUIMessage("GENERATE_TOOLPATH"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+					Common.ShowMessage(CommonFunction.GetUIMessage("SHAPE_HAS_NO_LEAD"), CommonFunction.GetUIMessage("GENERATE_TOOLPATH"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 					CurrentCanvas.SetCommand(new NoneCommand());
 					return;
 				}
@@ -349,7 +350,7 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 		}
 		catch (Exception exception_)
 		{
-			Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.CuttingDirectionChangeFailed"), SteelsCAM.Localization.LocalizedText.Get("Common.OperationFailed"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.CuttingDirectionChangeFailed"), SteelsCAM.Localization.LocalizedText.Get("Common.OperationFailed"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			ExceptionHelper.LogError(exception_);
 		}
 	}

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using System.Windows.Media;
+using Avalonia.Input;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
@@ -206,7 +206,7 @@ public class SelectCommand : BaseCommand
 		}
 		if (!flag2)
 		{
-			if (CurrentCanvas is WPFCadCanvas && CurrentCanvas.MCommandHelper.HandleMouseDown(MousePoint, ref flag) && Control.ModifierKeys != Keys.Control)
+			if (CurrentCanvas is WPFCadCanvas && CurrentCanvas.MCommandHelper.HandleMouseDown(MousePoint, ref flag) && CurrentCanvas.InputModifiers != KeyModifiers.Control)
 			{
 				if (method_22(CurrentCanvas.DataModel.ObjectToEdit))
 				{
@@ -252,7 +252,7 @@ public class SelectCommand : BaseCommand
 		}
 		if (CurrentCanvas.DataModel.SelectedCount > 0 && CurrentCanvas is WPFCamCanvas)
 		{
-			if (Control.ModifierKeys != Keys.Control)
+			if (CurrentCanvas.InputModifiers != KeyModifiers.Control)
 			{
 				if (method_14() && ParentCommand == null)
 				{
@@ -261,7 +261,7 @@ public class SelectCommand : BaseCommand
 					{
 						CurrentCanvas.DataModel.RemoveSelectedObjects();
 					}
-					else if (rectangleF == RectangleF.Empty && Control.ModifierKeys != Keys.Control)
+					else if (rectangleF == RectangleF.Empty && CurrentCanvas.InputModifiers != KeyModifiers.Control)
 					{
 						CurrentCanvas.SetCommand(new BevelCommand());
 						ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
@@ -553,8 +553,8 @@ public class SelectCommand : BaseCommand
 
 	private void method_12(ICollection<IDrawObject> icollection_0)
 	{
-		bool flag = Control.ModifierKeys == Keys.Shift;
-		bool flag2 = Control.ModifierKeys == Keys.Control;
+		bool flag = CurrentCanvas.InputModifiers == KeyModifiers.Shift;
+		bool flag2 = CurrentCanvas.InputModifiers == KeyModifiers.Control;
 		int num = 0;
 		if (icollection_0 != null)
 		{
@@ -599,8 +599,8 @@ public class SelectCommand : BaseCommand
 
 	private void method_13(ICollection<IDrawObject> icollection_0)
 	{
-		bool flag = Control.ModifierKeys == Keys.Shift;
-		bool flag2 = Control.ModifierKeys == Keys.Control;
+		bool flag = CurrentCanvas.InputModifiers == KeyModifiers.Shift;
+		bool flag2 = CurrentCanvas.InputModifiers == KeyModifiers.Control;
 		bool flag3 = false;
 		int num = 0;
 		if (icollection_0 != null)

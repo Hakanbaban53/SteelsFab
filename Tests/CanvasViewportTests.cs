@@ -1,5 +1,6 @@
 using System.Numerics;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.WPFCustomControlsLib.RulerControl;
 using SteelsCAM.DrawingGeometry;
 using Xunit;
@@ -8,6 +9,24 @@ namespace SteelsCAM.Tests;
 
 public sealed class CanvasViewportTests
 {
+	[Theory]
+	[InlineData(0xFF000000u, 0xFF3F3F3Fu, 0xFFADADADu)]
+	[InlineData(0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu)]
+	[InlineData(0xFFFFC0CBu, 0xFFFFCED7u, 0xFFFFEAEFu)]
+	[InlineData(0xFF2A61A1u, 0xFF4986CFu, 0xFFB1CBEBu)]
+	[InlineData(0x80010102u, 0xFF2C2C56u, 0xFF9595C8u)]
+	public void PartFillKeepsTheLegacyHighlightPalette(uint baseArgb, uint firstHighlight, uint fourthHighlight)
+	{
+		var color = System.Drawing.Color.FromArgb(unchecked((int)baseArgb));
+		var light = DisplayColors.LightenPartFill(color);
+		Assert.Equal(unchecked((int)firstHighlight), light.ToArgb());
+
+		for (int step = 0; step < 3; step++)
+			light = DisplayColors.LightenPartFill(light);
+
+		Assert.Equal(unchecked((int)fourthHighlight), light.ToArgb());
+	}
+
 	[Fact]
 	public void SheetRulerKeepsItsExistingZoomThresholds()
 	{

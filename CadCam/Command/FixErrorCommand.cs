@@ -2,9 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -171,7 +172,7 @@ public class FixErrorCommand : ErrorBaseCommand
 				CurrentCanvas.Dispatcher.EnsureUIThread(() =>
 				{
 					CurrentCanvas.DataModel.DeselectedAllShapes();
-					Common.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("SHAPE_IS_CLOSED"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+					DialogHelper.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("SHAPE_IS_CLOSED"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 				});
 				return;
 			}
@@ -192,7 +193,7 @@ public class FixErrorCommand : ErrorBaseCommand
 			CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 			CurrentCanvas.Dispatcher.EnsureUIThread(() =>
 			{
-				Common.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE") + Environment.NewLine + CommonFunction.GetUIMessage("PLEASE_INCREASE_TOLERANCE_VALUE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				DialogHelper.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE") + Environment.NewLine + CommonFunction.GetUIMessage("PLEASE_INCREASE_TOLERANCE_VALUE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			});
 			return;
 		}
@@ -206,7 +207,7 @@ public class FixErrorCommand : ErrorBaseCommand
 			CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 			CurrentCanvas.Dispatcher.EnsureUIThread(() =>
 			{
-				Common.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				DialogHelper.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			});
 			return;
 		}
@@ -218,7 +219,7 @@ public class FixErrorCommand : ErrorBaseCommand
 			CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 			CurrentCanvas.Dispatcher.EnsureUIThread(() =>
 			{
-				Common.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				DialogHelper.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			});
 			return;
 		}
@@ -231,7 +232,7 @@ public class FixErrorCommand : ErrorBaseCommand
 			CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 			CurrentCanvas.Dispatcher.EnsureUIThread(() =>
 			{
-				Common.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				DialogHelper.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			});
 			return;
 		}
@@ -245,7 +246,7 @@ public class FixErrorCommand : ErrorBaseCommand
 			CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 			CurrentCanvas.Dispatcher.EnsureUIThread(() =>
 			{
-				Common.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("SHAPE_IS_CLOSED"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				DialogHelper.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("SHAPE_IS_CLOSED"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			});
 		}
 		else
@@ -254,7 +255,7 @@ public class FixErrorCommand : ErrorBaseCommand
 			CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 			CurrentCanvas.Dispatcher.EnsureUIThread(() =>
 			{
-				Common.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				DialogHelper.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			});
 		}
 	}
@@ -1181,42 +1182,42 @@ public class FixErrorCommand : ErrorBaseCommand
 	private void method_65()
 	{
 		CurrentCanvas.DataModel.DeselectedAllShapes();
-		Common.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("SHAPE_IS_CLOSED"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+		DialogHelper.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("SHAPE_IS_CLOSED"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 	}
 
 	[CompilerGenerated]
 	private void method_66()
 	{
-		Common.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE") + Environment.NewLine + CommonFunction.GetUIMessage("PLEASE_INCREASE_TOLERANCE_VALUE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+		DialogHelper.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE") + Environment.NewLine + CommonFunction.GetUIMessage("PLEASE_INCREASE_TOLERANCE_VALUE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 	}
 
 	[CompilerGenerated]
 	private void method_67()
 	{
-		Common.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+		DialogHelper.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 	}
 
 	[CompilerGenerated]
 	private void method_68()
 	{
-		Common.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+		DialogHelper.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 	}
 
 	[CompilerGenerated]
 	private void method_69()
 	{
-		Common.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+		DialogHelper.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 	}
 
 	[CompilerGenerated]
 	private void method_70()
 	{
-		Common.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+		DialogHelper.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 	}
 
 	[CompilerGenerated]
 	private void method_71()
 	{
-		Common.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("SHAPE_IS_CLOSED"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+		DialogHelper.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("SHAPE_IS_CLOSED"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 	}
 }

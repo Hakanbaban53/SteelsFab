@@ -4,8 +4,6 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using System.Windows;
-using System.Windows.Forms;
 using Key = Avalonia.Input.Key;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
@@ -14,6 +12,8 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base;
 using SteelsCAM.DrawingGeometry;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -460,7 +460,7 @@ public class MoveCommand : BaseCommand
 		ShowCommandStatus();
 		if (!method_9())
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			CurrentCanvas.SetCommand(new NoneCommand());
 			return;
 		}
@@ -484,7 +484,7 @@ public class MoveCommand : BaseCommand
 		ShowCommandStatus();
 		if (!method_9())
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			CurrentCanvas.SetCommand(new NoneCommand());
 			return;
 		}
@@ -515,7 +515,7 @@ public class MoveCommand : BaseCommand
 		}
 		if (!method_9())
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			CurrentCanvas.SetCommand(new NoneCommand());
 			return;
 		}
@@ -824,12 +824,24 @@ public class MoveCommand : BaseCommand
 	private void method_7(UnitPoint unitPoint_8)
 	{
 		WPFCamCanvas wPFCamCanvas = (WPFCamCanvas)CurrentCanvas;
-		if (CurrentCanvas.AllowDrop)
+		if (wPFCamCanvas.CrossSheetDragInProgress)
+			return;
+
+		if (wPFCamCanvas.AllowDrop && wPFCamCanvas.DirectXCanvas?.CanvasD2D.CurrentPointerPress is { } press)
 		{
 			wPFCamCanvas.CrossSheetDragInProgress = true;
 			try
 			{
-				DragDrop.DoDragDrop(CurrentCanvas, CurrentCanvas.MCommandHelper.CopyOfCAMShapes, System.Windows.DragDropEffects.Link);
+				var data = new Avalonia.Input.DataTransfer();
+				data.Add(Avalonia.Input.DataTransferItem.Create(CrossSheetCommands.DragFormat, new byte[] { 1 }));
+				var drag = Avalonia.Input.DragDrop.DoDragDropAsync(press, data, Avalonia.Input.DragDropEffects.Link);
+				if (!drag.IsCompleted)
+				{
+					var frame = new Avalonia.Threading.DispatcherFrame();
+					drag.GetAwaiter().OnCompleted(() => frame.Continue = false);
+					Avalonia.Threading.Dispatcher.UIThread.PushFrame(frame);
+				}
+				drag.GetAwaiter().GetResult();
 			}
 			finally
 			{

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -10,10 +9,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Forms;
-using System.Windows.Input;
-using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Directx2D;
@@ -24,13 +19,17 @@ using SteelsCAM.CadCam.WPFDrawingHelperForms;
 using SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base;
 using SteelsCAM.CommonResources;
 using SteelsCAM.DrawingGeometry;
+using AvaloniaDispatcher = Avalonia.Threading.Dispatcher;
 using DrawingKey = Avalonia.Input.Key;
 using DrawingKeyModifiers = Avalonia.Input.KeyModifiers;
 using SheetDimensions = SteelsCAM.DrawingGeometry.SizeF;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam.WPFCanvas;
 
-public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
+public abstract class WPFCommonCanvas : ICanvas
 {
 	public delegate void MouseLeftButtonUpCallBackDelegate();
 
@@ -44,8 +43,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 
 	public delegate void DelegateHideDrawingInputControl();
 
-
-	public delegate void DelOnMouseWhell(System.Windows.Input.MouseEventArgs mouseEventArgs_0);
 
 	public class ObjectForCorrectContour
 	{
@@ -164,37 +161,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 	}
 
 	[CompilerGenerated]
-	private sealed class Class2294
-	{
-		public bool bool_0;
-
-		public Window window_0;
-
-		public void method_0()
-		{
-			if (bool_0)
-			{
-				if (window_0 != null)
-				{
-					Common.ShowMessage(window_0, CommonFunction.GetUIMessage("TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				}
-				else
-				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				}
-			}
-			else if (window_0 != null)
-			{
-				Common.ShowMessage(window_0, CommonFunction.GetUIMessage("BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-			}
-			else
-			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-			}
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class2295
 	{
 		public DimensionToolV7 dimensionToolV7_0;
@@ -205,15 +171,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		}
 	}
 
-	public static readonly DependencyProperty DirectXCanvasProperty = DependencyProperty.Register("DirectXCanvas", typeof(WPFCanvasDirect2D), typeof(WPFCommonCanvas));
-
-	public static readonly DependencyProperty CurrentApplicationModeProperty = DependencyProperty.Register("CurrentApplicationMode", typeof(CommonEnums.eApplicationMode), typeof(WPFCommonCanvas));
-
-	private static readonly DependencyProperty dependencyProperty_0 = DependencyProperty.Register("CuttingSequence", typeof(BevelCuttingSequence), typeof(WPFCamCanvas));
-
 	private MouseLeftButtonUpCallBackDelegate mouseLeftButtonUpCallBackDelegate_0;
-
-	public static readonly DependencyProperty OriginPointProperty = DependencyProperty.Register("OriginPoint", typeof(UnitPoint), typeof(WPFCommonCanvas), new FrameworkPropertyMetadata(new UnitPoint(0.0, 0.0), FrameworkPropertyMetadataOptions.AffectsRender));
 
 	public DelegateSetDrawingInputControl SetDrawingInputControl;
 
@@ -247,7 +205,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 
 	private ISnapPoint isnapPoint_0;
 
-	private Dictionary<Keys, Type> dictionary_0 = new Dictionary<Keys, Type>();
 
 	private ResourceManager resourceManager_0 = Property.ResourceManager;
 
@@ -261,9 +218,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 
 	protected IDrawObject currentBevelCamShape;
 
-	protected SteelsCAM.DrawingGeometry.RectangleF MViewRect;
-
-	protected CursorCollection MCursors = new CursorCollection();
 
 	protected FrmInputDialog MFormInputDialog;
 
@@ -279,8 +233,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 
 	public SheetDimensions MCanvasSize;
 
-
-	public DelOnMouseWhell CallMouseWhell;
 
 	public Configuration ObjConfiguration = Configuration.GetConfigurationCloned();
 
@@ -367,59 +319,36 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 
 	public abstract CommonEnums.CanvasType Type { get; }
 
-	public WPFCanvasDirect2D DirectXCanvas
-	{
-		get
-		{
-			return (WPFCanvasDirect2D)GetValue(DirectXCanvasProperty);
-		}
-		set
-		{
-			SetValue(DirectXCanvasProperty, value);
-		}
-	}
+	public WPFCanvasDirect2D DirectXCanvas { get; set; }
 
-	public CommonEnums.eApplicationMode CurrentApplicationMode
-	{
-		get
-		{
-			return (CommonEnums.eApplicationMode)GetValue(CurrentApplicationModeProperty);
-		}
-		set
-		{
-			SetValue(CurrentApplicationModeProperty, value);
-		}
-	}
+	public CommonEnums.eApplicationMode CurrentApplicationMode { get; set; }
 
-	public BevelCuttingSequence CuttingSequence
-	{
-		get
-		{
-			return (BevelCuttingSequence)GetValue(dependencyProperty_0);
-		}
-		set
-		{
-			SetValue(dependencyProperty_0, value);
-		}
-	}
+	public BevelCuttingSequence CuttingSequence { get; set; }
 
-	public UnitPoint DefaultOriginPoint => new UnitPoint(0.0, 0.0);
+	private UnitPoint originPoint = new(0.0, 0.0);
+
+	public UnitPoint DefaultOriginPoint => new(0.0, 0.0);
 
 	public UnitPoint OriginPoint
 	{
-		get
-		{
-			return (UnitPoint)Dispatcher.Invoke(() => GetValue(OriginPointProperty));
-		}
+		get => Dispatcher.Invoke(() => originPoint);
 		set
 		{
-			SetValue(OriginPointProperty, value);
-			if (DirectXCanvas != null)
-			{
-				DirectXCanvas.SheetOriginPointOffset = value;
-			}
+			Dispatcher.VerifyAccess();
+			originPoint = value;
 		}
 	}
+
+	internal AvaloniaDispatcher Dispatcher => AvaloniaDispatcher.UIThread;
+	public double Width { get; set; } = double.NaN;
+	public double Height { get; set; } = double.NaN;
+	public bool AllowDrop { get; set; }
+
+	internal Avalonia.Controls.Window GetOwnerWindow() =>
+		Dispatcher.Invoke(() => DirectXCanvas == null
+			? null : Avalonia.Controls.TopLevel.GetTopLevel(DirectXCanvas) as Avalonia.Controls.Window);
+
+	internal DrawingKeyModifiers InputModifiers => DirectXCanvas?.CanvasD2D.InputModifiers ?? DrawingKeyModifiers.None;
 
 	private Dictionary<CommonEnums.SnapPointType, System.Windows.Media.Geometry> _SnapPointGeometries
 	{
@@ -677,8 +606,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 
 	public SteelsCAM.DrawingGeometry.PointF MouseDownPoint => MMouseDownPoint;
 
-	public bool IsInDesignMode => DesignerProperties.GetIsInDesignMode(this);
-
 	public SteelsCAM.DrawingGeometry.RectangleF CanvasRect => new SteelsCAM.DrawingGeometry.RectangleF(0.0, 0.0, MCanvasSize.Width, MCanvasSize.Height);
 
 	public string NestingGroupId
@@ -841,7 +768,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 	{
 		if ((icommand_2 is MoveCommand || icommand_2 is DeleteCommand || icommand_2 is CopyAsArrayByOptionCadCommand || icommand_2 is CopyAsArrayCadCommand || icommand_2 is CopyAsArrayCommand || icommand_2 is MirrorCadCommand || icommand_2 is MirrorCommand || icommand_2 is RotateCadCommand || icommand_2 is RotateCommand || icommand_2 is OffsetCadCommand || icommand_2 is ScaleCommand || icommand_2 is ExplodeCommand || icommand_2 is MarkCommand || icommand_2 is OpenShapeCommand || icommand_2 is CorrectContourCommand || icommand_2 is ConnectPartsAutomaticallyCommand || icommand_2 is DeletePartConnectionAllCommand || icommand_2 is CommonCutCommand || icommand_2 is AutoCommonCutPartCuttingCommand || icommand_2 is AutoLoopCommand || icommand_2 is DeleteLoopAllCommand || icommand_2 is DeleteMicroJointAllCommand || icommand_2 is MakePartGroupCommand || icommand_2 is CommonCutLeadPatternRemoveCommand) && DataModel.SelectedCount == 0)
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			CurrentCommand.Cancel();
 			SetCommand(new NoneCommand());
 			return false;
@@ -883,20 +810,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		string_2 = GetUIMessage("DEFAULT_FILE_NAME");
 		MCoOrdinateSystem = new CoOrdinateHelper(this);
 		_SnapPointGeometries = SnapPointHelper.smethod_1();
-		Loaded += (_, _) => AppTheme.Changed += InvalidateTheme;
-		Unloaded += (_, _) => AppTheme.Changed -= InvalidateTheme;
-	}
-
-	private void InvalidateTheme(object sender, EventArgs e)
-	{
-		if (Dispatcher.CheckAccess())
-		{
-			InvalidateVisual();
-		}
-		else
-		{
-			Dispatcher.BeginInvoke(new Action(InvalidateVisual));
-		}
 	}
 
 	public System.Windows.Media.Geometry GetSnapPointGeometry(CommonEnums.SnapPointType snapPointType_0)
@@ -1008,7 +921,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 
 	public void SetDrawingShape(CommonEnums.eShape eShape_0)
 	{
-		method_15();
+		Focus();
 		MNewDrawingObject = null;
 		if (eShape_0 == CommonEnums.eShape.Polygon)
 		{
@@ -1052,7 +965,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 
 	public void SetCommand(CommonEnums.eCommandType eCommandType_0)
 	{
-		method_15();
+		Focus();
 		method_7(eCommandType_0);
 		if (((uint)CommandTypeToIgnore() & (uint)eCommandType_0) == (uint)eCommandType_0)
 		{
@@ -1066,7 +979,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		}
 		if (eCommandType_0 != CommonEnums.eCommandType.Draw && eCommandType_0 != CommonEnums.eCommandType.Select && eCommandType_0 != CommonEnums.eCommandType.HorizontalDimension && eCommandType_0 != CommonEnums.eCommandType.VerticalDimension && eCommandType_0 != CommonEnums.eCommandType.DiagonalDimension && eCommandType_0 != CommonEnums.eCommandType.EditNode && eCommandType_0 != CommonEnums.eCommandType.AngularDimension && eCommandType_0 != CommonEnums.eCommandType.DiameterDimension && eCommandType_0 != CommonEnums.eCommandType.Trim && eCommandType_0 != CommonEnums.eCommandType.Offset && eCommandType_0 != CommonEnums.eCommandType.MeetLines && eCommandType_0 != CommonEnums.eCommandType.LineToArc && eCommandType_0 != CommonEnums.eCommandType.ZoomWindow && eCommandType_0 != CommonEnums.eCommandType.Edit && eCommandType_0 != CommonEnums.eCommandType.CorrectContours && eCommandType_0 != CommonEnums.eCommandType.DrawRemnant && eCommandType_0 != CommonEnums.eCommandType.DeleteLeadAndAutoGenerate && eCommandType_0 != CommonEnums.eCommandType.ManualCuttingOrder && eCommandType_0 != CommonEnums.eCommandType.ManualNesting && eCommandType_0 != CommonEnums.eCommandType.GroupObjects && eCommandType_0 != CommonEnums.eCommandType.ManualCuttingRepeatOnIdenticalParts && !method_16())
 		{
-			Common.ShowMessage(GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			SetCommand(CommonEnums.eCommandType.Select);
 			method_4();
 			return;
@@ -1115,7 +1028,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		{
 			CurrentCommand = icommand_2;
 			NewDrawingObject = null;
-			method_15();
+			Focus();
 			ClearSnapPoint();
 			method_4();
 			MNewDrawingObject = null;
@@ -1756,7 +1669,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 			}
 			if (list2.Count == 0 && list.Count != 0)
 			{
-				Common.ShowMessage(GetUIMessage("CAM_SHAPE_INVALID"), GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				Common.ShowMessage(GetUIMessage("CAM_SHAPE_INVALID"), GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 				return;
 			}
 			bool flag = false;
@@ -1772,7 +1685,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 			list.Clear();
 			if (flag)
 			{
-				Common.ShowMessage(GetUIMessage("CAM_SHAPE_INVALID"), GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				Common.ShowMessage(GetUIMessage("CAM_SHAPE_INVALID"), GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			}
 			else if (bool_6)
 			{
@@ -1780,7 +1693,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 			}
 			return;
 		}
-		Common.ShowMessage(GetUIMessage("CAM_SHAPE_INVALID"), GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+		Common.ShowMessage(GetUIMessage("CAM_SHAPE_INVALID"), GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 	}
 
 	private void method_12(UnitPoint unitPoint_1)
@@ -2186,21 +2099,14 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		}
 	}
 
-	private void method_15()
-	{
-		Dispatcher.EnsureUIThread(() =>
-		{
-			Focus();
-		});
-	}
+	internal void Focus() => Dispatcher.EnsureUIThread(() => DirectXCanvas?.CanvasD2D.Focus());
 
-	protected override void OnInitialized(EventArgs e)
+	internal void Initialize()
 	{
 		if (LicenseManager.UsageMode != LicenseUsageMode.Designtime)
 		{
 			method_1();
 		}
-		base.OnInitialized(e);
 	}
 
 	public void RotateShapeOnRightClick(bool bool_6)
@@ -2298,7 +2204,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 	protected void SelectMode_MouseDown(UnitPoint unitPoint_1)
 	{
 		bool flag = false;
-		if (MCommandHelper.HandleMouseDown(unitPoint_1, ref flag) && System.Windows.Forms.Control.ModifierKeys != Keys.Control)
+		if (MCommandHelper.HandleMouseDown(unitPoint_1, ref flag) && InputModifiers != DrawingKeyModifiers.Control)
 		{
 			SetCommand(CommonEnums.eCommandType.EditNode);
 			MNewDrawingObject = DataModel.ObjectToEdit;
@@ -2336,17 +2242,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		CopyMode_MouseDown(unitPoint_1);
 	}
 
-	public void AddQuickSnap(Keys keys_0, Type type_0)
-	{
-		if (!dictionary_0.ContainsKey(keys_0))
-		{
-			dictionary_0.Add(keys_0, type_0);
-		}
-	}
-
-	protected void DrawCanvas(System.Windows.Media.Color color_0, System.Windows.Media.Color color_1, System.Windows.Media.Color color_2)
-	{
-	}
 
 	public virtual void SetSizeOfCanvas(SheetDimensions size_0)
 	{
@@ -2362,8 +2257,8 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 
 	private void method_17(ICollection<IDrawObject> icollection_0)
 	{
-		bool flag = System.Windows.Forms.Control.ModifierKeys == Keys.Shift;
-		bool flag2 = System.Windows.Forms.Control.ModifierKeys == Keys.Control;
+		bool flag = InputModifiers == DrawingKeyModifiers.Shift;
+		bool flag2 = InputModifiers == DrawingKeyModifiers.Control;
 		bool flag3 = false;
 		int num = 0;
 		if (icollection_0 != null)
@@ -2418,7 +2313,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 	{
 		if (!method_16())
 		{
-			Common.ShowMessage(GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			SetCommand(CommonEnums.eCommandType.Select);
 			return;
 		}
@@ -2493,16 +2388,9 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		return true;
 	}
 
-	protected void SetViewRectLocationWithCanvasHeightWidth(SteelsCAM.DrawingGeometry.PointF pointF_0)
-	{
-		MViewRect.Location = pointF_0;
-		MViewRect.Width = Width;
-		MViewRect.Height = Height;
-	}
-
 	public void UpdateCanvasOnSizeChange()
 	{
-		SteelsCAM.DrawingGeometry.RectangleF rectangleF_ = new SteelsCAM.DrawingGeometry.RectangleF(0.0, 0.0, RenderSize.Width, RenderSize.Height);
+		SteelsCAM.DrawingGeometry.RectangleF rectangleF_ = new SteelsCAM.DrawingGeometry.RectangleF(0.0, 0.0, MCanvasSize.Width, MCanvasSize.Height);
 		if (!rectangleF_.IsEmpty)
 		{
 			method_20(rectangleF_);
@@ -2536,19 +2424,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		}
 	}
 
-	protected void DrawIfNewObject()
-	{
-		if (CanDrawNewDrawingObject())
-		{
-			MNewDrawingObject.Draw(this);
-		}
-	}
-
-	protected void DrawOriginPoint()
-	{
-		new OriginSnapPoint(this, OriginPoint).DrawGeometry(CommonEnums.eDrawingColorType.OriginPointColor, this, bool_1: false);
-	}
-
 	public bool CanDrawNewDrawingObject()
 	{
 		if (MNewDrawingObject == null)
@@ -2560,10 +2435,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 
 	public void DoInvalidate()
 	{
-		if (!(this is WPFCamCanvas))
-		{
-			Dispatcher.EnsureUIThread(InvalidateVisual);
-		}
 		if (eventHandler_1 != null)
 		{
 			eventHandler_1(this, null);
@@ -2578,58 +2449,12 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		}
 	}
 
-	protected void DrawLayersAndObjects()
-	{
-		if (DataModel != null)
-		{
-			if (DataModel.ImageLayer != null)
-			{
-				DataModel.ImageLayer.Draw(this);
-			}
-			DataModel.CanvasLayers.ForEach((ICanvasLayer icanvasLayer_0) =>
-			{
-				icanvasLayer_0.Draw(this);
-			});
-			if (DataModel.DimensionLayer != null)
-			{
-				DataModel.DimensionLayer.Draw(this);
-			}
-			if (DataModel.BackgroundLayer != null)
-			{
-				DataModel.BackgroundLayer.Draw(this);
-			}
-			if (DataModel.CrossHairLinesLayer != null)
-			{
-				DataModel.CrossHairLinesLayer.Draw(this);
-			}
-			if (DataModel.TemporaryLayer != null)
-			{
-				DataModel.TemporaryLayer.Draw(this);
-			}
-		}
-	}
-
-	protected void QuickDrawLayersAndObjects()
-	{
-		if (DataModel != null)
-		{
-			if (DataModel.BackgroundLayer != null)
-			{
-				DataModel.BackgroundLayer.Draw(this);
-			}
-			DataModel.CanvasLayers.ForEach((ICanvasLayer icanvasLayer_0) =>
-			{
-				icanvasLayer_0.QuickDraw(this);
-			});
-		}
-	}
-
 	public virtual void UpdateConfiguration()
 	{
 		ObjConfiguration = Configuration.GetConfiguration();
 		SetSizeOfCanvas(new SheetDimensions(ObjConfiguration.SheetWidth, ObjConfiguration.SheetHeight));
 		CurrentUICulture = Thread.CurrentThread.CurrentUICulture;
-		System.Windows.Forms.Application.CurrentInputLanguage = InputLanguage.FromCulture(Thread.CurrentThread.CurrentUICulture);
+		WindowsInputLanguage.Apply(CurrentUICulture);
 		DoInvalidate();
 	}
 
@@ -2692,7 +2517,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 	{
 		if (!method_16())
 		{
-			Common.ShowMessage(GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return false;
 		}
 		List<CloseShapeTool> closedShapes = CloseShapeTool.GetClosedShapes(new List<IDrawObject>(DataModel.SelectedObjects), double_0, ref list_0);
@@ -2705,23 +2530,23 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 				CAMShapeTool cAMShapeTool = new CAMShapeTool(closedShapes, MarkingHelper.GetMarkingShapes(DataModel.SelectedObjects.ToList()), OpenShapeHelper.GetOpenShapes(DataModel.SelectedObjects.ToList()));
 				if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
 				{
-					Common.ShowMessage(GetUIMessage("SHAPE_IS_CLOSED"), GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+					Common.ShowMessage(GetUIMessage("SHAPE_IS_CLOSED"), GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 				}
 				return true;
 			}
 			catch (CustomException ex)
 			{
 				_ = ex.Shapes;
-				Common.ShowMessage(ex.Message, GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				Common.ShowMessage(ex.Message, GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				return false;
 			}
 			catch (Exception)
 			{
-				Common.ShowMessage(GetUIMessage("CAM_SHAPE_CHECK_EEROR"), GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				Common.ShowMessage(GetUIMessage("CAM_SHAPE_CHECK_EEROR"), GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				return false;
 			}
 		}
-		Common.ShowMessage(GetUIMessage("CAM_SHAPE_CHECK_EEROR"), GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+		Common.ShowMessage(GetUIMessage("CAM_SHAPE_CHECK_EEROR"), GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		return false;
 	}
 
@@ -2729,13 +2554,13 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 	{
 		if (!method_16())
 		{
-			Common.ShowMessage(GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
 		List<CloseShapeTool> closedShapes = CloseShapeTool.GetClosedShapes(new List<IDrawObject>(DataModel.SelectedObjects), double_0);
 		if (closedShapes.Count <= 0)
 		{
-			Common.ShowMessage(GetUIMessage("CAM_SHAPE_CHECK_EEROR"), GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(GetUIMessage("CAM_SHAPE_CHECK_EEROR"), GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
 		DataModel.RemoveSelectedObjects();
@@ -2745,17 +2570,17 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 			CAMShapeTool cAMShapeTool = new CAMShapeTool(closedShapes, MarkingHelper.GetMarkingShapes(DataModel.SelectedObjects.ToList()), OpenShapeHelper.GetOpenShapes(DataModel.SelectedObjects.ToList()));
 			if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
 			{
-				Common.ShowMessage(GetUIMessage("SHAPE_IS_CLOSED"), GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				Common.ShowMessage(GetUIMessage("SHAPE_IS_CLOSED"), GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			}
 		}
 		catch (CustomException ex)
 		{
 			_ = ex.Shapes;
-			Common.ShowMessage(ex.Message, GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(ex.Message, GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 		catch (Exception)
 		{
-			Common.ShowMessage(GetUIMessage("CAM_SHAPE_CHECK_EEROR"), GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(GetUIMessage("CAM_SHAPE_CHECK_EEROR"), GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 	}
 
@@ -2873,134 +2698,9 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		catch (Exception ex)
 		{
 			ExceptionHelper.LogError(ex);
-			Common.ShowMessageRemoveInFuture(ex.Message, "CCA_FILE_EXPORT", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(ex.Message, "CCA_FILE_EXPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 		return false;
-	}
-
-	private string method_28()
-	{
-		string text = "SteelsCAM-1";
-		if (!string.IsNullOrEmpty(ConfigurationSettings.ExportDirectoryPath.Trim()))
-		{
-			int num = 0;
-			bool flag;
-			do
-			{
-				num++;
-				flag = false;
-				text = ((num >= 10) ? num.ToString() : ("0" + num));
-				string value = text + "1";
-				string[] files = Directory.GetFiles(ConfigurationSettings.ExportDirectoryPath.Trim());
-				foreach (string path in files)
-				{
-					if (Path.GetFileNameWithoutExtension(path).Equals(text) || Path.GetFileNameWithoutExtension(path).Equals(value))
-					{
-						flag = true;
-						break;
-					}
-				}
-			}
-			while (flag);
-		}
-		return text;
-	}
-
-	[Obsolete]
-	private void method_29(bool bool_6)
-	{
-		string path = string.Empty;
-		string text = string.Empty;
-		string exportDirectoryPath = ConfigurationSettings.ExportDirectoryPath;
-		bool exportEssiOnly = false;
-		string fileName = method_28();
-		SaveFileDialog saveFileDialog = new SaveFileDialog();
-		saveFileDialog.Filter = "ESSI & PDF Files .mpg|*.mpg|ESSI Files .mpg|*.mpg|DXF Files .DXF|*.DXF|PDF Files .pdf|*.PDF|CAM Files .CAM|*.CAM|Excel Files .xlsx|*.xlsx";
-		saveFileDialog.DefaultExt = "ESSI & PDF Files .mpg|*.mpg";
-		saveFileDialog.FileName = fileName;
-		using (SaveFileDialog saveFileDialog2 = saveFileDialog)
-		{
-			if (!string.IsNullOrEmpty(exportDirectoryPath))
-			{
-				saveFileDialog2.InitialDirectory = exportDirectoryPath;
-			}
-			if (saveFileDialog2.ShowDialog() != DialogResult.OK)
-			{
-				return;
-			}
-			path = saveFileDialog2.FileName;
-			text = Path.GetExtension(path).ToUpper();
-			exportEssiOnly = saveFileDialog2.FilterIndex == 2;
-		}
-		try
-		{
-			if (text == GetUIMessage("DXF_FILE_EXT"))
-			{
-				GenerateDXFCommand generateDXFCommand = new GenerateDXFCommand();
-				generateDXFCommand.IsQuickExport = true;
-				generateDXFCommand.ExportDirectory = Path.GetDirectoryName(path);
-				generateDXFCommand.ExportFileNameOnly = Path.GetFileNameWithoutExtension(path);
-				SetCommand(generateDXFCommand);
-				CurrentCommand.Execute();
-				return;
-			}
-			if (!(text == GetUIMessage("ESSI_FILE_EXT")))
-			{
-				switch (text)
-				{
-				default:
-					return;
-				case ".PDF":
-				{
-					GeneratePDFCommand generatePDFCommand2 = new GeneratePDFCommand();
-					generatePDFCommand2.IsQuickExport = true;
-					generatePDFCommand2.ExportDirectory = Path.GetDirectoryName(path);
-					generatePDFCommand2.ExportFileNameOnly = Path.GetFileNameWithoutExtension(path);
-					SetCommand(generatePDFCommand2);
-					CurrentCommand.Execute();
-					return;
-				}
-				case ".XLSX":
-				{
-					GeneratePDFCommand generatePDFCommand = new GeneratePDFCommand(bool_5: true);
-					generatePDFCommand.IsQuickExport = true;
-					generatePDFCommand.ExportDirectory = Path.GetDirectoryName(path);
-					generatePDFCommand.ExportFileNameOnly = Path.GetFileNameWithoutExtension(path);
-					SetCommand(generatePDFCommand);
-					CurrentCommand.Execute();
-					return;
-				}
-				case ".CAM":
-				{
-					GenerateGCodeCommand generateGCodeCommand = new GenerateGCodeCommand();
-					generateGCodeCommand.IsQuickExport = true;
-					generateGCodeCommand.ExportDirectory = Path.GetDirectoryName(path);
-					generateGCodeCommand.ExportFileNameOnly = Path.GetFileNameWithoutExtension(path);
-					SetCommand(generateGCodeCommand);
-					CurrentCommand.Execute();
-					return;
-				}
-				case ".ESSI":
-					break;
-				}
-			}
-			GenerateESSICommand generateESSICommand = new GenerateESSICommand();
-			generateESSICommand.IsQuickExport = false;
-			generateESSICommand.ExportEssiOnly = exportEssiOnly;
-			generateESSICommand.ExportDirectory = Path.GetDirectoryName(path);
-			generateESSICommand.ExportFileNameOnly = Path.GetFileNameWithoutExtension(path);
-			SetCommand(generateESSICommand);
-			CurrentCommand.Execute();
-		}
-		catch (IOException ex)
-		{
-			Common.ShowMessageRemoveInFuture(ex.Message, "EXPORT_ERROR", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-		}
-		catch (Exception ex2)
-		{
-			ExceptionHelper.LogError(ex2);
-			Common.ShowMessageRemoveInFuture(ex2.Message, "EXPORT_ERROR", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-		}
 	}
 
 	public bool Save()
@@ -3025,7 +2725,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		catch (Exception ex)
 		{
 			ExceptionHelper.LogError(ex);
-			Common.ShowMessageRemoveInFuture(ex.Message, "CCA_FILE_EXPORT", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(ex.Message, "CCA_FILE_EXPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 		return false;
 	}
@@ -3041,38 +2741,32 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		catch (Exception ex)
 		{
 			ExceptionHelper.LogError(ex);
-			Common.ShowMessageRemoveInFuture(ex.Message, "CCA_FILE_IMPORT", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(ex.Message, "CCA_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 	}
 
 	public void Open()
 	{
-		OpenFileDialog openFileDialog = new OpenFileDialog();
-		openFileDialog.Multiselect = false;
-		openFileDialog.Filter = "CADCAM Files .CCA|*.CCA";
-		using (OpenFileDialog openFileDialog2 = openFileDialog)
+		string fileName = FileManager.SelectFile(CommonEnums.FileExtension.LegacyCca);
+		if (fileName != null)
 		{
-			openFileDialog2.ShowDialog();
-			if (openFileDialog2.FileName != string.Empty)
+			if (!File.Exists(fileName))
 			{
-				if (!File.Exists(openFileDialog2.FileName))
-				{
-					Common.ShowMessageRemoveInFuture("FILE_NOT_FOUND", "CCA_FILE_IMPORT", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-					return;
-				}
-				DataModel.DeleteAllObject();
-				try
-				{
-					SetShapes(DataModel.Open(openFileDialog2.FileName), bool_6: false);
-					DataModel.UndoRedoBuffer.Dirty = false;
-					IsDirty = false;
-				}
-				catch (Exception ex)
-				{
-					Common.ShowMessageRemoveInFuture(ex.Message, "CCA_FILE_IMPORT", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-				}
-				FileName = openFileDialog2.FileName;
+				Common.ShowMessage("FILE_NOT_FOUND", "CCA_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
+				return;
 			}
+			DataModel.DeleteAllObject();
+			try
+			{
+				SetShapes(DataModel.Open(fileName), bool_6: false);
+				DataModel.UndoRedoBuffer.Dirty = false;
+				IsDirty = false;
+			}
+			catch (Exception ex)
+			{
+				Common.ShowMessage(ex.Message, "CCA_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			}
+			FileName = fileName;
 		}
 		DoInvalidate();
 	}
@@ -3083,7 +2777,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		{
 			if (!File.Exists(string_4))
 			{
-				Common.ShowMessageRemoveInFuture("FILE_NOT_FOUND", "CCA_FILE_IMPORT", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				Common.ShowMessage("FILE_NOT_FOUND", "CCA_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				return;
 			}
 			DataModel.DeleteAllObject();
@@ -3096,7 +2790,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 			}
 			catch (Exception ex)
 			{
-				Common.ShowMessageRemoveInFuture(ex.Message, "CCA_FILE_IMPORT", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				Common.ShowMessage(ex.Message, "CCA_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			}
 			FileName = string_4;
 			SetCommand(CommonEnums.eCommandType.Select);
@@ -3110,9 +2804,9 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		{
 			switch (Common.ShowMessage(GetUIMessage("DO_YOU_WANT_TO_SAVE_FILE"), GetUIMessage("SAVE_FILE"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question))
 			{
-			case DialogResult.Cancel:
+			case MessageBoxResult.Cancel:
 				return;
-			case DialogResult.Yes:
+			case MessageBoxResult.Yes:
 				if (Path.GetExtension(FileName).ToUpperInvariant() == GetUIMessage("DXF_FILE_EXT"))
 				{
 					SaveDXF(bool_6: false);
@@ -3137,9 +2831,9 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		{
 			switch (Common.ShowMessage(GetUIMessage("DO_YOU_WANT_TO_SAVE_FILE"), GetUIMessage("SAVE_FILE"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question))
 			{
-			case DialogResult.Cancel:
+			case MessageBoxResult.Cancel:
 				return false;
-			case DialogResult.Yes:
+			case MessageBoxResult.Yes:
 				if (Path.GetExtension(FileName).ToUpperInvariant() == GetUIMessage("DXF_FILE_EXT"))
 				{
 					SaveDXF(bool_6: false);
@@ -3175,39 +2869,28 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		catch (Exception ex)
 		{
 			ExceptionHelper.LogError(ex);
-			Common.ShowMessageRemoveInFuture(ex.Message, "DXF_FILE_EXPORT", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(ex.Message, "DXF_FILE_EXPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 		return false;
 	}
 
 	public void ReadDXF()
 	{
-		string string_ = string.Empty;
-		OpenFileDialog openFileDialog = new OpenFileDialog();
-		openFileDialog.Multiselect = false;
-		openFileDialog.Filter = "DXF Files .DXF|*.DXF";
-		using (OpenFileDialog openFileDialog2 = openFileDialog)
-		{
-			DialogResult dialogResult = openFileDialog2.ShowDialog();
-			if (dialogResult == DialogResult.Cancel || openFileDialog2.FileName == string.Empty)
-			{
-				return;
-			}
-			string_ = openFileDialog2.FileName;
-		}
-		ReadDXF(string_);
+		string fileName = FileManager.SelectFile(CommonEnums.FileExtension.DXF);
+		if (fileName != null)
+			ReadDXF(fileName);
 	}
 
 	public void ReadImageFile(string string_4)
 	{
 		if (string.IsNullOrEmpty(string_4))
 		{
-			Common.ShowMessageRemoveInFuture("DIRECTORY_PATH_ERROR", "IMAGE", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage("DIRECTORY_PATH_ERROR", "IMAGE", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
 		if (!File.Exists(string_4))
 		{
-			Common.ShowMessageRemoveInFuture("FILE_NOT_FOUND", "IMAGE", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage("FILE_NOT_FOUND", "IMAGE", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
 		BitmapImage bitmapImage = new BitmapImage(new Uri(string_4));
@@ -3235,7 +2918,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 	{
 		if (!File.Exists(string_4))
 		{
-			Common.ShowMessageRemoveInFuture("FILE_NOT_FOUND", "DXF_FILE_IMPORT", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage("FILE_NOT_FOUND", "DXF_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
 		DataModel.DeleteAllObject();
@@ -3251,7 +2934,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		catch (Exception ex)
 		{
 			ExceptionHelper.LogError(ex);
-			Common.ShowMessageRemoveInFuture(ex.Message, "DXF_FILE_IMPORT", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(ex.Message, "DXF_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 		SetCommand(CommonEnums.eCommandType.Select);
 	}
@@ -3260,7 +2943,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 	{
 		if (!File.Exists(string_4))
 		{
-			Common.ShowMessageRemoveInFuture("FILE_NOT_FOUND", "CCA_FILE_IMPORT", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage("FILE_NOT_FOUND", "CCA_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
 		DataModel.DeleteAllObject();
@@ -3275,24 +2958,18 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		catch (Exception ex)
 		{
 			ExceptionHelper.LogError(ex);
-			Common.ShowMessageRemoveInFuture(ex.Message, "CCA_FILE_IMPORT", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(ex.Message, "CCA_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 		SetCommand(CommonEnums.eCommandType.Select);
 	}
 
 	public void SaveGCode()
 	{
-		SaveFileDialog saveFileDialog = new SaveFileDialog();
-		saveFileDialog.Filter = "CAM Files .CAM|*.CAM";
-		string fileName;
-		using (SaveFileDialog saveFileDialog2 = saveFileDialog)
-		{
-			if (saveFileDialog2.ShowDialog() != DialogResult.OK)
-			{
-				return;
-			}
-			fileName = saveFileDialog2.FileName;
-		}
+		string fileName = FileManager.SelectSaveFile(ConfigurationSettings.ExportDirectoryPath, string.Empty,
+			CommonEnums.FileExtension.GCODE);
+		if (fileName == null)
+			return;
+
 		GCodeExport.ExportToGCode(DataModel.DrawingObjects, fileName);
 		SetCommand(CommonEnums.eCommandType.Select);
 	}
@@ -3331,33 +3008,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		InvalidateCanvasPosition();
 	}
 
-	private static Stream smethod_10(UIElement uielement_0, int int_0, int int_1, CommandEnums.ImageFormats imageFormats_0)
-	{
-		RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap((int)uielement_0.RenderSize.Width, (int)uielement_0.RenderSize.Height, int_0, int_1, PixelFormats.Default);
-		renderTargetBitmap.Render(uielement_0);
-		BitmapEncoder bitmapEncoder = imageFormats_0 switch
-		{
-			CommandEnums.ImageFormats.PNG => (BitmapEncoder)new PngBitmapEncoder(), 
-			CommandEnums.ImageFormats.JPG => new JpegBitmapEncoder(), 
-			_ => new PngBitmapEncoder(), 
-		};
-		bitmapEncoder.Frames.Add(BitmapFrame.Create(renderTargetBitmap));
-		Stream stream = new MemoryStream();
-		bitmapEncoder.Save(stream);
-		stream.Close();
-		return stream;
-	}
-
-	[Obsolete("Not in use anymore")]
-	public void GrabScreenshot(Rectangle rectangle_0, string string_4)
-	{
-		UIElement uIElement = new UIElement();
-		Matrix transformToDevice = PresentationSource.FromVisual(uIElement).CompositionTarget.TransformToDevice;
-		double num = transformToDevice.M11 * 96.0;
-		double num2 = transformToDevice.M22 * 96.0;
-		smethod_10(uIElement, (int)num, (int)num2, CommandEnums.ImageFormats.BMP);
-	}
-
 	public void DeselectShapes()
 	{
 		DataModel.DeselectedAllShapes();
@@ -3367,34 +3017,20 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 	{
 	}
 
-	public virtual bool OnMouseRightButtonDown(object sender, MouseButtonEventArgs e) =>
-		OnMouseRightButtonDown(GetMousePoint(e));
-
 	internal virtual bool OnMouseRightButtonDown(SteelsCAM.DrawingGeometry.PointF position)
 	{
 		return false;
 	}
 
-	public void OnMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-	{
-		var position = GetMousePoint(e);
-		if (e.ClickCount > 1)
-			OnMouseLeftButtonDownDoubleClick(position);
-		else
-			OnMouseLeftButtonDown(position);
-	}
-
 	internal void OnMouseLeftButtonDown(SteelsCAM.DrawingGeometry.PointF position)
 	{
-		method_15();
+		Focus();
 		MMouseDownPoint = position;
 		MousePoint = GetMousePoint(MMouseDownPoint);
 		IsDirty = true;
 		CurrentCommand.Execute(MousePoint, CommandEnums.CommandSenderType.MouseDown);
 		method_14();
 	}
-
-	public void OnMouseMove(object sender, System.Windows.Input.MouseEventArgs e) => OnMouseMove(GetMousePoint(e));
 
 	internal void OnMouseMove(SteelsCAM.DrawingGeometry.PointF position)
 	{
@@ -3419,15 +3055,9 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		}
 	}
 
-	public void OnMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
-	{
-		if (e.ChangedButton != MouseButton.Right)
-			OnMouseLeftButtonUp(GetMousePoint(e));
-	}
-
 	internal void OnMouseLeftButtonUp(SteelsCAM.DrawingGeometry.PointF position)
 	{
-		method_15();
+		Focus();
 		if (GetType().Name.ToUpper() == "SIMULATORCANVAS")
 		{
 			return;
@@ -3470,26 +3100,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		}
 	}
 
-	public SteelsCAM.DrawingGeometry.PointF GetMousePoint(MouseButtonEventArgs mouseButtonEventArgs_0)
-	{
-		if (DirectXCanvas != null)
-		{
-			return new SteelsCAM.DrawingGeometry.PointF(DirectXCanvas.MousePoint.X, 0.0 - DirectXCanvas.MousePoint.Y);
-		}
-		System.Windows.Point position = mouseButtonEventArgs_0.GetPosition(this);
-		return new SteelsCAM.DrawingGeometry.PointF(position.X, position.Y);
-	}
-
-	public SteelsCAM.DrawingGeometry.PointF GetMousePoint(System.Windows.Input.MouseEventArgs mouseEventArgs_0)
-	{
-		if (DirectXCanvas != null)
-		{
-			return new SteelsCAM.DrawingGeometry.PointF(DirectXCanvas.MousePoint.X, 0.0 - DirectXCanvas.MousePoint.Y);
-		}
-		System.Windows.Point position = mouseEventArgs_0.GetPosition(this);
-		return new SteelsCAM.DrawingGeometry.PointF(position.X, position.Y);
-	}
-
 	protected UnitPoint GetMousePoint(SteelsCAM.DrawingGeometry.PointF pointF_0)
 	{
 		if (SnapPoint != null)
@@ -3497,37 +3107,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 			return SnapPoint.SnapPoint;
 		}
 		return MCoOrdinateSystem.ToUnit(MMouseDownPoint);
-	}
-
-	private UnitPoint method_30()
-	{
-		if (DirectXCanvas != null)
-		{
-			return DirectXCanvas.MousePoint;
-		}
-		System.Windows.Point position = Mouse.GetPosition(this);
-		return MCoOrdinateSystem.ToUnit(new SteelsCAM.DrawingGeometry.PointF(position.X, position.Y));
-	}
-
-	public new System.Windows.Point PointToScreen(System.Windows.Point point_0)
-	{
-		if (DirectXCanvas != null)
-		{
-			var screenPoint = DirectXCanvas.PointToScreen(new Avalonia.Point(point_0.X, point_0.Y));
-			return new System.Windows.Point(screenPoint.X, screenPoint.Y);
-		}
-		return base.PointToScreen(point_0);
-	}
-
-	public void OnKeyUpHandle(System.Windows.Input.KeyEventArgs keyEventArgs_0)
-	{
-		OnKeyUp(keyEventArgs_0);
-	}
-
-	protected override void OnKeyUp(System.Windows.Input.KeyEventArgs e)
-	{
-		base.OnKeyUp(e);
-		HandleDrawingKeyUp(ToDrawingKey(e.Key));
 	}
 
 	internal void HandleDrawingKeyUp(DrawingKey key)
@@ -3600,56 +3179,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		}
 		return true;
 	}
-
-	public void OnKeyDownHandle(System.Windows.Input.KeyEventArgs keyEventArgs_0)
-	{
-		OnKeyDown(keyEventArgs_0);
-	}
-
-	protected override void OnKeyDown(System.Windows.Input.KeyEventArgs e)
-	{
-		base.OnKeyDown(e);
-		var key = ToDrawingKey(e.Key == Key.System ? e.SystemKey : e.Key);
-		var modifiers = DrawingKeyModifiers.None;
-		if (Keyboard.Modifiers.HasFlag(ModifierKeys.Control))
-			modifiers |= DrawingKeyModifiers.Control;
-		if (Keyboard.Modifiers.HasFlag(ModifierKeys.Shift))
-			modifiers |= DrawingKeyModifiers.Shift;
-		if (Keyboard.Modifiers.HasFlag(ModifierKeys.Alt))
-			modifiers |= DrawingKeyModifiers.Alt;
-		if (Keyboard.Modifiers.HasFlag(ModifierKeys.Windows))
-			modifiers |= DrawingKeyModifiers.Meta;
-
-		if (e.Key == Key.System)
-		{
-			HandleDrawingKeyDown(e.SystemKey == Key.F10 ? DrawingKey.F10 : DrawingKey.None, modifiers);
-			e.Handled = true;
-			return;
-		}
-		e.Handled |= HandleDrawingKeyDown(key, modifiers);
-	}
-
-	private static DrawingKey ToDrawingKey(Key key) => key switch
-	{
-		Key.Escape => DrawingKey.Escape,
-		Key.Return => DrawingKey.Enter,
-		Key.A => DrawingKey.A,
-		Key.D => DrawingKey.D,
-		Key.End => DrawingKey.End,
-		Key.Home => DrawingKey.Home,
-		Key.Left => DrawingKey.Left,
-		Key.Up => DrawingKey.Up,
-		Key.Right => DrawingKey.Right,
-		Key.Down => DrawingKey.Down,
-		Key.Delete => DrawingKey.Delete,
-		Key.LeftShift => DrawingKey.LeftShift,
-		Key.RightShift => DrawingKey.RightShift,
-		Key.LeftCtrl => DrawingKey.LeftCtrl,
-		Key.RightCtrl => DrawingKey.RightCtrl,
-		Key.F8 => DrawingKey.F8,
-		Key.F9 => DrawingKey.F9,
-		_ => DrawingKey.None
-	};
 
 	internal bool HandleDrawingKeyDown(DrawingKey key, DrawingKeyModifiers modifiers)
 	{
@@ -3801,31 +3330,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 	public System.Drawing.SizeF GetMCanvasSizeInSizeF()
 	{
 		return new System.Drawing.SizeF((float)MCanvasSize.Width, (float)MCanvasSize.Height);
-	}
-
-	[Obsolete("Not in use anymore")]
-	public byte[] GetScreenShot(FrameworkElement frameworkElement_0, double double_0, int int_0)
-	{
-		double height = frameworkElement_0.RenderSize.Height;
-		double width = frameworkElement_0.RenderSize.Width;
-		double num = height * double_0;
-		double num2 = width * double_0;
-		RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap((int)num2, (int)num, 96.0, 96.0, PixelFormats.Pbgra32);
-		VisualBrush brush = new VisualBrush(frameworkElement_0);
-		DrawingVisual drawingVisual = new DrawingVisual();
-		DrawingContext drawingContext = drawingVisual.RenderOpen();
-		using (drawingContext)
-		{
-			drawingContext.PushTransform(new ScaleTransform(double_0, double_0));
-			drawingContext.DrawRectangle(brush, null, new Rect(new System.Windows.Point(0.0, 0.0), new System.Windows.Point(width, height)));
-		}
-		renderTargetBitmap.Render(drawingVisual);
-		JpegBitmapEncoder jpegBitmapEncoder = new JpegBitmapEncoder();
-		jpegBitmapEncoder.QualityLevel = int_0;
-		jpegBitmapEncoder.Frames.Add(BitmapFrame.Create(renderTargetBitmap));
-		using MemoryStream memoryStream = new MemoryStream();
-		jpegBitmapEncoder.Save(memoryStream);
-		return memoryStream.ToArray();
 	}
 
 	public void UpdateMouseHoverList(UnitPoint unitPoint_1)
@@ -4027,32 +3531,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 			moveCommand.RotationReferencePoint = unitPoint_1;
 			moveCommand.MousePointAtTypeOfRotation = MousePoint;
 		}
-	}
-
-	public void ShowBevelErrorMessage(bool bool_6, Window window_0)
-	{
-		Dispatcher.EnsureUIThreadSync(() =>
-		{
-			if (bool_6)
-			{
-				if (window_0 != null)
-				{
-					Common.ShowMessage(window_0, CommonFunction.GetUIMessage("TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				}
-				else
-				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				}
-			}
-			else if (window_0 != null)
-			{
-				Common.ShowMessage(window_0, CommonFunction.GetUIMessage("BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-			}
-			else
-			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-			}
-		});
 	}
 
 	public System.Windows.Input.Cursor GetHourGlassCursor()
@@ -4352,12 +3830,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 	}
 
 	[CompilerGenerated]
-	private object method_41()
-	{
-		return GetValue(OriginPointProperty);
-	}
-
-	[CompilerGenerated]
 	private void method_42()
 	{
 		OperationStatus?.Invoke(string.Empty);
@@ -4378,12 +3850,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 			StartPoint = idrawObject_0.ShapeParam.Points[0],
 			EndPoint = idrawObject_0.ShapeParam.Points[idrawObject_0.ShapeParam.Points.Length - 1]
 		};
-	}
-
-	[CompilerGenerated]
-	private void method_43()
-	{
-		Focus();
 	}
 
 	[CompilerGenerated]

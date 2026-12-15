@@ -4,13 +4,14 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -259,7 +260,7 @@ public class ConvertToArcsCommandV7 : BaseCommand
 	{
 		if (!CanExecute())
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			CurrentCanvas.SetCommand(new NoneCommand());
 		}
 		else
@@ -310,7 +311,7 @@ public class ConvertToArcsCommandV7 : BaseCommand
 			CurrentCanvas.EnableMouseMove();
 			CurrentCanvas.Dispatcher.EnsureUIThread(() =>
 			{
-				Common.ShowMessage(GetParentWindow(), string.Concat(string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_1, int_2), Environment.NewLine + Environment.NewLine, string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_ARCS"), int_4), Environment.NewLine, string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_LINES"), int_3)), string_0, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				DialogHelper.ShowMessage(GetParentWindow(), string.Concat(string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_1, int_2), Environment.NewLine + Environment.NewLine, string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_ARCS"), int_4), Environment.NewLine, string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_LINES"), int_3)), string_0, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			});
 			break;
 		}
@@ -342,7 +343,7 @@ public class ConvertToArcsCommandV7 : BaseCommand
 		List<IDrawObject> list = method_15(CurrentCanvas.DataModel.SelectedObjects);
 		if (list.IsNullOrEmpty())
 		{
-			Common.ShowMessage(string_3, string_0, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			Common.ShowMessage(string_3, string_0, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			CurrentCanvas.SetCommand(new NoneCommand());
 		}
 		else
@@ -893,7 +894,7 @@ public class ConvertToArcsCommandV7 : BaseCommand
 
 	private void method_20(string string_4)
 	{
-		CurrentCanvas.Dispatcher.BeginInvoke((Action)(() =>
+		CurrentCanvas.Dispatcher.Post((Action)(() =>
 		{
 			Common.ShowMessage(string_4);
 		}));
@@ -940,7 +941,7 @@ public class ConvertToArcsCommandV7 : BaseCommand
 	[CompilerGenerated]
 	private void method_24()
 	{
-		Common.ShowMessage(GetParentWindow(), string.Concat(string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_1, int_2), Environment.NewLine + Environment.NewLine, string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_ARCS"), int_4), Environment.NewLine, string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_LINES"), int_3)), string_0, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+		DialogHelper.ShowMessage(GetParentWindow(), string.Concat(string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_1, int_2), Environment.NewLine + Environment.NewLine, string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_ARCS"), int_4), Environment.NewLine, string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_LINES"), int_3)), string_0, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 	}
 
 	[CompilerGenerated]

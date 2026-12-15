@@ -7,7 +7,6 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
-using SteelsCAM.Appearance;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Scene3D;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -15,7 +14,8 @@ using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Localization;
 using CompilerGenerated = System.Runtime.CompilerServices.CompilerGeneratedAttribute;
-using WinForms = System.Windows.Forms;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
@@ -618,7 +618,7 @@ public partial class FrmBevelInputDialogWithPriview : Window
 			? "BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"
 			: "TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS";
 		DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage(key),
-			CommonFunction.GetUIMessage("BEVEL"), WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Exclamation);
+			CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 	}
 
 	private bool method_15()

@@ -2,11 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
 using SteelsCAM.Localization;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
 
@@ -284,7 +285,7 @@ public class ImportDxfHelper
 	internal static void ShowFailedToLoadDXFSheet(Avalonia.Controls.Window owner)
 	{
 		DialogHelper.ShowMessage(owner, LocalizedText.Get("Wpf.ucoptiondialog.FailedToAddDXFSheet"),
-			LocalizedText.Get("Wpf.ucoptiondialog.ImportDxf"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			LocalizedText.Get("Wpf.ucoptiondialog.ImportDxf"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 	}
 
 	public static bool IsObjectsIntersecting(IDrawObject idrawObject_0, IDrawObject idrawObject_1, ref UnitPoint unitPoint_0)

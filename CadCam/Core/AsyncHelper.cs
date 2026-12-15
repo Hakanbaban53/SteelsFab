@@ -20,10 +20,20 @@ public static class AsyncHelper
 
 	internal static void EnsureUIThreadSync(this AvaloniaDispatcher dispatcher, Action action)
 	{
+		EnsureUIThreadSync(dispatcher, action, AvaloniaDispatcherPriority.Background);
+	}
+
+	internal static void EnsureUIThreadRenderSync(this AvaloniaDispatcher dispatcher, Action action)
+	{
+		EnsureUIThreadSync(dispatcher, action, AvaloniaDispatcherPriority.Render);
+	}
+
+	private static void EnsureUIThreadSync(AvaloniaDispatcher dispatcher, Action action, AvaloniaDispatcherPriority priority)
+	{
 		if (dispatcher.CheckAccess())
 			action();
 		else
-			dispatcher.Invoke(action, AvaloniaDispatcherPriority.Background);
+			dispatcher.Invoke(action, priority);
 	}
 
 	public static void EnsureUIThread(this Dispatcher dispatcher_0, Action action_0)

@@ -7527,4 +7527,7 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.wpfsimulation.Stop" xml:space="preserve">
     <value>Stop</value>
   </data>
+  <data name="FileDialog.ZipArchive" xml:space="preserve">
+    <value>ZIP-archívum (*.zip)</value>
+  </data>
 </root>

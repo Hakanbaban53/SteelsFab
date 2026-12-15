@@ -1311,7 +1311,7 @@ public class CAxisHelper
 			using (new OverrideCursor(System.Windows.Input.Cursors.Arrow))
 			{
 				var dialog = new FrmInvalidCAxisMessageBox(wpfcommonCanvas_0.ConfigurationSettings.IsFillPartsWithColor, camshapeTool_0);
-				DialogHelper.ShowAvaloniaDialog(System.Windows.Window.GetWindow(wpfcommonCanvas_0), dialog);
+				DialogHelper.ShowAvaloniaDialog(wpfcommonCanvas_0.GetOwnerWindow(), dialog);
 			}
 			camshapeTool_0 = null;
 		}

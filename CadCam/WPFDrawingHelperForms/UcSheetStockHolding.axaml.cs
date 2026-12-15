@@ -10,22 +10,20 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
-using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Compat;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.Localization;
-using DialogResult = System.Windows.Forms.DialogResult;
-using MessageBoxButtons = System.Windows.Forms.MessageBoxButtons;
-using MessageBoxIcon = System.Windows.Forms.MessageBoxIcon;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
 public partial class UcSheetStockHolding : UserControl, IDisposable
 {
-	private static readonly FilePickerFileType ZipArchive = new("Zip Archive") { Patterns = ["*.zip"] };
 	private readonly WPFCamCanvas wpfcamCanvas_0;
 	private ObservableCollection<SheetStockDetails> observableCollection_0 = new();
 	private CancellationTokenSource archiveCancellation;
@@ -115,7 +113,7 @@ public partial class UcSheetStockHolding : UserControl, IDisposable
 	{
 		if (!CanDeleteRow || IsBusy || dgSheetStock.SelectedItem is not SheetStockDetails selected
 			|| ShowMessage(CommonFunction.GetUIMessage("DELETE_SHEET_ARE_YOU_SURE"), ResourceText("SheetStockHolding"),
-				MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+				MessageBoxButtons.YesNo, MessageBoxIcon.Question) != MessageBoxResult.Yes)
 			return;
 
 		int index = dgSheetStock.SelectedIndex;
@@ -199,15 +197,12 @@ public partial class UcSheetStockHolding : UserControl, IDisposable
 			return;
 
 		string title = ResourceText("Import");
-		var files = await owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
-		{
-			Title = title,
-			FileTypeFilter = [ZipArchive]
-		});
-		string archive = files.FirstOrDefault()?.TryGetLocalPath();
-		if (archive == null || disposed)
+		using var dialog = new OpenFileDialogWithPreview(Configuration.GetConfiguration().OpenFileDialogFolderPath,
+			allowMultiple: false, CommonEnums.FileExtension.Zip) { Title = title };
+		if (!dialog.OpenForSelection(owner) || disposed)
 			return;
 
+		string archive = dialog.SelectedFiles[0];
 		await RunArchiveOperation(ResourceText("ImportInProgress"), title, ResourceText("SheetStocksImported"), token =>
 		{
 			string staging = ApplicationExtensions.GetTempSheetStocksDirectoryPath(Guid.NewGuid().ToString("N"));
@@ -233,22 +228,20 @@ public partial class UcSheetStockHolding : UserControl, IDisposable
 		var files = new DirectoryInfo(ApplicationExtensions.SheetStockHoldingDirectory()).GetFiles();
 		if (files.Length == 0)
 		{
-			ShowMessage(ResourceText("NoSheetStocksFound"), title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			ShowMessage(ResourceText("NoSheetStocksFound"), title, MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 			return;
 		}
 
-		var file = await owner.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+		using var dialog = new SaveFileDialogWithPreview(CommonEnums.eApplicationMode.CAM, CommonEnums.FileExtension.Zip)
 		{
 			Title = title,
-			DefaultExtension = "zip",
-			SuggestedFileName = $"SheetStockHolding_{DateTime.Now:ddMMyyy_HHmmss}.zip",
-			FileTypeChoices = [ZipArchive],
-			ShowOverwritePrompt = true
-		});
-		string archive = file?.TryGetLocalPath();
-		if (archive == null || disposed)
+			FileName = $"SheetStockHolding_{DateTime.Now:ddMMyyy_HHmmss}.zip",
+			SelectPathOnly = true
+		};
+		if (!dialog.ShowForSave(owner) || disposed)
 			return;
 
+		string archive = dialog.GetFilePath();
 		await RunArchiveOperation(ResourceText("ExportInProgress"), title, ResourceText("SheetStocksExported"), token =>
 		{
 			using var zip = new ZipFile();
@@ -274,7 +267,7 @@ public partial class UcSheetStockHolding : UserControl, IDisposable
 			if (disposed)
 				return;
 
-			ShowMessage(completed, title, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			ShowMessage(completed, title, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			if (refresh)
 				await method_0();
 		}
@@ -285,7 +278,7 @@ public partial class UcSheetStockHolding : UserControl, IDisposable
 		{
 			ExceptionHelper.LogError(error);
 			if (!disposed)
-				ShowMessage(CommonFunction.GetUIMessage("OperationCancelled"), title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				ShowMessage(CommonFunction.GetUIMessage("OperationCancelled"), title, MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 		}
 		finally
 		{
@@ -321,7 +314,7 @@ public partial class UcSheetStockHolding : UserControl, IDisposable
 		}
 	});
 
-	private DialogResult ShowMessage(string message, string title, MessageBoxButtons buttons, MessageBoxIcon icon) =>
+	private MessageBoxResult ShowMessage(string message, string title, MessageBoxButtons buttons, MessageBoxIcon icon) =>
 		TopLevel.GetTopLevel(this) is Window owner ? DialogHelper.ShowMessage(owner, message, title, buttons, icon)
 			: Common.ShowMessage(message, title, buttons, icon);
 

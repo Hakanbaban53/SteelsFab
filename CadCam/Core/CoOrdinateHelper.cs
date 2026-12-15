@@ -49,7 +49,7 @@ public class CoOrdinateHelper
 		{
 			return pixels;
 		}
-		// DirectXCanvas is a WPF dependency property. Read the view scale on its owner thread.
+		// Read the Avalonia view scale on the UI thread.
 		double scale = 1.0;
 		Avalonia.Threading.Dispatcher.UIThread.EnsureUIThreadSync(() => scale = canvas.DirectXCanvas?.CanvasD2D.ViewScale ?? 1f);
 		return pixels / scale;

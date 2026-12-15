@@ -18,11 +18,6 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms;
 
 public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, INestingAlgorithmV6
 {
-	private enum Enum6
-	{
-
-	}
-
 	private class Class383
 	{
 		private List<Class384> list_0 = new List<Class384>();

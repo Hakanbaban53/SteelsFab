@@ -4,7 +4,6 @@ using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Threading;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -628,10 +627,6 @@ public abstract partial class IDrawObject : IDisposable
 		{
 			ShapeParam.SetPoint(PointToDraw, point);
 		}
-	}
-
-	public virtual void OnMouseMove(ICanvas canvas, UnitPoint point, MouseEventArgs e)
-	{
 	}
 
 	public virtual CommonEnums.eDrawObjectMouseDown OnMouseDown(ICanvas canvas, UnitPoint point)

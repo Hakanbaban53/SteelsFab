@@ -1,45 +1,30 @@
-using System;
-using System.ComponentModel;
-using System.Drawing;
-using System.Windows.Forms;
+using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.Markup.Xaml.MarkupExtensions;
+using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam;
 
-public class PleaseWaitDialog : Form
+internal sealed class PleaseWaitDialog : Window
 {
-	private IContainer icontainer_0;
-
-	public PleaseWaitDialog()
+	internal PleaseWaitDialog()
 	{
-		InitializeComponent();
-	}
-
-	private void PleaseWaitDialog_Load(object sender, EventArgs e)
-	{
-	}
-
-	protected override void Dispose(bool disposing)
-	{
-		if (disposing && icontainer_0 != null)
+		Title = LocalizedText.Get("PleaseWait.$this.Text");
+		Width = 434;
+		Height = 89;
+		ShowInTaskbar = false;
+		WindowDecorations = WindowDecorations.BorderOnly;
+		WindowStartupLocation = WindowStartupLocation.CenterScreen;
+		CanResize = false;
+		Topmost = true;
+		this[!BackgroundProperty] = new DynamicResourceExtension("ThemeSurface");
+		Content = new TextBlock
 		{
-			Load -= PleaseWaitDialog_Load;
-			icontainer_0.Dispose();
-		}
-		base.Dispose(disposing);
-	}
-
-	private void InitializeComponent()
-	{
-		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SteelsCAM.CadCam.PleaseWaitDialog));
-		base.SuspendLayout();
-		resources.ApplyResources(this, "$this");
-		Text = SteelsCAM.Localization.LocalizedText.Get("PleaseWait.$this.Text");
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-		this.BackColor = System.Drawing.Color.White;
-		base.ControlBox = false;
-		base.Name = "PleaseWaitDialog";
-		base.TopMost = true;
-		base.Load += new System.EventHandler(this.PleaseWaitDialog_Load);
-		base.ResumeLayout(false);
+			Text = LocalizedText.Get("Common.PleaseWait"),
+			HorizontalAlignment = HorizontalAlignment.Center,
+			VerticalAlignment = VerticalAlignment.Center,
+			FontSize = 20
+		};
+		DialogHelper.ApplyDialogResources(this);
 	}
 }

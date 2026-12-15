@@ -1,9 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -378,7 +379,7 @@ public class AngularDimensionCommand : DimensionBaseCommand
 			}
 			if (AreLinesParallel(drawObject.ShapeParam as LineParameter, drawObject2.ShapeParam as LineParameter))
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("LINES_ARE_PARALLEL"), CommonFunction.GetUIMessage("ANGULAR_DIMENSION"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				Common.ShowMessage(CommonFunction.GetUIMessage("LINES_ARE_PARALLEL"), CommonFunction.GetUIMessage("ANGULAR_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 				return false;
 			}
 			return true;
@@ -406,7 +407,7 @@ public class AngularDimensionCommand : DimensionBaseCommand
 			}
 			if (AreLinesParallel(drawObject.ShapeParam as LineParameter, drawObject2.ShapeParam as LineParameter))
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("LINES_ARE_PARALLEL"), CommonFunction.GetUIMessage("ANGULAR_DIMENSION"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				Common.ShowMessage(CommonFunction.GetUIMessage("LINES_ARE_PARALLEL"), CommonFunction.GetUIMessage("ANGULAR_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 				return false;
 			}
 			return true;

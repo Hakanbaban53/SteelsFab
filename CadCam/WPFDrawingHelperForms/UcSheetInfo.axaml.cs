@@ -7,7 +7,6 @@ using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.DrawingGeometry;
 using SizeF = SteelsCAM.DrawingGeometry.SizeF;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
@@ -136,7 +135,7 @@ public partial class UcSheetInfo : UserControl
 
 	private void method_0(object sender, DragEventArgs e)
 	{
-		if (wpfcamCanvas_0?.CrossSheetDragInProgress == true)
+		if (wpfcamCanvas_0?.CrossSheetDragInProgress == true && e.DataTransfer.Contains(CrossSheetCommands.DragFormat))
 		{
 			SheetDragEnter?.Invoke(this);
 			Sheet_DragOver(sender, e);
@@ -145,7 +144,7 @@ public partial class UcSheetInfo : UserControl
 
 	private void Sheet_DragOver(object sender, DragEventArgs e)
 	{
-		if (wpfcamCanvas_0?.CrossSheetDragInProgress == true)
+		if (wpfcamCanvas_0?.CrossSheetDragInProgress == true && e.DataTransfer.Contains(CrossSheetCommands.DragFormat))
 		{
 			e.DragEffects = DragDropEffects.Link;
 			e.Handled = true;
@@ -154,7 +153,7 @@ public partial class UcSheetInfo : UserControl
 
 	private void method_1(object sender, DragEventArgs e)
 	{
-		if (wpfcamCanvas_0?.CrossSheetDragInProgress == true)
+		if (wpfcamCanvas_0?.CrossSheetDragInProgress == true && e.DataTransfer.Contains(CrossSheetCommands.DragFormat))
 		{
 			SheetDragDrop?.Invoke(this);
 			Sheet_DragOver(sender, e);

@@ -6,13 +6,16 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
+using Av = Avalonia;
+using AvImaging = Avalonia.Media.Imaging;
+using AvMedia = Avalonia.Media;
 
 namespace SteelsCAM.CadCam.WPFCanvas;
 
@@ -495,89 +498,6 @@ public class WPFStaticCanvas : ICanvas
 		return new CAMShapeTool(list_);
 	}
 
-	public static BitmapSource GetBitmapImageOfSheet(List<UsedPortionTool> list_0, bool bool_0, Size size_0, Size size_1)
-	{
-		Configuration configuration = Configuration.GetConfiguration();
-		try
-		{
-			double num = Math.Min(size_0.Width / size_1.Width, size_0.Height / size_1.Height);
-			ScaleTransform scaleTransform = new ScaleTransform();
-			scaleTransform.ScaleX = num;
-			scaleTransform.ScaleY = num;
-			ScaleTransform currentTransform = scaleTransform;
-			TranslateTransform translateTransform = new TranslateTransform();
-			double num2 = 0.0;
-			double num3 = size_1.Height * num;
-			num2 += (size_0.Width - size_1.Width * num) / 2.0;
-			num3 += (size_0.Height - size_1.Height * num) / 2.0;
-			translateTransform.X = num2;
-			translateTransform.Y = num3;
-			DrawingVisual drawingVisual = new DrawingVisual();
-			DrawingContext drawingContext_ = drawingVisual.RenderOpen();
-			Display.SetDrawingContext(ref drawingContext_);
-			Display.CurrentTransform = currentTransform;
-			drawingContext_.PushTransform(translateTransform);
-			new WPFStaticCanvas();
-			Rect transformedRectangle = Display.GetTransformedRectangle(new Rect(0.0, 0.0 - size_1.Height, size_1.Width, size_1.Height), bool_2: false);
-			transformedRectangle.Inflate(-0.5, -0.5);
-			drawingContext_.DrawRectangle(Brushes.Transparent, new Pen(Brushes.Black, 0.5), transformedRectangle);
-			Geometry geometry = new RectangleGeometry(transformedRectangle);
-			if (list_0 != null)
-			{
-				foreach (UsedPortionTool item in list_0)
-				{
-					Geometry geometry2 = item.CloseShapesGeometry.Clone();
-					geometry2.Transform = Display.CurrentTransform as Transform;
-					geometry = Geometry.Combine(geometry, geometry2, GeometryCombineMode.Exclude, Transform.Identity);
-				}
-			}
-			drawingContext_.DrawGeometry(Display.SheetBackground(configuration), new Pen(Brushes.Black, 0.5), geometry);
-			drawingContext_.Pop();
-			Display.CurrentTransform = null;
-			drawingContext_.Close();
-			RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap((int)Math.Round(size_0.Width), (int)Math.Round(size_0.Height), 96.0, 96.0, PixelFormats.Pbgra32);
-			renderTargetBitmap.Render(drawingVisual);
-			return renderTargetBitmap;
-		}
-		catch (Exception exception_)
-		{
-			ExceptionHelper.LogError(exception_);
-			return new BitmapImage();
-		}
-	}
-
-	public static BitmapSource GetBitmapImageFromShapes(List<IDrawObject> list_0, ToolPath toolPath_0, Size size_0, RectangleF rectangleF_1)
-	{
-		try
-		{
-			Configuration configuration = Configuration.GetConfiguration();
-			double num = ((configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? size_0.Width : (size_0.Width * 25.4));
-			double num2 = ((configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? size_0.Height : (size_0.Height * 25.4));
-			RectangleF rectangleF = new RectangleF(0.0, 0.0, rectangleF_1.Width + 6.0 * CommonConstants.MMScan, rectangleF_1.Height + 6.0 * CommonConstants.MMScan);
-			double num3 = Math.Min(size_0.Width / rectangleF.Width, size_0.Height / rectangleF.Height);
-			num3 = ((configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? num3 : (num3 * 25.4));
-			ScaleTransform scaleTransform = new ScaleTransform();
-			scaleTransform.ScaleX = num3;
-			scaleTransform.ScaleY = num3;
-			TranslateTransform translateTransform = new TranslateTransform();
-			double num4 = (0.0 - rectangleF_1.X) * num3;
-			double num5 = (rectangleF_1.Height + rectangleF_1.Y) * num3;
-			num4 += (num - rectangleF_1.Width * num3) / 2.0;
-			num5 += (num2 - rectangleF_1.Height * num3) / 2.0;
-			translateTransform.X = num4;
-			translateTransform.Y = num5;
-			DrawingVisual drawingVisual = DrawShapeVisual(list_0, toolPath_0, scaleTransform, translateTransform);
-			RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap((int)num, (int)num2, 96.0, 96.0, PixelFormats.Pbgra32);
-			renderTargetBitmap.Render(drawingVisual);
-			return renderTargetBitmap;
-		}
-		catch (Exception exception_)
-		{
-			ExceptionHelper.LogError(exception_);
-			return new BitmapImage(ApplicationExtensions.GetPartPreviewNotAvailableURI());
-		}
-	}
-
 	// WPF uses 96 device-independent pixels per inch. The print source stays vector
 	// throughout layout, preview zoom and submission to the printer.
 	internal static DrawingVisual GetPrintDrawing(List<IDrawObject> shapes, ToolPath toolPath, RectangleF bounds,
@@ -629,1241 +549,285 @@ public class WPFStaticCanvas : ICanvas
 		return visual;
 	}
 
-	public static BitmapSource GetBitmapImageFromShapesFor30_12(List<IDrawObject> list_0, ToolPath toolPath_0, Size size_0, RectangleF rectangleF_1)
+	internal static AvImaging.Bitmap GetBitmapImageFromCamShapesForPdf(WPFCamCanvas canvas,
+		Av.Size imageSize, SizeF sheetSize, PdfExportSettings settings, bool showDimensions)
 	{
+		AvImaging.RenderTargetBitmap bitmap = null;
 		try
 		{
-			RectangleF rectangleF = new RectangleF(0.0, 0.0, rectangleF_1.Width + 6.0, rectangleF_1.Height + 6.0);
-			double num = Math.Min(size_0.Width / rectangleF.Width, size_0.Height / rectangleF.Height);
-			ScaleTransform scaleTransform = new ScaleTransform();
-			scaleTransform.ScaleX = num;
-			scaleTransform.ScaleY = num;
-			TranslateTransform translateTransform = new TranslateTransform();
-			double num2 = (0.0 - rectangleF_1.X) * num;
-			double num3 = (rectangleF_1.Height + rectangleF_1.Y) * num;
-			num2 += (size_0.Width - rectangleF_1.Width * num) / 2.0;
-			num3 += (size_0.Height - rectangleF_1.Height * num) / 2.0;
-			translateTransform.X = num2;
-			translateTransform.Y = num3;
-			DrawingVisual drawingVisual = new DrawingVisual();
-			DrawingContext drawingContext_ = drawingVisual.RenderOpen();
-			Display.SetDrawingContext(ref drawingContext_);
-			Display.CurrentTransform = scaleTransform;
-			drawingContext_.PushTransform(translateTransform);
-			WPFStaticCanvas wpfstaticCanvas_0 = new WPFStaticCanvas();
-			list_0.ForEach((IDrawObject idrawObject_0) =>
-			{
-				idrawObject_0.IsSelected = false;
-				idrawObject_0.Draw(wpfstaticCanvas_0);
-			});
-			toolPath_0?.DrawLeadPoints(wpfstaticCanvas_0);
-			drawingContext_.Pop();
-			Display.CurrentTransform = null;
-			drawingContext_.Close();
-			RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap((int)size_0.Width, (int)size_0.Height, 96.0, 96.0, PixelFormats.Pbgra32);
-			renderTargetBitmap.Render(drawingVisual);
-			return renderTargetBitmap;
-		}
-		catch (Exception exception_)
-		{
-			ExceptionHelper.LogError(exception_);
-			return new BitmapImage(ApplicationExtensions.GetPartPreviewNotAvailableURI());
-		}
-	}
+			double margin = showDimensions ? 100 * CommonConstants.MMScan : 0;
+			double width = sheetSize.Width + margin;
+			double height = sheetSize.Height + margin;
+			double scale = Math.Min(imageSize.Width / width, imageSize.Height / height);
+			double bottom = height * scale;
+			var pixels = new Av.PixelSize((int)imageSize.Width,
+				(int)(bottom > 0 && bottom < imageSize.Height ? bottom + 1 : imageSize.Height));
+			bitmap = new AvImaging.RenderTargetBitmap(pixels, new Av.Vector(96, 96));
+			var transform = Av.Matrix.CreateScale(scale, scale) *
+				Av.Matrix.CreateTranslation(margin * scale, bottom - margin * scale);
+			float strokeWidth = (float)(1 / scale);
+			var colors = new DisplayColors(canvas.ConfigurationSettings);
+			var partPen = new AvMedia.Pen(colors.GetBrush(colors.DrawingColor), strokeWidth);
+			var sheetPen = new AvMedia.Pen(AvMedia.Brushes.Black, strokeWidth);
+			var toolPath = canvas.ToolPath;
+			var parts = canvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>().ToList();
+			var partIndices = PartPanelHelper.GetSinglePartInfosFromCamShapes(
+				parts.Distinct(new CAMShapeToolDataComparer()).ToList(), toolPath?.ParentCamCanvas ?? canvas).Keys.ToList();
+			var usedPortions = (canvas.DataModel.InformerDrawingObjects ?? []).OfType<UsedPortionTool>().ToList();
+			var sheet = new Av.Rect(0, -sheetSize.Height, sheetSize.Width, sheetSize.Height);
 
-	public static BitmapSource GetBitmapImageFromShapes_OLD(IEnumerable<CAMShapeTool> ienumerable_0, ToolPath toolPath_0, Size size_0, SizeF sizeF_0, double double_0)
-	{
-		object obj = new object();
-		lock (obj)
-		{
-			try
+			using var context = bitmap.CreateDrawingContext();
+			context.FillRectangle(AvMedia.Brushes.White, new Av.Rect(pixels.ToSizeWithDpi(bitmap.Dpi)));
+			using (context.PushTransform(transform))
 			{
-				RectangleF rectangleF = new RectangleF(0.0, 0.0, sizeF_0.Width, sizeF_0.Height);
-				RectangleF rectangleF2 = new RectangleF(0.0, 0.0, rectangleF.Width, rectangleF.Height);
-				rectangleF2.Width /= double_0;
-				rectangleF2.Height /= double_0;
-				double num = Math.Min(size_0.Width / rectangleF2.Width, size_0.Height / rectangleF2.Height);
-				ScaleTransform scaleTransform = new ScaleTransform();
-				scaleTransform.ScaleX = num;
-				scaleTransform.ScaleY = num;
-				TranslateTransform translateTransform = new TranslateTransform();
-				double num2 = (0.0 - rectangleF.X) * num;
-				double num3 = (rectangleF.Height + rectangleF.Y) * num;
-				num2 += (size_0.Width - rectangleF.Width * num) / 2.0;
-				num3 += (size_0.Height - rectangleF.Height * num) / 2.0;
-				translateTransform.X = num2;
-				translateTransform.Y = num3;
-				DrawingVisual drawingVisual = new DrawingVisual();
-				using (DrawingContext drawingContext = drawingVisual.RenderOpen())
+				context.DrawGeometry(AvMedia.Brushes.White, sheetPen,
+					Directx2D.Display.CreateCamSheetGeometry(sheet, usedPortions));
+				context.DrawRectangle(sheetPen, sheet);
+
+				foreach (var remnant in canvas.RemnantShapes ?? [])
 				{
-					ScaleTransform scaleTransform2 = scaleTransform;
-					drawingContext.PushTransform(translateTransform);
-					drawingContext.DrawRectangle(Brushes.White, new Pen(Brushes.Black, 2.0), new Rect(rectangleF.X, rectangleF.Y - rectangleF.Height, rectangleF.Width, rectangleF.Height));
-					foreach (CAMShapeTool item in ienumerable_0)
+					if (remnant is { IsValidRemnant: true })
+						remnant.DrawOverview(context, colors, strokeWidth, (float)scale);
+				}
+			}
+
+			if (canvas.RemnantShapes != null)
+			{
+				var regions = RemnantHelper.smethod_19(new RectangleF(0, 0, sheetSize.Width, sheetSize.Height),
+					parts, canvas.RemnantShapes, usedPortions);
+				var hatch = CreateReportHatch();
+				var hatchOutline = new AvMedia.Pen(AvMedia.Brushes.Black, 1);
+				foreach (var region in regions ?? [])
+				{
+					Geometry outline = region.CloseShapeTool_0.CloseShapeGeometry;
+					foreach (var used in usedPortions)
 					{
-						Brush brush = new BrushConverter().ConvertFrom(item.DrawingFillColor) as Brush;
-						Geometry closeShapesGeometry = item.CloseShapesGeometry;
-						if (closeShapesGeometry.Transform is TransformGroup)
-						{
-							(closeShapesGeometry.Transform as TransformGroup).Children[1] = scaleTransform2;
-						}
-						else
-						{
-							closeShapesGeometry.Transform = scaleTransform2;
-						}
-						drawingContext.DrawGeometry(brush, new Pen(Brushes.Black, 1.0), closeShapesGeometry);
-						if (!item.MarkingShapesGeometry.IsEmpty())
-						{
-							drawingContext.DrawGeometry(null, new Pen(Brushes.Green, 1.0), item.MarkingShapesGeometry);
-						}
-						if (!item.OpenShapesGeometry.IsEmpty())
-						{
-							drawingContext.DrawGeometry(null, new Pen(Brushes.Orange, 1.0), item.OpenShapesGeometry);
-						}
+						var usedGeometry = used.CloseShapesGeometry;
+						if (usedGeometry.FillContainsWithDetail(outline) == IntersectionDetail.FullyInside)
+							outline = Geometry.Combine(outline, usedGeometry, GeometryCombineMode.Exclude, Transform.Identity);
 					}
-					drawingContext.Pop();
-					drawingContext.Close();
-				}
-				RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap((int)size_0.Width, (int)size_0.Height, 96.0, 96.0, PixelFormats.Pbgra32);
-				renderTargetBitmap.Render(drawingVisual);
-				return renderTargetBitmap;
-			}
-			catch (Exception exception_)
-			{
-				ExceptionHelper.LogError(exception_);
-				return new BitmapImage(ApplicationExtensions.GetPartPreviewNotAvailableURI());
-			}
-		}
-	}
 
-	public static BitmapSource GetBitmapImageFromShapes(IEnumerable<CAMShapeTool> ienumerable_0, ToolPath toolPath_0, Size size_0, SizeF sizeF_0, double double_0, Dictionary<string, string> dictionary_0, double double_1)
-	{
-		object obj = new object();
-		lock (obj)
-		{
-			try
-			{
-				RectangleF rectangleF = new RectangleF(0.0, 0.0, sizeF_0.Width, sizeF_0.Height);
-				Dictionary<string, UnitPoint> dictionary = new Dictionary<string, UnitPoint>();
-				RectangleF rectangleF2 = new RectangleF(0.0, 0.0, rectangleF.Width, rectangleF.Height);
-				rectangleF2.Width /= double_0;
-				rectangleF2.Height /= double_0;
-				double num = Math.Min(size_0.Width / rectangleF2.Width, size_0.Height / rectangleF2.Height);
-				ScaleTransform scaleTransform = new ScaleTransform();
-				scaleTransform.ScaleX = num;
-				scaleTransform.ScaleY = num;
-				ScaleTransform currentTransform = scaleTransform;
-				TranslateTransform translateTransform = new TranslateTransform();
-				double num2 = (0.0 - rectangleF.X) * num;
-				double num3 = (rectangleF.Height + rectangleF.Y) * num;
-				num2 += (size_0.Width - rectangleF.Width * num) / 2.0;
-				num3 += (size_0.Height - rectangleF.Height * num) / 2.0;
-				translateTransform.X = num2;
-				translateTransform.Y = num3;
-				DrawingVisual drawingVisual = new DrawingVisual();
-				DrawingContext drawingContext_ = drawingVisual.RenderOpen();
-				Display.SetDrawingContext(ref drawingContext_);
-				Display.CurrentTransform = currentTransform;
-				drawingContext_.PushTransform(translateTransform);
-				WPFStaticCanvas wPFStaticCanvas = new WPFStaticCanvas();
-				Display.FillRectangle(rectangleF.X, rectangleF.Y - rectangleF.Height, rectangleF.Width, rectangleF.Height, Colors.White);
-				Display.DrawRectangle(rectangleF.X, rectangleF.Y - rectangleF.Height, rectangleF.Width, rectangleF.Height, Colors.Black);
-				foreach (CAMShapeTool item in ienumerable_0)
-				{
-					item.Draw(wPFStaticCanvas);
-					dictionary.Add(item.UniqueID, item.CenterOfGravityPoint);
+					var regionPath = ToAvaloniaPath(outline);
+					regionPath.Transform = new AvMedia.MatrixTransform(transform);
+					context.DrawGeometry(hatch, hatchOutline, regionPath);
 				}
-				foreach (KeyValuePair<string, string> item2 in dictionary_0)
-				{
-					string[] array = item2.Key.Split(new char[1] { '~' }, StringSplitOptions.RemoveEmptyEntries);
-					UnitPoint unitPoint = dictionary[array[0]];
-					UnitPoint unitPoint2 = dictionary[array[1]];
-					double num4 = Convert.ToDouble(item2.Value.Substring(1));
-					num4 -= double_1;
-					Color color_ = Color.FromRgb(0, 0, 0);
-					if (item2.Value.StartsWith("M"))
-					{
-						if (num4 > 1.0)
-						{
-							color_ = Colors.OrangeRed;
-						}
-						else if (num4 > 0.6)
-						{
-							color_ = Colors.Blue;
-						}
-						else
-						{
-							color_ = ((!(num4 > 0.2)) ? Colors.Yellow : Colors.Green);
-						}
-					}
-					else if (item2.Value.StartsWith("L"))
-					{
-						color_ = Colors.Red;
-					}
-					Display.DrawLine(unitPoint.DrawingPoint, unitPoint2.DrawingPoint, color_);
-				}
-				toolPath_0?.DrawLeadPoints(wPFStaticCanvas);
-				drawingContext_.Pop();
-				Display.CurrentTransform = null;
-				drawingContext_.Close();
-				RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap((int)size_0.Width, (int)size_0.Height, 96.0, 96.0, PixelFormats.Pbgra32);
-				renderTargetBitmap.Render(drawingVisual);
-				return renderTargetBitmap;
 			}
-			catch (Exception exception_)
-			{
-				ExceptionHelper.LogError(exception_);
-				return new BitmapImage(ApplicationExtensions.GetPartPreviewNotAvailableURI());
-			}
-		}
-	}
 
-	public static BitmapSource GetBitmapImageFromShapes(IEnumerable<CAMShapeTool> ienumerable_0, ToolPath toolPath_0, Size size_0, SizeF sizeF_0, double double_0)
-	{
-		object obj = new object();
-		lock (obj)
-		{
-			try
+			var drawnSliceParts = new HashSet<string>();
+			foreach (var part in parts)
 			{
-				RectangleF rectangleF = new RectangleF(0.0, 0.0, sizeF_0.Width, sizeF_0.Height);
-				RectangleF rectangleF2 = new RectangleF(0.0, 0.0, rectangleF.Width, rectangleF.Height);
-				rectangleF2.Width /= double_0;
-				rectangleF2.Height /= double_0;
-				double num = Math.Min(size_0.Width / rectangleF2.Width, size_0.Height / rectangleF2.Height);
-				ScaleTransform scaleTransform = new ScaleTransform();
-				scaleTransform.ScaleX = num;
-				scaleTransform.ScaleY = num;
-				ScaleTransform currentTransform = scaleTransform;
-				TranslateTransform translateTransform = new TranslateTransform();
-				double num2 = (0.0 - rectangleF.X) * num;
-				double num3 = (rectangleF.Height + rectangleF.Y) * num;
-				num2 += (size_0.Width - rectangleF.Width * num) / 2.0;
-				num3 += (size_0.Height - rectangleF.Height * num) / 2.0;
-				translateTransform.X = num2;
-				translateTransform.Y = num3;
-				DrawingVisual drawingVisual = new DrawingVisual();
-				DrawingContext drawingContext = drawingVisual.RenderOpen();
-				Display.SetDrawingContext(drawingContext, bool_2: true);
-				Display.CurrentTransform = currentTransform;
-				drawingContext.PushTransform(translateTransform);
-				WPFStaticCanvas wPFStaticCanvas = new WPFStaticCanvas();
-				Display.FillRectangle(rectangleF.X, rectangleF.Y - rectangleF.Height, rectangleF.Width, rectangleF.Height, Colors.White);
-				Display.DrawRectangle(rectangleF.X, rectangleF.Y - rectangleF.Height, rectangleF.Width, rectangleF.Height, Colors.Black);
-				foreach (CAMShapeTool item in ienumerable_0)
-				{
-					item.Draw(wPFStaticCanvas);
-				}
-				toolPath_0?.DrawLeadPoints(wPFStaticCanvas);
-				drawingContext.Pop();
-				Display.CurrentTransform = null;
-				Display.ReleaseDrawingContext();
-				RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap((int)size_0.Width, (int)size_0.Height, 96.0, 96.0, PixelFormats.Pbgra32);
-				renderTargetBitmap.Render(drawingVisual);
-				return renderTargetBitmap;
-			}
-			catch (Exception exception_)
-			{
-				ExceptionHelper.LogError(exception_);
-				return new BitmapImage();
-			}
-		}
-	}
-
-	public static BitmapSource GetBitmapImageFromShapes(IEnumerable<IDrawObject> ienumerable_0, ToolPath toolPath_0, Size size_0, SizeF sizeF_0)
-	{
-		try
-		{
-			RectangleF rectangleF = new RectangleF(0.0, 0.0, sizeF_0.Width, sizeF_0.Height);
-			RectangleF rectangleF2 = new RectangleF(0.0, 0.0, rectangleF.Width + 50.0, rectangleF.Height + 50.0);
-			double num = Math.Min(size_0.Width / rectangleF2.Width, size_0.Height / rectangleF2.Height);
-			ScaleTransform scaleTransform = new ScaleTransform();
-			scaleTransform.ScaleX = num;
-			scaleTransform.ScaleY = num;
-			TranslateTransform translateTransform = new TranslateTransform();
-			double num2 = (0.0 - rectangleF.X) * num;
-			double num3 = (rectangleF.Height + rectangleF.Y) * num;
-			num2 += (size_0.Width - rectangleF.Width * num) / 2.0;
-			num3 += (size_0.Height - rectangleF.Height * num) / 2.0;
-			translateTransform.X = num2;
-			translateTransform.Y = num3;
-			DrawingVisual drawingVisual = new DrawingVisual();
-			DrawingContext drawingContext_ = drawingVisual.RenderOpen();
-			Display.SetDrawingContext(ref drawingContext_);
-			Display.CurrentTransform = scaleTransform;
-			drawingContext_.PushTransform(translateTransform);
-			WPFStaticCanvas wPFStaticCanvas = new WPFStaticCanvas();
-			Display.FillRectangle(rectangleF.X, rectangleF.Y - rectangleF.Height, rectangleF.Width, rectangleF.Height, Colors.White);
-			Display.DrawRectangle(rectangleF.X, rectangleF.Y - rectangleF.Height, rectangleF.Width, rectangleF.Height, Colors.Black);
-			if (!ienumerable_0.IsNullOrEmpty())
-			{
-				foreach (IDrawObject item in ienumerable_0)
-				{
-					item.Draw(wPFStaticCanvas);
-				}
-			}
-			toolPath_0?.DrawLeadPoints(wPFStaticCanvas);
-			drawingContext_.Pop();
-			Display.CurrentTransform = null;
-			drawingContext_.Close();
-			RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap((int)size_0.Width, (int)size_0.Height, 96.0, 96.0, PixelFormats.Pbgra32);
-			renderTargetBitmap.Render(drawingVisual);
-			return renderTargetBitmap;
-		}
-		catch (Exception exception_)
-		{
-			ExceptionHelper.LogError(exception_);
-			return new BitmapImage(ApplicationExtensions.GetPartPreviewNotAvailableURI());
-		}
-	}
-
-	public static BitmapSource GetBitmapImageFromCamShapesForPdf(List<CAMShapeTool> list_0, List<IDrawObject> list_1, ToolPath toolPath_0, RemnantTool remnantTool_0, Size size_0, SizeF sizeF_0, PdfExportSettings pdfExportSettings_0, bool bool_0)
-	{
-		try
-		{
-			double num = (bool_0 ? (100.0 * CommonConstants.MMScan) : 0.0);
-			UnitPoint unitPoint_0 = Display.GetTransformedPoint(new UnitPoint(num, num));
-			RectangleF rectangleF = new RectangleF(0.0, 0.0, sizeF_0.Width + num, sizeF_0.Height + num);
-			list_0.ForEach((CAMShapeTool camshapeTool_0) =>
-			{
-				camshapeTool_0.MoveShape(unitPoint_0);
-				camshapeTool_0.UpdateMeasurementsAndLocation();
-			});
-			if (list_1 != null && list_1.OfType<UsedPortionTool>().Count() > 0)
-			{
-				foreach (UsedPortionTool item in list_1.OfType<UsedPortionTool>())
-				{
-					item.MoveShape(unitPoint_0);
-					item.UpdateMeasurementsAndLocation();
-				}
-			}
-			remnantTool_0?.Move(unitPoint_0);
-			smethod_4(unitPoint_0, toolPath_0);
-			RectangleF rectangleF2 = rectangleF;
-			double num2 = Math.Min(size_0.Width / rectangleF2.Width, size_0.Height / rectangleF2.Height);
-			ScaleTransform scaleTransform = new ScaleTransform();
-			scaleTransform.ScaleX = num2;
-			scaleTransform.ScaleY = num2;
-			ScaleTransform currentTransform = scaleTransform;
-			TranslateTransform translateTransform = new TranslateTransform();
-			double num3 = (0.0 - rectangleF.X) * num2;
-			double num4 = (rectangleF.Height + rectangleF.Y) * num2;
-			translateTransform.X = num3;
-			translateTransform.Y = num4;
-			if (num4 != 0.0 && num4 < size_0.Height)
-			{
-				size_0.Height = num4 + 1.0;
-			}
-			if (num3 != 0.0 && num3 < size_0.Width)
-			{
-				size_0.Width = num3 + 1.0;
-			}
-			DrawingVisual drawingVisual = new DrawingVisual();
-			DrawingContext drawingContext_ = drawingVisual.RenderOpen();
-			Display.SetDrawingContext(ref drawingContext_);
-			Display.CurrentTransform = currentTransform;
-			drawingContext_.DrawRectangle(Brushes.White, null, new Rect(new Point(0.0, 0.0), size_0));
-			drawingContext_.PushTransform(translateTransform);
-			WPFStaticCanvas wPFStaticCanvas = new WPFStaticCanvas();
-			Dictionary<SinglePartInfo, int> singlePartInfosFromCamShapes = PartPanelHelper.GetSinglePartInfosFromCamShapes(list_0.Distinct(new CAMShapeToolDataComparer()).ToList(), toolPath_0.ParentCamCanvas);
-			RectangleF rectangleF3 = new RectangleF(num, rectangleF.Y - rectangleF.Height, sizeF_0.Width, sizeF_0.Height);
-			RectangleGeometry rectangleGeometry = new RectangleGeometry(new Rect(new Point(rectangleF3.X, rectangleF3.Y), new Size(rectangleF3.Width, rectangleF3.Height)));
-			rectangleGeometry.Transform = Display.CurrentTransform as Transform;
-			Geometry geometry = rectangleGeometry;
-			if (list_1 != null && list_1.OfType<UsedPortionTool>().Count() > 0)
-			{
-				foreach (UsedPortionTool item2 in list_1.OfType<UsedPortionTool>())
-				{
-					Geometry geometry2 = item2.CloseShapesGeometry.Clone();
-					geometry2.Transform = Display.CurrentTransform as Transform;
-					geometry = Geometry.Combine(geometry, geometry2, GeometryCombineMode.Exclude, Transform.Identity);
-				}
-			}
-			drawingContext_.DrawGeometry(Brushes.White, new Pen(Brushes.Black, 1.0), geometry);
-			Display.DrawRectangle(rectangleF3.X, rectangleF3.Y, rectangleF3.Width, rectangleF3.Height, Colors.Black, 1.0);
-			string transparentColor = ShapeHelper.TransparentColor;
-			List<string> list = new List<string>();
-			int int_0;
-			for (int_0 = 0; int_0 < list_0.Count; int_0++)
-			{
-				LeadPoint leadPoint = toolPath_0.FirstOrDefault((LeadPoint leadPoint_0) => leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == list_0[int_0].UniqueID);
-				if (leadPoint == null)
-				{
-					List<AutoOrderedCommonCutCloseShapeLeadPoint> source = toolPath_0.Where((LeadPoint leadPoint_0) => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint && (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut).Cast<AutoOrderedCommonCutCloseShapeLeadPoint>().ToList();
-					leadPoint = source.FirstOrDefault((AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0) => autoOrderedCommonCutCloseShapeLeadPoint_0.ParticipatedCamShapesUniqueIds != null && autoOrderedCommonCutCloseShapeLeadPoint_0.ParticipatedCamShapesUniqueIds.Contains(list_0[int_0].UniqueID));
-				}
-				bool flag = leadPoint != null;
-				if (pdfExportSettings_0.ShowOnlyLeadGeneratedParts.Value && !flag)
-				{
+				if (drawnSliceParts.Contains(part.UniqueID))
 					continue;
-				}
-				bool flag2 = false;
-				if (leadPoint is AutoOrderedCommonCutCloseShapeLeadPoint)
+
+				var lead = toolPath?.FirstOrDefault(point => point.CamShape?.UniqueID == part.UniqueID);
+				lead ??= toolPath?.OfType<AutoOrderedCommonCutCloseShapeLeadPoint>().FirstOrDefault(point =>
+					point.IsSliceCut && point.ParticipatedCamShapesUniqueIds?.Contains(part.UniqueID) == true);
+				if (settings.ShowOnlyLeadGeneratedParts.Value && lead == null)
+					continue;
+
+				if (lead is AutoOrderedCommonCutCloseShapeLeadPoint { IsSliceCut: true, CamShape: { } slice })
 				{
-					flag2 = (leadPoint as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut;
-				}
-				if (flag2)
-				{
-					int int_1 = leadPoint.CamShape.CommoncutGroupId;
-					List<CAMShapeTool> list2 = list_0.Where((CAMShapeTool camshapeTool_0) => camshapeTool_0.CommoncutGroupId == int_1).ToList();
-					for (int num5 = 0; num5 < list2.Count; num5++)
+					foreach (var slicePart in parts.Where(item => item.CommoncutGroupId == slice.CommoncutGroupId))
 					{
-						CAMShapeTool cAMShapeTool = list_0[num5];
-						list.Add(cAMShapeTool.UniqueID);
-						cAMShapeTool.IsSelected = false;
-						if (!pdfExportSettings_0.IsFillColorAllowed)
-						{
-							cAMShapeTool = list_0[num5].Clone() as CAMShapeTool;
-							cAMShapeTool.DrawingFillColor = transparentColor;
-						}
-						if (pdfExportSettings_0.IsFillColorAllowed && !flag)
-						{
-							Display.DrawCamShapeExtendedWithOpacity(cAMShapeTool);
-						}
-						else
-						{
-							Display.DrawCamShapeExtended(cAMShapeTool, pdfExportSettings_0.IsFillColorAllowed);
-						}
-						if (!pdfExportSettings_0.IsAddNumbersAllowed)
-						{
-							continue;
-						}
-						UnitPoint unitPoint_1 = cAMShapeTool.CenterOfGravityPoint;
-						int num6 = -1;
-						IPartInfo ipartInfo_0 = PartPanelHelper.GetPartInfoFromData(cAMShapeTool.Data as string, toolPath_0.ParentCamCanvas);
-						if (!(ipartInfo_0 is SinglePartInfo) && ipartInfo_0 is CommonCutPartInfo && !(ipartInfo_0 is ConnectedPartInfo))
-						{
-							ipartInfo_0 = PartPanelHelper.GetSingleParts(ipartInfo_0, 1).First().Key;
-						}
-						if (ipartInfo_0 != null)
-						{
-							num6 = singlePartInfosFromCamShapes.Keys.ToList().FindIndex((SinglePartInfo singlePartInfo_0) => singlePartInfo_0 == ipartInfo_0);
-						}
-						if (num6 == -1)
-						{
-							continue;
-						}
-						if (cAMShapeTool.PointInObject(wPFStaticCanvas, unitPoint_1))
-						{
-							FormattedText formattedText = smethod_1(cAMShapeTool.BoundingBox, ref unitPoint_1, num6, pdfExportSettings_0);
-							drawingContext_.DrawText(formattedText, new Point(unitPoint_1.XWhole, 0.0 - unitPoint_1.YWhole));
-							continue;
-						}
-						RectangleF boundingBox = cAMShapeTool.BoundingBox;
-						unitPoint_1 = PdfImageHelper.GetInnerPointToDrawText(cAMShapeTool, out var double_, out var double_2);
-						boundingBox.Width = double_;
-						boundingBox.Height = double_2;
-						if (!unitPoint_1.IsEmpty)
-						{
-							FormattedText formattedText2 = smethod_2(boundingBox, ref unitPoint_1, num6, pdfExportSettings_0);
-							drawingContext_.DrawText(formattedText2, new Point(unitPoint_1.XWhole, 0.0 - unitPoint_1.YWhole));
-						}
+						drawnSliceParts.Add(slicePart.UniqueID);
+						DrawPart(slicePart, hasLead: true);
 					}
-					continue;
-				}
-				CAMShapeTool cAMShapeTool2 = list_0[int_0];
-				if (list.Contains(cAMShapeTool2.UniqueID))
-				{
-					continue;
-				}
-				cAMShapeTool2.IsSelected = false;
-				if (!pdfExportSettings_0.IsFillColorAllowed)
-				{
-					cAMShapeTool2 = list_0[int_0].Clone() as CAMShapeTool;
-					cAMShapeTool2.DrawingFillColor = transparentColor;
-				}
-				if (pdfExportSettings_0.IsFillColorAllowed && !flag)
-				{
-					Display.DrawCamShapeExtendedWithOpacity(cAMShapeTool2);
 				}
 				else
 				{
-					Display.DrawCamShapeExtended(cAMShapeTool2, pdfExportSettings_0.IsFillColorAllowed);
-				}
-				if (!pdfExportSettings_0.IsAddNumbersAllowed)
-				{
-					continue;
-				}
-				UnitPoint unitPoint_2 = cAMShapeTool2.CenterOfGravityPoint;
-				int num7 = -1;
-				IPartInfo ipartInfo_1 = PartPanelHelper.GetPartInfoFromData(cAMShapeTool2.Data as string, toolPath_0.ParentCamCanvas);
-				if (!(ipartInfo_1 is SinglePartInfo) && ipartInfo_1 is CommonCutPartInfo && !(ipartInfo_1 is ConnectedPartInfo))
-				{
-					ipartInfo_1 = PartPanelHelper.GetSingleParts(ipartInfo_1, 1).First().Key;
-				}
-				if (ipartInfo_1 != null)
-				{
-					num7 = singlePartInfosFromCamShapes.Keys.ToList().FindIndex((SinglePartInfo singlePartInfo_0) => singlePartInfo_0 == ipartInfo_1);
-				}
-				if (num7 == -1)
-				{
-					continue;
-				}
-				if (cAMShapeTool2.PointInObject(wPFStaticCanvas, unitPoint_2))
-				{
-					FormattedText formattedText3 = smethod_1(cAMShapeTool2.BoundingBox, ref unitPoint_2, num7, pdfExportSettings_0);
-					drawingContext_.DrawText(formattedText3, new Point(unitPoint_2.XWhole, 0.0 - unitPoint_2.YWhole));
-					continue;
-				}
-				RectangleF boundingBox2 = cAMShapeTool2.BoundingBox;
-				unitPoint_2 = PdfImageHelper.GetInnerPointToDrawText(cAMShapeTool2, out var double_3, out var double_4);
-				boundingBox2.Width = double_3;
-				boundingBox2.Height = double_4;
-				if (!unitPoint_2.IsEmpty)
-				{
-					FormattedText formattedText4 = smethod_2(boundingBox2, ref unitPoint_2, num7, pdfExportSettings_0);
-					drawingContext_.DrawText(formattedText4, new Point(unitPoint_2.XWhole, 0.0 - unitPoint_2.YWhole));
+					DrawPart(part, lead != null);
 				}
 			}
-			if (toolPath_0 != null && pdfExportSettings_0.IsDrawToolPathAllowed)
+
+			if (settings.IsDrawToolPathAllowed)
 			{
-				toolPath_0.DrawLeadPoints(wPFStaticCanvas);
+				using var view = context.PushTransform(transform);
+				toolPath?.GetToolPathGeometryDrawingObjects()?.CreateDrawing(colors, strokeWidth,
+					canvas.ConfigurationSettings.LeadInOutThickness).Draw(context);
 			}
-			remnantTool_0?.Draw(wPFStaticCanvas);
-			if (remnantTool_0 != null)
+
+			var origin = CanvasContour.ToContourPoint(canvas.OriginPoint).Transform(transform);
+			using (context.PushTransform(Av.Matrix.CreateTranslation(origin.X, origin.Y)))
 			{
-				CloseShapeTool closeShapeTool = RemnantHelper.smethod_25(rectangleF2, ((IEnumerable<CAMShapeTool>)list_0).Select((Func<CAMShapeTool, IDrawObject>)((CAMShapeTool camshapeTool_0) => camshapeTool_0)).ToList(), remnantTool_0);
-				if (closeShapeTool != null)
+				var ink = colors.GetBrush(colors.OriginPointColor);
+				context.DrawGeometry(ink, new AvMedia.Pen(ink),
+					CanvasMarkerGeometry.GetSnapPoint(CommonEnums.SnapPointType.OriginSnapPoint));
+			}
+			if (showDimensions)
+				DrawReportDimensions(context, canvas, width, height, margin, scale, bottom);
+			return bitmap;
+
+			void DrawPart(CAMShapeTool part, bool hasLead)
+			{
+				using (context.PushTransform(transform))
 				{
-					Geometry geometry3 = closeShapeTool.CloseShapeGeometry.Clone();
-					geometry3.Transform = Display.CurrentTransform as Transform;
-					geometry = Geometry.Combine(geometry, geometry3, GeometryCombineMode.Exclude, Transform.Identity);
-					drawingContext_.DrawGeometry(Display.GetHatchedBrush(), new Pen(Brushes.Black, 1.0), geometry);
+					var uncutFill = hasLead ? null : new AvMedia.SolidColorBrush(CanvasTheme.ToDrawingColor(SystemColors.InactiveBorderColor));
+					CanvasObjectDrawing.DrawCamPart(context, part, partPen, settings.IsFillColorAllowed, colors, uncutFill);
+				}
+				if (!settings.IsAddNumbersAllowed)
+					return;
+
+				var parent = toolPath?.ParentCamCanvas ?? canvas;
+				var partInfo = PartPanelHelper.GetPartInfoFromData(part.Data as string, parent);
+				if (partInfo is CommonCutPartInfo and not ConnectedPartInfo)
+					partInfo = PartPanelHelper.GetSingleParts(partInfo, 1).First().Key;
+				int index = partIndices.FindIndex(candidate => candidate == partInfo);
+				if (index < 0)
+					return;
+
+				var center = part.CenterOfGravityPoint;
+				var bounds = part.BoundingBox;
+				bool centerFits = part.PointInObject(new WPFStaticCanvas(), center);
+				if (!centerFits)
+				{
+					center = PdfImageHelper.GetInnerPointToDrawText(part, out double labelWidth, out double labelHeight);
+					bounds.Width = labelWidth;
+					bounds.Height = labelHeight;
+				}
+				if (!center.IsEmpty)
+					DrawReportPartNumber(context, bounds, center, index + 1, settings, scale, transform, centerFits);
+
+				var dimensions = DimensionHelper.FindAssociatedDimensions(canvas, part);
+				if (!dimensions.IsNullOrEmpty())
+				{
+					using var view = context.PushTransform(transform);
+					var pen = new AvMedia.Pen(colors.GetBrush(colors.DimensionColor), strokeWidth);
+					foreach (var dimension in dimensions)
+						CanvasObjectDrawing.Draw(context, dimension, pen);
 				}
 			}
-			if (bool_0)
-			{
-				double num8 = num / 2.0;
-				UnitPoint transformedPoint = Display.GetTransformedPoint(new UnitPoint(num8, num8));
-				double xWhole = transformedPoint.XWhole;
-				double num9 = 0.0 - transformedPoint.YWhole;
-				SolidColorBrush orange = Brushes.Orange;
-				SolidColorBrush orange2 = Brushes.Orange;
-				RectangleF rectangleF4 = remnantTool_0?.GetBoundingRect() ?? RectangleHelper.GetBoundingRectangle(list_0);
-				double right = rectangleF4.Right;
-				double bottom = rectangleF4.Bottom;
-				UnitPoint unitPoint_3 = UnitPoint.Empty;
-				FormattedText formattedText5 = smethod_3(rectangleF, ref unitPoint_3, right, num, pdfExportSettings_0, orange, bool_0: false);
-				drawingContext_.DrawText(formattedText5, new Point(unitPoint_3.XWhole, 0.0 - unitPoint_3.YWhole));
-				double num10 = num8 / 2.0;
-				UnitPoint transformedPoint2 = Display.GetTransformedPoint(new UnitPoint(num10, num10));
-				double xWhole2 = transformedPoint2.XWhole;
-				double num11 = 0.0 - transformedPoint2.YWhole;
-				if (unitPoint_3.XWhole > xWhole)
-				{
-					drawingContext_.DrawLine(new Pen(orange, 2.0), new Point(xWhole, num9), new Point(unitPoint_3.XWhole, num9));
-					drawingContext_.DrawLine(new Pen(orange, 2.0), new Point(unitPoint_3.XWhole - xWhole2, num9 - num11), new Point(unitPoint_3.XWhole, num9));
-					drawingContext_.DrawLine(new Pen(orange, 2.0), new Point(unitPoint_3.XWhole - xWhole2, num9 + num11), new Point(unitPoint_3.XWhole, num9));
-				}
-				FormattedText formattedText6 = smethod_3(rectangleF, ref unitPoint_3, bottom, num, pdfExportSettings_0, orange2, bool_0: true);
-				if (0.0 - unitPoint_3.YWhole < num9)
-				{
-					drawingContext_.DrawLine(new Pen(orange2, 2.0), new Point(xWhole, num9), new Point(xWhole, 0.0 - unitPoint_3.YWhole));
-					drawingContext_.DrawLine(new Pen(orange2, 2.0), new Point(xWhole - xWhole2, 0.0 - unitPoint_3.YWhole - num11), new Point(xWhole, 0.0 - unitPoint_3.YWhole));
-					drawingContext_.DrawLine(new Pen(orange2, 2.0), new Point(xWhole + xWhole2, 0.0 - unitPoint_3.YWhole - num11), new Point(xWhole, 0.0 - unitPoint_3.YWhole));
-				}
-				double angle = -90.0;
-				drawingContext_.PushTransform(new RotateTransform(angle, unitPoint_3.XWhole, 0.0 - unitPoint_3.YWhole));
-				drawingContext_.DrawText(formattedText6, new Point(unitPoint_3.XWhole, 0.0 - unitPoint_3.YWhole));
-			}
-			ref UnitPoint reference = ref unitPoint_0;
-			reference = new UnitPoint(0.0 - unitPoint_0.XWhole, 0.0 - unitPoint_0.YWhole);
-			list_0.ForEach((CAMShapeTool camshapeTool_0) =>
-			{
-				camshapeTool_0.MoveShape(unitPoint_0);
-				camshapeTool_0.UpdateMeasurementsAndLocation();
-			});
-			if (list_1 != null && list_1.OfType<UsedPortionTool>().Count() > 0)
-			{
-				foreach (UsedPortionTool item3 in list_1.OfType<UsedPortionTool>())
-				{
-					item3.MoveShape(unitPoint_0);
-					item3.UpdateMeasurementsAndLocation();
-				}
-			}
-			remnantTool_0?.Move(unitPoint_0);
-			smethod_4(unitPoint_0, toolPath_0);
-			drawingContext_.Pop();
-			Display.CurrentTransform = null;
-			drawingContext_.Close();
-			RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap((int)size_0.Width, (int)size_0.Height, 96.0, 96.0, PixelFormats.Pbgra32);
-			renderTargetBitmap.Render(drawingVisual);
-			return renderTargetBitmap;
 		}
-		catch (Exception exception_)
+		catch (Exception error)
 		{
-			ExceptionHelper.LogError(exception_);
-			return new BitmapImage(ApplicationExtensions.GetPartPreviewNotAvailableURI());
+			bitmap?.Dispose();
+			ExceptionHelper.LogError(error);
+			return new AvImaging.Bitmap(ApplicationExtensions.GetPartPreviewNotAvailableFileName());
 		}
 	}
 
-	public static BitmapSource GetBitmapImageFromCamShapesForPdf(WPFCamCanvas wpfcamCanvas_0, Size size_0, SizeF sizeF_0, PdfExportSettings pdfExportSettings_0, bool bool_0)
+	private static AvMedia.DrawingBrush CreateReportHatch()
 	{
-		bool flag = false;
-		UnitPoint unitPoint = UnitPoint.Empty;
+		const int tileSize = 8;
+		var drawing = new AvMedia.DrawingGroup();
+		using (var context = drawing.Open())
+		{
+			context.FillRectangle(AvMedia.Brushes.White, new Av.Rect(0, 0, tileSize, tileSize));
+			for (int y = 0; y < tileSize; y++)
+				context.FillRectangle(AvMedia.Brushes.Lime, new Av.Rect((tileSize - y) % tileSize, y, 1, 1));
+		}
+		return new AvMedia.DrawingBrush
+		{
+			Drawing = drawing,
+			TileMode = AvMedia.TileMode.Tile,
+			DestinationRect = new Av.RelativeRect(new Av.Rect(0, 0, tileSize, tileSize), Av.RelativeUnit.Absolute)
+		};
+	}
+
+	private static void DrawReportPartNumber(AvMedia.DrawingContext context, RectangleF bounds, UnitPoint point,
+		int partNumber, PdfExportSettings settings, double scale, Av.Matrix transform, bool centerFits)
+	{
+		double width = bounds.Width * scale;
+		double height = bounds.Height * scale;
+		var ink = new AvMedia.SolidColorBrush(CanvasTheme.ToDrawingColor(settings.NumbersFillColor));
+		var label = FormatReportText(partNumber.ToString(), 22, ink);
+		bool tooLarge = centerFits ? width * height < label.Width * label.Height
+			: height < width ? height < label.Height : width < label.Width;
+		if (tooLarge)
+			label = FormatReportText(partNumber.ToString(), Math.Min(width, height) * 0.8, ink);
+
+		var anchor = CanvasContour.ToContourPoint(point).Transform(transform);
+		context.DrawText(label, new Av.Point(anchor.X - label.Width / 2, anchor.Y - label.Height / 2));
+	}
+
+	private static void DrawReportDimensions(AvMedia.DrawingContext context, WPFCamCanvas canvas,
+		double width, double height, double margin, double scale, double bottom)
+	{
+		// The report measures from the boundary of the first remnant.
+		var remnant = canvas.RemnantShapes?.FirstOrDefault();
+		var extent = remnant?.GetBoundingRect() ?? RectangleF.Empty;
+		double right = remnant == null ? 0 : extent.Right + margin;
+		double top = remnant == null ? 0 : extent.Bottom + margin;
+		double arrowOrigin = margin * scale / 2;
+		double arrowTip = arrowOrigin / 2;
+		var pen = new AvMedia.Pen(AvMedia.Brushes.Black, 2);
+		using var offset = context.PushTransform(Av.Matrix.CreateTranslation(0, bottom));
+		var lengthLabel = FormatReportDimension(right, margin, width, height, scale, vertical: false, out var lengthPoint);
+		if (lengthPoint.X > arrowOrigin)
+		{
+			context.DrawLine(pen, new Av.Point(arrowOrigin, -arrowOrigin), new Av.Point(lengthPoint.X, -arrowOrigin));
+			context.DrawLine(pen, new Av.Point(lengthPoint.X - arrowTip, -arrowOrigin + arrowTip), new Av.Point(lengthPoint.X, -arrowOrigin));
+			context.DrawLine(pen, new Av.Point(lengthPoint.X - arrowTip, -arrowOrigin - arrowTip), new Av.Point(lengthPoint.X, -arrowOrigin));
+		}
+		context.DrawText(lengthLabel, lengthPoint);
+
+		var widthLabel = FormatReportDimension(top, margin, width, height, scale, vertical: true, out var widthPoint);
+		if (widthPoint.Y < -arrowOrigin)
+		{
+			context.DrawLine(pen, new Av.Point(arrowOrigin, -arrowOrigin), new Av.Point(arrowOrigin, widthPoint.Y));
+			context.DrawLine(pen, new Av.Point(arrowOrigin - arrowTip, widthPoint.Y + arrowTip), new Av.Point(arrowOrigin, widthPoint.Y));
+			context.DrawLine(pen, new Av.Point(arrowOrigin + arrowTip, widthPoint.Y + arrowTip), new Av.Point(arrowOrigin, widthPoint.Y));
+		}
+		using var rotation = context.PushTransform(Av.Matrix.CreateRotation(-Math.PI / 2, widthPoint));
+		context.DrawText(widthLabel, widthPoint);
+	}
+
+	private static AvMedia.FormattedText FormatReportDimension(double extent, double margin, double width,
+		double height, double scale, bool vertical, out Av.Point origin)
+	{
+		int digits = Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM ? 1 : 2;
+		string measurement = ReportHelper.AppendUnit(Math.Round(extent - margin, digits).ToString());
+		string text = $" {CommonFunction.GetUIMessage(vertical ? "WIDTH" : "LENGTH")} : {measurement}";
+		double fontSize = margin / 2 * scale;
+		var label = FormatReportText(text, fontSize, AvMedia.Brushes.Black);
+		double availableWidth = width - 1.2 * margin;
+		if (availableWidth < 0)
+			availableWidth = width - margin;
+		double availableHeight = height - 1.2 * margin;
+		if (availableHeight < 0)
+			availableHeight = height - margin;
+		double fit = vertical && availableHeight * scale < label.Width ? availableHeight : availableWidth;
+		if (fit * scale < label.Width)
+			label = FormatReportText(text, fontSize * fit * scale / label.Width, AvMedia.Brushes.Black);
+
+		double midMargin = margin * scale / 2;
+		double x = vertical ? midMargin - label.Height / 2 : Math.Min(extent * scale, width * scale - label.Width);
+		double y = vertical ? Math.Min(extent * scale, height * scale - label.Width) : midMargin + label.Height / 2;
+		if (!vertical && x < margin)
+			x = midMargin * 3;
+		if (vertical && y < margin)
+			y = midMargin * 3;
+		origin = new Av.Point(x, -y);
+		return label;
+	}
+
+	private static AvMedia.FormattedText FormatReportText(string text, double size, AvMedia.IBrush ink) =>
+		new(text, Thread.CurrentThread.CurrentUICulture, AvMedia.FlowDirection.LeftToRight,
+			new AvMedia.Typeface("Verdana"), Math.Max(0.01, size), ink);
+
+	internal static AvImaging.Bitmap GetBitmapImageFromCamShapeForPdf(CAMShapeTool part, Av.PixelSize pixels, bool fill)
+	{
+		AvImaging.RenderTargetBitmap bitmap = null;
 		try
 		{
-			UnitPoint originPoint = wpfcamCanvas_0.OriginPoint;
-			List<CAMShapeTool> list_0 = wpfcamCanvas_0.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>().ToList();
-			List<IDrawObject> informerDrawingObjects = wpfcamCanvas_0.DataModel.InformerDrawingObjects;
-			ToolPath toolPath = wpfcamCanvas_0.ToolPath;
-			List<RemnantTool> remnantShapes = wpfcamCanvas_0.RemnantShapes;
-			_ = wpfcamCanvas_0.StockSheetId;
-			double num = (bool_0 ? (100.0 * CommonConstants.MMScan) : 0.0);
-			unitPoint = Display.GetTransformedPoint(new UnitPoint(num, num));
-			RectangleF rectangleF = new RectangleF(0.0, 0.0, sizeF_0.Width + num, sizeF_0.Height + num);
-			smethod_0(wpfcamCanvas_0, unitPoint);
-			originPoint += unitPoint;
-			flag = true;
-			RectangleF rectangleF2 = rectangleF;
-			double num2 = Math.Min(size_0.Width / rectangleF2.Width, size_0.Height / rectangleF2.Height);
-			ScaleTransform scaleTransform = new ScaleTransform();
-			scaleTransform.ScaleX = num2;
-			scaleTransform.ScaleY = num2;
-			ScaleTransform currentTransform = scaleTransform;
-			TranslateTransform translateTransform = new TranslateTransform();
-			double num3 = (0.0 - rectangleF.X) * num2;
-			double num4 = (rectangleF.Height + rectangleF.Y) * num2;
-			translateTransform.X = num3;
-			translateTransform.Y = num4;
-			if (num4 != 0.0 && num4 < size_0.Height)
-			{
-				size_0.Height = num4 + 1.0;
-			}
-			if (num3 != 0.0 && num3 < size_0.Width)
-			{
-				size_0.Width = num3 + 1.0;
-			}
-			DrawingVisual drawingVisual = new DrawingVisual();
-			DrawingContext drawingContext_ = drawingVisual.RenderOpen();
-			Display.SetDrawingContext(ref drawingContext_);
-			Display.CurrentTransform = currentTransform;
-			drawingContext_.DrawRectangle(Brushes.White, null, new Rect(new Point(0.0, 0.0), size_0));
-			drawingContext_.PushTransform(translateTransform);
-			WPFStaticCanvas wPFStaticCanvas = new WPFStaticCanvas();
-			Dictionary<SinglePartInfo, int> singlePartInfosFromCamShapes = PartPanelHelper.GetSinglePartInfosFromCamShapes(list_0.Distinct(new CAMShapeToolDataComparer()).ToList(), toolPath.ParentCamCanvas);
-			RectangleF rectangleF3 = new RectangleF(num, rectangleF.Y - rectangleF.Height, sizeF_0.Width, sizeF_0.Height);
-			RectangleGeometry rectangleGeometry = new RectangleGeometry(new Rect(new Point(rectangleF3.X, rectangleF3.Y), new Size(rectangleF3.Width, rectangleF3.Height)));
-			rectangleGeometry.Transform = Display.CurrentTransform as Transform;
-			Geometry geometry = rectangleGeometry;
-			List<UsedPortionTool> list = null;
-			if (informerDrawingObjects != null && informerDrawingObjects.OfType<UsedPortionTool>().Count() > 0)
-			{
-				list = informerDrawingObjects.Cast<UsedPortionTool>().ToList();
-				foreach (UsedPortionTool item in list)
-				{
-					Geometry geometry2 = item.CloseShapesGeometry.Clone();
-					geometry2.Transform = Display.CurrentTransform as Transform;
-					geometry = Geometry.Combine(geometry, geometry2, GeometryCombineMode.Exclude, Transform.Identity);
-				}
-			}
-			drawingContext_.DrawGeometry(Brushes.White, new Pen(Brushes.Black, 1.0), geometry);
-			Display.DrawRectangle(rectangleF3.X, rectangleF3.Y, rectangleF3.Width, rectangleF3.Height, Colors.Black, 1.0);
-			if (remnantShapes != null)
-			{
-				foreach (RemnantTool item2 in remnantShapes)
-				{
-					if (item2 != null && item2.IsValidRemnant)
-					{
-						item2.Draw(wPFStaticCanvas);
-					}
-				}
-				RectangleF rectangleF4 = new RectangleF(num, num, sizeF_0.Width, sizeF_0.Height);
-				List<RemnantHelper.Class2260> list2 = RemnantHelper.smethod_19(rectangleF4, list_0.Cast<CAMShapeTool>().ToList(), remnantShapes, list);
-				if (list2 != null)
-				{
-					foreach (RemnantHelper.Class2260 item3 in list2)
-					{
-						Geometry geometry3 = item3.CloseShapeTool_0.CloseShapeGeometry.Clone();
-						geometry3.Transform = Display.CurrentTransform as Transform;
-						if (!list.IsNullOrEmpty())
-						{
-							foreach (UsedPortionTool item4 in list)
-							{
-								Geometry geometry4 = item4.CloseShapesGeometry.Clone();
-								geometry4.Transform = Display.CurrentTransform as Transform;
-								IntersectionDetail intersectionDetail = geometry4.FillContainsWithDetail(geometry3);
-								if (intersectionDetail == IntersectionDetail.FullyInside)
-								{
-									geometry3 = Geometry.Combine(geometry3, geometry4, GeometryCombineMode.Exclude, Transform.Identity);
-								}
-							}
-						}
-						drawingContext_.DrawGeometry(Display.GetHatchedBrush(), new Pen(Brushes.Black, 1.0), geometry3);
-					}
-				}
-			}
-			string transparentColor = ShapeHelper.TransparentColor;
-			List<string> list3 = new List<string>();
-			int int_0;
-			for (int_0 = 0; int_0 < list_0.Count; int_0++)
-			{
-				CAMShapeTool camshapeTool_0 = list_0[int_0];
-				if (list3.Contains(camshapeTool_0.UniqueID))
-				{
-					continue;
-				}
-				LeadPoint leadPoint = toolPath.FirstOrDefault((LeadPoint leadPoint_0) => leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID);
-				if (leadPoint == null)
-				{
-					List<AutoOrderedCommonCutCloseShapeLeadPoint> source = toolPath.Where((LeadPoint leadPoint_0) => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint && (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut).Cast<AutoOrderedCommonCutCloseShapeLeadPoint>().ToList();
-					leadPoint = source.FirstOrDefault((AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0) => autoOrderedCommonCutCloseShapeLeadPoint_0.ParticipatedCamShapesUniqueIds != null && autoOrderedCommonCutCloseShapeLeadPoint_0.ParticipatedCamShapesUniqueIds.Contains(list_0[int_0].UniqueID));
-				}
-				bool flag2 = leadPoint != null;
-				if (pdfExportSettings_0.ShowOnlyLeadGeneratedParts.Value && !flag2)
-				{
-					continue;
-				}
-				bool flag3 = false;
-				if (leadPoint is AutoOrderedCommonCutCloseShapeLeadPoint)
-				{
-					flag3 = (leadPoint as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut;
-				}
-				if (flag3)
-				{
-					int int_1 = leadPoint.CamShape.CommoncutGroupId;
-					List<CAMShapeTool> list4 = list_0.Where((CAMShapeTool cAMShapeTool3) => cAMShapeTool3.CommoncutGroupId == int_1).ToList();
-					for (int num5 = 0; num5 < list4.Count; num5++)
-					{
-						CAMShapeTool cAMShapeTool = list4[num5];
-						cAMShapeTool.IsSelected = false;
-						list3.Add(cAMShapeTool.UniqueID);
-						if (!pdfExportSettings_0.IsFillColorAllowed)
-						{
-							cAMShapeTool = cAMShapeTool.Clone() as CAMShapeTool;
-							cAMShapeTool.DrawingFillColor = transparentColor;
-						}
-						if (pdfExportSettings_0.IsFillColorAllowed && !flag2)
-						{
-							Display.DrawCamShapeExtendedWithOpacity(cAMShapeTool);
-						}
-						else
-						{
-							Display.DrawCamShapeExtended(cAMShapeTool, pdfExportSettings_0.IsFillColorAllowed);
-						}
-						if (!pdfExportSettings_0.IsAddNumbersAllowed)
-						{
-							continue;
-						}
-						UnitPoint unitPoint_ = cAMShapeTool.CenterOfGravityPoint;
-						int num6 = -1;
-						IPartInfo ipartInfo_0 = PartPanelHelper.GetPartInfoFromData(cAMShapeTool.Data as string, toolPath.ParentCamCanvas);
-						if (!(ipartInfo_0 is SinglePartInfo) && ipartInfo_0 is CommonCutPartInfo && !(ipartInfo_0 is ConnectedPartInfo))
-						{
-							ipartInfo_0 = PartPanelHelper.GetSingleParts(ipartInfo_0, 1).First().Key;
-						}
-						if (ipartInfo_0 != null)
-						{
-							num6 = singlePartInfosFromCamShapes.Keys.ToList().FindIndex((SinglePartInfo singlePartInfo_0) => singlePartInfo_0 == ipartInfo_0);
-						}
-						if (num6 == -1)
-						{
-							continue;
-						}
-						if (cAMShapeTool.PointInObject(wPFStaticCanvas, unitPoint_))
-						{
-							FormattedText formattedText = smethod_1(cAMShapeTool.BoundingBox, ref unitPoint_, num6, pdfExportSettings_0);
-							drawingContext_.DrawText(formattedText, new Point(unitPoint_.XWhole, 0.0 - unitPoint_.YWhole));
-						}
-						else
-						{
-							RectangleF boundingBox = cAMShapeTool.BoundingBox;
-							unitPoint_ = PdfImageHelper.GetInnerPointToDrawText(cAMShapeTool, out var double_, out var double_2);
-							boundingBox.Width = double_;
-							boundingBox.Height = double_2;
-							if (!unitPoint_.IsEmpty)
-							{
-								FormattedText formattedText2 = smethod_2(boundingBox, ref unitPoint_, num6, pdfExportSettings_0);
-								drawingContext_.DrawText(formattedText2, new Point(unitPoint_.XWhole, 0.0 - unitPoint_.YWhole));
-							}
-						}
-						smethod_5(wpfcamCanvas_0, cAMShapeTool);
-					}
-					continue;
-				}
-				CAMShapeTool cAMShapeTool2 = list_0[int_0];
-				if (list3.Contains(cAMShapeTool2.UniqueID))
-				{
-					continue;
-				}
-				cAMShapeTool2.IsSelected = false;
-				if (!pdfExportSettings_0.IsFillColorAllowed)
-				{
-					cAMShapeTool2 = list_0[int_0].Clone() as CAMShapeTool;
-					cAMShapeTool2.DrawingFillColor = transparentColor;
-				}
-				if (pdfExportSettings_0.IsFillColorAllowed && !flag2)
-				{
-					Display.DrawCamShapeExtendedWithOpacity(cAMShapeTool2);
-				}
-				else
-				{
-					Display.DrawCamShapeExtended(cAMShapeTool2, pdfExportSettings_0.IsFillColorAllowed);
-				}
-				if (!pdfExportSettings_0.IsAddNumbersAllowed)
-				{
-					continue;
-				}
-				UnitPoint unitPoint_2 = cAMShapeTool2.CenterOfGravityPoint;
-				int num7 = -1;
-				IPartInfo ipartInfo_1 = PartPanelHelper.GetPartInfoFromData(cAMShapeTool2.Data as string, toolPath.ParentCamCanvas);
-				if (!(ipartInfo_1 is SinglePartInfo) && ipartInfo_1 is CommonCutPartInfo && !(ipartInfo_1 is ConnectedPartInfo))
-				{
-					ipartInfo_1 = PartPanelHelper.GetSingleParts(ipartInfo_1, 1).First().Key;
-				}
-				if (ipartInfo_1 != null)
-				{
-					num7 = singlePartInfosFromCamShapes.Keys.ToList().FindIndex((SinglePartInfo singlePartInfo_0) => singlePartInfo_0 == ipartInfo_1);
-				}
-				if (num7 == -1)
-				{
-					continue;
-				}
-				if (cAMShapeTool2.PointInObject(wPFStaticCanvas, unitPoint_2))
-				{
-					FormattedText formattedText3 = smethod_1(cAMShapeTool2.BoundingBox, ref unitPoint_2, num7, pdfExportSettings_0);
-					drawingContext_.DrawText(formattedText3, new Point(unitPoint_2.XWhole, 0.0 - unitPoint_2.YWhole));
-				}
-				else
-				{
-					RectangleF boundingBox2 = cAMShapeTool2.BoundingBox;
-					unitPoint_2 = PdfImageHelper.GetInnerPointToDrawText(cAMShapeTool2, out var double_3, out var double_4);
-					boundingBox2.Width = double_3;
-					boundingBox2.Height = double_4;
-					if (!unitPoint_2.IsEmpty)
-					{
-						FormattedText formattedText4 = smethod_2(boundingBox2, ref unitPoint_2, num7, pdfExportSettings_0);
-						drawingContext_.DrawText(formattedText4, new Point(unitPoint_2.XWhole, 0.0 - unitPoint_2.YWhole));
-					}
-				}
-				smethod_5(wpfcamCanvas_0, cAMShapeTool2);
-			}
-			if (toolPath != null && pdfExportSettings_0.IsDrawToolPathAllowed)
-			{
-				toolPath.DrawLeadPoints(wPFStaticCanvas);
-			}
-			new OriginSnapPoint(wpfcamCanvas_0, originPoint).DrawGeometry(CommonEnums.eDrawingColorType.OriginPointColor, wpfcamCanvas_0, bool_1: false);
-			if (bool_0)
-			{
-				double num8 = num / 2.0;
-				UnitPoint transformedPoint = Display.GetTransformedPoint(new UnitPoint(num8, num8));
-				double xWhole = transformedPoint.XWhole;
-				double num9 = 0.0 - transformedPoint.YWhole;
-				SolidColorBrush black = Brushes.Black;
-				SolidColorBrush black2 = Brushes.Black;
-				RectangleF rectangleF5 = RectangleF.Empty;
-				if (remnantShapes == null)
-				{
-					RectangleHelper.GetBoundingRectangle(list_0);
-				}
-				else
-				{
-					foreach (RemnantTool item5 in remnantShapes)
-					{
-						if (rectangleF5 == RectangleF.Empty)
-						{
-							rectangleF5 = item5.GetBoundingRect();
-						}
-						else
-						{
-							RectangleF.Union(rectangleF5, item5.GetBoundingRect());
-						}
-					}
-				}
-				double right = rectangleF5.Right;
-				double bottom = rectangleF5.Bottom;
-				UnitPoint unitPoint_3 = UnitPoint.Empty;
-				FormattedText formattedText5 = smethod_3(rectangleF, ref unitPoint_3, right, num, pdfExportSettings_0, black, bool_0: false);
-				drawingContext_.DrawText(formattedText5, new Point(unitPoint_3.XWhole, 0.0 - unitPoint_3.YWhole));
-				double num10 = num8 / 2.0;
-				UnitPoint transformedPoint2 = Display.GetTransformedPoint(new UnitPoint(num10, num10));
-				double xWhole2 = transformedPoint2.XWhole;
-				double num11 = 0.0 - transformedPoint2.YWhole;
-				if (unitPoint_3.XWhole > xWhole)
-				{
-					drawingContext_.DrawLine(new Pen(black, 2.0), new Point(xWhole, num9), new Point(unitPoint_3.XWhole, num9));
-					drawingContext_.DrawLine(new Pen(black, 2.0), new Point(unitPoint_3.XWhole - xWhole2, num9 - num11), new Point(unitPoint_3.XWhole, num9));
-					drawingContext_.DrawLine(new Pen(black, 2.0), new Point(unitPoint_3.XWhole - xWhole2, num9 + num11), new Point(unitPoint_3.XWhole, num9));
-				}
-				FormattedText formattedText6 = smethod_3(rectangleF, ref unitPoint_3, bottom, num, pdfExportSettings_0, black2, bool_0: true);
-				if (0.0 - unitPoint_3.YWhole < num9)
-				{
-					drawingContext_.DrawLine(new Pen(black2, 2.0), new Point(xWhole, num9), new Point(xWhole, 0.0 - unitPoint_3.YWhole));
-					drawingContext_.DrawLine(new Pen(black2, 2.0), new Point(xWhole - xWhole2, 0.0 - unitPoint_3.YWhole - num11), new Point(xWhole, 0.0 - unitPoint_3.YWhole));
-					drawingContext_.DrawLine(new Pen(black2, 2.0), new Point(xWhole + xWhole2, 0.0 - unitPoint_3.YWhole - num11), new Point(xWhole, 0.0 - unitPoint_3.YWhole));
-				}
-				double angle = -90.0;
-				drawingContext_.PushTransform(new RotateTransform(angle, unitPoint_3.XWhole, 0.0 - unitPoint_3.YWhole));
-				drawingContext_.DrawText(formattedText6, new Point(unitPoint_3.XWhole, 0.0 - unitPoint_3.YWhole));
-			}
-			UnitPoint unitPoint_4 = new UnitPoint(0.0 - unitPoint.XWhole, 0.0 - unitPoint.YWhole);
-			smethod_0(wpfcamCanvas_0, unitPoint_4);
-			flag = false;
-			drawingContext_.Pop();
-			Display.CurrentTransform = null;
-			drawingContext_.Close();
-			RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap((int)size_0.Width, (int)size_0.Height, 96.0, 96.0, PixelFormats.Pbgra32);
-			renderTargetBitmap.Render(drawingVisual);
-			return renderTargetBitmap;
+			var bounds = RectangleHelper.GetBoundingRectangle(part);
+			double scale = Math.Min(pixels.Width / (bounds.Width + 10), pixels.Height / (bounds.Height + 10));
+			var center = RectangleHelper.RectangleCenterPoint(bounds);
+			var transform = Av.Matrix.CreateScale(scale, scale) * Av.Matrix.CreateTranslation(
+				pixels.Width / 2.0 - center.X * scale, pixels.Height / 2.0 + center.Y * scale);
+			var colors = new DisplayColors(Configuration.GetConfiguration());
+			bitmap = new AvImaging.RenderTargetBitmap(pixels, new Av.Vector(96, 96));
+			using var context = bitmap.CreateDrawingContext();
+			context.FillRectangle(AvMedia.Brushes.White, new Av.Rect(pixels.ToSizeWithDpi(bitmap.Dpi)));
+			using var view = context.PushTransform(transform);
+			CanvasObjectDrawing.DrawCamPart(context, part,
+				new AvMedia.Pen(colors.GetBrush(colors.DrawingColor), 1 / scale), fill, colors);
+			return bitmap;
 		}
-		catch (Exception exception_)
+		catch (Exception error)
 		{
-			if (flag && !unitPoint.IsEmpty)
-			{
-				smethod_0(wpfcamCanvas_0, new UnitPoint(0.0 - unitPoint.XWhole, 0.0 - unitPoint.YWhole));
-				flag = false;
-			}
-			ExceptionHelper.LogError(exception_);
-			return new BitmapImage(ApplicationExtensions.GetPartPreviewNotAvailableURI());
-		}
-	}
-
-	private static void smethod_0(WPFCamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0)
-	{
-		List<CAMShapeTool> list = wpfcamCanvas_0.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>().ToList();
-		List<IDrawObject> informerDrawingObjects = wpfcamCanvas_0.DataModel.InformerDrawingObjects;
-		ToolPath toolPath = wpfcamCanvas_0.ToolPath;
-		List<RemnantTool> remnantShapes = wpfcamCanvas_0.RemnantShapes;
-		wpfcamCanvas_0.DataModel.DimensionLayer.Objects.Cast<DimensionToolV7>().ToList().ForEach((DimensionToolV7 dimensionToolV7_0) =>
-		{
-			dimensionToolV7_0.MoveDimension(unitPoint_0, moveForcefully: true);
-		});
-		list.ForEach((CAMShapeTool camshapeTool_0) =>
-		{
-			camshapeTool_0.MoveShape(unitPoint_0);
-			camshapeTool_0.UpdateMeasurementsAndLocation();
-		});
-		if (informerDrawingObjects != null && informerDrawingObjects.OfType<UsedPortionTool>().Count() > 0)
-		{
-			foreach (UsedPortionTool item in informerDrawingObjects.OfType<UsedPortionTool>())
-			{
-				item.MoveShape(unitPoint_0);
-				item.UpdateMeasurementsAndLocation();
-			}
-		}
-		remnantShapes?.ForEach((RemnantTool remnantTool_0) =>
-		{
-			remnantTool_0.Move(unitPoint_0);
-		});
-		smethod_4(unitPoint_0, toolPath);
-	}
-
-	public static BitmapSource GetBitmapImageFromCamShapesForPdf_Back13Nov2014(List<CAMShapeTool> list_0, List<IDrawObject> list_1, ToolPath toolPath_0, RemnantTool remnantTool_0, Size size_0, SizeF sizeF_0, PdfExportSettings pdfExportSettings_0)
-	{
-		try
-		{
-			RectangleF rectangleF = new RectangleF(0.0, 0.0, sizeF_0.Width, sizeF_0.Height);
-			RectangleF rectangleF2 = rectangleF;
-			double num = Math.Min(size_0.Width / rectangleF2.Width, size_0.Height / rectangleF2.Height);
-			ScaleTransform scaleTransform = new ScaleTransform();
-			scaleTransform.ScaleX = num;
-			scaleTransform.ScaleY = num;
-			ScaleTransform currentTransform = scaleTransform;
-			TranslateTransform translateTransform = new TranslateTransform();
-			double num2 = (0.0 - rectangleF.X) * num;
-			double num3 = (rectangleF.Height + rectangleF.Y) * num;
-			translateTransform.X = num2;
-			translateTransform.Y = num3;
-			if (num3 != 0.0 && num3 < size_0.Height)
-			{
-				size_0.Height = num3 + 1.0;
-			}
-			if (num2 != 0.0 && num2 < size_0.Width)
-			{
-				size_0.Width = num2 + 1.0;
-			}
-			DrawingVisual drawingVisual = new DrawingVisual();
-			DrawingContext drawingContext_ = drawingVisual.RenderOpen();
-			Display.SetDrawingContext(ref drawingContext_);
-			Display.CurrentTransform = currentTransform;
-			drawingContext_.DrawRectangle(Brushes.White, null, new Rect(new Point(0.0, 0.0), size_0));
-			drawingContext_.PushTransform(translateTransform);
-			WPFStaticCanvas wPFStaticCanvas = new WPFStaticCanvas();
-			Dictionary<SinglePartInfo, int> singlePartInfosFromCamShapes = PartPanelHelper.GetSinglePartInfosFromCamShapes(list_0.Distinct(new CAMShapeToolDataComparer()).ToList(), toolPath_0.ParentCamCanvas);
-			RectangleF rectangleF3 = new RectangleF(rectangleF.X, rectangleF.Y - rectangleF.Height, rectangleF.Width, rectangleF.Height);
-			RectangleGeometry rectangleGeometry = new RectangleGeometry(new Rect(new Point(rectangleF3.X, rectangleF3.Y), new Size(rectangleF3.Width, rectangleF3.Height)));
-			rectangleGeometry.Transform = Display.CurrentTransform as Transform;
-			Geometry geometry = rectangleGeometry;
-			if (list_1 != null && list_1.OfType<UsedPortionTool>().Count() > 0)
-			{
-				foreach (UsedPortionTool item in list_1.OfType<UsedPortionTool>())
-				{
-					Geometry geometry2 = item.CloseShapesGeometry.Clone();
-					geometry2.Transform = Display.CurrentTransform as Transform;
-					geometry = Geometry.Combine(geometry, geometry2, GeometryCombineMode.Exclude, Transform.Identity);
-				}
-			}
-			drawingContext_.DrawGeometry(Brushes.White, new Pen(Brushes.Black, 1.0), geometry);
-			Display.DrawRectangle(rectangleF3.X, rectangleF3.Y, rectangleF3.Width, rectangleF3.Height, Colors.Black, 1.0);
-			string transparentColor = ShapeHelper.TransparentColor;
-			for (int i = 0; i < list_0.Count; i++)
-			{
-				CAMShapeTool camshapeTool_0 = list_0[i];
-				bool flag = true;
-				LeadPoint leadPoint = toolPath_0.FirstOrDefault((LeadPoint leadPoint_0) => leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID);
-				flag = leadPoint != null;
-				if (pdfExportSettings_0.ShowOnlyLeadGeneratedParts.Value && !flag)
-				{
-					continue;
-				}
-				camshapeTool_0.IsSelected = false;
-				if (!pdfExportSettings_0.IsFillColorAllowed)
-				{
-					camshapeTool_0 = list_0[i].Clone() as CAMShapeTool;
-					camshapeTool_0.DrawingFillColor = transparentColor;
-				}
-				if (pdfExportSettings_0.IsFillColorAllowed && !flag)
-				{
-					Display.DrawCamShapeExtendedWithOpacity(camshapeTool_0);
-				}
-				else
-				{
-					Display.DrawCamShapeExtended(camshapeTool_0, pdfExportSettings_0.IsFillColorAllowed);
-				}
-				if (!pdfExportSettings_0.IsAddNumbersAllowed)
-				{
-					continue;
-				}
-				UnitPoint unitPoint_ = camshapeTool_0.CenterOfGravityPoint;
-				int num4 = -1;
-				IPartInfo ipartInfo_0 = PartPanelHelper.GetPartInfoFromData(camshapeTool_0.Data as string, toolPath_0.ParentCamCanvas);
-				if (!(ipartInfo_0 is SinglePartInfo) && ipartInfo_0 is CommonCutPartInfo && !(ipartInfo_0 is ConnectedPartInfo))
-				{
-					ipartInfo_0 = PartPanelHelper.GetSingleParts(ipartInfo_0, 1).First().Key;
-				}
-				if (ipartInfo_0 != null)
-				{
-					num4 = singlePartInfosFromCamShapes.Keys.ToList().FindIndex((SinglePartInfo singlePartInfo_0) => singlePartInfo_0 == ipartInfo_0);
-				}
-				if (num4 == -1)
-				{
-					continue;
-				}
-				if (camshapeTool_0.PointInObject(wPFStaticCanvas, unitPoint_))
-				{
-					FormattedText formattedText = smethod_1(camshapeTool_0.BoundingBox, ref unitPoint_, num4, pdfExportSettings_0);
-					drawingContext_.DrawText(formattedText, new Point(unitPoint_.XWhole, 0.0 - unitPoint_.YWhole));
-					continue;
-				}
-				RectangleF boundingBox = camshapeTool_0.BoundingBox;
-				unitPoint_ = PdfImageHelper.GetInnerPointToDrawText(camshapeTool_0, out var double_, out var double_2);
-				boundingBox.Width = double_;
-				boundingBox.Height = double_2;
-				if (!unitPoint_.IsEmpty)
-				{
-					FormattedText formattedText2 = smethod_2(boundingBox, ref unitPoint_, num4, pdfExportSettings_0);
-					drawingContext_.DrawText(formattedText2, new Point(unitPoint_.XWhole, 0.0 - unitPoint_.YWhole));
-				}
-			}
-			if (toolPath_0 != null && pdfExportSettings_0.IsDrawToolPathAllowed)
-			{
-				toolPath_0.DrawLeadPoints(wPFStaticCanvas);
-			}
-			remnantTool_0?.Draw(wPFStaticCanvas);
-			if (remnantTool_0 != null)
-			{
-				CloseShapeTool closeShapeTool = RemnantHelper.smethod_25(rectangleF2, ((IEnumerable<CAMShapeTool>)list_0).Select((Func<CAMShapeTool, IDrawObject>)((CAMShapeTool result) => result)).ToList(), remnantTool_0);
-				if (closeShapeTool != null)
-				{
-					Geometry geometry3 = closeShapeTool.CloseShapeGeometry.Clone();
-					geometry3.Transform = Display.CurrentTransform as Transform;
-					geometry = Geometry.Combine(geometry, geometry3, GeometryCombineMode.Exclude, Transform.Identity);
-					drawingContext_.DrawGeometry(Display.GetHatchedBrush(), new Pen(Brushes.Black, 1.0), geometry);
-				}
-			}
-			drawingContext_.Pop();
-			Display.CurrentTransform = null;
-			drawingContext_.Close();
-			RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap((int)size_0.Width, (int)size_0.Height, 96.0, 96.0, PixelFormats.Pbgra32);
-			renderTargetBitmap.Render(drawingVisual);
-			return renderTargetBitmap;
-		}
-		catch (Exception exception_)
-		{
-			ExceptionHelper.LogError(exception_);
-			return new BitmapImage(ApplicationExtensions.GetPartPreviewNotAvailableURI());
-		}
-	}
-
-	private static FormattedText smethod_1(RectangleF rectangleF_1, ref UnitPoint unitPoint_0, int int_0, PdfExportSettings pdfExportSettings_0)
-	{
-		FormattedText formattedText = new FormattedText((int_0 + 1).ToString(), Thread.CurrentThread.CurrentUICulture, FlowDirection.LeftToRight, new Typeface("Verdana"), 22.0, new SolidColorBrush(pdfExportSettings_0.NumbersFillColor), 1.0);
-		if (Display.GetTransformedRectangle(rectangleF_1, bool_2: false).Area() < new RectangleF(0.0, 0.0, formattedText.Width, formattedText.Height).Area())
-		{
-			RectangleF transformedRectangle = Display.GetTransformedRectangle(rectangleF_1, bool_2: false);
-			double emSize = Math.Min(transformedRectangle.Height, transformedRectangle.Width) * 0.8;
-			formattedText = new FormattedText((int_0 + 1).ToString(), Thread.CurrentThread.CurrentUICulture, FlowDirection.LeftToRight, new Typeface("Verdana"), emSize, new SolidColorBrush(pdfExportSettings_0.NumbersFillColor), 1.0);
-		}
-		UnitPoint transformedPoint = Display.GetTransformedPoint(unitPoint_0);
-		transformedPoint.XWhole -= formattedText.Width / 2.0;
-		transformedPoint.YWhole += formattedText.Height / 2.0;
-		unitPoint_0 = transformedPoint;
-		return formattedText;
-	}
-
-	private static FormattedText smethod_2(RectangleF rectangleF_1, ref UnitPoint unitPoint_0, int int_0, PdfExportSettings pdfExportSettings_0)
-	{
-		FormattedText formattedText = new FormattedText((int_0 + 1).ToString(), Thread.CurrentThread.CurrentUICulture, FlowDirection.LeftToRight, new Typeface("Verdana"), 22.0, new SolidColorBrush(pdfExportSettings_0.NumbersFillColor), 1.0);
-		bool flag = false;
-		RectangleF transformedRectangle = Display.GetTransformedRectangle(rectangleF_1, bool_2: false);
-		if (transformedRectangle.Height < transformedRectangle.Width)
-		{
-			if (transformedRectangle.Height < formattedText.Height)
-			{
-				flag = true;
-			}
-		}
-		else if (transformedRectangle.Width < formattedText.Width)
-		{
-			flag = true;
-		}
-		if (flag)
-		{
-			RectangleF transformedRectangle2 = Display.GetTransformedRectangle(rectangleF_1, bool_2: false);
-			double emSize = Math.Min(transformedRectangle2.Height, transformedRectangle2.Width) * 0.8;
-			formattedText = new FormattedText((int_0 + 1).ToString(), Thread.CurrentThread.CurrentUICulture, FlowDirection.LeftToRight, new Typeface("Verdana"), emSize, new SolidColorBrush(pdfExportSettings_0.NumbersFillColor), 1.0);
-		}
-		UnitPoint transformedPoint = Display.GetTransformedPoint(unitPoint_0);
-		transformedPoint.XWhole -= formattedText.Width / 2.0;
-		transformedPoint.YWhole += formattedText.Height / 2.0;
-		unitPoint_0 = transformedPoint;
-		return formattedText;
-	}
-
-	private static FormattedText smethod_3(RectangleF rectangleF_1, ref UnitPoint unitPoint_0, double double_0, double double_1, PdfExportSettings pdfExportSettings_0, Brush brush_0, bool bool_0)
-	{
-		double value = double_0 - double_1;
-		string arg = ReportHelper.AppendUnit(Math.Round(value, 2).ToString());
-		if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM)
-		{
-			arg = ReportHelper.AppendUnit(Math.Round(value, 1).ToString());
-		}
-		string textToFormat = string.Format(" {0} : {1}", CommonFunction.GetUIMessage("LENGTH"), arg);
-		if (bool_0)
-		{
-			textToFormat = string.Format(" {0} : {1}", CommonFunction.GetUIMessage("WIDTH"), arg);
-		}
-		double num = 5.0 * CommonConstants.MMScan;
-		UnitPoint transformedPoint = Display.GetTransformedPoint(new UnitPoint(double_1, double_1));
-		double num2 = double_1 / 2.0;
-		UnitPoint transformedPoint2 = Display.GetTransformedPoint(new UnitPoint(num2, num2));
-		FormattedText formattedText = new FormattedText(textToFormat, Thread.CurrentThread.CurrentUICulture, FlowDirection.LeftToRight, new Typeface("Verdana"), transformedPoint2.X, brush_0, 1.0);
-		double num3 = rectangleF_1.Width - double_1 * 1.2;
-		if (num3 < 0.0)
-		{
-			num3 = rectangleF_1.Width - double_1;
-		}
-		double num4 = rectangleF_1.Height - double_1 * 1.2;
-		if (num4 < 0.0)
-		{
-			num4 = rectangleF_1.Height - double_1;
-		}
-		RectangleF gparam_ = new RectangleF(rectangleF_1.Location, new SizeF(num3, num4));
-		RectangleF transformedRectangle = Display.GetTransformedRectangle(gparam_, bool_2: false);
-		if (bool_0 && transformedRectangle.Height < formattedText.Width)
-		{
-			num2 *= transformedRectangle.Height / formattedText.Width;
-			transformedPoint2 = Display.GetTransformedPoint(new UnitPoint(num2, num2));
-			formattedText = new FormattedText(textToFormat, Thread.CurrentThread.CurrentUICulture, FlowDirection.LeftToRight, new Typeface("Verdana"), transformedPoint2.X, brush_0, 1.0);
-		}
-		else if (transformedRectangle.Width < formattedText.Width)
-		{
-			num2 *= transformedRectangle.Width / formattedText.Width;
-			transformedPoint2 = Display.GetTransformedPoint(new UnitPoint(num2, num2));
-			formattedText = new FormattedText(textToFormat, Thread.CurrentThread.CurrentUICulture, FlowDirection.LeftToRight, new Typeface("Verdana"), transformedPoint2.X, brush_0, 1.0);
-		}
-		unitPoint_0 = new UnitPoint(double_0, num);
-		if (bool_0)
-		{
-			unitPoint_0 = (unitPoint_0 = new UnitPoint(rectangleF_1.Left - num, double_0));
-		}
-		UnitPoint transformedPoint3 = Display.GetTransformedPoint(unitPoint_0);
-		RectangleF transformedRectangle2 = Display.GetTransformedRectangle(rectangleF_1, bool_2: false);
-		if (bool_0)
-		{
-			transformedPoint3.XWhole = transformedPoint.X / 2.0 - formattedText.Height / 2.0;
-			if (transformedPoint3.Y + formattedText.Width > transformedRectangle2.Bottom)
-			{
-				transformedPoint3.Y = transformedRectangle2.Bottom - formattedText.Width;
-			}
-		}
-		else
-		{
-			transformedPoint3.YWhole = transformedPoint.Y / 2.0 + formattedText.Height / 2.0;
-		}
-		if (!bool_0 && transformedPoint3.X + formattedText.Width > transformedRectangle2.Right)
-		{
-			transformedPoint3.X = transformedRectangle2.Right - formattedText.Width;
-		}
-		if (!bool_0 && transformedPoint3.X < double_1)
-		{
-			transformedPoint3.X = transformedPoint.X + transformedPoint.X / 2.0;
-		}
-		if (bool_0 && transformedPoint3.Y < double_1)
-		{
-			transformedPoint3.Y = transformedPoint.Y + transformedPoint.Y / 2.0;
-		}
-		unitPoint_0 = transformedPoint3;
-		return formattedText;
-	}
-
-	public static BitmapSource GetBitmapImageFromCamShapeForPdf(CAMShapeTool camshapeTool_0, Size size_0, bool bool_0)
-	{
-		try
-		{
-			RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(camshapeTool_0);
-			RectangleF rectangleF = new RectangleF(0.0, 0.0, boundingRectangle.Width + 10.0, boundingRectangle.Height + 10.0);
-			double num = Math.Min(size_0.Width / rectangleF.Width, size_0.Height / rectangleF.Height);
-			ScaleTransform scaleTransform = new ScaleTransform();
-			scaleTransform.ScaleX = num;
-			scaleTransform.ScaleY = num;
-			ScaleTransform currentTransform = scaleTransform;
-			TranslateTransform translateTransform = new TranslateTransform();
-			double num2 = (0.0 - boundingRectangle.X) * num;
-			double num3 = (boundingRectangle.Height + boundingRectangle.Y) * num;
-			num2 += (size_0.Width - boundingRectangle.Width * num) / 2.0;
-			num3 += (size_0.Height - boundingRectangle.Height * num) / 2.0;
-			translateTransform.X = num2;
-			translateTransform.Y = num3;
-			DrawingVisual drawingVisual = new DrawingVisual();
-			DrawingContext drawingContext_ = drawingVisual.RenderOpen();
-			Display.SetDrawingContext(ref drawingContext_);
-			drawingContext_.DrawRectangle(Brushes.White, null, new Rect(new Point(0.0, 0.0), size_0));
-			Display.CurrentTransform = currentTransform;
-			drawingContext_.PushTransform(translateTransform);
-			camshapeTool_0.IsSelected = false;
-			Display.DrawCamShapeExtended(camshapeTool_0, bool_0);
-			drawingContext_.Pop();
-			Display.CurrentTransform = null;
-			drawingContext_.Close();
-			RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap((int)size_0.Width, (int)size_0.Height, 96.0, 96.0, PixelFormats.Pbgra32);
-			renderTargetBitmap.Render(drawingVisual);
-			return renderTargetBitmap;
-		}
-		catch (Exception exception_)
-		{
-			ExceptionHelper.LogError(exception_);
-			return new BitmapImage(ApplicationExtensions.GetPartPreviewNotAvailableURI());
-		}
-	}
-
-	private static void smethod_4(UnitPoint unitPoint_0, ToolPath toolPath_0)
-	{
-		for (int i = 0; i < toolPath_0.Count; i++)
-		{
-			toolPath_0[i].Move(unitPoint_0);
-		}
-		toolPath_0.UpdateToolPathDrawing();
-	}
-
-	private static void smethod_5(WPFCamCanvas wpfcamCanvas_0, IDrawObject idrawObject_0)
-	{
-		List<DimensionToolV7> list = DimensionHelper.FindAssociatedDimensions(wpfcamCanvas_0, idrawObject_0);
-		if (!list.IsNullOrEmpty())
-		{
-			list.ForEach((DimensionToolV7 dimensionToolV7_0) =>
-			{
-				dimensionToolV7_0.Draw(wpfcamCanvas_0);
-			});
+			bitmap?.Dispose();
+			ExceptionHelper.LogError(error);
+			return new AvImaging.Bitmap(ApplicationExtensions.GetPartPreviewNotAvailableFileName());
 		}
 	}
 

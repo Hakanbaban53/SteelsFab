@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using System.Windows.Media;
 
 namespace SteelsCAM.CadCam;
@@ -782,7 +781,7 @@ public sealed class WPFConfiguration
 		{
 			if (string.IsNullOrEmpty(string_0))
 			{
-				string_0 = Path.Combine(Path.GetDirectoryName(Application.ExecutablePath), "AppConfigSetting.xml");
+				string_0 = Path.Combine(AppContext.BaseDirectory, "AppConfigSetting.xml");
 			}
 			return string_0;
 		}

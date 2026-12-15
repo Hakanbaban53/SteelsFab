@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
+using RgbColor = System.Drawing.Color;
 
 namespace SteelsCAM.CadCam.Directx2D;
 
@@ -59,5 +61,53 @@ public partial class DisplayColors
 		if (!brushes.TryGetValue(color, out var brush))
 			brushes.Add(color, brush = new ImmutableSolidColorBrush(color));
 		return brush;
+	}
+
+	// Keeps the integer HSL rounding of the legacy part-fill palette.
+	internal static RgbColor LightenPartFill(RgbColor color)
+	{
+		const int range = 240;
+		const int rgbMax = 255;
+		const int sixth = range / 6;
+		int max = Math.Max(color.R, Math.Max(color.G, color.B));
+		int min = Math.Min(color.R, Math.Min(color.G, color.B));
+		int sum = max + min;
+		int spread = max - min;
+		int lightness = (sum * range + rgbMax) / (2 * rgbMax);
+		int lighter = lightness + ((lightness + range + 1) / 2 - lightness) / 2;
+		if (spread == 0)
+		{
+			int gray = lighter * rgbMax / range;
+			return RgbColor.FromArgb(gray, gray, gray);
+		}
+
+		int saturationBase = lightness <= range / 2 ? sum : 2 * rgbMax - sum;
+		int saturation = (spread * range + saturationBase / 2) / saturationBase;
+		int redOffset = HueOffset(color.R);
+		int greenOffset = HueOffset(color.G);
+		int blueOffset = HueOffset(color.B);
+		int hue = max == color.R ? blueOffset - greenOffset
+			: max == color.G ? 2 * sixth + redOffset - blueOffset
+			: 4 * sixth + greenOffset - redOffset;
+		int high = lighter <= range / 2
+			? (lighter * (range + saturation) + range / 2) / range
+			: lighter + saturation - (lighter * saturation + range / 2) / range;
+		int low = 2 * lighter - high;
+		return RgbColor.FromArgb(Channel(hue + 2 * sixth), Channel(hue), Channel(hue - 2 * sixth));
+
+		int HueOffset(int channel) => ((max - channel) * sixth + spread / 2) / spread;
+
+		int Channel(int angle)
+		{
+			angle = (angle + range) % range;
+			int value = angle switch
+			{
+				< sixth => low + ((high - low) * angle + sixth / 2) / sixth,
+				< 3 * sixth => high,
+				< 4 * sixth => low + ((high - low) * (4 * sixth - angle) + sixth / 2) / sixth,
+				_ => low
+			};
+			return (value * rgbMax + range / 2) / range;
+		}
 	}
 }

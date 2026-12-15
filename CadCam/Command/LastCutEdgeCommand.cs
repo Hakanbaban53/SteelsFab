@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
 using SteelsCAM.CommonResources;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -194,7 +195,7 @@ public class LastCutEdgeCommand : BaseCommand
 		}
 	}
 
-	private Window window_0;
+	private Avalonia.Controls.Window window_0;
 
 	[CompilerGenerated]
 	private CommonEnums.ApplyOperationMode applyOperationMode_0;
@@ -294,7 +295,7 @@ public class LastCutEdgeCommand : BaseCommand
 		}
 	}
 
-	private Window ParentWindow
+	private Avalonia.Controls.Window ParentWindow
 	{
 		get
 		{
@@ -770,12 +771,12 @@ public class LastCutEdgeCommand : BaseCommand
 		}
 		if (CutEdgeNotCutEdgeHelper.smethod_2(closeShapeTool_))
 		{
-			Common.ShowMessage(ParentWindow, CurrentCanvas.GetUIMessage("LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_CUT_EDGE_NOT_CUT_EDGE_SHAPE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(ParentWindow, CurrentCanvas.GetUIMessage("LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_CUT_EDGE_NOT_CUT_EDGE_SHAPE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			wPFCamCanvas.DoInvalidate();
 		}
 		else if (!BevelShapeHelper.HasAnyBevelCloseShape(closeShapeTool_))
 		{
-			Common.ShowMessage(ParentWindow, CurrentCanvas.GetUIMessage("BEVEL_IS_REQUIRE_TO_PERFORM_LAST_CUT_EDGE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(ParentWindow, CurrentCanvas.GetUIMessage("BEVEL_IS_REQUIRE_TO_PERFORM_LAST_CUT_EDGE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			wPFCamCanvas.DoInvalidate();
 		}
 		else
@@ -1118,7 +1119,7 @@ public class LastCutEdgeCommand : BaseCommand
 		}
 		else
 		{
-			Common.ShowMessage(ParentWindow, CustomResourceManager.GetUIMessage("LEAD_CAN_NOT_BE_GENERATE_DUE_TO_INTERSECTION"), CustomResourceManager.GetUIMessage("Warning"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			DialogHelper.ShowMessage(ParentWindow, CustomResourceManager.GetUIMessage("LEAD_CAN_NOT_BE_GENERATE_DUE_TO_INTERSECTION"), CustomResourceManager.GetUIMessage("Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 		}
 	}
 
@@ -1128,7 +1129,7 @@ public class LastCutEdgeCommand : BaseCommand
 		list.Add(camshapeTool_0);
 		if (!LoopHelper.IsToolPathExist(list, toolPath_0))
 		{
-			Common.ShowMessage(ParentWindow, CurrentCanvas.GetUIMessage("LEAD_IS_REQUIRED_ON_A_SHAPE_TO_PERFORM_THIS_OPERATION"), CurrentCanvas.GetUIMessage("Warning"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			DialogHelper.ShowMessage(ParentWindow, CurrentCanvas.GetUIMessage("LEAD_IS_REQUIRED_ON_A_SHAPE_TO_PERFORM_THIS_OPERATION"), CurrentCanvas.GetUIMessage("Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return false;
 		}
 		return true;
@@ -1141,13 +1142,13 @@ public class LastCutEdgeCommand : BaseCommand
 			CloseShapeTool closeShapeTool_ = class2133_0.IDrawObject_0 as CloseShapeTool;
 			if (!method_3(closeShapeTool_))
 			{
-				Common.ShowMessage(ParentWindow, CurrentCanvas.GetUIMessage("LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_MICROJOIN_SHAPE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				DialogHelper.ShowMessage(ParentWindow, CurrentCanvas.GetUIMessage("LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_MICROJOIN_SHAPE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 				return true;
 			}
 		}
 		else if (class2133_0.BevelCuttingType_0 != BevelCuttingType.Side && class2133_0.IDrawObject_1 is CloseShapeTool closeShapeTool_2 && MicroJointHelper.HasMicroJoint(closeShapeTool_2) && !method_3(closeShapeTool_2))
 		{
-			Common.ShowMessage(ParentWindow, CurrentCanvas.GetUIMessage("LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_MICROJOIN_SHAPE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(ParentWindow, CurrentCanvas.GetUIMessage("LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_MICROJOIN_SHAPE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			return true;
 		}
 		return false;
@@ -1220,13 +1221,13 @@ public class LastCutEdgeCommand : BaseCommand
 		}
 		if (CutEdgeNotCutEdgeHelper.smethod_2(closeShapeTool_))
 		{
-			Common.ShowMessage(ParentWindow, CurrentCanvas.GetUIMessage("LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_CUT_EDGE_NOT_CUT_EDGE_SHAPE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(ParentWindow, CurrentCanvas.GetUIMessage("LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_CUT_EDGE_NOT_CUT_EDGE_SHAPE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			wpfcamCanvas_0.DoInvalidate();
 			return false;
 		}
 		if (!BevelShapeHelper.HasAnyBevelCloseShape(closeShapeTool_))
 		{
-			Common.ShowMessage(ParentWindow, CurrentCanvas.GetUIMessage("BEVEL_IS_REQUIRE_TO_PERFORM_LAST_CUT_EDGE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(ParentWindow, CurrentCanvas.GetUIMessage("BEVEL_IS_REQUIRE_TO_PERFORM_LAST_CUT_EDGE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			wpfcamCanvas_0.DoInvalidate();
 			return false;
 		}

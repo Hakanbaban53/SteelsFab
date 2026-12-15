@@ -7,12 +7,11 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.Localization;
-using DialogResult = System.Windows.Forms.DialogResult;
-using MessageBoxButtons = System.Windows.Forms.MessageBoxButtons;
-using MessageBoxIcon = System.Windows.Forms.MessageBoxIcon;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
@@ -83,9 +82,9 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 		return mFilePath;
 	}
 
-	internal bool ShowForSave()
+	internal bool ShowForSave(Window owner = null)
 	{
-		DialogHelper.ShowAvaloniaDialog(null, this);
+		DialogHelper.ShowAvaloniaDialog(owner, this);
 		return accepted;
 	}
 
@@ -298,7 +297,7 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 		if (fileName is "." or ".." || fileName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
 		{
 			DialogHelper.ShowMessage(this, ResourceText("InvalidSaveFileName"), Title,
-				MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 			txtFileName.Focus();
 			return;
 		}
@@ -349,8 +348,8 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 				return false;
 			}
 			string fileName = Path.GetFileName(mFilePath);
-			DialogResult dialogResult = DialogHelper.ShowMessage(this, string.Format("{0} {1}", fileName, ResourceText("FileAlreadyExists")) + Environment.NewLine + ResourceText("DoYouWantToReplaceIt"), ResourceText("ConfirmSave"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-			if (dialogResult == DialogResult.Yes && (SelectPathOnly || method_4(mFilePath)))
+			MessageBoxResult dialogResult = DialogHelper.ShowMessage(this, string.Format("{0} {1}", fileName, ResourceText("FileAlreadyExists")) + Environment.NewLine + ResourceText("DoYouWantToReplaceIt"), ResourceText("ConfirmSave"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+			if (dialogResult == MessageBoxResult.Yes && (SelectPathOnly || method_4(mFilePath)))
 			{
 				return true;
 			}
@@ -375,7 +374,7 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 		}
 		catch (UnauthorizedAccessException)
 		{
-			DialogHelper.ShowMessage(this, string.Format("{0} {1} {2}", string_6, Environment.NewLine, ResourceText("UnauthorizedAccessException")), ResourceText("ConfirmSave"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			DialogHelper.ShowMessage(this, string.Format("{0} {1} {2}", string_6, Environment.NewLine, ResourceText("UnauthorizedAccessException")), ResourceText("ConfirmSave"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 		}
 		catch (Exception)
 		{

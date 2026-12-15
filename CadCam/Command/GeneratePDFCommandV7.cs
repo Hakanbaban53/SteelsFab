@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Windows;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -110,8 +111,8 @@ public class GeneratePDFCommandV7 : BaseCommand
 			camCanvas = (WPFCamCanvas)CurrentCanvas;
 			if (camCanvas.ToolPath.Count < 2)
 			{
-				Window parentWindow = WPFCommon.GetParentWindow(CurrentCanvas);
-				Common.ShowMessage(parentWindow, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"), CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
+				DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"), CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			}
 			else if (ExportHelper.IsValidToExport(camCanvas))
 			{
@@ -148,14 +149,9 @@ public class GeneratePDFCommandV7 : BaseCommand
 		}
 		else if (!IsQuickExport)
 		{
-			SaveFileDialog saveFileDialog = new SaveFileDialog();
-			saveFileDialog.Filter = "PDF Files .pdf|*.PDF";
-			using SaveFileDialog saveFileDialog2 = saveFileDialog;
-			if (saveFileDialog2.ShowDialog() != DialogResult.OK)
-			{
+			text = FileManager.SelectSaveFile(ExportDirectory, string.Empty, CommonEnums.FileExtension.PDF);
+			if (text == null)
 				return;
-			}
-			text = saveFileDialog2.FileName;
 		}
 		else
 		{
@@ -177,16 +173,16 @@ public class GeneratePDFCommandV7 : BaseCommand
 			func_ = method_1;
 		}
 		bool flag = ReportHelper.CreateSheetReport(name, text, camCanvas, list_, pdfExportSettings, configuration.ExcelExportSettings, ExportToExcel, func_);
-		Window parentWindow = WPFCommon.GetParentWindow(CurrentCanvas);
+		Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
 		if (flag)
 		{
 			Configuration.Save(configuration);
 			Configuration.ReadAndUpdateLastJobConfig();
-			Common.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		}
 		else
 		{
-			Common.ShowMessage(parentWindow, CommonFunction.GetUIMessage("OPERATION_FAILED"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("OPERATION_FAILED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		}
 	}
 

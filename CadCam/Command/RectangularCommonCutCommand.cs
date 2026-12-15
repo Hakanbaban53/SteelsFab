@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows;
-using System.Windows.Forms;
 using System.Windows.Media;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
@@ -12,6 +11,8 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.DrawingGeometry;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -1309,7 +1310,7 @@ public class RectangularCommonCutCommand : BaseCommand
 
 	private bool bool_6;
 
-	private Window window_0;
+	private Avalonia.Controls.Window window_0;
 
 	private AutoCommonCutPartCutOrderPostEventHandler autoCommonCutPartCutOrderPostEventHandler_0;
 
@@ -1598,7 +1599,7 @@ public class RectangularCommonCutCommand : BaseCommand
 	[CompilerGenerated]
 	private static Func<CAMShapeTool, CloseShapeTool> func_86;
 
-	private Window ParentWindow
+	private Avalonia.Controls.Window ParentWindow
 	{
 		get
 		{
@@ -1673,7 +1674,7 @@ public class RectangularCommonCutCommand : BaseCommand
 		{
 			if (CurrentCanvas.DataModel.SelectedCount == 0)
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				CurrentCanvas.SetCommand(new NoneCommand());
 				return;
 			}
@@ -1887,7 +1888,7 @@ public class RectangularCommonCutCommand : BaseCommand
 				}
 				if (list2.Count > 1)
 				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPES_FOR_RECTANGULAR_COMMON_CUT"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+					Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPES_FOR_RECTANGULAR_COMMON_CUT"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 					CurrentCanvas.SetCommand(new NoneCommand());
 					CurrentCanvas.DataModel.RemoveSelectedObjects();
 					break;
@@ -1899,7 +1900,7 @@ public class RectangularCommonCutCommand : BaseCommand
 				}
 				if (list3.Count > 1)
 				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPES_FOR_RECTANGULAR_COMMON_CUT"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+					Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPES_FOR_RECTANGULAR_COMMON_CUT"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 					CurrentCanvas.SetCommand(new NoneCommand());
 					CurrentCanvas.DataModel.RemoveSelectedObjects();
 					break;
@@ -1950,17 +1951,17 @@ public class RectangularCommonCutCommand : BaseCommand
 	{
 		if (wpfcamCanvas_0.ToolPath.FindLeadPointIndex(camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer) != -1)
 		{
-			Common.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_LEAD_ALREADY_EXISTS"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_LEAD_ALREADY_EXISTS"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			return false;
 		}
 		if (LeadHelper.HasMicroJoint(camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer))
 		{
-			Common.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_HAS_MICROJOINT"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_HAS_MICROJOINT"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			return false;
 		}
 		if (BevelShapeHelper.HasAnyBevelCloseShapeForCommonCut(camshapeTool_1))
 		{
-			Common.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_HAS_BEVEL"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_HAS_BEVEL"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			return false;
 		}
 		return true;
@@ -2033,7 +2034,7 @@ public class RectangularCommonCutCommand : BaseCommand
 				}
 				if (list2.Count > 1)
 				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPES_FOR_RECTANGULAR_COMMON_CUT"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+					Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPES_FOR_RECTANGULAR_COMMON_CUT"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 					CurrentCanvas.SetCommand(new NoneCommand());
 					CurrentCanvas.DataModel.RemoveSelectedObjects();
 					return;
@@ -2045,7 +2046,7 @@ public class RectangularCommonCutCommand : BaseCommand
 				}
 				if (list3.Count > 1)
 				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPES_FOR_RECTANGULAR_COMMON_CUT"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+					Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPES_FOR_RECTANGULAR_COMMON_CUT"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 					CurrentCanvas.SetCommand(new NoneCommand());
 					CurrentCanvas.DataModel.RemoveSelectedObjects();
 					return;

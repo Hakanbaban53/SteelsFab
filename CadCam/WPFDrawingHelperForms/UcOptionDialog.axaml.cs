@@ -1,9 +1,7 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -11,17 +9,12 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using DialogResult = System.Windows.Forms.DialogResult;
-using MessageBoxButtons = System.Windows.Forms.MessageBoxButtons;
-using MessageBoxIcon = System.Windows.Forms.MessageBoxIcon;
 using System.Windows.Media;
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
 using SteelsCAM.Localization;
 using AvImaging = Avalonia.Media.Imaging;
-using Avalonia.Platform.Storage;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Scene3D;
@@ -35,6 +28,9 @@ using Av = Avalonia.Controls;
 using SheetComboBox = Avalonia.Controls.ComboBox;
 using SheetTextBox = Avalonia.Controls.TextBox;
 using SheetSelectionChangedEventArgs = Avalonia.Controls.SelectionChangedEventArgs;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
@@ -1811,29 +1807,29 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		}
 		if (cmbMachine.SelectedIndex < 0)
 		{
-			Common.ShowMessage(string.Format("{0} {1}", OptionText("Machine").ToString(), OptionText("Required").ToString()), CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(string.Format("{0} {1}", OptionText("Machine").ToString(), OptionText("Required").ToString()), CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return false;
 		}
 		if (cmbMateril.SelectedIndex < 0)
 		{
-			Common.ShowMessage(string.Format("{0} {1}", OptionText("Material").ToString(), OptionText("Required").ToString()), CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(string.Format("{0} {1}", OptionText("Material").ToString(), OptionText("Required").ToString()), CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return false;
 		}
 		if (cmbMaterilType.SelectedIndex < 0)
 		{
-			Common.ShowMessage(string.Format("{0} {1}", OptionText("MaterialType").ToString(), OptionText("Required").ToString()), CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(string.Format("{0} {1}", OptionText("MaterialType").ToString(), OptionText("Required").ToString()), CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return false;
 		}
 		if (cmbThickness.SelectedIndex < 0)
 		{
-			Common.ShowMessage(string.Format("{0} {1}", OptionText("Thickness").ToString(), OptionText("Required").ToString()), CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(string.Format("{0} {1}", OptionText("Thickness").ToString(), OptionText("Required").ToString()), CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return false;
 		}
 		if (ReadSheetDimension(txtSheetWidth).Valid && ReadSheetDimension(txtSheetHeight).Valid)
 			return true;
 
 		Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_PROPERTY_VALUE_MESSAGE"),
-			CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+			CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 		return false;
 	}
 
@@ -2060,8 +2056,8 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 			if (bool_6)
 			{
 				object obj = OptionText("ThisWillCancelTheAutomaticKerfValueComingFromTheDatabase");
-				DialogResult dialogResult = Common.ShowMessage(obj.ToString(), CustomResourceManager.GetUIMessage("Warning"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				if (dialogResult == DialogResult.Cancel)
+				MessageBoxResult dialogResult = Common.ShowMessage(obj.ToString(), CustomResourceManager.GetUIMessage("Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
+				if (dialogResult == MessageBoxResult.Cancel)
 				{
 					chkUseOffsetFromDatabase.IsCheckedChanged -= chkUseOffsetFromDatabase_Unchecked;
 					chkUseOffsetFromDatabase.IsChecked = false;
@@ -2281,7 +2277,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 
 	private void method_23()
 	{
-		Common.ShowMessage(OptionText("FailedToAddDXFSheet").ToString(), OptionText("ImportDxf").ToString(), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+		Common.ShowMessage(OptionText("FailedToAddDXFSheet").ToString(), OptionText("ImportDxf").ToString(), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 	}
 
 	private void method_24()
@@ -2335,26 +2331,18 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 	{
 	}
 
-	private async void btnLogo_Click(object sender, Avalonia.Interactivity.RoutedEventArgs e)
+	private void btnLogo_Click(object sender, Avalonia.Interactivity.RoutedEventArgs e)
 	{
 		try
 		{
-			var storage = Av.TopLevel.GetTopLevel(pdfReportSettings)?.StorageProvider;
-			if (storage?.CanOpen != true)
-				return;
-
-			var files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
+			using var dialog = new OpenFileDialogWithPreview(Configuration.GetConfiguration().OpenFileDialogFolderPath,
+				allowMultiple: false, CommonEnums.FileExtension.LogoImage)
 			{
-				Title = OptionText("Logo").ToString(),
-				FileTypeFilter = [new FilePickerFileType(OptionText("Logo").ToString())
-				{
-					Patterns = ["*.jpeg", "*.png", "*.jpg", "*.gif"]
-				}]
-			});
-			using var file = files.FirstOrDefault();
-			if (file == null)
+				Title = OptionText("Logo").ToString()
+			};
+			if (!dialog.OpenForSelection(Av.TopLevel.GetTopLevel(pdfReportSettings) as Av.Window))
 				return;
-			var image = ReadPdfLogo(file.TryGetLocalPath());
+			var image = ReadPdfLogo(dialog.SelectedFiles[0]);
 			if (autosaveWorkspace)
 			{
 				if (image == null)
@@ -2465,8 +2453,8 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		if (bool_6)
 		{
 			object obj = OptionText("ThisWillCancelAutomaticLeadInLeadOut");
-			DialogResult dialogResult = Common.ShowMessage(obj.ToString(), CustomResourceManager.GetUIMessage("Warning"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-			if (dialogResult == DialogResult.Cancel)
+			MessageBoxResult dialogResult = Common.ShowMessage(obj.ToString(), CustomResourceManager.GetUIMessage("Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
+			if (dialogResult == MessageBoxResult.Cancel)
 			{
 				chkManualLeadInput.IsCheckedChanged -= chkManualLeadInput_Checked;
 				chkManualLeadInput.IsChecked = false;
@@ -2586,7 +2574,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		var angles = lbIncrementTrackAngles.Items;
 		if (angles.Contains(normalized))
 		{
-			Common.ShowMessage(OptionText("AngleAlreadyPresent").ToString(), CommonFunction.GetUIMessage("INVALID"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			Common.ShowMessage(OptionText("AngleAlreadyPresent").ToString(), CommonFunction.GetUIMessage("INVALID"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 		}
 		else
 		{

@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.DrawingGeometry;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -213,7 +213,7 @@ public class MicroJointCommand : BaseCommand
 		}
 		if (leadPoint != null)
 		{
-			Common.ShowMessage(CurrentCanvas.Parent as Window, CommonFunction.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(CurrentCanvas.GetOwnerWindow(), CommonFunction.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			return;
 		}
 		ShapeFinder.Class2134 class2 = ShapeFinder.smethod_7(@class, unitPoint_1, wPFCamCanvas, null, hitWidth, bool_0: false);
@@ -229,7 +229,7 @@ public class MicroJointCommand : BaseCommand
 		IDrawObject drawObject = closeShapeTool.CloseShapeParam.DrawingObjects[class2.Int32_0];
 		if (drawObject.ShapeParam.HasBevel())
 		{
-			Common.ShowMessage(CurrentCanvas.Parent as Window, CommonFunction.GetUIMessage("MICROJOINT_CAN_NOT_PERFORM_ON_BEVEL"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(CurrentCanvas.GetOwnerWindow(), CommonFunction.GetUIMessage("MICROJOINT_CAN_NOT_PERFORM_ON_BEVEL"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			return;
 		}
 		List<CAMShapeTool> list_ = new List<CAMShapeTool>();
@@ -271,7 +271,7 @@ public class MicroJointCommand : BaseCommand
 		}
 		if (@class.BevelCuttingType_0 == BevelCuttingType.Side && BevelShapeHelper.HasAnyBevelCloseShape(@class.IDrawObject_0 as CloseShapeTool))
 		{
-			Common.ShowMessage(CurrentCanvas.Parent as Window, CommonFunction.GetUIMessage("MICROJOINT_CAN_NOT_PERFORM_ON_BEVEL"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(CurrentCanvas.GetOwnerWindow(), CommonFunction.GetUIMessage("MICROJOINT_CAN_NOT_PERFORM_ON_BEVEL"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			return;
 		}
 		double microJointLength = icanvas_0.ConfigurationSettings.MicroJointLength;
@@ -285,7 +285,7 @@ public class MicroJointCommand : BaseCommand
 		}
 		if (cAMShapeTool_.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.CommonCutConsider || idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore))
 		{
-			Common.ShowMessage(CurrentCanvas.Parent as Window, CommonFunction.GetUIMessage("MICROJOINT_CAN_NOT_PERFORM_ON_COMMON_CUT"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(CurrentCanvas.GetOwnerWindow(), CommonFunction.GetUIMessage("MICROJOINT_CAN_NOT_PERFORM_ON_COMMON_CUT"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			return;
 		}
 		if (method_2(icanvas_0, cAMShapeTool_, cAMShapeTool_.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_1, microJointLength))

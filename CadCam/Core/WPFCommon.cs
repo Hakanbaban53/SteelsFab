@@ -1,12 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Forms;
 using System.Windows.Media;
 
 namespace SteelsCAM.CadCam;
@@ -14,8 +11,6 @@ namespace SteelsCAM.CadCam;
 public class WPFCommon
 {
 	public const double DefaultWidth = 4.0;
-
-	public const Keys DefaultPanKey = Keys.Alt;
 
 	public const double DefaultZoomFactor = 0.4000000059604645;
 
@@ -42,32 +37,6 @@ public class WPFCommon
 	public const double Angle270 = 4.71238898038469;
 
 	public const int DimensionPrecision = 4;
-
-	public const Keys DefaultDeleteKey = Keys.Delete;
-
-	public const Keys DefaultZoomInKey = Keys.Add;
-
-	public const Keys DefaultZoomOutKey = Keys.Subtract;
-
-	public const Keys DefaultCancelKey = Keys.Escape;
-
-	public const Keys DefaultAddKeyForSelection = Keys.Shift;
-
-	public const Keys DefaultToggleKeyForSelection = Keys.Control;
-
-	public const Keys DefaultSelectAllKey = Keys.A;
-
-	public const Keys PerpendicularSnapKey = Keys.P;
-
-	public const Keys TangentSnapKey = Keys.T;
-
-	public const Keys ObjectsSelectionDoneKey = Keys.D;
-
-	public const Keys ROTATEBY90ANGLEKey = Keys.Home;
-
-	public const Keys REVERSEROTATEBY90ANGLEKey = Keys.End;
-
-	public const Keys ControlKey = Keys.ControlKey;
 
 	public const string SELECTION_ERROR_SELECTSHAPE = "SELECTION_ERROR_SELECTSHAPE";
 
@@ -403,46 +372,6 @@ public class WPFCommon
 	private static Func<System.Windows.Controls.Control, bool> func_0;
 
 	public static double RotationAngle => Configuration.GetConfiguration().RotationAngle;
-
-	public static DialogResult ShowMessageRemoveInFuture(string string_0, string string_1, MessageBoxButtons messageBoxButtons_0, MessageBoxIcon messageBoxIcon_0)
-	{
-		return Common.ShowMessage(string_0, string_1, messageBoxButtons_0, messageBoxIcon_0);
-	}
-
-	public static DialogResult ShowMessage(IWin32Window iwin32Window_0, string string_0, string string_1, MessageBoxButtons messageBoxButtons_0, MessageBoxIcon messageBoxIcon_0)
-	{
-		return Common.ShowMessage(iwin32Window_0, string_0, string_1, messageBoxButtons_0, messageBoxIcon_0);
-	}
-
-	public static DialogResult ShowMessage(string string_0, string string_1, MessageBoxButtons messageBoxButtons_0, MessageBoxIcon messageBoxIcon_0)
-	{
-		return Common.ShowMessage(string_0, string_1, messageBoxButtons_0, messageBoxIcon_0);
-	}
-
-	public static DialogResult ShowMessage(string string_0, string string_1)
-	{
-		return Common.ShowMessage(string_0, string_1);
-	}
-
-	public static DialogResult ShowMessage(string string_0)
-	{
-		return Common.ShowMessage(string_0);
-	}
-
-
-	public static Window GetParentWindow(DependencyObject dependencyObject_0)
-	{
-		DependencyObject parent = VisualTreeHelper.GetParent(dependencyObject_0);
-		if (parent == null)
-		{
-			return null;
-		}
-		if (parent is Window result)
-		{
-			return result;
-		}
-		return GetParentWindow(parent);
-	}
 
 	public static bool IsValid(DependencyObject dependencyObject_0)
 	{

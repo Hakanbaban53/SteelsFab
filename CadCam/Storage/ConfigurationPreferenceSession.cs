@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using SteelsCAM.CadCam.Command;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam;
 
@@ -73,7 +75,7 @@ public sealed partial class Configuration
                 ? "Ayarlar kaydedilemedi. Girilen değerleri ve profil dosyasına erişimi kontrol edin."
                 : "Settings could not be saved. Check the entered values and access to the profile file.";
             Common.ShowMessage(message, CommonFunction.GetUIMessage("ERROR"),
-                System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
+                MessageBoxButtons.Ok, MessageBoxIcon.Error);
             return false;
         }
     }

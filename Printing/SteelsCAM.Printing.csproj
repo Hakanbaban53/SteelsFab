@@ -2,7 +2,6 @@
   <PropertyGroup>
     <AssemblyName>SteelsCAM.Printing</AssemblyName>
     <UseWPF>True</UseWPF>
-    <UseWindowsForms>True</UseWindowsForms>
     <TargetFramework>net11.0-windows</TargetFramework>
   </PropertyGroup>
   <PropertyGroup>

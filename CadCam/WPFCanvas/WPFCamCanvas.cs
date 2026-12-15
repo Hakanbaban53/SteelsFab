@@ -8,10 +8,8 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows;
-using System.Windows.Forms;
-using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Threading;
+using Avalonia.Threading;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Parts;
@@ -22,7 +20,9 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
 using SteelsCAM.DrawingGeometry;
-using Microsoft.Win32;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam.WPFCanvas;
 
@@ -221,12 +221,6 @@ public class WPFCamCanvas : WPFCommonCanvas
 	}
 
 	private double double_0 = -1.0;
-
-	private System.Windows.Input.Cursor cursor_1;
-
-	private System.Windows.Input.Cursor cursor_2;
-
-	private System.Windows.Input.Cursor cursor_3;
 
 	private bool bool_6;
 
@@ -802,7 +796,6 @@ public class WPFCamCanvas : WPFCommonCanvas
 		double_2 = ConfigurationSettings.SheetHeight;
 		Height = double_2;
 		Width = double_1;
-		RenderSize = new Size(double_1, double_2);
 		SetSizeOfCanvas(new SizeF(double_1, double_2));
 		SetCommand(CommonEnums.eCommandType.Select);
 		Configuration configuration = Configuration.GetConfiguration();
@@ -814,9 +807,6 @@ public class WPFCamCanvas : WPFCommonCanvas
 		ToolPath = new ToolPath(this);
 		StockSheetId = -1;
 		IsStockSheetQtyUpdated = false;
-		cursor_1 = CursorHelper.GetCursor(CommonEnums.CursorType.DefaultArrow);
-		cursor_2 = CursorHelper.GetCursor(CommonEnums.CursorType.Move);
-		cursor_3 = CursorHelper.GetCursor(CommonEnums.CursorType.Rotate);
 		CurrentInstance = this;
 	}
 
@@ -826,7 +816,6 @@ public class WPFCamCanvas : WPFCommonCanvas
 		double_2 = ConfigurationSettings.SheetHeight;
 		Height = double_2;
 		Width = double_1;
-		RenderSize = new Size(double_1, double_2);
 		MCanvasSize = new SizeF(double_1, double_2);
 		SetCommand(CommonEnums.eCommandType.Select);
 		Configuration configuration = Configuration.GetConfiguration();
@@ -866,13 +855,6 @@ public class WPFCamCanvas : WPFCommonCanvas
 		{
 			base.OnMouseLeftButtonDownDoubleClick(position);
 		}
-	}
-
-	public override bool OnMouseRightButtonDown(object sender, MouseButtonEventArgs e)
-	{
-		if (CurrentCommand is ZoomCommand)
-			e.Handled = true;
-		return base.OnMouseRightButtonDown(sender, e);
 	}
 
 	internal override bool OnMouseRightButtonDown(PointF position)
@@ -1107,7 +1089,7 @@ public class WPFCamCanvas : WPFCommonCanvas
 		}
 		catch (Exception ex)
 		{
-			Common.ShowMessageRemoveInFuture(ex.Message, "CCM_FILE_EXPORT", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(ex.Message, "CCM_FILE_EXPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 	}
 
@@ -1133,35 +1115,31 @@ public class WPFCamCanvas : WPFCommonCanvas
 		}
 		catch (Exception ex)
 		{
-			Common.ShowMessageRemoveInFuture(ex.Message, GetUIMessage("ESSI_FILE_EXT"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Common.ShowMessage(ex.Message, GetUIMessage("ESSI_FILE_EXT"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 	}
 
 	public void OpenCam()
 	{
-		Microsoft.Win32.OpenFileDialog openFileDialog = new Microsoft.Win32.OpenFileDialog();
-		openFileDialog.Multiselect = false;
-		openFileDialog.Filter = "CAM Files .CCM|*.CCM";
-		Microsoft.Win32.OpenFileDialog openFileDialog2 = openFileDialog;
-		openFileDialog2.ShowDialog();
-		if (!string.IsNullOrEmpty(openFileDialog2.FileName))
+		string fileName = FileManager.SelectFile(CommonEnums.FileExtension.CAM);
+		if (fileName != null)
 		{
-			if (!File.Exists(openFileDialog2.FileName))
+			if (!File.Exists(fileName))
 			{
-				Common.ShowMessageRemoveInFuture("FILE_NOT_FOUND", "CCM_FILE_IMPORT", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				Common.ShowMessage("FILE_NOT_FOUND", "CCM_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				return;
 			}
 			DataModel.DeleteAllObject();
 			try
 			{
-				SheetHelper.LoadSheetToCanvas(openFileDialog2.FileName, this);
+				SheetHelper.LoadSheetToCanvas(fileName, this);
 				IsDirty = false;
 			}
 			catch (Exception ex)
 			{
-				Common.ShowMessageRemoveInFuture(ex.Message, "CCM_FILE_IMPORT", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				Common.ShowMessage(ex.Message, "CCM_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			}
-			FileName = openFileDialog2.FileName;
+			FileName = fileName;
 		}
 		DoInvalidate();
 	}
@@ -1172,9 +1150,9 @@ public class WPFCamCanvas : WPFCommonCanvas
 		{
 			switch (Common.ShowMessage(GetUIMessage("DO_YOU_WANT_TO_SAVE_FILE"), GetUIMessage("SAVE_FILE"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question))
 			{
-			case DialogResult.Cancel:
+			case MessageBoxResult.Cancel:
 				return;
-			case DialogResult.Yes:
+			case MessageBoxResult.Yes:
 				if (!string.IsNullOrEmpty(FileName))
 				{
 					string text = Path.GetExtension(FileName).ToUpperInvariant();
@@ -1250,11 +1228,11 @@ public class WPFCamCanvas : WPFCommonCanvas
 		// Quantity changes can be raised while a caller is enumerating the parts.
 		if (pendingPartSort == null)
 		{
-			pendingPartSort = Dispatcher.BeginInvoke(DispatcherPriority.DataBind, new Action(() =>
+			pendingPartSort = Dispatcher.InvokeAsync(new Action(() =>
 			{
 				pendingPartSort = null;
 				ApplyPartSort();
-			}));
+			}), DispatcherPriority.Background);
 		}
 	}
 

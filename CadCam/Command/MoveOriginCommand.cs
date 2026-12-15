@@ -1,10 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
 using SteelsCAM.DrawingGeometry;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -126,7 +127,7 @@ public class MoveOriginCommand : BaseCommand
 		}
 		else
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_ORIGIN_POINT"), CommonFunction.GetUIMessage("ORIGIN_POINT"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_ORIGIN_POINT"), CommonFunction.GetUIMessage("ORIGIN_POINT"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 			method_0();
 		}
 	}

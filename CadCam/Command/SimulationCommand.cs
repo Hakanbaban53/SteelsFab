@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Avalonia.Threading;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
 
 namespace SteelsCAM.CadCam.Command;
@@ -26,9 +27,20 @@ public class SimulationCommand : BaseCommand
 		{
 			Configuration.GetConfiguration().SelectedEssiFileMethodType = EssiGenerationType.GetEssiGenerationType();
 		}
-		using PleaseWaitDialog pleaseWaitDialog = new PleaseWaitDialog();
-		pleaseWaitDialog.Show();
-		method_1(simulationFileName);
+		var waitDialog = new PleaseWaitDialog();
+		if (GetParentWindow() is { IsVisible: true } owner)
+			waitDialog.Show(owner);
+		else
+			waitDialog.Show();
+		try
+		{
+			Dispatcher.UIThread.RunJobs(DispatcherPriority.Render);
+			method_1(simulationFileName);
+		}
+		finally
+		{
+			waitDialog.Close();
+		}
 	}
 
 	private void method_1(string string_0)

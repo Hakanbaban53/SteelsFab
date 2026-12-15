@@ -2,9 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -98,7 +99,7 @@ public class ExtendBevelCommand : BaseCommand
 		}
 		if (CamShape != null && cAMShapeTool.UniqueID != CamShape.UniqueID)
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECT_BEVEL_OBJECTS_FROM_A_SAME_PART"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			Common.ShowMessage(CommonFunction.GetUIMessage("SELECT_BEVEL_OBJECTS_FROM_A_SAME_PART"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 			method_0();
 			CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 			return;
@@ -179,14 +180,14 @@ public class ExtendBevelCommand : BaseCommand
 		{
 			if (FirstObject.Object == SecondObject.Object)
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("SELECT_DIFFERENT_BEVEL_OBJECTS"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				Common.ShowMessage(CommonFunction.GetUIMessage("SELECT_DIFFERENT_BEVEL_OBJECTS"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 				method_0();
 				CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 				return false;
 			}
 			if (FirstObject.BevelCuttingType != SecondObject.BevelCuttingType)
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("SELECT_BEVEL_OBJECTS_OF_SAME_BEVEL_CUTTING_TYPE"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				Common.ShowMessage(CommonFunction.GetUIMessage("SELECT_BEVEL_OBJECTS_OF_SAME_BEVEL_CUTTING_TYPE"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 				method_0();
 				CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 				return false;

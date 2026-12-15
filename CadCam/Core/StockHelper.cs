@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
-using System.Windows.Forms;
 using System.Windows.Media;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Command;
@@ -12,6 +11,9 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.DrawingGeometry;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam;
 
@@ -774,8 +776,8 @@ public class StockHelper
 		{
 			return;
 		}
-		DialogResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_UPDATE_SHEET_STOCK_QUANTITY_IN_DATABASE"), CommonFunction.GetUIMessage("UPDATE_SHEET_STOCK"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-		if (dialogResult == DialogResult.Yes)
+		MessageBoxResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_UPDATE_SHEET_STOCK_QUANTITY_IN_DATABASE"), CommonFunction.GetUIMessage("UPDATE_SHEET_STOCK"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+		if (dialogResult == MessageBoxResult.Yes)
 		{
 			StockManager current2 = StockManager.Current;
 			current2.UpdateSheetInfo(list);
@@ -785,11 +787,11 @@ public class StockHelper
 				SheetHelper.SaveSheet(sheetInfo);
 			});
 			wpfcamCanvas_0.IsStockSheetQtyUpdated = true;
-			Common.ShowMessage(CommonFunction.GetUIMessage("SHEET_QUANTITY_IS_DEDUCTED_FROM_STOCK_MANAGEMENT"), CommonFunction.GetUIMessage("UPDATE_SHEET_STOCK"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			Common.ShowMessage(CommonFunction.GetUIMessage("SHEET_QUANTITY_IS_DEDUCTED_FROM_STOCK_MANAGEMENT"), CommonFunction.GetUIMessage("UPDATE_SHEET_STOCK"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		}
 		else
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SHEET_QUANTITY_IS_NOT_DEDUCTED_FROM_STOCK_MANAGEMENT"), CommonFunction.GetUIMessage("UPDATE_SHEET_STOCK"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			Common.ShowMessage(CommonFunction.GetUIMessage("SHEET_QUANTITY_IS_NOT_DEDUCTED_FROM_STOCK_MANAGEMENT"), CommonFunction.GetUIMessage("UPDATE_SHEET_STOCK"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		}
 	}
 

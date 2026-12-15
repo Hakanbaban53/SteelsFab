@@ -2,12 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.Directx2D;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -49,7 +50,7 @@ public class ErrorDisplayCommand : BaseCommand
 			{
 				errorDisplayCommand_0.CurrentCanvas.Dispatcher.EnsureUIThread(() =>
 				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE") + Environment.NewLine + CommonFunction.GetUIMessage("PLEASE_INCREASE_TOLERANCE_VALUE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+					Common.ShowMessage(CommonFunction.GetUIMessage("ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE") + Environment.NewLine + CommonFunction.GetUIMessage("PLEASE_INCREASE_TOLERANCE_VALUE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 				});
 			}
 			errorDisplayCommand_0.CurrentCanvas.Dispatcher.EnsureUIThread(() =>
@@ -62,7 +63,7 @@ public class ErrorDisplayCommand : BaseCommand
 
 		private static void smethod_0()
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE") + Environment.NewLine + CommonFunction.GetUIMessage("PLEASE_INCREASE_TOLERANCE_VALUE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			Common.ShowMessage(CommonFunction.GetUIMessage("ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE") + Environment.NewLine + CommonFunction.GetUIMessage("PLEASE_INCREASE_TOLERANCE_VALUE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		}
 
 		private void method_1()
@@ -100,13 +101,13 @@ public class ErrorDisplayCommand : BaseCommand
 			}
 			errorDisplayCommand_0.CurrentCanvas.Dispatcher.EnsureUIThread(() =>
 			{
-				Common.ShowMessage(errorDisplayCommand_0.string_9, errorDisplayCommand_0.string_1, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				Common.ShowMessage(errorDisplayCommand_0.string_9, errorDisplayCommand_0.string_1, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			});
 		}
 
 		private void method_1()
 		{
-			Common.ShowMessage(errorDisplayCommand_0.string_9, errorDisplayCommand_0.string_1, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			Common.ShowMessage(errorDisplayCommand_0.string_9, errorDisplayCommand_0.string_1, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		}
 	}
 
@@ -805,7 +806,7 @@ public class ErrorDisplayCommand : BaseCommand
 			{
 				CurrentCanvas.Dispatcher.EnsureUIThread(() =>
 				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE") + Environment.NewLine + CommonFunction.GetUIMessage("PLEASE_INCREASE_TOLERANCE_VALUE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+					Common.ShowMessage(CommonFunction.GetUIMessage("ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE") + Environment.NewLine + CommonFunction.GetUIMessage("PLEASE_INCREASE_TOLERANCE_VALUE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 				});
 			}
 			CurrentCanvas.Dispatcher.EnsureUIThread(() =>
@@ -857,7 +858,7 @@ public class ErrorDisplayCommand : BaseCommand
 				}
 				CurrentCanvas.Dispatcher.EnsureUIThread(() =>
 				{
-					Common.ShowMessage(string_9, string_1, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+					Common.ShowMessage(string_9, string_1, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 				});
 			}
 		});

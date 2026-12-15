@@ -5,11 +5,9 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows;
-using System.Windows.Forms;
 using System.Windows.Media;
 using SteelsCAM.Appearance;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
-using WindowInteropHelper = System.Windows.Interop.WindowInteropHelper;
 
 using SteelsCAM.Data;
 
@@ -310,8 +308,6 @@ public static class Common
 
 	public const double DefaultWidth = 4.0;
 
-	public const Keys DefaultPanKey = Keys.Alt;
-
 	public const double DefaultZoomFactor = 0.4000000059604645;
 
 	public const double DefaultZoom = 1.0;
@@ -341,32 +337,6 @@ public static class Common
 	public const double Angle270 = 4.71238898038469;
 
 	public const int DimensionPrecision = 4;
-
-	public const Keys DefaultDeleteKey = Keys.Delete;
-
-	public const Keys DefaultZoomInKey = Keys.Add;
-
-	public const Keys DefaultZoomOutKey = Keys.Subtract;
-
-	public const Keys DefaultCancelKey = Keys.Escape;
-
-	public const Keys DefaultAddKeyForSelection = Keys.Shift;
-
-	public const Keys DefaultToggleKeyForSelection = Keys.Control;
-
-	public const Keys DefaultSelectAllKey = Keys.A;
-
-	public const Keys PerpendicularSnapKey = Keys.P;
-
-	public const Keys TangentSnapKey = Keys.T;
-
-	public const Keys ObjectsSelectionDoneKey = Keys.D;
-
-	public const Keys ROTATEBY90ANGLEKey = Keys.Home;
-
-	public const Keys REVERSEROTATEBY90ANGLEKey = Keys.End;
-
-	public const Keys ControlKey = Keys.ControlKey;
 
 	public const string ElapsedTime = "ElapsedTime";
 
@@ -1376,64 +1346,10 @@ public static class Common
 
 	public static double RotationAngle => Configuration.GetConfiguration().RotationAngle;
 
-	public static DialogResult ShowMessageRemoveInFuture(string string_1, string string_2, MessageBoxButtons messageBoxButtons_0, MessageBoxIcon messageBoxIcon_0) =>
-		ShowMessage(string_1, string_2, messageBoxButtons_0, messageBoxIcon_0);
-
-	public static DialogResult ShowMessage(IWin32Window iwin32Window_0, string string_1, string string_2, MessageBoxButtons messageBoxButtons_0, MessageBoxIcon messageBoxIcon_0) =>
-		NativeDialogs.Show(iwin32Window_0?.Handle ?? GetDialogOwner(null), string_1, string_2, messageBoxButtons_0, messageBoxIcon_0);
-
-	public static DialogResult ShowMessage(Window window_0, string string_1, string string_2, MessageBoxButtons messageBoxButtons_0, MessageBoxIcon messageBoxIcon_0)
-	{
-		if (window_0 == null && Avalonia.Application.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop
-			&& Avalonia.Threading.Dispatcher.UIThread.CheckAccess()
-			&& desktop.Windows.FirstOrDefault(window => window.IsActive && window.IsVisible) is { } owner)
-		{
-			return DialogHelper.ShowMessage(owner, string_1, string_2, messageBoxButtons_0, messageBoxIcon_0);
-		}
-
-		if (window_0 != null && !window_0.Dispatcher.CheckAccess())
-		{
-			return window_0.Dispatcher.Invoke(() => ShowMessage(window_0, string_1, string_2, messageBoxButtons_0, messageBoxIcon_0));
-		}
-
-		DialogResult Show() => NativeDialogs.Show(GetDialogOwner(window_0), string_1, string_2, messageBoxButtons_0, messageBoxIcon_0);
-
-		return Avalonia.Threading.Dispatcher.UIThread.CheckAccess() ? ExecuteShowMessageBox(Show) : Show();
-	}
-
-	public static DialogResult ShowMessage(string string_1, string string_2, MessageBoxButtons messageBoxButtons_0, MessageBoxIcon messageBoxIcon_0) =>
-		ShowMessage((Window)null, string_1, string_2, messageBoxButtons_0, messageBoxIcon_0);
-
-	public static DialogResult ShowMessage(string string_1, string string_2) =>
-		ShowMessage(string_1, string_2, MessageBoxButtons.OK, MessageBoxIcon.None);
-
-	public static DialogResult ShowMessage(string string_1) => ShowMessage(string_1, ProductIdentity.Name);
-
-	private static IntPtr GetDialogOwner(Window owner)
-	{
-		if (owner?.IsVisible == true)
-		{
-			return new WindowInteropHelper(owner).Handle;
-		}
-
-		IntPtr active = NativeDialogs.GetActiveWindow();
-		if (active != IntPtr.Zero)
-		{
-			return active;
-		}
-
-		var main = ApplicationExtensions.BaseOwner;
-		return Avalonia.Threading.Dispatcher.UIThread.CheckAccess() && main?.IsVisible == true
-			? main.TryGetPlatformHandle()?.Handle ?? IntPtr.Zero : IntPtr.Zero;
-	}
-
-	public static T ExecuteShowMessageBox<T>(Func<T> func_0)
-	{
-		using (new OverrideCursor(System.Windows.Input.Cursors.Arrow))
-		{
-			return func_0();
-		}
-	}
+	public static CommonEnums.MessageBoxResult ShowMessage(string text, string title = null,
+		CommonEnums.MessageBoxButtons buttons = CommonEnums.MessageBoxButtons.Ok,
+		CommonEnums.MessageBoxIcon icon = CommonEnums.MessageBoxIcon.None) =>
+		DialogHelper.ShowMessage(null, text, title, buttons, icon);
 
 	public static string DecodeEncodedNonAsciiCharacters(string string_1)
 	{

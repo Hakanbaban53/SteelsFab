@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
-using System.Windows.Forms;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -38,7 +38,7 @@ public class CorrectContourCommand : BaseCommand
 
 		public void method_0()
 		{
-			Common.ShowMessage(correctContourCommand_0.ParentWindow, string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_0, correctContourCommand_0.int_1), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(correctContourCommand_0.ParentWindow, string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_0, correctContourCommand_0.int_1), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		}
 	}
 
@@ -85,7 +85,7 @@ public class CorrectContourCommand : BaseCommand
 
 	public DelAssignContourNodes HandleAssignContourNodes;
 
-	private Window window_0;
+	private Avalonia.Controls.Window window_0;
 
 	private IBusyIndicator ibusyIndicator_0;
 
@@ -147,7 +147,7 @@ public class CorrectContourCommand : BaseCommand
 		}
 	}
 
-	private Window ParentWindow
+	private Avalonia.Controls.Window ParentWindow
 	{
 		get
 		{
@@ -159,7 +159,7 @@ public class CorrectContourCommand : BaseCommand
 			{
 				return null;
 			}
-			window_0 = WPFCommon.GetParentWindow(CurrentCanvas);
+			window_0 = CurrentCanvas.GetOwnerWindow();
 			return window_0;
 		}
 	}
@@ -239,7 +239,7 @@ public class CorrectContourCommand : BaseCommand
 		}
 		if (CurrentCanvas.DataModel.DrawingObjects.Count == 0)
 		{
-			Common.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			CurrentCanvas.SetCommand(new NoneCommand());
 			ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
 			return false;
@@ -318,7 +318,7 @@ public class CorrectContourCommand : BaseCommand
 			ExceptionHelper.LogError(exception_);
 			CurrentCanvas.Dispatcher.EnsureUIThread(() =>
 			{
-				Common.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("CORRECT_CONTOUR_FAIL"), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("CORRECT_CONTOUR_FAIL"), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			});
 			return false;
 		}
@@ -326,7 +326,7 @@ public class CorrectContourCommand : BaseCommand
 		CurrentCanvas.DoInvalidate();
 		CurrentCanvas.Dispatcher.EnsureUIThread(() =>
 		{
-			Common.ShowMessage(ParentWindow, string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_0, int_1), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(ParentWindow, string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_0, int_1), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		});
 		return true;
 	}
@@ -660,7 +660,7 @@ public class CorrectContourCommand : BaseCommand
 	[CompilerGenerated]
 	private void method_5()
 	{
-		Common.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("CORRECT_CONTOUR_FAIL"), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+		DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("CORRECT_CONTOUR_FAIL"), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 	}
 
 	[CompilerGenerated]

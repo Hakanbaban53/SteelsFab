@@ -1755,7 +1755,7 @@ public class BevelShapeHelper
 	}
 
 	public static FrmBevelPartsSelectionDialog ShowSelectOperationDialog(ICommand icommand_0, BevelOffsetInput bevelOffsetInput_0,
-		CommonEnums.ApplyOperationMode applyOperationMode_0, System.Windows.Window owner = null)
+		CommonEnums.ApplyOperationMode applyOperationMode_0, Avalonia.Controls.Window owner = null)
 	{
 		FrmBevelPartsSelectionDialog frmBevelPartsSelectionDialog = new FrmBevelPartsSelectionDialog(icommand_0, bevelOffsetInput_0, applyOperationMode_0);
 		DialogHelper.ShowAvaloniaDialog(owner, frmBevelPartsSelectionDialog);
