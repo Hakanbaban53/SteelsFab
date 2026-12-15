@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Media;
+using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam;
 
 internal class Class1329
@@ -144,8 +144,8 @@ internal class Class1329
 		{
 			if (closeShapeTool_0 != item && closeShapeTool_0.GetBoundingRect().IntersectsWith(item.GetBoundingRect()))
 			{
-				IntersectionDetail intersectionDetail = closeShapeTool_0.CloseShapeGeometry.FillContainsWithDetail(item.CloseShapeGeometry, tolerance, ToleranceType.Absolute);
-				if (intersectionDetail == IntersectionDetail.FullyContains)
+				ContourRelation intersectionDetail = closeShapeTool_0.CompareContour(item, tolerance);
+				if (intersectionDetail == ContourRelation.Contains)
 				{
 					list.Add(item);
 				}
@@ -237,8 +237,8 @@ internal class Class1329
 		{
 			if (camshapeTool_0 != item && camshapeTool_0.GetBoundingRect().IntersectsWith(item.GetBoundingRect()))
 			{
-				IntersectionDetail intersectionDetail = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeGeometry.FillContainsWithDetail(item.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeGeometry, tolerance, ToleranceType.Absolute);
-				if (intersectionDetail == IntersectionDetail.FullyContains)
+				ContourRelation intersectionDetail = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CompareContour(item.CAMShapeParam.ClosedShapeOuterLayer, tolerance);
+				if (intersectionDetail == ContourRelation.Contains)
 				{
 					list.Add(item);
 				}

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using System.Windows.Media;
+using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -3394,8 +3394,8 @@ public class CommonCutCommand : BaseCommand
 		}
 		lock (closeShapeTool_0)
 		{
-			IntersectionDetail intersectionDetail = closeShapeTool_0.CloseShapeGeometry.FillContainsWithDetail(closeShapeTool_1.CloseShapeGeometry, 0.5, ToleranceType.Absolute);
-			if (intersectionDetail == IntersectionDetail.FullyContains || intersectionDetail == IntersectionDetail.FullyInside)
+			ContourRelation intersectionDetail = closeShapeTool_0.CompareContour(closeShapeTool_1, 0.5);
+			if (intersectionDetail == ContourRelation.Contains || intersectionDetail == ContourRelation.Within)
 			{
 				return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
 			}
@@ -3479,8 +3479,8 @@ public class CommonCutCommand : BaseCommand
 		}
 		lock (closeShapeTool_0)
 		{
-			IntersectionDetail intersectionDetail = closeShapeTool_0.CloseShapeGeometry.FillContainsWithDetail(closeShapeTool_1.CloseShapeGeometry, 0.5, ToleranceType.Absolute);
-			if (intersectionDetail == IntersectionDetail.FullyContains || intersectionDetail == IntersectionDetail.FullyInside)
+			ContourRelation intersectionDetail = closeShapeTool_0.CompareContour(closeShapeTool_1, 0.5);
+			if (intersectionDetail == ContourRelation.Contains || intersectionDetail == ContourRelation.Within)
 			{
 				return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
 			}

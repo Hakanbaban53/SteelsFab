@@ -576,7 +576,7 @@ public class OffsetCadCommand : BaseCommand
 				ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
 				break;
 			}
-			bool offsetInside = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideUsingWpfGeometry(unitPoint_1);
+			bool offsetInside = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideContour(unitPoint_1);
 			CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 			OffsetShape offsetShape = new OffsetShape();
 			offsetShape.KeepOriginalShape = CommandParam.KeepOrigianlShape;

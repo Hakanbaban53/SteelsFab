@@ -1,5 +1,3 @@
-using System;
-using System.Linq;
 using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Media;
@@ -14,7 +12,7 @@ namespace SteelsCAM.CadCam;
 internal sealed class CanvasContour(Point start, IReadOnlyList<CanvasContour.Segment> segments,
 	Size? ellipseRadii = null, bool isClosed = false, Matrix? transform = null)
 {
-	internal readonly record struct Segment(Point End, float? Radius = null, bool IsLargeArc = false, bool Clockwise = false, float? RadiusY = null);
+	internal readonly record struct Segment(Point End, double? Radius = null, bool IsLargeArc = false, bool Clockwise = false, double? RadiusY = null);
 
 	internal Point Start { get; } = start;
 	internal Size? EllipseRadii { get; } = ellipseRadii;
@@ -37,7 +35,7 @@ internal sealed class CanvasContour(Point start, IReadOnlyList<CanvasContour.Seg
 		var figure = new PathFigure { StartPoint = Start, IsFilled = true, IsClosed = IsClosed };
 		foreach (var segment in Segments)
 		{
-			if (segment.Radius is float radius)
+			if (segment.Radius is double radius)
 			{
 				figure.Segments.Add(new ArcSegment
 				{
@@ -60,7 +58,7 @@ internal sealed class CanvasContour(Point start, IReadOnlyList<CanvasContour.Seg
 		context.BeginFigure(Start, isFilled: true);
 		foreach (var segment in Segments)
 		{
-			if (segment.Radius is float arcRadius)
+			if (segment.Radius is double arcRadius)
 				context.ArcTo(segment.End, new Size(arcRadius, segment.RadiusY ?? arcRadius), 0, segment.IsLargeArc,
 					segment.Clockwise ? SweepDirection.Clockwise : SweepDirection.CounterClockwise);
 			else
@@ -70,23 +68,24 @@ internal sealed class CanvasContour(Point start, IReadOnlyList<CanvasContour.Seg
 		return path;
 	}
 
-	internal void AppendFilledPath(SKPath path)
+	internal void AppendFilledPath(SKPath path, Point origin = default)
 	{
 		using var contour = new SKPath();
+		var start = Start - origin;
 		if (EllipseRadii is Size radii)
 		{
-			contour.AddOval(new SKRect((float)(Start.X - radii.Width), (float)(Start.Y - radii.Height),
-				(float)(Start.X + radii.Width), (float)(Start.Y + radii.Height)));
+			contour.AddOval(new SKRect((float)(start.X - radii.Width), (float)(start.Y - radii.Height),
+				(float)(start.X + radii.Width), (float)(start.Y + radii.Height)));
 		}
 		else
 		{
-			contour.MoveTo((float)Start.X, (float)Start.Y);
+			contour.MoveTo((float)start.X, (float)start.Y);
 			foreach (var segment in Segments)
 			{
-				float x = (float)segment.End.X;
-				float y = (float)segment.End.Y;
-				if (segment.Radius is float radius)
-					contour.ArcTo(radius, segment.RadiusY ?? radius, 0, segment.IsLargeArc ? SKPathArcSize.Large : SKPathArcSize.Small,
+				float x = (float)(segment.End.X - origin.X);
+				float y = (float)(segment.End.Y - origin.Y);
+				if (segment.Radius is double radius)
+					contour.ArcTo((float)radius, (float)(segment.RadiusY ?? radius), 0, segment.IsLargeArc ? SKPathArcSize.Large : SKPathArcSize.Small,
 						segment.Clockwise ? SKPathDirection.Clockwise : SKPathDirection.CounterClockwise, x, y);
 				else
 					contour.LineTo(x, y);
@@ -94,7 +93,8 @@ internal sealed class CanvasContour(Point start, IReadOnlyList<CanvasContour.Seg
 			contour.Close();
 		}
 		if (Transform is Matrix transform)
-			contour.Transform(transform.ToSKMatrix());
+			contour.Transform((Matrix.CreateTranslation(origin.X, origin.Y) * transform *
+				Matrix.CreateTranslation(-origin.X, -origin.Y)).ToSKMatrix());
 		path.AddPath(contour);
 	}
 
@@ -242,14 +242,15 @@ internal sealed class CanvasContour(Point start, IReadOnlyList<CanvasContour.Seg
 				arc.Direction == CommonEnums.eArc3PDirection.kCCW)]);
 	}
 
-	private static CanvasContour DescribeCurve(CurveParameter curve)
+	private static CanvasContour DescribeCurve(CurveParameter curve, bool useFullPrecision = false)
 	{
 		var end = (CurveParameter)curve.CloneParameter();
 		bool clockwise = curve.Direction == CommonEnums.eArc3PDirection.kCW;
 		if (clockwise)
 			end.SwapDirection();
-		return new CanvasContour(ToContourPoint(curve.StartPoint),
-			[new(ToContourPoint(end.EndPoint), (float)end.Radius, Math.Abs(curve.SweepAngle) > 180.0, clockwise)]);
+		return new CanvasContour(ToContourPoint(curve.StartPoint, useFullPrecision),
+			[new(ToContourPoint(end.EndPoint, useFullPrecision), useFullPrecision ? end.Radius : (float)end.Radius,
+				Math.Abs(curve.SweepAngle) > 180.0, clockwise)]);
 	}
 
 	internal static CanvasContour DescribeCircle(CircleParameter circle)
@@ -271,7 +272,7 @@ internal sealed class CanvasContour(Point start, IReadOnlyList<CanvasContour.Seg
 				Clockwise: true, RadiusY: radiusY)], transform: rotation);
 	}
 
-	internal static CanvasContour PrepareContour(List<IDrawObject> objects)
+	internal static CanvasContour PrepareContour(List<IDrawObject> objects, bool useFullPrecision = false)
 	{
 		if (objects == null || objects.Count == 0)
 			return null;
@@ -279,7 +280,10 @@ internal sealed class CanvasContour(Point start, IReadOnlyList<CanvasContour.Seg
 		var shapes = ShapeHelper.ConvertShapesToLinesAndCurvesToDraw(objects.CloneWithSameId());
 		ShapeHelper.ConnectShapes(ref shapes);
 		if (objects.Count == 1 && objects[0] is CircleTool circle)
-			return DescribeCircle(circle.CircleParam);
+			return useFullPrecision
+				? new CanvasContour(ToContourPoint(circle.CircleParam.CenterPoint, true), [],
+					new Size(circle.CircleParam.Radius, circle.CircleParam.Radius))
+				: DescribeCircle(circle.CircleParam);
 		if (shapes.Count == 0)
 			return null;
 
@@ -289,19 +293,26 @@ internal sealed class CanvasContour(Point start, IReadOnlyList<CanvasContour.Seg
 			switch (shape)
 			{
 				case LineTool line:
-					segments.Add(new CanvasContour.Segment(ToContourPoint(line.LineParam.EndPoint)));
+					segments.Add(new CanvasContour.Segment(ToContourPoint(line.LineParam.EndPoint, useFullPrecision)));
 					break;
 				case CurveTool curve:
 					var arc = curve.CurveParam;
-					segments.Add(new CanvasContour.Segment(ToContourPoint(arc.EndPoint), (float)arc.Radius,
-						Math.Abs(arc.SweepAngle) > 180.0, arc.Direction != CommonEnums.eArc3PDirection.kCCW));
+					if (useFullPrecision)
+						segments.Add(DescribeCurve(arc, true).Segments[0]);
+					else
+						segments.Add(new CanvasContour.Segment(ToContourPoint(arc.EndPoint), (float)arc.Radius,
+							Math.Abs(arc.SweepAngle) > 180.0, arc.Direction != CommonEnums.eArc3PDirection.kCCW));
 					break;
 			}
 		}
-		return new CanvasContour(ToContourPoint(ShapeHelper.GetStartPoint(shapes[0])), segments);
+		return new CanvasContour(ToContourPoint(ShapeHelper.GetStartPoint(shapes[0]), useFullPrecision), segments);
 	}
 
 	internal static Point ToContourPoint(UnitPoint point) => new((float)point.XWhole, (float)-point.YWhole);
+
+	private static Point ToContourPoint(UnitPoint point, bool useFullPrecision) => useFullPrecision
+		? new Point(Math.Round(point.XWhole, 6), Math.Round(-point.YWhole, 6))
+		: ToContourPoint(point);
 
 	internal static CanvasContour DescribeArc(ArcParameter arc) =>
 		new(ToContourPoint(arc.EndPoint),

@@ -1,8 +1,8 @@
+using SteelsCAM.CadCam.CAMHelper;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Media;
 
 namespace SteelsCAM.CadCam;
 
@@ -136,9 +136,9 @@ public class CamShapeHelper
 		{
 			if (quadrantDrawingObject_0.BoundingBox.IntersectsWith(quadrantDrawingObject_1.BoundingBox))
 			{
-				switch (method_4(quadrantDrawingObject_0.CamShapeData.CloseShape.CloseShapeGeometry, quadrantDrawingObject_1.CamShapeData.CloseShape.CloseShapeGeometry))
+				switch (quadrantDrawingObject_0.CamShapeData.CloseShape.CompareContour(quadrantDrawingObject_1.CamShapeData.CloseShape))
 				{
-				case IntersectionDetail.FullyInside:
+				case ContourRelation.Within:
 					if (quadrantDrawingObject_0.CamShapeData.IsParentSet)
 					{
 						return false;
@@ -146,7 +146,7 @@ public class CamShapeHelper
 					quadrantDrawingObject_0.CamShapeData.IsParentSet = true;
 					quadrantDrawingObject_0.CamShapeData.CloseShape.SetParentCloseShape(quadrantDrawingObject_1.CamShapeData.CloseShape);
 					break;
-				case IntersectionDetail.FullyContains:
+				case ContourRelation.Contains:
 					if (quadrantDrawingObject_1.CamShapeData.IsParentSet)
 					{
 						return false;
@@ -154,9 +154,8 @@ public class CamShapeHelper
 					quadrantDrawingObject_1.CamShapeData.IsParentSet = true;
 					quadrantDrawingObject_1.CamShapeData.CloseShape.SetParentCloseShape(quadrantDrawingObject_0.CamShapeData.CloseShape);
 					break;
-				case IntersectionDetail.NotCalculated:
-				case IntersectionDetail.Empty:
-				case IntersectionDetail.Intersects:
+				case ContourRelation.Disjoint:
+				case ContourRelation.Overlaps:
 					return false;
 				}
 				if (!dictionary_1.ContainsKey(quadrantDrawingObject_0.Id))
@@ -173,11 +172,6 @@ public class CamShapeHelper
 			return true;
 		}
 		return true;
-	}
-
-	private IntersectionDetail method_4(Geometry geometry_0, Geometry geometry_1)
-	{
-		return geometry_0.FillContainsWithDetail(geometry_1);
 	}
 
 	private bool method_5(string string_0)

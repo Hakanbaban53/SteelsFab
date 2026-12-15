@@ -658,8 +658,9 @@ public class CopyAsArrayCommand : BaseCommand
 				{
 					UsedPortionTool usedPortionTool = list5[num5];
 					cAMShapeTool3.UpdateMeasurementsAndLocation();
-					IntersectionDetail intersectionDetail = cAMShapeTool3.CloseShapesGeometry.FillContainsWithDetail(usedPortionTool.CloseShapesGeometry);
-					if (intersectionDetail == IntersectionDetail.FullyInside || intersectionDetail == IntersectionDetail.FullyContains || intersectionDetail == IntersectionDetail.Intersects)
+					ContourRelation intersectionDetail = cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer
+						.CompareContour(usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer);
+					if (intersectionDetail is ContourRelation.Within or ContourRelation.Contains or ContourRelation.Overlaps)
 					{
 						flag = true;
 						camCanvas.DataModel.DeleteObject(item3);

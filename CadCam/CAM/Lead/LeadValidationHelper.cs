@@ -308,8 +308,8 @@ public class LeadValidationHelper
 		}
 		foreach (CloseShapeTool closedShapeInnerObject in leadPoint_0.CamShape.CAMShapeParam.ClosedShapeInnerObjects)
 		{
-			bool flag2 = closedShapeInnerObject.IsPointInsideUsingWpfGeometry(leadPoint_0.LeadInPoint);
-			bool flag3 = closedShapeInnerObject.IsPointInsideUsingWpfGeometry(leadPoint_0.LeadOutPoint);
+			bool flag2 = closedShapeInnerObject.IsPointInsideContour(leadPoint_0.LeadInPoint);
+			bool flag3 = closedShapeInnerObject.IsPointInsideContour(leadPoint_0.LeadOutPoint);
 			if ((flag2 || flag3) && (closedShapeInnerObject.IsPointOn(leadPoint_0.LiPointOnShape, bool_0: false) || closedShapeInnerObject.IsPointOn(leadPoint_0.LoPointOnShape, bool_0: false)))
 			{
 				flag = true;

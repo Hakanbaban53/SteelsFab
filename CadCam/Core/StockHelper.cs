@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Media;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.Command;
@@ -789,15 +788,13 @@ public class StockHelper
 		if (class2260_0 != null && list_0 != null && list_0.Count != 0 && list_0.Count != 1)
 		{
 			List<RemnantHelper.Class2260> list = new List<RemnantHelper.Class2260>();
-			Geometry geometry = class2260_0.CloseShapeTool_0.CloseShapeGeometry.Clone();
 			{
 				foreach (RemnantHelper.Class2260 item in list_0)
 				{
 					if (item != class2260_0)
 					{
-						Geometry geometry2 = item.CloseShapeTool_0.CloseShapeGeometry.Clone();
-						IntersectionDetail intersectionDetail = geometry.FillContainsWithDetail(geometry2, 0.0, ToleranceType.Absolute);
-						if (intersectionDetail == IntersectionDetail.Intersects)
+						ContourRelation intersectionDetail = class2260_0.CloseShapeTool_0.CompareContour(item.CloseShapeTool_0, 0.0);
+						if (intersectionDetail == ContourRelation.Overlaps)
 						{
 							list.Add(item);
 						}

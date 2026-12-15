@@ -5,12 +5,22 @@ using Avalonia;
 using Avalonia.Media;
 using NetTopologySuite.Geometries;
 using NetTopologySuite.Geometries.Prepared;
+using AffineTransformation = NetTopologySuite.Geometries.Utilities.AffineTransformation;
 using NetTopologySuite.Operation.Polygonize;
 using SkiaSharp;
 using SteelsCAM.CadCam.ShapeHelpers;
 using Geometry = Avalonia.Media.Geometry;
+using Region = NetTopologySuite.Geometries.Geometry;
 
 namespace SteelsCAM.CadCam.CAMHelper;
+
+internal enum ContourRelation
+{
+	Disjoint,
+	Contains,
+	Within,
+	Overlaps
+}
 
 internal static class ShapeClippingHelper
 {
@@ -53,6 +63,40 @@ internal static class ShapeClippingHelper
 	internal static IPreparedGeometry PrepareRegion(SKPath path) =>
 		PreparedGeometryFactory.Prepare(ToPolygonalRegion(path));
 
+	internal static Region CreateRegion(CanvasContour contour, double tolerance)
+	{
+		if (contour == null)
+			return RegionFactory.CreatePolygon();
+
+		var origin = contour.Start;
+		using var path = new SKPath { FillType = SKPathFillType.EvenOdd };
+		contour.AppendFilledPath(path, origin);
+		var region = ToPolygonalRegion(path, tolerance);
+		return AffineTransformation.TranslationInstance(origin.X, origin.Y).Transform(region);
+	}
+
+	internal static ContourRelation Classify(Region first, Region second)
+	{
+		if (!first.EnvelopeInternal.Intersects(second.EnvelopeInternal))
+			return ContourRelation.Disjoint;
+
+		var relation = first.Relate(second);
+		if (relation.Get(Location.Interior, Location.Interior) != Dimension.Surface)
+			return ContourRelation.Disjoint;
+
+		bool contains = relation.IsContains();
+		bool within = relation.IsWithin();
+		if (contains == within)
+			return ContourRelation.Overlaps;
+		return contains ? ContourRelation.Contains : ContourRelation.Within;
+	}
+
+	internal static bool ContainsPoint(Region region, Avalonia.Point point, double boundaryTolerance) =>
+		region.IsWithinDistance(RegionFactory.CreatePoint(new Coordinate(point.X, point.Y)), boundaryTolerance);
+
+	internal static Region CircleRegion(Avalonia.Point center, double radius) =>
+		RegionFactory.CreatePoint(new Coordinate(center.X, center.Y)).Buffer(radius, 32);
+
 	internal static bool ContainsLead(IPreparedGeometry sheet, CanvasContour contour)
 	{
 		if (contour.Segments is [var segment] && segment.Radius == null)
@@ -66,14 +110,14 @@ internal static class ShapeClippingHelper
 		return sheet.Contains(ToPolygonalRegion(path));
 	}
 
-	private static NetTopologySuite.Geometries.Geometry ToPolygonalRegion(SKPath path)
+	private static Region ToPolygonalRegion(SKPath path, double tolerance = 0.001)
 	{
 		using var boundary = path.Simplify();
 		if (boundary == null)
 			throw new InvalidOperationException("Could not resolve the stock contours.");
 
 		var polygonizer = new Polygonizer();
-		foreach (var contour in TextHelper.FlattenOutline(boundary, Matrix.Identity))
+		foreach (var contour in TextHelper.FlattenOutline(boundary, Matrix.Identity, tolerance))
 			polygonizer.Add(RegionFactory.CreateLineString(contour.Select(point => new Coordinate(point.X, point.Y)).ToArray()));
 
 		var regions = polygonizer.GetPolygons().Where(polygon =>

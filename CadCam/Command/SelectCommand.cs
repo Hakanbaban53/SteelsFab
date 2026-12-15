@@ -810,7 +810,7 @@ public class SelectCommand : BaseCommand
 			for (int j = 0; j < list2.Count; j++)
 			{
 				CAMShapeTool cAMShapeTool = list2[j];
-				if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideUsingWpfGeometry(MousePoint))
+				if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideContour(MousePoint))
 				{
 					return cAMShapeTool;
 				}

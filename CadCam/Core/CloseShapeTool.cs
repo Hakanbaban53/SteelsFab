@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
-using System.Windows;
 using System.Windows.Media;
 using System.Windows.Threading;
 using SteelsCAM.CadCam.CAM.Lead;
@@ -17,6 +16,8 @@ using netDxf.Entities;
 using DXFLibrary;
 using ProtoBuf;
 using Supercluster.KDTree;
+using NetTopologySuite.Geometries.Utilities;
+using ContourRegion = NetTopologySuite.Geometries.Geometry;
 
 namespace SteelsCAM.CadCam;
 
@@ -981,6 +982,12 @@ public partial class CloseShapeTool : IDrawObject
 	private Geometry _closeShapeGeometry;
 
 	[NonSerialized]
+	private CanvasContour analysisContour;
+
+	[NonSerialized]
+	private Dictionary<double, ContourRegion> analysisRegions;
+
+	[NonSerialized]
 	private List<UnitPoint> mPolylinePoints = new List<UnitPoint>();
 
 	[NonSerialized]
@@ -1345,8 +1352,35 @@ public partial class CloseShapeTool : IDrawObject
 		}
 		set
 		{
-			_closeShapeGeometry = value;
+			lock (_geomSyncLock)
+			{
+				_closeShapeGeometry = value;
+				analysisContour = null;
+				analysisRegions = null;
+			}
 		}
+	}
+
+	internal ContourRegion GetContourRegion(double tolerance)
+	{
+		lock (_geomSyncLock)
+		{
+			analysisContour ??= CanvasContour.PrepareContour(CloseShapeParam.DrawingObjects, useFullPrecision: true);
+			analysisRegions ??= new Dictionary<double, ContourRegion>();
+			if (!analysisRegions.TryGetValue(tolerance, out var region))
+				analysisRegions.Add(tolerance, region = ShapeClippingHelper.CreateRegion(analysisContour, tolerance));
+			if (_geometryOffset.IsZero)
+				return region;
+
+			return AffineTransformation.TranslationInstance(_geometryOffset.XWhole, -_geometryOffset.YWhole).Transform(region);
+		}
+	}
+
+	internal ContourRelation CompareContour(CloseShapeTool other, double tolerance = 0.25)
+	{
+		// WPF clamps an absolute tolerance of zero to 0.000001.
+		tolerance = Math.Max(tolerance, 0.000001);
+		return ShapeClippingHelper.Classify(GetContourRegion(tolerance), other.GetContourRegion(tolerance));
 	}
 
 	private CloseShapeTool(CloseShapeParameter closeShapeParameter_0)
@@ -1804,7 +1838,7 @@ public partial class CloseShapeTool : IDrawObject
 			CircleTool circleTool = CloseShapeParam.DrawingObjects.First() as CircleTool;
 			return CircleHelper.IsPointInsideCircle(circleTool.CircleParam, unitPoint_0);
 		}
-		return IsPointInsideUsingWpfGeometry(unitPoint_0);
+		return IsPointInsideContour(unitPoint_0);
 	}
 
 	public bool IsLeadPointValid(UnitPoint unitPoint_0, bool bool_0)
@@ -1832,23 +1866,23 @@ public partial class CloseShapeTool : IDrawObject
 			}
 			return false;
 		}
-		IntersectionDetail intersectionDetail = method_0(unitPoint_0);
+		ContourRelation intersectionDetail = method_0(unitPoint_0);
 		if (bool_0)
 		{
-			if (intersectionDetail != IntersectionDetail.Empty)
+			if (intersectionDetail != ContourRelation.Disjoint)
 			{
 				return false;
 			}
 			return true;
 		}
-		if (intersectionDetail == IntersectionDetail.FullyContains)
+		if (intersectionDetail == ContourRelation.Contains)
 		{
 			return true;
 		}
 		return false;
 	}
 
-	private IntersectionDetail method_0(UnitPoint unitPoint_0)
+	private ContourRelation method_0(UnitPoint unitPoint_0)
 	{
 		lock (this)
 		{
@@ -1858,10 +1892,9 @@ public partial class CloseShapeTool : IDrawObject
 			{
 				num2 = num;
 			}
-			System.Windows.Point drawingPoint = unitPoint_0.DrawingPoint;
-			EllipseGeometry geometry = new EllipseGeometry(drawingPoint, num2, num2);
-			double tolerance = 1E-06;
-			return CloseShapeGeometry.FillContainsWithDetail(geometry, tolerance, ToleranceType.Absolute);
+			var center = new Avalonia.Point(Math.Round(unitPoint_0.XWhole, 6), Math.Round(-unitPoint_0.YWhole, 6));
+			var region = GetContourRegion(0.000001);
+			return ShapeClippingHelper.Classify(region, ShapeClippingHelper.CircleRegion(center, num2));
 		}
 	}
 
@@ -1987,7 +2020,7 @@ public partial class CloseShapeTool : IDrawObject
 		return list.Distinct(new UnitPointComparer(0.0001)).Count() % 2 != 0;
 	}
 
-	public bool IsPointInsideUsingWpfGeometry(UnitPoint unitPoint_0)
+	public bool IsPointInsideContour(UnitPoint unitPoint_0)
 	{
 		lock (this)
 		{
@@ -1995,16 +2028,16 @@ public partial class CloseShapeTool : IDrawObject
 			{
 				return false;
 			}
-			System.Windows.Point drawingPoint = unitPoint_0.DrawingPoint;
-			return CloseShapeGeometry.FillContains(drawingPoint, 0.0, ToleranceType.Absolute);
+			var point = new Avalonia.Point(Math.Round(unitPoint_0.XWhole, 6), Math.Round(-unitPoint_0.YWhole, 6));
+			return ShapeClippingHelper.ContainsPoint(GetContourRegion(0.001), point, boundaryTolerance: 0.01);
 		}
 	}
 
 	public bool IsIntersectWithAndSetParent(CloseShapeTool closeShapeTool_0, bool bool_0, CAMShapeToolOptions camshapeToolOptions_0 = null)
 	{
-		switch (CloseShapeGeometry.FillContainsWithDetail(closeShapeTool_0.CloseShapeGeometry))
+		switch (CompareContour(closeShapeTool_0))
 		{
-		case IntersectionDetail.Intersects:
+		case ContourRelation.Overlaps:
 			if (smethod_3(this, closeShapeTool_0))
 			{
 				closeShapeTool_0.mlstParentObjects.Add(this);
@@ -2014,7 +2047,7 @@ public partial class CloseShapeTool : IDrawObject
 				}
 			}
 			return true;
-		case IntersectionDetail.FullyContains:
+		case ContourRelation.Contains:
 			closeShapeTool_0.mlstParentObjects.Add(this);
 			return false;
 		default:
@@ -3867,13 +3900,7 @@ public partial class CloseShapeTool : IDrawObject
 	private void method_5()
 	{
 		CloseShapeParam.AddOffset(_geometryOffset);
-		if (_closeShapeGeometry != null)
-		{
-			lock (_geomSyncLock)
-			{
-				_closeShapeGeometry = null;
-			}
-		}
+		CloseShapeGeometry = null;
 		if (mBoundingBox.IsNull)
 		{
 			SetBoundingBox();
@@ -3901,13 +3928,7 @@ public partial class CloseShapeTool : IDrawObject
 	public void ForceUpdate()
 	{
 		CloseShapeParam.AddOffset(_geometryOffset);
-		if (_closeShapeGeometry != null)
-		{
-			lock (_closeShapeGeometry)
-			{
-				_closeShapeGeometry = null;
-			}
-		}
+		CloseShapeGeometry = null;
 		SetBoundingBox();
 		mPolylinePoints.Clear();
 		SetArea();

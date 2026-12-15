@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Media;
+using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 
@@ -21,7 +21,7 @@ public class CopyAsArrayHelper
 
 			public bool method_0(CloseShapeTool closeShapeTool_1)
 			{
-				return smethod_2(closeShapeTool_0.CloseShapeGeometry, closeShapeTool_1.CloseShapeGeometry);
+				return (closeShapeTool_0.CompareContour(closeShapeTool_1) == ContourRelation.Disjoint);
 			}
 		}
 
@@ -29,7 +29,7 @@ public class CopyAsArrayHelper
 
 		public bool method_0(CloseShapeTool closeShapeTool_0)
 		{
-			return list_0.All((CloseShapeTool closeShapeTool) => smethod_2(closeShapeTool_0.CloseShapeGeometry, closeShapeTool.CloseShapeGeometry));
+			return list_0.All((CloseShapeTool closeShapeTool) => (closeShapeTool_0.CompareContour(closeShapeTool) == ContourRelation.Disjoint));
 		}
 	}
 
@@ -728,23 +728,13 @@ public class CopyAsArrayHelper
 		return ShapeIntersectionRemovalHelper.IsShapeIntersectionForCopyAsArray(list_0, list_1);
 	}
 
-	private static bool smethod_2(Geometry geometry_0, Geometry geometry_1)
-	{
-		IntersectionDetail intersectionDetail = geometry_0.FillContainsWithDetail(geometry_1);
-		if (intersectionDetail != IntersectionDetail.Empty)
-		{
-			return intersectionDetail == IntersectionDetail.NotCalculated;
-		}
-		return true;
-	}
-
 	private static bool smethod_3(List<CloseShapeTool> list_0, List<CloseShapeTool> list_1, bool bool_0)
 	{
 		if (bool_0)
 		{
 			return false;
 		}
-		return list_0.All((CloseShapeTool closeShapeTool_0) => list_1.All((CloseShapeTool closeShapeTool) => smethod_2(closeShapeTool_0.CloseShapeGeometry, closeShapeTool.CloseShapeGeometry)));
+		return list_0.All((CloseShapeTool closeShapeTool_0) => list_1.All((CloseShapeTool closeShapeTool) => (closeShapeTool_0.CompareContour(closeShapeTool) == ContourRelation.Disjoint)));
 	}
 
 	public static SizeF GetSizeForCopyAsArray(IEnumerable<CAMShapeTool> ienumerable_0, RectangleF rectangleF_0, Action action_0 = null)

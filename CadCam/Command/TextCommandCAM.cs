@@ -577,7 +577,7 @@ public class TextCommandCAM : BaseCommand
 			{
 				return;
 			}
-			if (!(cAMShapeTool.ShapeParam as CAMShapeParameter).ClosedShapeOuterLayer.IsPointInsideUsingWpfGeometry(unitPoint))
+			if (!(cAMShapeTool.ShapeParam as CAMShapeParameter).ClosedShapeOuterLayer.IsPointInsideContour(unitPoint))
 			{
 				Common.ShowMessage(CommonFunction.GetUIMessage("MARKING_OUT_OF_SHAPE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				return;

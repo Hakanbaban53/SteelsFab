@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows.Media;
+using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 
@@ -1678,8 +1679,8 @@ public class CuttingOrderHelper
 		{
 			if (closeShapeTool_0 != item && closeShapeTool_0.CurrentLocation.IntersectsWith(item.CurrentLocation))
 			{
-				IntersectionDetail intersectionDetail = closeShapeTool_0.CloseShapeGeometry.FillContainsWithDetail(item.CloseShapeGeometry, tolerance, ToleranceType.Absolute);
-				if (intersectionDetail == IntersectionDetail.FullyContains)
+				ContourRelation intersectionDetail = closeShapeTool_0.CompareContour(item, tolerance);
+				if (intersectionDetail == ContourRelation.Contains)
 				{
 					list.Add(item);
 				}
