@@ -1,5 +1,4 @@
 using System;
-using System.Windows.Media;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam;
@@ -9,8 +8,6 @@ public class SelectionRectangle
 	private UnitPoint unitPoint_0;
 
 	private UnitPoint unitPoint_1;
-
-	private Color color_0 = Colors.Green;
 
 	public UnitPoint StartPoint
 	{
@@ -36,18 +33,6 @@ public class SelectionRectangle
 		}
 	}
 
-	public Color DrawingColor
-	{
-		get
-		{
-			return color_0;
-		}
-		set
-		{
-			color_0 = value;
-		}
-	}
-
 	public CommonEnums.SelectionRectangleType Type
 	{
 		get
@@ -70,13 +55,6 @@ public class SelectionRectangle
 		unitPoint_1 = unitPoint_2;
 	}
 
-	public SelectionRectangle(UnitPoint unitPoint_2, Color color_1)
-	{
-		unitPoint_0 = unitPoint_2;
-		unitPoint_1 = unitPoint_2;
-		color_0 = DrawingColor;
-	}
-
 	public void Reset()
 	{
 		unitPoint_1 = UnitPoint.Empty;
@@ -96,13 +74,6 @@ public class SelectionRectangle
 			return new Avalonia.Rect(Math.Min(start.X, end.X), Math.Min(start.Y, end.Y),
 				Math.Abs(end.X - start.X), Math.Abs(end.Y - start.Y));
 		}
-	}
-
-	public void Draw()
-	{
-		var bounds = DrawingBounds;
-		SteelsCAM.CadCam.WPFCanvas.Display.DrawRectangle(bounds.X, bounds.Y, bounds.Width, bounds.Height,
-			CommonEnums.eDrawingColorType.SelectedObjectColor);
 	}
 
 	internal void Draw(Avalonia.Media.DrawingContext context, Avalonia.Media.IBrush brush, float strokeWidth)

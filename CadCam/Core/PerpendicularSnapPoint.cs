@@ -9,8 +9,4 @@ public class PerpendicularSnapPoint : SnapPointBase
 		SetText("PerpendicularSnapPoint");
 	}
 
-	public override void DrawGeometry(ICanvas canvas)
-	{
-		DrawSnapPointGeometry(canvas, Type);
-	}
 }

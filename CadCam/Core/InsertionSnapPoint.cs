@@ -8,8 +8,4 @@ public class InsertionSnapPoint : SnapPointBase
 		Type = CommonEnums.SnapPointType.InsertionSnapPoint;
 	}
 
-	public override void DrawGeometry(ICanvas canvas)
-	{
-		DrawSnapPointGeometry(canvas, Type);
-	}
 }

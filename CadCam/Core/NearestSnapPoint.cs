@@ -9,8 +9,4 @@ public class NearestSnapPoint : SnapPointBase
 		SetText("NearestSnapPoint");
 	}
 
-	public override void DrawGeometry(ICanvas canvas)
-	{
-		DrawSnapPointGeometry(canvas, Type);
-	}
 }

@@ -6692,53 +6692,6 @@ public partial class ShapeHelper
 		return list;
 	}
 
-	public static List<PathFigure> GetDiscontinousPathFigures(List<IDrawObject> list_0, bool bool_0, bool bool_1)
-	{
-		List<PathFigure> list = new List<PathFigure>();
-		List<IDrawObject> list2 = ConvertShapesToLinesAndCurvesToDraw(list_0);
-		for (int i = 0; i < list2.Count; i++)
-		{
-			IDrawObject drawObject = list2[i];
-			switch (drawObject.ObjectType)
-			{
-			case CommonEnums.eShape.Curve:
-			{
-				CurveParameter curveParam = (drawObject as CurveTool).CurveParam;
-				CurveParameter curveParameter = curveParam.CloneParameter() as CurveParameter;
-				if (curveParam.Direction == CommonEnums.eArc3PDirection.kCW)
-				{
-					curveParameter.SwapDirection();
-				}
-				SweepDirection sweepDirection = ((curveParam.Direction != CommonEnums.eArc3PDirection.kCCW) ? SweepDirection.Clockwise : SweepDirection.Counterclockwise);
-				bool isLargeArc = Math.Abs(curveParam.SweepAngle) > 180.0;
-				ArcSegment item3 = new ArcSegment(curveParameter.EndPoint.DrawingPoint, new System.Windows.Size(curveParameter.Radius, curveParameter.Radius), 0.0, isLargeArc, sweepDirection, isStroked: true);
-				PathFigure item4 = new PathFigure(curveParameter.StartPoint.DrawingPoint, new List<PathSegment> { item3 }, bool_1);
-				list.Add(item4);
-				break;
-			}
-			case CommonEnums.eShape.Line:
-			{
-				LineParameter lineParam = (drawObject as LineTool).LineParam;
-				LineSegment item = new LineSegment(lineParam.EndPoint.DrawingPoint, isStroked: true);
-				PathFigure item2 = new PathFigure(lineParam.StartPoint.DrawingPoint, new List<PathSegment> { item }, bool_1);
-				list.Add(item2);
-				break;
-			}
-			case CommonEnums.eShape.Circle:
-			{
-				CircleParameter circleParam = (drawObject as CircleTool).CircleParam;
-				System.Windows.Point drawingPoint = circleParam.CenterPoint.DrawingPoint;
-				EllipseGeometry geometry = new EllipseGeometry(drawingPoint, circleParam.Radius, circleParam.Radius);
-				list.AddRange(PathGeometry.CreateFromGeometry(geometry).Figures);
-				break;
-			}
-			default:
-				throw new NotImplementedException();
-			}
-		}
-		return list;
-	}
-
 	public static ToolPathGeometryDrawingObjects GetToolPathGeometryDrawingObjects(List<LeadPoint> list_0, bool bool_0, bool bool_1, bool bool_2)
 	{
 		ToolPathGeometryDrawingObjects toolPathGeometryDrawingObjects = new ToolPathGeometryDrawingObjects();

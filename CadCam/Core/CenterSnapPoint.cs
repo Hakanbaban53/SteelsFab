@@ -9,8 +9,4 @@ public class CenterSnapPoint : SnapPointBase
 		SetText("CenterSnapPoint");
 	}
 
-	public override void DrawGeometry(ICanvas canvas)
-	{
-		DrawSnapPointGeometry(canvas, Type);
-	}
 }

@@ -9,8 +9,4 @@ internal class Class1419 : SnapPointBase
 		SetText("NodeSnapPoint");
 	}
 
-	public override void DrawGeometry(ICanvas canvas)
-	{
-		DrawSnapPointGeometry(canvas, Type);
-	}
 }

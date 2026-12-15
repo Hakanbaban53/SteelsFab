@@ -1,8 +1,5 @@
 using System.Runtime.CompilerServices;
-using System.Windows;
-using System.Windows.Media;
 using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam;
@@ -83,52 +80,8 @@ public class SnapPointBase : ISnapPoint
 		mBoundingRect.Height = num;
 	}
 
-	public virtual void DrawGeometry(ICanvas canvas)
-	{
-	}
-
 	protected void SetText(string string_1)
 	{
 		Text = CommonFunction.GetUIMessage(string_1);
-	}
-
-	protected void DrawSnapPointGeometry(ICanvas icanvas_0, CommonEnums.SnapPointType snapPointType_1)
-	{
-		DrawSnapPointGeometry(icanvas_0, snapPointType_1, bool_1: false);
-	}
-
-	protected void DrawSnapPointGeometry(ICanvas icanvas_0, CommonEnums.SnapPointType snapPointType_1, bool bool_1)
-	{
-		if (icanvas_0 is WPFCommonCanvas wpfcommonCanvas_)
-		{
-			bool bool_2 = false;
-			CommonEnums.eDrawingColorType eDrawingColorType_ = CommonEnums.eDrawingColorType.SnapPointColor;
-			if (IsAcquired)
-			{
-				bool_2 = true;
-				snapPointType_1 = CommonEnums.SnapPointType.AcquiredSnapPoint;
-				eDrawingColorType_ = CommonEnums.eDrawingColorType.AcquiredSnapPointColor;
-			}
-			method_0(snapPointType_1, eDrawingColorType_, bool_2, bool_1, wpfcommonCanvas_);
-		}
-	}
-
-	protected void DrawSnapPointGeometry(CommonEnums.SnapPointType snapPointType_1, CommonEnums.eDrawingColorType eDrawingColorType_0, bool bool_1, bool bool_2, ICanvas icanvas_0)
-	{
-		if (icanvas_0 is WPFCommonCanvas wpfcommonCanvas_)
-		{
-			method_0(snapPointType_1, eDrawingColorType_0, bool_1, bool_2, wpfcommonCanvas_);
-		}
-	}
-
-	private void method_0(CommonEnums.SnapPointType snapPointType_1, CommonEnums.eDrawingColorType eDrawingColorType_0, bool bool_1, bool bool_2, WPFCommonCanvas wpfcommonCanvas_0)
-	{
-		Geometry snapPointGeometry = wpfcommonCanvas_0.GetSnapPointGeometry(snapPointType_1);
-		if (!snapPointGeometry.IsEmpty())
-		{
-			Point transformedPoint = Display.GetTransformedPoint(mSnapPoint.DrawingPoint);
-			snapPointGeometry.Transform = new TranslateTransform(transformedPoint.X, transformedPoint.Y);
-			Display.DrawGeometry(snapPointGeometry, eDrawingColorType_0, bool_2, bool_1);
-		}
 	}
 }

@@ -9,8 +9,4 @@ public class TangentSnapPoint : SnapPointBase
 		SetText("TangentSnapPoint");
 	}
 
-	public override void DrawGeometry(ICanvas canvas)
-	{
-		DrawSnapPointGeometry(canvas, Type);
-	}
 }

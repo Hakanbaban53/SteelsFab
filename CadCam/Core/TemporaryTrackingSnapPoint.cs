@@ -14,8 +14,4 @@ public class TemporaryTrackingSnapPoint : SnapPointBase
 		Type = snapPointType_1;
 	}
 
-	public override void DrawGeometry(ICanvas canvas)
-	{
-		DrawSnapPointGeometry(canvas, Type);
-	}
 }

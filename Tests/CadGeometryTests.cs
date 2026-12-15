@@ -126,6 +126,37 @@ public sealed class CadGeometryTests
     }
 
     [Fact]
+    public void LeadValidationRejectsTheSheetEdgeAndPreviouslyCutMaterial()
+    {
+        using var sheet = ShapeClippingHelper.Rectangle(new Rect(0, 0, 100, 100));
+        using var hole = ShapeClippingHelper.Rectangle(new Rect(40, 40, 20, 20));
+        ShapeClippingHelper.Exclude(sheet, hole);
+        var stock = ShapeClippingHelper.PrepareRegion(sheet);
+
+        Assert.True(ShapeClippingHelper.ContainsLead(stock, Line(0, 20, 100, 20)));
+        Assert.False(ShapeClippingHelper.ContainsLead(stock, Line(0, 0, 100, 0)));
+        Assert.False(ShapeClippingHelper.ContainsLead(stock, Line(-5, 20, 20, 20)));
+        Assert.False(ShapeClippingHelper.ContainsLead(stock, Line(30, 50, 70, 50)));
+        Assert.False(ShapeClippingHelper.ContainsLead(stock, Line(42, 50, 58, 50)));
+
+        static CanvasContour Line(double x1, double y1, double x2, double y2) =>
+            new(new Point(x1, y1), [new(new Point(x2, y2))]);
+    }
+
+    [Fact]
+    public void ArcLeadValidationUsesTheWholeArc()
+    {
+        using var sheet = ShapeClippingHelper.Rectangle(new Rect(0, 0, 100, 100));
+        var stock = ShapeClippingHelper.PrepareRegion(sheet);
+
+        var inside = new CanvasContour(new Point(20, 30), [new(new Point(60, 30), 20, Clockwise: true)]);
+        var crossing = new CanvasContour(new Point(20, 5), [new(new Point(60, 5), 20, Clockwise: true)]);
+
+        Assert.True(ShapeClippingHelper.ContainsLead(stock, inside));
+        Assert.False(ShapeClippingHelper.ContainsLead(stock, crossing));
+    }
+
+    [Fact]
     public void StockAreaSubtractsAHoleWithTheSameDirectionAsTheOuterContour()
     {
         using var sheet = new SKPath { FillType = SKPathFillType.EvenOdd };

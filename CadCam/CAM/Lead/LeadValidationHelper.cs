@@ -2,8 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
-using System.Windows.Media;
+using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.DrawingGeometry;
@@ -385,46 +384,37 @@ public class LeadValidationHelper
 	private static bool smethod_2(IDrawObject idrawObject_0, WPFCamCanvas wpfcamCanvas_0)
 	{
 		if (idrawObject_0 == null)
-		{
 			return true;
-		}
-		StreamGeometry streamGeometry = new StreamGeometry();
-		using (StreamGeometryContext streamGeometryContext = streamGeometry.Open())
+
+		CanvasContour contour;
+		if (idrawObject_0.ObjectType == CommonEnums.eShape.Line && idrawObject_0 is LineTool line)
 		{
-			if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
-			{
-				LineTool lineTool = idrawObject_0 as LineTool;
-				if (lineTool.LineParam.Length.EqualsInPrecision4(0.0) || double.IsNaN(lineTool.LineParam.Length))
-				{
-					return true;
-				}
-				streamGeometryContext.BeginFigure(lineTool.LineParam.StartPoint.DrawingPoint, isFilled: true, isClosed: false);
-				streamGeometryContext.LineTo(lineTool.LineParam.EndPoint.DrawingPoint, isStroked: true, isSmoothJoin: true);
-			}
-			else if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc || idrawObject_0.ObjectType == CommonEnums.eShape.Curve)
-			{
-				CurveTool curveTool = ((idrawObject_0.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(idrawObject_0 as ArcTool) : (idrawObject_0 as CurveTool));
-				double curveLenght = ArcHelper.GetCurveLenght(curveTool.CurveParam);
-				if (curveLenght.EqualsInPrecision4(0.0) || double.IsNaN(curveLenght))
-				{
-					return true;
-				}
-				CurveTool curveTool2 = curveTool.Clone() as CurveTool;
-				streamGeometryContext.BeginFigure(curveTool.CurveParam.StartPoint.DrawingPoint, isFilled: true, isClosed: false);
-				if (curveTool.CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
-				{
-					curveTool2.CurveParam.SwapDirection();
-				}
-				SweepDirection sweepDirection = ((curveTool.CurveParam.Direction != CommonEnums.eArc3PDirection.kCCW) ? SweepDirection.Clockwise : SweepDirection.Counterclockwise);
-				bool isLargeArc = Math.Abs(curveTool.CurveParam.SweepAngle) > 180.0;
-				streamGeometryContext.ArcTo(curveTool2.CurveParam.EndPoint.DrawingPoint, new Size(curveTool2.CurveParam.Radius, curveTool2.CurveParam.Radius), 0.0, isLargeArc, sweepDirection, isStroked: true, isSmoothJoin: true);
-			}
+			if (line.LineParam.Length.EqualsInPrecision4(0.0) || double.IsNaN(line.LineParam.Length))
+				return true;
+
+			var start = line.LineParam.StartPoint;
+			var end = line.LineParam.EndPoint;
+			contour = new CanvasContour(new Avalonia.Point(start.XWhole, -start.YWhole),
+				[new(new Avalonia.Point(end.XWhole, -end.YWhole))]);
 		}
-		if (!wpfcamCanvas_0.CanvasGeometry.FillContains(streamGeometry, 0.0, ToleranceType.Absolute))
+		else
 		{
-			return false;
+			var curve = idrawObject_0.ObjectType switch
+			{
+				CommonEnums.eShape.Arc => ArcHelper.ConvertArcToCurve((ArcTool)idrawObject_0),
+				CommonEnums.eShape.Curve => (CurveTool)idrawObject_0,
+				_ => null
+			};
+			if (curve == null)
+				return false;
+
+			double length = ArcHelper.GetCurveLenght(curve.CurveParam);
+			if (length.EqualsInPrecision4(0.0) || double.IsNaN(length))
+				return true;
+
+			contour = CanvasContour.DescribeCadContours(curve).SingleOrDefault();
 		}
-		return true;
+		return contour != null && ShapeClippingHelper.ContainsLead(wpfcamCanvas_0.LeadValidationRegion, contour);
 	}
 
 	public static bool CheckLeadPointCloseShapeIntersection(LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0, bool bool_0)

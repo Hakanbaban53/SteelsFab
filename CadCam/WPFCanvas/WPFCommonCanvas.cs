@@ -254,9 +254,6 @@ public abstract class WPFCommonCanvas : ICanvas
 	private EventHandler eventHandler_2;
 
 	[CompilerGenerated]
-	private Dictionary<CommonEnums.SnapPointType, System.Windows.Media.Geometry> dictionary_1;
-
-	[CompilerGenerated]
 	private UnitPoint unitPoint_0;
 
 	[CompilerGenerated]
@@ -345,20 +342,6 @@ public abstract class WPFCommonCanvas : ICanvas
 			? null : Avalonia.Controls.TopLevel.GetTopLevel(DirectXCanvas) as Avalonia.Controls.Window);
 
 	internal DrawingKeyModifiers InputModifiers => DirectXCanvas?.CanvasD2D.InputModifiers ?? DrawingKeyModifiers.None;
-
-	private Dictionary<CommonEnums.SnapPointType, System.Windows.Media.Geometry> _SnapPointGeometries
-	{
-		[CompilerGenerated]
-		get
-		{
-			return dictionary_1;
-		}
-		[CompilerGenerated]
-		set
-		{
-			dictionary_1 = value;
-		}
-	}
 
 	public SteelsCAM.CadCam.Command.ICommand PreviousCommand
 	{
@@ -791,20 +774,6 @@ public abstract class WPFCommonCanvas : ICanvas
 		CurrentUICulture = Thread.CurrentThread.CurrentUICulture;
 		string_2 = GetUIMessage("DEFAULT_FILE_NAME");
 		MCoOrdinateSystem = new CoOrdinateHelper(this);
-		_SnapPointGeometries = SnapPointHelper.smethod_1();
-	}
-
-	public System.Windows.Media.Geometry GetSnapPointGeometry(CommonEnums.SnapPointType snapPointType_0)
-	{
-		if (_SnapPointGeometries == null)
-		{
-			return System.Windows.Media.Geometry.Empty;
-		}
-		if (_SnapPointGeometries.ContainsKey(snapPointType_0))
-		{
-			return _SnapPointGeometries[snapPointType_0].Clone();
-		}
-		return System.Windows.Media.Geometry.Empty;
 	}
 
 	public int CommandTypeToIgnore()

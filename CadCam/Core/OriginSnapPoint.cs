@@ -9,13 +9,5 @@ public class OriginSnapPoint : SnapPointBase
 		SetText("OriginSnapPoint");
 	}
 
-	public override void DrawGeometry(ICanvas canvas)
-	{
-		DrawSnapPointGeometry(canvas, Type);
-	}
 
-	public void DrawGeometry(CommonEnums.eDrawingColorType eDrawingColorType_0, ICanvas icanvas_0, bool bool_1)
-	{
-		DrawSnapPointGeometry(Type, eDrawingColorType_0, bool_1: true, bool_1, icanvas_0);
-	}
 }

@@ -16,5 +16,4 @@ public interface ISnapPoint
 
 	bool IsAcquired { get; set; }
 
-	void DrawGeometry(ICanvas canvas);
 }

@@ -9,8 +9,4 @@ public class VertextSnapPoint : SnapPointBase
 		SetText("VertexSnapPoint");
 	}
 
-	public override void DrawGeometry(ICanvas canvas)
-	{
-		DrawSnapPointGeometry(canvas, Type);
-	}
 }

@@ -2,9 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
-using System.Windows.Media;
-using System.Windows.Threading;
 using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
@@ -14,126 +11,15 @@ namespace SteelsCAM.CadCam;
 [ProtoContract]
 public class UsedPortionTool : CAMShapeTool, IStaticObject
 {
-	[CompilerGenerated]
-	private sealed class Class1414
-	{
-		public UsedPortionTool usedPortionTool_0;
-
-		public Geometry geometry_0;
-
-		public void method_0()
-		{
-			usedPortionTool_0._drawShapesGeometry = geometry_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1415
-	{
-		public UsedPortionTool usedPortionTool_0;
-
-		public Geometry geometry_0;
-
-		public void method_0()
-		{
-			usedPortionTool_0._closeShapesGeometryFrozen = geometry_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1416
-	{
-		public UnitPoint unitPoint_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.Move(unitPoint_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1417
-	{
-		public Geometry geometry_0;
-
-		public UsedPortionTool usedPortionTool_0;
-
-		public void method_0()
-		{
-			geometry_0 = usedPortionTool_0.CloseShapesGeometry.CloneCurrentValue();
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1418
-	{
-		public UsedPortionTool usedPortionTool_0;
-
-		public UsedPortionTool usedPortionTool_1;
-
-		public void method_0()
-		{
-			usedPortionTool_0.DrawShapesGeometry = usedPortionTool_1._drawShapesGeometry.Clone();
-		}
-
-		public void method_1()
-		{
-			usedPortionTool_0.CloseShapesGeometryFrozen = usedPortionTool_1._closeShapesGeometryFrozen.Clone();
-		}
-	}
-
-	private readonly object _geomSyncLock = new object();
-
-	[NonSerialized]
-	private Geometry _drawShapesGeometry;
-
-	[NonSerialized]
-	private Geometry _closeShapesGeometryFrozen;
-
 	[ProtoMember(1, AsReference = true)]
 	public List<IDrawObject> UsedIDrawObjs { get; set; }
 
 	[ProtoMember(2)]
 	public new bool IsSelected { get; set; }
 
-	public Geometry DrawShapesGeometry
-	{
-		get
-		{
-			lock (_geomSyncLock)
-			{
-				if (_drawShapesGeometry == null)
-				{
-					_drawShapesGeometry = new PathGeometry(ShapeHelper.GetDiscontinousPathFigures(UsedIDrawObjs, bool_0: false, bool_1: false));
-				}
-				return _drawShapesGeometry;
-			}
-		}
-		set
-		{
-			Avalonia.Threading.Dispatcher.UIThread.EnsureUIThread(() => _drawShapesGeometry = value);
-		}
-	}
-
-	public Geometry CloseShapesGeometryFrozen
-	{
-		get
-		{
-			if (_closeShapesGeometryFrozen == null)
-			{
-				method_42();
-			}
-			return _closeShapesGeometryFrozen;
-		}
-		set
-		{
-			Avalonia.Threading.Dispatcher.UIThread.EnsureUIThread(() => _closeShapesGeometryFrozen = value);
-		}
-	}
-
 	public UsedPortionTool()
 	{
-		DrawingFillColor = new BrushConverter().ConvertToString(Brushes.LightGray);
+		DrawingFillColor = Avalonia.Media.Colors.LightGray.ToString("X", null);
 		ShapeParam = new CAMShapeParameter();
 		UniqueID = IDrawObject.GenerateNewID("UsedPortion");
 		UsedIDrawObjs = new List<IDrawObject>();
@@ -178,21 +64,6 @@ public class UsedPortionTool : CAMShapeTool, IStaticObject
 	{
 		base.UpdateMeasurementsAndLocation();
 		CAMShapeParam.ClosedShapeOuterLayer.CloseShapeGeometry = null;
-		_drawShapesGeometry = null;
-		method_42();
-	}
-
-	public Geometry GetCloseShapesGeometry()
-	{
-		lock (_geomSyncLock)
-		{
-			Geometry geometry_0 = null;
-			Dispatcher.CurrentDispatcher.EnsureUIThreadSync(() =>
-			{
-				geometry_0 = CloseShapesGeometry.CloneCurrentValue();
-			});
-			return geometry_0;
-		}
 	}
 
 	protected override IDrawObject CloneMembers()
@@ -210,38 +81,8 @@ public class UsedPortionTool : CAMShapeTool, IStaticObject
 		usedPortionTool_0.RotationAngle = RotationAngle;
 		usedPortionTool_0.DrawingFillColor = DrawingFillColor;
 		usedPortionTool_0.DrawingOffset = DrawingOffset;
-		if (_drawShapesGeometry == null)
-		{
-			usedPortionTool_0._drawShapesGeometry = null;
-		}
-		else
-		{
-			_drawShapesGeometry.Dispatcher.EnsureUIThread(() =>
-			{
-				usedPortionTool_0.DrawShapesGeometry = _drawShapesGeometry.Clone();
-			});
-		}
-		if (_closeShapesGeometryFrozen == null)
-		{
-			usedPortionTool_0._closeShapesGeometryFrozen = null;
-		}
-		else
-		{
-			Dispatcher.CurrentDispatcher.EnsureUIThread(() =>
-			{
-				usedPortionTool_0.CloseShapesGeometryFrozen = _closeShapesGeometryFrozen.Clone();
-			});
-		}
 		usedPortionTool_0.Id = Id;
 		return usedPortionTool_0;
-	}
-
-	private void method_42()
-	{
-		if (CAMShapeParam.ClosedShapeOuterLayer != null && CAMShapeParam.ClosedShapeOuterLayer.CloseShapeGeometry != null)
-		{
-			_closeShapesGeometryFrozen = CAMShapeParam.ClosedShapeOuterLayer.CloseShapeGeometry.GetCurrentValueAsFrozen() as Geometry;
-		}
 	}
 
 	[CompilerGenerated]

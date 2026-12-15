@@ -7,9 +7,9 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using System.Windows;
-using System.Windows.Media;
 using Avalonia.Threading;
+using NetTopologySuite.Geometries.Prepared;
+using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Parts;
@@ -238,11 +238,7 @@ public class WPFCamCanvas : WPFCommonCanvas
 
 	public CrossSheetCommands CrossSheetCommandHelper;
 
-	public Point ViewPortSP;
-
-	public Point ViewPortEP;
-
-	private Geometry geometry_0;
+	private IPreparedGeometry leadValidationRegion;
 
 	public bool isManualNesting;
 
@@ -426,21 +422,7 @@ public class WPFCamCanvas : WPFCommonCanvas
 		}
 	}
 
-	public Geometry CanvasGeometry
-	{
-		get
-		{
-			if (geometry_0 == null)
-			{
-				geometry_0 = method_48();
-			}
-			return geometry_0;
-		}
-		set
-		{
-			geometry_0 = value;
-		}
-	}
+	internal IPreparedGeometry LeadValidationRegion => leadValidationRegion ??= CreateLeadValidationRegion();
 
 	public ObservableCollection<IPartInfo> PartsCollection
 	{
@@ -884,22 +866,15 @@ public class WPFCamCanvas : WPFCommonCanvas
 		}
 	}
 
-	private Geometry method_48()
+	private IPreparedGeometry CreateLeadValidationRegion()
 	{
-		Rect rect = new Rect(0.0, 0.0 - Height, Width, Height);
-		if (DataModel.InformerDrawingObjects.Count == 0)
+		using var sheet = ShapeClippingHelper.Rectangle(new Avalonia.Rect(0, -Height, Width, Height));
+		foreach (var portion in DataModel.InformerDrawingObjects.OfType<UsedPortionTool>())
 		{
-			return new RectangleGeometry(rect);
+			using var used = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(portion.CAMShapeParam.ClosedShapeOuterLayer));
+			ShapeClippingHelper.Exclude(sheet, used);
 		}
-		Geometry geometry = new RectangleGeometry(rect);
-		IEnumerable<UsedPortionTool> source = DataModel.InformerDrawingObjects.OfType<UsedPortionTool>();
-		foreach (UsedPortionTool item in source.ToList())
-		{
-			Geometry geometry2 = item.CloseShapesGeometryFrozen.Clone();
-			geometry2.Transform = Display.CurrentTransform as Transform;
-			geometry = Geometry.Combine(geometry, geometry2, GeometryCombineMode.Exclude, Transform.Identity);
-		}
-		return geometry;
+		return ShapeClippingHelper.PrepareRegion(sheet);
 	}
 
 	private void method_51()
@@ -1944,35 +1919,10 @@ public class WPFCamCanvas : WPFCommonCanvas
 		{
 			return;
 		}
-		CAMShapeTool cAMShapeTool = RemnantHelper.smethod_36(CanvasRect, Avalonia.Media.Colors.White);
-		if (cAMShapeTool == null)
-		{
-			return;
-		}
 		List<UsedPortionTool> list = (from usedPortionTool_0 in DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()
 			select usedPortionTool_0.Clone() as UsedPortionTool).ToList();
-		if (list != null && list.Count > 0)
-		{
-			Geometry geometry = cAMShapeTool.CloseShapesGeometry.Clone();
-			foreach (UsedPortionTool item in list)
-			{
-				if (item != null)
-				{
-					Geometry geometry2 = item.CloseShapesGeometry.Clone();
-					if (!geometry2.IsEmpty())
-					{
-						geometry = Geometry.Combine(geometry, geometry2, GeometryCombineMode.Exclude, Transform.Identity);
-					}
-				}
-			}
-			if (!geometry.IsEmpty())
-			{
-				cAMShapeTool.CloseShapesGeometry = geometry;
-			}
-		}
-		Geometry geometry3 = cAMShapeTool.CloseShapesGeometry.Clone();
-		List<CloseShapeTool> list2 = CloseShapeTool.CreateCloseShapeUsingGeometry(geometry3);
-		if (list2 == null || list2.Count != 1)
+		var stockContours = RemnantHelper.smethod_37(CanvasRect, list);
+		if (stockContours is not { Count: 1 })
 		{
 			return;
 		}
@@ -1991,8 +1941,9 @@ public class WPFCamCanvas : WPFCommonCanvas
 			}
 		}
 		double num2 = list4.Sum((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.GetNetArea());
-		double netArea = list2.First().GetNetArea();
-		double_0 = Math.Round(num2 * 100.0 / netArea);
+		double netArea = stockContours[0].GetNetArea();
+		if (netArea > 0.0)
+			double_0 = Math.Round(num2 * 100.0 / netArea);
 	}
 
 	public void AddTextMark(TextMarkTool textMarkTool_0, bool bool_12 = false)
@@ -2070,7 +2021,7 @@ public class WPFCamCanvas : WPFCommonCanvas
 
 	public void RebuildCanvasGeometry()
 	{
-		CanvasGeometry = null;
+		leadValidationRegion = null;
 		DataModel.AllCanvasLayers.ForEach((ICanvasLayer icanvasLayer_0) =>
 		{
 			icanvasLayer_0.IsDirty = true;

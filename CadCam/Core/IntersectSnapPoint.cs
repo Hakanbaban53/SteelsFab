@@ -9,8 +9,4 @@ public class IntersectSnapPoint : SnapPointBase
 		SetText("IntersectSnapPoint");
 	}
 
-	public override void DrawGeometry(ICanvas canvas)
-	{
-		DrawSnapPointGeometry(canvas, Type);
-	}
 }

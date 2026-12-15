@@ -3,13 +3,19 @@ using System.Collections.Generic;
 using System.Linq;
 using Avalonia;
 using Avalonia.Media;
+using NetTopologySuite.Geometries;
+using NetTopologySuite.Geometries.Prepared;
+using NetTopologySuite.Operation.Polygonize;
 using SkiaSharp;
 using SteelsCAM.CadCam.ShapeHelpers;
+using Geometry = Avalonia.Media.Geometry;
 
 namespace SteelsCAM.CadCam.CAMHelper;
 
 internal static class ShapeClippingHelper
 {
+	private static readonly GeometryFactory RegionFactory = GeometryFactory.Default;
+
 	internal static List<List<UnitPoint>> Union(UnitPoint[] first, UnitPoint[] second)
 	{
 		// Skia uses single-precision vertices. Keep their origin on the drawing.
@@ -42,6 +48,41 @@ internal static class ShapeClippingHelper
 	{
 		if (!source.Op(cut, SKPathOp.Difference, source))
 			throw new InvalidOperationException("Could not subtract the stock sheet contour.");
+	}
+
+	internal static IPreparedGeometry PrepareRegion(SKPath path) =>
+		PreparedGeometryFactory.Prepare(ToPolygonalRegion(path));
+
+	internal static bool ContainsLead(IPreparedGeometry sheet, CanvasContour contour)
+	{
+		if (contour.Segments is [var segment] && segment.Radius == null)
+		{
+			var line = RegionFactory.CreateLineString(
+				[new Coordinate(contour.Start.X, contour.Start.Y), new Coordinate(segment.End.X, segment.End.Y)]);
+			return sheet.Contains(line);
+		}
+
+		using var path = CreatePath([contour]);
+		return sheet.Contains(ToPolygonalRegion(path));
+	}
+
+	private static NetTopologySuite.Geometries.Geometry ToPolygonalRegion(SKPath path)
+	{
+		using var boundary = path.Simplify();
+		if (boundary == null)
+			throw new InvalidOperationException("Could not resolve the stock contours.");
+
+		var polygonizer = new Polygonizer();
+		foreach (var contour in TextHelper.FlattenOutline(boundary, Matrix.Identity))
+			polygonizer.Add(RegionFactory.CreateLineString(contour.Select(point => new Coordinate(point.X, point.Y)).ToArray()));
+
+		var regions = polygonizer.GetPolygons().Where(polygon =>
+		{
+			// Polygonizer returns the bounded faces, including holes.
+			var point = polygon.InteriorPoint.Coordinate;
+			return point != null && boundary.Contains((float)point.X, (float)point.Y);
+		});
+		return RegionFactory.BuildGeometry(regions.ToList());
 	}
 
 	internal static SKPath Widen(SKPath path, double width, SKStrokeJoin join = SKStrokeJoin.Miter)

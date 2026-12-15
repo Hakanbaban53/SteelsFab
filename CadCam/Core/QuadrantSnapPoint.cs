@@ -9,8 +9,4 @@ public class QuadrantSnapPoint : SnapPointBase
 		SetText("QuadrantSnapPoint");
 	}
 
-	public override void DrawGeometry(ICanvas canvas)
-	{
-		DrawSnapPointGeometry(canvas, Type);
-	}
 }
