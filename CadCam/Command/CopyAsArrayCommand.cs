@@ -6,6 +6,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Media;
+using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;

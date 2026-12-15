@@ -11,6 +11,7 @@ using SkiaSharp;
 using SteelsCAM.CadCam.ShapeHelpers;
 using Geometry = Avalonia.Media.Geometry;
 using Region = NetTopologySuite.Geometries.Geometry;
+using NtsLocation = NetTopologySuite.Geometries.Location;
 
 namespace SteelsCAM.CadCam.CAMHelper;
 
@@ -81,7 +82,7 @@ internal static class ShapeClippingHelper
 			return ContourRelation.Disjoint;
 
 		var relation = first.Relate(second);
-		if (relation.Get(Location.Interior, Location.Interior) != Dimension.Surface)
+		if (relation.Get(NtsLocation.Interior, NtsLocation.Interior) != Dimension.Surface)
 			return ContourRelation.Disjoint;
 
 		bool contains = relation.IsContains();
