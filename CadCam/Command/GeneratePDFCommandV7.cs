@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
-using System.Windows;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
@@ -13,8 +12,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class GeneratePDFCommandV7 : BaseCommand
 {
-	public OverrideCursor Cursor;
-
 	private WPFCamCanvas camCanvas;
 
 	[CompilerGenerated]
@@ -172,7 +169,11 @@ public class GeneratePDFCommandV7 : BaseCommand
 		{
 			func_ = method_1;
 		}
-		bool flag = ReportHelper.CreateSheetReport(name, text, camCanvas, list_, pdfExportSettings, configuration.ExcelExportSettings, ExportToExcel, func_);
+		bool flag;
+		using (new OverrideCursor(camCanvas))
+		{
+			flag = ReportHelper.CreateSheetReport(name, text, camCanvas, list_, pdfExportSettings, configuration.ExcelExportSettings, ExportToExcel, func_);
+		}
 		Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
 		if (flag)
 		{
@@ -195,7 +196,7 @@ public class GeneratePDFCommandV7 : BaseCommand
 		string exportDirectory = ExportDirectory;
 		CommonEnums.FileExtension fileExtension = ((!ExportToExcel) ? CommonEnums.FileExtension.PDF : CommonEnums.FileExtension.EXCEL);
 		string text = string.Empty;
-		Cursor.Dispose();
+		using var cursor = new OverrideCursor(camCanvas, Avalonia.Input.StandardCursorType.Arrow);
 		SaveFileDialogWithPreview saveFileDialogWithPreview = new SaveFileDialogWithPreview(ApplicationMode, fileExtension);
 		saveFileDialogWithPreview.FileName = "";
 		saveFileDialogWithPreview.InitialDirectory = exportDirectory;
@@ -210,7 +211,6 @@ public class GeneratePDFCommandV7 : BaseCommand
 				text = Path.ChangeExtension(text, Path.GetExtension(text).ToLower());
 			}
 		}
-		Cursor = new OverrideCursor(camCanvas.GetHourGlassCursor());
 		return text;
 	}
 }

@@ -8,7 +8,6 @@ using System.Windows;
 using System.Windows.Media;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -21,18 +20,18 @@ namespace SteelsCAM.CadCam.WPFCanvas;
 
 public class WPFStaticCanvas : ICanvas
 {
-	internal static Avalonia.Media.StreamGeometry ToAvaloniaPath(Geometry geometry)
+	internal static AvMedia.StreamGeometry ToAvaloniaPath(Geometry geometry)
 	{
 		var path = geometry.GetFlattenedPathGeometry();
-		var result = new Avalonia.Media.StreamGeometry();
+		var result = new AvMedia.StreamGeometry();
 		using var context = result.Open();
 		context.SetFillRule(path.FillRule == FillRule.Nonzero
-			? Avalonia.Media.FillRule.NonZero : Avalonia.Media.FillRule.EvenOdd);
+			? AvMedia.FillRule.NonZero : AvMedia.FillRule.EvenOdd);
 
-		Avalonia.Point ConvertPoint(Point point)
+		Av.Point ConvertPoint(Point point)
 		{
 			point = path.Transform?.Transform(point) ?? point;
-			return new Avalonia.Point(point.X, point.Y);
+			return new Av.Point(point.X, point.Y);
 		}
 
 		foreach (var figure in path.Figures)
@@ -56,309 +55,6 @@ public class WPFStaticCanvas : ICanvas
 	}
 
 	[CompilerGenerated]
-	private sealed class Class2312
-	{
-		public WPFStaticCanvas wpfstaticCanvas_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.IsSelected = false;
-			idrawObject_0.Draw(wpfstaticCanvas_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2313
-	{
-		public WPFStaticCanvas wpfstaticCanvas_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.IsSelected = false;
-			idrawObject_0.Draw(wpfstaticCanvas_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2314
-	{
-		public WPFStaticCanvas wpfstaticCanvas_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.Draw(wpfstaticCanvas_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2315
-	{
-		public WPFStaticCanvas wpfstaticCanvas_0;
-
-		public void method_0(DimensionToolV7 dimensionToolV7_0)
-		{
-			dimensionToolV7_0.Draw(wpfstaticCanvas_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2316
-	{
-		public List<CAMShapeTool> list_0;
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2317
-	{
-		public Class2316 class2316_0;
-
-		public UnitPoint unitPoint_0;
-
-		public void method_0(CAMShapeTool camshapeTool_0)
-		{
-			camshapeTool_0.MoveShape(unitPoint_0);
-			camshapeTool_0.UpdateMeasurementsAndLocation();
-		}
-
-		public void method_1(CAMShapeTool camshapeTool_0)
-		{
-			camshapeTool_0.MoveShape(unitPoint_0);
-			camshapeTool_0.UpdateMeasurementsAndLocation();
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2318
-	{
-		public Class2317 class2317_0;
-
-		public Class2316 class2316_0;
-
-		public int int_0;
-
-		public bool method_0(LeadPoint leadPoint_0)
-		{
-			if (leadPoint_0.CamShape != null)
-			{
-				return leadPoint_0.CamShape.UniqueID == class2316_0.list_0[int_0].UniqueID;
-			}
-			return false;
-		}
-
-		public bool method_1(AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0)
-		{
-			if (autoOrderedCommonCutCloseShapeLeadPoint_0.ParticipatedCamShapesUniqueIds != null)
-			{
-				return autoOrderedCommonCutCloseShapeLeadPoint_0.ParticipatedCamShapesUniqueIds.Contains(class2316_0.list_0[int_0].UniqueID);
-			}
-			return false;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2319
-	{
-		public Class2318 class2318_0;
-
-		public Class2317 class2317_0;
-
-		public Class2316 class2316_0;
-
-		public int int_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.CommoncutGroupId == int_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2320
-	{
-		public Class2319 class2319_0;
-
-		public Class2318 class2318_0;
-
-		public Class2317 class2317_0;
-
-		public Class2316 class2316_0;
-
-		public IPartInfo ipartInfo_0;
-
-		public bool method_0(SinglePartInfo singlePartInfo_0)
-		{
-			return singlePartInfo_0 == ipartInfo_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2321
-	{
-		public Class2318 class2318_0;
-
-		public Class2317 class2317_0;
-
-		public Class2316 class2316_0;
-
-		public IPartInfo ipartInfo_0;
-
-		public bool method_0(SinglePartInfo singlePartInfo_0)
-		{
-			return singlePartInfo_0 == ipartInfo_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2322
-	{
-		public List<CAMShapeTool> list_0;
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2323
-	{
-		public Class2322 class2322_0;
-
-		public int int_0;
-
-		public bool method_0(AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0)
-		{
-			if (autoOrderedCommonCutCloseShapeLeadPoint_0.ParticipatedCamShapesUniqueIds != null)
-			{
-				return autoOrderedCommonCutCloseShapeLeadPoint_0.ParticipatedCamShapesUniqueIds.Contains(class2322_0.list_0[int_0].UniqueID);
-			}
-			return false;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2324
-	{
-		public Class2323 class2323_0;
-
-		public Class2322 class2322_0;
-
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(LeadPoint leadPoint_0)
-		{
-			if (leadPoint_0.CamShape != null)
-			{
-				return leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID;
-			}
-			return false;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2325
-	{
-		public Class2324 class2324_0;
-
-		public Class2323 class2323_0;
-
-		public Class2322 class2322_0;
-
-		public int int_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.CommoncutGroupId == int_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2326
-	{
-		public Class2325 class2325_0;
-
-		public Class2324 class2324_0;
-
-		public Class2323 class2323_0;
-
-		public Class2322 class2322_0;
-
-		public IPartInfo ipartInfo_0;
-
-		public bool method_0(SinglePartInfo singlePartInfo_0)
-		{
-			return singlePartInfo_0 == ipartInfo_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2327
-	{
-		public Class2324 class2324_0;
-
-		public Class2323 class2323_0;
-
-		public Class2322 class2322_0;
-
-		public IPartInfo ipartInfo_0;
-
-		public bool method_0(SinglePartInfo singlePartInfo_0)
-		{
-			return singlePartInfo_0 == ipartInfo_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2328
-	{
-		public UnitPoint unitPoint_0;
-
-		public void method_0(DimensionToolV7 dimensionToolV7_0)
-		{
-			dimensionToolV7_0.MoveDimension(unitPoint_0, moveForcefully: true);
-		}
-
-		public void method_1(CAMShapeTool camshapeTool_0)
-		{
-			camshapeTool_0.MoveShape(unitPoint_0);
-			camshapeTool_0.UpdateMeasurementsAndLocation();
-		}
-
-		public void method_2(RemnantTool remnantTool_0)
-		{
-			remnantTool_0.Move(unitPoint_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2329
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public IPartInfo ipartInfo_0;
-
-		public bool method_0(LeadPoint leadPoint_0)
-		{
-			if (leadPoint_0.CamShape != null)
-			{
-				return leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID;
-			}
-			return false;
-		}
-
-		public bool method_1(SinglePartInfo singlePartInfo_0)
-		{
-			return singlePartInfo_0 == ipartInfo_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2330
-	{
-		public WPFCamCanvas camCanvas;
-
-		public void method_0(DimensionToolV7 dimensionToolV7_0)
-		{
-			dimensionToolV7_0.Draw(camCanvas);
-		}
-	}
-
-	[CompilerGenerated]
 	private CoOrdinateHelper coOrdinateHelper_0;
 
 	[CompilerGenerated]
@@ -366,24 +62,6 @@ public class WPFStaticCanvas : ICanvas
 
 	[CompilerGenerated]
 	private CancellationToken cancellationToken_0;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, IDrawObject> func_2;
-
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_3;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, IDrawObject> func_4;
 
 	public CommonEnums.CanvasType Type => CommonEnums.CanvasType.Static;
 
@@ -829,53 +507,5 @@ public class WPFStaticCanvas : ICanvas
 			ExceptionHelper.LogError(error);
 			return new AvImaging.Bitmap(ApplicationExtensions.GetPartPreviewNotAvailableFileName());
 		}
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_6(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.ObjectType != CommonEnums.eShape.MText && idrawObject_0.ObjectType != CommonEnums.eShape.Text && idrawObject_0.ObjectType != CommonEnums.eShape.Insert && idrawObject_0.ObjectType != CommonEnums.eShape.Dimension)
-		{
-			return idrawObject_0.ObjectType == CommonEnums.eShape.ErrorTool;
-		}
-		return true;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_7(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0 is UsedPortionTool;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_8(LeadPoint leadPoint_0)
-	{
-		if (leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint)
-		{
-			return (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut;
-		}
-		return false;
-	}
-
-	[CompilerGenerated]
-	private static IDrawObject smethod_9(CAMShapeTool camshapeTool_0)
-	{
-		return camshapeTool_0;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_10(LeadPoint leadPoint_0)
-	{
-		if (leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint)
-		{
-			return (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut;
-		}
-		return false;
-	}
-
-	[CompilerGenerated]
-	private static IDrawObject smethod_11(CAMShapeTool camshapeTool_0)
-	{
-		return camshapeTool_0;
 	}
 }

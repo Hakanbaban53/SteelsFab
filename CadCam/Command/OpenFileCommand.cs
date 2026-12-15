@@ -390,7 +390,7 @@ public class OpenFileCommand : BaseCommand
 		}
 		else
 		{
-			using (new OverrideCursor(CurrentCanvas.GetHourGlassCursor()))
+			using (new OverrideCursor(CurrentCanvas))
 			{
 				list_0 = WPFStaticCanvas.OpenFile(file);
 			}
@@ -481,7 +481,7 @@ public class OpenFileCommand : BaseCommand
 			}
 			ImportFiles.Add(file);
 			MostRecentlyUsedList.AddToRecentCategory(file);
-			using (new OverrideCursor(CurrentCanvas.GetHourGlassCursor()))
+			using (new OverrideCursor(CurrentCanvas))
 			{
 				if (Path.GetExtension(file).Equals(".DXF", StringComparison.OrdinalIgnoreCase))
 				{
@@ -501,7 +501,7 @@ public class OpenFileCommand : BaseCommand
 		{
 			return;
 		}
-		using (new OverrideCursor(CurrentCanvas.GetHourGlassCursor()))
+		using (new OverrideCursor(CurrentCanvas))
 		{
 			MaterialThicknessId = openFileDialogWithPreview.MaterialThicknessId;
 			ImportFiles.AddRange(openFileDialogWithPreview.SelectedFiles);

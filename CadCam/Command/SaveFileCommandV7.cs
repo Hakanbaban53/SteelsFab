@@ -27,8 +27,6 @@ public class SaveFileCommandV7 : BaseCommand
 		}
 	}
 
-	private OverrideCursor overrideCursor_0;
-
 	private string string_0 = "";
 
 	private int int_0;
@@ -148,7 +146,7 @@ public class SaveFileCommandV7 : BaseCommand
 			{
 				Configuration.GetConfiguration().SelectedEssiFileMethodType = EssiGenerationType.GetEssiGenerationType();
 			}
-			overrideCursor_0 = new OverrideCursor(wpfcamCanvas_0.GetHourGlassCursor());
+			using var cursor = new OverrideCursor(wpfcamCanvas_0);
 			switch (text)
 			{
 			case ".DXF":
@@ -179,7 +177,6 @@ public class SaveFileCommandV7 : BaseCommand
 			case ".PDF":
 			{
 				GeneratePDFCommandV7 generatePDFCommandV2 = new GeneratePDFCommandV7(ApplicationMode);
-				generatePDFCommandV2.Cursor = overrideCursor_0;
 				generatePDFCommandV2.IsQuickExport = true;
 				generatePDFCommandV2.ExportDirectory = Path.GetDirectoryName(path);
 				generatePDFCommandV2.ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path);
@@ -245,13 +242,6 @@ public class SaveFileCommandV7 : BaseCommand
 		{
 			ExceptionHelper.LogError(ex2);
 			Common.ShowMessage(ex2.Message, "EXPORT_ERROR", MessageBoxButtons.Ok, MessageBoxIcon.Error);
-		}
-		finally
-		{
-			if (overrideCursor_0 != null)
-			{
-				overrideCursor_0.Dispose();
-			}
 		}
 	}
 
@@ -407,7 +397,7 @@ public class SaveFileCommandV7 : BaseCommand
 	private string method_7(WPFCamCanvas wpfcamCanvas_0, CommonEnums.FileExtension fileExtension_0, SheetInfo sheetInfo_0)
 	{
 		string initialDirectory = string_0;
-		overrideCursor_0.Dispose();
+		using var cursor = new OverrideCursor(wpfcamCanvas_0, Avalonia.Input.StandardCursorType.Arrow);
 		string result = string.Empty;
 		SaveFileDialogWithPreview saveFileDialogWithPreview = new SaveFileDialogWithPreview(ApplicationMode, fileExtension_0);
 		saveFileDialogWithPreview.FileName = "";
@@ -430,7 +420,6 @@ public class SaveFileCommandV7 : BaseCommand
 				result = filePath;
 			}
 		}
-		overrideCursor_0 = new OverrideCursor(wpfcamCanvas_0.GetHourGlassCursor());
 		return result;
 	}
 

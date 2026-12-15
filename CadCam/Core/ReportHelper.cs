@@ -7,7 +7,6 @@ using System.Resources;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
-using System.Windows;
 using System.Windows.Media;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
@@ -1327,7 +1326,7 @@ public class ReportHelper
 			wpfcamCanvas_0.RemnantShape = null;
 			wpfcamCanvas_0.RemnantShapes = null;
 		}
-		List<string> shapesImgFilePaths = smethod_43(list5, wpfcamCanvas_0, pdfExportSettings_0.IsFillColorAllowed, class2542_0);
+		List<string> shapesImgFilePaths = smethod_43(list5, pdfExportSettings_0.IsFillColorAllowed, class2542_0);
 		double totalWasteWeight = num9 - double_2;
 		NestingReportSheet nestingReportSheet = new NestingReportSheet();
 		nestingReportSheet.LeftMargin = configuration_0.SheetTopMargin;
@@ -1396,7 +1395,7 @@ public class ReportHelper
 						List<IPartInfo> list2 = new List<IPartInfo>();
 						list2.Add(singlePartInfo_0);
 						List<IPartInfo> list_1 = list2;
-						List<string> list3 = smethod_43(list_1, wpfcamCanvas_0, wpfcamCanvas_0.ConfigurationSettings.IsFillPartsWithColor, class2542_0, "Bevel_");
+						List<string> list3 = smethod_43(list_1, wpfcamCanvas_0.ConfigurationSettings.IsFillPartsWithColor, class2542_0, "Bevel_");
 						if (!list3.IsNullOrEmpty() && !string.IsNullOrEmpty(list3.FirstOrDefault()))
 						{
 							partInfo.ShapesImgFilePath = list3.FirstOrDefault();
@@ -2837,12 +2836,14 @@ public class ReportHelper
 
 	private static void smethod_42(WPFCamCanvas canvas, string path, PdfExportSettings settings)
 	{
+		var configuration = Configuration.GetConfiguration();
+		var sheetSize = new SizeF(configuration.SheetWidth, configuration.SheetHeight);
 		using var bitmap = WPFStaticCanvas.GetBitmapImageFromCamShapesForPdf(canvas,
-			new Avalonia.Size(1270, 530), canvas.CanvasRect.Size, settings, showDimensions: true);
+			new Avalonia.Size(1270, 530), sheetSize, settings, showDimensions: true);
 		bitmap.Save(path, new Avalonia.Media.Imaging.JpegBitmapEncoderOptions { Quality = 90 });
 	}
 
-	private static List<string> smethod_43(List<IPartInfo> parts, WPFCamCanvas canvas, bool fill,
+	private static List<string> smethod_43(List<IPartInfo> parts, bool fill,
 		Class2542 indices, string filePrefix = null)
 	{
 		var paths = new List<string>();

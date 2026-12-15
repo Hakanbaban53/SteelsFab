@@ -18,20 +18,6 @@
   <PropertyGroup>
     <RootNamespace />
   </PropertyGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
-    <Resource Remove="fonts\stencil.ttf" />
-    <Resource Include="..\Assets\Icons\Cursors\Direct2D\Arrow-Dx.png" LogicalName="cursors/arrow-dx.png" />
-    <Resource Include="..\Assets\Icons\Cursors\arrow.cur" LogicalName="cursors/arrow.cur" />
-    <Resource Include="..\Assets\Icons\Cursors\crosshair84x84.cur" LogicalName="cursors/crosshair84x84.cur" />
-    <Resource Include="..\Assets\Icons\Cursors\crosshair84x84.png" LogicalName="cursors/crosshair84x84.png" />
-    <Resource Include="..\Assets\Icons\Cursors\Direct2D\DefaultArrow32x32.png" LogicalName="cursors/defaultarrow32x32.png" />
-    <Resource Include="..\Assets\Icons\Cursors\rotate32x32.cur" LogicalName="cursors/rotate32x32.cur" />
-    <Resource Include="fonts\stencil.ttf" LogicalName="fonts\stencil.ttf" />
-    <Resource Include="..\Assets\Icons\Interface\errorimage.gif" LogicalName="wpfdrawinghelperforms/images/errorimage.gif" />
-    <Resource Include="..\Assets\Icons\Product\app.ico" LogicalName="wpfdrawinghelperforms/images/logo128.ico" />
-    <Resource Include="..\Assets\Icons\Product\logo-128.png" LogicalName="wpfdrawinghelperforms/images/logo128.png" />
-    <Resource Include="..\Assets\Icons\Interface\sheetmargin.jpg" LogicalName="wpfdrawinghelperforms/images/sheetmargin.jpg" />
-  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="12.2.1" />
     <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.2.1" />

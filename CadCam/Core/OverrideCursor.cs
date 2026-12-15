@@ -1,32 +1,46 @@
 using System;
 using System.Collections.Generic;
-using System.Windows.Input;
+using System.Linq;
+using Avalonia.Data;
+using Avalonia.Input;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.WPFCanvas;
 
 namespace SteelsCAM.CadCam;
 
 public class OverrideCursor : IDisposable
 {
-	private static Stack<Cursor> stack_0 = new Stack<Cursor>();
+	private readonly List<IDisposable> cursorValues = new();
+	private Cursor cursor;
 
-	public OverrideCursor(Cursor cursor_0)
+	public OverrideCursor(WPFCommonCanvas canvas, StandardCursorType type = StandardCursorType.Wait)
 	{
-		if (cursor_0 != null)
+		Dispatcher.UIThread.Invoke(() =>
 		{
-			stack_0.Push(cursor_0);
-			if (Mouse.OverrideCursor != cursor_0)
+			var window = canvas.GetOwnerWindow() ?? ApplicationExtensions.BaseOwner;
+			if (window == null)
+				return;
+
+			cursor = new Cursor(type);
+			cursorValues.Add(window.SetValue(InputElement.CursorProperty, cursor, BindingPriority.Animation));
+			foreach (var surface in window.GetVisualDescendants().OfType<CanvasDirect2D>())
 			{
-				Mouse.OverrideCursor = cursor_0;
+				cursorValues.Add(surface.SetValue(InputElement.CursorProperty, cursor, BindingPriority.Animation));
 			}
-		}
+		});
 	}
 
 	public void Dispose()
 	{
-		stack_0.Pop();
-		Cursor cursor = ((stack_0.Count > 0) ? stack_0.Peek() : null);
-		if (cursor != Mouse.OverrideCursor)
+		Dispatcher.UIThread.Invoke(() =>
 		{
-			Mouse.OverrideCursor = cursor;
-		}
+			foreach (var value in cursorValues)
+				value.Dispose();
+			cursorValues.Clear();
+			cursor?.Dispose();
+			cursor = null;
+		});
 	}
 }

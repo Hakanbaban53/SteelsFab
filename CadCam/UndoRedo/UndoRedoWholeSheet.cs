@@ -65,7 +65,7 @@ public class UndoRedoWholeSheet : IUndoRedoBase
 	{
 		if (wpfcamCanvas_0 != null && !string.IsNullOrEmpty(_OldSheetInfoPath))
 		{
-			using (new OverrideCursor(wpfcamCanvas_0.GetHourGlassCursor()))
+			using (new OverrideCursor(wpfcamCanvas_0))
 			{
 				SheetInfo sheetInfo = SheetHelper.LoadSheet(_OldSheetInfoPath);
 				if (sheetInfo == null)

@@ -79,7 +79,6 @@
   </ItemGroup>
 
   <ItemGroup Condition="'$(UsesCadLibs)' == 'true'">
-    <Resource Include="$(MSBuildThisFileDirectory)Assets\Icons\Cursors\Direct2D\Rotate32x32.png" LogicalName="cursors/rotate32x32.png" />
     <EmbeddedResource Include="$(CommandIconNotices)" LogicalName="ThirdPartyNotices.md" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' != 'net11.0' And $(MSBuildProjectName.StartsWith('SteelsCAM.CadCam'))">

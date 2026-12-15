@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using System.Windows.Input;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
@@ -1308,7 +1307,7 @@ public class CAxisHelper
 		if (bool_1)
 		{
 			bool_1 = false;
-			using (new OverrideCursor(System.Windows.Input.Cursors.Arrow))
+			using (new OverrideCursor(wpfcommonCanvas_0, Avalonia.Input.StandardCursorType.Arrow))
 			{
 				var dialog = new FrmInvalidCAxisMessageBox(wpfcommonCanvas_0.ConfigurationSettings.IsFillPartsWithColor, camshapeTool_0);
 				DialogHelper.ShowAvaloniaDialog(wpfcommonCanvas_0.GetOwnerWindow(), dialog);

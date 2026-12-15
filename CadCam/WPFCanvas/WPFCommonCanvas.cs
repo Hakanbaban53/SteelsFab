@@ -258,9 +258,6 @@ public abstract class WPFCommonCanvas : ICanvas
 	private Dictionary<CommonEnums.SnapPointType, System.Windows.Media.Geometry> dictionary_1;
 
 	[CompilerGenerated]
-	private System.Windows.Input.Cursor cursor_0;
-
-	[CompilerGenerated]
 	private UnitPoint unitPoint_0;
 
 	[CompilerGenerated]
@@ -361,20 +358,6 @@ public abstract class WPFCommonCanvas : ICanvas
 		set
 		{
 			dictionary_1 = value;
-		}
-	}
-
-	private System.Windows.Input.Cursor _HourGlassCursor
-	{
-		[CompilerGenerated]
-		get
-		{
-			return cursor_0;
-		}
-		[CompilerGenerated]
-		set
-		{
-			cursor_0 = value;
 		}
 	}
 
@@ -3531,15 +3514,6 @@ public abstract class WPFCommonCanvas : ICanvas
 			moveCommand.RotationReferencePoint = unitPoint_1;
 			moveCommand.MousePointAtTypeOfRotation = MousePoint;
 		}
-	}
-
-	public System.Windows.Input.Cursor GetHourGlassCursor()
-	{
-		if (_HourGlassCursor == null)
-		{
-			_HourGlassCursor = CursorHelper.GetCursor(CommonEnums.CursorType.HourGlass);
-		}
-		return _HourGlassCursor;
 	}
 
 	public virtual void SetCursorAndImage()

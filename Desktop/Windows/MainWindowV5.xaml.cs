@@ -4729,7 +4729,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		{
 			return;
 		}
-		using (new OverrideCursor(camCanvas.GetHourGlassCursor()))
+		using (new OverrideCursor(camCanvas))
 		{
 			method_1(new AutoToolPathCommand(selectedSheetOperationMode));
 			CurrentCommand.Execute();
@@ -4824,7 +4824,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		{
 			return;
 		}
-		using (new OverrideCursor(camCanvas.GetHourGlassCursor()))
+		using (new OverrideCursor(camCanvas))
 		{
 			method_1(new ClearToolPathCommand(selectedSheetOperationMode));
 			CurrentCommand.Execute();
@@ -4845,7 +4845,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		{
 			return;
 		}
-		using (new OverrideCursor(camCanvas.GetHourGlassCursor()))
+		using (new OverrideCursor(camCanvas))
 		{
 			method_1(new CuttingPathStrategyCommand(selectedStrategyOperationMode));
 			CurrentCommand.Execute();
@@ -5332,7 +5332,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	private void btnAutoRemnant_Click(object sender, RoutedEventArgs e)
 	{
-		using (new OverrideCursor(camCanvas.GetHourGlassCursor()))
+		using (new OverrideCursor(camCanvas))
 		{
 			camCanvas.ClearStatusBarMessage();
 			method_1(new RemnantCommand(CommandEnums.CommandType.RemnantAuto));
@@ -5365,7 +5365,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	private void btnDeleteRemnantAll_Click(object sender, RoutedEventArgs e)
 	{
-		using (new OverrideCursor(camCanvas.GetHourGlassCursor()))
+		using (new OverrideCursor(camCanvas))
 		{
 			camCanvas.ClearStatusBarMessage();
 			method_1(new RemnantCommand(CommandEnums.CommandType.RemnantDeleteAll));
@@ -5581,7 +5581,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		method_1(new SimulationCommand());
 		CurrentCommand.Execute();
 		SimulationCommand simulationCommand = (SimulationCommand)CurrentCommand;
-		using (new OverrideCursor(camCanvas.GetHourGlassCursor()))
+		using (new OverrideCursor(camCanvas))
 		{
 			method_103(simulationCommand.simulationFileName);
 			method_161();
@@ -5596,7 +5596,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			return;
 		}
 
-		using (new OverrideCursor(camCanvas.GetHourGlassCursor()))
+		using (new OverrideCursor(camCanvas))
 		{
 			method_103(file);
 			method_161();
@@ -8736,7 +8736,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	private void method_298(CommonEnums.eFlipType eFlipType_0)
 	{
-		using (new OverrideCursor(camCanvas.GetHourGlassCursor()))
+		using (new OverrideCursor(camCanvas))
 		{
 			List<UsedPortionTool> list = camCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>().ToList();
 			if (!list.IsNullOrEmpty())
@@ -8757,7 +8757,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	private void method_299(CommonEnums.eRotationDirection eRotationDirection_0)
 	{
-		using (new OverrideCursor(camCanvas.GetHourGlassCursor()))
+		using (new OverrideCursor(camCanvas))
 		{
 			List<UsedPortionTool> list = camCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>().ToList();
 			if (!list.IsNullOrEmpty())
