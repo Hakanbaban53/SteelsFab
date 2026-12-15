@@ -103,7 +103,8 @@ public class PrintCommand : BaseCommand
 		}
 		var drawing = WPFStaticCanvas.GetPrintDrawing(list_0, (CurrentCanvas as WPFCamCanvas)?.ToolPath,
 			rectangleF, CurrentCanvas.ConfigurationSettings.MeasurementUnit);
-		IPrintControlViewModel printControlViewModel = PrintControlFactory.Create(drawing);
+		IntPtr ownerHandle = ApplicationExtensions.BaseOwner?.TryGetPlatformHandle()?.Handle ?? IntPtr.Zero;
+		IPrintControlViewModel printControlViewModel = PrintControlFactory.Create(drawing, ownerHandle);
 		printControlViewModel.ShowPrintPreview();
 	}
 

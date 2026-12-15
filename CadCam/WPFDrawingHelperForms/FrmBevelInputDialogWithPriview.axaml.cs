@@ -582,7 +582,7 @@ public partial class FrmBevelInputDialogWithPriview : Window
 				method_14();
 				return;
 			}
-			if (!method_16())
+			if (!await method_16() || closePending)
 				return;
 
 			method_18();
@@ -617,7 +617,7 @@ public partial class FrmBevelInputDialogWithPriview : Window
 		string key = Preview3DBevelHelper.IsTopBevelProper
 			? "BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"
 			: "TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS";
-		NativeDialogs.Show(TryGetPlatformHandle().Handle, CommonFunction.GetUIMessage(key),
+		DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage(key),
 			CommonFunction.GetUIMessage("BEVEL"), WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Exclamation);
 	}
 
@@ -630,7 +630,7 @@ public partial class FrmBevelInputDialogWithPriview : Window
 		return false;
 	}
 
-	private bool method_16()
+	private async Task<bool> method_16()
 	{
 		if (!bool_1)
 		{
@@ -640,16 +640,20 @@ public partial class FrmBevelInputDialogWithPriview : Window
 		{
 			return true;
 		}
-		return ConfirmBevelDistortion();
+		return await ConfirmBevelDistortion();
 	}
 
-	private bool ConfirmBevelDistortion()
+	private async Task<bool> ConfirmBevelDistortion()
 	{
 		string message = CommonFunction.GetUIMessage("BEVEL_SHAPE_DISTORT_DUE_TO_SELECTED_BEVEL_EDGES") + " " +
 			CommonFunction.GetUIMessage("DO_YOU_WANT_TO_CONTINUE");
-		bool_2 = Common.ConfirmWithVerification(null, message, CommonFunction.GetUIMessage("BEVEL"),
-			CommonFunction.GetUIMessage("DO_NOT_SHOW_THIS_MESSAGE_AGAIN"), out bool doNotShowAgain);
-		bool_1 = !doNotShowAgain;
+		var dialog = new FrmMessageBoxExtended(message, CommonFunction.GetUIMessage("BEVEL"),
+			CommonEnums.MessageBoxButtons.YesNo, CommonEnums.MessageBoxIcon.Warning,
+			CommonFunction.GetUIMessage("DO_NOT_SHOW_THIS_MESSAGE_AGAIN"));
+		DialogHelper.ApplyDialogResources(dialog);
+		await dialog.ShowDialog(this);
+		bool_2 = dialog.Outcome == CommonEnums.MessageBoxResult.Yes;
+		bool_1 = !dialog.IsDoNotShowChecked;
 		return bool_2;
 	}
 

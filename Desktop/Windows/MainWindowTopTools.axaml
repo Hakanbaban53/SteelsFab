@@ -27,7 +27,7 @@
                 <local:CommandToolButton Name="btnCircle" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="Circle" Header="{DynamicResource Circle}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="circle" Classes="top-command"/>
                 <local:CommandToolButton Name="TopArc" Header="{DynamicResource Arc}" AutomationProperties.Name="{DynamicResource Arc}" ToolTip.Tip="{DynamicResource Arc}" IconName="arc" Classes="menu top-command" IsMomentary="True">
                   <local:CommandToolButton.Flyout>
-                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu">
+                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                       <StackPanel>
                         <local:CommandToolButton Name="btnArc" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="Arc" Header="{DynamicResource Arc}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="arc"/>
                         <local:CommandToolButton Name="btnArc2" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="Arc" Header="{DynamicResource Arc}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="arc-2-points"/>
@@ -38,7 +38,7 @@
                 </local:CommandToolButton>
                 <local:CommandToolButton Name="TopShapes" Header="{DynamicResource TopOtherShapes}" AutomationProperties.Name="{DynamicResource TopOtherShapes}" ToolTip.Tip="{DynamicResource TopOtherShapes}" IconName="polygon" Classes="menu top-command" IsMomentary="True">
                   <local:CommandToolButton.Flyout>
-                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu">
+                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                       <StackPanel>
                         <local:CommandToolButton Name="btnSpline" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="Spline" Header="{DynamicResource Spline}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="spline"/>
                         <local:CommandToolButton Name="btnPolygon" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="Polygon" Header="{DynamicResource Polygon}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="polygon"/>
@@ -60,7 +60,7 @@
                 <local:CommandToolButton Name="btnJoin" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="Join" Header="{DynamicResource Join}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="chain" Classes="top-command"/>
                 <local:CommandToolButton Name="TopEdit" Header="{DynamicResource TopOtherEdit}" AutomationProperties.Name="{DynamicResource TopOtherEdit}" ToolTip.Tip="{DynamicResource TopOtherEdit}" IconName="scale" Classes="menu top-command" IsMomentary="True">
                   <local:CommandToolButton.Flyout>
-                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu">
+                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                       <StackPanel>
                         <local:CommandToolButton Name="btnScale" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="Scale" Header="{DynamicResource Scale}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="scale"/>
                         <local:CommandToolButton Name="btnChamferLines" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="ChamferLines" Header="{DynamicResource ChamferLines}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="chamfer"/>
@@ -78,7 +78,7 @@
                 <local:CommandToolButton Name="btnStandardShapeLib" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="ShapeLibrary" Header="{DynamicResource ShapeLibrary}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="shape-library" Classes="top-command"/>
                 <local:CommandToolButton Name="TopText" Header="{DynamicResource TextTools}" AutomationProperties.Name="{DynamicResource TextTools}" ToolTip.Tip="{DynamicResource TextTools}" IconName="text" Classes="menu top-command" IsMomentary="True">
                   <local:CommandToolButton.Flyout>
-                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu">
+                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                       <StackPanel>
                         <local:CommandToolButton Name="btnText" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="TextTools" Header="{DynamicResource TextTools}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="text"/>
                         <local:CommandToolButton Name="btnTextVector" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="TextToVector" Header="{DynamicResource TextToVector}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="text-vector"/>
@@ -89,7 +89,7 @@
                 <local:CommandToolButton Name="btnMarking" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="MarkUnmark" Header="{DynamicResource MarkUnmark}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="mark" Classes="top-command"/>
                 <local:CommandToolButton Name="TopCheck" Header="{DynamicResource TopContourCheck}" AutomationProperties.Name="{DynamicResource TopContourCheck}" ToolTip.Tip="{DynamicResource TopContourCheck}" IconName="detecterror" Classes="menu top-command" IsMomentary="True">
                   <local:CommandToolButton.Flyout>
-                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu">
+                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                       <StackPanel>
                         <local:CommandToolButton Name="btnOpenShape" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="OpenCloseShape" Header="{DynamicResource OpenCloseShape}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="openshape"/>
                         <local:CommandToolButton Name="btnCheckShape" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="DetectError" Header="{DynamicResource DetectError}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="detecterror"/>
@@ -118,7 +118,7 @@
                 <local:CommandToolButton Name="btnAutoToolPah" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAM" Header="{DynamicResource AutoToolPath}" ToolTip.Tip="{Binding Header, RelativeSource={RelativeSource Self}}" IconName="auto-toolpath" Classes="top-command primary"/>
                 <local:CommandToolButton Name="btnToolPath" Header="{DynamicResource TopCutPathOptions}" AutomationProperties.Name="{DynamicResource TopCutPathOptions}" ToolTip.Tip="{DynamicResource TopCutPathOptions}" IconName="auto-toolpath" Classes="menu top-command" IsMomentary="True">
                   <local:CommandToolButton.Flyout>
-                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu">
+                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                       <StackPanel>
                         <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
                           <Grid Background="{DynamicResource ThemeSurface}">
@@ -143,7 +143,7 @@
                 </local:CommandToolButton>
                 <local:CommandToolButton Name="TopLeadMenu" Header="{DynamicResource TopLeads}" AutomationProperties.Name="{DynamicResource TopLeads}" ToolTip.Tip="{DynamicResource TopLeads}" IconName="modify-lead" Classes="menu top-command" IsMomentary="True">
                   <local:CommandToolButton.Flyout>
-                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu">
+                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                       <StackPanel>
                         <local:CommandToolButton Name="btnModifyLead" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAM" Header="{DynamicResource ExtendLead}" ToolTip.Tip="{Binding Header, RelativeSource={RelativeSource Self}}" IconName="modify-lead"/>
                         <local:CommandToolButton Name="btnConvertLead" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAM" Header="{DynamicResource ConvertToLineArc}" ToolTip.Tip="{Binding Header, RelativeSource={RelativeSource Self}}" IconName="convert-to-line-arc"/>
@@ -158,7 +158,7 @@
               <WrapPanel Orientation="Horizontal">
                 <local:CommandToolButton Name="btnConnectPart" Header="{DynamicResource TopConnect}" AutomationProperties.Name="{DynamicResource TopConnect}" ToolTip.Tip="{DynamicResource TopConnect}" IconName="connect-parts-automatically" Classes="menu top-command" IsMomentary="True">
                   <local:CommandToolButton.Flyout>
-                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu">
+                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                       <StackPanel>
                         <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
                           <Grid Background="{DynamicResource ThemeSurface}">
@@ -179,7 +179,7 @@
                 </local:CommandToolButton>
                 <local:CommandToolButton Name="btnCommonCuts" Header="{DynamicResource TopCommon}" AutomationProperties.Name="{DynamicResource TopCommon}" ToolTip.Tip="{DynamicResource TopCommon}" IconName="commoncutbyselection" Classes="menu top-command" IsMomentary="True">
                   <local:CommandToolButton.Flyout>
-                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu">
+                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                       <StackPanel>
                         <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
                           <Grid Background="{DynamicResource ThemeSurface}">
@@ -207,7 +207,7 @@
                 </local:CommandToolButton>
                 <local:CommandToolButton Name="btnRemnantTools" Header="{DynamicResource TopRemnant}" AutomationProperties.Name="{DynamicResource TopRemnant}" ToolTip.Tip="{DynamicResource TopRemnant}" IconName="stockmanagment" Classes="menu top-command" IsMomentary="True">
                   <local:CommandToolButton.Flyout>
-                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu">
+                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                       <StackPanel>
                         <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
                           <Grid Background="{DynamicResource ThemeSurface}">
@@ -233,7 +233,7 @@
               <WrapPanel Orientation="Horizontal">
                 <local:CommandToolButton Name="btnMicroJoints" Header="{DynamicResource TopMicro}" AutomationProperties.Name="{DynamicResource TopMicro}" ToolTip.Tip="{DynamicResource TopMicro}" IconName="micro-joint" Classes="menu top-command" IsMomentary="True">
                   <local:CommandToolButton.Flyout>
-                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu">
+                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                       <StackPanel>
                         <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
                           <Grid Background="{DynamicResource ThemeSurface}">
@@ -279,11 +279,11 @@
                 </local:CommandToolButton>
                 <local:CommandToolButton Name="TopCutOptions" Header="{DynamicResource TopMoreCut}" AutomationProperties.Name="{DynamicResource TopMoreCut}" ToolTip.Tip="{DynamicResource TopMoreCut}" IconName="bevel" Classes="menu top-command" IsMomentary="True">
                   <local:CommandToolButton.Flyout>
-                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu">
+                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                       <StackPanel>
                         <local:CommandToolButton Name="btnLoops" Header="{DynamicResource TopLoops}" AutomationProperties.Name="{DynamicResource TopLoops}" ToolTip.Tip="{DynamicResource TopLoops}" IconName="roundcorner" Classes="menu top-command" IsMomentary="True">
                           <local:CommandToolButton.Flyout>
-                            <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu">
+                            <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                               <StackPanel>
                                 <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
                                   <Grid Background="{DynamicResource ThemeSurface}">
@@ -305,7 +305,7 @@
                         </local:CommandToolButton>
                         <local:CommandToolButton Name="btnBevelOperations" Header="{DynamicResource TopBevel}" AutomationProperties.Name="{DynamicResource TopBevel}" ToolTip.Tip="{DynamicResource TopBevel}" IconName="bevel" Classes="menu top-command" IsMomentary="True">
                           <local:CommandToolButton.Flyout>
-                            <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu">
+                            <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                               <StackPanel>
                                 <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
                                   <Grid Background="{DynamicResource ThemeSurface}">
@@ -360,7 +360,7 @@
             </HeaderedContentControl>
             <local:CommandToolButton Name="TopCamManagement" Header="{DynamicResource TopManagement}" Margin="7,2,7,0" AutomationProperties.Name="{DynamicResource TopManagement}" ToolTip.Tip="{DynamicResource TopManagement}" IconName="database" Classes="menu top-command" IsMomentary="True">
               <local:CommandToolButton.Flyout>
-                <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu">
+                <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                   <StackPanel>
                     <local:CommandToolButton Name="btnStockManagment" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" Header="{DynamicResource Stockmanagment}" ToolTip.Tip="{DynamicResource Stockmanagment}" IconName="stockmanagment" IsMomentary="True"/>
                     <local:CommandToolButton Name="btnMaterialMgmt" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" Header="{DynamicResource MaterialManagement}" ToolTip.Tip="{DynamicResource MaterialManagement}" IconName="database" IsMomentary="True"/>

@@ -431,7 +431,7 @@ public class SheetHelper
 
 	private static void RefreshSheetRulers(WPFCamCanvas canvas)
 	{
-		canvas.Dispatcher.EnsureUIThreadSync(() =>
+		Avalonia.Threading.Dispatcher.UIThread.EnsureUIThreadSync(() =>
 		{
 			if (canvas.DirectXCanvas is WPFCamCanvasDirect2D camSurface)
 			{

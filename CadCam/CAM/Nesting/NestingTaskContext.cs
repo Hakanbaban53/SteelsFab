@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Windows.Threading;
+using Avalonia.Threading;
 using SteelsCAM.CadCam.Command;
 
 namespace SteelsCAM.CadCam.CAM.Nesting;
@@ -500,7 +500,7 @@ public class NestingTaskContext
 		}
 	}
 
-	public void ReportProgressUsingDispatcher(Dispatcher dispatcher_0, double double_0, string string_0, string string_1)
+	internal void ReportProgressUsingDispatcher(double double_0, string string_0, string string_1)
 	{
 		if (Debugger.IsAttached && double_0 > 100.0)
 		{
@@ -508,7 +508,7 @@ public class NestingTaskContext
 		}
 		if (!(double_0 > 100.0))
 		{
-			dispatcher_0.EnsureUIThread(() =>
+			Dispatcher.UIThread.EnsureUIThread(() =>
 			{
 				method_10(double_0, string_0, string_1);
 			});

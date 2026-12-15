@@ -128,10 +128,7 @@ public class TextMarkTool : IDrawObject
 		}
 		set
 		{
-			Application.Current.Dispatcher.EnsureUIThread(() =>
-			{
-				_markingShapesGeometry = value;
-			});
+			Avalonia.Threading.Dispatcher.UIThread.EnsureUIThread(() => _markingShapesGeometry = value);
 		}
 	}
 

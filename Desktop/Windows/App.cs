@@ -1,221 +1,160 @@
 using System;
-using System.CodeDom.Compiler;
-using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Forms;
-using System.Windows.Threading;
-using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CommonResources;
 using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
+using Avalonia.Threading;
+using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.Desktop;
 
-public class App : System.Windows.Application
+public sealed class App : Application
 {
-	[CompilerGenerated]
-	private sealed class Class175
-	{
-		public string string_0;
+	private Mutex instanceMutex;
+	private System.Windows.Application legacyApplication;
 
-		public bool method_0(string string_1)
+	[STAThread]
+	public static int Main(string[] args)
+	{
+		AppDomain.CurrentDomain.UnhandledException += (_, e) => ExceptionHelper.LogError(e.ExceptionObject as Exception);
+		TaskScheduler.UnobservedTaskException += (_, e) => ExceptionHelper.LogError(e.Exception);
+		System.Windows.Forms.Application.EnableVisualStyles();
+		System.Windows.Forms.Application.SetCompatibleTextRenderingDefault(false);
+
+		try
 		{
-			return string_1.EndsWith(string_0);
+			return AppBuilder.Configure<App>().UsePlatformDetect()
+				.StartWithClassicDesktopLifetime(args, ShutdownMode.OnExplicitShutdown);
+		}
+		catch (Exception exception)
+		{
+			ExceptionHelper.LogError(exception);
+			return 1;
 		}
 	}
 
-	private static Mutex mutex_0;
-
-	[CompilerGenerated]
-	private static Func<StockSheetInfo, StockSheetInfo> func_0;
-
-	public App()
+	public override void Initialize()
 	{
-		DispatcherUnhandledException += App_DispatcherUnhandledException;
-		AppDomain.CurrentDomain.UnhandledException += method_1;
-		TaskScheduler.UnobservedTaskException += method_0;
-	}
-
-	protected override void OnExit(ExitEventArgs e)
-	{
-		mutex_0.Close();
-		ApplicationExtensions.DeleteInstanceBaseDirectory();
-		base.OnExit(e);
-	}
-
-	protected override void OnStartup(StartupEventArgs e)
-	{
-		ProtoBufInitializer.Init();
-		method_4(e.Args);
-		CommonConstants.Initialize();
-		Configuration.ValidateConfiguration();
-		method_3();
-		AppDomain.CurrentDomain.AssemblyResolve += smethod_0;
-		mutex_0 = new Mutex(initiallyOwned: false, ApplicationExtensions.GetInstanceBaseDirectoryNameOnly());
-		AppTheme.Initialize(this);
-		InitializeAvalonia();
-		base.OnStartup(e);
-	}
-
-	internal static void InitializeAvalonia()
-	{
-		if (Avalonia.Application.Current != null)
-			return;
-
-		AppBuilder.Configure<Avalonia.Application>().UsePlatformDetect().SetupWithoutStarting();
-		var application = Avalonia.Application.Current;
-		void ApplyTheme() => application.RequestedThemeVariant = AppTheme.IsDark ? ThemeVariant.Dark : ThemeVariant.Light;
-		ApplyTheme();
-		AppTheme.Changed += (_, _) => ApplyTheme();
-		application.Styles.Add(new FluentTheme());
+		Styles.Add(new FluentTheme());
 		var colorPickerTheme = new Uri("avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml");
-		application.Styles.Add(new StyleInclude(colorPickerTheme) { Source = colorPickerTheme });
-		application.Styles.Add(new StyleInclude(new Uri("avares://" + typeof(App).Assembly.GetName().Name + "/"))
+		Styles.Add(new StyleInclude(colorPickerTheme) { Source = colorPickerTheme });
+		Styles.Add(new StyleInclude(new Uri("avares://" + typeof(App).Assembly.GetName().Name + "/"))
 		{
 			Source = new Uri("Appearance/Controls.axaml", UriKind.Relative)
 		});
 	}
 
-	private void method_0(object sender, UnobservedTaskExceptionEventArgs e)
+	public override void OnFrameworkInitializationCompleted()
 	{
-		method_2(e.Exception);
+		base.OnFrameworkInitializationCompleted();
+		if (ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop)
+			return;
+
+		Dispatcher.UIThread.UnhandledException += (_, e) => ExceptionHelper.LogError(e.Exception);
+		desktop.Exit += OnExit;
+		var splash = new StartupSplash();
+		splash.Show();
+		Dispatcher.UIThread.Post(() => OpenMainWindow(desktop, splash), DispatcherPriority.Background);
 	}
 
-	private void method_1(object sender, UnhandledExceptionEventArgs e)
+	private void OpenMainWindow(IClassicDesktopStyleApplicationLifetime desktop, StartupSplash splash)
 	{
-		method_2(e.ExceptionObject as Exception);
-	}
+		try
+		{
+			ProtoBufInitializer.Init();
+			CommonConstants.Initialize();
+			Configuration.ValidateConfiguration();
+			SetStartupCulture();
+			AppDomain.CurrentDomain.AssemblyResolve += ResolveEmbeddedAssembly;
+			instanceMutex = new Mutex(initiallyOwned: false, ApplicationExtensions.GetInstanceBaseDirectoryNameOnly());
 
-	private void method_2(Exception exception_0)
-	{
-		ExceptionHelper.LogError(exception_0);
-	}
+			legacyApplication = new System.Windows.Application { ShutdownMode = System.Windows.ShutdownMode.OnExplicitShutdown };
+			legacyApplication.DispatcherUnhandledException += (_, e) => ExceptionHelper.LogError(e.Exception);
+			AppTheme.Initialize(legacyApplication);
+			ApplyTheme();
+			AppTheme.Changed += OnThemeChanged;
 
-	private void App_DispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
-	{
-		ExceptionHelper.LogError(e.Exception);
-	}
+			string path = desktop.Args?.FirstOrDefault();
+			if (Uri.TryCreate(Environment.GetEnvironmentVariable("ClickOnce_ActivationUri"), UriKind.Absolute, out Uri activationUri))
+				path = activationUri.LocalPath;
 
-	private void method_3()
-	{
-		System.Windows.Forms.Application.CurrentCulture = new CultureInfo("en-US");
-		Thread.CurrentThread.CurrentCulture = new CultureInfo("en-US");
-		switch (Configuration.GetConfiguration().CurrentLanguage)
-		{
-		case CommonEnums.eLanguare.English:
-		{
-			CultureInfo cultureInfo6 = new CultureInfo("en-US");
-			Thread.CurrentThread.CurrentUICulture = cultureInfo6;
-			System.Windows.Forms.Application.CurrentInputLanguage = InputLanguage.FromCulture(cultureInfo6);
-			break;
+			var window = new MainWindowV5(path);
+			ApplicationExtensions.BaseOwner = window;
+			desktop.MainWindow = window;
+			desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
+			window.Show();
 		}
-		case CommonEnums.eLanguare.Turkey:
+		catch (Exception exception)
 		{
-			CultureInfo cultureInfo5 = new CultureInfo("tr-TR");
-			Thread.CurrentThread.CurrentUICulture = cultureInfo5;
-			System.Windows.Forms.Application.CurrentInputLanguage = InputLanguage.FromCulture(cultureInfo5);
-			break;
+			ExceptionHelper.LogError(exception);
+			desktop.Shutdown(1);
 		}
-		case CommonEnums.eLanguare.Russian:
+		finally
 		{
-			CultureInfo cultureInfo4 = new CultureInfo("ru-RU");
-			Thread.CurrentThread.CurrentUICulture = cultureInfo4;
-			System.Windows.Forms.Application.CurrentInputLanguage = InputLanguage.FromCulture(cultureInfo4);
-			break;
-		}
-		case CommonEnums.eLanguare.Hungarian:
-		{
-			CultureInfo cultureInfo3 = new CultureInfo("hu-HU");
-			Thread.CurrentThread.CurrentUICulture = cultureInfo3;
-			System.Windows.Forms.Application.CurrentInputLanguage = InputLanguage.FromCulture(cultureInfo3);
-			break;
-		}
-		case CommonEnums.eLanguare.Polish:
-		{
-			CultureInfo cultureInfo2 = new CultureInfo("pl-PL");
-			Thread.CurrentThread.CurrentUICulture = cultureInfo2;
-			System.Windows.Forms.Application.CurrentInputLanguage = InputLanguage.FromCulture(cultureInfo2);
-			break;
-		}
-		case CommonEnums.eLanguare.Arabic:
-		{
-			CultureInfo cultureInfo = new CultureInfo("ar-AE");
-			Thread.CurrentThread.CurrentUICulture = cultureInfo;
-			System.Windows.Forms.Application.CurrentInputLanguage = InputLanguage.FromCulture(cultureInfo);
-			break;
-		}
+			if (splash.IsVisible)
+				splash.Close();
 		}
 	}
 
-	private void method_4(string[] string_0)
+	private void OnExit(object sender, ControlledApplicationLifetimeExitEventArgs e)
 	{
-		if (string_0 != null && string_0.Count() > 0)
+		AppTheme.Changed -= OnThemeChanged;
+		AppDomain.CurrentDomain.AssemblyResolve -= ResolveEmbeddedAssembly;
+		legacyApplication?.Shutdown();
+		if (instanceMutex != null)
 		{
-			Properties["ArbitraryArgName"] = string_0[0];
+			instanceMutex.Dispose();
+			ApplicationExtensions.DeleteInstanceBaseDirectory();
 		}
-		if (Uri.TryCreate(Environment.GetEnvironmentVariable("ClickOnce_ActivationUri"), UriKind.Absolute, out Uri activationUri))
-			Properties["ArbitraryArgName"] = activationUri.LocalPath;
 	}
 
-	private static Assembly smethod_0(object object_0, ResolveEventArgs resolveEventArgs_0)
+	private void OnThemeChanged(object sender, EventArgs e) => ApplyTheme();
+
+	private void ApplyTheme() => RequestedThemeVariant = AppTheme.IsDark ? ThemeVariant.Dark : ThemeVariant.Light;
+
+	private static void SetStartupCulture()
 	{
-		int num = resolveEventArgs_0.Name.IndexOf(',');
-		string text = ((num > -1) ? resolveEventArgs_0.Name.Substring(0, num) : resolveEventArgs_0.Name);
-		string string_0 = text + ".dll";
-		Assembly assembly = Assembly.GetAssembly(typeof(SteelsCAM.CommonResources.CommonResources));
-		string text2 = assembly.GetManifestResourceNames().FirstOrDefault((string text3) => text3.EndsWith(string_0));
-		if (!string.IsNullOrEmpty(text2))
+		CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
+		string language = Configuration.GetConfiguration().CurrentLanguage switch
 		{
-			using Stream stream = assembly.GetManifestResourceStream(text2);
-			if (stream != null)
-			{
-				using var reader = new BinaryReader(stream);
-				int length = checked((int)stream.Length);
-				byte[] array = reader.ReadBytes(length);
-				if (array.Length != length)
-				{
-					throw new EndOfStreamException($"Incomplete embedded assembly: {text2}");
-				}
-				return Assembly.Load(array);
-			}
+			CommonEnums.eLanguare.English => "en-US",
+			CommonEnums.eLanguare.Turkey => "tr-TR",
+			CommonEnums.eLanguare.Russian => "ru-RU",
+			CommonEnums.eLanguare.Hungarian => "hu-HU",
+			CommonEnums.eLanguare.Polish => "pl-PL",
+			CommonEnums.eLanguare.Arabic => "ar-AE",
+			_ => null
+		};
+		if (language != null)
+		{
+			CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+			System.Windows.Forms.Application.CurrentInputLanguage = System.Windows.Forms.InputLanguage.FromCulture(CultureInfo.CurrentUICulture);
 		}
-		return null;
 	}
 
-	[DebuggerNonUserCode]
-	[GeneratedCode("PresentationBuildTasks", "4.0.0.0")]
-	public void InitializeComponent()
+	private static Assembly ResolveEmbeddedAssembly(object sender, ResolveEventArgs args)
 	{
-		StartupUri = new Uri("MainWindowV5.xaml", UriKind.Relative);
-	}
+		string dllName = new AssemblyName(args.Name).Name + ".dll";
+		Assembly assembly = typeof(SteelsCAM.CommonResources.CommonResources).Assembly;
+		string resource = assembly.GetManifestResourceNames().FirstOrDefault(name => name.EndsWith(dllName));
+		if (string.IsNullOrEmpty(resource))
+			return null;
 
-	[GeneratedCode("PresentationBuildTasks", "4.0.0.0")]
-	[STAThread]
-	[DebuggerNonUserCode]
-	public static void Main()
-	{
-		System.Windows.Forms.Application.EnableVisualStyles();
-		System.Windows.Forms.Application.SetCompatibleTextRenderingDefault(false);
-		SplashScreen splashScreen = new SplashScreen("images/product-splash.jpg");
-		splashScreen.Show(autoClose: true);
-		App app = new App();
-		app.InitializeComponent();
-		app.Run();
-	}
+		using Stream stream = assembly.GetManifestResourceStream(resource);
+		if (stream == null)
+			return null;
 
-	[CompilerGenerated]
-	private static StockSheetInfo smethod_1(StockSheetInfo stockSheetInfo_0)
-	{
-		return stockSheetInfo_0.Clone() as StockSheetInfo;
+		byte[] bytes = new byte[checked((int)stream.Length)];
+		stream.ReadExactly(bytes);
+		return Assembly.Load(bytes);
 	}
 }

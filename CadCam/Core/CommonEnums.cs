@@ -785,7 +785,27 @@ public class CommonEnums
 		OkCancel,
 		YesNo,
 		ContinueCancel,
-		DoNotShowAgainOk
+		DoNotShowAgainOk,
+		Ok,
+		YesNoCancel
+	}
+
+	public enum MessageBoxResult
+	{
+		None,
+		Ok,
+		Yes,
+		No,
+		Cancel
+	}
+
+	public enum MessageBoxIcon
+	{
+		None,
+		Information,
+		Question,
+		Warning,
+		Error
 	}
 
 	public enum DrawingObjectCollectionType

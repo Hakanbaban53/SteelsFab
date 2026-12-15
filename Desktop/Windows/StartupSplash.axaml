@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:product="using:SteelsCAM.Data"
+        x:Class="SteelsCAM.Desktop.StartupSplash"
+        Title="{x:Static product:ProductIdentity.Name}" WindowStartupLocation="CenterScreen"
+        Width="940" Height="400" CanResize="False" ShowInTaskbar="False" WindowDecorations="None">
+  <Canvas>
+    <Image Source="/Assets/startup-splash.jpg" Width="940" Height="400" Stretch="Fill" />
+    <Rectangle Canvas.Left="49" Canvas.Top="142" Width="36" Height="2" Fill="#DB954D" />
+    <Viewbox Canvas.Left="49" Canvas.Top="160" MaxWidth="340" StretchDirection="DownOnly">
+      <TextBlock Text="{x:Static product:ProductIdentity.Name}" FontFamily="Segoe UI" FontWeight="SemiBold"
+                 FontSize="47" Foreground="#FAF0E3" />
+    </Viewbox>
+    <TextBlock Canvas.Left="49" Canvas.Top="229" Text="{x:Static product:ProductIdentity.Version}"
+               FontFamily="Segoe UI" FontSize="17" Foreground="#DAC5AD" />
+  </Canvas>
+</Window>

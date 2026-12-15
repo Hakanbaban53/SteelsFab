@@ -61,7 +61,7 @@ public partial class FrmDeleteBevelInputDialog : Window
 			double kerf = bevelVGroove2.GetKerf(BevelCuttingType.Top, configuration.CuttingOffset, configuration.BevelSetting.CuttingAmperage, configuration.BevelSetting.WorkDistance, configuration, out cuttingSpeed);
 			if (kerf < 0.0)
 			{
-				NativeDialogs.Show(TryGetPlatformHandle().Handle, CommonFunction.GetUIMessage("TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"),
+				DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"),
 					CommonFunction.GetUIMessage("BEVEL"), WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Exclamation);
 				return;
 			}
@@ -71,7 +71,7 @@ public partial class FrmDeleteBevelInputDialog : Window
 			double kerf2 = bevelVGroove2.GetKerf(BevelCuttingType.Bottom, configuration.CuttingOffset, configuration.BevelSetting.CuttingAmperage, configuration.BevelSetting.WorkDistance, configuration, out cuttingSpeed);
 			if (kerf2 < 0.0)
 			{
-				NativeDialogs.Show(TryGetPlatformHandle().Handle, CommonFunction.GetUIMessage("BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"),
+				DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"),
 					CommonFunction.GetUIMessage("BEVEL"), WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Exclamation);
 				return;
 			}

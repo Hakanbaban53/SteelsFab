@@ -3,8 +3,6 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.Layout;
-using Avalonia.VisualTree;
 using SteelsCAM.CadCam.WPFCanvas;
 
 namespace SteelsCAM.Desktop;
@@ -19,11 +17,7 @@ public partial class CamWorkspacePanel : UserControl
 		InitializeComponent();
 		partSortMenu = (ContextMenu)Resources["CamPartSortMenu"];
 		tabCam.SelectionChanged += tabCam_SelectionChanged;
-		CamPanelDisclosure.IsCheckedChanged += (_, _) =>
-		{
-			Classes.Set("collapsed", !IsExpanded);
-			LayoutChanged?.Invoke();
-		};
+		CamPanelDisclosure.IsCheckedChanged += (_, _) => Classes.Set("collapsed", !IsExpanded);
 		foreach (var tab in new[] { tabParts, tabSheets })
 		{
 			tab.AddHandler(PointerPressedEvent, CamPanelTab_PointerPressed, RoutingStrategies.Tunnel);
@@ -33,7 +27,6 @@ public partial class CamWorkspacePanel : UserControl
 		camPartStrip.SortRequested += () => OpenPartSortMenu(camPartStrip, PlacementMode.Pointer);
 	}
 
-	internal event Action LayoutChanged;
 	internal event Action AddPartRequested;
 	internal event Action AddSheetRequested;
 	internal event Action DeleteSheetRequested;
@@ -60,10 +53,7 @@ public partial class CamWorkspacePanel : UserControl
 
 	internal void SetCompact(bool compact)
 	{
-		if (Classes.Contains("compact") == compact)
-			return;
 		Classes.Set("compact", compact);
-		LayoutChanged?.Invoke();
 	}
 
 	internal void SetPartsEmpty(bool empty)
@@ -88,14 +78,6 @@ public partial class CamWorkspacePanel : UserControl
 		CamPartsTools.IsVisible = showParts;
 		CamSheetsTools.IsVisible = !showParts;
 		PART_SelectedContentHost.Height = showParts && partsEmpty ? 68 : 112;
-		// The WPF host can measure this panel before Avalonia finishes its layout pass.
-		for (Layoutable ancestor = PART_SelectedContentHost; ancestor != null; ancestor = ancestor.GetVisualParent() as Layoutable)
-		{
-			ancestor.InvalidateMeasure();
-			if (ReferenceEquals(ancestor, this))
-				break;
-		}
-		LayoutChanged?.Invoke();
 	}
 
 	private void CamPanelTab_PointerPressed(object sender, PointerPressedEventArgs e)

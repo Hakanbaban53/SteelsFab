@@ -615,10 +615,7 @@ public partial class CAMShapeTool : IDrawObject
 		}
 		set
 		{
-			System.Windows.Application.Current.Dispatcher.EnsureUIThread(() =>
-			{
-				_closeShapesGeometry = value;
-			});
+			Avalonia.Threading.Dispatcher.UIThread.EnsureUIThread(() => _closeShapesGeometry = value);
 		}
 	}
 

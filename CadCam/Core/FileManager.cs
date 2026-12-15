@@ -268,7 +268,7 @@ public class FileManager
 	}
 
 	public static string SelectWindowsFile(params CommonEnums.FileExtension[] types) =>
-		SelectWindowsFile(ApplicationExtensions.BaseOwner, types);
+		SelectWindowsFile(null, types);
 
 	internal static string SelectWindowsFile(Window owner, params CommonEnums.FileExtension[] types)
 	{
@@ -310,7 +310,7 @@ public class FileManager
 	public static string SelectWindowsSaveFile(string initialDirectory, string fileName, params CommonEnums.FileExtension[] types)
 	{
 		var dialog = CreateWindowsSaveDialog(initialDirectory, fileName, types);
-		if (!ShowWindowsDialog(dialog, ApplicationExtensions.BaseOwner))
+		if (!ShowWindowsDialog(dialog, null))
 		{
 			return null;
 		}

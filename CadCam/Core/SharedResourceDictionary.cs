@@ -51,7 +51,7 @@ public class SharedResourceDictionary : ResourceDictionary
 			? CultureInfo.InvariantCulture
 			: CultureInfo.GetCultureInfo(name[1] == "ar-ar" ? "ar-AE" : name[1]);
 		var strings = LocalizedText.GetSection("Wpf." + section, culture);
-		if (section is "addstandardpart" or "mainwindow" or "ucoptiondialog")
+		if (section is "addstandardpart" or "ucoptiondialog")
 		{
 			base.Source = new Uri(path.Substring(0, path.LastIndexOf('/') + 1) + "layout.xaml");
 		}

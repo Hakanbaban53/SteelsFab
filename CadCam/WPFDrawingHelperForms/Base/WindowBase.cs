@@ -52,7 +52,8 @@ public class WindowBase : Window
 		Closed += WindowBase_Closed;
 		if (!IsInDesignMode)
 		{
-			Owner = ApplicationExtensions.BaseOwner;
+			if (ApplicationExtensions.BaseOwner?.TryGetPlatformHandle() is { } handle)
+				new System.Windows.Interop.WindowInteropHelper(this).Owner = handle.Handle;
 		}
 	}
 

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Printing;
@@ -17,12 +18,15 @@ public class PrintControlFactory
 		return Create(BuildGraphVisual(new PageMediaSize(visualSize.Width, visualSize.Height), visual));
 	}
 
-	public static IPrintControlViewModel Create(DrawingVisual drawingVisual)
+	public static IPrintControlViewModel Create(DrawingVisual drawingVisual) => Create(drawingVisual, IntPtr.Zero);
+
+	public static IPrintControlViewModel Create(DrawingVisual drawingVisual, IntPtr ownerHandle)
 	{
 		UnityContainer unityContainer = new UnityContainer();
 		PrintEngineModule.Initialize(unityContainer);
 		PrintControlViewModel printControlViewModel = (PrintControlViewModel)unityContainer.Resolve<IPrintControlViewModel>();
 		printControlViewModel.DrawingVisual = drawingVisual;
+		printControlViewModel.PreviewOwnerHandle = ownerHandle;
 		return printControlViewModel;
 	}
 

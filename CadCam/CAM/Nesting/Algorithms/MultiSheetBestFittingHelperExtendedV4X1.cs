@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-using System.Windows.Threading;
+using Avalonia.Threading;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
@@ -465,17 +465,10 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 										wPFCamCanvas.CurrentSheetName = method_7(wPFCamCanvas);
 										return new List<CAMShapeTool>();
 									}
-									if (!wPFCamCanvas.CheckAccess())
-									{
-										wPFCamCanvas.Dispatcher.Invoke(DispatcherPriority.Send, (Action)(() =>
-										{
-											Common.ShowMessage(CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
-										}));
-									}
-									else
+									Dispatcher.UIThread.Invoke(() =>
 									{
 										Common.ShowMessage(CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET"), CommonFunction.GetUIMessage("OUT_OF_SHEET"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
-									}
+									});
 									wPFCamCanvas.isManualNesting = true;
 									return new List<CAMShapeTool>();
 								}
@@ -1049,7 +1042,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 											wPFCamCanvas.CurrentSheetName = method_7(wPFCamCanvas);
 											return new List<CAMShapeTool>();
 										}
-										wPFCamCanvas.Dispatcher.EnsureUIThread(() =>
+										Dispatcher.UIThread.EnsureUIThread(() =>
 										{
 											Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.UseLargerSheet"), SteelsCAM.Localization.LocalizedText.Get("Cam.OutOfSheet"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
 										});

@@ -32,9 +32,9 @@ public static class ApplicationExtensions
 	private static string string_5 = string.Empty;
 
 	[CompilerGenerated]
-	private static Window window_0;
+	private static Avalonia.Controls.Window window_0;
 
-	public static Window BaseOwner
+	public static Avalonia.Controls.Window BaseOwner
 	{
 		[CompilerGenerated]
 		get

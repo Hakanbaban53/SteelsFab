@@ -46,7 +46,7 @@ public partial class FrmStockSheetSelection : Window
 	private string TextFor(string key) => (string)Resources[key];
 
 	private DialogResult ShowMessage(string message, string title, MessageBoxButtons buttons, MessageBoxIcon icon) =>
-		NativeDialogs.Show(TryGetPlatformHandle().Handle, message, title, buttons, icon);
+		DialogHelper.ShowMessage(this, message, title, buttons, icon);
 
 	private void ThemeChanged(object sender, EventArgs args) => RefreshPreview();
 

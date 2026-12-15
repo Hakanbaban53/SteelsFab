@@ -11,6 +11,7 @@ using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Forms;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Shapes;
 using System.Windows.Threading;
@@ -25,6 +26,8 @@ namespace SteelsCAM.Printing.ViewModels;
 
 public abstract class APrintControlViewModel : AViewModel, IViewModel
 {
+	internal IntPtr PreviewOwnerHandle { get; set; }
+
 	private const bool IsShown = false;
 
 	protected DocumentPaginator Paginator;
@@ -886,6 +889,7 @@ public abstract class APrintControlViewModel : AViewModel, IViewModel
 
 	public void CreatePrintPreviewWindow()
 	{
+		var owner = System.Windows.Application.Current.MainWindow;
 		FullScreenPrintWindow = new Window();
 		FullScreenPrintWindow.Activated += FullScreenPrintWindowActivated;
 		FullScreenPrintWindow.Closing += FullScreenPrintWindowClosing;
@@ -897,7 +901,10 @@ public abstract class APrintControlViewModel : AViewModel, IViewModel
 		FullScreenPrintWindow.WindowStyle = WindowStyle.SingleBorderWindow;
 		FullScreenPrintWindow.Width = 1160;
 		FullScreenPrintWindow.Height = 740;
-		FullScreenPrintWindow.Owner = System.Windows.Application.Current.MainWindow;
+		if (PreviewOwnerHandle != IntPtr.Zero)
+			new WindowInteropHelper(FullScreenPrintWindow).Owner = PreviewOwnerHandle;
+		else if (owner?.IsVisible == true)
+			FullScreenPrintWindow.Owner = owner;
 		FullScreenPrintWindow.Content = View;
 		ApplicationExtention.MainWindow = FullScreenPrintWindow;
 	}

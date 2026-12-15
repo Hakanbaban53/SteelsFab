@@ -93,6 +93,6 @@ public partial class FrmRadiusSlotInputDialog : Window
 	private static double method_2(double angle) => (angle + 360.0) % 360.0;
 
 	private void method_3(string resourceName) =>
-		NativeDialogs.Show(TryGetPlatformHandle().Handle, (string)Resources[resourceName],
+		DialogHelper.ShowMessage(this, (string)Resources[resourceName],
 			CommonFunction.GetUIMessage("INVALID"), WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Exclamation);
 }

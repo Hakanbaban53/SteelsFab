@@ -111,10 +111,7 @@ public class UsedPortionTool : CAMShapeTool, IStaticObject
 		}
 		set
 		{
-			Application.Current.Dispatcher.EnsureUIThread(() =>
-			{
-				_drawShapesGeometry = value;
-			});
+			Avalonia.Threading.Dispatcher.UIThread.EnsureUIThread(() => _drawShapesGeometry = value);
 		}
 	}
 
@@ -130,10 +127,7 @@ public class UsedPortionTool : CAMShapeTool, IStaticObject
 		}
 		set
 		{
-			Application.Current.Dispatcher.EnsureUIThread(() =>
-			{
-				_closeShapesGeometryFrozen = value;
-			});
+			Avalonia.Threading.Dispatcher.UIThread.EnsureUIThread(() => _closeShapesGeometryFrozen = value);
 		}
 	}
 

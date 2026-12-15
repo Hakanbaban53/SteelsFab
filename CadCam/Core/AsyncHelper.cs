@@ -1,10 +1,31 @@
 using System;
 using System.Windows.Threading;
+using AvaloniaDispatcher = Avalonia.Threading.Dispatcher;
+using AvaloniaDispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace SteelsCAM.CadCam;
 
 public static class AsyncHelper
 {
+	internal static void EnsureUIThread(this AvaloniaDispatcher dispatcher, Action action,
+		AvaloniaDispatcherPriority? priority = null)
+	{
+		if (!dispatcher.CheckAccess())
+			dispatcher.Post(action, priority ?? AvaloniaDispatcherPriority.Normal);
+		else if (priority is { } requestedPriority)
+			dispatcher.Invoke(action, requestedPriority);
+		else
+			action();
+	}
+
+	internal static void EnsureUIThreadSync(this AvaloniaDispatcher dispatcher, Action action)
+	{
+		if (dispatcher.CheckAccess())
+			action();
+		else
+			dispatcher.Invoke(action, AvaloniaDispatcherPriority.Background);
+	}
+
 	public static void EnsureUIThread(this Dispatcher dispatcher_0, Action action_0)
 	{
 		if (!dispatcher_0.CheckAccess())

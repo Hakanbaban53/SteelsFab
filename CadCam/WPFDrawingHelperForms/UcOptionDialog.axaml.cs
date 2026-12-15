@@ -1919,18 +1919,11 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 
 	private async Task BrowseSettingsDirectoryAsync(Av.TextBox field, string titleKey, Action save)
 	{
-		var storage = Av.TopLevel.GetTopLevel(displaySettings)?.StorageProvider;
-		if (storage?.CanPickFolder != true)
+		if (Av.TopLevel.GetTopLevel(this) is not Av.Window owner)
 			return;
 
-		using var initial = Directory.Exists(field.Text) ? await storage.TryGetFolderFromPathAsync(field.Text) : null;
-		var folders = await storage.OpenFolderPickerAsync(new FolderPickerOpenOptions
-		{
-			Title = OptionText(titleKey).ToString(),
-			SuggestedStartLocation = initial
-		});
-		using var folder = folders.FirstOrDefault();
-		if (folder?.TryGetLocalPath() is { } path && Directory.Exists(path))
+		var path = await DialogHelper.SelectDirectoryAsync(owner, OptionText(titleKey).ToString(), field.Text);
+		if (Directory.Exists(path))
 		{
 			field.Text = path;
 			save?.Invoke();

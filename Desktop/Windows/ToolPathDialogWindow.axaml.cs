@@ -26,10 +26,10 @@ public partial class ToolPathDialogWindow : Window
 		Close();
 	}
 
-	public static CommonEnums.SheetOperationMode GetSelectedSheetOperationMode(System.Windows.Window owner)
+	public static CommonEnums.SheetOperationMode GetSelectedSheetOperationMode(Window owner)
 	{
 		ToolPathDialogWindow toolPathDialogWindow = new ToolPathDialogWindow();
-		DialogHelper.ShowAvaloniaDialog(owner, toolPathDialogWindow);
+		DialogHelper.ShowOwnedAvaloniaDialog(owner, toolPathDialogWindow);
 		return toolPathDialogWindow.sheetOperationMode_0;
 	}
 }

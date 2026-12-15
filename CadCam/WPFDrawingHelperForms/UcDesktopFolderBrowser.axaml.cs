@@ -47,6 +47,7 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 	public bool ShowFileExplorer { get; set; } = true;
 	public bool ShowPreview { get; set; } = true;
 	public bool AllowFolderOperations { get; set; }
+	public bool AllowFolderDeletion { get; set; } = true;
 	internal System.Windows.Window DialogOwner { get; set; }
 	internal Task PreviewCompletion { get; private set; } = Task.CompletedTask;
 	internal bool PreviewHasDrawing => drawingObjects?.Count > 0;
@@ -81,6 +82,7 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 		}
 		gridSplitter.IsVisible = ShowFileExplorer || ShowPreview;
 		spFolderOperation.IsVisible = AllowFolderOperations;
+		btnDeleteFolder.IsVisible = AllowFolderDeletion;
 	}
 
 	private void RefreshTheme(object sender, EventArgs args)
@@ -91,6 +93,8 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 	}
 
 	public void SetSelectionMode(SelectionMode mode) => wpfFileExplorer.SetSelectionMode(mode);
+
+	internal void FocusPath() => txtPathInfo.Focus();
 
 	private static string FolderText(string key) => LocalizedText.Get("Wpf.ucdesktopfolderbrowser." + key);
 
@@ -337,7 +341,7 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 
 	private void btnDeleteFolder_Click(object sender, RoutedEventArgs e)
 	{
-		if (!TryGetCurrentDirectory(out string directory) || Directory.GetParent(directory) is not { } parent)
+		if (!AllowFolderDeletion || !TryGetCurrentDirectory(out string directory) || Directory.GetParent(directory) is not { } parent)
 			return;
 
 		var answer = ShowMessage(
@@ -380,11 +384,17 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 			return;
 
 		MainTreeView.SelectedItem = node;
+		var menu = new ContextMenu();
 		var create = new MenuItem { Header = FolderText("NewFolder") };
 		create.Click += btnNewFolder_Click;
-		var delete = new MenuItem { Header = FolderText("DeleteFolder") };
-		delete.Click += btnDeleteFolder_Click;
-		new ContextMenu { ItemsSource = new[] { create, delete } }.Open(node);
+		menu.Items.Add(create);
+		if (AllowFolderDeletion)
+		{
+			var delete = new MenuItem { Header = FolderText("DeleteFolder") };
+			delete.Click += btnDeleteFolder_Click;
+			menu.Items.Add(delete);
+		}
+		menu.Open(node);
 		e.Handled = true;
 	}
 

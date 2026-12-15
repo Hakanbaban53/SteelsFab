@@ -69,7 +69,7 @@
                   <local:CommandToolButton Classes="side-command menu more" IsMomentary="True" Name="LeftFileActions" Classes.compact="{Binding #LeftToolsCompact.IsChecked}"
                                          Header="{DynamicResource LeftToolsMore}" AutomationProperties.Name="{DynamicResource LeftToolsMore}" ToolTip.Tip="{DynamicResource LeftToolsMore}">
                     <local:CommandToolButton.Flyout>
-                      <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu">
+                      <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                         <StackPanel MinWidth="156">
                     <local:CommandToolButton Classes="side-command" Name="qabtnSaveAs" IsMomentary="True" HeaderResourceKey="LPB_SaveAs" Header="{DynamicResource LPB_SaveAs}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource SaveAs}" IconName="saveas"  />
                     <local:CommandToolButton Classes="side-command" Name="qabtnPrint" IsMomentary="True" HeaderResourceKey="LPB_Print" Header="{DynamicResource LPB_Print}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource Print}" IconName="printer"  />
@@ -99,7 +99,7 @@
                   <local:CommandToolButton Classes="side-command menu" IsMomentary="True" Name="LeftRotateCam" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" IsVisible="False"
                                          Header="{DynamicResource LPB_RotateShape}" AutomationProperties.Name="{DynamicResource LPB_RotateShape}" ToolTip.Tip="{DynamicResource LPB_RotateShape}" IconName="rotate">
                     <local:CommandToolButton.Flyout>
-                      <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu">
+                      <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                         <StackPanel MinWidth="156">
                     <StackPanel Margin="4">
                       <Label Content="{DynamicResource LeftToolsAngle}" Target="{Binding #LeftCamAngle}" Padding="2,0,2,3" Foreground="{DynamicResource ThemeText}" />
@@ -118,7 +118,7 @@
                   <local:CommandToolButton Classes="side-command menu" IsMomentary="True" Name="LeftMirrorCam" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" IsVisible="False"
                                          Header="{DynamicResource LPB_Mirror}" AutomationProperties.Name="{DynamicResource LPB_Mirror}" ToolTip.Tip="{DynamicResource LPB_Mirror}" IconName="mirror-v">
                     <local:CommandToolButton.Flyout>
-                      <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu">
+                      <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                         <StackPanel MinWidth="156">
                     <local:CommandToolButton Classes="side-command" Name="qabtnHMirror" IsMomentary="True" Header="{DynamicResource LPB_MirrorHorizontal}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource MirrorHorizontal}" IconName="mirror-h"  />
                     <local:CommandToolButton Classes="side-command" Name="qabtnVMirror" IsMomentary="True" Header="{DynamicResource LPB_MirrorVertical}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource MirrorVertical}" IconName="mirror-v"  />
@@ -130,7 +130,7 @@
                   <local:CommandToolButton Classes="side-command menu" IsMomentary="True" Name="LeftDimensions" Classes.compact="{Binding #LeftToolsCompact.IsChecked}"
                                          Header="{DynamicResource LPB_Dimensions}" AutomationProperties.Name="{DynamicResource LPB_Dimensions}" ToolTip.Tip="{DynamicResource LPB_Dimensions}" IconName="dimensions">
                     <local:CommandToolButton.Flyout>
-                      <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu">
+                      <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                         <StackPanel MinWidth="156">
                     <local:CommandToolButton Classes="side-command" Name="qabtnSmartDimension" HeaderResourceKey="LPB_SmartDimension" Header="{DynamicResource LPB_SmartDimension}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource SmartDimension}" IconName="smart-dimensions"  />
                     <local:CommandToolButton Classes="side-command" Name="qabtnLinearDimension" Header="{DynamicResource LPB_LinearDimension}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource LinearDimension}" IconName="linear-dimension"  />
@@ -163,7 +163,7 @@
                   <local:CommandToolButton Classes="side-command menu" IsMomentary="True" Name="LeftCutEdge" Classes.compact="{Binding #LeftToolsCompact.IsChecked}"
                                          Header="{DynamicResource LeftToolsEdge}" AutomationProperties.Name="{DynamicResource LeftToolsEdge}" ToolTip.Tip="{DynamicResource LeftToolsEdge}" IconName="cut-edge">
                     <local:CommandToolButton.Flyout>
-                      <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu">
+                      <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                         <StackPanel MinWidth="156">
                     <local:CommandToolButton Classes="side-command" Name="btnCutEdge" Header="{DynamicResource LPB_CutEdge}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource LPB_CutEdge}" IconName="cut-edge"  />
                     <local:CommandToolButton Classes="side-command" Name="btnNotCutEdge" Header="{DynamicResource LPB_NotCutEdge}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource LPB_NotCutEdge}" IconName="not-cut-edge"  />
@@ -195,7 +195,7 @@
                                    Classes="bottom-command more" IsMomentary="True"
                                    AutomationProperties.Name="{DynamicResource LeftToolsCaption}">
             <local:CommandToolButton.Flyout>
-              <Flyout Placement="Top" FlyoutPresenterClasses="command-menu">
+              <Flyout Placement="Top" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                 <ContentControl Name="BottomPopupHost" HorizontalContentAlignment="Stretch" />
               </Flyout>
             </local:CommandToolButton.Flyout>

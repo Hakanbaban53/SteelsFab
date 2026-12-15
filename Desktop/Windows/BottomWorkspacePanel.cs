@@ -1,9 +1,10 @@
 using System;
 using System.Globalization;
 using System.Windows;
-using System.Windows.Data;
+using Avalonia;
 using Avalonia.Input;
 using Avalonia.Platform.Storage;
+using Avalonia.Threading;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Directx2D;
 using AvaloniaDragDrop = Avalonia.Input.DragDrop;
@@ -12,38 +13,16 @@ namespace SteelsCAM.Desktop;
 
 public partial class MainWindowV5
 {
-	private static readonly DependencyPropertyKey IsCompactBottomPanelPropertyKey =
-		DependencyProperty.RegisterReadOnly(nameof(IsCompactBottomPanel), typeof(bool), typeof(MainWindowV5), new PropertyMetadata(false));
-
-	public static readonly DependencyProperty IsCompactBottomPanelProperty = IsCompactBottomPanelPropertyKey.DependencyProperty;
-
-	public bool IsCompactBottomPanel => (bool)GetValue(IsCompactBottomPanelProperty);
-
-	private static readonly DependencyPropertyKey IsNarrowBottomPanelPropertyKey =
-		DependencyProperty.RegisterReadOnly(nameof(IsNarrowBottomPanel), typeof(bool), typeof(MainWindowV5), new PropertyMetadata(false));
-
-	public static readonly DependencyProperty IsNarrowBottomPanelProperty = IsNarrowBottomPanelPropertyKey.DependencyProperty;
-
-	public bool IsNarrowBottomPanel => (bool)GetValue(IsNarrowBottomPanelProperty);
-
-	public static readonly DependencyProperty CamPartsCountProperty =
-		DependencyProperty.Register(nameof(CamPartsCount), typeof(int), typeof(MainWindowV5),
-			new PropertyMetadata(0, (owner, _) => ((MainWindowV5)owner).OnCamPartsCountChanged()));
-
-	public int CamPartsCount => (int)GetValue(CamPartsCountProperty);
-
-	public static readonly DependencyProperty CamSheetsCountProperty =
-		DependencyProperty.Register(nameof(CamSheetsCount), typeof(int), typeof(MainWindowV5),
-		new PropertyMetadata(0, (owner, _) => ((MainWindowV5)owner).method_0(nameof(CamSheetsCount))));
-
-	public int CamSheetsCount => (int)GetValue(CamSheetsCountProperty);
+	public bool IsCompactBottomPanel { get; private set; }
+	public bool IsNarrowBottomPanel { get; private set; }
+	public int CamPartsCount => camCanvas.ActivePartsCollection.Count;
+	public int CamSheetsCount => pnlMultiSheet?.Children.Count ?? 0;
 
 	public bool PartSortingAvailable => CamPartsCount > 1;
 
 	private bool wideCamPanelExpanded = true;
 	private bool narrowCamPanelExpanded;
 	private DrawingStatusBar drawingStatusBar;
-	private WpfAvaloniaHost drawingStatusHost;
 	private CamWorkspacePanel camWorkspacePanel;
 	private CamPartStrip camPartStrip;
 	private CamSheetStrip camSheetStrip;
@@ -56,14 +35,15 @@ public partial class MainWindowV5
 		camSheetStrip = camWorkspacePanel.Sheets;
 		pnlMultiSheet = camSheetStrip.SheetCards;
 		camPartStrip.SetParts(camCanvas.ActivePartsCollection);
-		var host = new WpfAvaloniaHost(camWorkspacePanel, sizeToContent: true, acceptsDrop: true);
-		camWorkspacePanelHost.Child = host;
-		camWorkspacePanel.LayoutChanged += host.InvalidateMeasure;
-		camCanvas.ActivePartsCollection.CollectionChanged += (_, _) =>
+		drawingSurface.CamTools.Content = camWorkspacePanel;
+		camCanvas.ActivePartsCollection.CollectionChanged += (_, _) => Dispatcher.UIThread.EnsureUIThread(() =>
+		{
 			camWorkspacePanel.SetPartsEmpty(camCanvas.ActivePartsCollection.Count == 0);
+			OnCamPartsCountChanged();
+		});
 		camWorkspacePanel.SetPartsEmpty(camCanvas.ActivePartsCollection.Count == 0);
 
-		void Run(RoutedEventHandler command) => Dispatcher.BeginInvoke(new Action(() => command(this, new RoutedEventArgs())));
+		void Run(RoutedEventHandler command) => Dispatcher.UIThread.Post(() => command(this, new RoutedEventArgs()), DispatcherPriority.Normal);
 		camWorkspacePanel.AddPartRequested += () => Run(btnAddPart_Click);
 		camWorkspacePanel.AddSheetRequested += () => Run(CamAddSheet_Click);
 		camWorkspacePanel.DeleteSheetRequested += () => Run(method_69);
@@ -76,9 +56,8 @@ public partial class MainWindowV5
 
 		camPartStrip.PartSelected += method_49;
 		camPartStrip.PartDeleted += method_50;
-		camPartStrip.EditPartRequested += dialog => DialogHelper.ShowAvaloniaDialog(this, dialog);
-		ConnectCamFileDrops(camWorkspacePanel);
-		pnlMultiSheet.Children.CollectionChanged += (_, _) => SetValue(CamSheetsCountProperty, pnlMultiSheet.Children.Count);
+		camPartStrip.EditPartRequested += dialog => DialogHelper.ShowOwnedAvaloniaDialog(this, dialog);
+		pnlMultiSheet.Children.CollectionChanged += (_, _) => method_0(nameof(CamSheetsCount));
 	}
 
 	private void OnCamPartsCountChanged()
@@ -87,17 +66,17 @@ public partial class MainWindowV5
 		method_0(nameof(PartSortingAvailable));
 	}
 
-	private void ConnectCamFileDrops(Avalonia.Controls.Control strip)
+	private void ConnectWorkspaceFileDrops(Avalonia.Controls.Control workspace)
 	{
-		static void OnDragOver(object sender, Avalonia.Input.DragEventArgs e) =>
-			e.DragEffects = e.DataTransfer.Contains(Avalonia.Input.DataFormat.File)
+		void OnDragOver(object sender, Avalonia.Input.DragEventArgs e) =>
+			e.DragEffects = !IsPipeWorkspaceSelected && e.DataTransfer.Contains(Avalonia.Input.DataFormat.File)
 				? Avalonia.Input.DragDropEffects.Copy : Avalonia.Input.DragDropEffects.None;
-		AvaloniaDragDrop.SetAllowDrop(strip, true);
-		AvaloniaDragDrop.AddDragEnterHandler(strip, OnDragOver);
-		AvaloniaDragDrop.AddDragOverHandler(strip, OnDragOver);
-		AvaloniaDragDrop.AddDropHandler(strip, (_, e) =>
+		AvaloniaDragDrop.SetAllowDrop(workspace, true);
+		AvaloniaDragDrop.AddDragEnterHandler(workspace, OnDragOver);
+		AvaloniaDragDrop.AddDragOverHandler(workspace, OnDragOver);
+		AvaloniaDragDrop.AddDropHandler(workspace, (_, e) =>
 		{
-			if (e.DataTransfer.TryGetFiles() is { Length: > 0 } files && files[0].TryGetLocalPath() is { } path)
+			if (!IsPipeWorkspaceSelected && e.DataTransfer.TryGetFiles() is { Length: > 0 } files && files[0].TryGetLocalPath() is { } path)
 			{
 				OpenDroppedFile(path);
 				e.DragEffects = Avalonia.Input.DragDropEffects.Copy;
@@ -117,7 +96,7 @@ public partial class MainWindowV5
 			"CamPartRemaining", "NoDataFound", "Edit", "Delete", "CamSelectSheet", "CamSheetWidth", "CamSheetHeight", "CamSheetCopies"
 		})
 		{
-			if (TryFindResource(key) is string label)
+			if (TryFindText(key) is string label)
 				camWorkspacePanel.Resources[key] = label;
 		}
 		camWorkspacePanel.Resources["CamPanelUnit"] = CamPanelUnit;
@@ -128,8 +107,8 @@ public partial class MainWindowV5
 	{
 		if (camWorkspacePanel == null)
 			return;
-		camWorkspacePanel.Resources["CamSelectedSheetSize"] = TryFindResource(IsPipeCamPanel ? "PipeSheetSize" : "SheetSize");
-		camWorkspacePanel.Resources["CamSelectedSheetMargins"] = TryFindResource(IsPipeCamPanel ? "PipeSheetMargins" : "SheetMargins");
+		camWorkspacePanel.Resources["CamSelectedSheetSize"] = TryFindText(IsPipeCamPanel ? "PipeSheetSize" : "SheetSize");
+		camWorkspacePanel.Resources["CamSelectedSheetMargins"] = TryFindText(IsPipeCamPanel ? "PipeSheetMargins" : "SheetMargins");
 	}
 
 	private void InitializeStatusBar()
@@ -138,8 +117,7 @@ public partial class MainWindowV5
 		drawingStatusBar.ConnectZoomButtons(
 			() => stbtnZoomWindow_Click(this, null), () => stbtnFitToWindow_Click(this, null),
 			() => btnZoomWindowZoomOut_Click(this, null), () => btnZoomWindowZoomIn_Click(this, null));
-		drawingStatusHost = new WpfAvaloniaHost(drawingStatusBar, sizeToContent: true);
-		statusBarHost.Child = drawingStatusHost;
+		workspace.StatusBarHost.Child = drawingStatusBar;
 	}
 
 	private void RefreshStatusBarResources()
@@ -147,21 +125,19 @@ public partial class MainWindowV5
 		DialogHelper.ApplyThemeResources(drawingStatusBar);
 		foreach (string key in new[] { "ZoomWindow", "FitToWindow", "ZoomOut", "ZoomIn" })
 		{
-			if (TryFindResource(key) is string label)
+			if (TryFindText(key) is string label)
 				drawingStatusBar.Resources[key] = label;
 		}
 	}
 
 	private void UpdateStatusMessage(string text)
 	{
-		if (drawingStatusBar.SetOperationStatus(text))
-			drawingStatusHost.InvalidateMeasure();
+		drawingStatusBar.SetOperationStatus(text);
 	}
 
 	private void InitializeBottomPanel()
 	{
 		RefreshStatusBarResources();
-		SetBinding(CamPartsCountProperty, new Binding("ActivePartsCollection.Count") { Source = camCanvas });
 		RefreshCamWorkspaceResources();
 		ResetBottomCoordinates();
 		UpdateBottomZoom();
@@ -181,7 +157,7 @@ public partial class MainWindowV5
 	{
 		if (width > 0)
 		{
-			SetValue(IsCompactBottomPanelPropertyKey, width < 640);
+			IsCompactBottomPanel = width < 640;
 			bool narrow = width < 465;
 			if (narrow != IsNarrowBottomPanel && camWorkspacePanel != null)
 			{
@@ -196,7 +172,7 @@ public partial class MainWindowV5
 					camWorkspacePanel.IsExpanded = wideCamPanelExpanded;
 				}
 			}
-			SetValue(IsNarrowBottomPanelPropertyKey, narrow);
+			IsNarrowBottomPanel = narrow;
 			drawingStatusBar?.SetResponsive(IsCompactBottomPanel, narrow);
 			camWorkspacePanel?.SetCompact(IsCompactBottomPanel);
 		}

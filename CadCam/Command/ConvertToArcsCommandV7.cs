@@ -116,7 +116,7 @@ public class ConvertToArcsCommandV7 : BaseCommand
 			{
 				if (convertToArcsCommandV7_0.method_21(dateTime_0, convertToArcsCommandV7_0.int_5))
 				{
-					convertToArcsCommandV7_0.nestingTaskContext_0.ReportProgressUsingDispatcher(convertToArcsCommandV7_0.CurrentCanvas.Dispatcher, convertToArcsCommandV7_0.int_6 * 100 / convertToArcsCommandV7_0.int_7, convertToArcsCommandV7_0.string_2, convertToArcsCommandV7_0.string_0);
+					convertToArcsCommandV7_0.nestingTaskContext_0.ReportProgressUsingDispatcher(convertToArcsCommandV7_0.int_6 * 100 / convertToArcsCommandV7_0.int_7, convertToArcsCommandV7_0.string_2, convertToArcsCommandV7_0.string_0);
 					dateTime_0 = DateTime.Now;
 				}
 				Thread.Sleep(100);
@@ -522,7 +522,7 @@ public class ConvertToArcsCommandV7 : BaseCommand
 			{
 				if (method_21(dateTime_0, int_5))
 				{
-					nestingTaskContext_0.ReportProgressUsingDispatcher(CurrentCanvas.Dispatcher, int_6 * 100 / int_7, string_2, string_0);
+					nestingTaskContext_0.ReportProgressUsingDispatcher(int_6 * 100 / int_7, string_2, string_0);
 					dateTime_0 = DateTime.Now;
 				}
 				Thread.Sleep(100);

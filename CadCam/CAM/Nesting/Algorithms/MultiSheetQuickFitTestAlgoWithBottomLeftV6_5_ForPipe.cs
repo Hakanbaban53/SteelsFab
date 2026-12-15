@@ -7,7 +7,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Threading;
+using Avalonia.Threading;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -4101,7 +4101,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5_ForPipe : INestingAlgo
 					System.Drawing.SizeF sizeF_2 = sheetInfo_.SheetSize;
 					double num3 = (double)sizeF_2.Width - double_2 - double_5;
 					double num4 = (double)sizeF_2.Height - double_3 - double_4;
-					camCanvas.Dispatcher.EnsureUIThreadSync(() =>
+					Dispatcher.UIThread.EnsureUIThreadSync(() =>
 					{
 						camCanvas.SetSizeOfCanvas(new System.Windows.Size(sizeF_2.Width, sizeF_2.Height));
 					});

@@ -60,7 +60,7 @@ public class AutoLoopCommand : BaseCommand
 		Configuration configuration = Configuration.GetConfiguration();
 		LoopSetting loopSetting = configuration.LoopSetting;
 		FrmLoopSettingDialog frmLoopSettingDialog = new FrmLoopSettingDialog(loopSetting);
-		DialogHelper.ShowAvaloniaDialog(ApplicationExtensions.BaseOwner, frmLoopSettingDialog);
+		DialogHelper.ShowAvaloniaDialog(null, frmLoopSettingDialog);
 		if (frmLoopSettingDialog.IsOkClicked)
 		{
 			Configuration.Save(configuration);

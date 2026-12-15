@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Windows;
 using System.Windows.Forms;
@@ -1385,6 +1386,13 @@ public static class Common
 
 	public static DialogResult ShowMessage(Window window_0, string string_1, string string_2, MessageBoxButtons messageBoxButtons_0, MessageBoxIcon messageBoxIcon_0)
 	{
+		if (window_0 == null && Avalonia.Application.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop
+			&& Avalonia.Threading.Dispatcher.UIThread.CheckAccess()
+			&& desktop.Windows.FirstOrDefault(window => window.IsActive && window.IsVisible) is { } owner)
+		{
+			return DialogHelper.ShowMessage(owner, string_1, string_2, messageBoxButtons_0, messageBoxIcon_0);
+		}
+
 		if (window_0 != null && !window_0.Dispatcher.CheckAccess())
 		{
 			return window_0.Dispatcher.Invoke(() => ShowMessage(window_0, string_1, string_2, messageBoxButtons_0, messageBoxIcon_0));
@@ -1403,24 +1411,6 @@ public static class Common
 
 	public static DialogResult ShowMessage(string string_1) => ShowMessage(string_1, ProductIdentity.Name);
 
-	internal static bool ConfirmWithVerification(Window owner, string text, string caption, string verification, out bool verified)
-	{
-		if (NativeDialogs.TryShow(GetDialogOwner(owner), text, caption, MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
-			verification, out DialogResult result, out verified))
-		{
-			return result == DialogResult.Yes;
-		}
-
-		var dialog = new FrmMessageBoxExtended(text, caption, verification, MessageBoxIcon.Warning, CommonEnums.MessageBoxButtons.YesNo);
-		if (owner?.IsVisible == true)
-		{
-			dialog.Owner = owner;
-		}
-		bool confirmed = dialog.ShowDialog() == true;
-		verified = dialog.IsDoNotShowChecked;
-		return confirmed;
-	}
-
 	private static IntPtr GetDialogOwner(Window owner)
 	{
 		if (owner?.IsVisible == true)
@@ -1434,8 +1424,9 @@ public static class Common
 			return active;
 		}
 
-		Window main = ApplicationExtensions.BaseOwner;
-		return main?.Dispatcher.CheckAccess() == true && main.IsVisible ? new WindowInteropHelper(main).Handle : IntPtr.Zero;
+		var main = ApplicationExtensions.BaseOwner;
+		return Avalonia.Threading.Dispatcher.UIThread.CheckAccess() && main?.IsVisible == true
+			? main.TryGetPlatformHandle()?.Handle ?? IntPtr.Zero : IntPtr.Zero;
 	}
 
 	public static T ExecuteShowMessageBox<T>(Func<T> func_0)

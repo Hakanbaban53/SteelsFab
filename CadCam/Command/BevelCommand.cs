@@ -603,7 +603,7 @@ public class BevelCommand : BaseCommand
 		}
 		BevelOffset.FetchMaterialThicknessDetails();
 		FrmBevelInputDialogWithPriview frmBevelInputDialogWithPriview = new FrmBevelInputDialogWithPriview(CurrentCanvas, bevelOffsetInput_, cAMShapeTool, text.ConvertToDoubleSafe(), list_0, bevelCuttingSequence_);
-		DialogHelper.ShowAvaloniaDialog(ApplicationExtensions.BaseOwner, frmBevelInputDialogWithPriview);
+		DialogHelper.ShowAvaloniaDialog(null, frmBevelInputDialogWithPriview);
 		if (frmBevelInputDialogWithPriview.IsCancel && !frmBevelInputDialogWithPriview.IsInputTaken)
 		{
 			method_2(camCanvas, isBevelEdgeSelectionModeOn);

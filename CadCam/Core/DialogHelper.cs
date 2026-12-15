@@ -1,11 +1,13 @@
 using System;
 using System.Runtime.InteropServices;
-using System.Windows.Threading;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Styling;
+using Avalonia.Threading;
 using SteelsCAM.Appearance;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using WinForms = System.Windows.Forms;
 
 namespace SteelsCAM.CadCam;
 
@@ -44,13 +46,52 @@ public partial class DialogHelper
 		return frmInputDialogV.Accepted ? gparam_0 : null;
 	}
 
-	internal static System.Windows.Forms.DialogResult ShowMessage(Avalonia.Controls.Window owner, string text, string title,
-		System.Windows.Forms.MessageBoxButtons buttons, System.Windows.Forms.MessageBoxIcon icon)
+	internal static WinForms.DialogResult ShowMessage(Avalonia.Controls.Window owner, string text, string title,
+		WinForms.MessageBoxButtons buttons, WinForms.MessageBoxIcon icon)
 	{
-		var result = NativeDialogs.Show(owner.TryGetPlatformHandle()?.Handle ?? IntPtr.Zero, text, title, buttons, icon);
+		if (!Dispatcher.UIThread.CheckAccess())
+			return Dispatcher.UIThread.Invoke(() => ShowMessage(owner, text, title, buttons, icon));
+
+		CommonEnums.MessageBoxButtons? dialogButtons = buttons switch
+		{
+			WinForms.MessageBoxButtons.OK => CommonEnums.MessageBoxButtons.Ok,
+			WinForms.MessageBoxButtons.OKCancel => CommonEnums.MessageBoxButtons.OkCancel,
+			WinForms.MessageBoxButtons.YesNo => CommonEnums.MessageBoxButtons.YesNo,
+			WinForms.MessageBoxButtons.YesNoCancel => CommonEnums.MessageBoxButtons.YesNoCancel,
+			_ => null
+		};
+		if (dialogButtons == null)
+			return NativeDialogs.Show(owner.TryGetPlatformHandle()?.Handle ?? IntPtr.Zero, text, title, buttons, icon);
+
+		var dialogIcon = icon switch
+		{
+			WinForms.MessageBoxIcon.Information => CommonEnums.MessageBoxIcon.Information,
+			WinForms.MessageBoxIcon.Question => CommonEnums.MessageBoxIcon.Question,
+			WinForms.MessageBoxIcon.Warning => CommonEnums.MessageBoxIcon.Warning,
+			WinForms.MessageBoxIcon.Error => CommonEnums.MessageBoxIcon.Error,
+			_ => CommonEnums.MessageBoxIcon.None
+		};
+		var dialog = new FrmMessageBoxExtended(text, title, dialogButtons.Value, dialogIcon);
+		ApplyDialogResources(dialog);
 		if (owner.IsVisible)
-			owner.Activate();
-		return result;
+			ShowOwnedAvaloniaDialog(owner, dialog);
+		else
+			ShowAvaloniaDialog(null, dialog);
+
+		return dialog.Outcome switch
+		{
+			CommonEnums.MessageBoxResult.Ok => WinForms.DialogResult.OK,
+			CommonEnums.MessageBoxResult.Yes => WinForms.DialogResult.Yes,
+			CommonEnums.MessageBoxResult.No => WinForms.DialogResult.No,
+			_ => WinForms.DialogResult.Cancel
+		};
+	}
+
+	internal static Task<string> SelectDirectoryAsync(Avalonia.Controls.Window owner, string title,
+		string initialDirectory, bool allowNewFolder = true)
+	{
+		var dialog = new FolderSelectionDialog(title, initialDirectory, allowNewFolder);
+		return dialog.ShowDialog<string>(owner);
 	}
 
 	internal static void ShowWpfDialog(Avalonia.Controls.Window owner, System.Windows.Window dialog)
@@ -62,11 +103,14 @@ public partial class DialogHelper
 			owner.Activate();
 	}
 
-	// The main window still supplies the native owner while its dialogs move to Avalonia.
 	public static void ShowAvaloniaDialog(System.Windows.Window owner, Avalonia.Controls.Window dialog)
 	{
-		owner ??= ApplicationExtensions.BaseOwner;
-		var ownerHandle = AttachAvaloniaOwner(owner, dialog);
+		if (owner == null && ApplicationExtensions.BaseOwner is { IsVisible: true } main)
+		{
+			ShowOwnedAvaloniaDialog(main, dialog);
+			return;
+		}
+		var ownerHandle = owner == null ? IntPtr.Zero : AttachAvaloniaOwner(owner, dialog);
 		var frame = new DispatcherFrame();
 		void EndFrameOnClose(object sender, EventArgs e) => frame.Continue = false;
 		void EndFrameOnHide(object sender, AvaloniaPropertyChangedEventArgs e)
@@ -77,12 +121,12 @@ public partial class DialogHelper
 		dialog.Closed += EndFrameOnClose;
 		dialog.PropertyChanged += EndFrameOnHide;
 
-		bool restoreOwner = !EnableWindow(ownerHandle, false);
+		bool restoreOwner = ownerHandle != IntPtr.Zero && !EnableWindow(ownerHandle, false);
 		try
 		{
 			dialog.Show();
 			if (dialog.IsVisible)
-				System.Windows.Threading.Dispatcher.PushFrame(frame);
+				Dispatcher.UIThread.PushFrame(frame);
 		}
 		finally
 		{
@@ -90,13 +134,17 @@ public partial class DialogHelper
 			dialog.PropertyChanged -= EndFrameOnHide;
 			if (restoreOwner)
 				EnableWindow(ownerHandle, true);
-			owner.Activate();
+			owner?.Activate();
 		}
 	}
 
 	internal static void ShowAvaloniaWindow(System.Windows.Window owner, Avalonia.Controls.Window window)
 	{
-		owner ??= ApplicationExtensions.BaseOwner;
+		if (owner == null && ApplicationExtensions.BaseOwner is { IsVisible: true } main)
+		{
+			window.Show(main);
+			return;
+		}
 		if (owner != null)
 		{
 			AttachAvaloniaOwner(owner, window);
@@ -110,11 +158,19 @@ public partial class DialogHelper
 	internal static void ShowOwnedAvaloniaDialog(Avalonia.Controls.Window owner, Avalonia.Controls.Window dialog)
 	{
 		var frame = new DispatcherFrame();
-		dialog.Closed += (_, _) => frame.Continue = false;
-		var completion = dialog.ShowDialog(owner);
-		if (!completion.IsCompleted)
-			System.Windows.Threading.Dispatcher.PushFrame(frame);
-		completion.GetAwaiter().GetResult();
+		void EndFrameOnClose(object sender, EventArgs e) => frame.Continue = false;
+		dialog.Closed += EndFrameOnClose;
+		try
+		{
+			var completion = dialog.ShowDialog(owner);
+			if (!completion.IsCompleted)
+				Dispatcher.UIThread.PushFrame(frame);
+			completion.GetAwaiter().GetResult();
+		}
+		finally
+		{
+			dialog.Closed -= EndFrameOnClose;
+		}
 	}
 
 	private static nint AttachAvaloniaOwner(System.Windows.Window owner, Avalonia.Controls.Window window)
@@ -135,9 +191,10 @@ public partial class DialogHelper
 		return ownerHandle;
 	}
 
-	public static void ApplyDialogResources(Avalonia.Controls.Window window, string section)
+	public static void ApplyDialogResources(Avalonia.Controls.Window window, string section = null)
 	{
-		ApplyLocalizedResources(window, section);
+		if (section != null)
+			ApplyLocalizedResources(window, section);
 
 		void ApplyTheme(object sender, EventArgs args)
 		{

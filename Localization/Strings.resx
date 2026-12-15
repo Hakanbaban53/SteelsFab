@@ -5673,103 +5673,103 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.frmvectortextdialog.Title" xml:space="preserve">
     <value>Make A Vector Text</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.LeftToolsAngle" xml:space="preserve">
+  <data name="Wpf.mainwindow.LeftToolsAngle" xml:space="preserve">
     <value>Angle (°)</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.LeftToolsAngleError" xml:space="preserve">
+  <data name="Wpf.mainwindow.LeftToolsAngleError" xml:space="preserve">
     <value>Enter a valid angle in degrees.</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.LeftToolsCaption" xml:space="preserve">
+  <data name="Wpf.mainwindow.LeftToolsCaption" xml:space="preserve">
     <value>Tools</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.LeftToolsCollapse" xml:space="preserve">
+  <data name="Wpf.mainwindow.LeftToolsCollapse" xml:space="preserve">
     <value>Collapse tools</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.LeftToolsCutting" xml:space="preserve">
+  <data name="Wpf.mainwindow.LeftToolsCutting" xml:space="preserve">
     <value>Cut and mark</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.LeftToolsDirection" xml:space="preserve">
+  <data name="Wpf.mainwindow.LeftToolsDirection" xml:space="preserve">
     <value>Cutting direction</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.LeftToolsEdge" xml:space="preserve">
+  <data name="Wpf.mainwindow.LeftToolsEdge" xml:space="preserve">
     <value>Cut edge options</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.LeftToolsEdit" xml:space="preserve">
+  <data name="Wpf.mainwindow.LeftToolsEdit" xml:space="preserve">
     <value>Edit</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.LeftToolsExpand" xml:space="preserve">
+  <data name="Wpf.mainwindow.LeftToolsExpand" xml:space="preserve">
     <value>Expand tools</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.LeftToolsFile" xml:space="preserve">
+  <data name="Wpf.mainwindow.LeftToolsFile" xml:space="preserve">
     <value>File</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.LeftToolsMore" xml:space="preserve">
+  <data name="Wpf.mainwindow.LeftToolsMore" xml:space="preserve">
     <value>File actions</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.LeftToolsNesting" xml:space="preserve">
+  <data name="Wpf.mainwindow.LeftToolsNesting" xml:space="preserve">
     <value>Nesting</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.LeftToolsTextMark" xml:space="preserve">
+  <data name="Wpf.mainwindow.LeftToolsTextMark" xml:space="preserve">
     <value>Text marking</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.LeftToolsTransform" xml:space="preserve">
+  <data name="Wpf.mainwindow.LeftToolsTransform" xml:space="preserve">
     <value>Transform &amp; measure</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.TopAllTools" xml:space="preserve">
+  <data name="Wpf.mainwindow.TopAllTools" xml:space="preserve">
     <value>All tools</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.TopBevel" xml:space="preserve">
+  <data name="Wpf.mainwindow.TopBevel" xml:space="preserve">
     <value>Bevel</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.TopCommon" xml:space="preserve">
+  <data name="Wpf.mainwindow.TopCommon" xml:space="preserve">
     <value>Common cut</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.TopConnect" xml:space="preserve">
+  <data name="Wpf.mainwindow.TopConnect" xml:space="preserve">
     <value>Connect parts</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.TopContourCheck" xml:space="preserve">
+  <data name="Wpf.mainwindow.TopContourCheck" xml:space="preserve">
     <value>Check</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.TopControlGroup" xml:space="preserve">
+  <data name="Wpf.mainwindow.TopControlGroup" xml:space="preserve">
     <value>Verification</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.TopCutDetails" xml:space="preserve">
+  <data name="Wpf.mainwindow.TopCutDetails" xml:space="preserve">
     <value>Cut details</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.TopCutPathGroup" xml:space="preserve">
+  <data name="Wpf.mainwindow.TopCutPathGroup" xml:space="preserve">
     <value>Toolpath</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.TopCutPathOptions" xml:space="preserve">
+  <data name="Wpf.mainwindow.TopCutPathOptions" xml:space="preserve">
     <value>Order and strategy</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.TopLeads" xml:space="preserve">
+  <data name="Wpf.mainwindow.TopLeads" xml:space="preserve">
     <value>Leads</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.TopLoops" xml:space="preserve">
+  <data name="Wpf.mainwindow.TopLoops" xml:space="preserve">
     <value>Loops</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.TopManagement" xml:space="preserve">
+  <data name="Wpf.mainwindow.TopManagement" xml:space="preserve">
     <value>Management</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.TopMicro" xml:space="preserve">
+  <data name="Wpf.mainwindow.TopMicro" xml:space="preserve">
     <value>Microjoint</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.TopMoreCut" xml:space="preserve">
+  <data name="Wpf.mainwindow.TopMoreCut" xml:space="preserve">
     <value>Details</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.TopMpg" xml:space="preserve">
+  <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
     <value>MPG / ESSI</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.TopOtherEdit" xml:space="preserve">
+  <data name="Wpf.mainwindow.TopOtherEdit" xml:space="preserve">
     <value>Other edits</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.TopOtherShapes" xml:space="preserve">
+  <data name="Wpf.mainwindow.TopOtherShapes" xml:space="preserve">
     <value>Other shapes</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.TopRemnant" xml:space="preserve">
+  <data name="Wpf.mainwindow.TopRemnant" xml:space="preserve">
     <value>Remnant</value>
   </data>
-  <data name="Wpf.leftpanelbuttonanddropdownbuttoncontroltemplate.TopStockGroup" xml:space="preserve">
+  <data name="Wpf.mainwindow.TopStockGroup" xml:space="preserve">
     <value>Sheet and parts</value>
   </data>
   <data name="Wpf.mainwindow.About" xml:space="preserve">

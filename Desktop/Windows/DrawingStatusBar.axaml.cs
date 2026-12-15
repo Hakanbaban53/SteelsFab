@@ -30,14 +30,13 @@ public partial class DrawingStatusBar : UserControl
 
 	internal void SetZoomText(string text) => CanvasZoomReadout.Text = text;
 
-	internal bool SetOperationStatus(string text)
+	internal void SetOperationStatus(string text)
 	{
 		if (lblOperationStatus.Text == text)
-			return false;
+			return;
 
 		lblOperationStatus.Text = text;
 		lblOperationStatus.IsVisible = !string.IsNullOrEmpty(text);
-		return true;
 	}
 
 	internal void SetPopupStatus(string text)

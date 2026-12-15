@@ -39,7 +39,6 @@ public sealed partial class MainWindowSideTools : UserControl
             else
                 tabletCompact = LeftToolsCompact.IsChecked == true;
             UpdateRailWidth();
-            LayoutChanged?.Invoke(this, EventArgs.Empty);
         };
         foreach (var menu in menus)
         {
@@ -51,7 +50,6 @@ public sealed partial class MainWindowSideTools : UserControl
         }
     }
 
-    internal event EventHandler LayoutChanged;
     internal event EventHandler MenuOpened;
 
     internal void BindCommand(CommandToolButton button, Action<object> action, bool closeMenus = true)
@@ -121,7 +119,6 @@ public sealed partial class MainWindowSideTools : UserControl
             applyingLayout = false;
         }
         UpdateRailWidth();
-        LayoutChanged?.Invoke(this, EventArgs.Empty);
     }
 
     private void UpdateRailWidth()

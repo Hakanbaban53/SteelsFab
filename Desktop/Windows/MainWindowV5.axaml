@@ -1,0 +1,11 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:SteelsCAM.Desktop"
+        xmlns:product="using:SteelsCAM.Data"
+        x:Class="SteelsCAM.Desktop.MainWindowV5" x:Name="MainWindow1"
+        Width="800" Height="600" WindowState="Maximized"
+        Title="{x:Static product:ProductIdentity.Name}" Icon="avares://SteelsCAM/Assets/app.ico"
+        Background="{DynamicResource ThemeWindow}" UseLayoutRounding="True"
+        Loaded="MainWindow1_Loaded" Closing="MainWindow1_Closing" SizeChanged="MainWindow1_SizeChanged">
+  <local:MainWindowLayout x:Name="workspace" />
+</Window>

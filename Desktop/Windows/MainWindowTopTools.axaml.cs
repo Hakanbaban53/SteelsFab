@@ -39,7 +39,6 @@ public sealed partial class MainWindowTopTools : UserControl
     }
 
     internal event EventHandler MenuOpened;
-    internal event EventHandler LayoutChanged;
 
     internal void BindCommand(CommandToolButton button, Action<object> action)
     {
@@ -74,7 +73,6 @@ public sealed partial class MainWindowTopTools : UserControl
         TopCadTools.IsVisible = !cam;
         grpCamTools.IsVisible = cam;
         RefreshTouchLabels();
-        LayoutChanged?.Invoke(this, EventArgs.Empty);
     }
 
     internal void ApplyLayout(bool isDesktop, bool isPhone, double width, double height)
@@ -97,7 +95,6 @@ public sealed partial class MainWindowTopTools : UserControl
         foreach (var menu in menus)
             menu.Classes.Set("tall", !desktop);
         RefreshTouchLabels();
-        LayoutChanged?.Invoke(this, EventArgs.Empty);
     }
 
     internal void CloseMenus()

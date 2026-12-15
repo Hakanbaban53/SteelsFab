@@ -1,0 +1,44 @@
+<UserControl x:Class="SteelsCAM.Desktop.MainWindowLayout"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             UseLayoutRounding="True">
+  <UserControl.Styles>
+    <Style Selector="GridSplitter#StatusSplitter">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="Transparent">
+            <Border Name="Grip" VerticalAlignment="Top" Height="1" Background="{DynamicResource ThemeBorder}" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="GridSplitter#StatusSplitter:pointerover /template/ Border#Grip,
+                     GridSplitter#StatusSplitter:pressed /template/ Border#Grip">
+      <Setter Property="Background" Value="{DynamicResource ThemeAccent}" />
+    </Style>
+  </UserControl.Styles>
+  <DockPanel>
+    <Decorator Name="RibbonHost" DockPanel.Dock="Top" />
+    <Decorator Name="TopCommandBar" DockPanel.Dock="Top" />
+    <Grid>
+      <Grid Name="DrawingWorkspace" ColumnDefinitions="Auto,*" RowDefinitions="*,Auto">
+        <Decorator Name="SideToolsHost" />
+        <Grid Grid.Column="1">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" MinHeight="40" MaxHeight="125" />
+          </Grid.RowDefinitions>
+          <Decorator Name="DrawingSurfaceHost" />
+          <GridSplitter Name="StatusSplitter" Grid.Row="1" Height="3" ResizeDirection="Rows"
+                        ResizeBehavior="PreviousAndNext" HorizontalAlignment="Stretch" />
+          <Decorator Name="StatusBarHost" Grid.Row="2" />
+        </Grid>
+      </Grid>
+      <DockPanel Name="PipeWorkspacePanel" IsVisible="False" Background="{DynamicResource ThemeCanvas}">
+        <Decorator Name="PipeWorkspaceHeaderHost" DockPanel.Dock="Top" />
+        <Decorator Name="PipeHost" />
+      </DockPanel>
+    </Grid>
+  </DockPanel>
+</UserControl>

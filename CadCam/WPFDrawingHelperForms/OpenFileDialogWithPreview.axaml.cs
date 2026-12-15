@@ -54,7 +54,7 @@ public partial class OpenFileDialogWithPreview : Window, IDisposable
 	internal bool OpenForSelection(Window owner = null)
 	{
 		if (owner == null)
-			DialogHelper.ShowAvaloniaDialog(ApplicationExtensions.BaseOwner, this);
+			DialogHelper.ShowAvaloniaDialog(null, this);
 		else
 			DialogHelper.ShowOwnedAvaloniaDialog(owner, this);
 		return SelectedFiles.Count > 0;

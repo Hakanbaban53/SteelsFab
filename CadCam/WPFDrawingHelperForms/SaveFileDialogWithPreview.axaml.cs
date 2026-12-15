@@ -85,7 +85,7 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 
 	internal bool ShowForSave()
 	{
-		DialogHelper.ShowAvaloniaDialog(ApplicationExtensions.BaseOwner, this);
+		DialogHelper.ShowAvaloniaDialog(null, this);
 		return accepted;
 	}
 

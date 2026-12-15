@@ -143,7 +143,7 @@ public partial class AddStandardPart : Window
 	}
 
 	private void ShowMessage(string message, string title, MessageBoxButtons buttons, MessageBoxIcon icon) =>
-		NativeDialogs.Show(TryGetPlatformHandle().Handle, message, title, buttons, icon);
+		DialogHelper.ShowMessage(this, message, title, buttons, icon);
 
 	protected override void OnClosed(EventArgs e)
 	{

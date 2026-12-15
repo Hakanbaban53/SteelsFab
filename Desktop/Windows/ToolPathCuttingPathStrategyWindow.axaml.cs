@@ -15,10 +15,10 @@ public partial class ToolPathCuttingPathStrategyWindow : Window
 		rbtnApplyForThisSheetOnly.IsChecked = true;
 	}
 
-	public static CommonEnums.CuttingPathStragtegyMode GetSelectedStrategyOperationMode(System.Windows.Window owner)
+	public static CommonEnums.CuttingPathStragtegyMode GetSelectedStrategyOperationMode(Window owner)
 	{
 		ToolPathCuttingPathStrategyWindow toolPathCuttingPathStrategyWindow = new ToolPathCuttingPathStrategyWindow();
-		DialogHelper.ShowAvaloniaDialog(owner, toolPathCuttingPathStrategyWindow);
+		DialogHelper.ShowOwnedAvaloniaDialog(owner, toolPathCuttingPathStrategyWindow);
 		return toolPathCuttingPathStrategyWindow.cuttingPathStragtegyMode_0;
 	}
 
