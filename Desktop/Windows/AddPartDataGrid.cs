@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Parts;
@@ -6,8 +7,10 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.Desktop;
 
-public class AddPartDataGrid
+public class AddPartDataGrid : INotifyPropertyChanged
 {
+	public event PropertyChangedEventHandler PropertyChanged;
+
 	private List<IDrawObject> list_0 = new List<IDrawObject>();
 
 	private string string_0 = ShapeHelper.TransparentColor;
@@ -56,7 +59,11 @@ public class AddPartDataGrid
 		[CompilerGenerated]
 		set
 		{
-			int_0 = value;
+			if (int_0 != value)
+			{
+				int_0 = value;
+				PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Quantity)));
+			}
 		}
 	}
 

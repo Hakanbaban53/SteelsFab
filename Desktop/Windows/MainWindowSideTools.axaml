@@ -1,0 +1,206 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:SteelsCAM.Desktop"
+             xmlns:icons="using:SteelsCAM.Appearance"
+             x:Class="SteelsCAM.Desktop.MainWindowSideTools">
+  <UserControl.Styles>
+    <Style Selector="Border.tool-group">
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+      <Setter Property="BorderThickness" Value="0,1,0,0" />
+      <Setter Property="Margin" Value="0,4,0,0" />
+      <Setter Property="Padding" Value="0,5,0,0" />
+    </Style>
+    <Style Selector="TextBlock.tool-heading">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}" />
+      <Setter Property="Margin" Value="8,0,6,3" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <StyleInclude Source="MainWindowCommandStyles.axaml" />
+    <Style Selector="ToggleButton.rail-collapse">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="Height" Value="31" />
+      <Setter Property="ToolTip.Tip" Value="{DynamicResource LeftToolsCollapse}" />
+      <Setter Property="AutomationProperties.Name" Value="{DynamicResource LeftToolsCollapse}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="collapseSurface" Background="{TemplateBinding Background}" CornerRadius="5" Padding="8,0">
+            <Grid>
+              <TextBlock Name="collapseCaption" Text="{DynamicResource LeftToolsCaption}" FontSize="12" FontWeight="SemiBold"
+                         VerticalAlignment="Center" Foreground="{DynamicResource ThemeText}" />
+              <Path Name="collapseChevron" HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Data="M3,0 L0,3 L3,6" Stroke="{DynamicResource ThemeMuted}" />
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="ToggleButton.rail-collapse:pointerover /template/ Border#collapseSurface">
+      <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
+    </Style>
+    <Style Selector="ToggleButton.rail-collapse:checked">
+      <Setter Property="ToolTip.Tip" Value="{DynamicResource LeftToolsExpand}" />
+      <Setter Property="AutomationProperties.Name" Value="{DynamicResource LeftToolsExpand}" />
+    </Style>
+    <Style Selector="ToggleButton.rail-collapse:checked /template/ TextBlock#collapseCaption">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="ToggleButton.rail-collapse:checked /template/ Path#collapseChevron">
+      <Setter Property="Data" Value="M0,0 L3,3 L0,6" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+  <Grid>
+    <ContentControl Name="LeftRailContent" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+      <Border Name="gridButtonGalleryContainer" Background="{DynamicResource ThemeRaised}" Width="156">
+        <DockPanel Margin="5,4,4,4">
+          <ToggleButton Name="LeftToolsCompact" Classes="rail-collapse" DockPanel.Dock="Top" />
+          <ScrollViewer Name="LeftToolScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" IsTabStop="False">
+              <StackPanel>
+              <Border Classes="tool-group">
+                <StackPanel>
+                  <TextBlock Classes="tool-heading" IsVisible="{Binding !#LeftToolsCompact.IsChecked}" Text="{DynamicResource LeftToolsFile}" />
+                  <local:CommandToolButton Classes="side-command" Name="qabtnNew" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" IsMomentary="True" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource New}" Header="{DynamicResource LPB_New}" IconName="new"  />
+                  <local:CommandToolButton Classes="side-command" Name="btnNewJob" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" IsVisible="False" IsMomentary="True" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource NewJob}" Header="{DynamicResource NewJob}" IconName="new-job"  />
+                  <local:CommandToolButton Classes="side-command" Name="qabtnOpen" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" IsMomentary="True" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource Open}" HeaderResourceKey="LPB_Open" Header="{DynamicResource LPB_Open}" IconName="open"  />
+                  <local:CommandToolButton Classes="side-command" Name="qabtnSave" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" IsMomentary="True" HeaderResourceKey="LPB_Save" Header="{DynamicResource LPB_Save}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource Save}" IconName="save"  />
+                  <local:CommandToolButton Classes="side-command menu more" IsMomentary="True" Name="LeftFileActions" Classes.compact="{Binding #LeftToolsCompact.IsChecked}"
+                                         Header="{DynamicResource LeftToolsMore}" AutomationProperties.Name="{DynamicResource LeftToolsMore}" ToolTip.Tip="{DynamicResource LeftToolsMore}">
+                    <local:CommandToolButton.Flyout>
+                      <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu">
+                        <StackPanel MinWidth="156">
+                    <local:CommandToolButton Classes="side-command" Name="qabtnSaveAs" IsMomentary="True" HeaderResourceKey="LPB_SaveAs" Header="{DynamicResource LPB_SaveAs}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource SaveAs}" IconName="saveas"  />
+                    <local:CommandToolButton Classes="side-command" Name="qabtnPrint" IsMomentary="True" HeaderResourceKey="LPB_Print" Header="{DynamicResource LPB_Print}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource Print}" IconName="printer"  />
+                                          </StackPanel>
+                      </Flyout>
+                    </local:CommandToolButton.Flyout>
+                  </local:CommandToolButton>
+                  <UniformGrid Name="LeftHistoryGrid" Columns="2">
+                    <local:CommandToolButton Classes="side-command history" Name="qabtnUndo" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" IsMomentary="True" HeaderResourceKey="LPB_Undo" Header="{DynamicResource LPB_Undo}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource Undo}" IconName="undo"  />
+                    <local:CommandToolButton Classes="side-command history" Name="qabtnRedo" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" IsMomentary="True" HeaderResourceKey="LPB_Redo" Header="{DynamicResource LPB_Redo}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource Redo}" IconName="redo"  />
+                  </UniformGrid>
+                </StackPanel>
+              </Border>
+              <Border Classes="tool-group">
+                <StackPanel>
+                  <TextBlock Classes="tool-heading" IsVisible="{Binding !#LeftToolsCompact.IsChecked}" Text="{DynamicResource LeftToolsEdit}" />
+                  <local:CommandToolButton Classes="side-command" Name="qabtnSelectShape" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" HeaderResourceKey="LPB_SelectShape" Header="{DynamicResource LPB_SelectShape}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource SelectShape}" IconName="select-shape"  />
+                  <local:CommandToolButton Classes="side-command" Name="qabtnMoveShape" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" IsMomentary="True" HeaderResourceKey="LPB_MoveShape" Header="{DynamicResource LPB_MoveShape}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource MoveShape}" IconName="move"  />
+                  <local:CommandToolButton Classes="side-command" Name="qabtnCopyShape" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" HeaderResourceKey="LPB_CopyShape" Header="{DynamicResource LPB_CopyShape}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource CopyShape}" IconName="copy-shape"  />
+                  <local:CommandToolButton Classes="side-command" Name="qabtnDeleteShape" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" HeaderResourceKey="LPB_DeleteShape" Header="{DynamicResource LPB_DeleteShape}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource DeleteShape}" IconName="deletered"  />
+                </StackPanel>
+              </Border>
+              <Border Classes="tool-group">
+                <StackPanel>
+                  <TextBlock Classes="tool-heading" IsVisible="{Binding !#LeftToolsCompact.IsChecked}" Text="{DynamicResource LeftToolsTransform}" />
+                  <local:CommandToolButton Classes="side-command" Name="qabtnRotateWithAngleCAD" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" HeaderResourceKey="LPB_RotateShape" Header="{DynamicResource LPB_RotateShape}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource Rotate}" IconName="rotate"  />
+                  <local:CommandToolButton Classes="side-command menu" IsMomentary="True" Name="LeftRotateCam" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" IsVisible="False"
+                                         Header="{DynamicResource LPB_RotateShape}" AutomationProperties.Name="{DynamicResource LPB_RotateShape}" ToolTip.Tip="{DynamicResource LPB_RotateShape}" IconName="rotate">
+                    <local:CommandToolButton.Flyout>
+                      <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu">
+                        <StackPanel MinWidth="156">
+                    <StackPanel Margin="4">
+                      <Label Content="{DynamicResource LeftToolsAngle}" Target="{Binding #LeftCamAngle}" Padding="2,0,2,3" Foreground="{DynamicResource ThemeText}" />
+                      <TextBox Name="LeftCamAngle" AutomationProperties.Name="{DynamicResource LeftToolsAngle}" MinHeight="28" Padding="4,2"
+                               Background="{DynamicResource ThemeSurface}" Foreground="{DynamicResource ThemeText}" BorderBrush="{DynamicResource ThemeBorder}"
+                               />
+                      <TextBlock Name="LeftCamAngleError" Text="{DynamicResource LeftToolsAngleError}" Foreground="{DynamicResource ThemeText}"
+                                 Margin="2,4" TextWrapping="Wrap" IsVisible="False" />
+                      <local:CommandToolButton Classes="side-command" Name="qabtnRotateWithAngleCAM" IsMomentary="True" Header="{DynamicResource LPB_RotateShape}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource Rotate}" IconName="rotate"  />
+                    </StackPanel>
+                                          </StackPanel>
+                      </Flyout>
+                    </local:CommandToolButton.Flyout>
+                  </local:CommandToolButton>
+                  <local:CommandToolButton Classes="side-command" Name="qabtnVMirrorCad" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" HeaderResourceKey="LPB_Mirror" Header="{DynamicResource LPB_Mirror}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource Mirror}" IconName="mirror-v"  />
+                  <local:CommandToolButton Classes="side-command menu" IsMomentary="True" Name="LeftMirrorCam" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" IsVisible="False"
+                                         Header="{DynamicResource LPB_Mirror}" AutomationProperties.Name="{DynamicResource LPB_Mirror}" ToolTip.Tip="{DynamicResource LPB_Mirror}" IconName="mirror-v">
+                    <local:CommandToolButton.Flyout>
+                      <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu">
+                        <StackPanel MinWidth="156">
+                    <local:CommandToolButton Classes="side-command" Name="qabtnHMirror" IsMomentary="True" Header="{DynamicResource LPB_MirrorHorizontal}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource MirrorHorizontal}" IconName="mirror-h"  />
+                    <local:CommandToolButton Classes="side-command" Name="qabtnVMirror" IsMomentary="True" Header="{DynamicResource LPB_MirrorVertical}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource MirrorVertical}" IconName="mirror-v"  />
+                                          </StackPanel>
+                      </Flyout>
+                    </local:CommandToolButton.Flyout>
+                  </local:CommandToolButton>
+                  <local:CommandToolButton Classes="side-command" Name="qabtnCopyAsArray" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" HeaderResourceKey="LPB_CopyAsArray" Header="{DynamicResource LPB_CopyAsArray}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource CopyAsArray}" IconName="copy-as-array"  />
+                  <local:CommandToolButton Classes="side-command menu" IsMomentary="True" Name="LeftDimensions" Classes.compact="{Binding #LeftToolsCompact.IsChecked}"
+                                         Header="{DynamicResource LPB_Dimensions}" AutomationProperties.Name="{DynamicResource LPB_Dimensions}" ToolTip.Tip="{DynamicResource LPB_Dimensions}" IconName="dimensions">
+                    <local:CommandToolButton.Flyout>
+                      <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu">
+                        <StackPanel MinWidth="156">
+                    <local:CommandToolButton Classes="side-command" Name="qabtnSmartDimension" HeaderResourceKey="LPB_SmartDimension" Header="{DynamicResource LPB_SmartDimension}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource SmartDimension}" IconName="smart-dimensions"  />
+                    <local:CommandToolButton Classes="side-command" Name="qabtnLinearDimension" Header="{DynamicResource LPB_LinearDimension}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource LinearDimension}" IconName="linear-dimension"  />
+                    <local:CommandToolButton Classes="side-command" Name="qabtnHDimension" IsVisible="False" Header="{DynamicResource LPB_HorizontalDimension}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource HorizontalDimension}" IconName="h-dimension"  />
+                    <local:CommandToolButton Classes="side-command" Name="qabtnVDimension" IsVisible="False" Header="{DynamicResource LPB_VerticalDimension}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource VerticalDimension}" IconName="v-dimension"  />
+                    <local:CommandToolButton Classes="side-command" Name="qabtnAlignedDimension" HeaderResourceKey="LPB_AlignedDimension" Header="{DynamicResource LPB_AlignedDimension}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource AlignedDimension}" IconName="aligned-dimension"  />
+                    <local:CommandToolButton Classes="side-command" Name="qabtnAngularDimension" HeaderResourceKey="LPB_AngularDimension" Header="{DynamicResource LPB_AngularDimension}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource AngularDimension}" IconName="angular-dimension"  />
+                    <local:CommandToolButton Classes="side-command" Name="qabtnDiameterDimension" IsVisible="False" Header="{DynamicResource LPB_DiameterDimension}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource DiameterDimension}" IconName="d-dimension"  />
+                                          </StackPanel>
+                      </Flyout>
+                    </local:CommandToolButton.Flyout>
+                  </local:CommandToolButton>
+                  <local:CommandToolButton Classes="side-command" Name="qabtnMark" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" Header="{DynamicResource LPB_Mark}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource LPB_Mark}" IconName="mark"  />
+                </StackPanel>
+              </Border>
+              <Border Name="LeftNestingTools" IsVisible="False" Classes="tool-group">
+                <StackPanel>
+                  <TextBlock Classes="tool-heading" IsVisible="{Binding !#LeftToolsCompact.IsChecked}" Text="{DynamicResource LeftToolsNesting}" />
+                  <local:CommandToolButton Classes="side-command" Name="btnAddPart" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" IsMomentary="True" Header="{DynamicResource AddPart}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource AddPart}" IconName="add-part"  />
+                  <local:CommandToolButton Classes="side-command" Name="btnAutonestRemaningShape" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" Header="{DynamicResource LPB_AutonestRemainingShape}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource AutonestRemainingShape}" IconName="autonest-remaining-shapes"  />
+                  <local:CommandToolButton Classes="side-command" Name="qabtnMakeGroup" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" Header="{DynamicResource LPB_MakeGroup}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource MakeGroup}" IconName="make-group"  />
+                  <local:CommandToolButton Classes="side-command" Name="btnMoveOrigin" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" Header="{DynamicResource MoveOrigin}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource MoveOrigin}" IconName="move-origin"  />
+                  <local:CommandToolButton Classes="side-command" Name="btnSaveSheetStock" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" IsMomentary="True" Header="{DynamicResource SaveNesting}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource SaveNesting}" IconName="save-sheet-stockholding" IsVisible="False"  />
+                  <local:CommandToolButton Classes="side-command" Name="btnOpenSheetStock" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" IsMomentary="True" Header="{DynamicResource OpenNesting}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource OpenNesting}" IconName="open-sheet-stockholding" IsVisible="False"  />
+                </StackPanel>
+              </Border>
+              <Border Name="LeftCuttingTools" IsVisible="False" Classes="tool-group">
+                <StackPanel>
+                  <TextBlock Classes="tool-heading" IsVisible="{Binding !#LeftToolsCompact.IsChecked}" Text="{DynamicResource LeftToolsCutting}" />
+                  <local:CommandToolButton Classes="side-command menu" IsMomentary="True" Name="LeftCutEdge" Classes.compact="{Binding #LeftToolsCompact.IsChecked}"
+                                         Header="{DynamicResource LeftToolsEdge}" AutomationProperties.Name="{DynamicResource LeftToolsEdge}" ToolTip.Tip="{DynamicResource LeftToolsEdge}" IconName="cut-edge">
+                    <local:CommandToolButton.Flyout>
+                      <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu">
+                        <StackPanel MinWidth="156">
+                    <local:CommandToolButton Classes="side-command" Name="btnCutEdge" Header="{DynamicResource LPB_CutEdge}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource LPB_CutEdge}" IconName="cut-edge"  />
+                    <local:CommandToolButton Classes="side-command" Name="btnNotCutEdge" Header="{DynamicResource LPB_NotCutEdge}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource LPB_NotCutEdge}" IconName="not-cut-edge"  />
+                                          </StackPanel>
+                      </Flyout>
+                    </local:CommandToolButton.Flyout>
+                  </local:CommandToolButton>
+                  <local:CommandToolButton Classes="side-command" Name="qabtnChangeCuttingDirection" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" Header="{DynamicResource LeftToolsDirection}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource CuttingDirection}" IconName="changecuttingdirection"  />
+                  <local:CommandToolButton Classes="side-command" Name="btnTextMarkCam" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" HeaderResourceKey="TextTools" Header="{DynamicResource LeftToolsTextMark}" IconName="text-vector" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{Binding Header, RelativeSource={RelativeSource Self}}"  />
+                </StackPanel>
+              </Border>
+                  <local:CommandToolButton Classes="side-command" Name="qabtnExit" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" Height="40" AutomationProperties.Name="{DynamicResource Exit}" ToolTip.Tip="{DynamicResource Exit}" IsVisible="False" IconName="close"  />
+              </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </ContentControl>
+    <Border Name="BottomTools" IsVisible="False" Padding="3"
+              Background="{DynamicResource ThemeRaised}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0">
+        <UniformGrid Rows="1">
+          <ContentControl Name="BottomSelect" HorizontalContentAlignment="Stretch" IsTabStop="False" />
+          <ContentControl Name="BottomMove" HorizontalContentAlignment="Stretch" IsTabStop="False" />
+          <Grid>
+            <ContentControl Name="BottomCadRotate" HorizontalContentAlignment="Stretch" IsTabStop="False" />
+            <ContentControl Name="BottomCamRotate" HorizontalContentAlignment="Stretch" IsTabStop="False" />
+          </Grid>
+          <ContentControl Name="BottomDimensions" HorizontalContentAlignment="Stretch" IsTabStop="False" />
+          <local:CommandToolButton Name="BottomMore" Header="{DynamicResource LeftToolsCaption}"
+                                   Classes="bottom-command more" IsMomentary="True"
+                                   AutomationProperties.Name="{DynamicResource LeftToolsCaption}">
+            <local:CommandToolButton.Flyout>
+              <Flyout Placement="Top" FlyoutPresenterClasses="command-menu">
+                <ContentControl Name="BottomPopupHost" HorizontalContentAlignment="Stretch" />
+              </Flyout>
+            </local:CommandToolButton.Flyout>
+          </local:CommandToolButton>
+        </UniformGrid>
+      </Border>
+  </Grid>
+</UserControl>

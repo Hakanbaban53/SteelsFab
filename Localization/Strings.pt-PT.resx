@@ -3534,6 +3534,15 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Wpf.frmeditpartquantitydialog.Title" xml:space="preserve">
     <value>Edit Part Quantidade</value>
   </data>
+  <data name="Wpf.frminputdialog.Categorized" xml:space="preserve">
+    <value>Categorias</value>
+  </data>
+  <data name="Wpf.frminputdialog.Alphabetical" xml:space="preserve">
+    <value>Alfab?tica</value>
+  </data>
+  <data name="Wpf.frminputdialog.None" xml:space="preserve">
+    <value>(nenhum)</value>
+  </data>
   <data name="Wpf.frminputdialog.Apply" xml:space="preserve">
     <value>Aplicar</value>
   </data>
@@ -4217,27 +4226,6 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   </data>
   <data name="Wpf.frmstocksheetselection.Width" xml:space="preserve">
     <value>Largura</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.Apply" xml:space="preserve">
-    <value>Aplicar</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.Cancel" xml:space="preserve">
-    <value>Cancelar</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.Ok" xml:space="preserve">
-    <value>Ok</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.TextCut" xml:space="preserve">
-    <value>Cut Texto</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.TextMark" xml:space="preserve">
-    <value>Marcar texto</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.TextSettings" xml:space="preserve">
-    <value>Configurações de texto</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.TextToVector" xml:space="preserve">
-    <value>Texto Para Vector</value>
   </data>
   <data name="Wpf.frmvectortextdialog.Angle" xml:space="preserve">
     <value>Ângulo</value>
@@ -5960,6 +5948,9 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   </data>
   <data name="Wpf.ucconverttoarcsinputdialog.TotalVectorDesc" xml:space="preserve">
     <value>Número total de vetores</value>
+  </data>
+  <data name="Wpf.ucdesktopfolderbrowser.Computer" xml:space="preserve">
+    <value>Este PC</value>
   </data>
   <data name="Wpf.ucdesktopfolderbrowser.DeleteFolder" xml:space="preserve">
     <value>apagar a pasta</value>

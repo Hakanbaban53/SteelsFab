@@ -1,0 +1,22 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SteelsCAM.Desktop.StandardPartGallery"
+        Title="{DynamicResource StandardPartsGallery}" Width="840" Height="630" CanResize="False"
+        Icon="avares://SteelsCAM/Assets/app.ico" WindowStartupLocation="CenterScreen"
+        CanMinimize="False" ShowInTaskbar="False"
+        Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
+  <Grid RowDefinitions="*,30">
+    <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" CornerRadius="2" Margin="2">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Margin="8,5" FontWeight="SemiBold" Text="{DynamicResource StandardParts}" />
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+          <WrapPanel Name="mainPanel" Orientation="Horizontal" />
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+    <Border Grid.Row="1" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" CornerRadius="2" Margin="2">
+      <Button Name="btnCancel" Classes="application-dialog" IsCancel="True" HorizontalAlignment="Right" Width="100"
+              Margin="1" Content="{DynamicResource Cancel}" Click="btnCancel_Click" />
+    </Border>
+  </Grid>
+</Window>

@@ -327,12 +327,12 @@ public class RotateCommand : BaseCommand
 		}
 		Rotation selectedObject = new Rotation();
 		FrmInputDialog frmInputDialog = new FrmInputDialog();
-		frmInputDialog.PropInputDialog.SelectedObject = selectedObject;
+		frmInputDialog.SelectedObject = selectedObject;
 		FrmInputDialog frmInputDialog2 = frmInputDialog;
-		frmInputDialog2.ShowDialog();
+		frmInputDialog2.ShowModal();
 		if (frmInputDialog2.IsOkClicked)
 		{
-			selectedObject = (Rotation)frmInputDialog2.PropInputDialog.SelectedObject;
+			selectedObject = (Rotation)frmInputDialog2.SelectedObject;
 			method_2(selectedObject.Degree);
 		}
 	}

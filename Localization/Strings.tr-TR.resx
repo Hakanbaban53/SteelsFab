@@ -3778,6 +3778,15 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.frmeditpartquantitydialog.Title" xml:space="preserve">
     <value>Düzenleme Penceresi</value>
   </data>
+  <data name="Wpf.frminputdialog.Categorized" xml:space="preserve">
+    <value>Kategoriler</value>
+  </data>
+  <data name="Wpf.frminputdialog.Alphabetical" xml:space="preserve">
+    <value>Alfabetik</value>
+  </data>
+  <data name="Wpf.frminputdialog.None" xml:space="preserve">
+    <value>(yok)</value>
+  </data>
   <data name="Wpf.frminputdialog.Apply" xml:space="preserve">
     <value>Uygula</value>
   </data>
@@ -4464,27 +4473,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.frmstocksheetselection.Width" xml:space="preserve">
     <value>Genişlik</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.Apply" xml:space="preserve">
-    <value>Uygula</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.Cancel" xml:space="preserve">
-    <value>Iptal</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.Ok" xml:space="preserve">
-    <value>Tamam</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.TextCut" xml:space="preserve">
-    <value>Kesim için Metin</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.TextMark" xml:space="preserve">
-    <value>Markalama İçin Metin</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.TextSettings" xml:space="preserve">
-    <value>Metin Ayarları</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.TextToVector" xml:space="preserve">
-    <value>Kesim İçin Vektöre Çevirme</value>
   </data>
   <data name="Wpf.frmvectortextdialog.Angle" xml:space="preserve">
     <value>açı</value>
@@ -6351,6 +6339,9 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.ucconverttoarcsinputdialog.TotalVectorDesc" xml:space="preserve">
     <value>Number of Total vector</value>
+  </data>
+  <data name="Wpf.ucdesktopfolderbrowser.Computer" xml:space="preserve">
+    <value>Bu Bilgisayar</value>
   </data>
   <data name="Wpf.ucdesktopfolderbrowser.DeleteFolder" xml:space="preserve">
     <value>Klasörü Sil</value>

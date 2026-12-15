@@ -1093,7 +1093,7 @@ public class WPFCamCanvas : WPFCommonCanvas
 		if (FileName == GetUIMessage("DEFAULT_FILE_NAME"))
 		{
 			using SaveFileDialogWithPreview saveFileDialogWithPreview = new SaveFileDialogWithPreview(CurrentApplicationMode, CommonEnums.FileExtension.CAM);
-			if (!saveFileDialogWithPreview.ShowDialog().Value)
+			if (!saveFileDialogWithPreview.ShowForSave())
 			{
 				return;
 			}

@@ -4,13 +4,8 @@ using System.Data;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Windows;
-using System.Windows.Automation;
-using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
+using AvImaging = Avalonia.Media.Imaging;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Data.Model;
@@ -31,7 +26,7 @@ public partial class UcOptionDialog
     private Action saveAngleList;
     private Action saveExportDirectory;
     private Action saveNestDirectory;
-    private readonly Dictionary<object, Action> refreshSettings = new();
+    private readonly Dictionary<Av.Control, Action> refreshSettings = new();
     private readonly List<Action> refreshLeadEditors = new();
     public event EventHandler WorkspaceLanguageChanged;
 
@@ -42,36 +37,15 @@ public partial class UcOptionDialog
     public void EnableAutosaveWorkspace()
     {
         autosaveWorkspace = true;
-        workflowActions.Visibility = Visibility.Collapsed;
+        workflowActions.IsVisible = false;
         btnNext.IsDefault = false;
         btnUpdate.IsDefault = false;
-        settingsActions.Visibility = Visibility.Visible;
-        pdfOptionsHeading.Visibility = Visibility.Collapsed;
-        pdfNotesSection.SetBinding(VisibilityProperty, new System.Windows.Data.Binding(nameof(ItemsControl.HasItems))
-        {
-            Source = dgvShapeDetails,
-            Converter = new BooleanToVisibilityConverter()
-        });
-        tabControl.TabStripPlacement = Dock.Left;
-        tabControl.Template = (ControlTemplate)FindResource("SettingsWorkspaceTabs");
+        settingsActions.IsVisible = true;
+        pdfReportSettings.pdfOptionsHeading.IsVisible = false;
+        pdfReportSettings.pdfNotesSection.IsVisible = mPartInfosList is { Count: > 0 };
+        tabControl.Classes.Add("settings-workspace");
         objectSnapSettings.snapSettingsLayout.MaxWidth = double.PositiveInfinity;
         objectSnapSettings.snapSettingsLayout.Margin = default;
-        foreach (TabItem tab in tabControl.Items)
-        {
-            tab.Style = (Style)FindResource("SettingsCategory");
-            if (tab != tabPdfSettings && tab != tabDisplay &&
-                tab.Content is not Decorator { Child: SteelsCAM.CadCam.Directx2D.WpfAvaloniaHost })
-            {
-                var content = tab.Content;
-                tab.Content = null;
-                tab.Content = new ScrollViewer
-                {
-                    Content = content,
-                    VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
-                    HorizontalScrollBarVisibility = ScrollBarVisibility.Auto
-                };
-            }
-        }
     }
 
     public bool FinishAutosaveWorkspace()
@@ -81,6 +55,10 @@ public partial class UcOptionDialog
             return false;
         }
         finishTextEdit?.Invoke();
+        if (tabPdfSettings.IsSelected)
+            dgvShapeDetails.CommitEdit();
+        else if (tabExcelSettings.IsSelected)
+            dgvExShapeDetails.CommitEdit();
         if (workspaceChanged)
         {
             var active = Configuration.GetConfiguration();
@@ -125,31 +103,29 @@ public partial class UcOptionDialog
         ConnectSnapSettings();
         ConnectCuttingSettings();
         ConnectTolerancesAndFiles();
-        if (tabLeadInLeadOut.IsEnabled && tabLeadInLeadOut.Visibility == Visibility.Visible && leadSettings.MaterialThicknessId >= 0)
+        if (tabLeadInLeadOut.IsEnabled && tabLeadInLeadOut.IsVisible && leadSettings.MaterialThicknessId >= 0)
         {
             ConnectLeadSettings(alternative: false);
             ConnectLeadSettings(alternative: true);
             leadSettings.RestoreWorkspaceFormulas = RestoreWorkspaceLeadFormulas;
         }
-        dgvShapeDetails.RowEditEnding += PartNotesEdited;
-        dgvExShapeDetails.RowEditEnding += PartNotesEdited;
+        dgvShapeDetails.CellEditEnded += PartNotesEdited;
+        dgvExShapeDetails.CellEditEnded += PartNotesEdited;
     }
 
     private void UpdateWorkspaceResetHint() => settingsResetHint.Text = SettingsText("Settings.ResetHint");
 
-    private void PartNotesEdited(object sender, DataGridRowEditEndingEventArgs e)
+    private void PartNotesEdited(object sender, Av.DataGridCellEditEndedEventArgs e)
     {
-        if (e.EditAction == DataGridEditAction.Commit)
-        {
-            Dispatcher.BeginInvoke(new Action(method_39));
-        }
+        if (e.EditAction == Av.DataGridEditAction.Commit)
+            method_39();
     }
 
     private void SetSettingsStatus(string message, bool error = false)
     {
         settingsSaveStatus.Text = message;
-        settingsSaveStatus.ToolTip = null;
-        settingsSaveStatus.SetResourceReference(TextBlock.ForegroundProperty, error ? "ThemeDanger" : "ThemeMuted");
+        Av.ToolTip.SetTip(settingsSaveStatus, null);
+        settingsSaveStatus.Classes.Set("save-error", error);
     }
 
     private bool TrySaveSetting(Action action)
@@ -162,7 +138,7 @@ public partial class UcOptionDialog
         catch (Exception error) when (Configuration.IsSettingsStorageException(error))
         {
             SetSettingsStatus(SettingsText("Settings.SaveFailed"), error: true);
-            settingsSaveStatus.ToolTip = error.Message;
+            Av.ToolTip.SetTip(settingsSaveStatus, error.Message);
         }
         return false;
     }
@@ -170,13 +146,13 @@ public partial class UcOptionDialog
     private void ShowInvalidSetting() =>
         SetSettingsStatus(SettingsText("Settings.InvalidValue"), error: true);
 
-    private void Connect<T>(object editor, Func<T> readEditor, Action<T> writeEditor, Action<Action> onEdited,
+    private void Connect<T>(Av.Control editor, Func<T> readEditor, Action<T> writeEditor, Action<Action> onEdited,
         Func<Configuration, T> read, Action<Configuration, T> write, Func<T> defaultValue = null, Func<T, bool> commit = null,
         Configuration.PreferenceSession scope = null, Action onCommitted = null) =>
         ConnectValidated(editor, () => (true, readEditor()), writeEditor, onEdited, read, write,
             defaultValue, commit, scope, onCommitted);
 
-    private void ConnectValidated<T>(object editor, Func<(bool Valid, T Value)> readEditor,
+    private void ConnectValidated<T>(Av.Control editor, Func<(bool Valid, T Value)> readEditor,
         Action<T> writeEditor, Action<Action> onEdited,
         Func<Configuration, T> read, Action<Configuration, T> write, Func<T> defaultValue = null, Func<T, bool> commit = null,
         Configuration.PreferenceSession scope = null, Action onCommitted = null)
@@ -209,7 +185,7 @@ public partial class UcOptionDialog
                     workspaceChanged = true;
                     onCommitted?.Invoke();
                     SetSettingsStatus(workspaceUnitChanged && ReferenceEquals(editor, cmbMeasurementUnit)
-                        && tabLeadInLeadOut.Visibility == Visibility.Visible
+                        && tabLeadInLeadOut.IsVisible
                         ? SettingsText("Settings.ReopenForNewLeadUnits")
                         : SettingsText("Settings.Saved"));
                 }
@@ -224,16 +200,7 @@ public partial class UcOptionDialog
         }
 
         void Reset() => Save(() => (true, defaultValue()), resetting: true);
-        if (editor is Av.Control avaloniaEditor)
-        {
-            setResetEnabled = AddResetMenu(avaloniaEditor, Reset);
-        }
-        else
-        {
-            var reset = AddResetMenu((FrameworkElement)editor);
-            reset.Click += (_, _) => Reset();
-            setResetEnabled = enabled => reset.IsEnabled = enabled;
-        }
+        setResetEnabled = AddResetMenu(editor, Reset);
         setResetEnabled(!comparer.Equals(saved, defaultValue()));
         onEdited(() => Save(readEditor));
         refreshSettings.Add(editor, () =>
@@ -246,34 +213,6 @@ public partial class UcOptionDialog
             writeEditor(saved);
             setResetEnabled(!comparer.Equals(saved, defaultValue()));
         });
-    }
-
-    private MenuItem AddResetMenu(FrameworkElement editor)
-    {
-        var reset = new MenuItem();
-        AutomationProperties.SetAutomationId(reset, editor.Name + "Reset");
-        var menu = editor.ContextMenu;
-        if (menu == null)
-        {
-            menu = new ContextMenu();
-            if (editor is TextBox)
-            {
-                foreach (var command in new[] { ApplicationCommands.Undo, ApplicationCommands.Cut, ApplicationCommands.Copy,
-                    ApplicationCommands.Paste, ApplicationCommands.SelectAll })
-                {
-                    menu.Items.Add(new MenuItem { Command = command, CommandTarget = editor });
-                }
-            }
-            editor.ContextMenu = menu;
-        }
-        if (menu.Items.Count > 0)
-        {
-            menu.Items.Add(new Separator());
-        }
-        menu.Opened += (sender, args) => reset.Header = SettingsText("Settings.ResetToDefault");
-        reset.Header = SettingsText("Settings.ResetToDefault");
-        menu.Items.Add(reset);
-        return reset;
     }
 
     private Action<bool> AddResetMenu(Av.Control editor, Action onReset)
@@ -306,51 +245,17 @@ public partial class UcOptionDialog
         }
     }
 
-    private void Check(CheckBox editor, Func<Configuration, bool> read, Action<Configuration, bool> write,
-        Configuration.PreferenceSession scope = null, Action onCommitted = null)
-    {
-        Connect(editor, () => editor.IsChecked == true, value => editor.IsChecked = value, save =>
-        {
-            editor.Checked += (sender, args) => save();
-            editor.Unchecked += (sender, args) => save();
-        }, read, write, scope: scope, onCommitted: onCommitted);
-    }
-
     private void Check(Av.CheckBox editor, Func<Configuration, bool> read, Action<Configuration, bool> write,
         Configuration.PreferenceSession scope = null, Action onCommitted = null) =>
         Connect(editor, () => editor.IsChecked == true, value => editor.IsChecked = value,
             save => editor.IsCheckedChanged += (_, _) => save(), read, write, scope: scope, onCommitted: onCommitted);
 
-    private void Text<T>(TextBox editor, Func<string, (bool Valid, T Value)> parse,
-        Func<Configuration, T> read, Action<Configuration, T> write,
-        Action<Action> onExternalEdit = null, Configuration.PreferenceSession scope = null,
-        Func<T> defaultValue = null, Action onCommitted = null)
-    {
-        ConnectValidated(editor, () => parse(editor.Text), value => editor.Text = Convert.ToString(value, CultureInfo.CurrentCulture), save =>
-        {
-            onExternalEdit?.Invoke(save);
-            editor.GotKeyboardFocus += (sender, args) => finishTextEdit = save;
-            editor.LostKeyboardFocus += (sender, args) =>
-            {
-                finishTextEdit = null;
-                save();
-            };
-            editor.PreviewKeyDown += (sender, args) =>
-            {
-                if (args.Key == Key.Enter && !editor.AcceptsReturn)
-                {
-                    save();
-                    args.Handled = true;
-                }
-            };
-        }, read, write, defaultValue, scope: scope, onCommitted: onCommitted);
-    }
-
     private void Text<T>(Av.TextBox editor, Func<string, (bool Valid, T Value)> parse, Func<Configuration, T> read,
-        Action<Configuration, T> write, Configuration.PreferenceSession scope = null, Func<T> defaultValue = null, Action onCommitted = null)
+        Action<Configuration, T> write, Configuration.PreferenceSession scope = null, Func<T> defaultValue = null, Action onCommitted = null, Action<Action> onExternalEdit = null)
     {
         ConnectValidated(editor, () => parse(editor.Text ?? string.Empty), value => editor.Text = Convert.ToString(value, CultureInfo.CurrentCulture), save =>
         {
+            onExternalEdit?.Invoke(save);
             editor.GotFocus += (_, _) => finishTextEdit = save;
             editor.LostFocus += (_, _) =>
             {
@@ -379,15 +284,11 @@ public partial class UcOptionDialog
         double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentUICulture, out value) ||
         double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value);
 
-    private void Number(TextBox editor, Func<Configuration, double> read, Action<Configuration, double> write,
-        double minimum = 0, double maximum = double.MaxValue, Configuration.PreferenceSession scope = null) =>
-        Text(editor, text => ReadNumber(text, minimum, maximum), read, write, scope: scope);
-
     private void Number(Av.TextBox editor, Func<Configuration, double> read, Action<Configuration, double> write,
         double minimum = 0, double maximum = double.MaxValue, Configuration.PreferenceSession scope = null) =>
         Text(editor, text => ReadNumber(text, minimum, maximum), read, write, scope: scope);
 
-    private void Choice<T>(ComboBox editor, Func<T> readEditor, Action<T> writeEditor, Func<Configuration, T> read,
+    private void Choice<T>(Av.ComboBox editor, Func<T> readEditor, Action<T> writeEditor, Func<Configuration, T> read,
         Action<Configuration, T> write, Func<T> defaultValue = null, Func<T, bool> commit = null,
         Configuration.PreferenceSession scope = null, Action onCommitted = null)
     {
@@ -407,7 +308,7 @@ public partial class UcOptionDialog
         synchronizingSettings = true;
         try
         {
-            method_26(Resources);
+            method_26();
             cmbLanguage.SelectedValue = currentLanguage;
         }
         finally { synchronizingSettings = false; }
@@ -471,23 +372,21 @@ public partial class UcOptionDialog
     private void ConnectReportSettings()
     {
         Text(txtCustomerName, value => (true, value), s => s.PdfExportSettings.CustomerName, (s, v) => s.PdfExportSettings.CustomerName = v);
-        Connect(cpPdfNumberColor, () => cpPdfNumberColor.SelectedColor.GetValueOrDefault(), value => cpPdfNumberColor.SelectedColor = value,
-            save => cpPdfNumberColor.SelectedColorChanged += (sender, args) => save(),
+        Connect(cpPdfNumberColor, () => ReadPickerColor(cpPdfNumberColor), value => cpPdfNumberColor.Color = ToPickerColor(value),
+            save => cpPdfNumberColor.ColorChanged += (sender, args) => save(),
             s => s.PdfExportSettings.NumbersFillColor, (s, v) => s.PdfExportSettings.NumbersFillColor = v);
-        Connect(cpExcelNumberColor, () => cpExcelNumberColor.SelectedColor.GetValueOrDefault(), value => cpExcelNumberColor.SelectedColor = value,
-            save => cpExcelNumberColor.SelectedColorChanged += (sender, args) => save(),
+        Connect(cpExcelNumberColor, () => ReadPickerColor(cpExcelNumberColor), value => cpExcelNumberColor.Color = ToPickerColor(value),
+            save => cpExcelNumberColor.ColorChanged += (sender, args) => save(),
             s => s.ExcelExportSettings.NumbersFillColor, (s, v) => s.ExcelExportSettings.NumbersFillColor = v);
         ConnectReportChecks();
-        var resetLogo = AddResetMenu(btnLogo);
-        resetLogo.IsEnabled = !string.IsNullOrEmpty(Configuration.GetConfiguration().PdfExportSettings.GetCustomerLogoLocalValue());
-        resetLogo.Click += (sender, args) => SaveWorkspaceLogo(null, resetLogo);
-        workspaceLogoReset = resetLogo;
+        setLogoResetEnabled = AddResetMenu(btnLogo, () => SaveWorkspaceLogo(null));
+        setLogoResetEnabled(!string.IsNullOrEmpty(Configuration.GetConfiguration().PdfExportSettings.GetCustomerLogoLocalValue()));
     }
 
-    private MenuItem workspaceLogoReset;
+    private Action<bool> setLogoResetEnabled;
     private Func<string, bool> commitLogo;
 
-    private void SaveWorkspaceLogo(BitmapSource image, MenuItem reset = null)
+    private void SaveWorkspaceLogo(AvImaging.Bitmap image)
     {
         commitLogo ??= preferenceSession.Edit(s => s.PdfExportSettings.GetCustomerLogoLocalValue(), (s, v) => s.PdfExportSettings.CustomerLogo = v);
         TrySaveSetting(() =>
@@ -495,14 +394,11 @@ public partial class UcOptionDialog
             string path = string.Empty;
             if (image != null)
             {
-                var encoder = new BmpBitmapEncoder();
-                encoder.Frames.Add(BitmapFrame.Create(image));
                 using var buffer = new MemoryStream();
-                encoder.Save(buffer);
+                image.Save(buffer, AvImaging.PngBitmapEncoderOptions.Default);
                 byte[] bytes = buffer.ToArray();
-                using var hash = System.Security.Cryptography.SHA256.Create();
-                string id = BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-", "");
-                path = Path.Combine(ApplicationExtensions.PdfReportData(), "logo-" + id + ".bmp");
+                string id = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes));
+                path = Path.Combine(ApplicationExtensions.PdfReportData(), "logo-" + id + ".png");
                 if (!File.Exists(path))
                 {
                     AtomicUserFile.Update(path, () => AtomicUserFile.Replace(path, output => output.Write(bytes, 0, bytes.Length)));
@@ -513,8 +409,8 @@ public partial class UcOptionDialog
                 workspaceChanged = true;
                 SetSettingsStatus(SettingsText("Settings.Saved"));
             }
-            imgLogo.Source = Configuration.GetConfiguration().PdfExportSettings.LoadLogoPreview();
-            (reset ?? workspaceLogoReset).IsEnabled = path.Length > 0;
+            ShowPdfLogoPreview(Configuration.GetConfiguration().PdfExportSettings);
+            setLogoResetEnabled(path.Length > 0);
         });
     }
 

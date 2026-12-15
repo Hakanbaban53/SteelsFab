@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using SteelsCAM.CadCam.UndoRedo;
 
@@ -43,14 +42,6 @@ public class EditNodeCommand : BaseCommand
 		{
 			UnitPoint pointToEdit = UndoRedoHelper.GetPointToEdit(CurrentCanvas.NewDrawingObject.ShapeParam, CurrentCanvas.NewDrawingObject.PointToEdit);
 			CurrentCanvas.DataModel.SetUndoRedoEditedNode(CurrentCanvas.NewDrawingObject.Id, CurrentCanvas.NewDrawingObject.PointToEdit, unitPoint_1, pointToEdit);
-		}
-		if (CurrentCanvas.MPropertyGrid != null)
-		{
-			CurrentCanvas.MPropertyGrid.Tag = 1;
-			if (CurrentCanvas.MPropertyGrid != null && Convert.ToInt32(CurrentCanvas.MPropertyGrid.Tag) == 1 && CurrentCanvas.DataModel.SelectedCount == 1)
-			{
-				CurrentCanvas.SetPropertyWindow(bool_6: true);
-			}
 		}
 	}
 

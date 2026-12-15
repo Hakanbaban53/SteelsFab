@@ -4947,6 +4947,15 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.frmeditpartquantitydialog.Title" xml:space="preserve">
     <value>Edit Part Quantity</value>
   </data>
+  <data name="Wpf.frminputdialog.Categorized" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="Wpf.frminputdialog.Alphabetical" xml:space="preserve">
+    <value>Alphabetical</value>
+  </data>
+  <data name="Wpf.frminputdialog.None" xml:space="preserve">
+    <value>(none)</value>
+  </data>
   <data name="Wpf.frminputdialog.Apply" xml:space="preserve">
     <value>Apply</value>
   </data>
@@ -5636,27 +5645,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.frmstocksheetselection.Width" xml:space="preserve">
     <value>Width</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.Apply" xml:space="preserve">
-    <value>Apply</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.Cancel" xml:space="preserve">
-    <value>Cancel</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.Ok" xml:space="preserve">
-    <value>OK</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.TextCut" xml:space="preserve">
-    <value>Text Cut</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.TextMark" xml:space="preserve">
-    <value>Text Mark</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.TextSettings" xml:space="preserve">
-    <value>Text Settings</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.TextToVector" xml:space="preserve">
-    <value>Text To Vector</value>
   </data>
   <data name="Wpf.frmvectortextdialog.Angle" xml:space="preserve">
     <value>Angle</value>
@@ -7523,6 +7511,9 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.ucconverttoarcsinputdialog.TotalVectorDesc" xml:space="preserve">
     <value>Total number of vectors</value>
+  </data>
+  <data name="Wpf.ucdesktopfolderbrowser.Computer" xml:space="preserve">
+    <value>This PC</value>
   </data>
   <data name="Wpf.ucdesktopfolderbrowser.DeleteFolder" xml:space="preserve">
     <value>Delete Folder</value>

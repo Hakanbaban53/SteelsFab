@@ -138,7 +138,7 @@ public static class ApplicationExtensions
 
 	public static string GetStandardPartDirectory()
 	{
-		return Path.GetDirectoryName(Assembly.GetEntryAssembly().Location) + "\\StandardParts";
+		return Path.Combine(AppContext.BaseDirectory, "StandardParts");
 	}
 
 	public static string GetTmpStandardPartDirectory()

@@ -1,11 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows;
-using System.Windows.Automation;
-using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
-using System.Windows.Media;
 using SteelsCAM.CadCam.Command;
 using Av = Avalonia.Controls;
 using AvMedia = Avalonia.Media;
@@ -39,8 +34,8 @@ public partial class UcOptionDialog
         }
         else
         {
-            tabSheetPositionType.SetResourceReference(HeaderedContentControl.HeaderProperty, "Simulation");
-            tabTolerances.SetResourceReference(HeaderedContentControl.HeaderProperty, "Tolerances");
+            tabSheetPositionType.Header = OptionText("Simulation");
+            tabTolerances.Header = OptionText("Tolerances");
         }
     }
 
@@ -53,40 +48,19 @@ public partial class UcOptionDialog
 
         AddWorkspaceRow(presentation, "FontColor", cpExcelNumberColor);
         cpExcelNumberColor.Width = 54;
-        cpExcelNumberColor.ButtonStyle = (Style)grpPdfExportOptions.Resources["PdfColorButton"];
-        cpExcelNumberColor.SetResourceReference(Xceed.Wpf.Toolkit.ColorPicker.DropDownBackgroundProperty, "ThemeSurface");
 
-        var notes = new StackPanel();
         MoveWorkspaceControl(dgvExShapeDetails);
-        dgvExShapeDetails.HorizontalAlignment = HorizontalAlignment.Stretch;
         dgvExShapeDetails.Height = 236;
-        dgvExShapeDetails.MinRowHeight = 58;
-        dgvExShapeDetails.HeadersVisibility = DataGridHeadersVisibility.Column;
-        dgvExShapeDetails.GridLinesVisibility = DataGridGridLinesVisibility.Horizontal;
-        dgvExShapeDetails.ColumnHeaderStyle = (Style)grpPdfExportOptions.Resources["PdfColumnHeader"];
-        dgvExShapeDetails.Columns[0].Width = new DataGridLength(104);
-        dgvExShapeDetails.Columns[1].Width = new DataGridLength(104);
-        dgvExShapeDetails.Columns[1].HeaderStyle = (Style)grpPdfExportOptions.Resources["PdfShapeNameHeader"];
-        dgvExShapeDetails.Columns[2].HeaderStyle = (Style)grpPdfExportOptions.Resources["PdfNoteHeader"];
-        dgvExShapeDetails.Columns[3].HeaderStyle = (Style)grpPdfExportOptions.Resources["PdfNote1Header"];
-        foreach (var column in dgvExShapeDetails.Columns.OfType<DataGridTextColumn>().Skip(1))
-        {
-            column.MinWidth = 125;
-        }
-        notes.Children.Add(dgvExShapeDetails);
-        var notesCard = WorkspaceCard("UserData", notes);
-        RegisterName("workspaceExcelNotes", notesCard);
-        notesCard.SetBinding(VisibilityProperty, new System.Windows.Data.Binding(nameof(ItemsControl.HasItems))
-        {
-            Source = dgvExShapeDetails,
-            Converter = new BooleanToVisibilityConverter()
-        });
+        dgvExShapeDetails.HeadersVisibility = Av.DataGridHeadersVisibility.Column;
+        dgvExShapeDetails.GridLinesVisibility = Av.DataGridGridLinesVisibility.Horizontal;
+        var notesCard = WorkspaceCard(AvaloniaWorkspaceLabel("UserData"), dgvExShapeDetails);
+        notesCard.IsVisible = mPartInfosList is { Count: > 0 };
 
-        var page = new StackPanel();
-        page.Children.Add(WorkspaceColumns(WorkspaceCard(WorkspaceNote("Settings.Calculations"), calculations),
-            WorkspaceCard(WorkspaceNote("Settings.ReportLayout"), presentation)));
+        var page = new Av.StackPanel();
+        page.Children.Add(WorkspaceColumns(WorkspaceCard(AvaloniaWorkspaceLabel("Settings.Calculations"), calculations),
+            WorkspaceCard(AvaloniaWorkspaceLabel("Settings.ReportLayout"), presentation)));
         page.Children.Add(notesCard);
-        SetWorkspacePage(tabExcelSettings, page);
+        SetWorkspacePage(excelReportSettings, page);
     }
 
     private void BuildWorkspaceLeads()
@@ -298,42 +272,4 @@ public partial class UcOptionDialog
         view.Content = scroll;
     }
 
-    private TextBlock WorkspaceNote(string key, bool muted = true)
-    {
-        var label = new TextBlock { TextWrapping = TextWrapping.Wrap, Text = SettingsText(key) };
-        label.SetResourceReference(TextBlock.ForegroundProperty, muted ? "ThemeMuted" : "ThemeText");
-        translateWorkspaceLabels.Add(() => label.Text = SettingsText(key));
-        return label;
-    }
-
-    private static StackPanel WorkspaceChecks(params CheckBox[] checks)
-    {
-        var panel = new StackPanel();
-        foreach (var check in checks) AddWorkspaceCheck(panel, check);
-        return panel;
-    }
-
-    private static Grid WorkspaceColumns(FrameworkElement left, FrameworkElement right, double leftWeight = 1)
-    {
-        var grid = new Grid();
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(leftWeight, GridUnitType.Star) });
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(14) });
-        grid.ColumnDefinitions.Add(new ColumnDefinition());
-        Grid.SetColumn(right, 2);
-        grid.Children.Add(left);
-        grid.Children.Add(right);
-        return grid;
-    }
-
-    private static void SetWorkspacePage(TabItem tab, FrameworkElement page, double maxWidth = double.PositiveInfinity)
-    {
-        page.MaxWidth = maxWidth;
-        var scroll = new ScrollViewer { Content = page, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
-        if (!double.IsPositiveInfinity(maxWidth))
-        {
-            page.HorizontalAlignment = HorizontalAlignment.Left;
-            page.SetBinding(WidthProperty, new System.Windows.Data.Binding(nameof(ScrollViewer.ViewportWidth)) { Source = scroll });
-        }
-        tab.Content = scroll;
-    }
 }

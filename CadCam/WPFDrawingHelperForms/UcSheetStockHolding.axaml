@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:icons="using:SteelsCAM.Appearance"
+             x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.UcSheetStockHolding"
+             Loaded="UserControlBase_Loaded" Height="430"
+             Foreground="{DynamicResource ThemeText}">
+  <UserControl.Styles>
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <Style Selector="Button.stock-archive-action">
+      <Setter Property="Margin" Value="0,0,5,5" />
+      <Setter Property="Height" Value="26" />
+      <Setter Property="Width" Value="100" />
+    </Style>
+  </UserControl.Styles>
+  <Border Margin="5" CornerRadius="5" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <Border Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Margin="5" BorderThickness="1" CornerRadius="4"
+              BorderBrush="{DynamicResource ThemeBorder}" Background="{DynamicResource ThemeSurface}">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Top" Margin="8,5" FontWeight="SemiBold" Text="{DynamicResource SheetStocks}" />
+          <Grid>
+            <DataGrid Name="dgSheetStock" Margin="5" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Extended"
+                      HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                      SelectionChanged="dgSheetStock_SelectionChanged" KeyDown="Window_PreviewKeyDown">
+              <DataGrid.Columns>
+                <DataGridTemplateColumn CanUserSort="False">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <Button Classes="application-dialog" ToolTip.Tip="{DynamicResource Delete}"
+                              Height="24" Width="24" Padding="3" HorizontalContentAlignment="Center" Click="method_1">
+                        <icons:AvaloniaCommandIcon IconName="deletered" Width="16" Height="16"
+                                                   Foreground="{DynamicResource ThemeText}" />
+                      </Button>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Binding="{ReflectionBinding Code}" />
+                <DataGridTextColumn Binding="{ReflectionBinding MaterialName}" />
+                <DataGridTextColumn Binding="{ReflectionBinding MaterialTypeName}" />
+                <DataGridTextColumn Binding="{ReflectionBinding MaterialThicknessName}" />
+                <DataGridTextColumn Binding="{ReflectionBinding Dimension}" />
+                <DataGridTextColumn Binding="{ReflectionBinding Quantity}" />
+                <DataGridTextColumn Binding="{ReflectionBinding Remnant}" />
+              </DataGrid.Columns>
+            </DataGrid>
+            <Border Name="busyIndicator" IsVisible="False" Background="{DynamicResource ThemeSurface}">
+              <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="6">
+                <TextBlock Name="busyTitle" FontWeight="SemiBold" TextAlignment="Center" />
+                <TextBlock Name="busyMessage" TextAlignment="Center" TextWrapping="Wrap" />
+                <ProgressBar Name="busyProgress" IsIndeterminate="True" Width="180" />
+              </StackPanel>
+            </Border>
+          </Grid>
+        </DockPanel>
+      </Border>
+      <Border Name="gbPreview" Grid.Row="0" Grid.Column="1" Margin="5" Width="300" BorderThickness="1" CornerRadius="4"
+              BorderBrush="{DynamicResource ThemeBorder}" Background="{DynamicResource ThemeSurface}">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Top" Margin="8,5" FontWeight="SemiBold" Text="{DynamicResource Preview}" />
+          <Grid Name="previewViewport" Margin="5" Background="{DynamicResource ThemeCanvas}" SizeChanged="Preview_SizeChanged">
+            <Image Name="imgPreviewCanvas" Stretch="Uniform" />
+            <TextBlock Name="noPreview" IsVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Foreground="{DynamicResource ThemeDanger}" Text="{DynamicResource NoDataFound}" />
+          </Grid>
+        </DockPanel>
+      </Border>
+      <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Stretch">
+        <Button Classes="application-dialog stock-archive-action" Name="btnImport" Content="{DynamicResource Import}" Click="btnImport_Click" />
+        <Button Classes="application-dialog stock-archive-action" Name="btnExport" Content="{DynamicResource Export}" Click="btnExport_Click" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</UserControl>

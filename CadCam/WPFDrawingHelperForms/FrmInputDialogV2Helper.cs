@@ -1,23 +1,10 @@
 using System;
 using System.Reflection;
-using System.Windows;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
 public class FrmInputDialogV2Helper
 {
-	public static readonly DependencyProperty IsExpansionGroupProperty = DependencyProperty.RegisterAttached("IsExpansionGroup", typeof(bool), typeof(FrmInputDialogV2), new UIPropertyMetadata(false));
-
-	public static bool GetIsExpansionGroup(DependencyObject dependencyObject_0)
-	{
-		return (bool)dependencyObject_0.GetValue(IsExpansionGroupProperty);
-	}
-
-	public static void SetIsExpansionGroup(DependencyObject dependencyObject_0, bool bool_0)
-	{
-		dependencyObject_0.SetValue(IsExpansionGroupProperty, bool_0);
-	}
-
 	public static string GetMemberLabel(MemberInfo memberInfo_0)
 	{
 		LocalizedDisplayNameAttribute localizedDisplayNameAttribute = Attribute.GetCustomAttribute(memberInfo_0, typeof(LocalizedDisplayNameAttribute)) as LocalizedDisplayNameAttribute;

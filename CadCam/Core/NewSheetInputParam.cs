@@ -2,8 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
 using System.Windows.Media;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
@@ -112,18 +113,15 @@ public class NewSheetInputParam
 	[LocCategory("STOCK_MANAGEMENT")]
 	private void method_0(object sender, RoutedEventArgs e)
 	{
-		Window typedParent = WPFCommon.GetTypedParent<Window>(sender as DependencyObject);
-		FrmStockSheetSelection frmStockSheetSelection = new FrmStockSheetSelection();
-		DialogHelper.ShowAvaloniaDialog(typedParent, frmStockSheetSelection);
+		if (TopLevel.GetTopLevel((Control)sender) is not FrmInputDialogV2 owner)
+			return;
+		var frmStockSheetSelection = new FrmStockSheetSelection();
+		DialogHelper.ShowOwnedAvaloniaDialog(owner, frmStockSheetSelection);
 		if (frmStockSheetSelection.Accepted)
 		{
 			HasSheetStock = true;
 			SelectedStockSheetInfo = frmStockSheetSelection.SelectedStockSheetInfo;
-			if (typedParent != null)
-			{
-				typedParent.DialogResult = true;
-				typedParent.Close();
-			}
+			owner.Accept();
 		}
 	}
 
@@ -131,16 +129,16 @@ public class NewSheetInputParam
 	[LocCategory("ImportDxf")]
 	private void method_1(object sender, RoutedEventArgs e)
 	{
-		Window typedParent = WPFCommon.GetTypedParent<Window>(sender as DependencyObject);
-		string path = FileManager.SelectWindowsFile(typedParent, CommonEnums.FileExtension.DXF);
-		if (path == null)
-		{
+		if (TopLevel.GetTopLevel((Control)sender) is not FrmInputDialogV2 owner)
 			return;
-		}
+		using var selector = new OpenFileDialogWithPreview(CommonEnums.FileExtension.DXF);
+		if (!selector.OpenForSelection(owner))
+			return;
+		string path = selector.SelectedFiles[0];
 		List<CAMShapeTool> shapes = ImportDxfHelper.RetriveCamShapesFromFilePath(path);
 		if (shapes?.Count != 1 || shapes[0].CAMShapeParam.ClosedShapeOuterLayer == null)
 		{
-			ImportDxfHelper.ShowFailedToLoadDXFSheet();
+			ImportDxfHelper.ShowFailedToLoadDXFSheet(owner);
 			return;
 		}
 		CAMShapeTool cAMShapeTool = shapes[0];
@@ -176,7 +174,7 @@ public class NewSheetInputParam
 		stockUsedSheetInfo.MeasurementUnit = Configuration.GetConfiguration().MeasurementUnit;
 		stockUsedSheetInfo.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(list2);
 		StockUsedSheetInfo stockUsedSheetInfo2 = stockUsedSheetInfo;
-		RectangleGeometry rectangleGeometry = new RectangleGeometry(new Rect(new Point(rectangleF.X, rectangleF.Y), new Size(rectangleF.Width, rectangleF.Height)));
+		RectangleGeometry rectangleGeometry = new RectangleGeometry(new System.Windows.Rect(rectangleF.X, rectangleF.Y, rectangleF.Width, rectangleF.Height));
 		rectangleGeometry.Transform = Display.CurrentTransform as Transform;
 		Geometry geometry = rectangleGeometry;
 		for (int k = 0; k < list2.Count; k++)
@@ -199,10 +197,6 @@ public class NewSheetInputParam
 		SelectedStockSheetInfo = stockUsedSheetInfo2;
 		IsDXFSheet = true;
 		HasSheetStock = true;
-		if (typedParent != null)
-		{
-			typedParent.DialogResult = true;
-			typedParent.Close();
-		}
+		owner.Accept();
 	}
 }

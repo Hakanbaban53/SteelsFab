@@ -261,21 +261,4 @@ public static class AppTheme
 	}
 
 	private static int ToColorRef(Color color) => color.R | (color.G << 8) | (color.B << 16);
-
-	public static void ThemeHostedControl(System.Windows.Forms.Integration.WindowsFormsHost host)
-	{
-		void Refresh(object sender, EventArgs e)
-		{
-			if (host.Child != null)
-			{
-				WinFormsTheme.Apply(host.Child, IsDark);
-			}
-		}
-		host.Loaded += (_, _) =>
-		{
-			Refresh(null, EventArgs.Empty);
-			Changed += Refresh;
-		};
-		host.Unloaded += (_, _) => Changed -= Refresh;
-	}
 }

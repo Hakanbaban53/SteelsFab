@@ -1,0 +1,96 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:local="using:SteelsCAM.Desktop"
+        xmlns:icons="using:SteelsCAM.Appearance">
+    <Style Selector="FlyoutPresenter.command-menu">
+      <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="Padding" Value="4" />
+    </Style>
+    <Style Selector="local|CommandToolButton">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="Padding" Value="7,0" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Height" Value="30" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="surface" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}"
+                  BorderBrush="Transparent" BorderThickness="1" CornerRadius="5">
+            <Grid ColumnDefinitions="17,*,Auto" VerticalAlignment="Center">
+              <icons:AvaloniaCommandIcon Name="icon" Width="17" Height="17" IconName="{TemplateBinding IconName}"
+                                         Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" />
+              <PathIcon Name="dots" Width="16" Height="16" IsVisible="False" Foreground="{TemplateBinding Foreground}"
+                        Data="M3,8 A1,1 0 1 1 1,8 A1,1 0 1 1 3,8 M9,8 A1,1 0 1 1 7,8 A1,1 0 1 1 9,8 M15,8 A1,1 0 1 1 13,8 A1,1 0 1 1 15,8" />
+              <TextBlock Name="caption" Grid.Column="1" Text="{TemplateBinding Header}" TextTrimming="CharacterEllipsis"
+                         Margin="6,0,0,0" VerticalAlignment="Center" />
+              <PathIcon Name="arrow" Grid.Column="2" Width="5" Height="8" Data="M0,0 L5,4 L0,8 Z"
+                        Margin="4,0,0,0" Foreground="{DynamicResource ThemeMuted}" IsVisible="False" />
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="local|CommandToolButton.history">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="Padding" Value="5,0" />
+    </Style>
+    <Style Selector="local|CommandToolButton.top-command">
+      <Setter Property="Height" Value="35" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <Style Selector="local|CommandToolButton.primary">
+      <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+    </Style>
+    <Style Selector="local|CommandToolButton.tall">
+      <Setter Property="Height" Value="44" />
+    </Style>
+    <Style Selector="local|CommandToolButton.menu /template/ PathIcon#arrow">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="local|CommandToolButton.compact /template/ TextBlock#caption,
+                     local|CommandToolButton.compact /template/ PathIcon#arrow">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="local|CommandToolButton.compact /template/ Grid">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="local|CommandToolButton.more /template/ PathIcon#dots">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="local|CommandToolButton:pointerover /template/ Border#surface">
+      <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
+    </Style>
+    <Style Selector="local|CommandToolButton:pressed /template/ Border#surface,
+                     local|CommandToolButton:checked /template/ Border#surface">
+      <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+    </Style>
+    <Style Selector="local|CommandToolButton:focus-visible /template/ Border#surface">
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
+    </Style>
+    <Style Selector="local|CommandToolButton:disabled /template/ Border#surface">
+      <Setter Property="Opacity" Value="0.45" />
+    </Style>
+    <Style Selector="local|CommandToolButton.bottom-command">
+      <Setter Property="Height" Value="48" />
+      <Setter Property="Padding" Value="2,1" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="surface" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}"
+                  BorderBrush="Transparent" BorderThickness="1" CornerRadius="5">
+            <StackPanel VerticalAlignment="Center" Spacing="3">
+              <Grid Width="18" Height="18" HorizontalAlignment="Center">
+                <icons:AvaloniaCommandIcon IconName="{TemplateBinding IconName}" Foreground="{TemplateBinding Foreground}" />
+                <PathIcon Name="dots" Width="16" Height="16" IsVisible="False" Foreground="{TemplateBinding Foreground}"
+                          Data="M3,8 A1,1 0 1 1 1,8 A1,1 0 1 1 3,8 M9,8 A1,1 0 1 1 7,8 A1,1 0 1 1 9,8 M15,8 A1,1 0 1 1 13,8 A1,1 0 1 1 15,8" />
+              </Grid>
+              <TextBlock Text="{TemplateBinding Header}" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+</Styles>

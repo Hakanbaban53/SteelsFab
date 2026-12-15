@@ -1,222 +1,98 @@
 using System;
-using System.Windows;
-using System.Windows.Automation;
-using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using System.Windows.Media;
-using Xceed.Wpf.Toolkit;
+using Av = Avalonia.Controls;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
 public partial class UcOptionDialog
 {
-    private UniformGrid workspaceColors;
+    private Av.Primitives.UniformGrid workspaceColors;
 
     private void BuildWorkspaceAppearance()
     {
-        var page = new Grid();
-        page.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0.9, GridUnitType.Star), MinWidth = 244 });
-        page.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(14) });
-        page.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.5, GridUnitType.Star), MinWidth = 245 });
-        page.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-        page.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        var page = new Av.Grid
+        {
+            ColumnDefinitions = new Av.ColumnDefinitions("0.9*,14,1.5*"),
+            RowDefinitions = new Av.RowDefinitions("Auto,Auto")
+        };
+        page.ColumnDefinitions[0].MinWidth = 244;
+        page.ColumnDefinitions[2].MinWidth = 245;
 
-        var viewOptions = new StackPanel();
+        var viewOptions = new Av.StackPanel();
         AddWorkspaceRow(viewOptions, "Language", cmbLanguage);
         AddWorkspaceRow(viewOptions, "Unit", cmbMeasurementUnit);
         AddWorkspaceRow(viewOptions, "ZoomFactor", txtZoomFactor);
         AddWorkspaceRow(viewOptions, "PointRadius", txtPointRadius);
         AddWorkspaceRow(viewOptions, "RulerStyle", cmbRulerStyle);
-        AddWorkspaceCheck(viewOptions, chkShowRuler);
-        AddWorkspaceCheck(viewOptions, chkShowCrossHairLines);
-        AddWorkspaceCheck(viewOptions, chkIsFillPartsDisplay);
-        AddWorkspaceCheck(viewOptions, chkReverseZoom);
+        foreach (var check in new[] { chkShowRuler, chkShowCrossHairLines, chkIsFillPartsDisplay, chkReverseZoom })
+        {
+            MoveWorkspaceControl(check);
+            check.MinHeight = 28;
+            check.Margin = default;
+            viewOptions.Children.Add(check);
+        }
+        page.Children.Add(WorkspaceCard(AvaloniaWorkspaceLabel("DisplaySettings"), viewOptions));
 
-        page.Children.Add(WorkspaceCard("DisplaySettings", viewOptions));
-
-        workspaceColors = new UniformGrid { Columns = 2 };
-        var colorsCard = WorkspaceCard("ColorSettings", workspaceColors);
-        Grid.SetColumn(colorsCard, 2);
+        workspaceColors = new Av.Primitives.UniformGrid { Columns = 2 };
+        var colorsCard = WorkspaceCard(AvaloniaWorkspaceLabel("ColorSettings"), workspaceColors);
+        Av.Grid.SetColumn(colorsCard, 2);
         page.Children.Add(colorsCard);
 
-        var paths = new StackPanel();
+        var paths = new Av.StackPanel();
         txtExportDirectoryPath.IsEnabled = true;
         txtExportDirectoryPath.IsReadOnly = true;
-        AddDirectoryRow(paths, "ExportDirectory", txtExportDirectoryPath, btnExportDirctoryBrowse);
-        AddDirectoryRow(paths, "NestFileLocation", txtNestFileLocation, btnNestFileLocation);
-        var pathsCard = WorkspaceCard("ExportSettings", paths);
-        Grid.SetRow(pathsCard, 1);
-        Grid.SetColumnSpan(pathsCard, 3);
+        AddDirectoryRow(paths, "ExportDirectory", txtExportDirectoryPath, displaySettings.btnExportDirctoryBrowse);
+        AddDirectoryRow(paths, "NestFileLocation", txtNestFileLocation, displaySettings.btnNestFileLocation);
+        var pathsCard = WorkspaceCard(AvaloniaWorkspaceLabel("ExportSettings"), paths);
+        Av.Grid.SetRow(pathsCard, 1);
+        Av.Grid.SetColumnSpan(pathsCard, 3);
         page.Children.Add(pathsCard);
-
-        tabDisplay.Content = new ScrollViewer
-        {
-            Content = page,
-            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
-            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
-        };
+        SetWorkspacePage(displaySettings, page);
     }
 
-    private void CanvasColor(Fluent.DropDownButton previousEditor, string label, Func<Configuration, Color> read,
+    private void CanvasColor(CanvasColorPicker picker, string label, Func<Configuration, Color> read,
         Action<Configuration, Color> write)
     {
-        if (previousEditor.Visibility == Visibility.Collapsed)
-        {
+        if (!picker.IsVisible)
             return;
-        }
-        var picker = new ColorPicker
-        {
-            Name = previousEditor.Name + "Picker",
-            Width = 50,
-            Height = 24,
-            Margin = new Thickness(6, 0, 0, 0),
-            VerticalAlignment = VerticalAlignment.Center,
-            ShowRecentColors = false,
-            ShowStandardColors = false,
-            ShowTabHeaders = false,
-            AvailableColorsHeader = string.Empty,
-            ButtonStyle = (Style)grpPdfExportOptions.Resources["PdfColorButton"],
-            SelectedColor = read(Configuration.GetConfiguration()),
-            IsEnabled = previousEditor.IsEnabled && previousEditor.IsHitTestVisible
-        };
-        picker.SetResourceReference(ColorPicker.DropDownBackgroundProperty, "ThemeSurface");
-        RegisterName(picker.Name, picker);
-        AddWorkspaceColorRow(picker, label);
-        if (ReferenceEquals(previousEditor, cpBGColor))
-            picker.SelectedColorChanged += (_, _) => cpBGColorGallery.SelectedColor = picker.SelectedColor;
-        previousEditor.Visibility = Visibility.Collapsed;
 
-        Connect(picker, () => picker.SelectedColor.GetValueOrDefault(), value => picker.SelectedColor = value,
-            save => picker.SelectedColorChanged += (sender, args) => save(), read, write);
-    }
-
-    private void CanvasColor(Avalonia.Controls.ColorPicker picker, string label, Func<Configuration, Color> read,
-        Action<Configuration, Color> write)
-    {
-        objectSnapSettings.snapColorPickers.Children.Remove(picker);
-        var content = (Avalonia.Controls.StackPanel)picker.Content;
-        content.Children.RemoveAt(1);
-        picker.Margin = default;
+        MoveWorkspaceControl(picker);
+        ((Av.StackPanel)picker.Content).Children.RemoveAt(1);
+        picker.Margin = new Avalonia.Thickness(6, 0, 0, 0);
         picker.MinWidth = 0;
         picker.Width = 54;
         picker.Height = 27;
-        DialogHelper.ApplyThemeResources(picker, TryFindResource);
-        DialogHelper.ApplyLocalizedResources(picker, "ucoptiondialog");
-        var host = new SteelsCAM.CadCam.Directx2D.WpfAvaloniaHost(picker, focusableContent: true)
-        {
-            Width = 54,
-            Height = 27,
-            Margin = new Thickness(6, 0, 0, 0),
-            VerticalAlignment = VerticalAlignment.Center
-        };
-        AddWorkspaceColorRow(host, label);
+
+        var labelText = AvaloniaWorkspaceLabel(label);
+        labelText.Bind(Av.ToolTip.TipProperty, new Avalonia.Data.Binding(nameof(Av.TextBlock.Text)) { Source = labelText });
+        Avalonia.Automation.AutomationProperties.SetLabeledBy(picker, labelText);
+        var row = new Av.DockPanel { Margin = new Avalonia.Thickness(0, 2, 12, 2), MinHeight = 29 };
+        Av.DockPanel.SetDock(picker, Av.Dock.Right);
+        row.Children.Add(picker);
+        row.Children.Add(labelText);
+        workspaceColors.Children.Add(row);
 
         Connect(picker, () => ReadPickerColor(picker), value => picker.Color = ToPickerColor(value),
             save => picker.ColorChanged += (_, _) => save(), read, write);
     }
 
-    private void AddWorkspaceColorRow(FrameworkElement editor, string label)
-    {
-        var labelText = WorkspaceLabel(label);
-        labelText.SetBinding(ToolTipProperty, new System.Windows.Data.Binding(nameof(TextBlock.Text)) { Source = labelText });
-        AutomationProperties.SetLabeledBy(editor, labelText);
-        var row = new DockPanel { Margin = new Thickness(0, 2, 12, 2), MinHeight = 29 };
-        DockPanel.SetDock(editor, Dock.Right);
-        row.Children.Add(editor);
-        row.Children.Add(labelText);
-        workspaceColors.Children.Add(row);
-    }
-
-    private static Border WorkspaceCard(string key, Panel body) => WorkspaceCard(WorkspaceLabel(key), body);
-
-    private static Border WorkspaceCard(TextBlock heading, Panel body)
-    {
-        heading.FontSize = 14;
-        heading.FontWeight = FontWeights.SemiBold;
-        heading.Margin = new Thickness(0, 0, 0, 9);
-        heading.SetResourceReference(TextBlock.ForegroundProperty, "ThemeText");
-        var layout = new DockPanel();
-        DockPanel.SetDock(heading, Dock.Top);
-        layout.Children.Add(heading);
-        layout.Children.Add(body);
-        var card = new Border
-        {
-            Child = layout,
-            BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(6),
-            Padding = new Thickness(13, 11, 13, 10),
-            Margin = new Thickness(0, 0, 0, 12),
-            VerticalAlignment = VerticalAlignment.Top
-        };
-        card.SetResourceReference(BorderBrushProperty, "ThemeBorder");
-        card.SetResourceReference(BackgroundProperty, "ThemeSurface");
-        return card;
-    }
-
-    private static TextBlock WorkspaceLabel(string key)
-    {
-        var label = new TextBlock { VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
-        label.SetResourceReference(TextBlock.TextProperty, key);
-        label.SetResourceReference(TextBlock.ForegroundProperty, "ThemeText");
-        return label;
-    }
-
-    private static void AddWorkspaceRow(Panel panel, string key, Control editor, bool wrapLabel = false)
+    private void AddDirectoryRow(Av.Panel panel, string key, Av.TextBox editor, Av.Button browse)
     {
         MoveWorkspaceControl(editor);
-        editor.Width = 114;
+        MoveWorkspaceControl(browse);
         editor.MinHeight = 27;
-        editor.VerticalContentAlignment = VerticalAlignment.Center;
-        editor.Margin = new Thickness(8, 0, 0, 0);
-        var label = WorkspaceLabel(key);
-        if (wrapLabel)
-        {
-            label.TextWrapping = TextWrapping.Wrap;
-            label.TextTrimming = TextTrimming.None;
-        }
-        AutomationProperties.SetLabeledBy(editor, label);
-        var row = new DockPanel { MinHeight = 32 };
-        DockPanel.SetDock(editor, Dock.Right);
-        row.Children.Add(editor);
-        row.Children.Add(label);
-        panel.Children.Add(row);
-    }
-
-    private static void AddWorkspaceCheck(Panel panel, CheckBox check)
-    {
-        MoveWorkspaceControl(check);
-        check.MinHeight = 28;
-        check.Margin = new Thickness(0);
-        panel.Children.Add(check);
-    }
-
-    private static void AddDirectoryRow(Panel panel, string key, TextBox editor, Button browse = null)
-    {
-        MoveWorkspaceControl(editor);
-        editor.MinHeight = 27;
-        editor.VerticalContentAlignment = VerticalAlignment.Center;
-        editor.Margin = new Thickness(0);
-        var label = WorkspaceLabel(key);
-        label.Margin = new Thickness(0, 1, 0, 4);
-        AutomationProperties.SetLabeledBy(editor, label);
-        var row = new DockPanel { Margin = new Thickness(0, 0, 0, 6) };
-        if (browse != null)
-        {
-            MoveWorkspaceControl(browse);
-            browse.MinWidth = 82;
-            browse.Margin = new Thickness(8, 0, 0, 0);
-            DockPanel.SetDock(browse, Dock.Right);
-            row.Children.Add(browse);
-        }
+        editor.Margin = default;
+        editor.Classes.Add("application-dialog");
+        browse.MinWidth = 82;
+        browse.Margin = new Avalonia.Thickness(8, 0, 0, 0);
+        var label = AvaloniaWorkspaceLabel(key);
+        label.Margin = new Avalonia.Thickness(0, 1, 0, 4);
+        Avalonia.Automation.AutomationProperties.SetLabeledBy(editor, label);
+        var row = new Av.DockPanel { Margin = new Avalonia.Thickness(0, 0, 0, 6) };
+        Av.DockPanel.SetDock(browse, Av.Dock.Right);
+        row.Children.Add(browse);
         row.Children.Add(editor);
         panel.Children.Add(label);
         panel.Children.Add(row);
-    }
-
-    private static void MoveWorkspaceControl(FrameworkElement editor)
-    {
-        ((Panel)editor.Parent).Children.Remove(editor);
-        editor.HorizontalAlignment = HorizontalAlignment.Stretch;
-        editor.VerticalAlignment = VerticalAlignment.Center;
     }
 }

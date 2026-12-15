@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
@@ -105,67 +104,6 @@ public class TextCommand : BaseCommand
 			break;
 		}
 		CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
-	}
-
-	private void method_0()
-	{
-		TextTool textTool = CurrentCanvas.DataModel.SelectedObjects.First() as TextTool;
-		IShapeParameter oldShapeParam = textTool.TextParam.CloneParameter();
-		TextToolInputData textToolInputData = new TextToolInputData();
-		textToolInputData.Font = textTool.TextParam.TextFont;
-		textToolInputData.FontSize = textTool.TextParam.FontSize;
-		textToolInputData.TextWidth = textTool.TextParam.TextWidth;
-		textToolInputData.FontStyle = textTool.TextParam.FontStyle;
-		textToolInputData.Text = textTool.TextParam.Text;
-		textToolInputData.SkewAngle = textTool.TextParam.ObliqueAngle;
-		ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-		FrmTextToolsInputDialog frmTextToolsInputDialog = new FrmTextToolsInputDialog(CommandType, textToolInputData);
-		frmTextToolsInputDialog.ShowDialog();
-		if (!frmTextToolsInputDialog.IsOkClicked)
-		{
-			return;
-		}
-		CommandType = frmTextToolsInputDialog.CommandType;
-		InputParam = frmTextToolsInputDialog.PropInputDialog.SelectedObject;
-		if (CommandType == TextToolsCommandType.TextTool)
-		{
-			textToolInputData = InputParam as TextToolInputData;
-			textTool.TextParam.ObliqueAngle = textToolInputData.SkewAngle;
-			textTool.TextParam.TextFont = textToolInputData.Font;
-			textTool.TextParam.FontSize = textToolInputData.FontSize;
-			textTool.TextParam.TextWidth = textToolInputData.TextWidth;
-			if (textToolInputData.TextWidth <= 0.0)
-			{
-				textTool.TextParam.XScaleFactor = 1.0;
-			}
-			textTool.TextParam.FontStyle = textToolInputData.FontStyle;
-			textTool.TextParam.Text = textToolInputData.Text;
-			CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoPropertyEdit(textTool.Id, oldShapeParam, textTool.ShapeParam));
-		}
-		else if (CommandType == TextToolsCommandType.VectorTextTool)
-		{
-			VectorTextParam vectorTextParam = InputParam as VectorTextParam;
-			if (CommandType == TextToolsCommandType.VectorTextTool && vectorTextParam != null)
-			{
-				UnitPoint unitPoint_ = new UnitPoint(textTool.GetBoundingRect().Location);
-				CurrentCanvas.DataModel.DeleteObject(textTool);
-				CurrentCanvas.DataModel.RemoveSelectedObjects();
-				VectorTextCommand vectorTextCommand = new VectorTextCommand(vectorTextParam, unitPoint_);
-				CurrentCanvas.SetCommand(vectorTextCommand);
-				vectorTextCommand.Execute();
-			}
-		}
-		else if (CommandType == TextToolsCommandType.TextToVectorTool)
-		{
-			textToolInputData = InputParam as TextToolInputData;
-			textTool.TextParam.TextFont = textToolInputData.Font;
-			textTool.TextParam.FontSize = textToolInputData.FontSize;
-			textTool.TextParam.FontStyle = textToolInputData.FontStyle;
-			textTool.TextParam.Text = textToolInputData.Text;
-			TextToVectorCommand textToVectorCommand = new TextToVectorCommand();
-			CurrentCanvas.SetCommand(textToVectorCommand);
-			textToVectorCommand.Execute();
-		}
 	}
 
 	private void method_1(UnitPoint unitPoint_1, CommandEnums.CommandSenderType commandSenderType_0)

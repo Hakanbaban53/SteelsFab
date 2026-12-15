@@ -1,0 +1,109 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:parts="using:SteelsCAM.CadCam.WPFDrawingHelperForms"
+        xmlns:input="using:SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls"
+        x:Class="SteelsCAM.Desktop.AddPart" Title="{DynamicResource AddCAMShapes}"
+        Width="840" Height="630" MinWidth="680" MinHeight="540"
+        Icon="avares://SteelsCAM/Assets/app.ico" WindowStartupLocation="CenterScreen"
+        CanMinimize="False" ShowInTaskbar="False" Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
+        Opened="WindowBase_ContentRendered" Closing="method_3">
+  <Window.Styles>
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <Style Selector="Button.add-part-action">
+      <Setter Property="Margin" Value="4" />
+      <Setter Property="MinHeight" Value="29" />
+    </Style>
+  </Window.Styles>
+  <Grid Name="grdMain">
+      <Grid Name="partWorkspace">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="43*" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="43*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="33*" />
+          <ColumnDefinition Width="40*" />
+          <ColumnDefinition Width="26*" />
+        </Grid.ColumnDefinitions>
+        <parts:UcDesktopFolderBrowser Name="wPFExplorerTree1" Margin="5" Grid.Row="0" Grid.ColumnSpan="3" />
+        <Border Margin="5,2,5,0" CornerRadius="5" BorderBrush="{DynamicResource ThemeBorder}" Grid.Row="1" Grid.ColumnSpan="3" BorderThickness="1">
+          <WrapPanel Orientation="Horizontal">
+            <Button Classes="application-dialog add-part-action" Name="btnBrowseFiles" Content="{DynamicResource BrowseFiles}" MinWidth="112" Click="btnBrowseFiles_Click" />
+            <Button Classes="application-dialog add-part-action" Name="btnAddShapesFromGallery" IsVisible="False" HorizontalAlignment="Left" Content="{DynamicResource AddShapeFromMyGallery}" Width="135" Click="btnAddShapesFromGallery_Click" />
+            <Button Classes="application-dialog add-part-action" Name="btnAddStandardShape" HorizontalAlignment="Left" Content="{DynamicResource AddStandardShape}" MinWidth="135" Click="btnAddStandardShape_Click" />
+            <Button Classes="application-dialog add-part-action" Name="btnAddShapes" HorizontalAlignment="Left" Content="{DynamicResource AddShape}" MinWidth="135" Click="btnAddShapes_Click" />
+            <Button Classes="application-dialog add-part-action" Name="btnOpenNestFile" Width="100" HorizontalAlignment="Left" Content="{DynamicResource OpenNestFile}" Click="btnOpenNestFile_Click" />
+            <TextBlock Text="{DynamicResource PartTolerance}" Margin="5" IsVisible="False" HorizontalAlignment="Left" VerticalAlignment="Center" />
+            <input:DrawingNumericTextBox Name="txtPartTolerance" IsVisible="False" Margin="0,5" TextBoxType="Double"
+                                         MinWidth="60" TextAlignment="Left" IsInputNonZeroPositiveOnly="True" />
+          </WrapPanel>
+        </Border>
+        <Border Grid.Row="2" Grid.ColumnSpan="3" Margin="5" BorderBrush="{DynamicResource ThemeBorder}"
+                BorderThickness="1" CornerRadius="5" Background="{DynamicResource ThemeSurface}">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Top" Margin="8,5" Text="{DynamicResource NestingShapes}" FontWeight="SemiBold" />
+            <DataGrid Name="dgvShapeDetails" AutoGenerateColumns="False" SelectionMode="Extended"
+                      HeadersVisibility="All" GridLinesVisibility="All" RowHeight="52"
+                      LoadingRow="method_12" KeyDown="dgvShapeDetails_KeyDown">
+              <DataGrid.ContextMenu>
+                <ContextMenu>
+                  <MenuItem Name="cmiSetQtySelParts" Header="{DynamicResource SetThisQuantityToAllSelectedParts}" Click="cmiSetQtySelParts_Click" />
+                  <MenuItem Name="cmiSetQtyAllParts" Header="{DynamicResource SetThisQuantityToAllParts}" Click="cmiSetQtyAllParts_Click" />
+                </ContextMenu>
+              </DataGrid.ContextMenu>
+              <DataGrid.Columns>
+                <DataGridTemplateColumn Width="SizeToCells" IsReadOnly="True">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <parts:ReportPartPreview Height="50" Width="100" DrawingShapes="{ReflectionBinding DrawingShapes}" />
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Width="48*" SortMemberPath="ShapeName">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate><TextBlock Text="{ReflectionBinding ShapeName}" TextWrapping="Wrap" /></DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                  <DataGridTemplateColumn.CellEditingTemplate>
+                    <DataTemplate><TextBox Text="{ReflectionBinding ShapeName, Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" /></DataTemplate>
+                  </DataGridTemplateColumn.CellEditingTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Width="Auto" MinWidth="82" Binding="{ReflectionBinding Quantity, Mode=TwoWay}" />
+                <DataGridTextColumn Width="Auto" MinWidth="78" IsReadOnly="True" Binding="{ReflectionBinding Width}" />
+                <DataGridTextColumn Width="Auto" MinWidth="78" IsReadOnly="True" Binding="{ReflectionBinding Height}" />
+                <DataGridTemplateColumn Width="48*" SortMemberPath="Notes.Note">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate><TextBlock Text="{ReflectionBinding Notes.Note}" TextWrapping="Wrap" /></DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                  <DataGridTemplateColumn.CellEditingTemplate>
+                    <DataTemplate><TextBox Text="{ReflectionBinding Notes.Note, Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" /></DataTemplate>
+                  </DataGridTemplateColumn.CellEditingTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Width="48*" SortMemberPath="Notes.Note1">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate><TextBlock Text="{ReflectionBinding Notes.Note1}" TextWrapping="Wrap" /></DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                  <DataGridTemplateColumn.CellEditingTemplate>
+                    <DataTemplate><TextBox Text="{ReflectionBinding Notes.Note1, Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" /></DataTemplate>
+                  </DataGridTemplateColumn.CellEditingTemplate>
+                </DataGridTemplateColumn>
+              </DataGrid.Columns>
+            </DataGrid>
+          </DockPanel>
+        </Border>
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="0" Grid.ColumnSpan="3">
+          <Button Classes="application-dialog add-part-action" Name="btnQuickNesting" Content="{DynamicResource AutoNesting}" MinWidth="100" Click="btnQuickNesting_Click" />
+          <Button Classes="application-dialog add-part-action" Name="btnManualNesting" Content="{DynamicResource ManualNesting}" MinWidth="100" Click="btnManualNesting_Click" />
+          <Button Classes="application-dialog add-part-action" Name="btnCancel" Content="{DynamicResource Cancel}" MinWidth="100" Click="btnCancel_Click" />
+        </StackPanel>
+      </Grid>
+      <Grid Name="busyIndicator" IsVisible="False">
+        <Border Background="{DynamicResource ThemeWindow}" Opacity="0.65" />
+        <StackPanel Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <TextBlock Name="busyTitle" HorizontalAlignment="Center" />
+          <ProgressBar Width="150" IsIndeterminate="True" />
+        </StackPanel>
+      </Grid>
+  </Grid>
+</Window>

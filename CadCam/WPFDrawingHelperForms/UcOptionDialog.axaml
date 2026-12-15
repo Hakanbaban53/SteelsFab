@@ -1,0 +1,142 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:SteelsCAM.CadCam.WPFDrawingHelperForms"
+             x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.UcOptionDialog"
+             Loaded="Window_Loaded" x:CompileBindings="False"
+             Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
+  <UserControl.Styles>
+    <Style Selector="TabControl.settings-workspace">
+      <Setter Property="TabStripPlacement" Value="Left" />
+      <Setter Property="ItemsPanel">
+        <ItemsPanelTemplate>
+          <StackPanel Orientation="Vertical" />
+        </ItemsPanelTemplate>
+      </Setter>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid ColumnDefinitions="178,*" Background="{DynamicResource ThemeSurface}">
+            <Border Background="{DynamicResource ThemeRaised}" BorderBrush="{DynamicResource ThemeBorder}"
+                    BorderThickness="0,0,1,0" Padding="9,13">
+              <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+              </ScrollViewer>
+            </Border>
+            <DockPanel Grid.Column="1" Margin="20,16,20,12">
+              <TextBlock DockPanel.Dock="Top" Margin="4,0,4,12"
+                         Text="{Binding SelectedItem.Header, RelativeSource={RelativeSource TemplatedParent}}"
+                         FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource ThemeText}" />
+              <ContentPresenter Name="PART_SelectedContentHost" Content="{TemplateBinding SelectedContent}"
+                                ContentTemplate="{TemplateBinding SelectedContentTemplate}" />
+            </DockPanel>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="TabControl.settings-workspace TabItem.settings-category">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="Padding" Value="11,7" />
+      <Setter Property="MinHeight" Value="34" />
+      <Setter Property="Margin" Value="0,0,0,3" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid>
+            <Border Name="CategoryBackground" Background="Transparent" CornerRadius="5" />
+            <Border Name="CategoryIndicator" Width="3" Height="17" CornerRadius="1.5" HorizontalAlignment="Left"
+                    Margin="3,0,0,0" Background="{DynamicResource ThemeAccent}" IsVisible="False" />
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Header}" VerticalAlignment="Center"
+                              FontSize="{TemplateBinding FontSize}" FontWeight="{TemplateBinding FontWeight}"
+                              RecognizesAccessKey="True"
+                              Margin="{TemplateBinding Padding}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="TabControl.settings-workspace TabItem.settings-category:pointerover /template/ Border#CategoryBackground">
+      <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
+    </Style>
+    <Style Selector="TabControl.settings-workspace TabItem.settings-category:selected /template/ Border#CategoryBackground">
+      <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+    </Style>
+    <Style Selector="TabControl.settings-workspace TabItem.settings-category:selected /template/ Border#CategoryIndicator">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="TabControl.settings-workspace TabItem.settings-category:selected">
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TabControl.settings-workspace TabItem.settings-category:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}" />
+    </Style>
+    <Style Selector="TextBlock#settingsSaveStatus">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}" />
+    </Style>
+    <Style Selector="TextBlock#settingsSaveStatus.save-error">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeDanger}" />
+    </Style>
+  </UserControl.Styles>
+  <DockPanel LastChildFill="True">
+    <Grid Name="workflowActions" DockPanel.Dock="Bottom" HorizontalAlignment="Right">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="auto" MinWidth="80" />
+        <ColumnDefinition Width="auto" MinWidth="80" />
+        <ColumnDefinition Width="auto" MinWidth="80" />
+        <ColumnDefinition Width="auto" MinWidth="80" />
+        <ColumnDefinition />
+      </Grid.ColumnDefinitions>
+      <Button Classes="application-dialog" Name="btnBack" Grid.Column="1" Margin="10,5,0,0" Content="{DynamicResource Back}" Click="btnBack_Click" />
+      <Button Classes="application-dialog" Name="btnNext" Grid.Column="2" Margin="10,5,0,0" IsDefault="True" Content="{DynamicResource Next}" Click="btnNext_Click" />
+      <Button Classes="application-dialog" Name="btnUpdate" Grid.Column="3" Margin="10,5,0,0" IsDefault="True" Content="{DynamicResource Apply}" Click="btnUpdate_Click" />
+      <Button Classes="application-dialog" Name="btnCancel" Grid.Column="4" Margin="10,5,0,0" Content="{DynamicResource Cancel}" Click="btnCancel_Click" />
+    </Grid>
+    <Border Name="settingsActions" DockPanel.Dock="Bottom" IsVisible="False" Padding="14,7"
+            Background="{DynamicResource ThemeRaised}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0">
+      <DockPanel LastChildFill="True">
+        <TextBlock Name="settingsResetHint" DockPanel.Dock="Right" Margin="14,0,0,0"
+                   Foreground="{DynamicResource ThemeMuted}" VerticalAlignment="Center" />
+        <TextBlock Name="settingsSaveStatus" VerticalAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+      </DockPanel>
+    </Border>
+    <TabControl Name="tabControl" SelectionChanged="tabControl_SelectionChanged">
+      <TabItem Classes="settings-category" Name="tabDisplay" Header="{DynamicResource Display}">
+        <local:DisplaySettings x:Name="displaySettings" />
+      </TabItem>
+      <TabItem Classes="settings-category" Name="tabPdfSettings" Header="{DynamicResource PDFSettings}">
+        <local:PdfReportSettings x:Name="pdfReportSettings" />
+      </TabItem>
+      <TabItem Classes="settings-category" Name="tabExcelSettings" Header="{DynamicResource ExcelSettings}">
+        <local:ExcelReportSettings x:Name="excelReportSettings" />
+      </TabItem>
+      <TabItem Classes="settings-category" Name="tabObjectSnap" Header="{DynamicResource ObjectSnap}">
+        <local:ObjectSnapSettings x:Name="objectSnapSettings" />
+      </TabItem>
+      <TabItem Classes="settings-category" Name="tabSheetSize" Header="{DynamicResource SheetSize}">
+        <local:SheetSizeSettings x:Name="sheetSizeSettings" />
+      </TabItem>
+      <TabItem Classes="settings-category" Name="tabSheetMargins" Header="{DynamicResource SheetMargins}">
+        <local:SheetMarginSettings x:Name="sheetMarginSettings" />
+      </TabItem>
+      <TabItem Classes="settings-category" Name="tabLeadInLeadOut" Header="{DynamicResource LeadInLeadOut}">
+        <local:LeadInOutSettings x:Name="leadInOutSettings" />
+      </TabItem>
+      <TabItem Classes="settings-category" Name="tabBevelCut" Header="{DynamicResource BevelCut}">
+        <local:BevelSettings x:Name="bevelSettings" />
+      </TabItem>
+      <TabItem Classes="settings-category" Name="tabOuterCuttingPathStrategy" Header="{DynamicResource OuterCuttingPathStrategy}">
+        <local:OuterCuttingStrategySettings x:Name="outerCuttingStrategySettings" />
+      </TabItem>
+      <TabItem Classes="settings-category" Name="tabInnerCuttingPathStrategy" Header="{DynamicResource InnerCuttingPathStrategy}">
+        <local:InnerCuttingStrategySettings x:Name="innerCuttingStrategySettings" />
+      </TabItem>
+      <TabItem Classes="settings-category" Name="tabSheetPositionType" Header="{DynamicResource Simulation}">
+        <local:SimulationSettings x:Name="simulationSettings" />
+      </TabItem>
+      <TabItem Classes="settings-category" Name="tabTolerances" Header="{DynamicResource Tolerances}">
+        <local:ToleranceSettings x:Name="toleranceSettings" />
+      </TabItem>
+      <TabItem Classes="settings-category" Name="tabFileManagement" Header="{DynamicResource FileManagement}" Margin="-4,-2,0,0">
+        <local:FileNamingSettings x:Name="fileNamingSettings" />
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</UserControl>

@@ -1,64 +1,75 @@
 using System;
-using System.Drawing;
-using System.Windows.Forms;
+using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Styling;
 using SteelsCAM.Appearance;
 using static SteelsCAM.Pipe.PipeEditorText;
 
 namespace SteelsCAM.Pipe;
 
-internal sealed class PipeEditorPanels : Panel
+internal sealed class PipeEditorPanels : Grid
 {
     private const int TabletWidth = 730;
     private const int DesktopWidth = 1240;
-    private readonly Panel dimensions;
-    private readonly PipeAvaloniaHost modelHost;
+    private readonly ScrollViewer dimensions;
+    private readonly PipeModelPane model;
     private readonly PipeDevelopmentPane development;
-    private readonly PipeAvaloniaHost developmentHost;
-    private readonly FlowLayoutPanel navigation;
-    private readonly ThemedFormsButton dimensionsButton;
-    private readonly ThemedFormsButton modelButton;
-    private readonly ThemedFormsButton developmentButton;
+    private readonly Grid previews;
+    private readonly WrapPanel navigation;
+    private readonly ToggleButton dimensionsButton;
+    private readonly ToggleButton modelButton;
+    private readonly ToggleButton developmentButton;
     private bool showDimensions = true;
     private bool showModel = true;
 
     internal PipeEditorPanels(Control parameters, PipeModelPane model, PipeDevelopmentPane development)
     {
-        modelHost = new PipeAvaloniaHost(model) { Name = "PipeModelHost", TabIndex = 2 };
+        this.model = model;
         this.development = development;
-        developmentHost = new PipeAvaloniaHost(development) { Name = "PipeDevelopmentHost", TabIndex = 3 };
         Name = "PipeEditorPanels";
-        SetStyle(ControlStyles.OptimizedDoubleBuffer, true);
-
-        dimensions = new Panel { AutoScroll = true, Name = "PipeDimensions", Padding = new Padding(0, 0, 0, 3) };
-        parameters.Dock = DockStyle.Top;
-        FormsControlStyle.ClipRoundedCorners(parameters, 7);
-        dimensions.Controls.Add(parameters);
-        dimensions.TabIndex = 1;
-
-        navigation = PipeEditorLayout.Toolbar();
-        navigation.Name = "PipeViewSelector";
-        navigation.Dock = DockStyle.None;
-        navigation.AutoSize = false;
-        navigation.WrapContents = false;
+        ColumnDefinitions = new ColumnDefinitions("0,*");
+        RowDefinitions = new RowDefinitions("Auto,*");
+        dimensions = new ScrollViewer { Name = "PipeDimensions", HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
+            Content = parameters, Padding = new Thickness(0, 0, 0, 3), TabIndex = 1 };
+        navigation = new WrapPanel { Name = "PipeViewSelector", MinHeight = 44 };
         dimensionsButton = ModeButton("ShowPipeDimensions", PipeText("Dimensions"), () => showDimensions = true);
         modelButton = ModeButton("ShowPipeAssembly", PipeText("3DAssembly"), () => { showDimensions = false; showModel = true; });
         developmentButton = ModeButton("ShowPipeDevelopment", PipeText("2DPattern"), () => { showDimensions = false; showModel = false; });
-        navigation.Controls.AddRange(new Control[] { dimensionsButton, modelButton, developmentButton });
-        Controls.AddRange(new Control[] { navigation, dimensions, modelHost, developmentHost });
-        SizeChanged += (_, _) => Reflow();
-        DpiChangedAfterParent += (_, _) => Reflow();
+        navigation.Children.Add(dimensionsButton);
+        navigation.Children.Add(modelButton);
+        navigation.Children.Add(developmentButton);
+
+        previews = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*") };
+        AutomationProperties.SetAutomationId(model, "PipeModelHost");
+        AutomationProperties.SetAutomationId(development, "PipeDevelopmentHost");
+        PipeEditorLayout.Add(previews, model, 0, 0);
+        PipeEditorLayout.Add(previews, development, 1, 0);
+        PipeEditorLayout.Add(this, navigation, 1, 0);
+        PipeEditorLayout.Add(this, dimensions, 0, 1);
+        PipeEditorLayout.Add(this, previews, 1, 1);
+
+        SizeChanged += (_, args) => { if (args.WidthChanged) Reflow(); };
+        ActualThemeVariantChanged += (_, _) => ApplyPalette();
+        development.DraftStateChanged += model.SetOutdated;
+        ApplyPalette();
         Reflow();
     }
 
-    private ThemedFormsButton ModeButton(string name, string title, Action select)
+    private ToggleButton ModeButton(string name, string title, Action select)
     {
-        var button = PipeEditorLayout.Button(title, (_, _) =>
+        var button = new ToggleButton { Name = name, Content = title, MinHeight = 32, Padding = new Thickness(8, 3),
+            Margin = new Thickness(0, 3, 4, 3), CornerRadius = new CornerRadius(6) };
+        AutomationProperties.SetAutomationId(button, name);
+        button.Click += (_, _) =>
         {
             select();
             Reflow();
-        });
-        button.Name = name;
-        button.Padding = new Padding(8, 3, 8, 3);
+        };
         return button;
     }
 
@@ -70,60 +81,38 @@ internal sealed class PipeEditorPanels : Panel
         remove => development.DraftStateChanged -= value;
     }
 
-    internal void ApplyPalette()
+    private void ApplyPalette()
     {
-        BackColor = navigation.BackColor = dimensions.BackColor = PipeAppearance.Canvas;
-        Invalidate(true);
+        var colors = new ThemeColors(ActualThemeVariant == ThemeVariant.Dark);
+        Background = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Canvas));
     }
 
     private void Reflow()
     {
-        int Scale(int value) => FormsControlStyle.Scale(this, value);
-        bool narrow = Width < Scale(TabletWidth);
-        bool wide = Width >= Scale(DesktopWidth);
-        int gutter = Scale(narrow ? 8 : 12);
-        int innerWidth = Math.Max(0, Width - 2 * gutter);
-        int sidebarWidth = narrow ? innerWidth : Math.Max(Scale(310), Math.Min(Scale(368), innerWidth * 28 / 100));
-        int previewsX = narrow ? gutter : sidebarWidth + 2 * gutter;
-        int previewsWidth = Math.Max(0, Width - previewsX - gutter);
-        int modelWidth = wide ? Math.Max(0, (previewsWidth - gutter) / 2) : previewsWidth;
+        double width = Bounds.Width + Margin.Left + Margin.Right;
+        bool narrow = width < TabletWidth;
+        bool wide = width >= DesktopWidth;
+        int gutter = narrow ? 8 : 12;
+        double sidebarWidth = narrow ? 0 : Math.Clamp((width - 2 * gutter) * 0.28, 310, 368);
 
-        SuspendLayout();
-        try
-        {
-            dimensionsButton.Visible = narrow;
-            navigation.Visible = !wide;
-            navigation.WrapContents = true;
-            int navHeight = wide ? 0 : Math.Max(Scale(44), navigation.GetPreferredSize(new Size(previewsWidth, 0)).Height);
-            int viewTop = gutter + navHeight;
-            int viewHeight = Math.Max(0, Height - viewTop - gutter);
-            int dimensionsTop = narrow ? viewTop : gutter;
-
-            navigation.Bounds = new Rectangle(previewsX, gutter, previewsWidth, navHeight);
-            dimensions.Bounds = new Rectangle(gutter, dimensionsTop, sidebarWidth, Math.Max(0, Height - dimensionsTop - gutter));
-            modelHost.Bounds = new Rectangle(previewsX, viewTop, modelWidth, viewHeight);
-            developmentHost.Bounds = wide
-                ? new Rectangle(previewsX + modelWidth + gutter, viewTop, Math.Max(0, previewsWidth - modelWidth - gutter), viewHeight)
-                : modelHost.Bounds;
-            dimensions.Visible = !narrow || showDimensions;
-            modelHost.Visible = wide || ((!narrow || !showDimensions) && showModel);
-            developmentHost.Visible = wide || ((!narrow || !showDimensions) && !showModel);
-            SetActive(dimensionsButton, narrow && showDimensions);
-            SetActive(modelButton, (!narrow || !showDimensions) && showModel);
-            SetActive(developmentButton, (!narrow || !showDimensions) && !showModel);
-        }
-        finally
-        {
-            ResumeLayout();
-        }
-    }
-
-    private static void SetActive(ThemedFormsButton button, bool active)
-    {
-        if (button.Primary != active)
-        {
-            button.Primary = active;
-            button.Invalidate();
-        }
+        Margin = new Thickness(gutter);
+        ColumnDefinitions[0].Width = new GridLength(narrow ? 0 : sidebarWidth + gutter);
+        Grid.SetColumn(dimensions, narrow ? 1 : 0);
+        Grid.SetRow(dimensions, narrow ? 1 : 0);
+        Grid.SetRowSpan(dimensions, narrow ? 1 : 2);
+        dimensions.Margin = narrow ? default : new Thickness(0, 0, gutter, 0);
+        navigation.IsVisible = !wide;
+        dimensionsButton.IsVisible = narrow;
+        dimensions.IsVisible = !narrow || showDimensions;
+        model.IsVisible = wide || ((!narrow || !showDimensions) && showModel);
+        development.IsVisible = wide || ((!narrow || !showDimensions) && !showModel);
+        Grid.SetColumn(development, wide ? 1 : 0);
+        Grid.SetColumnSpan(model, wide ? 1 : 2);
+        Grid.SetColumnSpan(development, wide ? 1 : 2);
+        model.Margin = wide ? new Thickness(0, 0, gutter / 2.0, 0) : default;
+        development.Margin = wide ? new Thickness(gutter / 2.0, 0, 0, 0) : default;
+        dimensionsButton.IsChecked = narrow && showDimensions;
+        modelButton.IsChecked = (!narrow || !showDimensions) && showModel;
+        developmentButton.IsChecked = (!narrow || !showDimensions) && !showModel;
     }
 }

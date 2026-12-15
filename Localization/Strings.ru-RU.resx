@@ -3833,6 +3833,15 @@
   <data name="Wpf.frmeditpartquantitydialog.Title" xml:space="preserve">
     <value>Редактировать детали Количество</value>
   </data>
+  <data name="Wpf.frminputdialog.Categorized" xml:space="preserve">
+    <value>?????????</value>
+  </data>
+  <data name="Wpf.frminputdialog.Alphabetical" xml:space="preserve">
+    <value>?? ????????</value>
+  </data>
+  <data name="Wpf.frminputdialog.None" xml:space="preserve">
+    <value>(???)</value>
+  </data>
   <data name="Wpf.frminputdialog.Apply" xml:space="preserve">
     <value>Подтвердить</value>
   </data>
@@ -4519,27 +4528,6 @@
   </data>
   <data name="Wpf.frmstocksheetselection.Width" xml:space="preserve">
     <value>Ширина</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.Apply" xml:space="preserve">
-    <value>Подтвердить</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.Cancel" xml:space="preserve">
-    <value>Отмена</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.Ok" xml:space="preserve">
-    <value>Хорошо</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.TextCut" xml:space="preserve">
-    <value>Текст для резки</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.TextMark" xml:space="preserve">
-    <value>Текст для маркировки</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.TextSettings" xml:space="preserve">
-    <value>Настройки текста</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.TextToVector" xml:space="preserve">
-    <value>Перевод в векторный формат</value>
   </data>
   <data name="Wpf.frmvectortextdialog.Angle" xml:space="preserve">
     <value>Yгол</value>
@@ -6259,6 +6247,9 @@
   </data>
   <data name="Wpf.ucconverttoarcsinputdialog.TotalVectorDesc" xml:space="preserve">
     <value>Количество суммарных векторов</value>
+  </data>
+  <data name="Wpf.ucdesktopfolderbrowser.Computer" xml:space="preserve">
+    <value>???? ?????????</value>
   </data>
   <data name="Wpf.ucdesktopfolderbrowser.DeleteFolder" xml:space="preserve">
     <value>Удалить папку</value>

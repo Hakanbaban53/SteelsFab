@@ -129,10 +129,10 @@ public class SaveFileCommandV7 : BaseCommand
 			if (sheetInfo != null)
 			{
 				string unit = wpfcamCanvas_0.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.MM ? "mm" : "in";
-				saveFileDialogWithPreview2.SetOutputPreview(preview => preview.SetPreview(sheetInfo),
+				saveFileDialogWithPreview2.SetOutputPreview(sheetInfo,
 					$"{sheetInfo.SheetSize.Width:0.###} × {sheetInfo.SheetSize.Height:0.###} {unit}");
 			}
-			if (!saveFileDialogWithPreview2.ShowDialog().Value)
+			if (!saveFileDialogWithPreview2.ShowForSave())
 			{
 				return;
 			}
@@ -297,14 +297,14 @@ public class SaveFileCommandV7 : BaseCommand
 		}
 		string fileName = Path.GetFileName(path);
 		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.AppendLine(fileName + " " + saveFileDialogWithPreview_0.FindResource("FileAlreadyExists"));
-		stringBuilder.AppendLine(saveFileDialogWithPreview_0.FindResource("DoYouWantToReplaceIt").ToString());
-		DialogResult dialogResult = Common.ShowMessage(stringBuilder.ToString(), saveFileDialogWithPreview_0.FindResource("ConfirmSave").ToString(), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+		stringBuilder.AppendLine(fileName + " " + saveFileDialogWithPreview_0.ResourceText("FileAlreadyExists"));
+		stringBuilder.AppendLine(saveFileDialogWithPreview_0.ResourceText("DoYouWantToReplaceIt"));
+		DialogResult dialogResult = DialogHelper.ShowMessage(saveFileDialogWithPreview_0, stringBuilder.ToString(), saveFileDialogWithPreview_0.ResourceText("ConfirmSave"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 		if (dialogResult == DialogResult.Yes)
 		{
 			return true;
 		}
-		dialogResult = Common.ShowMessage(saveFileDialogWithPreview_0.FindResource("AddNumberCounterForFileName").ToString(), saveFileDialogWithPreview_0.FindResource("ConfirmSave").ToString(), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+		dialogResult = DialogHelper.ShowMessage(saveFileDialogWithPreview_0, saveFileDialogWithPreview_0.ResourceText("AddNumberCounterForFileName"), saveFileDialogWithPreview_0.ResourceText("ConfirmSave"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 		if (dialogResult == DialogResult.No)
 		{
 			return false;
@@ -416,15 +416,13 @@ public class SaveFileCommandV7 : BaseCommand
 			saveFileDialogWithPreview2.cmbFileTypes.IsEnabled = false;
 			if (sheetInfo_0 == null)
 			{
-				saveFileDialogWithPreview2.SetOutputPreview(preview =>
-					preview.SetStaticPreview(wpfcamCanvas_0, wpfcamCanvas_0.CanvasRect.Size));
+				saveFileDialogWithPreview2.SetOutputPreview(wpfcamCanvas_0);
 			}
 			else
 			{
-				saveFileDialogWithPreview2.SetOutputPreview(preview => preview.SetPreview(sheetInfo_0));
+				saveFileDialogWithPreview2.SetOutputPreview(sheetInfo_0);
 			}
-			bool? flag = saveFileDialogWithPreview2.ShowDialog();
-			if (flag.HasValue && flag.Value)
+			if (saveFileDialogWithPreview2.ShowForSave())
 			{
 				string filePath = saveFileDialogWithPreview2.GetFilePath();
 				string_0 = Path.GetDirectoryName(filePath);

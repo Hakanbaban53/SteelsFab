@@ -16,9 +16,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using WpfControl = System.Windows.Controls.Control;
-using WpfContextMenu = System.Windows.Controls.ContextMenuService;
-using WpfPanel = System.Windows.Controls.Panel;
 using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Forms;
@@ -42,7 +39,6 @@ using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFCustomControlsLib.NumericTextBox;
 using SteelsCAM.CadCam.WPFCustomControlsLib.RulerControl;
-using SteelsCAM.CadCam.WPFCustomControlsLib.ToggleButton;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
 using SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls;
 using SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base;
@@ -351,7 +347,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 				mainWindowV5_0.Dispatcher.EnsureUIThreadSync(() =>
 				{
 					mainWindowV5_0.ibusyIndicator_1.IsBusy = false;
-					mainWindowV5_0.btnAutonestRemaningShape.IsEnabled = true;
+					mainWindowV5_0.sideTools.btnAutonestRemaningShape.IsEnabled = true;
 				});
 				return;
 			}
@@ -412,7 +408,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		private void method_2()
 		{
 			mainWindowV5_0.ibusyIndicator_1.IsBusy = false;
-			mainWindowV5_0.btnAutonestRemaningShape.IsEnabled = true;
+			mainWindowV5_0.sideTools.btnAutonestRemaningShape.IsEnabled = true;
 		}
 
 		private void method_3()
@@ -520,7 +516,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		public void method_0()
 		{
 			mainWindowV5_0.method_63(dictionary_0, nestingCompletedEventArgument_0);
-			mainWindowV5_0.btnAutonestRemaningShape.IsEnabled = true;
+			mainWindowV5_0.sideTools.btnAutonestRemaningShape.IsEnabled = true;
 		}
 	}
 
@@ -1114,13 +1110,12 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private IBusyIndicator ibusyIndicator_1;
 
-	private PersistToggleButton persistToggleButton_0;
+	private Action repeatDrawingCommand;
+	private string repeatDrawingCommandResourceKey;
 
 	public static readonly DependencyProperty RulerSizeProperty = DependencyProperty.Register("RulerSize", typeof(double), typeof(MainWindowV5));
 
 	private AddPart addPart_0;
-
-	private System.Windows.Forms.PropertyGrid propertyGrid_0 = new System.Windows.Forms.PropertyGrid();
 
 	private readonly BackgroundWorker backgroundWorker_0 = new BackgroundWorker();
 
@@ -1556,15 +1551,8 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void method_3()
 	{
-		btnNoneLeftMenu.IsChecked = true;
-		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
-		{
-			btnNoneCAD.IsChecked = true;
-		}
-		else
-		{
-			btnNoneCAM.IsChecked = true;
-		}
+		sideTools.ClearSelection();
+		topTools.ClearSelection(CurrentAppMode == CommonEnums.eApplicationMode.CAD);
 		CloseCommandDrawers();
 	}
 
@@ -1576,12 +1564,17 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 	private readonly RulerControl hruler;
 	private readonly RulerControl vruler;
 	private PipeWorkspaceHeader pipeWorkspaceHeader;
+	private SteelsCAM.Pipe.PipeWorkspace pipeWorkspace;
 	private MainWindowRibbon ribbonMain1;
+	private readonly MainWindowSideTools sideTools;
+	private readonly MainWindowTopTools topTools;
 
 	public MainWindowV5()
 	{
 		method_8();
 		InitializeComponent();
+		sideTools = new MainWindowSideTools();
+		topTools = new MainWindowTopTools();
 		cadCanvasDx = new WPFCadCanvasDirect2D { CurrentCanvas = cadCanvas };
 		camCanvasDx = new WPFCamCanvasDirect2D { CurrentCanvas = camCanvas };
 		camCanvasDx.SheetMirrorRequested += method_298;
@@ -1598,22 +1591,11 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		cadCanvasDxHost.Child = new WpfAvaloniaHost(cadCanvasDx, focusableContent: true);
 		camCanvasDxHost.Child = new WpfAvaloniaHost(camCanvasDx, focusableContent: true);
 		ucBevelCuttingSequence = new UcBevelCuttingSequence { SaveCuttingSequenceOnSelectionChanged = true };
-		bevelCuttingSequenceHost.Child = new WpfAvaloniaHost(ucBevelCuttingSequence, sizeToContent: true);
-		bevelCuttingSequenceHost.IsVisibleChanged += (_, _) =>
-		{
-			if (bevelCuttingSequenceHost.IsVisible)
-				RefreshBevelCuttingSequence();
-		};
+		topTools.bevelCuttingSequenceHost.Content = ucBevelCuttingSequence;
 		InitializeStatusBar();
 		InitializeCamWorkspacePanel();
 		InitializeResponsiveCommands();
 		InitializeRibbon();
-		CloseLeftPopupAfterClick(LeftFileActions, qabtnSaveAs, qabtnPrint);
-		CloseLeftPopupAfterClick(LeftMirrorCam, qabtnHMirror, qabtnVMirror);
-		CloseLeftPopupAfterClick(LeftDimensions, qabtnSmartDimension, qabtnLinearDimension, qabtnHDimension,
-			qabtnVDimension, qabtnAlignedDimension, qabtnAngularDimension, qabtnDiameterDimension);
-		CloseLeftPopupAfterClick(LeftCutEdge, btnCutEdge, btnNotCutEdge);
-		pipeHost.PropertyMap.Remove(nameof(Background));
 		ApplicationExtensions.BaseOwner = this;
 		list_0 = new List<UcSheetInfo>();
 		cadCanvas.ObjConfiguration = Configuration.GetConfigurationByApplicationMode(CommonEnums.eApplicationMode.CAD);
@@ -1623,7 +1605,9 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			AppTheme.Changed -= OnAppThemeChanged;
 			cadCanvasDx.ProgressOverlay.IsBusy = false;
 			camCanvasDx.ProgressOverlay.IsBusy = false;
-			pipeHost.Dispose();
+			if (pipeHost.Child is WpfAvaloniaHost pipeView)
+				pipeView.Dispose();
+			pipeWorkspace?.Dispose();
 		};
 		method_24();
 		method_27();
@@ -1654,7 +1638,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		UpdateSimulationAvailability();
 		method_5();
 		camCanvas.CuttingSequence = new BevelCuttingSequence(new KeyValuePair<BevelCuttingType, string>(configuration.BevelSetting.BevelCuttingSequence[0], configuration.BevelSetting.BevelCuttingSequence[0].ToString()), new KeyValuePair<BevelCuttingType, string>(configuration.BevelSetting.BevelCuttingSequence[1], configuration.BevelSetting.BevelCuttingSequence[1].ToString()), new KeyValuePair<BevelCuttingType, string>(configuration.BevelSetting.BevelCuttingSequence[2], configuration.BevelSetting.BevelCuttingSequence[2].ToString()));
-		btnCost.Visibility = Visibility.Collapsed;
+		topTools.btnCost.IsVisible = false;
 	}
 
 	private void method_4(List<BevelCuttingType> list_2)
@@ -1690,7 +1674,8 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		ibusyIndicator_0 = cadCanvasDx.ProgressOverlay;
 		ibusyIndicator_1 = camCanvasDx.ProgressOverlay;
 		camCanvasDx.ProgressOverlay.BusyChanged += (_, _) => SetValue(IsCamBusyProperty, ibusyIndicator_1.IsBusy);
-		btnAddPart.SetBinding(IsEnabledProperty, new System.Windows.Data.Binding(nameof(CanAddCamPart)) { Source = this });
+		sideTools.btnAddPart.Bind(Avalonia.Input.InputElement.IsEnabledProperty,
+			new Avalonia.Data.Binding(nameof(CanAddCamPart)) { Source = this });
 	}
 
 	private void method_6()
@@ -1720,7 +1705,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void UpdateSimulationAvailability()
 	{
-		btnSimulation.IsEnabled = camCanvas?.ToolPath?.Count > 1;
+		topTools.btnSimulation.IsEnabled = camCanvas?.ToolPath?.Count > 1;
 	}
 
 	private void method_8()
@@ -1773,55 +1758,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			return CommonEnums.eApplicationMode.CAD;
 		}
 		return CommonEnums.eApplicationMode.PipeCam;
-	}
-
-	private void method_10()
-	{
-		propertyGrid_0.TabStop = true;
-		propertyGrid_0.AllowDrop = true;
-		propertyGrid_0.Enabled = true;
-		propertyGrid_0.CausesValidation = false;
-		propertyGrid_0.PropertyValueChanged += propertyGrid_0_PropertyValueChanged;
-		propertyGrid_0.BackColor = System.Drawing.Color.FromArgb(204, 217, 234);
-		propertyGrid_0.HelpBackColor = System.Drawing.Color.FromArgb(204, 217, 234);
-	}
-
-	private void propertyGrid_0_PropertyValueChanged(object sender, PropertyValueChangedEventArgs e)
-	{
-		propertyGrid_0.Refresh();
-		if ((e.ChangedItem.Label == "Angle" || e.ChangedItem.Label == "Start Angle" || e.ChangedItem.Label == "End Angle") && !smethod_0(Convert.ToSingle(e.ChangedItem.Value)))
-		{
-			e.ChangedItem.PropertyDescriptor.SetValue(propertyGrid_0.SelectedObject, e.OldValue);
-			Common.ShowMessage(this, CommonFunction.GetUIMessage(SteelsCAM.CommonResources.Properties.Resources.ANGLE_VALUE_MESSAGE), CommonFunction.GetUIMessage(SteelsCAM.CommonResources.Properties.Resources.ERROR), MessageBoxButtons.OK, MessageBoxIcon.Hand);
-		}
-		else if (e.ChangedItem.Label == "Sides" && !smethod_1((int)e.ChangedItem.Value))
-		{
-			e.ChangedItem.PropertyDescriptor.SetValue(propertyGrid_0.SelectedObject, e.OldValue);
-			Common.ShowMessage(this, CommonFunction.GetUIMessage("SIDES_VALUE_MESSAGE"), CommonFunction.GetUIMessage(SteelsCAM.CommonResources.Properties.Resources.ERROR), MessageBoxButtons.OK, MessageBoxIcon.Hand);
-		}
-		else
-		{
-			cadCanvas.DoInvalidate();
-		}
-		cadCanvas.Focus();
-	}
-
-	private static bool smethod_0(float float_0)
-	{
-		if (float_0 >= 0f)
-		{
-			return float_0 <= 360f;
-		}
-		return false;
-	}
-
-	private static bool smethod_1(int int_1)
-	{
-		if (int_1 >= 3)
-		{
-			return int_1 <= 360;
-		}
-		return false;
 	}
 
 	private string startupFilePath;
@@ -1997,14 +1933,8 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		{
 			return;
 		}
-		if (LeftCamAngle?.IsKeyboardFocusWithin == true)
+		if (sideTools?.LeftCamAngle.IsKeyboardFocusWithin == true || topTools?.txtMicroJointLenght.IsKeyboardFocusWithin == true)
 		{
-			if (e.Key == Key.Escape)
-			{
-				LeftRotateCam.IsDropDownOpen = false;
-				LeftRotateCam.Focus();
-				e.Handled = true;
-			}
 			return;
 		}
 		if (IsPipeWorkspaceSelected)
@@ -2123,11 +2053,11 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		}
 		if (e.Key == Key.Prior && Keyboard.Modifiers == ModifierKeys.Control)
 		{
-			btnTestSimulation.Visibility = Visibility.Visible;
+			topTools.btnTestSimulation.IsVisible = true;
 		}
 		else if (e.Key == Key.Next && Keyboard.Modifiers == ModifierKeys.Control)
 		{
-			btnTestSimulation.Visibility = Visibility.Collapsed;
+			topTools.btnTestSimulation.IsVisible = false;
 		}
 	}
 
@@ -2235,7 +2165,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		cadCanvas.SetCommand(new NoneCommand());
 		cadCanvas.OperationStatus = UpdateStatusMessage;
 		camCanvas.OperationStatus = UpdateStatusMessage;
-		cadCanvas.MPropertyGrid = propertyGrid_0;
 		if (pnlMultiSheet.Children.Count == 0)
 		{
 			Configuration configuration = Configuration.GetConfiguration();
@@ -2249,37 +2178,37 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void btnLine_Click(object sender, RoutedEventArgs e)
 	{
-		method_32(CommonEnums.eShape.Line, btnLine);
+		method_32(CommonEnums.eShape.Line, topTools.btnLine);
 	}
 
 	private void btnRectangle_Click(object sender, RoutedEventArgs e)
 	{
-		method_32(CommonEnums.eShape.Rectangle, btnRectangle);
+		method_32(CommonEnums.eShape.Rectangle, topTools.btnRectangle);
 	}
 
 	private void btnCircle_Click(object sender, RoutedEventArgs e)
 	{
-		method_32(CommonEnums.eShape.Circle, btnCircle);
+		method_32(CommonEnums.eShape.Circle, topTools.btnCircle);
 	}
 
 	private void btnArc_Click(object sender, RoutedEventArgs e)
 	{
-		method_32(CommonEnums.eShape.Arc, btnArc);
+		method_32(CommonEnums.eShape.Arc, topTools.btnArc);
 	}
 
 	private void btnArc2_Click(object sender, RoutedEventArgs e)
 	{
-		method_32(CommonEnums.eShape.Arc2, btnArc2);
+		method_32(CommonEnums.eShape.Arc2, topTools.btnArc2);
 	}
 
 	private void btnArc3_Click(object sender, RoutedEventArgs e)
 	{
-		method_32(CommonEnums.eShape.Arc3, btnArc3);
+		method_32(CommonEnums.eShape.Arc3, topTools.btnArc3);
 	}
 
 	private void btnPolygon_Click(object sender, RoutedEventArgs e)
 	{
-		method_32(CommonEnums.eShape.Polygon, btnPolygon);
+		method_32(CommonEnums.eShape.Polygon, topTools.btnPolygon);
 	}
 
 	private void method_30(object sender, RoutedEventArgs e)
@@ -2289,12 +2218,12 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void btnPoint_Click(object sender, RoutedEventArgs e)
 	{
-		method_32(CommonEnums.eShape.Point, btnPoint);
+		method_32(CommonEnums.eShape.Point, topTools.btnPoint);
 	}
 
 	private void btnEllipse_Click(object sender, RoutedEventArgs e)
 	{
-		method_32(CommonEnums.eShape.Ellipse, btnEllipse);
+		method_32(CommonEnums.eShape.Ellipse, topTools.btnEllipse);
 	}
 
 	private void method_31(object sender, RoutedEventArgs e)
@@ -2304,38 +2233,38 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void btnOval_Click(object sender, RoutedEventArgs e)
 	{
-		method_32(CommonEnums.eShape.Oval, btnOval);
+		method_32(CommonEnums.eShape.Oval, topTools.btnOval);
 	}
 
 	private void btnRadiusSlot_Click(object sender, RoutedEventArgs e)
 	{
-		method_32(CommonEnums.eShape.RadiusSlot, btnRadiusSlot);
+		method_32(CommonEnums.eShape.RadiusSlot, topTools.btnRadiusSlot);
 	}
 
-	private void method_32(CommonEnums.eShape eShape_0, PersistToggleButton persistToggleButton_1)
+	private void method_32(CommonEnums.eShape eShape_0, CommandToolButton button)
 	{
-		method_311(persistToggleButton_1);
+		method_311(button);
 		method_280(eShape_0, CommonEnums.eCommandType.Draw);
 		method_2(new DrawCommand(ucDrawingInputControlBase_0), eShape_0);
-		cadCanvas.SetCurrentCommandPostfixResourceKey(persistToggleButton_1.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(button.HeaderResourceKey);
 	}
 
 	private void qabtnSelectShape_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(qabtnSelectShape);
+		method_311(sideTools.qabtnSelectShape);
 		method_1(new SelectCommand());
-		cadCanvas.SetCurrentCommandPostfixResourceKey(qabtnSelectShape.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnSelectShape.HeaderResourceKey);
 	}
 
 	private void qabtnCopyShape_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(qabtnCopyShape);
+		method_311(sideTools.qabtnCopyShape);
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
 			method_279(CommonEnums.eCommandType.Copy);
 			method_1(new MoveCommand(CommonEnums.eCommandType.Copy, ucDrawingInputControlBase_0));
 			cadCanvas.EnableMouseMove();
-			cadCanvas.SetCurrentCommandPostfixResourceKey(qabtnCopyShape.HeaderResourceKey);
+			cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnCopyShape.HeaderResourceKey);
 		}
 		else
 		{
@@ -2347,24 +2276,24 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void qabtnDeleteShape_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(qabtnDeleteShape);
+		method_311(sideTools.qabtnDeleteShape);
 		method_1(new DeleteCommand(camCanvas_OnManualNestingPartRemoved));
 		CurrentCommand.Execute();
 		method_161();
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
 			cadCanvas.EnableMouseMove();
-			cadCanvas.SetCurrentCommandPostfixResourceKey(qabtnDeleteShape.HeaderResourceKey);
+			cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnDeleteShape.HeaderResourceKey);
 			method_304();
 		}
 	}
 
 	private void btnText_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(btnText);
+		method_311(topTools.btnText);
 		method_1(new TextCommand(TextCommand.TextToolsCommandType.TextTool));
 		CurrentCommand.Execute();
-		cadCanvas.SetCurrentCommandPostfixResourceKey(btnText.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnText.HeaderResourceKey);
 	}
 
 	private void method_33(object sender, RoutedEventArgs e)
@@ -2375,19 +2304,19 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void btnTextVector_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(btnTextVector);
+		method_311(topTools.btnTextVector);
 		method_1(new TextToVectorCommand());
 		CurrentCommand.Execute();
-		cadCanvas.SetCurrentCommandPostfixResourceKey(btnTextVector.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnTextVector.HeaderResourceKey);
 	}
 
 	private void btnConvertToArcs_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(btnConvertToArcs);
+		method_311(topTools.btnConvertToArcs);
 		ConvertToArcsCommandV7 convertToArcsCommandV = new ConvertToArcsCommandV7(cadCanvas.ConfigurationSettings.ConvertToArcsTolerance, ibusyIndicator_0);
 		method_1(convertToArcsCommandV);
 		convertToArcsCommandV.Execute();
-		cadCanvas.SetCurrentCommandPostfixResourceKey(btnConvertToArcs.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnConvertToArcs.HeaderResourceKey);
 	}
 
 	private void method_35(object sender, RoutedEventArgs e)
@@ -2405,16 +2334,16 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void btnTrim_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(btnTrim);
+		method_311(topTools.btnTrim);
 		method_1(new TrimCommand());
-		cadCanvas.SetCurrentCommandPostfixResourceKey(btnTrim.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnTrim.HeaderResourceKey);
 	}
 
 	private void btnExtended_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(btnExtended);
+		method_311(topTools.btnExtended);
 		method_1(new ExtendCommand());
-		cadCanvas.SetCurrentCommandPostfixResourceKey(btnExtended.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnExtended.HeaderResourceKey);
 	}
 
 	private void method_36(object sender, RoutedEventArgs e)
@@ -2425,59 +2354,59 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void btnScale_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(btnScale);
+		method_311(topTools.btnScale);
 		method_1(new ScaleCommand());
 		CurrentCommand.Execute();
-		cadCanvas.SetCurrentCommandPostfixResourceKey(btnScale.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnScale.HeaderResourceKey);
 	}
 
 	private void btnChamferLines_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(btnChamferLines);
+		method_311(topTools.btnChamferLines);
 		method_1(new ChamferLinesCommand());
-		cadCanvas.SetCurrentCommandPostfixResourceKey(btnChamferLines.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnChamferLines.HeaderResourceKey);
 	}
 
 	private void btnStepLines_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(btnStepLines);
+		method_311(topTools.btnStepLines);
 		method_1(new StepLinesCommand());
-		cadCanvas.SetCurrentCommandPostfixResourceKey(btnStepLines.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnStepLines.HeaderResourceKey);
 	}
 
 	private void btnRoundCornerLines_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(btnRoundCornerLines);
+		method_311(topTools.btnRoundCornerLines);
 		method_1(new RoundCornerCommand());
-		cadCanvas.SetCurrentCommandPostfixResourceKey(btnRoundCornerLines.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnRoundCornerLines.HeaderResourceKey);
 	}
 
 	private void btnExplode_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(btnExplode);
+		method_311(topTools.btnExplode);
 		method_1(new ExplodeCommand());
 		CurrentCommand.Execute();
-		cadCanvas.SetCurrentCommandPostfixResourceKey(btnExplode.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnExplode.HeaderResourceKey);
 	}
 
 	private void btnJoin_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(btnJoin);
+		method_311(topTools.btnJoin);
 		method_1(new JoinCommand());
 		CurrentCommand.Execute();
-		cadCanvas.SetCurrentCommandPostfixResourceKey(btnJoin.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnJoin.HeaderResourceKey);
 	}
 
 	private void qabtnRotateWithAngleCAD_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(qabtnRotateWithAngleCAD);
+		method_311(sideTools.qabtnRotateWithAngleCAD);
 		method_279(CommonEnums.eCommandType.Rotate);
 		method_1(new RotateCadCommand(ucDrawingInputControlBase_0));
 		CurrentCommand.Execute();
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
 			cadCanvas.EnableMouseMove();
-			cadCanvas.SetCurrentCommandPostfixResourceKey(qabtnRotateWithAngleCAD.HeaderResourceKey);
+			cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnRotateWithAngleCAD.HeaderResourceKey);
 		}
 	}
 
@@ -2488,15 +2417,15 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void btnOffsetShape_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(btnOffsetShape);
+		method_311(topTools.btnOffsetShape);
 		method_1(new OffsetCadCommand());
 		cadCanvas.CurrentCommand.Execute();
-		cadCanvas.SetCurrentCommandPostfixResourceKey(btnOffsetShape.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnOffsetShape.HeaderResourceKey);
 	}
 
 	private void btnCheckShape_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(btnCheckShape);
+		method_311(topTools.btnCheckShape);
 		if (cadCanvas.DataModel.SelectedCount == 0)
 		{
 			Common.ShowMessage(this, CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
@@ -2505,13 +2434,13 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		else
 		{
 			method_38();
-			cadCanvas.SetCurrentCommandPostfixResourceKey(btnCheckShape.HeaderResourceKey);
+			cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnCheckShape.HeaderResourceKey);
 		}
 	}
 
 	private void btnCorrectContour_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(btnCorrectContour);
+		method_311(topTools.btnCorrectContour);
 		CorrectContourCommand correctContourCommand = new CorrectContourCommand(ibusyIndicator_0);
 		correctContourCommand.Tolerance = cadCanvas.ConfigurationSettings.ReduceNodesTolerance;
 		CorrectContourCommand correctContourCommand2 = correctContourCommand;
@@ -2586,7 +2515,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		ibusyIndicator_0.OnCancel -= ibusyIndicator_0_OnCancel;
 		ibusyIndicator_0.OnCancel += ibusyIndicator_0_OnCancel;
 		CurrentCommand.Execute();
-		cadCanvas.SetCurrentCommandPostfixResourceKey(btnCorrectContour.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnCorrectContour.HeaderResourceKey);
 	}
 
 	private void ibusyIndicator_0_OnCancel(object sender, EventArgs e)
@@ -2732,18 +2661,18 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void btnMarking_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(btnMarking);
+		method_311(topTools.btnMarking);
 		method_1(new MarkCommand());
 		CurrentCommand.Execute();
-		cadCanvas.SetCurrentCommandPostfixResourceKey(btnMarking.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnMarking.HeaderResourceKey);
 	}
 
 	private void btnOpenShape_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(btnOpenShape);
+		method_311(topTools.btnOpenShape);
 		method_1(new OpenShapeCommand());
 		CurrentCommand.Execute();
-		cadCanvas.SetCurrentCommandPostfixResourceKey(btnOpenShape.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnOpenShape.HeaderResourceKey);
 	}
 
 	private void method_39(object sender, RoutedEventArgs e)
@@ -2765,23 +2694,23 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void qabtnSmartDimension_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(qabtnSmartDimension);
+		method_311(sideTools.qabtnSmartDimension);
 		method_1(new SmartDimensionCommand());
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
 			cadCanvas.EnableMouseMove();
-			cadCanvas.SetCurrentCommandPostfixResourceKey(qabtnSmartDimension.HeaderResourceKey);
+			cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnSmartDimension.HeaderResourceKey);
 		}
 	}
 
 	private void qabtnLinearDimension_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(qabtnSmartDimension);
+		method_311(sideTools.qabtnSmartDimension);
 		method_1(new LinearDimensionCommand());
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
 			cadCanvas.EnableMouseMove();
-			cadCanvas.SetCurrentCommandPostfixResourceKey(qabtnSmartDimension.HeaderResourceKey);
+			cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnSmartDimension.HeaderResourceKey);
 		}
 	}
 
@@ -2801,16 +2730,16 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void qabtnAlignedDimension_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(qabtnAlignedDimension);
+		method_311(sideTools.qabtnAlignedDimension);
 		method_1(new AlignDimensionCommand());
-		cadCanvas.SetCurrentCommandPostfixResourceKey(qabtnAlignedDimension.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnAlignedDimension.HeaderResourceKey);
 	}
 
 	private void qabtnAngularDimension_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(qabtnAngularDimension);
+		method_311(sideTools.qabtnAngularDimension);
 		method_1(new AngularDimensionCommand());
-		cadCanvas.SetCurrentCommandPostfixResourceKey(qabtnAngularDimension.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnAngularDimension.HeaderResourceKey);
 	}
 
 	private void qabtnDiameterDimension_Click(object sender, RoutedEventArgs e)
@@ -2833,13 +2762,13 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void qabtnMoveShape_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(qabtnMoveShape);
+		method_311(sideTools.qabtnMoveShape);
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
 			method_279(CommonEnums.eCommandType.Move);
 			method_1(new MoveCommand(CommonEnums.eCommandType.Move, ucDrawingInputControlBase_0));
 			cadCanvas.EnableMouseMove();
-			cadCanvas.SetCurrentCommandPostfixResourceKey(qabtnMoveShape.HeaderResourceKey);
+			cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnMoveShape.HeaderResourceKey);
 		}
 		else
 		{
@@ -2879,10 +2808,10 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			CloseCommandDrawers();
 			if (pipeHost.Child == null)
 			{
-				var workspace = new SteelsCAM.Pipe.PipeWorkspace((string)FindResource("PipeCatalogTitle"), AppTheme.IsDark);
-				pipeHost.Child = workspace;
-				pipeCatalogHost.Child = new WpfAvaloniaHost(workspace.CatalogView, focusableContent: true);
-				var header = new PipeWorkspaceHeader(workspace, (string)FindResource("PipeModule"),
+				pipeWorkspace = new SteelsCAM.Pipe.PipeWorkspace((string)FindResource("PipeCatalogTitle"),
+					dialog => DialogHelper.ShowAvaloniaDialog(this, dialog), SelectPipeDevelopmentPath);
+				pipeHost.Child = new WpfAvaloniaHost(pipeWorkspace, focusableContent: true, contentHandlesNavigation: true);
+				var header = new PipeWorkspaceHeader(pipeWorkspace, (string)FindResource("PipeModule"),
 					(string)FindResource("PipeCloseEditor"), (string)FindResource("PipeDraftPending"));
 				pipeWorkspaceHeader = header;
 				header.SetButtonSize(commandLayout == CommandLayout.Desktop ? 32 : 44);
@@ -2891,13 +2820,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 				AppTheme.Changed += ApplyHeaderPalette;
 				Closed += (_, _) => AppTheme.Changed -= ApplyHeaderPalette;
 				pipeWorkspaceHeaderHost.Child = new WpfAvaloniaHost(header, sizeToContent: true);
-				workspace.PropertyChanged += (_, args) =>
-				{
-					if (args.PropertyName != nameof(workspace.IsCatalogSelected))
-						return;
-					pipeHost.Visibility = workspace.IsCatalogSelected ? Visibility.Collapsed : Visibility.Visible;
-					pipeCatalogHost.Visibility = workspace.IsCatalogSelected ? Visibility.Visible : Visibility.Collapsed;
-				};
 			}
 			DrawingWorkspace.Visibility = Visibility.Collapsed;
 			PipeWorkspacePanel.Visibility = Visibility.Visible;
@@ -2950,13 +2872,23 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		}
 		if (switchingToCam)
 		{
-			if (btnBevelOperations.Visibility != Visibility.Visible)
+			if (!topTools.btnBevelOperations.IsVisible)
 			{
-				btnBevelOperations.IsDropDownOpen = false;
+				topTools.btnBevelOperations.Flyout.Hide();
 			}
 			CanvasDirect2D.InitializeRendering(camCanvas.DirectXCanvas.CanvasD2D);
 			method_11();
 		}
+	}
+
+	private string SelectPipeDevelopmentPath()
+	{
+		using var dialog = new SaveFileDialogWithPreview(CommonEnums.eApplicationMode.CAD, CommonEnums.FileExtension.DXF)
+		{
+			SelectPathOnly = true
+		};
+		dialog.Resources["TitleSave"] = SteelsCAM.Localization.LocalizedText.Get("Pipe.ExportPipeDevelopment");
+		return dialog.ShowForSave() ? dialog.GetFilePath() : null;
 	}
 
 	[StructLayout(LayoutKind.Sequential)]
@@ -3023,9 +2955,9 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 				method_134(bool_6: false);
 			}
 			UpdateDocumentTitle();
-			qabtnRotateWithAngleCAM.IsEnabled = true;
-			qabtnMakeGroup.IsEnabled = true;
-			qabtnCopyAsArray.IsEnabled = true;
+			sideTools.qabtnRotateWithAngleCAM.IsEnabled = true;
+			sideTools.qabtnMakeGroup.IsEnabled = true;
+			sideTools.qabtnCopyAsArray.IsEnabled = true;
 			UpdateLeftToolsForMode(isCam: true);
 			camCanvas.SetCursorAndImage();
 			FocusDrawingInput();
@@ -3039,277 +2971,232 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 	private void UpdateLeftToolsForMode(bool isCam)
 	{
 		CloseCommandDrawers();
-		LeftFileActions.IsDropDownOpen = LeftRotateCam.IsDropDownOpen = LeftMirrorCam.IsDropDownOpen =
-			LeftDimensions.IsDropDownOpen = LeftCutEdge.IsDropDownOpen = false;
-		Visibility cad = isCam ? Visibility.Collapsed : Visibility.Visible;
-		Visibility cam = isCam ? Visibility.Visible : Visibility.Collapsed;
 		bool pipeCam = ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam;
-		qabtnNew.Visibility = qabtnSaveAs.Visibility = qabtnRotateWithAngleCAD.Visibility = qabtnVMirrorCad.Visibility = cad;
-		btnNewJob.Visibility = LeftRotateCam.Visibility = LeftMirrorCam.Visibility = LeftNestingTools.Visibility = LeftCuttingTools.Visibility = cam;
-		btnAutonestRemaningShape.Visibility = btnTextMarkCam.Visibility = pipeCam ? Visibility.Collapsed : cam;
-		TopCadTools.Visibility = cad;
-		grpCamTools.Visibility = cam;
+		sideTools.SetMode(isCam, pipeCam);
+		topTools.SetMode(isCam);
 		UpdateSimulationAvailability();
-		if (commandLayout != CommandLayout.Desktop)
-		{
-			PopulateTouchRibbon(isCam);
-		}
-		LeftToolScroll.ScrollToTop();
-	}
-
-	private static void CloseLeftPopupAfterClick(DropDownButton popup, params PersistToggleButton[] buttons)
-	{
-		foreach (PersistToggleButton button in buttons)
-		{
-			button.Click += (_, _) => popup.IsDropDownOpen = false;
-		}
 	}
 
 	private enum CommandLayout { Desktop, Tablet, Phone }
 	private CommandLayout commandLayout;
-	private bool desktopToolsCompact;
-	private bool tabletToolsCompact = true;
-	private (WpfControl Tool, WpfPanel Origin, int Index, ContentControl Slot)[] bottomCommands;
 
 	private void InitializeResponsiveCommands()
 	{
-		bottomCommands = new[]
+		var host = new WpfAvaloniaHost(sideTools, sizeToContent: true, focusableContent: true, contentHandlesNavigation: true);
+		sideTools.LayoutChanged += (_, _) => host.InvalidateMeasure();
+		sideTools.MenuOpened += (sender, _) =>
 		{
-			RememberPlacement(qabtnSelectShape, BottomSelect),
-			RememberPlacement(qabtnMoveShape, BottomMove),
-			RememberPlacement(qabtnRotateWithAngleCAD, BottomCadRotate),
-			RememberPlacement(LeftRotateCam, BottomCamRotate),
-			RememberPlacement(LeftDimensions, BottomDimensions)
+			topTools.CloseMenus();
+			if (ReferenceEquals(sender, sideTools.LeftRotateCam))
+			{
+				sideTools.LeftCamAngle.Text = camCanvas.ConfigurationSettings.RotationAngle.ToString(CultureInfo.CurrentCulture);
+				sideTools.LeftCamAngleError.IsVisible = false;
+			}
 		};
-		LeftToolsCompact.Click += (_, _) =>
+		sideToolsHost.Child = host;
+
+		void BindCommand(CommandToolButton button, RoutedEventHandler handler, bool closeMenus = true) =>
+			sideTools.BindCommand(button, sender => handler(sender, new RoutedEventArgs()), closeMenus);
+
+		BindCommand(sideTools.qabtnNew, qabtnNew_Click);
+		BindCommand(sideTools.btnNewJob, btnNewJob_Click);
+		BindCommand(sideTools.qabtnOpen, qabtnOpen_Click);
+		BindCommand(sideTools.qabtnSave, qabtnSave_Click);
+		BindCommand(sideTools.qabtnSaveAs, qabtnSaveAs_Click);
+		BindCommand(sideTools.qabtnPrint, qabtnPrint_Click);
+		BindCommand(sideTools.qabtnUndo, qabtnUndo_Click);
+		BindCommand(sideTools.qabtnRedo, qabtnRedo_Click);
+		BindCommand(sideTools.qabtnSelectShape, qabtnSelectShape_Click);
+		BindCommand(sideTools.qabtnMoveShape, qabtnMoveShape_Click);
+		BindCommand(sideTools.qabtnCopyShape, qabtnCopyShape_Click);
+		BindCommand(sideTools.qabtnDeleteShape, qabtnDeleteShape_Click);
+		BindCommand(sideTools.qabtnRotateWithAngleCAD, qabtnRotateWithAngleCAD_Click);
+		BindCommand(sideTools.qabtnRotateWithAngleCAM, qabtnRotateWithAngleCAM_Click, closeMenus: false);
+		BindCommand(sideTools.qabtnVMirrorCad, qabtnVMirrorCad_Click);
+		BindCommand(sideTools.qabtnHMirror, qabtnHMirror_Click);
+		BindCommand(sideTools.qabtnVMirror, qabtnVMirror_Click);
+		BindCommand(sideTools.qabtnCopyAsArray, qabtnCopyAsArray_Click);
+		BindCommand(sideTools.qabtnSmartDimension, qabtnSmartDimension_Click);
+		BindCommand(sideTools.qabtnLinearDimension, qabtnLinearDimension_Click);
+		BindCommand(sideTools.qabtnHDimension, qabtnHDimension_Click);
+		BindCommand(sideTools.qabtnVDimension, qabtnVDimension_Click);
+		BindCommand(sideTools.qabtnAlignedDimension, qabtnAlignedDimension_Click);
+		BindCommand(sideTools.qabtnAngularDimension, qabtnAngularDimension_Click);
+		BindCommand(sideTools.qabtnDiameterDimension, qabtnDiameterDimension_Click);
+		BindCommand(sideTools.qabtnMark, qabtnMark_Click);
+		BindCommand(sideTools.btnAddPart, btnAddPart_Click);
+		BindCommand(sideTools.btnAutonestRemaningShape, btnAutonestRemaningShape_Click);
+		BindCommand(sideTools.qabtnMakeGroup, qabtnMakeGroup_Click);
+		BindCommand(sideTools.btnMoveOrigin, btnMoveOrigin_Click);
+		BindCommand(sideTools.btnSaveSheetStock, btnSaveSheetStock_Click);
+		BindCommand(sideTools.btnOpenSheetStock, btnOpenSheetStock_Click);
+		BindCommand(sideTools.btnCutEdge, btnCutEdge_Click);
+		BindCommand(sideTools.btnNotCutEdge, btnNotCutEdge_Click);
+		BindCommand(sideTools.qabtnChangeCuttingDirection, qabtnChangeCuttingDirection_Click);
+		BindCommand(sideTools.btnTextMarkCam, btnTextMarkCam_Click);
+		BindCommand(sideTools.qabtnExit, qabtnExit_Click);
+		sideTools.LeftCamAngle.KeyDown += (sender, args) =>
 		{
-			if (commandLayout == CommandLayout.Tablet)
-				tabletToolsCompact = LeftToolsCompact.IsChecked == true;
-			else if (commandLayout == CommandLayout.Desktop)
-				desktopToolsCompact = LeftToolsCompact.IsChecked == true;
+			if (args.Key == Avalonia.Input.Key.Enter)
+			{
+				args.Handled = true;
+				qabtnRotateWithAngleCAM_Click(sender, new RoutedEventArgs());
+			}
+			else if (args.Key == Avalonia.Input.Key.Escape)
+			{
+				args.Handled = true;
+				sideTools.LeftRotateCam.Flyout.Hide();
+				sideTools.LeftRotateCam.Focus();
+			}
 		};
-		TopFullTools.AddHandler(System.Windows.Controls.Primitives.ButtonBase.ClickEvent, new RoutedEventHandler(CommandDrawerItem_Click));
-		gridButtonGalleryContainer.AddHandler(System.Windows.Controls.Primitives.ButtonBase.ClickEvent, new RoutedEventHandler(CommandDrawerItem_Click));
+		var topHost = new WpfAvaloniaHost(topTools, sizeToContent: true, focusableContent: true, contentHandlesNavigation: true);
+		TopCommandBar.Child = topHost;
+		topTools.LayoutChanged += (_, _) => topHost.InvalidateMeasure();
+		topTools.MenuOpened += (sender, _) =>
+		{
+			sideTools.CloseMenus();
+			if (ReferenceEquals(sender, topTools.btnBevelOperations))
+				RefreshBevelCuttingSequence();
+		};
+
+		void BindTopCommand(CommandToolButton button, RoutedEventHandler handler) =>
+			topTools.BindCommand(button, sender => handler(sender, new RoutedEventArgs()));
+
+		BindTopCommand(topTools.btnLine, btnLine_Click);
+		BindTopCommand(topTools.btnRectangle, btnRectangle_Click);
+		BindTopCommand(topTools.btnCircle, btnCircle_Click);
+		BindTopCommand(topTools.btnArc, btnArc_Click);
+		BindTopCommand(topTools.btnArc2, btnArc2_Click);
+		BindTopCommand(topTools.btnArc3, btnArc3_Click);
+		BindTopCommand(topTools.btnSpline, btnSpline_Click);
+		BindTopCommand(topTools.btnPolygon, btnPolygon_Click);
+		BindTopCommand(topTools.btnPoint, btnPoint_Click);
+		BindTopCommand(topTools.btnEllipse, btnEllipse_Click);
+		BindTopCommand(topTools.btnOval, btnOval_Click);
+		BindTopCommand(topTools.btnRadiusSlot, btnRadiusSlot_Click);
+		BindTopCommand(topTools.btnTrim, btnTrim_Click);
+		BindTopCommand(topTools.btnExtended, btnExtended_Click);
+		BindTopCommand(topTools.btnOffsetShape, btnOffsetShape_Click);
+		BindTopCommand(topTools.btnJoin, btnJoin_Click);
+		BindTopCommand(topTools.btnScale, btnScale_Click);
+		BindTopCommand(topTools.btnChamferLines, btnChamferLines_Click);
+		BindTopCommand(topTools.btnStepLines, btnStepLines_Click);
+		BindTopCommand(topTools.btnRoundCornerLines, btnRoundCornerLines_Click);
+		BindTopCommand(topTools.btnExplode, btnExplode_Click);
+		BindTopCommand(topTools.btnStandardShapeLib, btnStandardShapeLib_Click);
+		BindTopCommand(topTools.btnText, btnText_Click);
+		BindTopCommand(topTools.btnTextVector, btnTextVector_Click);
+		BindTopCommand(topTools.btnMarking, btnMarking_Click);
+		BindTopCommand(topTools.btnOpenShape, btnOpenShape_Click);
+		BindTopCommand(topTools.btnCheckShape, btnCheckShape_Click);
+		BindTopCommand(topTools.btnCorrectContour, btnCorrectContour_Click);
+		BindTopCommand(topTools.btnConvertToArcs, btnConvertToArcs_Click);
+		BindTopCommand(topTools.TopCadSettings, method_188);
+		BindTopCommand(topTools.btnTrimExtended, btnTrimExtended_Click);
+		BindTopCommand(topTools.btnShapeProperty, btnShapeProperty_Click);
+		BindTopCommand(topTools.btnHorizontalDimension, qabtnHDimension_Click);
+		BindTopCommand(topTools.btnVerticalDimension, qabtnVDimension_Click);
+		BindTopCommand(topTools.btnCADMirrorVertical, qabtnVMirror_Click);
+		BindTopCommand(topTools.btnCADMirrorHorizontal, qabtnHMirror_Click);
+		BindTopCommand(topTools.btnShapeDimension, btnShapeDimension_Click);
+		BindTopCommand(topTools.btnAutoToolPah, btnAutoToolPah_Click);
+		BindTopCommand(topTools.btnCleanToolPath, btnCleanToolPath_Click);
+		BindTopCommand(topTools.btnManualCutOrer, btnManualCutOrer_Click);
+		BindTopCommand(topTools.btnManualPartCutOrer, btnManualPartCutOrer_Click);
+		BindTopCommand(topTools.btnModifyLeadWithDialog, btnModifyLeadWithDialog_Click);
+		BindTopCommand(topTools.btnLeadSettings, btnLeadSettings_Click);
+		BindTopCommand(topTools.btnRepeatOnIdenicalParts, btnRepeatOnIdenicalParts_Click);
+		BindTopCommand(topTools.btnMoveLead, btnMoveLead_Click);
+		BindTopCommand(topTools.btnToolPathCuttingStrategy, btnToolPathCuttingStrategy_Click);
+		BindTopCommand(topTools.btnModifyLead, btnModifyLead_Click);
+		BindTopCommand(topTools.btnConvertLead, btnConvertLead_Click);
+		BindTopCommand(topTools.btnDeleteLead, btnDeleteLead_Click);
+		BindTopCommand(topTools.btnConnectPartsAutomatically, btnConnectPartsAutomatically_Click);
+		BindTopCommand(topTools.btnConnectPartsManually, btnConnectPartsManually_Click);
+		BindTopCommand(topTools.btnDeleteConnectedParts, btnDeleteConnectedParts_Click);
+		BindTopCommand(topTools.btnDeleteConnectedPartsAll, btnDeleteConnectedPartsAll_Click);
+		BindTopCommand(topTools.btnAutoCommonCut, btnAutoCommonCut_Click);
+		BindTopCommand(topTools.btnCommonCutBySelection, btnCommonCutBySelection_Click);
+		BindTopCommand(topTools.btnRectangularCommonCut, btnRectangularCommonCut_Click);
+		BindTopCommand(topTools.btnCommonCutExplode, btnCommonCutExplode_Click);
+		BindTopCommand(topTools.btnCommonCutByPattern, btnCommonCutByPattern_Click);
+		BindTopCommand(topTools.btnCommonCutByPatternPathRemove, btnCommonCutByPatternPathRemove_Click);
+		BindTopCommand(topTools.btnCommonCutByPatternRemove, btnCommonCutByPatternRemove_Click);
+		BindTopCommand(topTools.btnCommonCutBySelectionToolPath, btnCommonCutBySelectionToolPath_Click);
+		BindTopCommand(topTools.btnCommonCut, btnCommonCut_Click);
+		BindTopCommand(topTools.btnAutoCommonCutPartCutOrer, btnAutoCommonCutPartCutOrer_Click);
+		BindTopCommand(topTools.btnManualCommonCutPartCutOrer, btnManualCommonCutPartCutOrer_Click);
+		BindTopCommand(topTools.btnAutoRemnant, btnAutoRemnant_Click);
+		BindTopCommand(topTools.btnManualRemnant, btnManualRemnant_Click);
+		BindTopCommand(topTools.btnSaveRemnant, btnSaveRemnant_Click);
+		BindTopCommand(topTools.btnDeleteRemnant, btnDeleteRemnant_Click);
+		BindTopCommand(topTools.btnDeleteRemnantAll, btnDeleteRemnantAll_Click);
+		BindTopCommand(topTools.btnMicroJoint, btnMicroJoint_Click);
+		BindTopCommand(topTools.btnDeleteMicroJoint, btnDeleteMicroJoint_Click);
+		BindTopCommand(topTools.btnDeleteMicroJointAll, btnDeleteMicroJointAll_Click);
+		BindTopCommand(topTools.btnAutoLoop, btnAutoLoop_Click);
+		BindTopCommand(topTools.btnManualLoop, btnManualLoop_Click);
+		BindTopCommand(topTools.btnModifyLoop, btnModifyLoop_Click);
+		BindTopCommand(topTools.btnDeleteLoop, btnDeleteLoop_Click);
+		BindTopCommand(topTools.btnDeleteLoops, btnDeleteLoops_Click);
+		BindTopCommand(topTools.btnBevel, btnBevel_Click);
+		BindTopCommand(topTools.btnSelectBevelEdge, btnSelectBevelEdge_Click);
+		BindTopCommand(topTools.btnManualCutOnlyBevelEdge, btnManualCutOnlyBevelEdge_Click);
+		BindTopCommand(topTools.btnLastCutEdge, btnLastCutEdge_Click);
+		BindTopCommand(topTools.btnBevelDelete, btnBevelDelete_Click);
+		BindTopCommand(topTools.btnBevelPiercing, btnBevelPiercing_Click);
+		BindTopCommand(topTools.btnExtendBevel, btnExtendBevel_Click);
+		BindTopCommand(topTools.btnDeleteTextMark, btnDeleteTextMark_Click);
+		BindTopCommand(topTools.btnSimulation, btnSimulation_Click);
+		BindTopCommand(topTools.btnSimulationEssi, btnSimulationEssi_Click);
+		BindTopCommand(topTools.btnStockManagment, btnStockManagment_Click);
+		BindTopCommand(topTools.btnMaterialMgmt, btnMaterialMgmt_Click);
+		BindTopCommand(topTools.btnCost, btnCost_Click);
+		BindTopCommand(topTools.TopCamSettings, method_188);
+		BindTopCommand(topTools.btnExportDirctoryBrowse, btnExportDirctoryBrowse_Click);
+		BindTopCommand(topTools.btnTestSimulation, btnTestSimulation_Click);
+		BindTopCommand(topTools.btnRotateShape, btnRotateShape_Click);
+		BindTopCommand(topTools.btnRotateWithAngle, btnRotateWithAngle_Click);
+		BindTopCommand(topTools.btnMirrorVertical, qabtnVMirror_Click);
+		BindTopCommand(topTools.btnMirrorHorizontal, qabtnHMirror_Click);
+		BindTopCommand(topTools.btnCopyAsArray, qabtnCopyAsArray_Click);
+		BindTopCommand(topTools.btnMakeGroup, qabtnMakeGroup_Click);
+
+		topTools.txtRotationAngle.TextInput += txtRotationAngle_PreviewTextInput;
+		topTools.txtRotationAngle.LostFocus += (_, _) => txtRotationAngle_LostKeyboardFocus();
+		topTools.txtMicroJointLenght.LostFocus += (_, _) => txtMicroJointLenght_LostKeyboardFocus();
+		topTools.chkUseMicroJointThicknessFromDatabase.IsCheckedChanged += (sender, _) =>
+			chkUseMicroJointThicknessFromDatabase_Unchecked(sender, new RoutedEventArgs());
 		Deactivated += (_, _) => CloseCommandDrawers();
 		Loaded += (_, _) => ApplyResponsiveCommandLayout(ActualWidth);
 	}
 
-	private static (WpfControl Tool, WpfPanel Origin, int Index, ContentControl Slot) RememberPlacement(WpfControl tool, ContentControl slot)
-	{
-		var origin = (WpfPanel)tool.Parent;
-		return (tool, origin, origin.Children.IndexOf(tool), slot);
-	}
-
 	private void ApplyResponsiveCommandLayout(double width)
 	{
-		if (width <= 0 || bottomCommands == null)
+		if (width <= 0 || sideToolsHost?.Child == null)
 		{
 			return;
 		}
 		CommandLayout next = width < 690 ? CommandLayout.Phone : width < 1220 ? CommandLayout.Tablet : CommandLayout.Desktop;
-		TopToolsSurface.Width = Math.Min(760, Math.Max(1, width - 12));
-		BottomToolsSurface.Width = Math.Min(390, Math.Max(1, width - 12));
-		BottomToolsSurface.MaxHeight = Math.Max(85, Math.Min(440, ActualHeight - 146));
+		bool desktop = next == CommandLayout.Desktop;
+		bool phone = next == CommandLayout.Phone;
+		sideTools.ApplyLayout(desktop, phone, width, ActualHeight);
+		topTools.ApplyLayout(desktop, phone, width, ActualHeight);
 		if (next == commandLayout)
 		{
 			return;
 		}
-		CloseCommandDrawers();
-		bool wasPhone = commandLayout == CommandLayout.Phone;
 		commandLayout = next;
-		bool desktop = next == CommandLayout.Desktop;
-		bool phone = next == CommandLayout.Phone;
-		TopFullHost.Content = null;
-		TopPopupHost.Content = null;
-		(desktop ? TopFullHost : TopPopupHost).Content = TopFullTools;
-		TopTouchStrip.Visibility = desktop ? Visibility.Collapsed : Visibility.Visible;
-		TouchGroupSizing(desktop);
-		if (!desktop)
-		{
-			PopulateTouchRibbon(CurrentAppMode != CommonEnums.eApplicationMode.CAD);
-		}
-		if (wasPhone != phone)
-		{
-			MoveBottomCommands(phone);
-		}
-		LeftToolsCompact.Visibility = phone ? Visibility.Collapsed : Visibility.Visible;
-		LeftToolsCompact.IsChecked = next == CommandLayout.Tablet ? tabletToolsCompact : desktop && desktopToolsCompact;
-		if (phone)
-		{
-			gridButtonGalleryContainer.Width = double.NaN;
-		}
-		else
-		{
-			gridButtonGalleryContainer.ClearValue(WidthProperty);
-		}
-		foreach (WpfControl control in GetCommandControls(LeftToolScroll))
-		{
-			if (control is PersistToggleButton || control is DropDownButton)
-			{
-				if (desktop) control.ClearValue(HeightProperty);
-				else control.Height = 44;
-			}
-		}
+		Grid.SetRow(sideToolsHost, phone ? 1 : 0);
+		Grid.SetColumnSpan(sideToolsHost, phone ? 2 : 1);
 		pipeWorkspaceHeader?.SetButtonSize(desktop ? 32 : 44);
 		pipeWorkspaceHeaderHost.Child?.InvalidateMeasure();
 	}
 
-	private void TouchGroupSizing(bool desktop)
-	{
-		object topStyle = TryFindResource("TopCommandButton");
-		object menuStyle = TryFindResource("LeftMenuButtonStyle");
-		object primaryStyle = TryFindResource("TopPrimaryCommand");
-		foreach (WpfControl control in GetCommandControls(TopFullTools))
-		{
-			if (ReferenceEquals(control.Style, topStyle) || ReferenceEquals(control.Style, menuStyle) || ReferenceEquals(control.Style, primaryStyle))
-			{
-				if (desktop) control.ClearValue(HeightProperty);
-				else control.Height = 44;
-			}
-		}
-	}
-
-	private static IEnumerable<WpfControl> GetCommandControls(DependencyObject parent)
-	{
-		foreach (var child in LogicalTreeHelper.GetChildren(parent).OfType<DependencyObject>())
-		{
-			if (child is WpfControl control)
-			{
-				yield return control;
-			}
-			foreach (var nested in GetCommandControls(child))
-			{
-				yield return nested;
-			}
-		}
-	}
-
-	private void MoveBottomCommands(bool phone)
-	{
-		foreach (var (tool, origin, index, slot) in bottomCommands)
-		{
-			if (phone)
-			{
-				origin.Children.Remove(tool);
-				slot.Content = tool;
-			}
-			else
-			{
-				slot.Content = null;
-				origin.Children.Insert(index, tool);
-			}
-			tool.SetResourceReference(StyleProperty, phone ? "TouchCommandButton" : "LeftMenuButtonStyle");
-			tool.ClearValue(HeightProperty);
-			if (tool is PersistToggleButton)
-			{
-				tool.SetResourceReference(WpfControl.TemplateProperty, phone ? "TouchToggleTemplate" : "LeftPanelButtonControlTemplate");
-			}
-		}
-		LeftDockHost.Content = null;
-		BottomPopupHost.Content = null;
-		(phone ? BottomPopupHost : LeftDockHost).Content = gridButtonGalleryContainer;
-		BottomTools.Visibility = phone ? Visibility.Visible : Visibility.Collapsed;
-	}
-
-	private void PopulateTouchRibbon(bool isCam)
-	{
-		TopTouchStrip.Children.Clear();
-		if (isCam)
-		{
-			AddTouchCommand(btnAutoToolPah, "TopCutPathGroup", "auto-toolpath");
-			AddTouchMenu(btnCommonCuts, "TopCommon", "commoncutbyselection");
-			if (commandLayout == CommandLayout.Tablet)
-			{
-				AddTouchMenu(btnConnectPart, "TopConnect", "connect-parts-automatically");
-				AddTouchMenu(btnMicroJoints, "TopMicro", "micro-joint");
-			}
-			AddTouchCommand(btnSimulation, "Simulation", "simulation");
-		}
-		else
-		{
-			AddTouchCommand(btnLine, "Line", "line");
-			AddTouchCommand(btnRectangle, "Rectangle", "rectangle");
-			AddTouchCommand(btnCircle, "Circle", "circle");
-			if (commandLayout == CommandLayout.Tablet)
-			{
-				AddTouchMenu(TopArc, "Arc", "arc");
-				AddTouchCommand(btnTrim, "Trim", "trim");
-			}
-		}
-		AddTouchButton("TopAllTools", "setting", (_, _) =>
-		{
-			BottomToolsPopup.IsOpen = false;
-			TopToolsPopup.IsOpen = !TopToolsPopup.IsOpen;
-		});
-	}
-
-	private void AddTouchCommand(WpfControl command, string label, string icon)
-	{
-		Fluent.Button shortcut = AddTouchButton(label, icon, (_, _) =>
-		{
-			CloseCommandDrawers();
-			if (command is PersistToggleButton toggle)
-				toggle.InvokeClick();
-			else
-				command.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
-		});
-		shortcut.SetBinding(IsEnabledProperty, new System.Windows.Data.Binding(nameof(IsEnabled)) { Source = command });
-		if (ReferenceEquals(command, btnAutoToolPah))
-		{
-			shortcut.SetResourceReference(StyleProperty, "TouchPrimaryCommand");
-		}
-	}
-
-	private void AddTouchMenu(DropDownButton menu, string label, string icon)
-	{
-		AddTouchButton(label, icon, (sender, _) =>
-		{
-			BottomToolsPopup.IsOpen = false;
-			TopToolsPopup.IsOpen = true;
-			WpfContextMenu.SetPlacementTarget(menu, (Fluent.Button)sender);
-			menu.IsDropDownOpen = true;
-		});
-	}
-
-	private Fluent.Button AddTouchButton(string label, string icon, RoutedEventHandler click)
-	{
-		var shortcut = new Fluent.Button { Icon = SvgCommandIcons.Get(icon, 16) };
-		shortcut.SetResourceReference(Fluent.Button.HeaderProperty, label);
-		shortcut.SetResourceReference(ToolTipProperty, label);
-		shortcut.SetResourceReference(System.Windows.Automation.AutomationProperties.NameProperty, label);
-		shortcut.SetResourceReference(StyleProperty, "TouchCommandButton");
-		shortcut.SetResourceReference(WpfControl.TemplateProperty, "TouchActionTemplate");
-		shortcut.Click += click;
-		TopTouchStrip.Children.Add(shortcut);
-		return shortcut;
-	}
-
-	private void BottomMore_Click(object sender, RoutedEventArgs e)
-	{
-		TopToolsPopup.IsOpen = false;
-		BottomToolsPopup.IsOpen = !BottomToolsPopup.IsOpen;
-	}
-
-	private void CommandDrawerItem_Click(object sender, RoutedEventArgs e)
-	{
-		if (e.OriginalSource is Fluent.Button || e.OriginalSource is PersistToggleButton)
-		{
-			CloseCommandDrawers();
-		}
-	}
-
 	private void CloseCommandDrawers()
 	{
-		if (TopToolsPopup == null)
-		{
-			return;
-		}
-		TopToolsPopup.IsOpen = BottomToolsPopup.IsOpen = false;
-		foreach (var menu in WPFCommon.GetTypedLogicalChild<DropDownButton>(TopFullTools))
-		{
-			menu.IsDropDownOpen = false;
-			menu.ClearValue(WpfContextMenu.PlacementTargetProperty);
-		}
+		topTools?.CloseMenus();
+		sideTools?.CloseMenus();
 	}
 
 	private void method_44(IPartInfo ipartInfo_0, WPFCamCanvas wpfcamCanvas_0)
@@ -3643,7 +3530,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 				CamCanvas = camCanvas,
 				DialogMode = Mode.NewJobDialog
 			};
-			frmOptionDialog_0.SetResourceReference(TitleProperty, "NewJob");
 			Configuration configuration_0 = Configuration.Clone();
 			frmOptionDialog_0.SettingsChanged += (object obj, EventArgs e2) =>
 			{
@@ -3662,8 +3548,8 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 				method_53(configuration_0);
 				method_11();
 			};
-			frmOptionDialog_0.ShowDialog();
-			txtMicroJointLenght.Text = Math.Round(camCanvas.ConfigurationSettings.MicroJointLength, (camCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 2 : 3).ToString();
+			DialogHelper.ShowAvaloniaDialog(this, frmOptionDialog_0);
+			topTools.txtMicroJointLenght.Text = Math.Round(camCanvas.ConfigurationSettings.MicroJointLength, (camCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 2 : 3).ToString();
 		}
 		else
 		{
@@ -3707,7 +3593,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 				method_53(configuration_1);
 				method_11();
 			};
-			frmPipeOptionDialog_0.ShowDialog();
+			DialogHelper.ShowAvaloniaDialog(this, frmPipeOptionDialog_0);
 		}
 	}
 
@@ -3726,7 +3612,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		addPart.IsAddPart = true;
 		camCanvas.IsAddPart = true;
 		list_1 = new List<string>();
-		addPart.ShowDialog();
+		DialogHelper.ShowAvaloniaDialog(this, addPart);
 		camCanvas.SelectedPanel = SelectedPanel;
 		if (addPart.IsEditShape)
 		{
@@ -3780,7 +3666,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			{
 				addPart.OptionDialog = ucOptionDialog;
 			}
-			addPart.ShowDialog();
+			DialogHelper.ShowAvaloniaDialog(this, addPart);
 			switch (addPart.NestingType)
 			{
 			default:
@@ -3939,7 +3825,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		ibusyIndicator_1.IsBusy = false;
 		Dispatcher.EnsureUIThread(() =>
 		{
-			btnAutonestRemaningShape.IsEnabled = true;
+			sideTools.btnAutonestRemaningShape.IsEnabled = true;
 		});
 		camCanvas.EnableMouseMove();
 		SetNestingFailure(exception_0);
@@ -4110,7 +3996,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		{
 			return;
 		}
-		btnAutonestRemaningShape.IsEnabled = false;
+		sideTools.btnAutonestRemaningShape.IsEnabled = false;
 		ibusyIndicator_1.IsBusy = true;
 		camCanvas.IsAddPart = true;
 		this.list_1 = new List<string>();
@@ -4164,7 +4050,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 				Dispatcher.EnsureUIThreadSync(() =>
 				{
 					ibusyIndicator_1.IsBusy = false;
-					btnAutonestRemaningShape.IsEnabled = true;
+					sideTools.btnAutonestRemaningShape.IsEnabled = true;
 				});
 			}
 			else
@@ -4380,7 +4266,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			Dispatcher.EnsureUIThread(() =>
 			{
 				method_63(dictionary_0, nestingCompletedEventArgument_0);
-				btnAutonestRemaningShape.IsEnabled = true;
+				sideTools.btnAutonestRemaningShape.IsEnabled = true;
 			}, DispatcherPriority.Send);
 		}
 	}
@@ -5244,11 +5130,11 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void qabtnRotateWithAngleCAM_Click(object sender, RoutedEventArgs e)
 	{
-		if (!double.TryParse(LeftCamAngle.Text, NumberStyles.Float, CultureInfo.CurrentCulture, out double angle)
+		if (!double.TryParse(sideTools.LeftCamAngle.Text, NumberStyles.Float, CultureInfo.CurrentCulture, out double angle)
 			|| double.IsNaN(angle) || double.IsInfinity(angle))
 		{
-			LeftCamAngleError.Visibility = Visibility.Visible;
-			LeftCamAngle.Focus();
+			sideTools.LeftCamAngleError.IsVisible = true;
+			sideTools.LeftCamAngle.Focus();
 			return;
 		}
 
@@ -5258,8 +5144,8 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			Configuration.Save(camCanvas.ConfigurationSettings);
 			Configuration.ReadAndUpdateLastJobConfig();
 		}
-		LeftCamAngleError.Visibility = Visibility.Collapsed;
-		LeftRotateCam.IsDropDownOpen = false;
+		sideTools.LeftCamAngleError.IsVisible = false;
+		sideTools.CloseMenus();
 		method_1(new RotateCommand(bool_4: false));
 		CurrentCommand.Execute();
 		method_161();
@@ -5269,27 +5155,12 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 	{
 	}
 
-	private void LeftCamAngle_Loaded(object sender, RoutedEventArgs e)
-	{
-		LeftCamAngle.Text = camCanvas.ConfigurationSettings.RotationAngle.ToString(CultureInfo.CurrentCulture);
-		LeftCamAngleError.Visibility = Visibility.Collapsed;
-	}
-
-	private void LeftCamAngle_PreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
-	{
-		if (e.Key == Key.Enter)
-		{
-			e.Handled = true;
-			qabtnRotateWithAngleCAM_Click(sender, e);
-		}
-	}
-
 	private void qabtnVMirrorCad_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(qabtnVMirrorCad);
+		method_311(sideTools.qabtnVMirrorCad);
 		method_1(new MirrorCadCommand(CommonEnums.eFlipType.YFlip));
 		CurrentCommand.Execute();
-		cadCanvas.SetCurrentCommandPostfixResourceKey(qabtnVMirrorCad.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnVMirrorCad.HeaderResourceKey);
 	}
 
 	private void qabtnVMirror_Click(object sender, RoutedEventArgs e)
@@ -5318,11 +5189,11 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 	{
 		if (CurrentAppMode != CommonEnums.eApplicationMode.CAM && CurrentAppMode != CommonEnums.eApplicationMode.PipeCam)
 		{
-			method_311(qabtnCopyAsArray);
+			method_311(sideTools.qabtnCopyAsArray);
 			CopyAsArrayByOptionCadCommand icommand_ = new CopyAsArrayByOptionCadCommand();
 			method_1(icommand_);
 			CurrentCommand.Execute();
-			cadCanvas.SetCurrentCommandPostfixResourceKey(qabtnCopyAsArray.HeaderResourceKey);
+			cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnCopyAsArray.HeaderResourceKey);
 		}
 		else
 		{
@@ -5385,7 +5256,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		list.Add(CommonEnums.OptionDialogTabs.CuttingPathStrategyWithCommonCut);
 		List<CommonEnums.OptionDialogTabs> list2 = list;
 		FrmOptionDialog frmOptionDialog = new FrmOptionDialog(list2);
-		frmOptionDialog.ShowDialog();
+		DialogHelper.ShowAvaloniaDialog(this, frmOptionDialog);
 	}
 
 	private void method_91(object sender, RoutedEventArgs e)
@@ -5395,7 +5266,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		list.Add(CommonEnums.OptionDialogTabs.InnerCuttingPathStrategy);
 		List<CommonEnums.OptionDialogTabs> list2 = list;
 		FrmOptionDialog frmOptionDialog = new FrmOptionDialog(list2);
-		frmOptionDialog.ShowDialog();
+		DialogHelper.ShowAvaloniaDialog(this, frmOptionDialog);
 	}
 
 	private void btnCommonCutBySelection_Click(object sender, RoutedEventArgs e)
@@ -5718,7 +5589,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void btnMaterialMgmt_Click(object sender, RoutedEventArgs e)
 	{
-		new MaterialManagementV5().ShowDialog();
+		DialogHelper.ShowAvaloniaDialog(this, new MaterialManagementV5());
 	}
 
 	private void method_99(object sender, RoutedEventArgs e)
@@ -5732,7 +5603,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		list.Add(CommonEnums.OptionDialogTabs.BevelCut);
 		List<CommonEnums.OptionDialogTabs> list2 = list;
 		FrmOptionDialog frmOptionDialog = new FrmOptionDialog(list2);
-		frmOptionDialog.ShowDialog();
+		DialogHelper.ShowAvaloniaDialog(this, frmOptionDialog);
 		method_100();
 	}
 
@@ -5741,7 +5612,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		try
 		{
 			Configuration configuration = Configuration.GetConfiguration();
-			txtExportDirectoryPath.Text = configuration.ExportDirectoryPath;
+			topTools.txtExportDirectoryPath.Text = configuration.ExportDirectoryPath;
 			camCanvas.UpdateConfiguration();
 			if (camCanvas.MCanvasSize.Height != configuration.SheetHeight || camCanvas.MCanvasSize.Width != configuration.SheetWidth)
 			{
@@ -5758,7 +5629,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			}
 			DistanceBwShapes = camCanvas.ConfigurationSettings.DistanceBetweenShapes.ToString();
 			method_101(configuration);
-			txtRotationAngle.Text = configuration.RotationAngle.ToString();
+			topTools.txtRotationAngle.Text = configuration.RotationAngle.ToString();
 			var rulerVisibility = configuration.IsRulerVisible ? Visibility.Visible : Visibility.Collapsed;
 			hrulerHost.Visibility = rulerVisibility;
 			vrulerHost.Visibility = rulerVisibility;
@@ -5766,9 +5637,9 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			UpdateCanvasTheme();
 
 			RefreshInterfaceLanguage();
-			chkUseMicroJointThicknessFromDatabase.IsChecked = !configuration.DoNotUseMicroJointThicknessFromDatabase;
-			txtMicroJointLenght.Text = Math.Round(configuration.MicroJointLength, (configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 2 : 3).ToString();
-			txtMicroJointLenght.IsEnabled = configuration.DoNotUseMicroJointThicknessFromDatabase;
+			topTools.chkUseMicroJointThicknessFromDatabase.IsChecked = !configuration.DoNotUseMicroJointThicknessFromDatabase;
+			topTools.txtMicroJointLenght.Text = Math.Round(configuration.MicroJointLength, (configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 2 : 3).ToString();
+			topTools.txtMicroJointLenght.IsEnabled = configuration.DoNotUseMicroJointThicknessFromDatabase;
 			cadCanvas.SetSnapPointStatus();
 			camCanvas.SetSnapPointStatus();
 			cadCanvasDx.UpdateFromConfigurationSettings(configuration);
@@ -5802,7 +5673,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		if (folderBrowserDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK && Directory.Exists(folderBrowserDialog.SelectedPath))
 		{
 			configuration.ExportDirectoryPath = folderBrowserDialog.SelectedPath;
-			txtExportDirectoryPath.Text = folderBrowserDialog.SelectedPath;
+			topTools.txtExportDirectoryPath.Text = folderBrowserDialog.SelectedPath;
 			Configuration.Save(configuration);
 		}
 	}
@@ -5816,7 +5687,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		list.Add(CommonEnums.OptionDialogTabs.BevelCut);
 		List<CommonEnums.OptionDialogTabs> list2 = list;
 		FrmOptionDialog frmOptionDialog = new FrmOptionDialog(list2);
-		frmOptionDialog.ShowDialog();
+		DialogHelper.ShowAvaloniaDialog(this, frmOptionDialog);
 	}
 
 	private void method_103(string string_1)
@@ -5904,10 +5775,10 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void qabtnOpen_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(qabtnOpen);
+		method_311(sideTools.qabtnOpen);
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
-			cadCanvas.SetCurrentCommandPostfixResourceKey(qabtnOpen.HeaderResourceKey);
+			cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnOpen.HeaderResourceKey);
 		}
 		method_106();
 	}
@@ -5970,16 +5841,16 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void qabtnSave_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(qabtnSave);
+		method_311(sideTools.qabtnSave);
 		method_117();
-		cadCanvas.SetCurrentCommandPostfixResourceKey(qabtnSave.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnSave.HeaderResourceKey);
 	}
 
 	private void qabtnSaveAs_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(qabtnSaveAs);
+		method_311(sideTools.qabtnSaveAs);
 		method_118();
-		cadCanvas.SetCurrentCommandPostfixResourceKey(qabtnSaveAs.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnSaveAs.HeaderResourceKey);
 	}
 
 	private void method_108(object sender, RoutedEventArgs e)
@@ -5999,8 +5870,8 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void qabtnPrint_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(qabtnPrint);
-		cadCanvas.SetCurrentCommandPostfixResourceKey(qabtnPrint.HeaderResourceKey);
+		method_311(sideTools.qabtnPrint);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnPrint.HeaderResourceKey);
 		method_1(new PrintCommand());
 		CurrentCommand.Execute();
 		method_161();
@@ -6098,7 +5969,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		AddPart addPart = addPart_0;
 		addPart.AddCorrectedDxfFile(string_1);
 		addPart.ChangeSelectedDirectory(string_1);
-		addPart.ShowDialog();
+		DialogHelper.ShowAvaloniaDialog(this, addPart);
 		addPart_0 = null;
 		if (addPart.IsEditShape)
 		{
@@ -6606,74 +6477,74 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		UpdateSimulationAvailability();
 		if (bool_1)
 		{
-			btnAutoToolPah.IsEnabled = true;
-			btnRepeatOnIdenicalParts.IsEnabled = true;
-			btnMoveLead.IsEnabled = true;
-			btnDeleteLead.IsEnabled = true;
+			topTools.btnAutoToolPah.IsEnabled = true;
+			topTools.btnRepeatOnIdenicalParts.IsEnabled = true;
+			topTools.btnMoveLead.IsEnabled = true;
+			topTools.btnDeleteLead.IsEnabled = true;
 		}
 		else
 		{
-			btnAutoToolPah.IsEnabled = false;
-			btnRepeatOnIdenicalParts.IsEnabled = false;
-			btnMoveLead.IsEnabled = false;
-			btnDeleteLead.IsEnabled = false;
+			topTools.btnAutoToolPah.IsEnabled = false;
+			topTools.btnRepeatOnIdenicalParts.IsEnabled = false;
+			topTools.btnMoveLead.IsEnabled = false;
+			topTools.btnDeleteLead.IsEnabled = false;
 		}
-		btnAutonestRemaningShape.IsEnabled = bool_6;
-		btnAutoToolPah.IsEnabled = bool_6;
-		btnManualCutOrer.IsEnabled = bool_6;
-		btnManualPartCutOrer.IsEnabled = bool_6;
-		btnCleanToolPath.IsEnabled = bool_6;
-		btnMoveLead.IsEnabled = bool_6;
-		btnDeleteLead.IsEnabled = bool_6;
-		btnRepeatOnIdenicalParts.IsEnabled = bool_6;
-		btnModifyLead.IsEnabled = bool_6;
-		btnConvertLead.IsEnabled = bool_6;
-		btnAutoRemnant.IsEnabled = bool_6;
-		btnManualRemnant.IsEnabled = bool_6;
-		btnDeleteRemnant.IsEnabled = bool_6;
-		btnDeleteRemnantAll.IsEnabled = bool_6;
-		btnSaveRemnant.IsEnabled = bool_6;
-		btnManualCutOrer.IsEnabled = bool_6;
-		btnManualPartCutOrer.IsEnabled = bool_6;
-		btnConnectPartsAutomatically.IsEnabled = bool_6;
-		btnConnectPartsManually.IsEnabled = bool_6;
-		btnDeleteConnectedParts.IsEnabled = bool_6;
-		btnDeleteConnectedPartsAll.IsEnabled = bool_6;
-		btnCommonCut.IsEnabled = bool_6;
-		btnAutoCommonCut.IsEnabled = bool_6;
-		btnAutoCommonCutPartCutOrer.IsEnabled = bool_6;
-		btnAutoLoop.IsEnabled = bool_6;
-		btnManualLoop.IsEnabled = bool_6;
-		btnDeleteLoop.IsEnabled = bool_6;
-		btnDeleteLoops.IsEnabled = bool_6;
-		btnMicroJoint.IsEnabled = bool_6;
-		btnDeleteMicroJoint.IsEnabled = bool_6;
-		btnDeleteMicroJointAll.IsEnabled = bool_6;
-		btnCommonCutBySelection.IsEnabled = bool_6;
-		btnCommonCutExplode.IsEnabled = bool_6;
-		btnCommonCutByPattern.IsEnabled = bool_6;
-		btnCommonCutByPatternPathRemove.IsEnabled = bool_6;
-		btnCommonCutByPatternRemove.IsEnabled = bool_6;
-		btnCommonCutBySelectionToolPath.IsEnabled = bool_6;
-		btnRectangularCommonCut.IsEnabled = bool_6;
-		btnBevel.IsEnabled = bool_6;
-		btnBevelDelete.IsEnabled = bool_6;
-		btnSelectBevelEdge.IsEnabled = bool_6;
-		btnLastCutEdge.IsEnabled = bool_6;
-		btnBevelPiercing.IsEnabled = bool_6;
-		btnManualCutOnlyBevelEdge.IsEnabled = bool_6;
-		btnModifyLoop.IsEnabled = bool_6;
-		btnToolPathCuttingStrategy.IsEnabled = bool_6;
+		sideTools.btnAutonestRemaningShape.IsEnabled = bool_6;
+		topTools.btnAutoToolPah.IsEnabled = bool_6;
+		topTools.btnManualCutOrer.IsEnabled = bool_6;
+		topTools.btnManualPartCutOrer.IsEnabled = bool_6;
+		topTools.btnCleanToolPath.IsEnabled = bool_6;
+		topTools.btnMoveLead.IsEnabled = bool_6;
+		topTools.btnDeleteLead.IsEnabled = bool_6;
+		topTools.btnRepeatOnIdenicalParts.IsEnabled = bool_6;
+		topTools.btnModifyLead.IsEnabled = bool_6;
+		topTools.btnConvertLead.IsEnabled = bool_6;
+		topTools.btnAutoRemnant.IsEnabled = bool_6;
+		topTools.btnManualRemnant.IsEnabled = bool_6;
+		topTools.btnDeleteRemnant.IsEnabled = bool_6;
+		topTools.btnDeleteRemnantAll.IsEnabled = bool_6;
+		topTools.btnSaveRemnant.IsEnabled = bool_6;
+		topTools.btnManualCutOrer.IsEnabled = bool_6;
+		topTools.btnManualPartCutOrer.IsEnabled = bool_6;
+		topTools.btnConnectPartsAutomatically.IsEnabled = bool_6;
+		topTools.btnConnectPartsManually.IsEnabled = bool_6;
+		topTools.btnDeleteConnectedParts.IsEnabled = bool_6;
+		topTools.btnDeleteConnectedPartsAll.IsEnabled = bool_6;
+		topTools.btnCommonCut.IsEnabled = bool_6;
+		topTools.btnAutoCommonCut.IsEnabled = bool_6;
+		topTools.btnAutoCommonCutPartCutOrer.IsEnabled = bool_6;
+		topTools.btnAutoLoop.IsEnabled = bool_6;
+		topTools.btnManualLoop.IsEnabled = bool_6;
+		topTools.btnDeleteLoop.IsEnabled = bool_6;
+		topTools.btnDeleteLoops.IsEnabled = bool_6;
+		topTools.btnMicroJoint.IsEnabled = bool_6;
+		topTools.btnDeleteMicroJoint.IsEnabled = bool_6;
+		topTools.btnDeleteMicroJointAll.IsEnabled = bool_6;
+		topTools.btnCommonCutBySelection.IsEnabled = bool_6;
+		topTools.btnCommonCutExplode.IsEnabled = bool_6;
+		topTools.btnCommonCutByPattern.IsEnabled = bool_6;
+		topTools.btnCommonCutByPatternPathRemove.IsEnabled = bool_6;
+		topTools.btnCommonCutByPatternRemove.IsEnabled = bool_6;
+		topTools.btnCommonCutBySelectionToolPath.IsEnabled = bool_6;
+		topTools.btnRectangularCommonCut.IsEnabled = bool_6;
+		topTools.btnBevel.IsEnabled = bool_6;
+		topTools.btnBevelDelete.IsEnabled = bool_6;
+		topTools.btnSelectBevelEdge.IsEnabled = bool_6;
+		topTools.btnLastCutEdge.IsEnabled = bool_6;
+		topTools.btnBevelPiercing.IsEnabled = bool_6;
+		topTools.btnManualCutOnlyBevelEdge.IsEnabled = bool_6;
+		topTools.btnModifyLoop.IsEnabled = bool_6;
+		topTools.btnToolPathCuttingStrategy.IsEnabled = bool_6;
 		if (!camCanvas.FileName.Equals(camCanvas.GetUIMessage("DEFAULT_FILE_NAME")))
 		{
 			string text = Path.GetExtension(camCanvas.FileName).ToUpperInvariant();
 			if (text == camCanvas.GetUIMessage("ESSI_FILE_EXT"))
 			{
-				btnRepeatOnIdenicalParts.IsEnabled = false;
-				btnMakeGroup.IsEnabled = false;
+				topTools.btnRepeatOnIdenicalParts.IsEnabled = false;
+				topTools.btnMakeGroup.IsEnabled = false;
 			}
 		}
-		btnDeleteTextMark.IsEnabled = bool_6;
+		topTools.btnDeleteTextMark.IsEnabled = bool_6;
 	}
 
 	private void ThemeMenu_Click(string mode)
@@ -6686,6 +6557,11 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 	{
 		DialogHelper.ApplyThemeResources(ribbonMain1, TryFindResource);
 		DialogHelper.ApplyLocalizedResources(ribbonMain1, "mainwindow");
+		DialogHelper.ApplyThemeResources(sideTools, TryFindResource);
+		DialogHelper.ApplyLocalizedResources(sideTools, "mainwindow");
+		DialogHelper.ApplyThemeResources(topTools, TryFindResource);
+		DialogHelper.ApplyLocalizedResources(topTools, "mainwindow");
+		topTools.RefreshTouchLabels();
 		ribbonMain1.UpdateThemeMenu(AppTheme.Mode.ToString());
 		ribbonMain1.UpdateVisibilityTooltip();
 	}
@@ -6704,7 +6580,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		{
 			UseOpaquePipeClientArea();
 		}
-		(pipeHost.Child as SteelsCAM.Pipe.PipeWorkspace)?.ApplyTheme(AppTheme.IsDark);
 	}
 
 	private void RefreshDrawingSurfaceResources()
@@ -6749,14 +6624,6 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		RefreshDrawingSurfaceResources();
 		RefreshStatusBarResources();
 		RefreshCamWorkspaceResources();
-		foreach (Gallery item in WPFCommon.GetTypedLogicalChild<Gallery>(grpCamTools))
-		{
-			foreach (GalleryPanel panel in WPFCommon.GetTypedChild<GalleryPanel>(item))
-			{
-				panel.ResumeUpdatesRefresh();
-			}
-		}
-		glryPnlMicroJointLen.ResumeUpdatesRefresh();
 		RefreshBevelCuttingSequence();
 		RefreshRibbonResources();
 		ucImageOpacity.SetLanguangeDictionary();
@@ -7091,20 +6958,20 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void qabtnUndo_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(qabtnUndo);
+		method_311(sideTools.qabtnUndo);
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
-			cadCanvas.SetCurrentCommandPostfixResourceKey(qabtnUndo.HeaderResourceKey);
+			cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnUndo.HeaderResourceKey);
 		}
 		method_164();
 	}
 
 	private void qabtnRedo_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(qabtnRedo);
+		method_311(sideTools.qabtnRedo);
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
-			cadCanvas.SetCurrentCommandPostfixResourceKey(qabtnRedo.HeaderResourceKey);
+			cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnRedo.HeaderResourceKey);
 		}
 		method_165();
 	}
@@ -7304,10 +7171,9 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		return false;
 	}
 
-	private void txtRotationAngle_PreviewTextInput(object sender, TextCompositionEventArgs e)
+	private void txtRotationAngle_PreviewTextInput(object sender, Avalonia.Input.TextInputEventArgs e)
 	{
 		e.Handled = !smethod_3(e.Text);
-		base.OnPreviewTextInput(e);
 	}
 
 	private void method_174(object sender, KeyboardFocusChangedEventArgs e)
@@ -7318,9 +7184,9 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		}
 	}
 
-	private void txtRotationAngle_LostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+	private void txtRotationAngle_LostKeyboardFocus()
 	{
-		if (double.TryParse(txtRotationAngle.Text, out var result))
+		if (double.TryParse(topTools.txtRotationAngle.Text, out var result))
 		{
 			cadCanvas.ConfigurationSettings.RotationAngle = result;
 			Configuration.Save(cadCanvas.ConfigurationSettings);
@@ -7328,13 +7194,13 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		}
 		else
 		{
-			txtRotationAngle.Text = cadCanvas.ConfigurationSettings.RotationAngle.ToString();
+			topTools.txtRotationAngle.Text = cadCanvas.ConfigurationSettings.RotationAngle.ToString();
 		}
 	}
 
-	private void txtMicroJointLenght_LostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+	private void txtMicroJointLenght_LostKeyboardFocus()
 	{
-		if (double.TryParse(txtMicroJointLenght.Text, out var result) && result > 0.0)
+		if (double.TryParse(topTools.txtMicroJointLenght.Text, out var result) && result > 0.0)
 		{
 			camCanvas.ConfigurationSettings.MicroJointLength = result;
 			Configuration.Save(camCanvas.ConfigurationSettings);
@@ -7342,7 +7208,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		}
 		else
 		{
-			txtMicroJointLenght.Text = Math.Round(camCanvas.ConfigurationSettings.MicroJointLength, (camCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 2 : 3).ToString();
+			topTools.txtMicroJointLenght.Text = Math.Round(camCanvas.ConfigurationSettings.MicroJointLength, (camCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 2 : 3).ToString();
 		}
 	}
 
@@ -7800,7 +7666,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			method_100();
 			frmOptionDialog_0.RemoveEventHandlers();
 		};
-		frmOptionDialog_0.ShowDialog();
+		DialogHelper.ShowAvaloniaDialog(this, frmOptionDialog_0);
 	}
 
 	private void btnCost_Click(object sender, RoutedEventArgs e)
@@ -7869,7 +7735,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 				camCanvas.DataModel.ActiveLayer.IsDirty = true;
 			}
 		};
-		frmOptionDialog_0.ShowDialog();
+		DialogHelper.ShowAvaloniaDialog(this, frmOptionDialog_0);
 		if ((CurrentAppMode != CommonEnums.eApplicationMode.CAM && CurrentAppMode != CommonEnums.eApplicationMode.PipeCam) || camCanvas == null)
 		{
 			return;
@@ -7946,10 +7812,10 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void btnStandardShapeLib_Click(object sender, RoutedEventArgs e)
 	{
-		method_311(btnStandardShapeLib);
+		method_311(topTools.btnStandardShapeLib);
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
-			cadCanvas.SetCurrentCommandPostfixResourceKey(btnStandardShapeLib.HeaderResourceKey);
+			cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnStandardShapeLib.HeaderResourceKey);
 			method_195();
 		}
 	}
@@ -7962,7 +7828,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			StandardPartGallery standardPartGallery = new StandardPartGallery(StandardPartWindowMode.CAD);
 			standardPartGallery.CurrentCanvas = cadCanvas;
 			StandardPartGallery standardPartGallery2 = standardPartGallery;
-			standardPartGallery2.ShowDialog();
+			DialogHelper.ShowAvaloniaDialog(this, standardPartGallery2);
 			Activate();
 			List<List<IDrawObject>> list = standardPartGallery2._lstAddedShapes.Select((AddPartDataGrid addPartDataGrid_0) => addPartDataGrid_0.DrawingShapes).ToList();
 			standardPartGallery2.DisposeResources();
@@ -8098,7 +7964,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void btnSpline_Click(object sender, RoutedEventArgs e)
 	{
-		method_32(CommonEnums.eShape.Spline, btnSpline);
+		method_32(CommonEnums.eShape.Spline, topTools.btnSpline);
 	}
 
 	private void btnDeleteMicroJointAll_Click(object sender, RoutedEventArgs e)
@@ -8194,9 +8060,9 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 			AddCanvasMenuItem(menu, FindResource("Cancel"), CancelCommand, cadCanvas.CurrentCommand.CanCancelExecution);
 			menu.Items.Add(new Avalonia.Controls.Separator());
 		}
-		else if (persistToggleButton_0 != null)
+		else if (repeatDrawingCommand != null && !string.IsNullOrEmpty(repeatDrawingCommandResourceKey))
 		{
-			string repeat = $"{FindResource("Repeat")} {FindResource(persistToggleButton_0.HeaderResourceKey)}".Trim();
+			string repeat = $"{FindResource("Repeat")} {FindResource(repeatDrawingCommandResourceKey)}".Trim();
 			AddCanvasMenuItem(menu, repeat, method_229);
 			menu.Items.Add(new Avalonia.Controls.Separator());
 		}
@@ -8224,7 +8090,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		method_205(menu);
 		string selectionKey = camCanvas.IsBevelEdgeSelectionModeOn ? "SelectObject" : "SelectEdge";
 		AddCanvasMenuItem(menu, FindResource(selectionKey), btnSelectBevelEdge_Click, !hasToolPath, "mouse-right-click");
-		AddCanvasMenuItem(menu, btnModifyLead.Header, btnModifyLead_Click, hasToolPath, "modify-lead");
+		AddCanvasMenuItem(menu, topTools.btnModifyLead.Header, btnModifyLead_Click, hasToolPath, "modify-lead");
 		AddCanvasMenuItem(menu, FindResource("ConvertToLineArc"), method_235, hasToolPath, "convert-to-line-arc");
 		AddCanvasMenuItem(menu, FindResource("DeleteLeadInOut"), btnDeleteLead_Click, hasToolPath, "delete-lead");
 		AddCanvasMenuItem(menu, FindResource("LastCutEdge"), method_236, hasToolPath, "last-cut-edge");
@@ -8361,10 +8227,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void method_229(object sender, RoutedEventArgs e)
 	{
-		if (persistToggleButton_0 != null)
-		{
-			persistToggleButton_0.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
-		}
+		repeatDrawingCommand?.Invoke();
 		cadCanvas.EnableMouseMove();
 	}
 
@@ -8513,19 +8376,19 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 
 	private void chkUseMicroJointThicknessFromDatabase_Unchecked(object sender, RoutedEventArgs e)
 	{
-		if (chkUseMicroJointThicknessFromDatabase.IsChecked == true)
+		if (topTools.chkUseMicroJointThicknessFromDatabase.IsChecked == true)
 		{
 			MaterialThickness materialThickness = new MaterialThickness();
 			float microJointThicknessValueByThicknessIdAndTypeId = materialThickness.GetMicroJointThicknessValueByThicknessIdAndTypeId(camCanvas.ConfigurationSettings.MaterialTypeId, camCanvas.ConfigurationSettings.MaterialThicknessId);
-			txtMicroJointLenght.Text = microJointThicknessValueByThicknessIdAndTypeId.ToString();
-			txtMicroJointLenght.IsEnabled = false;
+			topTools.txtMicroJointLenght.Text = microJointThicknessValueByThicknessIdAndTypeId.ToString();
+			topTools.txtMicroJointLenght.IsEnabled = false;
 			camCanvas.ConfigurationSettings.MicroJointLength = microJointThicknessValueByThicknessIdAndTypeId;
 			camCanvas.ConfigurationSettings.DoNotUseMicroJointThicknessFromDatabase = false;
 		}
 		else
 		{
 			camCanvas.ConfigurationSettings.DoNotUseMicroJointThicknessFromDatabase = true;
-			txtMicroJointLenght.IsEnabled = true;
+			topTools.txtMicroJointLenght.IsEnabled = true;
 		}
 		if (ApplicationInfo.ApplicationMode != CommonEnums.eApplicationMode.CAD)
 		{
@@ -9353,9 +9216,10 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		}
 	}
 
-	private void method_311(PersistToggleButton persistToggleButton_1)
+	private void method_311(CommandToolButton button)
 	{
-		persistToggleButton_0 = persistToggleButton_1;
+		repeatDrawingCommandResourceKey = button.HeaderResourceKey;
+		repeatDrawingCommand = button.InvokeClick;
 	}
 
 	private void MainWindow1_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -9459,14 +9323,14 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 		list.Add(CommonEnums.PipeOptionDialogTabs.PipeCuttingPathStrategy);
 		List<CommonEnums.PipeOptionDialogTabs> list2 = list;
 		FrmPipeOptionDialog frmPipeOptionDialog = new FrmPipeOptionDialog(list2);
-		frmPipeOptionDialog.ShowDialog();
+		DialogHelper.ShowAvaloniaDialog(this, frmPipeOptionDialog);
 	}
 
 	private void btnTextMarkCam_Click(object sender, RoutedEventArgs e)
 	{
 		method_1(new TextCommandCAM(TextCommand.TextToolsCommandType.VectorTextTool, CommonEnums.TextMarkOperationType.InsertTextMark));
 		CurrentCommand.Execute();
-		cadCanvas.SetCurrentCommandPostfixResourceKey(btnText.HeaderResourceKey);
+		cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnText.HeaderResourceKey);
 	}
 
 	private void btnTestSimulation_Click(object sender, RoutedEventArgs e)
@@ -9716,7 +9580,7 @@ public partial class MainWindowV5 : RibbonWindow, IComponentConnector, INotifyPr
 	[CompilerGenerated]
 	private void method_352()
 	{
-		btnAutonestRemaningShape.IsEnabled = true;
+		sideTools.btnAutonestRemaningShape.IsEnabled = true;
 	}
 
 	[CompilerGenerated]

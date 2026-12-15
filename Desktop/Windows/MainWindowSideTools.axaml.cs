@@ -1,0 +1,212 @@
+using System;
+using System.Collections.Generic;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+
+namespace SteelsCAM.Desktop;
+
+public sealed partial class MainWindowSideTools : UserControl
+{
+    private readonly CommandToolButton[] menus;
+    private readonly (CommandToolButton Tool, Panel Origin, int Index, ContentControl Slot)[] bottomCommands;
+    private readonly List<CommandToolButton> commands = new();
+    private CommandToolButton selectedCommand;
+    private bool phone;
+    private bool desktop = true;
+    private bool desktopCompact;
+    private bool tabletCompact = true;
+    private bool applyingLayout;
+
+    public MainWindowSideTools()
+    {
+        InitializeComponent();
+        menus = [LeftFileActions, LeftRotateCam, LeftMirrorCam, LeftDimensions, LeftCutEdge, BottomMore];
+        bottomCommands =
+        [
+            RememberPlacement(qabtnSelectShape, BottomSelect),
+            RememberPlacement(qabtnMoveShape, BottomMove),
+            RememberPlacement(qabtnRotateWithAngleCAD, BottomCadRotate),
+            RememberPlacement(LeftRotateCam, BottomCamRotate),
+            RememberPlacement(LeftDimensions, BottomDimensions)
+        ];
+        LeftToolsCompact.IsCheckedChanged += (_, _) =>
+        {
+            if (applyingLayout)
+                return;
+            if (desktop)
+                desktopCompact = LeftToolsCompact.IsChecked == true;
+            else
+                tabletCompact = LeftToolsCompact.IsChecked == true;
+            UpdateRailWidth();
+            LayoutChanged?.Invoke(this, EventArgs.Empty);
+        };
+        foreach (var menu in menus)
+        {
+            menu.Flyout.PropertyChanged += (_, args) =>
+            {
+                if (args.Property == FlyoutBase.IsOpenProperty && menu.Flyout.IsOpen)
+                    MenuOpened?.Invoke(menu, EventArgs.Empty);
+            };
+        }
+    }
+
+    internal event EventHandler LayoutChanged;
+    internal event EventHandler MenuOpened;
+
+    internal void BindCommand(CommandToolButton button, Action<object> action, bool closeMenus = true)
+    {
+        commands.Add(button);
+        button.Click += (sender, _) =>
+        {
+            if (closeMenus)
+                CloseMenus();
+            action(sender);
+        };
+        button.IsCheckedChanged += (_, _) =>
+        {
+            if (button.IsChecked != true || button == selectedCommand)
+                return;
+            var previous = selectedCommand;
+            selectedCommand = button;
+            if (previous != null)
+                previous.IsChecked = false;
+        };
+    }
+
+    internal void ClearSelection()
+    {
+        if (selectedCommand != null)
+            selectedCommand.IsChecked = false;
+        selectedCommand = null;
+    }
+
+    internal void SetMode(bool isCam, bool pipeCam)
+    {
+        CloseMenus();
+        qabtnNew.IsVisible = qabtnSaveAs.IsVisible = qabtnRotateWithAngleCAD.IsVisible = qabtnVMirrorCad.IsVisible = !isCam;
+        btnNewJob.IsVisible = LeftRotateCam.IsVisible = LeftMirrorCam.IsVisible =
+            LeftNestingTools.IsVisible = LeftCuttingTools.IsVisible = isCam;
+        btnAutonestRemaningShape.IsVisible = btnTextMarkCam.IsVisible = isCam && !pipeCam;
+        LeftToolScroll.Offset = default;
+    }
+
+    internal void ApplyLayout(bool isDesktop, bool isPhone, double width, double height)
+    {
+        BottomPopupHost.Width = Math.Min(390, Math.Max(1, width - 12));
+        BottomPopupHost.MaxHeight = Math.Max(85, Math.Min(440, height - 146));
+        if (desktop == isDesktop && phone == isPhone)
+            return;
+
+        CloseMenus();
+        bool moveButtons = phone != isPhone;
+        desktop = isDesktop;
+        phone = isPhone;
+        if (moveButtons)
+            MoveBottomCommands();
+
+        foreach (var command in commands)
+            command.Classes.Set("tall", !desktop);
+        foreach (var menu in menus)
+            menu.Classes.Set("tall", !desktop);
+
+        applyingLayout = true;
+        try
+        {
+            LeftToolsCompact.IsVisible = !phone;
+            LeftToolsCompact.IsChecked = !phone && (desktop ? desktopCompact : tabletCompact);
+        }
+        finally
+        {
+            applyingLayout = false;
+        }
+        UpdateRailWidth();
+        LayoutChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void UpdateRailWidth()
+    {
+        bool compact = LeftToolsCompact.IsChecked == true;
+        gridButtonGalleryContainer.Width = phone ? double.NaN : compact ? 54 : 156;
+        LeftHistoryGrid.Columns = compact ? 1 : 2;
+    }
+
+    private static (CommandToolButton, Panel, int, ContentControl) RememberPlacement(CommandToolButton tool, ContentControl slot)
+    {
+        var parent = (Panel)tool.Parent;
+        return (tool, parent, parent.Children.IndexOf(tool), slot);
+    }
+
+    private void MoveBottomCommands()
+    {
+        foreach (var (tool, origin, index, slot) in bottomCommands)
+        {
+            if (phone)
+            {
+                origin.Children.Remove(tool);
+                slot.Content = tool;
+            }
+            else
+            {
+                slot.Content = null;
+                origin.Children.Insert(index, tool);
+            }
+            tool.Classes.Set("bottom-command", phone);
+            if (tool.Flyout is PopupFlyoutBase flyout)
+                flyout.Placement = phone ? PlacementMode.Top : PlacementMode.RightEdgeAlignedTop;
+        }
+
+        LeftRailContent.Content = null;
+        BottomPopupHost.Content = null;
+        if (phone)
+            BottomPopupHost.Content = gridButtonGalleryContainer;
+        else
+            LeftRailContent.Content = gridButtonGalleryContainer;
+        LeftRailContent.IsVisible = !phone;
+        BottomTools.IsVisible = phone;
+    }
+
+    internal void CloseMenus()
+    {
+        foreach (var menu in menus)
+            menu.Flyout.Hide();
+    }
+}
+
+public sealed class CommandToolButton : ToggleButton
+{
+    public static readonly StyledProperty<string> HeaderProperty =
+        AvaloniaProperty.Register<CommandToolButton, string>(nameof(Header));
+
+    public static readonly StyledProperty<string> IconNameProperty =
+        AvaloniaProperty.Register<CommandToolButton, string>(nameof(IconName));
+
+    public string Header
+    {
+        get => GetValue(HeaderProperty);
+        set => SetValue(HeaderProperty, value);
+    }
+
+    public string IconName
+    {
+        get => GetValue(IconNameProperty);
+        set => SetValue(IconNameProperty, value);
+    }
+
+    public string HeaderResourceKey { get; set; }
+    public string GroupName { get; set; }
+    public bool IsMomentary { get; set; }
+
+    protected override void Toggle()
+    {
+    }
+
+    protected override void OnClick()
+    {
+        base.OnClick();
+        if (!IsMomentary)
+            SetCurrentValue(IsCheckedProperty, true);
+    }
+
+    internal void InvokeClick() => OnClick();
+}

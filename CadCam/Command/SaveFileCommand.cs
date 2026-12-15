@@ -99,7 +99,7 @@ public class SaveFileCommand : BaseCommand
 			saveFileDialogWithPreview.InitialDirectory = Path.GetDirectoryName(string_0);
 			saveFileDialogWithPreview.FileName = Path.GetFileNameWithoutExtension(string_0);
 			using SaveFileDialogWithPreview saveFileDialogWithPreview2 = saveFileDialogWithPreview;
-			if (!saveFileDialogWithPreview2.ShowDialog().Value)
+			if (!saveFileDialogWithPreview2.ShowForSave())
 			{
 				return;
 			}

@@ -496,7 +496,7 @@ public class OpenFileCommand : BaseCommand
 		}
 
 		using OpenFileDialogWithPreview openFileDialogWithPreview = new OpenFileDialogWithPreview(CurrentCanvas as WPFCamCanvas, types);
-		openFileDialogWithPreview.ShowDialog();
+		openFileDialogWithPreview.OpenForSelection();
 		if (openFileDialogWithPreview.SelectedFiles.Count == 0)
 		{
 			return;

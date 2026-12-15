@@ -6,6 +6,7 @@ using System.Windows.Forms;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
 
@@ -280,9 +281,10 @@ public class ImportDxfHelper
 		return list6;
 	}
 
-	public static void ShowFailedToLoadDXFSheet()
+	internal static void ShowFailedToLoadDXFSheet(Avalonia.Controls.Window owner)
 	{
-		Common.ShowMessage(FrmInputDialogV2.FailedToAddDXFSheet, FrmInputDialogV2.ImportDxf, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+		DialogHelper.ShowMessage(owner, LocalizedText.Get("Wpf.ucoptiondialog.FailedToAddDXFSheet"),
+			LocalizedText.Get("Wpf.ucoptiondialog.ImportDxf"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 	}
 
 	public static bool IsObjectsIntersecting(IDrawObject idrawObject_0, IDrawObject idrawObject_1, ref UnitPoint unitPoint_0)

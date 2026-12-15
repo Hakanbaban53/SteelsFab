@@ -21,16 +21,10 @@
     <ApplicationIcon>..\Assets\Icons\Product\app.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
-    <Page Remove="Windows\AddPart.xaml" />
-    <Page Remove="Windows\FrmOptionDialog.xaml" />
-    <Page Remove="Windows\FrmPipeOptionDialog.xaml" />
     <Page Remove="Windows\MainWindowV5.xaml" />
-    <Page Remove="Windows\MaterialManagementV5.xaml" />
     <Page Remove="Windows\MyGallery.xaml" />
     <Page Remove="Windows\Pipe_Dangle_Test_Window.xaml" />
-    <Page Remove="Windows\StandardPartGallery.xaml" />
     <Page Remove="Windows\Test.xaml" />
-    <Page Remove="controltemplates\mainwindow\leftpanelbuttonanddropdownbuttoncontroltemplate.xaml" />
     <Page Remove="controltemplates\mainwindow\partpanelbuttontemplate.xaml" />
     <Page Remove="controltemplates\mainwindow\separatepartpanelbuttontemplate.xaml" />
     <Page Remove="controltemplates\mainwindow\togglebuttonwitharrow.xaml" />
@@ -39,16 +33,10 @@
     <Page Remove="resources\mainwindow\layout.xaml" />
     <Page Remove="styles\mainwindow\tooltipheaderstyle.xaml" />
     <Page Remove="styles\windowsdefaultscrollviewerandscrollbarstyle.xaml" />
-    <Page Include="Windows\AddPart.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="addpart.xaml" />
-    <Page Include="Windows\FrmOptionDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="frmoptiondialog.xaml" />
-    <Page Include="Windows\FrmPipeOptionDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="frmpipeoptiondialog.xaml" />
     <Page Include="Windows\MainWindowV5.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mainwindowv5.xaml" />
-    <Page Include="Windows\MaterialManagementV5.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialmanagementv5.xaml" />
     <Page Include="Windows\MyGallery.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mygallery.xaml" />
     <Page Include="Windows\Pipe_Dangle_Test_Window.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pipe-dangle-test-window.xaml" />
-    <Page Include="Windows\StandardPartGallery.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="standardpartgallery.xaml" />
     <Page Include="Windows\Test.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="test.xaml" />
-    <Page Include="controltemplates\mainwindow\leftpanelbuttonanddropdownbuttoncontroltemplate.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controltemplates\mainwindow\leftpanelbuttonanddropdownbuttoncontroltemplate.xaml" />
     <Page Include="controltemplates\mainwindow\partpanelbuttontemplate.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controltemplates\mainwindow\partpanelbuttontemplate.xaml" />
     <Page Include="controltemplates\mainwindow\separatepartpanelbuttontemplate.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controltemplates\mainwindow\separatepartpanelbuttontemplate.xaml" />
     <Page Include="controltemplates\mainwindow\togglebuttonwitharrow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controltemplates\mainwindow\togglebuttonwitharrow.xaml" />

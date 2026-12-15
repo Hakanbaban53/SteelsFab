@@ -1,7 +1,4 @@
 using System.Drawing;
-#if WINDOWS
-using System.Drawing.Drawing2D;
-#endif
 
 namespace SteelsCAM.Pipe;
 
@@ -100,70 +97,4 @@ public class Line : Shape
 	{
 	}
 
-#if WINDOWS
-	public override void Draw(Pen pen, Graphics g)
-	{
-		if (highlighted)
-		{
-			pen.Color = Color.Red;
-			highlighted = false;
-		}
-		g.DrawLine(pen, (float)startPointX, 0f - (float)startPointY, (float)endPointX, 0f - (float)endPointY);
-	}
-
-	public void Draw(Pen pen, Graphics g, double scale, double xstrpos, double ystrpos)
-	{
-		if (highlighted)
-		{
-			pen.Color = Color.Red;
-			highlighted = false;
-		}
-		g.DrawLine(pen, (float)xstrpos + (float)startPointX * (float)scale, (float)ystrpos + (0f - (float)startPointY) * (float)scale, (float)xstrpos + (float)endPointX * (float)scale, (float)ystrpos + (0f - (float)endPointY) * (float)scale);
-	}
-
-	public override bool Highlight(Pen pen, Graphics g, Point point)
-	{
-		GraphicsPath graphicsPath = new GraphicsPath();
-		Pen pen2 = new Pen(Color.Red, 7f);
-		graphicsPath.AddLine((float)GetStartPointX, (float)GetStartPointY, (float)GetEndPointX, (float)GetEndPointY);
-		graphicsPath.Widen(pen2);
-		Region region = new Region(graphicsPath);
-		if (region.IsVisible(point))
-		{
-			graphicsPath.Dispose();
-			pen2.Dispose();
-			region.Dispose();
-			return true;
-		}
-		return false;
-	}
-
-	public bool Highlight(Pen pen, Graphics g, Point point, double scale)
-	{
-		GraphicsPath graphicsPath = new GraphicsPath();
-		Pen pen2 = new Pen(Color.Red, 7f);
-		graphicsPath.AddLine((float)GetStartPointX * (float)scale, (float)GetStartPointY * (float)scale, (float)GetEndPointX * (float)scale, (float)GetEndPointY * (float)scale);
-		graphicsPath.Widen(pen2);
-		Region region;
-		try
-		{
-			region = new Region(graphicsPath);
-		}
-		catch
-		{
-			return false;
-		}
-		if (region.IsVisible(point))
-		{
-			graphicsPath.Dispose();
-			pen2.Dispose();
-			region.Dispose();
-			return true;
-		}
-		graphicsPath.Dispose();
-		pen2.Dispose();
-		region.Dispose();
-		return false;
-	}
-#endif
 }

@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.OpenFileDialogWithPreview"
+        Title="{DynamicResource Open}" Height="500" Width="1000" CanResize="False"
+        Icon="avares://SteelsCAM.CadCam/Assets/app.ico" WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False" Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
+        Opened="WindowBase_ContentRendered">
+  <Window.Styles>
+    <Style Selector="Button.open-footer">
+      <Setter Property="Margin" Value="5,0,0,0" />
+      <Setter Property="Width" Value="100" />
+    </Style>
+  </Window.Styles>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border x:Name="fileExplorerHost" Grid.Row="1" Margin="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+    <ContentControl Name="spContainer" Grid.Row="1" IsVisible="False" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+    <Border Grid.Row="2" BorderThickness="1" Margin="5" CornerRadius="5" BorderBrush="{DynamicResource ThemeBorder}">
+      <Grid HorizontalAlignment="Stretch" Margin="5">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+          <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" Text="{DynamicResource FileOfType}" />
+          <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" Text=": " />
+        </StackPanel>
+        <ComboBox Name="cmbFileTypes" Grid.Column="1" HorizontalAlignment="Stretch" VerticalContentAlignment="Center" Margin="5 0" DisplayMemberBinding="{ReflectionBinding Value}" SelectionChanged="cmbFileTypes_SelectionChanged" />
+        <Button Classes="application-dialog open-footer" Name="btnOpen" Grid.Column="2" Content="{DynamicResource Open}" Click="btnOpen_Click" IsDefault="{Binding !#fileExplorerHost.IsKeyboardFocusWithin}" />
+        <Button Classes="application-dialog open-footer" Name="btnCancel" Grid.Column="3" Content="{DynamicResource Cancel}" Click="btnCancel_Click" IsCancel="True" />
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

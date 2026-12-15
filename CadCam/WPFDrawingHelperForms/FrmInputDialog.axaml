@@ -1,0 +1,20 @@
+<Window x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.FrmInputDialog"
+        xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:SteelsCAM.CadCam.WPFDrawingHelperForms"
+        WindowStartupLocation="CenterScreen" CanResize="False" Title="{DynamicResource Title}"
+        Height="300" Width="350" ShowInTaskbar="False"
+        Icon="avares://SteelsCAM.CadCam/Assets/app.ico"
+        Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
+        Opened="Window_Loaded" KeyDown="Window_KeyDown">
+  <DockPanel>
+    <Grid DockPanel.Dock="Bottom" Width="150" Margin="5" ColumnDefinitions="75,75">
+      <Button Name="btnOK" Classes="application-dialog" HorizontalAlignment="Center"
+              Width="70" IsDefault="True" Content="{DynamicResource Ok}" Click="btnApply_Click" />
+      <Button Name="btnApply" Classes="application-dialog" HorizontalAlignment="Center"
+              Width="70" IsVisible="False" Content="{DynamicResource Apply}" Click="btnApply_Click" />
+      <Button Name="btnCancel" Classes="application-dialog" Grid.Column="1" HorizontalAlignment="Center"
+              Width="70" Content="{DynamicResource Cancel}" Click="btnCancel_Click" />
+    </Grid>
+    <local:PropertyInputGrid Name="PropInputDialog" />
+  </DockPanel>
+</Window>

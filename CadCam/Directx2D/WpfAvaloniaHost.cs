@@ -17,14 +17,17 @@ internal sealed class WpfAvaloniaHost : HwndHost
 	private readonly bool sizeToContent;
 	private readonly bool acceptsDrop;
 	private readonly bool focusableContent;
+	private readonly bool contentHandlesNavigation;
 	private EmbeddableControlRoot root;
 
-	internal WpfAvaloniaHost(Control content, bool sizeToContent = false, bool acceptsDrop = false, bool focusableContent = false)
+	internal WpfAvaloniaHost(Control content, bool sizeToContent = false, bool acceptsDrop = false, bool focusableContent = false,
+		bool contentHandlesNavigation = false)
 	{
 		this.content = content;
 		this.sizeToContent = sizeToContent;
 		this.acceptsDrop = acceptsDrop;
 		this.focusableContent = focusableContent || sizeToContent;
+		this.contentHandlesNavigation = contentHandlesNavigation;
 		if (this.focusableContent)
 		{
 			Focusable = true;
@@ -128,11 +131,16 @@ internal sealed class WpfAvaloniaHost : HwndHost
 		{
 			const int tab = 0x09;
 			if (message.message == keyDown && modifiers == ModifierKeys.None
-				&& KeyInterop.KeyFromVirtualKey(message.wParam.ToInt32()) is Key.Left or Key.Right or Key.Home or Key.End
-				&& root?.FocusManager?.GetFocusedElement() is Avalonia.Controls.TabItem)
+				&& root?.FocusManager?.GetFocusedElement() is { } focused)
 			{
-				DispatchMessage(ref message);
-				return true;
+				var key = KeyInterop.KeyFromVirtualKey(message.wParam.ToInt32());
+				bool horizontalNavigation = key is Key.Left or Key.Right or Key.Home or Key.End;
+				if ((focused is Avalonia.Controls.TabItem && horizontalNavigation)
+					|| (contentHandlesNavigation && (horizontalNavigation || key is Key.Up or Key.Down)))
+				{
+					DispatchMessage(ref message);
+					return true;
+				}
 			}
 			if (message.message == keyDown && message.wParam.ToInt32() == tab && root?.FocusManager is { } focus)
 			{

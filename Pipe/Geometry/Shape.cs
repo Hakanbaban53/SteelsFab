@@ -24,9 +24,4 @@ public abstract class Shape
 
 	public abstract int AccessRotation { get; set; }
 
-#if WINDOWS
-	public abstract void Draw(Pen pen, Graphics g);
-
-	public abstract bool Highlight(Pen pen, Graphics g, Point point);
-#endif
 }

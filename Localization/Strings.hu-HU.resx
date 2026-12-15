@@ -3774,6 +3774,15 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.frmeditpartquantitydialog.Title" xml:space="preserve">
     <value>Szerkesztés Alkatrész Mennyiség</value>
   </data>
+  <data name="Wpf.frminputdialog.Categorized" xml:space="preserve">
+    <value>Kateg?ri?k</value>
+  </data>
+  <data name="Wpf.frminputdialog.Alphabetical" xml:space="preserve">
+    <value>Bet?rend</value>
+  </data>
+  <data name="Wpf.frminputdialog.None" xml:space="preserve">
+    <value>(nincs)</value>
+  </data>
   <data name="Wpf.frminputdialog.Apply" xml:space="preserve">
     <value>Alkalmazni</value>
   </data>
@@ -4460,27 +4469,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.frmstocksheetselection.Width" xml:space="preserve">
     <value>Szélesség</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.Apply" xml:space="preserve">
-    <value>Alkalmazni</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.Cancel" xml:space="preserve">
-    <value>MÉGSEM</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.Ok" xml:space="preserve">
-    <value>Rendben</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.TextCut" xml:space="preserve">
-    <value>Szöveg kivágása</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.TextMark" xml:space="preserve">
-    <value>Szöveg jelölése</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.TextSettings" xml:space="preserve">
-    <value>SZÖVEG BEÁLLÍTÁSOK</value>
-  </data>
-  <data name="Wpf.frmtexttoolsinputdialog.TextToVector" xml:space="preserve">
-    <value>Szöveg vektorosan</value>
   </data>
   <data name="Wpf.frmvectortextdialog.Angle" xml:space="preserve">
     <value>Szög</value>
@@ -6206,6 +6194,9 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.ucconverttoarcsinputdialog.TotalVectorDesc" xml:space="preserve">
     <value>Az összes vektor száma</value>
+  </data>
+  <data name="Wpf.ucdesktopfolderbrowser.Computer" xml:space="preserve">
+    <value>Ez a g?p</value>
   </data>
   <data name="Wpf.ucdesktopfolderbrowser.DeleteFolder" xml:space="preserve">
     <value>Mappa törlése</value>

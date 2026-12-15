@@ -16,8 +16,9 @@ internal sealed partial class PipeDevelopmentPane : UserControl
     private string unavailablePart;
     private bool updatingPieces;
     private bool outdated;
+    private bool exporting;
 
-    internal PipeDevelopmentPane(Action<PipeDevelopment> exportDrawing)
+    internal PipeDevelopmentPane()
     {
         InitializeComponent();
         heading.Text = PipeEditorText.PipeText("2DDevelopment");
@@ -30,10 +31,22 @@ internal sealed partial class PipeDevelopmentPane : UserControl
         zoomOut.Click += (_, _) => View.ZoomBy(1 / 1.18);
         zoomIn.Click += (_, _) => View.ZoomBy(1.18);
         export.Content = PipeEditorText.PipeText("ExportDXF");
-        export.Click += (_, _) =>
+        export.Click += async (_, _) =>
         {
-            if (!outdated && View.Drawing is { IsValid: true } drawing)
-                exportDrawing(drawing);
+            if (exporting || outdated || View.Drawing is not { IsValid: true } drawing)
+                return;
+            exporting = true;
+            export.IsEnabled = false;
+            try
+            {
+                if (await PipeDevelopmentExport.Save(drawing, this) is { } error)
+                    status.Text = error;
+            }
+            finally
+            {
+                exporting = false;
+                export.IsEnabled = View.Drawing != null && !outdated;
+            }
         };
         ActualThemeVariantChanged += (_, _) => ApplyPalette();
         ApplyPalette();
@@ -115,7 +128,7 @@ internal sealed partial class PipeDevelopmentPane : UserControl
         }
         fit.IsEnabled = zoomIn.IsEnabled = zoomOut.IsEnabled = View.Drawing != null;
         pieces.IsEnabled = drawings.Count > 1 || (drawings.Count == 1 && View.Drawing == null);
-        export.IsEnabled = View.Drawing != null && !outdated;
+        export.IsEnabled = View.Drawing != null && !outdated && !exporting;
         if (outdated)
         {
             MarkOutdated();

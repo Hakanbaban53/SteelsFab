@@ -334,12 +334,12 @@ public class RotateCadCommand : BaseCommand
 		rotation.Degree = Math.Round(double_0, 0);
 		Rotation selectedObject = rotation;
 		FrmInputDialog frmInputDialog = new FrmInputDialog();
-		frmInputDialog.PropInputDialog.SelectedObject = selectedObject;
+		frmInputDialog.SelectedObject = selectedObject;
 		FrmInputDialog frmInputDialog2 = frmInputDialog;
-		frmInputDialog2.ShowDialog();
+		frmInputDialog2.ShowModal();
 		if (frmInputDialog2.IsOkClicked)
 		{
-			selectedObject = (Rotation)frmInputDialog2.PropInputDialog.SelectedObject;
+			selectedObject = (Rotation)frmInputDialog2.SelectedObject;
 			UnitPoint unitPoint = UnitPoint.Empty;
 			if (GuideLine != null)
 			{
@@ -412,15 +412,15 @@ public class RotateCadCommand : BaseCommand
 		rotation.Degree = Math.Round(double_0, 0);
 		Rotation selectedObject = rotation;
 		FrmInputDialog frmInputDialog = new FrmInputDialog();
-		frmInputDialog.PropInputDialog.SelectedObject = selectedObject;
+		frmInputDialog.SelectedObject = selectedObject;
 		FrmInputDialog frmInputDialog2 = frmInputDialog;
-		frmInputDialog2.ShowDialog();
+		frmInputDialog2.ShowModal();
 		if (!frmInputDialog2.IsOkClicked)
 		{
 			ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
 			return;
 		}
-		selectedObject = (Rotation)frmInputDialog2.PropInputDialog.SelectedObject;
+		selectedObject = (Rotation)frmInputDialog2.SelectedObject;
 		double degree = selectedObject.Degree - _RotationAngle;
 		_RotationAngle = selectedObject.Degree;
 		for (int i = 0; i < list_3.Count; i++)
@@ -439,15 +439,15 @@ public class RotateCadCommand : BaseCommand
 			rotation.Degree = Math.Round(double_0, 0);
 			Rotation selectedObject = rotation;
 			FrmInputDialog frmInputDialog = new FrmInputDialog();
-			frmInputDialog.PropInputDialog.SelectedObject = selectedObject;
+			frmInputDialog.SelectedObject = selectedObject;
 			FrmInputDialog frmInputDialog2 = frmInputDialog;
-			frmInputDialog2.ShowDialog();
+			frmInputDialog2.ShowModal();
 			if (!frmInputDialog2.IsOkClicked)
 			{
 				ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
 				return;
 			}
-			selectedObject = (Rotation)frmInputDialog2.PropInputDialog.SelectedObject;
+			selectedObject = (Rotation)frmInputDialog2.SelectedObject;
 			_ = selectedObject.Degree;
 			_ = _RotationAngle;
 			_RotationAngle = selectedObject.Degree;

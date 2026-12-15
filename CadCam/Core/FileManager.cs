@@ -235,6 +235,32 @@ public class FileManager
 		return string_0;
 	}
 
+	internal static string[] GetFilesPathSorted(string rootDirectory, string[] searchPatterns, SearchOption searchOption = SearchOption.TopDirectoryOnly)
+	{
+		try
+		{
+			List<string> list = new List<string>();
+			List<DateTime> creationDates = new List<DateTime>();
+			foreach (string searchPattern in searchPatterns)
+			{
+				string[] files = Directory.GetFiles(rootDirectory, searchPattern, searchOption);
+				list.AddRange(files);
+				Array.ForEach(files, (string file) =>
+				{
+					creationDates.Add(new FileInfo(file).LastAccessTime);
+				});
+			}
+			string[] array = list.ToArray();
+			Array.Sort(creationDates.ToArray(), array);
+			return array.Reverse().ToArray();
+		}
+		catch (Exception exception_)
+		{
+			ExceptionHelper.LogError(exception_);
+			return new string[0];
+		}
+	}
+
 	public static string GetSearchPattern(CommonEnums.FileExtension fileExtension_0)
 	{
 		string fileExtension = GetFileExtension(fileExtension_0);
@@ -296,7 +322,7 @@ public class FileManager
 		return dialog.FileName;
 	}
 
-	private static bool HasSupportedExtension(string path, CommonEnums.FileExtension[] types)
+	internal static bool HasSupportedExtension(string path, CommonEnums.FileExtension[] types)
 	{
 		string extension = Path.GetExtension(path);
 		return types.Any(type => GetSearchPattern(type).Split('|')

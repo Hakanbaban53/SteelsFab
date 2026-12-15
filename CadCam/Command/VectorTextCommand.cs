@@ -1947,12 +1947,12 @@ public class VectorTextCommand : BaseCommand
 	{
 		VectorTextParam selectedObject = new VectorTextParam();
 		FrmInputDialog frmInputDialog = new FrmInputDialog();
-		frmInputDialog.PropInputDialog.SelectedObject = selectedObject;
+		frmInputDialog.SelectedObject = selectedObject;
 		FrmInputDialog frmInputDialog2 = frmInputDialog;
-		frmInputDialog2.ShowDialog();
+		frmInputDialog2.ShowModal();
 		if (frmInputDialog2.IsOkClicked)
 		{
-			CommandParam = frmInputDialog2.PropInputDialog.SelectedObject as VectorTextParam;
+			CommandParam = frmInputDialog2.SelectedObject as VectorTextParam;
 			if (CommandParam != null && !string.IsNullOrEmpty(CommandParam.Text))
 			{
 				CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, GetVectorTextDrawObjs(unitPoint_2, CommandParam));

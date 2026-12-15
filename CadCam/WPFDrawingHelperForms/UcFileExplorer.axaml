@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:icons="using:SteelsCAM.Appearance"
+             x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.UcFileExplorer">
+  <Grid>
+    <ListBox Name="lstFiles" BorderThickness="0" Background="{DynamicResource ThemeWindow}"
+             AutomationProperties.Name="{DynamicResource FileListHeading}"
+             SelectionMode="Single"
+             TextSearch.TextBinding="{ReflectionBinding Value}" SelectionChanged="lstFiles_SelectionChanged"
+             DoubleTapped="lstFiles_MouseDoubleClick" KeyDown="lstFiles_KeyDown" IsTextSearchEnabled="True">
+      <ListBox.ItemTemplate>
+        <DataTemplate>
+          <StackPanel Orientation="Horizontal" Margin="2">
+            <icons:AvaloniaCommandIcon IconName="open" Width="16" Height="16" Margin="0,0,7,0"
+                                       Foreground="{DynamicResource ThemeMuted}" />
+            <TextBlock Text="{ReflectionBinding Value}" VerticalAlignment="Center" />
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <TextBlock Name="emptyFiles" Margin="12" HorizontalAlignment="Center" VerticalAlignment="Center"
+               Foreground="{DynamicResource ThemeMuted}" TextAlignment="Center" TextWrapping="Wrap"
+               Text="{DynamicResource FileListEmpty}" IsHitTestVisible="False" />
+  </Grid>
+</UserControl>

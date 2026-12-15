@@ -1,160 +1,143 @@
 using System;
-using System.Drawing;
-using System.Windows.Forms;
+using System.Threading.Tasks;
+using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform;
+using Avalonia.Styling;
 using SteelsCAM.Appearance;
+using static SteelsCAM.Pipe.PipeEditorText;
 
 namespace SteelsCAM.Pipe;
 
-internal sealed class PipePartLabel : Label
-{
-    internal PipePartLabel(string name, int material)
-    {
-        Text = AccessibleName = name;
-        Material = material;
-        AutoSize = true;
-        Padding = new Padding(10, 0, 0, 0);
-        SetStyle(ControlStyles.OptimizedDoubleBuffer, true);
-    }
-
-    internal int Material { get; }
-    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-    internal bool WrapText { get; set; }
-
-    protected override void OnPaint(PaintEventArgs e)
-    {
-        int width = FormsControlStyle.Scale(this, 4);
-        int height = Math.Min(Font.Height, Height);
-        using var swatch = new SolidBrush(PipeAppearance.Metal(Material, PipeAppearance.IsDark));
-        e.Graphics.FillRectangle(swatch, 0, (Height - height) / 2, width, height);
-        var bounds = Rectangle.FromLTRB(Padding.Left, 0, Width, Height);
-        var format = WrapText ? TextFormatFlags.WordBreak :
-            TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis;
-        TextRenderer.DrawText(e.Graphics, Text, Font, bounds, PipeAppearance.Outline, format | TextFormatFlags.NoPrefix);
-    }
-}
-
 internal static class PipeEditorLayout
 {
-    private const int ActionHeight = 32;
-
-    internal static void Mount(Form form, Control parameters, PipeModelPane model, PipeDevelopmentPane development)
+    internal static void Add(Grid grid, Control control, int column, int row)
     {
-        form.AutoScaleDimensions = new SizeF(96, 96);
-        form.AutoScaleMode = AutoScaleMode.Dpi;
-        form.Font = SystemFonts.MessageBoxFont;
-        form.AutoScroll = false;
-        development.DraftStateChanged += model.SetOutdated;
-        form.Controls.Add(new PipeEditorPanels(parameters, model, development) { Dock = DockStyle.Fill });
+        Grid.SetColumn(control, column);
+        Grid.SetRow(control, row);
+        grid.Children.Add(control);
     }
 
-    internal static FlowLayoutPanel Toolbar() => new()
+    internal static Control SectionHeader(string title, Func<Task> showDiagram)
     {
-        Dock = DockStyle.Fill, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
-        WrapContents = true, Margin = new Padding(0)
-    };
-
-    internal static Control SectionHeader(string title, Action showDiagram = null)
-    {
-        var heading = Heading(title);
-        if (showDiagram == null)
-            return heading;
-
-        var header = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, ColumnCount = 2, RowCount = 1, Margin = new Padding(0, 0, 0, 5) };
-        header.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        header.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-        heading.Anchor = AnchorStyles.Left;
-        heading.Margin = new Padding(0, 0, 6, 0);
-        string caption = PipeEditorText.PipeText("DimensionDiagram");
-        var button = Button(PipeEditorText.PipeText("Diagram"), (_, _) => showDiagram());
-        button.AccessibleName = caption;
-        button.Margin = new Padding(0);
-        button.Anchor = AnchorStyles.Right;
-        header.Controls.Add(heading, 0, 0);
-        header.Controls.Add(button, 1, 0);
+        var header = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Thickness(0, 0, 0, 5) };
+        var heading = new TextBlock { Text = title, FontSize = 15, FontWeight = FontWeight.Bold, TextWrapping = TextWrapping.Wrap,
+            VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 2, 6, 7) };
+        Add(header, heading, 0, 0);
+        if (showDiagram != null)
+        {
+            var button = Button(PipeText("Diagram"), async (_, _) => await showDiagram());
+            AutomationProperties.SetName(button, PipeText("DimensionDiagram"));
+            Add(header, button, 1, 0);
+        }
         return header;
     }
 
-    internal static Label Heading(string title, float size = 11)
+    internal static TextBlock Note(string text = "", bool error = false)
     {
-        var label = new Label { Text = title, AutoSize = true, Margin = new Padding(0, 2, 0, 7) };
-        var font = new Font(SystemFonts.MessageBoxFont.FontFamily, size, FontStyle.Bold);
-        label.Font = font;
-        label.Disposed += (_, _) => font.Dispose();
-        return label;
-    }
-
-    internal static Label Note(string text, bool muted = false, bool error = false)
-    {
-        var label = muted || error ? new ThemedFormsNote(error) : new Label();
-        label.Text = text;
-        label.AutoSize = true;
-        label.Dock = DockStyle.Fill;
-        label.Margin = new Padding(0, 7, 0, 0);
+        var note = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 7, 0, 0) };
         if (error)
         {
-            label.Visible = text.Length > 0;
-            label.TextChanged += (_, _) => label.Visible = label.Text.Length > 0;
+            void ApplyTheme()
+            {
+                var colors = new ThemeColors(note.ActualThemeVariant == ThemeVariant.Dark);
+                note.Foreground = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Danger));
+            }
+            note.ActualThemeVariantChanged += (_, _) => ApplyTheme();
+            ApplyTheme();
         }
+        return note;
+    }
+
+    internal static Control PartLabel(string text, int material)
+    {
+        var stripe = new Border { Width = 4, Margin = new Thickness(0, 2, 6, 2) };
+        var label = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), VerticalAlignment = VerticalAlignment.Center };
+        Add(label, stripe, 0, 0);
+        Add(label, new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap }, 1, 0);
+        AutomationProperties.SetName(label, text);
+        void ApplyTheme()
+        {
+            var color = PipeCatalogArt.Metal(material, label.ActualThemeVariant == ThemeVariant.Dark);
+            stripe.Background = new SolidColorBrush(Color.FromRgb(color.R, color.G, color.B));
+        }
+        label.ActualThemeVariantChanged += (_, _) => ApplyTheme();
+        ApplyTheme();
         return label;
     }
 
-    internal static Control InputFrame(TextBox field) => new ThemedFormsInput(field);
-
-    internal static ThemedFormsButton Button(string text, EventHandler click, bool primary = false)
+    internal static Button Button(string text, EventHandler<RoutedEventArgs> click, bool primary = false)
     {
-        var button = new ThemedFormsButton
-        {
-            Text = text, Primary = primary, AutoSize = true, MinimumSize = new Size(0, ActionHeight), Padding = new Padding(10, 2, 10, 2),
-            Margin = new Padding(0, 3, 4, 3), Cursor = Cursors.Hand, UseMnemonic = false
-        };
+        var button = new Button { Content = text, MinHeight = 32, Padding = new Thickness(10, 2),
+            Margin = new Thickness(0, 3, 4, 3), CornerRadius = new CornerRadius(6) };
+        if (primary)
+            button.Classes.Add("accent");
         button.Click += click;
         return button;
     }
 
-    internal static void ShowDiagram(Form owner, params Image[] diagrams)
+    internal static TextBox Input(string name, string caption, string value)
     {
-        int width = Math.Max(310, Math.Min(660, owner.Width));
-        int height = Math.Max(260, Math.Min(500, owner.Height));
-        using var dialog = new Form
-        {
-            Text = PipeEditorText.PipeText("DimensionDiagram"), ClientSize = new Size(width, height),
-            MinimumSize = new Size(300, 245), FormBorderStyle = FormBorderStyle.SizableToolWindow,
-            StartPosition = FormStartPosition.CenterParent, ShowInTaskbar = false, KeyPreview = true
-        };
-        dialog.KeyDown += (_, e) => { if (e.KeyCode == Keys.Escape) dialog.Close(); };
-        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(10) };
-        for (int i = 0; i < diagrams.Length; i++)
-        {
-            layout.Controls.Add(new PictureBox
-            {
-                Image = diagrams[i], SizeMode = PictureBoxSizeMode.Zoom, Dock = DockStyle.Fill,
-                AccessibleName = $"{dialog.Text} {i + 1}", Margin = new Padding(4)
-            });
-        }
-        dialog.ClientSizeChanged += (_, _) => ArrangeDiagrams();
-        dialog.Controls.Add(layout);
-        ArrangeDiagrams();
-        WinFormsTheme.Apply(dialog, PipeAppearance.IsDark);
-        dialog.ShowDialog(owner);
+        var input = new TextBox { Name = name, Text = value, TextAlignment = TextAlignment.Right,
+            MaxLength = 16, MinHeight = 30, Padding = new Thickness(4, 3), Margin = new Thickness(2, 3, 4, 3),
+            CornerRadius = new CornerRadius(5) };
+        AutomationProperties.SetName(input, caption);
+        AutomationProperties.SetAutomationId(input, name);
+        input.GotFocus += (_, _) => input.SelectAll();
+        return input;
+    }
 
-        void ArrangeDiagrams()
+    internal static async Task ShowDiagram(Control owner, Func<Window, Task> showDialog, params string[] diagrams)
+    {
+        var title = PipeText("DimensionDiagram");
+        var dialog = new Window
         {
-            bool stacked = dialog.ClientSize.Width < FormsControlStyle.Scale(dialog, 500);
-            int columns = stacked ? 1 : diagrams.Length;
-            if (columns == layout.ColumnCount && layout.RowCount != 0)
-                return;
-            layout.SuspendLayout();
-            layout.ColumnCount = columns;
-            layout.RowCount = (diagrams.Length + columns - 1) / columns;
-            layout.ColumnStyles.Clear();
-            layout.RowStyles.Clear();
-            for (int column = 0; column < columns; column++)
-                layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f / columns));
-            for (int row = 0; row < layout.RowCount; row++)
-                layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100f / layout.RowCount));
+            Title = title, Width = Math.Clamp(owner.Bounds.Width, 310, 660), Height = Math.Clamp(owner.Bounds.Height, 260, 500),
+            MinWidth = 300, MinHeight = 245, WindowStartupLocation = WindowStartupLocation.CenterOwner, ShowInTaskbar = false
+        };
+        dialog.KeyDown += (_, e) => { if (e.Key == Key.Escape) dialog.Close(); };
+        var layout = new Grid { Margin = new Thickness(10) };
+        var images = new Bitmap[diagrams.Length];
+        try
+        {
             for (int i = 0; i < diagrams.Length; i++)
-                layout.SetCellPosition(layout.Controls[i], new TableLayoutPanelCellPosition(i % columns, i / columns));
-            layout.ResumeLayout();
+            {
+                using var resource = AssetLoader.Open(new Uri($"avares://SteelsCAM.Pipe/Assets/Diagrams/{diagrams[i]}.jpg"));
+                images[i] = new Bitmap(resource);
+                var image = new Image { Source = images[i], Stretch = Stretch.Uniform, Margin = new Thickness(4) };
+                AutomationProperties.SetName(image, $"{title} {i + 1}");
+                layout.Children.Add(image);
+            }
+            void Arrange()
+            {
+                int columns = dialog.Bounds.Width < 500 ? 1 : images.Length;
+                layout.ColumnDefinitions.Clear();
+                layout.RowDefinitions.Clear();
+                for (int column = 0; column < columns; column++)
+                    layout.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+                for (int row = 0; row < (images.Length + columns - 1) / columns; row++)
+                    layout.RowDefinitions.Add(new RowDefinition(GridLength.Star));
+                for (int i = 0; i < images.Length; i++)
+                {
+                    Grid.SetColumn(layout.Children[i], i % columns);
+                    Grid.SetRow(layout.Children[i], i / columns);
+                }
+            }
+            dialog.Content = layout;
+            dialog.SizeChanged += (_, _) => Arrange();
+            Arrange();
+            await showDialog(dialog);
+        }
+        finally
+        {
+            foreach (var image in images)
+                image?.Dispose();
         }
     }
 }

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -460,13 +459,6 @@ public class WPFCommon
 			return false;
 		}
 		return true;
-	}
-
-	public static bool IsValidData<T>(T gparam_0) where T : class
-	{
-		List<System.ComponentModel.DataAnnotations.ValidationResult> validationResults = new List<System.ComponentModel.DataAnnotations.ValidationResult>();
-		ValidationContext validationContext = new ValidationContext(gparam_0, null, null);
-		return Validator.TryValidateObject(gparam_0, validationContext, validationResults, validateAllProperties: true);
 	}
 
 	public static T GetTypedParent<T>(DependencyObject dependencyObject_0) where T : class

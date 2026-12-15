@@ -48,21 +48,21 @@
               <local:CanvasColorPicker Classes="canvas-color" Name="cpSnapPointColor" Color="Blue" Margin="4,10,0,0" Background="{DynamicResource ThemeSurface}"
                            AutomationProperties.Name="{DynamicResource SnapPoint}">
                 <StackPanel Orientation="Horizontal" Spacing="6">
-                  <Border Name="snapPointPreview" Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}" />
+                  <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}" Background="{Binding #cpSnapPointColor.PreviewBrush}" />
                   <TextBlock Text="{DynamicResource SnapPoint}" VerticalAlignment="Center" />
                 </StackPanel>
               </local:CanvasColorPicker>
               <local:CanvasColorPicker Classes="canvas-color" Name="cpAcquiredSnapPointColor" Color="Green" Margin="4,10,0,0" Background="{DynamicResource ThemeSurface}"
                            AutomationProperties.Name="{DynamicResource AcquiredSnapPoint}">
                 <StackPanel Orientation="Horizontal" Spacing="6">
-                  <Border Name="acquiredSnapPointPreview" Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}" />
+                  <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}" Background="{Binding #cpAcquiredSnapPointColor.PreviewBrush}" />
                   <TextBlock Text="{DynamicResource AcquiredSnapPoint}" VerticalAlignment="Center" />
                 </StackPanel>
               </local:CanvasColorPicker>
               <local:CanvasColorPicker Classes="canvas-color" Name="cpTrackLineColor" Color="Blue" Margin="4,10,0,0" Background="{DynamicResource ThemeSurface}"
                            AutomationProperties.Name="{DynamicResource TrackingLine}">
                 <StackPanel Orientation="Horizontal" Spacing="6">
-                  <Border Name="trackLinePreview" Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}" />
+                  <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}" Background="{Binding #cpTrackLineColor.PreviewBrush}" />
                   <TextBlock Text="{DynamicResource TrackingLine}" VerticalAlignment="Center" />
                 </StackPanel>
               </local:CanvasColorPicker>

@@ -12,4 +12,18 @@ public partial class DialogHelper
 		foreach (var entry in LocalizedText.GetSection("Wpf." + section, CultureInfo.CurrentUICulture))
 			control.Resources[entry.Key] = entry.Value.Replace("%PRODUCT%", ProductIdentity.Name);
 	}
+
+	internal static void ReportInvalidNumber(TextBox input)
+	{
+		input.Classes.Set("invalid", true);
+		ToolTip.SetTip(input, LocalizedText.Get("Messages.INVALID_PROPERTY_VALUE_MESSAGE"));
+		input.Focus();
+		input.SelectAll();
+	}
+
+	internal static void ClearInvalidNumber(TextBox input)
+	{
+		input.Classes.Set("invalid", false);
+		ToolTip.SetTip(input, null);
+	}
 }

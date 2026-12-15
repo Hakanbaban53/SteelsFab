@@ -206,10 +206,9 @@ public class GeneratePDFCommandV7 : BaseCommand
 		using (SaveFileDialogWithPreview saveFileDialogWithPreview2 = saveFileDialogWithPreview)
 		{
 			SheetInfo sheet = SerializationHelper.ProtoDeserialize<SheetInfo>(camCanvas.MultiSheetFileNames[int_0]);
-			saveFileDialogWithPreview2.SetOutputPreview(preview => preview.SetPreview(sheet));
+			saveFileDialogWithPreview2.SetOutputPreview(sheet);
 			saveFileDialogWithPreview2.cmbFileTypes.IsEnabled = false;
-			bool? flag = saveFileDialogWithPreview2.ShowDialog();
-			if (flag.HasValue && flag.Value)
+			if (saveFileDialogWithPreview2.ShowForSave())
 			{
 				text = saveFileDialogWithPreview2.GetFilePath();
 				text = Path.ChangeExtension(text, Path.GetExtension(text).ToLower());

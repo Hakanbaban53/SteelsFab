@@ -272,8 +272,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 
 	public WPFCommandHelper MCommandHelper;
 
-	public PropertyGrid MPropertyGrid;
-
 	public CoOrdinateHelper MCoOrdinateSystem;
 
 	public object mOther1;
@@ -1023,19 +1021,16 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 			TextString selectedObject = new TextString();
 			MFormInputDialog = new FrmInputDialog
 			{
-				PropInputDialog = 
-				{
-					SelectedObject = selectedObject
-				}
+				SelectedObject = selectedObject
 			};
-			MFormInputDialog.ShowDialog();
+			MFormInputDialog.ShowModal();
 			if (!MFormInputDialog.IsOkClicked)
 			{
 				SetCommand(CommonEnums.eCommandType.Select);
 				CurrentCommand = new NoneCommand();
 				return;
 			}
-			selectedObject = (TextString)MFormInputDialog.PropInputDialog.SelectedObject;
+			selectedObject = (TextString)MFormInputDialog.SelectedObject;
 			Other1 = selectedObject.Text;
 			if (string.IsNullOrEmpty(selectedObject.Text))
 			{
@@ -2270,15 +2265,12 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		Rotation selectedObject = new Rotation();
 		MFormInputDialog = new FrmInputDialog
 		{
-			PropInputDialog = 
-			{
-				SelectedObject = selectedObject
-			}
+			SelectedObject = selectedObject
 		};
-		MFormInputDialog.ShowDialog();
+		MFormInputDialog.ShowModal();
 		if (MFormInputDialog.IsOkClicked)
 		{
-			selectedObject = (Rotation)MFormInputDialog.PropInputDialog.SelectedObject;
+			selectedObject = (Rotation)MFormInputDialog.SelectedObject;
 			MCommandHelper.HandleRotate(selectedObject.Degree, unitPoint_1);
 		}
 		SetCommand(CommonEnums.eCommandType.Select);
@@ -2290,15 +2282,12 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		ScalingFactor selectedObject = new ScalingFactor();
 		MFormInputDialog = new FrmInputDialog
 		{
-			PropInputDialog = 
-			{
-				SelectedObject = selectedObject
-			}
+			SelectedObject = selectedObject
 		};
-		MFormInputDialog.ShowDialog();
+		MFormInputDialog.ShowModal();
 		if (MFormInputDialog.IsOkClicked)
 		{
-			selectedObject = (ScalingFactor)MFormInputDialog.PropInputDialog.SelectedObject;
+			selectedObject = (ScalingFactor)MFormInputDialog.SelectedObject;
 			MCommandHelper.ScaleObjects(new SteelsCAM.DrawingGeometry.SizeF(selectedObject.X, selectedObject.Y), unitPoint_1);
 		}
 		SetCommand(CommonEnums.eCommandType.Select);
@@ -2312,10 +2301,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		{
 			SetCommand(CommonEnums.eCommandType.EditNode);
 			MNewDrawingObject = DataModel.ObjectToEdit;
-		}
-		else
-		{
-			SetPropertyWindow(bool_6: false);
 		}
 		if (SelectionRectangle == null)
 		{
@@ -2424,34 +2409,6 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		{
 			DoInvalidate();
 		}
-	}
-
-	public void SetPropertyWindow(bool bool_6)
-	{
-		if (MPropertyGrid == null)
-		{
-			return;
-		}
-		if (!bool_6)
-		{
-			MPropertyGrid.SelectedObject = null;
-			Convert.ToInt32(MPropertyGrid.Tag);
-			return;
-		}
-		if (DataModel.SelectedCount > 1)
-		{
-			Common.ShowMessage(GetUIMessage("PLEASE_SELECT_ONLY_OBJECT_TO_VIEW_PROPERTY"), GetUIMessage("PLEASE_SELECT_ONLY_OBJECT_TO_VIEW_PROPERTY"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
-			MPropertyGrid.SelectedObject = null;
-			return;
-		}
-		object[] array = new object[DataModel.SelectedCount];
-		int num = 0;
-		foreach (IDrawObject selectedObject in DataModel.SelectedObjects)
-		{
-			array[num] = selectedObject.ShapeParam;
-			num++;
-		}
-		MPropertyGrid.SelectedObject = DataModel.SelectedObjects.First().ShapeParam;
 	}
 
 	public void DeleteSelectedObjets()
@@ -3051,7 +3008,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 			saveFileDialogWithPreview.FileName = FileName;
 			saveFileDialogWithPreview.InitialDirectory = Path.GetDirectoryName(FileName);
 			using SaveFileDialogWithPreview saveFileDialogWithPreview2 = saveFileDialogWithPreview;
-			if (!saveFileDialogWithPreview2.ShowDialog().Value)
+			if (!saveFileDialogWithPreview2.ShowForSave())
 			{
 				return false;
 			}

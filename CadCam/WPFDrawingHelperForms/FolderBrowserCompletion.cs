@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
-using System.Windows.Controls;
+using Avalonia.Controls;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
@@ -14,8 +14,11 @@ public partial class UcDesktopFolderBrowser
 
 	private static string[] FindSuggestedDirectories(string text)
 	{
-		int separator = text.LastIndexOf('\\');
-		if (separator < 2 || text[1] != ':')
+		if (string.IsNullOrEmpty(text) || !Path.IsPathFullyQualified(text))
+			return Array.Empty<string>();
+
+		int separator = Math.Max(text.LastIndexOf(Path.DirectorySeparatorChar), text.LastIndexOf(Path.AltDirectorySeparatorChar));
+		if (separator < 0)
 		{
 			return Array.Empty<string>();
 		}
@@ -26,7 +29,7 @@ public partial class UcDesktopFolderBrowser
 		{
 			return new DirectoryInfo(directory).EnumerateDirectories()
 				.Where(folder => !folder.Name.StartsWith(".", StringComparison.Ordinal)
-					&& folder.Name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)
+					&& folder.Name.StartsWith(prefix, PathComparison)
 					&& (folder.Attributes & FileAttributes.Hidden) == 0)
 				.Select(folder => directory + folder.Name)
 				.ToArray();
