@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="SteelsCAM.Printing.Controls.WaitScreen.WaitScreenView" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <StackPanel Name="LayoutRoot" Background="#00FFFFFF" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+    <Canvas RenderTransformOrigin="0.5,0.5" HorizontalAlignment="Center" VerticalAlignment="Center" Width="48" Height="48" Name="Spinner" Loaded="HandleLoaded" Unloaded="HandleUnloaded">
+      <Ellipse Name="C0" Width="8" Height="8" Canvas.Left="0" Canvas.Top="0" Stretch="Fill" Fill="{DynamicResource ThemeText}" Opacity="1.0" />
+      <Ellipse Name="C1" Width="8" Height="8" Canvas.Left="0" Canvas.Top="0" Stretch="Fill" Fill="{DynamicResource ThemeText}" Opacity="0.9" />
+      <Ellipse Name="C2" Width="8" Height="8" Canvas.Left="0" Canvas.Top="0" Stretch="Fill" Fill="{DynamicResource ThemeText}" Opacity="0.8" />
+      <Ellipse Name="C3" Width="8" Height="8" Canvas.Left="0" Canvas.Top="0" Stretch="Fill" Fill="{DynamicResource ThemeText}" Opacity="0.7" />
+      <Ellipse Name="C4" Width="8" Height="8" Canvas.Left="0" Canvas.Top="0" Stretch="Fill" Fill="{DynamicResource ThemeText}" Opacity="0.6" />
+      <Ellipse Name="C5" Width="8" Height="8" Canvas.Left="0" Canvas.Top="0" Stretch="Fill" Fill="{DynamicResource ThemeText}" Opacity="0.5" />
+      <Ellipse Name="C6" Width="8" Height="8" Canvas.Left="0" Canvas.Top="0" Stretch="Fill" Fill="{DynamicResource ThemeText}" Opacity="0.4" />
+      <Ellipse Name="C7" Width="8" Height="8" Canvas.Left="0" Canvas.Top="0" Stretch="Fill" Fill="{DynamicResource ThemeText}" Opacity="0.3" />
+      <Ellipse Name="C8" Width="8" Height="8" Canvas.Left="0" Canvas.Top="0" Stretch="Fill" Fill="{DynamicResource ThemeText}" Opacity="0.2" />
+      <Canvas.RenderTransform>
+        <RotateTransform Angle="0" />
+      </Canvas.RenderTransform>
+    </Canvas>
+    <Label Name="MessageLabel" FontFamily="Tahoma" FontWeight="Bold" Foreground="{DynamicResource ThemeText}" FontSize="11" Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="3" Height="24" Margin="13,0,13,1" VerticalAlignment="Bottom" HorizontalContentAlignment="Center"  />
+  </StackPanel>
+</UserControl>

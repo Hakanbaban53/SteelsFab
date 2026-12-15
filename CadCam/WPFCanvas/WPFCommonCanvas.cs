@@ -26,6 +26,7 @@ using SteelsCAM.CommonResources;
 using SteelsCAM.DrawingGeometry;
 using DrawingKey = Avalonia.Input.Key;
 using DrawingKeyModifiers = Avalonia.Input.KeyModifiers;
+using SheetDimensions = SteelsCAM.DrawingGeometry.SizeF;
 
 namespace SteelsCAM.CadCam.WPFCanvas;
 
@@ -276,7 +277,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 
 	public object mOther1;
 
-	public System.Windows.Size MCanvasSize = new System.Windows.Size(0.0, 0.0);
+	public SheetDimensions MCanvasSize;
 
 
 	public DelOnMouseWhell CallMouseWhell;
@@ -2347,8 +2348,10 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 	{
 	}
 
-	public virtual void SetSizeOfCanvas(System.Windows.Size size_0)
+	public virtual void SetSizeOfCanvas(SheetDimensions size_0)
 	{
+		ArgumentOutOfRangeException.ThrowIfNegative(size_0.Width);
+		ArgumentOutOfRangeException.ThrowIfNegative(size_0.Height);
 		MCanvasSize = size_0;
 	}
 
@@ -2624,7 +2627,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 	public virtual void UpdateConfiguration()
 	{
 		ObjConfiguration = Configuration.GetConfiguration();
-		SetSizeOfCanvas(new System.Windows.Size(ObjConfiguration.SheetWidth, ObjConfiguration.SheetHeight));
+		SetSizeOfCanvas(new SheetDimensions(ObjConfiguration.SheetWidth, ObjConfiguration.SheetHeight));
 		CurrentUICulture = Thread.CurrentThread.CurrentUICulture;
 		System.Windows.Forms.Application.CurrentInputLanguage = InputLanguage.FromCulture(Thread.CurrentThread.CurrentUICulture);
 		DoInvalidate();

@@ -1,0 +1,124 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing.Printing;
+using System.Printing;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
+using Avalonia.Media;
+using SteelsCAM.Localization;
+using SteelsCAM.Printing.ViewModels;
+
+namespace SteelsCAM.Printing.Views;
+
+public partial class PrintControlView : UserControl
+{
+	private APrintControlViewModel _viewModel;
+	private bool _fitPreview = true;
+	private bool _changingSelection;
+
+	internal APrintControlViewModel ViewModel
+	{
+		set => DataContext = _viewModel = value;
+	}
+
+	public string PreviewLabel => LocalizedText.Get("PrintPreview.WindowTitle");
+	public string FitPreviewLabel => LocalizedText.Get("PrintPreview.FitPreview");
+	public string PrinterLabel => LocalizedText.Get("PrintPreview.PrinterAndPaper");
+	public string PrinterChoiceLabel => LocalizedText.Get("PrintPreview.Printer");
+	public string PaperChoiceLabel => LocalizedText.Get("PrintPreview.PaperSize");
+	public string OrientationChoiceLabel => LocalizedText.Get("PrintPreview.Orientation");
+	public string PrinterErrorLabel => LocalizedText.Get("PrintPreview.PrinterSettingsError");
+	public string ScaleLabel => LocalizedText.Get("PrintPreview.PrintScale");
+	public string ActualSizeLabel => LocalizedText.Get("PrintPreview.PrintAtActualSize");
+	public string FitPaperLabel => LocalizedText.Get("PrintPreview.FitToPaper");
+	public string ApplyLabel => LocalizedText.Get("Common.Apply");
+	public string PageNumbersLabel => LocalizedText.Get("PrintPreview.PrintPageNumbers");
+	public string LoadingLabel => LocalizedText.Get("PrintPreview.Loading");
+	public string CloseLabel => LocalizedText.Get("PrintPreview.Close");
+	public string SendingToPrinterLabel => LocalizedText.Get("PrintPreview.SendingToPrinter");
+	public string PrintLabel => LocalizedText.Get("PrintPreview.Print");
+	public string PaperSizeLabel => LocalizedText.Get("PrintPreview.CustomPaper");
+
+	public IReadOnlyList<KeyValuePair<PageOrientation, string>> Orientations { get; } =
+	[
+		new(PageOrientation.Portrait, LocalizedText.Get("PrintPreview.Portrait")),
+		new(PageOrientation.Landscape, LocalizedText.Get("PrintPreview.Landscape"))
+	];
+
+	public PrintControlView() => InitializeComponent();
+
+	private async void PrinterChoice_SelectionChanged(object sender, SelectionChangedEventArgs e)
+	{
+		if (!_changingSelection && _viewModel is { IsBusy: false }
+			&& PrinterChoice.SelectedItem is PrintQueue printer && printer.FullName != _viewModel.CurrentPrinter?.FullName)
+		{
+			await _viewModel.ApplyPrinterOptions(printer);
+			RestorePrinterSelection();
+		}
+	}
+
+	private async void PaperChoice_SelectionChanged(object sender, SelectionChangedEventArgs e)
+	{
+		if (!_changingSelection && _viewModel is { IsBusy: false }
+			&& PaperChoice.SelectedItem is PaperSize paper && paper != _viewModel.CurrentPaper)
+		{
+			await _viewModel.ApplyPrinterOptions(_viewModel.CurrentPrinter, paper: paper);
+			RestorePrinterSelection();
+		}
+	}
+
+	private async void OrientationChoice_SelectionChanged(object sender, SelectionChangedEventArgs e)
+	{
+		if (!_changingSelection && _viewModel is { IsBusy: false }
+			&& OrientationChoice.SelectedItem is KeyValuePair<PageOrientation, string> choice
+			&& choice.Key != _viewModel.PageOrientation)
+		{
+			await _viewModel.ApplyPrinterOptions(_viewModel.CurrentPrinter, orientation: choice.Key);
+			RestorePrinterSelection();
+		}
+	}
+
+	private void RestorePrinterSelection()
+	{
+		_changingSelection = true;
+		PrinterChoice.SetCurrentValue(ComboBox.SelectedItemProperty, _viewModel.CurrentPrinter);
+		PaperChoice.SetCurrentValue(ComboBox.SelectedItemProperty, _viewModel.CurrentPaper);
+		OrientationChoice.SetCurrentValue(ComboBox.SelectedValueProperty, _viewModel.PageOrientation);
+		_changingSelection = false;
+	}
+
+	internal StackPanel GetPagePreviewContainer() => PagePreviewContainer;
+
+	private void FitPreview_Click(object sender, RoutedEventArgs e) => SetPreviewFit(true);
+
+	private void ActualPreview_Click(object sender, RoutedEventArgs e) => SetPreviewFit(false);
+
+	private void PreviewViewport_SizeChanged(object sender, SizeChangedEventArgs e) => UpdatePreviewZoom();
+
+	private void SetPreviewFit(bool fit)
+	{
+		_fitPreview = fit;
+		UpdatePreviewZoom();
+	}
+
+	internal void UpdatePreviewZoom()
+	{
+		if (PagePreviewContainer == null || sv == null || FitPreviewButton == null || ActualPreviewButton == null)
+			return;
+
+		double scale = 1.0;
+		if (_fitPreview && PagePreviewContainer.Children.Count > 0)
+		{
+			PagePreviewContainer.Measure(Size.Infinity);
+			Size desired = PagePreviewContainer.DesiredSize;
+			double width = sv.Bounds.Width - sv.Padding.Left - sv.Padding.Right - 4;
+			double height = sv.Bounds.Height - sv.Padding.Top - sv.Padding.Bottom - 4;
+			if (width > 0 && height > 0 && desired.Width > 0 && desired.Height > 0)
+				scale = Math.Min(1.0, Math.Min(width / desired.Width, height / desired.Height));
+		}
+		PagePreviewTransform.LayoutTransform = new ScaleTransform(scale, scale);
+		FitPreviewButton.Classes.Set("selected", _fitPreview);
+		ActualPreviewButton.Classes.Set("selected", !_fitPreview);
+	}
+}

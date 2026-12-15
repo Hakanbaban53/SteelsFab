@@ -16,8 +16,8 @@ using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Localization;
-using MessageBoxButtons = System.Windows.Forms.MessageBoxButtons;
-using MessageBoxIcon = System.Windows.Forms.MessageBoxIcon;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.Desktop;
 
@@ -314,7 +314,7 @@ public partial class MaterialManagementV5 : Window
     }
 
     private void ShowMaterialError(string key) =>
-        DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage(key), Title, MessageBoxButtons.OK, MessageBoxIcon.Hand);
+        DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage(key), Title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
 
     private void method_30()
     {

@@ -1,6 +1,6 @@
 using System;
 using System.Globalization;
-using System.Windows;
+using Avalonia.Interactivity;
 using Avalonia;
 using Avalonia.Input;
 using Avalonia.Platform.Storage;
@@ -43,7 +43,7 @@ public partial class MainWindowV5
 		});
 		camWorkspacePanel.SetPartsEmpty(camCanvas.ActivePartsCollection.Count == 0);
 
-		void Run(RoutedEventHandler command) => Dispatcher.UIThread.Post(() => command(this, new RoutedEventArgs()), DispatcherPriority.Normal);
+		void Run(EventHandler<RoutedEventArgs> command) => Dispatcher.UIThread.Post(() => command(this, new RoutedEventArgs()), DispatcherPriority.Normal);
 		camWorkspacePanel.AddPartRequested += () => Run(btnAddPart_Click);
 		camWorkspacePanel.AddSheetRequested += () => Run(CamAddSheet_Click);
 		camWorkspacePanel.DeleteSheetRequested += () => Run(method_69);

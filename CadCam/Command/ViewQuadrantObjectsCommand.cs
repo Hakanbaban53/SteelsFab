@@ -65,7 +65,7 @@ public class ViewQuadrantObjectsCommand : BaseCommand
 				return;
 			}
 			FrmQuadrantObjectsViewer frmQuadrantObjectsViewer = new FrmQuadrantObjectsViewer(method_3());
-			frmQuadrantObjectsViewer.ShowDialog();
+			DialogHelper.ShowAvaloniaDialog(null, frmQuadrantObjectsViewer);
 			quadrant_0 = null;
 		}
 	}

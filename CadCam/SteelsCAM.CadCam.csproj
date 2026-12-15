@@ -20,104 +20,6 @@
     <RootNamespace />
   </PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
-    <Page Remove="Directx2D\WPFCadCanvasDirect2D.xaml" />
-    <Page Remove="Directx2D\WPFCamCanvasDirect2D.xaml" />
-    <Page Remove="WPFDrawingHelperForms\DrawingInputControls\Property\UcArcInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\DrawingInputControls\Property\UcDimensionInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\DrawingInputControls\Property\UcEllipseInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\DrawingInputControls\Property\UcLineInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\DrawingInputControls\Property\UcPointInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\DrawingInputControls\Property\UcPolygonInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\DrawingInputControls\Property\UcRectangleInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\DrawingInputControls\Property\UcSplineInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\DrawingInputControls\UcButtonsControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\DrawingInputControls\UcLinePropertyInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\DrawingInputControls\UcSplinePropertyInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\EssiGenerationTypeDialog.xaml" />
-    <Page Remove="WPFDrawingHelperForms\FrmManualCommonCutInputDialog.xaml" />
-    <Page Remove="WPFDrawingHelperForms\FrmPdfExportSettingsDialog.xaml" />
-    <Page Remove="WPFDrawingHelperForms\FrmPropertyDialog.xaml" />
-    <Page Remove="WPFDrawingHelperForms\FrmPropertyDialogV2.xaml" />
-    <Page Remove="WPFDrawingHelperForms\FrmSortPartsDialog.xaml" />
-    <Page Remove="WPFDrawingHelperForms\FrmVectorTextDialog.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcArc3PropertyInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcArcPropertyInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcCircleInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcCirclePropertyInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcEllipsePropertyInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcGalleryPart.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcPartPreview.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcPointPropertyInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcPolygonPropertyInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcPreviewImage.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcPropertyGridFooterPanel.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcPropertyGridHeaderPanel.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcRectanglePropertyInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcTextToolsInputShapeDialog.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcToleranceInput.xaml" />
-    <Page Remove="Core\FrmCamShapeViewer.xaml" />
-    <Page Remove="Core\FrmQuadrantObjectsViewer.xaml" />
-    <Page Remove="themes\generic.xaml" />
-    <Page Remove="wpfcustomcontrolslib\busyindicator\controltemplates\arcbusyindicator.xaml" />
-    <Page Remove="wpfcustomcontrolslib\busyindicator\controltemplates\microsoftballsspinnerbusyindicator.xaml" />
-    <Page Remove="wpfcustomcontrolslib\busyindicator\themes\commonstyle.xaml" />
-    <Page Remove="wpfcustomcontrolslib\busyindicator\themes\generic.xaml" />
-    <Page Remove="wpfcustomcontrolslib\customdatepicker\themes\generic.xaml" />
-    <Page Remove="wpfcustomcontrolslib\dialogwindow\themes\generic.xaml" />
-    <Page Remove="wpfcustomcontrolslib\numerictextbox\themes\numerictextboxwithlockcontroltemplate.xaml" />
-    <Page Remove="wpfdrawinghelperforms\drawinginputcontrols\styles\drawinginputcontrolstyle.xaml" />
-    <Page Remove="wpfdrawinghelperforms\resources\shared\sharedimages.xaml" />
-    <Page Remove="wpfdrawinghelperforms\resources\ucoptiondialog\layout.xaml" />
-    <Page Remove="wpfdrawinghelperforms\styles\propertygridstyle.xaml" />
-    <Page Remove="wpfdrawinghelperforms\styles\ucoptiondialogstyle.xaml" />
-    <Page Include="WPFDrawingHelperForms\DrawingInputControls\Property\UcArcInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/propertyv2/ucarcinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\DrawingInputControls\Property\UcDimensionInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/propertyv2/ucdimensioninputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\DrawingInputControls\Property\UcEllipseInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/propertyv2/ucellipseinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\DrawingInputControls\Property\UcLineInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/propertyv2/uclineinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\DrawingInputControls\Property\UcPointInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/propertyv2/ucpointinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\DrawingInputControls\Property\UcPolygonInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/propertyv2/ucpolygoninputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\DrawingInputControls\Property\UcRectangleInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/propertyv2/ucrectangleinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\DrawingInputControls\Property\UcSplineInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/propertyv2/ucsplineinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\DrawingInputControls\UcButtonsControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/other/ucbuttonscontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\DrawingInputControls\UcLinePropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/uclinepropertyinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\DrawingInputControls\UcSplinePropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/ucsplinepropertyinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\EssiGenerationTypeDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/essigenerationtypedialog.xaml" />
-    <Page Include="WPFDrawingHelperForms\FrmManualCommonCutInputDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/frmmanualcommoncutinputdialog.xaml" />
-    <Page Include="WPFDrawingHelperForms\FrmPdfExportSettingsDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/frmpdfexportsettingsdialog.xaml" />
-    <Page Include="WPFDrawingHelperForms\FrmPropertyDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/frmpropertydialog.xaml" />
-    <Page Include="WPFDrawingHelperForms\FrmPropertyDialogV2.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/propertyv2/frmpropertydialogv2.xaml" />
-    <Page Include="WPFDrawingHelperForms\FrmSortPartsDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/frmsortpartsdialog.xaml" />
-    <Page Include="WPFDrawingHelperForms\FrmVectorTextDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/frmvectortextdialog.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcArc3PropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/ucarc3propertyinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcArcPropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/ucarcpropertyinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcCircleInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/propertyv2/uccircleinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcCirclePropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/uccirclepropertyinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcEllipsePropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/ucellipsepropertyinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcGalleryPart.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucgallerypart.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcPartPreview.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucpartpreview.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcPointPropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/ucpointpropertyinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcPolygonPropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/ucpolygonpropertyinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcPreviewImage.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucpreviewimage.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcPropertyGridFooterPanel.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucpropertygridfooterpanel.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcPropertyGridHeaderPanel.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucpropertygridheaderpanel.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcRectanglePropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/ucrectanglepropertyinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcTextToolsInputShapeDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/uctexttoolsinputshapedialog.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcToleranceInput.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/uctoleranceinput.xaml" />
-    <Page Include="Core\FrmCamShapeViewer.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="quadrant/frmcamshapeviewer.xaml" />
-    <Page Include="Core\FrmQuadrantObjectsViewer.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="quadrant/frmquadrantobjectsviewer.xaml" />
-    <Page Include="themes\generic.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="themes\generic.xaml" />
-    <Page Include="wpfcustomcontrolslib\busyindicator\controltemplates\arcbusyindicator.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfcustomcontrolslib\busyindicator\controltemplates\arcbusyindicator.xaml" />
-    <Page Include="wpfcustomcontrolslib\busyindicator\controltemplates\microsoftballsspinnerbusyindicator.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfcustomcontrolslib\busyindicator\controltemplates\microsoftballsspinnerbusyindicator.xaml" />
-    <Page Include="wpfcustomcontrolslib\busyindicator\themes\commonstyle.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfcustomcontrolslib\busyindicator\themes\commonstyle.xaml" />
-    <Page Include="wpfcustomcontrolslib\busyindicator\themes\generic.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfcustomcontrolslib\busyindicator\themes\generic.xaml" />
-    <Page Include="wpfcustomcontrolslib\customdatepicker\themes\generic.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfcustomcontrolslib\customdatepicker\themes\generic.xaml" />
-    <Page Include="wpfcustomcontrolslib\dialogwindow\themes\generic.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfcustomcontrolslib\dialogwindow\themes\generic.xaml" />
-    <Page Include="wpfcustomcontrolslib\numerictextbox\themes\numerictextboxwithlockcontroltemplate.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfcustomcontrolslib\numerictextbox\themes\numerictextboxwithlockcontroltemplate.xaml" />
-    <Page Include="wpfdrawinghelperforms\drawinginputcontrols\styles\drawinginputcontrolstyle.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms\drawinginputcontrols\styles\drawinginputcontrolstyle.xaml" />
-    <Page Include="wpfdrawinghelperforms\resources\shared\sharedimages.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms\resources\shared\sharedimages.xaml" />
-    <Page Include="wpfdrawinghelperforms\resources\ucoptiondialog\layout.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms\resources\ucoptiondialog\layout.xaml" />
-    <Page Include="wpfdrawinghelperforms\styles\propertygridstyle.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms\styles\propertygridstyle.xaml" />
-    <Page Include="wpfdrawinghelperforms\styles\ucoptiondialogstyle.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms\styles\ucoptiondialogstyle.xaml" />
     <Resource Remove="fonts\stencil.ttf" />
     <Resource Include="..\Assets\Icons\Cursors\Direct2D\Arrow-Dx.png" LogicalName="cursors/arrow-dx.png" />
     <Resource Include="..\Assets\Icons\Cursors\arrow.cur" LogicalName="cursors/arrow.cur" />
@@ -154,7 +56,7 @@
     <AvaloniaResource Include="../Assets/Icons/Interface/part-selected.png;../Assets/Icons/Interface/part-sameposition.png;../Assets/Icons/Interface/part-all.png" Link="Assets/%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
-    <AvaloniaResource Include="../Assets/Icons/Vector/preview-round-corner.svg;../Assets/Icons/Vector/preview-triangle-corner.svg;../Assets/Icons/Vector/preview-rectangular-array.svg;../Assets/Icons/Vector/preview-polar-array.svg" Link="CommandIcons/%(Filename)%(Extension)" />
+    <AvaloniaResource Include="../Assets/Icons/Vector/pencil-edit.svg;../Assets/Icons/Vector/preview-round-corner.svg;../Assets/Icons/Vector/preview-triangle-corner.svg;../Assets/Icons/Vector/preview-rectangular-array.svg;../Assets/Icons/Vector/preview-polar-array.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Vector/mark-preview-dot.svg;../Assets/Icons/Vector/pierce-preview-dot.svg;../Assets/Icons/Vector/mark-preview-circle.svg;../Assets/Icons/Vector/mark-preview-center.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Vector/line.svg;../Assets/Icons/Vector/rectangle.svg;../Assets/Icons/Vector/circle.svg;../Assets/Icons/Vector/arc.svg;../Assets/Icons/Vector/arc-2-points.svg;../Assets/Icons/Vector/arc-3-points.svg;../Assets/Icons/Vector/polygon.svg;../Assets/Icons/Vector/spline.svg;../Assets/Icons/Vector/point.svg;../Assets/Icons/Vector/ellipse.svg;../Assets/Icons/Vector/capsule.svg;../Assets/Icons/Vector/radius-slot.svg;../Assets/Icons/Vector/trim.svg;../Assets/Icons/Vector/extend.svg;../Assets/Icons/Vector/offset-shape.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Vector/chain.svg;../Assets/Icons/Vector/scale.svg;../Assets/Icons/Vector/chamfer.svg;../Assets/Icons/Vector/step-lines.svg;../Assets/Icons/Vector/roundcorner.svg;../Assets/Icons/Vector/explode.svg;../Assets/Icons/Vector/shape-library.svg;../Assets/Icons/Vector/text.svg;../Assets/Icons/Vector/openshape.svg;../Assets/Icons/Vector/reducenodes.svg;../Assets/Icons/Vector/converttoarcs.svg;../Assets/Icons/Vector/setting.svg;../Assets/Icons/Vector/shape-properties.svg;../Assets/Icons/Vector/auto-toolpath.svg;../Assets/Icons/Vector/clean-toolpath.svg" Link="CommandIcons/%(Filename)%(Extension)" />
@@ -188,6 +90,10 @@
     <AvaloniaXaml Remove="WPFDrawingHelperForms/**/UcDraw*InputControl.axaml;WPFDrawingHelperForms/**/UcEdit*InputControl.axaml;WPFDrawingHelperForms/DrawingInputControls/UcMoveCopyInputControl.axaml;WPFDrawingHelperForms/DrawingInputControls/UcRotateInputControl.axaml;WPFDrawingHelperForms/DrawingInputControls/styles/DrawingInputControlStyle.axaml" />
     <AvaloniaXaml Remove="WPFDrawingHelperForms/UcSheetInfo.axaml" />
     <AvaloniaXaml Remove="WPFDrawingHelperForms/UcPartInfo.axaml" />
+    <AvaloniaXaml Remove="WPFDrawingHelperForms/DrawingInputControls/Property/*.axaml;WPFDrawingHelperForms/**/Uc*PropertyInputControl.axaml;WPFDrawingHelperForms/UcCircleInputControl.axaml;WPFDrawingHelperForms/FrmPropertyDialog.axaml;WPFDrawingHelperForms/FrmPropertyDialogV2.axaml;WPFDrawingHelperForms/UcTextToolsInputShapeDialog.axaml" />
+    <Compile Include="WPFDrawingHelperForms/DrawingInputControls/UcButtonsControl.axaml.cs" />
+    <AvaloniaXaml Remove="WPFDrawingHelperForms/FrmSortPartsDialog.axaml;WPFDrawingHelperForms/UcPartPreview.axaml" />
+    <AvaloniaXaml Remove="Core/FrmQuadrantObjectsViewer.axaml;WPFDrawingHelperForms/UcGalleryPart.axaml;WPFDrawingHelperForms/UcPreviewImage.axaml" />
     <AvaloniaXaml Remove="WPFDrawingHelperForms/UcConnectPartInputDialog.axaml" />
     <AvaloniaXaml Remove="WPFDrawingHelperForms/UcConvertToArcsInputDialog.axaml" />
     <AvaloniaXaml Remove="WPFDrawingHelperForms/UcLeadLengthInputDialog.axaml" />

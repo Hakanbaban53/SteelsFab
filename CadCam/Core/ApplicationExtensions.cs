@@ -88,6 +88,12 @@ public static class ApplicationExtensions
 		return CreatePath("Data", bool_0: false);
 	}
 
+	public static string MyGalleryDirectory()
+	{
+		string legacy = Path.Combine(AppContext.BaseDirectory, "MyGallery");
+		return Directory.Exists(legacy) ? legacy : Path.Combine(UserSettingsPaths.ProfileRoot, "MyGallery");
+	}
+
 	public static string ConsumableCostFilePath()
 	{
 		return UserSettingsPaths.LegacyConsumableCosts;

@@ -78,7 +78,7 @@ public class SheetHelper
 			camCanvas.DataModel.DeleteAllObject();
 			camCanvas.UpdateOriginPoint(sheetInfo_0.OriginPoint);
 			camCanvas.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
-			camCanvas.SetSizeOfCanvas(sheetInfo_0.SheetSize.ToWindowSizeStruct());
+			camCanvas.SetSizeOfCanvas(new SteelsCAM.DrawingGeometry.SizeF(sheetInfo_0.SheetSize));
 			if (bool_0)
 			{
 				camCanvas.UpdateSheetName(camCanvas.CurrentSheetName, sheetInfo_0.FileName);
@@ -230,7 +230,7 @@ public class SheetHelper
 		wpfcamCanvas_0.ConfigurationSettings.SheetHeight = double_1;
 		wpfcamCanvas_0.Width = double_0;
 		wpfcamCanvas_0.Height = double_1;
-		wpfcamCanvas_0.MCanvasSize = new System.Windows.Size(double_0, double_1);
+		wpfcamCanvas_0.MCanvasSize = new SteelsCAM.DrawingGeometry.SizeF(double_0, double_1);
 	}
 
 	public static bool SaveSheet(SheetInfo sheetInfo_0)
@@ -282,7 +282,7 @@ public class SheetHelper
 			wpfcamCanvas_0.DataModel.DeleteAllObject();
 			wpfcamCanvas_0.UpdateOriginPoint(sheetInfo_0.OriginPoint);
 			wpfcamCanvas_0.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
-			wpfcamCanvas_0.SetSizeOfCanvas(sheetInfo_0.SheetSize.ToWindowSizeStruct());
+			wpfcamCanvas_0.SetSizeOfCanvas(new SteelsCAM.DrawingGeometry.SizeF(sheetInfo_0.SheetSize));
 			if (bool_0)
 			{
 				wpfcamCanvas_0.UpdateSheetName(wpfcamCanvas_0.CurrentSheetName, sheetInfo_0.FileName);

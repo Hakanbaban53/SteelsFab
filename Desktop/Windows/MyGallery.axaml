@@ -1,0 +1,49 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SteelsCAM.Desktop.MyGallery" Title="{DynamicResource MyGallery}"
+        Height="500" Width="600" MinHeight="180" MinWidth="390"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource ThemeWindow}" Icon="avares://SteelsCAM/Assets/app.ico"
+        KeyDown="Window_KeyDown" Opened="Window_Opened">
+  <Window.Styles>
+    <Style Selector="Border.gallery-footer">
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Margin" Value="5,0" />
+    </Style>
+    <Style Selector="StackPanel.gallery-actions">
+      <Setter Property="Orientation" Value="Horizontal" />
+      <Setter Property="Margin" Value="20,0" />
+    </Style>
+    <Style Selector="StackPanel.gallery-actions > Button">
+      <Setter Property="MinWidth" Value="55" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="*,Auto,30">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <WrapPanel Name="mainPanel" Orientation="Horizontal" />
+    </ScrollViewer>
+    <Border Name="pnlEdit" Grid.Row="1" Classes="gallery-footer">
+      <StackPanel Classes="gallery-actions" HorizontalAlignment="Right">
+        <Button Name="btnEdit" Content="{DynamicResource Edit}" Margin="0,0,10,0" Click="btnSelect_Click" />
+        <Button Name="btnClose" Content="{DynamicResource Close}" Click="btnSelectCancel_Click" />
+      </StackPanel>
+    </Border>
+    <Border Name="pnlSave" Grid.Row="1" Classes="gallery-footer" IsVisible="False">
+      <StackPanel Classes="gallery-actions" HorizontalAlignment="Left">
+        <Label Name="lblFileName" VerticalAlignment="Center" Target="{Binding #txtFileName}" />
+        <TextBox Name="txtFileName" Width="100" VerticalAlignment="Center" />
+        <Button Name="btnSave" Content="{DynamicResource Save}" Margin="0,0,10,0" Click="btnSave_Click" />
+        <Button Name="btnCancel" Content="{DynamicResource Cancel}" Click="btnSelectCancel_Click" />
+      </StackPanel>
+    </Border>
+    <Border Name="pnlSelect" Grid.Row="1" Classes="gallery-footer" IsVisible="False">
+      <StackPanel Classes="gallery-actions" HorizontalAlignment="Right">
+        <Button Name="btnSelect" Content="{DynamicResource Select}" Margin="0,0,10,0" Click="btnSelect_Click" />
+        <Button Name="btnSelectCancel" Content="{DynamicResource Cancel}" Click="btnSelectCancel_Click" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

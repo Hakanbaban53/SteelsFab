@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base:UcDrawingPropertyInputControlBase x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Property.UcPointInputControl"
+    xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:base="using:SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base"
+    xmlns:input="using:SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls"
+    xmlns:converters="using:SteelsCAM.CadCam.Converters"
+    xmlns:icons="using:SteelsCAM.Appearance"
+    x:CompileBindings="False" Loaded="UcDrawingInputControlBase_Loaded">
+  <UserControl.Resources>
+    <converters:DoubleToStringConverter x:Key="doubleTostringOrDefaultConverter" />
+  </UserControl.Resources>
+  <Border Classes="drawing-input-border">
+    <Grid Margin="3">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource CenterPoint}" Classes="drawing-input-label" IsVisible="{Binding #txtCenterPointX.IsVisible}" />
+      <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtCenterPointX" Grid.Row="0" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=InputParameter.X, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource doubleTostringOrDefaultConverter}}" />
+      <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtCenterPointY" Grid.Row="0" Grid.Column="2" TextAlignment="Left" Text="{Binding Path=InputParameter.Y, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource doubleTostringOrDefaultConverter}}" />
+    </Grid>
+  </Border>
+</base:UcDrawingPropertyInputControlBase>

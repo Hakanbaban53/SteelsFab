@@ -5,107 +5,43 @@ using System.Printing;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
-using SteelsCAM.Printing.Extensions;
+using Prism.Commands;
 using SteelsCAM.Printing.Paginators;
 using SteelsCAM.Printing.Views;
-using Prism.Commands;
 
 namespace SteelsCAM.Printing.ViewModels;
 
 public sealed class PrintControlViewModel : APrintControlViewModel
 {
-	public static readonly DependencyProperty ScaleRatioProperty = DependencyProperty.Register("ScaleRatio", typeof(string), typeof(PrintControlViewModel), new FrameworkPropertyMetadata());
-
-	public static readonly DependencyProperty ScaleProperty = DependencyProperty.Register("Scale", typeof(double), typeof(PrintControlViewModel), new FrameworkPropertyMetadata());
-
 	private bool _fitToPaper;
+	private string _scaleRatio;
+	private double _scale;
 
-	public DrawingVisual DrawingVisual { get; set; }
+	public DrawingVisual DrawingVisual { get; init; }
 
-	public ICommand ResizeCommand { get; set; }
-
-	public ICommand ApplyScaleCommand { get; set; }
-
-	public ICommand CancelScaleCommand { get; set; }
-
-	public ICommand ApplyFitToPaperCommand { get; set; }
-
-	public ICommand ApplyFitToScaleRatioCommand { get; set; }
+	public ICommand ApplyFitToPaperCommand { get; }
+	public ICommand ApplyFitToScaleRatioCommand { get; }
 
 	public string ScaleRatio
 	{
-		get
-		{
-			return (string)GetValue(ScaleRatioProperty);
-		}
-		set
-		{
-			SetValue(ScaleRatioProperty, value);
-		}
+		get => _scaleRatio;
+		set => SetProperty(ref _scaleRatio, value);
 	}
 
-	public double Scale
+	public PrintControlViewModel(PrintControlView view) : base(view)
 	{
-		get
-		{
-			return (double)GetValue(ScaleProperty);
-		}
-		set
-		{
-			SetValue(ScaleProperty, value);
-		}
+		ApplyFitToPaperCommand = new DelegateCommand(async () => await UpdatePreviewAsync(() => _fitToPaper = true));
+		ApplyFitToScaleRatioCommand = new DelegateCommand(ExecuteFitToScaleRatio);
 	}
 
-	public double ScaleFactor { get; set; }
-
-	public PrintControlViewModel(PrintControlView view)
-		: base(view)
-	{
-		ResizeCommand = new DelegateCommand<object>(ExecuteResize);
-		ApplyScaleCommand = new DelegateCommand<object>(ExecuteApplyScale);
-		CancelScaleCommand = new DelegateCommand<object>(ExecuteCancelScale);
-		ApplyFitToPaperCommand = new DelegateCommand<object>(ExecuteFitToPaper);
-		ApplyFitToScaleRatioCommand = new DelegateCommand<object>(ExecuteFitToScaleRatio);
-		PrintControlView.ResizeButtonVisibility(isVisible: true);
-		PrintControlView.SetPageNumberVisibility(Visibility.Visible);
-	}
-
-	public void ExecuteResize(object parameter)
-	{
-		PrintControlView.ScalePreviewPaneVisibility(isVisible: true);
-	}
-
-	private void ExecuteCancelScale(object parameter)
-	{
-		ScaleCanceling = true;
-		Scale = OldScale;
-		PrintControlView.ScalePreviewPaneVisibility(isVisible: false);
-		ScaleCanceling = false;
-	}
-
-	private void ExecuteApplyScale(object parameter)
-	{
-		OldScale = Scale;
-		PrintControlView.ScalePreviewPaneVisibility(isVisible: false);
-		ReloadPreview();
-	}
-
-	public override void InitializeProperties()
-	{
-		ResetScale();
-		base.InitializeProperties();
-	}
-
-	public void ResetScale()
+	protected override void ResetScale()
 	{
 		_fitToPaper = false;
-		OldScale = 1.0;
-		Scale = 1.0;
+		_scale = 1.0;
 		ScaleRatio = "1";
-		PrintControlView.ScalePreviewPaneVisibility(isVisible: false);
 	}
 
-	public override void ReloadPreview()
+	protected override void ReloadPreview()
 	{
 		if (CurrentPaper == null || DrawingVisual?.Drawing == null)
 		{
@@ -114,7 +50,7 @@ public sealed class PrintControlViewModel : APrintControlViewModel
 
 		Size printSize = GetPrintSize(CurrentPaper, PageOrientation);
 		Thickness margin = GetPrinterMargins(printSize);
-		double scale = Scale;
+		double scale = _scale;
 		if (_fitToPaper)
 		{
 			Rect bounds = DrawingVisual.Drawing.Bounds;
@@ -122,36 +58,28 @@ public sealed class PrintControlViewModel : APrintControlViewModel
 			scale = Math.Min(
 				(printSize.Width - contentMargin.Left - contentMargin.Right) / bounds.Width,
 				(printSize.Height - contentMargin.Top - contentMargin.Bottom) / bounds.Height);
-			Scale = scale;
+			_scale = scale;
 			ScaleRatio = scale.ToString("G4", CultureInfo.CurrentCulture);
 		}
 		ReloadPreview(scale, margin, PageOrientation, CurrentPaper);
 	}
 
-	public void ReloadPreview(double scale, Thickness margin, PageOrientation pageOrientation, PaperSize paperSize)
+	private void ReloadPreview(double scale, Thickness margin, PageOrientation pageOrientation, PaperSize paperSize)
 	{
 		try
 		{
-			ReloadingPreview = true;
-			ShowWaitScreen();
 			Size printSize = GetPrintSize(paperSize, pageOrientation);
-			CreatePaginator(GetScaledVisual(scale), margin, printSize);
-			var paginator = (VisualPaginator)Paginator;
+			var paginator = new VisualPaginator(GetScaledVisual(scale), printSize, margin);
 			paginator.Initialize(IsMarkPageNumbers);
-			PagesAcross = paginator.HorizontalPageCount;
-			ApproaxNumberOfPages = MaxCopies = paginator.PageCount;
-			DisplayPagePreviewsAll(paginator);
+			Paginator = paginator;
+			ApproaxNumberOfPages = paginator.PageCount;
+			DisplayPagePreviewsAll(paginator, paginator.HorizontalPageCount);
 		}
 		catch (Exception)
 		{
 			Paginator = null;
 			ApproaxNumberOfPages = 0;
-			PrintControlView.GetPagePreviewContainer().Children.Clear();
-		}
-		finally
-		{
-			ReloadingPreview = false;
-			WaitScreen.Hide();
+			ClearPagePreviews();
 		}
 	}
 
@@ -204,53 +132,19 @@ public sealed class PrintControlViewModel : APrintControlViewModel
 			? new Size(height, width) : new Size(width, height);
 	}
 
-	private void ShowWaitScreen()
-	{
-		if (FullScreenPrintWindow != null)
-		{
-			WaitScreen.Show("Loading...");
-		}
-	}
-
-	private void CreatePaginator(DrawingVisual visual, Thickness margin, Size printSize)
-	{
-		Paginator = new VisualPaginator(visual, printSize, margin);
-	}
-
-	public void ShowPrintPreview()
-	{
-		if (FullScreenPrintWindow != null)
-		{
-			FullScreenPrintWindow.Content = null;
-		}
-		CreatePrintPreviewWindow();
-		Loading = true;
-		IsSetPrintingOptionsEnabled = false;
-		IsCancelPrintingOptionsEnabled = false;
-		if (FullScreenPrintWindow != null)
-		{
-			FullScreenPrintWindow.ShowDialog();
-		}
-		ApplicationExtention.MainWindow = null;
-	}
-
-	private void ExecuteFitToPaper(object parameter)
-	{
-		_fitToPaper = true;
-		ReloadPreview();
-	}
-
-	private void ExecuteFitToScaleRatio(object parameter)
+	private async void ExecuteFitToScaleRatio()
 	{
 		if (!TryParseScale(ScaleRatio, CultureInfo.CurrentCulture, out double scale))
 		{
-			ScaleRatio = Scale.ToString("G4", CultureInfo.CurrentCulture);
+			ScaleRatio = _scale.ToString("G4", CultureInfo.CurrentCulture);
 			return;
 		}
-		_fitToPaper = false;
-		Scale = scale;
-		OldScale = scale;
-		ReloadPreview();
+
+		await UpdatePreviewAsync(() =>
+		{
+			_fitToPaper = false;
+			_scale = scale;
+		});
 	}
 
 	public static bool TryParseScale(string input, CultureInfo culture, out double scale)

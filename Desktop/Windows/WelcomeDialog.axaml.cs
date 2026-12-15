@@ -1,9 +1,10 @@
 using System.Diagnostics;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using System.Windows.Forms;
 using SteelsCAM.CadCam;
 using SteelsCAM.Data;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.Desktop;
 
@@ -33,11 +34,11 @@ public partial class WelcomeDialog : Window
 		string helpFilePath = Common.GetHelpFilePath();
 		if (System.IO.File.Exists(helpFilePath))
 		{
-			Help.ShowHelp(null, helpFilePath);
+			Process.Start(new ProcessStartInfo(helpFilePath) { UseShellExecute = true });
 		}
 		else
 		{
-			Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("MainWindow.TutorialsUnavailable"), "Not Available", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(null, SteelsCAM.Localization.LocalizedText.Get("MainWindow.TutorialsUnavailable"), "Not Available", MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		}
 	}
 }

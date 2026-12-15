@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base:UcDrawingPropertyInputControlBase x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.UcSplinePropertyInputControl"
+    xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:base="using:SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base"
+    xmlns:input="using:SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls"
+    xmlns:converters="using:SteelsCAM.CadCam.Converters"
+    xmlns:icons="using:SteelsCAM.Appearance"
+    x:CompileBindings="False" Loaded="UcDrawingInputControlBase_Loaded">
+  <UserControl.Resources>
+    <converters:RoundDoubleToThreePrecisionConverter x:Key="roundToPrecisionConverter" />
+  </UserControl.Resources>
+  <Border Classes="drawing-input-border">
+    <Grid Margin="3">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource ControlPointIndex}" Classes="drawing-input-label" IsVisible="{Binding #cbControlPointIndex.IsVisible}" />
+      <ComboBox Name="cbControlPointIndex" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" MinHeight="24" Margin="3" HorizontalContentAlignment="Right" SelectedIndex="{Binding Path=InputParameter.Select, Mode=TwoWay}" />
+      <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource ControlPoint}" Classes="drawing-input-label" IsVisible="{Binding #txtControlPointX.IsVisible}" />
+      <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtControlPointX" Grid.Row="1" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=InputParameter.X, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource roundToPrecisionConverter}}" />
+      <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtControlPointY" Grid.Row="1" Grid.Column="2" TextAlignment="Left" Text="{Binding Path=InputParameter.Y, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource roundToPrecisionConverter}}" />
+      <input:UcButtonsControl x:Name="ucButtonsControl" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="0 5 0 0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+    </Grid>
+  </Border>
+</base:UcDrawingPropertyInputControlBase>

@@ -1,6 +1,6 @@
 using System;
 using System.Globalization;
-using System.Windows.Data;
+using Avalonia.Data.Converters;
 
 namespace SteelsCAM.CadCam.Converters;
 
@@ -8,7 +8,8 @@ public class DoubleToStringConverter : IValueConverter
 {
 	public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
 	{
-		return method_1(value);
+		var formatted = method_1(value);
+		return formatted is double number ? number.ToString(culture) : formatted;
 	}
 
 	public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

@@ -564,13 +564,13 @@ public partial class ESSIImportExport : Interface0
 				if (essiHeaderDetail_0.SheetWidth.HasValue && essiHeaderDetail_0.SheetHeight.HasValue)
 				{
 					SheetHelper.SetCanvasSize(wpfcamCanvas_0, essiHeaderDetail_0.SheetWidth.Value, essiHeaderDetail_0.SheetHeight.Value);
-					wpfcamCanvas_0.SetSizeOfCanvas(new Size(essiHeaderDetail_0.SheetWidth.Value, essiHeaderDetail_0.SheetHeight.Value));
+					wpfcamCanvas_0.SetSizeOfCanvas(new SizeF(essiHeaderDetail_0.SheetWidth.Value, essiHeaderDetail_0.SheetHeight.Value));
 				}
 				else
 				{
 					RectangleF fullBoundingRectangle = RectangleHelper.GetFullBoundingRectangle(((IEnumerable<IDrawObject>)list_3).ToList());
 					SheetHelper.SetCanvasSize(wpfcamCanvas_0, fullBoundingRectangle.Width, fullBoundingRectangle.Height);
-					wpfcamCanvas_0.SetSizeOfCanvas(new Size(fullBoundingRectangle.Width, fullBoundingRectangle.Height));
+					wpfcamCanvas_0.SetSizeOfCanvas(new SizeF(fullBoundingRectangle.Width, fullBoundingRectangle.Height));
 				}
 				if (!string.IsNullOrEmpty(essiHeaderDetail_0.MaterialName))
 				{
@@ -609,7 +609,7 @@ public partial class ESSIImportExport : Interface0
 			{
 				RectangleF fullBoundingRectangle2 = RectangleHelper.GetFullBoundingRectangle(((IEnumerable<IDrawObject>)list_3).ToList());
 				SheetHelper.SetCanvasSize(wpfcamCanvas_0, fullBoundingRectangle2.Width, fullBoundingRectangle2.Height);
-				wpfcamCanvas_0.SetSizeOfCanvas(new Size(fullBoundingRectangle2.Width, fullBoundingRectangle2.Height));
+				wpfcamCanvas_0.SetSizeOfCanvas(new SizeF(fullBoundingRectangle2.Width, fullBoundingRectangle2.Height));
 			}
 			wpfcamCanvas_0.ToolPath.Clear();
 			wpfcamCanvas_0.DeselectShapes();

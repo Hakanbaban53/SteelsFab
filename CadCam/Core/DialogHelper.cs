@@ -70,14 +70,7 @@ public partial class DialogHelper
 			WinForms.MessageBoxIcon.Error => CommonEnums.MessageBoxIcon.Error,
 			_ => CommonEnums.MessageBoxIcon.None
 		};
-		var dialog = new FrmMessageBoxExtended(text, title, dialogButtons.Value, dialogIcon);
-		ApplyDialogResources(dialog);
-		if (owner.IsVisible)
-			ShowOwnedAvaloniaDialog(owner, dialog);
-		else
-			ShowAvaloniaDialog(null, dialog);
-
-		return dialog.Outcome switch
+		return ShowMessage(owner, text, title, dialogButtons.Value, dialogIcon) switch
 		{
 			CommonEnums.MessageBoxResult.Ok => WinForms.DialogResult.OK,
 			CommonEnums.MessageBoxResult.Yes => WinForms.DialogResult.Yes,
@@ -91,15 +84,6 @@ public partial class DialogHelper
 	{
 		var dialog = new FolderSelectionDialog(title, initialDirectory, allowNewFolder);
 		return dialog.ShowDialog<string>(owner);
-	}
-
-	internal static void ShowWpfDialog(Avalonia.Controls.Window owner, System.Windows.Window dialog)
-	{
-		dialog.Owner = null;
-		new System.Windows.Interop.WindowInteropHelper(dialog).Owner = owner.TryGetPlatformHandle().Handle;
-		dialog.ShowDialog();
-		if (owner.IsVisible)
-			owner.Activate();
 	}
 
 	public static void ShowAvaloniaDialog(System.Windows.Window owner, Avalonia.Controls.Window dialog)
@@ -152,24 +136,6 @@ public partial class DialogHelper
 			window.Closed += (_, _) => owner.Closed -= CloseWindow;
 		}
 		window.Show();
-	}
-
-	internal static void ShowOwnedAvaloniaDialog(Avalonia.Controls.Window owner, Avalonia.Controls.Window dialog)
-	{
-		var frame = new DispatcherFrame();
-		void EndFrameOnClose(object sender, EventArgs e) => frame.Continue = false;
-		dialog.Closed += EndFrameOnClose;
-		try
-		{
-			var completion = dialog.ShowDialog(owner);
-			if (!completion.IsCompleted)
-				Dispatcher.UIThread.PushFrame(frame);
-			completion.GetAwaiter().GetResult();
-		}
-		finally
-		{
-			dialog.Closed -= EndFrameOnClose;
-		}
 	}
 
 	private static nint AttachAvaloniaOwner(System.Windows.Window owner, Avalonia.Controls.Window window)

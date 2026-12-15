@@ -1,11 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Forms;
-using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
@@ -84,8 +82,6 @@ public class GeneratePDFCommand : BaseCommand
 	private bool bool_4;
 
 	[CompilerGenerated]
-	private static Func<IPartInfo, bool> func_0;
-
 	public string ExportDirectory
 	{
 		[CompilerGenerated]
@@ -169,61 +165,6 @@ public class GeneratePDFCommand : BaseCommand
 	public GeneratePDFCommand(bool bool_5)
 	{
 		ExportToExcel = bool_5;
-	}
-
-	private void method_0()
-	{
-		Configuration configuration = Configuration.GetConfiguration();
-		PdfExportSettings pdfExportSettings = configuration.PdfExportSettings;
-		FrmPdfExportSettingsDialog frmPdfExportSettingsDialog = new FrmPdfExportSettingsDialog(camCanvas.GetCurrentCamShapes(), camCanvas.DataModel.InformerDrawingObjects, camCanvas.ToolPath, camCanvas.RemnantShape, new SizeF(camCanvas.Width, camCanvas.Height), camCanvas.PartsCollection.Where((IPartInfo ipartInfo_0) => ipartInfo_0 is SinglePartInfo).ToList(), pdfExportSettings);
-		if (frmPdfExportSettingsDialog.ShowDialog() != true)
-		{
-			return;
-		}
-		pdfExportSettings = (configuration.PdfExportSettings = frmPdfExportSettingsDialog.viewModel.PdfExportSettings);
-		Configuration.Save(configuration);
-		camCanvas.NewDrawingObject = null;
-		camCanvas.MCommandHelper.HandleCancelMove();
-		string text = string.Empty;
-		if (frmPdfExportSettingsDialog.viewModel.ExportToExcel)
-		{
-			text = Path.Combine(ExportDirectory, ExportFileNameOnly + ".xlsx");
-		}
-		else if (!IsQuickExport)
-		{
-			SaveFileDialog saveFileDialog = new SaveFileDialog();
-			saveFileDialog.Filter = "PDF Files .pdf|*.PDF";
-			using SaveFileDialog saveFileDialog2 = saveFileDialog;
-			if (saveFileDialog2.ShowDialog() != DialogResult.OK)
-			{
-				return;
-			}
-			text = saveFileDialog2.FileName;
-		}
-		else
-		{
-			text = Path.Combine(ExportDirectory, ExportFileNameOnly + ".PDF");
-		}
-		Path.GetDirectoryName(text);
-		List<string> list = new List<string>();
-		for (int num = 0; num < camCanvas.MultiSheetFileNames.Count; num++)
-		{
-			list.Add(text);
-		}
-		List<string> list_ = list;
-		camCanvas.DataModel.RemoveSelectedObjects();
-		camCanvas.SetFitToScreen();
-		string name = camCanvas.SelectedPanel.Name;
-		bool flag = ReportHelper.CreateSheetReport(name, text, camCanvas, list_, pdfExportSettings, configuration.ExcelExportSettings, frmPdfExportSettingsDialog.viewModel.ExportToExcel);
-		Window parentWindow = WPFCommon.GetParentWindow(CurrentCanvas);
-		if (flag)
-		{
-			Common.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
-		}
-		else
-		{
-			Common.ShowMessage(parentWindow, CommonFunction.GetUIMessage("OPERATION_FAILED"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
-		}
 	}
 
 	private void method_1()
@@ -341,11 +282,5 @@ public class GeneratePDFCommand : BaseCommand
 		GenerateESSICommand generateESSICommand = new GenerateESSICommand();
 		generateESSICommand.CurrentCanvas = camCanvas;
 		generateESSICommand.GenerateEssiCodeAsPerV6OrV7(string_2);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_0(IPartInfo ipartInfo_0)
-	{
-		return ipartInfo_0 is SinglePartInfo;
 	}
 }

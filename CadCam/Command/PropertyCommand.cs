@@ -132,7 +132,6 @@ public class PropertyCommand : BaseCommand
 				enumerable = enumerable.Except(list);
 			}
 			FrmPropertyDialogV2 frmPropertyDialogV = new FrmPropertyDialogV2(CurrentCanvas as WPFCadCanvas, enumerable);
-			frmPropertyDialogV.Owner = GetParentWindow();
 			FrmPropertyDialogV2 frmPropertyDialogV2 = frmPropertyDialogV;
 			if (!ShowPropertyDialog(frmPropertyDialogV2))
 			{
@@ -166,9 +165,8 @@ public class PropertyCommand : BaseCommand
 			return;
 		}
 		FrmPropertyDialog frmPropertyDialog = new FrmPropertyDialog(propertyInputControl);
-		frmPropertyDialog.Owner = GetParentWindow();
-		FrmPropertyDialog frmPropertyDialog2 = frmPropertyDialog;
-		if (!frmPropertyDialog2.ShowDialog().Value)
+		DialogHelper.ShowAvaloniaDialog(null, frmPropertyDialog);
+		if (!frmPropertyDialog.Accepted)
 		{
 			return;
 		}
@@ -223,7 +221,7 @@ public class PropertyCommand : BaseCommand
 			return false;
 		}
 		bool value;
-		if (!(value = frmPropertyDialogV2_0.ShowDialog().Value))
+		if (!(value = frmPropertyDialogV2_0.ShowModal()))
 		{
 			if (!frmPropertyDialogV2_0.IsHidden)
 			{

@@ -17,9 +17,6 @@ using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SteelsCAM.Localization;
-using DialogResult = System.Windows.Forms.DialogResult;
-using MessageBoxButtons = System.Windows.Forms.MessageBoxButtons;
-using MessageBoxIcon = System.Windows.Forms.MessageBoxIcon;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Parts;
@@ -28,6 +25,9 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
 using SteelsCAM.DrawingGeometry;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.Desktop;
 
@@ -487,17 +487,17 @@ public partial class AddPart : Window
 
 		public void method_0()
 		{
-			switch (DialogHelper.ShowMessage(addPart_0, CommonFunction.GetUIMessage("CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation))
+			switch (DialogHelper.ShowMessage(addPart_0, CommonFunction.GetUIMessage("CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning))
 			{
 			default:
 				bool_0 = false;
 				break;
-			case System.Windows.Forms.DialogResult.Yes:
+			case MessageBoxResult.Yes:
 				addPart_0.DxfToEditInCad = string_0;
 				addPart_0.IsEditShape = true;
 				addPart_0.Hide();
 				break;
-			case System.Windows.Forms.DialogResult.No:
+			case MessageBoxResult.No:
 				bool_0 = true;
 				break;
 			}
@@ -1201,7 +1201,7 @@ public partial class AddPart : Window
 	{
 		if (observableCollection_0.IsNullOrEmpty())
 		{
-			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("ADD_FILE"), CommonFunction.GetUIMessage("ADD_FILE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("ADD_FILE"), CommonFunction.GetUIMessage("ADD_FILE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			return;
 		}
 		if (!bool_4)
@@ -1262,7 +1262,7 @@ public partial class AddPart : Window
 				{
 					SetBusy(false);
 				});
-				DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("ADD_FILE"), CommonFunction.GetUIMessage("ADD_FILE"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("ADD_FILE"), CommonFunction.GetUIMessage("ADD_FILE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 				bool_3 = false;
 			}
 			return;
@@ -1280,17 +1280,12 @@ public partial class AddPart : Window
 	private void btnAddShapesFromGallery_Click(object sender, RoutedEventArgs e)
 	{
 		MyGallery myGallery = new MyGallery(CommonEnums.eMyGalleryMode.OpenFromCAM);
-		DialogHelper.ShowWpfDialog(this, myGallery);
+		DialogHelper.ShowOwnedAvaloniaDialog(this, myGallery);
 		if (!myGallery.IsPerformOperation)
 		{
 			return;
 		}
-		List<string> selectedShapesFileNames = myGallery.SelectedShapesFileNames;
-		if (selectedShapesFileNames == null)
-		{
-			return;
-		}
-		foreach (string item in selectedShapesFileNames)
+		foreach (string item in myGallery.SelectedShapesFileNames)
 		{
 			method_27(PathOfFileToEdit = item, bool_9: true);
 			if (IsEditShape)
@@ -1346,7 +1341,7 @@ public partial class AddPart : Window
 		if (files.Any(path => !File.Exists(path) || !FileManager.HasSupportedExtension(path, types)))
 		{
 			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("INVALID_OPERATION"), Title,
-				MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 			return;
 		}
 		string directory = Path.GetDirectoryName(files[0]);
@@ -1513,7 +1508,7 @@ public partial class AddPart : Window
 						int_0++;
 						continue;
 					}
-					DialogHelper.ShowMessage(this, "FILE_NOT_FOUND", "SELECT_SHAPE", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+					DialogHelper.ShowMessage(this, "FILE_NOT_FOUND", "SELECT_SHAPE", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 					return;
 				}
 				IOrderedEnumerable<CAMShapeTool> orderedEnumerable = list.OrderByDescending((CAMShapeTool camshapeTool_0) => camshapeTool_0.BoundingArea);
@@ -1538,11 +1533,11 @@ public partial class AddPart : Window
 				Configuration.ReadAndUpdateLastJobConfig();
 				return;
 			}
-			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 		catch (Exception)
 		{
-			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 	}
 
@@ -1618,7 +1613,7 @@ public partial class AddPart : Window
 						num++;
 						continue;
 					}
-					DialogHelper.ShowMessage(this, "FILE_NOT_FOUND", "SELECT_SHAPE", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+					DialogHelper.ShowMessage(this, "FILE_NOT_FOUND", "SELECT_SHAPE", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 					return;
 				}
 				IOrderedEnumerable<CAMShapeTool> orderedEnumerable = list.OrderByDescending((CAMShapeTool camshapeTool_0) => camshapeTool_0.CurrentLocation, new RectangleAreaComparer());
@@ -1642,18 +1637,18 @@ public partial class AddPart : Window
 				Configuration.ReadAndUpdateLastJobConfig();
 				return;
 			}
-			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 		catch (Exception)
 		{
-			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 	}
 
 	private bool method_18(List<NestingShape> list_2)
 	{
 		method_51(list_2);
-		if (!IsAddPart && list_2 != null && list_2.Count > 0 && DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("LoadPrevioiusNestedJob"), CommonFunction.GetUIMessage("Loading"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == System.Windows.Forms.DialogResult.Yes)
+		if (!IsAddPart && list_2 != null && list_2.Count > 0 && DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("LoadPrevioiusNestedJob"), CommonFunction.GetUIMessage("Loading"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == MessageBoxResult.Yes)
 		{
 			method_52();
 			method_33(list_2);
@@ -1675,7 +1670,7 @@ public partial class AddPart : Window
 		if (smethod_9(list_) && !bool_5)
 		{
 			method_51(list_);
-			if (DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("LoadPrevioiusNestingShapes"), CommonFunction.GetUIMessage("Loading"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == System.Windows.Forms.DialogResult.Yes)
+			if (DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("LoadPrevioiusNestingShapes"), CommonFunction.GetUIMessage("Loading"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == MessageBoxResult.Yes)
 			{
 				smethod_3(ref list_);
 				method_33(list_);
@@ -2420,7 +2415,7 @@ public partial class AddPart : Window
 				{
 					Dispatcher.UIThread.Invoke(() =>
 					{
-						DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("File_Already_Added"), "", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+						DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("File_Already_Added"), "", MessageBoxButtons.Ok, MessageBoxIcon.Information);
 					});
 				}
 				return true;
@@ -2446,7 +2441,7 @@ public partial class AddPart : Window
 		{
 			RunOnUIThread(() =>
 			{
-				DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("Offset_Failure_Warning"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("Offset_Failure_Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			});
 			return false;
 		}
@@ -2624,17 +2619,17 @@ public partial class AddPart : Window
 		bool bool_0 = false;
 		Dispatcher.UIThread.Invoke(() =>
 		{
-			switch (DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation))
+			switch (DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning))
 			{
 			default:
 				bool_0 = false;
 				break;
-			case System.Windows.Forms.DialogResult.Yes:
+			case MessageBoxResult.Yes:
 				DxfToEditInCad = string_3;
 				IsEditShape = true;
 				Hide();
 				break;
-			case System.Windows.Forms.DialogResult.No:
+			case MessageBoxResult.No:
 				bool_0 = true;
 				break;
 			}
@@ -2648,8 +2643,8 @@ public partial class AddPart : Window
 		{
 			RunOnUIThread(() =>
 			{
-				DialogResult dialogResult = DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-				if (dialogResult == System.Windows.Forms.DialogResult.Yes)
+				MessageBoxResult dialogResult = DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+				if (dialogResult == MessageBoxResult.Yes)
 				{
 					IsEditShape = true;
 					Hide();
@@ -3325,13 +3320,13 @@ public partial class AddPart : Window
 	[CompilerGenerated]
 	private void method_73()
 	{
-		DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("File_Already_Added"), "", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+		DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("File_Already_Added"), "", MessageBoxButtons.Ok, MessageBoxIcon.Information);
 	}
 
 	[CompilerGenerated]
 	private void method_74()
 	{
-		DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("Offset_Failure_Warning"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+		DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("Offset_Failure_Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 	}
 
 	[CompilerGenerated]
@@ -3343,8 +3338,8 @@ public partial class AddPart : Window
 	[CompilerGenerated]
 	private void method_76()
 	{
-		DialogResult dialogResult = DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-		if (dialogResult == System.Windows.Forms.DialogResult.Yes)
+		MessageBoxResult dialogResult = DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+		if (dialogResult == MessageBoxResult.Yes)
 		{
 			IsEditShape = true;
 			Hide();

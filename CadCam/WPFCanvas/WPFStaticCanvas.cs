@@ -52,20 +52,6 @@ public class WPFStaticCanvas : ICanvas
 		return result;
 	}
 
-	internal static BitmapSource ToWpfBitmap(Avalonia.Media.Imaging.Bitmap bitmap)
-	{
-		if (bitmap == null)
-			return null;
-		using var pixels = new Avalonia.Media.Imaging.WriteableBitmap(bitmap.PixelSize, bitmap.Dpi,
-			Avalonia.Platform.PixelFormat.Bgra8888, Avalonia.Platform.AlphaFormat.Premul);
-		using var buffer = pixels.Lock();
-		bitmap.CopyPixels(buffer);
-		var result = BitmapSource.Create(buffer.Size.Width, buffer.Size.Height, buffer.Dpi.X, buffer.Dpi.Y,
-			PixelFormats.Pbgra32, null, buffer.Address, checked(buffer.RowBytes * buffer.Size.Height), buffer.RowBytes);
-		result.Freeze();
-		return result;
-	}
-
 	[CompilerGenerated]
 	private sealed class Class2312
 	{

@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
-using System.Windows.Data;
+using Avalonia.Data;
+using Avalonia.Data.Converters;
 
 namespace SteelsCAM.CadCam.Converters;
 
@@ -8,11 +9,12 @@ public class RoundDoubleToThreePrecisionConverter : IValueConverter
 {
 	public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
 	{
-		return System.Convert.ToDouble(value).RoundToThreePrecision();
+		return System.Convert.ToDouble(value, culture).RoundToThreePrecision().ToString(culture);
 	}
 
 	public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
 	{
-		return value;
+		return double.TryParse(value as string, NumberStyles.Float, culture, out double number) && double.IsFinite(number)
+			? number : BindingOperations.DoNothing;
 	}
 }

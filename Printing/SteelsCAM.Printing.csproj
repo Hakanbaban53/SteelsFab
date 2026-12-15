@@ -14,10 +14,7 @@
     <RootNamespace />
   </PropertyGroup>
   <ItemGroup>
-    <Page Remove="Controls\WaitScreen\WaitScreenView.xaml" />
-    <Page Remove="Views\PrintControlView.xaml" />
-    <Page Include="Controls\WaitScreen\WaitScreenView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controls/waitscreen/waitscreenview.xaml" />
-    <Page Include="Views\PrintControlView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/printcontrolview.xaml" />
+    <PackageReference Include="Avalonia" Version="12.2.1" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Localization\SteelsCAM.Localization.csproj" />

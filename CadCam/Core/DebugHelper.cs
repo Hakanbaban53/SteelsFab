@@ -121,7 +121,7 @@ public class DebugHelper
 			}
 		}
 		CCAImportExport cCAImportExport = new CCAImportExport();
-		string fileName = Path.Combine(Common.MyGallery_Path, string_0);
+		string fileName = Path.Combine(Directory.CreateDirectory(ApplicationExtensions.MyGalleryDirectory()).FullName, string_0);
 		cCAImportExport.Save(list, fileName);
 	}
 

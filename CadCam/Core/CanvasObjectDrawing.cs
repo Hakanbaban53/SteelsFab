@@ -25,7 +25,7 @@ internal static class CanvasObjectDrawing
 		return drawing;
 	}
 
-	internal static void Draw(DrawingContext context, IDrawObject item, IPen pen)
+	internal static void Draw(DrawingContext context, IDrawObject item, IPen pen, bool fillCamParts = true)
 	{
 		switch (item)
 		{
@@ -33,7 +33,7 @@ internal static class CanvasObjectDrawing
 				image.DrawRaster(context, rotate: false);
 				return;
 			case CAMShapeTool cam:
-				DrawCamPart(context, cam, pen);
+				DrawCamPart(context, cam, pen, fillCamParts);
 				return;
 			case DimensionToolV7 dimension:
 				foreach (var component in dimension.DimensionParameter.DimensionObjects ?? [])
@@ -87,11 +87,11 @@ internal static class CanvasObjectDrawing
 			if (children == null)
 				return;
 			foreach (var child in children)
-				Draw(context, child, pen);
+				Draw(context, child, pen, fillCamParts);
 		}
 	}
 
-	private static void DrawCamPart(DrawingContext context, CAMShapeTool part, IPen pen)
+	private static void DrawCamPart(DrawingContext context, CAMShapeTool part, IPen pen, bool fillCamParts)
 	{
 		if (part.CAMShapeParam.ClosedShapeOuterLayer != null)
 		{
@@ -103,7 +103,7 @@ internal static class CanvasObjectDrawing
 			}
 			else
 			{
-				var fill = CamGeometry.PartBrush(new Dictionary<string, IBrush>(), part.DrawingFillColor);
+				var fill = fillCamParts ? CamGeometry.PartBrush(new Dictionary<string, IBrush>(), part.DrawingFillColor) : null;
 				DrawGeometry(context, part, fill, pen);
 			}
 		}
@@ -213,7 +213,7 @@ internal static class CanvasObjectDrawing
 	}
 
 	internal static RenderTargetBitmap RenderPreview(List<IDrawObject> objects, int width, int height,
-		CancellationToken cancellationToken = default, bool screen = false, bool operationColors = false)
+		CancellationToken cancellationToken = default, bool screen = false, bool operationColors = false, bool fillCamParts = true)
 	{
 		if (width <= 0 || height <= 0 || cancellationToken.IsCancellationRequested)
 			return null;
@@ -248,7 +248,7 @@ internal static class CanvasObjectDrawing
 						_ when item is DimensionToolV7 => colors.DimensionColor,
 						_ => colors.DrawingColor,
 					};
-					Draw(context, item, new Pen(colors.GetBrush(ink), 1 / scale));
+					Draw(context, item, new Pen(colors.GetBrush(ink), 1 / scale), fillCamParts);
 				}
 			}
 			if (!cancellationToken.IsCancellationRequested)

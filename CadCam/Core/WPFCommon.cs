@@ -399,8 +399,6 @@ public class WPFCommon
 
 	public static Color DefaultNodePointBackColor = Colors.Blue;
 
-	public static string MyGallery_Path = Path.GetDirectoryName(Assembly.GetEntryAssembly().Location) + Path.DirectorySeparatorChar + "MyGallery" + Path.DirectorySeparatorChar;
-
 	[CompilerGenerated]
 	private static Func<System.Windows.Controls.Control, bool> func_0;
 

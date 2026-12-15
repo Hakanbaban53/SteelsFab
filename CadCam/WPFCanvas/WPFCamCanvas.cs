@@ -163,7 +163,7 @@ public class WPFCamCanvas : WPFCommonCanvas
 				});
 			}
 			wpfcamCanvas_0.StockSheetId = stockSheetInfo_0.StockSheetInfoId;
-			wpfcamCanvas_0.SetSizeOfCanvas(new Size(configuration_0.SheetWidth, configuration_0.SheetHeight));
+			wpfcamCanvas_0.SetSizeOfCanvas(new SizeF(configuration_0.SheetWidth, configuration_0.SheetHeight));
 			wpfcamCanvas_0.CurrentSheetReplicateCount = 1;
 		}
 
@@ -803,7 +803,7 @@ public class WPFCamCanvas : WPFCommonCanvas
 		Height = double_2;
 		Width = double_1;
 		RenderSize = new Size(double_1, double_2);
-		SetSizeOfCanvas(new Size(double_1, double_2));
+		SetSizeOfCanvas(new SizeF(double_1, double_2));
 		SetCommand(CommonEnums.eCommandType.Select);
 		Configuration configuration = Configuration.GetConfiguration();
 		bool_6 = configuration.RoundESSI;
@@ -827,7 +827,7 @@ public class WPFCamCanvas : WPFCommonCanvas
 		Height = double_2;
 		Width = double_1;
 		RenderSize = new Size(double_1, double_2);
-		MCanvasSize = new Size(double_1, double_2);
+		MCanvasSize = new SizeF(double_1, double_2);
 		SetCommand(CommonEnums.eCommandType.Select);
 		Configuration configuration = Configuration.GetConfiguration();
 		bool_6 = configuration.RoundESSI;
@@ -1385,9 +1385,9 @@ public class WPFCamCanvas : WPFCommonCanvas
 	{
 	}
 
-	public new void SetSizeOfCanvas(Size size_0)
+	public new void SetSizeOfCanvas(SizeF size_0)
 	{
-		MCanvasSize = size_0;
+		base.SetSizeOfCanvas(size_0);
 		Height = size_0.Height;
 		Width = size_0.Width;
 		Configuration configuration = Configuration.GetConfiguration();
@@ -1404,7 +1404,7 @@ public class WPFCamCanvas : WPFCommonCanvas
 	public override void UpdateConfiguration()
 	{
 		ObjConfiguration = Configuration.GetConfiguration();
-		SetSizeOfCanvas(new Size(ObjConfiguration.SheetWidth, ObjConfiguration.SheetHeight));
+		SetSizeOfCanvas(new SizeF(ObjConfiguration.SheetWidth, ObjConfiguration.SheetHeight));
 		DoInvalidate();
 	}
 
@@ -1722,7 +1722,7 @@ public class WPFCamCanvas : WPFCommonCanvas
 				});
 			}
 			StockSheetId = stockSheetInfo_0.StockSheetInfoId;
-			SetSizeOfCanvas(new Size(configuration_0.SheetWidth, configuration_0.SheetHeight));
+			SetSizeOfCanvas(new SizeF(configuration_0.SheetWidth, configuration_0.SheetHeight));
 			CurrentSheetReplicateCount = 1;
 		});
 	}

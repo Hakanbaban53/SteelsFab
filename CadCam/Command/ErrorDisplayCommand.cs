@@ -7,7 +7,7 @@ using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFCustomControlsLib.BusyIndicator.Implementation;
+using SteelsCAM.CadCam.Directx2D;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -657,7 +657,7 @@ public class ErrorDisplayCommand : BaseCommand
 
 	private double double_2 = 0.01;
 
-	private BusyIndicator busyIndicator_0;
+	private IBusyIndicator busyIndicator_0;
 
 	private CommandEnums.ErrorDisplayCommandType errorDisplayCommandType_0;
 
@@ -760,7 +760,7 @@ public class ErrorDisplayCommand : BaseCommand
 		}
 	}
 
-	public ErrorDisplayCommand(BusyIndicator busyIndicator_1, CommandEnums.ErrorDisplayCommandType errorDisplayCommandType_1, double double_4)
+	public ErrorDisplayCommand(IBusyIndicator busyIndicator_1, CommandEnums.ErrorDisplayCommandType errorDisplayCommandType_1, double double_4)
 	{
 		busyIndicator_0 = busyIndicator_1;
 		errorDisplayCommandType_0 = errorDisplayCommandType_1;

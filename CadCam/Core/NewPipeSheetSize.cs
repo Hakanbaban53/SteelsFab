@@ -1,6 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
-using System.Windows;
+using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam;
 
@@ -48,8 +48,10 @@ public class NewPipeSheetSize
 		}
 	}
 
-	public Size GetSize()
+	public SizeF GetSize()
 	{
-		return new Size(Width, Height);
+		ArgumentOutOfRangeException.ThrowIfNegative(Width);
+		ArgumentOutOfRangeException.ThrowIfNegative(Height);
+		return new SizeF(Width, Height);
 	}
 }

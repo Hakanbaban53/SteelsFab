@@ -8,7 +8,7 @@ using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFCustomControlsLib.BusyIndicator.Implementation;
+using SteelsCAM.CadCam.Directx2D;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -166,7 +166,7 @@ public class ConvertToArcsCommand : BaseCommand
 
 	private NestingTaskContext nestingTaskContext_0;
 
-	private BusyIndicator busyIndicator_0;
+	private IBusyIndicator busyIndicator_0;
 
 	private int int_0;
 
@@ -264,7 +264,7 @@ public class ConvertToArcsCommand : BaseCommand
 
 	public int NodesCount => int_1;
 
-	public ConvertToArcsCommand(BusyIndicator busyIndicator_1)
+	public ConvertToArcsCommand(IBusyIndicator busyIndicator_1)
 	{
 		busyIndicator_0 = busyIndicator_1;
 		Tolerance = 0.1;

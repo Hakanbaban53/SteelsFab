@@ -256,11 +256,6 @@ public static partial class TypeExtensions
 		}).ToList();
 	}
 
-	public static System.Windows.Size ToWindowSizeStruct(this SizeF sizeF_0)
-	{
-		return new System.Windows.Size(sizeF_0.Width, sizeF_0.Height);
-	}
-
 	public static void WriteGcodeLine(this StreamWriter streamWriter_0, string string_0)
 	{
 		streamWriter_0.WriteLine(string_0);

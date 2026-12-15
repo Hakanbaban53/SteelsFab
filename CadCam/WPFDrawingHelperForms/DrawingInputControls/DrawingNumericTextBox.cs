@@ -24,9 +24,11 @@ public sealed class DrawingNumericTextBox : TextBox
 
 	public bool IsInputNonZeroPositiveOnly { get; set; }
 	public bool IsInputPositiveOnly { get; set; }
+	public bool RestoreInvalidOnBlur { get; set; }
 	public double MinValue { get; set; } = double.NaN;
 	public double MaxValue { get; set; } = double.NaN;
 	public NumericTextBoxType TextBoxType { get; set; }
+	private string previousText;
 
 	public DrawingNumericTextBox()
 	{
@@ -62,7 +64,16 @@ public sealed class DrawingNumericTextBox : TextBox
 
 	protected override void OnLostFocus(FocusChangedEventArgs e)
 	{
-		if (string.IsNullOrEmpty(Text))
+		if (RestoreInvalidOnBlur)
+		{
+			if (!double.TryParse(Text, out double number) || !double.IsFinite(number)
+				|| !NumericTextValidation.IsValid(Text, TextBoxType, IsInputPositiveOnly, IsInputNonZeroPositiveOnly)
+				|| !IsWithinRange(Text))
+			{
+				SetCurrentValue(TextProperty, previousText);
+			}
+		}
+		else if (string.IsNullOrEmpty(Text))
 			SetCurrentValue(TextProperty, IsInputNonZeroPositiveOnly ? "1" : "0");
 		base.OnLostFocus(e);
 	}
@@ -70,6 +81,7 @@ public sealed class DrawingNumericTextBox : TextBox
 	protected override void OnGotFocus(FocusChangedEventArgs e)
 	{
 		base.OnGotFocus(e);
+		previousText = Text;
 		SelectAll();
 	}
 

@@ -316,7 +316,7 @@ public class AlignDimensionCommand : DimensionBaseCommand
 			return false;
 		}
 		bool value;
-		if (!(value = propertyDialog.ShowDialog().Value))
+		if (!(value = propertyDialog.ShowModal()))
 		{
 			if (!propertyDialog.IsHidden)
 			{

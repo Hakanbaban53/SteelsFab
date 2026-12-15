@@ -50,7 +50,6 @@
 
   <PropertyGroup>
     <UsesCadLibs Condition="'$(TargetFramework)' != 'net11.0' And '$(MSBuildProjectName)' == 'SteelsCAM.CadCam'">true</UsesCadLibs>
-    <UsesExtLibs Condition="'$(TargetFramework)' != 'net11.0' And ('$(MSBuildProjectName)' == 'SteelsCAM.CadCam' Or '$(MSBuildProjectName)' == 'SteelsCAM.Desktop')">true</UsesExtLibs>
     <UsesPrintLibs Condition="'$(MSBuildProjectName)' == 'SteelsCAM.Printing'">true</UsesPrintLibs>
   </PropertyGroup>
 
@@ -79,13 +78,7 @@
     <PackageReference Include="protobuf-net" Version="2.4.9" />
   </ItemGroup>
 
-  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows' And ('$(MSBuildProjectName)' == 'SteelsCAM.CadCam' Or '$(MSBuildProjectName)' == 'SteelsCAM.Desktop')">
-    <PackageReference Include="Fluent.Ribbon" Version="11.0.2" />
-  </ItemGroup>
   <ItemGroup Condition="'$(UsesCadLibs)' == 'true'">
-    <Page Include="$(MSBuildThisFileDirectory)Assets\RibbonThemes\*.xaml" Link="RibbonThemes\%(Filename)%(Extension)" />
-    <Page Include="$(MSBuildThisFileDirectory)Assets\Appearance\Controls.xaml" Link="Appearance\Controls.xaml" />
-    <Resource Include="$(MSBuildThisFileDirectory)Assets\Icons\Vector\*.svg" LogicalName="CommandIcons/%(Filename)%(Extension)" />
     <Resource Include="$(MSBuildThisFileDirectory)Assets\Icons\Cursors\Direct2D\Rotate32x32.png" LogicalName="cursors/rotate32x32.png" />
     <EmbeddedResource Include="$(CommandIconNotices)" LogicalName="ThirdPartyNotices.md" />
   </ItemGroup>
@@ -93,10 +86,6 @@
     <Compile Include="$(MSBuildThisFileDirectory)Assets\Appearance\*.cs" Link="Appearance\%(Filename)%(Extension)" />
   </ItemGroup>
 
-  <ItemGroup Condition="'$(UsesExtLibs)' == 'true'">
-    <PackageReference Include="DotNetProjects.Extended.Wpf.Toolkit" Version="5.0.129" />
-    <PackageReference Include="DotNetProjects.WpfToolkit.Input" Version="6.1.94" />
-  </ItemGroup>
 
   <ItemGroup Condition="'$(UsesPrintLibs)' == 'true'">
       <PackageReference Include="Prism.Core" Version="9.0.537" PrivateAssets="compile" />

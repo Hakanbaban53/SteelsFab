@@ -1281,8 +1281,6 @@ public static class Common
 
 	public static Color DefaultDimensionColor = Colors.DarkMagenta;
 
-	public static string MyGallery_Path = "";
-
 	public static double[] DTORXArray = new double[360]
 	{
 		1.0, 0.999847695156391, 0.999390827019096, 0.998629534754574, 0.997564050259824, 0.996194698091746, 0.994521895368273, 0.992546151641322, 0.99026806874157, 0.987688340595138,
@@ -1400,7 +1398,7 @@ public static class Common
 
 		DialogResult Show() => NativeDialogs.Show(GetDialogOwner(window_0), string_1, string_2, messageBoxButtons_0, messageBoxIcon_0);
 
-		return System.Windows.Application.Current?.Dispatcher.CheckAccess() == true ? ExecuteShowMessageBox(Show) : Show();
+		return Avalonia.Threading.Dispatcher.UIThread.CheckAccess() ? ExecuteShowMessageBox(Show) : Show();
 	}
 
 	public static DialogResult ShowMessage(string string_1, string string_2, MessageBoxButtons messageBoxButtons_0, MessageBoxIcon messageBoxIcon_0) =>
@@ -1474,8 +1472,8 @@ public static class Common
 		CommonEnums.eLanguare currentLanguage = Configuration.GetConfiguration().CurrentLanguage;
 		if (CommonEnums.eLanguare.Turkey == currentLanguage)
 		{
-			return Path.Combine(Path.GetDirectoryName(System.Windows.Forms.Application.ExecutablePath), "Help\\Guide.tr-TR.html");
+			return Path.Combine(AppContext.BaseDirectory, "Help", "Guide.tr-TR.html");
 		}
-		return Path.Combine(Path.GetDirectoryName(System.Windows.Forms.Application.ExecutablePath), "Help\\Guide.html");
+		return Path.Combine(AppContext.BaseDirectory, "Help", "Guide.html");
 	}
 }

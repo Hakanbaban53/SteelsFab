@@ -1,571 +1,230 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Drawing.Printing;
 using System.Linq;
 using System.Printing;
-using System.Threading;
-using System.Timers;
-using System.Windows;
-using System.Windows.Controls;
+using System.Threading.Tasks;
 using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Interop;
-using System.Windows.Media;
-using System.Windows.Shapes;
-using System.Windows.Threading;
-using SteelsCAM.Printing.Controls.WaitScreen;
-using SteelsCAM.Printing.Extensions;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.Threading;
+using Prism.Commands;
+using Prism.Mvvm;
+using SteelsCAM.Localization;
 using SteelsCAM.Printing.Utils;
 using SteelsCAM.Printing.Views;
-using Prism.Commands;
 
 namespace SteelsCAM.Printing.ViewModels;
 
-public abstract class APrintControlViewModel : AViewModel, IViewModel
+public abstract class APrintControlViewModel : BindableBase
 {
-	internal IntPtr PreviewOwnerHandle { get; set; }
-
-	private const bool IsShown = false;
+	private Window _previewWindow;
+	private IReadOnlyList<PrintQueue> _printers;
+	private PrintQueue _currentPrinter;
+	private IList<PaperSize> _paperSizes;
+	private PaperSize _currentPaper;
+	private PageOrientation _pageOrientation = PageOrientation.Portrait;
+	private bool _isMarkPageNumbers = true;
+	private bool _hasPrinterError;
+	private bool _isPrinting;
+	private bool _isLoadingPrinterOptions;
+	private bool _isLoadingPreview;
+	private int _pageCount;
+	private readonly List<Bitmap> _previewBitmaps = [];
 
 	protected DocumentPaginator Paginator;
-
-	protected bool ScaleCanceling;
-
-	public static readonly DependencyProperty IsPotraitProperty = DependencyProperty.Register("IsPotrait", typeof(bool), typeof(APrintControlViewModel), new FrameworkPropertyMetadata(false, OnDependencyPropertyChanged));
-
-	public static readonly DependencyProperty IsLandscapeProperty = DependencyProperty.Register("IsLandscape", typeof(bool), typeof(APrintControlViewModel), new FrameworkPropertyMetadata(false, OnDependencyPropertyChanged));
-
-	public static readonly DependencyProperty IsAdvancedPrintingOptionOpenProperty = DependencyProperty.Register("IsAdvancedPrintingOptionOpen", typeof(bool), typeof(APrintControlViewModel), new FrameworkPropertyMetadata(false, OnDependencyPropertyChanged));
-
-	public static readonly DependencyProperty IsMarkPageNumbersProperty = DependencyProperty.Register("IsMarkPageNumbers", typeof(bool), typeof(APrintControlViewModel), new FrameworkPropertyMetadata(OnDependencyPropertyChanged));
-
-	public static readonly DependencyProperty PageOrientationProperty = DependencyProperty.Register("PageOrientation", typeof(PageOrientation), typeof(APrintControlViewModel), new FrameworkPropertyMetadata(PageOrientation.Portrait, OnDependencyPropertyChanged));
-
-	public static readonly DependencyProperty PageOrientationStringProperty = DependencyProperty.Register("PageOrientationString", typeof(string), typeof(APrintControlViewModel), new FrameworkPropertyMetadata(OnDependencyPropertyChanged));
-
-	public static readonly DependencyProperty ApproaxNumberOfPagesProperty = DependencyProperty.Register("ApproaxNumberOfPages", typeof(int), typeof(APrintControlViewModel), new FrameworkPropertyMetadata(OnDependencyPropertyChanged));
-
-	public static readonly DependencyProperty PrintCopyCountProperty = DependencyProperty.Register("PrintCopyCount", typeof(int), typeof(APrintControlViewModel), new FrameworkPropertyMetadata(1, OnDependencyPropertyChanged));
-
-	public static readonly DependencyProperty PaperSizesProperty = DependencyProperty.Register("PaperSizes", typeof(IList<PaperSize>), typeof(APrintControlViewModel), new FrameworkPropertyMetadata(OnDependencyPropertyChanged));
-
-	public static readonly DependencyProperty CurrentPaperProperty = DependencyProperty.Register("CurrentPaper", typeof(PaperSize), typeof(APrintControlViewModel), new FrameworkPropertyMetadata(OnDependencyPropertyChanged));
-
-	public static readonly DependencyProperty DefaultPaperSizeProperty = DependencyProperty.Register("DefaultPaperSize", typeof(PaperSize), typeof(APrintControlViewModel), new FrameworkPropertyMetadata(OnDependencyPropertyChanged));
-
-	public static readonly DependencyProperty CurrentPrinterNameProperty = DependencyProperty.Register("CurrentPrinterName", typeof(string), typeof(APrintControlViewModel), new FrameworkPropertyMetadata(OnDependencyPropertyChanged));
-
-	public static readonly DependencyProperty CurrentPrinterProperty = DependencyProperty.Register("CurrentPrinter", typeof(PrintQueue), typeof(APrintControlViewModel), new FrameworkPropertyMetadata(OnDependencyPropertyChanged));
-
-	public static readonly DependencyProperty PrintersProperty = DependencyProperty.Register("Printers", typeof(PrintQueueCollection), typeof(APrintControlViewModel), new FrameworkPropertyMetadata(OnDependencyPropertyChanged));
-
-	public static readonly DependencyProperty PagesAcrossProperty = DependencyProperty.Register("PagesAcross", typeof(int), typeof(APrintControlViewModel), new FrameworkPropertyMetadata(OnDependencyPropertyChanged));
-
-	public static readonly DependencyProperty NumberOfPagesProperty = DependencyProperty.Register("NumberOfPages", typeof(int), typeof(APrintControlViewModel), new FrameworkPropertyMetadata(OnDependencyPropertyChanged));
-
-	public static readonly DependencyProperty IsPrintingOptionsOpenProperty = DependencyProperty.Register("IsPrintingOptionsOpen", typeof(bool), typeof(APrintControlViewModel));
-
-	public static readonly DependencyProperty IsCancelPrintingOptionsEnabledProperty = DependencyProperty.Register("IsCancelPrintingOptionsEnabled", typeof(bool), typeof(APrintControlViewModel));
-
-	public static readonly DependencyProperty IsSetPrintingOptionsEnabledProperty = DependencyProperty.Register("IsSetPrintingOptionsEnabled", typeof(bool), typeof(APrintControlViewModel));
-
-	public static readonly DependencyProperty CanScaleProperty = DependencyProperty.Register("CanScale", typeof(bool), typeof(APrintControlViewModel), new FrameworkPropertyMetadata(true));
-
-	private static readonly DependencyPropertyKey IsPrintingPropertyKey =
-		DependencyProperty.RegisterReadOnly(nameof(IsPrinting), typeof(bool), typeof(APrintControlViewModel), new PropertyMetadata(false));
-
-	public static readonly DependencyProperty IsPrintingProperty = IsPrintingPropertyKey.DependencyProperty;
-
-	public static readonly DependencyProperty PrinterErrorVisibilityProperty = DependencyProperty.Register("PrinterErrorVisibility", typeof(Visibility), typeof(APrintControlViewModel), new FrameworkPropertyMetadata(Visibility.Collapsed));
-
-	public static readonly DependencyProperty PageMarginProperty = DependencyProperty.Register("PageMargin", typeof(Thickness), typeof(APrintControlViewModel), new FrameworkPropertyMetadata(new Thickness(0.0, 0.0, 0.0, 0.0), OnDependencyPropertyChanged));
-
-	public int MaxCopies;
-
-	private bool _applyingPrinterOptions;
-
-	private bool IsMarkPageNumbersChanged;
-
-	private bool IsPageOrientationChanged;
-
-	private bool IsPrintCopyCountChanged;
-
-	private bool IsCurrentPaperChanged;
-
-	private bool IsCurrentPrinterChanged;
-
-	private bool IsCurrentPrinterNameChanged;
-
-	private bool IsPageMarginChanged;
-
-	public Window FullScreenPrintWindow;
-
-	private PrintingOptions _oldPrintingOptions;
-
-	private PrintingOptions _newPrintingOptions;
-
-	private bool _settingOptions;
-
-	public bool Loading;
-
-	public bool ReloadingPreview;
-
-	private Dispatcher _dispatcher;
-
-	private System.Timers.Timer _hideTimer;
-
-	protected PrintControlView PrintControlView;
-
-	protected bool ShowAllPages = true;
-
+	protected PrintControlView PrintControlView { get; }
 	protected readonly PrintUtility PrintUtility = new();
 
-	protected IWaitScreenViewModel WaitScreen { get; }
-
-	public double OldScale { get; set; }
-
-	public bool IsPrinting
+	public IReadOnlyList<PrintQueue> Printers
 	{
-		get => (bool)GetValue(IsPrintingProperty);
-		private set => SetValue(IsPrintingPropertyKey, value);
+		get => _printers;
+		private set => SetProperty(ref _printers, value);
 	}
 
-	public Visibility PrinterErrorVisibility
+	public PrintQueue CurrentPrinter
 	{
-		get
+		get => _currentPrinter;
+		private set
 		{
-			return (Visibility)GetValue(PrinterErrorVisibilityProperty);
-		}
-		set
-		{
-			SetValue(PrinterErrorVisibilityProperty, value);
-		}
-	}
-
-	public bool CanScale
-	{
-		get
-		{
-			return (bool)GetValue(CanScaleProperty);
-		}
-		set
-		{
-			SetValue(CanScaleProperty, value);
-		}
-	}
-
-	public bool IsPotrait
-	{
-		get
-		{
-			return (bool)GetValue(IsPotraitProperty);
-		}
-		set
-		{
-			SetValue(IsPotraitProperty, value);
-		}
-	}
-
-	public bool IsLandscape
-	{
-		get
-		{
-			return (bool)GetValue(IsLandscapeProperty);
-		}
-		set
-		{
-			SetValue(IsLandscapeProperty, value);
-		}
-	}
-
-	public bool IsAdvancedPrintingOptionOpen
-	{
-		get
-		{
-			return (bool)GetValue(IsAdvancedPrintingOptionOpenProperty);
-		}
-		set
-		{
-			SetValue(IsAdvancedPrintingOptionOpenProperty, value);
-		}
-	}
-
-	public bool IsMarkPageNumbers
-	{
-		get
-		{
-			return (bool)GetValue(IsMarkPageNumbersProperty);
-		}
-		set
-		{
-			SetValue(IsMarkPageNumbersProperty, value);
-		}
-	}
-
-	public bool IsPrintingOptionsOpen
-	{
-		get
-		{
-			return (bool)GetValue(IsPrintingOptionsOpenProperty);
-		}
-		set
-		{
-			SetValue(IsPrintingOptionsOpenProperty, value);
-		}
-	}
-
-	public bool IsCancelPrintingOptionsEnabled
-	{
-		get
-		{
-			return (bool)GetValue(IsCancelPrintingOptionsEnabledProperty);
-		}
-		set
-		{
-			SetValue(IsCancelPrintingOptionsEnabledProperty, value);
-		}
-	}
-
-	public bool IsSetPrintingOptionsEnabled
-	{
-		get
-		{
-			return (bool)GetValue(IsSetPrintingOptionsEnabledProperty);
-		}
-		set
-		{
-			SetValue(IsSetPrintingOptionsEnabledProperty, value);
-		}
-	}
-
-	public string PageOrientationString
-	{
-		get
-		{
-			return (string)GetValue(PageOrientationStringProperty);
-		}
-		set
-		{
-			SetValue(PageOrientationStringProperty, value);
-		}
-	}
-
-	public PageOrientation PageOrientation
-	{
-		get
-		{
-			return (PageOrientation)GetValue(PageOrientationProperty);
-		}
-		set
-		{
-			SetValue(PageOrientationProperty, value);
-			PageOrientationString = ViewAsPrintControl.DescribeOrientation(PageOrientation);
-		}
-	}
-
-	public int ApproaxNumberOfPages
-	{
-		get
-		{
-			return (int)GetValue(ApproaxNumberOfPagesProperty);
-		}
-		set
-		{
-			SetValue(ApproaxNumberOfPagesProperty, value);
-		}
-	}
-
-	public int PrintCopyCount
-	{
-		get
-		{
-			return (int)GetValue(PrintCopyCountProperty);
-		}
-		set
-		{
-			SetValue(PrintCopyCountProperty, value);
+			if (SetProperty(ref _currentPrinter, value))
+				RaisePropertyChanged(nameof(CanPrint));
 		}
 	}
 
 	public IList<PaperSize> PaperSizes
 	{
-		get
-		{
-			return (IList<PaperSize>)GetValue(PaperSizesProperty);
-		}
-		set
-		{
-			SetValue(PaperSizesProperty, value);
-		}
+		get => _paperSizes;
+		private set => SetProperty(ref _paperSizes, value);
 	}
 
 	public PaperSize CurrentPaper
 	{
-		get
-		{
-			return (PaperSize)GetValue(CurrentPaperProperty);
-		}
-		set
-		{
-			SetValue(CurrentPaperProperty, value);
-		}
+		get => _currentPaper;
+		private set => SetProperty(ref _currentPaper, value);
 	}
 
-	public PaperSize DefaultPaperSize
+	public PageOrientation PageOrientation
 	{
-		get
-		{
-			return (PaperSize)GetValue(DefaultPaperSizeProperty);
-		}
-		set
-		{
-			SetValue(DefaultPaperSizeProperty, value);
-		}
+		get => _pageOrientation;
+		private set => SetProperty(ref _pageOrientation, value);
 	}
 
-	public string CurrentPrinterName
+	public bool IsMarkPageNumbers
 	{
-		get
-		{
-			return (string)GetValue(CurrentPrinterNameProperty);
-		}
-		set
-		{
-			SetValue(CurrentPrinterNameProperty, value);
-		}
+		get => _isMarkPageNumbers;
+		set => SetProperty(ref _isMarkPageNumbers, value);
 	}
 
-	public PrintQueue CurrentPrinter
+	public bool HasPrinterError
 	{
-		get
-		{
-			return (PrintQueue)GetValue(CurrentPrinterProperty);
-		}
-		set
-		{
-			SetValue(CurrentPrinterProperty, value);
-		}
+		get => _hasPrinterError;
+		private set => SetProperty(ref _hasPrinterError, value);
 	}
 
-	public PrintQueueCollection Printers
+	public int ApproaxNumberOfPages
 	{
-		get
+		get => _pageCount;
+		protected set
 		{
-			return (PrintQueueCollection)GetValue(PrintersProperty);
-		}
-		set
-		{
-			SetValue(PrintersProperty, value);
-		}
-	}
-
-	public int PagesAcross
-	{
-		get
-		{
-			return (int)GetValue(PagesAcrossProperty);
-		}
-		set
-		{
-			SetValue(PagesAcrossProperty, value);
-		}
-	}
-
-	public int NumberOfPages
-	{
-		get
-		{
-			return (int)GetValue(NumberOfPagesProperty);
-		}
-		set
-		{
-			SetValue(NumberOfPagesProperty, value);
-		}
-	}
-
-	public Thickness PageMargin
-	{
-		get
-		{
-			return (Thickness)GetValue(PageMarginProperty);
-		}
-		set
-		{
-			SetValue(PageMarginProperty, value);
-		}
-	}
-
-	public ICommand PrintDocumentCommand { get; set; }
-
-	public ICommand PrintSetupCommand { get; set; }
-
-	public ICommand CancelPrintCommand { get; set; }
-
-	public ICommand PageOrientationCommand { get; set; }
-
-	public ICommand SetPrintingOptionsCommand { get; set; }
-
-	public ICommand CancelPrintingOptionsCommand { get; set; }
-
-	public ICommand MarkPageNumbersCommand { get; set; }
-
-	public ICommand AllPagesCommand { get; set; }
-
-	public ICommand ActualPageSizeCommand { get; set; }
-
-	private static void OnDependencyPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
-	{
-		APrintControlViewModel aPrintControlViewModel = (APrintControlViewModel)d;
-		if (aPrintControlViewModel._applyingPrinterOptions)
-		{
-			return;
-		}
-		if (!aPrintControlViewModel._settingOptions)
-		{
-			switch (e.Property.Name)
+			if (SetProperty(ref _pageCount, value))
 			{
-			case "IsMarkPageNumbers":
-				aPrintControlViewModel.PrintOptionsSetterIsEnable(isEnabled: true);
-				if (e.OldValue != null && !aPrintControlViewModel.IsMarkPageNumbersChanged)
-				{
-					aPrintControlViewModel.IsMarkPageNumbersChanged = true;
-					aPrintControlViewModel._oldPrintingOptions.IsMarkPageNumbers = (bool)e.OldValue;
-				}
-				aPrintControlViewModel._newPrintingOptions.IsMarkPageNumbers = (bool)e.NewValue;
-				break;
-			case "PageOrientation":
-				aPrintControlViewModel.PrintOptionsSetterIsEnable(isEnabled: true);
-				if (e.OldValue != null && !aPrintControlViewModel.IsPageOrientationChanged)
-				{
-					aPrintControlViewModel.IsPageOrientationChanged = true;
-					aPrintControlViewModel._oldPrintingOptions.PageOrientation = (PageOrientation)e.OldValue;
-				}
-				aPrintControlViewModel._newPrintingOptions.PageOrientation = (PageOrientation)e.NewValue;
-				break;
-			case "CurrentPaper":
-				aPrintControlViewModel.PrintOptionsSetterIsEnable(isEnabled: true);
-				if (e.OldValue != null && !aPrintControlViewModel.IsCurrentPaperChanged)
-				{
-					aPrintControlViewModel.IsCurrentPaperChanged = true;
-					aPrintControlViewModel._oldPrintingOptions.CurrentPaper = (PaperSize)e.OldValue;
-				}
-				aPrintControlViewModel._newPrintingOptions.CurrentPaper = (PaperSize)e.NewValue;
-				break;
-			case "PrintCopyCount":
-				aPrintControlViewModel.PrintOptionsSetterIsEnable(isEnabled: true);
-				if (e.OldValue != null && !aPrintControlViewModel.IsPrintCopyCountChanged)
-				{
-					aPrintControlViewModel.IsPrintCopyCountChanged = true;
-					aPrintControlViewModel._oldPrintingOptions.PrintCopyCount = (int)e.OldValue;
-				}
-				aPrintControlViewModel._newPrintingOptions.PrintCopyCount = (int)e.NewValue;
-				break;
-			case "CurrentPrinter":
-				if (e.NewValue == null)
-				{
-					break;
-				}
-				aPrintControlViewModel.PrintOptionsSetterIsEnable(isEnabled: true);
-				try
-				{
-					if (e.OldValue != null && !aPrintControlViewModel.IsCurrentPrinterChanged)
-					{
-						aPrintControlViewModel.IsCurrentPrinterChanged = true;
-						aPrintControlViewModel._oldPrintingOptions.CurrentPrinter = (PrintQueue)e.OldValue;
-					}
-					aPrintControlViewModel.FetchSetting();
-					aPrintControlViewModel._newPrintingOptions.CurrentPrinter = (PrintQueue)e.NewValue;
-					aPrintControlViewModel.SetPrintError(isError: false);
-					break;
-				}
-				catch (Exception)
-				{
-					aPrintControlViewModel.SetPrintError(isError: true);
-					break;
-				}
-			case "CurrentPrinterName":
-				aPrintControlViewModel.PrintOptionsSetterIsEnable(isEnabled: true);
-				if (e.OldValue != null && !aPrintControlViewModel.IsCurrentPrinterNameChanged)
-				{
-					aPrintControlViewModel.IsCurrentPrinterNameChanged = true;
-					aPrintControlViewModel._oldPrintingOptions.CurrentPrinterName = (string)e.OldValue;
-				}
-				aPrintControlViewModel._newPrintingOptions.CurrentPrinterName = (string)e.NewValue;
-				break;
-			case "PageMargin":
-				aPrintControlViewModel.PrintOptionsSetterIsEnable(isEnabled: true);
-				if (e.OldValue != null && !aPrintControlViewModel.IsPageMarginChanged)
-				{
-					aPrintControlViewModel.IsPageMarginChanged = true;
-					aPrintControlViewModel._oldPrintingOptions.CurrentPageMargin = (Thickness)e.OldValue;
-				}
-				aPrintControlViewModel._newPrintingOptions.CurrentPageMargin = (Thickness)e.NewValue;
-				aPrintControlViewModel.PrintUtility.SetPageMargin(aPrintControlViewModel.CurrentPrinterName, aPrintControlViewModel.PageMargin);
-				break;
-			}
-		}
-		else if (e.Property.Name == "CurrentPrinter" && e.NewValue is PrintQueue)
-		{
-			try
-			{
-				aPrintControlViewModel.FetchSetting();
-				aPrintControlViewModel.SetPrintError(isError: false);
-			}
-			catch (Exception)
-			{
-				aPrintControlViewModel.SetPrintError(isError: true);
+				RaisePropertyChanged(nameof(PageCountLabel));
+				RaisePropertyChanged(nameof(CanPrint));
 			}
 		}
 	}
 
-	private void SetPrintError(bool isError)
+	public string PageCountLabel => LocalizedText.Get(ApproaxNumberOfPages == 1 ? "PrintPreview.SinglePage" : "PrintPreview.Pages");
+
+	public bool IsPrinting
 	{
-		if (isError)
-		{
-			PrinterErrorVisibility = Visibility.Visible;
-			((PrintControlView)View).EnablePrintingOptionsSet(isEnabled: false);
-			((PrintControlView)View).PrintingOptionsWaitCurtainVisibility(isVisible: false);
-		}
-		else
-		{
-			PrinterErrorVisibility = Visibility.Hidden;
-			((PrintControlView)View).EnablePrintingOptionsSet(isEnabled: true);
-		}
+		get => _isPrinting;
+		private set => SetBusyProperty(ref _isPrinting, value, nameof(IsPrinting));
 	}
 
-	public virtual void HandlePropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+	public bool IsLoadingPrinterOptions
 	{
+		get => _isLoadingPrinterOptions;
+		private set => SetBusyProperty(ref _isLoadingPrinterOptions, value, nameof(IsLoadingPrinterOptions));
 	}
+
+	public bool IsLoadingPreview
+	{
+		get => _isLoadingPreview;
+		private set => SetBusyProperty(ref _isLoadingPreview, value, nameof(IsLoadingPreview));
+	}
+
+	public bool IsBusy => IsPrinting || IsLoadingPrinterOptions || IsLoadingPreview;
+	public bool CanPrint => !IsBusy && CurrentPrinter != null && ApproaxNumberOfPages > 0;
+
+	public ICommand PrintDocumentCommand { get; }
+	public ICommand CancelPrintCommand { get; }
+	public ICommand MarkPageNumbersCommand { get; }
+	public ICommand ActualPageSizeCommand { get; }
 
 	protected APrintControlViewModel(PrintControlView view)
-		: base(view)
 	{
 		PrintControlView = view;
-		PrintControlView.Loaded += PrintControlViewLoaded;
-		_oldPrintingOptions = new PrintingOptions();
-		_newPrintingOptions = new PrintingOptions();
-		WaitScreen = new WaitScreenViewModel(new WaitScreenView());
-		CancelPrintCommand = new DelegateCommand<object>(ExecuteCancelPrint);
-		PrintDocumentCommand = new DelegateCommand<object>(ExecutePrint);
-		PageOrientationCommand = new DelegateCommand<object>(ExecutePageOrientation);
-		SetPrintingOptionsCommand = new DelegateCommand<object>(ExecuteSetPrintingOptions);
-		CancelPrintingOptionsCommand = new DelegateCommand<object>(ExecuteCancelPrintingOptions);
-		MarkPageNumbersCommand = new DelegateCommand<object>(ExecuteMarkPageNumbers);
-		AllPagesCommand = new DelegateCommand<object>(ExecuteAllPages);
-		ActualPageSizeCommand = new DelegateCommand<object>(ExecuteActualPageSizeCommand);
+		CancelPrintCommand = new DelegateCommand(() => _previewWindow?.Close());
+		PrintDocumentCommand = new DelegateCommand(ExecutePrint);
+		MarkPageNumbersCommand = new DelegateCommand(async () => await UpdatePreviewAsync());
+		ActualPageSizeCommand = new DelegateCommand(async () => await UpdatePreviewAsync(ResetScale));
 	}
 
-	internal void ApplyPrinterOptions(PrintQueue printer, PaperSize paper = null, PageOrientation? orientation = null)
+	private void SetBusyProperty(ref bool field, bool value, string property)
 	{
-		if (_applyingPrinterOptions || printer == null)
+		if (SetProperty(ref field, value, property))
 		{
-			return;
+			RaisePropertyChanged(nameof(IsBusy));
+			RaisePropertyChanged(nameof(CanPrint));
 		}
+	}
 
-		_applyingPrinterOptions = true;
+	public Window CreatePrintPreviewWindow()
+	{
+		PrintControlView.ViewModel = this;
+		_previewWindow = new Window
+		{
+			Title = PrintControlView.PreviewLabel,
+			Content = PrintControlView,
+			Width = 1160,
+			Height = 740,
+			MinWidth = 700,
+			MinHeight = 480,
+			WindowStartupLocation = WindowStartupLocation.CenterOwner,
+			ShowInTaskbar = false
+		};
+		_previewWindow.Opened += async (_, _) => await UpdatePreviewAsync(InitializeProperties);
+		_previewWindow.Closing += (_, e) => e.Cancel = IsBusy;
+		_previewWindow.Closed += (_, _) => ClearPagePreviews();
+		return _previewWindow;
+	}
+
+	protected abstract void ResetScale();
+	protected abstract void ReloadPreview();
+
+	protected async Task UpdatePreviewAsync(Action update = null)
+	{
+		if (IsBusy)
+			return;
+
+		IsLoadingPreview = true;
 		try
 		{
+			await Dispatcher.Yield(DispatcherPriority.Background);
+			update?.Invoke();
+			ReloadPreview();
+		}
+		finally
+		{
+			IsLoadingPreview = false;
+		}
+	}
+
+	private void InitializeProperties()
+	{
+		ResetScale();
+		try
+		{
+			var printers = PrintUtility.GetPrinters().ToList();
+			PrintQueue defaultPrinter = PrintUtility.GetDefaultPrintQueue(string.Empty);
+			if (defaultPrinter != null && printers.All(printer => printer.FullName != defaultPrinter.FullName))
+				printers.Add(defaultPrinter);
+
+			Printers = printers;
+			PrintQueue printer = printers.FirstOrDefault(queue => queue.FullName == defaultPrinter?.FullName)
+				?? printers.FirstOrDefault();
+			if (printer != null)
+			{
+				var ticket = PrintUtility.GetUserPrintTicket(printer.FullName) ?? printer.UserPrintTicket;
+				SetPrinterProperties(printer, ticket);
+				HasPrinterError = false;
+				return;
+			}
+		}
+		catch (Exception)
+		{
+			// The preview is still available when a printer or its saved settings cannot be opened.
+		}
+
+		HasPrinterError = true;
+		CurrentPaper ??= new PaperSize("A4", 827, 1169);
+		PaperSizes ??= new[] { CurrentPaper };
+	}
+
+	internal async Task ApplyPrinterOptions(PrintQueue printer, PaperSize paper = null, PageOrientation? orientation = null)
+	{
+		if (IsBusy || printer == null)
+			return;
+
+		IsLoadingPrinterOptions = true;
+		try
+		{
+			await Dispatcher.Yield(DispatcherPriority.Background);
 			bool printerChanged = printer.FullName != CurrentPrinter?.FullName;
 			var ticket = printerChanged
 				? PrintUtility.GetUserPrintTicket(printer.FullName) ?? printer.UserPrintTicket
@@ -585,100 +244,29 @@ public abstract class APrintControlViewModel : AViewModel, IViewModel
 				ticket = printer.MergeAndValidatePrintTicket(ticket, changes).ValidatedPrintTicket;
 			}
 
-			var papers = PrintUtility.GetPaperSizes(printer.FullName);
-			printer.UserPrintTicket = ticket;
-			CurrentPrinter = printer;
-			CurrentPrinterName = printer.FullName;
-			PaperSizes = papers;
-			SetCurrentPaper(ticket.PageMediaSize);
-			SetPageOrientation(ticket.PageOrientation);
-			PrintCopyCount = ticket.CopyCount ?? 1;
-			ResetPrintingOptions();
-			SetPrintError(false);
+			SetPrinterProperties(printer, ticket);
+			HasPrinterError = false;
 			ReloadPreview();
 			PrintUtility.SaveUserPrintTicket(printer);
 		}
 		catch (Exception)
 		{
-			SetPrintError(true);
+			HasPrinterError = true;
 		}
 		finally
 		{
-			_applyingPrinterOptions = false;
+			IsLoadingPrinterOptions = false;
 		}
 	}
 
-	public void ExecutePageOrientation(object parameter)
+	private void SetPrinterProperties(PrintQueue printer, PrintTicket ticket)
 	{
-		PageOrientation = ((!(parameter.ToString() == "Portrait")) ? PageOrientation.Landscape : PageOrientation.Portrait);
-	}
-
-	protected virtual void ExecuteActualPageSizeCommand(object obj)
-	{
-		if (this is PrintControlViewModel)
-		{
-			(this as PrintControlViewModel).ResetScale();
-		}
-		ShowAllPages = false;
-		ReloadPreview();
-	}
-
-	public abstract void ReloadPreview();
-
-	public virtual void InitializeProperties()
-	{
-		try
-		{
-			Printers = PrintUtility.GetPrinters();
-			PrintQueue defaultPrintQueue = PrintUtility.GetDefaultPrintQueue(string.Empty);
-			IsMarkPageNumbers = true;
-			string defaultPrinterFullName = defaultPrintQueue.FullName;
-			bool flag = false;
-			foreach (PrintQueue printer in Printers)
-			{
-				if (printer.Name == defaultPrintQueue.Name)
-				{
-					flag = true;
-					break;
-				}
-			}
-			if (!flag)
-			{
-				Printers.Add(defaultPrintQueue);
-				PrintQueueCollection printers = Printers;
-				Printers = null;
-				Printers = printers;
-			}
-			CurrentPrinterName = defaultPrinterFullName;
-			CurrentPrinter = Printers.First((PrintQueue e) => e.FullName == defaultPrinterFullName);
-			PageMargin = PrintUtility.GetPageMargin(CurrentPrinterName);
-			PrintOptionsSetterIsEnable(isEnabled: false);
-			SetPrintError(isError: false);
-			PrintTicket userPrintTicket = PrintUtility.GetUserPrintTicket(CurrentPrinter.FullName);
-			if (userPrintTicket != null)
-			{
-				CurrentPrinter.UserPrintTicket = userPrintTicket;
-			}
-			SetCurrentPaper(CurrentPrinter.UserPrintTicket.PageMediaSize);
-			SetPageOrientation(CurrentPrinter.UserPrintTicket.PageOrientation);
-			ExecuteSetPrintingOptions(false);
-		}
-		catch (Exception)
-		{
-			SetPrintError(isError: true);
-			CurrentPaper ??= new PaperSize("A4", 827, 1169);
-		}
-	}
-
-	public virtual void ExecuteAllPages(object parameter)
-	{
-		ShowAllPages = true;
-		ViewAsPrintControl.SetPreviewFit(true);
-	}
-
-	private void SetPageOrientation(PageOrientation? orientation)
-	{
-		PageOrientation = orientation is PageOrientation.Landscape or PageOrientation.ReverseLandscape
+		var papers = PrintUtility.GetPaperSizes(printer.FullName);
+		printer.UserPrintTicket = ticket;
+		CurrentPrinter = printer;
+		PaperSizes = papers;
+		SetCurrentPaper(ticket.PageMediaSize);
+		PageOrientation = ticket.PageOrientation is PageOrientation.Landscape or PageOrientation.ReverseLandscape
 			? PageOrientation.Landscape : PageOrientation.Portrait;
 	}
 
@@ -688,142 +276,28 @@ public abstract class APrintControlViewModel : AViewModel, IViewModel
 		{
 			int paperWidth = (int)Math.Round(width * 100.0 / 96.0);
 			int paperHeight = (int)Math.Round(height * 100.0 / 96.0);
-			PaperSize paper = PaperSizes?.FirstOrDefault(p => p.Width == paperWidth && p.Height == paperHeight);
+			PaperSize paper = PaperSizes.FirstOrDefault(p => p.Width == paperWidth && p.Height == paperHeight);
 			if (paper == null)
 			{
-				paper = new PaperSize(media.PageMediaSizeName?.ToString() ?? ViewAsPrintControl.PaperSizeLabel, paperWidth, paperHeight);
-				PaperSizes = (PaperSizes ?? Array.Empty<PaperSize>()).Concat(new[] { paper }).ToList();
+				paper = new PaperSize(media.PageMediaSizeName?.ToString() ?? PrintControlView.PaperSizeLabel, paperWidth, paperHeight);
+				PaperSizes = PaperSizes.Concat(new[] { paper }).ToList();
 			}
 			CurrentPaper = paper;
 		}
 		else
 		{
-			CurrentPaper = PaperSizes?.FirstOrDefault();
+			CurrentPaper = PaperSizes.FirstOrDefault() ?? new PaperSize("A4", 827, 1169);
 		}
 	}
 
-	private PrintControlView ViewAsPrintControl => (PrintControlView)View;
-
-	public void ExecuteSetPrintingOptions(object parameter)
+	private async void ExecutePrint()
 	{
-		_settingOptions = true;
-		if (IsPrintCopyCountChanged)
-		{
-			PrintCopyCount = _newPrintingOptions.PrintCopyCount;
-			CurrentPrinter.UserPrintTicket.CopyCount = PrintCopyCount;
-		}
-		if (IsMarkPageNumbersChanged)
-		{
-			IsMarkPageNumbers = _newPrintingOptions.IsMarkPageNumbers;
-		}
-		if (IsPageOrientationChanged)
-		{
-			PageOrientation = _newPrintingOptions.PageOrientation;
-			SetupPrintOrientation(PageOrientation);
-		}
-		if (IsCurrentPaperChanged)
-		{
-			CurrentPaper = _newPrintingOptions.CurrentPaper;
-		}
-		if (IsPageMarginChanged)
-		{
-		}
-		if (CurrentPrinter != null && parameter is not bool)
-		{
-			PrintUtility.SaveUserPrintTicket(CurrentPrinter);
-		}
-		ResetPrintingOptions();
-		ReloadPreview();
-	}
-
-	public void ExecuteCancelPrintingOptions(object parameter)
-	{
-		_settingOptions = true;
-		if (IsPrintCopyCountChanged)
-		{
-			PrintCopyCount = _oldPrintingOptions.PrintCopyCount;
-		}
-		if (IsMarkPageNumbersChanged)
-		{
-			IsMarkPageNumbers = _oldPrintingOptions.IsMarkPageNumbers;
-		}
-		if (IsPageOrientationChanged)
-		{
-			PageOrientation = _oldPrintingOptions.PageOrientation;
-		}
-		if (IsCurrentPrinterChanged)
-		{
-			PaperSizes = _oldPrintingOptions.PaperSizes;
-			CurrentPrinter = _oldPrintingOptions.CurrentPrinter;
-			CurrentPrinterName = _oldPrintingOptions.CurrentPrinterName;
-			CurrentPaper = _oldPrintingOptions.CurrentPaper;
-		}
-		if (IsPageMarginChanged)
-		{
-		}
-		if (IsMarkPageNumbersChanged)
-		{
-			ResetPrintingOptions();
-		}
-		_settingOptions = false;
-	}
-
-	public void ResetPrintingOptions()
-	{
-		_settingOptions = true;
-		IsSetPrintingOptionsEnabled = false;
-		IsCancelPrintingOptionsEnabled = false;
-		IsAdvancedPrintingOptionOpen = false;
-		_oldPrintingOptions = new PrintingOptions();
-		_newPrintingOptions = new PrintingOptions();
-		IsMarkPageNumbersChanged = false;
-		IsPageOrientationChanged = false;
-		IsPrintCopyCountChanged = false;
-		IsCurrentPaperChanged = false;
-		IsCurrentPrinterChanged = false;
-		IsCurrentPrinterNameChanged = false;
-		_settingOptions = false;
-		PrintOptionsSetterIsEnable(isEnabled: false);
-		IsPageMarginChanged = false;
-		((PrintControlView)View).EnablePrintingOptionsSet(isEnabled: true);
-	}
-
-	private void PrintOptionsSetterIsEnable(bool isEnabled)
-	{
-		IsSetPrintingOptionsEnabled = isEnabled;
-		IsCancelPrintingOptionsEnabled = isEnabled;
-	}
-
-	public virtual void ExecuteMarkPageNumbers(object parameter)
-	{
-		ReloadPreview();
-	}
-
-	public void ExecuteCancelPrint(object parameter)
-	{
-		if (!IsPrinting)
-		{
-			FullScreenPrintWindow?.Close();
-		}
-	}
-
-	public virtual async void ExecutePrint(object parameter)
-	{
-		if (IsPrinting)
-		{
+		if (!CanPrint || Paginator is not { PageCount: > 0 } document)
 			return;
-		}
 
 		PrintQueue printer = CurrentPrinter;
-		DocumentPaginator document = Paginator;
-		if (printer == null || document == null || document.PageCount == 0)
-		{
-			PrinterErrorVisibility = Visibility.Visible;
-			return;
-		}
-
 		IsPrinting = true;
-		PrinterErrorVisibility = Visibility.Collapsed;
+		HasPrinterError = false;
 		try
 		{
 			var dialog = new System.Windows.Controls.PrintDialog
@@ -831,16 +305,16 @@ public abstract class APrintControlViewModel : AViewModel, IViewModel
 				PrintQueue = printer,
 				PrintTicket = printer.UserPrintTicket
 			};
-			await System.Windows.Threading.Dispatcher.Yield(DispatcherPriority.Background);
+			await Dispatcher.Yield(DispatcherPriority.Background);
 			dialog.PrintDocument(document, PrintControlView.PreviewLabel);
 		}
-		catch (PrintingCanceledException)
+		catch (System.Printing.PrintingCanceledException)
 		{
 			// The driver can cancel the job when its file dialog is dismissed.
 		}
 		catch (Exception)
 		{
-			PrinterErrorVisibility = Visibility.Visible;
+			HasPrinterError = true;
 		}
 		finally
 		{
@@ -848,200 +322,45 @@ public abstract class APrintControlViewModel : AViewModel, IViewModel
 		}
 	}
 
-	private void SetupPrintOrientation(PageOrientation orientation)
+	protected void ClearPagePreviews()
 	{
-		if (orientation == PageOrientation.Portrait)
-		{
-			CurrentPrinter.UserPrintTicket.PageOrientation = PageOrientation.Portrait;
-		}
-		else
-		{
-			CurrentPrinter.UserPrintTicket.PageOrientation = PageOrientation.Landscape;
-		}
+		PrintControlView.GetPagePreviewContainer().Children.Clear();
+		foreach (var bitmap in _previewBitmaps)
+			bitmap.Dispose();
+		_previewBitmaps.Clear();
 	}
 
-	public void CreatePrintPreviewWindow()
+	protected void DisplayPagePreviewsAll(DocumentPaginator paginator, int columns)
 	{
-		var owner = System.Windows.Application.Current.MainWindow;
-		FullScreenPrintWindow = new Window();
-		FullScreenPrintWindow.Activated += FullScreenPrintWindowActivated;
-		FullScreenPrintWindow.Closing += FullScreenPrintWindowClosing;
-		FullScreenPrintWindow.Title = ViewAsPrintControl.PreviewLabel;
-		FullScreenPrintWindow.MinWidth = 700.0;
-		FullScreenPrintWindow.MinHeight = 480.0;
-		FullScreenPrintWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
-		FullScreenPrintWindow.ShowInTaskbar = false;
-		FullScreenPrintWindow.WindowStyle = WindowStyle.SingleBorderWindow;
-		FullScreenPrintWindow.Width = 1160;
-		FullScreenPrintWindow.Height = 740;
-		if (PreviewOwnerHandle != IntPtr.Zero)
-			new WindowInteropHelper(FullScreenPrintWindow).Owner = PreviewOwnerHandle;
-		else if (owner?.IsVisible == true)
-			FullScreenPrintWindow.Owner = owner;
-		FullScreenPrintWindow.Content = View;
-		ApplicationExtention.MainWindow = FullScreenPrintWindow;
-	}
-
-	public virtual void FullScreenPrintWindowClosing(object sender, CancelEventArgs e)
-	{
-		if (IsPrinting)
-		{
-			e.Cancel = true;
-		}
-		else if (!ReloadingPreview)
-		{
-			IsAdvancedPrintingOptionOpen = false;
-		}
-	}
-
-	private void FullScreenPrintWindowActivated(object sender, EventArgs e)
-	{
-		if (Loading)
-		{
-			ApplicationExtention.MainWindow = FullScreenPrintWindow;
-		}
-	}
-
-	private void LoadDocument()
-	{
-		_settingOptions = true;
-		ReloadPreview();
-		Loading = false;
-		IsSetPrintingOptionsEnabled = false;
-		IsCancelPrintingOptionsEnabled = false;
-		_settingOptions = false;
-	}
-
-	public void ShowPrintOptionCurtain()
-	{
-		if (_dispatcher == null)
-		{
-			_dispatcher = System.Windows.Application.Current.Dispatcher;
-			_hideTimer = new System.Timers.Timer();
-			_hideTimer.Elapsed += HideTimerElapsed;
-			_hideTimer.Interval = 300.0;
-			_hideTimer.Enabled = false;
-		}
-		if (_dispatcher != null)
-		{
-			_dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(ShowUpdatingPaneHandler));
-			Block();
-		}
-	}
-
-	private static void Block()
-	{
-		if (System.Windows.Application.Current != null)
-		{
-			bool flag = true;
-			System.Windows.Application.Current.DoEvents();
-			Thread.Sleep(5);
-		}
-	}
-
-	private void ShowUpdatingPaneHandler()
-	{
-		try
-		{
-			bool flag = true;
-			((IPrintControlView)View).PrintingOptionsWaitCurtainVisibility(b: true);
-		}
-		catch
-		{
-		}
-	}
-
-	public void HidePrintOptionCurtain()
-	{
-		_hideTimer.Start();
-	}
-
-	private void HideTimerElapsed(object sender, ElapsedEventArgs e)
-	{
-		_hideTimer.Stop();
-		if (_dispatcher != null)
-		{
-			_dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(HideUpdatingPaneHandler));
-		}
-	}
-
-	private void HideUpdatingPaneHandler()
-	{
-		((IPrintControlView)View).PrintingOptionsWaitCurtainVisibility(b: false);
-	}
-
-	public void FetchSetting()
-	{
-		ShowPrintOptionCurtain();
-		CurrentPrinterName = CurrentPrinter.FullName;
-		PaperSizes = PrintUtility.GetPaperSizes(CurrentPrinterName);
-		PrintTicket userPrintTicket = PrintUtility.GetUserPrintTicket(CurrentPrinter.FullName);
-		if (userPrintTicket != null)
-		{
-			CurrentPrinter.UserPrintTicket = userPrintTicket;
-		}
-		SetCurrentPaper(CurrentPrinter.UserPrintTicket.PageMediaSize);
-		SetPageOrientation(CurrentPrinter.UserPrintTicket.PageOrientation);
-		PrintCopyCount = (CurrentPrinter.UserPrintTicket.CopyCount.HasValue ? CurrentPrinter.UserPrintTicket.CopyCount.Value : PrintCopyCount);
-		ExecuteSetPrintingOptions(false);
-		HidePrintOptionCurtain();
-	}
-
-	protected void PrintControlViewLoaded(object sender, RoutedEventArgs e)
-	{
-		PrintControlView.SetPrintingOptionsWaitCurtainVisibility(Visibility.Collapsed);
-		InitializeProperties();
-		ResetPrintingOptions();
-		LoadDocument();
-	}
-
-	protected void DisplayPagePreviewsAll(DocumentPaginator paginator)
-	{
-		StackPanel container = ViewAsPrintControl.GetPagePreviewContainer();
-		container.Children.Clear();
-		int columns = Math.Max(1, PagesAcross);
+		ClearPagePreviews();
+		StackPanel container = PrintControlView.GetPagePreviewContainer();
+		var drawing = new PrintPageDrawing(_previewBitmaps);
 		StackPanel row = null;
 		for (int i = 0; i < paginator.PageCount; i++)
 		{
 			if (i % columns == 0)
 			{
-				row = new StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal };
+				row = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal };
 				container.Children.Add(row);
 			}
-			row.Children.Add(CreatePagePreview(paginator.GetPage(i)));
-		}
-		ViewAsPrintControl.UpdatePreviewZoom();
-	}
 
-	private static Border CreatePagePreview(DocumentPage page)
-	{
-		return new Border
-		{
-			Background = Brushes.White,
-			BorderBrush = Brushes.SlateGray,
-			BorderThickness = new Thickness(1),
-			Margin = new Thickness(8),
-			Child = new Rectangle
+			DocumentPage page = paginator.GetPage(i);
+			var size = new Size(page.Size.Width, page.Size.Height);
+			var image = new Image
 			{
-				Width = page.Size.Width,
-				Height = page.Size.Height,
-				Fill = CreatePageBrush(page)
-			}
-		};
-	}
-
-	private static Brush CreatePageBrush(DocumentPage page)
-	{
-		var viewbox = new Rect(page.Size);
-		if (page.Visual is DrawingVisual visual)
-		{
-			return new DrawingBrush(visual.Drawing) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = viewbox };
+				Width = size.Width,
+				Height = size.Height,
+				Source = drawing.GetImage((System.Windows.Media.DrawingVisual)page.Visual, size)
+			};
+			row.Children.Add(new Border
+			{
+				Background = Brushes.White,
+				BorderBrush = Brushes.SlateGray,
+				BorderThickness = new Thickness(1),
+				Margin = new Thickness(8),
+				Child = image
+			});
 		}
-		return new VisualBrush(page.Visual) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = viewbox, Stretch = Stretch.Fill };
-	}
-
-	public void PrintControlLoaded()
-	{
-		LoadDocument();
+		PrintControlView.UpdatePreviewZoom();
 	}
 }

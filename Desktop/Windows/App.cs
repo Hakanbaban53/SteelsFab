@@ -19,7 +19,6 @@ namespace SteelsCAM.Desktop;
 public sealed class App : Application
 {
 	private Mutex instanceMutex;
-	private System.Windows.Application legacyApplication;
 
 	[STAThread]
 	public static int Main(string[] args)
@@ -77,10 +76,6 @@ public sealed class App : Application
 			AppDomain.CurrentDomain.AssemblyResolve += ResolveEmbeddedAssembly;
 			instanceMutex = new Mutex(initiallyOwned: false, ApplicationExtensions.GetInstanceBaseDirectoryNameOnly());
 
-			legacyApplication = new System.Windows.Application { ShutdownMode = System.Windows.ShutdownMode.OnExplicitShutdown };
-			legacyApplication.DispatcherUnhandledException += (_, e) => ExceptionHelper.LogError(e.Exception);
-			AppTheme.InitializeWindows(legacyApplication);
-
 			string path = desktop.Args?.FirstOrDefault();
 			if (Uri.TryCreate(Environment.GetEnvironmentVariable("ClickOnce_ActivationUri"), UriKind.Absolute, out Uri activationUri))
 				path = activationUri.LocalPath;
@@ -106,7 +101,6 @@ public sealed class App : Application
 	private void OnExit(object sender, ControlledApplicationLifetimeExitEventArgs e)
 	{
 		AppDomain.CurrentDomain.AssemblyResolve -= ResolveEmbeddedAssembly;
-		legacyApplication?.Shutdown();
 		AppTheme.Shutdown();
 		if (instanceMutex != null)
 		{

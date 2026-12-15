@@ -14,16 +14,6 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
-using System.Windows.Data;
-using System.Windows.Forms;
-using System.Windows.Input;
-using System.Windows.Interop;
-using System.Windows.Markup;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Nesting;
@@ -46,12 +36,17 @@ using SteelsCAM.Data;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.DrawingGeometry;
 using Avalonia;
+using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using DrawingKey = Avalonia.Input.Key;
 using DrawingModifiers = Avalonia.Input.KeyModifiers;
 using CanvasContextMenu = Avalonia.Controls.ContextMenu;
 using CanvasMenuItem = Avalonia.Controls.MenuItem;
+using SheetDimensions = SteelsCAM.DrawingGeometry.SizeF;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.Desktop;
 
@@ -303,7 +298,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 		public void method_0()
 		{
-			Common.ShowMessage(string_0);
+			DialogHelper.ShowMessage(null, string_0);
 		}
 	}
 
@@ -320,7 +315,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			if (list_0.Count == 0)
 			{
 				Configuration configuration = Configuration.GetConfiguration();
-				new System.Windows.Size(configuration.SheetWidth, configuration.SheetHeight);
+				new SheetDimensions(configuration.SheetWidth, configuration.SheetHeight);
 				mainWindowV5_0.method_71();
 				mainWindowV5_0.method_77(mainWindowV5_0.pnlMultiSheet.Children[0] as UcSheetInfo);
 			}
@@ -451,7 +446,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			if (list_0.Count == 0)
 			{
 				Configuration configuration = Configuration.GetConfiguration();
-				System.Windows.Size size_ = new System.Windows.Size(configuration.SheetWidth, configuration.SheetHeight);
+				SheetDimensions size_ = new SheetDimensions(configuration.SheetWidth, configuration.SheetHeight);
 				mainWindowV5_0.method_72(size_);
 				mainWindowV5_0.method_77(mainWindowV5_0.pnlMultiSheet.Children[0] as UcSheetInfo);
 			}
@@ -479,7 +474,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			if (list_0.Count == 0)
 			{
 				Configuration configuration = Configuration.GetConfiguration();
-				System.Windows.Size size_ = new System.Windows.Size(configuration.SheetWidth, configuration.SheetHeight);
+				SheetDimensions size_ = new SheetDimensions(configuration.SheetWidth, configuration.SheetHeight);
 				mainWindowV5_0.method_72(size_);
 				mainWindowV5_0.method_77(mainWindowV5_0.pnlMultiSheet.Children[0] as UcSheetInfo);
 			}
@@ -1147,9 +1142,6 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 	private bool bool_5;
 
 	[CompilerGenerated]
-	private IEnumerable<System.Windows.Controls.TextBox> ienumerable_3;
-
-	[CompilerGenerated]
 	private UcSheetInfo ucSheetInfo_0;
 
 	[CompilerGenerated]
@@ -1211,9 +1203,6 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	[CompilerGenerated]
 	private static Func<IPartInfo, bool> func_11;
-
-	[CompilerGenerated]
-	private static Func<Window, bool> func_12;
 
 	[CompilerGenerated]
 	private static Func<IDrawObject, bool> func_13;
@@ -1348,20 +1337,6 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 				return cadCanvas.CurrentCommand;
 			}
 			return camCanvas.CurrentCommand;
-		}
-	}
-
-	public IEnumerable<System.Windows.Controls.TextBox> MicroJointpopUpTextBoxes
-	{
-		[CompilerGenerated]
-		get
-		{
-			return ienumerable_3;
-		}
-		[CompilerGenerated]
-		set
-		{
-			ienumerable_3 = value;
 		}
 	}
 
@@ -1508,7 +1483,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		RefreshDrawingSurfaceResources();
 		cadCanvas.DirectXCanvas = cadCanvasDx;
 		camCanvas.DirectXCanvas = camCanvasDx;
-		var rulerFont = new Avalonia.Media.FontFamily(System.Windows.SystemFonts.CaptionFontFamily.Source);
+		var rulerFont = Avalonia.Media.FontFamily.Default;
 		camCanvasDx.FontFamily = rulerFont;
 		hruler = new RulerControl(cadCanvasDx.CanvasD2D, enumOrientation.orHorizontal, rulerFont);
 		vruler = new RulerControl(cadCanvasDx.CanvasD2D, enumOrientation.orVertical, rulerFont);
@@ -1675,7 +1650,6 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			catch
 			{
 			}
-			System.Windows.Forms.Application.Exit();
 			Environment.Exit(0);
 		}
 	}
@@ -1961,10 +1935,10 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			string helpFilePath = Common.GetHelpFilePath();
 			if (!File.Exists(helpFilePath))
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("FILE_NOT_FOUND"));
+				DialogHelper.ShowMessage(null, CommonFunction.GetUIMessage("FILE_NOT_FOUND"));
 				return;
 			}
-			Help.ShowHelp(null, helpFilePath);
+			Process.Start(new ProcessStartInfo(helpFilePath) { UseShellExecute = true });
 		}
 		if (e.Key == DrawingKey.Enter)
 		{
@@ -2088,7 +2062,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		if (pnlMultiSheet.Children.Count == 0)
 		{
 			Configuration configuration = Configuration.GetConfiguration();
-			System.Windows.Size size_ = new System.Windows.Size(configuration.SheetWidth, configuration.SheetHeight);
+			SheetDimensions size_ = new SheetDimensions(configuration.SheetWidth, configuration.SheetHeight);
 			UcSheetInfo ucSheetInfo = method_72(size_);
 			ucSheetInfo.IsSelected = true;
 			SelectedPanel = ucSheetInfo;
@@ -2348,7 +2322,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		method_311(topTools.btnCheckShape);
 		if (cadCanvas.DataModel.SelectedCount == 0)
 		{
-			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			method_161();
 		}
 		else
@@ -2881,7 +2855,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		};
 		workspace.SideToolsHost.Child = sideTools;
 
-		void BindCommand(CommandToolButton button, RoutedEventHandler handler, bool closeMenus = true) =>
+		void BindCommand(CommandToolButton button, EventHandler<RoutedEventArgs> handler, bool closeMenus = true) =>
 			sideTools.BindCommand(button, sender => handler(sender, new RoutedEventArgs()), closeMenus);
 
 		BindCommand(sideTools.qabtnNew, qabtnNew_Click);
@@ -2943,7 +2917,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 				RefreshBevelCuttingSequence();
 		};
 
-		void BindTopCommand(CommandToolButton button, RoutedEventHandler handler) =>
+		void BindTopCommand(CommandToolButton button, EventHandler<RoutedEventArgs> handler) =>
 			topTools.BindCommand(button, sender => handler(sender, new RoutedEventArgs()));
 
 		BindTopCommand(topTools.btnLine, btnLine_Click);
@@ -3105,11 +3079,11 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		{
 			if (flag)
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("PART_IS_EXCLUDED"), CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				DialogHelper.ShowMessage(null, CommonFunction.GetUIMessage("PART_IS_EXCLUDED"), CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			}
 			else
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("INSUFFICIENT_GROUPING_PARTS"), CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				DialogHelper.ShowMessage(null, CommonFunction.GetUIMessage("INSUFFICIENT_GROUPING_PARTS"), CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			}
 			method_161();
 			return;
@@ -3177,11 +3151,11 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		{
 			if (flag)
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("PART_IS_EXCLUDED"), CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				DialogHelper.ShowMessage(null, CommonFunction.GetUIMessage("PART_IS_EXCLUDED"), CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			}
 			else
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("INSUFFICIENT_GROUPING_PARTS"), CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				DialogHelper.ShowMessage(null, CommonFunction.GetUIMessage("INSUFFICIENT_GROUPING_PARTS"), CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			}
 			method_161();
 			return;
@@ -3241,11 +3215,11 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		{
 			if (flag)
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("PART_IS_EXCLUDED"), CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				DialogHelper.ShowMessage(null, CommonFunction.GetUIMessage("PART_IS_EXCLUDED"), CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			}
 			else
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("INSUFFICIENT_GROUPING_PARTS"), CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				DialogHelper.ShowMessage(null, CommonFunction.GetUIMessage("INSUFFICIENT_GROUPING_PARTS"), CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			}
 			method_161();
 			return;
@@ -3540,7 +3514,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		{
 			if (nestingTaskContext_0 != null && nestingTaskContext_0.GetNestingTaskStaus() == TaskStatus.Running)
 			{
-				DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("NESTING_IN_PROGRESS"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("NESTING_IN_PROGRESS"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				return;
 			}
 			AddPart addPart = new AddPart(camCanvas, camCanvas.PartsCollection.ToList());
@@ -3756,7 +3730,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	private void method_59(string string_1)
 	{
-		Dispatcher.UIThread.Post(() => Common.ShowMessage(string_1), DispatcherPriority.Normal);
+		Dispatcher.UIThread.Post(() => DialogHelper.ShowMessage(null, string_1), DispatcherPriority.Normal);
 	}
 
 	private void SetNestingResult(bool cancelled, bool outOfSheet = false, TimeSpan elapsed = default)
@@ -3815,7 +3789,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			if (list_0.Count == 0)
 			{
 				Configuration configuration = Configuration.GetConfiguration();
-				new System.Windows.Size(configuration.SheetWidth, configuration.SheetHeight);
+				new SheetDimensions(configuration.SheetWidth, configuration.SheetHeight);
 				method_71();
 				method_77(pnlMultiSheet.Children[0] as UcSheetInfo);
 			}
@@ -3998,7 +3972,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			if (list_0.Count == 0)
 			{
 				Configuration configuration = Configuration.GetConfiguration();
-				System.Windows.Size size_ = new System.Windows.Size(configuration.SheetWidth, configuration.SheetHeight);
+				SheetDimensions size_ = new SheetDimensions(configuration.SheetWidth, configuration.SheetHeight);
 				method_72(size_);
 				method_77(pnlMultiSheet.Children[0] as UcSheetInfo);
 			}
@@ -4079,7 +4053,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			if (list_0.Count == 0)
 			{
 				Configuration configuration = Configuration.GetConfiguration();
-				System.Windows.Size size_ = new System.Windows.Size(configuration.SheetWidth, configuration.SheetHeight);
+				SheetDimensions size_ = new SheetDimensions(configuration.SheetWidth, configuration.SheetHeight);
 				method_72(size_);
 				method_77(pnlMultiSheet.Children[0] as UcSheetInfo);
 			}
@@ -4219,13 +4193,13 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		{
 			StockManager.SelectedSheetInfo = stockSheetInfo_0;
 		}
-		System.Windows.Size empty = System.Windows.Size.Empty;
-		empty = ((stockSheetInfo_0 == null) ? new System.Windows.Size(double_5, double_6) : new System.Windows.Size(stockSheetInfo_0.Width, stockSheetInfo_0.Height));
-		camCanvas.SetSizeOfCanvas(empty);
+		var size = stockSheetInfo_0 == null ? new SheetDimensions(double_5, double_6)
+			: new SheetDimensions(stockSheetInfo_0.Width, stockSheetInfo_0.Height);
+		camCanvas.SetSizeOfCanvas(size);
 		Configuration.ReadAndUpdateLastJobConfig();
 		UcSheetInfo ucSheetInfo = method_71();
 		camWorkspaceChanged = true;
-		ucSheetInfo.SheetSize = new SteelsCAM.DrawingGeometry.SizeF(empty.Width, empty.Height);
+		ucSheetInfo.SheetSize = size;
 		method_79(ucSheetInfo);
 		camCanvas.RebuildCanvasGeometry();
 		camCanvas.CalculateRemnantSheetArea();
@@ -4248,7 +4222,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		string prompt = camCanvas.GetUIMessage(multiple ? "DELETE_SHEETS_ARE_YOU_SURE" : "DELETE_SHEET_ARE_YOU_SURE");
 		string title = camCanvas.GetUIMessage(multiple ? "DELETE_SHEETS" : "DELETE_SHEET");
 		if (DialogHelper.ShowMessage(this, prompt + Environment.NewLine + target, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question)
-			!= System.Windows.Forms.DialogResult.Yes)
+			!= MessageBoxResult.Yes)
 		{
 			return;
 		}
@@ -4298,7 +4272,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		if (pnlMultiSheet.Children.Count == 0)
 		{
 			Configuration configuration = Configuration.GetConfiguration();
-			System.Windows.Size size_ = new System.Windows.Size(configuration.SheetWidth, configuration.SheetHeight);
+			SheetDimensions size_ = new SheetDimensions(configuration.SheetWidth, configuration.SheetHeight);
 			UcSheetInfo ucSheetInfo = method_72(size_);
 			ucSheetInfo.IsSelected = true;
 			method_77(ucSheetInfo);
@@ -4344,7 +4318,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		return ucSheetInfo;
 	}
 
-	private UcSheetInfo method_72(System.Windows.Size size_0)
+	private UcSheetInfo method_72(SheetDimensions size_0)
 	{
 		string fileName = SheetHelper.GetFileName();
 		SheetHelper.SaveEmptyObjectsToFile(fileName, new System.Drawing.SizeF((float)size_0.Width, (float)size_0.Height));
@@ -5309,7 +5283,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		ConnectPartsAutomaticallyCommand connectPartsAutomaticallyCommand2 = connectPartsAutomaticallyCommand;
 		if (!connectPartsAutomaticallyCommand2.CanExecute())
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			DialogHelper.ShowMessage(null, CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
 		method_1(connectPartsAutomaticallyCommand2);
@@ -5566,7 +5540,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		catch (Exception ex)
 		{
 			ExceptionHelper.LogError(ex);
-			Common.ShowMessage(ex.Message, ProductIdentity.Name);
+			DialogHelper.ShowMessage(null, ex.Message, ProductIdentity.Name);
 		}
 	}
 
@@ -5591,12 +5565,12 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		}
 		if (camCanvas.DataModel.DrawingObjects.Count == 0)
 		{
-			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("NO_PARTS_AVAILABLE_ON_SHEET"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("NO_PARTS_AVAILABLE_ON_SHEET"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
 		if (camCanvas.ToolPath.Count < 2)
 		{
-			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_SIMULATION"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_SIMULATION"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
 		method_1(new SimulationCommand());
@@ -5895,7 +5869,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 				if (flag)
 				{
 					cadCanvas.IsDirty = false;
-					DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+					DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 					method_116(cadCanvas.FileName);
 				}
 				break;
@@ -5966,7 +5940,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 						Configuration.Save(configuration);
 						Configuration.ReadAndUpdateLastJobConfig();
 					}
-					DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+					DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 					cadCanvas.IsDirty = false;
 					method_116(string_);
 				}
@@ -6003,8 +5977,8 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 						}
 						if (flag2)
 						{
-							DialogResult dialogResult = DialogHelper.ShowMessage(this, string.Format("{0} {1}", CommonFunction.GetUIMessage("REMNANT_HAS_NO_TOOLPATH"), CommonFunction.GetUIMessage("DO_YOU_WANT_TO_SAVE_IT")), CommonFunction.GetUIMessage("SAVE"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-							if (dialogResult != System.Windows.Forms.DialogResult.Yes)
+							MessageBoxResult dialogResult = DialogHelper.ShowMessage(this, string.Format("{0} {1}", CommonFunction.GetUIMessage("REMNANT_HAS_NO_TOOLPATH"), CommonFunction.GetUIMessage("DO_YOU_WANT_TO_SAVE_IT")), CommonFunction.GetUIMessage("SAVE"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+							if (dialogResult != MessageBoxResult.Yes)
 							{
 								return false;
 							}
@@ -6028,11 +6002,11 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 	{
 		if (cadCanvas.DataModel.DrawingObjects.Count > 0 && cadCanvas.IsDirty)
 		{
-			switch (Common.ShowMessage(cadCanvas.GetUIMessage("DO_YOU_WANT_TO_SAVE_FILE"), cadCanvas.GetUIMessage("SAVE_FILE"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question))
+			switch (DialogHelper.ShowMessage(null, cadCanvas.GetUIMessage("DO_YOU_WANT_TO_SAVE_FILE"), cadCanvas.GetUIMessage("SAVE_FILE"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question))
 			{
-			case System.Windows.Forms.DialogResult.Cancel:
+			case MessageBoxResult.Cancel:
 				return;
-			case System.Windows.Forms.DialogResult.Yes:
+			case MessageBoxResult.Yes:
 				if (Path.GetExtension(cadCanvas.FileName).ToUpperInvariant() == cadCanvas.GetUIMessage("DXF_FILE_EXT"))
 				{
 					method_117();
@@ -6099,7 +6073,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
 			MyGallery myGallery = new MyGallery(CommonEnums.eMyGalleryMode.SAVE);
-			myGallery.ShowDialog();
+			DialogHelper.ShowOwnedAvaloniaDialog(this, myGallery);
 			if (myGallery.IsPerformOperation)
 			{
 				cadCanvas.SaveToMyGallery(myGallery.MyGalleryFileName);
@@ -6114,7 +6088,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
 			MyGallery myGallery = new MyGallery(CommonEnums.eMyGalleryMode.OPEN);
-			myGallery.ShowDialog();
+			DialogHelper.ShowOwnedAvaloniaDialog(this, myGallery);
 			if (myGallery.IsPerformOperation)
 			{
 				cadCanvas.OpenFromMyGallery(myGallery.MyGalleryFileName);
@@ -6145,7 +6119,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		if (ibusyIndicator_0?.IsBusy == true || IsCamBusy)
 		{
 			e.Cancel = DialogHelper.ShowMessage(this, FindText("AppCloseConfirmationMessageForPendingTask"),
-				ProductIdentity.Name, MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) != System.Windows.Forms.DialogResult.Yes;
+				ProductIdentity.Name, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != MessageBoxResult.Yes;
 			return;
 		}
 
@@ -6156,15 +6130,15 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			return;
 		}
 
-		DialogResult answer = DialogHelper.ShowMessage(this, FindText("AppCloseConfirmationMessage"),
+		MessageBoxResult answer = DialogHelper.ShowMessage(this, FindText("AppCloseConfirmationMessage"),
 			ProductIdentity.Name, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
-		if (answer == System.Windows.Forms.DialogResult.No)
+		if (answer == MessageBoxResult.No)
 		{
 			return;
 		}
 
 		e.Cancel = true;
-		if (answer != System.Windows.Forms.DialogResult.Yes)
+		if (answer != MessageBoxResult.Yes)
 		{
 			return;
 		}
@@ -6293,11 +6267,11 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		string helpFilePath = Common.GetHelpFilePath();
 		if (File.Exists(helpFilePath))
 		{
-			Help.ShowHelp(null, helpFilePath);
+			Process.Start(new ProcessStartInfo(helpFilePath) { UseShellExecute = true });
 		}
 		else
 		{
-			Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("MainWindow.TutorialsUnavailable"), SteelsCAM.Localization.LocalizedText.Get("Common.NotAvailable"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(null, SteelsCAM.Localization.LocalizedText.Get("MainWindow.TutorialsUnavailable"), SteelsCAM.Localization.LocalizedText.Get("Common.NotAvailable"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		}
 	}
 
@@ -6458,18 +6432,14 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 	private void UpdateCanvasTheme()
 	{
 		var cadSettings = cadCanvas.ConfigurationSettings;
-		var camSettings = camCanvas.ConfigurationSettings;
 		var rulerPalette = new ThemeColors(AppTheme.IsDark);
-		var rulerSurface = System.Windows.Media.Color.FromRgb((byte)(rulerPalette.Surface >> 16), (byte)(rulerPalette.Surface >> 8), (byte)rulerPalette.Surface);
-		var rulerBackground = ToAvaloniaColor(rulerSurface);
+		var rulerBackground = Avalonia.Media.Color.FromUInt32(0xff000000 | rulerPalette.Surface);
 		var rulerForeground = Avalonia.Media.Color.FromUInt32(0xff000000 | rulerPalette.Muted);
-		var rulerTracking = ToAvaloniaColor(CanvasTheme.Ink(cadSettings.CrossHairLinesColor, rulerSurface));
-		var rulerNegative = ToAvaloniaColor(CanvasTheme.Ink(Colors.Blue, rulerSurface));
+		var rulerTracking = CanvasTheme.Ink(CanvasTheme.ToDrawingColor(cadSettings.CrossHairLinesColor), rulerBackground);
+		var rulerNegative = CanvasTheme.Ink(Avalonia.Media.Colors.Blue, rulerBackground);
 		hruler.SetPalette(rulerBackground, rulerForeground, rulerTracking, rulerNegative);
 		vruler.SetPalette(rulerBackground, rulerForeground, rulerTracking, rulerNegative);
 
-		static Avalonia.Media.Color ToAvaloniaColor(System.Windows.Media.Color color) =>
-			Avalonia.Media.Color.FromArgb(color.A, color.R, color.G, color.B);
 		cadCanvasDx.RefreshTheme();
 		camCanvasDx.RefreshTheme();
 		cadCanvas.DoInvalidate();
@@ -6620,8 +6590,8 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 				stringBuilder.Append(char.ConvertFromUtf32(utf));
 			}
 		}
-		Common.ShowMessage(array.ToString());
-		Common.ShowMessage(stringBuilder.ToString());
+		DialogHelper.ShowMessage(null, array.ToString());
+		DialogHelper.ShowMessage(null, stringBuilder.ToString());
 	}
 
 	private void method_150(string string_1)
@@ -6652,7 +6622,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	private void method_154()
 	{
-		DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("FEATURE_UNDER_DEVELOPMENT"), CommonFunction.GetUIMessage("FEATURE_DEVELOPMENT_ERROR"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+		DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("FEATURE_UNDER_DEVELOPMENT"), CommonFunction.GetUIMessage("FEATURE_DEVELOPMENT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 	}
 
 	private void method_157(object sender, RoutedEventArgs e)
@@ -6804,7 +6774,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 	{
 		if (cadCanvas.DataModel.SelectedCount == 0)
 		{
-			Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Common.SelectionError"));
+			DialogHelper.ShowMessage(null, SteelsCAM.Localization.LocalizedText.Get("Common.SelectionError"));
 			return;
 		}
 		List<IDrawObject> list = cadCanvas.DataModel.SelectedObjects.ToList();
@@ -6861,7 +6831,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			StreamWriter streamWriter = File.CreateText("invalidDXFFiles.txt");
 			list_0.ForEach(streamWriter.WriteLine);
 			streamWriter.Close();
-			Common.ShowMessage(string.Format(SteelsCAM.Localization.LocalizedText.Get("Diagnostics.ProcessedWithFailures"), list_0.Count));
+			DialogHelper.ShowMessage(null, string.Format(SteelsCAM.Localization.LocalizedText.Get("Diagnostics.ProcessedWithFailures"), list_0.Count));
 		}
 		else
 		{
@@ -6933,14 +6903,6 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		e.Handled = !smethod_3(e.Text);
 	}
 
-	private void method_174(object sender, KeyboardFocusChangedEventArgs e)
-	{
-		if (e.Source is System.Windows.Controls.TextBox textBox && string.IsNullOrEmpty(textBox.Text))
-		{
-			textBox.Text = "0";
-		}
-	}
-
 	private void txtRotationAngle_LostKeyboardFocus()
 	{
 		if (double.TryParse(topTools.txtRotationAngle.Text, out var result))
@@ -6988,12 +6950,12 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 	{
 		if (!method_177(camCanvas, name))
 		{
-			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return false;
 		}
 		if (showSuccess)
 		{
-			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("SHEET_NESTING_SAVED"), "", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("SHEET_NESTING_SAVED"), "", MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		}
 		return true;
 	}
@@ -7135,8 +7097,8 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		bool flag2 = false;
 		if (hasToolPathOrRemnants)
 		{
-			DialogResult dialogResult = DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("DO_YOU_WANT_TO_LOAD_REMANT_TOOLPATH"), CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-			if (dialogResult == System.Windows.Forms.DialogResult.Yes)
+			MessageBoxResult dialogResult = DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("DO_YOU_WANT_TO_LOAD_REMANT_TOOLPATH"), CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+			if (dialogResult == MessageBoxResult.Yes)
 			{
 				flag2 = true;
 			}
@@ -7219,15 +7181,8 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			SelectedPanel.SetDynamicSheetImage();
 			method_134(bool_6: true);
 		}
-		ObjectDataProvider objectDataProvider = new ObjectDataProvider();
-		using (objectDataProvider.DeferRefresh())
-		{
-			objectDataProvider.ObjectInstance = MachineMasterDataProvider.GetMachineMasterDataProvider();
-			objectDataProvider.MethodName = "GetMachineType";
-			objectDataProvider.MethodParameters.Add(camCanvas.ConfigurationSettings.MachineId);
-		}
-		string text2 = ((objectDataProvider.Data == null) ? string.Empty : objectDataProvider.Data.ToString().ToUpper());
-		camCanvas.ConfigurationSettings.IsLaserMachine = CommonConstants.MachineTypes.IsLaserMachine(text2);
+		string machineType = MachineMasterDataProvider.GetMachineMasterDataProvider().GetMachineType(camCanvas.ConfigurationSettings.MachineId);
+		camCanvas.ConfigurationSettings.IsLaserMachine = CommonConstants.MachineTypes.IsLaserMachine(machineType?.ToUpper() ?? string.Empty);
 		camCanvas.CalculateRemnantSheetArea();
 		method_81();
 		method_161();
@@ -7635,15 +7590,6 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		});
 	}
 
-	private void method_199(object sender, SizeChangedEventArgs e)
-	{
-		Configuration configuration = Configuration.GetConfiguration();
-		if (configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH)
-		{
-			method_17();
-		}
-	}
-
 	private void CamAddSheet_Click(object sender, RoutedEventArgs e)
 	{
 		if (IsPipeCamPanel)
@@ -7774,7 +7720,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		return menu;
 	}
 
-	private void AddCanvasMenuItem(Avalonia.Controls.ItemsControl menu, object header, RoutedEventHandler command,
+	private void AddCanvasMenuItem(Avalonia.Controls.ItemsControl menu, object header, EventHandler<RoutedEventArgs> command,
 		bool enabled = true, string iconName = null)
 	{
 		var item = new CanvasMenuItem { Header = header, IsEnabled = enabled };
@@ -7875,18 +7821,18 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		}
 		List<IPartInfo> list = camCanvas.PartsCollection.Where((IPartInfo ipartInfo_0) => !ipartInfo_0.IsVisible).ToList();
 		List<IPartInfo> list_ = camCanvas.PartsCollection.Where((IPartInfo ipartInfo_0) => ipartInfo_0.IsVisible).ToList();
-		FrmSortPartsDialog frmSortPartsDialog = new FrmSortPartsDialog(list_, camCanvas.ConfigurationSettings);
-		FrmSortPartsDialog frmSortPartsDialog2 = frmSortPartsDialog;
-		if (!frmSortPartsDialog2.ShowDialog().Value)
+		var frmSortPartsDialog = new FrmSortPartsDialog(list_, camCanvas.ConfigurationSettings);
+		DialogHelper.ShowOwnedAvaloniaDialog(this, frmSortPartsDialog);
+		if (!frmSortPartsDialog.Accepted)
 		{
 			return;
 		}
-		List<IPartInfo> sortedPartsCollection = frmSortPartsDialog2.GetSortedPartsCollection();
+		List<IPartInfo> sortedPartsCollection = frmSortPartsDialog.GetSortedPartsCollection();
 		if (sortedPartsCollection == null || sortedPartsCollection.Count == 0)
 		{
 			return;
 		}
-		List<IPartInfo> deletedPartsCollection = frmSortPartsDialog2.GetDeletedPartsCollection();
+		List<IPartInfo> deletedPartsCollection = frmSortPartsDialog.GetDeletedPartsCollection();
 		camCanvas.SetPartSort(WPFCamCanvas.PartSort.Manual);
 		camCanvas.PartsCollection.Clear();
 		sortedPartsCollection.ForEach((IPartInfo ipartInfo_0) =>
@@ -7908,7 +7854,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 				camCanvas.PartsCollection.Add(ipartInfo_0);
 			});
 		}
-		List<Tuple<string, string>> updatedPartsColorCollection = frmSortPartsDialog2.GetUpdatedPartsColorCollection();
+		List<Tuple<string, string>> updatedPartsColorCollection = frmSortPartsDialog.GetUpdatedPartsColorCollection();
 		if (updatedPartsColorCollection != null && updatedPartsColorCollection.Count > 0)
 		{
 			if (camCanvas.MultiSheetFileNames.Count > 1)
@@ -8001,7 +7947,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		}
 		catch
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("CALCULATOR_NOT_FOUND"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			DialogHelper.ShowMessage(null, CommonFunction.GetUIMessage("CALCULATOR_NOT_FOUND"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
@@ -8412,8 +8358,8 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	private bool method_248()
 	{
-		DialogResult dialogResult = DialogHelper.ShowMessage(this, string.Format("{0} {1}", FindText("ShapeWillBeOutOfSheet"), CommonFunction.GetUIMessage("DO_YOU_WANT_TO_CONTINUE")), FindText("InvalidSheetMargin"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-		if (dialogResult == System.Windows.Forms.DialogResult.Yes)
+		MessageBoxResult dialogResult = DialogHelper.ShowMessage(this, string.Format("{0} {1}", FindText("ShapeWillBeOutOfSheet"), CommonFunction.GetUIMessage("DO_YOU_WANT_TO_CONTINUE")), FindText("InvalidSheetMargin"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+		if (dialogResult == MessageBoxResult.Yes)
 		{
 			return true;
 		}
@@ -8690,8 +8636,8 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	private bool method_258()
 	{
-		DialogResult dialogResult = DialogHelper.ShowMessage(this, string.Format("{0} {1}", CommonFunction.GetUIMessage("RENESTING_REQUIRED"), CommonFunction.GetUIMessage("DO_YOU_WANT_TO_CONTINUE")), CommonFunction.GetUIMessage("PART_SPACING"), MessageBoxButtons.YesNo, MessageBoxIcon.Asterisk);
-		if (dialogResult != System.Windows.Forms.DialogResult.Yes)
+		MessageBoxResult dialogResult = DialogHelper.ShowMessage(this, string.Format("{0} {1}", CommonFunction.GetUIMessage("RENESTING_REQUIRED"), CommonFunction.GetUIMessage("DO_YOU_WANT_TO_CONTINUE")), CommonFunction.GetUIMessage("PART_SPACING"), MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+		if (dialogResult != MessageBoxResult.Yes)
 		{
 			return false;
 		}
@@ -8815,7 +8761,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 				num = ((eRotationDirection_0 != CommonEnums.eRotationDirection.CW) ? 90.0 : (-90.0));
 				RotationHelper.RotateWholeSheet(num, camCanvas.CanvasRect, list, camCanvas.GetCurrentCamShapes(), camCanvas);
 				CAxisHelper.ShowInvalidCAxisWarningMessage(camCanvas);
-				camCanvas.SetSizeOfCanvas(new System.Windows.Size(camCanvas.CanvasRect.Height, camCanvas.CanvasRect.Width));
+				camCanvas.SetSizeOfCanvas(new SheetDimensions(camCanvas.CanvasRect.Height, camCanvas.CanvasRect.Width));
 				camCanvas.RebuildCanvasGeometry();
 				SelectedPanel.SheetSize = new SteelsCAM.DrawingGeometry.SizeF(camCanvas.MCanvasSize.Width, camCanvas.MCanvasSize.Height);
 				WPFManualNesting.SetSheetRectange(camCanvas);
@@ -9021,7 +8967,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		gparam_ = DialogHelper.GetDialogInputV2(gparam_, bool_0: false);
 		if (gparam_ != null)
 		{
-			System.Windows.Size size = gparam_.GetSize();
+			SheetDimensions size = gparam_.GetSize();
 			method_68(null, size.Width, size.Height);
 		}
 	}

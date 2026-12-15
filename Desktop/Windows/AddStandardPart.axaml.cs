@@ -15,8 +15,8 @@ using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.Localization;
-using MessageBoxButtons = System.Windows.Forms.MessageBoxButtons;
-using MessageBoxIcon = System.Windows.Forms.MessageBoxIcon;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.Desktop;
 
@@ -162,7 +162,7 @@ public partial class AddStandardPart : Window
 			CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(camShapeOfPartLibShape);
 			if (cAMShapeTool == null)
 			{
-				ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("INVALID_SHAPE"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("INVALID_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				return;
 			}
 			string uniqueTmpStandardPartFileName = ApplicationExtensions.GetUniqueTmpStandardPartFileName();
@@ -177,11 +177,11 @@ public partial class AddStandardPart : Window
 	{
 		if (StandardPartLibHelper.SerializePart(SelectedPart, string_0))
 		{
-			ShowMessage(CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS_SAVED"), CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			ShowMessage(CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS_SAVED"), CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		}
 		else
 		{
-			ShowMessage(CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS_SAVING_FAILED"), CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			ShowMessage(CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS_SAVING_FAILED"), CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 	}
 

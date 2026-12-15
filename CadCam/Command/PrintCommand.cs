@@ -102,8 +102,10 @@ public class PrintCommand : BaseCommand
 		}
 		var drawing = WPFStaticCanvas.GetPrintDrawing(list_0, (CurrentCanvas as WPFCamCanvas)?.ToolPath,
 			rectangleF, CurrentCanvas.ConfigurationSettings.MeasurementUnit);
-		IntPtr ownerHandle = ApplicationExtensions.BaseOwner?.TryGetPlatformHandle()?.Handle ?? IntPtr.Zero;
-		PrintControlFactory.Create(drawing, ownerHandle).ShowPrintPreview();
+		var preview = PrintControlFactory.Create(drawing);
+		preview.Icon = ApplicationExtensions.BaseOwner?.Icon;
+		DialogHelper.ApplyDialogResources(preview);
+		DialogHelper.ShowAvaloniaDialog(null, preview);
 	}
 
 	private RectangleF method_2(List<IDrawObject> list_0)

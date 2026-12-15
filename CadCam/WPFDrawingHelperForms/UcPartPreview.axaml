@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:parts="using:SteelsCAM.CadCam.CAM.Parts"
+             x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.UcPartPreview"
+             x:DataType="parts:IPartInfo" MinWidth="100" MinHeight="100">
+  <UserControl.Styles>
+    <Style Selector="Button.preview-action">
+      <Setter Property="Width" Value="24" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="Height" Value="24" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Padding" Value="3" />
+    </Style>
+  </UserControl.Styles>
+  <Grid Margin="4" RowDefinitions="Auto,*,Auto">
+    <DockPanel Margin="0,0,0,4">
+      <Button x:Name="btnEdit" DockPanel.Dock="Right" Classes="application-dialog preview-action" Click="btnEdit_Click"
+              ToolTip.Tip="{DynamicResource Edit}" AutomationProperties.Name="{DynamicResource Edit}">
+        <Path Width="13" Height="13" Stretch="Uniform" Stroke="{DynamicResource ThemeText}" StrokeThickness="1.3"
+              Data="M 1,10 L 10,1 L 13,4 L 4,13 H 1 Z M 8,3 L 11,6" />
+      </Button>
+      <Button x:Name="btnDelete" DockPanel.Dock="Right" Classes="application-dialog preview-action" Click="btnDelete_Click"
+              ToolTip.Tip="{DynamicResource Delete}" AutomationProperties.Name="{DynamicResource Delete}">
+        <Path Width="13" Height="14" Stretch="Uniform" Stroke="{DynamicResource ThemeDanger}" StrokeThickness="1.3"
+              Data="M 0,3 H 13 M 3,3 L 4,14 H 9 L 10,3 M 4,3 V 1 H 9 V 3 M 5.5,6 V 11 M 7.5,6 V 11" />
+      </Button>
+      <TextBlock x:Name="tbPartTitle" Margin="0,0,4,0" Text="{Binding Title}" FontWeight="SemiBold" VerticalAlignment="Center"
+                 TextTrimming="CharacterEllipsis" ToolTip.ShowDelay="650" ToolTip.Tip="{Binding Title}" />
+    </DockPanel>
+    <Border Grid.Row="1" BorderThickness="1" CornerRadius="4" BorderBrush="{DynamicResource ThemeBorder}"
+            Background="{DynamicResource ThemeCanvas}" ClipToBounds="True">
+      <Grid>
+        <Image x:Name="imgPreview" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform" />
+        <TextBlock x:Name="tbNoDataMessage" HorizontalAlignment="Center" VerticalAlignment="Center"
+                   Foreground="{DynamicResource ThemeDanger}" IsVisible="False" />
+      </Grid>
+    </Border>
+    <StackPanel x:Name="gridPartDetails" Grid.Row="2" Margin="0,5,0,0">
+      <TextBlock x:Name="tbPartSize" FontSize="11" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource ThemeMuted}" />
+      <DockPanel x:Name="partQuantity">
+        <TextBlock DockPanel.Dock="Left" FontSize="11" Text="{DynamicResource Qty}" Foreground="{DynamicResource ThemeMuted}" Margin="0,0,5,0" />
+        <TextBlock FontSize="11" HorizontalAlignment="Right">
+          <Run x:Name="tblNestedParts" Text="{Binding NestedParts, Mode=OneWay}" /><Run Text=" / " /><Run x:Name="tblTotalParts" Text="{Binding TotalParts, Mode=OneWay}" />
+        </TextBlock>
+      </DockPanel>
+    </StackPanel>
+  </Grid>
+</UserControl>

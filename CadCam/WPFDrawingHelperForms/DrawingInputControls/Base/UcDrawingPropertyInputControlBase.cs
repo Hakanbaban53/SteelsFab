@@ -1,154 +1,46 @@
-using System;
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using System.Threading;
-using System.Windows;
-using SteelsCAM.CadCam.WPFDrawingHelperForms.Base;
+using Avalonia.Controls;
+using Avalonia.Threading;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base;
 
-public class UcDrawingPropertyInputControlBase : UserControlBase, INotifyPropertyChanged
+public class UcDrawingPropertyInputControlBase : UserControl, INotifyPropertyChanged
 {
-	protected dynamic _InputParameter;
-
-	private PropertyChangedEventHandler propertyChangedEventHandler_0;
-
-	[CompilerGenerated]
-	private CommonEnums.eShape eShape_0;
-
-	public CommonEnums.eShape ShapeType
-	{
-		[CompilerGenerated]
-		get
-		{
-			return eShape_0;
-		}
-		[CompilerGenerated]
-		set
-		{
-			eShape_0 = value;
-		}
-	}
-
-	public dynamic InputParameter
-	{
-		get
-		{
-			return _InputParameter;
-		}
-		private set
-		{
-			_InputParameter = value;
-		}
-	}
-
-	public event PropertyChangedEventHandler PropertyChanged
-	{
-		add
-		{
-			PropertyChangedEventHandler propertyChangedEventHandler = propertyChangedEventHandler_0;
-			PropertyChangedEventHandler propertyChangedEventHandler2;
-			do
-			{
-				propertyChangedEventHandler2 = propertyChangedEventHandler;
-				PropertyChangedEventHandler value2 = (PropertyChangedEventHandler)Delegate.Combine(propertyChangedEventHandler2, value);
-				propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
-			}
-			while ((object)propertyChangedEventHandler != propertyChangedEventHandler2);
-		}
-		remove
-		{
-			PropertyChangedEventHandler propertyChangedEventHandler = propertyChangedEventHandler_0;
-			PropertyChangedEventHandler propertyChangedEventHandler2;
-			do
-			{
-				propertyChangedEventHandler2 = propertyChangedEventHandler;
-				PropertyChangedEventHandler value2 = (PropertyChangedEventHandler)Delegate.Remove(propertyChangedEventHandler2, value);
-				propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
-			}
-			while ((object)propertyChangedEventHandler != propertyChangedEventHandler2);
-		}
-	}
+	public CommonEnums.eShape ShapeType { get; set; }
+	public dynamic InputParameter { get; }
 
 	public UcDrawingPropertyInputControlBase()
 	{
 	}
 
-	public UcDrawingPropertyInputControlBase(dynamic object_0)
-		: this()
+	public UcDrawingPropertyInputControlBase(object parameter)
 	{
-		InputParameter = (object)object_0;
+		InputParameter = parameter;
 	}
 
-	public void SetButtonEvents(UcButtonsControl ucButtonsControl_0)
+	public event PropertyChangedEventHandler PropertyChanged;
+
+	public void SetButtonEvents(UcButtonsControl buttons)
 	{
-		if (ucButtonsControl_0 != null)
-		{
-			ucButtonsControl_0.OnOkButtonClcik += method_0;
-			ucButtonsControl_0.OnCancelButtonClcik += method_1;
-		}
+		buttons.OnOkButtonClcik += method_0;
+		buttons.OnCancelButtonClcik += method_1;
 	}
 
-	public IShapeParameter GetUpdatedShapeParameter()
-	{
-		if (InputParameter == null)
-		{
-			return null;
-		}
-		return InputParameter.GetUpdatedParameter();
-	}
+	public IShapeParameter GetUpdatedShapeParameter() => InputParameter?.GetUpdatedParameter();
 
-	public dynamic GetUpdatedParameters()
-	{
-		if (InputParameter == null)
-		{
-			return null;
-		}
-		return InputParameter;
-	}
+	public dynamic GetUpdatedParameters() => InputParameter;
 
-	protected void OnPropertyChanged(string string_0)
-	{
-		if (propertyChangedEventHandler_0 != null)
-		{
-			propertyChangedEventHandler_0(this, new PropertyChangedEventArgs(string_0));
-		}
-	}
+	protected void OnPropertyChanged(string propertyName) =>
+		PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+
+	protected static void FocusControl(Control control, DispatcherPriority priority) =>
+		Dispatcher.UIThread.Post(() => control.Focus(), priority);
 
 	private void method_0()
 	{
-		Window window = method_2();
-		if (window != null)
-		{
-			try
-			{
-				window.DialogResult = true;
-			}
-			catch (InvalidOperationException)
-			{
-			}
-			window.Close();
-		}
+		if (TopLevel.GetTopLevel(this) is FrmPropertyDialog window)
+			window.Accept();
 	}
 
-	private void method_1()
-	{
-		Window window = method_2();
-		if (window != null)
-		{
-			try
-			{
-				window.DialogResult = false;
-			}
-			catch (InvalidOperationException)
-			{
-			}
-			window.Close();
-		}
-	}
-
-	private Window method_2()
-	{
-		return Window.GetWindow(this);
-	}
+	private void method_1() => (TopLevel.GetTopLevel(this) as Window)?.Close();
 }

@@ -9,7 +9,6 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
     <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
-    <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
   </PropertyGroup>
   <PropertyGroup>
@@ -21,14 +20,6 @@
     <ApplicationIcon>..\Assets\Icons\Product\app.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
-    <Page Remove="Windows\MyGallery.xaml" />
-    <Page Remove="Windows\Pipe_Dangle_Test_Window.xaml" />
-    <Page Remove="resources\addstandardpart\layout.xaml" />
-    <Page Remove="styles\windowsdefaultscrollviewerandscrollbarstyle.xaml" />
-    <Page Include="Windows\MyGallery.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mygallery.xaml" />
-    <Page Include="Windows\Pipe_Dangle_Test_Window.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pipe-dangle-test-window.xaml" />
-    <Page Include="resources\addstandardpart\layout.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="resources\addstandardpart\layout.xaml" />
-    <Page Include="styles\windowsdefaultscrollviewerandscrollbarstyle.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="styles\windowsdefaultscrollviewerandscrollbarstyle.xaml" />
     <Resource Remove="standardparts\inch\standardpartxml\shape1.xml" />
     <Resource Remove="standardparts\inch\standardpartxml\shape10.xml" />
     <Resource Remove="standardparts\inch\standardpartxml\shape11.xml" />

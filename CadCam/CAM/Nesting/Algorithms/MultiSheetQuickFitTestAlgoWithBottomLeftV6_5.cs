@@ -745,7 +745,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 
 		public void method_0()
 		{
-			class416_0.camCanvas.SetSizeOfCanvas(new System.Windows.Size(sizeF_0.Width, sizeF_0.Height));
+			class416_0.camCanvas.SetSizeOfCanvas(new SteelsCAM.DrawingGeometry.SizeF(sizeF_0.Width, sizeF_0.Height));
 		}
 	}
 
@@ -4085,7 +4085,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 					double num4 = (double)sizeF_2.Height - double_3 - double_4;
 					Dispatcher.UIThread.EnsureUIThreadSync(() =>
 					{
-						camCanvas.SetSizeOfCanvas(new System.Windows.Size(sizeF_2.Width, sizeF_2.Height));
+						camCanvas.SetSizeOfCanvas(new SteelsCAM.DrawingGeometry.SizeF(sizeF_2.Width, sizeF_2.Height));
 					});
 					rectangleF_0 = new SteelsCAM.DrawingGeometry.RectangleF(0.0, 0.0, num3, num4);
 				}

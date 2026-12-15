@@ -13,6 +13,8 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
 using SteelsCAM.DrawingGeometry;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.Desktop;
 
@@ -103,8 +105,8 @@ public partial class StandardPartGallery : Window
 				if (drawObject == null)
 				{
 					DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"),
-						CommonFunction.GetUIMessage("Offset_Failure_Warning"), System.Windows.Forms.MessageBoxButtons.OK,
-						System.Windows.Forms.MessageBoxIcon.None);
+						CommonFunction.GetUIMessage("Offset_Failure_Warning"), MessageBoxButtons.Ok,
+						MessageBoxIcon.None);
 					return;
 				}
 				CAMShapeTool cAMShapeTool2 = drawObject as CAMShapeTool;
