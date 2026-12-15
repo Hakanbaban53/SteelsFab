@@ -39,17 +39,13 @@
     <Page Remove="WPFDrawingHelperForms\FrmPropertyDialog.xaml" />
     <Page Remove="WPFDrawingHelperForms\FrmPropertyDialogV2.xaml" />
     <Page Remove="WPFDrawingHelperForms\FrmSortPartsDialog.xaml" />
-    <Page Remove="WPFDrawingHelperForms\FrmStockSheetSaveDialog.xaml" />
-    <Page Remove="WPFDrawingHelperForms\FrmStockSheetSaveDialogNew.xaml" />
     <Page Remove="WPFDrawingHelperForms\FrmVectorTextDialog.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcArc3PropertyInputControl.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcArcPropertyInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcBevelCutProcessDialog.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcCircleInputControl.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcCirclePropertyInputControl.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcEllipsePropertyInputControl.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcGalleryPart.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcMarkingOptionWindow.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcPartPreview.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcPointPropertyInputControl.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcPolygonPropertyInputControl.xaml" />
@@ -57,8 +53,6 @@
     <Page Remove="WPFDrawingHelperForms\UcPropertyGridFooterPanel.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcPropertyGridHeaderPanel.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcRectanglePropertyInputControl.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcStockSheetImage.xaml" />
-    <Page Remove="WPFDrawingHelperForms\UcStockSheetSaveDialog.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcTextToolsInputShapeDialog.xaml" />
     <Page Remove="WPFDrawingHelperForms\UcToleranceInput.xaml" />
     <Page Remove="Core\FrmCamShapeViewer.xaml" />
@@ -93,17 +87,13 @@
     <Page Include="WPFDrawingHelperForms\FrmPropertyDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/frmpropertydialog.xaml" />
     <Page Include="WPFDrawingHelperForms\FrmPropertyDialogV2.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/propertyv2/frmpropertydialogv2.xaml" />
     <Page Include="WPFDrawingHelperForms\FrmSortPartsDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/frmsortpartsdialog.xaml" />
-    <Page Include="WPFDrawingHelperForms\FrmStockSheetSaveDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/frmstocksheetsavedialog.xaml" />
-    <Page Include="WPFDrawingHelperForms\FrmStockSheetSaveDialogNew.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/frmstocksheetsavedialognew.xaml" />
     <Page Include="WPFDrawingHelperForms\FrmVectorTextDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/frmvectortextdialog.xaml" />
     <Page Include="WPFDrawingHelperForms\UcArc3PropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/ucarc3propertyinputcontrol.xaml" />
     <Page Include="WPFDrawingHelperForms\UcArcPropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/ucarcpropertyinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcBevelCutProcessDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucbevelcutprocessdialog.xaml" />
     <Page Include="WPFDrawingHelperForms\UcCircleInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/propertyv2/uccircleinputcontrol.xaml" />
     <Page Include="WPFDrawingHelperForms\UcCirclePropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/uccirclepropertyinputcontrol.xaml" />
     <Page Include="WPFDrawingHelperForms\UcEllipsePropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/ucellipsepropertyinputcontrol.xaml" />
     <Page Include="WPFDrawingHelperForms\UcGalleryPart.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucgallerypart.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcMarkingOptionWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucmarkingoptionwindow.xaml" />
     <Page Include="WPFDrawingHelperForms\UcPartPreview.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucpartpreview.xaml" />
     <Page Include="WPFDrawingHelperForms\UcPointPropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/ucpointpropertyinputcontrol.xaml" />
     <Page Include="WPFDrawingHelperForms\UcPolygonPropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/ucpolygonpropertyinputcontrol.xaml" />
@@ -111,8 +101,6 @@
     <Page Include="WPFDrawingHelperForms\UcPropertyGridFooterPanel.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucpropertygridfooterpanel.xaml" />
     <Page Include="WPFDrawingHelperForms\UcPropertyGridHeaderPanel.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucpropertygridheaderpanel.xaml" />
     <Page Include="WPFDrawingHelperForms\UcRectanglePropertyInputControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/drawinginputcontrols/property/ucrectanglepropertyinputcontrol.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcStockSheetImage.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucstocksheetimage.xaml" />
-    <Page Include="WPFDrawingHelperForms\UcStockSheetSaveDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/ucstocksheetsavedialog.xaml" />
     <Page Include="WPFDrawingHelperForms\UcTextToolsInputShapeDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/uctexttoolsinputshapedialog.xaml" />
     <Page Include="WPFDrawingHelperForms\UcToleranceInput.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wpfdrawinghelperforms/uctoleranceinput.xaml" />
     <Page Include="Core\FrmCamShapeViewer.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="quadrant/frmcamshapeviewer.xaml" />
@@ -138,8 +126,6 @@
     <Resource Include="..\Assets\Icons\Cursors\Direct2D\DefaultArrow32x32.png" LogicalName="cursors/defaultarrow32x32.png" />
     <Resource Include="..\Assets\Icons\Cursors\rotate32x32.cur" LogicalName="cursors/rotate32x32.cur" />
     <Resource Include="fonts\stencil.ttf" LogicalName="fonts\stencil.ttf" />
-    <Resource Include="..\Assets\Icons\Interface\bevelcutprocess\fewpiercing.png" LogicalName="wpfdrawinghelperforms/images/bevelcutprocess/fewpiercing.png" />
-    <Resource Include="..\Assets\Icons\Interface\bevelcutprocess\onepiercing.png" LogicalName="wpfdrawinghelperforms/images/bevelcutprocess/onepiercing.png" />
     <Resource Include="..\Assets\Icons\Interface\errorimage.gif" LogicalName="wpfdrawinghelperforms/images/errorimage.gif" />
     <Resource Include="..\Assets\Icons\Product\app.ico" LogicalName="wpfdrawinghelperforms/images/logo128.ico" />
     <Resource Include="..\Assets\Icons\Product\logo-128.png" LogicalName="wpfdrawinghelperforms/images/logo128.png" />
@@ -163,11 +149,13 @@
     <AvaloniaResource Include="../Assets/Icons/Vector/temporary-track.svg;../Assets/Icons/Vector/end-point.svg;../Assets/Icons/Vector/mid-point.svg;../Assets/Icons/Vector/center.svg;../Assets/Icons/Vector/node.svg;../Assets/Icons/Vector/quadrant.svg;../Assets/Icons/Vector/intersection.svg;../Assets/Icons/Vector/perpendicular.svg;../Assets/Icons/Vector/tangent.svg;../Assets/Icons/Vector/nearest.svg;../Assets/Icons/Vector/extension.svg;../Assets/Icons/Vector/division-snap.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Product/app.ico" Link="Assets/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Interface/bevelpreiview.png" Link="Assets/%(Filename)%(Extension)" />
+    <AvaloniaResource Include="../Assets/Icons/Interface/bevelcutprocess/*.png" Link="Assets/BevelCutProcess/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Cursors/crosshair84x84.png;../Assets/Icons/Cursors/Direct2D/Arrow-Dx.png;../Assets/Icons/Cursors/Direct2D/Rotate32x32.png;../Assets/Icons/Cursors/Direct2D/DefaultArrow32x32.png" Link="Cursors/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Interface/part-selected.png;../Assets/Icons/Interface/part-sameposition.png;../Assets/Icons/Interface/part-all.png" Link="Assets/%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
     <AvaloniaResource Include="../Assets/Icons/Vector/preview-round-corner.svg;../Assets/Icons/Vector/preview-triangle-corner.svg;../Assets/Icons/Vector/preview-rectangular-array.svg;../Assets/Icons/Vector/preview-polar-array.svg" Link="CommandIcons/%(Filename)%(Extension)" />
+    <AvaloniaResource Include="../Assets/Icons/Vector/mark-preview-dot.svg;../Assets/Icons/Vector/pierce-preview-dot.svg;../Assets/Icons/Vector/mark-preview-circle.svg;../Assets/Icons/Vector/mark-preview-center.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Vector/line.svg;../Assets/Icons/Vector/rectangle.svg;../Assets/Icons/Vector/circle.svg;../Assets/Icons/Vector/arc.svg;../Assets/Icons/Vector/arc-2-points.svg;../Assets/Icons/Vector/arc-3-points.svg;../Assets/Icons/Vector/polygon.svg;../Assets/Icons/Vector/spline.svg;../Assets/Icons/Vector/point.svg;../Assets/Icons/Vector/ellipse.svg;../Assets/Icons/Vector/capsule.svg;../Assets/Icons/Vector/radius-slot.svg;../Assets/Icons/Vector/trim.svg;../Assets/Icons/Vector/extend.svg;../Assets/Icons/Vector/offset-shape.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Vector/chain.svg;../Assets/Icons/Vector/scale.svg;../Assets/Icons/Vector/chamfer.svg;../Assets/Icons/Vector/step-lines.svg;../Assets/Icons/Vector/roundcorner.svg;../Assets/Icons/Vector/explode.svg;../Assets/Icons/Vector/shape-library.svg;../Assets/Icons/Vector/text.svg;../Assets/Icons/Vector/openshape.svg;../Assets/Icons/Vector/reducenodes.svg;../Assets/Icons/Vector/converttoarcs.svg;../Assets/Icons/Vector/setting.svg;../Assets/Icons/Vector/shape-properties.svg;../Assets/Icons/Vector/auto-toolpath.svg;../Assets/Icons/Vector/clean-toolpath.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Vector/manual-cut.svg;../Assets/Icons/Vector/manual-part-cut.svg;../Assets/Icons/Vector/modify-lead-with-dialog.svg;../Assets/Icons/Vector/leadin-out-icon.svg;../Assets/Icons/Vector/repeat-on-identicalparts.svg;../Assets/Icons/Vector/move-lead.svg;../Assets/Icons/Vector/cutting-path-strategy.svg;../Assets/Icons/Vector/connect-parts-automatically.svg;../Assets/Icons/Vector/connect-parts-manually.svg;../Assets/Icons/Vector/delete-part-connection.svg;../Assets/Icons/Vector/delete-part-connection-all.svg;../Assets/Icons/Vector/commoncutbyselection.svg;../Assets/Icons/Vector/auto-common-cut.svg;../Assets/Icons/Vector/rectangular-common-cut.svg;../Assets/Icons/Vector/commonculeadtbypattern.svg" Link="CommandIcons/%(Filename)%(Extension)" />
@@ -222,18 +210,21 @@
     <Compile Include="WPFDrawingHelperForms/PropertyInputGrid.axaml.cs;WPFDrawingHelperForms/PropertyInputValues.cs;Core/NonZeroPositiveDoubleIndicatorAttribute.cs" />
     <AvaloniaXaml Remove="WPFDrawingHelperForms/FrmEditPartQuantityDialog.axaml;WPFDrawingHelperForms/FrmLeadInLeadOutValidationErrorDialog.axaml;WPFDrawingHelperForms/FrmCopyAsArrayDialog.axaml;WPFDrawingHelperForms/FrmDetectErrorDialog.axaml;WPFDrawingHelperForms/FrmLoopSettingDialog.axaml;WPFDrawingHelperForms/UcMouseRightClickTip.axaml" />
     <Compile Include="WPFDrawingHelperForms/FrmPartsSelectionDialog.axaml.cs" />
+    <Compile Include="WPFDrawingHelperForms/UcBevelCutProcessDialog.axaml.cs;Core/BevelCutProcessType.cs" />
     <Compile Include="WPFDrawingHelperForms/OuterCuttingStrategySettings.axaml.cs;WPFDrawingHelperForms/InnerCuttingStrategySettings.axaml.cs" />
     <Compile Include="WPFDrawingHelperForms/ObjectSnapSettings.axaml.cs;WPFDrawingHelperForms/DisplaySettings.axaml.cs;WPFDrawingHelperForms/CanvasColorPicker.cs;WPFDrawingHelperForms/DrawingInputControls/DrawingNumericTextBox.cs" />
-    <Compile Include="WPFCustomControlsLib/NumericTextBox/NumericTextValidation.cs;WPFCustomControlsLib/NumericTextBox/NumericTextBoxType.cs" />
+    <AvaloniaXaml Remove="WPFDrawingHelperForms/UcMarkingOptionWindow.axaml" />
+    <AvaloniaXaml Remove="WPFDrawingHelperForms/FrmStockSheetSaveDialogNew.axaml;WPFDrawingHelperForms/UcStockSheetSaveDialog.axaml;WPFDrawingHelperForms/UcStockSheetImage.axaml" />
+    <Compile Include="WPFCustomControlsLib/NumericTextBox/MarkingCustomTextBox.cs;WPFCustomControlsLib/NumericTextBox/NumericTextValidation.cs;WPFCustomControlsLib/NumericTextBox/NumericTextBoxType.cs" />
     <Compile Include="../Assets/Appearance/AvaloniaCommandIcon.cs;../Assets/Appearance/CommandIconSvg.cs;../Assets/Appearance/ThemeIcon.cs" Link="Appearance/%(Filename)%(Extension)" />
     <Compile Include="DXFLibrary/*.cs" Exclude="DXFLibrary/*.Windows.cs" />
     <Compile Include="Graphics/Scene3D/SceneRasterizer.cs;Graphics/Scene3D/SceneSurface.cs;Graphics/Scene3D/ViewportCamera.cs;Graphics/Scene3D/ViewportGizmos.cs;Graphics/Scene3D/ViewportInteraction.cs;Graphics/Scene3D/ViewportProjection.cs" />
     <Compile Include="WPFDrawingHelperForms/MachineCode.cs;WPFDrawingHelperForms/SimulationMachineCodePreviewViewModel.cs;WPFDrawingHelperForms/UcSimulationMachineCodePreview.axaml.cs" />
     <Compile Include="Core/CanvasContour.cs;Core/CanvasMarkerGeometry.cs;Core/CanvasViewport.cs" />
-    <Compile Include="Core/DialogHelper.Localization.cs" />
+    <Compile Include="Core/DialogHelper.Localization.cs;Core/DialogHelper.Appearance.cs" />
     <Compile Include="Core/ConfigMeasurementUnitConverter.cs" />
     <Compile Include="Core/Configuration.Simulation.cs;Core/BevelSetting.cs;Storage/ConfigurationOverrides.cs" />
-    <Compile Include="../Assets/Appearance/WindowsThemeSettings.cs" Link="Appearance/WindowsThemeSettings.cs" />
+    <Compile Include="../Assets/Appearance/AppTheme.cs;../Assets/Appearance/WindowsThemeSettings.cs" Link="Appearance/%(Filename)%(Extension)" />
     <Compile Include="../Assets/Appearance/CanvasTheme.cs;../Assets/Appearance/ThemeColors.cs" Link="Appearance/%(Filename)%(Extension)" />
     <Compile Include="Directx2D/CanvasDirect2D.cs;Directx2D/RenderTargetD2D.cs;Directx2D/DisplayBrushes.cs;Directx2D/DisplayColors.cs" />
     <Compile Include="Directx2D/BusyIndicatorManager.axaml.cs;Directx2D/IBusyIndicator.cs" />

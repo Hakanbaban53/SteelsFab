@@ -4,10 +4,9 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
-using Microsoft.Win32;
+using SteelsCAM.CadCam.WPFDrawingHelperForms;
 
 namespace SteelsCAM.CadCam;
 
@@ -267,59 +266,28 @@ public class FileManager
 		return $"*{fileExtension}";
 	}
 
-	public static string SelectWindowsFile(params CommonEnums.FileExtension[] types) =>
-		SelectWindowsFile(null, types);
-
-	internal static string SelectWindowsFile(Window owner, params CommonEnums.FileExtension[] types)
+	public static string SelectFile(params CommonEnums.FileExtension[] types)
 	{
+		if (types.Length == 0)
+			return null;
+
 		var configuration = Configuration.GetConfiguration();
-		var dialog = CreateWindowsOpenDialog(configuration.OpenFileDialogFolderPath, types);
-		if (!ShowWindowsDialog(dialog, owner))
-		{
-			return null;
-		}
-
-		if (!HasSupportedExtension(dialog.FileName, types))
-		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_OPERATION"));
-			return null;
-		}
-
-		configuration.OpenFileDialogFolderPath = Path.GetDirectoryName(dialog.FileName);
-		Configuration.Save(configuration);
-		Configuration.ReadAndUpdateLastJobConfig();
-		return dialog.FileName;
+		using var dialog = new OpenFileDialogWithPreview(configuration.OpenFileDialogFolderPath, types);
+		return dialog.OpenForSelection() ? dialog.SelectedFiles[0] : null;
 	}
 
-	public static string[] SelectWindowsFiles(Window owner, string initialDirectory, params CommonEnums.FileExtension[] types)
+	public static string SelectSaveFile(string initialDirectory, string fileName, params CommonEnums.FileExtension[] types)
 	{
-		var dialog = CreateWindowsOpenDialog(initialDirectory, types, multiselect: true);
-		if (!ShowWindowsDialog(dialog, owner))
-		{
-			return Array.Empty<string>();
-		}
-		var files = dialog.FileNames;
-		if (files.All(file => HasSupportedExtension(file, types)))
-		{
-			return files;
-		}
-		Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_OPERATION"));
-		return Array.Empty<string>();
-	}
+		if (types.Length == 0)
+			return null;
 
-	public static string SelectWindowsSaveFile(string initialDirectory, string fileName, params CommonEnums.FileExtension[] types)
-	{
-		var dialog = CreateWindowsSaveDialog(initialDirectory, fileName, types);
-		if (!ShowWindowsDialog(dialog, null))
+		using var dialog = new SaveFileDialogWithPreview(CommonEnums.eApplicationMode.CAD, types)
 		{
-			return null;
-		}
-		if (!HasSupportedExtension(dialog.FileName, types))
-		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_OPERATION"));
-			return null;
-		}
-		return dialog.FileName;
+			SelectPathOnly = true,
+			InitialDirectory = initialDirectory,
+			FileName = fileName
+		};
+		return dialog.ShowForSave() ? dialog.GetFilePath() : null;
 	}
 
 	internal static bool HasSupportedExtension(string path, CommonEnums.FileExtension[] types)
@@ -328,42 +296,6 @@ public class FileManager
 		return types.Any(type => GetSearchPattern(type).Split('|')
 			.Any(pattern => string.Equals(pattern.TrimStart('*'), extension, StringComparison.OrdinalIgnoreCase)));
 	}
-
-	private static OpenFileDialog CreateWindowsOpenDialog(string initialDirectory, CommonEnums.FileExtension[] types, bool multiselect = false) => new()
-	{
-		Filter = GetWindowsDialogFilter(types, includeCombined: true),
-		InitialDirectory = initialDirectory ?? string.Empty,
-		CheckFileExists = true,
-		CheckPathExists = true,
-		Multiselect = multiselect
-	};
-
-	private static SaveFileDialog CreateWindowsSaveDialog(string initialDirectory, string fileName, CommonEnums.FileExtension[] types) => new()
-	{
-		Filter = GetWindowsDialogFilter(types),
-		InitialDirectory = initialDirectory ?? string.Empty,
-		FileName = fileName ?? string.Empty,
-		DefaultExt = GetFileExtension(types[0]),
-		CheckPathExists = true,
-		OverwritePrompt = true
-	};
-
-	private static string GetWindowsDialogFilter(CommonEnums.FileExtension[] types, bool includeCombined = false)
-	{
-		string filter = string.Join("|", GetFilters(types).Select(option =>
-			option.Value.Replace('|', ';') + "|" + GetSearchPattern(option.Key).Replace('|', ';')));
-		if (!includeCombined || types.Length < 2)
-		{
-			return filter;
-		}
-
-		string label = SteelsCAM.Localization.LocalizedText.Get("FileDialog.SupportedFiles");
-		string patterns = string.Join(";", types.Select(type => GetSearchPattern(type).Replace('|', ';')));
-		return label + "|" + patterns + "|" + filter;
-	}
-
-	private static bool ShowWindowsDialog(FileDialog dialog, Window owner) =>
-		(owner?.IsVisible == true ? dialog.ShowDialog(owner) : dialog.ShowDialog()) == true;
 
 	public static string GetFileNameSuggestion(CommonEnums.FileExtension fileExtension_0)
 	{

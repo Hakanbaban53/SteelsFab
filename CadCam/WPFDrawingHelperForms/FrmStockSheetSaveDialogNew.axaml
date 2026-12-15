@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.FrmStockSheetSaveDialogNew"
+        xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Name="frmMain" Title="{DynamicResource SaveRemnant}" Height="500" Width="800" CanResize="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Icon="/Assets/app.ico"
+        Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
+        Loaded="frmMain_Loaded" KeyDown="frmMain_KeyDown">
+  <Grid Margin="5">
+    <StackPanel Name="pnlPreviewCanvas" Orientation="Vertical">
+      <Grid RowDefinitions="Auto,*">
+        <TextBlock Margin="5,2,2,0" Foreground="{DynamicResource ThemeAccent}" Text="{DynamicResource SaveSheetNote}" />
+        <Grid Grid.Row="1" Margin="5" Background="{DynamicResource ThemeCanvas}">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">
+              <Button Name="btnOK" Content="{DynamicResource OK}" IsVisible="False" />
+              <Button Name="btnCancel" Classes="application-dialog" Content="{DynamicResource Close}" MinWidth="75"
+                      Margin="0,0,3,3" Click="btnClose_Click" />
+            </StackPanel>
+            <Image x:Name="previewCamCanvas" PointerPressed="previewCamCanvas_MouseDown" Stretch="None"
+                   VerticalAlignment="Center" HorizontalAlignment="Center" Margin="5" Height="399" Width="700"
+                   Cursor="Hand" />
+          </DockPanel>
+        </Grid>
+      </Grid>
+    </StackPanel>
+    <StackPanel Name="pnlSaveDialog" IsVisible="False" />
+  </Grid>
+</Window>

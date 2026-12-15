@@ -78,23 +78,22 @@ public class MarkingOptionCommand : BaseCommand
 		{
 			return;
 		}
-		UcMarkingOptionWindow ucMarkingOptionWindow = new UcMarkingOptionWindow(ApplicationMode);
-		ucMarkingOptionWindow.Owner = GetParentWindow();
-		UcMarkingOptionWindow ucMarkingOptionWindow2 = ucMarkingOptionWindow;
-		if (!ucMarkingOptionWindow2.ShowDialog().Value)
+		var dialog = new UcMarkingOptionWindow();
+		DialogHelper.ShowAvaloniaDialog(null, dialog);
+		if (!dialog.Accepted)
 		{
 			CurrentCanvas.SetCommand(new NoneCommand());
 			return;
 		}
 		MarkingCommandArgs markingCommandArgs = new MarkingCommandArgs();
 		markingCommandArgs.IsCAD = IsCAD;
-		markingCommandArgs.CurrentOperationType = ucMarkingOptionWindow2.CurrentOperationType;
-		markingCommandArgs.SelectedMarkingValue = ucMarkingOptionWindow2.SelectedMarkingValue;
-		markingCommandArgs.SelectedMarkingOption = ucMarkingOptionWindow2.SelectedMarkingOption;
-		markingCommandArgs.IsOverWrite = ucMarkingOptionWindow2.IsOverWrite;
+		markingCommandArgs.CurrentOperationType = dialog.CurrentOperationType;
+		markingCommandArgs.SelectedMarkingValue = dialog.SelectedMarkingValue;
+		markingCommandArgs.SelectedMarkingOption = dialog.SelectedMarkingOption;
+		markingCommandArgs.IsOverWrite = dialog.IsOverWrite;
 		markingCommandArgs.ShapesToPerformMarking = list_0;
 		MarkingCommandArgs markingCommandArgs_ = markingCommandArgs;
-		MarkingCommand markingCommand = MarkingCommand.CreateInstance(ucMarkingOptionWindow2.SelectedMarkingOption, markingCommandArgs_);
+		MarkingCommand markingCommand = MarkingCommand.CreateInstance(dialog.SelectedMarkingOption, markingCommandArgs_);
 		if (markingCommand == null)
 		{
 			CurrentCanvas.SetCommand(new NoneCommand());

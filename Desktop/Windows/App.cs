@@ -9,7 +9,6 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml.Styling;
-using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using SteelsCAM.CadCam;
@@ -61,6 +60,7 @@ public sealed class App : Application
 
 		Dispatcher.UIThread.UnhandledException += (_, e) => ExceptionHelper.LogError(e.Exception);
 		desktop.Exit += OnExit;
+		AppTheme.Initialize(this);
 		var splash = new StartupSplash();
 		splash.Show();
 		Dispatcher.UIThread.Post(() => OpenMainWindow(desktop, splash), DispatcherPriority.Background);
@@ -79,9 +79,7 @@ public sealed class App : Application
 
 			legacyApplication = new System.Windows.Application { ShutdownMode = System.Windows.ShutdownMode.OnExplicitShutdown };
 			legacyApplication.DispatcherUnhandledException += (_, e) => ExceptionHelper.LogError(e.Exception);
-			AppTheme.Initialize(legacyApplication);
-			ApplyTheme();
-			AppTheme.Changed += OnThemeChanged;
+			AppTheme.InitializeWindows(legacyApplication);
 
 			string path = desktop.Args?.FirstOrDefault();
 			if (Uri.TryCreate(Environment.GetEnvironmentVariable("ClickOnce_ActivationUri"), UriKind.Absolute, out Uri activationUri))
@@ -107,19 +105,15 @@ public sealed class App : Application
 
 	private void OnExit(object sender, ControlledApplicationLifetimeExitEventArgs e)
 	{
-		AppTheme.Changed -= OnThemeChanged;
 		AppDomain.CurrentDomain.AssemblyResolve -= ResolveEmbeddedAssembly;
 		legacyApplication?.Shutdown();
+		AppTheme.Shutdown();
 		if (instanceMutex != null)
 		{
 			instanceMutex.Dispose();
 			ApplicationExtensions.DeleteInstanceBaseDirectory();
 		}
 	}
-
-	private void OnThemeChanged(object sender, EventArgs e) => ApplyTheme();
-
-	private void ApplyTheme() => RequestedThemeVariant = AppTheme.IsDark ? ThemeVariant.Dark : ThemeVariant.Light;
 
 	private static void SetStartupCulture()
 	{

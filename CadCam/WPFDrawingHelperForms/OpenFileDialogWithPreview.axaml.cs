@@ -1,44 +1,69 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
 public partial class OpenFileDialogWithPreview : Window, IDisposable
 {
+	private sealed record FileTypeOption(string Value, string Pattern, bool IsStock = false, bool IsImage = false);
+
 	private readonly WPFCamCanvas wpfcamCanvas_0;
 	private readonly UcDesktopFolderBrowser wPFExplorerTree1;
 	private UcSheetStockHolding ucSheetStockHolding_0;
 	private bool closing;
+	private readonly bool fileSystemOnly;
+	private string initialDirectory;
 
 	public List<string> SelectedFiles { get; } = new();
 	public int MaterialThicknessId { get; set; }
 	public List<SheetStockDetails> SelectedSSHFilesStockInfo { get; private set; }
-	public Dictionary<CommonEnums.FileExtension, string> FileFilter { get; set; }
 
 	public OpenFileDialogWithPreview() : this(CommonEnums.FileExtension.DXF)
 	{
 	}
 
 	public OpenFileDialogWithPreview(params CommonEnums.FileExtension[] extensions)
-		: this(null, extensions)
+		: this(null, false, extensions)
 	{
 	}
 
 	public OpenFileDialogWithPreview(WPFCamCanvas canvas, params CommonEnums.FileExtension[] extensions)
+		: this(canvas, false, extensions)
 	{
+	}
+
+	internal OpenFileDialogWithPreview(string directory, params CommonEnums.FileExtension[] extensions)
+		: this(null, true, extensions)
+	{
+		initialDirectory = directory;
+		wPFExplorerTree1.SetSelectionMode(SelectionMode.Single);
+		wPFExplorerTree1.OpenPath = OpenTypedFile;
+	}
+
+	private OpenFileDialogWithPreview(WPFCamCanvas canvas, bool fileSystemOnly, CommonEnums.FileExtension[] extensions)
+	{
+		this.fileSystemOnly = fileSystemOnly;
 		InitializeComponent();
 		DialogHelper.ApplyDialogResources(this, "openfiledialogwithpreview");
 		wPFExplorerTree1 = new UcDesktopFolderBrowser();
 		fileExplorerHost.Child = wPFExplorerTree1;
 		wPFExplorerTree1.CancelRequested += CancelSelection;
 		wpfcamCanvas_0 = canvas;
-		FileFilter = FileManager.GetFilters(extensions);
-		cmbFileTypes.ItemsSource = FileFilter;
+		var filters = FileManager.GetFilters(extensions).Select(option => new FileTypeOption(option.Value,
+			FileManager.GetSearchPattern(option.Key), !fileSystemOnly && option.Key == CommonEnums.FileExtension.CCA,
+			option.Key == CommonEnums.FileExtension.IMAGE)).ToList();
+		if (fileSystemOnly && filters.Count > 1)
+			filters.Insert(0, new FileTypeOption(LocalizedText.Get("FileDialog.SupportedFiles"),
+				string.Join("|", filters.Select(option => option.Pattern))));
+		cmbFileTypes.ItemsSource = filters;
 		cmbFileTypes.SelectedIndex = 0;
 		wPFExplorerTree1.SelectedItemChanged += RefreshFileList;
 		wPFExplorerTree1.FileExplorer.OnFileDoubleClick += ActivateSelection;
@@ -72,19 +97,40 @@ public partial class OpenFileDialogWithPreview : Window, IDisposable
 
 	private void RefreshFileList()
 	{
-		if (cmbFileTypes.SelectedItem is KeyValuePair<CommonEnums.FileExtension, string> item && item.Key != CommonEnums.FileExtension.CCA)
-			wPFExplorerTree1.FileExplorer.BindFiles(wPFExplorerTree1.SelectedImagePath, FileManager.GetSearchPattern(item.Key));
+		if (cmbFileTypes.SelectedItem is FileTypeOption { IsStock: false } item)
+			wPFExplorerTree1.FileExplorer.BindFiles(wPFExplorerTree1.SelectedImagePath, item.Pattern);
 	}
 
 	private async void ActivateSelection() => await ConfirmSelection();
 
+	private bool OpenTypedFile(string path)
+	{
+		if (string.IsNullOrEmpty(path))
+			return false;
+		if (!Path.IsPathRooted(path))
+			path = Path.Combine(wPFExplorerTree1.SelectedImagePath ?? string.Empty, path);
+		if (!File.Exists(path))
+			return false;
+		string extension = Path.GetExtension(path);
+		if (cmbFileTypes.SelectedItem is not FileTypeOption item || !item.Pattern.Split('|')
+			.Any(pattern => string.Equals(pattern.TrimStart('*'), extension, StringComparison.OrdinalIgnoreCase)))
+		{
+			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("INVALID_OPERATION"), Title,
+				System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Warning);
+			return true;
+		}
+		path = Path.GetFullPath(path);
+		AcceptSelection([path], Path.GetDirectoryName(path));
+		return true;
+	}
+
 	private async Task ConfirmSelection()
 	{
-		if (closing || cmbFileTypes.SelectedItem is not KeyValuePair<CommonEnums.FileExtension, string> item)
+		if (closing || cmbFileTypes.SelectedItem is not FileTypeOption item)
 			return;
 
 		List<string> selection;
-		if (item.Key == CommonEnums.FileExtension.CCA)
+		if (item.IsStock)
 		{
 			selection = ucSheetStockHolding_0?.GetSelectedSheets();
 			if (selection == null)
@@ -99,13 +145,21 @@ public partial class OpenFileDialogWithPreview : Window, IDisposable
 			if (selection == null || selection.Count == 0)
 				return;
 
-			var preview = wPFExplorerTree1.PreviewCompletion;
-			await preview;
-			if (closing || !Equals(cmbFileTypes.SelectedItem, item) || preview != wPFExplorerTree1.PreviewCompletion
-				|| (item.Key != CommonEnums.FileExtension.IMAGE && !wPFExplorerTree1.PreviewHasDrawing))
-				return;
+			if (!fileSystemOnly)
+			{
+				var preview = wPFExplorerTree1.PreviewCompletion;
+				await preview;
+				if (closing || !Equals(cmbFileTypes.SelectedItem, item) || preview != wPFExplorerTree1.PreviewCompletion
+					|| (!item.IsImage && !wPFExplorerTree1.PreviewHasDrawing))
+					return;
+			}
 		}
 
+		AcceptSelection(selection, wPFExplorerTree1.SelectedImagePath);
+	}
+
+	private void AcceptSelection(List<string> selection, string directory)
+	{
 		foreach (string path in selection)
 		{
 			if (File.Exists(path) && !SelectedFiles.Contains(path))
@@ -114,7 +168,7 @@ public partial class OpenFileDialogWithPreview : Window, IDisposable
 		if (SelectedFiles.Count > 0)
 		{
 			Configuration configuration = Configuration.GetConfiguration();
-			configuration.OpenFileDialogFolderPath = wPFExplorerTree1.SelectedImagePath;
+			configuration.OpenFileDialogFolderPath = directory;
 			Configuration.Save(configuration);
 			Configuration.ReadAndUpdateLastJobConfig();
 		}
@@ -123,10 +177,10 @@ public partial class OpenFileDialogWithPreview : Window, IDisposable
 
 	private void cmbFileTypes_SelectionChanged(object sender, SelectionChangedEventArgs e)
 	{
-		if (cmbFileTypes.SelectedItem is not KeyValuePair<CommonEnums.FileExtension, string> item)
+		if (cmbFileTypes.SelectedItem is not FileTypeOption item)
 			return;
 
-		bool showStock = item.Key == CommonEnums.FileExtension.CCA;
+		bool showStock = item.IsStock;
 		fileExplorerHost.IsVisible = !showStock;
 		spContainer.IsVisible = showStock;
 		if (showStock)
@@ -144,7 +198,7 @@ public partial class OpenFileDialogWithPreview : Window, IDisposable
 	}
 
 	private void WindowBase_ContentRendered(object sender, EventArgs e) =>
-		wPFExplorerTree1.SetSelectedFilePath(Configuration.GetConfiguration().OpenFileDialogFolderPath);
+		wPFExplorerTree1.SetSelectedFilePath(initialDirectory ?? Configuration.GetConfiguration().OpenFileDialogFolderPath);
 
 	private void ThemeChanged(object sender, EventArgs e) => ucSheetStockHolding_0?.RenderPreview();
 
@@ -155,6 +209,7 @@ public partial class OpenFileDialogWithPreview : Window, IDisposable
 		AppTheme.Changed -= ThemeChanged;
 		ucSheetStockHolding_0?.Dispose();
 		wPFExplorerTree1.CancelRequested -= CancelSelection;
+		wPFExplorerTree1.OpenPath = null;
 		wPFExplorerTree1.SelectedItemChanged -= RefreshFileList;
 		wPFExplorerTree1.FileExplorer.OnFileDoubleClick -= ActivateSelection;
 		wPFExplorerTree1.FileExplorer.OnMultipleFilesSelected -= ActivateSelection;

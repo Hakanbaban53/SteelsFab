@@ -1,112 +1,73 @@
-using System.Runtime.CompilerServices;
+using System;
+using System.Globalization;
 using System.Text.RegularExpressions;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Input;
 
 namespace SteelsCAM.CadCam.WPFCustomControlsLib.NumericTextBox;
 
-public class MarkingCustomTextBox : TextBox
+public sealed class MarkingCustomTextBox : TextBox
 {
-	private const string string_0 = "[^0-9.]";
+	private static readonly Regex NumberPattern = new(@"^[0-9]*(\.[0-9]{0,4})?$", RegexOptions.CultureInvariant);
 
-	private const string string_1 = "^[0-9]*(\\.[0-9]{0,4})?$";
+	public static readonly StyledProperty<string> UnitTypeProperty =
+		AvaloniaProperty.Register<MarkingCustomTextBox, string>(nameof(UnitType), "MM");
 
-	public static readonly DependencyProperty UnitTypeStringProperty = DependencyProperty.Register("UnitType", typeof(string), typeof(MarkingCustomTextBox), new UIPropertyMetadata("MM"));
-
-	public static readonly DependencyProperty DefaultNullStringProperty = DependencyProperty.Register("NullOrDefaultString", typeof(string), typeof(MarkingCustomTextBox), new UIPropertyMetadata("0"));
-
-	[CompilerGenerated]
-	private object object_0;
+	protected override Type StyleKeyOverride => typeof(TextBox);
 
 	public string UnitType
 	{
-		get
-		{
-			return (string)GetValue(UnitTypeStringProperty);
-		}
-		set
-		{
-			SetValue(UnitTypeStringProperty, value);
-		}
+		get => GetValue(UnitTypeProperty);
+		set => SetValue(UnitTypeProperty, value);
 	}
 
-	public string DefaultNullString
+	public MarkingCustomTextBox()
 	{
-		get
-		{
-			return (string)GetValue(DefaultNullStringProperty);
-		}
-		set
-		{
-			SetValue(DefaultNullStringProperty, value);
-		}
+		TextChanged += (_, _) => DialogHelper.ClearInvalidNumber(this);
 	}
 
-	public object OldValue
+	protected override void OnTextInput(TextInputEventArgs e)
 	{
-		[CompilerGenerated]
-		get
-		{
-			return object_0;
-		}
-		[CompilerGenerated]
-		set
-		{
-			object_0 = value;
-		}
-	}
-
-	protected override void OnPreviewTextInput(TextCompositionEventArgs e)
-	{
-		string text = Text.Remove(SelectionStart, SelectionLength);
-		string input = text.Insert(CaretIndex, e.Text);
-		string text2 = Regex.Replace(input, "[^0-9.]", string.Empty);
-		if (text2.Length == 1 && !char.IsNumber(text2[0]))
-		{
-			text2 += "0";
-		}
-		bool flag = IsDoubleRealNumber(text2);
-		if (!Regex.IsMatch(text2, "^[0-9]*(\\.[0-9]{0,4})?$"))
-		{
-			flag = false;
-		}
-		e.Handled = !flag;
-		base.OnPreviewTextInput(e);
-	}
-
-	protected override void OnPreviewKeyDown(KeyEventArgs e)
-	{
-		if (e.Key == Key.Space)
+		string text = Text ?? string.Empty;
+		int start = Math.Min(SelectionStart, SelectionEnd);
+		int length = Math.Abs(SelectionEnd - SelectionStart);
+		int insertAt = length == 0 ? CaretIndex : start;
+		string proposed = text.Remove(start, length).Insert(insertAt, e.Text ?? string.Empty);
+		if (!IsValidTyping(proposed, UnitType))
 		{
 			e.Handled = true;
+			return;
 		}
-		base.OnPreviewKeyDown(e);
+		base.OnTextInput(e);
 	}
 
-	protected override void OnGotFocus(RoutedEventArgs e)
+	protected override void OnGotFocus(FocusChangedEventArgs e)
 	{
-		TextBox textBox = e.OriginalSource as TextBox;
-		textBox.SelectAll();
-		OldValue = textBox.Text;
 		base.OnGotFocus(e);
+		SelectAll();
 	}
 
-	protected virtual bool AreAllValidNumericChars(string string_2)
+	protected override void OnLostFocus(FocusChangedEventArgs e)
 	{
-		if (!string.IsNullOrEmpty(string_2) && IsDoubleRealNumber(string_2))
-		{
-			return true;
-		}
-		return false;
+		if (IsValidValue(Text, UnitType))
+			SetCurrentValue(TextProperty, $"{StripUnit(Text, UnitType)} {UnitType}");
+		base.OnLostFocus(e);
 	}
 
-	public bool IsDoubleRealNumber(string string_2)
+	internal static bool IsValidTyping(string text, string unitType) => NumberPattern.IsMatch(StripUnit(text, unitType));
+
+	internal static bool IsValidValue(string text, string unitType)
 	{
-		if (double.TryParse(string_2, out var result) && !double.IsNaN(result))
-		{
-			return !double.IsInfinity(result);
-		}
-		return false;
+		string number = StripUnit(text, unitType);
+		return number == "." ||
+			double.TryParse(number, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out double value) && double.IsFinite(value);
+	}
+
+	private static string StripUnit(string text, string unitType)
+	{
+		text = text?.Trim() ?? string.Empty;
+		string suffix = " " + unitType;
+		return text.EndsWith(suffix, StringComparison.OrdinalIgnoreCase) ? text[..^suffix.Length].TrimEnd() : text;
 	}
 }

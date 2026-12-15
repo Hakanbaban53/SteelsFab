@@ -50,7 +50,7 @@ public static class ApplicationExtensions
 
 	public static string PdfReportLogoBase()
 	{
-		return Path.Combine(Path.GetDirectoryName(System.Windows.Forms.Application.ExecutablePath), "Images\\\\reportlogo.bmp");
+		return Path.Combine(AppContext.BaseDirectory, "Images", string_0);
 	}
 
 	public static string PdfReportData()

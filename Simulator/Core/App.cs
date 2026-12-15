@@ -13,7 +13,7 @@ using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using ExceptionHelper = CommonHelpers.ExceptionHelper;
-using SteelsCAM.Appearance;
+using SteelsCAM.CadCam;
 using SteelsCAM.Data;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
@@ -46,12 +46,7 @@ public sealed class App : Application
 
 	public override void Initialize()
 	{
-		RequestedThemeVariant = (OperatingSystem.IsWindows() ? WindowsThemeSettings.ReadMode() : null) switch
-		{
-			"Dark" => ThemeVariant.Dark,
-			"Light" => ThemeVariant.Light,
-			_ => ThemeVariant.Default
-		};
+		RequestedThemeVariant = AppTheme.GetRequestedVariant(AppTheme.ReadMode());
 		Styles.Add(new FluentTheme());
 		Styles.Add(new StyleInclude(new Uri("avares://" + typeof(App).Assembly.GetName().Name + "/"))
 		{

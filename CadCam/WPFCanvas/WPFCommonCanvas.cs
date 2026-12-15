@@ -2826,7 +2826,7 @@ public abstract class WPFCommonCanvas : FrameworkElement, ICanvas
 		bool hasExistingFile = File.Exists(FileName);
 		string directory = hasExistingFile ? Path.GetDirectoryName(FileName) : ConfigurationSettings.OpenFileDialogFolderPath;
 		string name = pipe || hasExistingFile ? Path.GetFileNameWithoutExtension(FileName) : string.Empty;
-		string selectedFile = FileManager.SelectWindowsSaveFile(directory, name, types);
+		string selectedFile = FileManager.SelectSaveFile(directory, name, types);
 		if (selectedFile == null)
 		{
 			return false;

@@ -1,20 +1,23 @@
 using System;
-using System.CodeDom.Compiler;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
-using System.Windows.Input;
-using System.Windows.Markup;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using System.Windows.Media;
-using SteelsCAM.CadCam.WPFDrawingHelperForms.Base;
+using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.WPFCanvas;
+using AvMedia = Avalonia.Media;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
-public partial class FrmStockSheetSaveDialogNew : WindowBase, IComponentConnector
+public partial class FrmStockSheetSaveDialogNew : Window
 {
+	private Avalonia.Matrix previewTransform;
+	private bool previewReady;
 	private class Class2419
 	{
 		[CompilerGenerated]
@@ -119,7 +122,7 @@ public partial class FrmStockSheetSaveDialogNew : WindowBase, IComponentConnecto
 		}
 	}
 
-	public Delegate SaveSheetStockDelegate;
+	public Command.RemnantCommand.SaveSheetStockDelegate SaveSheetStockDelegate;
 
 	private bool bool_0;
 
@@ -211,22 +214,26 @@ public partial class FrmStockSheetSaveDialogNew : WindowBase, IComponentConnecto
 		}
 	}
 
+	public FrmStockSheetSaveDialogNew() : this(new StockHelper.DummyUsedSheetInfo())
+	{
+	}
+
 	public FrmStockSheetSaveDialogNew(StockHelper.DummyUsedSheetInfo dummyUsedSheetInfo_1)
 	{
 		_DummyUsedSheetInfo = dummyUsedSheetInfo_1;
 		InitializeComponent();
+		DialogHelper.ApplyDialogResources(this, "frmstocksheetsavedialognew");
 	}
 
 	protected void btnOk_Click(object sender, EventArgs e)
 	{
 		if (ucStockSheetSaveDialog != null)
 		{
-			object[] args = new object[2] { _SelectedStockSheetDetail.StockUsedSheetInfo_0, false };
-			if ((bool)SaveSheetStockDelegate.DynamicInvoke(args))
+			if (SaveSheetStockDelegate?.Invoke(_SelectedStockSheetDetail.StockUsedSheetInfo_0, false) == true)
 			{
 				method_8();
 				_SelectedStockSheetDetail.CAMShapeTool_0.DrawingFillColor = Brushes.LightYellow.ToString();
-				previewCamCanvas.DoInvalidate();
+				method_2(_DummyUsedSheetInfo.SheetRectangle);
 			}
 		}
 	}
@@ -243,9 +250,28 @@ public partial class FrmStockSheetSaveDialogNew : WindowBase, IComponentConnecto
 		method_2(_DummyUsedSheetInfo.SheetRectangle);
 	}
 
-	private void previewCamCanvas_MouseDown(object sender, MouseButtonEventArgs e)
+	private void btnClose_Click(object sender, RoutedEventArgs e) => Close();
+
+	private void frmMain_KeyDown(object sender, KeyEventArgs e)
 	{
-		UnitPoint mousePoint = previewCamCanvas.GetMousePoint(e);
+		if (e.Key != Key.Escape)
+			return;
+
+		e.Handled = true;
+		if (pnlSaveDialog.IsVisible)
+			method_8();
+		else
+			Close();
+	}
+
+	private void previewCamCanvas_MouseDown(object sender, PointerPressedEventArgs e)
+	{
+		if (!previewReady || !e.GetCurrentPoint(previewCamCanvas).Properties.IsLeftButtonPressed ||
+			!previewTransform.TryInvert(out var inverse))
+			return;
+
+		Point point = e.GetPosition(previewCamCanvas).Transform(inverse);
+		var mousePoint = new UnitPoint(point.X, -point.Y);
 		Class2419 @class = method_6(mousePoint);
 		if (@class != null)
 		{
@@ -398,31 +424,50 @@ public partial class FrmStockSheetSaveDialogNew : WindowBase, IComponentConnecto
 
 	private void method_2(RectangleF rectangleF_0)
 	{
-		foreach (Class2419 stockSheetDetail in _StockSheetDetails)
+		var viewport = new Size(previewCamCanvas.Width, previewCamCanvas.Height);
+		var sheet = new Rect(rectangleF_0.Left, -rectangleF_0.Bottom, rectangleF_0.Width, rectangleF_0.Height);
+		bool rotated = _ConfigurationSettings.SheetPosition == CommonEnums.SheetPosition.Type2;
+		previewTransform = StockSheetPreview.CreateTransform(sheet, viewport, rotated, out var scale);
+		previewReady = double.IsFinite(scale) && scale > 0 && _StockSheetDetails != null;
+		if (!previewReady)
+			return;
+
+		var colors = new DisplayColors(_ConfigurationSettings, screen: true);
+		var outline = new AvMedia.Pen(colors.GetBrush(colors.DrawingColor), 1 / scale);
+		var marking = new AvMedia.Pen(colors.GetBrush(colors.MarkingColor), 1 / scale);
+		var partBrushes = new Dictionary<string, AvMedia.IBrush>();
+		var defaultFill = _ConfigurationSettings.BrushBackGround.ToString();
+		var drawing = new AvMedia.DrawingGroup();
+		using (var context = drawing.Open())
 		{
-			if (stockSheetDetail.CAMShapeTool_0 != null)
+			var bounds = new Rect(viewport);
+			context.FillRectangle(AvMedia.Brushes.Transparent, bounds);
+			using var clip = context.PushClip(bounds);
+			using var world = context.PushTransform(previewTransform);
+			context.DrawRectangle(null, outline, sheet);
+			foreach (var stockSheetDetail in _StockSheetDetails)
 			{
-				previewCamCanvas.DataModel.AddObject(stockSheetDetail.CAMShapeTool_0);
-			}
-			if (stockSheetDetail.TextTool_0 != null)
-			{
-				previewCamCanvas.DataModel.AddObject(stockSheetDetail.TextTool_0);
-			}
-		}
-		previewCamCanvas.SetUpCanvas(new RectangleF(rectangleF_0.Left, rectangleF_0.Top, rectangleF_0.Width, rectangleF_0.Height), bool_8: true, bool_9: true, _ConfigurationSettings.SheetPosition);
-		previewCamCanvas.RemanantMarkingTexts = new List<TextMarkTool>();
-		if (!_DummyUsedSheetInfo.RemnantMarkingTextInfos.IsNullOrEmpty())
-		{
-			foreach (TextMarkTool remnantMarkingTextInfo in _DummyUsedSheetInfo.RemnantMarkingTextInfos)
-			{
-				if (remnantMarkingTextInfo.CloneDrawingObjectWithSameId() is TextMarkTool textMarkTool)
+				var fillColor = stockSheetDetail.CAMShapeTool_0.DrawingFillColor;
+				var fill = string.Equals(fillColor, defaultFill, StringComparison.Ordinal)
+					? colors.GetBrush(colors.SheetColor)
+					: CamGeometry.PartBrush(partBrushes, fillColor);
+				if (!stockSheetDetail.Geometry_0.IsEmpty())
+					context.DrawGeometry(fill, outline, WPFStaticCanvas.ToAvaloniaPath(stockSheetDetail.Geometry_0));
+				if (stockSheetDetail.TextTool_0 is { } label)
 				{
-					textMarkTool.IsSelected = false;
-					previewCamCanvas.RemanantMarkingTexts.Add(textMarkTool);
+					var ink = fill is AvMedia.ISolidColorBrush solid
+						? CanvasTheme.Ink(colors.DrawingColor, solid.Color)
+						: colors.DrawingColor;
+					CanvasObjectDrawing.Draw(context, label, new AvMedia.Pen(colors.GetBrush(ink), 1 / scale));
 				}
 			}
+			foreach (var text in _DummyUsedSheetInfo.RemnantMarkingTextInfos ?? [])
+			{
+				foreach (var contour in text.TextMarkToolParam.TextMarkCloseShapes)
+					CanvasObjectDrawing.Draw(context, contour, marking);
+			}
 		}
-		previewCamCanvas.DoInvalidate();
+		previewCamCanvas.Source = new AvMedia.DrawingImage { Drawing = drawing };
 	}
 
 	private StockUsedSheetInfo method_3(StockUsedSheetInfo stockUsedSheetInfo_0)
@@ -523,8 +568,8 @@ public partial class FrmStockSheetSaveDialogNew : WindowBase, IComponentConnecto
 		};
 		if (_SelectedStockSheetDetail != null)
 		{
-			pnlPreviewCanvas.Visibility = Visibility.Collapsed;
-			pnlSaveDialog.Visibility = Visibility.Visible;
+			pnlPreviewCanvas.IsVisible = false;
+			pnlSaveDialog.IsVisible = true;
 			ucStockSheetSaveDialog = new UcStockSheetSaveDialog();
 			ucStockSheetSaveDialog.ExecuteOkMethod += btnOk_Click;
 			ucStockSheetSaveDialog.ExecuteCancelMethod += btnCancel_Click;
@@ -536,21 +581,8 @@ public partial class FrmStockSheetSaveDialogNew : WindowBase, IComponentConnecto
 	private void method_8()
 	{
 		pnlSaveDialog.Children.Clear();
-		pnlSaveDialog.Visibility = Visibility.Collapsed;
-		pnlPreviewCanvas.Visibility = Visibility.Visible;
+		pnlSaveDialog.IsVisible = false;
+		pnlPreviewCanvas.IsVisible = true;
 		ucStockSheetSaveDialog = null;
-	}
-
-	[GeneratedCode("PresentationBuildTasks", "4.0.0.0")]
-	[DebuggerNonUserCode]
-	internal Delegate method_9(Type type_0, string string_0)
-	{
-		return Delegate.CreateDelegate(type_0, this, string_0);
-	}
-
-	[CompilerGenerated]
-	private static UsedPortionTool smethod_2(UsedPortionTool usedPortionTool_0)
-	{
-		return usedPortionTool_0.Clone() as UsedPortionTool;
 	}
 }

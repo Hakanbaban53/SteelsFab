@@ -106,7 +106,7 @@ public class ImportDXFCommand : BaseCommand
 	private void method_0()
 	{
 		ImportFiles = new List<string>();
-		string file = FileManager.SelectWindowsFile(CommonEnums.FileExtension.DXF);
+		string file = FileManager.SelectFile(CommonEnums.FileExtension.DXF);
 		if (file == null)
 		{
 			return;
@@ -147,7 +147,7 @@ public class ImportDXFCommand : BaseCommand
 	private void method_2()
 	{
 		ImportFiles = new List<string>();
-		string file = FileManager.SelectWindowsFile(CommonEnums.FileExtension.DXF);
+		string file = FileManager.SelectFile(CommonEnums.FileExtension.DXF);
 		if (file == null)
 		{
 			return;

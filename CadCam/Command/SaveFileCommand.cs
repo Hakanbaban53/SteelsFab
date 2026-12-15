@@ -85,7 +85,7 @@ public class SaveFileCommand : BaseCommand
 	{
 		if (bool_3 && fileExtension_0 == CommonEnums.FileExtension.DXF)
 		{
-			string selectedFile = FileManager.SelectWindowsSaveFile(Path.GetDirectoryName(string_0),
+			string selectedFile = FileManager.SelectSaveFile(Path.GetDirectoryName(string_0),
 				Path.GetFileNameWithoutExtension(string_0), fileExtension_0);
 			if (selectedFile == null)
 			{

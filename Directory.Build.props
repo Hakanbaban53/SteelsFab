@@ -67,7 +67,7 @@
     <!-- Keep the Windows triangulation assembly. The early .NET Standard asset references a removed PInvoke assembly. -->
     <Reference Include="Triangle"><HintPath>$(PkgTriangle)\lib\net45\Triangle.dll</HintPath></Reference>
     <!-- 6.5 requires selecting an AGPL or commercial license at runtime. -->
-    <PackageReference Include="PDFsharp-MigraDoc-wpf" Version="6.2.4" />
+    <PackageReference Include="PDFsharp-MigraDoc" Version="6.2.4" />
       <PackageReference Include="Aether.Physics2D" Version="2.2.0" />
   </ItemGroup>
   <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsCAM.CadCam'">
@@ -99,7 +99,6 @@
   </ItemGroup>
 
   <ItemGroup Condition="'$(UsesPrintLibs)' == 'true'">
-    <PackageReference Include="Unity" Version="5.11.10" />
       <PackageReference Include="Prism.Core" Version="9.0.537" PrivateAssets="compile" />
     <PackageReference Include="System.Runtime.Caching" Version="11.0.1" />
   </ItemGroup>

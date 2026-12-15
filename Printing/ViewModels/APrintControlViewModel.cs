@@ -9,7 +9,6 @@ using System.Timers;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
-using System.Windows.Forms;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
@@ -20,7 +19,6 @@ using SteelsCAM.Printing.Extensions;
 using SteelsCAM.Printing.Utils;
 using SteelsCAM.Printing.Views;
 using Prism.Commands;
-using Unity;
 
 namespace SteelsCAM.Printing.ViewModels;
 
@@ -101,8 +99,6 @@ public abstract class APrintControlViewModel : AViewModel, IViewModel
 
 	private bool IsPageMarginChanged;
 
-	public PrintQueue LocalPrinter;
-
 	public Window FullScreenPrintWindow;
 
 	private PrintingOptions _oldPrintingOptions;
@@ -119,21 +115,13 @@ public abstract class APrintControlViewModel : AViewModel, IViewModel
 
 	private System.Timers.Timer _hideTimer;
 
-	public IDocumentPaginatorSource PaginatorSource;
-
-	public double Pageaccrosswith;
-
 	protected PrintControlView PrintControlView;
 
 	protected bool ShowAllPages = true;
 
-	private readonly PrinterPreferences _printerPreferences;
+	protected readonly PrintUtility PrintUtility = new();
 
-	protected PrintUtility PrintUtility;
-
-	protected IUnityContainer UnityContainer { get; set; }
-
-	protected IWaitScreenViewModel WaitScreen { get; set; }
+	protected IWaitScreenViewModel WaitScreen { get; }
 
 	public double OldScale { get; set; }
 
@@ -550,16 +538,14 @@ public abstract class APrintControlViewModel : AViewModel, IViewModel
 	{
 	}
 
-	protected APrintControlViewModel(PrintControlView view, IUnityContainer unityContainer)
+	protected APrintControlViewModel(PrintControlView view)
 		: base(view)
 	{
 		PrintControlView = view;
 		PrintControlView.Loaded += PrintControlViewLoaded;
 		_oldPrintingOptions = new PrintingOptions();
 		_newPrintingOptions = new PrintingOptions();
-		UnityContainer = unityContainer;
-		WaitScreen = UnityContainer.Resolve<IWaitScreenViewModel>();
-		PrintUtility = unityContainer.Resolve<PrintUtility>();
+		WaitScreen = new WaitScreenViewModel(new WaitScreenView());
 		CancelPrintCommand = new DelegateCommand<object>(ExecuteCancelPrint);
 		PrintDocumentCommand = new DelegateCommand<object>(ExecutePrint);
 		PageOrientationCommand = new DelegateCommand<object>(ExecutePageOrientation);
@@ -644,7 +630,6 @@ public abstract class APrintControlViewModel : AViewModel, IViewModel
 		try
 		{
 			Printers = PrintUtility.GetPrinters();
-			SetLocalPrinter();
 			PrintQueue defaultPrintQueue = PrintUtility.GetDefaultPrintQueue(string.Empty);
 			IsMarkPageNumbers = true;
 			string defaultPrinterFullName = defaultPrintQueue.FullName;
@@ -682,18 +667,6 @@ public abstract class APrintControlViewModel : AViewModel, IViewModel
 		{
 			SetPrintError(isError: true);
 			CurrentPaper ??= new PaperSize("A4", 827, 1169);
-		}
-	}
-
-	private void SetLocalPrinter()
-	{
-		foreach (PrintQueue printer in Printers)
-		{
-			if (printer.HostingPrintServer.Name.Contains(SystemInformation.ComputerName))
-			{
-				LocalPrinter = printer;
-				break;
-			}
 		}
 	}
 

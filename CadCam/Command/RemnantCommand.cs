@@ -586,8 +586,15 @@ public class RemnantCommand : BaseCommand
 			FrmStockSheetSaveDialogNew frmStockSheetSaveDialogNew = new FrmStockSheetSaveDialogNew(dummyUsedSheetInfo);
 			SaveSheetStockEvent += method_7;
 			frmStockSheetSaveDialogNew.SaveSheetStockDelegate = saveSheetStockDelegate_0;
-			frmStockSheetSaveDialogNew.ShowDialog();
-			Display.IsFillCamShapes = configuration_0.IsFillPartsWithColor;
+			try
+			{
+				DialogHelper.ShowAvaloniaDialog(null, frmStockSheetSaveDialogNew);
+			}
+			finally
+			{
+				SaveSheetStockEvent -= method_7;
+				Display.IsFillCamShapes = configuration_0.IsFillPartsWithColor;
+			}
 		}
 		else
 		{

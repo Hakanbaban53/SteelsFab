@@ -377,7 +377,7 @@ public class OpenFileCommand : BaseCommand
 	{
 		ImportFiles = new List<string>();
 		list_0 = null;
-		string file = FileManager.SelectWindowsFile(fileExtension_0 ?? method_0());
+		string file = FileManager.SelectFile(fileExtension_0 ?? method_0());
 		if (file == null)
 		{
 			return;
@@ -474,7 +474,7 @@ public class OpenFileCommand : BaseCommand
 		var types = fileExtension_0 ?? new[] { CommonEnums.FileExtension.ESSI };
 		if (!types.Contains(CommonEnums.FileExtension.CCA))
 		{
-			string file = FileManager.SelectWindowsFile(types);
+			string file = FileManager.SelectFile(types);
 			if (file == null)
 			{
 				return;

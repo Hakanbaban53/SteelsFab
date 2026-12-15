@@ -12,18 +12,8 @@ namespace SteelsCAM.Appearance;
 internal static class WindowsThemeSettings
 {
 	private static readonly string PreferenceKey = $@"Software\{ProductBuildMetadata.Get("ApplicationProfileName")}\Appearance";
-	private const string PersonalizeKey = @"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
 
 	internal static object ReadMode(RegistryKey root = null) => ReadRegistry(PreferenceKey, "Mode", root);
-
-	internal static object ReadSystemMode() => ReadRegistry(PersonalizeKey, "AppsUseLightTheme");
-
-	internal static bool ResolveDark(object mode, object appsUseLightTheme) => mode switch
-	{
-		"Dark" => true,
-		"Light" => false,
-		_ => appsUseLightTheme is int value && value == 0
-	};
 
 	internal static void SaveMode(string mode, RegistryKey root = null)
 	{

@@ -6,7 +6,6 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Printing.Utils;
-using SteelsCAM.Printing.ViewModels;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -104,8 +103,7 @@ public class PrintCommand : BaseCommand
 		var drawing = WPFStaticCanvas.GetPrintDrawing(list_0, (CurrentCanvas as WPFCamCanvas)?.ToolPath,
 			rectangleF, CurrentCanvas.ConfigurationSettings.MeasurementUnit);
 		IntPtr ownerHandle = ApplicationExtensions.BaseOwner?.TryGetPlatformHandle()?.Handle ?? IntPtr.Zero;
-		IPrintControlViewModel printControlViewModel = PrintControlFactory.Create(drawing, ownerHandle);
-		printControlViewModel.ShowPrintPreview();
+		PrintControlFactory.Create(drawing, ownerHandle).ShowPrintPreview();
 	}
 
 	private RectangleF method_2(List<IDrawObject> list_0)

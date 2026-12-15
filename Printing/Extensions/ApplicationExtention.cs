@@ -5,7 +5,6 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
 using Prism.Events;
-using Unity;
 
 namespace SteelsCAM.Printing.Extensions;
 
@@ -14,8 +13,6 @@ public static class ApplicationExtention
 	private static Window _mainWindow;
 
 	private static int _priorityCount;
-
-	public static IUnityContainer UnityContainer { get; set; }
 
 	private static IEventAggregator EventAggregator => null;
 

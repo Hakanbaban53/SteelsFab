@@ -820,7 +820,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 	private void RefreshAvaloniaSettingsTheme(object sender, EventArgs args)
 	{
 		DialogHelper.ApplyThemeResources(this);
-		uc3DPartPreview.RefreshTheme(System.Windows.Application.Current.TryFindResource);
+		uc3DPartPreview.RefreshTheme();
 	}
 
 	public void SetLanguangeDictionary()

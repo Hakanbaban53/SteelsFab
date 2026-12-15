@@ -1,5 +1,4 @@
 using System;
-using System.Data;
 using System.Drawing.Printing;
 using System.Globalization;
 using System.Printing;
@@ -8,14 +7,12 @@ using System.Windows.Input;
 using System.Windows.Media;
 using SteelsCAM.Printing.Extensions;
 using SteelsCAM.Printing.Paginators;
-using SteelsCAM.Printing.Utils;
 using SteelsCAM.Printing.Views;
 using Prism.Commands;
-using Unity;
 
 namespace SteelsCAM.Printing.ViewModels;
 
-public class PrintControlViewModel : APrintControlViewModel, IPrintControlViewModel, IViewModel
+public sealed class PrintControlViewModel : APrintControlViewModel
 {
 	public static readonly DependencyProperty ScaleRatioProperty = DependencyProperty.Register("ScaleRatio", typeof(string), typeof(PrintControlViewModel), new FrameworkPropertyMetadata());
 
@@ -61,8 +58,8 @@ public class PrintControlViewModel : APrintControlViewModel, IPrintControlViewMo
 
 	public double ScaleFactor { get; set; }
 
-	public PrintControlViewModel(PrintControlView view, IUnityContainer unityContainer)
-		: base(view, unityContainer)
+	public PrintControlViewModel(PrintControlView view)
+		: base(view)
 	{
 		ResizeCommand = new DelegateCommand<object>(ExecuteResize);
 		ApplyScaleCommand = new DelegateCommand<object>(ExecuteApplyScale);
@@ -215,9 +212,9 @@ public class PrintControlViewModel : APrintControlViewModel, IPrintControlViewMo
 		}
 	}
 
-	protected virtual void CreatePaginator(DrawingVisual visual, Thickness margin, Size printSize)
+	private void CreatePaginator(DrawingVisual visual, Thickness margin, Size printSize)
 	{
-		Paginator = new VisualPaginator(visual, printSize, margin, margin, preservePhysicalScale: true);
+		Paginator = new VisualPaginator(visual, printSize, margin);
 	}
 
 	public void ShowPrintPreview()
@@ -235,18 +232,6 @@ public class PrintControlViewModel : APrintControlViewModel, IPrintControlViewMo
 			FullScreenPrintWindow.ShowDialog();
 		}
 		ApplicationExtention.MainWindow = null;
-	}
-
-	public void ShowPrintPreview(DataTable dataTable)
-	{
-		DataTableUtil.Validate(dataTable);
-	}
-
-	public static IPrintControlViewModel Create()
-	{
-		UnityContainer unityContainer = new UnityContainer();
-		PrintEngineModule.Initialize(unityContainer);
-		return unityContainer.Resolve<IPrintControlViewModel>();
 	}
 
 	private void ExecuteFitToPaper(object parameter)

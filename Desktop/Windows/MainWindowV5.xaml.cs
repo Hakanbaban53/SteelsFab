@@ -5611,7 +5611,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	private void btnSimulationEssi_Click(object sender, RoutedEventArgs e)
 	{
-		string file = FileManager.SelectWindowsFile(CommonEnums.FileExtension.ESSI);
+		string file = FileManager.SelectFile(CommonEnums.FileExtension.ESSI);
 		if (file == null)
 		{
 			return;
@@ -6409,7 +6409,14 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	private void ThemeMenu_Click(string mode)
 	{
-		AppTheme.Select(Enum.Parse<AppThemeMode>(mode));
+		try
+		{
+			AppTheme.Select(Enum.Parse<AppThemeMode>(mode));
+		}
+		catch (Exception ex) when (ex is System.Security.SecurityException or UnauthorizedAccessException or IOException)
+		{
+			ExceptionHelper.LogError(ex);
+		}
 		ribbonMain1.UpdateThemeMenu(AppTheme.Mode.ToString());
 	}
 
@@ -6531,7 +6538,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	private void method_148()
 	{
-		string text = FileManager.SelectWindowsFile(CommonEnums.FileExtension.ESSI);
+		string text = FileManager.SelectFile(CommonEnums.FileExtension.ESSI);
 		if (text == null)
 		{
 			return;
@@ -6590,7 +6597,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	private void method_149()
 	{
-		string path = FileManager.SelectWindowsFile(CommonEnums.FileExtension.DXF);
+		string path = FileManager.SelectFile(CommonEnums.FileExtension.DXF);
 		if (path == null)
 		{
 			return;
@@ -9048,7 +9055,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	private void btnTestSimulation_Click(object sender, RoutedEventArgs e)
 	{
-		string file = FileManager.SelectWindowsFile(CommonEnums.FileExtension.ESSI);
+		string file = FileManager.SelectFile(CommonEnums.FileExtension.ESSI);
 		if (file != null)
 		{
 			new GenerateEssiCommandV7().TestsimulationFile(file);

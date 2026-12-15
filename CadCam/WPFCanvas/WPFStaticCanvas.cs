@@ -18,6 +18,40 @@ namespace SteelsCAM.CadCam.WPFCanvas;
 
 public class WPFStaticCanvas : ICanvas
 {
+	internal static Avalonia.Media.StreamGeometry ToAvaloniaPath(Geometry geometry)
+	{
+		var path = geometry.GetFlattenedPathGeometry();
+		var result = new Avalonia.Media.StreamGeometry();
+		using var context = result.Open();
+		context.SetFillRule(path.FillRule == FillRule.Nonzero
+			? Avalonia.Media.FillRule.NonZero : Avalonia.Media.FillRule.EvenOdd);
+
+		Avalonia.Point ConvertPoint(Point point)
+		{
+			point = path.Transform?.Transform(point) ?? point;
+			return new Avalonia.Point(point.X, point.Y);
+		}
+
+		foreach (var figure in path.Figures)
+		{
+			context.BeginFigure(ConvertPoint(figure.StartPoint), figure.IsFilled);
+			foreach (var segment in figure.Segments)
+			{
+				if (segment is PolyLineSegment polyline)
+				{
+					foreach (var point in polyline.Points)
+						context.LineTo(ConvertPoint(point));
+				}
+				else if (segment is LineSegment line)
+				{
+					context.LineTo(ConvertPoint(line.Point));
+				}
+			}
+			context.EndFigure(figure.IsClosed);
+		}
+		return result;
+	}
+
 	internal static BitmapSource ToWpfBitmap(Avalonia.Media.Imaging.Bitmap bitmap)
 	{
 		if (bitmap == null)

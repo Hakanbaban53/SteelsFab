@@ -18,6 +18,15 @@ namespace SteelsCAM.CadCam.CAM.Lead;
 
 public class LeadHelper
 {
+	private static BevelCutProcessType SelectBevelCutProcess() => Avalonia.Threading.Dispatcher.UIThread.Invoke(() =>
+	{
+		var initialStrategy = ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam
+			? BevelCutProcessType.OnePiercing : BevelCutProcessType.FewPiercing;
+		var dialog = new UcBevelCutProcessDialog(initialStrategy);
+		DialogHelper.ShowAvaloniaDialog(null, dialog);
+		return dialog.SelectedBevelCutProcess;
+	});
+
 	[CompilerGenerated]
 	private sealed class Class1574
 	{
@@ -572,12 +581,7 @@ public class LeadHelper
 
 		public bool method_0()
 		{
-			using (new OverrideCursor(System.Windows.Input.Cursors.Arrow))
-			{
-				UcBevelCutProcessDialog ucBevelCutProcessDialog = new UcBevelCutProcessDialog();
-				ucBevelCutProcessDialog.ShowDialog();
-				newLeadPointInput_0.BevelCutProcess = ucBevelCutProcessDialog.SelectedBevelCutProcess;
-			}
+			newLeadPointInput_0.BevelCutProcess = SelectBevelCutProcess();
 			return true;
 		}
 	}
@@ -706,12 +710,7 @@ public class LeadHelper
 
 		public bool method_0()
 		{
-			using (new OverrideCursor(System.Windows.Input.Cursors.Arrow))
-			{
-				UcBevelCutProcessDialog ucBevelCutProcessDialog = new UcBevelCutProcessDialog();
-				ucBevelCutProcessDialog.ShowDialog();
-				newLeadPointInput_0.BevelCutProcess = ucBevelCutProcessDialog.SelectedBevelCutProcess;
-			}
+			newLeadPointInput_0.BevelCutProcess = SelectBevelCutProcess();
 			return true;
 		}
 	}
@@ -4809,16 +4808,7 @@ public class LeadHelper
 				{
 					if (list5.Any((CAMShapeTool camshapeTool_1) => BevelShapeHelper.HasAnyBevelCloseShape(camshapeTool_1)))
 					{
-						Common.ExecuteShowMessageBox(() =>
-						{
-							using (new OverrideCursor(System.Windows.Input.Cursors.Arrow))
-							{
-								UcBevelCutProcessDialog ucBevelCutProcessDialog = new UcBevelCutProcessDialog();
-								ucBevelCutProcessDialog.ShowDialog();
-								newLeadPointInput_0.BevelCutProcess = ucBevelCutProcessDialog.SelectedBevelCutProcess;
-							}
-							return true;
-						});
+						newLeadPointInput_0.BevelCutProcess = SelectBevelCutProcess();
 					}
 				}
 				else if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam))
@@ -5549,16 +5539,7 @@ public class LeadHelper
 				{
 					if (list_0.Any((CAMShapeTool camshapeTool_1) => BevelShapeHelper.HasAnyBevelCloseShape(camshapeTool_1)))
 					{
-						Common.ExecuteShowMessageBox(() =>
-						{
-							using (new OverrideCursor(System.Windows.Input.Cursors.Arrow))
-							{
-								UcBevelCutProcessDialog ucBevelCutProcessDialog = new UcBevelCutProcessDialog();
-								ucBevelCutProcessDialog.ShowDialog();
-								newLeadPointInput_0.BevelCutProcess = ucBevelCutProcessDialog.SelectedBevelCutProcess;
-							}
-							return true;
-						});
+						newLeadPointInput_0.BevelCutProcess = SelectBevelCutProcess();
 					}
 				}
 				else if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam))

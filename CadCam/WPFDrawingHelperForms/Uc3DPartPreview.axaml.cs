@@ -85,9 +85,9 @@ public partial class Uc3DPartPreview : UserControl, IDisposable
 		viewPort.RememberInitialPose();
 	}
 
-	internal void RefreshTheme(Func<string, object> findResource)
+	internal void RefreshTheme()
 	{
-		DialogHelper.ApplyThemeResources(this, findResource);
+		DialogHelper.ApplyThemeResources(this);
 		RefreshScene();
 		viewPort.UpdateFrame();
 	}

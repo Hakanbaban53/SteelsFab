@@ -155,11 +155,11 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 		if (FileFilter.Count == 1)
 			singleFileType.Text = FileFilter.Values.First();
 		var preferredFormat = Configuration.GetConfiguration().DefaultSaveFileTypeExtension;
-		var initialFormat = FileFilter.TryGetValue(preferredFormat, out string label)
+		var initialFormat = !SelectPathOnly && FileFilter.TryGetValue(preferredFormat, out string label)
 			? new KeyValuePair<CommonEnums.FileExtension, string>(preferredFormat, label)
 			: FileFilter.FirstOrDefault();
 		cmbFileTypes.SelectedItem = initialFormat;
-		if (selectedFormat is CommonEnums.FileExtension format && !UsesStockLibrary(format))
+		if (!SelectPathOnly && selectedFormat is CommonEnums.FileExtension format && !UsesStockLibrary(format))
 		{
 			SetInitialFilePostFix();
 		}

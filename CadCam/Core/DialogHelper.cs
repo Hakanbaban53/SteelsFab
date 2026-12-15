@@ -2,7 +2,6 @@ using System;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using Avalonia;
-using Avalonia.Styling;
 using Avalonia.Threading;
 using SteelsCAM.Appearance;
 using SteelsCAM.CadCam.Command;
@@ -189,36 +188,6 @@ public partial class DialogHelper
 			window.Opened += CenterOnOwner;
 		}
 		return ownerHandle;
-	}
-
-	public static void ApplyDialogResources(Avalonia.Controls.Window window, string section = null)
-	{
-		if (section != null)
-			ApplyLocalizedResources(window, section);
-
-		void ApplyTheme(object sender, EventArgs args)
-		{
-			window.RequestedThemeVariant = AppTheme.IsDark ? ThemeVariant.Dark : ThemeVariant.Light;
-			ApplyThemeResources(window);
-		}
-		ApplyTheme(null, EventArgs.Empty);
-		AppTheme.Changed += ApplyTheme;
-		window.Closed += (_, _) => AppTheme.Changed -= ApplyTheme;
-	}
-
-	internal static void ApplyThemeResources(Avalonia.Controls.Control control, Func<string, object> findResource = null)
-	{
-		findResource ??= System.Windows.Application.Current.TryFindResource;
-		foreach (string key in new[] { "ThemeSurface", "ThemeRaised", "ThemeText", "ThemeMuted",
-			"ThemeBorder", "ThemeHover", "ThemeSelected", "ThemeAccent", "ThemeAccentFill", "ThemeDisabled", "ThemeInput",
-			"ThemeWindow", "ThemeSheet", "ThemePreviewSheet", "ThemeCanvas", "ThemeSuccess", "ThemeDanger", "ThemeWarning", "ThemeOnAccent" })
-		{
-			if (findResource(key) is System.Windows.Media.SolidColorBrush brush)
-			{
-				var color = brush.Color;
-				control.Resources[key] = new Avalonia.Media.SolidColorBrush(Avalonia.Media.Color.FromArgb(color.A, color.R, color.G, color.B));
-			}
-		}
 	}
 
 	[DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")]

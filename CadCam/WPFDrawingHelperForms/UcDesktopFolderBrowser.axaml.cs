@@ -41,6 +41,7 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 	public delSelectedItemChanged SelectedItemChanged;
 	public event DelegateOnFileExplorerSelectionChanged OnFileExplorerSelectionChanged;
 	internal event Action CancelRequested;
+	internal Func<string, bool> OpenPath { get; set; }
 
 	public string SelectedImagePath { get; private set; }
 	public UcFileExplorer FileExplorer => wpfFileExplorer;
@@ -263,6 +264,11 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 		if (e.Key != Key.Enter || !txtPathInfo.IsKeyboardFocusWithin)
 			return;
 
+		if (OpenPath?.Invoke(txtPathInfo.Text?.Trim()) == true)
+		{
+			e.Handled = true;
+			return;
+		}
 		if (TryGetCurrentDirectory(out string path))
 		{
 			SetSelectedFilePath(path);

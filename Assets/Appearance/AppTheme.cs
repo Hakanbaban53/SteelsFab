@@ -1,12 +1,13 @@
 using System;
 using System.IO;
 using System.Security;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Interop;
-using System.Windows.Media;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Media;
+using Avalonia.Media.Immutable;
+using Avalonia.Styling;
 using SteelsCAM.Appearance;
-using Microsoft.Win32;
+using SteelsCAM.Data.Storage;
 
 namespace SteelsCAM.CadCam;
 
@@ -17,248 +18,125 @@ public enum AppThemeMode
 	Dark
 }
 
-public static class AppTheme
+public static partial class AppTheme
 {
-	private const string ResourceRoot = "pack://application:,,,/SteelsCAM.CadCam;component/";
-	private static ResourceDictionary palette;
 	private static Application application;
+	private static ResourceDictionary palette;
 
 	public static event EventHandler Changed;
-	public static event EventHandler IsDarkChanged
-	{
-		add => Changed += value;
-		remove => Changed -= value;
-	}
 	public static AppThemeMode Mode { get; private set; }
 	public static bool IsDark { get; private set; }
 
-	public static AppThemeMode ReadMode(object value) => value switch
+	private static string PreferencePath => Path.Combine(UserSettingsPaths.ProfileRoot, "appearance.mode");
+
+	public static AppThemeMode ReadMode() => OperatingSystem.IsWindows()
+		? ParseMode(WindowsThemeSettings.ReadMode())
+		: ReadMode(PreferencePath);
+
+	internal static AppThemeMode ReadMode(string path)
+	{
+		try
+		{
+			using var reader = new StreamReader(AtomicUserFile.OpenRead(path));
+			return ParseMode(reader.ReadToEnd().Trim());
+		}
+		catch (Exception ex) when (ex is SecurityException or UnauthorizedAccessException or IOException)
+		{
+			return AppThemeMode.System;
+		}
+	}
+
+	private static AppThemeMode ParseMode(object value) => value switch
 	{
 		"Light" => AppThemeMode.Light,
 		"Dark" => AppThemeMode.Dark,
 		_ => AppThemeMode.System
 	};
 
-	public static bool ResolveDark(AppThemeMode mode, object appsUseLightTheme) =>
-		WindowsThemeSettings.ResolveDark(mode.ToString(), appsUseLightTheme);
-
-	public static void Initialize(Application app)
+	internal static void SaveMode(string path, AppThemeMode mode)
 	{
-		if (application == app)
+		AtomicUserFile.Update(path, () => AtomicUserFile.Replace(path, stream =>
 		{
-			return;
-		}
-
-		application = app;
-		Mode = ReadMode(WindowsThemeSettings.ReadMode());
-		app.Resources.MergedDictionaries.Add(Load("pack://application:,,,/Fluent;component/Themes/Generic.xaml"));
-		app.Resources.MergedDictionaries.Add(Load(ResourceRoot + "RibbonThemes/Common.xaml"));
-		app.Resources.MergedDictionaries.Add(Load(ResourceRoot + "Appearance/Controls.xaml"));
-		Apply();
-
-		EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(WindowLoaded));
-		SystemEvents.UserPreferenceChanged += WindowsPreferenceChanged;
-		app.Exit += ApplicationExit;
+			using var writer = new StreamWriter(stream, leaveOpen: true);
+			writer.WriteLine(mode);
+		}));
 	}
 
-	public static void Select(AppThemeMode mode)
+	internal static void Initialize(Application app)
+	{
+		application = app;
+		Mode = ReadMode();
+		app.RequestedThemeVariant = GetRequestedVariant(Mode);
+		app.ActualThemeVariantChanged += OnThemeChanged;
+		OnThemeChanged(null, EventArgs.Empty);
+	}
+
+	internal static void Shutdown()
+	{
+		if (application == null)
+			return;
+
+		application.ActualThemeVariantChanged -= OnThemeChanged;
+		application.Resources.MergedDictionaries.Remove(palette);
+		application = null;
+		palette = null;
+	}
+
+	internal static void Select(AppThemeMode mode)
 	{
 		if (Mode == mode)
-		{
 			return;
-		}
 
-		try
+		if (OperatingSystem.IsWindows())
 		{
 			WindowsThemeSettings.SaveMode(mode.ToString());
 		}
-		catch (Exception ex) when (ex is SecurityException or UnauthorizedAccessException or IOException)
+		else
 		{
-			ExceptionHelper.LogError(ex);
-			return;
+			SaveMode(PreferencePath, mode);
 		}
+
 		Mode = mode;
-		Apply();
+		application.RequestedThemeVariant = GetRequestedVariant(mode);
 	}
 
-	private static void Apply()
+	internal static ThemeVariant GetRequestedVariant(AppThemeMode mode) => mode switch
 	{
-		bool dark = ResolveDark(Mode, Mode == AppThemeMode.System ? WindowsThemeSettings.ReadSystemMode() : null);
+		AppThemeMode.Light => ThemeVariant.Light,
+		AppThemeMode.Dark => ThemeVariant.Dark,
+		_ => ThemeVariant.Default
+	};
+
+	internal static void ApplyResources(Control control)
+	{
+		var resources = palette ?? CreatePalette(IsDark);
+		foreach (var resource in resources)
+			control.Resources[resource.Key] = resource.Value;
+	}
+
+	private static ResourceDictionary CreatePalette(bool dark)
+	{
+		var resources = new ResourceDictionary();
+		foreach (var (key, color) in new ThemeColors(dark).GetResources())
+			resources[key] = new ImmutableSolidColorBrush(Color.FromUInt32(0xff000000u | color));
+		return resources;
+	}
+
+	private static void OnThemeChanged(object sender, EventArgs args)
+	{
+		bool dark = application.ActualThemeVariant == ThemeVariant.Dark;
 		if (palette != null && IsDark == dark)
-		{
 			return;
-		}
 
 		var next = CreatePalette(dark);
 		var dictionaries = application.Resources.MergedDictionaries;
 		if (palette == null)
-		{
 			dictionaries.Add(next);
-		}
 		else
-		{
 			dictionaries[dictionaries.IndexOf(palette)] = next;
-		}
 
 		palette = next;
 		IsDark = dark;
-		SvgCommandIcons.UpdateTheme(dark);
-		foreach (Window window in application.Windows)
-		{
-			if (window.Dispatcher.CheckAccess())
-			{
-				UpdateCaption(window);
-			}
-		}
 		Changed?.Invoke(null, EventArgs.Empty);
 	}
-
-	public static ResourceDictionary CreatePalette(bool dark)
-	{
-		var resources = new ResourceDictionary();
-		string fluentTheme = dark ? "Dark.Blue" : "Light.Blue";
-		resources.MergedDictionaries.Add(Load($"pack://application:,,,/Fluent;component/Themes/Themes/{fluentTheme}.xaml"));
-		var colors = new ThemeColors(dark);
-
-		SolidColorBrush Add(string key, uint value)
-		{
-			var color = Color.FromRgb((byte)(value >> 16), (byte)(value >> 8), (byte)value);
-			var brush = new SolidColorBrush(color);
-			brush.Freeze();
-			resources[key] = brush;
-			resources[key + "Color"] = color;
-			return brush;
-		}
-
-		var window = Add("ThemeWindow", colors.Window);
-		var surface = Add("ThemeSurface", colors.Surface);
-		var raised = Add("ThemeRaised", colors.Raised);
-		var input = Add("ThemeInput", colors.Input);
-		var text = Add("ThemeText", colors.Text);
-		var muted = Add("ThemeMuted", colors.Muted);
-		var border = Add("ThemeBorder", colors.Border);
-		var hover = Add("ThemeHover", colors.Hover);
-		var selected = Add("ThemeSelected", colors.Selected);
-		var accent = Add("ThemeAccent", colors.Accent);
-		var disabled = Add("ThemeDisabled", colors.Disabled);
-		Add("ThemeAccentFill", colors.AccentFill);
-		Add("ThemeOnAccent", colors.OnAccent);
-		Add("ThemeDanger", colors.Danger);
-		Add("ThemeWarning", colors.Warning);
-		Add("ThemeSuccess", colors.Success);
-		Add("ThemeCanvas", colors.Canvas);
-		Add("ThemeSheet", colors.Sheet);
-		Add("ThemePreviewSheet", colors.PreviewSheet);
-		Add("ThemeGrid", colors.Grid);
-
-		void Alias(Brush brush, params object[] keys)
-		{
-			foreach (object key in keys)
-			{
-				resources[key] = brush;
-			}
-		}
-
-		void FluentBrush(Brush brush, params string[] keys)
-		{
-			foreach (string key in keys)
-			{
-				resources["Fluent.Ribbon.Brushes." + key] = brush;
-			}
-		}
-
-		FluentBrush(window, "RibbonWindow.Background", "ScrollBar.Background");
-		FluentBrush(surface, "RibbonTabControl.Content.Background", "DropDown.Background", "ScreenTip.Background",
-			"InRibbonGallery.Content.Background", "ColorGallery.Background");
-		FluentBrush(raised, "Gallery.Header.Background", "GalleryGroupContainer.Header.Background",
-			"DropDown.Resize.Background", "ScrollViewer.Button.Background");
-		FluentBrush(input, "TextBox.Background", "ScrollButton.Default.Background");
-		FluentBrush(text, "RibbonWindow.TitleForeground", "RibbonTabControl.Content.Foreground",
-			"RibbonTabControl.TabsGrid.Foreground", "RibbonTabControl.Foreground", "LabelText", "IdealForeground",
-			"RibbonTabItem.Foreground", "RibbonTabItem.Selected.Foreground", "RibbonTabItem.MouseOver.Foreground",
-			"RibbonTabItem.Selected.MouseOver.Foreground", "TextBox.Caret");
-		FluentBrush(muted, "RibbonGroupBox.Header.Foreground");
-		FluentBrush(border, "GroupSeparator.Background", "RibbonTabControl.Content.Border", "DropDown.Border",
-			"DropDown.Resize.Border", "ScreenTip.Border", "Control.Border", "TextBox.Border",
-			"Button.MouseOver.Border", "Button.Pressed.Border", "ScrollViewer.Button.Border", "Separator.Background", "Separator.Border");
-		FluentBrush(disabled, "IdealForegroundDisabled", "DarkIdealForegroundDisabled", "ScrollThumb.Default.Background");
-		FluentBrush(hover, "Button.MouseOver.Background", "GalleryItem.MouseOver");
-		FluentBrush(selected, "Button.Pressed.Background", "GalleryItem.Selected", "GalleryItem.Pressed");
-		FluentBrush(accent, "RibbonTabItem.Border");
-
-		Alias(window, "WindowBackgroundBrush", SystemColors.ControlBrushKey);
-		Alias(surface, "QuickAccessToolBarInnerBackgroundBrush", "ContextMenuBarBackgroundBrush", "StatusBarInnerBackgroundBrush",
-			SystemColors.MenuBrushKey, SystemColors.InfoBrushKey);
-		Alias(raised, "ContextMenuBarResizeBackgoundBrush", SystemColors.ControlLightBrushKey, SystemColors.ControlLightLightBrushKey);
-		Alias(input, SystemColors.WindowBrushKey);
-		Alias(text, SystemColors.WindowTextBrushKey, SystemColors.ControlTextBrushKey, SystemColors.MenuTextBrushKey,
-			SystemColors.InfoTextBrushKey, SystemColors.HighlightTextBrushKey, SystemColors.InactiveSelectionHighlightTextBrushKey,
-			SystemColors.ActiveCaptionTextBrushKey);
-		Alias(muted, SystemColors.InactiveCaptionTextBrushKey);
-		Alias(disabled, SystemColors.GrayTextBrushKey);
-		Alias(border, "GroupSeparatorBackgroundBrush", "GroupSeparatorBorderBrush", "ContextMenuBarResizeBorderBrush",
-			"ContextMenuBarBorderBrush", "QuickAccessToolBarOutterBorderBrush", "QuickAccessToolBarInnerBorderBrush",
-			"StatusBarBorderBrushBrush", "StatusBarInnerBorderBrush", SystemColors.ControlDarkBrushKey);
-		Alias(hover, "ButtonHoverOuterBackgroundBrush", "ButtonHoverInnerBackgroundBrush");
-		Alias(selected, "ButtonPressedOuterBackgroundBrush", "ButtonPressedInnerBackgroundBrush",
-			SystemColors.HighlightBrushKey, SystemColors.InactiveSelectionHighlightBrushKey);
-		Alias(accent, "ButtonHoverOuterBorderBrush", "ButtonHoverInnerBorderBrush",
-			"ButtonPressedOuterBorderBrush", "ButtonPressedInnerBorderBrush", SystemColors.HotTrackBrushKey);
-		return resources;
-	}
-
-	private static ResourceDictionary Load(string uri) => new() { Source = new Uri(uri) };
-
-	private static void WindowsPreferenceChanged(object sender, UserPreferenceChangedEventArgs e)
-	{
-		var app = application;
-		if (app == null || app.Dispatcher.HasShutdownStarted)
-		{
-			return;
-		}
-
-		app.Dispatcher.BeginInvoke(new Action(() =>
-		{
-			if (Mode == AppThemeMode.System && application == app)
-			{
-				Apply();
-			}
-		}));
-	}
-
-	private static void ApplicationExit(object sender, ExitEventArgs e)
-	{
-		SystemEvents.UserPreferenceChanged -= WindowsPreferenceChanged;
-	}
-
-	private static void WindowLoaded(object sender, RoutedEventArgs e)
-	{
-		if (sender is Window window && ReferenceEquals(sender, e.OriginalSource))
-		{
-			if (window.ReadLocalValue(Control.BackgroundProperty) == DependencyProperty.UnsetValue)
-			{
-				window.SetResourceReference(Control.BackgroundProperty, "ThemeWindow");
-			}
-			if (window.ReadLocalValue(Control.ForegroundProperty) == DependencyProperty.UnsetValue)
-			{
-				window.SetResourceReference(Control.ForegroundProperty, "ThemeText");
-			}
-			UpdateCaption(window);
-		}
-	}
-
-	private static void UpdateCaption(Window window)
-	{
-		var handle = new WindowInteropHelper(window).Handle;
-		if (handle == IntPtr.Zero || window.AllowsTransparency)
-		{
-			return;
-		}
-
-		int background = ToColorRef(((SolidColorBrush)palette["ThemeWindow"]).Color);
-		int foreground = ToColorRef(((SolidColorBrush)palette["ThemeText"]).Color);
-		WindowsThemeSettings.SetCaption(handle, IsDark, background, foreground);
-	}
-
-	private static int ToColorRef(Color color) => color.R | (color.G << 8) | (color.B << 16);
 }

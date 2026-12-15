@@ -12,12 +12,38 @@ using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Shapes;
 using MigraDoc.DocumentObjectModel.Tables;
 using MigraDoc.Rendering;
+using PdfSharp.Fonts;
 using PdfSharp.Pdf;
 
 namespace SteelsCAM.CadCam;
 
 public class PdfHelper
 {
+	static PdfHelper()
+	{
+		GlobalFontSettings.FontResolver = new PdfReportFontResolver();
+	}
+
+	private static string GetReportLogo(string path)
+	{
+		if (!string.Equals(Path.GetExtension(path), ".gif", StringComparison.OrdinalIgnoreCase))
+		{
+			return path;
+		}
+		try
+		{
+			using var bitmap = new Avalonia.Media.Imaging.Bitmap(path);
+			using var png = new MemoryStream();
+			bitmap.Save(png, Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+			return "base64:" + Convert.ToBase64String(png.ToArray());
+		}
+		catch (Exception exception)
+		{
+			ExceptionHelper.LogError(exception);
+			return path;
+		}
+	}
+
 	public class PartSummary
 	{
 		[CompilerGenerated]
@@ -523,7 +549,7 @@ public class PdfHelper
 
 	private const string string_2 = "0.000";
 
-	private const string string_3 = "dd MMMM yyyy / HH:mm";
+	private const string string_3 = "dd MMMM yyyy '/' HH:mm";
 
 	private const string string_4 = "206mm";
 
@@ -583,7 +609,7 @@ public class PdfHelper
 					if (func_3 == null)
 					{
 						string text = $"{GenerateFileNameOnly(pdfExportSettings_0, fileNameWithoutExtension2, num2, bool_0)}.pdf";
-						empty = $"{directoryName}\\{text}";
+						empty = Path.Combine(directoryName, text);
 						nestingReportHeader.FileName = text;
 					}
 					else
@@ -602,7 +628,7 @@ public class PdfHelper
 					{
 						continue;
 					}
-					empty = $"{directoryName}\\{fileNameWithoutExtension2}.pdf";
+					empty = Path.Combine(directoryName, fileNameWithoutExtension2 + ".pdf");
 				}
 				smethod_2(nestingReportHeader, nestingReportSheet, document, section_);
 				smethod_6(nestingReportSheet, pdfExportSettings_0, document, section_);
@@ -622,7 +648,7 @@ public class PdfHelper
 				pdfDocumentRenderer3.Document = document2;
 				PdfDocumentRenderer pdfDocumentRenderer4 = pdfDocumentRenderer3;
 				pdfDocumentRenderer4.RenderDocument();
-				string path = $"{directoryName}\\{fileNameWithoutExtension}{pdfExportSettings_0.SymbolBetweenFileNameAndNumber}JobSummary.pdf";
+				string path = Path.Combine(directoryName, $"{fileNameWithoutExtension}{pdfExportSettings_0.SymbolBetweenFileNameAndNumber}JobSummary.pdf");
 				pdfDocumentRenderer4.PdfDocument.Save(path);
 			}
 			if (HasAnyBevelPartInformation(nestingReport_0))
@@ -633,7 +659,7 @@ public class PdfHelper
 				pdfDocumentRenderer5.Document = document3;
 				PdfDocumentRenderer pdfDocumentRenderer6 = pdfDocumentRenderer5;
 				pdfDocumentRenderer6.RenderDocument();
-				string path2 = $"{directoryName}\\{fileNameWithoutExtension}{pdfExportSettings_0.SymbolBetweenFileNameAndNumber}BevelSummary.pdf";
+				string path2 = Path.Combine(directoryName, $"{fileNameWithoutExtension}{pdfExportSettings_0.SymbolBetweenFileNameAndNumber}BevelSummary.pdf");
 				pdfDocumentRenderer6.PdfDocument.Save(path2);
 			}
 			try
@@ -700,12 +726,12 @@ public class PdfHelper
 				if (flag)
 				{
 					string text = (bool_0 ? $"{fileNameWithoutExtension2}-{num2 + 1}.pdf" : $"{fileNameWithoutExtension2}.pdf");
-					empty = $"{directoryName}\\{text}";
+					empty = Path.Combine(directoryName, text);
 					nestingReportHeader.FileName = text;
 				}
 				else
 				{
-					empty = $"{directoryName}\\{fileNameWithoutExtension2}.pdf";
+					empty = Path.Combine(directoryName, fileNameWithoutExtension2 + ".pdf");
 				}
 				smethod_2(nestingReportHeader, nestingReportSheet, document, section_);
 				smethod_6(nestingReportSheet, pdfExportSettings_0, document, section_);
@@ -725,7 +751,7 @@ public class PdfHelper
 				pdfDocumentRenderer3.Document = document2;
 				PdfDocumentRenderer pdfDocumentRenderer4 = pdfDocumentRenderer3;
 				pdfDocumentRenderer4.RenderDocument();
-				string path = $"{directoryName}\\{fileNameWithoutExtension}-JobSummary.pdf";
+				string path = Path.Combine(directoryName, fileNameWithoutExtension + "-JobSummary.pdf");
 				pdfDocumentRenderer4.PdfDocument.Save(path);
 			}
 			try
@@ -768,12 +794,10 @@ public class PdfHelper
 		cell.VerticalAlignment = VerticalAlignment.Center;
 		Paragraph paragraph = cell.AddParagraph();
 		paragraph.Format.Alignment = ParagraphAlignment.Left;
-		Image image = paragraph.AddImage(string_5);
+		Image image = paragraph.AddImage(GetReportLogo(string_5));
 		image.Height = "13mm";
-		_ = Thread.CurrentThread.CurrentUICulture.TextInfo.CultureName;
-		Thread.CurrentThread.CurrentUICulture.DateTimeFormat.DateSeparator = ((Thread.CurrentThread.CurrentUICulture.DateTimeFormat.DateSeparator != "/") ? "/" : Thread.CurrentThread.CurrentUICulture.DateTimeFormat.DateSeparator);
 		Cell cell2 = table.Rows[0].Cells[1];
-		smethod_21(DateTime.Now.ToString("dd MMMM yyyy / HH:mm", Thread.CurrentThread.CurrentUICulture), cell2, Colors.White);
+		smethod_21(DateTime.Now.ToString(string_3, Thread.CurrentThread.CurrentUICulture), cell2, Colors.White);
 		cell2.Format.Alignment = ParagraphAlignment.Right;
 		cell2.Format.Borders.DistanceFromTop = 1;
 	}
@@ -862,12 +886,10 @@ public class PdfHelper
 		cell.VerticalAlignment = VerticalAlignment.Center;
 		Paragraph paragraph = cell.AddParagraph();
 		paragraph.Format.Alignment = ParagraphAlignment.Left;
-		Image image = paragraph.AddImage(nestingReportHeader_0.LogoPath);
+		Image image = paragraph.AddImage(GetReportLogo(nestingReportHeader_0.LogoPath));
 		image.Height = "13mm";
-		_ = Thread.CurrentThread.CurrentUICulture.TextInfo.CultureName;
-		Thread.CurrentThread.CurrentUICulture.DateTimeFormat.DateSeparator = ((Thread.CurrentThread.CurrentUICulture.DateTimeFormat.DateSeparator != "/") ? "/" : Thread.CurrentThread.CurrentUICulture.DateTimeFormat.DateSeparator);
 		Cell cell2 = table.Rows[0].Cells[1];
-		smethod_21(DateTime.Now.ToString("dd MMMM yyyy / HH:mm", Thread.CurrentThread.CurrentUICulture), cell2, Colors.White);
+		smethod_21(DateTime.Now.ToString(string_3, Thread.CurrentThread.CurrentUICulture), cell2, Colors.White);
 		cell2.Format.Alignment = ParagraphAlignment.Right;
 		cell2.Format.Borders.DistanceFromTop = 1;
 		Table table2 = section_0.AddTable();
@@ -1008,7 +1030,8 @@ public class PdfHelper
 		double num9 = num5 / num8;
 		double num10 = num7 / num8;
 		double num11 = num6 / num8;
-		Thread.CurrentThread.CurrentUICulture.NumberFormat.PercentDecimalSeparator = ".";
+		var percentageFormat = (NumberFormatInfo)CultureInfo.CurrentCulture.NumberFormat.Clone();
+		percentageFormat.PercentDecimalSeparator = ".";
 		Table table3 = smethod_3(section_0);
 		Row row3 = table3.AddRow();
 		row3.Height = num2;
@@ -1019,7 +1042,7 @@ public class PdfHelper
 		smethod_22(string.Format("{0} {1}", smethod_14("TOTAL_PIERCING_TIME"), "="), row3.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
 		smethod_22(ReportHelper.AppendTime(displayTimeDetails.TotalPiercingTime, bool_0: false), row3.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
 		smethod_22(string.Format("{0} {1}", ReportHelper.AppendWeightV2(smethod_14("TOTAL_PARTS_WEIGHT"), nestingReportSheet_0.MeasurementUnit), "="), row3.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-		smethod_22(string.Format("{0} (% {1})", num5.ToString("0.00"), num9.ToString("P").Replace("%", string.Empty).Trim()), row3.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+		smethod_22(string.Format("{0} (% {1})", num5.ToString("0.00"), num9.ToString("P", percentageFormat).Replace("%", string.Empty).Trim()), row3.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
 		smethod_5(section_0, 2);
 		if (pdfExportSettings_0.ShowLeadInOutCuttingTime.Value)
 		{
@@ -1033,7 +1056,7 @@ public class PdfHelper
 			smethod_22(string.Format("{0} {1}", smethod_14("LEAD_IN_OUT_TIME"), "="), row4.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
 			smethod_22(ReportHelper.AppendTime(displayTimeDetails.TotalLeadInOutTime, bool_0: false), row4.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
 			smethod_22(string.Format("{0} {1}", ReportHelper.AppendWeightV2(smethod_14("REUSABLE"), nestingReportSheet_0.MeasurementUnit), "="), row4.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-			smethod_22(string.Format("{0} (% {1})", num7.ToString("0.00"), num10.ToString("P").Replace("%", string.Empty).Trim()), row4.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+			smethod_22(string.Format("{0} (% {1})", num7.ToString("0.00"), num10.ToString("P", percentageFormat).Replace("%", string.Empty).Trim()), row4.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
 		}
 		smethod_5(section_0, 2);
 		if (pdfExportSettings_0.ShowRapidTraverseTime.Value)
@@ -1048,7 +1071,7 @@ public class PdfHelper
 			smethod_22(string.Format("{0} {1}", smethod_14("RAPID_TRAVERSE_TIME"), "="), row5.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
 			smethod_22(ReportHelper.AppendTime(displayTimeDetails.TotalRapidTraverseTime, bool_0: false), row5.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
 			smethod_22(string.Format("{0} {1}", ReportHelper.AppendWeightV2(smethod_14("SCRAP"), nestingReportSheet_0.MeasurementUnit), "="), row5.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-			smethod_22(string.Format("{0} (% {1})", num6.ToString("0.00"), num11.ToString("P").Replace("%", string.Empty).Trim()), row5.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+			smethod_22(string.Format("{0} (% {1})", num6.ToString("0.00"), num11.ToString("P", percentageFormat).Replace("%", string.Empty).Trim()), row5.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
 		}
 		smethod_5(section_0, 2);
 		Table table6 = section_0.AddTable();
@@ -1402,15 +1425,13 @@ public class PdfHelper
 		cell.VerticalAlignment = VerticalAlignment.Center;
 		Paragraph paragraph = cell.AddParagraph();
 		paragraph.Format.Alignment = ParagraphAlignment.Left;
-		Image image = paragraph.AddImage(string_5);
+		Image image = paragraph.AddImage(GetReportLogo(string_5));
 		image.Height = "13mm";
 		Cell cell2 = row.Cells[1];
 		smethod_21(smethod_14("Bevel_Operation_Report"), cell2, Colors.White);
 		cell2.Format.Alignment = ParagraphAlignment.Left;
-		_ = Thread.CurrentThread.CurrentUICulture.TextInfo.CultureName;
-		Thread.CurrentThread.CurrentUICulture.DateTimeFormat.DateSeparator = ((Thread.CurrentThread.CurrentUICulture.DateTimeFormat.DateSeparator != "/") ? "/" : Thread.CurrentThread.CurrentUICulture.DateTimeFormat.DateSeparator);
 		Cell cell3 = row.Cells[2];
-		smethod_21(DateTime.Now.ToString("dd MMMM yyyy / HH:mm", Thread.CurrentThread.CurrentUICulture), cell3, Colors.White);
+		smethod_21(DateTime.Now.ToString(string_3, Thread.CurrentThread.CurrentUICulture), cell3, Colors.White);
 		cell3.Format.Alignment = ParagraphAlignment.Right;
 		cell3.Format.Borders.DistanceFromTop = 1;
 		Table table2 = section.AddTable();
@@ -1495,12 +1516,10 @@ public class PdfHelper
 		cell.VerticalAlignment = VerticalAlignment.Center;
 		Paragraph paragraph = cell.AddParagraph();
 		paragraph.Format.Alignment = ParagraphAlignment.Left;
-		Image image = paragraph.AddImage(string_5);
+		Image image = paragraph.AddImage(GetReportLogo(string_5));
 		image.Height = "13mm";
-		_ = Thread.CurrentThread.CurrentUICulture.TextInfo.CultureName;
-		Thread.CurrentThread.CurrentUICulture.DateTimeFormat.DateSeparator = ((Thread.CurrentThread.CurrentUICulture.DateTimeFormat.DateSeparator != "/") ? "/" : Thread.CurrentThread.CurrentUICulture.DateTimeFormat.DateSeparator);
 		Cell cell2 = row.Cells[2];
-		smethod_21(DateTime.Now.ToString("dd MMMM yyyy / HH:mm", Thread.CurrentThread.CurrentUICulture), cell2, Colors.White);
+		smethod_21(DateTime.Now.ToString(string_3, Thread.CurrentThread.CurrentUICulture), cell2, Colors.White);
 		cell2.Format.Alignment = ParagraphAlignment.Right;
 		cell2.Format.Borders.DistanceFromTop = 1;
 		if (pdfExportSettings_0.ShowTotalJobList)
@@ -1538,7 +1557,8 @@ public class PdfHelper
 				double num2 = jobSummary.TotalPartsWeight / jobSummary.TotalSheetsWeight;
 				double num3 = jobSummary.TotalReusableSheetsWeight / jobSummary.TotalSheetsWeight;
 				double num4 = jobSummary.TotalWasteSheetsWeight / jobSummary.TotalSheetsWeight;
-				Thread.CurrentThread.CurrentUICulture.NumberFormat.PercentDecimalSeparator = ".";
+				var percentageFormat = (NumberFormatInfo)CultureInfo.CurrentCulture.NumberFormat.Clone();
+				percentageFormat.PercentDecimalSeparator = ".";
 				Table table4 = smethod_4(section);
 				Row row4 = table4.AddRow();
 				row4.Height = num;
@@ -1549,7 +1569,7 @@ public class PdfHelper
 				smethod_22(string.Format("{0} {1}", smethod_14("TOTAL_PIERCING_TIME"), "="), row4.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
 				smethod_22(ReportHelper.AppendTime(jobSummary.TotalPiercingTime, bool_0: false), row4.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
 				smethod_22(string.Format("{0} {1}", ReportHelper.AppendWeightV2(smethod_14("TOTAL_PARTS_WEIGHT"), configuration.MeasurementUnit), "="), row4.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-				smethod_22(string.Format("{0} (% {1})", jobSummary.TotalPartsWeight.ToString("0.00"), num2.ToString("P").Replace("%", string.Empty).Trim()), row4.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+				smethod_22(string.Format("{0} (% {1})", jobSummary.TotalPartsWeight.ToString("0.00"), num2.ToString("P", percentageFormat).Replace("%", string.Empty).Trim()), row4.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
 				smethod_5(section, 2);
 				if (pdfExportSettings_0.ShowLeadInOutCuttingTime.Value)
 				{
@@ -1563,7 +1583,7 @@ public class PdfHelper
 					smethod_22(string.Format("{0} {1} {2}", smethod_14("TOTAL"), smethod_14("LEAD_IN_OUT_TIME"), "="), row5.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
 					smethod_22(ReportHelper.AppendTime(jobSummary.TotalLeadInOutTime, bool_0: false), row5.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
 					smethod_22(string.Format("{0} {1} {2}", smethod_14("TOTAL"), ReportHelper.AppendWeightV2(smethod_14("REUSABLE"), configuration.MeasurementUnit), "="), row5.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-					smethod_22(string.Format("{0} (% {1})", jobSummary.TotalReusableSheetsWeight.ToString("0.00"), num3.ToString("P").Replace("%", string.Empty).Trim()), row5.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+					smethod_22(string.Format("{0} (% {1})", jobSummary.TotalReusableSheetsWeight.ToString("0.00"), num3.ToString("P", percentageFormat).Replace("%", string.Empty).Trim()), row5.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
 				}
 				smethod_5(section, 2);
 				if (pdfExportSettings_0.ShowRapidTraverseTime.Value)
@@ -1578,7 +1598,7 @@ public class PdfHelper
 					smethod_22(string.Format("{0} {1} {2}", smethod_14("TOTAL"), smethod_14("RAPID_TRAVERSE_TIME"), "="), row6.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
 					smethod_22(ReportHelper.AppendTime(jobSummary.TotalRapidTraverseTime, bool_0: false), row6.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
 					smethod_22(string.Format("{0} {1} {2}", smethod_14("TOTAL"), ReportHelper.AppendWeightV2(smethod_14("SCRAP"), configuration.MeasurementUnit), "="), row6.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-					smethod_22(string.Format("{0} (% {1})", jobSummary.TotalWasteSheetsWeight.ToString("0.00"), num4.ToString("P").Replace("%", string.Empty).Trim()), row6.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+					smethod_22(string.Format("{0} (% {1})", jobSummary.TotalWasteSheetsWeight.ToString("0.00"), num4.ToString("P", percentageFormat).Replace("%", string.Empty).Trim()), row6.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
 				}
 				smethod_5(section, 2);
 				Table table7 = section.AddTable();

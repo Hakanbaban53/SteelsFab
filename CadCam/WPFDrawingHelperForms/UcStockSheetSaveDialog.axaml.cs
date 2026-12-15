@@ -1,197 +1,55 @@
 using System;
-using System.CodeDom.Compiler;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Threading;
-using System.Windows;
-using System.Windows.Markup;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFDrawingHelperForms.Base;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
-public partial class UcStockSheetSaveDialog : UserControlBase, IComponentConnector
+public partial class UcStockSheetSaveDialog : UserControl
 {
-	[CompilerGenerated]
-	private sealed class Class2416
-	{
-		public List<CloseShapeTool> list_0;
+	private StockUsedSheetInfo _SelectedStockSheetInfo;
 
-		public void method_0(CloseShapeTool closeShapeTool_0)
-		{
-			list_0.Add(closeShapeTool_0.Clone() as CloseShapeTool);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2417
-	{
-		public CommonEnums.eFlipType eFlipType_0;
-
-		public RectangleF rectangleF_0;
-
-		public List<UnitPoint> method_0(List<UnitPoint> list_0)
-		{
-			return MirrorHelper.MirrorPoints(list_0, eFlipType_0, rectangleF_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2418
-	{
-		public double double_0;
-
-		public UnitPoint unitPoint_0;
-
-		public List<UnitPoint> method_0(List<UnitPoint> list_0)
-		{
-			return list_0.Select((UnitPoint unitPoint_1) =>
-			{
-				UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(unitPoint_1, new UnitPoint(0.0, 0.0), double_0);
-				return unitPoint_0 + rotatedPoint;
-			}).ToList();
-		}
-
-		public void method_1(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.RotateShape(double_0, new UnitPoint(0.0, 0.0));
-			idrawObject_0.Move(unitPoint_0);
-		}
-
-		public UnitPoint method_2(UnitPoint unitPoint_1)
-		{
-			UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(unitPoint_1, new UnitPoint(0.0, 0.0), double_0);
-			return unitPoint_0 + rotatedPoint;
-		}
-	}
-
-	private EventHandler eventHandler_0;
-
-	private EventHandler eventHandler_1;
-
-	private bool bool_0;
-
-	[CompilerGenerated]
-	private StockUsedSheetInfo stockUsedSheetInfo_0;
-
-	private StockUsedSheetInfo _SelectedStockSheetInfo
-	{
-		[CompilerGenerated]
-		get
-		{
-			return stockUsedSheetInfo_0;
-		}
-		[CompilerGenerated]
-		set
-		{
-			stockUsedSheetInfo_0 = value;
-		}
-	}
-
-	public event EventHandler ExecuteOkMethod
-	{
-		add
-		{
-			EventHandler eventHandler = eventHandler_0;
-			EventHandler eventHandler2;
-			do
-			{
-				eventHandler2 = eventHandler;
-				EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
-				eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
-			}
-			while ((object)eventHandler != eventHandler2);
-		}
-		remove
-		{
-			EventHandler eventHandler = eventHandler_0;
-			EventHandler eventHandler2;
-			do
-			{
-				eventHandler2 = eventHandler;
-				EventHandler value2 = (EventHandler)Delegate.Remove(eventHandler2, value);
-				eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
-			}
-			while ((object)eventHandler != eventHandler2);
-		}
-	}
-
-	public event EventHandler ExecuteCancelMethod
-	{
-		add
-		{
-			EventHandler eventHandler = eventHandler_1;
-			EventHandler eventHandler2;
-			do
-			{
-				eventHandler2 = eventHandler;
-				EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
-				eventHandler = Interlocked.CompareExchange(ref eventHandler_1, value2, eventHandler2);
-			}
-			while ((object)eventHandler != eventHandler2);
-		}
-		remove
-		{
-			EventHandler eventHandler = eventHandler_1;
-			EventHandler eventHandler2;
-			do
-			{
-				eventHandler2 = eventHandler;
-				EventHandler value2 = (EventHandler)Delegate.Remove(eventHandler2, value);
-				eventHandler = Interlocked.CompareExchange(ref eventHandler_1, value2, eventHandler2);
-			}
-			while ((object)eventHandler != eventHandler2);
-		}
-	}
-
-	protected virtual void OnExecuteOkMethod()
-	{
-		if (eventHandler_0 != null)
-		{
-			_SelectedStockSheetInfo.RemnantMarkingTexts = imgPrev.CloneRemnantMarkingInfolist;
-			eventHandler_0(this, EventArgs.Empty);
-		}
-	}
-
-	protected virtual void OnExecuteCancelMethod()
-	{
-		if (eventHandler_1 != null)
-		{
-			eventHandler_1(this, EventArgs.Empty);
-		}
-	}
+	public event EventHandler ExecuteOkMethod;
+	public event EventHandler ExecuteCancelMethod;
 
 	public UcStockSheetSaveDialog()
 	{
 		InitializeComponent();
+		DialogHelper.ApplyLocalizedResources(this, "ucstocksheetsavedialog");
 	}
 
 	public void UpdateStockUsedSheetInfo(StockUsedSheetInfo stockUsedSheetInfo_1)
 	{
 		_SelectedStockSheetInfo = stockUsedSheetInfo_1;
-		if (_SelectedStockSheetInfo != null)
-		{
-			imgPrev.SheetInfo = _SelectedStockSheetInfo;
-		}
+		DataContext = _SelectedStockSheetInfo;
+		imgPrev.SheetInfo = _SelectedStockSheetInfo;
 	}
 
 	private void frmMain_Loaded(object sender, RoutedEventArgs e)
 	{
-		DataContext = _SelectedStockSheetInfo;
 		txtSheetCode.Focus();
+	}
+
+	private void txtSheetCode_TextChanged(object sender, TextChangedEventArgs e)
+	{
+		btnOK.IsEnabled = !string.IsNullOrWhiteSpace(txtSheetCode.Text);
 	}
 
 	private void btnOK_Click(object sender, RoutedEventArgs e)
 	{
-		OnExecuteOkMethod();
+		if (_SelectedStockSheetInfo == null || string.IsNullOrWhiteSpace(txtSheetCode.Text))
+			return;
+
+		_SelectedStockSheetInfo.RemnantMarkingTexts = imgPrev.CloneRemnantMarkingInfo;
+		ExecuteOkMethod?.Invoke(this, EventArgs.Empty);
 	}
 
 	private void btnCancel_Click(object sender, RoutedEventArgs e)
 	{
-		OnExecuteCancelMethod();
+		ExecuteCancelMethod?.Invoke(this, EventArgs.Empty);
 	}
 
 	private void btnMirrorH_Click(object sender, RoutedEventArgs e)
@@ -339,10 +197,4 @@ public partial class UcStockSheetSaveDialog : UserControlBase, IComponentConnect
 		});
 	}
 
-	[DebuggerNonUserCode]
-	[GeneratedCode("PresentationBuildTasks", "4.0.0.0")]
-	internal Delegate method_4(Type type_0, string string_0)
-	{
-		return Delegate.CreateDelegate(type_0, this, string_0);
-	}
 }

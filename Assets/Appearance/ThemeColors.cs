@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace SteelsCAM.Appearance;
 
 internal readonly struct ThemeColors(bool dark)
@@ -22,4 +24,28 @@ internal readonly struct ThemeColors(bool dark)
 	internal uint Danger => dark ? 0xFF9AA6u : 0xB42334u;
 	internal uint Warning => dark ? 0xFFD289u : 0x8C5007u;
 	internal uint Success => dark ? 0x91E4BBu : 0x1C704Au;
+
+	internal IEnumerable<(string Key, uint Color)> GetResources()
+	{
+		yield return ("ThemeWindow", Window);
+		yield return ("ThemeSurface", Surface);
+		yield return ("ThemeRaised", Raised);
+		yield return ("ThemeInput", Input);
+		yield return ("ThemeText", Text);
+		yield return ("ThemeMuted", Muted);
+		yield return ("ThemeDisabled", Disabled);
+		yield return ("ThemeBorder", Border);
+		yield return ("ThemeHover", Hover);
+		yield return ("ThemeSelected", Selected);
+		yield return ("ThemeAccent", Accent);
+		yield return ("ThemeAccentFill", AccentFill);
+		yield return ("ThemeOnAccent", OnAccent);
+		yield return ("ThemeCanvas", Canvas);
+		yield return ("ThemeSheet", Sheet);
+		yield return ("ThemePreviewSheet", PreviewSheet);
+		yield return ("ThemeGrid", Grid);
+		yield return ("ThemeDanger", Danger);
+		yield return ("ThemeWarning", Warning);
+		yield return ("ThemeSuccess", Success);
+	}
 }
