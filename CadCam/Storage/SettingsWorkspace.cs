@@ -372,10 +372,10 @@ public partial class UcOptionDialog
     private void ConnectReportSettings()
     {
         Text(txtCustomerName, value => (true, value), s => s.PdfExportSettings.CustomerName, (s, v) => s.PdfExportSettings.CustomerName = v);
-        Connect(cpPdfNumberColor, () => ReadPickerColor(cpPdfNumberColor), value => cpPdfNumberColor.Color = ToPickerColor(value),
+        Connect(cpPdfNumberColor, () => cpPdfNumberColor.Color, value => cpPdfNumberColor.Color = value,
             save => cpPdfNumberColor.ColorChanged += (sender, args) => save(),
             s => s.PdfExportSettings.NumbersFillColor, (s, v) => s.PdfExportSettings.NumbersFillColor = v);
-        Connect(cpExcelNumberColor, () => ReadPickerColor(cpExcelNumberColor), value => cpExcelNumberColor.Color = ToPickerColor(value),
+        Connect(cpExcelNumberColor, () => cpExcelNumberColor.Color, value => cpExcelNumberColor.Color = value,
             save => cpExcelNumberColor.ColorChanged += (sender, args) => save(),
             s => s.ExcelExportSettings.NumbersFillColor, (s, v) => s.ExcelExportSettings.NumbersFillColor = v);
         ConnectReportChecks();

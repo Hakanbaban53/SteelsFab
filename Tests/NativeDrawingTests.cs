@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using netDxf.Entities;
+using ProtoBuf;
 using SteelsCAM.CadCam;
 using Xunit;
 
@@ -10,6 +11,34 @@ namespace SteelsCAM.Tests;
 public sealed class NativeDrawingTests
 {
 	internal static string Fixture => Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "workspace.CCA");
+
+	[Theory]
+	[InlineData("Arial:12.5:Bold, Italic", "Arial", 12.5f, CadFontStyle.Bold | CadFontStyle.Italic, "Arial:12.5:Bold, Italic")]
+	[InlineData("Microsoft Sans Serif:9,75:Underline", "Microsoft Sans Serif", 9.75f, CadFontStyle.Underline, "Microsoft Sans Serif:9.75:Underline")]
+	[InlineData("Verdana:0:Strikeout", "Verdana", 10f, CadFontStyle.Strikeout, "Verdana:10:Strikeout")]
+	public void NativeDrawingFontReadsAndWritesTheLegacySurrogate(
+		string legacyPayload, string family, float size, CadFontStyle style, string expectedPayload)
+	{
+		using var data = new MemoryStream();
+		Serializer.Serialize(data, new LegacyDrawingFont { FontString = legacyPayload });
+		data.Position = 0;
+		var font = Serializer.Deserialize<CadFont>(data);
+		Assert.Equal(family, font.FamilyName);
+		Assert.Equal(size, font.Size);
+		Assert.Equal(style, font.Style);
+
+		data.SetLength(0);
+		Serializer.Serialize(data, font);
+		data.Position = 0;
+		Assert.Equal(expectedPayload, Serializer.Deserialize<LegacyDrawingFont>(data).FontString);
+	}
+
+	[ProtoContract]
+	private sealed class LegacyDrawingFont
+	{
+		[ProtoMember(1)]
+		public string FontString { get; set; }
+	}
 
 	[Fact]
 	public void OldCcaRetainsWireDataAndSupportsAnEditRoundTrip()

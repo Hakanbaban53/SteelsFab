@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
@@ -1226,9 +1225,9 @@ public class TextCommandCAM : BaseCommand
 
 	private void method_14(object object_1)
 	{
-		if (object_1 != null && object_1 is TextToolInputData textToolInputData && textToolInputData.FontFamily.IsStyleAvailable(FontStyle.Regular))
+		if (object_1 != null && object_1 is TextToolInputData textToolInputData && TextHelper.IsStyleAvailable(textToolInputData.FontFamily, CadFontStyle.Regular))
 		{
-			Font font = TextHelper.CreateFont(textToolInputData.FontFamily.Name, 10f, FontStyle.Regular);
+			CadFont font = new CadFont(textToolInputData.FontFamily, 10f);
 			textToolInputData.Font = font;
 		}
 	}

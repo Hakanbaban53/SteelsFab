@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Drawing;
 using System.Globalization;
 using System.Linq;
+using System.Runtime.Serialization;
 using System.Windows;
 using System.Windows.Media;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -65,10 +65,12 @@ public class TextParameter : IShapeParameter
 	private double mXScaleFactor = 1.0;
 
 	[ProtoMember(16)]
-	private System.Drawing.FontStyle mFontStyle;
+	[OptionalField]
+	private CadFontStyle cadFontStyle;
 
 	[ProtoMember(17)]
-	private Font mFont = TextHelper.CreateFont(TextHelper.DefaultFontFamily, 10f, System.Drawing.FontStyle.Regular);
+	[OptionalField]
+	private CadFont cadFont = new CadFont(CadFont.DefaultFamily, 10f, CadFontStyle.Regular);
 
 	[ProtoMember(18, AsReference = true)]
 	public List<IDrawObject> lstShapePolyLines = new List<IDrawObject>();
@@ -292,32 +294,32 @@ public class TextParameter : IShapeParameter
 	}
 
 	[LocalizedDisplayName("TEXT_STYLE")]
-	public System.Drawing.FontStyle FontStyle
+	public CadFontStyle FontStyle
 	{
 		get
 		{
-			return mFontStyle;
+			return cadFontStyle;
 		}
 		set
 		{
-			mFontStyle = value;
-			mFont = TextHelper.CreateFont(mFont.FontFamily, (float)mFontSize, mFontStyle);
+			cadFontStyle = value;
+			cadFont = new CadFont(cadFont.FamilyName, (float)mFontSize, cadFontStyle);
 			SetDirty(isDirty: true);
 		}
 	}
 
 	[LocalizedDisplayName("TextFont")]
-	public Font TextFont
+	public CadFont TextFont
 	{
 		get
 		{
-			return mFont;
+			return cadFont;
 		}
 		set
 		{
-			mFont = value;
-			mFontSize = mFont.Size;
-			mFontStyle = mFont.Style;
+			cadFont = value;
+			mFontSize = cadFont.Size;
+			cadFontStyle = cadFont.Style;
 			CalculatePoints();
 			SetDirty(isDirty: true);
 		}
@@ -339,7 +341,7 @@ public class TextParameter : IShapeParameter
 				{
 					mFontSize = 1.0;
 				}
-				TextFont = TextHelper.CreateFont(mFont.FontFamily, (float)mFontSize, mFontStyle);
+				TextFont = new CadFont(cadFont.FamilyName, (float)mFontSize, cadFontStyle);
 			}
 		}
 	}
@@ -372,13 +374,13 @@ public class TextParameter : IShapeParameter
 		Text = T1;
 	}
 
-	public TextParameter(UnitPoint P1, string T1, double rotationAngle, double obliqueAngle, Font font, System.Drawing.FontStyle fontStyle, double fontSize, double textWidth, double xScaleFactor)
+	public TextParameter(UnitPoint P1, string T1, double rotationAngle, double obliqueAngle, CadFont font, CadFontStyle fontStyle, double fontSize, double textWidth, double xScaleFactor)
 	{
 		mAngle = rotationAngle;
 		mObliqueAngle = obliqueAngle;
 		mFirstPoint = P1;
-		mFont = font;
-		mFontStyle = fontStyle;
+		cadFont = font;
+		cadFontStyle = fontStyle;
 		mFontSize = fontSize;
 		mTextWidth = textWidth;
 		isManualTextWidth = textWidth > 0.0;
@@ -389,13 +391,13 @@ public class TextParameter : IShapeParameter
 		Text = T1;
 	}
 
-	public TextParameter(UnitPoint P1, UnitPoint P2, UnitPoint P3, UnitPoint P4, string textToDraw, double textHeight, double textWidth, double xScaleFactor, double rotationAngle, double obliqueAngle, SteelsCAM.DrawingGeometry.PointF S1, Font font, System.Drawing.FontStyle fontStyle)
+	public TextParameter(UnitPoint P1, UnitPoint P2, UnitPoint P3, UnitPoint P4, string textToDraw, double textHeight, double textWidth, double xScaleFactor, double rotationAngle, double obliqueAngle, SteelsCAM.DrawingGeometry.PointF S1, CadFont font, CadFontStyle fontStyle)
 	{
 		mFirstPoint = P1;
 		mText = textToDraw;
 		mFontSize = textHeight;
-		mFontStyle = fontStyle;
-		mFont = font;
+		cadFontStyle = fontStyle;
+		cadFont = font;
 		mAngle = rotationAngle;
 		mScalePoint = S1;
 		mObliqueAngle = obliqueAngle;
@@ -414,8 +416,8 @@ public class TextParameter : IShapeParameter
 		mFirstPoint = P.FirstPoint;
 		mText = P.Text;
 		mFontSize = P.FontSize;
-		mFontStyle = P.FontStyle;
-		mFont = P.TextFont;
+		cadFontStyle = P.FontStyle;
+		cadFont = P.TextFont;
 		mAngle = P.Angle;
 		mScalePoint = P.ScalePoint;
 		mObliqueAngle = P.ObliqueAngle;
@@ -427,9 +429,24 @@ public class TextParameter : IShapeParameter
 		mFourthPoint = P.FourthPoint;
 	}
 
+	// These fields are read only by the old binary drawing importer.
+	[OptionalField]
+	private System.Drawing.Font mFont;
+
+	[OptionalField]
+	private System.Drawing.FontStyle mFontStyle;
+
 	[ProtoAfterDeserialization]
-	private void OnProtoDeserialized()
+	[OnDeserialized]
+	private void OnDeserialized(StreamingContext context)
 	{
+		if (mFont is { } legacyFont)
+		{
+			cadFont = new CadFont(legacyFont.Name, legacyFont.Size, (CadFontStyle)legacyFont.Style);
+			cadFontStyle = (CadFontStyle)mFontStyle;
+			mFont = null;
+		}
+		cadFont ??= new CadFont(CadFont.DefaultFamily, (float)mFontSize, cadFontStyle);
 		if (lstShapePolyLines == null)
 		{
 			lstShapePolyLines = new List<IDrawObject>();
@@ -477,7 +494,7 @@ public class TextParameter : IShapeParameter
 			{
 				FontSize = 1.0;
 			}
-			TextFont = TextHelper.CreateFont(mFont.FontFamily, (float)mFontSize, mFontStyle);
+			TextFont = new CadFont(cadFont.FamilyName, (float)mFontSize, cadFontStyle);
 			PreviousPS = FirstPoint;
 			PreviousPF = SecondPoint;
 			PreviousPE = ThirdPoint;
@@ -534,11 +551,11 @@ public class TextParameter : IShapeParameter
 		double emSize = DipHelper.PtToDip(1.0);
 		FormattedText formattedText = new FormattedText(Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, fontTypeface, emSize, System.Windows.Media.Brushes.Yellow, 1.0);
 		TextDecorationCollection textDecorationCollection = new TextDecorationCollection();
-		if (FontStyle == System.Drawing.FontStyle.Strikeout && TextFont.FontFamily.IsStyleAvailable(FontStyle))
+		if (FontStyle == CadFontStyle.Strikeout && TextHelper.IsStyleAvailable(TextFont.FamilyName, FontStyle))
 		{
 			textDecorationCollection.Add(TextDecorations.Strikethrough);
 		}
-		else if (FontStyle == System.Drawing.FontStyle.Underline && TextFont.FontFamily.IsStyleAvailable(FontStyle))
+		else if (FontStyle == CadFontStyle.Underline && TextHelper.IsStyleAvailable(TextFont.FamilyName, FontStyle))
 		{
 			textDecorationCollection.Add(TextDecorations.Underline);
 		}
@@ -625,26 +642,26 @@ public class TextParameter : IShapeParameter
 
 	public Typeface GetFontTypeface()
 	{
-		System.Windows.Media.FontFamily fontFamily = new System.Windows.Media.FontFamily(TextFont.FontFamily.Name);
+		System.Windows.Media.FontFamily fontFamily = new System.Windows.Media.FontFamily(TextFont.FamilyName);
 		System.Windows.FontStyle style = FontStyles.Normal;
 		FontWeight weight = FontWeights.Regular;
 		FontStretch normal = FontStretches.Normal;
-		if (TextFont.FontFamily.IsStyleAvailable(FontStyle))
+		if (TextHelper.IsStyleAvailable(TextFont.FamilyName, FontStyle))
 		{
 			switch (FontStyle)
 			{
-			case System.Drawing.FontStyle.Bold:
+			case CadFontStyle.Bold:
 				style = FontStyles.Normal;
 				weight = FontWeights.Bold;
 				break;
-			case System.Drawing.FontStyle.Italic:
+			case CadFontStyle.Italic:
 				style = FontStyles.Italic;
 				weight = FontWeights.Regular;
 				break;
 			}
 			return new Typeface(fontFamily, style, weight, normal);
 		}
-		return new Typeface(TextFont.FontFamily.Name);
+		return new Typeface(TextFont.FamilyName);
 	}
 
 	public void ShiftFirstPointToMidpoint()
@@ -661,14 +678,5 @@ public class TextParameter : IShapeParameter
 		double num = PointHelper.Distance(line.LineParam.StartPoint, line.LineParam.EndPoint);
 		FirstPoint = CircleHelper.PointOnCircleAtAngle(FirstPoint, 0.0 - num, line.LineParam.Angle);
 		CalculatePoints();
-	}
-
-	protected override void DisposeInternal(bool disposing)
-	{
-		if (mFont != null)
-		{
-			mFont.Dispose();
-		}
-		base.DisposeInternal(disposing);
 	}
 }

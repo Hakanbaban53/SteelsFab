@@ -1,11 +1,9 @@
 using System;
-using System.Drawing;
-using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using SteelsCAM.CadCam.Command.CommandParameter;
+using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFDrawingHelperForms.Base;
-using DrawingFontFamily = System.Drawing.FontFamily;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
 
@@ -25,10 +23,9 @@ public partial class UcTextToolsInputDialog : PropertyDialogPanel
 	{
 		this.input = input;
 		cbVectorType.ItemsSource = Enum.GetValues<VectorTextParam.VectorType>();
-		cbTextStyle.ItemsSource = Enum.GetValues<FontStyle>();
-		cbFontFamily.ItemsSource = DrawingFontFamily.Families.Select(family => family.Name)
-			.Where(name => !string.IsNullOrEmpty(name)).ToArray();
-		cbFontFamily.SelectedItem = input.FontFamily?.Name;
+		cbTextStyle.ItemsSource = Enum.GetValues<CadFontStyle>();
+		cbFontFamily.ItemsSource = TextHelper.SystemFontNames(input.FontFamily);
+		cbFontFamily.SelectedItem = input.FontFamily;
 		cbFontFamily.SelectionChanged += FontFamily_SelectionChanged;
 		DataContext = input;
 	}
@@ -37,8 +34,8 @@ public partial class UcTextToolsInputDialog : PropertyDialogPanel
 
 	private void FontFamily_SelectionChanged(object sender, SelectionChangedEventArgs e)
 	{
-		if (cbFontFamily.SelectedItem is string name && name != input.FontFamily?.Name)
-			input.FontFamily = new DrawingFontFamily(name);
+		if (cbFontFamily.SelectedItem is string name && name != input.FontFamily)
+			input.FontFamily = name;
 	}
 
 	private void btnPickLocation_Click(object sender, RoutedEventArgs e)

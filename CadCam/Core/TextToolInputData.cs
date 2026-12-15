@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Drawing;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -23,16 +22,16 @@ public class TextToolInputData
 	private double double_2;
 
 	[CompilerGenerated]
-	private FontStyle fontStyle_0;
+	private CadFontStyle fontStyle_0;
 
 	[CompilerGenerated]
 	private CommonEnums.eMeasurementUnit eMeasurementUnit_0;
 
 	[CompilerGenerated]
-	private Font font_0;
+	private CadFont font_0;
 
 	[CompilerGenerated]
-	private FontFamily fontFamily_0;
+	private string fontFamily_0;
 
 	[CompilerGenerated]
 	private double double_3;
@@ -131,7 +130,7 @@ public class TextToolInputData
 	[LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
 	[LocalizedDisplayName("TEXT_STYLE")]
 	[Attribute0(4)]
-	public FontStyle FontStyle
+	public CadFontStyle FontStyle
 	{
 		[CompilerGenerated]
 		get
@@ -166,7 +165,7 @@ public class TextToolInputData
 	[Attribute0(6)]
 	[LocalizedDisplayName("TEXT_FONT")]
 	[LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
-	public Font Font
+	public CadFont Font
 	{
 		[CompilerGenerated]
 		get
@@ -180,7 +179,7 @@ public class TextToolInputData
 		}
 	}
 
-	public FontFamily FontFamily
+	public string FontFamily
 	{
 		[CompilerGenerated]
 		get
@@ -310,11 +309,11 @@ public class TextToolInputData
 
 	public TextToolInputData()
 	{
-		Font = new Font("Microsoft Sans Serif", 10f, FontStyle.Regular);
-		FontStyle = FontStyle.Regular;
+		Font = TextHelper.DefaultFont();
+		FontStyle = CadFontStyle.Regular;
 		FontSize = CommonConstants.MMScan * 10.0;
 		Units = Configuration.GetConfiguration().MeasurementUnit;
 		TextWidth = 0.0;
-		FontFamily = Font.FontFamily;
+		FontFamily = Font.FamilyName;
 	}
 }

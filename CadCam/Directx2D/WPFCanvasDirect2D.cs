@@ -536,7 +536,7 @@ public class WPFCanvasDirect2D : UserControl
 	private void UpdateSurfaceSettings(Configuration configuration)
 	{
 		CanvasD2D.IsReverseZoom = configuration.IsReverseZoom;
-		var background = CanvasTheme.Background(configuration);
+		var background = CanvasTheme.Background(configuration.BackgroundColor, AppTheme.IsDark);
 		CanvasD2D.BackgroundColor = Avalonia.Media.Color.FromRgb(background.R, background.G, background.B);
 	}
 

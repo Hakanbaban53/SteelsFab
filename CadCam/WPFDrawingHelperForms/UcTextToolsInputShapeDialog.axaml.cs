@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
+using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFDrawingHelperForms.Base;
 
 using Avalonia.Controls;
@@ -142,8 +142,8 @@ public partial class UcTextToolsInputShapeDialog : UcPropertyGridControlBase
 		{
 			TextToolInputData.FontStyleValue = string.Empty;
 		}
-		ListFontStyle = Enum.GetNames(typeof(System.Drawing.FontStyle)).ToList();
-		ListFonts = method_1();
+		ListFontStyle = Enum.GetNames(typeof(CadFontStyle)).ToList();
+		ListFonts = TextHelper.SystemFontNames(TextToolInputData.FontFamilyValue);
 		if (string.IsNullOrEmpty(TextToolInputData.FontStyleValue))
 		{
 			ListFontStyle.Insert(0, "*VARIES*");
@@ -166,11 +166,6 @@ public partial class UcTextToolsInputShapeDialog : UcPropertyGridControlBase
 	private List<string> method_0()
 	{
 		return Enum.GetNames(typeof(VectorTextParam.VectorType)).ToList();
-	}
-
-	private List<string> method_1()
-	{
-		return (from fontFamily_0 in Avalonia.Media.FontManager.Current.SystemFonts where !string.IsNullOrEmpty(fontFamily_0.Name) select fontFamily_0.Name).ToList();
 	}
 
 	private void cbTextStyle2_GotFocus(object sender, RoutedEventArgs e)

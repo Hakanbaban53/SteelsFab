@@ -1102,8 +1102,8 @@ public static class Display
 		DrawingVisual drawingVisual = new DrawingVisual();
 		DisplayDrawingContext = drawingVisual.RenderOpen();
 		ResetDrawingColors();
-		ShadowShapeColor = Common.DefaultShadowShapeColor;
-		CommonCutColor = Common.DefaultCommonCutColor;
+		ShadowShapeColor = CanvasTheme.ToWpfColor(DisplayColors.DefaultShadowShapeColor);
+		CommonCutColor = CanvasTheme.ToWpfColor(DisplayColors.DefaultCommonCutColor);
 		ShadowShapePen = new System.Windows.Media.Pen(new SolidColorBrush(ShadowShapeColor), 1.0);
 		CommonCutPen = new System.Windows.Media.Pen(new SolidColorBrush(CommonCutColor), 1.0);
 		drawingBrush_0 = new DrawingBrush();
@@ -1125,7 +1125,7 @@ public static class Display
 	public static IDisposable UseScreenColors(Configuration configuration)
 	{
 		var scope = new ScreenColorScope(screenBackground);
-		screenBackground = CanvasTheme.Background(configuration);
+		screenBackground = CanvasTheme.ToWpfColor(CanvasTheme.Background(configuration.BackgroundColor, AppTheme.IsDark));
 		return scope;
 	}
 
@@ -1145,7 +1145,7 @@ public static class Display
 	}
 
 	internal static System.Windows.Media.Brush SheetBackground(Configuration configuration) => screenBackground.HasValue
-		? new SolidColorBrush(CanvasTheme.Sheet(screenBackground.Value)) : configuration.BrushBackGround;
+		? new SolidColorBrush(CanvasTheme.Sheet(screenBackground.Value)) : new SolidColorBrush(CanvasTheme.ToWpfColor(configuration.BackgroundColor));
 
 	private static System.Windows.Media.Brush ScreenBrush(System.Windows.Media.Brush brush)
 	{
@@ -1208,40 +1208,40 @@ public static class Display
 	public static void ResetDrawingColors()
 	{
 		Configuration configuration = Configuration.GetConfiguration();
-		BackgroundColor = configuration.BackgroundColor;
-		DrawingColor = configuration.DrawingColor;
-		SelectedObjectColor = configuration.SelectedObjectColor;
-		MarkingColor = configuration.MarkingColor;
-		OpenShapeColor = configuration.OpenShapeColor;
-		ToolPathColor = configuration.ToolPathColor;
-		RemnantColor = configuration.RemnantColor;
-		InvalidRemnantColor = configuration.InvalidRemnantColor;
-		LeadInColor = configuration.LeadInColor;
-		LeadOutColor = configuration.LeadOutColor;
-		SnapPointColor = configuration.SnapPointColor;
-		TrackLineColor = configuration.TrackLineColor;
-		AcquiredSnapPointColor = configuration.AcquiredSnapPointColor;
-		DimensionColor = configuration.DimensionColor;
-		GuideLineColor = configuration.GuideLineColor;
-		PiercingHoleColor = configuration.PiercingHoleColor;
-		BevelPiercingHoleColor = configuration.BevelPiercingHoleColor;
-		ZeroPiercingHoleColor = configuration.ZeroPiercingHoleColor;
-		CrossHairLinesColor = configuration.CrossHairLinesColor;
-		TopBevelColor = configuration.TopBevelColor;
-		BottomBevelColor = configuration.BottomBevelColor;
-		CutEdgeColor = configuration.CutEdgeColor;
-		NotCutEdgeColor = configuration.NotCutEdgeColor;
+		BackgroundColor = CanvasTheme.ToWpfColor(configuration.BackgroundColor);
+		DrawingColor = CanvasTheme.ToWpfColor(configuration.DrawingColor);
+		SelectedObjectColor = CanvasTheme.ToWpfColor(configuration.SelectedObjectColor);
+		MarkingColor = CanvasTheme.ToWpfColor(configuration.MarkingColor);
+		OpenShapeColor = CanvasTheme.ToWpfColor(configuration.OpenShapeColor);
+		ToolPathColor = CanvasTheme.ToWpfColor(configuration.ToolPathColor);
+		RemnantColor = CanvasTheme.ToWpfColor(configuration.RemnantColor);
+		InvalidRemnantColor = CanvasTheme.ToWpfColor(configuration.InvalidRemnantColor);
+		LeadInColor = CanvasTheme.ToWpfColor(configuration.LeadInColor);
+		LeadOutColor = CanvasTheme.ToWpfColor(configuration.LeadOutColor);
+		SnapPointColor = CanvasTheme.ToWpfColor(configuration.SnapPointColor);
+		TrackLineColor = CanvasTheme.ToWpfColor(configuration.TrackLineColor);
+		AcquiredSnapPointColor = CanvasTheme.ToWpfColor(configuration.AcquiredSnapPointColor);
+		DimensionColor = CanvasTheme.ToWpfColor(configuration.DimensionColor);
+		GuideLineColor = CanvasTheme.ToWpfColor(configuration.GuideLineColor);
+		PiercingHoleColor = CanvasTheme.ToWpfColor(configuration.PiercingHoleColor);
+		BevelPiercingHoleColor = CanvasTheme.ToWpfColor(configuration.BevelPiercingHoleColor);
+		ZeroPiercingHoleColor = CanvasTheme.ToWpfColor(configuration.ZeroPiercingHoleColor);
+		CrossHairLinesColor = CanvasTheme.ToWpfColor(configuration.CrossHairLinesColor);
+		TopBevelColor = CanvasTheme.ToWpfColor(configuration.TopBevelColor);
+		BottomBevelColor = CanvasTheme.ToWpfColor(configuration.BottomBevelColor);
+		CutEdgeColor = CanvasTheme.ToWpfColor(configuration.CutEdgeColor);
+		NotCutEdgeColor = CanvasTheme.ToWpfColor(configuration.NotCutEdgeColor);
 		OriginPointColor = Colors.Red;
-		BackgroundPen = new System.Windows.Media.Pen(configuration.BrushBackGround, 1.0);
-		DrawingPen = new System.Windows.Media.Pen(configuration.BrushDrawing, 1.0);
-		SelectedObjectPen = new System.Windows.Media.Pen(configuration.BrushSelectedObject, 1.0);
-		MarkingPen = new System.Windows.Media.Pen(configuration.BrushMarking, 1.0);
-		OpenShapePen = new System.Windows.Media.Pen(configuration.BrushOpenShape, 1.0);
-		ToolPathPen = new System.Windows.Media.Pen(configuration.BrushToolPath, 1.0);
-		RemnantPen = new System.Windows.Media.Pen(configuration.BrushRemnant, 1.0);
+		BackgroundPen = new System.Windows.Media.Pen(new SolidColorBrush(BackgroundColor), 1.0);
+		DrawingPen = new System.Windows.Media.Pen(new SolidColorBrush(DrawingColor), 1.0);
+		SelectedObjectPen = new System.Windows.Media.Pen(new SolidColorBrush(SelectedObjectColor), 1.0);
+		MarkingPen = new System.Windows.Media.Pen(new SolidColorBrush(MarkingColor), 1.0);
+		OpenShapePen = new System.Windows.Media.Pen(new SolidColorBrush(OpenShapeColor), 1.0);
+		ToolPathPen = new System.Windows.Media.Pen(new SolidColorBrush(ToolPathColor), 1.0);
+		RemnantPen = new System.Windows.Media.Pen(new SolidColorBrush(RemnantColor), 1.0);
 		InvalidRemnantPen = new System.Windows.Media.Pen(new SolidColorBrush(InvalidRemnantColor), 1.0);
-		LeadInPen = new System.Windows.Media.Pen(configuration.BrushLeadIn, 1.0 * configuration.LeadInOutThickness);
-		LeadOutPen = new System.Windows.Media.Pen(configuration.BrushLeadOut, 1.0 * configuration.LeadInOutThickness);
+		LeadInPen = new System.Windows.Media.Pen(new SolidColorBrush(LeadInColor), 1.0 * configuration.LeadInOutThickness);
+		LeadOutPen = new System.Windows.Media.Pen(new SolidColorBrush(LeadOutColor), 1.0 * configuration.LeadInOutThickness);
 		SnapPointPen = new System.Windows.Media.Pen(new SolidColorBrush(SnapPointColor), 1.2);
 		AcquiredSnapPointPen = new System.Windows.Media.Pen(new SolidColorBrush(AcquiredSnapPointColor), 1.2);
 		GuideLinePen = new System.Windows.Media.Pen(new SolidColorBrush(GuideLineColor), 1.0);

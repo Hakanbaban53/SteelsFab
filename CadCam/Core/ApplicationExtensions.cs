@@ -108,36 +108,36 @@ public static class ApplicationExtensions
 
 	public static string TempGroupDirectory()
 	{
-		return CreatePath("Temp\\Group");
+		return CreatePath(Path.Combine("Temp", "Group"));
 	}
 
 	public static string TempLogsDirectory()
 	{
-		return CreatePath("Temp\\Logs", bool_0: false);
+		return CreatePath(Path.Combine("Temp", "Logs"), bool_0: false);
 	}
 
 	public static string GetTempSheetStocksDirectoryPath(string string_6)
 	{
-		return CreatePath($"Temp\\{string_6}", bool_0: false);
+		return CreatePath(Path.Combine("Temp", string_6), bool_0: false);
 	}
 
 	public static string GroupPartsDirectory()
 	{
 		if (string.IsNullOrEmpty(string_2))
 		{
-			string_2 = CreatePath("Temp\\GroupParts\\");
+			string_2 = CreatePath(Path.Combine("Temp", "GroupParts"));
 		}
 		return string_2;
 	}
 
 	public static string GetUniqueGroupPartFileName()
 	{
-		return GroupPartsDirectory() + "\\" + GetNextBaseIndex() + ".CCA";
+		return Path.Combine(GroupPartsDirectory(), GetNextBaseIndex() + ".CCA");
 	}
 
 	public static string GetUniqueTmpGroupPartFileName(string string_6)
 	{
-		return GroupPartsDirectory() + "\\" + GetNextBaseIndex() + string_6;
+		return Path.Combine(GroupPartsDirectory(), GetNextBaseIndex() + string_6);
 	}
 
 	public static string GetStandardPartDirectory()
@@ -147,27 +147,27 @@ public static class ApplicationExtensions
 
 	public static string GetTmpStandardPartDirectory()
 	{
-		return CreatePath("Temp\\StandardPart");
+		return CreatePath(Path.Combine("Temp", "StandardPart"));
 	}
 
 	public static string GetUniqueTmpStandardPartFileName()
 	{
-		return GetTmpStandardPartDirectory() + "\\" + GetNextBaseIndex() + ".CCA";
+		return Path.Combine(GetTmpStandardPartDirectory(), GetNextBaseIndex() + ".CCA");
 	}
 
 	public static string GetUniqueTmpStandardPartFileNameWithPrefix(string string_6)
 	{
-		return string.Concat(GetTmpStandardPartDirectory(), "\\", string_6 + "-" + GetNextBaseIndex(), ".CCA");
+		return Path.Combine(GetTmpStandardPartDirectory(), $"{string_6}-{GetNextBaseIndex()}.CCA");
 	}
 
 	public static string GetUniqueTmpStandardPartFileName(string string_6)
 	{
-		return GetTmpStandardPartDirectory() + "\\" + GetNextBaseIndex() + string_6;
+		return Path.Combine(GetTmpStandardPartDirectory(), GetNextBaseIndex() + string_6);
 	}
 
 	public static string GetStandardImageDir()
 	{
-		return GetStandardPartDirectory() + "\\ImageStandardPart";
+		return Path.Combine(GetStandardPartDirectory(), "ImageStandardPart");
 	}
 
 	public static string GetNestedJobsFileName()
@@ -186,7 +186,7 @@ public static class ApplicationExtensions
 
 	public static string NestedJobsDirectory()
 	{
-		return CreatePath("Temp\\NestedJobs", bool_0: false);
+		return CreatePath(Path.Combine("Temp", "NestedJobs"), bool_0: false);
 	}
 
 	public static string NestedJobsDirectory(string string_6)
@@ -207,24 +207,6 @@ public static class ApplicationExtensions
 		return string_6;
 	}
 
-	private static void smethod_0(string string_6)
-	{
-		string string_7 = string_6 + "\\PDF";
-		smethod_1(string_7);
-		string string_8 = string_6 + "\\DXF";
-		smethod_1(string_8);
-		string string_9 = string_6 + "\\MPG";
-		smethod_1(string_9);
-	}
-
-	private static void smethod_1(string string_6)
-	{
-		if (!Directory.Exists(string_6))
-		{
-			Directory.CreateDirectory(string_6);
-		}
-	}
-
 	public static string GetNestedJobsFileName(string string_6)
 	{
 		string path = string.Format("JOB-{0}.CCN", DateTime.Now.ToString("yy-MM-dd-hh-mm-ss"));
@@ -233,12 +215,12 @@ public static class ApplicationExtensions
 
 	public static string SimulationDirectory()
 	{
-		return CreatePath("Temp\\Simulation");
+		return CreatePath(Path.Combine("Temp", "Simulation"));
 	}
 
 	public static string TempPreviewImagesDirectory()
 	{
-		return CreatePath("Temp\\PartPreviewImages");
+		return CreatePath(Path.Combine("Temp", "PartPreviewImages"));
 	}
 
 	public static int GetNextBaseIndex()
@@ -254,7 +236,7 @@ public static class ApplicationExtensions
 
 	public static string GetPartPreviewFileName()
 	{
-		return string.Format(CreatePath("Temp\\PartPreviewImages\\Part-{0}.png"), GetNextBaseIndex());
+		return Path.Combine(TempPreviewImagesDirectory(), $"Part-{GetNextBaseIndex()}.png");
 	}
 
 	public static Uri GetPartPreviewNotAvailableURI()
@@ -264,7 +246,7 @@ public static class ApplicationExtensions
 
 	public static string GetPartPreviewNotAvailableFileName()
 	{
-		return Path.GetDirectoryName(Assembly.GetEntryAssembly().Location) + "\\Images\\nopreview.jpeg";
+		return Path.Combine(AppContext.BaseDirectory, "Images", "nopreview.jpeg");
 	}
 
 	public static string PDfFont() => Path.Combine(AppContext.BaseDirectory, "Fonts", "Arial.ttf");
@@ -345,27 +327,24 @@ public static class ApplicationExtensions
 	public static void DeleteInstanceBaseDirectory()
 	{
 		Configuration configuration = Configuration.GetConfiguration();
-		List<string> list = new List<string>();
+		var pathComparison = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+		var retainedInstances = new HashSet<string>(OperatingSystem.IsWindows()
+			? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
 		if (!configuration.LastNestingShapes.IsNullOrEmpty())
 		{
 			try
 			{
 				for (int i = 0; i < configuration.LastNestingShapes.Count; i++)
 				{
-					string shapeFilePath = configuration.LastNestingShapes[i].ShapeFilePath;
-					int num = shapeFilePath.LastIndexOf("Temp");
-					if (num < 0)
-					{
+					string path = configuration.LastNestingShapes[i].ShapeFilePath;
+					if (string.IsNullOrEmpty(path) || !Path.IsPathFullyQualified(path))
 						continue;
-					}
-					string text = shapeFilePath.Substring(0, num - 1);
-					if (!string.IsNullOrEmpty(text))
+					string relative = Path.GetRelativePath(string_4, path);
+					string[] parts = relative.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+					if (!Path.IsPathRooted(relative) && parts.Length >= 3 && parts[0] != ".." &&
+						string.Equals(parts[1], "Temp", pathComparison))
 					{
-						string text2 = text.Substring(text.LastIndexOf("\\") + 1);
-						if (!string.IsNullOrEmpty(text2) && !list.Contains(text2))
-						{
-							list.Add(text2);
-						}
+						retainedInstances.Add(parts[0]);
 					}
 				}
 			}
@@ -376,45 +355,20 @@ public static class ApplicationExtensions
 		}
 		if (!string.IsNullOrEmpty(string_5) && Directory.Exists(string_5))
 		{
-			smethod_3(list);
+			smethod_3(retainedInstances);
 		}
 	}
 
-	public static string GetExcludeDirectories(string string_6)
+	private static void smethod_3(HashSet<string> retainedInstances)
 	{
-		string text = string_5.Substring(string_5.LastIndexOf("\\") + 1);
-		DirectoryInfo directoryInfo = new DirectoryInfo(string_6);
-		if (directoryInfo != null && directoryInfo.Parent != null)
-		{
-			string fullName = directoryInfo.Parent.FullName;
-			string text2 = fullName.Substring(fullName.LastIndexOf("\\") + 1);
-			while (text != text2)
-			{
-				text2 = GetExcludeDirectories(fullName);
-				if (string.IsNullOrEmpty(text2))
-				{
-					break;
-				}
-			}
-			return text2;
-		}
-		return string.Empty;
-	}
-
-	private static void smethod_3(List<string> list_0)
-	{
-		string oldValue = string_5.Substring(string_5.LastIndexOf("\\") + 1);
-		string path = string_5.Replace(oldValue, string.Empty).Trim();
-		string[] directories = Directory.GetDirectories(path);
-		string[] array = directories;
-		foreach (string text in array)
+		foreach (string text in Directory.EnumerateDirectories(string_4))
 		{
 			if (!Directory.Exists(text))
 			{
 				continue;
 			}
 			string instanceName = Path.GetFileName(text);
-			if (list_0.Contains(instanceName))
+			if (retainedInstances.Contains(instanceName))
 			{
 				continue;
 			}

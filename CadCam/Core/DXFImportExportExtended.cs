@@ -1589,7 +1589,7 @@ public class DXFImportExportExtended : Interface0
 			string text2 = smethod_12(tables_0, text.StyleName);
 			if (!string.IsNullOrEmpty(text2))
 			{
-				textParameter2.TextFont = new Font(text2.Replace(".ttf", string.Empty), (float)num);
+				textParameter2.TextFont = new CadFont(text2.Replace(".ttf", string.Empty), (float)num);
 			}
 		}
 		if (!bool_0)

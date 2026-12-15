@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Drawing;
 using System.Globalization;
+using System.Runtime.Serialization;
 using System.Windows;
 using System.Windows.Media;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -54,10 +54,12 @@ public class MTextParameter : IShapeParameter
 	protected double mFontSize = 1.0;
 
 	[ProtoMember(13)]
-	protected System.Drawing.FontStyle mFontStyle;
+	[OptionalField]
+	protected CadFontStyle cadFontStyle;
 
 	[ProtoMember(14)]
-	protected Font mFont = new Font("Microsoft Sans Serif", 10f, System.Drawing.FontStyle.Regular);
+	[OptionalField]
+	protected CadFont cadFont = new CadFont(CadFont.DefaultFamily, 10f, CadFontStyle.Regular);
 
 	[ProtoMember(15, AsReference = true)]
 	public List<IDrawObject> lstShapePolyLines = new List<IDrawObject>();
@@ -75,32 +77,32 @@ public class MTextParameter : IShapeParameter
 	private UnitPoint PreviousPC = UnitPoint.Empty;
 
 	[LocalizedDisplayName("FontStyle")]
-	public System.Drawing.FontStyle FontStyle
+	public CadFontStyle FontStyle
 	{
 		get
 		{
-			return mFontStyle;
+			return cadFontStyle;
 		}
 		set
 		{
-			mFontStyle = value;
-			mFont = new Font(mFont.FontFamily, (float)mFontSize, mFontStyle);
+			cadFontStyle = value;
+			cadFont = new CadFont(cadFont.FamilyName, (float)mFontSize, cadFontStyle);
 			SetDirty(isDirty: true);
 		}
 	}
 
 	[LocalizedDisplayName("TextFont")]
-	public Font TextFont
+	public CadFont TextFont
 	{
 		get
 		{
-			return mFont;
+			return cadFont;
 		}
 		set
 		{
-			mFont = value;
-			mFontSize = mFont.Size;
-			mFontStyle = mFont.Style;
+			cadFont = value;
+			mFontSize = cadFont.Size;
+			cadFontStyle = cadFont.Style;
 			CalculatePoints();
 			SetDirty(isDirty: true);
 		}
@@ -274,7 +276,7 @@ public class MTextParameter : IShapeParameter
 			{
 				mFontSize = 1.0;
 			}
-			TextFont = new Font(TextFont.FontFamily, (float)mFontSize, mFontStyle);
+			TextFont = new CadFont(TextFont.FamilyName, (float)mFontSize, cadFontStyle);
 		}
 	}
 
@@ -311,7 +313,7 @@ public class MTextParameter : IShapeParameter
 		Text = T1;
 		FontSize = F1;
 		double fontSize = FontSize;
-		FormattedText formattedText = new FormattedText(Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(TextFont.FontFamily.Name), fontSize, System.Windows.Media.Brushes.Yellow, 1.0);
+		FormattedText formattedText = new FormattedText(Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(TextFont.FamilyName), fontSize, System.Windows.Media.Brushes.Yellow, 1.0);
 		UnitPoint unitPoint = new UnitPoint(FourthPoint);
 		Geometry geometry = formattedText.BuildGeometry(new System.Windows.Point(unitPoint.X, unitPoint.Y));
 		PathGeometry flattenedPathGeometry = geometry.GetFlattenedPathGeometry();
@@ -329,9 +331,24 @@ public class MTextParameter : IShapeParameter
 	{
 	}
 
+	// These fields are read only by the old binary drawing importer.
+	[OptionalField]
+	private System.Drawing.Font mFont;
+
+	[OptionalField]
+	private System.Drawing.FontStyle mFontStyle;
+
 	[ProtoAfterDeserialization]
-	private void OnProtoDeserialized()
+	[OnDeserialized]
+	private void OnDeserialized(StreamingContext context)
 	{
+		if (mFont is { } legacyFont)
+		{
+			cadFont = new CadFont(legacyFont.Name, legacyFont.Size, (CadFontStyle)legacyFont.Style);
+			cadFontStyle = (CadFontStyle)mFontStyle;
+			mFont = null;
+		}
+		cadFont ??= new CadFont(CadFont.DefaultFamily, (float)mFontSize, cadFontStyle);
 		if (lstShapePolyLines == null)
 		{
 			lstShapePolyLines = new List<IDrawObject>();
@@ -379,7 +396,7 @@ public class MTextParameter : IShapeParameter
 			{
 				FontSize = 1.0;
 			}
-			TextFont = new Font(TextFont.FontFamily, (float)FontSize);
+			TextFont = new CadFont(TextFont.FamilyName, (float)FontSize);
 			PreviousPS = FirstPoint;
 			PreviousPF = SecondPoint;
 			PreviousPE = ThirdPoint;
@@ -429,7 +446,7 @@ public class MTextParameter : IShapeParameter
 	{
 		lstShapePolyLines.Clear();
 		double fontSize = FontSize;
-		FormattedText formattedText = new FormattedText(Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(TextFont.FontFamily.Name), fontSize, System.Windows.Media.Brushes.Yellow, 1.0);
+		FormattedText formattedText = new FormattedText(Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(TextFont.FamilyName), fontSize, System.Windows.Media.Brushes.Yellow, 1.0);
 		UnitPoint unitPoint = new UnitPoint(FirstPoint.Point);
 		Geometry geometry = formattedText.BuildGeometry(new System.Windows.Point(unitPoint.X, unitPoint.Y));
 		PathGeometry flattenedPathGeometry = geometry.GetOutlinedPathGeometry().GetFlattenedPathGeometry();
@@ -478,14 +495,5 @@ public class MTextParameter : IShapeParameter
 			}
 			item = UnitPoint.Empty;
 		}
-	}
-
-	protected override void DisposeInternal(bool disposing)
-	{
-		if (mFont != null)
-		{
-			mFont.Dispose();
-		}
-		base.DisposeInternal(disposing);
 	}
 }

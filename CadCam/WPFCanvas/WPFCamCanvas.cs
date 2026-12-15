@@ -1956,7 +1956,7 @@ public class WPFCamCanvas : WPFCommonCanvas
 		{
 			return;
 		}
-		CAMShapeTool cAMShapeTool = RemnantHelper.smethod_36(CanvasRect, Brushes.White);
+		CAMShapeTool cAMShapeTool = RemnantHelper.smethod_36(CanvasRect, Avalonia.Media.Colors.White);
 		if (cAMShapeTool == null)
 		{
 			return;

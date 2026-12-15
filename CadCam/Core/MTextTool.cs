@@ -158,9 +158,9 @@ public class MTextTool : IDrawObject
 	public override void QuickDrawShape(ICanvas canvas)
 	{
 		MTextParam.lstShapePolyLines.Clear();
-		FormattedText formattedText = new FormattedText(MTextParam.Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(MTextParam.TextFont.FontFamily.Name), 1.0, Brushes.Yellow, 1.0);
+		FormattedText formattedText = new FormattedText(MTextParam.Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(MTextParam.TextFont.FamilyName), 1.0, Brushes.Yellow, 1.0);
 		double emSize = MTextParam.FontSize / formattedText.Extent;
-		FormattedText formattedText2 = new FormattedText(MTextParam.Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(MTextParam.TextFont.FontFamily.Name), emSize, Brushes.Yellow, 1.0);
+		FormattedText formattedText2 = new FormattedText(MTextParam.Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(MTextParam.TextFont.FamilyName), emSize, Brushes.Yellow, 1.0);
 		UnitPoint unitPoint = new UnitPoint(canvas.CoOrdinateSys.ToScreenPoint(MTextParam.FirstPoint));
 		System.Windows.Media.Geometry geometry = formattedText2.BuildGeometry(new System.Windows.Point(unitPoint.X, unitPoint.Y));
 		System.Windows.Media.PathGeometry flattenedPathGeometry = geometry.GetOutlinedPathGeometry().GetFlattenedPathGeometry();
@@ -284,7 +284,7 @@ public class MTextTool : IDrawObject
 	public void CalculatePoints()
 	{
 		double fontSize = MTextParam.FontSize;
-		FormattedText formattedText = new FormattedText(MTextParam.Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(MTextParam.TextFont.FontFamily.Name), fontSize, Brushes.Yellow, 1.0);
+		FormattedText formattedText = new FormattedText(MTextParam.Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(MTextParam.TextFont.FamilyName), fontSize, Brushes.Yellow, 1.0);
 		UnitPoint unitPoint = new UnitPoint(MTextParam.FirstPoint);
 		System.Windows.Media.Geometry geometry = formattedText.BuildGeometry(new System.Windows.Point(unitPoint.X, unitPoint.Y));
 		System.Windows.Media.PathGeometry flattenedPathGeometry = geometry.GetOutlinedPathGeometry().GetFlattenedPathGeometry();

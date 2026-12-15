@@ -1245,29 +1245,29 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 			}
 			return;
 		}
-		configuration.DrawingColor = ReadPickerColor(cpDwColor);
-		configuration.BackgroundColor = ReadPickerColor(cpBGColor);
-		configuration.SelectedObjectColor = ReadPickerColor(cpSelColor);
-		configuration.MarkingColor = ReadPickerColor(cpMarColor);
-		configuration.OpenShapeColor = ReadPickerColor(cpOpenShapeColor);
-		configuration.ToolPathColor = ReadPickerColor(cpToolPathColor);
-		configuration.RemnantColor = ReadPickerColor(cpRemnantColor);
-		configuration.InvalidRemnantColor = ReadPickerColor(cpInvalidRemnantColor);
-		configuration.SnapPointColor = ReadPickerColor(cpSnapPointColor);
-		configuration.AcquiredSnapPointColor = ReadPickerColor(cpAcquiredSnapPointColor);
-		configuration.TrackLineColor = ReadPickerColor(cpTrackLineColor);
-		configuration.LeadInColor = ReadPickerColor(cpLeadInColor);
-		configuration.LeadOutColor = ReadPickerColor(cpLeadOutColor);
-		configuration.DimensionColor = ReadPickerColor(cpDimensionColor);
-		configuration.GuideLineColor = ReadPickerColor(cpGuideLineColor);
-		configuration.PiercingHoleColor = ReadPickerColor(cpPiercingHoleColor);
-		configuration.BevelPiercingHoleColor = ReadPickerColor(cpBevelPiercingHoleColor);
-		configuration.ZeroPiercingHoleColor = ReadPickerColor(cpZeroPiercingHoleColor);
-		configuration.CrossHairLinesColor = ReadPickerColor(cpCrossHairLinesColor);
-		configuration.TopBevelColor = ReadPickerColor(cpTopBevelColor);
-		configuration.BottomBevelColor = ReadPickerColor(cpBottomBevelColor);
-		configuration.CutEdgeColor = ReadPickerColor(cpCutEdgeColor);
-		configuration.NotCutEdgeColor = ReadPickerColor(cpNotCutEdgeColor);
+		configuration.DrawingColor = cpDwColor.Color;
+		configuration.BackgroundColor = cpBGColor.Color;
+		configuration.SelectedObjectColor = cpSelColor.Color;
+		configuration.MarkingColor = cpMarColor.Color;
+		configuration.OpenShapeColor = cpOpenShapeColor.Color;
+		configuration.ToolPathColor = cpToolPathColor.Color;
+		configuration.RemnantColor = cpRemnantColor.Color;
+		configuration.InvalidRemnantColor = cpInvalidRemnantColor.Color;
+		configuration.SnapPointColor = cpSnapPointColor.Color;
+		configuration.AcquiredSnapPointColor = cpAcquiredSnapPointColor.Color;
+		configuration.TrackLineColor = cpTrackLineColor.Color;
+		configuration.LeadInColor = cpLeadInColor.Color;
+		configuration.LeadOutColor = cpLeadOutColor.Color;
+		configuration.DimensionColor = cpDimensionColor.Color;
+		configuration.GuideLineColor = cpGuideLineColor.Color;
+		configuration.PiercingHoleColor = cpPiercingHoleColor.Color;
+		configuration.BevelPiercingHoleColor = cpBevelPiercingHoleColor.Color;
+		configuration.ZeroPiercingHoleColor = cpZeroPiercingHoleColor.Color;
+		configuration.CrossHairLinesColor = cpCrossHairLinesColor.Color;
+		configuration.TopBevelColor = cpTopBevelColor.Color;
+		configuration.BottomBevelColor = cpBottomBevelColor.Color;
+		configuration.CutEdgeColor = cpCutEdgeColor.Color;
+		configuration.NotCutEdgeColor = cpNotCutEdgeColor.Color;
 		if (configuration.SnapPointSettings == null)
 		{
 			configuration.SnapPointSettings = new SnapPointSettings(bool_0: true);
@@ -1305,7 +1305,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		configuration.PdfExportSettings.ShowPartCuttingTime = chbPartCuttingTime.IsChecked ?? false;
 		configuration.PdfExportSettings.ShowLeadInOutCuttingTime = chbLeadInOutTime.IsChecked ?? false;
 		configuration.PdfExportSettings.ShowRapidTraverseTime = chbRapidTraverseTime.IsChecked ?? false;
-		configuration.PdfExportSettings.NumbersFillColor = ReadPickerColor(cpPdfNumberColor);
+		configuration.PdfExportSettings.NumbersFillColor = cpPdfNumberColor.Color;
 		configuration.PdfExportSettings.CustomerName = txtCustomerName.Text;
 		configuration.PdfExportSettings.CustomerLogo = SaveSelectedPdfLogo(previousPdfLogo);
 		configuration.PdfExportSettings.ShowTotalJobList = chbPdfShowTotalJobList.IsChecked ?? false;
@@ -1325,7 +1325,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		configuration.ExcelExportSettings.ShowPartCuttingTime = chbExPartCuttingTime.IsChecked ?? false;
 		configuration.ExcelExportSettings.ShowLeadInOutCuttingTime = chbExLeadInOutTime.IsChecked ?? false;
 		configuration.ExcelExportSettings.ShowRapidTraverseTime = chbExRapidTraverseTime.IsChecked ?? false;
-		configuration.ExcelExportSettings.NumbersFillColor = ReadPickerColor(cpExcelNumberColor);
+		configuration.ExcelExportSettings.NumbersFillColor = cpExcelNumberColor.Color;
 		configuration.ExcelExportSettings.ShowTotalJobList = chbExShowTotalJobList.IsChecked ?? false;
 		configuration.ExcelExportSettings.SavePdfSeparately = chbSaveExcelSeparately.IsChecked ?? false;
 		configuration.IsRulerVisible = chkShowRuler.IsChecked ?? false;
@@ -1531,29 +1531,29 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		{
 			rbInnerXMinusYMinus.IsChecked = true;
 		}
-		cpDwColor.Color = ToPickerColor(configuration_0.DrawingColor);
-		cpBGColor.Color = ToPickerColor(configuration_0.BackgroundColor);
-		cpSelColor.Color = ToPickerColor(configuration_0.SelectedObjectColor);
-		cpMarColor.Color = ToPickerColor(configuration_0.MarkingColor);
-		cpOpenShapeColor.Color = ToPickerColor(configuration_0.OpenShapeColor);
-		cpToolPathColor.Color = ToPickerColor(configuration_0.ToolPathColor);
-		cpRemnantColor.Color = ToPickerColor(configuration_0.RemnantColor);
-		cpInvalidRemnantColor.Color = ToPickerColor(configuration_0.InvalidRemnantColor);
-		cpSnapPointColor.Color = ToPickerColor(configuration_0.SnapPointColor);
-		cpTrackLineColor.Color = ToPickerColor(configuration_0.TrackLineColor);
-		cpAcquiredSnapPointColor.Color = ToPickerColor(configuration_0.AcquiredSnapPointColor);
-		cpLeadInColor.Color = ToPickerColor(configuration_0.LeadInColor);
-		cpLeadOutColor.Color = ToPickerColor(configuration_0.LeadOutColor);
-		cpDimensionColor.Color = ToPickerColor(configuration_0.DimensionColor);
-		cpGuideLineColor.Color = ToPickerColor(configuration_0.GuideLineColor);
-		cpPiercingHoleColor.Color = ToPickerColor(configuration_0.PiercingHoleColor);
-		cpBevelPiercingHoleColor.Color = ToPickerColor(configuration_0.BevelPiercingHoleColor);
-		cpZeroPiercingHoleColor.Color = ToPickerColor(configuration_0.ZeroPiercingHoleColor);
-		cpCrossHairLinesColor.Color = ToPickerColor(configuration_0.CrossHairLinesColor);
-		cpTopBevelColor.Color = ToPickerColor(configuration_0.TopBevelColor);
-		cpBottomBevelColor.Color = ToPickerColor(configuration_0.BottomBevelColor);
-		cpCutEdgeColor.Color = ToPickerColor(configuration_0.CutEdgeColor);
-		cpNotCutEdgeColor.Color = ToPickerColor(configuration_0.NotCutEdgeColor);
+		cpDwColor.Color = configuration_0.DrawingColor;
+		cpBGColor.Color = configuration_0.BackgroundColor;
+		cpSelColor.Color = configuration_0.SelectedObjectColor;
+		cpMarColor.Color = configuration_0.MarkingColor;
+		cpOpenShapeColor.Color = configuration_0.OpenShapeColor;
+		cpToolPathColor.Color = configuration_0.ToolPathColor;
+		cpRemnantColor.Color = configuration_0.RemnantColor;
+		cpInvalidRemnantColor.Color = configuration_0.InvalidRemnantColor;
+		cpSnapPointColor.Color = configuration_0.SnapPointColor;
+		cpTrackLineColor.Color = configuration_0.TrackLineColor;
+		cpAcquiredSnapPointColor.Color = configuration_0.AcquiredSnapPointColor;
+		cpLeadInColor.Color = configuration_0.LeadInColor;
+		cpLeadOutColor.Color = configuration_0.LeadOutColor;
+		cpDimensionColor.Color = configuration_0.DimensionColor;
+		cpGuideLineColor.Color = configuration_0.GuideLineColor;
+		cpPiercingHoleColor.Color = configuration_0.PiercingHoleColor;
+		cpBevelPiercingHoleColor.Color = configuration_0.BevelPiercingHoleColor;
+		cpZeroPiercingHoleColor.Color = configuration_0.ZeroPiercingHoleColor;
+		cpCrossHairLinesColor.Color = configuration_0.CrossHairLinesColor;
+		cpTopBevelColor.Color = configuration_0.TopBevelColor;
+		cpBottomBevelColor.Color = configuration_0.BottomBevelColor;
+		cpCutEdgeColor.Color = configuration_0.CutEdgeColor;
+		cpNotCutEdgeColor.Color = configuration_0.NotCutEdgeColor;
 		chbIsFillColorAllowed.IsChecked = configuration_0.PdfExportSettings.IsFillColorAllowed;
 		chbIsDrawToolPathAllowed.IsChecked = configuration_0.PdfExportSettings.IsDrawToolPathAllowed;
 		chbIsAddNumbersAllowed.IsChecked = configuration_0.PdfExportSettings.IsAddNumbersAllowed;
@@ -1566,7 +1566,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		chbPartCuttingTime.IsChecked = configuration_0.PdfExportSettings.ShowPartCuttingTime;
 		chbLeadInOutTime.IsChecked = configuration_0.PdfExportSettings.ShowLeadInOutCuttingTime;
 		chbRapidTraverseTime.IsChecked = configuration_0.PdfExportSettings.ShowRapidTraverseTime;
-		cpPdfNumberColor.Color = ToPickerColor(configuration_0.PdfExportSettings.NumbersFillColor);
+		cpPdfNumberColor.Color = configuration_0.PdfExportSettings.NumbersFillColor;
 		txtCustomerName.Text = configuration_0.PdfExportSettings.CustomerName;
 		pendingPdfLogo = null;
 		ShowPdfLogoPreview(configuration_0.PdfExportSettings);
@@ -1586,7 +1586,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		chbExPartCuttingTime.IsChecked = configuration_0.ExcelExportSettings.ShowPartCuttingTime;
 		chbExLeadInOutTime.IsChecked = configuration_0.ExcelExportSettings.ShowLeadInOutCuttingTime;
 		chbExRapidTraverseTime.IsChecked = configuration_0.ExcelExportSettings.ShowRapidTraverseTime;
-		cpExcelNumberColor.Color = ToPickerColor(configuration_0.ExcelExportSettings.NumbersFillColor);
+		cpExcelNumberColor.Color = configuration_0.ExcelExportSettings.NumbersFillColor;
 		chbExShowTotalJobList.IsChecked = configuration_0.ExcelExportSettings.ShowTotalJobList;
 		chbSaveExcelSeparately.IsChecked = configuration_0.ExcelExportSettings.SavePdfSeparately;
 		chkIsFillPartsDisplay.IsChecked = configuration_0.IsFillPartsWithColor;
@@ -2544,15 +2544,6 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 				}
 			}
 		}
-	}
-
-	private static Avalonia.Media.Color ToPickerColor(Color color) =>
-		Avalonia.Media.Color.FromArgb(color.A, color.R, color.G, color.B);
-
-	private static Color ReadPickerColor(Av.ColorPicker picker)
-	{
-		var color = picker.Color;
-		return Color.FromArgb(color.A, color.R, color.G, color.B);
 	}
 
 	private void btnAddAngle_Click(object sender, Avalonia.Interactivity.RoutedEventArgs e)

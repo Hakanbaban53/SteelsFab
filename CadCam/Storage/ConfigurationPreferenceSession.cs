@@ -115,7 +115,6 @@ public sealed partial class Configuration
             preferences.PdfExportSettings ??= PdfExportSettings.GetDefaultPdfExportSettings();
             preferences.ExcelExportSettings ??= PdfExportSettings.GetDefaultPdfExportSettings();
             preferences.SnapPointSettings ??= new SnapPointSettings(true);
-            preferences.InitializeWpfColors();
             return preferences;
         }
 

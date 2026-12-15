@@ -4,8 +4,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
-using System.Windows;
-using System.Windows.Media;
 using SteelsCAM.Appearance;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
 
@@ -1194,62 +1192,6 @@ public static class Common
 	public static Version DXFExportFirstpointVersion = new Version("6.0.51.1675");
 
 	public static double TWOPI = Math.PI * 2.0;
-
-	public static string DefaultBackgroundColorStr = Color.FromRgb(239, 239, 239).ToString();
-
-	public static string DefaultObjSelectColorStr = Color.FromRgb(0, 128, byte.MaxValue).ToString();
-
-	public static string DefaultDrawingColorStr = Color.FromRgb(0, 0, 0).ToString();
-
-	public static string DefaultMarkingColorStr = Color.FromRgb(0, 128, 64).ToString();
-
-	public static string DefaultOpenShapeColorStr = Color.FromRgb(byte.MaxValue, 128, 0).ToString();
-
-	public static string DefaultToolPathColorStr = Color.FromRgb(244, 176, 74).ToString();
-
-	public static string DefaultRemnantColorStr = Color.FromRgb(128, 0, byte.MaxValue).ToString();
-
-	public static string DefaultInvalidRemnantColorStr = Color.FromRgb(byte.MaxValue, byte.MaxValue, 128).ToString();
-
-	public static string DefaultSnapPointColorStr = Colors.Blue.ToString();
-
-	public static string DefaultTrackLineColorStr = Colors.Blue.ToString();
-
-	public static string DefaultAcquiredSnapPointColorStr = Colors.Green.ToString();
-
-	public static string DefaultDimensionColorStr = Color.FromRgb(0, 0, byte.MaxValue).ToString();
-
-	public static string DefaultGuideLineColorStr = Color.FromRgb(byte.MaxValue, 128, 64).ToString();
-
-	public static string DefaultPiercingHoleColorStr = Color.FromRgb(byte.MaxValue, 0, 0).ToString();
-
-	public static string DefaultBevelPiercingHoleColorStr = Colors.Orange.ToString();
-
-	public static string DefaultZeroPiercingHoleColorStr = Color.FromRgb(0, 0, 0).ToString();
-
-	public static string DefaultCrossHairLinesColorStr = Color.FromRgb(128, 0, 128).ToString();
-
-	public static string DefaultTopBevelColorStr = Color.FromRgb(byte.MaxValue, byte.MaxValue, 0).ToString();
-
-	public static string DefaultBottomBevelColorStr = Color.FromRgb(0, 0, byte.MaxValue).ToString();
-
-	public static string DefaultCutEdgeColorStr = Color.FromRgb(0, byte.MaxValue, 0).ToString();
-
-	public static string DefaultNotCutEdgeColorStr = Color.FromRgb(byte.MaxValue, 0, 0).ToString();
-
-	public static string DefaultLeadInColorStr = Color.FromRgb(0, 0, 0).ToString();
-
-	public static string DefaultLeadOutColorStr = Color.FromRgb(0, 0, 0).ToString();
-
-	public static string DefaultPdfNumbersFillColorStr = Colors.Black.ToString();
-
-	public static Color DefaultShadowShapeColor = Colors.DarkOliveGreen;
-
-	public static Color DefaultCommonCutColor = Colors.OrangeRed;
-
-	public static Color DefaultNodePointBorderColor = Colors.Blue;
-
-	public static Color DefaultDimensionColor = Colors.DarkMagenta;
 
 	public static double[] DTORXArray = new double[360]
 	{

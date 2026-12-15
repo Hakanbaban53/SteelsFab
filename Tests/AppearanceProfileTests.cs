@@ -1,11 +1,67 @@
 using System.IO;
+using Avalonia.Media;
+using ProtoBuf;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.Directx2D;
 using Xunit;
 
 namespace SteelsCAM.Tests;
 
 public sealed class AppearanceProfileTests
 {
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void DrawingColorsRoundTripWithExistingProfileFields(bool legacy)
+    {
+        var directory = Directory.CreateTempSubdirectory("steelscam-drawing-colors-");
+        try
+        {
+            string path = Path.Combine(directory.FullName, "AppConfigSetting.xml");
+            var oldSettings = new LegacyDrawingColors
+            {
+                Background = "Snow",
+                Drawing = "#80123456"
+            };
+            if (legacy)
+            {
+                using var output = File.Create(path);
+                output.Write("PB"u8);
+                Serializer.Serialize(output, oldSettings);
+            }
+            else
+            {
+                ConfigurationOverrides.Save(path, oldSettings, new LegacyDrawingColors());
+            }
+
+            var configuration = ConfigurationOverrides.Load(path, () => new Configuration());
+            var palette = new DisplayColors(configuration);
+            Assert.Equal(Colors.Snow, palette.BackgroundColor);
+            Assert.Equal(Color.FromArgb(128, 18, 52, 86), palette.DrawingColor);
+            Assert.Equal(Colors.Blue, palette.SnapPointColor);
+
+            configuration.DrawingColor = Color.FromArgb(0, 86, 52, 18);
+            ConfigurationOverrides.Save(path, configuration, new Configuration());
+
+            var reloaded = ConfigurationOverrides.Load(path, () => new Configuration());
+            Assert.Equal(configuration.DrawingColor, reloaded.DrawingColor);
+            Assert.Equal(Colors.Snow, reloaded.BackgroundColor);
+            var legacyView = ConfigurationOverrides.Load(path, () => new LegacyDrawingColors());
+            Assert.Equal("#00563412", legacyView.Drawing);
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
+    [ProtoContract]
+    private sealed class LegacyDrawingColors
+    {
+        [ProtoMember(7)] public string Background { get; set; }
+        [ProtoMember(8)] public string Drawing { get; set; }
+    }
+
     [Fact]
     public void ThemePreferenceRoundTripsAndFallsBackToSystem()
     {

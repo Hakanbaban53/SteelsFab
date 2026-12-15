@@ -406,7 +406,7 @@ public class WPFStaticCanvas : ICanvas
 	{
 		double width = bounds.Width * scale;
 		double height = bounds.Height * scale;
-		var ink = new AvMedia.SolidColorBrush(CanvasTheme.ToDrawingColor(settings.NumbersFillColor));
+		var ink = new AvMedia.SolidColorBrush(settings.NumbersFillColor);
 		var label = FormatReportText(partNumber.ToString(), 22, ink);
 		bool tooLarge = centerFits ? width * height < label.Width * label.Height
 			: height < width ? height < label.Height : width < label.Width;

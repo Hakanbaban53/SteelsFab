@@ -6440,7 +6440,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		var rulerPalette = new ThemeColors(AppTheme.IsDark);
 		var rulerBackground = Avalonia.Media.Color.FromUInt32(0xff000000 | rulerPalette.Surface);
 		var rulerForeground = Avalonia.Media.Color.FromUInt32(0xff000000 | rulerPalette.Muted);
-		var rulerTracking = CanvasTheme.Ink(CanvasTheme.ToDrawingColor(cadSettings.CrossHairLinesColor), rulerBackground);
+		var rulerTracking = CanvasTheme.Ink(cadSettings.CrossHairLinesColor, rulerBackground);
 		var rulerNegative = CanvasTheme.Ink(Avalonia.Media.Colors.Blue, rulerBackground);
 		hruler.SetPalette(rulerBackground, rulerForeground, rulerTracking, rulerNegative);
 		vruler.SetPalette(rulerBackground, rulerForeground, rulerTracking, rulerNegative);

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -1183,7 +1182,7 @@ public class RemnantHelper
 			{
 				num3 = 0.1;
 			}
-			CAMShapeTool cAMShapeTool = smethod_36(rectangleF_0, System.Windows.Media.Brushes.White);
+			CAMShapeTool cAMShapeTool = smethod_36(rectangleF_0, Avalonia.Media.Colors.White);
 			if (!list_2.IsNullOrEmpty())
 			{
 				Geometry geometry = cAMShapeTool.CloseShapesGeometry.Clone();
@@ -1763,7 +1762,7 @@ public class RemnantHelper
 		return true;
 	}
 
-	internal static CAMShapeTool smethod_36(SteelsCAM.DrawingGeometry.RectangleF rectangleF_0, System.Windows.Media.Brush brush_0)
+	internal static CAMShapeTool smethod_36(SteelsCAM.DrawingGeometry.RectangleF rectangleF_0, Avalonia.Media.Color fill)
 	{
 		RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(rectangleF_0.Left, rectangleF_0.Top), rectangleF_0.Width, rectangleF_0.Height));
 		CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromDrawObject(rectangle);
@@ -1776,7 +1775,7 @@ public class RemnantHelper
 		{
 			return null;
 		}
-		cAMShapeTool.DrawingFillColor = brush_0.ToString();
+		cAMShapeTool.DrawingFillColor = fill.ToString("X", null);
 		return cAMShapeTool;
 	}
 
@@ -1789,7 +1788,7 @@ public class RemnantHelper
 		double num2 = 0.0393;
 		ScaleTransform transform = new ScaleTransform(num, num);
 		new ScaleTransform(num2, num2);
-		CAMShapeTool cAMShapeTool = smethod_36(rectangleF_0, System.Windows.Media.Brushes.White);
+		CAMShapeTool cAMShapeTool = smethod_36(rectangleF_0, Avalonia.Media.Colors.White);
 		if (!list_0.IsNullOrEmpty())
 		{
 			Geometry geometry = cAMShapeTool.CloseShapesGeometry.Clone();
@@ -1874,7 +1873,7 @@ public class RemnantHelper
 		unitPoint_ = LineHelper.LineMidpoint(line.LineParam.StartPoint, line.LineParam.EndPoint);
 		double num = Math.Min(rectangleF.Width, rectangleF.Height) / (12.0 * mMScan);
 		string t = $"{rectangleF_0.Width.Round()} X {rectangleF_0.Height.Round()} {Configuration.GetConfiguration().MeasurementUnit}";
-		TextParameter textParameter_ = new TextParameter(new UnitPoint(0.0, num), t, 0.0, 0.0, new Font("Microsoft Sans Serif", 10f, System.Drawing.FontStyle.Regular), System.Drawing.FontStyle.Regular, num, 0.0, 1.0);
+		TextParameter textParameter_ = new TextParameter(new UnitPoint(0.0, num), t, 0.0, 0.0, new CadFont(CadFont.DefaultFamily, 10f), CadFontStyle.Regular, num, 0.0, 1.0);
 		TextTool text = TextTool.GetText(textParameter_);
 		SteelsCAM.DrawingGeometry.RectangleF rectangle = text.GetRectangle();
 		double num2 = line.LineParam.Length - 10.0 * mMScan;
@@ -2006,7 +2005,7 @@ public class RemnantHelper
 			}
 		}
 		double piercingHoleRadius = LeadHelper.GetPiercingHoleRadius(double_1);
-		CAMShapeTool cAMShapeTool = smethod_36(rectangleF_0, System.Windows.Media.Brushes.White);
+		CAMShapeTool cAMShapeTool = smethod_36(rectangleF_0, Avalonia.Media.Colors.White);
 		List<List<IDrawObject>> list3 = new List<List<IDrawObject>>();
 		if (list_1 != null && list_1.Count > 0)
 		{

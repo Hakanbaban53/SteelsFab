@@ -1,5 +1,5 @@
 using System;
-using System.Windows.Media;
+using Avalonia.Media;
 using Av = Avalonia.Controls;
 
 namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
@@ -72,7 +72,7 @@ public partial class UcOptionDialog
         row.Children.Add(labelText);
         workspaceColors.Children.Add(row);
 
-        Connect(picker, () => ReadPickerColor(picker), value => picker.Color = ToPickerColor(value),
+        Connect(picker, () => picker.Color, value => picker.Color = value,
             save => picker.ColorChanged += (_, _) => save(), read, write);
     }
 

@@ -303,7 +303,7 @@ public partial class FrmStockSheetSaveDialogNew : Window
 				return;
 			}
 			RectangleF remainingSheetBoundingBox = item.RemainingSheetBoundingBox;
-			CAMShapeTool cAMShapeTool = RemnantHelper.smethod_36(remainingSheetBoundingBox, _ConfigurationSettings.BrushBackGround);
+			CAMShapeTool cAMShapeTool = RemnantHelper.smethod_36(remainingSheetBoundingBox, _ConfigurationSettings.BackgroundColor);
 			if (cAMShapeTool == null)
 			{
 				continue;
@@ -369,7 +369,7 @@ public partial class FrmStockSheetSaveDialogNew : Window
 			{
 				continue;
 			}
-			CAMShapeTool cAMShapeTool2 = RemnantHelper.smethod_36(stockUsedSheetInfo.RemainingSheetBoundingBox, _ConfigurationSettings.BrushBackGround);
+			CAMShapeTool cAMShapeTool2 = RemnantHelper.smethod_36(stockUsedSheetInfo.RemainingSheetBoundingBox, _ConfigurationSettings.BackgroundColor);
 			if (cAMShapeTool2 == null)
 			{
 				continue;
@@ -436,7 +436,7 @@ public partial class FrmStockSheetSaveDialogNew : Window
 		var outline = new AvMedia.Pen(colors.GetBrush(colors.DrawingColor), 1 / scale);
 		var marking = new AvMedia.Pen(colors.GetBrush(colors.MarkingColor), 1 / scale);
 		var partBrushes = new Dictionary<string, AvMedia.IBrush>();
-		var defaultFill = _ConfigurationSettings.BrushBackGround.ToString();
+		var defaultFill = _ConfigurationSettings.BackgroundColor.ToString("X", null);
 		var drawing = new AvMedia.DrawingGroup();
 		using (var context = drawing.Open())
 		{
@@ -533,7 +533,7 @@ public partial class FrmStockSheetSaveDialogNew : Window
 			return;
 		}
 		StockUsedPortionInfo stockUsedPortionInfo = null;
-		CAMShapeTool cAMShapeTool = RemnantHelper.smethod_36(class2419_1.StockUsedSheetInfo_0.RemainingSheetBoundingBox, Brushes.White);
+		CAMShapeTool cAMShapeTool = RemnantHelper.smethod_36(class2419_1.StockUsedSheetInfo_0.RemainingSheetBoundingBox, Avalonia.Media.Colors.White);
 		if (cAMShapeTool != null)
 		{
 			Geometry geometry = class2419_1.Geometry_0.Clone();

@@ -99,7 +99,7 @@ public partial class FrmPropertyDialogV2 : Window
 
 		public bool _003CGetTextPropertyControlWithMatchedValues_003Eb__20(TextParameter x)
 		{
-			return x.TextFont.FontFamily.Name.Equals(firstObjectfromList.TextFont.FontFamily.Name);
+			return x.TextFont.FamilyName.Equals(firstObjectfromList.TextFont.FamilyName);
 		}
 	}
 
@@ -1011,10 +1011,10 @@ public partial class FrmPropertyDialogV2 : Window
 				textToolInputDataParameter.FontStyleValue = firstObjectfromList.FontStyle.ToString();
 				textToolInputDataParameter.FontStyle = firstObjectfromList.FontStyle;
 			}
-			if (selectedObjectShapeParamList.All((TextParameter x) => x.TextFont.FontFamily.Name.Equals(firstObjectfromList.TextFont.FontFamily.Name)))
+			if (selectedObjectShapeParamList.All((TextParameter x) => x.TextFont.FamilyName.Equals(firstObjectfromList.TextFont.FamilyName)))
 			{
-				textToolInputDataParameter.FontFamilyValue = firstObjectfromList.TextFont.FontFamily.Name;
-				textToolInputDataParameter.FontFamily = firstObjectfromList.TextFont.FontFamily;
+				textToolInputDataParameter.FontFamilyValue = firstObjectfromList.TextFont.FamilyName;
+				textToolInputDataParameter.FontFamily = firstObjectfromList.TextFont.FamilyName;
 			}
 			return new UcTextToolsInputShapeDialog(textToolInputDataParameter);
 		}

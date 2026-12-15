@@ -297,23 +297,28 @@ public class CamGeometry
 			return Brushes.Black;
 		if (!brushes.TryGetValue(text, out var brush))
 		{
-			if (!Color.TryParse(text, out var color))
-			{
-				// Profiles can contain the original System.Drawing color representation.
-				try
-				{
-					var legacy = (System.Drawing.Color)new System.Drawing.ColorConverter().ConvertFromString(text);
-					color = Color.FromArgb(legacy.A, legacy.R, legacy.G, legacy.B);
-				}
-				catch (Exception exception)
-				{
-					ExceptionHelper.LogError(exception);
-					color = Colors.Black;
-				}
-			}
-			brushes.Add(text, brush = new SolidColorBrush(color));
+			brushes.Add(text, brush = new SolidColorBrush(ParsePartColor(text)));
 		}
 		return brush;
+	}
+
+	private static Color ParsePartColor(string text)
+	{
+		if (Color.TryParse(text, out var color))
+			return color;
+		if (string.IsNullOrWhiteSpace(text))
+			return Colors.Black;
+
+		try
+		{
+			var legacy = (System.Drawing.Color)new System.Drawing.ColorConverter().ConvertFromString(text);
+			return Color.FromArgb(legacy.A, legacy.R, legacy.G, legacy.B);
+		}
+		catch (Exception exception)
+		{
+			ExceptionHelper.LogError(exception);
+			return Colors.Black;
+		}
 	}
 
 	private static void Draw(DrawingContext context, Geometry geometry, IPen pen = null, IBrush fill = null)
@@ -368,7 +373,8 @@ public class CamGeometry
 
 	private void DrawBevelFaces(DrawingContext context)
 	{
-		var baseColor = ((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(CamShape.DrawingFillColor)).ToDrawingColor();
+		var fill = ParsePartColor(CamShape.DrawingFillColor);
+		var baseColor = System.Drawing.Color.FromArgb(fill.A, fill.R, fill.G, fill.B);
 		var light = DisplayColors.LightenPartFill(baseColor);
 		var lighter = DisplayColors.LightenPartFill(light);
 		var paler = DisplayColors.LightenPartFill(lighter);

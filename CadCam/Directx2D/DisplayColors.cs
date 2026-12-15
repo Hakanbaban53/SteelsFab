@@ -6,8 +6,12 @@ using RgbColor = System.Drawing.Color;
 
 namespace SteelsCAM.CadCam.Directx2D;
 
-public partial class DisplayColors
+public class DisplayColors
 {
+	internal static readonly Color DefaultShadowShapeColor = Colors.DarkOliveGreen;
+	internal static readonly Color DefaultCommonCutColor = Colors.OrangeRed;
+	internal static readonly Color DefaultNodePointBorderColor = Colors.Blue;
+
 	internal const float ErrorOpacity = 0.5f;
 	internal static IBrush ErrorBrush { get; } = new ImmutableSolidColorBrush(Colors.Red, ErrorOpacity);
 
@@ -46,6 +50,48 @@ public partial class DisplayColors
 	public Color CommonCutColor { get; private set; }
 	public Color NodePointBorderColor { get; private set; }
 	public Color OriginPointColor { get; private set; }
+
+	public DisplayColors(Configuration configuration_0, bool screen = false)
+	{
+		SetColor(configuration_0, screen);
+	}
+
+	public void SetColor(Configuration configuration_0, bool screen = false)
+	{
+		brushes.Clear();
+		UsesScreenColors = screen;
+		var configuredBackground = configuration_0.BackgroundColor;
+		BackgroundColor = screen ? CanvasTheme.Background(configuredBackground, AppTheme.IsDark) : configuredBackground;
+		SheetColor = screen ? CanvasTheme.Sheet(BackgroundColor) : BackgroundColor;
+		GridColor = screen ? CanvasTheme.Grid(BackgroundColor) : Colors.Transparent;
+		DrawingColor = ResolveInk(configuration_0.DrawingColor);
+		SelectedObjectColor = ResolveInk(configuration_0.SelectedObjectColor);
+		SelectedPartFill = new ImmutableSolidColorBrush(SelectedObjectColor, 0.28);
+		MarkingColor = ResolveInk(configuration_0.MarkingColor);
+		OpenShapeColor = ResolveInk(configuration_0.OpenShapeColor);
+		ToolPathColor = ResolveInk(configuration_0.ToolPathColor);
+		RemnantColor = ResolveInk(configuration_0.RemnantColor);
+		InvalidRemnantColor = ResolveInk(configuration_0.InvalidRemnantColor);
+		DimensionColor = ResolveInk(configuration_0.DimensionColor);
+		GuideLineColor = ResolveInk(configuration_0.GuideLineColor);
+		PiercingHoleColor = ResolveInk(configuration_0.PiercingHoleColor);
+		BevelPiercingHoleColor = ResolveInk(configuration_0.BevelPiercingHoleColor);
+		ZeroPiercingHoleColor = ResolveInk(configuration_0.ZeroPiercingHoleColor);
+		CrossHairLinesColor = ResolveInk(configuration_0.CrossHairLinesColor);
+		TopBevelColor = ResolveInk(configuration_0.TopBevelColor);
+		BottomBevelColor = ResolveInk(configuration_0.BottomBevelColor);
+		CutEdgeColor = ResolveInk(configuration_0.CutEdgeColor);
+		NotCutEdgeColor = ResolveInk(configuration_0.NotCutEdgeColor);
+		SnapPointColor = ResolveInk(configuration_0.SnapPointColor);
+		AcquiredSnapPointColor = ResolveInk(configuration_0.AcquiredSnapPointColor);
+		TrackLineColor = ResolveInk(configuration_0.TrackLineColor);
+		LeadInColor = ResolveInk(configuration_0.LeadInColor);
+		LeadOutColor = ResolveInk(configuration_0.LeadOutColor);
+		ShadowShapeColor = ResolveInk(DefaultShadowShapeColor);
+		CommonCutColor = ResolveInk(DefaultCommonCutColor);
+		NodePointBorderColor = ResolveInk(DefaultNodePointBorderColor);
+		OriginPointColor = ResolveInk(Colors.Red);
+	}
 
 	private Color ResolveInk(Color configured) => UsesScreenColors ? CanvasTheme.Ink(configured, BackgroundColor) : configured;
 

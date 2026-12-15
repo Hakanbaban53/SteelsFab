@@ -5,7 +5,6 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.Serialization;
-using System.Windows.Media;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -83,75 +82,6 @@ public sealed partial class Configuration
 	private static string strPipeConfigurationFileName = string.Empty;
 
 	private static string strCamConfigurationFileName = string.Empty;
-
-	[ProtoMember(1)]
-	private string mOpenShapeColorStr = Common.DefaultOpenShapeColorStr;
-
-	[ProtoMember(2)]
-	private string mToolPathColorStr = Common.DefaultToolPathColorStr;
-
-	[ProtoMember(3)]
-	private string mLeadInColorStr = Common.DefaultLeadInColorStr;
-
-	[ProtoMember(4)]
-	private string mLeadOutColorStr = Common.DefaultLeadOutColorStr;
-
-	[ProtoMember(5)]
-	private string mRemnantColorStr = Common.DefaultRemnantColorStr;
-
-	[ProtoMember(6)]
-	private string mInvalidRemnantColorStr = Common.DefaultInvalidRemnantColorStr;
-
-	[ProtoMember(7)]
-	private string mBGColorStr = Common.DefaultBackgroundColorStr;
-
-	[ProtoMember(8)]
-	private string mDGColorStr = Common.DefaultDrawingColorStr;
-
-	[ProtoMember(9)]
-	private string mObjectColorStr = Common.DefaultObjSelectColorStr;
-
-	[ProtoMember(10)]
-	private string mMarkingColorStr = Common.DefaultMarkingColorStr;
-
-	[ProtoMember(11)]
-	private string mSnapPointColorStr = Common.DefaultSnapPointColorStr;
-
-	[ProtoMember(12)]
-	private string mTrackLineColorStr = Common.DefaultTrackLineColorStr;
-
-	[ProtoMember(13)]
-	private string mAcquiredSnapPointColorStr = Common.DefaultAcquiredSnapPointColorStr;
-
-	[ProtoMember(14)]
-	private string mDimensionColorStr = Common.DefaultDimensionColorStr;
-
-	[ProtoMember(15)]
-	private string mGuideLineColorStr = Common.DefaultGuideLineColorStr;
-
-	[ProtoMember(16)]
-	private string mPiercingHoleColorStr = Common.DefaultPiercingHoleColorStr;
-
-	[ProtoMember(17)]
-	private string mBevelPiercingHoleColorStr = Common.DefaultBevelPiercingHoleColorStr;
-
-	[ProtoMember(18)]
-	private string mZeroPiercingHoleColorStr = Common.DefaultZeroPiercingHoleColorStr;
-
-	[ProtoMember(19)]
-	private string mTopBevelColorStr = Common.DefaultTopBevelColorStr;
-
-	[ProtoMember(20)]
-	private string mBottomBevelColorStr = Common.DefaultBottomBevelColorStr;
-
-	[ProtoMember(21)]
-	private string mCutEdgeColorStr = Common.DefaultCutEdgeColorStr;
-
-	[ProtoMember(22)]
-	private string mNotCutEdgeColorStr = Common.DefaultNotCutEdgeColorStr;
-
-	[ProtoMember(23)]
-	private string mCrossHairLinesColorStr = Common.DefaultCrossHairLinesColorStr;
 
 	[ProtoMember(24, IsRequired = true)]
 	private double mSheetTopMargin = CAM.Sheets.SheetInfo.DefaultMargin;
@@ -371,75 +301,6 @@ public sealed partial class Configuration
 
 	[ProtoMember(130, IsRequired = true)]
 	private CommonEnums.FileExtension defaultSaveFileTypeExtension = CommonEnums.FileExtension.ESSI_PDF;
-
-	[NonSerialized]
-	private Color mOpenShapeColor = (Color)ColorConverter.ConvertFromString(Common.DefaultOpenShapeColorStr);
-
-	[NonSerialized]
-	private Color mToolPathColor = (Color)ColorConverter.ConvertFromString(Common.DefaultToolPathColorStr);
-
-	[NonSerialized]
-	private Color mLeadInColor = (Color)ColorConverter.ConvertFromString(Common.DefaultLeadInColorStr);
-
-	[NonSerialized]
-	private Color mLeadOutColor = (Color)ColorConverter.ConvertFromString(Common.DefaultLeadOutColorStr);
-
-	[NonSerialized]
-	private Color mRemnantColor = (Color)ColorConverter.ConvertFromString(Common.DefaultRemnantColorStr);
-
-	[NonSerialized]
-	private Color mInvalidRemnantColor = (Color)ColorConverter.ConvertFromString(Common.DefaultInvalidRemnantColorStr);
-
-	[NonSerialized]
-	private Color mBGColor = (Color)ColorConverter.ConvertFromString(Common.DefaultBackgroundColorStr);
-
-	[NonSerialized]
-	private Color mDGColor = (Color)ColorConverter.ConvertFromString(Common.DefaultDrawingColorStr);
-
-	[NonSerialized]
-	private Color mObjectColor = (Color)ColorConverter.ConvertFromString(Common.DefaultObjSelectColorStr);
-
-	[NonSerialized]
-	private Color mMarkingColor = (Color)ColorConverter.ConvertFromString(Common.DefaultMarkingColorStr);
-
-	[NonSerialized]
-	private Color mSnapPointColor = (Color)ColorConverter.ConvertFromString(Common.DefaultSnapPointColorStr);
-
-	[NonSerialized]
-	private Color mTrackLineColor = (Color)ColorConverter.ConvertFromString(Common.DefaultTrackLineColorStr);
-
-	[NonSerialized]
-	private Color mAcquiredSnapPointColor = (Color)ColorConverter.ConvertFromString(Common.DefaultAcquiredSnapPointColorStr);
-
-	[NonSerialized]
-	private Color mDimensionColor = (Color)ColorConverter.ConvertFromString(Common.DefaultDimensionColorStr);
-
-	[NonSerialized]
-	private Color mGuideLineColor = (Color)ColorConverter.ConvertFromString(Common.DefaultGuideLineColorStr);
-
-	[NonSerialized]
-	private Color mPiercingHoleColor = (Color)ColorConverter.ConvertFromString(Common.DefaultPiercingHoleColorStr);
-
-	[NonSerialized]
-	private Color mBevelPiercingHoleColor = (Color)ColorConverter.ConvertFromString(Common.DefaultBevelPiercingHoleColorStr);
-
-	[NonSerialized]
-	private Color mCrossHairLinesColor = (Color)ColorConverter.ConvertFromString(Common.DefaultCrossHairLinesColorStr);
-
-	[NonSerialized]
-	private Color mTopBevelColor = (Color)ColorConverter.ConvertFromString(Common.DefaultTopBevelColorStr);
-
-	[NonSerialized]
-	private Color mBottomBevelColor = (Color)ColorConverter.ConvertFromString(Common.DefaultBottomBevelColorStr);
-
-	[NonSerialized]
-	private Color mCutEdgeColor = (Color)ColorConverter.ConvertFromString(Common.DefaultCutEdgeColorStr);
-
-	[NonSerialized]
-	private Color mNotCutEdgeColor = (Color)ColorConverter.ConvertFromString(Common.DefaultNotCutEdgeColorStr);
-
-	[NonSerialized]
-	private Color mZeroPiercingHoleColor = (Color)ColorConverter.ConvertFromString(Common.DefaultZeroPiercingHoleColorStr);
 
 	[ProtoMember(100, AsReference = true)]
 	public List<NestingShape> LastNestingShapes { get; set; }
@@ -779,331 +640,6 @@ public sealed partial class Configuration
 			mAlternativeLeadSettings = value;
 		}
 	}
-
-	public Color BackgroundColor
-	{
-		get
-		{
-			return mBGColor;
-		}
-		set
-		{
-			mBGColor = value;
-			mBGColorStr = mBGColor.ToString();
-		}
-	}
-
-	public Color DrawingColor
-	{
-		get
-		{
-			return mDGColor;
-		}
-		set
-		{
-			mDGColor = value;
-			mDGColorStr = mDGColor.ToString();
-		}
-	}
-
-	public Color SelectedObjectColor
-	{
-		get
-		{
-			return mObjectColor;
-		}
-		set
-		{
-			mObjectColor = value;
-			mObjectColorStr = mObjectColor.ToString();
-		}
-	}
-
-	public Color MarkingColor
-	{
-		get
-		{
-			return mMarkingColor;
-		}
-		set
-		{
-			mMarkingColor = value;
-			mMarkingColorStr = mMarkingColor.ToString();
-		}
-	}
-
-	public Color OpenShapeColor
-	{
-		get
-		{
-			return mOpenShapeColor;
-		}
-		set
-		{
-			mOpenShapeColor = value;
-			mOpenShapeColorStr = mOpenShapeColor.ToString();
-		}
-	}
-
-	public Color ToolPathColor
-	{
-		get
-		{
-			return mToolPathColor;
-		}
-		set
-		{
-			mToolPathColor = value;
-			mToolPathColorStr = mToolPathColor.ToString();
-		}
-	}
-
-	public Color RemnantColor
-	{
-		get
-		{
-			return mRemnantColor;
-		}
-		set
-		{
-			mRemnantColor = value;
-			mRemnantColorStr = mRemnantColor.ToString();
-		}
-	}
-
-	public Color InvalidRemnantColor
-	{
-		get
-		{
-			return mInvalidRemnantColor;
-		}
-		set
-		{
-			mInvalidRemnantColor = value;
-			mInvalidRemnantColorStr = mInvalidRemnantColor.ToString();
-		}
-	}
-
-	public Color DimensionColor
-	{
-		get
-		{
-			return mDimensionColor;
-		}
-		set
-		{
-			mDimensionColor = value;
-			mDimensionColorStr = mDimensionColor.ToString();
-		}
-	}
-
-	public Color GuideLineColor
-	{
-		get
-		{
-			return mGuideLineColor;
-		}
-		set
-		{
-			mGuideLineColor = value;
-			mGuideLineColorStr = mGuideLineColor.ToString();
-		}
-	}
-
-	public Color PiercingHoleColor
-	{
-		get
-		{
-			return mPiercingHoleColor;
-		}
-		set
-		{
-			mPiercingHoleColor = value;
-			mPiercingHoleColorStr = mPiercingHoleColor.ToString();
-		}
-	}
-
-	public Color BevelPiercingHoleColor
-	{
-		get
-		{
-			return mBevelPiercingHoleColor;
-		}
-		set
-		{
-			mBevelPiercingHoleColor = value;
-			mBevelPiercingHoleColorStr = mBevelPiercingHoleColor.ToString();
-		}
-	}
-
-	public Color ZeroPiercingHoleColor
-	{
-		get
-		{
-			return mZeroPiercingHoleColor;
-		}
-		set
-		{
-			mZeroPiercingHoleColor = value;
-			mZeroPiercingHoleColorStr = mZeroPiercingHoleColor.ToString();
-		}
-	}
-
-	public Color CrossHairLinesColor
-	{
-		get
-		{
-			return mCrossHairLinesColor;
-		}
-		set
-		{
-			mCrossHairLinesColor = value;
-			mCrossHairLinesColorStr = mCrossHairLinesColor.ToString();
-		}
-	}
-
-	public Color TopBevelColor
-	{
-		get
-		{
-			return mTopBevelColor;
-		}
-		set
-		{
-			mTopBevelColor = value;
-			mTopBevelColorStr = mTopBevelColor.ToString();
-		}
-	}
-
-	public Color BottomBevelColor
-	{
-		get
-		{
-			return mBottomBevelColor;
-		}
-		set
-		{
-			mBottomBevelColor = value;
-			mBottomBevelColorStr = mBottomBevelColor.ToString();
-		}
-	}
-
-	public Color CutEdgeColor
-	{
-		get
-		{
-			return mCutEdgeColor;
-		}
-		set
-		{
-			mCutEdgeColor = value;
-			mCutEdgeColorStr = mCutEdgeColor.ToString();
-		}
-	}
-
-	public Color NotCutEdgeColor
-	{
-		get
-		{
-			return mNotCutEdgeColor;
-		}
-		set
-		{
-			mNotCutEdgeColor = value;
-			mNotCutEdgeColorStr = mNotCutEdgeColor.ToString();
-		}
-	}
-
-	public Color SnapPointColor
-	{
-		get
-		{
-			return mSnapPointColor;
-		}
-		set
-		{
-			mSnapPointColor = value;
-			mSnapPointColorStr = mSnapPointColor.ToString();
-		}
-	}
-
-	public Color AcquiredSnapPointColor
-	{
-		get
-		{
-			return mAcquiredSnapPointColor;
-		}
-		set
-		{
-			mAcquiredSnapPointColor = value;
-			mAcquiredSnapPointColorStr = mAcquiredSnapPointColor.ToString();
-		}
-	}
-
-	public Color TrackLineColor
-	{
-		get
-		{
-			return mTrackLineColor;
-		}
-		set
-		{
-			mTrackLineColor = value;
-			mTrackLineColorStr = mTrackLineColor.ToString();
-		}
-	}
-
-	public Color LeadInColor
-	{
-		get
-		{
-			return mLeadInColor;
-		}
-		set
-		{
-			mLeadInColor = value;
-			mLeadInColorStr = mLeadInColor.ToString();
-		}
-	}
-
-	public Color LeadOutColor
-	{
-		get
-		{
-			return mLeadOutColor;
-		}
-		set
-		{
-			mLeadOutColor = value;
-			mLeadOutColorStr = mLeadOutColor.ToString();
-		}
-	}
-
-	public Brush BrushBackGround => new SolidColorBrush(BackgroundColor);
-
-	public Brush BrushDrawing => new SolidColorBrush(DrawingColor);
-
-	public Brush BrushSelectedObject => new SolidColorBrush(SelectedObjectColor);
-
-	public Brush BrushMarking => new SolidColorBrush(MarkingColor);
-
-	public Brush BrushOpenShape => new SolidColorBrush(OpenShapeColor);
-
-	public Brush BrushToolPath => new SolidColorBrush(ToolPathColor);
-
-	public Brush BrushRemnant => new SolidColorBrush(RemnantColor);
-
-	public Brush BrushInvalidRemnant => new SolidColorBrush(InvalidRemnantColor);
-
-	public Brush BrushLeadIn => new SolidColorBrush(LeadInColor);
-
-	public Brush BrushLeadOut => new SolidColorBrush(LeadOutColor);
-
-	public Brush BrushSnapPoint => new SolidColorBrush(SnapPointColor);
-
-	public Brush BrushTrackingLine => new SolidColorBrush(TrackLineColor);
-
-	public Brush BrushAcquiredSnapPoint => new SolidColorBrush(AcquiredSnapPointColor);
 
 	public double DistanceBetweenShapes
 	{
@@ -1846,7 +1382,6 @@ public sealed partial class Configuration
 		configuration.InnerCuttingStrategy = CommonEnums.CuttingStrategy.Strategy5;
 		configuration.InnerXAxisDirection = CommonEnums.AxisDirection.Positive;
 		configuration.InnerYAxisDirection = CommonEnums.AxisDirection.Positive;
-		configuration.InitializeWpfColors();
 		configuration.PdfExportSettings = PdfExportSettings.GetDefaultPdfExportSettings();
 		configuration.ExcelExportSettings = PdfExportSettings.GetDefaultPdfExportSettings();
 		configuration.PointRadius = 0.3;
@@ -2395,9 +1930,7 @@ public sealed partial class Configuration
 	public static Configuration Clone()
 	{
 		var current = GetConfiguration();
-		var copy = Serializer.DeepClone(current);
-		copy.InitializeWpfColors();
-		return copy;
+		return Serializer.DeepClone(current);
 	}
 
 	private static Configuration CreateCadDefaults() =>
@@ -2462,7 +1995,6 @@ public sealed partial class Configuration
 		configuration.PdfExportSettings ??= PdfExportSettings.GetDefaultPdfExportSettings();
 		configuration.ExcelExportSettings ??= PdfExportSettings.GetDefaultPdfExportSettings();
 		configuration.Validate();
-		configuration.InitializeWpfColors();
 		return configuration;
 	}
 
@@ -2617,33 +2149,6 @@ public sealed partial class Configuration
 		List<CloseShapeTool> list_ = list;
 		CAMShapeTool camshapeTool_ = new CAMShapeTool(list_, new List<CloseShapeTool>(), new List<CloseShapeTool>());
 		return new CuttingTool(camshapeTool_);
-	}
-
-	private void InitializeWpfColors()
-	{
-		mBGColor = (Color)ColorConverter.ConvertFromString(mBGColorStr ?? Common.DefaultBackgroundColorStr);
-		mDGColor = (Color)ColorConverter.ConvertFromString(mDGColorStr ?? Common.DefaultDrawingColorStr);
-		mObjectColor = (Color)ColorConverter.ConvertFromString(mObjectColorStr ?? Common.DefaultObjSelectColorStr);
-		mMarkingColor = (Color)ColorConverter.ConvertFromString(mMarkingColorStr ?? Common.DefaultMarkingColorStr);
-		mOpenShapeColor = (Color)ColorConverter.ConvertFromString(mOpenShapeColorStr ?? Common.DefaultOpenShapeColorStr);
-		mToolPathColor = (Color)ColorConverter.ConvertFromString(mToolPathColorStr ?? Common.DefaultToolPathColorStr);
-		mRemnantColor = (Color)ColorConverter.ConvertFromString(mRemnantColorStr ?? Common.DefaultRemnantColorStr);
-		mInvalidRemnantColor = (Color)ColorConverter.ConvertFromString(mInvalidRemnantColorStr ?? Common.DefaultInvalidRemnantColorStr);
-		mLeadInColor = (Color)ColorConverter.ConvertFromString(mLeadInColorStr ?? Common.DefaultLeadInColorStr);
-		mLeadOutColor = (Color)ColorConverter.ConvertFromString(mLeadOutColorStr ?? Common.DefaultLeadOutColorStr);
-		mSnapPointColor = (Color)ColorConverter.ConvertFromString(mSnapPointColorStr ?? Common.DefaultSnapPointColorStr);
-		mTrackLineColor = (Color)ColorConverter.ConvertFromString(mTrackLineColorStr ?? Common.DefaultTrackLineColorStr);
-		mAcquiredSnapPointColor = (Color)ColorConverter.ConvertFromString(mAcquiredSnapPointColorStr ?? Common.DefaultAcquiredSnapPointColorStr);
-		mDimensionColor = (Color)ColorConverter.ConvertFromString(mDimensionColorStr ?? Common.DefaultDimensionColorStr);
-		mGuideLineColor = (Color)ColorConverter.ConvertFromString(mGuideLineColorStr ?? Common.DefaultGuideLineColorStr);
-		mPiercingHoleColor = (Color)ColorConverter.ConvertFromString(mPiercingHoleColorStr ?? Common.DefaultPiercingHoleColorStr);
-		mBevelPiercingHoleColor = (Color)ColorConverter.ConvertFromString(mBevelPiercingHoleColorStr ?? Common.DefaultBevelPiercingHoleColorStr);
-		mZeroPiercingHoleColor = (Color)ColorConverter.ConvertFromString(mZeroPiercingHoleColorStr ?? Common.DefaultZeroPiercingHoleColorStr);
-		mCrossHairLinesColor = (Color)ColorConverter.ConvertFromString(mCrossHairLinesColorStr ?? Common.DefaultCrossHairLinesColorStr);
-		mTopBevelColor = (Color)ColorConverter.ConvertFromString(mTopBevelColorStr ?? Common.DefaultTopBevelColorStr);
-		mBottomBevelColor = (Color)ColorConverter.ConvertFromString(mBottomBevelColorStr ?? Common.DefaultBottomBevelColorStr);
-		mCutEdgeColor = (Color)ColorConverter.ConvertFromString(mCutEdgeColorStr ?? Common.DefaultCutEdgeColorStr);
-		mNotCutEdgeColor = (Color)ColorConverter.ConvertFromString(mNotCutEdgeColorStr ?? Common.DefaultNotCutEdgeColorStr);
 	}
 
 	private void ActivateMeasurementContext()

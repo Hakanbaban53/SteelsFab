@@ -2,9 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.Serialization;
-using System.Security;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
+using Avalonia.Media;
 using SteelsCAM.CadCam.CAM.Parts;
 using ProtoBuf;
 
@@ -14,6 +12,7 @@ namespace SteelsCAM.CadCam.Command;
 [ProtoContract]
 public class PdfExportSettings
 {
+	private const string DefaultNumbersFillColor = "#FF000000";
 	[NonSerialized]
 	private Dictionary<IPartInfo, string> _partNotes;
 
@@ -24,7 +23,7 @@ public class PdfExportSettings
 	private string mCustomerName = "";
 
 	[ProtoMember(3)]
-	private string mNumbersFillColor = Common.DefaultPdfNumbersFillColorStr;
+	private string mNumbersFillColor = DefaultNumbersFillColor;
 
 	[ProtoMember(4)]
 	private bool mShowCuttingCost;
@@ -131,11 +130,11 @@ public class PdfExportSettings
 	{
 		get
 		{
-			return (Color)ColorConverter.ConvertFromString(mNumbersFillColor ?? Common.DefaultPdfNumbersFillColorStr);
+			return Color.Parse((mNumbersFillColor ?? DefaultNumbersFillColor).Trim());
 		}
 		set
 		{
-			mNumbersFillColor = value.ToString();
+			mNumbersFillColor = value.ToString("X", null);
 		}
 	}
 
@@ -356,35 +355,5 @@ public class PdfExportSettings
 	public string GetCustomerLogoLocalValue()
 	{
 		return mCustomerLogo;
-	}
-
-	internal BitmapSource LoadLogoPreview() => LoadLogoPreview(mCustomerLogo, ApplicationExtensions.PdfReportLogo());
-
-	internal static BitmapSource LoadLogoPreview(string customPath, string packagedPath) =>
-		ReadLogoImage(customPath) ?? ReadLogoImage(packagedPath);
-
-	internal static BitmapSource ReadLogoImage(string path)
-	{
-		if (string.IsNullOrWhiteSpace(path))
-		{
-			return null;
-		}
-		try
-		{
-			using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
-			var image = new BitmapImage();
-			image.BeginInit();
-			image.CacheOption = BitmapCacheOption.OnLoad;
-			image.StreamSource = stream;
-			image.EndInit();
-			image.Freeze();
-			return image;
-		}
-		catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException ||
-			exception is ArgumentException || exception is FormatException || exception is NotSupportedException ||
-			exception is SecurityException)
-		{
-			return null;
-		}
 	}
 }

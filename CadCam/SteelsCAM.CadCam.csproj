@@ -20,6 +20,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Skia" Version="12.2.1" />
     <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.2.1" />
     <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
     <AvaloniaResource Include="../Assets/Icons/Vector/detecterror.svg;../Assets/Icons/Vector/help.svg;../Assets/Icons/Vector/about.svg" Link="CommandIcons/%(Filename)%(Extension)" />
@@ -112,9 +113,10 @@
     <Compile Include="Graphics/Scene3D/SceneRasterizer.cs;Graphics/Scene3D/SceneSurface.cs;Graphics/Scene3D/ViewportCamera.cs;Graphics/Scene3D/ViewportGizmos.cs;Graphics/Scene3D/ViewportInteraction.cs;Graphics/Scene3D/ViewportProjection.cs" />
     <Compile Include="WPFDrawingHelperForms/MachineCode.cs;WPFDrawingHelperForms/SimulationMachineCodePreviewViewModel.cs;WPFDrawingHelperForms/UcSimulationMachineCodePreview.axaml.cs" />
     <Compile Include="Core/CanvasContour.cs;Core/CanvasMarkerGeometry.cs;Core/CanvasViewport.cs" />
+    <Compile Include="ShapeHelpers/TextHelper.cs" />
     <Compile Include="Core/DialogHelper.Localization.cs;Core/DialogHelper.Appearance.cs" />
     <Compile Include="Core/ConfigMeasurementUnitConverter.cs" />
-    <Compile Include="Core/Configuration.Simulation.cs;Core/BevelSetting.cs;Storage/ConfigurationOverrides.cs" />
+    <Compile Include="Core/Configuration.Simulation.cs;Core/Configuration.Appearance.cs;Core/BevelSetting.cs;Storage/ConfigurationOverrides.cs" />
     <Compile Include="../Assets/Appearance/AppTheme.cs;../Assets/Appearance/WindowsThemeSettings.cs" Link="Appearance/%(Filename)%(Extension)" />
     <Compile Include="../Assets/Appearance/CanvasTheme.cs;../Assets/Appearance/ThemeColors.cs" Link="Appearance/%(Filename)%(Extension)" />
     <Compile Include="Directx2D/CanvasDirect2D.cs;Directx2D/RenderTargetD2D.cs;Directx2D/DisplayBrushes.cs;Directx2D/DisplayColors.cs" />
@@ -123,7 +125,7 @@
     <Compile Include="WPFCustomControlsLib/RulerControl/RulerControl.cs;WPFCustomControlsLib/RulerControl/SheetRulerDrawing.cs;WPFCustomControlsLib/RulerControl/RulerTracking.cs;WPFCustomControlsLib/RulerControl/enumOrientation.cs;WPFCustomControlsLib/RulerControl/enumRulerAlignment.cs" />
     <Compile Include="Core/CommonEnums.cs;Core/Expressions.cs;Core/OCSToWCSUtil.cs;Core/OperationInfo.cs;ShapeHelpers/ConversionHelper.cs;Exception0.cs" />
     <Compile Include="Graphics/Geometry/*.cs" />
-    <Compile Include="Core/UnitPoint.cs;Core/LocalizedDescriptionAttribute.cs;Core/LocalizedDisplayNameAttribute.cs;Core/PropertyTypeConvertor.cs;Core/DecimalValueConverter.cs;Core/DxfExportCompatibility.cs;Class2123.cs" />
+    <Compile Include="Core/UnitPoint.cs;Core/CadFont.cs;Core/LocalizedDescriptionAttribute.cs;Core/LocalizedDisplayNameAttribute.cs;Core/PropertyTypeConvertor.cs;Core/DecimalValueConverter.cs;Core/DxfExportCompatibility.cs;Class2123.cs" />
     <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
       <_Parameter1>SteelsCAM.Tests</_Parameter1>
     </AssemblyAttribute>

@@ -98,8 +98,8 @@ internal static class CanvasObjectDrawing
 		{
 			if (part.IsShadowShape)
 			{
-				var color = Common.DefaultShadowShapeColor;
-				var shadow = new Pen(new SolidColorBrush(Color.FromArgb(color.A, color.R, color.G, color.B)), pen.Thickness);
+				var color = DisplayColors.DefaultShadowShapeColor;
+				var shadow = new Pen(new SolidColorBrush(color), pen.Thickness);
 				DrawGeometry(context, part, null, shadow);
 			}
 			else

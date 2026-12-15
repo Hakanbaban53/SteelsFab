@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Drawing;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
+using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 
 namespace SteelsCAM.CadCam;
@@ -30,7 +30,7 @@ public class TextToolInputDataParameter : BaseInputParameterV2
 	private string string_1;
 
 	[CompilerGenerated]
-	private FontStyle fontStyle_0;
+	private CadFontStyle fontStyle_0;
 
 	[CompilerGenerated]
 	private CommonEnums.eMeasurementUnit eMeasurementUnit_0;
@@ -39,10 +39,10 @@ public class TextToolInputDataParameter : BaseInputParameterV2
 	private string string_2;
 
 	[CompilerGenerated]
-	private Font font_0;
+	private CadFont font_0;
 
 	[CompilerGenerated]
-	private FontFamily fontFamily_0;
+	private string fontFamily_0;
 
 	[CompilerGenerated]
 	private double double_3;
@@ -140,7 +140,7 @@ public class TextToolInputDataParameter : BaseInputParameterV2
 	[Attribute0(4)]
 	[LocalizedDisplayName("TEXT_STYLE")]
 	[LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
-	public FontStyle FontStyle
+	public CadFontStyle FontStyle
 	{
 		[CompilerGenerated]
 		get
@@ -189,7 +189,7 @@ public class TextToolInputDataParameter : BaseInputParameterV2
 	[LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
 	[Attribute0(6)]
 	[LocalizedDisplayName("TEXT_FONT")]
-	public Font Font
+	public CadFont Font
 	{
 		[CompilerGenerated]
 		get
@@ -203,7 +203,7 @@ public class TextToolInputDataParameter : BaseInputParameterV2
 		}
 	}
 
-	public FontFamily FontFamily
+	public string FontFamily
 	{
 		[CompilerGenerated]
 		get
@@ -263,12 +263,12 @@ public class TextToolInputDataParameter : BaseInputParameterV2
 
 	public TextToolInputDataParameter()
 	{
-		Font = new Font("Microsoft Sans Serif", 10f, FontStyle.Regular);
-		FontStyle = FontStyle.Regular;
+		Font = TextHelper.DefaultFont();
+		FontStyle = CadFontStyle.Regular;
 		FontSize = 10.0;
 		Units = Configuration.GetConfiguration().MeasurementUnit;
 		TextWidth = 0.0;
-		FontFamily = Font.FontFamily;
+		FontFamily = Font.FamilyName;
 	}
 
 	public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate, ICanvas iCurrentCanvas)
@@ -300,11 +300,12 @@ public class TextToolInputDataParameter : BaseInputParameterV2
 				}
 				if (!string.IsNullOrEmpty(FontStyleValue) && !FontStyleValue.Equals("*VARIES*"))
 				{
-					textParameter.FontStyle = (FontStyle)Enum.Parse(typeof(FontStyle), FontStyleValue);
+					textParameter.FontStyle = (CadFontStyle)Enum.Parse(typeof(CadFontStyle), FontStyleValue);
 				}
-				if (!string.IsNullOrEmpty(FontFamilyValue) && !FontFamilyValue.Equals("*VARIES*") && new FontFamily(FontFamilyValue).IsStyleAvailable(textParameter.FontStyle))
+				if (!string.IsNullOrEmpty(FontFamilyValue) && !FontFamilyValue.Equals("*VARIES*") &&
+					TextHelper.IsStyleAvailable(FontFamilyValue, textParameter.FontStyle))
 				{
-					textParameter.TextFont = new Font(FontFamilyValue, (float)textParameter.FontSize, textParameter.FontStyle);
+					textParameter.TextFont = new CadFont(FontFamilyValue, (float)textParameter.FontSize, textParameter.FontStyle);
 				}
 			}
 			if (IsVector)

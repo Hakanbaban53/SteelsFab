@@ -160,7 +160,7 @@ public class DimensionTool : IDrawObject
 		textParameter_0.lstShapePolyLines.Clear();
 		// An unattached visual provides the system DPI used by the legacy text constructor.
 		double pixelsPerDip = (float)VisualTreeHelper.GetDpi(new DrawingVisual()).PixelsPerDip;
-		Typeface typeface = new Typeface(textParameter_0.TextFont.FontFamily.Name);
+		Typeface typeface = new Typeface(textParameter_0.TextFont.FamilyName);
 		FormattedText formattedText = new FormattedText(textParameter_0.Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, 1.0, System.Windows.Media.Brushes.Yellow, pixelsPerDip);
 		double emSize = textParameter_0.FontSize / formattedText.Extent;
 		FormattedText formattedText2 = new FormattedText(textParameter_0.Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, emSize, System.Windows.Media.Brushes.Yellow, pixelsPerDip);

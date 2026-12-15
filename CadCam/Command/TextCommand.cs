@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command.CommandParameter;
@@ -160,7 +159,7 @@ public class TextCommand : BaseCommand
 			if (CurrentCanvas.NewDrawingObject == null)
 			{
 				TextToolInputData textToolInputData = CurrentCanvas.Other1 as TextToolInputData;
-				textToolInputData.Font = new Font(textToolInputData.Font.FontFamily, (float)textToolInputData.FontSize, textToolInputData.FontStyle);
+				textToolInputData.Font = new CadFont(textToolInputData.FontFamily, (float)textToolInputData.FontSize, textToolInputData.FontStyle);
 				unitPoint_1 = new UnitPoint(unitPoint_1.XWhole, unitPoint_1.YWhole + textToolInputData.FontSize);
 				CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CommonEnums.eShape.Text, new TextParameter(unitPoint_1, textToolInputData.Text.Trim(), 0.0, textToolInputData.SkewAngle, textToolInputData.Font, textToolInputData.FontStyle, textToolInputData.FontSize, textToolInputData.TextWidth, 0.0));
 				if (CommandType == TextToolsCommandType.TextToVectorTool)
@@ -287,7 +286,7 @@ public class TextCommand : BaseCommand
 		IShapeParameter oldShapeParam = textTool.TextParam.CloneParameter();
 		TextToolInputData textToolInputData = new TextToolInputData();
 		textToolInputData.Font = textTool.TextParam.TextFont;
-		textToolInputData.FontFamily = textTool.TextParam.TextFont.FontFamily;
+		textToolInputData.FontFamily = textTool.TextParam.TextFont.FamilyName;
 		textToolInputData.FontSize = textTool.TextParam.FontSize;
 		textToolInputData.TextWidth = textTool.TextParam.TextWidth;
 		textToolInputData.FontStyle = textTool.TextParam.FontStyle;
@@ -363,9 +362,9 @@ public class TextCommand : BaseCommand
 
 	private void method_9(object object_1)
 	{
-		if (object_1 != null && object_1 is TextToolInputData textToolInputData && textToolInputData.FontFamily.IsStyleAvailable(System.Drawing.FontStyle.Regular))
+		if (object_1 != null && object_1 is TextToolInputData textToolInputData && TextHelper.IsStyleAvailable(textToolInputData.FontFamily, CadFontStyle.Regular))
 		{
-			Font font = TextHelper.CreateFont(textToolInputData.FontFamily.Name, 10f, System.Drawing.FontStyle.Regular);
+			CadFont font = new CadFont(textToolInputData.FontFamily, 10f);
 			textToolInputData.Font = font;
 		}
 	}

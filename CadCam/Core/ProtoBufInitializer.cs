@@ -13,8 +13,6 @@ public class ProtoBufInitializer
 	{
 		RuntimeTypeModel runtimeTypeModel = RuntimeTypeModel.Default;
 		NativeDrawingModel.RegisterSheetSize(runtimeTypeModel);
-		runtimeTypeModel.Add(typeof(FontSurrogate), applyDefaultBehaviour: true);
-		runtimeTypeModel.Add(typeof(Font), applyDefaultBehaviour: true).SetSurrogate(typeof(FontSurrogate));
 		runtimeTypeModel.Add(typeof(ColorSurrogate), applyDefaultBehaviour: true);
 		runtimeTypeModel.Add(typeof(Color), applyDefaultBehaviour: true).SetSurrogate(typeof(ColorSurrogate));
 		NativeDrawingModel.RegisterGeometry(runtimeTypeModel);
