@@ -1,71 +1,11 @@
 using System;
 using System.Collections.Generic;
-using System.Windows;
-using System.Windows.Media;
+using Point = Avalonia.Point;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
 
 public class GeometryHelper
 {
-	private static Geometry smethod_0(List<Point> list_0)
-	{
-		StreamGeometry streamGeometry = new StreamGeometry();
-		try
-		{
-			using StreamGeometryContext streamGeometryContext_ = streamGeometry.Open();
-			smethod_1(streamGeometryContext_, list_0, bool_0: true, bool_1: true);
-		}
-		catch (Exception)
-		{
-		}
-		return streamGeometry;
-	}
-
-	private static void smethod_1(StreamGeometryContext streamGeometryContext_0, List<Point> list_0, bool bool_0, bool bool_1)
-	{
-		streamGeometryContext_0.BeginFigure(list_0[0], bool_0, bool_1);
-		for (int i = 1; i < list_0.Count; i++)
-		{
-			streamGeometryContext_0.LineTo(list_0[i], isStroked: true, isSmoothJoin: true);
-		}
-	}
-
-	public static Point GetAnyPointInsideUsingWPFGeometry(List<Point> list_0)
-	{
-		Geometry geometry = smethod_0(list_0);
-		if (geometry == null)
-		{
-			return GetAnyPointInside(list_0);
-		}
-		Point result = list_0[0];
-		int num = 1;
-		Point point4;
-		while (true)
-		{
-			if (num <= list_0.Count)
-			{
-				Point point = list_0[num % list_0.Count];
-				Point point2 = smethod_3(result.X, result.Y, point.X, point.Y);
-				double num2 = smethod_4(result.X, result.Y, point.X, point.Y, 0.0);
-				Point point3 = smethod_2(point2.X, point2.Y, num2 + Math.PI / 2.0, 1.0, bool_0: false);
-				if (!geometry.FillContains(point3, 0.0, ToleranceType.Absolute))
-				{
-					point4 = smethod_2(point2.X, point2.Y, num2 - Math.PI / 2.0, 1.0, bool_0: false);
-					if (geometry.FillContains(point4, 0.0, ToleranceType.Absolute))
-					{
-						break;
-					}
-					result = point;
-					num++;
-					continue;
-				}
-				return point3;
-			}
-			return result;
-		}
-		return point4;
-	}
-
 	public static Point GetAnyPointInside(List<Point> list_0)
 	{
 		Point result = list_0[0];

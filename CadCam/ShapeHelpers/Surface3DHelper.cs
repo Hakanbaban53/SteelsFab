@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
+using Point = Avalonia.Point;
 using System.Numerics;
 using SteelsCAM.CadCam.Scene3D;
 using TriangleNet.Geometry;
@@ -73,13 +73,13 @@ public class Surface3DHelper
 			ZValue = 0.0;
 		}
 
-		public Surface3DHelperData(List<System.Windows.Point> list_1, List<List<System.Windows.Point>> list_2, double double_1)
+		public Surface3DHelperData(List<Point> list_1, List<List<Point>> list_2, double double_1)
 		{
-			Action<List<System.Windows.Point>> action = null;
+			Action<List<Point>> action = null;
 			InnerSurfaces = new List<Surface>();
 			OuterSurface = new Surface();
 			OuterSurface.SetPoints(list_1);
-			action = (List<System.Windows.Point> list_3) =>
+			action = (List<Point> list_3) =>
 			{
 				InnerSurfaces.Add(Surface.Create(list_3));
 			};
@@ -88,7 +88,7 @@ public class Surface3DHelper
 		}
 
 		[CompilerGenerated]
-		private void method_0(List<System.Windows.Point> list_1)
+		private void method_0(List<Point> list_1)
 		{
 			InnerSurfaces.Add(Surface.Create(list_1));
 		}
@@ -97,9 +97,9 @@ public class Surface3DHelper
 	public class Surface
 	{
 		[CompilerGenerated]
-		private List<System.Windows.Point> list_0;
+		private List<Point> list_0;
 
-		public List<System.Windows.Point> Points
+		public List<Point> Points
 		{
 			[CompilerGenerated]
 			get
@@ -115,20 +115,20 @@ public class Surface3DHelper
 
 		public Surface()
 		{
-			Points = new List<System.Windows.Point>();
+			Points = new List<Point>();
 		}
 
-		public Surface(List<System.Windows.Point> list_1)
+		public Surface(List<Point> list_1)
 		{
 			Points = list_1;
 		}
 
-		public void SetPoints(List<System.Windows.Point> list_1)
+		public void SetPoints(List<Point> list_1)
 		{
 			Points = list_1;
 		}
 
-		public static Surface Create(List<System.Windows.Point> list_1)
+		public static Surface Create(List<Point> list_1)
 		{
 			return new Surface(list_1);
 		}
@@ -138,10 +138,10 @@ public class Surface3DHelper
 	{
 		try
 		{
-			List<System.Windows.Point> points = surface3DHelperData_0.OuterSurface.Points;
+			List<Point> points = surface3DHelperData_0.OuterSurface.Points;
 			int boundary = 0;
 			TriangleNet.Geometry.Polygon polygon = new TriangleNet.Geometry.Polygon(points.Count);
-			foreach (System.Windows.Point item in points)
+			foreach (Point item in points)
 			{
 				polygon.Add(new Vertex(item.X, item.Y));
 			}
@@ -180,7 +180,7 @@ public class Surface3DHelper
 		int num2 = 1;
 		foreach (Surface innerSurface in surface3DHelperData_0.InnerSurfaces)
 		{
-			List<System.Windows.Point> points = innerSurface.Points;
+			List<Point> points = innerSurface.Points;
 			if (points.Count != 0)
 			{
 				method_1(polygon_0, num, points, num2);
@@ -192,9 +192,9 @@ public class Surface3DHelper
 		}
 	}
 
-	private void method_1(TriangleNet.Geometry.Polygon polygon_0, int int_0, List<System.Windows.Point> list_0, int int_1)
+	private void method_1(TriangleNet.Geometry.Polygon polygon_0, int int_0, List<Point> list_0, int int_1)
 	{
-		foreach (System.Windows.Point item in list_0)
+		foreach (Point item in list_0)
 		{
 			polygon_0.Add(new Vertex(item.X, item.Y));
 		}
@@ -204,7 +204,7 @@ public class Surface3DHelper
 			polygon_0.Segments.Add(new TriangleNet.Geometry.Segment(polygon_0.Points[i], polygon_0.Points[i + 1], int_1));
 		}
 		polygon_0.Segments.Add(new TriangleNet.Geometry.Segment(polygon_0.Points[num], polygon_0.Points[int_0], int_1));
-		System.Windows.Point anyPointInside = GeometryHelper.GetAnyPointInside(list_0.ToList());
+		Point anyPointInside = GeometryHelper.GetAnyPointInside(list_0.ToList());
 		polygon_0.Holes.Add(new TriangleNet.Geometry.Point(anyPointInside.X, anyPointInside.Y));
 	}
 

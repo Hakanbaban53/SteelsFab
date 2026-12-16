@@ -5,7 +5,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
-using Vector = System.Windows.Vector;
+using Vector = Avalonia.Vector;
 
 namespace SteelsCAM.CadCam;
 
@@ -1219,9 +1219,9 @@ public class IntersectionHelper
 		Vector vector4 = vector - vector3;
 		Vector vector_ = new Vector(vector2.X / (double_0 * double_0), vector2.Y / (double_1 * double_1));
 		Vector vector_2 = new Vector(vector4.X / (double_0 * double_0), vector4.Y / (double_1 * double_1));
-		double num = Vector.Multiply(vector2, vector_);
-		double num2 = Vector.Multiply(vector2, vector_2);
-		double num3 = Vector.Multiply(vector4, vector_2) - 1.0;
+		double num = Vector.Dot(vector2, vector_);
+		double num2 = Vector.Dot(vector2, vector_2);
+		double num3 = Vector.Dot(vector4, vector_2) - 1.0;
 		double num4 = num2 * num2 - num * num3;
 		if (num4 < 0.0)
 		{

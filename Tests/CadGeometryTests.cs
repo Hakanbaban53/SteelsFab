@@ -7,6 +7,7 @@ using SkiaSharp;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.RotatingCalipers;
+using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 using Xunit;
 
@@ -25,6 +26,18 @@ public sealed class CadGeometryTests
         Assert.Equal(expectedX, coordinate.X, 10);
         Assert.Equal(expectedY, coordinate.Y, 10);
         Assert.Equal(-0.5, coordinate.Bulge);
+    }
+
+    [Fact]
+    public void BevelSurfaceHolePointLiesInsideAConcaveContourInEitherWinding()
+    {
+        var contour = new[] { new Point(0, 0), new Point(5, 0), new Point(5, 1),
+            new Point(1, 1), new Point(1, 5), new Point(0, 5) }.ToList();
+
+        Assert.Equal(new Point(2.5, 0.004), GeometryHelper.GetAnyPointInside(contour));
+
+        contour.Reverse();
+        Assert.Equal(new Point(0.5, 4.996), GeometryHelper.GetAnyPointInside(contour));
     }
 
     [Fact]

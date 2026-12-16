@@ -5,8 +5,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Media;
+using Point = Avalonia.Point;
 using System.Numerics;
 using SteelsCAM.CadCam.Scene3D;
 using SteelsCAM.CadCam.CAMHelper;
@@ -3702,9 +3701,9 @@ public class Preview3DBevelHelper
 		};
 	}
 
-	private static PointCollection smethod_28(List<UnitPoint> list_1)
+	private static List<Point> smethod_28(List<UnitPoint> list_1)
 	{
-		PointCollection pointCollection = new PointCollection(list_1.Count);
+		List<Point> pointCollection = new List<Point>(list_1.Count);
 		for (int i = 0; i < list_1.Count; i++)
 		{
 			UnitPoint unitPoint = list_1[i];
@@ -4523,19 +4522,17 @@ public class Preview3DBevelHelper
 		while (num2 < class1309_0.List_1.Count)
 		{
 			Class1310 @class = class1309_0.List_1[num];
-			PointCollection pointCollection = smethod_28(@class.Points);
-			PointCollection pointCollection2 = smethod_28(@class.Points);
-			PointCollection pointCollection3 = smethod_28(@class.Points);
+			List<Point> pointCollection = smethod_28(@class.Points);
+			List<Point> pointCollection2 = smethod_28(@class.Points);
+			List<Point> pointCollection3 = smethod_28(@class.Points);
 			if (num < class1309_0.List_0.Count)
 			{
 				Class1310 class2 = class1309_0.List_0[num];
-				pointCollection2.Clear();
 				pointCollection2 = smethod_28(class2.Points);
 			}
 			if (num < class1309_0.List_2.Count)
 			{
 				Class1310 class3 = class1309_0.List_2[num];
-				pointCollection3.Clear();
 				pointCollection3 = smethod_28(class3.Points);
 			}
 			Class1314 class4 = smethod_29(@class.Bevel, class1314_);
