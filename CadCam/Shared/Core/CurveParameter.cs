@@ -256,7 +256,7 @@ public class CurveParameter : IShapeParameter
 
 	public override void SetPoint(int pointtochange, UnitPoint point)
 	{
-		double num = 0.0;
+		double num;
 		num = ConversionHelper.DegressToRadians(0.0);
 		double startAngle = StartAngle;
 		_ = EndAngle;

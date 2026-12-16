@@ -419,7 +419,7 @@ public class MicroJointLeadPoint : LeadPoint
 			leadPoint_0.LeadInRadius = num2;
 			leadPoint_0.LeadInLength = num;
 		}
-		double num4 = 0.0;
+		double num4;
 		switch (idrawObject_0.ObjectType)
 		{
 		case CommonEnums.eShape.Curve:
@@ -523,7 +523,7 @@ public class MicroJointLeadPoint : LeadPoint
 		}
 		leadPoint_0.LeadOutRadius = double_;
 		leadPoint_0.LeadOutLength = num;
-		double num3 = 0.0;
+		double num3;
 		switch (idrawObject_0.ObjectType)
 		{
 		case CommonEnums.eShape.Curve:

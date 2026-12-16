@@ -4787,12 +4787,12 @@ public class LeadStrategyHelper
 
 	public static bool GetBevelInnerCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput_0, List<IDrawObject> list_0, int int_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, ref bool bool_0, ref LeadPoint leadPoint_1, ref bool bool_1, ref bool bool_2)
 	{
-		bool flag = false;
+		bool flag;
 		_ = closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ObjectType == CommonEnums.eShape.Ellipse;
 		bool flag2 = closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ObjectType == CommonEnums.eShape.Circle;
 		bool bool_3 = false;
 		Configuration.GetConfiguration();
-		bool flag3 = false;
+		bool flag3;
 		List<IDrawObject> list_1 = updateLeadPointInput_0.OldLeadPoint.DrawObjects.CloneWithSameId(bool_0: true);
 		if (!updateLeadPointInput_0.MousePoint.IsEmpty && closeShapeTool_0.CloseShapeParam.DrawingObjects.Count == 1)
 		{
@@ -5593,7 +5593,7 @@ public class LeadStrategyHelper
 
 	private static bool smethod_8(LineTool lineTool_0, LineTool lineTool_1, CurveTool curveTool_0, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2, bool bool_3)
 	{
-		double num = 0.0;
+		double num;
 		double num2 = 0.0;
 		double num3 = 0.0;
 		double double_ = 0.0;
@@ -5641,8 +5641,8 @@ public class LeadStrategyHelper
 				num = (mOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
 				num2 = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
 			}
-			double num5 = 0.0;
-			double num6 = 0.0;
+			double num5;
+			double num6;
 			LineTool lineTool = lineTool_1.Clone() as LineTool;
 			LineTool lineTool2 = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_1.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_1.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
@@ -5706,7 +5706,7 @@ public class LeadStrategyHelper
 
 	private static bool smethod_9(LineTool lineTool_0, LineTool lineTool_1, CurveTool curveTool_0, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2, bool bool_3)
 	{
-		double num = 0.0;
+		double num;
 		double num2 = 0.0;
 		double num3 = 0.0;
 		double double_ = 0.0;
@@ -5754,8 +5754,8 @@ public class LeadStrategyHelper
 				num = (mOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
 				num2 = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
 			}
-			double num5 = 0.0;
-			double num6 = 0.0;
+			double num5;
+			double num6;
 			LineTool lineTool = lineTool_1.Clone() as LineTool;
 			LineTool lineTool2 = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_1.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_1.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
@@ -5818,7 +5818,7 @@ public class LeadStrategyHelper
 
 	private static bool smethod_10(LineTool lineTool_0, CurveTool curveTool_0, CurveTool curveTool_1, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2, bool bool_3)
 	{
-		double num = 0.0;
+		double num;
 		double double_ = 0.0;
 		double num2 = 0.0;
 		double double_2 = 0.0;
@@ -5889,8 +5889,8 @@ public class LeadStrategyHelper
 				}
 			}
 			LineTool lineTool = lineTool_0.Clone() as LineTool;
-			double num4 = 0.0;
-			double num5 = 0.0;
+			double num4;
+			double num5;
 			lineTool = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_0.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_0.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
 			{
@@ -6063,8 +6063,8 @@ public class LeadStrategyHelper
 				}
 			}
 			LineTool lineTool = lineTool_0.Clone() as LineTool;
-			double num4 = 0.0;
-			double num5 = 0.0;
+			double num4;
+			double num5;
 			lineTool = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_0.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_0.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
 			{
@@ -6224,8 +6224,8 @@ public class LeadStrategyHelper
 				}
 				num = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
 			}
-			double num5 = 0.0;
-			double num6 = 0.0;
+			double num5;
+			double num6;
 			LineTool lineTool = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_0.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_0.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
 			{
@@ -6705,10 +6705,8 @@ public class LeadStrategyHelper
 				leadPoint_1.LeadInPoint = leadPoint_1.LiloPointOnShape;
 				leadPoint_1.LeadInArcCenterPoint = leadPoint_1.LiloPointOnShape;
 			}
-			flag3 = false;
 			if (LeadPoint.IsSideAndBevelTransitionApplicable(curveTool_1))
 			{
-				flag3 = true;
 			}
 			if (double_3 != 0.0 && double_2 != 0.0)
 			{
@@ -6791,7 +6789,7 @@ public class LeadStrategyHelper
 		}
 		leadPoint_1.LeadInRadius = double_3;
 		leadPoint_1.LeadOutRadius = double_5;
-		bool flag = false;
+		bool flag;
 		leadPoint_1.IsLeadInAsArcSelected = true;
 		leadPoint_1.IsLeadOutAsArcSelected = true;
 		double num = Class208.smethod_1(configuration_0, bool_0: true);
@@ -6944,7 +6942,7 @@ public class LeadStrategyHelper
 		double num = 0.0;
 		double double_ = 0.0;
 		double leadInRadius = 0.0;
-		double num2 = 0.0;
+		double num2;
 		double leadOutRadius = 0.0;
 		double num3 = 0.0;
 		if (bool_2)
@@ -7099,7 +7097,7 @@ public class LeadStrategyHelper
 		double num = 0.0;
 		double double_ = 0.0;
 		double leadInRadius = 0.0;
-		double num2 = 0.0;
+		double num2;
 		double leadOutRadius = 0.0;
 		double num3 = 0.0;
 		if (bool_2)
@@ -7113,7 +7111,7 @@ public class LeadStrategyHelper
 		}
 		leadPoint_1.LeadInRadius = leadInRadius;
 		leadPoint_1.LeadOutRadius = leadOutRadius;
-		bool flag = false;
+		bool flag;
 		leadPoint_1.IsLeadInAsArcSelected = true;
 		leadPoint_1.IsLeadOutAsArcSelected = true;
 		bool flag2 = smethod_38(leadPoint_1, mOldLeadPoint);
@@ -7137,7 +7135,7 @@ public class LeadStrategyHelper
 			leadOutRadius = (mOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
 			num3 = ArcHelper.GetArcLenght((mOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
 		}
-		double num5 = 315.0;
+		double num5;
 		num5 = LineHelper.LineAngle(circleTool_0.CircleParam.CenterPoint, leadPoint_1.LiloPointOnShape);
 		if (leadPoint_1.LiloPointOnShape.IsEmpty || leadPoint_1.LiloPointOnShape.IsNull || leadPoint_1.LiloPointOnShape.IsNaN || leadPoint_1.LiloPointOnShape.IsZero)
 		{
@@ -7206,7 +7204,7 @@ public class LeadStrategyHelper
 		double num = 0.0;
 		double double_ = 0.0;
 		double leadInRadius = 0.0;
-		double num2 = 0.0;
+		double num2;
 		double leadOutRadius = 0.0;
 		double num3 = 0.0;
 		if (bool_2)
@@ -7779,7 +7777,7 @@ public class LeadStrategyHelper
 				leadPoint_1.LeadOutPoint = leadPoint_1.LiloPointOnShape;
 				leadPoint_1.LeadOutArcCenterPoint = leadPoint_1.LiloPointOnShape;
 			}
-			bool flag2 = false;
+			bool flag2;
 			flag2 = !bool_0 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_1, ref leadPoint_1, bool_0: true);
 			if (!flag2)
 			{
@@ -7900,7 +7898,7 @@ public class LeadStrategyHelper
 				leadPoint_1.LeadOutPoint = leadPoint_1.LiloPointOnShape;
 				leadPoint_1.LeadOutArcCenterPoint = leadPoint_1.LiloPointOnShape;
 			}
-			bool flag5 = false;
+			bool flag5;
 			flag5 = !bool_0 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_1, ref leadPoint_1, bool_0: true);
 			if (!flag5)
 			{
@@ -8028,7 +8026,7 @@ public class LeadStrategyHelper
 					leadPoint_1.LeadOutPoint = leadPoint_1.LiloPointOnShape;
 					leadPoint_1.LeadOutArcCenterPoint = leadPoint_1.LiloPointOnShape;
 				}
-				bool flag6 = false;
+				bool flag6;
 				flag6 = !bool_0 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_1, ref leadPoint_1, bool_0: true);
 				if (!flag6)
 				{
@@ -8067,7 +8065,6 @@ public class LeadStrategyHelper
 					smethod_74(leadPoint_1, configuration_0);
 					if (i == 315)
 					{
-						i = -45;
 					}
 					return flag6;
 				}
@@ -8134,7 +8131,7 @@ public class LeadStrategyHelper
 					leadPoint_1.LeadOutPoint = leadPoint_1.LiloPointOnShape;
 					leadPoint_1.LeadOutArcCenterPoint = leadPoint_1.LiloPointOnShape;
 				}
-				bool flag = false;
+				bool flag;
 				flag = !bool_0 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_1, ref leadPoint_1, bool_0: true);
 				if (!flag)
 				{
@@ -8277,7 +8274,7 @@ public class LeadStrategyHelper
 					leadPoint_2.LeadInPoint = leadPoint_2.LiloPointOnShape;
 					leadPoint_2.LeadInArcCenterPoint = leadPoint_2.LiloPointOnShape;
 				}
-				double num11 = 0.0;
+				double num11;
 				if (double_4 != 0.0 && double_2 != 0.0)
 				{
 					double num12 = double_4 / (Math.PI * 2.0 * double_2) * 360.0;
@@ -8323,7 +8320,7 @@ public class LeadStrategyHelper
 					leadPoint_2.LeadOutPoint = leadPoint_2.LiloPointOnShape;
 					leadPoint_2.LeadOutArcCenterPoint = leadPoint_2.LiloPointOnShape;
 				}
-				bool flag2 = false;
+				bool flag2;
 				flag2 = !bool_0 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_1, ref leadPoint_2, bool_0: true);
 				if (!flag2)
 				{
@@ -8477,7 +8474,7 @@ public class LeadStrategyHelper
 					leadPoint_2.LeadOutPoint = leadPoint_2.LiloPointOnShape;
 					leadPoint_2.LeadOutArcCenterPoint = leadPoint_2.LiloPointOnShape;
 				}
-				bool flag4 = false;
+				bool flag4;
 				flag4 = !bool_0 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_1, ref leadPoint_2, bool_0: true);
 				if (!flag4)
 				{
@@ -8597,7 +8594,7 @@ public class LeadStrategyHelper
 						leadPoint_2.LeadOutPoint = leadPoint_2.LiloPointOnShape;
 						leadPoint_2.LeadOutArcCenterPoint = leadPoint_2.LiloPointOnShape;
 					}
-					bool flag = false;
+					bool flag;
 					flag = !bool_0 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_1, ref leadPoint_2, bool_0: true);
 					if (!flag)
 					{
@@ -8636,7 +8633,6 @@ public class LeadStrategyHelper
 						smethod_74(leadPoint_2, configuration_0);
 						if (i == 315)
 						{
-							i = -45;
 						}
 						return flag;
 					}
@@ -8707,7 +8703,7 @@ public class LeadStrategyHelper
 			leadPoint_2.LeadOutPoint = leadPoint_2.LiloPointOnShape;
 			leadPoint_2.LeadOutArcCenterPoint = leadPoint_2.LiloPointOnShape;
 		}
-		bool flag5 = false;
+		bool flag5;
 		flag5 = !bool_0 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_1, ref leadPoint_2, bool_0: true);
 		if (!flag5)
 		{
@@ -8758,7 +8754,6 @@ public class LeadStrategyHelper
 		}
 		if (num25 == 315.0)
 		{
-			num25 = -45.0;
 		}
 		return flag5;
 	}
@@ -9055,7 +9050,6 @@ public class LeadStrategyHelper
 					smethod_74(leadPoint_1, configuration_0);
 					if (i == 315)
 					{
-						i = -45;
 					}
 					return flag6;
 				}
@@ -9365,7 +9359,7 @@ public class LeadStrategyHelper
 
 	private static bool smethod_25(bool bool_0, UnitPoint unitPoint_0, LineTool lineTool_0, LineTool lineTool_1, CurveTool curveTool_0, UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_1, ref bool bool_2, ref bool bool_3)
 	{
-		double num = 0.0;
+		double num;
 		double double_ = 0.0;
 		leadPoint_1.LeadInRadius = 0.0;
 		leadPoint_1.LeadOutRadius = 0.0;
@@ -9396,7 +9390,7 @@ public class LeadStrategyHelper
 			{
 				num = (mOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
 			}
-			double num2 = 0.0;
+			double num2;
 			if (bool_0)
 			{
 				num2 = LineHelper.LineAngle(leadPoint_1.LiloPointOnShape, unitPoint_0);
@@ -9446,7 +9440,7 @@ public class LeadStrategyHelper
 
 	private static bool smethod_27(LineTool lineTool_0, LineTool lineTool_1, CurveTool curveTool_0, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2)
 	{
-		double num = 0.0;
+		double num;
 		double double_ = 0.0;
 		leadPoint_1.LeadInRadius = 0.0;
 		leadPoint_1.LeadOutRadius = 0.0;
@@ -9477,8 +9471,8 @@ public class LeadStrategyHelper
 			{
 				num = (mOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
 			}
-			double num2 = 0.0;
-			double num3 = 0.0;
+			double num2;
+			double num3;
 			LineTool lineTool = lineTool_1.Clone() as LineTool;
 			LineTool lineTool2 = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_1.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_1.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
@@ -9542,7 +9536,7 @@ public class LeadStrategyHelper
 
 	private static bool smethod_28(LineTool lineTool_0, LineTool lineTool_1, CurveTool curveTool_0, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2)
 	{
-		double num = 0.0;
+		double num;
 		double double_ = 0.0;
 		leadPoint_1.LeadInRadius = 0.0;
 		leadPoint_1.LeadOutRadius = 0.0;
@@ -9573,8 +9567,8 @@ public class LeadStrategyHelper
 			{
 				num = (mOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
 			}
-			double num2 = 0.0;
-			double num3 = 0.0;
+			double num2;
+			double num3;
 			LineTool lineTool = lineTool_1.Clone() as LineTool;
 			LineTool lineTool2 = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_1.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_1.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
@@ -9897,7 +9891,7 @@ public class LeadStrategyHelper
 
 	private static bool smethod_31(bool bool_0, UnitPoint unitPoint_0, LineTool lineTool_0, LineTool lineTool_1, CurveTool curveTool_0, UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_1, ref bool bool_2, ref bool bool_3)
 	{
-		double num = 0.0;
+		double num;
 		double double_ = 0.0;
 		leadPoint_1.LeadInRadius = 0.0;
 		leadPoint_1.LeadOutRadius = 0.0;
@@ -9928,7 +9922,7 @@ public class LeadStrategyHelper
 			{
 				num = (mOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
 			}
-			double num2 = 0.0;
+			double num2;
 			if (bool_0)
 			{
 				num2 = LineHelper.LineAngle(leadPoint_1.LiloPointOnShape, unitPoint_0);
@@ -9978,7 +9972,7 @@ public class LeadStrategyHelper
 
 	private static bool smethod_32(LineTool lineTool_0, LineTool lineTool_1, CurveTool curveTool_0, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2)
 	{
-		double num = 0.0;
+		double num;
 		double num2 = 0.0;
 		leadPoint_1.LeadInRadius = 0.0;
 		leadPoint_1.LeadOutRadius = 0.0;
@@ -10016,8 +10010,8 @@ public class LeadStrategyHelper
 				num = (mOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
 				num2 = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
 			}
-			double num3 = 0.0;
-			double num4 = 0.0;
+			double num3;
+			double num4;
 			LineTool lineTool = lineTool_1.Clone() as LineTool;
 			LineTool lineTool2 = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_1.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_1.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
@@ -10081,7 +10075,7 @@ public class LeadStrategyHelper
 
 	private static bool smethod_33(LineTool lineTool_0, CurveTool curveTool_0, CurveTool curveTool_1, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2)
 	{
-		double num = 0.0;
+		double num;
 		double double_ = 0.0;
 		double leadInRadius = 0.0;
 		double double_2 = 0.0;
@@ -10147,8 +10141,8 @@ public class LeadStrategyHelper
 				}
 			}
 			LineTool lineTool = lineTool_0.Clone() as LineTool;
-			double num3 = 0.0;
-			double num4 = 0.0;
+			double num3;
+			double num4;
 			lineTool = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_0.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_0.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
 			{
@@ -10306,8 +10300,8 @@ public class LeadStrategyHelper
 				}
 				num = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
 			}
-			double num5 = 0.0;
-			double num6 = 0.0;
+			double num5;
+			double num6;
 			LineTool lineTool = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_0.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_0.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
 			{
@@ -10513,10 +10507,8 @@ public class LeadStrategyHelper
 				leadPoint_1.LeadInPoint = leadPoint_1.LiloPointOnShape;
 				leadPoint_1.LeadInArcCenterPoint = leadPoint_1.LiloPointOnShape;
 			}
-			flag3 = false;
 			if (LeadPoint.IsSideAndBevelTransitionApplicable(curveTool_1))
 			{
-				flag3 = true;
 			}
 			if (double_3 != 0.0 && double_2 != 0.0)
 			{
@@ -10581,7 +10573,7 @@ public class LeadStrategyHelper
 	private static bool smethod_36(CircleTool circleTool_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, ref LeadPoint leadPoint_1, ref bool bool_0, ref bool bool_1)
 	{
 		double leadInRadius = 0.0;
-		double num = 0.0;
+		double num;
 		double leadOutRadius = 0.0;
 		double num2 = 0.0;
 		leadPoint_1.LeadInRadius = leadInRadius;
@@ -10728,7 +10720,7 @@ public class LeadStrategyHelper
 	private static bool smethod_37(EllipseTool ellipseTool_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, ref LeadPoint leadPoint_1, ref bool bool_0, ref bool bool_1)
 	{
 		double leadInRadius = 0.0;
-		double num = 0.0;
+		double num;
 		double leadOutRadius = 0.0;
 		double num2 = 0.0;
 		leadPoint_1.LeadInRadius = leadInRadius;
@@ -11522,8 +11514,8 @@ public class LeadStrategyHelper
 
 	private static bool smethod_46(LineTool lineTool_0, LineTool lineTool_1, CurveTool curveTool_0, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2, bool bool_3)
 	{
-		double num = 0.0;
-		double num2 = 0.0;
+		double num;
+		double num2;
 		double num3 = 0.0;
 		double double_ = 0.0;
 		double double_2 = 0.0;
@@ -11570,8 +11562,8 @@ public class LeadStrategyHelper
 				num = (mOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
 				num2 = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
 			}
-			double num5 = 0.0;
-			double num6 = 0.0;
+			double num5;
+			double num6;
 			LineTool lineTool = lineTool_1.Clone() as LineTool;
 			LineTool lineTool2 = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_1.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_1.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
@@ -11635,8 +11627,8 @@ public class LeadStrategyHelper
 
 	private static bool smethod_47(LineTool lineTool_0, LineTool lineTool_1, CurveTool curveTool_0, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2, bool bool_3)
 	{
-		double num = 0.0;
-		double num2 = 0.0;
+		double num;
+		double num2;
 		double num3 = 0.0;
 		double double_ = 0.0;
 		double double_2 = 0.0;
@@ -11683,8 +11675,8 @@ public class LeadStrategyHelper
 				num = (mOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
 				num2 = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
 			}
-			double num5 = 0.0;
-			double num6 = 0.0;
+			double num5;
+			double num6;
 			LineTool lineTool = lineTool_1.Clone() as LineTool;
 			LineTool lineTool2 = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_1.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_1.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
@@ -11748,8 +11740,8 @@ public class LeadStrategyHelper
 
 	private static bool smethod_48(LineTool lineTool_0, LineTool lineTool_1, CurveTool curveTool_0, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2, bool bool_3)
 	{
-		double num = 0.0;
-		double num2 = 0.0;
+		double num;
+		double num2;
 		double num3 = 0.0;
 		double double_ = 0.0;
 		double double_2 = 0.0;
@@ -11796,8 +11788,8 @@ public class LeadStrategyHelper
 				num = (mOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
 				num2 = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
 			}
-			double num5 = 0.0;
-			double num6 = 0.0;
+			double num5;
+			double num6;
 			LineTool lineTool = lineTool_1.Clone() as LineTool;
 			LineTool lineTool2 = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_1.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_1.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
@@ -11857,7 +11849,7 @@ public class LeadStrategyHelper
 
 	private static bool smethod_49(LineTool lineTool_0, CurveTool curveTool_0, CurveTool curveTool_1, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2, bool bool_3)
 	{
-		double num = 0.0;
+		double num;
 		double num2 = 0.0;
 		double double_ = 0.0;
 		double double_2 = 0.0;
@@ -11896,8 +11888,8 @@ public class LeadStrategyHelper
 				num2 = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
 			}
 			LineTool lineTool = lineTool_0.Clone() as LineTool;
-			double num4 = 0.0;
-			double num5 = 0.0;
+			double num4;
+			double num5;
 			lineTool = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_0.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_0.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
 			{
@@ -11976,7 +11968,7 @@ public class LeadStrategyHelper
 
 	private static bool smethod_50(LineTool lineTool_0, CurveTool curveTool_0, CurveTool curveTool_1, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2, bool bool_3)
 	{
-		double num = 0.0;
+		double num;
 		double num2 = 0.0;
 		double double_ = 0.0;
 		double double_2 = 0.0;
@@ -12015,8 +12007,8 @@ public class LeadStrategyHelper
 				num2 = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
 			}
 			LineTool lineTool = lineTool_0.Clone() as LineTool;
-			double num4 = 0.0;
-			double num5 = 0.0;
+			double num4;
+			double num5;
 			lineTool = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_0.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_0.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
 			{
@@ -12102,7 +12094,7 @@ public class LeadStrategyHelper
 
 	private static bool smethod_51(CurveTool curveTool_0, LineTool lineTool_0, CurveTool curveTool_1, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2, bool bool_3)
 	{
-		double num = 0.0;
+		double num;
 		double num2 = 0.0;
 		double double_ = 0.0;
 		double double_2 = 0.0;
@@ -12140,8 +12132,8 @@ public class LeadStrategyHelper
 				num = (mOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
 				num2 = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
 			}
-			double num4 = 0.0;
-			double num5 = 0.0;
+			double num4;
+			double num5;
 			LineTool lineTool = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_0.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_0.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
 			{
@@ -12220,7 +12212,7 @@ public class LeadStrategyHelper
 
 	private static bool smethod_52(CurveTool curveTool_0, LineTool lineTool_0, CurveTool curveTool_1, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2, bool bool_3)
 	{
-		double num = 0.0;
+		double num;
 		double num2 = 0.0;
 		double double_ = 0.0;
 		double double_2 = 0.0;
@@ -12258,8 +12250,8 @@ public class LeadStrategyHelper
 				num = (mOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
 				num2 = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
 			}
-			double num4 = 0.0;
-			double num5 = 0.0;
+			double num4;
+			double num5;
 			LineTool lineTool = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_0.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_0.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
 			{
@@ -12353,7 +12345,7 @@ public class LeadStrategyHelper
 
 	private static bool smethod_53(CurveTool curveTool_0, CurveTool curveTool_1, CurveTool curveTool_2, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2, bool bool_3)
 	{
-		double num = 0.0;
+		double num;
 		double num2 = 0.0;
 		double double_ = 0.0;
 		double double_2 = 0.0;
@@ -12517,13 +12509,13 @@ public class LeadStrategyHelper
 
 	private static bool smethod_54(CurveTool curveTool_0, CurveTool curveTool_1, CurveTool curveTool_2, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2, bool bool_3)
 	{
-		double num = 0.0;
+		double num;
 		double num2 = 0.0;
 		double double_ = 0.0;
 		double double_2 = 0.0;
 		double double_3 = 0.0;
 		double double_4 = 0.0;
-		bool flag = false;
+		bool flag;
 		leadPoint_1.IsLeadInAsArcSelected = false;
 		leadPoint_1.IsLeadOutAsArcSelected = false;
 		double num3 = Class208.smethod_1(configuration_0, bool_0: true);
@@ -12612,7 +12604,7 @@ public class LeadStrategyHelper
 
 	private static bool smethod_55(CircleTool circleTool_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, ref LeadPoint leadPoint_1, ref bool bool_0, ref bool bool_1, bool bool_2)
 	{
-		double num = 0.0;
+		double num;
 		double num2 = 0.0;
 		double double_ = 0.0;
 		double double_2 = 0.0;
@@ -12739,13 +12731,13 @@ public class LeadStrategyHelper
 
 	private static bool smethod_56(CircleTool circleTool_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, ref LeadPoint leadPoint_1, ref bool bool_0, ref bool bool_1, bool bool_2)
 	{
-		double num = 0.0;
+		double num;
 		double num2 = 0.0;
 		double double_ = 0.0;
 		double double_2 = 0.0;
 		double double_3 = 0.0;
 		double double_4 = 0.0;
-		bool flag = false;
+		bool flag;
 		leadPoint_1.IsLeadInAsArcSelected = false;
 		leadPoint_1.IsLeadOutAsArcSelected = false;
 		bool flag2 = smethod_38(leadPoint_1, mOldLeadPoint);
@@ -12764,8 +12756,7 @@ public class LeadStrategyHelper
 			num = (mOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
 			num2 = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
 		}
-		double num4 = -45.0;
-		num4 = 315.0;
+		double num4;
 		num4 = LineHelper.LineAngle(circleTool_0.CircleParam.CenterPoint, leadPoint_1.LiloPointOnShape);
 		if (num == 0.0)
 		{
@@ -12837,7 +12828,6 @@ public class LeadStrategyHelper
 			{
 				if (num4 == 315.0)
 				{
-					num4 = -45.0;
 				}
 				closeShapeTool_1.CloseShapeParam.DrawingObjects.Clear();
 				closeShapeTool_1.CloseShapeParam.DrawingObjects.AddRange(closeShapeTool_0.CloseShapeParam.DrawingObjects);
@@ -12850,7 +12840,7 @@ public class LeadStrategyHelper
 
 	private static bool smethod_57(EllipseTool ellipseTool_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, ref LeadPoint leadPoint_1, ref bool bool_0, ref bool bool_1, bool bool_2)
 	{
-		double num = 0.0;
+		double num;
 		double num2 = 0.0;
 		double double_ = 0.0;
 		double double_2 = 0.0;
@@ -13040,7 +13030,7 @@ public class LeadStrategyHelper
 				leadPoint_1.LeadOutLength = double_2;
 				leadPoint_1.LeadOutAngle = LineHelper.LineAngle(leadPoint_1.LiloPointOnShape, leadPoint_1.LeadOutPoint);
 			}
-			bool flag5 = false;
+			bool flag5;
 			flag5 = !bool_0 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_1, ref leadPoint_1, bool_0: true);
 			if (!flag5)
 			{
@@ -13146,7 +13136,7 @@ public class LeadStrategyHelper
 				leadPoint_1.LeadOutLength = double_2;
 				leadPoint_1.LeadOutAngle = LineHelper.LineAngle(leadPoint_1.LiloPointOnShape, leadPoint_1.LeadOutPoint);
 			}
-			bool flag4 = false;
+			bool flag4;
 			flag4 = !bool_0 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_1, ref leadPoint_1, bool_0: true);
 			if (!flag4)
 			{
@@ -13279,7 +13269,7 @@ public class LeadStrategyHelper
 					leadPoint_1.LeadOutLength = double_2;
 					leadPoint_1.LeadOutAngle = LineHelper.LineAngle(leadPoint_1.LiloPointOnShape, leadPoint_1.LeadOutPoint);
 				}
-				bool flag6 = false;
+				bool flag6;
 				flag6 = !bool_0 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_1, ref leadPoint_1, bool_0: true);
 				if (!flag6)
 				{
@@ -13330,7 +13320,6 @@ public class LeadStrategyHelper
 				smethod_74(leadPoint_1, configuration_0);
 				if (j == 315)
 				{
-					j = -45;
 				}
 				return flag6;
 			}
@@ -13393,7 +13382,7 @@ public class LeadStrategyHelper
 					leadPoint_1.LeadOutLength = double_2;
 					leadPoint_1.LeadOutAngle = LineHelper.LineAngle(leadPoint_1.LiloPointOnShape, leadPoint_1.LeadOutPoint);
 				}
-				bool flag = false;
+				bool flag;
 				flag = !bool_0 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_1, ref leadPoint_1, bool_0: true);
 				if (!flag)
 				{
@@ -13650,8 +13639,8 @@ public class LeadStrategyHelper
 
 	private static bool smethod_58(LineTool lineTool_0, LineTool lineTool_1, CurveTool curveTool_0, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2)
 	{
-		double num = 0.0;
-		double num2 = 0.0;
+		double num;
+		double num2;
 		leadPoint_1.LeadInRadius = 0.0;
 		leadPoint_1.LeadOutRadius = 0.0;
 		bool flag = false;
@@ -13683,8 +13672,8 @@ public class LeadStrategyHelper
 				num = (mOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
 				num2 = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
 			}
-			double num3 = 0.0;
-			double num4 = 0.0;
+			double num3;
+			double num4;
 			LineTool lineTool = lineTool_1.Clone() as LineTool;
 			LineTool lineTool2 = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_1.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_1.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
@@ -13748,8 +13737,8 @@ public class LeadStrategyHelper
 
 	private static bool smethod_59(LineTool lineTool_0, LineTool lineTool_1, CurveTool curveTool_0, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2)
 	{
-		double num = 0.0;
-		double num2 = 0.0;
+		double num;
+		double num2;
 		leadPoint_1.LeadInRadius = 0.0;
 		leadPoint_1.LeadOutRadius = 0.0;
 		bool flag = false;
@@ -13781,8 +13770,8 @@ public class LeadStrategyHelper
 				num = (mOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
 				num2 = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
 			}
-			double num3 = 0.0;
-			double num4 = 0.0;
+			double num3;
+			double num4;
 			LineTool lineTool = lineTool_1.Clone() as LineTool;
 			LineTool lineTool2 = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_1.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_1.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
@@ -13846,7 +13835,7 @@ public class LeadStrategyHelper
 
 	private static bool smethod_60(LineTool lineTool_0, CurveTool curveTool_0, CurveTool curveTool_1, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2)
 	{
-		double num = 0.0;
+		double num;
 		double leadInRadius = 0.0;
 		double num2 = 0.0;
 		double num3 = 0.0;
@@ -13905,8 +13894,8 @@ public class LeadStrategyHelper
 				}
 			}
 			LineTool lineTool = lineTool_0.Clone() as LineTool;
-			double num4 = 0.0;
-			double num5 = 0.0;
+			double num4;
+			double num5;
 			lineTool = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_0.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_0.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
 			{
@@ -13941,7 +13930,6 @@ public class LeadStrategyHelper
 			{
 				leadPoint_1.LeadOutPoint = leadPoint_1.LiloPointOnShape;
 				leadPoint_1.LeadOutArcCenterPoint = leadPoint_1.LiloPointOnShape;
-				num2 = 0.0;
 			}
 			flag = !bool_1 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_0, ref leadPoint_1, bool_0: true);
 			if (!flag)
@@ -13975,11 +13963,11 @@ public class LeadStrategyHelper
 
 	private static bool smethod_61(LineTool lineTool_0, CurveTool curveTool_0, CurveTool curveTool_1, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2)
 	{
-		double num = 0.0;
+		double num;
 		double num2 = 0.0;
 		double leadInRadius = 0.0;
 		double leadOutRadius = 0.0;
-		double num3 = 0.0;
+		double num3;
 		leadPoint_1.LeadInRadius = leadInRadius;
 		leadPoint_1.LeadOutRadius = leadOutRadius;
 		bool flag = false;
@@ -14037,8 +14025,8 @@ public class LeadStrategyHelper
 				num3 = num2;
 			}
 			LineTool lineTool = lineTool_0.Clone() as LineTool;
-			double num5 = 0.0;
-			double num6 = 0.0;
+			double num5;
+			double num6;
 			if (PointHelper.Distance(lineTool_0.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_0.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
 			{
 				if (bool_0)
@@ -14063,7 +14051,6 @@ public class LeadStrategyHelper
 			{
 				leadPoint_1.LeadOutPoint = leadPoint_1.LiloPointOnShape;
 				leadPoint_1.LeadOutArcCenterPoint = leadPoint_1.LiloPointOnShape;
-				num3 = 0.0;
 			}
 			else
 			{
@@ -14107,7 +14094,7 @@ public class LeadStrategyHelper
 	private static bool smethod_62(CurveTool curveTool_0, LineTool lineTool_0, CurveTool curveTool_1, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2)
 	{
 		double leadInLength = 0.0;
-		double num = 0.0;
+		double num;
 		double num2 = 0.0;
 		double num3 = 0.0;
 		double leadOutRadius = 0.0;
@@ -14166,8 +14153,8 @@ public class LeadStrategyHelper
 				}
 				num = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
 			}
-			double num5 = 0.0;
-			double num6 = 0.0;
+			double num5;
+			double num6;
 			LineTool lineTool = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_0.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_0.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
 			{
@@ -14236,7 +14223,7 @@ public class LeadStrategyHelper
 	private static bool smethod_63(CurveTool curveTool_0, LineTool lineTool_0, CurveTool curveTool_1, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2)
 	{
 		double leadInLength = 0.0;
-		double num = 0.0;
+		double num;
 		double num2 = 0.0;
 		double num3 = 0.0;
 		double leadOutRadius = 0.0;
@@ -14295,8 +14282,8 @@ public class LeadStrategyHelper
 				}
 				num = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
 			}
-			double num5 = 0.0;
-			double num6 = 0.0;
+			double num5;
+			double num6;
 			LineTool lineTool = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_0.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_0.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
 			{
@@ -14575,7 +14562,7 @@ public class LeadStrategyHelper
 	private static bool smethod_66(CircleTool circleTool_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, ref LeadPoint leadPoint_1, ref bool bool_0, ref bool bool_1)
 	{
 		double leadInRadius = 0.0;
-		double num = 0.0;
+		double num;
 		double leadOutRadius = 0.0;
 		double num2 = 0.0;
 		leadPoint_1.LeadInRadius = leadInRadius;
@@ -14727,12 +14714,12 @@ public class LeadStrategyHelper
 	private static bool smethod_67(CircleTool circleTool_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, ref LeadPoint leadPoint_1, ref bool bool_0, ref bool bool_1)
 	{
 		double leadInRadius = 0.0;
-		double num = 0.0;
+		double num;
 		double leadOutRadius = 0.0;
 		double num2 = 0.0;
 		leadPoint_1.LeadInRadius = leadInRadius;
 		leadPoint_1.LeadOutRadius = leadOutRadius;
-		bool flag = false;
+		bool flag;
 		leadPoint_1.IsLeadInAsArcSelected = false;
 		leadPoint_1.IsLeadOutAsArcSelected = false;
 		bool flag2 = smethod_38(leadPoint_1, mOldLeadPoint);
@@ -14768,7 +14755,7 @@ public class LeadStrategyHelper
 			leadOutRadius = (mOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
 			num2 = ArcHelper.GetArcLenght((mOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
 		}
-		double num4 = 315.0;
+		double num4;
 		num4 = LineHelper.LineAngle(circleTool_0.CircleParam.CenterPoint, leadPoint_1.LiloPointOnShape);
 		if (num != 0.0 && leadInRadius != 0.0)
 		{
@@ -14854,9 +14841,9 @@ public class LeadStrategyHelper
 	private static bool smethod_68(EllipseTool ellipseTool_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, ref LeadPoint leadPoint_1, ref bool bool_0, ref bool bool_1)
 	{
 		double leadInRadius = 0.0;
-		double num = 0.0;
+		double num;
 		double leadOutRadius = 0.0;
-		double num2 = 0.0;
+		double num2;
 		leadPoint_1.LeadInRadius = leadInRadius;
 		leadPoint_1.LeadOutRadius = leadOutRadius;
 		bool flag = false;
@@ -15151,7 +15138,7 @@ public class LeadStrategyHelper
 		double leadInLength = 0.0;
 		double double_ = 0.0;
 		double leadInRadius = 0.0;
-		double num = 0.0;
+		double num;
 		double double_2 = 0.0;
 		double double_3 = 0.0;
 		if (bool_3)
@@ -15227,8 +15214,8 @@ public class LeadStrategyHelper
 					double_ = double_ = 1.5 * num2 + mExtraOffsetDistance;
 				}
 			}
-			double num3 = 0.0;
-			double num4 = 0.0;
+			double num3;
+			double num4;
 			LineTool lineTool = lineTool_0.Clone() as LineTool;
 			if (PointHelper.Distance(lineTool_0.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_0.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
 			{
@@ -15248,7 +15235,7 @@ public class LeadStrategyHelper
 			}
 			if (num != 0.0 && leadInRadius != 0.0)
 			{
-				double num5 = 0.0;
+				double num5;
 				num5 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_1.LiloPointOnShape);
 				if (!ArcHelper.IsCurveCenterPointInsideShape(closeShapeTool_0, curveTool_0))
 				{

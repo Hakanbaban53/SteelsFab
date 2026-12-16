@@ -1799,7 +1799,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 			}
 			bool_1 = false;
 		}
-		bool flag = true;
+		bool flag;
 		bool bool_2 = !bool_0;
 		flag = (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == leadPoint_0.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint_0, leadPoint_0.Type, bool_2, bool_3: false, bool_4: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint_0, leadPoint_0.Type, bool_2, bool_3: false, bool_4: false);
 		method_7(leadPoint_0, configuration_0);
@@ -1813,7 +1813,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 		double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
 		CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(OriginalDrawObject as CloseShapeTool);
 		IDrawObject drawObject = method_38();
-		double num2 = 0.0;
+		double num2;
 		LineTool lineTool = null;
 		LineTool lineTool_ = null;
 		if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
@@ -1836,7 +1836,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 			}
 		}
 		num2 = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
-		double num3 = 0.0;
+		double num3;
 		if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CCW)
 		{
 			num3 = (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 90.0) : (lineTool.LineParam.Angle + num2 / 2.0);
@@ -1865,8 +1865,8 @@ public class LastCutEdgeLeadPoint : LeadPoint
 		double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
 		CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(OriginalDrawObject as CloseShapeTool);
 		IDrawObject drawObject = method_38();
-		double num2 = 0.0;
-		LineTool lineTool = null;
+		double num2;
+		LineTool lineTool;
 		LineTool lineTool_ = null;
 		lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve(curveTool_0, bool_0: true);
 		if (drawObject != null)
@@ -1881,7 +1881,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 			}
 		}
 		num2 = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
-		double num3 = 0.0;
+		double num3;
 		num3 = (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 90.0) : (lineTool.LineParam.Angle + num2 / 2.0);
 		UnitPoint startPoint = curveTool_0.CurveParam.StartPoint;
 		_ = LeadHelper.MaterialThickness;
@@ -1927,7 +1927,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 		}
 		ShapeHelper.CloneCloseShapeWithSameId(OriginalDrawObject as CloseShapeTool);
 		IDrawObject drawObject = method_39();
-		double num = 0.0;
+		double num;
 		LineTool lineTool_ = null;
 		LineTool lineTool = null;
 		if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
@@ -1950,7 +1950,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 			}
 		}
 		num = LineHelper.GetAngleBetweenLines(lineTool_, lineTool);
-		double num2 = 0.0;
+		double num2;
 		num2 = (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 45.0) : (lineTool.LineParam.Angle + num / 2.0);
 		leadPoint_0.IsLeadOutAsArcSelected = false;
 		leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LoPointOnShape, double_3, num2, bool_0: true);
@@ -1971,8 +1971,8 @@ public class LastCutEdgeLeadPoint : LeadPoint
 		leadPoint_0.IsLeadOutAsArcSelected = false;
 		CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(OriginalDrawObject as CloseShapeTool);
 		IDrawObject drawObject = method_39();
-		double num = 0.0;
-		LineTool lineTool = null;
+		double num;
+		LineTool lineTool;
 		LineTool lineTool2 = null;
 		lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve(curveTool_0, bool_0: false);
 		if (drawObject != null)
@@ -1987,7 +1987,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 			}
 		}
 		num = LineHelper.GetAngleBetweenLines(lineTool, lineTool2);
-		double num2 = 0.0;
+		double num2;
 		num2 = (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool2.LineParam.Angle + 45.0) : (lineTool2.LineParam.Angle + num / 2.0);
 		UnitPoint endPoint = curveTool_0.CurveParam.EndPoint;
 		leadPoint_0.LoPointOnShape = endPoint;

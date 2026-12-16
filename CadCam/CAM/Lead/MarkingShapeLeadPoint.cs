@@ -120,7 +120,7 @@ public class MarkingShapeLeadPoint : LeadPoint
 			ShapeHelper.ReverseShapes(ref list_);
 		}
 		leadPoint_0.DrawObjects = list_;
-		bool flag = false;
+		bool flag;
 		IDrawObject drawObject = leadPoint_0.DrawObjects.First();
 		IDrawObject drawObject2 = leadPoint_0.DrawObjects.Last();
 		switch (drawObject.ObjectType)
@@ -129,26 +129,21 @@ public class MarkingShapeLeadPoint : LeadPoint
 			leadPoint_0.IsLiloPointOnShapeDifferent = true;
 			leadPoint_0.LiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
 			method_10(drawObject, leadPoint_0, configuration_0);
-			flag = true;
 			break;
 		case CommonEnums.eShape.Line:
 			leadPoint_0.IsLiloPointOnShapeDifferent = true;
 			leadPoint_0.LiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
 			method_9(drawObject, leadPoint_0, configuration_0);
-			flag = true;
 			break;
 		case CommonEnums.eShape.Circle:
 			leadPoint_0.IsLiloPointOnShapeDifferent = false;
 			method_11(drawObject, leadPoint_0, configuration_0);
-			flag = true;
 			break;
 		default:
-			flag = false;
 			break;
 		case CommonEnums.eShape.Ellipse:
 			leadPoint_0.IsLiloPointOnShapeDifferent = false;
 			method_12(drawObject, leadPoint_0, configuration_0);
-			flag = true;
 			break;
 		}
 		switch (drawObject2.ObjectType)
@@ -180,7 +175,7 @@ public class MarkingShapeLeadPoint : LeadPoint
 		{
 			ShapeHelper.ReverseShapes(ref list_2);
 		}
-		bool flag = false;
+		bool flag;
 		IDrawObject drawObject = list_2.First();
 		IDrawObject drawObject2 = list_2.Last();
 		switch (drawObject.ObjectType)
@@ -189,26 +184,21 @@ public class MarkingShapeLeadPoint : LeadPoint
 			leadPoint_0.IsLiloPointOnShapeDifferent = true;
 			leadPoint_0.LiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
 			method_10(drawObject, leadPoint_0, configuration_0);
-			flag = true;
 			break;
 		case CommonEnums.eShape.Line:
 			leadPoint_0.IsLiloPointOnShapeDifferent = true;
 			leadPoint_0.LiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
 			method_9(drawObject, leadPoint_0, configuration_0);
-			flag = true;
 			break;
 		case CommonEnums.eShape.Circle:
 			leadPoint_0.IsLiloPointOnShapeDifferent = false;
 			method_11(drawObject, leadPoint_0, configuration_0);
-			flag = true;
 			break;
 		default:
-			flag = false;
 			break;
 		case CommonEnums.eShape.Ellipse:
 			leadPoint_0.IsLiloPointOnShapeDifferent = false;
 			method_12(drawObject, leadPoint_0, configuration_0);
-			flag = true;
 			break;
 		}
 		switch (drawObject2.ObjectType)
@@ -367,8 +357,8 @@ public class MarkingShapeLeadPoint : LeadPoint
 	private void method_11(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
 	{
 		CircleTool circleTool = idrawObject_0 as CircleTool;
-		double num = 0.0;
-		double num2 = 0.0;
+		double num;
+		double num2;
 		int num3 = 0;
 		double num4 = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
 		if (configuration_0.UseManualLeadInLeadOutSettings)
@@ -437,7 +427,7 @@ public class MarkingShapeLeadPoint : LeadPoint
 	{
 		EllipseTool ellipseTool = idrawObject_0 as EllipseTool;
 		double leadInRadius = 0.0;
-		double num = 0.0;
+		double num;
 		leadPoint_0.LeadInRadius = leadInRadius;
 		int num2 = 0;
 		double num3 = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);

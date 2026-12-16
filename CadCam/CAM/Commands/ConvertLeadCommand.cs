@@ -107,7 +107,7 @@ public class ConvertLeadCommand : BaseCommand
 
 	private void method_2(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0)
 	{
-		bool flag = false;
+		bool flag;
 		CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = (!selectedLeadPoint_0.IsLeadOutSelected) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly;
 		if (selectedLeadPoint_0.OriginalLeadPoint is BevelCloseShapeLeadPoint)
 		{
@@ -234,7 +234,6 @@ public class ConvertLeadCommand : BaseCommand
 				return;
 			}
 			LeadHelper.smethod_4(bool_2: true);
-			flag5 = true;
 		}
 		LeadHelper.smethod_90(wpfcamCanvas_0, wpfcamCanvas_0.ToolPath, selectedLeadPoint_0);
 	}

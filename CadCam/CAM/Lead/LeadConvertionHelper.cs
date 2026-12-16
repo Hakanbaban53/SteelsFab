@@ -1339,7 +1339,7 @@ public class LeadConvertionHelper
 			{
 				num = LineHelper.LineAngle(unitPoint, curveTool.CurveParam.CenterPoint);
 			}
-			double num2 = 0.0;
+			double num2;
 			num2 = (!bool_0) ? (num - 90.0 - double_1) : (num + 90.0 - double_1);
 			leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, double_0, num2, bool_0: true);
 			leadPoint_0.LeadInLength = double_0;
@@ -1420,7 +1420,7 @@ public class LeadConvertionHelper
 			{
 				num2 = LineHelper.LineAngle(unitPoint, curveTool.CurveParam.CenterPoint);
 			}
-			double num3 = 0.0;
+			double num3;
 			num3 = (!bool_0) ? (num2 + 90.0 + double_1) : (num2 - 90.0 + double_1);
 			leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint, double_0, num3, bool_0: true);
 			leadPoint_0.LeadOutLength = double_0;
@@ -1798,7 +1798,7 @@ public class LeadConvertionHelper
 		}
 		UnitPoint unitPoint_ = LineHelper.LineMidpoint(unitPoint, unitPoint2);
 		UnitPoint c = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(double_4), double_3, bool_0: false);
-		ArcTool arcTool = null;
+		ArcTool arcTool;
 		if (bool_0)
 		{
 			return ArcTool.GetArc(new ArcParameter(c, double_0, unitPoint2, unitPoint, CommonEnums.eArc3PDirection.kCCW));

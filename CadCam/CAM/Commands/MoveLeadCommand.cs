@@ -608,7 +608,7 @@ public class MoveLeadCommand : BaseCommand
 		UnitPoint item2 = UnitPoint.Empty;
 		UnitPoint item3 = UnitPoint.Empty;
 		UnitPoint item4 = UnitPoint.Empty;
-		double num = 0.0;
+		double num;
 		if (double_0 != 0.0)
 		{
 			num = double_0;

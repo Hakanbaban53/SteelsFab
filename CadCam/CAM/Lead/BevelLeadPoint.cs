@@ -380,7 +380,7 @@ public class BevelLeadPoint : LeadPoint
 			}
 			bool_1 = false;
 		}
-		bool flag = true;
+		bool flag;
 		bool bool_2 = !bool_0;
 		flag = (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == leadPoint_0.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint_0, leadPoint_0.Type, bool_2, bool_3: false, bool_4: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint_0, leadPoint_0.Type, bool_2, bool_3: false, bool_4: false);
 		CAxisHelper.SetCAxisStatus(flag);
@@ -1090,7 +1090,7 @@ public class BevelLeadPoint : LeadPoint
 		int int_ = 0;
 		if (isInnerCloseShape)
 		{
-			bool flag = false;
+			bool flag;
 			bool flag2 = true;
 			if (!updateLeadPointInput_0.MousePoint.IsEmpty && closeShapeTool_0.CloseShapeParam.DrawingObjects.Count == 1)
 			{
@@ -1111,7 +1111,7 @@ public class BevelLeadPoint : LeadPoint
 		}
 		else
 		{
-			bool flag3 = false;
+			bool flag3;
 			flag3 = (!bool_2) ? LeadStrategyHelper.GetBevelOuterCloseShapeLeadPoint(updateLeadPointInput_0.BevelType, list_1, int_, closeShapeTool_2, closeShapeTool_1, list_0, ref leadPoint_0, ref bool_0, ref bool_3, bool_1, bool_4) : LeadStrategyHelper.GetBevelOuterCloseShapeLeadPointOnMove(updateLeadPointInput_0.BevelType, list_1, int_, closeShapeTool_2, closeShapeTool_1, list_0, ref leadPoint_0, ref bool_0, ref bool_3, bool_1, bool_4);
 			if (flag3)
 			{

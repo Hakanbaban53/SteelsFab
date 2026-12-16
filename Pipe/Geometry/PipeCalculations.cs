@@ -40,12 +40,12 @@ public class PipeCalculations
 			Angle = 89.99;
 		}
 		double num = Diameter / 2.0;
-		double num2 = 0.0;
+		double num2;
 		double num3 = 0.0;
 		double num4 = 0.0;
-		double num5 = 0.0;
-		double num6 = 0.0;
-		double num7 = 0.0;
+		double num5;
+		double num6;
+		double num7;
 		double num8 = Math.PI * 2.0 * num / 360.0;
 		double num9 = Diameter / Math.Tan((90.0 - Angle) * 0.0174532925);
 		double num10 = 0.0;
@@ -123,11 +123,11 @@ public class PipeCalculations
 	public void DirsekHesaplama(double Diameter, double Angle, double alength, double blength, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2)
 	{
 		double num = Diameter / 2.0;
-		double num2 = 0.0;
-		double num3 = 0.0;
-		double num4 = 0.0;
-		double num5 = 0.0;
-		double num6 = 0.0;
+		double num2;
+		double num3;
+		double num4;
+		double num5;
+		double num6;
 		double num7 = Math.PI * 2.0 * num / 360.0;
 		Circumference = Math.PI * 2.0 * num;
 		PipeLength = alength;
@@ -166,11 +166,11 @@ public class PipeCalculations
 	public void AciliDirsekHesaplama(double Diameter, double Angle, double ParcaSayisi, double dlength, double elength, double rlength, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3)
 	{
 		double num = Diameter / 2.0;
-		double num2 = 0.0;
-		double num3 = 0.0;
-		double num4 = 0.0;
-		double num5 = 0.0;
-		double num6 = 0.0;
+		double num2;
+		double num3;
+		double num4;
+		double num5;
+		double num6;
 		double num7 = Math.PI * 2.0 * num / 360.0;
 		Angle /= ParcaSayisi * 2.0 + 2.0;
 		double num8 = dlength;
@@ -232,19 +232,19 @@ public class PipeCalculations
 	public void YBoruAraKesitHesaplama(double Diameter, double Blength, double Clength, double Dlength, double EAngle, double FAngle, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3)
 	{
 		double num = Diameter / 2.0;
-		double num2 = 0.0;
-		double num3 = 0.0;
-		double num4 = 0.0;
+		double num2;
+		double num3;
+		double num4;
 		double num5 = 0.0;
 		double num6 = 0.0;
-		double num7 = 0.0;
-		double num8 = 0.0;
-		double num9 = 0.0;
-		double num10 = 0.0;
+		double num7;
+		double num8;
+		double num9;
+		double num10;
 		double num11 = Math.PI * 2.0 * num / 360.0;
-		double num12 = 0.0;
-		double num13 = 0.0;
-		double num14 = 0.0;
+		double num12;
+		double num13;
+		double num14;
 		num12 = 90.0 - FAngle / 2.0;
 		num13 = 90.0 - EAngle / 2.0;
 		num14 = 90.0 - (360.0 - (EAngle + FAngle)) / 2.0;
@@ -314,13 +314,13 @@ public class PipeCalculations
 		double num2 = 90.0;
 		double num3 = diameterA / 2.0;
 		double num4 = diameterB / 2.0;
-		double num5 = 0.0;
-		double num6 = 0.0;
+		double num5;
+		double num6;
 		double startX = 0.0;
 		double startY = 0.0;
 		double num7 = 0.0174532925;
 		num2 = 90.0 - num2;
-		double num8 = 0.0;
+		double num8;
 		double num9 = num / num3;
 		double num10 = Math.Asin(num / num3);
 		double num11 = Math.PI * 2.0 * num3 / 360.0 * (num10 * 180.0 / Math.PI);
@@ -328,10 +328,10 @@ public class PipeCalculations
 		double num13 = Math.PI * 2.0 * num3 / 360.0 * (num12 * 180.0 / Math.PI);
 		double num14 = Math.Asin((num4 - num) / num3);
 		double num15 = Math.PI * 2.0 * num3 / 360.0 * (num14 * 180.0 / Math.PI);
-		double num16 = 0.0;
-		double num17 = 0.0;
+		double num16;
+		double num17;
 		double num18 = Math.PI * num3;
-		double num19 = 0.0;
+		double num19;
 		double num20 = num3 * Math.Atan(num4 / num3 / Math.Sqrt(1.0 - num4 / num3 * (num4 / num3)));
 		num19 = (!(num4 < 100.0)) ? 1.0 : ((num15 + num13) / (hassasiyet / 2.0));
 		int ix;
@@ -377,16 +377,13 @@ public class PipeCalculations
 		objIdentifier.Add(new DrawingObject(2, ix));
 		ix = drwList.Add(new Line(0.0 - hlength - dlength, 0.0, 0.0, 0.0, 1));
 		objIdentifier.Add(new DrawingObject(2, ix));
-		startY = 0.0;
-		startX = 0.0;
-		num5 = 0.0;
 		num6 = 0.0;
 		double num21 = Math.PI * 2.0 * num4;
 		int num22 = (int)num21;
-		double num23 = 0.0;
+		double num23;
 		double num24 = 0.0;
 		double num25 = 0.0;
-		double num26 = 0.0;
+		double num26;
 		num19 = (!(num4 < 100.0)) ? 1.0 : ((0.0 + Math.PI * num + num21 + Math.PI * num) / hassasiyet);
 		for (num5 = 0.0 + Math.PI * num; num5 <= num21 + Math.PI * num; num5 += num19)
 		{
@@ -406,8 +403,6 @@ public class PipeCalculations
 		num26 = num6;
 		startY = 0.0;
 		startX = 0.0;
-		num5 = 0.0;
-		num6 = 0.0;
 		for (num5 = 0.0 + Math.PI * num; num5 <= num21 + Math.PI * num; num5 += num19)
 		{
 			num23 = num4 * Math.Cos((num5 + (num21 + Math.PI * num) / 4.0) / num4) - num;
@@ -438,13 +433,13 @@ public class PipeCalculations
 	{
 		double num = diameterA / 2.0;
 		double num2 = diameterB / 2.0;
-		double num3 = 0.0;
-		double num4 = 0.0;
+		double num3;
+		double num4;
 		double startX = 0.0;
 		double startY = 0.0;
 		double num5 = 0.0174532925;
 		angle = 90.0 - angle;
-		double num6 = 0.0;
+		double num6;
 		double num7 = offset / num;
 		double num8 = Math.Asin(offset / num);
 		double num9 = Math.PI * 2.0 * num / 360.0 * (num8 * 180.0 / Math.PI);
@@ -452,10 +447,10 @@ public class PipeCalculations
 		double num11 = Math.PI * 2.0 * num / 360.0 * (num10 * 180.0 / Math.PI);
 		double num12 = Math.Asin((num2 - offset) / num);
 		double num13 = Math.PI * 2.0 * num / 360.0 * (num12 * 180.0 / Math.PI);
-		double num14 = 0.0;
-		double num15 = 0.0;
+		double num14;
+		double num15;
 		double num16 = Math.PI * num;
-		double num17 = 0.0;
+		double num17;
 		double num18 = num * Math.Atan(num2 / num / Math.Sqrt(1.0 - num2 / num * (num2 / num)));
 		num17 = (!(num2 < 100.0)) ? 1.0 : ((num13 + num11) / hassasiyet);
 		int ix;
@@ -501,16 +496,13 @@ public class PipeCalculations
 		objIdentifier.Add(new DrawingObject(2, ix));
 		ix = drwList.Add(new Line(0.0 - hlength - dlength, 0.0, 0.0, 0.0, 1));
 		objIdentifier.Add(new DrawingObject(2, ix));
-		startY = 0.0;
-		startX = 0.0;
-		num3 = 0.0;
 		num4 = 0.0;
 		double num19 = Math.PI * 2.0 * num2;
 		int num20 = (int)num19;
-		double num21 = 0.0;
+		double num21;
 		double num22 = 0.0;
 		double num23 = 0.0;
-		double num24 = 0.0;
+		double num24;
 		num17 = (!(num2 < 100.0)) ? 1.0 : ((0.0 + Math.PI * offset + num19 + Math.PI * offset) / hassasiyet);
 		for (num3 = 0.0 + Math.PI * offset; num3 <= num19 + Math.PI * offset; num3 += num17)
 		{
@@ -530,8 +522,6 @@ public class PipeCalculations
 		num24 = num4;
 		startY = 0.0;
 		startX = 0.0;
-		num3 = 0.0;
-		num4 = 0.0;
 		for (num3 = 0.0 + Math.PI * offset; num3 <= num19 + Math.PI * offset; num3 += num17)
 		{
 			num21 = num2 * Math.Cos((num3 + (num19 + Math.PI * offset) / 4.0) / num2) - offset;
@@ -591,30 +581,30 @@ public class PipeCalculations
 		double num5 = 90.0 - w2;
 		double num6 = 90.0 - w3;
 		double num7 = 0.0;
-		double num8 = 0.0;
+		double num8;
 		double num9 = 0.0;
-		double num10 = 0.0;
+		double num10;
 		double num11 = 0.0;
-		double num12 = 0.0;
+		double num12;
 		double num13 = 90.0 - w1;
 		double num14 = 90.0 - (w2 - w1);
 		double num15 = 90.0 - (w2 - w1);
 		double num16 = 90.0 - (w3 - w2);
 		double num17 = 90.0 - (w3 - w2);
 		double num18 = 90.0 - w3;
-		double num19 = 0.0;
-		double num20 = 0.0;
-		double num21 = 0.0;
-		double num22 = 0.0;
-		double num23 = 0.0;
+		double num19;
+		double num20;
+		double num21;
+		double num22;
+		double num23;
 		double startX = 0.0;
 		double startY = 0.0;
-		double num24 = 0.0;
-		double num25 = 0.0;
+		double num24;
+		double num25;
 		double num26 = 0.0174532925;
-		double num27 = 0.0;
-		double num28 = 0.0;
-		double num29 = 0.0;
+		double num27;
+		double num28;
+		double num29;
 		double num30 = num * Math.Atan(num3 / num / Math.Sqrt(1.0 - num3 / num * (num3 / num)));
 		num19 = (!(num2 < 100.0)) ? 1.0 : (num30 / 360.0);
 		int ix;
@@ -717,23 +707,20 @@ public class PipeCalculations
 		num24 = 0.0;
 		num25 = 0.0;
 		startX = 0.0;
-		num20 = 0.0;
 		num21 = 0.0;
-		num22 = 0.0;
-		num23 = 0.0;
 		double num31 = 0.0;
 		double num32 = 0.0;
 		double num33 = 0.0;
 		double num34 = 0.0;
 		double num35 = 0.0;
 		double num36 = 0.0;
-		double num37 = 0.0;
-		double num38 = 0.0;
-		double num39 = 0.0;
+		double num37;
+		double num38;
+		double num39;
 		double num40 = Math.PI * 2.0 * num2;
 		int num41 = (int)num40;
-		double num42 = 0.0;
-		double num43 = 0.0;
+		double num42;
+		double num43;
 		num19 = (!(num2 < 100.0)) ? 1.0 : (num40 / 360.0);
 		for (num20 = 0.0; num20 <= num40 / 2.0; num20 += num19)
 		{
@@ -819,7 +806,7 @@ public class PipeCalculations
 		num38 = num9;
 		num39 = num11;
 		double num44 = Math.PI * 2.0 * num3 / num40;
-		double num45 = 0.0;
+		double num45;
 		double num46 = Math.PI * 2.0 * num3;
 		num19 = (!(num2 < 100.0)) ? 1.0 : (num40 / 360.0);
 		for (num20 = 0.0; num20 <= num40 / 2.0; num20 += num19)
@@ -932,36 +919,36 @@ public class PipeCalculations
 		double num10 = 90.0 - B2_Aci;
 		double num11 = 90.0 - B3_Aci;
 		double num12 = 0.0;
-		double num13 = 0.0;
-		double num14 = 0.0;
-		double num15 = 0.0;
-		double num16 = 0.0;
-		double num17 = 0.0;
+		double num13;
+		double num14;
+		double num15;
+		double num16;
+		double num17;
 		double num18 = 90.0 - B1_Aci;
 		double num19 = 90.0 - (B2_Aci - B1_Aci);
 		double num20 = 90.0 - (B2_Aci - B1_Aci);
 		double num21 = 90.0 - (B3_Aci - B2_Aci);
 		double num22 = 90.0 - (B3_Aci - B2_Aci);
 		double num23 = 90.0 - (180.0 - B3_Aci);
-		double num24 = 0.0;
-		double num25 = 0.0;
-		double num26 = 0.0;
-		double num27 = 0.0;
-		double num28 = 0.0;
-		double num29 = 0.0;
-		double num30 = 0.0;
-		double num31 = 0.0;
-		double num32 = 0.0;
-		double num33 = 0.0;
+		double num24;
+		double num25;
+		double num26;
+		double num27;
+		double num28;
+		double num29;
+		double num30;
+		double num31;
+		double num32;
+		double num33;
 		double startX = 0.0;
 		double startY = 0.0;
-		double num34 = 0.0;
-		double num35 = 0.0;
+		double num34;
+		double num35;
 		double num36 = 0.0174532925;
-		double num37 = 0.0;
-		double num38 = 0.0;
-		double num39 = 0.0;
-		double num40 = 0.0;
+		double num37;
+		double num38;
+		double num39;
+		double num40;
 		double num41 = num * Math.Atan(num3 / num / Math.Sqrt(1.0 - num3 / num * (num3 / num)));
 		num37 = num * Math.Sin(0.0 / num);
 		num39 = Math.Sqrt(Math.Abs(num3 * num3 - num37 * num37));
@@ -1085,42 +1072,36 @@ public class PipeCalculations
 		ix = drwList.Add(new Line(0.0 - k1 - num8, 0.0, 0.0, 0.0, 1));
 		objIdentifier.Add(new DrawingObject(2, ix));
 		startY = 0.0;
-		num34 = 0.0;
-		num35 = 0.0;
 		startX = 0.0;
-		num30 = 0.0;
-		num31 = 0.0;
-		num32 = 0.0;
-		num33 = 0.0;
 		double num42 = 0.0;
-		double num43 = 0.0;
-		double num44 = 0.0;
+		double num43;
+		double num44;
 		double num45 = 0.0;
-		double num46 = 0.0;
-		double num47 = 0.0;
-		double num48 = 0.0;
-		double num49 = 0.0;
-		double num50 = 0.0;
-		double num51 = 0.0;
-		double num52 = 0.0;
+		double num46;
+		double num47;
+		double num48;
+		double num49;
+		double num50;
+		double num51;
+		double num52;
 		double num53 = Math.PI * 2.0 * num2;
 		int num54 = (int)num53;
 		double num55 = Math.PI * 2.0 * num3 / num53;
-		double num56 = 0.0;
+		double num56;
 		double num57 = Math.PI * 2.0 * num2;
 		double num58 = Math.PI * 2.0 * num4;
 		double num59 = Math.PI * 2.0 * num6;
 		double num60 = Math.PI * 2.0 * num5;
 		double num61 = Math.PI * 2.0 * num6;
 		double num62 = Math.PI * 2.0 * num7 / num61;
-		double num63 = 0.0;
-		double num64 = 0.0;
-		double num65 = 0.0;
-		double num66 = 0.0;
-		double num67 = 0.0;
-		double num68 = 0.0;
+		double num63;
+		double num64;
+		double num65;
+		double num66;
+		double num67;
+		double num68;
 		double num69 = (num57 / 2.0 - num58 / 2.0) / 2.0;
-		double num70 = 0.0;
+		double num70;
 		double num71 = A_Diamater / 2.0;
 		double num72 = B1_Diameter / 2.0;
 		num53 = 2.0 * num72 * Math.PI;
@@ -1155,7 +1136,7 @@ public class PipeCalculations
 		double num84 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(Math.Abs(1.0 - num79 / num78 * (num79 / num78))));
 		num83 = num53 / 4.0;
 		double num85 = num53 / 4.0 * 3.0;
-		int num86 = 3;
+		int num86;
 		num70 = 0.0 - num41;
 		double num87 = 0.0 - num84;
 		for (num30 = 0.0; num30 <= num53; num30 += num40)
@@ -1242,7 +1223,6 @@ public class PipeCalculations
 					if (num12 <= num13)
 					{
 						num12 = num13;
-						num86 = 2;
 					}
 					num70 += num40;
 				}
@@ -1287,7 +1267,6 @@ public class PipeCalculations
 			{
 				ix = drwList2.Add(new Line(startY, startX, 0.0 - num12 + num42, num30, 2));
 				objIdentifier2.Add(new DrawingObject(2, ix));
-				num86 = 3;
 			}
 			startX = num30;
 			startY = 0.0 - num12 + num42;
@@ -1333,7 +1312,6 @@ public class PipeCalculations
 		num85 = num53 / 4.0 * 3.0;
 		num70 = 0.0 - num41;
 		num87 = 0.0 - num84;
-		num86 = 3;
 		for (num30 = 0.0; num30 <= num53; num30 += num40)
 		{
 			num51 = num72 * Math.Cos(num30 / num72);
@@ -1418,7 +1396,6 @@ public class PipeCalculations
 					if (num12 <= num13)
 					{
 						num12 = num13;
-						num86 = 2;
 					}
 					num70 += num40;
 				}
@@ -1463,7 +1440,6 @@ public class PipeCalculations
 			{
 				ix = drwList3.Add(new Line(startY, startX, 0.0 - num12 + num42, num30, 3));
 				objIdentifier3.Add(new DrawingObject(2, ix));
-				num86 = 3;
 			}
 			startX = num30;
 			startY = 0.0 - num12 + num42;
@@ -1593,7 +1569,6 @@ public class PipeCalculations
 					if (num12 <= num13)
 					{
 						num12 = num13;
-						num86 = 2;
 					}
 					num70 += num40;
 				}
@@ -1607,7 +1582,6 @@ public class PipeCalculations
 				if (num12 <= num13)
 				{
 					num12 = num13;
-					num86 = 2;
 				}
 			}
 			if (B3_Diameter > B1_Diameter)
@@ -1620,7 +1594,6 @@ public class PipeCalculations
 					if (num12 <= num13)
 					{
 						num12 = num13;
-						num86 = 4;
 					}
 					num87 += num40;
 				}
@@ -1634,14 +1607,12 @@ public class PipeCalculations
 				if (num12 <= num15)
 				{
 					num12 = num15;
-					num86 = 4;
 				}
 			}
 			if (num30 != 0.0)
 			{
 				ix = drwList4.Add(new Line(startY, startX, 0.0 - num12 + num42, num30, 4));
 				objIdentifier4.Add(new DrawingObject(2, ix));
-				num86 = 3;
 			}
 			startX = num30;
 			startY = 0.0 - num12 + num42;
@@ -1657,27 +1628,27 @@ public class PipeCalculations
 	public void ExpertPipesCalculate(double diameterA, double hlength, ArrayList PipesArray, ArrayList[] drwList, ArrayList[] objIdentifier)
 	{
 		double num = diameterA / 2.0;
-		double num2 = 0.0;
-		double num3 = 0.0;
-		double num4 = 0.0;
-		double num5 = 0.0;
-		double num6 = 0.0;
-		double num7 = 0.0;
-		double num8 = 0.0;
+		double num2;
+		double num3;
+		double num4;
+		double num5;
+		double num6;
+		double num7;
+		double num8;
 		double startX = 0.0;
 		double startY = 0.0;
 		double num9 = 0.0;
-		int num10 = 0;
+		int num10;
 		int num11 = 0;
 		int num12 = 0;
 		double num13 = 0.0174532925;
-		double num14 = 0.0;
+		double num14;
 		double num15 = Math.PI * num;
-		double num16 = 0.0;
-		double num17 = 0.0;
-		double num18 = 0.0;
+		double num16;
+		double num17;
+		double num18;
 		double num19 = Math.PI * num;
-		double num20 = 0.0;
+		double num20;
 		for (int i = 0; i <= 0; i++)
 		{
 			ExpertPipes expertPipes = (ExpertPipes)PipesArray[i];
@@ -1860,16 +1831,13 @@ public class PipeCalculations
 			objIdentifier[0].Add(new DrawingObject(2, num10));
 			num10 = drwList[0].Add(new Line(0.0 - hlength, 0.0, 0.0, 0.0, 1));
 			objIdentifier[0].Add(new DrawingObject(2, num10));
-			startY = 0.0;
-			startX = 0.0;
-			num5 = 0.0;
 			num6 = 0.0;
 			double num22 = (int)(Math.PI * 2.0 * num2);
 			int num23 = (int)num22;
-			double num24 = 0.0;
+			double num24;
 			double num25 = 0.0;
-			double num26 = 0.0;
-			double num27 = 0.0;
+			double num26;
+			double num27;
 			for (num5 = 0.0; num5 <= num22; num5++)
 			{
 				num24 = num2 * Math.Cos(num5 / num2);
@@ -1888,8 +1856,6 @@ public class PipeCalculations
 			num27 = num6;
 			startY = 0.0;
 			startX = 0.0;
-			num5 = 0.0;
-			num6 = 0.0;
 			for (num5 = 0.0; num5 <= num22; num5++)
 			{
 				num24 = num2 * Math.Cos(num5 / num2);
@@ -1931,38 +1897,38 @@ public class PipeCalculations
 		double num9 = 90.0 - B1_Aci;
 		double num10 = 90.0 - B2_Aci;
 		double num11 = 90.0 - B3_Aci;
-		double num12 = 0.0;
-		double num13 = 0.0;
-		double num14 = 0.0;
-		double num15 = 0.0;
-		double num16 = 0.0;
-		double num17 = 0.0;
+		double num12;
+		double num13;
+		double num14;
+		double num15;
+		double num16;
+		double num17;
 		double num18 = 90.0 - B1_Aci;
 		double num19 = 90.0 - (B2_Aci - B1_Aci);
 		double num20 = 90.0 - (B2_Aci - B1_Aci);
 		double num21 = 90.0 - (B3_Aci - B2_Aci);
 		double num22 = 90.0 - (B3_Aci - B2_Aci);
 		double num23 = 90.0 - (180.0 - B3_Aci);
-		double num24 = 0.0;
-		double num25 = 0.0;
-		double num26 = 0.0;
-		double num27 = 0.0;
-		double num28 = 0.0;
-		double num29 = 0.0;
-		double num30 = 0.0;
-		double num31 = 0.0;
-		double num32 = 0.0;
-		double num33 = 0.0;
+		double num24;
+		double num25;
+		double num26;
+		double num27;
+		double num28;
+		double num29;
+		double num30;
+		double num31;
+		double num32;
+		double num33;
 		double startX = 0.0;
 		double startY = 0.0;
-		double num34 = 0.0;
-		double num35 = 0.0;
+		double num34;
+		double num35;
 		double num36 = 0.0174532925;
-		double num37 = 0.0;
-		double num38 = 0.0;
-		double num39 = 0.0;
-		double num40 = 0.0;
-		double num41 = 0.0;
+		double num37;
+		double num38;
+		double num39;
+		double num40;
+		double num41;
 		int ix;
 		if (B1_Diameter > 0.0)
 		{
@@ -2098,42 +2064,37 @@ public class PipeCalculations
 		ix = drwList.Add(new Line(0.0 - k1 - num8, 0.0, 0.0, 0.0, 1));
 		objIdentifier.Add(new DrawingObject(2, ix));
 		startY = 0.0;
-		num34 = 0.0;
-		num35 = 0.0;
 		startX = 0.0;
-		num30 = 0.0;
 		num31 = 0.0;
-		num32 = 0.0;
-		num33 = 0.0;
-		double num42 = 0.0;
-		double num43 = 0.0;
-		double num44 = 0.0;
-		double num45 = 0.0;
-		double num46 = 0.0;
-		double num47 = 0.0;
-		double num48 = 0.0;
-		double num49 = 0.0;
-		double num50 = 0.0;
-		double num51 = 0.0;
-		double num52 = 0.0;
+		double num42;
+		double num43;
+		double num44;
+		double num45;
+		double num46;
+		double num47;
+		double num48;
+		double num49;
+		double num50;
+		double num51;
+		double num52;
 		double num53 = Math.PI * 2.0 * num2;
 		int num54 = (int)num53;
 		double num55 = Math.PI * 2.0 * num3 / num53;
-		double num56 = 0.0;
+		double num56;
 		double num57 = Math.PI * 2.0 * num2;
 		double num58 = Math.PI * 2.0 * num4;
 		double num59 = Math.PI * 2.0 * num6;
 		double num60 = Math.PI * 2.0 * num5;
 		double num61 = Math.PI * 2.0 * num6;
 		double num62 = Math.PI * 2.0 * num7 / num61;
-		double num63 = 0.0;
-		double num64 = 0.0;
-		double num65 = 0.0;
-		double num66 = 0.0;
-		double num67 = 0.0;
-		double num68 = 0.0;
+		double num63;
+		double num64;
+		double num65;
+		double num66;
+		double num67;
+		double num68;
 		double num69 = (num57 / 2.0 - num58 / 2.0) / 2.0;
-		double num70 = 0.0;
+		double num70;
 		double num71 = A_Diamater / 2.0;
 		double num72 = B1_Diameter / 2.0;
 		double num73 = 0.0;
@@ -2171,7 +2132,7 @@ public class PipeCalculations
 		double[] array5 = new double[722];
 		double[] array6 = new double[722];
 		int num84 = 0;
-		double num85 = 0.0;
+		double num85;
 		num30 = 0.0;
 		if (B1_Diameter > 0.0)
 		{
@@ -2446,8 +2407,6 @@ public class PipeCalculations
 			num82 = (num53 / 2.0 - num81 / 2.0) / 2.0;
 			num83 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(Math.Abs(1.0 - num79 / num78 * (num79 / num78))));
 			num84 = 0;
-			num85 = 0.0;
-			num30 = 0.0;
 			for (num30 = 0.0; num30 < (double)array.Length; num30++)
 			{
 				array[num84] = array2[num84] = array3[num84] = 0.0;
@@ -2720,8 +2679,6 @@ public class PipeCalculations
 		num81 = 2.0 * num79 * Math.PI;
 		num82 = (num53 / 2.0 - num81 / 2.0) / 2.0;
 		num84 = 0;
-		num85 = 0.0;
-		num30 = 0.0;
 		for (num30 = 0.0; num30 < (double)array.Length; num30++)
 		{
 			array[num84] = array2[num84] = array3[num84] = 0.0;
@@ -2972,41 +2929,41 @@ public class PipeCalculations
 		double num6 = B3_Diameter / 2.0 - B3_Thick;
 		double num7 = B3_Diameter / 2.0;
 		double num8 = A_Length - k1;
-		double num9 = 0.0;
+		double num9;
 		double num10 = 90.0 - B1_Aci;
 		double num11 = 90.0 - B2_Aci;
 		double num12 = 90.0 - B3_Aci;
 		double num13 = 0.0;
-		double num14 = 0.0;
-		double num15 = 0.0;
-		double num16 = 0.0;
-		double num17 = 0.0;
-		double num18 = 0.0;
+		double num14;
+		double num15;
+		double num16;
+		double num17;
+		double num18;
 		double num19 = 90.0 - B1_Aci;
 		double num20 = 90.0 - (B2_Aci - B1_Aci);
 		double num21 = 90.0 - (B2_Aci - B1_Aci);
 		double num22 = 90.0 - (B3_Aci - B2_Aci);
 		double num23 = 90.0 - (B3_Aci - B2_Aci);
 		double num24 = 90.0 - (180.0 - B3_Aci);
-		double num25 = 0.0;
-		double num26 = 0.0;
-		double num27 = 0.0;
-		double num28 = 0.0;
-		double num29 = 0.0;
-		double num30 = 0.0;
-		double num31 = 0.0;
-		double num32 = 0.0;
-		double num33 = 0.0;
-		double num34 = 0.0;
+		double num25;
+		double num26;
+		double num27;
+		double num28;
+		double num29;
+		double num30;
+		double num31;
+		double num32;
+		double num33;
+		double num34;
 		double startX = 0.0;
 		double startY = 0.0;
-		double num35 = 0.0;
-		double num36 = 0.0;
+		double num35;
+		double num36;
 		double num37 = 0.0174532925;
-		double num38 = 0.0;
-		double num39 = 0.0;
-		double num40 = 0.0;
-		double num41 = 0.0;
+		double num38;
+		double num39;
+		double num40;
+		double num41;
 		double num42 = num * Math.Atan(num3 / num / Math.Sqrt(1.0 - num3 / num * (num3 / num)));
 		num38 = num * Math.Sin(0.0 / num);
 		num40 = Math.Sqrt(Math.Abs(num3 * num3 - num38 * num38));
@@ -3130,42 +3087,36 @@ public class PipeCalculations
 		ix = drwList.Add(new Line(0.0 - k1 - num8, 0.0, 0.0, 0.0, 1));
 		objIdentifier.Add(new DrawingObject(2, ix));
 		startY = 0.0;
-		num35 = 0.0;
-		num36 = 0.0;
 		startX = 0.0;
-		num31 = 0.0;
-		num32 = 0.0;
-		num33 = 0.0;
-		num34 = 0.0;
 		double num43 = 0.0;
-		double num44 = 0.0;
-		double num45 = 0.0;
+		double num44;
+		double num45;
 		double num46 = 0.0;
-		double num47 = 0.0;
-		double num48 = 0.0;
-		double num49 = 0.0;
-		double num50 = 0.0;
-		double num51 = 0.0;
-		double num52 = 0.0;
-		double num53 = 0.0;
+		double num47;
+		double num48;
+		double num49;
+		double num50;
+		double num51;
+		double num52;
+		double num53;
 		double num54 = Math.PI * 2.0 * num2;
 		int num55 = (int)num54;
 		double num56 = Math.PI * 2.0 * num3 / num54;
-		double num57 = 0.0;
+		double num57;
 		double num58 = Math.PI * 2.0 * num2;
 		double num59 = Math.PI * 2.0 * num4;
 		double num60 = Math.PI * 2.0 * num6;
 		double num61 = Math.PI * 2.0 * num5;
 		double num62 = Math.PI * 2.0 * num6;
 		double num63 = Math.PI * 2.0 * num7 / num62;
-		double num64 = 0.0;
-		double num65 = 0.0;
-		double num66 = 0.0;
-		double num67 = 0.0;
-		double num68 = 0.0;
-		double num69 = 0.0;
+		double num64;
+		double num65;
+		double num66;
+		double num67;
+		double num68;
+		double num69;
 		double num70 = (num58 / 2.0 - num59 / 2.0) / 2.0;
-		double num71 = 0.0;
+		double num71;
 		double num72 = digerCap / 2.0;
 		double num73 = A_Diamater / 2.0;
 		double num74 = B1_Diameter / 2.0;
@@ -3202,7 +3153,7 @@ public class PipeCalculations
 		double num87 = num81 * Math.Atan(num82 / num81 / Math.Sqrt(Math.Abs(1.0 - num82 / num81 * (num82 / num81))));
 		num86 = num54 / 4.0;
 		double num88 = num54 / 4.0 * 3.0;
-		int num89 = 3;
+		int num89;
 		num71 = 0.0 - num42;
 		double num90 = 0.0 - num87;
 		for (num31 = 0.0; num31 <= num54; num31 += num41)
@@ -3289,7 +3240,6 @@ public class PipeCalculations
 					if (num13 <= num14)
 					{
 						num13 = num14;
-						num89 = 2;
 					}
 					num71 += num41;
 				}
@@ -3334,13 +3284,12 @@ public class PipeCalculations
 			{
 				ix = drwList2.Add(new Line(startY, startX, 0.0 - num13 + num43, num31, 2));
 				objIdentifier2.Add(new DrawingObject(2, ix));
-				num89 = 3;
 			}
 			startX = num31;
 			startY = 0.0 - num13 + num43;
 		}
 		double num91 = 0.0;
-		double num92 = 0.0;
+		double num92;
 		for (num31 = 0.0; num31 <= num54; num31 += num41)
 		{
 			num52 = num74 * Math.Cos(num31 / num74);
@@ -3351,7 +3300,6 @@ public class PipeCalculations
 			{
 				ix = drwList2.Add(new Line(startY, startX, num13 - B1_Length + num43, num31, 2));
 				objIdentifier2.Add(new DrawingObject(2, ix));
-				num89 = 3;
 			}
 			else
 			{
@@ -3401,7 +3349,6 @@ public class PipeCalculations
 		num88 = num54 / 4.0 * 3.0;
 		num71 = 0.0 - num42;
 		num90 = 0.0 - num87;
-		num89 = 3;
 		for (num31 = 0.0; num31 <= num54; num31 += num41)
 		{
 			num52 = num74 * Math.Cos(num31 / num74);
@@ -3486,7 +3433,6 @@ public class PipeCalculations
 					if (num13 <= num14)
 					{
 						num13 = num14;
-						num89 = 2;
 					}
 					num71 += num41;
 				}
@@ -3531,13 +3477,11 @@ public class PipeCalculations
 			{
 				ix = drwList3.Add(new Line(startY, startX, 0.0 - num13 + num43, num31, 3));
 				objIdentifier3.Add(new DrawingObject(2, ix));
-				num89 = 3;
 			}
 			startX = num31;
 			startY = 0.0 - num13 + num43;
 		}
 		num91 = 0.0;
-		num92 = 0.0;
 		for (num31 = 0.0; num31 <= num54; num31 += num41)
 		{
 			num52 = num74 * Math.Cos(num31 / num74);
@@ -3548,7 +3492,6 @@ public class PipeCalculations
 			{
 				ix = drwList3.Add(new Line(startY, startX, num13 - B2_Length + num43, num31, 3));
 				objIdentifier3.Add(new DrawingObject(2, ix));
-				num89 = 3;
 			}
 			else
 			{
@@ -3682,7 +3625,6 @@ public class PipeCalculations
 					if (num13 <= num14)
 					{
 						num13 = num14;
-						num89 = 2;
 					}
 					num71 += num41;
 				}
@@ -3696,7 +3638,6 @@ public class PipeCalculations
 				if (num13 <= num14)
 				{
 					num13 = num14;
-					num89 = 2;
 				}
 			}
 			if (B3_Diameter > B1_Diameter)
@@ -3709,7 +3650,6 @@ public class PipeCalculations
 					if (num13 <= num14)
 					{
 						num13 = num14;
-						num89 = 4;
 					}
 					num90 += num41;
 				}
@@ -3723,20 +3663,17 @@ public class PipeCalculations
 				if (num13 <= num16)
 				{
 					num13 = num16;
-					num89 = 4;
 				}
 			}
 			if (num31 != 0.0)
 			{
 				ix = drwList4.Add(new Line(startY, startX, 0.0 - num13 + num43, num31, 4));
 				objIdentifier4.Add(new DrawingObject(2, ix));
-				num89 = 3;
 			}
 			startX = num31;
 			startY = 0.0 - num13 + num43;
 		}
 		num91 = 0.0;
-		num92 = 0.0;
 		for (num31 = 0.0; num31 <= num54; num31 += num41)
 		{
 			num52 = num74 * Math.Cos(num31 / num74);
@@ -3747,7 +3684,6 @@ public class PipeCalculations
 			{
 				ix = drwList4.Add(new Line(startY, startX, num13 - B3_Length + num43, num31, 4));
 				objIdentifier4.Add(new DrawingObject(2, ix));
-				num89 = 3;
 			}
 			else
 			{
@@ -3773,41 +3709,41 @@ public class PipeCalculations
 		double num6 = B3_Diameter / 2.0 - B3_Thick;
 		double num7 = B3_Diameter / 2.0;
 		double num8 = A_Length - k1;
-		double num9 = 0.0;
+		double num9;
 		double num10 = 90.0 - B1_Aci;
 		double num11 = 90.0 - B2_Aci;
 		double num12 = 90.0 - B3_Aci;
 		double num13 = 0.0;
-		double num14 = 0.0;
-		double num15 = 0.0;
-		double num16 = 0.0;
-		double num17 = 0.0;
-		double num18 = 0.0;
+		double num14;
+		double num15;
+		double num16;
+		double num17;
+		double num18;
 		double num19 = 90.0 - B1_Aci;
 		double num20 = 90.0 - (B2_Aci - B1_Aci);
 		double num21 = 90.0 - (B2_Aci - B1_Aci);
 		double num22 = 90.0 - (B3_Aci - B2_Aci);
 		double num23 = 90.0 - (B3_Aci - B2_Aci);
 		double num24 = 90.0 - (180.0 - B3_Aci);
-		double num25 = 0.0;
-		double num26 = 0.0;
-		double num27 = 0.0;
-		double num28 = 0.0;
-		double num29 = 0.0;
-		double num30 = 0.0;
-		double num31 = 0.0;
-		double num32 = 0.0;
-		double num33 = 0.0;
-		double num34 = 0.0;
+		double num25;
+		double num26;
+		double num27;
+		double num28;
+		double num29;
+		double num30;
+		double num31;
+		double num32;
+		double num33;
+		double num34;
 		double startX = 0.0;
 		double startY = 0.0;
-		double num35 = 0.0;
-		double num36 = 0.0;
+		double num35;
+		double num36;
 		double num37 = 0.0174532925;
-		double num38 = 0.0;
-		double num39 = 0.0;
-		double num40 = 0.0;
-		double num41 = 0.0;
+		double num38;
+		double num39;
+		double num40;
+		double num41;
 		double num42 = num * Math.Atan(num3 / num / Math.Sqrt(1.0 - num3 / num * (num3 / num)));
 		num38 = num * Math.Sin(0.0 / num);
 		num40 = Math.Sqrt(Math.Abs(num3 * num3 - num38 * num38));
@@ -3931,42 +3867,36 @@ public class PipeCalculations
 		ix = drwList.Add(new Line(0.0 - k1 - num8, 0.0, 0.0, 0.0, 1));
 		objIdentifier.Add(new DrawingObject(2, ix));
 		startY = 0.0;
-		num35 = 0.0;
-		num36 = 0.0;
 		startX = 0.0;
-		num31 = 0.0;
-		num32 = 0.0;
-		num33 = 0.0;
-		num34 = 0.0;
 		double num43 = 0.0;
-		double num44 = 0.0;
-		double num45 = 0.0;
+		double num44;
+		double num45;
 		double num46 = 0.0;
-		double num47 = 0.0;
-		double num48 = 0.0;
-		double num49 = 0.0;
-		double num50 = 0.0;
-		double num51 = 0.0;
-		double num52 = 0.0;
-		double num53 = 0.0;
+		double num47;
+		double num48;
+		double num49;
+		double num50;
+		double num51;
+		double num52;
+		double num53;
 		double num54 = Math.PI * 2.0 * num2;
 		int num55 = (int)num54;
 		double num56 = Math.PI * 2.0 * num3 / num54;
-		double num57 = 0.0;
+		double num57;
 		double num58 = Math.PI * 2.0 * num2;
 		double num59 = Math.PI * 2.0 * num4;
 		double num60 = Math.PI * 2.0 * num6;
 		double num61 = Math.PI * 2.0 * num5;
 		double num62 = Math.PI * 2.0 * num6;
 		double num63 = Math.PI * 2.0 * num7 / num62;
-		double num64 = 0.0;
-		double num65 = 0.0;
-		double num66 = 0.0;
-		double num67 = 0.0;
-		double num68 = 0.0;
-		double num69 = 0.0;
+		double num64;
+		double num65;
+		double num66;
+		double num67;
+		double num68;
+		double num69;
 		double num70 = (num58 / 2.0 - num59 / 2.0) / 2.0;
-		double num71 = 0.0;
+		double num71;
 		double num72 = digerCap / 2.0;
 		double num73 = A_Diamater / 2.0;
 		double num74 = B1_Diameter / 2.0;
@@ -4003,7 +3933,7 @@ public class PipeCalculations
 		double num87 = num81 * Math.Atan(num82 / num81 / Math.Sqrt(Math.Abs(1.0 - num82 / num81 * (num82 / num81))));
 		num86 = num54 / 4.0;
 		double num88 = num54 / 4.0 * 3.0;
-		int num89 = 3;
+		int num89;
 		num71 = 0.0 - num42;
 		double num90 = 0.0 - num87;
 		for (num31 = 0.0; num31 <= num54; num31 += num41)
@@ -4090,7 +4020,6 @@ public class PipeCalculations
 					if (num13 <= num14)
 					{
 						num13 = num14;
-						num89 = 2;
 					}
 					num71 += num41;
 				}
@@ -4135,14 +4064,13 @@ public class PipeCalculations
 			{
 				ix = drwList2.Add(new Line(startY, startX, 0.0 - num13 + num43, num31, 2));
 				objIdentifier2.Add(new DrawingObject(2, ix));
-				num89 = 3;
 			}
 			startX = num31;
 			startY = 0.0 - num13 + num43;
 		}
 		double num91 = 0.0;
-		double num92 = 0.0;
-		double num93 = 0.0;
+		double num92;
+		double num93;
 		num86 = Math.PI * 2.0 * num74 / 360.0;
 		num69 = 0.0;
 		for (num31 = 90.0; num31 <= 450.0; num31 += 10.0)
@@ -4203,7 +4131,6 @@ public class PipeCalculations
 		num88 = num54 / 4.0 * 3.0;
 		num71 = 0.0 - num42;
 		num90 = 0.0 - num87;
-		num89 = 3;
 		for (num31 = 0.0; num31 <= num54; num31 += num41)
 		{
 			num52 = num74 * Math.Cos(num31 / num74);
@@ -4288,7 +4215,6 @@ public class PipeCalculations
 					if (num13 <= num14)
 					{
 						num13 = num14;
-						num89 = 2;
 					}
 					num71 += num41;
 				}
@@ -4333,14 +4259,11 @@ public class PipeCalculations
 			{
 				ix = drwList3.Add(new Line(startY, startX, 0.0 - num13 + num43, num31, 3));
 				objIdentifier3.Add(new DrawingObject(2, ix));
-				num89 = 3;
 			}
 			startX = num31;
 			startY = 0.0 - num13 + num43;
 		}
 		num91 = 0.0;
-		num92 = 0.0;
-		num93 = 0.0;
 		num86 = Math.PI * 2.0 * num74 / 360.0;
 		num69 = 0.0;
 		for (num31 = 90.0; num31 <= 450.0; num31 += 10.0)
@@ -4485,7 +4408,6 @@ public class PipeCalculations
 					if (num13 <= num14)
 					{
 						num13 = num14;
-						num89 = 2;
 					}
 					num71 += num41;
 				}
@@ -4499,7 +4421,6 @@ public class PipeCalculations
 				if (num13 <= num14)
 				{
 					num13 = num14;
-					num89 = 2;
 				}
 			}
 			if (B3_Diameter > B1_Diameter)
@@ -4512,7 +4433,6 @@ public class PipeCalculations
 					if (num13 <= num14)
 					{
 						num13 = num14;
-						num89 = 4;
 					}
 					num90 += num41;
 				}
@@ -4526,21 +4446,17 @@ public class PipeCalculations
 				if (num13 <= num16)
 				{
 					num13 = num16;
-					num89 = 4;
 				}
 			}
 			if (num31 != 0.0)
 			{
 				ix = drwList4.Add(new Line(startY, startX, 0.0 - num13 + num43, num31, 4));
 				objIdentifier4.Add(new DrawingObject(2, ix));
-				num89 = 3;
 			}
 			startX = num31;
 			startY = 0.0 - num13 + num43;
 		}
 		num91 = 0.0;
-		num92 = 0.0;
-		num93 = 0.0;
 		num86 = Math.PI * 2.0 * num74 / 360.0;
 		num69 = 0.0;
 		for (num31 = 90.0; num31 <= 450.0; num31 += 10.0)

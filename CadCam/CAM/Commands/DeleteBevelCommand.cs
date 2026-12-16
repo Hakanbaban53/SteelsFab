@@ -972,7 +972,7 @@ public class DeleteBevelCommand : BaseCommand
 
 	private bool method_16(CAMShapeTool camshapeTool_0, int int_2, CamCanvas wpfcamCanvas_0)
 	{
-		CloseShapeTool closeShapeTool = null;
+		CloseShapeTool closeShapeTool;
 		try
 		{
 			Dictionary<CloseShapeTool, List<string>> dictionary = new Dictionary<CloseShapeTool, List<string>>();

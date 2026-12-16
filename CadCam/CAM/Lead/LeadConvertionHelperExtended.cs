@@ -2785,7 +2785,7 @@ public class LeadConvertionHelperExtended
 		}
 		UnitPoint unitPoint_ = LineHelper.LineMidpoint(unitPoint, unitPoint2);
 		UnitPoint c = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(num5), num4, bool_0: false);
-		ArcTool arcTool = null;
+		ArcTool arcTool;
 		if (bool_0)
 		{
 			return ArcTool.GetArc(new ArcParameter(c, double_2, unitPoint2, unitPoint, CommonEnums.eArc3PDirection.kCCW));

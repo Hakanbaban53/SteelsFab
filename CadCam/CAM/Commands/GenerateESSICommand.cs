@@ -1230,8 +1230,8 @@ public class GenerateESSICommand : BaseCommand
 					}
 					string empty3 = string.Empty;
 					UnitPoint unitPoint_11 = leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LiPointOnShape : leadPoint2.LiloPointOnShape;
-					double num3 = 0.0;
-					double num4 = 0.0;
+					double num3;
+					double num4;
 					double_5 = leadPoint2.LeadInObject.ShapeParam.Bevel.CAxisStartAngle;
 					double double_9 = leadPoint2.LeadInObject.ShapeParam.Bevel.CAxisEndAngle;
 					if (leadPoint2.CuttingDirection == CommonEnums.eRotationDirection.CCW)
@@ -1408,7 +1408,6 @@ public class GenerateESSICommand : BaseCommand
 									stringBuilder_2.AppendLine(smethod_6(curveTool2.CurveParam.StartPoint, ref unitPoint, ref double_, ref double_2) + empty2);
 									if (flag5)
 									{
-										flag5 = false;
 										stringBuilder_2.AppendLine(value5);
 									}
 									if (!string.IsNullOrEmpty(value8) && configuration.BevelSetting.HeightControl)
@@ -1525,7 +1524,6 @@ public class GenerateESSICommand : BaseCommand
 									stringBuilder_2.AppendLine(smethod_6(arcTool2.ArcParam.StartPoint, ref unitPoint, ref double_, ref double_2) + empty2);
 									if (flag5)
 									{
-										flag5 = false;
 										stringBuilder_.AppendLine(value5);
 									}
 									if (!string.IsNullOrEmpty(value8) && configuration.BevelSetting.HeightControl)
@@ -1809,8 +1807,8 @@ public class GenerateESSICommand : BaseCommand
 				}
 				string empty4 = string.Empty;
 				UnitPoint unitPoint_19 = leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LiPointOnShape : leadPoint2.LiloPointOnShape;
-				double num6 = 0.0;
-				double num7 = 0.0;
+				double num6;
+				double num7;
 				double_5 = leadPoint2.LeadInObject.ShapeParam.Bevel.CAxisStartAngle;
 				double double_10 = leadPoint2.LeadInObject.ShapeParam.Bevel.CAxisEndAngle;
 				if (leadPoint2.CuttingDirection == CommonEnums.eRotationDirection.CCW)
@@ -1861,7 +1859,7 @@ public class GenerateESSICommand : BaseCommand
 					stringBuilder_2.AppendLine(smethod_6(leadPoint2.LeadInPoint, ref unitPoint, ref double_, ref double_2) + empty2);
 				}
 				List<IDrawObject> drawObjects2 = leadPoint2.DrawObjects;
-				bool flag7 = false;
+				bool flag7;
 				bool bool_2 = true;
 				List<IDrawObject> middleLoopObjects2 = LoopHelper.GetMiddleLoopObjects(drawObjects2);
 				if (middleLoopObjects2.IsNullOrEmpty())
@@ -1942,7 +1940,6 @@ public class GenerateESSICommand : BaseCommand
 								stringBuilder_2.AppendLine(smethod_6(curveTool3.CurveParam.StartPoint, ref unitPoint, ref double_, ref double_2) + empty2);
 								if (flag7)
 								{
-									flag7 = false;
 									stringBuilder_2.AppendLine(value5);
 								}
 								if (!string.IsNullOrEmpty(value10) && configuration.BevelSetting.HeightControl)
@@ -1966,7 +1963,6 @@ public class GenerateESSICommand : BaseCommand
 						stringBuilder_2.AppendLine(smethod_6(curveTool3.CurveParam.EndPoint, ref unitPoint, ref double_, ref double_2) + smethod_5(curveTool3.CurveParam.CenterPoint, ref unitPoint_23) + ((curveTool3.CurveParam.Direction == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
 						if (flag7)
 						{
-							flag7 = false;
 							stringBuilder_2.AppendLine(value5);
 						}
 						continue;
@@ -2019,7 +2015,6 @@ public class GenerateESSICommand : BaseCommand
 								stringBuilder_2.AppendLine(smethod_6(arcTool3.ArcParam.StartPoint, ref unitPoint, ref double_, ref double_2) + empty2);
 								if (flag7)
 								{
-									flag7 = false;
 									stringBuilder_2.AppendLine(value5);
 								}
 								if (!string.IsNullOrEmpty(value10) && configuration.BevelSetting.HeightControl)
@@ -2043,7 +2038,6 @@ public class GenerateESSICommand : BaseCommand
 						stringBuilder_2.AppendLine(smethod_6(arcTool3.ArcParam.EndPoint, ref unitPoint, ref double_, ref double_2) + smethod_5(arcTool3.ArcParam.CenterPoint, ref unitPoint_22) + ((arcTool3.ArcParam.Direction == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
 						if (flag7)
 						{
-							flag7 = false;
 							stringBuilder_2.AppendLine(value5);
 						}
 						continue;
@@ -2068,7 +2062,6 @@ public class GenerateESSICommand : BaseCommand
 							stringBuilder_2.AppendLine(smethod_6(polylinePoints4[num9], ref unitPoint, ref double_, ref double_2) + empty2);
 							if (flag7)
 							{
-								flag7 = false;
 								stringBuilder_2.AppendLine(value5);
 							}
 						}
@@ -2084,7 +2077,6 @@ public class GenerateESSICommand : BaseCommand
 							stringBuilder_2.AppendLine(smethod_6(polylinePoints4[num9], ref unitPoint, ref double_, ref double_2) + empty2);
 							if (flag7)
 							{
-								flag7 = false;
 								stringBuilder_2.AppendLine(value5);
 							}
 						}
@@ -2105,7 +2097,6 @@ public class GenerateESSICommand : BaseCommand
 						stringBuilder_2.AppendLine(smethod_6(polylinePoints4[polylinePoints4.Length - 1], ref unitPoint, ref double_, ref double_2) + empty2);
 						if (flag7)
 						{
-							flag7 = false;
 							stringBuilder_2.AppendLine(value5);
 						}
 					}
@@ -2588,7 +2579,7 @@ public class GenerateESSICommand : BaseCommand
 			double num = (bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle;
 			if (bevel != null && num != 0.0)
 			{
-				double num2 = 0.0;
+				double num2;
 				if (idrawObject_0 is CircleTool)
 				{
 					num2 = double_1;
@@ -2640,7 +2631,7 @@ public class GenerateESSICommand : BaseCommand
 			double num = (bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle;
 			if (bevel != null && num != 0.0)
 			{
-				double num2 = 0.0;
+				double num2;
 				if (idrawObject_0 is CircleTool)
 				{
 					num2 = double_0;
@@ -2676,7 +2667,7 @@ public class GenerateESSICommand : BaseCommand
 			double num = (bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle;
 			if (bevel != null && num != 0.0)
 			{
-				double num2 = 0.0;
+				double num2;
 				if (idrawObject_0 is CircleTool)
 				{
 					num2 = double_0 + 360.0;
@@ -2823,7 +2814,7 @@ public class GenerateESSICommand : BaseCommand
 			double num2 = (bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle;
 			if (bevel != null && num2 != 0.0)
 			{
-				double num3 = 0.0;
+				double num3;
 				if (idrawObject_0 is CircleTool)
 				{
 					num3 = double_0;
@@ -2872,7 +2863,7 @@ public class GenerateESSICommand : BaseCommand
 			double num2 = (bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle;
 			if (bevel != null && num2 != 0.0)
 			{
-				double num3 = 0.0;
+				double num3;
 				if (idrawObject_0 is CircleTool)
 				{
 					num3 = double_1;

@@ -388,7 +388,7 @@ public class ShapeFinder
 		IDrawObject idrawObject_ = null;
 		double double_ = 0.0;
 		int int_ = -1;
-		CAMShapeTool cAMShapeTool = null;
+		CAMShapeTool cAMShapeTool;
 		UnitPoint pointOnShapeBorder = camshapeTool_0.GetPointOnShapeBorder(wpfcamCanvas_0, unitPoint_0, ref idrawObject_, ref double_, ref int_);
 		if (pointOnShapeBorder.IsEmpty)
 		{
@@ -566,7 +566,7 @@ public class ShapeFinder
 
 	private static Class2133 smethod_11(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1)
 	{
-		CAMShapeTool cAMShapeTool = null;
+		CAMShapeTool cAMShapeTool;
 		IDrawObject idrawObject_ = null;
 		IDrawObject idrawObject_2 = null;
 		double double_ = 0.0;

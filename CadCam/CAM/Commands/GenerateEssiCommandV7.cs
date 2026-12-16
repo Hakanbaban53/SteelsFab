@@ -1360,9 +1360,9 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 					}
 					string empty3 = string.Empty;
 					UnitPoint unitPoint_12 = leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LiPointOnShape : leadPoint2.LiloPointOnShape;
-					double num3 = 0.0;
-					double num4 = 0.0;
-					double num5 = 0.0;
+					double num3;
+					double num4;
+					double num5;
 					double_5 = (leadPoint2.LeadInObject.ShapeParam.Bevel == null) ? 0.0 : leadPoint2.LeadInObject.ShapeParam.Bevel.CAxisStartAngle;
 					double double_10 = (leadPoint2.LeadInObject.ShapeParam.Bevel == null) ? 0.0 : leadPoint2.LeadInObject.ShapeParam.Bevel.CAxisEndAngle;
 					num5 = double_5;
@@ -1598,7 +1598,6 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 									stringBuilder_2.AppendLine(smethod_6(curveTool2.CurveParam.StartPoint, ref originPoint, ref double_, ref double_2) + empty2);
 									if (flag4)
 									{
-										flag4 = false;
 										stringBuilder_2.AppendLine(value2);
 									}
 									if (!string.IsNullOrEmpty(value5) && configuration.BevelSetting.HeightControl)
@@ -1753,7 +1752,6 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 									stringBuilder_2.AppendLine(smethod_6(arcTool2.ArcParam.StartPoint, ref originPoint, ref double_, ref double_2) + empty2);
 									if (flag4)
 									{
-										flag4 = false;
 										stringBuilder_2.AppendLine(value2);
 									}
 									if (!string.IsNullOrEmpty(value5) && configuration.BevelSetting.HeightControl)
@@ -2113,9 +2111,9 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 				}
 				string empty4 = string.Empty;
 				UnitPoint unitPoint_20 = leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LiPointOnShape : leadPoint2.LiloPointOnShape;
-				double num7 = 0.0;
-				double num8 = 0.0;
-				double num9 = 0.0;
+				double num7;
+				double num8;
+				double num9;
 				double_5 = leadPoint2.LeadInObject.ShapeParam.Bevel.CAxisStartAngle;
 				double double_13 = leadPoint2.LeadInObject.ShapeParam.Bevel.CAxisEndAngle;
 				num9 = double_5;
@@ -2185,7 +2183,7 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 					stringBuilder_2.AppendLine(smethod_6(leadPoint2.LeadInPoint, ref originPoint, ref double_, ref double_2) + empty2);
 				}
 				List<IDrawObject> leadPointDrawingBasedOnCuttingDirection2 = leadPoint2.GetLeadPointDrawingBasedOnCuttingDirection(leadPoint2);
-				bool flag7 = false;
+				bool flag7;
 				bool bool_2 = true;
 				List<IDrawObject> middleLoopObjects2 = LoopHelper.GetMiddleLoopObjects(leadPointDrawingBasedOnCuttingDirection2);
 				if (middleLoopObjects2.IsNullOrEmpty())
@@ -2307,7 +2305,6 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 								stringBuilder_2.AppendLine(smethod_6(curveTool3.CurveParam.StartPoint, ref originPoint, ref double_, ref double_2) + empty2);
 								if (flag7)
 								{
-									flag7 = false;
 									stringBuilder_2.AppendLine(value2);
 								}
 								if (!string.IsNullOrEmpty(value7) && configuration.BevelSetting.HeightControl)
@@ -2350,7 +2347,6 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 						num9 = double_13;
 						if (flag7)
 						{
-							flag7 = false;
 							stringBuilder_2.AppendLine(value2);
 						}
 						continue;
@@ -2434,7 +2430,6 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 								stringBuilder_2.AppendLine(smethod_6(arcTool3.ArcParam.StartPoint, ref originPoint, ref double_, ref double_2) + empty2);
 								if (flag7)
 								{
-									flag7 = false;
 									stringBuilder_2.AppendLine(value2);
 								}
 								if (!string.IsNullOrEmpty(value7) && configuration.BevelSetting.HeightControl)
@@ -2477,7 +2472,6 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 						num9 = double_13;
 						if (flag7)
 						{
-							flag7 = false;
 							stringBuilder_2.AppendLine(value2);
 						}
 						continue;
@@ -2506,7 +2500,6 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 							stringBuilder_2.AppendLine(smethod_6(polylinePoints4[num11], ref originPoint, ref double_, ref double_2) + empty2);
 							if (flag7)
 							{
-								flag7 = false;
 								stringBuilder_2.AppendLine(value2);
 							}
 						}
@@ -2526,7 +2519,6 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 							stringBuilder_2.AppendLine(smethod_6(polylinePoints4[num11], ref originPoint, ref double_, ref double_2) + empty2);
 							if (flag7)
 							{
-								flag7 = false;
 								stringBuilder_2.AppendLine(value2);
 							}
 						}
@@ -2582,7 +2574,6 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 					stringBuilder_2.AppendLine(smethod_6(polylinePoints4[polylinePoints4.Length - 1], ref originPoint, ref double_, ref double_2) + empty2);
 					if (flag7)
 					{
-						flag7 = false;
 						stringBuilder_2.AppendLine(value2);
 					}
 				}
@@ -2778,7 +2769,7 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 			if (text.Contains("#"))
 			{
 				string[] array = text.Split(new char[1] { '#' }, StringSplitOptions.RemoveEmptyEntries);
-				double num = 999.0;
+				double num;
 				if (array.Length > 1)
 				{
 					num = ESSIImportExport.ExtractDAngleFromEssiCode(array[1]);
@@ -2931,7 +2922,7 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 					continue;
 				}
 				string[] array = text.Split(new char[1] { '#' }, StringSplitOptions.RemoveEmptyEntries);
-				double num = 999.0;
+				double num;
 				if (array.Length > 1)
 				{
 					CAngleData cAngleData3 = new CAngleData();
@@ -3426,7 +3417,7 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 				stringBuilder2.AppendLine("7");
 			}
 			UnitPoint unitPoint_2 = leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LiPointOnShape : leadPoint.LiloPointOnShape;
-			IDrawObject drawObject = null;
+			IDrawObject drawObject;
 			if (leadPoint.CuttingDirection == CommonEnums.eRotationDirection.CCW)
 			{
 				if (leadPoint.IsLeadInAsArcSelected && leadPoint.OperationMode != CommonEnums.eOperationMode.Marking)
@@ -3774,7 +3765,7 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 			double_2 = smethod_25(double_2);
 			if (bevel != null && double_2 != 0.0)
 			{
-				double num = 0.0;
+				double num;
 				if (idrawObject_0 is CircleTool)
 				{
 					num = double_1;
@@ -3835,7 +3826,7 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 			double num2 = (bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle;
 			if (bevel != null && num2 != 0.0)
 			{
-				double num3 = 0.0;
+				double num3;
 				if (idrawObject_0 is CircleTool)
 				{
 					num3 = double_0;
@@ -3896,7 +3887,7 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 			double_2 = smethod_25(double_2);
 			if (bevel != null && double_2 != 0.0)
 			{
-				double num = 0.0;
+				double num;
 				if (idrawObject_0 is CircleTool)
 				{
 					num = double_0;
@@ -3933,7 +3924,7 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 			double_1 = smethod_25(double_1);
 			if (bevel != null && double_1 != 0.0)
 			{
-				double num = 0.0;
+				double num;
 				if (idrawObject_0 is CircleTool)
 				{
 					num = double_0 + 360.0;
@@ -4091,7 +4082,7 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 			double_2 = smethod_25(double_2);
 			if (bevel != null && double_2 != 0.0)
 			{
-				double num2 = 0.0;
+				double num2;
 				if (idrawObject_0 is CircleTool)
 				{
 					num2 = double_1;

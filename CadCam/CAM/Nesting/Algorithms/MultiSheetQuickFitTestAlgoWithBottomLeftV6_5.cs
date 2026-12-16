@@ -1972,7 +1972,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 			{
 				string currentSheetName = wpfcamCanvas_1.CurrentSheetName;
 				List<CAMShapeTool> list2 = new List<CAMShapeTool>();
-				int num = 1;
+				int num;
 				SheetHelper.LoadSheet(currentSheetName, out var sheetInfo_);
 				list2.AddRange(sheetInfo_.GetAllCamShapes());
 				num = sheetInfo_.ReplicationCount;
@@ -2056,7 +2056,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 		}
 		method_30(lstNestingShapeGroup, double_6 * 2.0, rectangleF_0, nestingTaskContext_0.CancellationToken);
 		method_3();
-		List<CAMShapeTool> list = null;
+		List<CAMShapeTool> list;
 		if (isAddPart)
 		{
 			if (wPFCamCanvas.SelectedPanel != null)
@@ -3978,7 +3978,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 		list.Add(cAMShapeTool2);
 		List<CAMShapeTool> list2 = list;
 		NestingHelper.MoveShapesToZeroLocation(list2);
-		SteelsCAM.DrawingGeometry.SizeF sizeF_ = default;
+		SteelsCAM.DrawingGeometry.SizeF sizeF_;
 		method_8(list2, int_4, rectangleF_0, wpfcamCanvas_1, out sizeF_);
 		double num7 = Math.Floor(rectangleF_2.Width / sizeF_.Width);
 		double num8 = Math.Floor(rectangleF_2.Height / sizeF_.Height);

@@ -1949,7 +1949,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5_ForPipe : INestingAlgo
 			{
 				string currentSheetName = wpfcamCanvas_1.CurrentSheetName;
 				List<CAMShapeTool> list2 = new List<CAMShapeTool>();
-				int num = 1;
+				int num;
 				SheetHelper.LoadSheet(currentSheetName, out var sheetInfo_);
 				list2.AddRange(sheetInfo_.GetAllCamShapes());
 				num = sheetInfo_.ReplicationCount;
@@ -2030,7 +2030,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5_ForPipe : INestingAlgo
 			return lstCloseShapes;
 		}
 		method_3();
-		List<CAMShapeTool> list = null;
+		List<CAMShapeTool> list;
 		list = method_34(canvas, lstNestingShapeGroup, lstCloseShapes, nestingTaskContext);
 		NestingHelper.ResetClass();
 		return list;
@@ -3663,7 +3663,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5_ForPipe : INestingAlgo
 		list.Add(cAMShapeTool2);
 		List<CAMShapeTool> list2 = list;
 		NestingHelper.MoveShapesToZeroLocation(list2);
-		SteelsCAM.DrawingGeometry.SizeF sizeF_ = default;
+		SteelsCAM.DrawingGeometry.SizeF sizeF_;
 		method_8(list2, int_4, rectangleF_0, wpfcamCanvas_1, out sizeF_);
 		double num7 = Math.Floor(rectangleF_2.Width / sizeF_.Width);
 		double num8 = Math.Floor(rectangleF_2.Height / sizeF_.Height);

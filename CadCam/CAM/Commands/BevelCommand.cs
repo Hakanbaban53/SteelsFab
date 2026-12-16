@@ -612,7 +612,6 @@ public class BevelCommand : BaseCommand
 			}
 			if (!flag3 && (flag || flag2))
 			{
-				flag3 = true;
 				bool_3 = true;
 				drawingObject.ShapeParam.Bevel.AppliedOn = newBevel.AppliedOn;
 				drawingObject.ShapeParam.Bevel.OffsetBottomBevel = true;
@@ -786,7 +785,7 @@ public class BevelCommand : BaseCommand
 			{
 				if (ShapeHelper.IsObjectsConnected(item, item2))
 				{
-					int value = 0;
+					int value;
 					if (dictionary.TryGetValue(item2, out value))
 					{
 						dictionary[item2] = value + 1;
