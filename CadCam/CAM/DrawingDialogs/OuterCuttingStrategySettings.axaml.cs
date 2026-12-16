@@ -16,7 +16,6 @@ public partial class OuterCuttingStrategySettings : UserControl
 		strategies = [rbtnOuterStrategy1, rbtnOuterStrategy2, rbtnOuterStrategy3, rbtnOuterStrategy4];
 		directions = [rbOuterXPlusYPlus, rbOuterXPlusYMinus, rbOuterXMinusYPlus, rbOuterXMinusYMinus];
 		Loaded += (_, _) => RefreshPreview();
-		Unloaded += (_, _) => ThemeIcon.Release(imgStretegy);
 		ActualThemeVariantChanged += (_, _) => RefreshPreview();
 	}
 
@@ -29,7 +28,7 @@ public partial class OuterCuttingStrategySettings : UserControl
 	private void RefreshPreview()
 	{
 		if (IsLoaded)
-			ThemeIcon.UpdateStrategyPreview(imgStretegy, "CuttingStrategy", strategies, directions, ActualThemeVariant == ThemeVariant.Dark);
+			CuttingStrategyPreview.Update(imgStretegy, inner: false, strategies, directions, ActualThemeVariant == ThemeVariant.Dark);
 	}
 
 	private void SelectRadio(object sender, PointerPressedEventArgs e)

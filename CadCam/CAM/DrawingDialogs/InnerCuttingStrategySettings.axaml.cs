@@ -16,7 +16,6 @@ public partial class InnerCuttingStrategySettings : UserControl
 		strategies = [rbtnInnerStrategy1, rbtnInnerStrategy2, rbtnInnerStrategy3, rbtnInnerStrategy4, rbtnInnerStrategy5];
 		directions = [rbInnerXPlusYPlus, rbInnerXPlusYMinus, rbInnerXMinusYPlus, rbInnerXMinusYMinus];
 		Loaded += (_, _) => RefreshPreview();
-		Unloaded += (_, _) => ThemeIcon.Release(imgInnerStretegy);
 		ActualThemeVariantChanged += (_, _) => RefreshPreview();
 	}
 
@@ -29,7 +28,7 @@ public partial class InnerCuttingStrategySettings : UserControl
 	private void RefreshPreview()
 	{
 		if (IsLoaded)
-			ThemeIcon.UpdateStrategyPreview(imgInnerStretegy, "InnerCuttingStrategy", strategies, directions, ActualThemeVariant == ThemeVariant.Dark);
+			CuttingStrategyPreview.Update(imgInnerStretegy, inner: true, strategies, directions, ActualThemeVariant == ThemeVariant.Dark);
 	}
 
 	private void SelectRadio(object sender, PointerPressedEventArgs e)
