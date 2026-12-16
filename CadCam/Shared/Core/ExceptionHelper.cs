@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Text;
 using SteelsCAM.Data;
 
@@ -89,7 +90,11 @@ public class ExceptionHelper
 			stringBuilder.AppendLine("------------Inner Exception StackTrace-----------");
 			stringBuilder.AppendLine(exception_0.StackTrace);
 		}
-		stringBuilder.AppendLine(Environment.NewLine + Environment.OSVersion.VersionString + " - " + (Environment.Is64BitOperatingSystem ? "x64" : "x86") + Environment.NewLine + "---------------------------------------------------------------------------------" + Environment.NewLine + ".Net Versions :" + Environment.NewLine + Common.InstalledDotNetVersions + Environment.NewLine + "---------------------------------------------------------------------------------");
+		stringBuilder.AppendLine();
+		stringBuilder.AppendLine($"{RuntimeInformation.OSDescription} - {RuntimeInformation.OSArchitecture}");
+		stringBuilder.AppendLine("---------------------------------------------------------------------------------");
+		stringBuilder.AppendLine(RuntimeInformation.FrameworkDescription);
+		stringBuilder.AppendLine("---------------------------------------------------------------------------------");
 		return stringBuilder.ToString();
 	}
 

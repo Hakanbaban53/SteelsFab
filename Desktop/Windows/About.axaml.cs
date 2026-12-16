@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using SteelsCAM.CadCam;
@@ -41,10 +42,9 @@ public partial class About : Window
 		}
 
 		HardwareInformationText.Text = string.Join(Environment.NewLine,
-			$"{Environment.OSVersion.VersionString} · {(Environment.Is64BitOperatingSystem ? "x64" : "x86")}",
+			$"{RuntimeInformation.OSDescription} · {RuntimeInformation.OSArchitecture}",
 			"",
-			".NET",
-			Common.InstalledDotNetVersions,
+			RuntimeInformation.FrameworkDescription,
 			"",
 			"CAD/CAM  Avalonia / Skia");
 	}
