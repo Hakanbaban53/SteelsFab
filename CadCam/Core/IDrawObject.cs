@@ -5,9 +5,9 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
 using DXFLibrary;
@@ -309,7 +309,7 @@ public abstract partial class IDrawObject : IDisposable
 		return string.Format("{0}|{1}", "MarkGroupId", mGroupId);
 	}
 
-	public virtual void DrawDx(RenderTargetD2D target, ICanvas canvas)
+	public virtual void DrawDx(CanvasRenderTarget target, ICanvas canvas)
 	{
 		if (ShapeParam.HasEmptyPoint)
 		{
@@ -334,9 +334,9 @@ public abstract partial class IDrawObject : IDisposable
 			return;
 		}
 		DrawShapeDx(target, canvas, target.DisplayBrush.SelectedObjectBrush, null, target.StrokeWidth);
-		if (canvas is WPFCadCanvas)
+		if (canvas is CadCanvas)
 		{
-			WPFCadCanvas wPFCadCanvas = canvas as WPFCadCanvas;
+			CadCanvas wPFCadCanvas = canvas as CadCanvas;
 			if (!CanDrawCADSnapPoints(wPFCadCanvas) || !CanDrawCADSnapPointsForCurrentObject() || !wPFCadCanvas.CanDrawNonCalculativeSnapPoints(this))
 			{
 				return;
@@ -360,11 +360,11 @@ public abstract partial class IDrawObject : IDisposable
 		}
 		else
 		{
-			if (!(canvas is WPFCamCanvas))
+			if (!(canvas is CamCanvas))
 			{
 				return;
 			}
-			WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = canvas as CamCanvas;
 			if (!CanDrawCAMSnapPointsForCurrentObject(wPFCamCanvas))
 			{
 				return;
@@ -388,12 +388,12 @@ public abstract partial class IDrawObject : IDisposable
 		}
 	}
 
-	public virtual void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+	public virtual void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
         Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, ShapeParam.Points.ToList(), IsCloseShape);
 	}
 
-	protected bool CanDrawCADSnapPoints(WPFCadCanvas cadCanvas)
+	protected bool CanDrawCADSnapPoints(CadCanvas cadCanvas)
 	{
 		if (!cadCanvas.IsAnySnapPointActive)
 		{
@@ -415,7 +415,7 @@ public abstract partial class IDrawObject : IDisposable
 		return false;
 	}
 
-	private bool CanDrawCAMSnapPointsForCurrentObject(WPFCamCanvas camCanvas)
+	private bool CanDrawCAMSnapPointsForCurrentObject(CamCanvas camCanvas)
 	{
 		if (this is DimensionToolV7)
 		{
@@ -511,7 +511,7 @@ public abstract partial class IDrawObject : IDisposable
 
 	public virtual void OnMouseMove(ICanvas canvas, UnitPoint point)
 	{
-		WPFCommonCanvas wPFCommonCanvas = (WPFCommonCanvas)canvas;
+		CommonCanvas wPFCommonCanvas = (CommonCanvas)canvas;
 		if (!(wPFCommonCanvas.CurrentCommand is DrawCommand) && !(wPFCommonCanvas.CurrentCommand is TextCommand))
 		{
 			ShapeParam.SetPoint(PointToEdit, point);
@@ -524,7 +524,7 @@ public abstract partial class IDrawObject : IDisposable
 
 	public virtual CommonEnums.eDrawObjectMouseDown OnMouseDown(ICanvas canvas, UnitPoint point)
 	{
-		WPFCommonCanvas wPFCommonCanvas = (WPFCommonCanvas)canvas;
+		CommonCanvas wPFCommonCanvas = (CommonCanvas)canvas;
 		if (!(wPFCommonCanvas.CurrentCommand is DrawCommand) && !(wPFCommonCanvas.CurrentCommand is TextCommand))
 		{
 			if (PointToEdit == -1)

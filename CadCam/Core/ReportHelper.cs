@@ -13,7 +13,7 @@ using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CommonResources;
 using SteelsCAM.Data;
 using SteelsCAM.DrawingGeometry;
@@ -209,7 +209,7 @@ public class ReportHelper
 	{
 		public string string_0;
 
-		public WPFCamCanvas wpfcamCanvas_0;
+		public CamCanvas wpfcamCanvas_0;
 
 		public PdfExportSettings pdfExportSettings_0;
 
@@ -265,7 +265,7 @@ public class ReportHelper
 
 		public List<CAMShapeTool> list_3;
 
-		public void method_0(WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0)
+		public void method_0(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0)
 		{
 			Class2544 class2544_0 = this.class2544_0;
 			if (sheetInfo_0.ReplicationCount == 0 || sheetInfo_0.ToolPath.Count < 2)
@@ -675,7 +675,7 @@ public class ReportHelper
 	private static ResourceManager resourceManager_0 = CustomResourceManager.PDFResourceManager();
 
 	[CompilerGenerated]
-	private static Action<WPFCamCanvas, SheetInfo, int> action_0;
+	private static Action<CamCanvas, SheetInfo, int> action_0;
 
 	[CompilerGenerated]
 	private static Func<CloseShapeTool, double> func_0;
@@ -876,7 +876,7 @@ public class ReportHelper
 		return 0.0;
 	}
 
-	public static bool CreateSheetReport(string string_2, string string_3, WPFCamCanvas wpfcamCanvas_0, List<string> list_0, PdfExportSettings pdfExportSettings_0, PdfExportSettings pdfExportSettings_1, bool bool_0 = false, Func<int, string> func_44 = null)
+	public static bool CreateSheetReport(string string_2, string string_3, CamCanvas wpfcamCanvas_0, List<string> list_0, PdfExportSettings pdfExportSettings_0, PdfExportSettings pdfExportSettings_1, bool bool_0 = false, Func<int, string> func_44 = null)
 	{
 		bool result = false;
 		try
@@ -896,7 +896,7 @@ public class ReportHelper
 			Class2542 class2542_0 = new Class2542();
 			List<CAMShapeTool> list_4 = new List<CAMShapeTool>();
 			SheetHelper.SaveSheet(wpfcamCanvas_0, wpfcamCanvas_0.SelectedPanel.Name);
-			SheetHelper.ExecuteOnSheetsInSquence(wpfcamCanvas_0, (WPFCamCanvas wPFCamCanvas, SheetInfo sheetInfo_0, int int_0, bool flag) =>
+			SheetHelper.ExecuteOnSheetsInSquence(wpfcamCanvas_0, (CamCanvas wPFCamCanvas, SheetInfo sheetInfo_0, int int_0, bool flag) =>
 			{
 				if (sheetInfo_0.ReplicationCount != 0 && sheetInfo_0.ToolPath.Count >= 2)
 				{
@@ -1005,7 +1005,7 @@ public class ReportHelper
 					smethod_4(wPFCamCanvas, configuration_0, class2543_, list_1, ref double_5, ref double_6, wpfcamCanvas_0.GetCurrentCamShapes(), 0.0, class2542_0, bool_0 ? pdfExportSettings_1 : pdfExportSettings_0, sheetInfo_0);
 					list_4.AddRange(wpfcamCanvas_0.GetCurrentCamShapes());
 				}
-			}, (WPFCamCanvas wPFCamCanvas, SheetInfo sheetInfo_0, int int_0) =>
+			}, (CamCanvas wPFCamCanvas, SheetInfo sheetInfo_0, int int_0) =>
 			{
 				if (sheetInfo_0.ReplicationCount != 0)
 				{
@@ -1134,7 +1134,7 @@ public class ReportHelper
 		return new TimeSpan(timeSpan_0.Days, timeSpan_0.Hours, timeSpan_0.Minutes, seconds);
 	}
 
-	private static List<PartInfo> smethod_3(WPFCamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0)
+	private static List<PartInfo> smethod_3(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0)
 	{
 		if (ApplicationInfo.IsPipeCAM())
 		{
@@ -1172,7 +1172,7 @@ public class ReportHelper
 		return null;
 	}
 
-	private static void smethod_4(WPFCamCanvas wpfcamCanvas_0, Configuration configuration_0, Class2543 class2543_0, List<NestingReportSheet> list_0, ref double double_2, ref double double_3, List<CAMShapeTool> list_1, double double_4, Class2542 class2542_0, PdfExportSettings pdfExportSettings_0 = null, SheetInfo sheetInfo_0 = null)
+	private static void smethod_4(CamCanvas wpfcamCanvas_0, Configuration configuration_0, Class2543 class2543_0, List<NestingReportSheet> list_0, ref double double_2, ref double double_3, List<CAMShapeTool> list_1, double double_4, Class2542 class2542_0, PdfExportSettings pdfExportSettings_0 = null, SheetInfo sheetInfo_0 = null)
 	{
 		double materialDensity = class2543_0.MaterialDensity;
 		double materialThickness = class2543_0.MaterialThickness;
@@ -1369,7 +1369,7 @@ public class ReportHelper
 		list_0.Add(nestingReportSheet2);
 	}
 
-	private static List<PartInfo> smethod_5(SinglePartInfo singlePartInfo_0, PartInfo partInfo_0, List<CAMShapeTool> list_0, WPFCamCanvas wpfcamCanvas_0, Class2542 class2542_0)
+	private static List<PartInfo> smethod_5(SinglePartInfo singlePartInfo_0, PartInfo partInfo_0, List<CAMShapeTool> list_0, CamCanvas wpfcamCanvas_0, Class2542 class2542_0)
 	{
 		List<PartInfo> list = new List<PartInfo>();
 		Dictionary<string, Dictionary<string, List<IBevel>>> dictionary_ = new Dictionary<string, Dictionary<string, List<IBevel>>>();
@@ -1769,7 +1769,7 @@ public class ReportHelper
 		return list;
 	}
 
-	private static Dictionary<string, string> smethod_17(WPFCamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0)
+	private static Dictionary<string, string> smethod_17(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0)
 	{
 		Dictionary<string, string> dictionary = new Dictionary<string, string>();
 		for (int i = 0; i < list_0.Count; i++)
@@ -1858,7 +1858,7 @@ public class ReportHelper
 		return extraPerimeter;
 	}
 
-	private static TimeSpan smethod_19(double double_2, WPFCamCanvas wpfcamCanvas_0, List<LeadPoint> list_0, List<CAMShapeTool> list_1)
+	private static TimeSpan smethod_19(double double_2, CamCanvas wpfcamCanvas_0, List<LeadPoint> list_0, List<CAMShapeTool> list_1)
 	{
 		TimeSpan result = TimeSpan.Zero;
 		List<AutoOrderedCommonCutCloseShapeLeadPoint> list = list_0.Where((LeadPoint leadPoint_0) => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint && (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut).Cast<AutoOrderedCommonCutCloseShapeLeadPoint>().ToList();
@@ -2183,7 +2183,7 @@ public class ReportHelper
 		return extraTime;
 	}
 
-	private static TimeSpan smethod_31(CommonEnums.eMeasurementUnit eMeasurementUnit_0, double double_2, WPFCamCanvas wpfcamCanvas_0)
+	private static TimeSpan smethod_31(CommonEnums.eMeasurementUnit eMeasurementUnit_0, double double_2, CamCanvas wpfcamCanvas_0)
 	{
 		double num = 15000.0;
 		if (eMeasurementUnit_0 == CommonEnums.eMeasurementUnit.INCH)
@@ -2197,7 +2197,7 @@ public class ReportHelper
 		return timeSpan.Add(ts).Add(ts2);
 	}
 
-	private static TimeSpan smethod_32(double double_2, WPFCamCanvas wpfcamCanvas_0)
+	private static TimeSpan smethod_32(double double_2, CamCanvas wpfcamCanvas_0)
 	{
 		TimeSpan result = TimeSpan.FromSeconds(0.0);
 		if (wpfcamCanvas_0.RemnantShapes.IsNullOrEmpty())
@@ -2230,7 +2230,7 @@ public class ReportHelper
 		return result;
 	}
 
-	private static double smethod_33(CommonEnums.eMeasurementUnit eMeasurementUnit_0, double double_2, double double_3, List<UsedPortionTool> list_0, WPFCamCanvas wpfcamCanvas_0)
+	private static double smethod_33(CommonEnums.eMeasurementUnit eMeasurementUnit_0, double double_2, double double_3, List<UsedPortionTool> list_0, CamCanvas wpfcamCanvas_0)
 	{
 		double num = 0.0;
 		if (wpfcamCanvas_0.RemnantShapes == null)
@@ -2293,7 +2293,7 @@ public class ReportHelper
 		return num2;
 	}
 
-	private static TimeSpan smethod_35(WPFCamCanvas wpfcamCanvas_0, SinglePartInfo singlePartInfo_0, Configuration configuration_0, ToolPath toolPath_0, Class2543 class2543_0, out Utils.PerimeterDetail perimeterDetail_0)
+	private static TimeSpan smethod_35(CamCanvas wpfcamCanvas_0, SinglePartInfo singlePartInfo_0, Configuration configuration_0, ToolPath toolPath_0, Class2543 class2543_0, out Utils.PerimeterDetail perimeterDetail_0)
 	{
 		double num = class2543_0.Double_0;
 		double cuttingSpeed = class2543_0.CuttingSpeed;
@@ -2390,7 +2390,7 @@ public class ReportHelper
 			.Add(ts3);
 	}
 
-	private static TimeSpan smethod_36(WPFCamCanvas wpfcamCanvas_0, SinglePartInfo singlePartInfo_0, Configuration configuration_0, ToolPath toolPath_0, Class2543 class2543_0, out Utils.PerimeterDetail perimeterDetail_0)
+	private static TimeSpan smethod_36(CamCanvas wpfcamCanvas_0, SinglePartInfo singlePartInfo_0, Configuration configuration_0, ToolPath toolPath_0, Class2543 class2543_0, out Utils.PerimeterDetail perimeterDetail_0)
 	{
 		double num = class2543_0.Double_0;
 		double cuttingSpeed = class2543_0.CuttingSpeed;
@@ -2828,11 +2828,11 @@ public class ReportHelper
 		return num;
 	}
 
-	private static void smethod_42(WPFCamCanvas canvas, string path, PdfExportSettings settings)
+	private static void smethod_42(CamCanvas canvas, string path, PdfExportSettings settings)
 	{
 		var configuration = Configuration.GetConfiguration();
 		var sheetSize = new SizeF(configuration.SheetWidth, configuration.SheetHeight);
-		using var bitmap = WPFStaticCanvas.GetBitmapImageFromCamShapesForPdf(canvas,
+		using var bitmap = StaticCanvas.GetBitmapImageFromCamShapesForPdf(canvas,
 			new Avalonia.Size(1270, 530), sheetSize, settings, showDimensions: true);
 		bitmap.Save(path, new Avalonia.Media.Imaging.JpegBitmapEncoderOptions { Quality = 90 });
 	}
@@ -2845,7 +2845,7 @@ public class ReportHelper
 		{
 			string name = filePrefix + indices.method_0(part.Id);
 			string path = Path.Combine(ApplicationExtensions.TempPreviewImagesDirectory(), name + ".png");
-			using var bitmap = WPFStaticCanvas.GetBitmapImageFromCamShapeForPdf(part, new Avalonia.PixelSize(50, 50), fill);
+			using var bitmap = StaticCanvas.GetBitmapImageFromCamShapeForPdf(part, new Avalonia.PixelSize(50, 50), fill);
 			bitmap.Save(path, new Avalonia.Media.Imaging.JpegBitmapEncoderOptions { Quality = 90 });
 			paths.Add(path);
 		}
@@ -2963,7 +2963,7 @@ public class ReportHelper
 	}
 
 	[CompilerGenerated]
-	private static void smethod_48(WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0)
+	private static void smethod_48(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0)
 	{
 		if (sheetInfo_0.ReplicationCount != 0)
 		{

@@ -1,7 +1,0 @@
-<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:scene3D="using:SteelsCAM.CadCam.Scene3D"
-             x:Class="SteelsCAM.CadCam.WPFDrawingHelperForms.Uc3DPartPreview">
-  <scene3D:SceneSurface x:Name="viewPort" Background="{DynamicResource ThemeCanvas}"
-                       AutomationProperties.AutomationId="viewPort" />
-</UserControl>

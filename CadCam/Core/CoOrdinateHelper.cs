@@ -1,6 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam;
@@ -22,9 +22,9 @@ public class CoOrdinateHelper
 	private int int_0 = 100;
 
 	[CompilerGenerated]
-	private WPFCommonCanvas wpfcommonCanvas_0;
+	private CommonCanvas wpfcommonCanvas_0;
 
-	public WPFCommonCanvas CurrentCanvas
+	public CommonCanvas CurrentCanvas
 	{
 		[CompilerGenerated]
 		get
@@ -101,7 +101,7 @@ public class CoOrdinateHelper
 	{
 	}
 
-	public CoOrdinateHelper(WPFCommonCanvas wpfcommonCanvas_1)
+	public CoOrdinateHelper(CommonCanvas wpfcommonCanvas_1)
 	{
 		CurrentCanvas = wpfcommonCanvas_1;
 	}

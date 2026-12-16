@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CommonResources;
 using SteelsCAM.DrawingGeometry;
 using netDxf;
@@ -60,7 +60,7 @@ public partial class Arc3Tool : IDrawObject
 		return CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
 	}
 
-	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+	public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		Arc3Parameter arc3Param = Arc3Param;
 		if (!arc3Param.IsPointsInLine() && arc3Param.Radius > 0.0 && arc3Param.Radius < 100000000.0)

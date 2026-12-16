@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SteelsCAM.CadCam.DrawingDialogs.UcMarkingOptionWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:cad="using:SteelsCAM.CadCam"
+        xmlns:input="using:SteelsCAM.CadCam.Controls.NumericTextBox"
+        xmlns:icons="using:SteelsCAM.Appearance"
+        xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs" x:DataType="local:UcMarkingOptionWindow"
+        Title="{DynamicResource MarkingOptions}" Width="530" SizeToContent="WidthAndHeight"
+        CanResize="False" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Icon="/Assets/app.ico"
+        Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
+        Loaded="UcMarkingOptionWindow_OnLoaded">
+  <Window.Styles>
+    <Style Selector="Border.marking-option">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="CornerRadius" Value="5" />
+    </Style>
+    <Style Selector="Border.marking-option:pointerover">
+      <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
+    </Style>
+    <Style Selector="Border.marking-option.selected">
+      <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+    </Style>
+    <Style Selector="TextBlock.marking-label">
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBox.marking-field">
+      <Setter Property="Width" Value="100" />
+      <Setter Property="Padding" Value="5,2" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="RadioButton.marking-radio">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid ColumnDefinitions="18,*">
+            <Grid Width="13" Height="13" VerticalAlignment="Center" HorizontalAlignment="Left">
+              <Ellipse Fill="{DynamicResource ThemeSurface}" Stroke="{DynamicResource ThemeBorder}" StrokeThickness="1" />
+              <Ellipse Margin="4" Fill="{DynamicResource ThemeAccent}" IsVisible="{TemplateBinding IsChecked}" />
+            </Grid>
+            <ContentPresenter x:Name="PART_ContentPresenter" Grid.Column="1" VerticalAlignment="Center"
+                              Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                              RecognizesAccessKey="True" />
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+  </Window.Styles>
+  <Grid>
+    <Grid Name="FirstGrid" IsVisible="{Binding EnglishViewVisibility}"
+          ColumnDefinitions="5,*,5" RowDefinitions="Auto,15,40,10,35,10,35,10,35,25,Auto,10">
+      <TextBlock Grid.Column="1" FontWeight="Bold" FontSize="14" Text="{DynamicResource MarkingOptions}" Margin="3,15,0,15" />
+      <Border Grid.Column="1" Grid.Row="2" Classes="marking-option" Classes.selected="{Binding #RbtMarkDrilling.IsChecked}">
+        <Grid ColumnDefinitions="*,Auto,Auto">
+          <RadioButton Name="RbtMarkDrilling" Classes="marking-radio" GroupName="Mark" Margin="5,2,10,2"
+                       AutomationProperties.Name="{DynamicResource MarkDrillingPointForCircles}"
+                       Tag="{x:Static cad:MarkingOptions.MarkDrillingPoint}" IsCheckedChanged="MarkingOption_Checked">
+            <TextBlock Classes="marking-label" Text="{DynamicResource MarkDrillingPointForCircles}" />
+          </RadioButton>
+          <input:MarkingCustomTextBox x:Name="TbMarkDrillingEn" Grid.Column="1" Margin="5,2,10,2"
+                                        Classes="application-dialog marking-field" UnitType="{Binding CurrentUnitType}"
+                                        AutomationProperties.Name="{DynamicResource MarkDrillingPointForCircles}"
+                                        Text="{Binding MarkingOptionsValue.MarkDrillingPoint, Mode=OneWay}" />
+          <icons:AvaloniaCommandIcon Grid.Column="2" Margin="0,0,5,0" Width="36" Height="36"
+                                     Foreground="{DynamicResource ThemeText}" IconName="mark-preview-dot" />
+        </Grid>
+      </Border>
+      <Border Grid.Column="1" Grid.Row="4" Classes="marking-option" Classes.selected="{Binding #RbtPierceDrilling.IsChecked}">
+        <Grid ColumnDefinitions="*,Auto,Auto">
+          <RadioButton Name="RbtPierceDrilling" Classes="marking-radio" GroupName="Mark" Margin="5,2,10,2"
+                       AutomationProperties.Name="{DynamicResource PierceDrillingPointForCircles}"
+                       Tag="{x:Static cad:MarkingOptions.PierceDrillingPoint}" IsCheckedChanged="MarkingOption_Checked">
+            <TextBlock Classes="marking-label" Text="{DynamicResource PierceDrillingPointForCircles}" />
+          </RadioButton>
+          <input:MarkingCustomTextBox x:Name="TbPierceDrillingBoxEn" Grid.Column="1" Margin="5,2,10,2"
+                                        Classes="application-dialog marking-field" UnitType="{Binding CurrentUnitType}"
+                                        AutomationProperties.Name="{DynamicResource PierceDrillingPointForCircles}"
+                                        Text="{Binding MarkingOptionsValue.PierceDrillingPoint, Mode=OneWay}" />
+          <icons:AvaloniaCommandIcon Grid.Column="2" Margin="0,0,5,0" Width="36" Height="36"
+                                     Foreground="{DynamicResource ThemeText}" IconName="pierce-preview-dot" />
+        </Grid>
+      </Border>
+      <Border Grid.Column="1" Grid.Row="6" Classes="marking-option" Classes.selected="{Binding #RbtMarkCircle.IsChecked}">
+        <Grid ColumnDefinitions="*,Auto,Auto">
+          <RadioButton Name="RbtMarkCircle" Classes="marking-radio" GroupName="Mark" Margin="5,2,10,2"
+                       AutomationProperties.Name="{DynamicResource MarkCirclesSmaller}"
+                       Tag="{x:Static cad:MarkingOptions.MarkCirclePoint}" IsCheckedChanged="MarkingOption_Checked">
+            <TextBlock Classes="marking-label" Text="{DynamicResource MarkCirclesSmaller}" />
+          </RadioButton>
+          <input:MarkingCustomTextBox x:Name="TbMarkCircleEn" Grid.Column="1" Margin="5,2,10,2"
+                                        Classes="application-dialog marking-field" UnitType="{Binding CurrentUnitType}"
+                                        AutomationProperties.Name="{DynamicResource MarkCirclesSmaller}"
+                                        Text="{Binding MarkingOptionsValue.MarkCirclePoint, Mode=OneWay}" />
+          <icons:AvaloniaCommandIcon Grid.Column="2" Margin="0,0,5,0" Width="36" Height="36"
+                                     Foreground="{DynamicResource ThemeText}" IconName="mark-preview-circle" />
+        </Grid>
+      </Border>
+      <Border Grid.Column="1" Grid.Row="8" Classes="marking-option" Classes.selected="{Binding #RbtMarkCenter.IsChecked}">
+        <Grid ColumnDefinitions="*,Auto,Auto">
+          <RadioButton Name="RbtMarkCenter" Classes="marking-radio" GroupName="Mark" Margin="5,2,10,2"
+                       AutomationProperties.Name="{DynamicResource MarkCenterCrossForCircles}"
+                       Tag="{x:Static cad:MarkingOptions.MarkCenterCross}" IsCheckedChanged="MarkingOption_Checked">
+            <TextBlock Classes="marking-label" Text="{DynamicResource MarkCenterCrossForCircles}" />
+          </RadioButton>
+          <input:MarkingCustomTextBox x:Name="TbMarkCenterCrossEn" Grid.Column="1" Margin="5,2,10,2"
+                                        Classes="application-dialog marking-field" UnitType="{Binding CurrentUnitType}"
+                                        AutomationProperties.Name="{DynamicResource MarkCenterCrossForCircles}"
+                                        Text="{Binding MarkingOptionsValue.MarkCenterCross, Mode=OneWay}" />
+          <icons:AvaloniaCommandIcon Grid.Column="2" Margin="0,0,5,0" Width="36" Height="36"
+                                     Foreground="{DynamicResource ThemeText}" IconName="mark-preview-center" />
+        </Grid>
+      </Border>
+      <Grid Grid.Row="10" Grid.Column="1" ColumnDefinitions="*,Auto">
+        <CheckBox Name="ChbxOverWriteOption" Margin="5" IsChecked="{Binding IsOverWrite, Mode=TwoWay}"
+                  VerticalAlignment="Center" Content="{DynamicResource ConfirmMarkingText}" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button Name="Revert" Classes="application-dialog" Padding="25,3" Margin="0,0,10,0"
+                  Content="{DynamicResource RevertMarking}" Click="RevertTr_Click" />
+          <Button Name="Apply" Classes="application-dialog" Padding="25,3" Margin="0,0,10,0"
+                  Content="{DynamicResource Apply}" IsDefault="{Binding EnglishViewVisibility}" Click="ApplyTurkish_Click" />
+          <Button Name="Cancel" Classes="application-dialog" Padding="25,3" Margin="0,0,13,0"
+                  Content="{DynamicResource Cancel}" IsCancel="{Binding EnglishViewVisibility}" Click="btnCancel_Click" />
+        </StackPanel>
+      </Grid>
+    </Grid>
+    <Grid Name="SecondGrid" IsVisible="{Binding TurkishViewVisibility}"
+          ColumnDefinitions="5,*,5" RowDefinitions="Auto,15,40,10,40,10,40,10,40,25,Auto,10">
+      <TextBlock Grid.Column="1" FontWeight="Bold" FontSize="14" Text="{DynamicResource MarkingOptions}" Margin="3,15,0,15" />
+      <Border Grid.Column="1" Grid.Row="2" Classes="marking-option" Classes.selected="{Binding #RbtMarkDrillingTurkish.IsChecked}">
+        <Grid ColumnDefinitions="*,Auto">
+          <RadioButton Name="RbtMarkDrillingTurkish" Classes="marking-radio" GroupName="MarkTr" Margin="5,2,10,2"
+                       AutomationProperties.Name="{DynamicResource MarkDrillingPointForCircles}"
+                       Tag="{x:Static cad:MarkingOptions.MarkDrillingPoint}" IsCheckedChanged="MarkingOption_Checked">
+            <Grid ColumnDefinitions="100,Auto,*">
+              <input:MarkingCustomTextBox x:Name="TbMarkDrillingTr" Grid.Column="0" Margin="0,2,0,2"
+                                        Classes="application-dialog marking-field" UnitType="{Binding CurrentUnitType}"
+                                        AutomationProperties.Name="{DynamicResource MarkDrillingPointForCircles}"
+                                        Text="{Binding MarkingOptionsValue.MarkDrillingPoint, Mode=OneWay}" />
+              <TextBlock Classes="marking-label" Grid.Column="1" Margin="5,0,0,0" Text="{DynamicResource MarkDrillingPointForCircles}" />
+            </Grid>
+          </RadioButton>
+          <icons:AvaloniaCommandIcon Grid.Column="1" Margin="0,0,5,0" Width="36" Height="36"
+                                     Foreground="{DynamicResource ThemeText}" IconName="mark-preview-dot" />
+        </Grid>
+      </Border>
+      <Border Grid.Column="1" Grid.Row="4" Classes="marking-option" Classes.selected="{Binding #RbtPierceDrillingTurkish.IsChecked}">
+        <Grid ColumnDefinitions="*,Auto">
+          <RadioButton Name="RbtPierceDrillingTurkish" Classes="marking-radio" GroupName="MarkTr" Margin="5,2,10,2"
+                       AutomationProperties.Name="{DynamicResource PierceDrillingPointForCircles}"
+                       Tag="{x:Static cad:MarkingOptions.PierceDrillingPoint}" IsCheckedChanged="MarkingOption_Checked">
+            <Grid ColumnDefinitions="100,Auto,*">
+              <input:MarkingCustomTextBox x:Name="TbPierceDrillingTr" Grid.Column="0" Margin="0,2,0,2"
+                                        Classes="application-dialog marking-field" UnitType="{Binding CurrentUnitType}"
+                                        AutomationProperties.Name="{DynamicResource PierceDrillingPointForCircles}"
+                                        Text="{Binding MarkingOptionsValue.PierceDrillingPoint, Mode=OneWay}" />
+              <TextBlock Classes="marking-label" Grid.Column="1" Margin="5,0,0,0" Text="{DynamicResource PierceDrillingPointForCircles}" />
+            </Grid>
+          </RadioButton>
+          <icons:AvaloniaCommandIcon Grid.Column="1" Margin="0,0,5,0" Width="36" Height="36"
+                                     Foreground="{DynamicResource ThemeText}" IconName="pierce-preview-dot" />
+        </Grid>
+      </Border>
+      <Border Grid.Column="1" Grid.Row="6" Classes="marking-option" Classes.selected="{Binding #RbtMarkCircleTurkish.IsChecked}">
+        <Grid ColumnDefinitions="*,Auto">
+          <RadioButton Name="RbtMarkCircleTurkish" Classes="marking-radio" GroupName="MarkTr" Margin="5,2,10,2"
+                       AutomationProperties.Name="{DynamicResource MarkCirclesSmaller}"
+                       Tag="{x:Static cad:MarkingOptions.MarkCirclePoint}" IsCheckedChanged="MarkingOption_Checked">
+            <Grid ColumnDefinitions="100,Auto,*">
+              <input:MarkingCustomTextBox x:Name="TbMarkCircleTr" Grid.Column="0" Margin="0,2,0,2"
+                                        Classes="application-dialog marking-field" UnitType="{Binding CurrentUnitType}"
+                                        AutomationProperties.Name="{DynamicResource MarkCirclesSmaller}"
+                                        Text="{Binding MarkingOptionsValue.MarkCirclePoint, Mode=OneWay}" />
+              <TextBlock Classes="marking-label" Grid.Column="1" Margin="5,0,0,0" Text="{DynamicResource MarkCirclesSmaller}" />
+            </Grid>
+          </RadioButton>
+          <icons:AvaloniaCommandIcon Grid.Column="1" Margin="0,0,5,0" Width="36" Height="36"
+                                     Foreground="{DynamicResource ThemeText}" IconName="mark-preview-circle" />
+        </Grid>
+      </Border>
+      <Border Grid.Column="1" Grid.Row="8" Classes="marking-option" Classes.selected="{Binding #RbtMarkCenterTurkish.IsChecked}">
+        <Grid ColumnDefinitions="*,Auto">
+          <RadioButton Name="RbtMarkCenterTurkish" Classes="marking-radio" GroupName="MarkTr" Margin="5,2,10,2"
+                       AutomationProperties.Name="{DynamicResource MarkCenterCrossForCircles}"
+                       Tag="{x:Static cad:MarkingOptions.MarkCenterCross}" IsCheckedChanged="MarkingOption_Checked">
+            <Grid ColumnDefinitions="100,Auto,*">
+              <input:MarkingCustomTextBox x:Name="TbMarkCenterCrossTr" Grid.Column="0" Margin="0,2,0,2"
+                                        Classes="application-dialog marking-field" UnitType="{Binding CurrentUnitType}"
+                                        AutomationProperties.Name="{DynamicResource MarkCenterCrossForCircles}"
+                                        Text="{Binding MarkingOptionsValue.MarkCenterCross, Mode=OneWay}" />
+              <TextBlock Classes="marking-label" Grid.Column="1" Margin="5,0,0,0" Text="{DynamicResource MarkCenterCrossForCircles}" />
+            </Grid>
+          </RadioButton>
+          <icons:AvaloniaCommandIcon Grid.Column="1" Margin="0,0,5,0" Width="36" Height="36"
+                                     Foreground="{DynamicResource ThemeText}" IconName="mark-preview-center" />
+        </Grid>
+      </Border>
+      <Grid Grid.Row="10" Grid.Column="1" ColumnDefinitions="*,Auto">
+        <CheckBox Name="ChbxOverWriteOptionTr" Margin="5" IsChecked="{Binding IsOverWrite, Mode=TwoWay}"
+                  VerticalAlignment="Center" Content="{DynamicResource ConfirmMarkingText}" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button Name="RevertTr" Classes="application-dialog" Padding="25,3" Margin="0,0,10,0"
+                  Content="{DynamicResource RevertMarking}" Click="RevertTr_Click" />
+          <Button Name="ApplyTurkish" Classes="application-dialog" Padding="25,3" Margin="0,0,10,0"
+                  Content="{DynamicResource Apply}" IsDefault="{Binding TurkishViewVisibility}" Click="ApplyTurkish_Click" />
+          <Button Name="btnCancel" Classes="application-dialog" Padding="25,3" Margin="0,0,13,0"
+                  Content="{DynamicResource Cancel}" IsCancel="{Binding TurkishViewVisibility}" Click="btnCancel_Click" />
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>

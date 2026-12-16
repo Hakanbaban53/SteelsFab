@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam;
@@ -37,7 +37,7 @@ public class PartSelectionHelper
 		}
 	}
 
-	public static List<IDrawObject> SelectEdgesOnlyForCutedgeNoCutEdge(WPFCamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0)
+	public static List<IDrawObject> SelectEdgesOnlyForCutedgeNoCutEdge(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0)
 	{
 		if (wpfcamCanvas_0 != null && wpfcamCanvas_0.SelectionRectangle != null)
 		{
@@ -67,7 +67,7 @@ public class PartSelectionHelper
 		return null;
 	}
 
-	private static void smethod_0(WPFCamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0, ref List<IDrawObject> list_0, ref RectangleF rectangleF_0)
+	private static void smethod_0(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0, ref List<IDrawObject> list_0, ref RectangleF rectangleF_0)
 	{
 		if (wpfcamCanvas_0.SelectionRectangle != null)
 		{

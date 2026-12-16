@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -178,7 +178,7 @@ public class CutEdgeNotCutEdgeCommand : BaseCommand
 
 	private void method_0()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		List<IDrawObject> hitObjects = wPFCamCanvas.DataModel.GetHitObjects(wPFCamCanvas, MousePoint);
 		if (hitObjects == null || hitObjects.Count == 0 || !(hitObjects.First() is CAMShapeTool))
 		{
@@ -281,7 +281,7 @@ public class CutEdgeNotCutEdgeCommand : BaseCommand
 
 	private void method_1()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		ShapeFinder.Class2133 class2133_0 = ShapeFinder.smethod_9(wPFCamCanvas, MousePoint);
 		if (class2133_0 == null)
 		{
@@ -382,7 +382,7 @@ public class CutEdgeNotCutEdgeCommand : BaseCommand
 
 	private void method_3()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wPFCamCanvas, MousePoint);
 		if (@class == null)
 		{

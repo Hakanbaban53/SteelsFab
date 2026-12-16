@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -26,7 +26,7 @@ public class GeneratePDFCommand : BaseCommand
 
 		public string directory;
 
-		public void method_0(WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0)
+		public void method_0(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0)
 		{
 			string text = Path.Combine(directory, $"{string_0}.mpg");
 			if (bool_0)
@@ -48,7 +48,7 @@ public class GeneratePDFCommand : BaseCommand
 			string_1[int_0] = text;
 		}
 
-		public void method_1(WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0)
+		public void method_1(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0)
 		{
 			wpfcamCanvas_0.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
 			wpfcamCanvas_0.ToolPath = sheetInfo_0.ToolPath;
@@ -67,7 +67,7 @@ public class GeneratePDFCommand : BaseCommand
 		}
 	}
 
-	private WPFCamCanvas camCanvas;
+	private CamCanvas camCanvas;
 
 	[CompilerGenerated]
 	private string string_0;
@@ -144,7 +144,7 @@ public class GeneratePDFCommand : BaseCommand
 		{
 			CurrentCanvas.SetCommand(new NoneCommand());
 			CurrentCanvas.DisableMouseMove();
-			camCanvas = (WPFCamCanvas)CurrentCanvas;
+			camCanvas = (CamCanvas)CurrentCanvas;
 			if (camCanvas.ToolPath.Count < 2)
 			{
 				Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
@@ -225,7 +225,7 @@ public class GeneratePDFCommand : BaseCommand
 		Configuration configuration_0 = Configuration.GetConfiguration();
 		camCanvas.SaveShapesToMultiSheetDirectory();
 		string[] string_5 = new string[camCanvas.MultiSheetFileNames.Count];
-		SheetHelper.ExecuteOnSheets(camCanvas, (WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0) =>
+		SheetHelper.ExecuteOnSheets(camCanvas, (CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0) =>
 		{
 			string text = Path.Combine(string_2, $"{string_4}.mpg");
 			if (bool_0)
@@ -245,7 +245,7 @@ public class GeneratePDFCommand : BaseCommand
 				method_4(text);
 			}
 			string_5[int_0] = text;
-		}, (WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0) =>
+		}, (CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0) =>
 		{
 			wpfcamCanvas_0.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
 			wpfcamCanvas_0.ToolPath = sheetInfo_0.ToolPath;

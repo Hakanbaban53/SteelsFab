@@ -1,0 +1,78 @@
+<Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmPropertyGridDialog"
+        xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStartupLocation="CenterScreen" CanResize="False" SizeToContent="WidthAndHeight"
+        ShowInTaskbar="False" KeyDown="Window_KeyDown"
+        Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
+  <Window.Styles>
+    <Style Selector="Grid.property-grid">
+      <Setter Property="Margin" Value="14,6,14,0" />
+    </Style>
+    <Style Selector="TextBlock.property-label">
+      <Setter Property="Margin" Value="0,0,12,6" />
+      <Setter Property="Padding" Value="4" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="MinWidth" Value="100" />
+    </Style>
+    <Style Selector="TextBlock.property-focused">
+      <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+    </Style>
+    <Style Selector="Label.form-label">
+      <Setter Property="Margin" Value="0,0,0,5" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+    </Style>
+    <Style Selector="TextBox.property-input, TextBox.property-value, ComboBox.property-choice">
+      <Setter Property="Margin" Value="0,0,0,6" />
+      <Setter Property="Padding" Value="7,3" />
+      <Setter Property="MinHeight" Value="29" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="TextBox.property-input, TextBox.property-value">
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBox.property-value, ComboBox.property-choice">
+      <Setter Property="MinWidth" Value="100" />
+    </Style>
+    <Style Selector="TextBlock.reduce-nodes-label">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+      <Setter Property="Padding" Value="4,3" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Margin" Value="0,0,12,0" />
+    </Style>
+    <Style Selector="TextBox.reduce-nodes-count">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="6,3" />
+      <Setter Property="IsReadOnly" Value="True" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </Window.Styles>
+  <DockPanel>
+    <Border DockPanel.Dock="Bottom" Margin="0,4,0,0" Padding="14,9,14,11"
+            Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}"
+            BorderThickness="0,1,0,0">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Name="btnOk" Classes="application-dialog" MinWidth="76" MinHeight="29" Content="{DynamicResource Ok}"
+                IsDefault="True" Click="btnApply_Click" />
+        <Button Name="btnApply" Classes="application-dialog" MinWidth="76" MinHeight="29" Content="{DynamicResource Apply}"
+                IsVisible="False" Click="btnApply_Click" />
+        <Button Name="btnNo" Classes="application-dialog" MinWidth="76" MinHeight="29" Margin="8,0,0,0"
+                Content="{DynamicResource Cancel}" Click="btnNo_Click" />
+      </StackPanel>
+    </Border>
+    <StackPanel>
+      <ContentControl Name="controlContainer" />
+      <Border Name="propertyHelp" Margin="14,2,14,9" Padding="9,7" CornerRadius="5"
+              Background="{DynamicResource ThemeRaised}" BorderBrush="{DynamicResource ThemeBorder}"
+              BorderThickness="1" IsVisible="False">
+        <StackPanel>
+          <TextBlock Name="helpName" FontWeight="SemiBold" Foreground="{DynamicResource ThemeText}" TextWrapping="Wrap" />
+          <TextBlock Name="helpDescription" Margin="0,3,0,0" Foreground="{DynamicResource ThemeMuted}" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </DockPanel>
+</Window>

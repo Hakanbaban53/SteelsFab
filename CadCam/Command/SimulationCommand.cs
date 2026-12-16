@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using Avalonia.Threading;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.CadCam.Command;
 

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
 using SteelsCAM.DrawingGeometry;
@@ -72,7 +72,7 @@ public class SplineTool : IDrawObject
 		return CommonEnums.eDrawObjectMouseDown.Continue;
 	}
 
-	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+	public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
         Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, SplineParam.SplinePoints, closed: false);
 		if (IsSelected)

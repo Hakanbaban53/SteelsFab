@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo;
@@ -51,7 +51,7 @@ public class UndoRedoSheetMargin : IUndoRedoBase
 		{
 			return false;
 		}
-		return method_1(canvas as WPFCamCanvas);
+		return method_1(canvas as CamCanvas);
 	}
 
 	public bool DoRedo(ICanvas canvas)
@@ -60,7 +60,7 @@ public class UndoRedoSheetMargin : IUndoRedoBase
 		{
 			return false;
 		}
-		return method_2(canvas as WPFCamCanvas);
+		return method_2(canvas as CamCanvas);
 	}
 
 	private bool method_0(ICanvas icanvas_0)
@@ -69,24 +69,24 @@ public class UndoRedoSheetMargin : IUndoRedoBase
 		{
 			return false;
 		}
-		if (!(icanvas_0 is WPFCamCanvas))
+		if (!(icanvas_0 is CamCanvas))
 		{
 			return false;
 		}
 		return true;
 	}
 
-	private bool method_1(WPFCamCanvas wpfcamCanvas_0)
+	private bool method_1(CamCanvas wpfcamCanvas_0)
 	{
 		return method_3(wpfcamCanvas_0, _oldMarginValue);
 	}
 
-	private bool method_2(WPFCamCanvas wpfcamCanvas_0)
+	private bool method_2(CamCanvas wpfcamCanvas_0)
 	{
 		return method_3(wpfcamCanvas_0, _newMarginValue);
 	}
 
-	private bool method_3(WPFCamCanvas wpfcamCanvas_0, double double_0)
+	private bool method_3(CamCanvas wpfcamCanvas_0, double double_0)
 	{
 		Configuration configurationSettings = wpfcamCanvas_0.ConfigurationSettings;
 		if (configurationSettings == null)
@@ -108,7 +108,7 @@ public class UndoRedoSheetMargin : IUndoRedoBase
 			configurationSettings.SheetBottomMargin = double_0;
 			break;
 		}
-		WPFManualNesting.SetSheetRectange(wpfcamCanvas_0);
+		ManualNesting.SetSheetRectange(wpfcamCanvas_0);
 		return true;
 	}
 }

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.CAM.Lead;
@@ -322,7 +322,7 @@ public class LeadValidationHelper
 		return flag;
 	}
 
-	public static bool CheckLeadPointInsideCanvas(LeadPoint leadPoint_0, WPFCamCanvas wpfcamCanvas_0, CommonEnums.CheckLeadPointValidation checkLeadPointValidation_0 = CommonEnums.CheckLeadPointValidation.Both)
+	public static bool CheckLeadPointInsideCanvas(LeadPoint leadPoint_0, CamCanvas wpfcamCanvas_0, CommonEnums.CheckLeadPointValidation checkLeadPointValidation_0 = CommonEnums.CheckLeadPointValidation.Both)
 	{
 		bool result = true;
 		switch (checkLeadPointValidation_0)
@@ -353,7 +353,7 @@ public class LeadValidationHelper
 		return result;
 	}
 
-	private static bool smethod_1(UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_0)
+	private static bool smethod_1(UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0)
 	{
 		int int_ = 3;
 		bool flag = true;
@@ -381,7 +381,7 @@ public class LeadValidationHelper
 		return flag;
 	}
 
-	private static bool smethod_2(IDrawObject idrawObject_0, WPFCamCanvas wpfcamCanvas_0)
+	private static bool smethod_2(IDrawObject idrawObject_0, CamCanvas wpfcamCanvas_0)
 	{
 		if (idrawObject_0 == null)
 			return true;

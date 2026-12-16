@@ -5,7 +5,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -22,7 +22,7 @@ public class GenerateDXFCommandV7 : GenerateFileBaseCommand
 
 		public GenerateDXFCommandV7 generateDXFCommandV7_0;
 
-		public void method_0(WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0)
+		public void method_0(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0)
 		{
 			string string_ = Path.Combine(string_0, $"{string_1}.dxf");
 			if (bool_0)
@@ -34,7 +34,7 @@ public class GenerateDXFCommandV7 : GenerateFileBaseCommand
 			generateDXFCommandV7_0.method_3(wpfcamCanvas_0, string_);
 		}
 
-		public void method_1(WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0)
+		public void method_1(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0)
 		{
 			SheetHelper.LoadCanvasFromSheetInfo(sheetInfo_0, wpfcamCanvas_0);
 			generateDXFCommandV7_0.camCanvas.RebuildCanvasGeometry();
@@ -55,7 +55,7 @@ public class GenerateDXFCommandV7 : GenerateFileBaseCommand
 		}
 	}
 
-	private WPFCamCanvas camCanvas;
+	private CamCanvas camCanvas;
 
 	[CompilerGenerated]
 	private static Func<IDrawObject, bool> func_1;
@@ -68,7 +68,7 @@ public class GenerateDXFCommandV7 : GenerateFileBaseCommand
 		if (CanExecute())
 		{
 			CurrentCanvas.SetCommand(new NoneCommand());
-			camCanvas = CurrentCanvas as WPFCamCanvas;
+			camCanvas = CurrentCanvas as CamCanvas;
 			camCanvas.DisableMouseMove();
 			method_2(IsQuickExport);
 			camCanvas.EnableMouseMove();
@@ -96,7 +96,7 @@ public class GenerateDXFCommandV7 : GenerateFileBaseCommand
 			string_2 = ExportDirectory;
 			string_1 = ExportFileNameOnly;
 		}
-		SheetHelper.ExecuteOnSheets(camCanvas, (WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool flag) =>
+		SheetHelper.ExecuteOnSheets(camCanvas, (CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool flag) =>
 		{
 			string string_3 = Path.Combine(string_2, $"{string_1}.dxf");
 			if (flag)
@@ -106,7 +106,7 @@ public class GenerateDXFCommandV7 : GenerateFileBaseCommand
 				string_3 = GenerateFileNameToSave(wpfcamCanvas_0, string_1, int_0, flag, "dxf", sheetInfo_0);
 			}
 			method_3(wpfcamCanvas_0, string_3);
-		}, (WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0) =>
+		}, (CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0) =>
 		{
 			SheetHelper.LoadCanvasFromSheetInfo(sheetInfo_0, wpfcamCanvas_0);
 			camCanvas.RebuildCanvasGeometry();
@@ -118,7 +118,7 @@ public class GenerateDXFCommandV7 : GenerateFileBaseCommand
 		DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 	}
 
-	private void method_3(WPFCamCanvas wpfcamCanvas_0, string string_3)
+	private void method_3(CamCanvas wpfcamCanvas_0, string string_3)
 	{
 		if (wpfcamCanvas_0.CurrentSheetReplicateCount == 0 || string.IsNullOrEmpty(string_3))
 		{

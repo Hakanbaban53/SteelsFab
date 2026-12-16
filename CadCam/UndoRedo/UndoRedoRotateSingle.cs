@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo;
@@ -53,9 +53,9 @@ public class UndoRedoRotateSingle : IUndoRedoBase
 			return false;
 		}
 		RotationHelper.RotateShapeExtended(double_, _referencePoint, drawObject);
-		if (canvas is WPFCamCanvas)
+		if (canvas is CamCanvas)
 		{
-			WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = canvas as CamCanvas;
 			if (_rotateLeadPoint)
 			{
 				CAMShapeTool camshapeTool_ = drawObject as CAMShapeTool;
@@ -78,9 +78,9 @@ public class UndoRedoRotateSingle : IUndoRedoBase
 			return false;
 		}
 		RotationHelper.RotateShapeExtended(_degree, _referencePoint, drawObject);
-		if (canvas is WPFCamCanvas)
+		if (canvas is CamCanvas)
 		{
-			WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = canvas as CamCanvas;
 			if (_rotateLeadPoint)
 			{
 				CAMShapeTool camshapeTool_ = drawObject as CAMShapeTool;
@@ -95,7 +95,7 @@ public class UndoRedoRotateSingle : IUndoRedoBase
 		return true;
 	}
 
-	private void method_0(WPFCamCanvas wpfcamCanvas_0, IDrawObject idrawObject_0, double double_0)
+	private void method_0(CamCanvas wpfcamCanvas_0, IDrawObject idrawObject_0, double double_0)
 	{
 		DimensionUpdateHelper.RotationAngle = double_0;
 		DimensionUpdateHelper.ReferencePoint = _referencePoint;

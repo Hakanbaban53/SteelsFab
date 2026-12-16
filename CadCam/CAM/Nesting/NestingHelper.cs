@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using SteelsCAM.CadCam.RotatingCalipers;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.CAM.Nesting;
@@ -301,7 +301,7 @@ public class NestingHelper
 
 	public static void MoveShapesBySheetLeftBottomMargins(ICanvas icanvas_0, UnitPoint unitPoint_0, bool bool_0)
 	{
-		WPFCamCanvas wPFCamCanvas = (WPFCamCanvas)icanvas_0;
+		CamCanvas wPFCamCanvas = (CamCanvas)icanvas_0;
 		List<CAMShapeTool> list = wPFCamCanvas.DataModel.ActiveDrawingObjects.ToList().Cast<CAMShapeTool>().ToList();
 		UnitPoint offSet = new UnitPoint(0.0, 0.0);
 		if (bool_0)

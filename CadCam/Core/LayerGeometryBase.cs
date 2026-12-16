@@ -1,5 +1,5 @@
 using Avalonia.Media;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 
 namespace SteelsCAM.CadCam;
 
@@ -7,14 +7,14 @@ public abstract class LayerGeometryBase
 {
 	protected object insertRemoveLock = new object();
 
-	protected readonly RenderTargetD2D renderTarget;
+	protected readonly CanvasRenderTarget renderTarget;
 	protected readonly ICanvas drawingCanvas;
 
 	protected ICanvasLayer layerToDraw;
 
 	protected bool LayerGeometryUpdateRequired = true;
 
-	public LayerGeometryBase(RenderTargetD2D target, ICanvas canvas, ICanvasLayer layer)
+	public LayerGeometryBase(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer)
 	{
 		layerToDraw = layer;
 		renderTarget = target;

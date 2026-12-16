@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
-using SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls;
-using SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
+using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
+using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -29,7 +29,7 @@ public class PropertyCommand : BaseCommand
 		}
 	}
 
-	public PropertyCommand(WPFCommonCanvas wpfcommonCanvas_1)
+	public PropertyCommand(CommonCanvas wpfcommonCanvas_1)
 	{
 		CurrentCanvas = wpfcommonCanvas_1;
 		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.EditProperty;
@@ -41,7 +41,7 @@ public class PropertyCommand : BaseCommand
 		{
 			return;
 		}
-		if (CurrentCanvas is WPFCadCanvas wPFCadCanvas && wPFCadCanvas.DataModel.SelectedCount > 0)
+		if (CurrentCanvas is CadCanvas wPFCadCanvas && wPFCadCanvas.DataModel.SelectedCount > 0)
 		{
 			UpdateProperty(wPFCadCanvas, wPFCadCanvas.DataModel.SelectedObjects);
 			if (!(CurrentCanvas.CurrentCommand is DimensionBaseCommand))
@@ -102,7 +102,7 @@ public class PropertyCommand : BaseCommand
 		CurrentCanvas.SetStatusBarMessage(string_2, string_);
 	}
 
-	public void UpdateProperty(WPFCadCanvas wpfcadCanvas_0, IDrawObject idrawObject_0)
+	public void UpdateProperty(CadCanvas wpfcadCanvas_0, IDrawObject idrawObject_0)
 	{
 		if (idrawObject_0 is TextTool)
 		{
@@ -114,7 +114,7 @@ public class PropertyCommand : BaseCommand
 		}
 	}
 
-	public void UpdateProperty(WPFCadCanvas wpfcadCanvas_0, IEnumerable<IDrawObject> ienumerable_0)
+	public void UpdateProperty(CadCanvas wpfcadCanvas_0, IEnumerable<IDrawObject> ienumerable_0)
 	{
 		IEnumerable<IDrawObject> enumerable = ienumerable_0;
 		if (!enumerable.Any())
@@ -131,7 +131,7 @@ public class PropertyCommand : BaseCommand
 			{
 				enumerable = enumerable.Except(list);
 			}
-			FrmPropertyDialogV2 frmPropertyDialogV = new FrmPropertyDialogV2(CurrentCanvas as WPFCadCanvas, enumerable);
+			FrmPropertyDialogV2 frmPropertyDialogV = new FrmPropertyDialogV2(CurrentCanvas as CadCanvas, enumerable);
 			FrmPropertyDialogV2 frmPropertyDialogV2 = frmPropertyDialogV;
 			if (!ShowPropertyDialog(frmPropertyDialogV2))
 			{
@@ -144,12 +144,12 @@ public class PropertyCommand : BaseCommand
 		wpfcadCanvas_0.Focus();
 	}
 
-	private static List<IDrawObject> smethod_0(WPFCadCanvas wpfcadCanvas_0)
+	private static List<IDrawObject> smethod_0(CadCanvas wpfcadCanvas_0)
 	{
 		return wpfcadCanvas_0.DataModel.SelectedObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.eShape.JoinTool && idrawObject_0.ObjectType != CommonEnums.eShape.PolyLine).ToList();
 	}
 
-	private void method_0(WPFCadCanvas wpfcadCanvas_0, IDrawObject idrawObject_0)
+	private void method_0(CadCanvas wpfcadCanvas_0, IDrawObject idrawObject_0)
 	{
 		if (idrawObject_0.ObjectType == CommonEnums.eShape.PolyLine || idrawObject_0.ObjectType == CommonEnums.eShape.JoinTool)
 		{
@@ -204,7 +204,7 @@ public class PropertyCommand : BaseCommand
 		}
 	}
 
-	private void method_1(WPFCadCanvas wpfcadCanvas_0, IDrawObject idrawObject_0)
+	private void method_1(CadCanvas wpfcadCanvas_0, IDrawObject idrawObject_0)
 	{
 		wpfcadCanvas_0.DataModel.RemoveSelectedObjects();
 		wpfcadCanvas_0.DataModel.AddObjectToSelectedList(idrawObject_0);

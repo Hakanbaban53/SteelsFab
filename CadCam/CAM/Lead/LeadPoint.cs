@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead;
@@ -3271,7 +3271,7 @@ public abstract class LeadPoint : ICloneable
 		IsBevelPiercing = !IsBevelPiercing;
 	}
 
-	public virtual void DeleteLead(WPFCamCanvas camCanvas, bool deleteLeadIn = true, int childLeadPointIndex = -1)
+	public virtual void DeleteLead(CamCanvas camCanvas, bool deleteLeadIn = true, int childLeadPointIndex = -1)
 	{
 	}
 

@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -960,7 +960,7 @@ public class CommonCutBySelectionCommand : BaseCommand
 		{
 			return;
 		}
-		_ = (CurrentCanvas as WPFCamCanvas).ToolPath;
+		_ = (CurrentCanvas as CamCanvas).ToolPath;
 		if (!method_3(mousePoint) || !method_7(camshapeTool_0, camshapeTool_1))
 		{
 			return;
@@ -1074,7 +1074,7 @@ public class CommonCutBySelectionCommand : BaseCommand
 		return CommonCutGuideHelper.IsMousePointInArrowRange(guideTool_, unitPoint_1);
 	}
 
-	private bool method_4(WPFCommonCanvas wpfcommonCanvas_1, CAMShapeTool camshapeTool_3, LineTool lineTool_3, CAMShapeTool camshapeTool_4, LineTool lineTool_4, bool bool_3, bool bool_4)
+	private bool method_4(CommonCanvas wpfcommonCanvas_1, CAMShapeTool camshapeTool_3, LineTool lineTool_3, CAMShapeTool camshapeTool_4, LineTool lineTool_4, bool bool_3, bool bool_4)
 	{
 		if (!CommonCutGuideHelper.CheckLinesAreParallelBasedOnGapDifference(lineTool_4, lineTool_3))
 		{
@@ -1249,7 +1249,7 @@ public class CommonCutBySelectionCommand : BaseCommand
 
 	private bool method_7(CAMShapeTool camshapeTool_3, CAMShapeTool camshapeTool_4)
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		ToolPath toolPath_0 = wPFCamCanvas.ToolPath;
 		List<CAMShapeTool> source = wPFCamCanvas.DataModel.ActiveDrawingObjects.Cast<CAMShapeTool>().ToList();
 		List<CAMShapeTool> list = new List<CAMShapeTool>();
@@ -1836,7 +1836,7 @@ public class CommonCutBySelectionCommand : BaseCommand
 		return result;
 	}
 
-	private CollisionStatus method_17(List<CAMShapeTool> list_2, List<CAMShapeTool> list_3, WPFCommonCanvas wpfcommonCanvas_1)
+	private CollisionStatus method_17(List<CAMShapeTool> list_2, List<CAMShapeTool> list_3, CommonCanvas wpfcommonCanvas_1)
 	{
 		List<IDrawObject> list_4 = new List<IDrawObject>();
 		List<IDrawObject> list_5 = new List<IDrawObject>();
@@ -2231,7 +2231,7 @@ public class CommonCutBySelectionCommand : BaseCommand
 
 	public void ExplodeSelectedCommoncutShapes()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		List<CAMShapeTool> list = wPFCamCanvas.DataModel.ActiveDrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.IsSelected).Cast<CAMShapeTool>().ToList();
 		if (list.Count == 0)
 		{
@@ -2288,7 +2288,7 @@ public class CommonCutBySelectionCommand : BaseCommand
 
 	public void GenerateLead()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		List<CAMShapeTool> list = wPFCamCanvas.DataModel.ActiveDrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.IsSelected).Cast<CAMShapeTool>().ToList();
 		if (list.Count == 0)
 		{

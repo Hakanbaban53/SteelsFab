@@ -77,24 +77,24 @@ public class ManualNestingCommand : BaseCommand
 		bool_3 = !bool_3;
 		if (bool_3)
 		{
-			WPFManualNesting.CurrentShapeShadow.UpdateMeasurementsAndLocation();
-			WPFManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
-			WPFManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
-			unitPoint_1 = RectangleHelper.RectangleCenterPoint(WPFManualNesting.CurrentShapeShadow.CurrentLocation);
-			unitPoint_2 = RectangleHelper.RectangleCenterPoint(WPFManualNesting.CurrentShape.CurrentLocation);
-			unitPoint_3 = RectangleHelper.RectangleCenterPoint(WPFManualNesting.CurrentShapeOffsetted.CurrentLocation);
+			ManualNesting.CurrentShapeShadow.UpdateMeasurementsAndLocation();
+			ManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
+			ManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
+			unitPoint_1 = RectangleHelper.RectangleCenterPoint(ManualNesting.CurrentShapeShadow.CurrentLocation);
+			unitPoint_2 = RectangleHelper.RectangleCenterPoint(ManualNesting.CurrentShape.CurrentLocation);
+			unitPoint_3 = RectangleHelper.RectangleCenterPoint(ManualNesting.CurrentShapeOffsetted.CurrentLocation);
 			double_0 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint_1, unitPoint_4, 0.0));
 			return;
 		}
 		UnitPoint offset = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset;
-		WPFCommandHelper.MoveExceptOuter(WPFManualNesting.CurrentShape, offset);
-		WPFCommandHelper.MoveExceptOuter(WPFManualNesting.CurrentShapeShadow, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
-		WPFManualNesting.CurrentShapeShadow.UpdateMeasurementsAndLocation();
-		WPFManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
+		CanvasCommandHelper.MoveExceptOuter(ManualNesting.CurrentShape, offset);
+		CanvasCommandHelper.MoveExceptOuter(ManualNesting.CurrentShapeShadow, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
+		ManualNesting.CurrentShapeShadow.UpdateMeasurementsAndLocation();
+		ManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
 		method_1();
-		WPFManualNesting.CurrentShapeShadow.UpdateMeasurementsAndLocation();
-		WPFManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
-		WPFManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
+		ManualNesting.CurrentShapeShadow.UpdateMeasurementsAndLocation();
+		ManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
+		ManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
 		unitPoint_1 = UnitPoint.Empty;
 		unitPoint_2 = UnitPoint.Empty;
 		unitPoint_3 = UnitPoint.Empty;
@@ -109,16 +109,16 @@ public class ManualNestingCommand : BaseCommand
 	private void method_1()
 	{
 		double rotationAngle = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle;
-		WPFManualNesting.CurrentShapeShadow.RotateShape(rotationAngle, unitPoint_1);
-		WPFManualNesting.CurrentShape.RotateShape(rotationAngle, unitPoint_2);
-		WPFManualNesting.CurrentShapeOffsetted.RotateShape(rotationAngle, unitPoint_3);
+		ManualNesting.CurrentShapeShadow.RotateShape(rotationAngle, unitPoint_1);
+		ManualNesting.CurrentShape.RotateShape(rotationAngle, unitPoint_2);
+		ManualNesting.CurrentShapeOffsetted.RotateShape(rotationAngle, unitPoint_3);
 	}
 
 	private void method_2(UnitPoint unitPoint_4)
 	{
-		_ = WPFManualNesting.CurrentShapeShadow;
-		_ = WPFManualNesting.CurrentShape;
-		_ = WPFManualNesting.CurrentShapeOffsetted;
+		_ = ManualNesting.CurrentShapeShadow;
+		_ = ManualNesting.CurrentShape;
+		_ = ManualNesting.CurrentShapeOffsetted;
 		double rotationAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint_1, unitPoint_4, 0.0));
 		CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle = rotationAngle;
 		CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowRotationReferencePoint = unitPoint_1;

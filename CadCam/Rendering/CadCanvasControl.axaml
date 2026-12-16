@@ -1,0 +1,21 @@
+<local:DrawingCanvasControl xmlns="https://github.com/avaloniaui"
+                         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                         xmlns:local="using:SteelsCAM.CadCam.Rendering"
+                         xmlns:cursor="using:SteelsCAM.CadCam.DrawingDialogs"
+                         x:Class="SteelsCAM.CadCam.Rendering.CadCanvasControl">
+  <local:DrawingCanvasControl.Styles>
+    <StyleInclude Source="avares://SteelsCAM.CadCam/DrawingDialogs/DrawingInputControls/styles/DrawingInputControlStyle.axaml" />
+  </local:DrawingCanvasControl.Styles>
+  <Grid>
+    <Decorator Name="host" />
+    <Canvas IsHitTestVisible="False" ClipToBounds="True">
+      <cursor:UcCursorImage Name="cursorImage" />
+      <cursor:UcCursorToolTip Name="cursorToolTip" />
+    </Canvas>
+    <ContentControl Name="drawingInputHost" IsHitTestVisible="False"
+                    HorizontalAlignment="Left" VerticalAlignment="Top" />
+    <cursor:UcImageOpacity Name="ucImageOpacity" IsVisible="False"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+    <local:BusyIndicatorManager Name="cadDxBusyIndicator" ShowElapsedTime="True" />
+  </Grid>
+</local:DrawingCanvasControl>

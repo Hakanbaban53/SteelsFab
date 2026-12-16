@@ -1,0 +1,89 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
+             xmlns:icons="using:SteelsCAM.Appearance"
+             x:Class="SteelsCAM.CadCam.DrawingDialogs.UcDesktopFolderBrowser"
+             Loaded="UserControlBase_Loaded"
+             Foreground="{DynamicResource ThemeText}">
+  <ThemeVariantScope Name="themeScope">
+    <Border BorderThickness="1" CornerRadius="5" BorderBrush="{DynamicResource ThemeBorder}"
+            Background="{DynamicResource ThemeSurface}">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border Name="pnlPathInfo" Margin="8" BorderThickness="1" CornerRadius="4"
+                BorderBrush="{DynamicResource ThemeBorder}" Background="{DynamicResource ThemeInput}">
+          <DockPanel LastChildFill="True">
+            <icons:AvaloniaCommandIcon Name="imgSelectedFile" IconName="folder" Margin="8,0,4,0" Width="16" Height="16" Foreground="{DynamicResource ThemeMuted}" />
+            <AutoCompleteBox Name="txtPathInfo" FilterMode="None" IsTextCompletionEnabled="False"
+                AutomationProperties.Name="{DynamicResource FolderLocation}" MinHeight="30" BorderThickness="0"
+                Populating="FolderPath_Populating" KeyUp="txtPathInfo_KeyUp"
+                Background="{DynamicResource ThemeInput}" Foreground="{DynamicResource ThemeText}" />
+          </DockPanel>
+        </Border>
+        <StackPanel Name="spFolderOperation" Grid.Row="1" Margin="8,0,8,8" Orientation="Horizontal"
+                    IsVisible="False">
+          <Button Name="btnNewFolder" MinHeight="28" Click="btnNewFolder_Click">
+            <StackPanel Orientation="Horizontal">
+              <icons:AvaloniaCommandIcon IconName="new-folder" Width="16" Height="16" Foreground="{DynamicResource ThemeText}" />
+              <TextBlock Margin="6,0,0,0" Text="{DynamicResource NewFolder}" />
+            </StackPanel>
+          </Button>
+          <Button Name="btnDeleteFolder" Margin="6,0,0,0" MinHeight="28" Click="btnDeleteFolder_Click">
+            <StackPanel Orientation="Horizontal">
+              <icons:AvaloniaCommandIcon IconName="delete-folder" Width="16" Height="16" Foreground="{DynamicResource ThemeText}" />
+              <TextBlock Margin="6,0,0,0" Text="{DynamicResource DeleteFolder}" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+        <Grid Name="gridContainer" Grid.Row="2">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0.9*" />
+            <ColumnDefinition Width="1.1*" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Border Grid.Column="0" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource ThemeBorder}"
+                  Background="{DynamicResource ThemeWindow}" Margin="0,0,4,0">
+            <TreeView Name="MainTreeView" BorderThickness="0" Background="Transparent"
+                      ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                      AutomationProperties.Name="{DynamicResource FolderLocation}" />
+          </Border>
+          <GridSplitter Name="gridSplitter" Grid.Column="0" Background="{DynamicResource ThemeBorder}"
+                        HorizontalAlignment="Right" VerticalAlignment="Stretch" Width="4" />
+          <Border x:Name="filePane" Grid.Column="1" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource ThemeBorder}"
+                  ClipToBounds="True">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Top" Margin="10,7" FontWeight="SemiBold" Text="{DynamicResource FileListHeading}" />
+              <local:UcFileExplorer x:Name="wpfFileExplorer"
+                  AutomationProperties.Name="{DynamicResource FileListHeading}" />
+            </DockPanel>
+          </Border>
+          <Border x:Name="previewPane" Grid.Column="2" BorderThickness="1,1,0,0" BorderBrush="{DynamicResource ThemeBorder}"
+                  ClipToBounds="True">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Top" Margin="10,7" FontWeight="SemiBold" Text="{DynamicResource PreviewHeading}" />
+              <Grid Margin="8,0,8,8" ClipToBounds="True">
+                <DockPanel Name="previewContent">
+                  <Button Name="btnEnlarge" Classes="application-dialog" MinWidth="135" DockPanel.Dock="Bottom"
+                          Content="{DynamicResource ZoomIn}" Click="btnEnlarge_Click" />
+                  <Grid Name="previewViewport" Background="{DynamicResource ThemeCanvas}" SizeChanged="PreviewSizeChanged">
+                    <Image Name="imgPreview" Stretch="Uniform" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                    <TextBlock Name="tbNoDataMessage" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Foreground="{DynamicResource ThemeDanger}" FontSize="15" Text="{DynamicResource NoDataFound}" />
+                  </Grid>
+                </DockPanel>
+                <StackPanel Name="busyIndicator" IsVisible="False" VerticalAlignment="Center" Spacing="8">
+                  <TextBlock HorizontalAlignment="Center" Text="{DynamicResource LoadingFile}" />
+                  <ProgressBar IsIndeterminate="True" Width="140" />
+                </StackPanel>
+              </Grid>
+            </DockPanel>
+          </Border>
+        </Grid>
+      </Grid>
+    </Border>
+  </ThemeVariantScope>
+</UserControl>

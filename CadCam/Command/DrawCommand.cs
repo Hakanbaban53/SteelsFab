@@ -4,9 +4,9 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using Avalonia.Input;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
-using SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
+using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -69,7 +69,7 @@ public class DrawCommand : BaseCommand
 		if (CanExecute())
 		{
 			MousePoint = mousePoint;
-			if (CurrentCanvas is WPFCadCanvas)
+			if (CurrentCanvas is CadCanvas)
 			{
 				method_5(commandSenderType);
 			}
@@ -82,7 +82,7 @@ public class DrawCommand : BaseCommand
 		if (CanExecute())
 		{
 			MousePoint = mousePoint;
-			if (CurrentCanvas is WPFCadCanvas)
+			if (CurrentCanvas is CadCanvas)
 			{
 				method_5(commandSenderType);
 			}
@@ -596,7 +596,7 @@ public class DrawCommand : BaseCommand
 			UnitPoint unitPoint_ = polylinePoints[polylinePoints.Length - 2];
 			if (CurrentCanvas.CanDrawStraight)
 			{
-				MousePoint = WPFCommandHelper.GetAngleSnapPoints(unitPoint_, MousePoint);
+				MousePoint = CanvasCommandHelper.GetAngleSnapPoints(unitPoint_, MousePoint);
 			}
 			if (ucDrawingInputControlBase_0 != null)
 			{
@@ -616,7 +616,7 @@ public class DrawCommand : BaseCommand
 			}
 			if (GuideLine != null && CurrentCanvas.CanDrawStraight)
 			{
-				MousePoint = WPFCommandHelper.GetAngleSnapPoints(GuideLine.LineParam.StartPoint, MousePoint);
+				MousePoint = CanvasCommandHelper.GetAngleSnapPoints(GuideLine.LineParam.StartPoint, MousePoint);
 			}
 			if (ucDrawingInputControlBase_0 != null)
 			{
@@ -985,7 +985,7 @@ public class DrawCommand : BaseCommand
 			{
 				if (CurrentCanvas.CanDrawStraight)
 				{
-					MousePoint = WPFCommandHelper.GetAngleSnapPoints(unitPoint_, MousePoint);
+					MousePoint = CanvasCommandHelper.GetAngleSnapPoints(unitPoint_, MousePoint);
 				}
 				if (!CurrentCanvas.CanDrawStraight && CurrentCanvas.SnapPoint != null && CurrentCanvas.SnapPoint.Type != CommonEnums.SnapPointType.GridSnapPoint)
 				{
@@ -997,7 +997,7 @@ public class DrawCommand : BaseCommand
 			{
 				if (CurrentCanvas.CanDrawStraight)
 				{
-					MousePoint = WPFCommandHelper.GetAngleSnapPoints(unitPoint_, MousePoint);
+					MousePoint = CanvasCommandHelper.GetAngleSnapPoints(unitPoint_, MousePoint);
 				}
 				if (!CurrentCanvas.CanDrawStraight && CurrentCanvas.SnapPoint != null && CurrentCanvas.SnapPoint.Type != CommonEnums.SnapPointType.GridSnapPoint)
 				{
@@ -1009,7 +1009,7 @@ public class DrawCommand : BaseCommand
 		case CommonEnums.eShape.Polygon:
 			if (GuideLine != null && CurrentCanvas.CanDrawStraight)
 			{
-				MousePoint = WPFCommandHelper.GetAngleSnapPoints(GuideLine.LineParam.StartPoint, MousePoint);
+				MousePoint = CanvasCommandHelper.GetAngleSnapPoints(GuideLine.LineParam.StartPoint, MousePoint);
 			}
 			if (ucDrawingInputControlBase_0 != null)
 			{

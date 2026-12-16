@@ -5,8 +5,8 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CommonResources;
 using SteelsCAM.Data;
 using SteelsCAM.DrawingGeometry;
@@ -1090,7 +1090,7 @@ public class LeadHelper
 	private static double double_0;
 
 	[CompilerGenerated]
-	private static WPFCamCanvas wpfcamCanvas_0;
+	private static CamCanvas wpfcamCanvas_0;
 
 	[CompilerGenerated]
 	private static Func<KeyValuePair<int, int>, int> func_0;
@@ -1240,7 +1240,7 @@ public class LeadHelper
 		}
 	}
 
-	private static WPFCamCanvas mCamCanvas
+	private static CamCanvas mCamCanvas
 	{
 		[CompilerGenerated]
 		get
@@ -1285,13 +1285,13 @@ public class LeadHelper
 		return result;
 	}
 
-	public static void InitializeLeadValidationParameters(WPFCamCanvas camCanvas)
+	public static void InitializeLeadValidationParameters(CamCanvas camCanvas)
 	{
 		InitializeLeadOutOfSheetValidationParameters(camCanvas);
 		InitializeLeadOnPartIntersectionValidationParameters(camCanvas);
 	}
 
-	private static void InitializeLeadOutOfSheetValidationParameters(WPFCamCanvas camCanvas)
+	private static void InitializeLeadOutOfSheetValidationParameters(CamCanvas camCanvas)
 	{
 		mCamCanvas = camCanvas;
 		Class205.bool_0 = true;
@@ -1299,7 +1299,7 @@ public class LeadHelper
 		Class205.bool_2 = false;
 	}
 
-	private static void InitializeLeadOnPartIntersectionValidationParameters(WPFCamCanvas camCanvas)
+	private static void InitializeLeadOnPartIntersectionValidationParameters(CamCanvas camCanvas)
 	{
 		mCamCanvas = camCanvas;
 		Class205.bool_0 = true;
@@ -1389,7 +1389,7 @@ public class LeadHelper
 		}
 	}
 
-	internal static void smethod_5(WPFCommonCanvas wpfcommonCanvas_0 = null)
+	internal static void smethod_5(CommonCanvas wpfcommonCanvas_0 = null)
 	{
 		if (mLeadWillDistortShapes)
 		{
@@ -1412,7 +1412,7 @@ public class LeadHelper
 		}
 	}
 
-	public static bool SetLeadPointManuallyAsPerSequence(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_1, bool bool_2, bool bool_3 = true)
+	public static bool SetLeadPointManuallyAsPerSequence(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_1, bool bool_2, bool bool_3 = true)
 	{
 		double num = wpfcamCanvas_1.CoOrdinateSys.GetHitWidth();
 		if (num > 3.0)
@@ -1693,7 +1693,7 @@ public class LeadHelper
 		return LeadPointFactory.smethod_14(updateLeadPointInput, double_1, bool_2);
 	}
 
-	internal static bool smethod_7(WPFCamCanvas wpfcamCanvas_1, LeadPoint leadPoint_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, ToolPath toolPath_0, double double_1, bool bool_2, List<CAMShapeTool> list_0, LeadPointValidityInput leadPointValidityInput_0)
+	internal static bool smethod_7(CamCanvas wpfcamCanvas_1, LeadPoint leadPoint_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, ToolPath toolPath_0, double double_1, bool bool_2, List<CAMShapeTool> list_0, LeadPointValidityInput leadPointValidityInput_0)
 	{
 		if (IsSliceCutLeadPoint(leadPoint_0))
 		{
@@ -1820,7 +1820,7 @@ public class LeadHelper
 		return true;
 	}
 
-	private static bool smethod_8(WPFCamCanvas wpfcamCanvas_1, LeadPoint leadPoint_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, ToolPath toolPath_0, double double_1, bool bool_2, List<CAMShapeTool> list_0, LeadPointValidityInput leadPointValidityInput_0)
+	private static bool smethod_8(CamCanvas wpfcamCanvas_1, LeadPoint leadPoint_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, ToolPath toolPath_0, double double_1, bool bool_2, List<CAMShapeTool> list_0, LeadPointValidityInput leadPointValidityInput_0)
 	{
 		if (IsSliceCutLeadPoint(leadPoint_0))
 		{
@@ -1953,7 +1953,7 @@ public class LeadHelper
 		return false;
 	}
 
-	private static bool smethod_9(WPFCamCanvas wpfcamCanvas_1, BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, double double_1, int int_0, List<CAMShapeTool> list_0, LeadPointValidityInput leadPointValidityInput_0)
+	private static bool smethod_9(CamCanvas wpfcamCanvas_1, BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, double double_1, int int_0, List<CAMShapeTool> list_0, LeadPointValidityInput leadPointValidityInput_0)
 	{
 		IDrawObject originalDrawObject = bevelCloseShapeLeadPoint_0.OriginalDrawObject;
 		UpdateLeadPointInput updateLeadPointInput = new UpdateLeadPointInput(originalDrawObject, camshapeTool_0, list_0, leadPointValidityInput_0, WarnLeadIntersectsWithNestedShapes, bevelCloseShapeLeadPoint_0, unitPoint_0, wpfcamCanvas_1.ConfigurationSettings);
@@ -2129,7 +2129,7 @@ public class LeadHelper
 		return default;
 	}
 
-	public static bool SetLeadPointsForPartManually(CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_1)
+	public static bool SetLeadPointsForPartManually(CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_1)
 	{
 		try
 		{
@@ -2193,11 +2193,11 @@ public class LeadHelper
 		}
 	}
 
-	public static void SetManualCuttingOrderWithIdenticalParts(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, WPFCommonCanvas wpfcommonCanvas_0)
+	public static void SetManualCuttingOrderWithIdenticalParts(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, CommonCanvas wpfcommonCanvas_0)
 	{
 		wpfcommonCanvas_0.CoOrdinateSys.GetHitWidth();
 		Configuration configuration = Configuration.GetConfiguration();
-		ToolPath toolPath = (wpfcommonCanvas_0 as WPFCamCanvas).ToolPath;
+		ToolPath toolPath = (wpfcommonCanvas_0 as CamCanvas).ToolPath;
 		bool flag = !(idrawObject_0 is CloseShapeTool);
 		LeadPointValidityInput leadPointValidityInput = LeadPointValidityInput.EnableValidationConditions();
 		camshapeTool_0.UpdateMeasurementsAndLocation();
@@ -2311,25 +2311,25 @@ public class LeadHelper
 			if (flag && leadPoint2 is CommonCutLeadPoint)
 			{
 				IDrawObject originalDrawObject = leadPoint2.OriginalDrawObject;
-				smethod_13(originalDrawObject, leadPoint2.CamShape, unitPoint_1, wpfcommonCanvas_0 as WPFCamCanvas, bool_2: false, leadPointValidityInput);
+				smethod_13(originalDrawObject, leadPoint2.CamShape, unitPoint_1, wpfcommonCanvas_0 as CamCanvas, bool_2: false, leadPointValidityInput);
 			}
 			else if (leadPoint2 is CommonCutLeadPoint)
 			{
-				smethod_13(leadPoint2.CamShape.CAMShapeParam.ClosedShapeOuterLayer, leadPoint2.CamShape, unitPoint_1, wpfcommonCanvas_0 as WPFCamCanvas, bool_2: false, leadPointValidityInput);
+				smethod_13(leadPoint2.CamShape.CAMShapeParam.ClosedShapeOuterLayer, leadPoint2.CamShape, unitPoint_1, wpfcommonCanvas_0 as CamCanvas, bool_2: false, leadPointValidityInput);
 			}
 			else if (idrawObject_0 is CloseShapeTool)
 			{
 				bool bool_ = !(idrawObject_0 is CloseShapeTool) || !(idrawObject_0 as CloseShapeTool).IsOuterShape;
-				smethod_13(leadPoint2.OriginalDrawObject, leadPoint2.CamShape, unitPoint_1, wpfcommonCanvas_0 as WPFCamCanvas, bool_, leadPointValidityInput);
+				smethod_13(leadPoint2.OriginalDrawObject, leadPoint2.CamShape, unitPoint_1, wpfcommonCanvas_0 as CamCanvas, bool_, leadPointValidityInput);
 			}
 		}
 	}
 
-	public static void SetManualCuttingOrderWithIdenticalParts(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, WPFCommonCanvas wpfcommonCanvas_0, bool bool_2)
+	public static void SetManualCuttingOrderWithIdenticalParts(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, CommonCanvas wpfcommonCanvas_0, bool bool_2)
 	{
 		wpfcommonCanvas_0.CoOrdinateSys.GetHitWidth();
 		Configuration configuration = Configuration.GetConfiguration();
-		ToolPath toolPath = (wpfcommonCanvas_0 as WPFCamCanvas).ToolPath;
+		ToolPath toolPath = (wpfcommonCanvas_0 as CamCanvas).ToolPath;
 		bool flag = !(idrawObject_0 is CloseShapeTool);
 		LeadPointValidityInput leadPointValidityInput = LeadPointValidityInput.EnableValidationConditions();
 		camshapeTool_0.UpdateMeasurementsAndLocation();
@@ -2442,21 +2442,21 @@ public class LeadHelper
 			if (flag && leadPoint2 is CommonCutLeadPoint)
 			{
 				IDrawObject originalDrawObject = leadPoint2.OriginalDrawObject;
-				smethod_13(originalDrawObject, leadPoint2.CamShape, unitPoint_1, wpfcommonCanvas_0 as WPFCamCanvas, bool_2: false, leadPointValidityInput);
+				smethod_13(originalDrawObject, leadPoint2.CamShape, unitPoint_1, wpfcommonCanvas_0 as CamCanvas, bool_2: false, leadPointValidityInput);
 			}
 			else if (leadPoint2 is CommonCutLeadPoint)
 			{
-				smethod_13(leadPoint2.CamShape.CAMShapeParam.ClosedShapeOuterLayer, leadPoint2.CamShape, unitPoint_1, wpfcommonCanvas_0 as WPFCamCanvas, bool_2: false, leadPointValidityInput);
+				smethod_13(leadPoint2.CamShape.CAMShapeParam.ClosedShapeOuterLayer, leadPoint2.CamShape, unitPoint_1, wpfcommonCanvas_0 as CamCanvas, bool_2: false, leadPointValidityInput);
 			}
 			else if (idrawObject_0 is CloseShapeTool)
 			{
 				bool bool_3 = !(idrawObject_0 is CloseShapeTool) || !(idrawObject_0 as CloseShapeTool).IsOuterShape;
-				smethod_13(leadPoint2.OriginalDrawObject, leadPoint2.CamShape, unitPoint_1, wpfcommonCanvas_0 as WPFCamCanvas, bool_3, leadPointValidityInput);
+				smethod_13(leadPoint2.OriginalDrawObject, leadPoint2.CamShape, unitPoint_1, wpfcommonCanvas_0 as CamCanvas, bool_3, leadPointValidityInput);
 			}
 		}
 	}
 
-	public static void SetAutoCommonCutCuttingOrder(ref CAMShapeTool camshapeTool_0, WPFCamCanvas wpfcamCanvas_1)
+	public static void SetAutoCommonCutCuttingOrder(ref CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_1)
 	{
 		LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
 		Configuration configurationSettings = wpfcamCanvas_1.ConfigurationSettings;
@@ -2491,7 +2491,7 @@ public class LeadHelper
 		}
 	}
 
-	public static void SetManualCommonCutCuttingOrder(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_1)
+	public static void SetManualCommonCutCuttingOrder(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_1)
 	{
 		if (!(wpfcamCanvas_1.PartsCollection.FirstOrDefault((IPartInfo ipartInfo_0) => ipartInfo_0 is CommonCutPartInfo && ipartInfo_0.Data.ToString() == camshapeTool_0.Data.ToString()) is CommonCutPartInfo commonCutPartInfo))
 		{
@@ -2559,7 +2559,7 @@ public class LeadHelper
 		}
 	}
 
-	private static List<LeadPoint> smethod_12(List<UnitPoint> list_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_1)
+	private static List<LeadPoint> smethod_12(List<UnitPoint> list_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_1)
 	{
 		Configuration configurationSettings = wpfcamCanvas_1.ConfigurationSettings;
 		double hitWidth = wpfcamCanvas_1.CoOrdinateSys.GetHitWidth();
@@ -2641,7 +2641,7 @@ public class LeadHelper
 		return null;
 	}
 
-	public static bool MoveLeadPointManually(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_1, bool bool_2, ref bool bool_3, ToolPath toolPath_0 = null)
+	public static bool MoveLeadPointManually(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_1, bool bool_2, ref bool bool_3, ToolPath toolPath_0 = null)
 	{
 		LeadPointValidityInput leadPointValidityInput = new LeadPointValidityInput(bool_3);
 		bool result = smethod_13(idrawObject_0, camshapeTool_0, unitPoint_0, wpfcamCanvas_1, bool_2, leadPointValidityInput, toolPath_0);
@@ -2649,7 +2649,7 @@ public class LeadHelper
 		return result;
 	}
 
-	private static bool smethod_13(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_1, bool bool_2, LeadPointValidityInput leadPointValidityInput_0, ToolPath toolPath_0 = null)
+	private static bool smethod_13(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_1, bool bool_2, LeadPointValidityInput leadPointValidityInput_0, ToolPath toolPath_0 = null)
 	{
 		Configuration configurationSettings = wpfcamCanvas_1.ConfigurationSettings;
 		ToolPath toolPath = ((toolPath_0 == null) ? wpfcamCanvas_1.ToolPath : toolPath_0);
@@ -3865,7 +3865,7 @@ public class LeadHelper
 		return smethod_11<AutoOrderedCommonCutCloseShapeLeadPoint>(newLeadPointInput_0);
 	}
 
-	internal static bool smethod_32(WPFCamCanvas wpfcamCanvas_1, LeadPoint leadPoint_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, ToolPath toolPath_0, double double_1, bool bool_2, List<CAMShapeTool> list_0, LeadPointValidityInput leadPointValidityInput_0)
+	internal static bool smethod_32(CamCanvas wpfcamCanvas_1, LeadPoint leadPoint_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, ToolPath toolPath_0, double double_1, bool bool_2, List<CAMShapeTool> list_0, LeadPointValidityInput leadPointValidityInput_0)
 	{
 		if (double_1 > 3.0)
 		{
@@ -3944,7 +3944,7 @@ public class LeadHelper
 		return true;
 	}
 
-	internal static bool smethod_33(WPFCamCanvas wpfcamCanvas_1, LeadPoint leadPoint_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, ToolPath toolPath_0, double double_1, bool bool_2, List<CAMShapeTool> list_0, LeadPointValidityInput leadPointValidityInput_0)
+	internal static bool smethod_33(CamCanvas wpfcamCanvas_1, LeadPoint leadPoint_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, ToolPath toolPath_0, double double_1, bool bool_2, List<CAMShapeTool> list_0, LeadPointValidityInput leadPointValidityInput_0)
 	{
 		if (double_1 > 3.0)
 		{
@@ -4043,7 +4043,7 @@ public class LeadHelper
 		return true;
 	}
 
-	internal static bool smethod_34(WPFCamCanvas wpfcamCanvas_1, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, List<Tuple<AutoOrderedCommonCutLeadPoint, UnitPoint, int>> list_0, ToolPath toolPath_0, List<CAMShapeTool> list_1, LeadPointValidityInput leadPointValidityInput_0)
+	internal static bool smethod_34(CamCanvas wpfcamCanvas_1, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, List<Tuple<AutoOrderedCommonCutLeadPoint, UnitPoint, int>> list_0, ToolPath toolPath_0, List<CAMShapeTool> list_1, LeadPointValidityInput leadPointValidityInput_0)
 	{
 		Configuration configurationSettings = wpfcamCanvas_1.ConfigurationSettings;
 		int num = toolPath_0.IndexOf(autoOrderedCommonCutCloseShapeLeadPoint_0);
@@ -4105,7 +4105,7 @@ public class LeadHelper
 		return false;
 	}
 
-	internal static LeadPoint smethod_35(NewLeadPointInput newLeadPointInput_0, List<CloseShapeTool> list_0, UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_1 = null)
+	internal static LeadPoint smethod_35(NewLeadPointInput newLeadPointInput_0, List<CloseShapeTool> list_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_1 = null)
 	{
 		newLeadPointInput_0.BevelType = BevelCuttingType.Side;
 		newLeadPointInput_0.TargetShape = list_0[0];
@@ -4530,7 +4530,7 @@ public class LeadHelper
 		return false;
 	}
 
-	internal static List<LeadPoint> smethod_44(WPFCamCanvas wpfcamCanvas_1, CAMShapeTool camshapeTool_0)
+	internal static List<LeadPoint> smethod_44(CamCanvas wpfcamCanvas_1, CAMShapeTool camshapeTool_0)
 	{
 		if (mCamCanvas == null)
 		{
@@ -4539,7 +4539,7 @@ public class LeadHelper
 		return smethod_73(wpfcamCanvas_1, new List<CAMShapeTool> { camshapeTool_0 }, wpfcamCanvas_1.GetCurrentCamShapes());
 	}
 
-	internal static List<LeadPoint> smethod_45(WPFCamCanvas wpfcamCanvas_1, List<CAMShapeTool> list_0)
+	internal static List<LeadPoint> smethod_45(CamCanvas wpfcamCanvas_1, List<CAMShapeTool> list_0)
 	{
 		if (mCamCanvas == null)
 		{
@@ -4548,7 +4548,7 @@ public class LeadHelper
 		return smethod_73(wpfcamCanvas_1, new List<CAMShapeTool>(list_0), wpfcamCanvas_1.GetCurrentCamShapes());
 	}
 
-	public static List<LeadPoint> GenerateToolPathInParentToChildOrder(IEnumerable<CAMShapeTool> ienumerable_0, WPFCamCanvas wpfcamCanvas_1)
+	public static List<LeadPoint> GenerateToolPathInParentToChildOrder(IEnumerable<CAMShapeTool> ienumerable_0, CamCanvas wpfcamCanvas_1)
 	{
 		try
 		{
@@ -4625,7 +4625,7 @@ public class LeadHelper
 		return list;
 	}
 
-	public static List<LeadPoint> GenerateToolPathAsPerCuttingPathStrategy(IEnumerable<CAMShapeTool> ienumerable_0, WPFCamCanvas wpfcamCanvas_1, CommonEnums.CuttingPathStragtegyMode cuttingPathStragtegyMode_0)
+	public static List<LeadPoint> GenerateToolPathAsPerCuttingPathStrategy(IEnumerable<CAMShapeTool> ienumerable_0, CamCanvas wpfcamCanvas_1, CommonEnums.CuttingPathStragtegyMode cuttingPathStragtegyMode_0)
 	{
 		try
 		{
@@ -4738,7 +4738,7 @@ public class LeadHelper
 		return smethod_49(list_0, new UnitPoint(0.0, 0.0));
 	}
 
-	private static List<LeadPoint> smethod_51(WPFCamCanvas wpfcamCanvas_1, List<CAMShapeTool> list_0, List<CAMShapeTool> list_1, CommonEnums.CuttingPathStragtegyMode cuttingPathStragtegyMode_0, bool bool_2)
+	private static List<LeadPoint> smethod_51(CamCanvas wpfcamCanvas_1, List<CAMShapeTool> list_0, List<CAMShapeTool> list_1, CommonEnums.CuttingPathStragtegyMode cuttingPathStragtegyMode_0, bool bool_2)
 	{
 		Configuration configurationSettings = wpfcamCanvas_1.ConfigurationSettings;
 		List<LeadPoint> list = new List<LeadPoint>();
@@ -5110,7 +5110,7 @@ public class LeadHelper
 		}
 	}
 
-	private static List<LeadPoint> smethod_57(List<CAMShapeTool> list_0, NewLeadPointInput newLeadPointInput_0, List<CAMShapeTool> list_1, WPFCamCanvas wpfcamCanvas_1, List<CAMShapeTool> list_2)
+	private static List<LeadPoint> smethod_57(List<CAMShapeTool> list_0, NewLeadPointInput newLeadPointInput_0, List<CAMShapeTool> list_1, CamCanvas wpfcamCanvas_1, List<CAMShapeTool> list_2)
 	{
 		if (list_0.IsNullOrEmpty())
 		{
@@ -5501,7 +5501,7 @@ public class LeadHelper
 		return unitPoint_0;
 	}
 
-	private static List<LeadPoint> smethod_73(WPFCamCanvas wpfcamCanvas_1, List<CAMShapeTool> list_0, List<CAMShapeTool> list_1)
+	private static List<LeadPoint> smethod_73(CamCanvas wpfcamCanvas_1, List<CAMShapeTool> list_0, List<CAMShapeTool> list_1)
 	{
 		try
 		{
@@ -5834,7 +5834,7 @@ public class LeadHelper
 		return null;
 	}
 
-	private static List<LeadPoint> smethod_81(NewLeadPointInput newLeadPointInput_0, CAMShapeTool camshapeTool_0, WPFCamCanvas wpfcamCanvas_1, List<CAMShapeTool> list_0)
+	private static List<LeadPoint> smethod_81(NewLeadPointInput newLeadPointInput_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_1, List<CAMShapeTool> list_0)
 	{
 		List<CloseShapeTool> list = CuttingOrderHelper.smethod_4(newLeadPointInput_0.Configuration.InnerCuttingStrategy, newLeadPointInput_0.Configuration.InnerXAxisDirection, newLeadPointInput_0.Configuration.InnerYAxisDirection, camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.ToList());
 		if (list != null && list.Count != 0)
@@ -6030,7 +6030,7 @@ public class LeadHelper
 		return false;
 	}
 
-	internal static bool smethod_85(LeadPoint leadPoint_0, LeadPoint leadPoint_1, UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_1)
+	internal static bool smethod_85(LeadPoint leadPoint_0, LeadPoint leadPoint_1, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_1)
 	{
 		CAMShapeTool camShape = leadPoint_0.CamShape;
 		UnitPoint centerOfGravityPoint = camShape.CenterOfGravityPoint;
@@ -6104,7 +6104,7 @@ public class LeadHelper
 		return smethod_87(leadPoint, leadPoint_1);
 	}
 
-	internal static bool smethod_86(LeadPoint leadPoint_0, LeadPoint leadPoint_1, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_1)
+	internal static bool smethod_86(LeadPoint leadPoint_0, LeadPoint leadPoint_1, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_1)
 	{
 		if (closeShapeTool_1 != null && closeShapeTool_0 != null)
 		{
@@ -6240,12 +6240,12 @@ public class LeadHelper
 		return CommonEnums.LeadPointType.OriginLeadPoint;
 	}
 
-	internal static void smethod_90(WPFCamCanvas wpfcamCanvas_1, ToolPath toolPath_0, SelectedLeadPoint selectedLeadPoint_0)
+	internal static void smethod_90(CamCanvas wpfcamCanvas_1, ToolPath toolPath_0, SelectedLeadPoint selectedLeadPoint_0)
 	{
 		smethod_91(wpfcamCanvas_1, toolPath_0, selectedLeadPoint_0.OriginalLeadPoint, selectedLeadPoint_0.LeadPoint, selectedLeadPoint_0.LeadPointIndex);
 	}
 
-	internal static void smethod_91(WPFCamCanvas wpfcamCanvas_1, ToolPath toolPath_0, LeadPoint leadPoint_0, LeadPoint leadPoint_1, int int_0)
+	internal static void smethod_91(CamCanvas wpfcamCanvas_1, ToolPath toolPath_0, LeadPoint leadPoint_0, LeadPoint leadPoint_1, int int_0)
 	{
 		if (leadPoint_0 != null && leadPoint_1 != null)
 		{
@@ -6258,7 +6258,7 @@ public class LeadHelper
 		}
 	}
 
-	internal static void smethod_92(WPFCamCanvas wpfcamCanvas_1, ToolPath toolPath_0, Dictionary<int, LeadPoint> dictionary_0, bool bool_2)
+	internal static void smethod_92(CamCanvas wpfcamCanvas_1, ToolPath toolPath_0, Dictionary<int, LeadPoint> dictionary_0, bool bool_2)
 	{
 		if (dictionary_0.IsNullOrEmpty())
 		{
@@ -6340,7 +6340,7 @@ public class LeadHelper
 		return leadPoint_0.Clone() as LeadPoint;
 	}
 
-	public static bool MirrorLeadPoint(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_1, bool bool_2, ref bool bool_3, ToolPath toolPath_0 = null)
+	public static bool MirrorLeadPoint(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_1, bool bool_2, ref bool bool_3, ToolPath toolPath_0 = null)
 	{
 		LeadPointValidityInput leadPointValidityInput = new LeadPointValidityInput(bool_3);
 		bool result = smethod_95(idrawObject_0, camshapeTool_0, unitPoint_0, wpfcamCanvas_1, bool_2, leadPointValidityInput, toolPath_0);
@@ -6348,7 +6348,7 @@ public class LeadHelper
 		return result;
 	}
 
-	private static bool smethod_95(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_1, bool bool_2, LeadPointValidityInput leadPointValidityInput_0, ToolPath toolPath_0 = null)
+	private static bool smethod_95(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_1, bool bool_2, LeadPointValidityInput leadPointValidityInput_0, ToolPath toolPath_0 = null)
 	{
 		Configuration configurationSettings = wpfcamCanvas_1.ConfigurationSettings;
 		ToolPath toolPath = ((toolPath_0 == null) ? wpfcamCanvas_1.ToolPath : toolPath_0);
@@ -6999,7 +6999,7 @@ public class LeadHelper
 		bool_0 = bool_2;
 	}
 
-	public static void ShowLeadIntersectionWarningMessage(WPFCommonCanvas wpfcommonCanvas_0 = null)
+	public static void ShowLeadIntersectionWarningMessage(CommonCanvas wpfcommonCanvas_0 = null)
 	{
 		if (bool_0)
 		{
@@ -7917,7 +7917,7 @@ public class LeadHelper
 		return leadPoint;
 	}
 
-	internal static bool smethod_130(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, ShapeFinder.Class2133 class2133_0, UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_1, bool bool_2)
+	internal static bool smethod_130(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, ShapeFinder.Class2133 class2133_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_1, bool bool_2)
 	{
 		double num = wpfcamCanvas_1.CoOrdinateSys.GetHitWidth();
 		if (num > 3.0)

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmMessageBoxExtended"
+        xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:icons="using:SteelsCAM.Appearance"
+        WindowStartupLocation="CenterOwner" CanResize="False" SizeToContent="Height" Width="445"
+        ShowInTaskbar="False" Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
+        Icon="avares://SteelsCAM.CadCam/Assets/app.ico">
+  <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*">
+    <icons:AvaloniaCommandIcon Name="imgMessageBoxIcon" Grid.Row="0" Grid.Column="0" Margin="10"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" Height="32" Width="32"
+                               IconName="detecterror" Foreground="{DynamicResource ThemeWarning}" />
+    <ScrollViewer Grid.Row="0" Grid.Column="1" MaxHeight="300" Margin="10"
+                  HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <TextBlock Name="tbMessage" TextWrapping="Wrap" VerticalAlignment="Center" />
+    </ScrollViewer>
+    <CheckBox Name="cbMessage" Grid.Row="1" Grid.Column="1" Margin="10,5,5,0"
+              HorizontalAlignment="Left" VerticalAlignment="Bottom" Classes="application-dialog" IsVisible="False" />
+    <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal"
+                HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="5">
+      <Button Name="btnYes" Classes="application-dialog" Margin="5" MinWidth="70"
+              IsDefault="True" Click="ChooseResult_Click" />
+      <Button Name="btnNo" Classes="application-dialog" Margin="5" MinWidth="70"
+              IsVisible="False" Click="ChooseResult_Click" />
+      <Button Name="btnCancel" Classes="application-dialog" Margin="5" MinWidth="70"
+              IsVisible="False" Click="ChooseResult_Click" />
+    </StackPanel>
+  </Grid>
+</Window>

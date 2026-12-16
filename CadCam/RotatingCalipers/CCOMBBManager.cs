@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 
@@ -57,7 +57,7 @@ public class CCOMBBManager
 		}
 	}
 
-	internal static void smethod_2(WPFCadCanvasDirect2D wpfcadCanvasDirect2D_0)
+	internal static void smethod_2(CadCanvasControl wpfcadCanvasDirect2D_0)
 	{
 		List<IDrawObject> source = wpfcadCanvasDirect2D_0.CurrentCanvas.DataModel.SelectedObjects.ToList();
 		List<IDrawObject> list_ = source.Select((IDrawObject idrawObject_0) => idrawObject_0.Clone()).ToList();
@@ -82,7 +82,7 @@ public class CCOMBBManager
 		}
 	}
 
-	private static void smethod_3(OBBData obbdata_0, List<IDrawObject> list_0, WPFCadCanvasDirect2D wpfcadCanvasDirect2D_0, int int_0)
+	private static void smethod_3(OBBData obbdata_0, List<IDrawObject> list_0, CadCanvasControl wpfcadCanvasDirect2D_0, int int_0)
 	{
 		List<UnitPoint> oBB = obbdata_0.OBB;
 		List<IDrawObject> collection = smethod_4(int_0, oBB);

@@ -1,6 +1,6 @@
 using System;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
@@ -34,20 +34,20 @@ public class ClearAllCommand : BaseCommand
 			CurrentCanvas.SetCommand(new NoneCommand());
 			return;
 		}
-		if (CurrentCanvas is WPFCadCanvas)
+		if (CurrentCanvas is CadCanvas)
 		{
 			CurrentCanvas.ClearAll();
 		}
 		else
 		{
-			WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 			deleteCommand_0.CurrentCanvas = CurrentCanvas;
 			deleteCommand_0.DeleteAllObjets();
 			smethod_0(wPFCamCanvas.ToolPath);
 			wPFCamCanvas.DeleteAllRemnant();
 			wPFCamCanvas.DeleteAllTextMarkShapes();
 			wPFCamCanvas.ToolPath.Clear();
-			WPFManualNesting.ClearAll();
+			ManualNesting.ClearAll();
 			wPFCamCanvas.DoInvalidate();
 		}
 		CurrentCanvas.SetCommand(new NoneCommand());

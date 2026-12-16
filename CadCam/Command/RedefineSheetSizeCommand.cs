@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.Command;
@@ -15,7 +15,7 @@ public class RedefineSheetSizeCommand : BaseCommand
 			CurrentCanvas.SetCommand(new NoneCommand());
 			return;
 		}
-		if (!(CurrentCanvas is WPFCamCanvas wPFCamCanvas))
+		if (!(CurrentCanvas is CamCanvas wPFCamCanvas))
 		{
 			CurrentCanvas.SetCommand(new NoneCommand());
 			return;
@@ -68,7 +68,7 @@ public class RedefineSheetSizeCommand : BaseCommand
 			Configuration.Save(configuration);
 			Configuration.ReadAndUpdateLastJobConfig();
 			wPFCamCanvas.UpdateConfiguration();
-			WPFManualNesting.SetSheetRectange(wPFCamCanvas);
+			ManualNesting.SetSheetRectange(wPFCamCanvas);
 			wPFCamCanvas.RebuildCanvasGeometry();
 			if (wPFCamCanvas.SelectedPanel != null)
 			{

@@ -1,6 +1,6 @@
 using Avalonia;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 
 namespace SteelsCAM.CadCam;
 
@@ -9,7 +9,7 @@ public class BackgroundLayerGeometry : LayerGeometryBase
 	private readonly GeometryGroup markers = new() { FillRule = FillRule.EvenOdd };
 	private readonly GeometryGroup outlines = new();
 
-	public BackgroundLayerGeometry(RenderTargetD2D target, ICanvas canvas, ICanvasLayer layer) : base(target, canvas, layer)
+	public BackgroundLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : base(target, canvas, layer)
 	{
 	}
 
@@ -30,7 +30,7 @@ public class BackgroundLayerGeometry : LayerGeometryBase
 		Draw(context, new Pen(DisplayColors.ErrorBrush, strokeWidth));
 	}
 
-	private void DrawOnCanvas(RenderTargetD2D target, float strokeWidth)
+	private void DrawOnCanvas(CanvasRenderTarget target, float strokeWidth)
 	{
 		Rect? bounds = null;
 		if (outlines.Children.Count != 0)

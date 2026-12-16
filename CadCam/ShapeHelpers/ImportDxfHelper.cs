@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Localization;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -101,7 +101,7 @@ public class ImportDxfHelper
 	public static CAMShapeTool RetriveCamShapeFromFilePath(string string_0, out List<IDrawObject> list_0, bool bool_0 = false)
 	{
 		List<IDrawObject> list = null;
-		list = WPFStaticCanvas.OpenFile(string_0);
+		list = StaticCanvas.OpenFile(string_0);
 		list = list.FilterIdrawObjectsForInsertTool();
 		list.RemoveAll((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.MText || idrawObject_0.ObjectType == CommonEnums.eShape.Text || idrawObject_0.ObjectType == CommonEnums.eShape.Insert || idrawObject_0.ObjectType == CommonEnums.eShape.Dimension);
 		CAMShapeTool cAMShapeTool = new CAMShapeTool(list_0 = CorrectContourCommand.CorrectShapesForCam(list), bool_0);

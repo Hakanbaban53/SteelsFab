@@ -2,7 +2,7 @@ using System.IO;
 using Avalonia.Media;
 using ProtoBuf;
 using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 using Xunit;
 
 namespace SteelsCAM.Tests;

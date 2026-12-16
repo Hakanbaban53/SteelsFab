@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam;
 
@@ -31,7 +31,7 @@ public class SnapPointHelper
 		{
 			UnitPoint unitPoint = ShapeHelper.GetStartPoint(idrawObject_0);
 			UnitPoint unitPoint2 = ShapeHelper.GetEndPoint(idrawObject_0);
-			if (icanvas_0 is WPFCommonCanvas wPFCommonCanvas)
+			if (icanvas_0 is CommonCanvas wPFCommonCanvas)
 			{
 				ICommand currentCommand = wPFCommonCanvas.GetCurrentCommand();
 				if (currentCommand != null && (currentCommand is EditNodeCommand || currentCommand is EditNodeCommandV7))
@@ -117,7 +117,7 @@ public class SnapPointHelper
 		if (idrawObject_0 != null && idrawObject_0.ObjectType == CommonEnums.eShape.Line)
 		{
 			UnitPoint unitPoint = ShapeHelper.GetStartPoint(idrawObject_0);
-			if (icanvas_0 is WPFCommonCanvas wPFCommonCanvas)
+			if (icanvas_0 is CommonCanvas wPFCommonCanvas)
 			{
 				ICommand currentCommand = wPFCommonCanvas.GetCurrentCommand();
 				if (currentCommand != null && (currentCommand is EditNodeCommand || currentCommand is EditNodeCommandV7))

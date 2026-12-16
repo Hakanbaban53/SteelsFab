@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo;
@@ -102,7 +102,7 @@ public class UndoRedoBevelOffsetExtended : IUndoRedoBase
 
 	public bool DoUndo(ICanvas canvas)
 	{
-		method_4(canvas as WPFCamCanvas);
+		method_4(canvas as CamCanvas);
 		return method_0(canvas.DataModel);
 	}
 
@@ -189,7 +189,7 @@ public class UndoRedoBevelOffsetExtended : IUndoRedoBase
 		return null;
 	}
 
-	private void method_4(WPFCamCanvas wpfcamCanvas_0)
+	private void method_4(CamCanvas wpfcamCanvas_0)
 	{
 		if (wpfcamCanvas_0 == null || mleadPoint == null)
 		{

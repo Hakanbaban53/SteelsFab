@@ -6,7 +6,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Localization;
 
 namespace SteelsCAM.Desktop;

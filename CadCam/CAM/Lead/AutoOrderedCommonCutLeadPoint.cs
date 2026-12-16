@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead;
@@ -165,7 +165,7 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 		method_6(newLeadPointInput_0);
 	}
 
-	internal AutoOrderedCommonCutLeadPoint(WPFCamCanvas wpfcamCanvas_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, UnitPoint unitPoint_0, List<IDrawObject> list_0 = null)
+	internal AutoOrderedCommonCutLeadPoint(CamCanvas wpfcamCanvas_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, UnitPoint unitPoint_0, List<IDrawObject> list_0 = null)
 		: base(newLeadPointInput_0.GetLeadSettings(), idrawObject_0 is CloseShapeTool && !(idrawObject_0 as CloseShapeTool).IsOuterShape)
 	{
 		mIsSliceCut = true;
@@ -368,7 +368,7 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 		method_6(newLeadPointInput_0);
 	}
 
-	internal AutoOrderedCommonCutLeadPoint(WPFCamCanvas wpfcamCanvas_0, NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, bool bool_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, UnitPoint unitPoint_0, List<IDrawObject> list_0 = null)
+	internal AutoOrderedCommonCutLeadPoint(CamCanvas wpfcamCanvas_0, NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, bool bool_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, UnitPoint unitPoint_0, List<IDrawObject> list_0 = null)
 		: base(newLeadPointInput_0.GetLeadSettings(), idrawObject_0 is CloseShapeTool && !(idrawObject_0 as CloseShapeTool).IsOuterShape)
 	{
 		mIsSliceCut = bool_0;
@@ -490,7 +490,7 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 		return null;
 	}
 
-	public void GetMovedSlicedCommonCutLeadPoint(NewLeadPointInput newLeadPointInput_0, WPFCamCanvas wpfcamCanvas_0, LeadPoint leadPoint_0, UnitPoint unitPoint_0, List<IDrawObject> list_0 = null)
+	public void GetMovedSlicedCommonCutLeadPoint(NewLeadPointInput newLeadPointInput_0, CamCanvas wpfcamCanvas_0, LeadPoint leadPoint_0, UnitPoint unitPoint_0, List<IDrawObject> list_0 = null)
 	{
 		CloseShapeTool closeShapeTool = newLeadPointInput_0.TargetShape as CloseShapeTool;
 		double double_ = Class208.smethod_6(newLeadPointInput_0.Configuration, bool_0: true);

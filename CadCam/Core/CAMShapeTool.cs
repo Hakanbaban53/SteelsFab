@@ -7,9 +7,9 @@ using System.Runtime.Serialization;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
 using DXFLibrary;
@@ -1030,7 +1030,7 @@ public partial class CAMShapeTool : IDrawObject
 		}
 	}
 
-	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush,
+	public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush,
 		Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		if (canvas?.Type != CommonEnums.CanvasType.CAM || CAMShapeParam.ClosedShapeOuterLayer == null)
@@ -1613,7 +1613,7 @@ public partial class CAMShapeTool : IDrawObject
 
 	private bool method_35(ICanvas icanvas_0)
 	{
-		if (!(icanvas_0 is WPFCommonCanvas wPFCommonCanvas))
+		if (!(icanvas_0 is CommonCanvas wPFCommonCanvas))
 		{
 			return false;
 		}
@@ -1626,7 +1626,7 @@ public partial class CAMShapeTool : IDrawObject
 
 	private bool method_36(ICanvas icanvas_0)
 	{
-		if (!(icanvas_0 is WPFCommonCanvas wPFCommonCanvas))
+		if (!(icanvas_0 is CommonCanvas wPFCommonCanvas))
 		{
 			return false;
 		}

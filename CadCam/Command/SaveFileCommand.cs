@@ -4,8 +4,8 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -66,7 +66,7 @@ public class SaveFileCommand : BaseCommand
 
 	private void method_0()
 	{
-		WPFCadCanvas wPFCadCanvas = CurrentCanvas as WPFCadCanvas;
+		CadCanvas wPFCadCanvas = CurrentCanvas as CadCanvas;
 		string text = Path.GetExtension(wPFCadCanvas.FileName).ToUpperInvariant();
 		if (text == ".DXF")
 		{
@@ -82,7 +82,7 @@ public class SaveFileCommand : BaseCommand
 		}
 	}
 
-	private void method_1(WPFCadCanvas wpfcadCanvas_0, CommonEnums.FileExtension fileExtension_0, bool bool_4)
+	private void method_1(CadCanvas wpfcadCanvas_0, CommonEnums.FileExtension fileExtension_0, bool bool_4)
 	{
 		if (bool_3 && fileExtension_0 == CommonEnums.FileExtension.DXF)
 		{

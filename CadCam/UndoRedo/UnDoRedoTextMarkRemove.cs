@@ -1,5 +1,5 @@
 using System;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo;
@@ -22,9 +22,9 @@ public class UnDoRedoTextMarkRemove : IUndoRedoBase, IUndoRedoLeadBase
 
 	public bool DoUndo(ICanvas canvas)
 	{
-		if (canvas is WPFCamCanvas)
+		if (canvas is CamCanvas)
 		{
-			WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = canvas as CamCanvas;
 			if (wPFCamCanvas.RemanantMarkingTexts == null)
 			{
 				return false;
@@ -40,9 +40,9 @@ public class UnDoRedoTextMarkRemove : IUndoRedoBase, IUndoRedoLeadBase
 
 	public bool DoRedo(ICanvas canvas)
 	{
-		if (canvas is WPFCamCanvas)
+		if (canvas is CamCanvas)
 		{
-			WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = canvas as CamCanvas;
 			if (wPFCamCanvas.RemanantMarkingTexts.IsNullOrEmpty())
 			{
 				return false;

@@ -4,8 +4,8 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Data;
 using SteelsCAM.DrawingGeometry;
 
@@ -605,11 +605,11 @@ public class BevelShapeHelper
 	}
 
 	[Obsolete]
-	public static void SyncBevelParameters(WPFCommonCanvas wpfcommonCanvas_0, CloseShapeTool closeShapeTool_0)
+	public static void SyncBevelParameters(CommonCanvas wpfcommonCanvas_0, CloseShapeTool closeShapeTool_0)
 	{
 	}
 
-	private static void SyncBevelParameters(WPFCommonCanvas currentCanvas, UnitPoint pointToMatch, IDrawObject originalDrawingObject, List<IDrawObject> drawingObjects, List<IDrawObject> syncedObjects)
+	private static void SyncBevelParameters(CommonCanvas currentCanvas, UnitPoint pointToMatch, IDrawObject originalDrawingObject, List<IDrawObject> drawingObjects, List<IDrawObject> syncedObjects)
 	{
 		UnitPoint empty = UnitPoint.Empty;
 		using List<IDrawObject>.Enumerator enumerator = drawingObjects.GetEnumerator();
@@ -1073,7 +1073,7 @@ public class BevelShapeHelper
 		return idrawObject_0.ShapeParam.Bevel.IsTemp;
 	}
 
-	public static void AdjustCamShapeInsideSheet(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
+	public static void AdjustCamShapeInsideSheet(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
 	{
 		if (wpfcamCanvas_0 == null || camshapeTool_0 == null)
 		{
@@ -1085,7 +1085,7 @@ public class BevelShapeHelper
 			return;
 		}
 		CloseShapeTool bottomBevelCloseShape = closedShapeOuterLayer.BottomBevelCloseShape;
-		RectangleLight rectangleLight = WPFCommandHelper.SetSheetRectange(wpfcamCanvas_0);
+		RectangleLight rectangleLight = CanvasCommandHelper.SetSheetRectange(wpfcamCanvas_0);
 		List<CloseShapeTool> list = new List<CloseShapeTool>();
 		list.Add(bottomBevelCloseShape);
 		RectangleLight rectangleLight2 = RectangleHelper.GetBoundingRectangleLightCachedIncludingBevel(list);
@@ -1586,7 +1586,7 @@ public class BevelShapeHelper
 		return result;
 	}
 
-	public static void ApplyBevelForPipeMode(CAMShapeTool camshapeTool_0, WPFCamCanvas wpfcamCanvas_0)
+	public static void ApplyBevelForPipeMode(CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0)
 	{
 		if (ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam)
 		{
@@ -1618,7 +1618,7 @@ public class BevelShapeHelper
 		}
 	}
 
-	private static void smethod_27(CAMShapeTool camshapeTool_0, WPFCamCanvas wpfcamCanvas_0)
+	private static void smethod_27(CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0)
 	{
 		int count = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Count;
 		int_0 = 0;
@@ -1640,7 +1640,7 @@ public class BevelShapeHelper
 		}
 	}
 
-	private static void SetBevelParameter(IDrawObject drawingObject, WPFCamCanvas canvas, double sheetThickness)
+	private static void SetBevelParameter(IDrawObject drawingObject, CamCanvas canvas, double sheetThickness)
 	{
 		if (drawingObject.ShapeParam.CutEdgeNotCutEdgeInfo.Mode != CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge)
 		{

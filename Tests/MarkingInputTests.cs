@@ -1,4 +1,4 @@
-using SteelsCAM.CadCam.WPFCustomControlsLib.NumericTextBox;
+using SteelsCAM.CadCam.Controls.NumericTextBox;
 using Xunit;
 
 namespace SteelsCAM.Tests;

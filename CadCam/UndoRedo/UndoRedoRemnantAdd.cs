@@ -1,5 +1,5 @@
 using System;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo;
@@ -22,9 +22,9 @@ public class UndoRedoRemnantAdd : IUndoRedoBase, IUndoRedoLeadBase
 
 	public bool DoUndo(ICanvas canvas)
 	{
-		if (canvas is WPFCamCanvas)
+		if (canvas is CamCanvas)
 		{
-			WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = canvas as CamCanvas;
 			if (wPFCamCanvas.RemnantShapes.IsNullOrEmpty())
 			{
 				return false;
@@ -43,9 +43,9 @@ public class UndoRedoRemnantAdd : IUndoRedoBase, IUndoRedoLeadBase
 
 	public bool DoRedo(ICanvas canvas)
 	{
-		if (canvas is WPFCamCanvas)
+		if (canvas is CamCanvas)
 		{
-			WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = canvas as CamCanvas;
 			if (wPFCamCanvas.RemnantShapes == null)
 			{
 				return false;

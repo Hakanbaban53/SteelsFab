@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -107,7 +107,7 @@ public class AutomaticCommonCut : BaseCommand
 
 	private void method_0()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		Dictionary<CAMShapeTool, List<CommonCutType>> autoCommonCutShapes = CommonCutCommand.GetAutoCommonCutShapes(ShapeToCommonCut);
 		if (autoCommonCutShapes == null || autoCommonCutShapes.Count == 0)
 		{

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -22,7 +22,7 @@ public class EdgeToEdgeConnection : IConnectionStrategy
 	private CAMShapeTool method_1(ConnectionStrategyInput connectionStrategyInput_1)
 	{
 		int connectionIndex = connectionStrategyInput_1.ConnectionIndex;
-		WPFCamCanvas camCanvas = connectionStrategyInput_1.CamCanvas;
+		CamCanvas camCanvas = connectionStrategyInput_1.CamCanvas;
 		CAMShapeTool camShape = connectionStrategyInput_1.CamShape1;
 		CAMShapeTool camShape2 = connectionStrategyInput_1.CamShape2;
 		ConnectingResult connectingResult = connectionStrategyInput_1.ConnectingResult1;
@@ -204,7 +204,7 @@ public class EdgeToEdgeConnection : IConnectionStrategy
 		return list;
 	}
 
-	private bool method_3(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, ConnectionData connectionData_0)
+	private bool method_3(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, ConnectionData connectionData_0)
 	{
 		return IsValidConnectionData(connectionData_0, camshapeTool_0, camshapeTool_1);
 	}

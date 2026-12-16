@@ -5,8 +5,8 @@ using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using SteelsCAM.CadCam.Directx2D;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Rendering;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam;
 
@@ -15,7 +15,7 @@ public class OverrideCursor : IDisposable
 	private readonly List<IDisposable> cursorValues = new();
 	private Cursor cursor;
 
-	public OverrideCursor(WPFCommonCanvas canvas, StandardCursorType type = StandardCursorType.Wait)
+	public OverrideCursor(CommonCanvas canvas, StandardCursorType type = StandardCursorType.Wait)
 	{
 		Dispatcher.UIThread.Invoke(() =>
 		{
@@ -25,7 +25,7 @@ public class OverrideCursor : IDisposable
 
 			cursor = new Cursor(type);
 			cursorValues.Add(window.SetValue(InputElement.CursorProperty, cursor, BindingPriority.Animation));
-			foreach (var surface in window.GetVisualDescendants().OfType<CanvasDirect2D>())
+			foreach (var surface in window.GetVisualDescendants().OfType<DrawingCanvasSurface>())
 			{
 				cursorValues.Add(surface.SetValue(InputElement.CursorProperty, cursor, BindingPriority.Animation));
 			}

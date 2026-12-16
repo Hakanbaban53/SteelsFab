@@ -1,0 +1,24 @@
+<base:PropertyDialogPanel xmlns="https://github.com/avaloniaui" xmlns:base="using:SteelsCAM.CadCam.DrawingDialogs.Base" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="SteelsCAM.CadCam.DrawingDialogs.UcLeadLengthInputDialog" Loaded="UcTextToolsInputDialog_Loaded" MinWidth="350" x:CompileBindings="False">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Height="8" IsHitTestVisible="False" />
+    <Grid x:Name="propertyGrid" Grid.Row="1" Classes="property-grid">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource LeadInLength}" Tag="txtLeadLength" Classes="property-label" x:Name="tbLeadLength" PointerPressed="FrameworkElement_MouseDown" />
+      <DockPanel Grid.Row="0" Grid.Column="1">
+        <base:PropertyInputBox x:Name="txtLeadLength" GotFocus="FrameworkElement_GotFocus" LostFocus="FrameworkElement_LostFocus" DockPanel.Dock="Left" TextAlignment="Left" Text="{Binding Path=LeadInLength, Mode=TwoWay, UpdateSourceTrigger=Explicit}" AllowNegative="False" DefaultToOne="True" Classes="application-dialog property-value" />
+        <TextBlock DockPanel.Dock="Right" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Right" Padding="0,0,2,0" x:Name="tbMeasurementUnit" />
+      </DockPanel>
+    </Grid>
+  </Grid>
+</base:PropertyDialogPanel>

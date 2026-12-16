@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.CAM.Lead;
 
@@ -279,7 +279,7 @@ public class LeadPointFactory
 	[CompilerGenerated]
 	private sealed class Class1666
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public LeadPoint leadPoint_0;
 
@@ -308,7 +308,7 @@ public class LeadPointFactory
 	[CompilerGenerated]
 	private sealed class Class1667
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0;
 
@@ -1127,7 +1127,7 @@ public class LeadPointFactory
 		}
 	}
 
-	internal static LeadPoint smethod_22(WPFCamCanvas wpfcamCanvas_0, NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, bool bool_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, UnitPoint unitPoint_0, List<IDrawObject> list_0 = null)
+	internal static LeadPoint smethod_22(CamCanvas wpfcamCanvas_0, NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, bool bool_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, UnitPoint unitPoint_0, List<IDrawObject> list_0 = null)
 	{
 		try
 		{
@@ -1160,7 +1160,7 @@ public class LeadPointFactory
 		}
 	}
 
-	internal static LeadPoint smethod_23(WPFCamCanvas wpfcamCanvas_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, UnitPoint unitPoint_0, List<IDrawObject> list_0 = null)
+	internal static LeadPoint smethod_23(CamCanvas wpfcamCanvas_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, UnitPoint unitPoint_0, List<IDrawObject> list_0 = null)
 	{
 		try
 		{

@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -25,7 +25,7 @@ public class DeletePartConnectionCommand : BaseCommand
 	[CompilerGenerated]
 	private sealed class Class958
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 	}
 
 	[CompilerGenerated]
@@ -69,7 +69,7 @@ public class DeletePartConnectionCommand : BaseCommand
 	[CompilerGenerated]
 	private sealed class Class961
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public ConnectedPartInfo connectedPartInfo_0;
 
@@ -136,7 +136,7 @@ public class DeletePartConnectionCommand : BaseCommand
 		if (!list.IsNullOrEmpty())
 		{
 			list.ForEach(method_6);
-			ToolPath toolPath = (CurrentCanvas as WPFCamCanvas).ToolPath;
+			ToolPath toolPath = (CurrentCanvas as CamCanvas).ToolPath;
 			int num = toolPath.FindLeadPointIndex(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer);
 			CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 			if (num != -1)
@@ -155,10 +155,10 @@ public class DeletePartConnectionCommand : BaseCommand
 		}
 	}
 
-	private CAMShapeTool method_1(WPFCommonCanvas wpfcommonCanvas_1, UnitPoint unitPoint_1, out ConnectionData connectionData_0)
+	private CAMShapeTool method_1(CommonCanvas wpfcommonCanvas_1, UnitPoint unitPoint_1, out ConnectionData connectionData_0)
 	{
 		connectionData_0 = null;
-		if (!(wpfcommonCanvas_1 is WPFCamCanvas wPFCamCanvas))
+		if (!(wpfcommonCanvas_1 is CamCanvas wPFCamCanvas))
 		{
 			return null;
 		}
@@ -187,7 +187,7 @@ public class DeletePartConnectionCommand : BaseCommand
 
 	private IDrawObject method_2(CAMShapeTool camshapeTool_0, UnitPoint unitPoint_1)
 	{
-		WPFCamCanvas canvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas canvas = CurrentCanvas as CamCanvas;
 		CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
 		int num = 0;
 		IDrawObject drawObject;
@@ -210,7 +210,7 @@ public class DeletePartConnectionCommand : BaseCommand
 
 	private ConnectedPartInfo method_3(object object_0)
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		IPartInfo partInfo = wPFCamCanvas.PartsCollection.FirstOrDefault((IPartInfo ipartInfo_0) => ipartInfo_0.Data.Equals(object_0));
 		return partInfo as ConnectedPartInfo;
 	}
@@ -218,7 +218,7 @@ public class DeletePartConnectionCommand : BaseCommand
 	private List<CAMShapeTool> method_4(List<CAMShapeTool> list_0, List<LineTool> list_1)
 	{
 		List<CAMShapeTool> list = new List<CAMShapeTool>();
-		WPFCamCanvas camCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas camCanvas = CurrentCanvas as CamCanvas;
 		while (list_0.Count > 0)
 		{
 			CAMShapeTool camshapeTool_0 = list_0[0];
@@ -342,7 +342,7 @@ public class DeletePartConnectionCommand : BaseCommand
 
 	private void method_6(CAMShapeTool camshapeTool_0)
 	{
-		WPFCamCanvas camCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas camCanvas = CurrentCanvas as CamCanvas;
 		if (!camCanvas.PartsCollection.Any((IPartInfo ipartInfo_0) => Equals(ipartInfo_0.Data, camshapeTool_0.Data)))
 		{
 			CAMShapeTool cAMShapeTool = camshapeTool_0.Clone() as CAMShapeTool;

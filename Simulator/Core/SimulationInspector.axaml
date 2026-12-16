@@ -1,6 +1,6 @@
 <UserControl x:Class="SteelsCAM.Simulator.SimulationInspector"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:sim="using:SteelsCAM.Simulator" xmlns:forms="using:SteelsCAM.CadCam.WPFDrawingHelperForms"
+             xmlns:sim="using:SteelsCAM.Simulator" xmlns:forms="using:SteelsCAM.CadCam.DrawingDialogs"
              FontSize="13" Foreground="{DynamicResource ThemeText}" UseLayoutRounding="True">
   <UserControl.Styles>
     <StyleInclude Source="SimulationStyles.axaml" />

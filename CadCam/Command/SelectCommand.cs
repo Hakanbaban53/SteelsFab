@@ -4,14 +4,14 @@ using System.Runtime.CompilerServices;
 using Avalonia.Input;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.Command;
 
 public class SelectCommand : BaseCommand
 {
-	private WPFCommonCanvas wpfcommonCanvas_1;
+	private CommonCanvas wpfcommonCanvas_1;
 
 	[CompilerGenerated]
 	private List<IDrawObject> list_0;
@@ -19,7 +19,7 @@ public class SelectCommand : BaseCommand
 	[CompilerGenerated]
 	private ICommand icommand_0;
 
-	public override WPFCommonCanvas CurrentCanvas
+	public override CommonCanvas CurrentCanvas
 	{
 		get
 		{
@@ -67,7 +67,7 @@ public class SelectCommand : BaseCommand
 		ParentCommand = null;
 	}
 
-	public SelectCommand(WPFCommonCanvas wpfcommonCanvas_2)
+	public SelectCommand(CommonCanvas wpfcommonCanvas_2)
 	{
 		CurrentOperationStatus = CommandEnums.CommandStatus.Select;
 		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Select;
@@ -170,9 +170,9 @@ public class SelectCommand : BaseCommand
 	{
 		string empty = string.Empty;
 		string string_ = CurrentCanvas.GetStatusBarMessage("SELECTSHAPE");
-		if (CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas is CamCanvas)
 		{
-			empty = ((!(CurrentCanvas as WPFCamCanvas).IsBevelEdgeSelectionModeOn) ? CurrentCanvas.GetStatusBarMessage("SELECT_OBJECT_PRESS_CTRL_FOR_MULTI_SELECTION_OR_RIGHT_CLICK_FOR_EDGE_SELECTION_MODE") : CurrentCanvas.GetStatusBarMessage("SELECT_EDGE_PRESS_CTRL_FOR_MULTI_SELECTION_OR_RIGHT_CLICK_FOR_OBJECT_SELECTION_MODE"));
+			empty = ((!(CurrentCanvas as CamCanvas).IsBevelEdgeSelectionModeOn) ? CurrentCanvas.GetStatusBarMessage("SELECT_OBJECT_PRESS_CTRL_FOR_MULTI_SELECTION_OR_RIGHT_CLICK_FOR_EDGE_SELECTION_MODE") : CurrentCanvas.GetStatusBarMessage("SELECT_EDGE_PRESS_CTRL_FOR_MULTI_SELECTION_OR_RIGHT_CLICK_FOR_OBJECT_SELECTION_MODE"));
 		}
 		else
 		{
@@ -189,7 +189,7 @@ public class SelectCommand : BaseCommand
 
 	private void method_0()
 	{
-		if (CurrentCanvas is WPFCadCanvas)
+		if (CurrentCanvas is CadCanvas)
 		{
 			CaptureSnapPoint = true;
 		}
@@ -199,13 +199,13 @@ public class SelectCommand : BaseCommand
 	{
 		bool flag = false;
 		bool flag2 = false;
-		if (CurrentCanvas is WPFCamCanvas wPFCamCanvas)
+		if (CurrentCanvas is CamCanvas wPFCamCanvas)
 		{
 			flag2 = wPFCamCanvas.IsBevelEdgeSelectionModeOn;
 		}
 		if (!flag2)
 		{
-			if (CurrentCanvas is WPFCadCanvas && CurrentCanvas.MCommandHelper.HandleMouseDown(MousePoint, ref flag) && CurrentCanvas.InputModifiers != KeyModifiers.Control)
+			if (CurrentCanvas is CadCanvas && CurrentCanvas.MCommandHelper.HandleMouseDown(MousePoint, ref flag) && CurrentCanvas.InputModifiers != KeyModifiers.Control)
 			{
 				if (method_22(CurrentCanvas.DataModel.ObjectToEdit))
 				{
@@ -249,7 +249,7 @@ public class SelectCommand : BaseCommand
 		{
 			ShowCommandStatus(CommandEnums.CommandStatusExtended.Select);
 		}
-		if (CurrentCanvas.DataModel.SelectedCount > 0 && CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas.DataModel.SelectedCount > 0 && CurrentCanvas is CamCanvas)
 		{
 			if (CurrentCanvas.InputModifiers != KeyModifiers.Control)
 			{
@@ -342,7 +342,7 @@ public class SelectCommand : BaseCommand
 
 	private void method_6()
 	{
-		if (!(CurrentCanvas is WPFCamCanvas wPFCamCanvas) || CurrentCanvas.SelectionRectangle == null || !wPFCamCanvas.IsBevelEdgeSelectionModeOn)
+		if (!(CurrentCanvas is CamCanvas wPFCamCanvas) || CurrentCanvas.SelectionRectangle == null || !wPFCamCanvas.IsBevelEdgeSelectionModeOn)
 		{
 			return;
 		}
@@ -385,7 +385,7 @@ public class SelectCommand : BaseCommand
 					{
 						IDrawObject idrawObject_ = CurrentCanvas.DataModel.SelectedObjects.First();
 						UnitPoint midPoint = ShapeHelper.GetMidPoint(idrawObject_);
-						ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(CurrentCanvas as WPFCamCanvas, midPoint, bool_0: false);
+						ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(CurrentCanvas as CamCanvas, midPoint, bool_0: false);
 						if (@class != null)
 						{
 							wPFCamCanvas.CurrentBevelCamShapeId = @class.CAMShapeTool_0.UniqueID;
@@ -407,7 +407,7 @@ public class SelectCommand : BaseCommand
 		{
 			if (HitList.IsNullOrEmpty())
 			{
-				ShapeFinder.Class2133 class2 = ShapeFinder.smethod_9(CurrentCanvas as WPFCamCanvas, MousePoint, bool_0: false);
+				ShapeFinder.Class2133 class2 = ShapeFinder.smethod_9(CurrentCanvas as CamCanvas, MousePoint, bool_0: false);
 				if (class2 == null)
 				{
 					return;
@@ -471,7 +471,7 @@ public class SelectCommand : BaseCommand
 
 	private List<IDrawObject> method_9()
 	{
-		if (CurrentCanvas is WPFCamCanvas wPFCamCanvas && CurrentCanvas.SelectionRectangle != null)
+		if (CurrentCanvas is CamCanvas wPFCamCanvas && CurrentCanvas.SelectionRectangle != null)
 		{
 			List<IDrawObject> list_ = null;
 			RectangleF rectangleF_ = RectangleF.Empty;
@@ -505,7 +505,7 @@ public class SelectCommand : BaseCommand
 					{
 						IDrawObject idrawObject_ = CurrentCanvas.DataModel.SelectedObjects.First();
 						UnitPoint midPoint = ShapeHelper.GetMidPoint(idrawObject_);
-						ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(CurrentCanvas as WPFCamCanvas, midPoint, bool_0: false);
+						ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(CurrentCanvas as CamCanvas, midPoint, bool_0: false);
 						if (@class != null)
 						{
 							wPFCamCanvas.CurrentBevelCamShapeId = @class.CAMShapeTool_0.UniqueID;
@@ -650,7 +650,7 @@ public class SelectCommand : BaseCommand
 
 	private bool method_14()
 	{
-		if (!(CurrentCanvas is WPFCamCanvas wPFCamCanvas))
+		if (!(CurrentCanvas is CamCanvas wPFCamCanvas))
 		{
 			return false;
 		}
@@ -680,7 +680,7 @@ public class SelectCommand : BaseCommand
 
 	private IDrawObject method_16(CAMShapeTool camshapeTool_0, UnitPoint unitPoint_1)
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		if (!wPFCamCanvas.IsBevelEdgeSelectionModeOn)
 		{
 			return camshapeTool_0;
@@ -721,7 +721,7 @@ public class SelectCommand : BaseCommand
 
 	private void method_18()
 	{
-		if (CurrentCanvas == null || !(CurrentCanvas is WPFCadCanvas))
+		if (CurrentCanvas == null || !(CurrentCanvas is CadCanvas))
 		{
 			return;
 		}
@@ -742,7 +742,7 @@ public class SelectCommand : BaseCommand
 
 	private void method_19()
 	{
-		if (CurrentCanvas == null || !(CurrentCanvas is WPFCadCanvas))
+		if (CurrentCanvas == null || !(CurrentCanvas is CadCanvas))
 		{
 			return;
 		}

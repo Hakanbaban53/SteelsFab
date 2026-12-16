@@ -2,7 +2,7 @@ using System;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -33,12 +33,12 @@ public class ManualCommonCutCuttingOrderCommand : BaseCommand
 
 	public override bool CanExecute()
 	{
-		return CurrentCanvas is WPFCamCanvas;
+		return CurrentCanvas is CamCanvas;
 	}
 
 	public void ManualCommonCutCuttingOrder(UnitPoint unitPoint_1)
 	{
-		WPFCamCanvas wPFCamCanvas = (WPFCamCanvas)CurrentCanvas;
+		CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
 		if (wPFCamCanvas.CurrentShape != CommonEnums.eShape.LeadInLeadOut)
 		{
 			wPFCamCanvas.CurrentShape = CommonEnums.eShape.LeadInLeadOut;

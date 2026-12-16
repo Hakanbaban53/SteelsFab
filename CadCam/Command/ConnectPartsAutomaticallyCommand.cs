@@ -7,7 +7,7 @@ using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.Command;
@@ -257,7 +257,7 @@ public class ConnectPartsAutomaticallyCommand : BaseCommand
 	[CompilerGenerated]
 	private sealed class Class921
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public ConnectedPartInfo connectedPartInfo_0;
 
@@ -801,7 +801,7 @@ public class ConnectPartsAutomaticallyCommand : BaseCommand
 		{
 			return;
 		}
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		CAMShapeTool cAMShapeTool = null;
 		List<CAMShapeTool> list_3 = new List<CAMShapeTool>();
 		List<List<CAMShapeTool>> list = new List<List<CAMShapeTool>>();
@@ -1137,7 +1137,7 @@ public class ConnectPartsAutomaticallyCommand : BaseCommand
 		}).ToList();
 	}
 
-	private void method_12(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, Dictionary<string, UndoRedoPartConnectionData> dictionary_0)
+	private void method_12(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, Dictionary<string, UndoRedoPartConnectionData> dictionary_0)
 	{
 		IEnumerable<CAMShapeTool> enumerable = from cAMShapeTool in wpfcamCanvas_0.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
 			where cAMShapeTool.CommoncutGroupId == camshapeTool_0.CommoncutGroupId
@@ -1213,7 +1213,7 @@ public class ConnectPartsAutomaticallyCommand : BaseCommand
 				return false;
 			}
 		}
-		camshapeTool_2 = IConnectionStrategy.PerformConnection(CurrentCanvas as WPFCamCanvas, camshapeTool_0, camshapeTool_1, unitPoint_1, unitPoint_2, LineOffset, list_2);
+		camshapeTool_2 = IConnectionStrategy.PerformConnection(CurrentCanvas as CamCanvas, camshapeTool_0, camshapeTool_1, unitPoint_1, unitPoint_2, LineOffset, list_2);
 		if (camshapeTool_2 != null)
 		{
 			lineTool_1 = camshapeTool_2.CAMShapeParam.ConnectionDataContainer.ConnectionsList.Last().ConnectionLine1;
@@ -1260,7 +1260,7 @@ public class ConnectPartsAutomaticallyCommand : BaseCommand
 		CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoPartConnectionAutomatically(list_2, camshapeTool_0, dictionary_0));
 		camshapeTool_0.IsSelected = false;
 		CAMShapeTool camshapeTool_1 = camshapeTool_0.Clone() as CAMShapeTool;
-		WPFCamCanvas camCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas camCanvas = CurrentCanvas as CamCanvas;
 		ConnectedPartInfo connectedPartInfo_0 = PartPanelHelper.CreateConnectedPart(camshapeTool_1, list, list2, camCanvas);
 		connectedPartInfo_0.NestedParts = 1;
 		CurrentCanvas.Dispatcher.EnsureUIThread(() =>

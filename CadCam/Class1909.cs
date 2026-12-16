@@ -103,7 +103,7 @@ internal static class Class1909
 		CloseShapeTool closeShapeTool2 = closeShapeTool.Clone() as CloseShapeTool;
 		List<IDrawObject> list = new List<IDrawObject>();
 		list.Add(closeShapeTool2);
-		WPFCommandHelper.FlipSelectedCAMShapes(list, CommonEnums.eFlipType.YFlip);
+		CanvasCommandHelper.FlipSelectedCAMShapes(list, CommonEnums.eFlipType.YFlip);
 		List<IDrawObject> list_ = closeShapeTool2.CloseShapeParam.DrawingObjects;
 		smethod_1(ref list_);
 		list_.Reverse();
@@ -156,7 +156,7 @@ internal static class Class1909
 		CloseShapeTool closeShapeTool2 = closeShapeTool.Clone() as CloseShapeTool;
 		List<IDrawObject> list = new List<IDrawObject>();
 		list.Add(closeShapeTool2);
-		WPFCommandHelper.FlipSelectedCAMShapes(list, CommonEnums.eFlipType.XFlip);
+		CanvasCommandHelper.FlipSelectedCAMShapes(list, CommonEnums.eFlipType.XFlip);
 		List<IDrawObject> list_ = closeShapeTool2.CloseShapeParam.DrawingObjects;
 		smethod_1(ref list_);
 		list_.Reverse();

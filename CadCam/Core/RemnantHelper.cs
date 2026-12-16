@@ -8,7 +8,7 @@ using SkiaSharp;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam;
@@ -1148,7 +1148,7 @@ public class RemnantHelper
 		return list;
 	}
 
-	internal static CloseShapeTool smethod_18(WPFCamCanvas wpfcamCanvas_0)
+	internal static CloseShapeTool smethod_18(CamCanvas wpfcamCanvas_0)
 	{
 		CloseShapeTool closeShapeTool = null;
 		Class2260 @class = smethod_26(wpfcamCanvas_0.RemnantShape, wpfcamCanvas_0.CanvasRect);
@@ -1679,7 +1679,7 @@ public class RemnantHelper
 		return list;
 	}
 
-	internal static RemnantTool smethod_34(WPFCamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0)
+	internal static RemnantTool smethod_34(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0)
 	{
 		if (wpfcamCanvas_0 != null && wpfcamCanvas_0.RemnantShapes != null && !(unitPoint_0 == UnitPoint.Empty))
 		{
@@ -1862,7 +1862,7 @@ public class RemnantHelper
 		return text;
 	}
 
-	public static List<UsedPortionTool> GetExistingUsedPortionTools(WPFCamCanvas wpfcamCanvas_0)
+	public static List<UsedPortionTool> GetExistingUsedPortionTools(CamCanvas wpfcamCanvas_0)
 	{
 		if (wpfcamCanvas_0 == null)
 		{

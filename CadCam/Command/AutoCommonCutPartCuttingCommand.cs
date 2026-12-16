@@ -1,5 +1,5 @@
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -25,12 +25,12 @@ public class AutoCommonCutPartCuttingCommand : BaseCommand
 
 	public override bool CanExecute()
 	{
-		return CurrentCanvas is WPFCamCanvas;
+		return CurrentCanvas is CamCanvas;
 	}
 
 	private void method_0()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		foreach (IDrawObject selectedObject in wPFCamCanvas.DataModel.SelectedObjects)
 		{
 			CAMShapeTool cAMShapeTool = selectedObject as CAMShapeTool;

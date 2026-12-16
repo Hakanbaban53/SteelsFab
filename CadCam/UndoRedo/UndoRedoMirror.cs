@@ -133,7 +133,7 @@ public class UndoRedoMirror : IUndoRedoBase
 			{
 				if (list_0[0] is CAMShapeTool)
 				{
-					WPFCommandHelper.FlipSelectedCAMShapes(list_0, _flipType);
+					CanvasCommandHelper.FlipSelectedCAMShapes(list_0, _flipType);
 					list_0.ForEach((IDrawObject idrawObject_0) =>
 					{
 						idrawObject_0.UpdateInRTree();
@@ -142,7 +142,7 @@ public class UndoRedoMirror : IUndoRedoBase
 				}
 				else
 				{
-					WPFCommandHelper.HandleFlipForCAD(list_0, _flipType);
+					CanvasCommandHelper.HandleFlipForCAD(list_0, _flipType);
 				}
 				return true;
 			}
@@ -167,7 +167,7 @@ public class UndoRedoMirror : IUndoRedoBase
 			{
 				if (list_0[0] is CAMShapeTool)
 				{
-					WPFCommandHelper.FlipSelectedCAMShapes(list_0, _flipType);
+					CanvasCommandHelper.FlipSelectedCAMShapes(list_0, _flipType);
 					list_0.ForEach((IDrawObject idrawObject_0) =>
 					{
 						idrawObject_0.UpdateInRTree();
@@ -176,7 +176,7 @@ public class UndoRedoMirror : IUndoRedoBase
 				}
 				else
 				{
-					WPFCommandHelper.HandleFlipForCAD(list_0, _flipType);
+					CanvasCommandHelper.HandleFlipForCAD(list_0, _flipType);
 				}
 				return true;
 			}

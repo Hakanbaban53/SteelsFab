@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
@@ -14,7 +14,7 @@ public class ESSIHelper
 {
 	private static double double_0 = 0.1;
 
-	public static void CreateEssiFileWithRoundControl(string string_0, WPFCamCanvas wpfcamCanvas_0)
+	public static void CreateEssiFileWithRoundControl(string string_0, CamCanvas wpfcamCanvas_0)
 	{
 		if (wpfcamCanvas_0.ToolPath.Count <= 0 || wpfcamCanvas_0.CurrentSheetReplicateCount == 0)
 		{

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -146,9 +146,9 @@ public class OffsetCAD
 	[CompilerGenerated]
 	private static Func<IDrawObject, UnitPoint[]> func_0;
 
-	public static void ProcessOffset_SharpCorner(WPFCommonCanvas wpfcommonCanvas_0)
+	public static void ProcessOffset_SharpCorner(CommonCanvas wpfcommonCanvas_0)
 	{
-		OffsetShape shapeOffset = WPFCommonCanvas.GetShapeOffset(5.0);
+		OffsetShape shapeOffset = CommonCanvas.GetShapeOffset(5.0);
 		if (shapeOffset != null)
 		{
 			shapeOffset.OffsetBy /= 2.0;
@@ -156,7 +156,7 @@ public class OffsetCAD
 		}
 	}
 
-	public static void ProcessOffset_SharpCorner(WPFCommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0, OffsetShape offsetShape_0)
+	public static void ProcessOffset_SharpCorner(CommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0, OffsetShape offsetShape_0)
 	{
 		if (offsetShape_0 == null)
 		{
@@ -182,7 +182,7 @@ public class OffsetCAD
 		}
 	}
 
-	private static void smethod_0(WPFCommonCanvas wpfcommonCanvas_0, OffsetShape offsetShape_0)
+	private static void smethod_0(CommonCanvas wpfcommonCanvas_0, OffsetShape offsetShape_0)
 	{
 		if (offsetShape_0 == null)
 		{

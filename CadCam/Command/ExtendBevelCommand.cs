@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -105,7 +105,7 @@ public class ExtendBevelCommand : BaseCommand
 			return;
 		}
 		CamShape = cAMShapeTool;
-		WPFCamCanvas wpfcamCanvas_ = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wpfcamCanvas_ = CurrentCanvas as CamCanvas;
 		method_3(wpfcamCanvas_, cAMShapeTool, mousePoint);
 		if (!method_2())
 		{
@@ -196,7 +196,7 @@ public class ExtendBevelCommand : BaseCommand
 		return true;
 	}
 
-	private void method_3(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_1, UnitPoint unitPoint_1)
+	private void method_3(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_1, UnitPoint unitPoint_1)
 	{
 		if ((camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape != null && method_4(wpfcamCanvas_0, camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape, unitPoint_1, BevelCuttingType.Top)) || (camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null && method_4(wpfcamCanvas_0, camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape, unitPoint_1, BevelCuttingType.Bottom)))
 		{
@@ -211,7 +211,7 @@ public class ExtendBevelCommand : BaseCommand
 		}
 	}
 
-	private bool method_4(WPFCamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_1, UnitPoint unitPoint_1, BevelCuttingType bevelCuttingType_0)
+	private bool method_4(CamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_1, UnitPoint unitPoint_1, BevelCuttingType bevelCuttingType_0)
 	{
 		UnitPoint unitPoint_2 = UnitPoint.Empty;
 		UnitPoint unitPoint_3 = UnitPoint.Empty;

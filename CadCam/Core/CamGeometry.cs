@@ -4,7 +4,7 @@ using System.Linq;
 using Avalonia;
 using Avalonia.Media;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using static SteelsCAM.CadCam.CanvasContour;
 
@@ -201,7 +201,7 @@ public class CamGeometry
 	}
 
 
-	internal static void DrawLayer(RenderTargetD2D target, IEnumerable<CamGeometry> shapes, float strokeWidth,
+	internal static void DrawLayer(CanvasRenderTarget target, IEnumerable<CamGeometry> shapes, float strokeWidth,
 		Action<DrawingContext, IReadOnlyList<CamGeometry>> draw)
 	{
 		Rect? bounds = null;

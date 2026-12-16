@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -32,7 +32,7 @@ public class DeleteLeadCommand : BaseCommand
 	public void DeleteLead(UnitPoint unitPoint_1)
 	{
 		MousePoint = unitPoint_1;
-		WPFCamCanvas wPFCamCanvas = (WPFCamCanvas)CurrentCanvas;
+		CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
 		if (wPFCamCanvas.CurrentShape != CommonEnums.eShape.LeadInLeadOut)
 		{
 			return;

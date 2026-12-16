@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
@@ -36,7 +36,7 @@ public class RotationHelper
 
 		public List<CAMShapeTool> list_1;
 
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public void method_0()
 		{
@@ -247,7 +247,7 @@ public class RotationHelper
 	[CompilerGenerated]
 	private static Func<UnitPoint, double> func_2;
 
-	public static void RotateSelectedOnly(WPFCommonCanvas wpfcommonCanvas_0, double double_0)
+	public static void RotateSelectedOnly(CommonCanvas wpfcommonCanvas_0, double double_0)
 	{
 		wpfcommonCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 		RectangleLight boundingRectangleLight = RectangleHelper.GetBoundingRectangleLight(wpfcommonCanvas_0.DataModel.SelectedObjects.OfType<CAMShapeTool>().ToList());
@@ -261,7 +261,7 @@ public class RotationHelper
 		wpfcommonCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 	}
 
-	public static void RotateParts(WPFCommonCanvas wpfcommonCanvas_0, List<CAMShapeTool> list_0, double double_0)
+	public static void RotateParts(CommonCanvas wpfcommonCanvas_0, List<CAMShapeTool> list_0, double double_0)
 	{
 		if (list_0.Count == 0)
 		{
@@ -292,9 +292,9 @@ public class RotationHelper
 		{
 			idrawObject_0.Move(unitPoint_0);
 		});
-		if (wpfcommonCanvas_0 is WPFCamCanvas)
+		if (wpfcommonCanvas_0 is CamCanvas)
 		{
-			WPFCamCanvas wPFCamCanvas = (WPFCamCanvas)wpfcommonCanvas_0;
+			CamCanvas wPFCamCanvas = (CamCanvas)wpfcommonCanvas_0;
 			foreach (IDrawObject item2 in list)
 			{
 				if (item2 is CAMShapeTool)
@@ -323,7 +323,7 @@ public class RotationHelper
 		return true;
 	}
 
-	public static void RotatePartsOld(WPFCamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0, double double_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1 = false, bool bool_2 = true)
+	public static void RotatePartsOld(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0, double double_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1 = false, bool bool_2 = true)
 	{
 		if (list_0 == null || list_0.Count == 0)
 		{
@@ -387,7 +387,7 @@ public class RotationHelper
 		}
 	}
 
-	public static void RotatePartsOld2(WPFCamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0, double double_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1 = false, bool bool_2 = true)
+	public static void RotatePartsOld2(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0, double double_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1 = false, bool bool_2 = true)
 	{
 		if (list_0.IsNullOrEmpty())
 		{
@@ -463,7 +463,7 @@ public class RotationHelper
 		}
 	}
 
-	public static void RotateParts(WPFCamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0, double double_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1 = false, bool bool_2 = true)
+	public static void RotateParts(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0, double double_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1 = false, bool bool_2 = true)
 	{
 		if (list_0.IsNullOrEmpty())
 		{
@@ -568,7 +568,7 @@ public class RotationHelper
 		wpfcamCanvas_0.DataModel.UpdateRTree();
 	}
 
-	public static void RotateParts(WPFCamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0, double double_0, bool bool_0, bool bool_1 = false)
+	public static void RotateParts(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0, double double_0, bool bool_0, bool bool_1 = false)
 	{
 		if (!list_0.IsNullOrEmpty())
 		{
@@ -584,7 +584,7 @@ public class RotationHelper
 		}
 	}
 
-	public static void RotateWholeSheet(double double_0, RectangleF rectangleF_0, List<UsedPortionTool> list_0, List<CAMShapeTool> list_1, WPFCamCanvas wpfcamCanvas_0)
+	public static void RotateWholeSheet(double double_0, RectangleF rectangleF_0, List<UsedPortionTool> list_0, List<CAMShapeTool> list_1, CamCanvas wpfcamCanvas_0)
 	{
 		UnitPoint unitPoint_0 = RectangleHelper.RectangleCenterPoint(rectangleF_0);
 		RectangleF rectangleF_1 = RectangleHelper.Rotate(double_0, unitPoint_0, rectangleF_0);

@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CommonResources;
 using SteelsCAM.DrawingGeometry;
 using netDxf;
@@ -60,7 +60,7 @@ public partial class CircleTool : IDrawObject
 		return CommonEnums.eDrawObjectMouseDown.Continue;
 	}
 
-	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+	public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
         Display.Instance.DrawCircle(target, lineBrush, strokeStyle, strokeWidth, CircleParam.CenterPoint, (float)CircleParam.Radius);
 	}

@@ -8,7 +8,7 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ExceptionHandling;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -1884,7 +1884,7 @@ public partial class ShapeHelper
 		return true;
 	}
 
-	public static void CheckForCloseShape(ref WPFCadCanvas wpfcadCanvas_0)
+	public static void CheckForCloseShape(ref CadCanvas wpfcadCanvas_0)
 	{
 		Configuration configuration = Configuration.GetConfiguration();
 		ToleranceInput toleranceInput = new ToleranceInput();
@@ -1900,7 +1900,7 @@ public partial class ShapeHelper
 		}
 	}
 
-	public static void CheckForCloseShape(ref WPFCadCanvas wpfcadCanvas_0, double double_1)
+	public static void CheckForCloseShape(ref CadCanvas wpfcadCanvas_0, double double_1)
 	{
 		List<IShapeParameter> list_ = new List<IShapeParameter>();
 		List<IDrawObject> list = wpfcadCanvas_0.DataModel.SelectedObjects.ToList();
@@ -1962,7 +1962,7 @@ public partial class ShapeHelper
 		}
 	}
 
-	private static bool smethod_0(double double_1, ref WPFCadCanvas wpfcadCanvas_0, ref List<IShapeParameter> list_0)
+	private static bool smethod_0(double double_1, ref CadCanvas wpfcadCanvas_0, ref List<IShapeParameter> list_0)
 	{
 		if (wpfcadCanvas_0.DataModel.SelectedCount == 0)
 		{
@@ -5720,7 +5720,7 @@ public partial class ShapeHelper
 
 	public static string CreateRandomColor()
 	{
-		var palette = new Directx2D.DisplayColors(Configuration.GetConfiguration());
+		var palette = new Rendering.DisplayColors(Configuration.GetConfiguration());
 		var reservedColors = Enum.GetValues<CommonEnums.eDrawingColorType>()
 			.Select(palette.ColorFromEnum).ToHashSet();
 		int rgb;

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo;
@@ -70,9 +70,9 @@ public class UndoRedoRotate : IUndoRedoBase
 
 	public bool DoUndo(ICanvas canvas)
 	{
-		if (canvas is WPFCommonCanvas)
+		if (canvas is CommonCanvas)
 		{
-			WPFCommonCanvas wPFCommonCanvas = canvas as WPFCommonCanvas;
+			CommonCanvas wPFCommonCanvas = canvas as CommonCanvas;
 			double double_ = (360.0 - _degree) % 360.0;
 			wPFCommonCanvas.MCommandHelper.HandleRotate(double_, _referencePoint, wPFCommonCanvas.DataModel.DrawingObjects.FindAll((IDrawObject idrawObject_0) => (!(idrawObject_0 is CAMShapeTool)) ? _lstshapeIds.Contains(idrawObject_0.Id) : _lstshapeIds.Contains((idrawObject_0 as CAMShapeTool).UniqueID)));
 			return true;
@@ -82,9 +82,9 @@ public class UndoRedoRotate : IUndoRedoBase
 
 	public bool DoRedo(ICanvas canvas)
 	{
-		if (canvas is WPFCommonCanvas)
+		if (canvas is CommonCanvas)
 		{
-			WPFCommonCanvas wPFCommonCanvas = canvas as WPFCommonCanvas;
+			CommonCanvas wPFCommonCanvas = canvas as CommonCanvas;
 			wPFCommonCanvas.MCommandHelper.HandleRotate(_degree, _referencePoint, wPFCommonCanvas.DataModel.DrawingObjects.FindAll((IDrawObject idrawObject_0) => (!(idrawObject_0 is CAMShapeTool)) ? _lstshapeIds.Contains(idrawObject_0.Id) : _lstshapeIds.Contains((idrawObject_0 as CAMShapeTool).UniqueID)));
 			return true;
 		}

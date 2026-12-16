@@ -3,7 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.Command;
@@ -63,7 +63,7 @@ public class ImportDXFCommand : BaseCommand
 		{
 			return;
 		}
-		if (CurrentCanvas is WPFCadCanvas)
+		if (CurrentCanvas is CadCanvas)
 		{
 			CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFStart;
 			method_0();
@@ -75,7 +75,7 @@ public class ImportDXFCommand : BaseCommand
 			CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFMove;
 			CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
 		}
-		if (CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas is CamCanvas)
 		{
 			method_2();
 		}
@@ -83,7 +83,7 @@ public class ImportDXFCommand : BaseCommand
 
 	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
 	{
-		if (!(CurrentCanvas is WPFCamCanvas))
+		if (!(CurrentCanvas is CamCanvas))
 		{
 			MousePoint = mousePoint;
 			switch (commandSenderType)
@@ -117,7 +117,7 @@ public class ImportDXFCommand : BaseCommand
 
 	private void method_1()
 	{
-		if (CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas is CamCanvas)
 		{
 			return;
 		}

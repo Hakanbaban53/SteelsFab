@@ -5,7 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Data.Model;
 
@@ -43,7 +43,7 @@ public class ConsumableCostHelper
 	internal static void SavePrices(string path, ConsumableCostInfo prices) =>
 		ConfigurationOverrides.Save(path, prices, new ConsumableCostInfo());
 
-	public static double GetCuttingCost(NestingReportSheet nestingReportSheet_0, WPFCamCanvas wpfcamCanvas_0)
+	public static double GetCuttingCost(NestingReportSheet nestingReportSheet_0, CamCanvas wpfcamCanvas_0)
 	{
 		Configuration configuration = Configuration.GetConfiguration();
 		MaterialMasterDataProvider.GetMaterialMasterDataProvider();
@@ -148,7 +148,7 @@ public class ConsumableCostHelper
 		}
 	}
 
-	public static double GetTotalCuttingCost_Back06Mar2014(NestingReportSheet nestingReportSheet_0, WPFCamCanvas wpfcamCanvas_0)
+	public static double GetTotalCuttingCost_Back06Mar2014(NestingReportSheet nestingReportSheet_0, CamCanvas wpfcamCanvas_0)
 	{
 		Configuration configuration = Configuration.GetConfiguration();
 		MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.GetMaterialMasterDataProvider();

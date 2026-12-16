@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 
 namespace SteelsCAM.CadCam;
 
 public class CamLayerFactory : ILayerFactory
 {
-	public LayerGeometryBase CreateLayerGeometry(RenderTargetD2D target, ICanvas canvas, ICanvasLayer layer)
+	public LayerGeometryBase CreateLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer)
 	{
 		return layer.Type switch
 		{

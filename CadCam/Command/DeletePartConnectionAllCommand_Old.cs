@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -42,7 +42,7 @@ public class DeletePartConnectionAllCommand_Old : BaseCommand
 	private void method_0()
 	{
 		CurrentCanvas.SetCommand(CommonEnums.eCommandType.None);
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		List<CAMShapeTool> selectedCAMShapes = wPFCamCanvas.GetSelectedCAMShapes();
 		Dictionary<CAMShapeTool, ConnectedPartInfo> dictionary = new Dictionary<CAMShapeTool, ConnectedPartInfo>();
 		Dictionary<CAMShapeTool, int> dictionary2 = new Dictionary<CAMShapeTool, int>();

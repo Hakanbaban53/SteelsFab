@@ -1,0 +1,71 @@
+<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.UcSheetInfo"
+             xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="190" Margin="0,0,7,0" VerticalAlignment="Top" UseLayoutRounding="True" ToolTip.Placement="Top">
+  <UserControl.Styles>
+    <Style Selector="TextBox.sheet-field">
+      <Setter Property="Height" Value="23" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="Padding" Value="3,0" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="TextAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border#cardFrame">
+      <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+    </Style>
+    <Style Selector="Border#cardFrame:pointerover">
+      <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
+    </Style>
+    <Style Selector="Border#cardFrame.selected">
+      <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
+    </Style>
+    <Style Selector="Border#previewFrame">
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+    </Style>
+    <Style Selector="DockPanel#pnlCanvas:focus-visible Border#previewFrame">
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
+    </Style>
+  </UserControl.Styles>
+  <Border Name="cardFrame" CornerRadius="5" Padding="5" BorderThickness="1"
+          DragDrop.AllowDrop="True" DragDrop.DragEnter="method_0" DragDrop.DragOver="Sheet_DragOver" DragDrop.Drop="method_1">
+    <Grid ColumnDefinitions="51,*">
+      <DockPanel Name="pnlCanvas" Margin="0,0,5,0" Cursor="Hand" Focusable="True"
+                 AutomationProperties.AutomationId="pnlCanvas" AutomationProperties.Name="{DynamicResource CamSelectSheet}"
+                 PointerPressed="pnlCanvas_MouseLeftButtonDown" KeyDown="pnlCanvas_KeyDown">
+        <Border Name="previewFrame" CornerRadius="3" BorderThickness="1"
+                Background="{DynamicResource ThemeCanvas}">
+          <Grid Name="previewCanvas" Width="44" Height="44">
+            <Image Name="imgPreviewCanvas" Stretch="Uniform" />
+            <TextBlock Name="tbNoDataMessage" IsVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Foreground="{DynamicResource ThemeDanger}" FontSize="15" Text="{DynamicResource NoDataFound}" />
+          </Grid>
+        </Border>
+      </DockPanel>
+      <StackPanel Grid.Column="1">
+        <Grid ColumnDefinitions="*,Auto,*,Auto">
+          <TextBox Name="txtSheetWidth" Classes="application-dialog sheet-field"
+                   AutomationProperties.AutomationId="txtSheetWidth" AutomationProperties.Name="{DynamicResource CamSheetWidth}"
+                   GotFocus="SheetDimension_GotFocus" LostFocus="txtSheetWidth_LostFocus" />
+          <TextBlock Grid.Column="1" Text="×" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center" Margin="2,0" />
+          <TextBox Name="txtSheetHeight" Grid.Column="2" Classes="application-dialog sheet-field"
+                   AutomationProperties.AutomationId="txtSheetHeight" AutomationProperties.Name="{DynamicResource CamSheetHeight}"
+                   GotFocus="SheetDimension_GotFocus" LostFocus="txtSheetHeight_LostFocus" />
+          <TextBlock Grid.Column="3" Margin="5,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource ThemeMuted}"
+                     Text="{DynamicResource CamPanelUnit}" />
+        </Grid>
+        <DockPanel Margin="0,3,0,0">
+          <TextBox Name="txtRepeatCount" DockPanel.Dock="Right" Width="42" Classes="application-dialog sheet-field" Text="3"
+                   AutomationProperties.AutomationId="txtRepeatCount" AutomationProperties.Name="{DynamicResource CamSheetCopies}" />
+          <Label Target="{Binding #txtRepeatCount}" Padding="0,0,3,0" VerticalAlignment="Center"
+                 Foreground="{DynamicResource ThemeText}">
+            <TextBlock Text="{DynamicResource CamSheetCopies}" TextTrimming="CharacterEllipsis"
+                       ToolTip.Tip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+          </Label>
+        </DockPanel>
+      </StackPanel>
+    </Grid>
+  </Border>
+</UserControl>

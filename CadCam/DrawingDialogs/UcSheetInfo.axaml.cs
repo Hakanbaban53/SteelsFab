@@ -1,0 +1,302 @@
+using System;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Media.Imaging;
+using Avalonia.Threading;
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Canvases;
+using SizeF = SteelsCAM.DrawingGeometry.SizeF;
+
+namespace SteelsCAM.CadCam.DrawingDialogs;
+
+public partial class UcSheetInfo : UserControl
+{
+	private SizeF sizeF_0;
+	private readonly CamCanvas wpfcamCanvas_0;
+	private int lastRepeatCount;
+	private StockSheetInfo stockSheetInfo_0;
+
+	public new string Name { get; set; }
+
+	public bool IsSelected
+	{
+		get => cardFrame.Classes.Contains("selected");
+		set => cardFrame.Classes.Set("selected", value);
+	}
+
+	public event Action<UcSheetInfo, KeyModifiers> SheetSelected;
+	public event Action<UcSheetInfo> SheetRepeatCountChanged;
+	public event Action<UcSheetInfo> SheetDragEnter;
+	public event Action<UcSheetInfo> SheetDragDrop;
+
+	public int SheetRepeatCount
+	{
+		get => lastRepeatCount;
+		set => txtRepeatCount.Text = value.ToString();
+	}
+
+	public SizeF SheetSize
+	{
+		get => sizeF_0;
+		set
+		{
+			sizeF_0 = new SizeF(value.Width.Round(2), value.Height.Round(2));
+			txtSheetWidth.Text = sizeF_0.Width.ToString();
+			txtSheetHeight.Text = sizeF_0.Height.ToString();
+		}
+	}
+
+	public UcSheetInfo()
+	{
+		InitializeComponent();
+		lastRepeatCount = Convert.ToInt32(txtRepeatCount.Text);
+		txtRepeatCount.TextChanging += txtRepeatCount_TextChanged;
+		txtSheetWidth.AddHandler(TextInputEvent, SheetDimension_TextInput, RoutingStrategies.Tunnel);
+		txtSheetHeight.AddHandler(TextInputEvent, SheetDimension_TextInput, RoutingStrategies.Tunnel);
+		Loaded += (_, _) => SetStaticSheetImage();
+		Unloaded += (_, _) => SetPreviewBitmap(null);
+	}
+
+	public UcSheetInfo(string string_1, ref CamCanvas wpfcamCanvas_1) : this()
+	{
+		wpfcamCanvas_0 = wpfcamCanvas_1;
+		Name = string_1;
+		method_2(string_1);
+	}
+
+	public void SetDynamicSheetImage() => SetStaticSheetImage();
+
+	public void SetStaticSheetImage()
+	{
+		if (!IsLoaded)
+			return;
+
+		try
+		{
+			if (wpfcamCanvas_0 != null && string.Equals(wpfcamCanvas_0.CurrentSheetName, Name, StringComparison.Ordinal))
+			{
+				var sheet = SheetHelper.GetSheetForPreview(wpfcamCanvas_0, SheetSize);
+				var settings = wpfcamCanvas_0.ConfigurationSettings;
+				ShowSheetPreview(sheet, settings, settings.SheetPosition == CommonEnums.SheetPosition.Type2);
+			}
+			else if (!string.IsNullOrEmpty(Name) && SheetHelper.LoadSheet(Name, out var sheet))
+			{
+				ShowSheetPreview(sheet, Configuration.GetConfiguration());
+			}
+		}
+		catch (Exception exception)
+		{
+			ExceptionHelper.LogError(exception);
+			var path = ApplicationExtensions.GetPartPreviewNotAvailableFileName();
+			SetPreviewBitmap(System.IO.File.Exists(path) ? new Bitmap(path) : null);
+		}
+	}
+
+	private void ShowSheetPreview(SheetInfo sheet, Configuration settings, bool rotated = false)
+	{
+		var scale = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
+		var previewSize = new Size(previewCanvas.Width, previewCanvas.Height);
+		SetPreviewBitmap(CanvasObjectDrawing.RenderSheetPreview(sheet, previewSize, new Vector(96 * scale, 96 * scale), settings, rotated));
+	}
+
+	private void SetPreviewBitmap(Bitmap bitmap)
+	{
+		var previous = imgPreviewCanvas.Source as Bitmap;
+		imgPreviewCanvas.Source = bitmap;
+		previous?.Dispose();
+		tbNoDataMessage.IsVisible = bitmap == null;
+	}
+
+	public void UpdateSheetSize(System.Drawing.SizeF sizeF_1)
+	{
+		SheetSize = new SteelsCAM.DrawingGeometry.SizeF(sizeF_1.Width, sizeF_1.Height);
+	}
+
+	private void pnlCanvas_MouseLeftButtonDown(object sender, PointerPressedEventArgs e)
+	{
+		if (e.GetCurrentPoint(pnlCanvas).Properties.IsLeftButtonPressed)
+		{
+			pnlCanvas.Focus(NavigationMethod.Pointer);
+			SheetSelected?.Invoke(this, e.KeyModifiers);
+			e.Handled = true;
+		}
+	}
+
+	private void pnlCanvas_KeyDown(object sender, KeyEventArgs e)
+	{
+		if (e.Key is Key.Enter or Key.Space)
+		{
+			SheetSelected?.Invoke(this, e.KeyModifiers);
+			e.Handled = true;
+		}
+	}
+
+	private void method_0(object sender, DragEventArgs e)
+	{
+		if (wpfcamCanvas_0?.CrossSheetDragInProgress == true && e.DataTransfer.Contains(CrossSheetCommands.DragFormat))
+		{
+			SheetDragEnter?.Invoke(this);
+			Sheet_DragOver(sender, e);
+		}
+	}
+
+	private void Sheet_DragOver(object sender, DragEventArgs e)
+	{
+		if (wpfcamCanvas_0?.CrossSheetDragInProgress == true && e.DataTransfer.Contains(CrossSheetCommands.DragFormat))
+		{
+			e.DragEffects = DragDropEffects.Link;
+			e.Handled = true;
+		}
+	}
+
+	private void method_1(object sender, DragEventArgs e)
+	{
+		if (wpfcamCanvas_0?.CrossSheetDragInProgress == true && e.DataTransfer.Contains(CrossSheetCommands.DragFormat))
+		{
+			SheetDragDrop?.Invoke(this);
+			Sheet_DragOver(sender, e);
+		}
+	}
+
+	private void SheetDimension_GotFocus(object sender, RoutedEventArgs e) => ((TextBox)sender).SelectAll();
+
+	private void SheetDimension_TextInput(object sender, TextInputEventArgs e)
+	{
+		var field = (TextBox)sender;
+		string text = field.Text ?? string.Empty;
+		int start = Math.Min(field.SelectionStart, field.SelectionEnd);
+		int length = Math.Abs(field.SelectionStart - field.SelectionEnd);
+		string proposed = text.Remove(start, length).Insert(length == 0 ? field.CaretIndex : start, e.Text ?? string.Empty);
+		if (proposed.Length == 1 && !char.IsNumber(proposed[0]))
+			proposed += "0";
+
+		e.Handled = proposed.StartsWith('-') || !double.TryParse(proposed, out _);
+	}
+
+	private void txtRepeatCount_TextChanged(object sender, TextChangingEventArgs e)
+	{
+		string proposed = txtRepeatCount.Text;
+		bool valid = int.TryParse(proposed, out int repeatCount) && repeatCount >= 0;
+		bool exceedsStock = valid && stockSheetInfo_0 != null && repeatCount - lastRepeatCount > stockSheetInfo_0.Quantity;
+		if (!valid || exceedsStock)
+		{
+			// Let TextBox finish its current edit before restoring the displayed value.
+			Dispatcher.UIThread.Post(() =>
+			{
+				if (txtRepeatCount.Text != proposed)
+					return;
+
+				txtRepeatCount.Text = lastRepeatCount.ToString();
+				if (exceedsStock)
+					Common.ShowMessage(string.Format(Localization.LocalizedText.Get("Cam.AvailableStockQuantity"), stockSheetInfo_0.Quantity));
+			});
+			return;
+		}
+		if (repeatCount != lastRepeatCount)
+		{
+			lastRepeatCount = repeatCount;
+			SheetRepeatCountChanged?.Invoke(this);
+			method_5();
+		}
+	}
+
+	private void method_2(string string_1)
+	{
+		if (SheetHelper.LoadSheet(string_1, out var sheetInfo_))
+		{
+			System.Drawing.SizeF sheetSize = sheetInfo_.SheetSize;
+			int replicationCount = sheetInfo_.ReplicationCount;
+			SheetSize = new SteelsCAM.DrawingGeometry.SizeF(sheetSize.Width, sheetSize.Height);
+			txtRepeatCount.Text = replicationCount.ToString();
+			stockSheetInfo_0 = StockHelper.FindStockSheetInfo(sheetInfo_.StockSheetId);
+			if (stockSheetInfo_0 is StockUsedSheetInfo)
+			{
+				ToolTip.SetTip(this, Localization.LocalizedText.Get("Cam.UsedStockSheet"));
+			}
+			else if (stockSheetInfo_0 != null)
+			{
+				ToolTip.SetTip(this, Localization.LocalizedText.Get("Cam.StockSheet"));
+			}
+			else
+			{
+				stockSheetInfo_0 = null;
+			}
+			method_5();
+		}
+	}
+
+	private void txtSheetWidth_LostFocus(object sender, RoutedEventArgs e)
+	{
+		method_3();
+	}
+
+	private void txtSheetHeight_LostFocus(object sender, RoutedEventArgs e)
+	{
+		method_3();
+	}
+
+	private void method_3()
+	{
+		if (!double.TryParse(txtSheetWidth.Text, out double width) || !(width > 0.0) || double.IsInfinity(width) ||
+			!double.TryParse(txtSheetHeight.Text, out double height) || !(height > 0.0) || double.IsInfinity(height))
+		{
+			SheetSize = sizeF_0;
+			return;
+		}
+		double num = width.RoundToThreePrecision();
+		double num2 = height.RoundToThreePrecision();
+		if (!method_4(num, num2))
+		{
+			return;
+		}
+		SheetSize = new SteelsCAM.DrawingGeometry.SizeF(num, num2);
+		SheetInfo sheetInfo_ = new SheetInfo();
+		if (SheetHelper.LoadSheet(Name, out sheetInfo_))
+		{
+			sheetInfo_.SheetSize = new System.Drawing.SizeF((float)SheetSize.Width, (float)SheetSize.Height);
+			SheetHelper.SaveSheet(sheetInfo_);
+			if (wpfcamCanvas_0?.SelectedPanel == this)
+			{
+				wpfcamCanvas_0.ConfigurationSettings.SheetHeight = num2;
+				wpfcamCanvas_0.ConfigurationSettings.SheetWidth = num;
+				wpfcamCanvas_0.ConfigurationSettings.PipeDiameter = (num2 / Math.PI).RoundToThreePrecision();
+				Configuration.Save(wpfcamCanvas_0.ConfigurationSettings);
+				Configuration.ReadAndUpdateLastJobConfig();
+				wpfcamCanvas_0.UpdateConfiguration();
+				ManualNesting.SetSheetRectange(wpfcamCanvas_0);
+			}
+			SetStaticSheetImage();
+		}
+	}
+
+	private bool method_4(double double_0, double double_1)
+	{
+		if (!SheetSize.Width.EqualsInPrecision4(double_0))
+		{
+			return true;
+		}
+		if (!SheetSize.Height.EqualsInPrecision4(double_1))
+		{
+			return true;
+		}
+		return false;
+	}
+
+	private void method_5()
+	{
+		ToolTip.SetTip(this, "[ " + SheetSize.Width + " X " + SheetSize.Height + " ] X " + SheetRepeatCount);
+	}
+
+	public void UpdateSheetSize(double double_0, double double_1, bool bool_1 = true)
+	{
+		sizeF_0 = new SteelsCAM.DrawingGeometry.SizeF(double_0.Round(2), double_1.Round(2));
+		if (bool_1)
+		{
+			txtSheetWidth.Text = sizeF_0.Width.ToString();
+			txtSheetHeight.Text = sizeF_0.Height.ToString();
+		}
+	}
+
+}

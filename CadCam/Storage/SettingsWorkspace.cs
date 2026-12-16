@@ -10,7 +10,7 @@ using SteelsCAM.Data.Model;
 using SteelsCAM.Data.Storage;
 using Av = Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
+namespace SteelsCAM.CadCam.DrawingDialogs;
 
 public partial class UcOptionDialog
 {

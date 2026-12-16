@@ -6,7 +6,7 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam;
@@ -473,7 +473,7 @@ public class LoopHelper
 		return false;
 	}
 
-	public static void CreateLoopsAutomaticOnBevelOperation(WPFCommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0)
+	public static void CreateLoopsAutomaticOnBevelOperation(CommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0)
 	{
 		if (camshapeTool_0 == null)
 		{
@@ -497,7 +497,7 @@ public class LoopHelper
 			return;
 		}
 		LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
-		List<CAMShapeTool> list_ = (from cAMShapeTool in (wpfcommonCanvas_0 as WPFCamCanvas).GetCamShapes()
+		List<CAMShapeTool> list_ = (from cAMShapeTool in (wpfcommonCanvas_0 as CamCanvas).GetCamShapes()
 			where cAMShapeTool.UniqueID != camshapeTool_0.UniqueID
 			select cAMShapeTool).ToList();
 		if (flag3)
@@ -2117,7 +2117,7 @@ public class LoopHelper
 		return list;
 	}
 
-	public static List<IDrawObject> GetClickedLoop(WPFCamCanvas wpfcamCanvas_0, List<List<IDrawObject>> list_0, UnitPoint unitPoint_0)
+	public static List<IDrawObject> GetClickedLoop(CamCanvas wpfcamCanvas_0, List<List<IDrawObject>> list_0, UnitPoint unitPoint_0)
 	{
 		if (wpfcamCanvas_0 == null)
 		{
@@ -2315,7 +2315,7 @@ public class LoopHelper
 		}
 	}
 
-	public static bool IsToolPathExist(WPFCamCanvas wpfcamCanvas_0)
+	public static bool IsToolPathExist(CamCanvas wpfcamCanvas_0)
 	{
 		if (wpfcamCanvas_0 == null)
 		{
@@ -2716,7 +2716,7 @@ public class LoopHelper
 		}
 	}
 
-	public static void RemoveIntersectingLoops(WPFCamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0)
+	public static void RemoveIntersectingLoops(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0)
 	{
 		if (wpfcamCanvas_0.ToolPath.Count <= 1)
 		{
@@ -3212,7 +3212,7 @@ public class LoopHelper
 		return null;
 	}
 
-	public static bool IsValidLoop(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, List<IDrawObject> list_0)
+	public static bool IsValidLoop(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, List<IDrawObject> list_0)
 	{
 		if (list_0 != null && camshapeTool_0 != null)
 		{
@@ -3224,7 +3224,7 @@ public class LoopHelper
 				closeShapeTool_1.CloseShapeParam.DrawingObjects.Remove(item);
 				closeShapeTool_1.CloseShapeParam.DrawingObjects.Remove(item2);
 			}
-			RectangleLight rectangleLight_ = WPFCommandHelper.SetSheetRectange(wpfcamCanvas_0);
+			RectangleLight rectangleLight_ = CanvasCommandHelper.SetSheetRectange(wpfcamCanvas_0);
 			List<CloseShapeTool> list = new List<CloseShapeTool>();
 			list.Add(closeShapeTool_1);
 			RectangleLight boundingRectangleLightCachedIncludingBevel = RectangleHelper.GetBoundingRectangleLightCachedIncludingBevel(list);
@@ -3291,7 +3291,7 @@ public class LoopHelper
 		return false;
 	}
 
-	public static bool IsValidLoop(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, SelectedLeadPoint selectedLeadPoint_0, List<IDrawObject> list_0)
+	public static bool IsValidLoop(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, SelectedLeadPoint selectedLeadPoint_0, List<IDrawObject> list_0)
 	{
 		BevelCuttingType bevelCuttingType_ = ((selectedLeadPoint_0.ChildLeadPoint == null) ? selectedLeadPoint_0.LeadPoint.Type : selectedLeadPoint_0.ChildLeadPoint.Type);
 		if (selectedLeadPoint_0.LeadPoint is BevelCloseShapeLeadPoint)

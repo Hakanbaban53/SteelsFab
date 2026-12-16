@@ -1,5 +1,5 @@
 using System.Threading.Tasks;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.CadCam;
 

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam;
@@ -14,7 +14,7 @@ public class TemporaryTrackSnapPointHelper
 	[CompilerGenerated]
 	private sealed class Class1430
 	{
-		public WPFCadCanvas cadCanvas;
+		public CadCanvas cadCanvas;
 
 		public void method_0()
 		{
@@ -25,7 +25,7 @@ public class TemporaryTrackSnapPointHelper
 	[CompilerGenerated]
 	private sealed class Class1431
 	{
-		public WPFCadCanvas cadCanvas;
+		public CadCanvas cadCanvas;
 
 		public void method_0()
 		{
@@ -42,7 +42,7 @@ public class TemporaryTrackSnapPointHelper
 	[CompilerGenerated]
 	private sealed class Class1432
 	{
-		public WPFCadCanvas cadCanvas;
+		public CadCanvas cadCanvas;
 	}
 
 	[CompilerGenerated]
@@ -61,7 +61,7 @@ public class TemporaryTrackSnapPointHelper
 	[CompilerGenerated]
 	private sealed class Class1434
 	{
-		public WPFCadCanvas cadCanvas;
+		public CadCanvas cadCanvas;
 
 		public void method_0()
 		{
@@ -72,7 +72,7 @@ public class TemporaryTrackSnapPointHelper
 	[CompilerGenerated]
 	private sealed class Class1435
 	{
-		public WPFCadCanvas cadCanvas;
+		public CadCanvas cadCanvas;
 	}
 
 	[CompilerGenerated]
@@ -91,7 +91,7 @@ public class TemporaryTrackSnapPointHelper
 	[CompilerGenerated]
 	private sealed class Class1437
 	{
-		public WPFCadCanvas cadCanvas;
+		public CadCanvas cadCanvas;
 	}
 
 	[CompilerGenerated]
@@ -110,7 +110,7 @@ public class TemporaryTrackSnapPointHelper
 	[CompilerGenerated]
 	private sealed class Class1439
 	{
-		public WPFCadCanvas cadCanvas;
+		public CadCanvas cadCanvas;
 	}
 
 	[CompilerGenerated]
@@ -152,9 +152,9 @@ public class TemporaryTrackSnapPointHelper
 	[CompilerGenerated]
 	private static Func<ISnapPoint, bool> func_3;
 
-	internal static void smethod_0(WPFCommonCanvas wpfcommonCanvas_0)
+	internal static void smethod_0(CommonCanvas wpfcommonCanvas_0)
 	{
-		if (wpfcommonCanvas_0 is WPFCadCanvas && wpfcommonCanvas_0 is WPFCadCanvas wPFCadCanvas)
+		if (wpfcommonCanvas_0 is CadCanvas && wpfcommonCanvas_0 is CadCanvas wPFCadCanvas)
 		{
 			if (wPFCadCanvas.CurrentCommand is DrawCommand)
 			{
@@ -169,33 +169,33 @@ public class TemporaryTrackSnapPointHelper
 		}
 	}
 
-	internal static void smethod_1(WPFCommonCanvas wpfcommonCanvas_0, ISnapPoint isnapPoint_0, UnitPoint unitPoint_0)
+	internal static void smethod_1(CommonCanvas wpfcommonCanvas_0, ISnapPoint isnapPoint_0, UnitPoint unitPoint_0)
 	{
-		if (wpfcommonCanvas_0 is WPFCadCanvas && isnapPoint_0 != null && !(isnapPoint_0.SnapPoint == UnitPoint.Empty) && !(unitPoint_0 == UnitPoint.Empty) && isnapPoint_0.SnapPoint.EqualsInPrecision4(unitPoint_0))
+		if (wpfcommonCanvas_0 is CadCanvas && isnapPoint_0 != null && !(isnapPoint_0.SnapPoint == UnitPoint.Empty) && !(unitPoint_0 == UnitPoint.Empty) && isnapPoint_0.SnapPoint.EqualsInPrecision4(unitPoint_0))
 		{
-			smethod_10(wpfcommonCanvas_0 as WPFCadCanvas, isnapPoint_0);
+			smethod_10(wpfcommonCanvas_0 as CadCanvas, isnapPoint_0);
 			wpfcommonCanvas_0.DoInvalidate();
 		}
 	}
 
-	internal static void smethod_2(WPFCommonCanvas wpfcommonCanvas_0, ISnapPoint isnapPoint_0)
+	internal static void smethod_2(CommonCanvas wpfcommonCanvas_0, ISnapPoint isnapPoint_0)
 	{
-		if (wpfcommonCanvas_0 is WPFCadCanvas && isnapPoint_0 != null && !(isnapPoint_0.SnapPoint == UnitPoint.Empty) && isnapPoint_0.Type != CommonEnums.SnapPointType.GridSnapPoint && isnapPoint_0.Type != CommonEnums.SnapPointType.OriginSnapPoint)
+		if (wpfcommonCanvas_0 is CadCanvas && isnapPoint_0 != null && !(isnapPoint_0.SnapPoint == UnitPoint.Empty) && isnapPoint_0.Type != CommonEnums.SnapPointType.GridSnapPoint && isnapPoint_0.Type != CommonEnums.SnapPointType.OriginSnapPoint)
 		{
-			smethod_10(wpfcommonCanvas_0 as WPFCadCanvas, isnapPoint_0);
+			smethod_10(wpfcommonCanvas_0 as CadCanvas, isnapPoint_0);
 		}
 	}
 
-	public static void ClearAllTrackingPointsAndObjects(WPFCommonCanvas wpfcommonCanvas_0)
+	public static void ClearAllTrackingPointsAndObjects(CommonCanvas wpfcommonCanvas_0)
 	{
-		if (wpfcommonCanvas_0 is WPFCadCanvas)
+		if (wpfcommonCanvas_0 is CadCanvas)
 		{
-			WPFCadCanvas wpfcadCanvas_ = wpfcommonCanvas_0 as WPFCadCanvas;
+			CadCanvas wpfcadCanvas_ = wpfcommonCanvas_0 as CadCanvas;
 			ClearAllTrackingPointsAndObjects(wpfcadCanvas_);
 		}
 	}
 
-	public static void ClearAllTrackingPointsAndObjects(WPFCadCanvas wpfcadCanvas_0)
+	public static void ClearAllTrackingPointsAndObjects(CadCanvas wpfcadCanvas_0)
 	{
 		if (wpfcadCanvas_0 == null)
 		{
@@ -214,7 +214,7 @@ public class TemporaryTrackSnapPointHelper
 		}
 	}
 
-	public static void ClearTemporaryTrackingPointsAndObjects(WPFCadCanvas wpfcadCanvas_0)
+	public static void ClearTemporaryTrackingPointsAndObjects(CadCanvas wpfcadCanvas_0)
 	{
 		if (wpfcadCanvas_0 == null)
 		{
@@ -268,7 +268,7 @@ public class TemporaryTrackSnapPointHelper
 		});
 	}
 
-	internal static TemporaryTrackPointData smethod_3(WPFCadCanvas wpfcadCanvas_0, IDrawObject idrawObject_0)
+	internal static TemporaryTrackPointData smethod_3(CadCanvas wpfcadCanvas_0, IDrawObject idrawObject_0)
 	{
 		if (wpfcadCanvas_0 != null && wpfcadCanvas_0.TemporaryTrackPointData != null && idrawObject_0 != null)
 		{
@@ -306,7 +306,7 @@ public class TemporaryTrackSnapPointHelper
 		}
 	}
 
-	internal static bool smethod_5(WPFCadCanvas wpfcadCanvas_0, UnitPoint unitPoint_0, IDrawObject idrawObject_0 = null)
+	internal static bool smethod_5(CadCanvas wpfcadCanvas_0, UnitPoint unitPoint_0, IDrawObject idrawObject_0 = null)
 	{
 		if (wpfcadCanvas_0 != null && wpfcadCanvas_0.TemporaryTrackPointData != null)
 		{
@@ -334,13 +334,13 @@ public class TemporaryTrackSnapPointHelper
 		return false;
 	}
 
-	internal static List<UnitPoint> smethod_6(WPFCommonCanvas wpfcommonCanvas_0, bool bool_0)
+	internal static List<UnitPoint> smethod_6(CommonCanvas wpfcommonCanvas_0, bool bool_0)
 	{
-		if (!(wpfcommonCanvas_0 is WPFCadCanvas))
+		if (!(wpfcommonCanvas_0 is CadCanvas))
 		{
 			return null;
 		}
-		if (!(wpfcommonCanvas_0 is WPFCadCanvas wPFCadCanvas))
+		if (!(wpfcommonCanvas_0 is CadCanvas wPFCadCanvas))
 		{
 			return null;
 		}
@@ -360,9 +360,9 @@ public class TemporaryTrackSnapPointHelper
 		return null;
 	}
 
-	internal static void smethod_7(WPFCommonCanvas wpfcommonCanvas_0)
+	internal static void smethod_7(CommonCanvas wpfcommonCanvas_0)
 	{
-		if (wpfcommonCanvas_0 is WPFCadCanvas && wpfcommonCanvas_0 is WPFCadCanvas { TemporaryTrackPointData: not null } wPFCadCanvas && wPFCadCanvas.TemporaryTrackPointData.Count != 0)
+		if (wpfcommonCanvas_0 is CadCanvas && wpfcommonCanvas_0 is CadCanvas { TemporaryTrackPointData: not null } wPFCadCanvas && wPFCadCanvas.TemporaryTrackPointData.Count != 0)
 		{
 			for (int i = 0; i < wPFCadCanvas.TemporaryTrackPointData.Count; i++)
 			{
@@ -371,9 +371,9 @@ public class TemporaryTrackSnapPointHelper
 		}
 	}
 
-	internal static void smethod_8(WPFCommonCanvas wpfcommonCanvas_0)
+	internal static void smethod_8(CommonCanvas wpfcommonCanvas_0)
 	{
-		if (wpfcommonCanvas_0 is WPFCadCanvas && wpfcommonCanvas_0 is WPFCadCanvas wPFCadCanvas && wPFCadCanvas.CurrentCommand is DrawCommand)
+		if (wpfcommonCanvas_0 is CadCanvas && wpfcommonCanvas_0 is CadCanvas wPFCadCanvas && wPFCadCanvas.CurrentCommand is DrawCommand)
 		{
 			wPFCadCanvas.ConfigurationSettings.SnapPointSettings.IsAcquisitionModeAutomatic = !wPFCadCanvas.ConfigurationSettings.SnapPointSettings.IsAcquisitionModeAutomatic;
 			Configuration.Save(wPFCadCanvas.ConfigurationSettings);
@@ -381,7 +381,7 @@ public class TemporaryTrackSnapPointHelper
 		}
 	}
 
-	public static void InitializeCursorCrossHairLines(WPFCadCanvas wpfcadCanvas_0)
+	public static void InitializeCursorCrossHairLines(CadCanvas wpfcadCanvas_0)
 	{
 		if (wpfcadCanvas_0 == null || wpfcadCanvas_0.DataModel == null || !wpfcadCanvas_0.ConfigurationSettings.IsCrossHairLinesVisible || (wpfcadCanvas_0.DataModel.CrossHairLinesLayer != null && wpfcadCanvas_0.DataModel.CrossHairLinesLayer.Objects != null && wpfcadCanvas_0.DataModel.CrossHairLinesLayer.Objects.Count() > 0))
 		{
@@ -421,7 +421,7 @@ public class TemporaryTrackSnapPointHelper
 		}
 	}
 
-	public static void ClearCrossHairLines(WPFCadCanvas wpfcadCanvas_0)
+	public static void ClearCrossHairLines(CadCanvas wpfcadCanvas_0)
 	{
 		if (wpfcadCanvas_0 != null && wpfcadCanvas_0.DataModel.CrossHairLinesLayer != null)
 		{
@@ -432,7 +432,7 @@ public class TemporaryTrackSnapPointHelper
 		}
 	}
 
-	private static void smethod_10(WPFCadCanvas wpfcadCanvas_0, ISnapPoint isnapPoint_0)
+	private static void smethod_10(CadCanvas wpfcadCanvas_0, ISnapPoint isnapPoint_0)
 	{
 		if (wpfcadCanvas_0 == null || !(wpfcadCanvas_0.CurrentCommand is DrawCommand))
 		{
@@ -490,7 +490,7 @@ public class TemporaryTrackSnapPointHelper
 		}
 	}
 
-	private static void smethod_11(WPFCadCanvas wpfcadCanvas_0, ISnapPoint isnapPoint_0)
+	private static void smethod_11(CadCanvas wpfcadCanvas_0, ISnapPoint isnapPoint_0)
 	{
 		if (wpfcadCanvas_0.TemporaryTrackPointData == null)
 		{
@@ -582,7 +582,7 @@ public class TemporaryTrackSnapPointHelper
 		}
 	}
 
-	private static void smethod_12(WPFCadCanvas wpfcadCanvas_0, ISnapPoint isnapPoint_0)
+	private static void smethod_12(CadCanvas wpfcadCanvas_0, ISnapPoint isnapPoint_0)
 	{
 		if (wpfcadCanvas_0.TemporaryTrackPointData == null)
 		{
@@ -657,7 +657,7 @@ public class TemporaryTrackSnapPointHelper
 		}
 	}
 
-	private static List<IDrawObject> smethod_13(WPFCadCanvas wpfcadCanvas_0, List<double> list_0, UnitPoint unitPoint_0)
+	private static List<IDrawObject> smethod_13(CadCanvas wpfcadCanvas_0, List<double> list_0, UnitPoint unitPoint_0)
 	{
 		if (wpfcadCanvas_0 != null && list_0 != null && list_0.Count != 0)
 		{

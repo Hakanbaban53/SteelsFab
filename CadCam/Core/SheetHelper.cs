@@ -8,8 +8,8 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.Rendering;
 
 namespace SteelsCAM.CadCam;
 
@@ -68,7 +68,7 @@ public class SheetHelper
 	{
 		public SheetInfo sheetInfo_0;
 
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public bool bool_0;
 
@@ -115,7 +115,7 @@ public class SheetHelper
 		return Path.Combine(ApplicationExtensions.MultiSheetDirectory(), DateTime.Now.Ticks + ".CCM");
 	}
 
-	public static SheetInfo GetSheet(WPFCamCanvas wpfcamCanvas_0)
+	public static SheetInfo GetSheet(CamCanvas wpfcamCanvas_0)
 	{
 		SheetInfo sheetInfo = new SheetInfo();
 		sheetInfo.OriginPoint = wpfcamCanvas_0.OriginPoint;
@@ -139,7 +139,7 @@ public class SheetHelper
 		return sheetInfo;
 	}
 
-	internal static SheetInfo GetSheetForPreview(WPFCamCanvas canvas, SteelsCAM.DrawingGeometry.SizeF size)
+	internal static SheetInfo GetSheetForPreview(CamCanvas canvas, SteelsCAM.DrawingGeometry.SizeF size)
 	{
 		SheetInfo sheet = GetSheet(canvas);
 		sheet.SheetSize = new SizeF((float)size.Width, (float)size.Height);
@@ -147,7 +147,7 @@ public class SheetHelper
 		return sheet;
 	}
 
-	public static bool SaveSheet(WPFCamCanvas wpfcamCanvas_0, string string_0 = null)
+	public static bool SaveSheet(CamCanvas wpfcamCanvas_0, string string_0 = null)
 	{
 		if (string.IsNullOrEmpty(string_0))
 		{
@@ -158,7 +158,7 @@ public class SheetHelper
 		return SaveSheet(sheet);
 	}
 
-	public static bool SaveNestedSheet(WPFCamCanvas wpfcamCanvas_0, string string_0 = null)
+	public static bool SaveNestedSheet(CamCanvas wpfcamCanvas_0, string string_0 = null)
 	{
 		if (string.IsNullOrEmpty(string_0))
 		{
@@ -194,7 +194,7 @@ public class SheetHelper
 		return result;
 	}
 
-	private static void smethod_0(ref SheetInfo sheetInfo_0, WPFCamCanvas wpfcamCanvas_0)
+	private static void smethod_0(ref SheetInfo sheetInfo_0, CamCanvas wpfcamCanvas_0)
 	{
 		List<CAMShapeTool> currentCamShapes = wpfcamCanvas_0.GetCurrentCamShapes();
 		Dictionary<SinglePartInfo, int> singlePartInfosFromCamShapes = PartPanelHelper.GetSinglePartInfosFromCamShapes(currentCamShapes, wpfcamCanvas_0);
@@ -218,12 +218,12 @@ public class SheetHelper
 		}
 	}
 
-	public static void SetCanvasSize(WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0)
+	public static void SetCanvasSize(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0)
 	{
 		SetCanvasSize(wpfcamCanvas_0, sheetInfo_0.SheetSize.Width, sheetInfo_0.SheetSize.Height);
 	}
 
-	public static void SetCanvasSize(WPFCamCanvas wpfcamCanvas_0, double double_0, double double_1)
+	public static void SetCanvasSize(CamCanvas wpfcamCanvas_0, double double_0, double double_1)
 	{
 		wpfcamCanvas_0.ConfigurationSettings.SheetWidth = double_0;
 		wpfcamCanvas_0.ConfigurationSettings.SheetHeight = double_1;
@@ -264,7 +264,7 @@ public class SheetHelper
 		return sheet;
 	}
 
-	public static bool LoadSheetToCanvas(string string_0, WPFCamCanvas wpfcamCanvas_0)
+	public static bool LoadSheetToCanvas(string string_0, CamCanvas wpfcamCanvas_0)
 	{
 		if (!LoadSheet(string_0, out var sheetInfo_))
 		{
@@ -274,7 +274,7 @@ public class SheetHelper
 		return true;
 	}
 
-	public static void LoadCanvasFromSheetInfo(SheetInfo sheetInfo_0, WPFCamCanvas wpfcamCanvas_0, bool bool_0 = false)
+	public static void LoadCanvasFromSheetInfo(SheetInfo sheetInfo_0, CamCanvas wpfcamCanvas_0, bool bool_0 = false)
 	{
 		wpfcamCanvas_0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
 		{
@@ -308,7 +308,7 @@ public class SheetHelper
 		});
 	}
 
-	public static void ExecuteOnSheets(WPFCamCanvas wpfcamCanvas_0, Action<WPFCamCanvas, SheetInfo, int, bool> action_1, Action<WPFCamCanvas, SheetInfo, int> action_2, bool bool_0 = false)
+	public static void ExecuteOnSheets(CamCanvas wpfcamCanvas_0, Action<CamCanvas, SheetInfo, int, bool> action_1, Action<CamCanvas, SheetInfo, int> action_2, bool bool_0 = false)
 	{
 		List<string> multiSheetFileNames = wpfcamCanvas_0.MultiSheetFileNames;
 		if (multiSheetFileNames.Count > 1)
@@ -368,7 +368,7 @@ public class SheetHelper
 		}
 	}
 
-	public static void ExecuteOnSheetsInSquence(WPFCamCanvas wpfcamCanvas_0, Action<WPFCamCanvas, SheetInfo, int, bool> action_1, Action<WPFCamCanvas, SheetInfo, int> action_2, bool bool_0 = false)
+	public static void ExecuteOnSheetsInSquence(CamCanvas wpfcamCanvas_0, Action<CamCanvas, SheetInfo, int, bool> action_1, Action<CamCanvas, SheetInfo, int> action_2, bool bool_0 = false)
 	{
 		List<string> multiSheetFileNames = wpfcamCanvas_0.MultiSheetFileNames;
 		if (multiSheetFileNames.Count > 1)
@@ -428,11 +428,11 @@ public class SheetHelper
 		}
 	}
 
-	private static void RefreshSheetRulers(WPFCamCanvas canvas)
+	private static void RefreshSheetRulers(CamCanvas canvas)
 	{
 		Avalonia.Threading.Dispatcher.UIThread.EnsureUIThreadSync(() =>
 		{
-			if (canvas.DirectXCanvas is WPFCamCanvasDirect2D camSurface)
+			if (canvas.DirectXCanvas is CamCanvasControl camSurface)
 			{
 				camSurface.UpdateRuler();
 				camSurface.DoInvalidate();
@@ -455,7 +455,7 @@ public class SheetHelper
 		SaveSheet(sheetInfo_);
 	}
 
-	public static void SaveEmptyObjectsToFile(string string_0, WPFCamCanvas wpfcamCanvas_0)
+	public static void SaveEmptyObjectsToFile(string string_0, CamCanvas wpfcamCanvas_0)
 	{
 		_ = wpfcamCanvas_0.ConfigurationSettings;
 		FileManager.CheckDirectoryExistsOrCreate(ApplicationExtensions.MultiSheetDirectory());
@@ -489,7 +489,7 @@ public class SheetHelper
 		return num;
 	}
 
-	public static void LoadSheetMarginsToCanvas(WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0)
+	public static void LoadSheetMarginsToCanvas(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0)
 	{
 		if (wpfcamCanvas_0 != null && sheetInfo_0 != null)
 		{
@@ -503,7 +503,7 @@ public class SheetHelper
 					Right = configurationSettings.SheetRightMargin,
 					Bottom = configurationSettings.SheetBottomMargin
 				};
-				WPFManualNesting.SetSheetRectange(wpfcamCanvas_0);
+				ManualNesting.SetSheetRectange(wpfcamCanvas_0);
 			}
 			else
 			{
@@ -511,12 +511,12 @@ public class SheetHelper
 				configurationSettings.SheetTopMargin = sheetInfo_0.SheetMargins.Top;
 				configurationSettings.SheetRightMargin = sheetInfo_0.SheetMargins.Right;
 				configurationSettings.SheetBottomMargin = sheetInfo_0.SheetMargins.Bottom;
-				WPFManualNesting.SetSheetRectange(wpfcamCanvas_0);
+				ManualNesting.SetSheetRectange(wpfcamCanvas_0);
 			}
 		}
 	}
 
-	public static SheetMargins GetSheetMarginsFromCanvas(WPFCamCanvas wpfcamCanvas_0)
+	public static SheetMargins GetSheetMarginsFromCanvas(CamCanvas wpfcamCanvas_0)
 	{
 		if (wpfcamCanvas_0 == null)
 		{
@@ -531,7 +531,7 @@ public class SheetHelper
 		return sheetMargins;
 	}
 
-	public static void LoadPartSpacingToCanvas(WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0)
+	public static void LoadPartSpacingToCanvas(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0)
 	{
 		if (wpfcamCanvas_0 != null && sheetInfo_0 != null)
 		{
@@ -547,12 +547,12 @@ public class SheetHelper
 		}
 	}
 
-	public static double GetPartSpacingFromCanvas(WPFCamCanvas wpfcamCanvas_0)
+	public static double GetPartSpacingFromCanvas(CamCanvas wpfcamCanvas_0)
 	{
 		return wpfcamCanvas_0?.ConfigurationSettings.DistanceBetweenShapes ?? (-1.0);
 	}
 
-	public static void LoadUndoRedoBufferToCanvas(WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0)
+	public static void LoadUndoRedoBufferToCanvas(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0)
 	{
 		if (wpfcamCanvas_0 != null && sheetInfo_0 != null)
 		{
@@ -564,12 +564,12 @@ public class SheetHelper
 		}
 	}
 
-	public static UndoRedoBuffer GetUndoRedoBufferFromCanvas(WPFCamCanvas wpfcamCanvas_0)
+	public static UndoRedoBuffer GetUndoRedoBufferFromCanvas(CamCanvas wpfcamCanvas_0)
 	{
 		return wpfcamCanvas_0?.DataModel.UndoRedoBuffer;
 	}
 
-	public static string TakeSheetBackup(WPFCommonCanvas wpfcommonCanvas_0, string string_0)
+	public static string TakeSheetBackup(CommonCanvas wpfcommonCanvas_0, string string_0)
 	{
 		string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(GetFileName());
 		string empty = string.Empty;

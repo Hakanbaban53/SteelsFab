@@ -5,8 +5,8 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.Desktop;
 
@@ -17,12 +17,12 @@ public partial class FrmPipeOptionDialog : Window
 	private bool bool_0;
 
 	[CompilerGenerated]
-	private WPFCamCanvas wpfcamCanvas_0;
+	private CamCanvas wpfcamCanvas_0;
 
 	[CompilerGenerated]
 	private Mode mode_0;
 
-	public WPFCamCanvas CamCanvas
+	public CamCanvas CamCanvas
 	{
 		[CompilerGenerated]
 		get

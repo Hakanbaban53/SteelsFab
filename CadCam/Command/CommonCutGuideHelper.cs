@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -157,7 +157,7 @@ public class CommonCutGuideHelper
 		mGuideArrow = null;
 	}
 
-	public static void Initialize(WPFCommonCanvas wpfcommonCanvas_0, List<IDrawObject> list_0, UnitPoint unitPoint_0)
+	public static void Initialize(CommonCanvas wpfcommonCanvas_0, List<IDrawObject> list_0, UnitPoint unitPoint_0)
 	{
 		if (list_0 != null && list_0.Count != 0)
 		{
@@ -176,7 +176,7 @@ public class CommonCutGuideHelper
 		}
 	}
 
-	public static void Initialize(WPFCommonCanvas wpfcommonCanvas_0, List<CAMShapeTool> list_0, UnitPoint unitPoint_0)
+	public static void Initialize(CommonCanvas wpfcommonCanvas_0, List<CAMShapeTool> list_0, UnitPoint unitPoint_0)
 	{
 		if (list_0 != null && list_0.Count != 0)
 		{
@@ -195,7 +195,7 @@ public class CommonCutGuideHelper
 		}
 	}
 
-	public static CommonCutCombination GetCommonCutGuide(WPFCommonCanvas wpfcommonCanvas_0, List<IDrawObject> list_0, UnitPoint unitPoint_0)
+	public static CommonCutCombination GetCommonCutGuide(CommonCanvas wpfcommonCanvas_0, List<IDrawObject> list_0, UnitPoint unitPoint_0)
 	{
 		if (list_0 != null && list_0.Count != 0)
 		{
@@ -211,7 +211,7 @@ public class CommonCutGuideHelper
 		return CommonCutCombination;
 	}
 
-	public static CommonCutCombination GetCommonCutGuide(WPFCommonCanvas wpfcommonCanvas_0, UnitPoint unitPoint_0)
+	public static CommonCutCombination GetCommonCutGuide(CommonCanvas wpfcommonCanvas_0, UnitPoint unitPoint_0)
 	{
 		if (mCommonCutCombination != null && mCommonCutCombination.SelectedCamShape != null)
 		{
@@ -241,13 +241,13 @@ public class CommonCutGuideHelper
 		return false;
 	}
 
-	public static void SetArrowCursor(WPFCommonCanvas wpfcommonCanvas_0)
+	public static void SetArrowCursor(CommonCanvas wpfcommonCanvas_0)
 	{
 		wpfcommonCanvas_0.DirectXCanvas?.SetCursor(CommonEnums.CursorType.DefaultArrow);
 		wpfcommonCanvas_0.DoInvalidate();
 	}
 
-	public static void SetHandCursor(WPFCommonCanvas wpfcommonCanvas_0)
+	public static void SetHandCursor(CommonCanvas wpfcommonCanvas_0)
 	{
 		wpfcommonCanvas_0.DirectXCanvas?.SetCursor(CommonEnums.CursorType.Hand);
 		wpfcommonCanvas_0.DoInvalidate();
@@ -339,7 +339,7 @@ public class CommonCutGuideHelper
 		return result;
 	}
 
-	private static void smethod_2(WPFCommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0)
+	private static void smethod_2(CommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0)
 	{
 		CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
 		if (closedShapeOuterLayer == null)
@@ -397,7 +397,7 @@ public class CommonCutGuideHelper
 		return false;
 	}
 
-	private static void smethod_4(WPFCommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, LineTool lineTool_0, UnitPoint unitPoint_0)
+	private static void smethod_4(CommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, LineTool lineTool_0, UnitPoint unitPoint_0)
 	{
 		GuideTool guide = GuideTool.GetGuide(new GuideParameter(lineTool_0, closeShapeTool_0, CommonEnums.GuideType.CommonCutGuide));
 		GuideTool.RemoveGuideFromCanvas(wpfcommonCanvas_0, CommonEnums.eShape.CommonCutGuide);
@@ -409,7 +409,7 @@ public class CommonCutGuideHelper
 		wpfcommonCanvas_0.DoInvalidate();
 	}
 
-	private static void smethod_5(WPFCommonCanvas wpfcommonCanvas_0, GuideTool guideTool_1)
+	private static void smethod_5(CommonCanvas wpfcommonCanvas_0, GuideTool guideTool_1)
 	{
 		if (guideTool_1 != null)
 		{
@@ -418,7 +418,7 @@ public class CommonCutGuideHelper
 		}
 	}
 
-	private static bool smethod_6(WPFCommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0, LineTool lineTool_0, GuideTool guideTool_1)
+	private static bool smethod_6(CommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0, LineTool lineTool_0, GuideTool guideTool_1)
 	{
 		bool result = false;
 		List<CAMShapeTool> list = new List<CAMShapeTool>();

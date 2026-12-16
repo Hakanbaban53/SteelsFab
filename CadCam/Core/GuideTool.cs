@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
 using DXFLibrary;
@@ -31,7 +31,7 @@ public class GuideTool : IDrawObject
 	[CompilerGenerated]
 	private sealed class Class1378
 	{
-		public WPFCommonCanvas wpfcommonCanvas_0;
+		public CommonCanvas wpfcommonCanvas_0;
 
 		public CommonEnums.eShape eShape_0;
 
@@ -73,7 +73,7 @@ public class GuideTool : IDrawObject
 		ShapeParam = new GuideParameter(guideParameter_0);
 	}
 
-	public static bool IsExistOnCanvas(WPFCommonCanvas wpfcommonCanvas_0, CommonEnums.eShape eShape_0)
+	public static bool IsExistOnCanvas(CommonCanvas wpfcommonCanvas_0, CommonEnums.eShape eShape_0)
 	{
 		if (wpfcommonCanvas_0.DataModel.TemporaryLayer.Objects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == eShape_0).FirstOrDefault() == null)
 		{
@@ -102,7 +102,7 @@ public class GuideTool : IDrawObject
 		throw new NotImplementedException();
 	}
 
-	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+	public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		if (GuideParam.GuideObjects == null)
 			return;
@@ -185,7 +185,7 @@ public class GuideTool : IDrawObject
 		return new GuideTool(guideParameter_0);
 	}
 
-	public static void RemoveGuideFromCanvas(WPFCommonCanvas wpfcommonCanvas_0, CommonEnums.eShape eShape_0)
+	public static void RemoveGuideFromCanvas(CommonCanvas wpfcommonCanvas_0, CommonEnums.eShape eShape_0)
 	{
 		wpfcommonCanvas_0.DataModel.TemporaryLayer.GuideObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == eShape_0 || idrawObject_0 is GuideLineTool).ToList().ForEach((IDrawObject idrawObject_0) =>
 		{
@@ -193,7 +193,7 @@ public class GuideTool : IDrawObject
 		});
 	}
 
-	public static void RemoveGuideFromCanvas(WPFCommonCanvas wpfcommonCanvas_0, GuideTool guideTool_0)
+	public static void RemoveGuideFromCanvas(CommonCanvas wpfcommonCanvas_0, GuideTool guideTool_0)
 	{
 		if (guideTool_0 != null)
 		{

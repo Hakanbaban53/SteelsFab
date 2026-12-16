@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -23,7 +23,7 @@ public class GenerateGCodeCommand : BaseCommand
 
 		public GenerateGCodeCommand generateGCodeCommand_0;
 
-		public void method_0(WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0)
+		public void method_0(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0)
 		{
 			if (sheetInfo_0.ReplicationCount != 0)
 			{
@@ -36,7 +36,7 @@ public class GenerateGCodeCommand : BaseCommand
 			}
 		}
 
-		public void method_1(WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0)
+		public void method_1(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0)
 		{
 			if (sheetInfo_0.ReplicationCount != 0)
 			{
@@ -47,7 +47,7 @@ public class GenerateGCodeCommand : BaseCommand
 	}
 
 	[CompilerGenerated]
-	private WPFCamCanvas wpfcamCanvas_0;
+	private CamCanvas wpfcamCanvas_0;
 
 	[CompilerGenerated]
 	private string string_0;
@@ -58,7 +58,7 @@ public class GenerateGCodeCommand : BaseCommand
 	[CompilerGenerated]
 	private bool bool_3;
 
-	private WPFCamCanvas CamCanvas
+	private CamCanvas CamCanvas
 	{
 		[CompilerGenerated]
 		get
@@ -119,7 +119,7 @@ public class GenerateGCodeCommand : BaseCommand
 		if (CanExecute())
 		{
 			CurrentCanvas.SetCommand(new NoneCommand());
-			CamCanvas = (WPFCamCanvas)CurrentCanvas;
+			CamCanvas = (CamCanvas)CurrentCanvas;
 			if (CamCanvas.ToolPath.Count < 2)
 			{
 				Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
@@ -136,7 +136,7 @@ public class GenerateGCodeCommand : BaseCommand
 
 	public override bool CanExecute()
 	{
-		if (CurrentCanvas != null && CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas != null && CurrentCanvas is CamCanvas)
 		{
 			return CurrentCanvas.DataModel.DrawingObjects.Count > 0;
 		}
@@ -162,7 +162,7 @@ public class GenerateGCodeCommand : BaseCommand
 			string_0 = ExportDirectory;
 			string_1 = ExportFileNameOnly;
 		}
-		SheetHelper.ExecuteOnSheets(CamCanvas, (WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0) =>
+		SheetHelper.ExecuteOnSheets(CamCanvas, (CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0) =>
 		{
 			if (sheetInfo_0.ReplicationCount != 0)
 			{
@@ -173,7 +173,7 @@ public class GenerateGCodeCommand : BaseCommand
 				}
 				GenerateGCodeWithLeadInLeadOutWithOriginalShapes(string_2, sheetInfo_0.ToolPath);
 			}
-		}, (WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0) =>
+		}, (CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0) =>
 		{
 			if (sheetInfo_0.ReplicationCount != 0)
 			{

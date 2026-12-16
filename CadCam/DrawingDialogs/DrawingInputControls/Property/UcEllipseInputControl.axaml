@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base:UcDrawingPropertyInputControlBase x:Class="SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property.UcEllipseInputControl"
+    xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:base="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base"
+    xmlns:input="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
+    xmlns:converters="using:SteelsCAM.CadCam.Converters"
+    xmlns:icons="using:SteelsCAM.Appearance"
+    x:CompileBindings="False" Loaded="UcDrawingInputControlBase_Loaded">
+  <UserControl.Resources>
+    <converters:DoubleToStringConverter x:Key="doubleTostringOrDefaultConverter" />
+  </UserControl.Resources>
+  <Border Classes="drawing-input-border">
+    <Grid Margin="3">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource CenterPoint}" Classes="drawing-input-label" IsVisible="{Binding #txtCenterPointX.IsVisible}" />
+      <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtCenterPointX" Grid.Row="0" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=InputParameter.Xs, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource doubleTostringOrDefaultConverter}}" />
+      <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtCenterPointY" Grid.Row="0" Grid.Column="2" TextAlignment="Left" Text="{Binding Path=InputParameter.Ys, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource doubleTostringOrDefaultConverter}}" />
+      <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource MinorDiameter}" Classes="drawing-input-label" IsVisible="{Binding #txtYRadius.IsVisible}" />
+      <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtYRadius" Grid.Row="1" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=InputParameter.MinorDiameter, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource doubleTostringOrDefaultConverter}}" />
+      <TextBlock Grid.Row="2" Grid.Column="0" Text="{DynamicResource MajorDiameter}" Classes="drawing-input-label" IsVisible="{Binding #txtXRadius.IsVisible}" />
+      <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtXRadius" Grid.Row="2" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=InputParameter.MajorDiameter, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource doubleTostringOrDefaultConverter}}" />
+    </Grid>
+  </Border>
+</base:UcDrawingPropertyInputControlBase>

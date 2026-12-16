@@ -6,7 +6,7 @@ using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam;
 
@@ -322,7 +322,7 @@ public class TextToolInputDataParameter : BaseInputParameterV2
 				UnitPoint unitPoint_ = new UnitPoint(item.GetBoundingRect().Location);
 				if (iCurrentCanvas != null)
 				{
-					WPFCommonCanvas wPFCommonCanvas = iCurrentCanvas as WPFCommonCanvas;
+					CommonCanvas wPFCommonCanvas = iCurrentCanvas as CommonCanvas;
 					bool isCommandBunchStarted;
 					if (!(isCommandBunchStarted = wPFCommonCanvas.DataModel.UndoRedoBuffer.IsCommandBunchStarted))
 					{

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 
@@ -249,7 +249,7 @@ public class DimensionInputParameter : BaseInputParameterV2
 				DimensionToolV7 dimensionToolV = null;
 				_ = idrawObject.Id;
 				_ = idrawObject.ShapeParam.Layer;
-				WPFCadCanvas wPFCadCanvas = iCurrentCanvas as WPFCadCanvas;
+				CadCanvas wPFCadCanvas = iCurrentCanvas as CadCanvas;
 				if (wPFCadCanvas.NewDrawingObject is DimensionToolV7 drawobject)
 				{
 					IDrawObject drawObject = wPFCadCanvas.DataModel.DimensionLayer.Objects.FirstOrDefault((IDrawObject d) => d.Id == idrawObject.Id);

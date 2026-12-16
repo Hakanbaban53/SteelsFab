@@ -1,0 +1,52 @@
+<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.UcSimulationMachineCodePreview"
+             xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs">
+  <UserControl.Resources>
+    <x:Double x:Key="DataGridSortIconMinWidth">0</x:Double>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <Style Selector="DataGridColumnHeader">
+      <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+      <Setter Property="SeparatorBrush" Value="{DynamicResource ThemeBorder}" />
+      <Setter Property="Padding" Value="6,0" />
+      <Setter Property="MinHeight" Value="27" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="DataGridCell">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="MinHeight" Value="29" />
+    </Style>
+    <Style Selector="DataGridCell TextBlock">
+      <Setter Property="Margin" Value="4,0" />
+    </Style>
+    <Style Selector="DataGridRow">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+    </Style>
+    <Style Selector="DataGridRow.alternate">
+      <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
+    </Style>
+    <Style Selector="DataGridRow:selected /template/ Rectangle#BackgroundRectangle">
+      <Setter Property="Fill" Value="{DynamicResource ThemeSelected}" />
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+  </UserControl.Styles>
+  <DataGrid Name="dgvMain" x:DataType="local:SimulationMachineCodePreviewViewModel" ItemsSource="{Binding MachineCodes}"
+            AutoGenerateColumns="False" SelectionMode="Single" HeadersVisibility="Column"
+            CanUserReorderColumns="False" CanUserResizeColumns="False" CanUserSortColumns="False" IsReadOnly="True"
+            RowHeight="29" FontFamily="Consolas,monospace" GridLinesVisibility="Horizontal"
+            Background="{DynamicResource ThemeSurface}" Foreground="{DynamicResource ThemeText}"
+            HorizontalGridLinesBrush="{DynamicResource ThemeBorder}" VerticalScrollBarVisibility="Visible"
+            AutomationProperties.AutomationId="dgvMain" AutomationProperties.Name="{DynamicResource MachineInstruction}"
+            SelectionChanged="dgvMain_SelectionChanged" LoadingRow="dgvMain_LoadingRow">
+    <DataGrid.Columns>
+      <DataGridTextColumn Width="46" Binding="{ReflectionBinding LineNumber}">
+        <DataGridTextColumn.Header><TextBlock Text="{DynamicResource No}" /></DataGridTextColumn.Header>
+      </DataGridTextColumn>
+      <DataGridTextColumn Width="8*" Binding="{ReflectionBinding MachineCodeLine}">
+        <DataGridTextColumn.Header><TextBlock Text="{DynamicResource MachineInstruction}" /></DataGridTextColumn.Header>
+      </DataGridTextColumn>
+    </DataGrid.Columns>
+  </DataGrid>
+</UserControl>

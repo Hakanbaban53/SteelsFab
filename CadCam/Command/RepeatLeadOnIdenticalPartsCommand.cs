@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -34,7 +34,7 @@ public class RepeatLeadOnIdenticalPartsCommand : BaseCommand
 
 		public UnitPoint unitPoint_5;
 
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public RepeatLeadOnIdenticalPartsCommand repeatLeadOnIdenticalPartsCommand_0;
 
@@ -92,7 +92,7 @@ public class RepeatLeadOnIdenticalPartsCommand : BaseCommand
 	[CompilerGenerated]
 	private sealed class Class2088
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 	}
 
 	[CompilerGenerated]
@@ -256,7 +256,7 @@ public class RepeatLeadOnIdenticalPartsCommand : BaseCommand
 
 	public void ManualCuttingRepeatOnIdenticalParts(UnitPoint unitPoint_1)
 	{
-		WPFCamCanvas wPFCamCanvas = (WPFCamCanvas)CurrentCanvas;
+		CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
 		if (wPFCamCanvas.CurrentShape != CommonEnums.eShape.LeadInLeadOut)
 		{
 			wPFCamCanvas.CurrentShape = CommonEnums.eShape.LeadInLeadOut;
@@ -275,7 +275,7 @@ public class RepeatLeadOnIdenticalPartsCommand : BaseCommand
 
 	private void method_0(UnitPoint unitPoint_1)
 	{
-		WPFCamCanvas wpfcamCanvas_ = (WPFCamCanvas)CurrentCanvas;
+		CamCanvas wpfcamCanvas_ = (CamCanvas)CurrentCanvas;
 		SelectedLeadPoint leadPoint = LeadSelectionHelper.GetLeadPoint(wpfcamCanvas_, unitPoint_1);
 		if (leadPoint != null)
 		{
@@ -312,7 +312,7 @@ public class RepeatLeadOnIdenticalPartsCommand : BaseCommand
 		}
 	}
 
-	private bool method_2(WPFCamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0)
+	private bool method_2(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0)
 	{
 		mSelectedLeadPoints = new List<SelectedLeadPoint> { selectedLeadPoint_0 };
 		CAMShapeTool camShape = selectedLeadPoint_0.OriginalLeadPoint.CamShape;
@@ -440,7 +440,7 @@ public class RepeatLeadOnIdenticalPartsCommand : BaseCommand
 			}
 		}
 		UnitPoint unitPoint_7 = unitPoint_1;
-		WPFCamCanvas camCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas camCanvas = CurrentCanvas as CamCanvas;
 		CurrentCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
 		{
 			for (int i = 0; i < mSelectedLeadPoints.Count; i++)
@@ -553,7 +553,7 @@ public class RepeatLeadOnIdenticalPartsCommand : BaseCommand
 		{
 			return;
 		}
-		WPFCamCanvas camCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas camCanvas = CurrentCanvas as CamCanvas;
 		CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 		foreach (SelectedLeadPoint selectedLeadPoint_0 in mSelectedLeadPoints)
 		{
@@ -660,7 +660,7 @@ public class RepeatLeadOnIdenticalPartsCommand : BaseCommand
 		return !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint_0, (CloseShapeTool)closeShapeTool_0.Clone(), bool_0: true);
 	}
 
-	private void method_8(WPFCamCanvas wpfcamCanvas_0, ShapeFinder.Class2133 class2133_0, UnitPoint unitPoint_1)
+	private void method_8(CamCanvas wpfcamCanvas_0, ShapeFinder.Class2133 class2133_0, UnitPoint unitPoint_1)
 	{
 		IDrawObject iDrawObject_ = class2133_0.IDrawObject_0;
 		CAMShapeTool cAMShapeTool_ = class2133_0.CAMShapeTool_0;

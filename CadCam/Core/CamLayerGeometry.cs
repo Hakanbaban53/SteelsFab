@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Directx2D;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Rendering;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam;
 
@@ -11,7 +11,7 @@ public class CamLayerGeometry : CamLayerGeometryBase
 {
 	private HashSet<IDrawObject> hashSet_0;
 
-	public CamLayerGeometry(RenderTargetD2D target, ICanvas canvas, ICanvasLayer icanvasLayer_0)
+	public CamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer_0)
 		: base(target, canvas, icanvasLayer_0)
 	{
 		hashSet_0 = new HashSet<IDrawObject>();
@@ -19,14 +19,14 @@ public class CamLayerGeometry : CamLayerGeometryBase
 
 	public override void Draw()
 	{
-		RenderTargetD2D renderTargetD2D = renderTarget;
+		CanvasRenderTarget renderTargetD2D = renderTarget;
 		float strokeWidth = renderTarget.StrokeWidth;
 		method_4(renderTargetD2D, strokeWidth);
 	}
 
 	internal override void DrawOnBitmap(DrawingContext context, DisplayColors colors, float strokeWidth)
 	{
-		var canvas = (WPFCamCanvas)drawingCanvas;
+		var canvas = (CamCanvas)drawingCanvas;
 		using (context.PushRenderOptions(new RenderOptions { EdgeMode = EdgeMode.Antialias }))
 			DrawParts(context, GetGeometrySnapshot(), canvas.ConfigurationSettings, colors, strokeWidth);
 		var pen = new Pen(colors.GetBrush(colors.DrawingColor), strokeWidth);
@@ -78,7 +78,7 @@ public class CamLayerGeometry : CamLayerGeometryBase
 		}
 	}
 
-	private void method_4(RenderTargetD2D renderTargetD2D_0, float float_0)
+	private void method_4(CanvasRenderTarget renderTargetD2D_0, float float_0)
 	{
 		if (layerToDraw.IsDirty)
 		{
@@ -89,10 +89,10 @@ public class CamLayerGeometry : CamLayerGeometryBase
 		DrawGuideObjects();
 	}
 
-	private void method_5(RenderTargetD2D renderTargetD2D_0, float float_0)
+	private void method_5(CanvasRenderTarget renderTargetD2D_0, float float_0)
 	{
 		var colors = renderTargetD2D_0.DisplayBrush.DisplayColor;
-		var canvas = (WPFCamCanvas)drawingCanvas;
+		var canvas = (CamCanvas)drawingCanvas;
 		CamGeometry.DrawLayer(renderTargetD2D_0, GetGeometrySnapshot(), float_0,
 			(context, shapes) => DrawParts(context, shapes, canvas.ConfigurationSettings, colors, float_0));
 		if (hashSet_0.Count != 0)
@@ -126,10 +126,10 @@ public class CamLayerGeometry : CamLayerGeometryBase
 			shape.DrawMicroJoints(context, colors, strokeWidth);
 	}
 
-	private static DrawingGroup CreateToolPathDrawing(WPFCamCanvas canvas, DisplayColors colors, float strokeWidth) =>
+	private static DrawingGroup CreateToolPathDrawing(CamCanvas canvas, DisplayColors colors, float strokeWidth) =>
 		canvas.ToolPath.GetToolPathGeometryDrawingObjects()?.CreateDrawing(colors, strokeWidth, Configuration.GetConfiguration().LeadInOutThickness);
 
-	private static void DrawAnnotations(DrawingContext context, WPFCamCanvas canvas, DisplayColors colors,
+	private static void DrawAnnotations(DrawingContext context, CamCanvas canvas, DisplayColors colors,
 		float strokeWidth, float scale) =>
 		DrawAnnotations(context, canvas.RemnantShapes, canvas.RemanantMarkingTexts, colors, strokeWidth, scale);
 

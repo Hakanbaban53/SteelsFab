@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -196,7 +196,7 @@ public class ScaleCommand : BaseCommand
 
 	public override bool CanExecute()
 	{
-		if (CurrentCanvas != null && CurrentCanvas is WPFCadCanvas)
+		if (CurrentCanvas != null && CurrentCanvas is CadCanvas)
 		{
 			if (CurrentCanvas.DataModel.SelectedCount == 0)
 			{

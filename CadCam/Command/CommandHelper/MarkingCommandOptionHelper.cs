@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
@@ -897,7 +897,7 @@ public class MarkingCommandOptionHelper
 			{
 			case MarkingOptions.MarkDrillingPoint:
 			{
-				WPFCamCanvas wPFCamCanvas3 = icanvas_0 as WPFCamCanvas;
+				CamCanvas wPFCamCanvas3 = icanvas_0 as CamCanvas;
 				foreach (CAMShapeTool item in list_0)
 				{
 					string string_2 = item.UniqueID;
@@ -925,7 +925,7 @@ public class MarkingCommandOptionHelper
 			}
 			case MarkingOptions.PierceDrillingPoint:
 			{
-				WPFCamCanvas wPFCamCanvas2 = icanvas_0 as WPFCamCanvas;
+				CamCanvas wPFCamCanvas2 = icanvas_0 as CamCanvas;
 				foreach (CAMShapeTool item2 in list_0)
 				{
 					string string_1 = item2.UniqueID;
@@ -991,7 +991,7 @@ public class MarkingCommandOptionHelper
 				break;
 			case MarkingOptions.MarkCenterCross:
 			{
-				WPFCamCanvas wPFCamCanvas = icanvas_0 as WPFCamCanvas;
+				CamCanvas wPFCamCanvas = icanvas_0 as CamCanvas;
 				foreach (CAMShapeTool item4 in list_0)
 				{
 					string string_0 = item4.UniqueID;
@@ -1038,7 +1038,7 @@ public class MarkingCommandOptionHelper
 			{
 			case MarkingOptions.MarkDrillingPoint:
 			{
-				WPFCamCanvas wPFCamCanvas3 = icanvas_0 as WPFCamCanvas;
+				CamCanvas wPFCamCanvas3 = icanvas_0 as CamCanvas;
 				foreach (KeyValuePair<string, List<MappedData>> item in dictionary_0)
 				{
 					string string_2 = item.Key;
@@ -1077,7 +1077,7 @@ public class MarkingCommandOptionHelper
 			}
 			case MarkingOptions.PierceDrillingPoint:
 			{
-				WPFCamCanvas wPFCamCanvas2 = icanvas_0 as WPFCamCanvas;
+				CamCanvas wPFCamCanvas2 = icanvas_0 as CamCanvas;
 				foreach (KeyValuePair<string, List<MappedData>> item2 in dictionary_0)
 				{
 					string string_1 = item2.Key;
@@ -1116,7 +1116,7 @@ public class MarkingCommandOptionHelper
 			}
 			case MarkingOptions.MarkCirclePoint:
 			{
-				WPFCamCanvas wPFCamCanvas4 = icanvas_0 as WPFCamCanvas;
+				CamCanvas wPFCamCanvas4 = icanvas_0 as CamCanvas;
 				foreach (KeyValuePair<string, List<MappedData>> item3 in dictionary_0)
 				{
 					string string_3 = item3.Key;
@@ -1160,7 +1160,7 @@ public class MarkingCommandOptionHelper
 			}
 			case MarkingOptions.MarkCenterCross:
 			{
-				WPFCamCanvas wPFCamCanvas = icanvas_0 as WPFCamCanvas;
+				CamCanvas wPFCamCanvas = icanvas_0 as CamCanvas;
 				foreach (KeyValuePair<string, List<MappedData>> item4 in dictionary_0)
 				{
 					string string_0 = item4.Key;
@@ -1678,7 +1678,7 @@ public class MarkingCommandOptionHelper
 				string string_0 = item2.Item1;
 				List<IDrawObject> list_2 = item2.Item2.ToList();
 				Dictionary<string, List<Tuple<string, MarkingOptions, List<CloseShapeTool>>>> dictionary = new Dictionary<string, List<Tuple<string, MarkingOptions, List<CloseShapeTool>>>>();
-				IEnumerable<CAMShapeTool> camShapes = (icanvas_0 as WPFCamCanvas).GetCamShapes();
+				IEnumerable<CAMShapeTool> camShapes = (icanvas_0 as CamCanvas).GetCamShapes();
 				CAMShapeTool cAMShapeTool = camShapes.FirstOrDefault((CAMShapeTool camshapeTool_0) => camshapeTool_0.UniqueID.Equals(string_0));
 				if (cAMShapeTool != null)
 				{
@@ -1831,7 +1831,7 @@ public class MarkingCommandOptionHelper
 				{
 					string string_0 = item4.Item1;
 					List<IDrawObject> list_3 = item4.Item2.ToList();
-					IEnumerable<CAMShapeTool> camShapes = (icanvas_0 as WPFCamCanvas).GetCamShapes();
+					IEnumerable<CAMShapeTool> camShapes = (icanvas_0 as CamCanvas).GetCamShapes();
 					CAMShapeTool cAMShapeTool = camShapes.FirstOrDefault((CAMShapeTool camshapeTool_0) => camshapeTool_0.UniqueID.Equals(string_0));
 					if (cAMShapeTool == null)
 					{
@@ -2155,7 +2155,7 @@ public class MarkingCommandOptionHelper
 		bool_0 = false;
 		bool flag = false;
 		bool flag2 = false;
-		WPFCamCanvas wPFCamCanvas = icanvas_0 as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = icanvas_0 as CamCanvas;
 		if (wPFCamCanvas.ToolPath.Count <= 1)
 		{
 			return true;
@@ -2221,7 +2221,7 @@ public class MarkingCommandOptionHelper
 		bool_0 = false;
 		bool flag = false;
 		bool flag2 = false;
-		WPFCamCanvas wPFCamCanvas = icanvas_0 as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = icanvas_0 as CamCanvas;
 		if (wPFCamCanvas.ToolPath.Count <= 1)
 		{
 			return true;
@@ -2292,7 +2292,7 @@ public class MarkingCommandOptionHelper
 		foreach (Tuple<string, List<IDrawObject>> item in list_0)
 		{
 			string string_0 = item.Item1;
-			WPFCamCanvas wPFCamCanvas = icanvas_0 as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = icanvas_0 as CamCanvas;
 			if (!wPFCamCanvas.ToolPath.Any())
 			{
 				continue;
@@ -2345,7 +2345,7 @@ public class MarkingCommandOptionHelper
 		bool_0 = false;
 		bool flag = false;
 		bool flag2 = false;
-		WPFCamCanvas wPFCamCanvas = icanvas_0 as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = icanvas_0 as CamCanvas;
 		if (wPFCamCanvas.ToolPath.Count <= 1)
 		{
 			return true;

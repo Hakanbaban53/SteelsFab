@@ -5,8 +5,8 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
 
@@ -1302,7 +1302,7 @@ public class CAxisHelper
 		}
 	}
 
-	public static void ShowInvalidCAxisWarningMessage(WPFCommonCanvas wpfcommonCanvas_0)
+	public static void ShowInvalidCAxisWarningMessage(CommonCanvas wpfcommonCanvas_0)
 	{
 		if (bool_1)
 		{

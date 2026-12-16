@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -107,7 +107,7 @@ public class CopyAsArrayCadCommand : BaseCommand
 	{
 		if (CanExecute())
 		{
-			if (CurrentCanvas is WPFCadCanvas && !smethod_0(ref int_0))
+			if (CurrentCanvas is CadCanvas && !smethod_0(ref int_0))
 			{
 				CurrentCanvas.SetCommand(new NoneCommand());
 				return;
@@ -171,7 +171,7 @@ public class CopyAsArrayCadCommand : BaseCommand
 
 	public override bool CanExecute()
 	{
-		if (CurrentCanvas != null && CurrentCanvas is WPFCadCanvas)
+		if (CurrentCanvas != null && CurrentCanvas is CadCanvas)
 		{
 			if (CurrentCanvas.DataModel.SelectedCount == 0)
 			{
@@ -243,7 +243,7 @@ public class CopyAsArrayCadCommand : BaseCommand
 		{
 			if (CurrentCanvas.CanDrawStraight)
 			{
-				MousePoint = WPFCommandHelper.GetAngleSnapPoints(lineTool_1.LineParam.StartPoint, MousePoint);
+				MousePoint = CanvasCommandHelper.GetAngleSnapPoints(lineTool_1.LineParam.StartPoint, MousePoint);
 			}
 			UnitPoint unitPoint_ = MousePoint - unitPoint_2;
 			method_3(list_0, unitPoint_, bool_3: true);

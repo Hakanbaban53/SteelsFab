@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Avalonia.Media.Imaging;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 
@@ -11,11 +11,11 @@ namespace SteelsCAM.CadCam.RotatingCalipers;
 
 public class TestOBB
 {
-	private WPFCadCanvasDirect2D wpfcadCanvasDirect2D_0;
+	private CadCanvasControl wpfcadCanvasDirect2D_0;
 
 	private string string_0;
 
-	public TestOBB(WPFCadCanvasDirect2D wpfcadCanvasDirect2D_1, string string_1)
+	public TestOBB(CadCanvasControl wpfcadCanvasDirect2D_1, string string_1)
 	{
 		wpfcadCanvasDirect2D_0 = wpfcadCanvasDirect2D_1;
 		string_0 = string_1;
@@ -52,7 +52,7 @@ public class TestOBB
 		method_1(bitmap, string_);
 	}
 
-	public void SaveImage(WPFCadCanvasDirect2D wpfcadCanvasDirect2D_1, List<IDrawObject> list_0, string string_1)
+	public void SaveImage(CadCanvasControl wpfcadCanvasDirect2D_1, List<IDrawObject> list_0, string string_1)
 	{
 		wpfcadCanvasDirect2D_1.FitToWindow(list_0);
 		int int_ = wpfcadCanvasDirect2D_0.CanvasD2D.ClientSize.Width + 200;

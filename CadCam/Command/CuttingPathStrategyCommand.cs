@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -16,7 +16,7 @@ public class CuttingPathStrategyCommand : BaseCommand
 		{
 			public Class952 class952_0;
 
-			public WPFCamCanvas camCanvas;
+			public CamCanvas camCanvas;
 
 			public SheetInfo sheetInfo_0;
 
@@ -34,7 +34,7 @@ public class CuttingPathStrategyCommand : BaseCommand
 		{
 			public Class952 class952_0;
 
-			public WPFCamCanvas camCanvas;
+			public CamCanvas camCanvas;
 
 			public SheetInfo sheetInfo_0;
 
@@ -50,9 +50,9 @@ public class CuttingPathStrategyCommand : BaseCommand
 
 		public CuttingPathStrategyCommand cuttingPathStrategyCommand_0;
 
-		public WPFCamCanvas wpfcamCanvas_0;
+		public CamCanvas wpfcamCanvas_0;
 
-		public void method_0(WPFCamCanvas wpfcamCanvas_1, SheetInfo sheetInfo_0, int int_0, bool bool_0)
+		public void method_0(CamCanvas wpfcamCanvas_1, SheetInfo sheetInfo_0, int int_0, bool bool_0)
 		{
 			LeadHelper.SetLeadValidationParameters();
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -73,7 +73,7 @@ public class CuttingPathStrategyCommand : BaseCommand
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 		}
 
-		public void method_1(WPFCamCanvas wpfcamCanvas_1, SheetInfo sheetInfo_0, int int_0)
+		public void method_1(CamCanvas wpfcamCanvas_1, SheetInfo sheetInfo_0, int int_0)
 		{
 			LeadHelper.SetLeadValidationParameters();
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -120,17 +120,17 @@ public class CuttingPathStrategyCommand : BaseCommand
 
 	private void method_0()
 	{
-		WPFCamCanvas wPFCamCanvas = (WPFCamCanvas)CurrentCanvas;
+		CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
 		method_1(wPFCamCanvas);
 		wPFCamCanvas.DoInvalidate();
 	}
 
-	private void method_1(WPFCamCanvas wpfcamCanvas_0)
+	private void method_1(CamCanvas wpfcamCanvas_0)
 	{
 		LeadHelper.smethod_112(bool_2: false);
 		LeadHelper.smethod_4(bool_2: false, bool_3: true);
 		LeadHelper.InitializeLeadValidationParameters(wpfcamCanvas_0);
-		SheetHelper.ExecuteOnSheets(wpfcamCanvas_0, (WPFCamCanvas wPFCamCanvas, SheetInfo sheetInfo_0, int int_0, bool bool_0) =>
+		SheetHelper.ExecuteOnSheets(wpfcamCanvas_0, (CamCanvas wPFCamCanvas, SheetInfo sheetInfo_0, int int_0, bool bool_0) =>
 		{
 			LeadHelper.SetLeadValidationParameters();
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -149,7 +149,7 @@ public class CuttingPathStrategyCommand : BaseCommand
 			wPFCamCanvas.ToolPath = sheetInfo_0.ToolPath;
 			wPFCamCanvas.ToolPath.method_6(cuttingPathStragtegyMode_0);
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-		}, (WPFCamCanvas wPFCamCanvas, SheetInfo sheetInfo_0, int int_0) =>
+		}, (CamCanvas wPFCamCanvas, SheetInfo sheetInfo_0, int int_0) =>
 		{
 			LeadHelper.SetLeadValidationParameters();
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();

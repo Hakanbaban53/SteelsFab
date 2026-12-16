@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:appearance="using:SteelsCAM.Appearance"
+             x:Class="SteelsCAM.CadCam.DrawingDialogs.InnerCuttingStrategySettings"
+             Foreground="{DynamicResource ThemeText}" x:CompileBindings="False">
+  <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+    <Grid Margin="5" HorizontalAlignment="Center">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="21" />
+      </Grid.RowDefinitions>
+      <StackPanel Name="pnlInnerStrategyType" Orientation="Horizontal" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <RadioButton Name="rbtnInnerStrategy1" GroupName="InnerStrategy" IsCheckedChanged="StrategyChanged" IsChecked="True" Margin="5">
+          <appearance:AvaloniaCommandIcon IconName="strategy-vertical" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
+        </RadioButton>
+        <RadioButton Name="rbtnInnerStrategy2" GroupName="InnerStrategy" IsCheckedChanged="StrategyChanged" Margin="5">
+          <appearance:AvaloniaCommandIcon IconName="strategy-vertical-alternate" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
+        </RadioButton>
+        <RadioButton Name="rbtnInnerStrategy3" GroupName="InnerStrategy" IsCheckedChanged="StrategyChanged" Margin="5">
+          <appearance:AvaloniaCommandIcon IconName="strategy-horizontal" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
+        </RadioButton>
+        <RadioButton Name="rbtnInnerStrategy4" GroupName="InnerStrategy" IsCheckedChanged="StrategyChanged" Margin="5">
+          <appearance:AvaloniaCommandIcon IconName="strategy-horizontal-alternate" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
+        </RadioButton>
+        <RadioButton Name="rbtnInnerStrategy5" GroupName="InnerStrategy" IsCheckedChanged="StrategyChanged" Margin="5">
+          <appearance:AvaloniaCommandIcon Name="imgInnerStrategyIcon" IconName="strategy-around-contour" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
+        </RadioButton>
+      </StackPanel>
+      <Border Grid.Row="1" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Bottom" Background="Transparent" PointerPressed="SelectRadio" Tag="{Binding #rbInnerXPlusYMinus}">
+        <appearance:AvaloniaCommandIcon IconName="x-right-icon" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" IsHitTestVisible="False" />
+      </Border>
+      <RadioButton Name="rbInnerXPlusYMinus" GroupName="InnerDirection" Tag="left-bottom" IsCheckedChanged="StrategyChanged" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10" />
+      <Border Grid.Row="2" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Top" Background="Transparent" PointerPressed="SelectRadio" Tag="{Binding #rbInnerXPlusYMinus}">
+        <appearance:AvaloniaCommandIcon IconName="y-bottom" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" IsHitTestVisible="False" />
+      </Border>
+      <Border Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="Transparent" PointerPressed="SelectRadio" Tag="{Binding #rbInnerXMinusYMinus}">
+        <appearance:AvaloniaCommandIcon IconName="x-left-icon" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" IsHitTestVisible="False" />
+      </Border>
+      <RadioButton Name="rbInnerXMinusYMinus" GroupName="InnerDirection" Tag="right-bottom" IsCheckedChanged="StrategyChanged" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="10" />
+      <Border Grid.Row="2" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Top" Background="Transparent" PointerPressed="SelectRadio" Tag="{Binding #rbInnerXMinusYMinus}">
+        <appearance:AvaloniaCommandIcon IconName="y-bottom" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" IsHitTestVisible="False" />
+      </Border>
+      <Image Name="imgInnerStretegy" Grid.Row="2" Margin="5" Grid.Column="1" Stretch="Uniform" />
+      <Border Grid.Row="3" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Top" Background="Transparent" PointerPressed="SelectRadio" Tag="{Binding #rbInnerXPlusYPlus}">
+        <appearance:AvaloniaCommandIcon IconName="x-right-icon" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" IsHitTestVisible="False" />
+      </Border>
+      <RadioButton Name="rbInnerXPlusYPlus" GroupName="InnerDirection" Tag="left-top" IsCheckedChanged="StrategyChanged" IsChecked="True" Grid.Row="3" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10" />
+      <Border Grid.Row="2" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="Transparent" PointerPressed="SelectRadio" Tag="{Binding #rbInnerXPlusYPlus}">
+        <appearance:AvaloniaCommandIcon IconName="y-top" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" IsHitTestVisible="False" />
+      </Border>
+      <Border Grid.Row="3" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top" Background="Transparent" PointerPressed="SelectRadio" Tag="{Binding #rbInnerXMinusYPlus}">
+        <appearance:AvaloniaCommandIcon IconName="x-left-icon" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" IsHitTestVisible="False" />
+      </Border>
+      <RadioButton Name="rbInnerXMinusYPlus" GroupName="InnerDirection" Tag="right-top" IsCheckedChanged="StrategyChanged" Grid.Row="3" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10" />
+      <Border Grid.Row="2" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Bottom" Background="Transparent" PointerPressed="SelectRadio" Tag="{Binding #rbInnerXMinusYPlus}">
+        <appearance:AvaloniaCommandIcon IconName="y-top" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" IsHitTestVisible="False" />
+      </Border>
+    </Grid>
+  </ScrollViewer>
+</UserControl>

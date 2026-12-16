@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -101,12 +101,12 @@ public class DeleteLoopCommand : BaseCommand
 
 	public override bool CanExecute()
 	{
-		return CurrentCanvas is WPFCamCanvas;
+		return CurrentCanvas is CamCanvas;
 	}
 
 	private void method_0()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wPFCamCanvas, MousePoint);
 		if (@class == null || @class.Boolean_0)
 		{
@@ -185,7 +185,7 @@ public class DeleteLoopCommand : BaseCommand
 	private void method_1()
 	{
 		CurrentLoop = null;
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		ToolPath toolPath = wPFCamCanvas.ToolPath;
 		double num = wPFCamCanvas.CoOrdinateSys.GetHitWidth();
 		if (num > 3.0)
@@ -328,13 +328,13 @@ public class DeleteLoopCommand : BaseCommand
 		}
 	}
 
-	private bool method_2(WPFCamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, UnitPoint unitPoint_1)
+	private bool method_2(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, UnitPoint unitPoint_1)
 	{
 		List<IDrawObject> list_ = null;
 		return method_3(wpfcamCanvas_0, selectedLeadPoint_0, unitPoint_1, out list_);
 	}
 
-	private bool method_3(WPFCamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, UnitPoint unitPoint_1, out List<IDrawObject> list_1)
+	private bool method_3(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, UnitPoint unitPoint_1, out List<IDrawObject> list_1)
 	{
 		list_1 = null;
 		if (selectedLeadPoint_0 == null)

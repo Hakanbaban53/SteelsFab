@@ -4,8 +4,8 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -156,7 +156,7 @@ public class ManualBevelEdgeCutCommand : BaseCommand
 		{
 			return;
 		}
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		if (!method_11(mousePoint))
 		{
 			return;
@@ -220,7 +220,7 @@ public class ManualBevelEdgeCutCommand : BaseCommand
 
 	private bool method_0(UnitPoint unitPoint_1)
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wPFCamCanvas, unitPoint_1);
 		if (@class == null)
 		{
@@ -267,7 +267,7 @@ public class ManualBevelEdgeCutCommand : BaseCommand
 		return true;
 	}
 
-	private void method_1(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, BevelCuttingType bevelCuttingType_0)
+	private void method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, BevelCuttingType bevelCuttingType_0)
 	{
 		if (closeShapeTool_0 == null)
 		{
@@ -304,7 +304,7 @@ public class ManualBevelEdgeCutCommand : BaseCommand
 		}
 	}
 
-	private void method_2(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, int int_0, BevelCuttingType bevelCuttingType_0)
+	private void method_2(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, int int_0, BevelCuttingType bevelCuttingType_0)
 	{
 		if (closeShapeTool_0 == null || int_0 < 0)
 		{
@@ -401,7 +401,7 @@ public class ManualBevelEdgeCutCommand : BaseCommand
 		return null;
 	}
 
-	private NewLeadPointInput method_4(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
+	private NewLeadPointInput method_4(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
 	{
 		LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
 		List<CAMShapeTool> currentCamShapes = wpfcamCanvas_0.GetCurrentCamShapes();
@@ -410,7 +410,7 @@ public class ManualBevelEdgeCutCommand : BaseCommand
 		return newLeadPointInput;
 	}
 
-	private bool method_5(WPFCamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, IDrawObject idrawObject_0, BevelCuttingType bevelCuttingType_0)
+	private bool method_5(CamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, IDrawObject idrawObject_0, BevelCuttingType bevelCuttingType_0)
 	{
 		ToolPath toolPath = wpfcamCanvas_0.ToolPath;
 		LeadPoint leadPoint = toolPath.FindLeadPointByCloseShapeID(closeShapeTool_1, bevelCuttingType_0);
@@ -598,7 +598,7 @@ public class ManualBevelEdgeCutCommand : BaseCommand
 
 	private bool method_11(UnitPoint unitPoint_1)
 	{
-		WPFCamCanvas wpfcamCanvas_ = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wpfcamCanvas_ = CurrentCanvas as CamCanvas;
 		ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wpfcamCanvas_, unitPoint_1);
 		if (@class == null)
 		{

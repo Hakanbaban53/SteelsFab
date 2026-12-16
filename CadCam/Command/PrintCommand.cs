@@ -5,8 +5,8 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using Avalonia.Controls;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Printing.Utils;
 
@@ -55,9 +55,9 @@ public class PrintCommand : BaseCommand
 		CurrentCanvas.SetCommand(new NoneCommand());
 		RectangleF rectangleF = default;
 		List<IDrawObject> list_0 = new List<IDrawObject>();
-		if (CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas is CamCanvas)
 		{
-			WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 			list_0.AddRange(CurrentCanvas.DataModel.DrawingObjects);
 			bool flag = list_0.Any((IDrawObject idrawObject_0) => BevelShapeHelper.HasAnyBevelCloseShape(idrawObject_0 as CAMShapeTool));
 			IEnumerable<IDrawObject> objects = CurrentCanvas.DataModel.DimensionLayer.Objects;
@@ -103,7 +103,7 @@ public class PrintCommand : BaseCommand
 			}
 			rectangleF = RectangleHelper.GetFullBoundingRectangle(list_0);
 		}
-		var (drawing, size) = CanvasObjectDrawing.RecordPrint(list_0, (CurrentCanvas as WPFCamCanvas)?.ToolPath,
+		var (drawing, size) = CanvasObjectDrawing.RecordPrint(list_0, (CurrentCanvas as CamCanvas)?.ToolPath,
 			rectangleF, CurrentCanvas.ConfigurationSettings);
 		var preview = PrintControlFactory.Create(drawing, size, SelectPrintOutput);
 		preview.Icon = ApplicationExtensions.BaseOwner?.Icon;

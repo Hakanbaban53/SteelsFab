@@ -1,0 +1,24 @@
+<base:PropertyDialogPanel xmlns="https://github.com/avaloniaui" xmlns:base="using:SteelsCAM.CadCam.DrawingDialogs.Base" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="SteelsCAM.CadCam.DrawingDialogs.UcChamferInputDialog" Loaded="UserControlBase_Loaded" MinWidth="350" Width="350" x:CompileBindings="False">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Height="8" IsHitTestVisible="False" />
+    <Grid x:Name="propertyGrid" Grid.Row="1" Classes="property-grid">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource FirstDistance}" Tag="txtFirstDistance" Classes="property-label" x:Name="tbFirstDistance" PointerPressed="FrameworkElement_MouseDown" />
+      <base:PropertyInputBox x:Name="txtFirstDistance" GotFocus="FrameworkElement_GotFocus" LostFocus="FrameworkElement_LostFocus" Grid.Row="0" Grid.Column="1" TextAlignment="Left" Classes="application-dialog property-value" Rule="NonZero" Text="{Binding Distance1, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+      <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource SecondDistance}" Tag="txtSecondDistance" Classes="property-label" x:Name="tbSecondDistance" PointerPressed="FrameworkElement_MouseDown" />
+      <base:PropertyInputBox x:Name="txtSecondDistance" GotFocus="FrameworkElement_GotFocus" LostFocus="FrameworkElement_LostFocus" Grid.Row="1" Grid.Column="1" TextAlignment="Left" Classes="application-dialog property-value" Rule="NonZero" Text="{Binding Distance2, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+    </Grid>
+  </Grid>
+</base:PropertyDialogPanel>

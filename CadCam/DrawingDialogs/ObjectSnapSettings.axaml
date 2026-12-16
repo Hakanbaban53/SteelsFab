@@ -1,0 +1,259 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="using:Avalonia.Data.Converters"
+             xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
+             xmlns:appearance="using:SteelsCAM.Appearance"
+             xmlns:input="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
+             x:Class="SteelsCAM.CadCam.DrawingDialogs.ObjectSnapSettings"
+             Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" x:CompileBindings="False">
+  <UserControl.Styles>
+    <Style Selector="CheckBox, RadioButton">
+      <Setter Property="MinHeight" Value="22" />
+      <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="TextBox.application-dialog:disabled /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+    </Style>
+    <Style Selector="ListBox.tracking-angle-list">
+      <Setter Property="Background" Value="{DynamicResource ThemeInput}" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Padding" Value="2" />
+      <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+      <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+    </Style>
+    <Style Selector="ListBox.tracking-angle-list ListBoxItem">
+      <Setter Property="Padding" Value="4,2" />
+    </Style>
+  </UserControl.Styles>
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+    <StackPanel Name="snapSettingsLayout" MaxWidth="650" Margin="0 15 0 0">
+      <Grid>
+        <HeaderedContentControl Classes="application-dialog">
+          <HeaderedContentControl.Header>
+            <TextBlock Text="{DynamicResource ObjectSnapModes}" FontWeight="Bold" />
+          </HeaderedContentControl.Header>
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Name="snapColorPickers" Orientation="Horizontal" Grid.Row="0" Grid.Column="0">
+              <local:CanvasColorPicker Classes="canvas-color" Name="cpSnapPointColor" Color="Blue" Margin="4,10,0,0" Background="{DynamicResource ThemeSurface}"
+                           AutomationProperties.Name="{DynamicResource SnapPoint}">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}" Background="{Binding #cpSnapPointColor.PreviewBrush}" />
+                  <TextBlock Text="{DynamicResource SnapPoint}" VerticalAlignment="Center" />
+                </StackPanel>
+              </local:CanvasColorPicker>
+              <local:CanvasColorPicker Classes="canvas-color" Name="cpAcquiredSnapPointColor" Color="Green" Margin="4,10,0,0" Background="{DynamicResource ThemeSurface}"
+                           AutomationProperties.Name="{DynamicResource AcquiredSnapPoint}">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}" Background="{Binding #cpAcquiredSnapPointColor.PreviewBrush}" />
+                  <TextBlock Text="{DynamicResource AcquiredSnapPoint}" VerticalAlignment="Center" />
+                </StackPanel>
+              </local:CanvasColorPicker>
+              <local:CanvasColorPicker Classes="canvas-color" Name="cpTrackLineColor" Color="Blue" Margin="4,10,0,0" Background="{DynamicResource ThemeSurface}"
+                           AutomationProperties.Name="{DynamicResource TrackingLine}">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}" Background="{Binding #cpTrackLineColor.PreviewBrush}" />
+                  <TextBlock Text="{DynamicResource TrackingLine}" VerticalAlignment="Center" />
+                </StackPanel>
+              </local:CanvasColorPicker>
+            </StackPanel>
+            <Grid Grid.Row="1" Grid.Column="0" HorizontalAlignment="Stretch">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Grid Grid.Column="0" Margin="5 10 5 5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="*" />
+                  <RowDefinition Height="*" />
+                  <RowDefinition Height="*" />
+                  <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <CheckBox Name="cbTemporaryTrackSnapPoint" Grid.Row="0" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center" HorizontalContentAlignment="Stretch">
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <appearance:AvaloniaCommandIcon IconName="temporary-track" Width="16" Height="16" Margin="2,2,3,2" Foreground="{DynamicResource ThemeText}" />
+                    <TextBlock Text="{DynamicResource TemporaryTrackSnapPoint}" />
+                    <TextBlock Text=" (F9)" />
+                  </StackPanel>
+                </CheckBox>
+                <CheckBox Name="cbVertexSnapPoint" Grid.Row="1" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center" HorizontalContentAlignment="Stretch">
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <appearance:AvaloniaCommandIcon IconName="end-point" Width="16" Height="16" Margin="2,2,3,2" Foreground="{DynamicResource ThemeText}" />
+                    <TextBlock Text="{DynamicResource VertexSnapPoint}" />
+                  </StackPanel>
+                </CheckBox>
+                <CheckBox Name="cbMidSnapPoint" Grid.Row="2" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center" HorizontalContentAlignment="Stretch">
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <appearance:AvaloniaCommandIcon IconName="mid-point" Width="16" Height="16" Margin="2,2,3,2" Foreground="{DynamicResource ThemeText}" />
+                    <TextBlock Text="{DynamicResource MidSnapPoint}" />
+                  </StackPanel>
+                </CheckBox>
+                <CheckBox Name="cbCenterSnapPoint" Grid.Row="3" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center" HorizontalContentAlignment="Stretch">
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <appearance:AvaloniaCommandIcon IconName="center" Width="16" Height="16" Margin="2,2,3,2" Foreground="{DynamicResource ThemeText}" />
+                    <TextBlock Text="{DynamicResource CenterSnapPoint}" />
+                  </StackPanel>
+                </CheckBox>
+              </Grid>
+              <Grid Grid.Column="1" Margin="0 10 5 5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="*" />
+                  <RowDefinition Height="*" />
+                  <RowDefinition Height="*" />
+                  <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <CheckBox Name="cbNodeSnapPoint" Grid.Row="0" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center" HorizontalContentAlignment="Stretch">
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <appearance:AvaloniaCommandIcon IconName="node" Width="16" Height="16" Margin="2,2,3,2" Foreground="{DynamicResource ThemeText}" />
+                    <TextBlock Text="{DynamicResource NodeSnapPoint}" />
+                  </StackPanel>
+                </CheckBox>
+                <CheckBox Name="cbQuadrantSnapPoint" Grid.Row="1" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center" HorizontalContentAlignment="Stretch">
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <appearance:AvaloniaCommandIcon IconName="quadrant" Width="16" Height="16" Margin="2,2,3,2" Foreground="{DynamicResource ThemeText}" />
+                    <TextBlock Text="{DynamicResource QuadrantSnapPoint}" />
+                  </StackPanel>
+                </CheckBox>
+                <CheckBox Name="cbIntersectSnapPoint" Grid.Row="2" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center" HorizontalContentAlignment="Stretch">
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <appearance:AvaloniaCommandIcon IconName="intersection" Width="16" Height="16" Margin="2,2,3,2" Foreground="{DynamicResource ThemeText}" />
+                    <TextBlock Text="{DynamicResource IntersectSnapPoint}" />
+                  </StackPanel>
+                </CheckBox>
+                <CheckBox Name="cbPerpendicularSnapPoint" Grid.Row="3" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center" HorizontalContentAlignment="Stretch">
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <appearance:AvaloniaCommandIcon IconName="perpendicular" Width="16" Height="16" Margin="2,2,3,2" Foreground="{DynamicResource ThemeText}" />
+                    <TextBlock Text="{DynamicResource PerpendicularSnapPoint}" />
+                  </StackPanel>
+                </CheckBox>
+              </Grid>
+              <Grid Grid.Column="2" Margin="0 10 5 5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="*" />
+                  <RowDefinition Height="*" />
+                  <RowDefinition Height="*" />
+                  <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <CheckBox Name="cbTangentSnapPoint" Grid.Row="0" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center" HorizontalContentAlignment="Stretch">
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <appearance:AvaloniaCommandIcon IconName="tangent" Width="16" Height="16" Margin="2,2,3,2" Foreground="{DynamicResource ThemeText}" />
+                    <TextBlock Text="{DynamicResource TangentSnapPoint}" />
+                  </StackPanel>
+                </CheckBox>
+                <CheckBox Name="cbNearestSnapPoint" Grid.Row="1" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center" HorizontalContentAlignment="Stretch">
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <appearance:AvaloniaCommandIcon IconName="nearest" Width="16" Height="16" Margin="2,2,3,2" Foreground="{DynamicResource ThemeText}" />
+                    <TextBlock Text="{DynamicResource NearestSnapPoint}" />
+                  </StackPanel>
+                </CheckBox>
+                <CheckBox Name="cbExtensionSnapPoint" Grid.Row="2" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center" HorizontalContentAlignment="Stretch">
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <appearance:AvaloniaCommandIcon IconName="extension" Width="16" Height="16" Margin="2,2,3,2" Foreground="{DynamicResource ThemeText}" />
+                    <TextBlock Text="{DynamicResource ExtensionSnapPoint}" />
+                  </StackPanel>
+                </CheckBox>
+                <CheckBox Name="cbDivisionSnapPoint" Grid.Row="3" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center" HorizontalContentAlignment="Stretch" IsVisible="False">
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <appearance:AvaloniaCommandIcon IconName="division-snap" Width="16" Height="16" Margin="2,2,3,2" Foreground="{DynamicResource ThemeText}" />
+                    <TextBlock Text="{DynamicResource DivisionSnapPoint}" />
+                  </StackPanel>
+                </CheckBox>
+              </Grid>
+            </Grid>
+            <Grid Grid.Row="2" Grid.Column="0" HorizontalAlignment="Stretch">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.5*" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <HeaderedContentControl Classes="application-dialog" Grid.Row="0" Grid.Column="0" Margin="5">
+                <HeaderedContentControl.IsEnabled>
+                  <MultiBinding Converter="{x:Static conv:BoolConverters.Or}">
+                    <Binding Path="#cbTemporaryTrackSnapPoint.IsChecked" />
+                    <Binding Path="#cbExtensionSnapPoint.IsChecked" />
+                  </MultiBinding>
+                </HeaderedContentControl.IsEnabled>
+                <HeaderedContentControl.Header>
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{DynamicResource TemporaryTrackingPointAcquisition}" FontWeight="Bold" />
+                    <TextBlock Text=" (F10)" FontWeight="Bold" />
+                  </StackPanel>
+                </HeaderedContentControl.Header>
+                <StackPanel Orientation="Vertical" Margin="3">
+                  <RadioButton Name="rbAutomatic" GroupName="Acquisition" Margin="0 4 0 0" Content="{DynamicResource AutomaticAcquisition}" />
+                  <RadioButton Name="rbShiftToAcquire" GroupName="Acquisition" Margin="0 4 0 0" Content="{DynamicResource ShiftAcquisition}" />
+                </StackPanel>
+              </HeaderedContentControl>
+              <HeaderedContentControl Classes="application-dialog" Grid.Row="1" Grid.Column="0" Margin="5">
+                <HeaderedContentControl.IsEnabled>
+                  <MultiBinding Converter="{x:Static conv:BoolConverters.Or}">
+                    <Binding Path="#cbTemporaryTrackSnapPoint.IsChecked" />
+                    <Binding Path="#cbExtensionSnapPoint.IsChecked" />
+                  </MultiBinding>
+                </HeaderedContentControl.IsEnabled>
+                <HeaderedContentControl.Header>
+                  <TextBlock Text="{DynamicResource TrackingDistanceSettings}" FontWeight="Bold" />
+                </HeaderedContentControl.Header>
+                <StackPanel Orientation="Horizontal" Margin="3">
+                  <TextBlock Name="polarDistanceLabel" Text="{DynamicResource PolarDistance}" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                  <input:DrawingNumericTextBox Classes="application-dialog" x:Name="txtPolarDistance" AutomationProperties.LabeledBy="{Binding #polarDistanceLabel}" TextAlignment="Left" MinWidth="100" HorizontalAlignment="Stretch" VerticalAlignment="Center" IsInputPositiveOnly="True" Margin="3" />
+                </StackPanel>
+              </HeaderedContentControl>
+              <HeaderedContentControl Classes="application-dialog" Grid.Row="2" Grid.Column="0" Margin="5" IsEnabled="{Binding #cbTemporaryTrackSnapPoint.IsChecked}">
+                <HeaderedContentControl.Header>
+                  <TextBlock Text="{DynamicResource TrackingSettings}" FontWeight="Bold" />
+                </HeaderedContentControl.Header>
+                <StackPanel Orientation="Vertical" Margin="3">
+                  <RadioButton Name="rbTrackOrthogonalOnly" GroupName="Tracking" Margin="0 4 0 0" Content="{DynamicResource TrackOrthogonallyOnly}" />
+                  <RadioButton Name="rbTrackAllPolarAngles" GroupName="Tracking" Margin="0 4 0 0" Content="{DynamicResource TrackAllPolarAngles}" />
+                </StackPanel>
+              </HeaderedContentControl>
+              <HeaderedContentControl Classes="application-dialog" Name="grpTrackAngleSettings" Grid.Row="0" Grid.Column="1" Grid.RowSpan="3" Margin="5" HorizontalAlignment="Stretch">
+                <HeaderedContentControl.Header>
+                  <TextBlock Text="{DynamicResource TrackAngleSettings}" FontWeight="Bold" />
+                </HeaderedContentControl.Header>
+                <HeaderedContentControl.IsEnabled>
+                  <MultiBinding Converter="{x:Static conv:BoolConverters.And}">
+                    <Binding Path="#cbTemporaryTrackSnapPoint.IsChecked" />
+                    <Binding Path="#rbTrackAllPolarAngles.IsChecked" />
+                  </MultiBinding>
+                </HeaderedContentControl.IsEnabled>
+                <Grid HorizontalAlignment="Stretch">
+                  <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition />
+                    <RowDefinition />
+                  </Grid.RowDefinitions>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Name="incrementAngleLabel" Grid.Row="0" Grid.Column="0" Text="{DynamicResource IncrementAngle}" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="3" />
+                  <input:DrawingNumericTextBox Classes="application-dialog" x:Name="txtIncrementAngle" AutomationProperties.LabeledBy="{Binding #incrementAngleLabel}" Grid.Row="1" Grid.Column="0" TextAlignment="Left" MinWidth="80" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="3" />
+                  <Button Classes="application-dialog" Name="btnAddAngle" Grid.Row="1" Grid.Column="1" Content="{DynamicResource Add}" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="3" />
+                  <ListBox Name="lbIncrementTrackAngles" Classes="tracking-angle-list" Grid.Row="2" Grid.Column="0" Height="150" Margin="3" HorizontalAlignment="Stretch" VerticalAlignment="Top" SelectionMode="Multiple" />
+                  <Button Classes="application-dialog" Name="btnDeleteAngle" Grid.Row="2" Grid.Column="1" Content="{DynamicResource Delete}" HorizontalAlignment="Stretch" VerticalAlignment="Top" Margin="3" />
+                </Grid>
+              </HeaderedContentControl>
+            </Grid>
+          </Grid>
+        </HeaderedContentControl>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

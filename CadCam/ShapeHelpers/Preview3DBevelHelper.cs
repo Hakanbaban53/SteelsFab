@@ -9,7 +9,7 @@ using Point = Avalonia.Point;
 using System.Numerics;
 using SteelsCAM.CadCam.Scene3D;
 using SteelsCAM.CadCam.CAMHelper;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
@@ -692,7 +692,7 @@ public class Preview3DBevelHelper
 	private static Class1311 class1311_2;
 
 	[CompilerGenerated]
-	private static WPFCommonCanvas wpfcommonCanvas_0;
+	private static CommonCanvas wpfcommonCanvas_0;
 
 	[CompilerGenerated]
 	private static bool bool_2;
@@ -760,7 +760,7 @@ public class Preview3DBevelHelper
 		}
 	}
 
-	private static WPFCommonCanvas mCurrentCanvas
+	private static CommonCanvas mCurrentCanvas
 	{
 		[CompilerGenerated]
 		get
@@ -802,7 +802,7 @@ public class Preview3DBevelHelper
 		}
 	}
 
-	public static void Initialize3DPreview(WPFCommonCanvas wpfcommonCanvas_1, CAMShapeTool camshapeTool_1, int int_0, double double_2, List<string> list_1, double double_3)
+	public static void Initialize3DPreview(CommonCanvas wpfcommonCanvas_1, CAMShapeTool camshapeTool_1, int int_0, double double_2, List<string> list_1, double double_3)
 	{
 		list_0 = list_1;
 		smethod_0(wpfcommonCanvas_1, camshapeTool_1, int_0, double_2, double_3);
@@ -933,7 +933,7 @@ public class Preview3DBevelHelper
 		new(new(2521.148f, -1432.062f, 615.151f), new(-2093.643f, 1575.211f, -752.092f),
 			new(-0.2f, 0.2f, 1), FieldOfView: 60);
 
-	private static void smethod_0(WPFCommonCanvas wpfcommonCanvas_1, CAMShapeTool camshapeTool_1, int int_0, double double_2, double double_3)
+	private static void smethod_0(CommonCanvas wpfcommonCanvas_1, CAMShapeTool camshapeTool_1, int int_0, double double_2, double double_3)
 	{
 		mCurrentCanvas = wpfcommonCanvas_1;
 		double_1 = double_2;

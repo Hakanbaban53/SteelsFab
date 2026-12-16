@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam;
@@ -25,7 +25,7 @@ public class MirrorHelper
 
 		public List<CAMShapeTool> list_1;
 
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public void method_0()
 		{
@@ -382,7 +382,7 @@ public class MirrorHelper
 	[CompilerGenerated]
 	private static Action<CutEdgeNotCutEdgeLeadPoint> action_4;
 
-	public static void MirrorWholeSheet(CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0, List<UsedPortionTool> list_0, List<CAMShapeTool> list_1, WPFCamCanvas wpfcamCanvas_0)
+	public static void MirrorWholeSheet(CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0, List<UsedPortionTool> list_0, List<CAMShapeTool> list_1, CamCanvas wpfcamCanvas_0)
 	{
 		double double_0 = GetAxisForFlip(eFlipType_0, rectangleF_0);
 		string fileName = SheetHelper.GetFileName();
@@ -747,7 +747,7 @@ public class MirrorHelper
 
 	public static void MirrorDrawingObjectsForHorizontal(List<IDrawObject> list_0, UnitPoint unitPoint_0)
 	{
-		WPFCommandHelper.HandleFlipForCADV2(list_0, unitPoint_0);
+		CanvasCommandHelper.HandleFlipForCADV2(list_0, unitPoint_0);
 	}
 
 	public static void MirrorDrawingObject(double double_0, CommonEnums.eFlipType eFlipType_0, IDrawObject idrawObject_0)
@@ -840,7 +840,7 @@ public class MirrorHelper
 		return LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + rectangleF_0.Height)).Y;
 	}
 
-	public static Tuple<bool, Dictionary<int, LeadPoint>> GetMirroredLeadPoints(CommonEnums.eFlipType eFlipType_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, WPFCamCanvas wpfcamCanvas_0, double double_0 = -1.0, bool bool_0 = true)
+	public static Tuple<bool, Dictionary<int, LeadPoint>> GetMirroredLeadPoints(CommonEnums.eFlipType eFlipType_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, CamCanvas wpfcamCanvas_0, double double_0 = -1.0, bool bool_0 = true)
 	{
 		Dictionary<int, LeadPoint> dictionary = new Dictionary<int, LeadPoint>();
 		Tuple<bool, Dictionary<int, LeadPoint>> result = Tuple.Create(item1: false, new Dictionary<int, LeadPoint>());
@@ -1201,7 +1201,7 @@ public class MirrorHelper
 		return -1;
 	}
 
-	public static Tuple<bool, Dictionary<int, LeadPoint>> GetMirroredLeadPoints_back05Jun2018(CommonEnums.eFlipType eFlipType_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, WPFCamCanvas wpfcamCanvas_0, double double_0 = -1.0, bool bool_0 = true)
+	public static Tuple<bool, Dictionary<int, LeadPoint>> GetMirroredLeadPoints_back05Jun2018(CommonEnums.eFlipType eFlipType_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, CamCanvas wpfcamCanvas_0, double double_0 = -1.0, bool bool_0 = true)
 	{
 		Dictionary<int, LeadPoint> dictionary = new Dictionary<int, LeadPoint>();
 		Tuple<bool, Dictionary<int, LeadPoint>> result = Tuple.Create(item1: false, new Dictionary<int, LeadPoint>());
@@ -1445,7 +1445,7 @@ public class MirrorHelper
 		return Tuple.Create(item1: true, dictionary);
 	}
 
-	public static Tuple<bool, Dictionary<int, LeadPoint>> GetMirroredLeadPoints(CommonEnums.eFlipType eFlipType_0, RemnantTool remnantTool_0, WPFCamCanvas wpfcamCanvas_0, double double_0 = -1.0)
+	public static Tuple<bool, Dictionary<int, LeadPoint>> GetMirroredLeadPoints(CommonEnums.eFlipType eFlipType_0, RemnantTool remnantTool_0, CamCanvas wpfcamCanvas_0, double double_0 = -1.0)
 	{
 		Dictionary<int, LeadPoint> dictionary = new Dictionary<int, LeadPoint>();
 		Tuple<bool, Dictionary<int, LeadPoint>> result = Tuple.Create(item1: false, new Dictionary<int, LeadPoint>());

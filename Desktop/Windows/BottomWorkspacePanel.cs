@@ -6,7 +6,7 @@ using Avalonia.Input;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 using AvaloniaDragDrop = Avalonia.Input.DragDrop;
 
 namespace SteelsCAM.Desktop;
@@ -146,7 +146,7 @@ public partial class MainWindowV5
 	private void ResetBottomCoordinates()
 	{
 		var drawing = CurrentAppMode == CommonEnums.eApplicationMode.CAD
-			? (SteelsCAM.CadCam.WPFCanvas.WPFCommonCanvas)cadCanvas : camCanvas;
+			? (SteelsCAM.CadCam.Canvases.CommonCanvas)cadCanvas : camCanvas;
 		if (drawingStatusBar != null && drawing?.ConfigurationSettings != null)
 		{
 			method_14(0.0, 0.0, drawing.ConfigurationSettings.MeasurementUnit);
@@ -198,7 +198,7 @@ public partial class MainWindowV5
 		}
 
 		var canvas = CurrentAppMode == CommonEnums.eApplicationMode.CAD
-			? (SteelsCAM.CadCam.Directx2D.WPFCanvasDirect2D)cadCanvasDx : camCanvasDx;
+			? (SteelsCAM.CadCam.Rendering.DrawingCanvasControl)cadCanvasDx : camCanvasDx;
 		double scale = canvas?.GetZoomValue() ?? 1.0;
 		drawingStatusBar.SetZoomText((scale * 100).ToString("0.##", CultureInfo.CurrentUICulture) + "%");
 	}

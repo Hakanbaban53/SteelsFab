@@ -1,6 +1,6 @@
 using System.ComponentModel;
 using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.DrawingDialogs;
 using Xunit;
 
 namespace SteelsCAM.Tests;

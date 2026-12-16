@@ -1,7 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Controls;
-using SteelsCAM.CadCam.Directx2D;
-using SteelsCAM.CadCam.WPFCustomControlsLib.RulerControl;
+using SteelsCAM.CadCam.Rendering;
+using SteelsCAM.CadCam.Controls.RulerControl;
 
 namespace SteelsCAM.Desktop;
 
@@ -9,7 +9,7 @@ public sealed partial class DrawingWorkspaceSurface : UserControl
 {
 	public DrawingWorkspaceSurface() => InitializeComponent();
 
-	internal void SetSurfaces(WPFCadCanvasDirect2D cad, WPFCamCanvasDirect2D cam,
+	internal void SetSurfaces(CadCanvasControl cad, CamCanvasControl cam,
 		RulerControl horizontalRuler, RulerControl verticalRuler)
 	{
 		AutomationProperties.SetAutomationId(cad, "cadCanvasDx");

@@ -1,7 +1,7 @@
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -131,7 +131,7 @@ public class ModifyLeadParentCommand : BaseCommand
 			RunningCommand = null;
 			return;
 		}
-		WPFCamCanvas wPFCamCanvas = (WPFCamCanvas)CurrentCanvas;
+		CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
 		ModifyLeadOnCanvasCommand modifyLeadOnCanvasCommand = new ModifyLeadOnCanvasCommand(mApplyOperationMode);
 		modifyLeadOnCanvasCommand.CurrentCanvas = wPFCamCanvas;
 		modifyLeadOnCanvasCommand.CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;

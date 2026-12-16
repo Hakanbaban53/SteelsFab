@@ -1,0 +1,520 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Media.Imaging;
+using Avalonia.Styling;
+using SteelsCAM.Appearance;
+using SteelsCAM.CadCam.Command;
+using SteelsCAM.Localization;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+
+namespace SteelsCAM.CadCam.DrawingDialogs;
+
+public partial class UcDesktopFolderBrowser : UserControl, IDisposable
+{
+	private static readonly object FolderPlaceholderTag = new();
+	private static readonly StringComparison PathComparison = OperatingSystem.IsWindows()
+		? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+
+	public delegate void delSelectedItemChanged();
+	public delegate void DelegateOnFileExplorerSelectionChanged();
+
+	private TreeViewItem drives;
+	private CancellationTokenSource previewCancellation;
+	private List<IDrawObject> drawingObjects;
+	private List<IDrawObject> previewShapes;
+	private string previewFile;
+	private bool mIsZoomIn;
+	private bool selectingFolder;
+
+	public delSelectedItemChanged SelectedItemChanged;
+	public event DelegateOnFileExplorerSelectionChanged OnFileExplorerSelectionChanged;
+	internal event Action CancelRequested;
+	internal Func<string, bool> OpenPath { get; set; }
+
+	public string SelectedImagePath { get; private set; }
+	public UcFileExplorer FileExplorer => wpfFileExplorer;
+	public bool ShowFileExplorer { get; set; } = true;
+	public bool ShowPreview { get; set; } = true;
+	public bool AllowFolderOperations { get; set; }
+	public bool AllowFolderDeletion { get; set; } = true;
+	internal Task PreviewCompletion { get; private set; } = Task.CompletedTask;
+	internal bool PreviewHasDrawing => drawingObjects?.Count > 0;
+
+	public UcDesktopFolderBrowser()
+	{
+		InitializeComponent();
+		DialogHelper.ApplyLocalizedResources(this, "ucdesktopfolderbrowser");
+		RefreshTheme(this, EventArgs.Empty);
+		SetDefaultDirectory();
+		MainTreeView.SelectionChanged += foldersItem_SelectedItemChanged;
+		MainTreeView.TextInput += MainTreeView_TextInput;
+		wpfFileExplorer.OnSelectionChanged += wpfFileExplorer_OnSelectionChanged;
+		AddHandler(KeyDownEvent, HandleDialogKeys, RoutingStrategies.Tunnel);
+		Unloaded += (_, _) => AppTheme.Changed -= RefreshTheme;
+	}
+
+	private void UserControlBase_Loaded(object sender, RoutedEventArgs e)
+	{
+		AppTheme.Changed -= RefreshTheme;
+		AppTheme.Changed += RefreshTheme;
+		RefreshTheme(this, EventArgs.Empty);
+		if (!ShowFileExplorer)
+		{
+			gridContainer.ColumnDefinitions[1].Width = new GridLength(0);
+			filePane.IsVisible = false;
+		}
+		if (!ShowPreview)
+		{
+			gridContainer.ColumnDefinitions[2].Width = new GridLength(0);
+			previewPane.IsVisible = false;
+		}
+		gridSplitter.IsVisible = ShowFileExplorer || ShowPreview;
+		spFolderOperation.IsVisible = AllowFolderOperations;
+		btnDeleteFolder.IsVisible = AllowFolderDeletion;
+	}
+
+	private void RefreshTheme(object sender, EventArgs args)
+	{
+		themeScope.RequestedThemeVariant = AppTheme.IsDark ? ThemeVariant.Dark : ThemeVariant.Light;
+		DialogHelper.ApplyThemeResources(this);
+		RenderDrawingPreview();
+	}
+
+	public void SetSelectionMode(SelectionMode mode) => wpfFileExplorer.SetSelectionMode(mode);
+
+	internal void FocusPath() => txtPathInfo.Focus();
+
+	private static string FolderText(string key) => LocalizedText.Get("Wpf.ucdesktopfolderbrowser." + key);
+
+	private void SetDefaultDirectory()
+	{
+		MainTreeView.Items.Clear();
+		var desktopPath = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+		if (!Directory.Exists(desktopPath))
+			desktopPath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+
+		var desktop = CreateFolderNode(LocalizedText.Get("Common.Desktop"), desktopPath);
+		MainTreeView.Items.Add(desktop);
+		ExpandFolder(desktop);
+		drives = CreateFolderNode(FolderText("Computer"), null, "diskdrive");
+		desktop.Items.Insert(0, drives);
+		foreach (var root in Directory.GetLogicalDrives())
+			drives.Items.Add(CreateFolderNode(root, root, "diskdrive"));
+		desktop.IsExpanded = true;
+		if (SelectedImagePath == null)
+			SetSelectedDirectory(desktopPath);
+	}
+
+	private TreeViewItem CreateFolderNode(string label, string path, string icon = "folder")
+	{
+		var header = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 5 };
+		var image = new AvaloniaCommandIcon { IconName = icon, Width = 16, Height = 16 };
+		image[!AvaloniaCommandIcon.ForegroundProperty] = new Avalonia.Markup.Xaml.MarkupExtensions.DynamicResourceExtension("ThemeMuted");
+		header.Children.Add(image);
+		header.Children.Add(new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center });
+
+		var node = new TreeViewItem { Header = header, Tag = path };
+		Avalonia.Automation.AutomationProperties.SetName(node, label);
+		if (!string.IsNullOrEmpty(path))
+		{
+			node.Items.Add(new TreeViewItem { Tag = FolderPlaceholderTag, IsEnabled = false });
+			node.Expanded += folder_Expanded;
+			node.ContextRequested += Folder_ContextRequested;
+		}
+		return node;
+	}
+
+	private void folder_Expanded(object sender, RoutedEventArgs e)
+	{
+		if (ReferenceEquals(e.Source, sender))
+			ExpandFolder((TreeViewItem)sender);
+	}
+
+	private void ExpandFolder(TreeViewItem node)
+	{
+		if (node.Items.Count != 1 || node.Items[0] is not TreeViewItem placeholder
+			|| !ReferenceEquals(placeholder.Tag, FolderPlaceholderTag) || node.Tag is not string path)
+			return;
+
+		node.Items.Clear();
+		try
+		{
+			var folders = new DirectoryInfo(path).EnumerateDirectories()
+				.Where(folder => (folder.Attributes & (FileAttributes.Hidden | FileAttributes.System)) == 0)
+				.Select(folder => (folder.Name, folder.FullName)).ToList();
+			if (OperatingSystem.IsWindows())
+			{
+				foreach (var link in Directory.EnumerateFiles(path, "*.lnk"))
+				{
+					string target = ShortCutUtilExtended.smethod_0(link);
+					if (Directory.Exists(target))
+						folders.Add((Path.GetFileNameWithoutExtension(link), target));
+				}
+			}
+			foreach (var folder in folders.OrderBy(folder => folder.Name, StringComparer.CurrentCultureIgnoreCase))
+				node.Items.Add(CreateFolderNode(folder.Name, folder.FullName));
+		}
+		catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+		{
+			ExceptionHelper.LogError(error);
+		}
+	}
+
+	private void foldersItem_SelectedItemChanged(object sender, SelectionChangedEventArgs e)
+	{
+		if (!selectingFolder && MainTreeView.SelectedItem is TreeViewItem { Tag: string path } && Directory.Exists(path))
+			SetSelectedDirectory(path);
+	}
+
+	private void ExpandFolderOnTextChanged(string path)
+	{
+		var root = Path.GetPathRoot(path);
+		var node = FindChildByPath(drives, root);
+		if (node == null)
+		{
+			node = CreateFolderNode(root, root, "diskdrive");
+			drives.Items.Add(node);
+		}
+		drives.IsExpanded = true;
+		string childPath = root;
+		foreach (string segment in Path.GetRelativePath(root, path).Split(
+			[Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar], StringSplitOptions.RemoveEmptyEntries))
+		{
+			if (segment == ".")
+				break;
+			ExpandFolder(node);
+			node.IsExpanded = true;
+			childPath = Path.Combine(childPath, segment);
+			var child = FindChildByPath(node, childPath);
+			if (child == null)
+			{
+				child = CreateFolderNode(segment, childPath);
+				node.Items.Add(child);
+			}
+			node = child;
+		}
+		selectingFolder = true;
+		try
+		{
+			MainTreeView.SelectedItem = node;
+			node.BringIntoView();
+		}
+		finally
+		{
+			selectingFolder = false;
+		}
+	}
+
+	private static TreeViewItem FindChildByPath(TreeViewItem parent, string path) =>
+		parent.Items.OfType<TreeViewItem>().FirstOrDefault(item => item.Tag is string candidate &&
+			string.Equals(Path.TrimEndingDirectorySeparator(candidate), Path.TrimEndingDirectorySeparator(path), PathComparison));
+
+	private void MainTreeView_TextInput(object sender, TextInputEventArgs e)
+	{
+		if (string.IsNullOrEmpty(e.Text))
+			return;
+
+		var visibleNodes = GetExpandedNodes(MainTreeView.Items.OfType<TreeViewItem>()).ToList();
+		var start = visibleNodes.IndexOf(MainTreeView.SelectedItem as TreeViewItem) + 1;
+		var match = visibleNodes.Skip(start).Concat(visibleNodes.Take(start)).FirstOrDefault(node =>
+			Avalonia.Automation.AutomationProperties.GetName(node)?.StartsWith(e.Text, StringComparison.CurrentCultureIgnoreCase) == true);
+		if (match != null)
+		{
+			MainTreeView.SelectedItem = match;
+			match.BringIntoView();
+			e.Handled = true;
+		}
+	}
+
+	private static IEnumerable<TreeViewItem> GetExpandedNodes(IEnumerable<TreeViewItem> nodes)
+	{
+		foreach (var node in nodes)
+		{
+			yield return node;
+			if (node.IsExpanded)
+				foreach (var child in GetExpandedNodes(node.Items.OfType<TreeViewItem>()))
+					yield return child;
+		}
+	}
+
+	private void HandleDialogKeys(object sender, KeyEventArgs e)
+	{
+		if (e.Key == Key.Escape && !txtPathInfo.IsDropDownOpen && CancelRequested != null)
+		{
+			CancelRequested();
+			e.Handled = true;
+		}
+	}
+
+	public void txtPathInfo_KeyUp(object sender, KeyEventArgs e)
+	{
+		if (e.Key != Key.Enter || !txtPathInfo.IsKeyboardFocusWithin)
+			return;
+
+		if (OpenPath?.Invoke(txtPathInfo.Text?.Trim()) == true)
+		{
+			e.Handled = true;
+			return;
+		}
+		if (TryGetCurrentDirectory(out string path))
+		{
+			SetSelectedFilePath(path);
+			MainTreeView.Focus();
+		}
+		e.Handled = true;
+	}
+
+	public void SetSelectedFilePath(string path)
+	{
+		txtPathInfo.Text = path;
+		SetFilePath();
+	}
+
+	public void SetFilePath()
+	{
+		string path = txtPathInfo.Text?.Trim();
+		if (Directory.Exists(path))
+		{
+			path = Path.GetFullPath(path);
+			ExpandFolderOnTextChanged(path);
+			SetSelectedDirectory(path);
+		}
+	}
+
+	private void SetSelectedDirectory(string path)
+	{
+		bool changed = !string.Equals(path, SelectedImagePath, PathComparison);
+		SelectedImagePath = path;
+		txtPathInfo.IsDropDownOpen = false;
+		if (!string.Equals(txtPathInfo.Text, path, PathComparison))
+			txtPathInfo.Text = path;
+		if (changed)
+			SelectedItemChanged?.Invoke();
+	}
+
+	internal bool TryGetCurrentDirectory(out string path)
+	{
+		path = txtPathInfo.Text?.Trim();
+		if (Directory.Exists(path))
+		{
+			path = Path.GetFullPath(path);
+			return true;
+		}
+		ShowMessage(CommonFunction.GetUIMessage("INVALID_DIRECTORY_PATH"),
+			CommonFunction.GetUIMessage("DIRECTORY_PATH_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
+		txtPathInfo.Focus();
+		return false;
+	}
+
+	private void btnNewFolder_Click(object sender, RoutedEventArgs e)
+	{
+		if (!TryGetCurrentDirectory(out string directory))
+			return;
+
+		var folderName = new GetFolderName();
+		var owner = TopLevel.GetTopLevel(this) as Window;
+		while ((folderName = DialogHelper.GetDialogInputV2(folderName, bool_0: false, CommonFunction.GetUIMessage("FOLDER_NAME"), owner)) != null)
+		{
+			string name = folderName.FolderName;
+			if (string.IsNullOrWhiteSpace(name) || name.Trim() is "." or ".." || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+			{
+				ShowMessage(CommonFunction.GetUIMessage("FOLDER_CONTAINS_INVALID_CHARACTERS"),
+					CommonFunction.GetUIMessage("INVALID"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
+				continue;
+			}
+			string path = Path.Combine(directory, name);
+			if (RunFolderOperation(() => Directory.CreateDirectory(path)))
+			{
+				SetDefaultDirectory();
+				SetSelectedFilePath(path);
+			}
+			return;
+		}
+	}
+
+	private void btnDeleteFolder_Click(object sender, RoutedEventArgs e)
+	{
+		if (!AllowFolderDeletion || !TryGetCurrentDirectory(out string directory) || Directory.GetParent(directory) is not { } parent)
+			return;
+
+		var answer = ShowMessage(
+			CommonFunction.GetUIMessage("DO_YOU_WANT_TO_DELETE_SELECTED_FOLDER") + Environment.NewLine + directory,
+			CommonFunction.GetUIMessage("DELETE_FOLDER"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+		if (answer != MessageBoxResult.Yes || !RunFolderOperation(() => Directory.Delete(directory, recursive: true)))
+			return;
+
+		SetDefaultDirectory();
+		SetSelectedFilePath(parent.FullName);
+		Configuration configuration = Configuration.GetConfiguration();
+		configuration.OpenFileDialogFolderPath = SelectedImagePath;
+		Configuration.Save(configuration);
+		Configuration.ReadAndUpdateLastJobConfig();
+	}
+
+	private bool RunFolderOperation(Action operation)
+	{
+		try
+		{
+			operation();
+			return true;
+		}
+		catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException)
+		{
+			ExceptionHelper.LogError(error);
+			ShowMessage(CommonFunction.GetUIMessage("FOLDER_ACCESS_DENIED"),
+				CommonFunction.GetUIMessage("ACCESS_DENIED"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
+			return false;
+		}
+	}
+
+	private MessageBoxResult ShowMessage(string text, string title, MessageBoxButtons buttons, MessageBoxIcon icon) =>
+		DialogHelper.ShowMessage(TopLevel.GetTopLevel(this) as Window, text, title, buttons, icon);
+
+	private void Folder_ContextRequested(object sender, ContextRequestedEventArgs e)
+	{
+		if (!AllowFolderOperations || sender is not TreeViewItem { Tag: string path } node || !Directory.Exists(path))
+			return;
+
+		MainTreeView.SelectedItem = node;
+		var menu = new ContextMenu();
+		var create = new MenuItem { Header = FolderText("NewFolder") };
+		create.Click += btnNewFolder_Click;
+		menu.Items.Add(create);
+		if (AllowFolderDeletion)
+		{
+			var delete = new MenuItem { Header = FolderText("DeleteFolder") };
+			delete.Click += btnDeleteFolder_Click;
+			menu.Items.Add(delete);
+		}
+		menu.Open(node);
+		e.Handled = true;
+	}
+
+	private void wpfFileExplorer_OnSelectionChanged()
+	{
+		if (ShowPreview)
+			PreviewCompletion = SetImagePreview(wpfFileExplorer.SelectedFilePath, mIsZoomIn);
+		OnFileExplorerSelectionChanged?.Invoke();
+	}
+
+	private async Task SetImagePreview(string filePath, bool zoomIn)
+	{
+		CancelTask();
+		drawingObjects = null;
+		previewShapes = null;
+		previewFile = null;
+		UpdateBitmap(null);
+		if (!File.Exists(filePath))
+			return;
+
+		string extension = Path.GetExtension(filePath);
+		bool isImage = Class1276.smethod_0(extension);
+		if (!isImage && extension.ToLowerInvariant() is not (".dxf" or ".mpg" or ".nc" or ".cca")
+			&& !string.Equals(extension, CommonResources.Properties.Resources.PIPE_FILE_EXT, StringComparison.OrdinalIgnoreCase))
+			return;
+
+		var source = new CancellationTokenSource();
+		previewCancellation = source;
+		var token = source.Token;
+		busyIndicator.IsVisible = true;
+		previewContent.IsVisible = false;
+		btnEnlarge.Content = FolderText(zoomIn ? "ZoomOut" : "ZoomIn");
+		try
+		{
+			if (isImage)
+			{
+				UpdateBitmap(new Bitmap(filePath));
+			}
+			else
+			{
+				var shapes = await Task.Run(() =>
+				{
+					var culture = new CultureManager();
+					culture.SetCultureToEnUS();
+					try { return Class2453.smethod_1(filePath, token).Open(filePath); }
+					finally { culture.ResetCulture(); }
+				}, token);
+				if (token.IsCancellationRequested)
+					return;
+
+				drawingObjects = shapes;
+				previewShapes = zoomIn ? shapes?.Where(shape => shape.ObjectType is not
+					(CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension)).ToList()
+					: shapes;
+			}
+			previewFile = filePath;
+		}
+		catch (OperationCanceledException) when (token.IsCancellationRequested)
+		{
+		}
+		catch (Exception error)
+		{
+			ExceptionHelper.LogError(error);
+		}
+		finally
+		{
+			if (ReferenceEquals(source, previewCancellation))
+			{
+				previewCancellation = null;
+				busyIndicator.IsVisible = false;
+				previewContent.IsVisible = true;
+				RenderDrawingPreview();
+			}
+			source.Dispose();
+		}
+	}
+
+	private void RenderDrawingPreview()
+	{
+		if (previewShapes?.Count > 0 && previewViewport.Bounds is { Width: >= 1, Height: >= 1 } bounds)
+			UpdateBitmap(CanvasObjectDrawing.RenderPreview(previewShapes, (int)bounds.Width, (int)bounds.Height, default, screen: true));
+	}
+
+	private void PreviewSizeChanged(object sender, SizeChangedEventArgs e) => RenderDrawingPreview();
+
+	private void UpdateBitmap(Bitmap bitmap)
+	{
+		var previous = imgPreview.Source as Bitmap;
+		imgPreview.Source = bitmap;
+		tbNoDataMessage.IsVisible = bitmap == null;
+		previous?.Dispose();
+	}
+
+	private void btnEnlarge_Click(object sender, RoutedEventArgs e)
+	{
+		mIsZoomIn = !mIsZoomIn;
+		PreviewCompletion = SetImagePreview(wpfFileExplorer.SelectedFilePath, mIsZoomIn);
+	}
+
+	public List<IDrawObject> GetDrawingObjects(string selectedFile) =>
+		string.Equals(selectedFile, previewFile, PathComparison) ? previewShapes : null;
+
+	public void CancelTask()
+	{
+		var source = previewCancellation;
+		previewCancellation = null;
+		source?.Cancel();
+		busyIndicator.IsVisible = false;
+		previewContent.IsVisible = true;
+	}
+
+	public void Dispose()
+	{
+		AppTheme.Changed -= RefreshTheme;
+		CancelTask();
+		UpdateBitmap(null);
+		drawingObjects = null;
+		previewShapes = null;
+		previewFile = null;
+	}
+}

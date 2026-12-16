@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base:UcDrawingPropertyInputControlBase x:Class="SteelsCAM.CadCam.DrawingDialogs.UcArcPropertyInputControl"
+    xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:base="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base"
+    xmlns:input="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
+    xmlns:converters="using:SteelsCAM.CadCam.Converters"
+    xmlns:icons="using:SteelsCAM.Appearance"
+    x:CompileBindings="False" Loaded="UcDrawingInputControlBase_Loaded">
+  <UserControl.Resources>
+    <converters:RoundDoubleToThreePrecisionConverter x:Key="roundToPrecisionConverter" />
+  </UserControl.Resources>
+  <Border Classes="drawing-input-border">
+    <Grid Margin="3">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource StartPoint}" Classes="drawing-input-label" IsVisible="{Binding #txtStartPointX.IsVisible}" />
+      <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtStartPointX" Grid.Row="0" Grid.Column="1" TextAlignment="Left" IsEnabled="False" Text="{Binding Path=InputParameter.Xs, Mode=OneWay, Converter={StaticResource roundToPrecisionConverter}}" />
+      <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtStartPointY" Grid.Row="0" Grid.Column="2" TextAlignment="Left" IsEnabled="False" Text="{Binding Path=InputParameter.Ys, Mode=OneWay, Converter={StaticResource roundToPrecisionConverter}}" />
+      <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource EndPoint}" Classes="drawing-input-label" IsVisible="{Binding #txtEndPointX.IsVisible}" />
+      <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtEndPointX" Grid.Row="1" Grid.Column="1" TextAlignment="Left" IsEnabled="False" Text="{Binding Path=InputParameter.Xe, Mode=OneWay, Converter={StaticResource roundToPrecisionConverter}}" />
+      <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtEndPointY" Grid.Row="1" Grid.Column="2" TextAlignment="Left" IsEnabled="False" Text="{Binding Path=InputParameter.Ye, Mode=OneWay, Converter={StaticResource roundToPrecisionConverter}}" />
+      <TextBlock Grid.Row="2" Grid.Column="0" Text="{DynamicResource CenterPoint}" Classes="drawing-input-label" IsVisible="{Binding #txtCenterPointX.IsVisible}" />
+      <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtCenterPointX" Grid.Row="2" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=InputParameter.Xc, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource roundToPrecisionConverter}}" />
+      <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtCenterPointY" Grid.Row="2" Grid.Column="2" TextAlignment="Left" Text="{Binding Path=InputParameter.Yc, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource roundToPrecisionConverter}}" />
+      <TextBlock Grid.Row="3" Grid.Column="0" Text="{DynamicResource StartAngle}" Classes="drawing-input-label" IsVisible="{Binding #txtStartAngle.IsVisible}" />
+      <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtStartAngle" Grid.Row="3" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=InputParameter.StartAngle, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource roundToPrecisionConverter}}" />
+      <TextBlock Grid.Row="4" Grid.Column="0" Text="{DynamicResource EndAngle}" Classes="drawing-input-label" IsVisible="{Binding #txtEndAngle.IsVisible}" />
+      <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtEndAngle" Grid.Row="4" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=InputParameter.EndAngle, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource roundToPrecisionConverter}}" />
+      <TextBlock Grid.Row="5" Grid.Column="0" Text="{DynamicResource Radius}" Classes="drawing-input-label" IsVisible="{Binding #txtRadius.IsVisible}" />
+      <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtRadius" Grid.Row="5" Grid.Column="1" TextAlignment="Left" IsInputNonZeroPositiveOnly="True" Text="{Binding Path=InputParameter.Radius, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource roundToPrecisionConverter}}" />
+      <input:UcButtonsControl x:Name="ucButtonsControl" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="3" Margin="0 5 0 0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+    </Grid>
+  </Border>
+</base:UcDrawingPropertyInputControlBase>

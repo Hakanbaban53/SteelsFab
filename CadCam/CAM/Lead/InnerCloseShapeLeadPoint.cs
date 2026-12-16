@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using ProtoBuf;
 
@@ -968,7 +968,7 @@ public class InnerCloseShapeLeadPoint : CloseShapeLeadPoint
 		}
 	}
 
-	public override void DeleteLead(WPFCamCanvas camCanvas, bool deleteLeadIn, int childLeadPointIndex)
+	public override void DeleteLead(CamCanvas camCanvas, bool deleteLeadIn, int childLeadPointIndex)
 	{
 		ToolPath toolPath = camCanvas.ToolPath;
 		if (deleteLeadIn)

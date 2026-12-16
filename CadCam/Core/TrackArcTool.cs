@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using ProtoBuf;
 
@@ -27,7 +27,7 @@ public partial class TrackArcTool : ArcTool
 		return smethod_0(CommonEnums.TrackingTypes.ExtentionTracking, arcParameter_0, bool_0: false, bool_1: true);
 	}
 
-	public override void DrawDx(RenderTargetD2D target, ICanvas canvas) =>
+	public override void DrawDx(CanvasRenderTarget target, ICanvas canvas) =>
 		DrawTracking(canvas, () => Display.DrawTrackingPath(target, CanvasContour.DescribeArc(ArcParam).CreateGeometry(),
 			CommonEnums.eDrawingColorType.TrackLineColor));
 
@@ -41,9 +41,9 @@ public partial class TrackArcTool : ArcTool
 		{
 			return null;
 		}
-		if (snapPointMode == CommonEnums.SnapPointMode.Calculative && canvas is WPFCadCanvas)
+		if (snapPointMode == CommonEnums.SnapPointMode.Calculative && canvas is CadCanvas)
 		{
-			if (!(canvas is WPFCadCanvas wPFCadCanvas))
+			if (!(canvas is CadCanvas wPFCadCanvas))
 			{
 				return null;
 			}
@@ -115,7 +115,7 @@ public partial class TrackArcTool : ArcTool
 
 		IsVisibleOnCanvas = false;
 		SetMouseHover(isTrue: false);
-		var wPFCadCanvas = canvas as WPFCadCanvas;
+		var wPFCadCanvas = canvas as CadCanvas;
 		if (!method_2(wPFCadCanvas))
 		{
 			return;
@@ -163,7 +163,7 @@ public partial class TrackArcTool : ArcTool
 		IsVisibleOnCanvas = true;
 	}
 
-	private bool method_2(WPFCadCanvas wpfcadCanvas_0)
+	private bool method_2(CadCanvas wpfcadCanvas_0)
 	{
 		if (wpfcadCanvas_0 == null)
 		{

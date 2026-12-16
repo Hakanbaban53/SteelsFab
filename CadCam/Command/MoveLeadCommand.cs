@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -118,7 +118,7 @@ public class MoveLeadCommand : BaseCommand
 	private void method_0(UnitPoint unitPoint_1)
 	{
 		bool bool_ = true;
-		WPFCamCanvas wPFCamCanvas = (WPFCamCanvas)CurrentCanvas;
+		CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
 		if (wPFCamCanvas.CurrentShape != CommonEnums.eShape.LeadInLeadOut)
 		{
 			return;
@@ -172,7 +172,7 @@ public class MoveLeadCommand : BaseCommand
 	private void method_1(UnitPoint unitPoint_1)
 	{
 		bool bool_ = true;
-		WPFCamCanvas wPFCamCanvas = (WPFCamCanvas)CurrentCanvas;
+		CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
 		if (wPFCamCanvas.CurrentShape != CommonEnums.eShape.LeadInLeadOut)
 		{
 			return;
@@ -232,12 +232,12 @@ public class MoveLeadCommand : BaseCommand
 		CAxisHelper.ShowInvalidCAxisWarningMessage(wPFCamCanvas);
 	}
 
-	private bool method_2(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, IDrawObject idrawObject_0, UnitPoint unitPoint_1, bool bool_3, ref bool bool_4)
+	private bool method_2(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, IDrawObject idrawObject_0, UnitPoint unitPoint_1, bool bool_3, ref bool bool_4)
 	{
 		return LeadHelper.MoveLeadPointManually(idrawObject_0, camshapeTool_0, unitPoint_1, wpfcamCanvas_0, bool_3, ref bool_4);
 	}
 
-	private void method_3(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, IDrawObject idrawObject_0, UnitPoint unitPoint_1, bool bool_3)
+	private void method_3(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, IDrawObject idrawObject_0, UnitPoint unitPoint_1, bool bool_3)
 	{
 		Configuration configuration = Configuration.GetConfiguration();
 		ToolPath toolPath = wpfcamCanvas_0.ToolPath;
@@ -386,7 +386,7 @@ public class MoveLeadCommand : BaseCommand
 		ShapeHelper.smethod_79(list);
 	}
 
-	private void method_4(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, IDrawObject idrawObject_0, UnitPoint unitPoint_1, bool bool_3, bool bool_4)
+	private void method_4(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, IDrawObject idrawObject_0, UnitPoint unitPoint_1, bool bool_3, bool bool_4)
 	{
 		Configuration configuration = Configuration.GetConfiguration();
 		ToolPath toolPath = wpfcamCanvas_0.ToolPath;
@@ -577,7 +577,7 @@ public class MoveLeadCommand : BaseCommand
 		}
 	}
 
-	private void method_5(WPFCamCanvas wpfcamCanvas_0, List<AutoOrderedCommonCutCloseShapeLeadPoint> list_0, CAMShapeTool camshapeTool_0, IDrawObject idrawObject_0, UnitPoint unitPoint_1, LeadPointValidityInput leadPointValidityInput_0, bool bool_3)
+	private void method_5(CamCanvas wpfcamCanvas_0, List<AutoOrderedCommonCutCloseShapeLeadPoint> list_0, CAMShapeTool camshapeTool_0, IDrawObject idrawObject_0, UnitPoint unitPoint_1, LeadPointValidityInput leadPointValidityInput_0, bool bool_3)
 	{
 		Configuration configurationSettings = wpfcamCanvas_0.ConfigurationSettings;
 		camshapeTool_0.UpdateMeasurementsAndLocation();
@@ -746,7 +746,7 @@ public class MoveLeadCommand : BaseCommand
 		}
 	}
 
-	private void method_6(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, IDrawObject idrawObject_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6, double double_0, LeadPointValidityInput leadPointValidityInput_0, bool bool_3)
+	private void method_6(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, IDrawObject idrawObject_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6, double double_0, LeadPointValidityInput leadPointValidityInput_0, bool bool_3)
 	{
 		ToolPath toolPath = wpfcamCanvas_0.ToolPath;
 		List<CloseShapeTool> list = null;
@@ -789,7 +789,7 @@ public class MoveLeadCommand : BaseCommand
 		ShapeHelper.smethod_79(list);
 	}
 
-	private void method_7(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, List<CloseShapeTool> list_0, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_1, bool bool_3, bool bool_4 = true)
+	private void method_7(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, List<CloseShapeTool> list_0, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_1, bool bool_3, bool bool_4 = true)
 	{
 		CloseShapeTool closeShapeTool = closeShapeTool_0;
 		if (closeShapeTool == null)

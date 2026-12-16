@@ -134,7 +134,7 @@ public class MirrorCadCommand : BaseCommand
 			list_1.Add(item.Clone());
 		}
 		List<IDrawObject> list_ = list_1.Where((IDrawObject idrawObject_0) => string.IsNullOrEmpty(idrawObject_0.MarkingGroupId)).ToList();
-		WPFCommandHelper.HandleFlipForCAD(list_, eFlipType_0);
+		CanvasCommandHelper.HandleFlipForCAD(list_, eFlipType_0);
 		method_1();
 		bool_4 = DimensionUpdateHelper.IsAnyDimensionExistOnCanvas(CurrentCanvas);
 		if (bool_4)
@@ -164,10 +164,10 @@ public class MirrorCadCommand : BaseCommand
 			if (!list.IsNullOrEmpty())
 			{
 				List<IDrawObject> list_ = list.CloneWithSameId();
-				WPFCommandHelper.HandleFlipForCAD(list_, eFlipType_0, boundingRectangle);
+				CanvasCommandHelper.HandleFlipForCAD(list_, eFlipType_0, boundingRectangle);
 				RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(list);
 				UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle2);
-				WPFCommandHelper.HandleFlipForCADV2(list, unitPoint);
+				CanvasCommandHelper.HandleFlipForCADV2(list, unitPoint);
 				RectangleF boundingRectangle3 = RectangleHelper.GetBoundingRectangle(list_);
 				UnitPoint unitPoint2 = RectangleHelper.RectangleCenterPoint(boundingRectangle3);
 				UnitPoint unitPoint_0 = unitPoint2 - unitPoint;
@@ -194,7 +194,7 @@ public class MirrorCadCommand : BaseCommand
 			}
 			if (CurrentCanvas.CanDrawStraight)
 			{
-				MousePoint = WPFCommandHelper.GetAngleSnapPoints(GuideLine.LineParam.StartPoint, MousePoint);
+				MousePoint = CanvasCommandHelper.GetAngleSnapPoints(GuideLine.LineParam.StartPoint, MousePoint);
 			}
 			UpdateGuideLine(bool_3: false, MousePoint);
 			double angle = GuideLine.LineParam.Angle;

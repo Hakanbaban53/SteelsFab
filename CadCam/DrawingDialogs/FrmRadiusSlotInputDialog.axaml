@@ -1,0 +1,52 @@
+<Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmRadiusSlotInputDialog"
+        xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:base="using:SteelsCAM.CadCam.DrawingDialogs.Base"
+        Opened="WindowBase_Loaded" KeyDown="Window_KeyDown" WindowStartupLocation="CenterScreen"
+        CanResize="False" Title="{DynamicResource Title}" ShowInTaskbar="False" SizeToContent="WidthAndHeight"
+        x:CompileBindings="False"
+        Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
+  <Border Margin="7" CornerRadius="5" BorderBrush="{DynamicResource ThemeBorder}" Grid.Row="2" BorderThickness="1">
+    <Grid Margin="5">
+      <Grid.RowDefinitions>
+        <RowDefinition />
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Image Grid.Row="0" Grid.Column="0" Margin="5" Source="avares://SteelsCAM.CadCam/Assets/radiusslot.png" Height="380" Width="530" />
+      <Border BorderBrush="{DynamicResource ThemeBorder}" Grid.Row="0" Grid.Column="1" Margin="5" BorderThickness="1 0 0 0" />
+      <Grid Grid.Row="0" Grid.Column="2" Margin="5" VerticalAlignment="Top" HorizontalAlignment="Stretch">
+        <Grid.RowDefinitions>
+          <RowDefinition />
+          <RowDefinition />
+          <RowDefinition />
+          <RowDefinition />
+          <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition />
+          <ColumnDefinition />
+          <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Row="0" Grid.Column="0" Padding="5" Text="{DynamicResource OuterRadius}" HorizontalAlignment="Left" VerticalAlignment="Center" TextWrapping="Wrap" />
+        <TextBlock Grid.Row="0" Grid.Column="1" Padding="5" Text=" (R1):" HorizontalAlignment="Left" VerticalAlignment="Center" TextWrapping="Wrap" />
+        <base:PropertyInputBox Classes="application-dialog" x:Name="txtOuterRadius" Grid.Row="0" Grid.Column="2" AllowNegative="False" DefaultToOne="True" HorizontalAlignment="Left" VerticalAlignment="Center" Width="100" Text="{Binding OuterRadius, Mode=OneWay}" />
+        <TextBlock Grid.Row="1" Grid.Column="0" Padding="5" Text="{DynamicResource InnerRadius}" HorizontalAlignment="Left" VerticalAlignment="Center" TextWrapping="Wrap" />
+        <TextBlock Grid.Row="1" Grid.Column="1" Padding="5" Text=" (R2):" HorizontalAlignment="Left" VerticalAlignment="Center" TextWrapping="Wrap" />
+        <base:PropertyInputBox Classes="application-dialog" x:Name="txtInnerRadius" Grid.Row="1" Grid.Column="2" AllowNegative="False" DefaultToOne="True" HorizontalAlignment="Left" VerticalAlignment="Center" Width="100" Text="{Binding InnerRadius, Mode=OneWay}" />
+        <TextBlock Grid.Row="2" Grid.Column="0" Padding="5" Text="{DynamicResource StartAngle}" HorizontalAlignment="Left" VerticalAlignment="Center" TextWrapping="Wrap" />
+        <TextBlock Grid.Row="2" Grid.Column="1" Padding="5" Text=" (SA):" HorizontalAlignment="Left" VerticalAlignment="Center" TextWrapping="Wrap" />
+        <base:PropertyInputBox Classes="application-dialog" x:Name="txtStartAngle" Grid.Row="2" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Center" Width="100" Text="{Binding StartAngle, Mode=OneWay}" />
+        <TextBlock Grid.Row="3" Grid.Column="0" Padding="5" Text="{DynamicResource EndAngle}" HorizontalAlignment="Left" VerticalAlignment="Center" TextWrapping="Wrap" />
+        <TextBlock Grid.Row="3" Grid.Column="1" Padding="5" Text=" (EA):" HorizontalAlignment="Left" VerticalAlignment="Center" TextWrapping="Wrap" />
+        <base:PropertyInputBox Classes="application-dialog" x:Name="txtEndAngle" Grid.Row="3" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Center" Width="100" Text="{Binding EndAngle, Mode=OneWay}" />
+        <StackPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3" Margin="5" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Stretch">
+          <Button Classes="application-dialog" Name="btnYes" HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="70" Content="{DynamicResource Apply}" IsDefault="True" Margin="5" Click="btnYes_Click" />
+          <Button Classes="application-dialog" Name="btnNo" HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="70" Click="btnNo_Click" Content="{DynamicResource Cancel}" Margin="5" />
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

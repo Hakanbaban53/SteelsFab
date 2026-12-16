@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -380,7 +380,7 @@ public class CommonCutLeadPatternSelectionHelper
 	private static List<IDrawObject> list_1;
 
 	[CompilerGenerated]
-	private static WPFCommonCanvas wpfcommonCanvas_0;
+	private static CommonCanvas wpfcommonCanvas_0;
 
 	[CompilerGenerated]
 	private static UnitPoint unitPoint_0;
@@ -462,7 +462,7 @@ public class CommonCutLeadPatternSelectionHelper
 		}
 	}
 
-	private static WPFCommonCanvas mCurrentCanvas
+	private static CommonCanvas mCurrentCanvas
 	{
 		[CompilerGenerated]
 		get
@@ -588,7 +588,7 @@ public class CommonCutLeadPatternSelectionHelper
 		}
 	}
 
-	public static bool Initialize(WPFCommonCanvas wpfcommonCanvas_1, List<IDrawObject> list_6, UnitPoint unitPoint_1)
+	public static bool Initialize(CommonCanvas wpfcommonCanvas_1, List<IDrawObject> list_6, UnitPoint unitPoint_1)
 	{
 		if (list_6 != null && list_6.Count != 0)
 		{
@@ -694,7 +694,7 @@ public class CommonCutLeadPatternSelectionHelper
 		guid_0 = Guid.NewGuid();
 	}
 
-	public static bool GenerateLead(CAMShapeTool camshapeTool_0, WPFCamCanvas wpfcamCanvas_0)
+	public static bool GenerateLead(CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0)
 	{
 		CommonCutLeadDetail commonCutLeadDetail = CommonCutLeadDetailList.Where((CommonCutLeadDetail commonCutLeadDetail_0) => commonCutLeadDetail_0.CommonCutGroupId == camshapeTool_0.CommoncutGroupId).FirstOrDefault();
 		if (commonCutLeadDetail == null)
@@ -776,13 +776,13 @@ public class CommonCutLeadPatternSelectionHelper
 		CommonCutLeadDetailList.Clear();
 	}
 
-	public static void ClearCommonCutPattern(WPFCommonCanvas wpfcommonCanvas_1)
+	public static void ClearCommonCutPattern(CommonCanvas wpfcommonCanvas_1)
 	{
 		CommonCutLeadDetailList.Clear();
 		GuideTool.RemoveGuideFromCanvas(wpfcommonCanvas_1, CommonEnums.eShape.CommonCutLeadDirectionGuide);
 	}
 
-	public static void DeleteCommonCutPattern(WPFCommonCanvas wpfcommonCanvas_1, List<CAMShapeTool> list_6)
+	public static void DeleteCommonCutPattern(CommonCanvas wpfcommonCanvas_1, List<CAMShapeTool> list_6)
 	{
 		if (CommonCutLeadDetailList == null || CommonCutLeadDetailList.Count == 0)
 		{
@@ -812,7 +812,7 @@ public class CommonCutLeadPatternSelectionHelper
 		}
 	}
 
-	public static bool IsPatternExist(WPFCommonCanvas wpfcommonCanvas_1, bool bool_0, bool bool_1, bool bool_2)
+	public static bool IsPatternExist(CommonCanvas wpfcommonCanvas_1, bool bool_0, bool bool_1, bool bool_2)
 	{
 		return false;
 	}

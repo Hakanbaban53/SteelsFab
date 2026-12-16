@@ -1,0 +1,74 @@
+using System;
+using System.Collections.Generic;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Media.Imaging;
+using SteelsCAM.DrawingGeometry;
+
+namespace SteelsCAM.CadCam.DrawingDialogs;
+
+public partial class PdfReportSettings : UserControl
+{
+	public PdfReportSettings() => InitializeComponent();
+}
+
+public sealed class ReportPartPreview : Image
+{
+	public static readonly StyledProperty<IDrawObject> DrawingShapeProperty =
+		AvaloniaProperty.Register<ReportPartPreview, IDrawObject>(nameof(DrawingShape));
+
+	public static readonly StyledProperty<List<IDrawObject>> DrawingShapesProperty =
+		AvaloniaProperty.Register<ReportPartPreview, List<IDrawObject>>(nameof(DrawingShapes));
+
+	public List<IDrawObject> DrawingShapes
+	{
+		get => GetValue(DrawingShapesProperty);
+		set => SetValue(DrawingShapesProperty, value);
+	}
+
+	public IDrawObject DrawingShape
+	{
+		get => GetValue(DrawingShapeProperty);
+		set => SetValue(DrawingShapeProperty, value);
+	}
+
+	public ReportPartPreview()
+	{
+		Loaded += (_, _) => RefreshPreview();
+		Unloaded += (_, _) => ReplacePreview(null);
+		ActualThemeVariantChanged += (_, _) => RefreshPreview();
+	}
+
+	protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+	{
+		base.OnPropertyChanged(change);
+		if (change.Property == DrawingShapeProperty || change.Property == DrawingShapesProperty)
+			RefreshPreview();
+	}
+
+	private void RefreshPreview()
+	{
+		if (!IsLoaded)
+			return;
+		try
+		{
+			var shapes = DrawingShapes ?? (DrawingShape is { } shape ? [shape] : null);
+			var bitmap = shapes?.Count > 0
+				? CanvasObjectDrawing.RenderPreview(shapes, (int)Width, (int)Height, screen: true)
+				: null;
+			ReplacePreview(bitmap);
+		}
+		catch (Exception error)
+		{
+			ReplacePreview(null);
+			ExceptionHelper.LogError(error);
+		}
+	}
+
+	private void ReplacePreview(Bitmap bitmap)
+	{
+		var previous = Source as Bitmap;
+		Source = bitmap;
+		previous?.Dispose();
+	}
+}

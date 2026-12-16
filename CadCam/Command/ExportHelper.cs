@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
@@ -260,7 +260,7 @@ public class ExportHelper
 	[CompilerGenerated]
 	private static Func<LeadPoint, bool> func_10;
 
-	public static bool IsValidToExportOld(WPFCamCanvas wpfcamCanvas_0)
+	public static bool IsValidToExportOld(CamCanvas wpfcamCanvas_0)
 	{
 		bool flag = false;
 		foreach (CAMShapeTool item in wpfcamCanvas_0.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>())
@@ -294,7 +294,7 @@ public class ExportHelper
 		return true;
 	}
 
-	public static bool IsValidToExport(WPFCamCanvas wpfcamCanvas_0)
+	public static bool IsValidToExport(CamCanvas wpfcamCanvas_0)
 	{
 		bool flag = false;
 		ToolPath toolPath = wpfcamCanvas_0.ToolPath;

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo;
@@ -16,7 +16,7 @@ public class UndoRedoCommonCut : IUndoRedoBase
 	{
 		public UnitPoint unitPoint_0;
 
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public void method_0(CAMShapeTool camshapeTool_0)
 		{
@@ -27,7 +27,7 @@ public class UndoRedoCommonCut : IUndoRedoBase
 	[CompilerGenerated]
 	private sealed class Class1496
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public UndoRedoCommonCut undoRedoCommonCut_0;
 
@@ -72,7 +72,7 @@ public class UndoRedoCommonCut : IUndoRedoBase
 			UnitPoint unitPoint_0 = default;
 			ref UnitPoint reference = ref unitPoint_0;
 			reference = new UnitPoint(0.0 - _offset.X, 0.0 - _offset.Y);
-			WPFCamCanvas camCanvas = canvas as WPFCamCanvas;
+			CamCanvas camCanvas = canvas as CamCanvas;
 			if (camCanvas != null)
 			{
 				List<CAMShapeTool> list = _drawObjects.OfType<CAMShapeTool>().ToList();
@@ -102,7 +102,7 @@ public class UndoRedoCommonCut : IUndoRedoBase
 	{
 		if (method_1(canvas.DataModel))
 		{
-			WPFCamCanvas camCanvas = canvas as WPFCamCanvas;
+			CamCanvas camCanvas = canvas as CamCanvas;
 			if (camCanvas != null)
 			{
 				List<CAMShapeTool> list = _drawObjects.OfType<CAMShapeTool>().ToList();

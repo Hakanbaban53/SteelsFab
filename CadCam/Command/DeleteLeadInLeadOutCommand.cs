@@ -5,7 +5,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -76,7 +76,7 @@ public class DeleteLeadInLeadOutCommand : BaseCommand
 
 	private void method_0(UnitPoint unitPoint_1)
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		SelectedLeadPoint leadPoint = LeadSelectionHelper.GetLeadPoint(wPFCamCanvas, unitPoint_1);
 		if (leadPoint == null)
 		{
@@ -135,7 +135,7 @@ public class DeleteLeadInLeadOutCommand : BaseCommand
 		wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 	}
 
-	private void method_1(WPFCamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, bool bool_3)
+	private void method_1(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, bool bool_3)
 	{
 		method_7(wpfcamCanvas_0, selectedLeadPoint_0);
 		ToolPath toolPath = wpfcamCanvas_0.ToolPath;
@@ -191,7 +191,7 @@ public class DeleteLeadInLeadOutCommand : BaseCommand
 		return false;
 	}
 
-	private void method_3(WPFCamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, bool bool_3)
+	private void method_3(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, bool bool_3)
 	{
 		ToolPath toolPath = wpfcamCanvas_0.ToolPath;
 		CAMShapeTool camShape = selectedLeadPoint_0.OriginalLeadPoint.CamShape;
@@ -262,7 +262,7 @@ public class DeleteLeadInLeadOutCommand : BaseCommand
 		}
 	}
 
-	private void method_4(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_1, bool bool_3, int int_0, List<int> list_0)
+	private void method_4(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_1, bool bool_3, int int_0, List<int> list_0)
 	{
 		if (autoOrderedCommonCutCloseShapeLeadPoint_0 == null || autoOrderedCommonCutCloseShapeLeadPoint_1 == null || list_0 == null || list_0.Count == 0)
 		{
@@ -318,7 +318,7 @@ public class DeleteLeadInLeadOutCommand : BaseCommand
 		return result;
 	}
 
-	private void method_6(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, List<CloseShapeTool> list_0, SelectedLeadPoint selectedLeadPoint_0)
+	private void method_6(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, List<CloseShapeTool> list_0, SelectedLeadPoint selectedLeadPoint_0)
 	{
 		if (list_0 == null || list_0.Count == 0)
 		{
@@ -343,7 +343,7 @@ public class DeleteLeadInLeadOutCommand : BaseCommand
 		}
 	}
 
-	private void method_7(WPFCamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0)
+	private void method_7(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0)
 	{
 		selectedLeadPoint_0?.OriginalLeadPoint.DeleteLead(wpfcamCanvas_0, !selectedLeadPoint_0.IsLeadOutSelected, selectedLeadPoint_0.ChildLeadPointIndex);
 	}

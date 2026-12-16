@@ -4,8 +4,8 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -14,7 +14,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 	[CompilerGenerated]
 	private sealed class Class2072
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public ModifyLeadOnCanvasCommand modifyLeadOnCanvasCommand_0;
 
@@ -42,7 +42,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 	[CompilerGenerated]
 	private sealed class Class2074
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public LeadPoint leadPoint_0;
 
@@ -203,7 +203,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 	[CompilerGenerated]
 	private sealed class Class2075
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public SelectedLeadPoint selectedLeadPoint_0;
 
@@ -365,7 +365,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 	[CompilerGenerated]
 	private sealed class Class2076
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public SelectedLeadPoint selectedLeadPoint_0;
 
@@ -538,7 +538,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 
 	public override void Cancel()
 	{
-		method_21(CurrentCanvas as WPFCamCanvas, mSelectedLeadPoint, bool_4: true);
+		method_21(CurrentCanvas as CamCanvas, mSelectedLeadPoint, bool_4: true);
 	}
 
 	public override void ShowCommandStatus()
@@ -562,7 +562,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		leadPoint_1 = leadPoint_4.Clone() as LeadPoint;
 	}
 
-	private bool method_1(CloseShapeTool closeShapeTool_0, ref LeadPoint leadPoint_4, bool bool_4, bool bool_5, WPFCamCanvas wpfcamCanvas_0 = null)
+	private bool method_1(CloseShapeTool closeShapeTool_0, ref LeadPoint leadPoint_4, bool bool_4, bool bool_5, CamCanvas wpfcamCanvas_0 = null)
 	{
 		if (!(leadPoint_4 is LastCutCloseShapeLeadPoint) && !(leadPoint_4 is LastCutEdgeLeadPoint))
 		{
@@ -643,7 +643,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 
 	private bool method_3()
 	{
-		if (!(CurrentCanvas is WPFCamCanvas wPFCamCanvas))
+		if (!(CurrentCanvas is CamCanvas wPFCamCanvas))
 		{
 			return false;
 		}
@@ -663,7 +663,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		return true;
 	}
 
-	private bool method_5(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0)
+	private bool method_5(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0)
 	{
 		if (!method_4(toolPath_0))
 		{
@@ -690,7 +690,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		return false;
 	}
 
-	private bool method_6(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, LeadPoint leadPoint_4)
+	private bool method_6(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, LeadPoint leadPoint_4)
 	{
 		if (leadPoint_4.LeadInObject.PointInObject(wpfcamCanvas_0, MousePoint))
 		{
@@ -716,7 +716,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		return false;
 	}
 
-	private bool method_7(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0)
+	private bool method_7(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0)
 	{
 		int num = 0;
 		BevelLeadPoint bevelLeadPoint;
@@ -770,7 +770,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 
 	private void method_9()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		switch (CurrentOperationStatus)
 		{
 		case CommandEnums.CommandStatus.ModifyLeadCommandStartSelection:
@@ -849,7 +849,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 	{
 		if (CurrentOperationStatus == CommandEnums.CommandStatus.ModifyLeadCommandStartEdit)
 		{
-			WPFCamCanvas camCanvas = CurrentCanvas as WPFCamCanvas;
+			CamCanvas camCanvas = CurrentCanvas as CamCanvas;
 			method_11(camCanvas, mSelectedLeadPoint, MousePoint);
 			camCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
 			{
@@ -859,7 +859,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		}
 	}
 
-	private void method_11(WPFCamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_1, UnitPoint unitPoint_2)
+	private void method_11(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_1, UnitPoint unitPoint_2)
 	{
 		if (selectedLeadPoint_1 == null)
 		{
@@ -959,7 +959,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		{
 			return false;
 		}
-		WPFCamCanvas wpfcamCanvas_ = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wpfcamCanvas_ = CurrentCanvas as CamCanvas;
 		if (selectedLeadPoint_1.OriginalLeadPoint is BevelCloseShapeLeadPoint)
 		{
 			BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = leadPoint_4 as BevelCloseShapeLeadPoint;
@@ -1206,7 +1206,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		return flag;
 	}
 
-	private bool method_14(WPFCamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_1, bool bool_4)
+	private bool method_14(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_1, bool bool_4)
 	{
 		bool flag = false;
 		ToolPath toolPath = wpfcamCanvas_0.ToolPath;
@@ -1245,7 +1245,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		return flag;
 	}
 
-	private void method_15(WPFCamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_1, bool bool_4)
+	private void method_15(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_1, bool bool_4)
 	{
 		ToolPath toolPath = wpfcamCanvas_0.ToolPath;
 		CAMShapeTool camShape = selectedLeadPoint_1.OriginalLeadPoint.CamShape;
@@ -1329,7 +1329,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		}
 	}
 
-	internal bool method_16(bool bool_4, int int_2, WPFCamCanvas wpfcamCanvas_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_1, LeadPoint leadPoint_4, AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint_0, List<Tuple<AutoOrderedCommonCutLeadPoint, int>> list_0, ToolPath toolPath_0, List<CAMShapeTool> list_1)
+	internal bool method_16(bool bool_4, int int_2, CamCanvas wpfcamCanvas_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_1, LeadPoint leadPoint_4, AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint_0, List<Tuple<AutoOrderedCommonCutLeadPoint, int>> list_0, ToolPath toolPath_0, List<CAMShapeTool> list_1)
 	{
 		if (autoOrderedCommonCutCloseShapeLeadPoint_1 != null && leadPoint_4 != null && autoOrderedCommonCutLeadPoint_0 != null && list_0 != null)
 		{
@@ -1367,7 +1367,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		return false;
 	}
 
-	private bool method_17(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, List<CloseShapeTool> list_0, SelectedLeadPoint selectedLeadPoint_1)
+	private bool method_17(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, List<CloseShapeTool> list_0, SelectedLeadPoint selectedLeadPoint_1)
 	{
 		bool result = false;
 		if (list_0 != null && list_0.Count != 0)
@@ -1447,7 +1447,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		}
 	}
 
-	private bool method_19(WPFCamCanvas wpfcamCanvas_0, LeadPoint leadPoint_4, LeadPoint leadPoint_5, int int_2, bool bool_4)
+	private bool method_19(CamCanvas wpfcamCanvas_0, LeadPoint leadPoint_4, LeadPoint leadPoint_5, int int_2, bool bool_4)
 	{
 		CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = ((!bool_4) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly);
 		if (leadPoint_4 is BevelCloseShapeLeadPoint)
@@ -1817,7 +1817,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		return false;
 	}
 
-	private bool method_20(WPFCamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_1)
+	private bool method_20(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_1)
 	{
 		CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = ((!selectedLeadPoint_1.IsLeadOutSelected) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly);
 		if (selectedLeadPoint_1.OriginalLeadPoint is BevelCloseShapeLeadPoint)
@@ -2185,7 +2185,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		return true;
 	}
 
-	private void method_21(WPFCamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_1, bool bool_4)
+	private void method_21(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_1, bool bool_4)
 	{
 		if (selectedLeadPoint_1 == null)
 		{
@@ -2276,7 +2276,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 
 	private void method_26(SelectedLeadPoint selectedLeadPoint_1, double double_0)
 	{
-		if (!(CurrentCanvas is WPFCamCanvas wPFCamCanvas))
+		if (!(CurrentCanvas is CamCanvas wPFCamCanvas))
 		{
 			return;
 		}
@@ -2439,7 +2439,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		return false;
 	}
 
-	private void method_28(WPFCamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_1, bool bool_4, double double_0)
+	private void method_28(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_1, bool bool_4, double double_0)
 	{
 		ToolPath toolPath = wpfcamCanvas_0.ToolPath;
 		CAMShapeTool camShape = selectedLeadPoint_1.OriginalLeadPoint.CamShape;
@@ -2480,7 +2480,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		ShapeHelper.smethod_79(list);
 	}
 
-	private void method_29(WPFCamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_1, bool bool_4, double double_0)
+	private void method_29(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_1, bool bool_4, double double_0)
 	{
 		ToolPath toolPath = wpfcamCanvas_0.ToolPath;
 		CAMShapeTool camShape = selectedLeadPoint_1.OriginalLeadPoint.CamShape;
@@ -2564,7 +2564,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		}
 	}
 
-	private bool method_30(bool bool_4, int int_2, WPFCamCanvas wpfcamCanvas_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_1, LeadPoint leadPoint_4, AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint_0, List<Tuple<AutoOrderedCommonCutLeadPoint, int>> list_0, ToolPath toolPath_0, List<CAMShapeTool> list_1, double double_0)
+	private bool method_30(bool bool_4, int int_2, CamCanvas wpfcamCanvas_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_1, LeadPoint leadPoint_4, AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint_0, List<Tuple<AutoOrderedCommonCutLeadPoint, int>> list_0, ToolPath toolPath_0, List<CAMShapeTool> list_1, double double_0)
 	{
 		if (autoOrderedCommonCutCloseShapeLeadPoint_1 != null && leadPoint_4 != null && autoOrderedCommonCutLeadPoint_0 != null && list_0 != null)
 		{
@@ -2672,7 +2672,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		return true;
 	}
 
-	private void method_32(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, List<CloseShapeTool> list_0, SelectedLeadPoint selectedLeadPoint_1, double double_0)
+	private void method_32(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, List<CloseShapeTool> list_0, SelectedLeadPoint selectedLeadPoint_1, double double_0)
 	{
 		if (list_0 == null || list_0.Count == 0)
 		{

@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -12,7 +12,7 @@ public class ModifyLoopCommand : BaseCommand
 	[CompilerGenerated]
 	private sealed class Class1051
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public ModifyLoopCommand modifyLoopCommand_0;
 
@@ -25,7 +25,7 @@ public class ModifyLoopCommand : BaseCommand
 	[CompilerGenerated]
 	private sealed class Class1052
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public ModifyLoopCommand modifyLoopCommand_0;
 
@@ -38,7 +38,7 @@ public class ModifyLoopCommand : BaseCommand
 	[CompilerGenerated]
 	private sealed class Class1053
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public ModifyLoopCommand modifyLoopCommand_0;
 
@@ -271,12 +271,12 @@ public class ModifyLoopCommand : BaseCommand
 
 	public override bool CanExecute()
 	{
-		return CurrentCanvas is WPFCamCanvas;
+		return CurrentCanvas is CamCanvas;
 	}
 
 	private void method_0()
 	{
-		WPFCamCanvas wpfcamCanvas_ = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wpfcamCanvas_ = CurrentCanvas as CamCanvas;
 		if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
 		{
 			method_6();
@@ -343,7 +343,7 @@ public class ModifyLoopCommand : BaseCommand
 				}
 				if (flag)
 				{
-					WPFCamCanvas camCanvas = CurrentCanvas as WPFCamCanvas;
+					CamCanvas camCanvas = CurrentCanvas as CamCanvas;
 					camCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
 					{
 						camCanvas.ToolPath[FoundLeadPoint.LeadPointIndex] = FoundLeadPoint.LeadPoint;
@@ -357,7 +357,7 @@ public class ModifyLoopCommand : BaseCommand
 		}
 		else if (LeadPointLoop != null && CloseShapeLoop == null && (flag = LoopHelper.ModifyLoopSize(LeadPointLoop, MousePoint)))
 		{
-			WPFCamCanvas camCanvas2 = CurrentCanvas as WPFCamCanvas;
+			CamCanvas camCanvas2 = CurrentCanvas as CamCanvas;
 			camCanvas2.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
 			{
 				camCanvas2.ToolPath[FoundLeadPoint.LeadPointIndex] = FoundLeadPoint.LeadPoint;
@@ -370,7 +370,7 @@ public class ModifyLoopCommand : BaseCommand
 		}
 	}
 
-	private List<IDrawObject> method_2(WPFCamCanvas wpfcamCanvas_0)
+	private List<IDrawObject> method_2(CamCanvas wpfcamCanvas_0)
 	{
 		double num = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
 		if (num > 3.0)
@@ -429,7 +429,7 @@ public class ModifyLoopCommand : BaseCommand
 		return null;
 	}
 
-	private List<IDrawObject> method_3(WPFCamCanvas wpfcamCanvas_0)
+	private List<IDrawObject> method_3(CamCanvas wpfcamCanvas_0)
 	{
 		double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
 		if (hitWidth > 3.0)
@@ -474,7 +474,7 @@ public class ModifyLoopCommand : BaseCommand
 		return null;
 	}
 
-	private void method_4(WPFCamCanvas wpfcamCanvas_0)
+	private void method_4(CamCanvas wpfcamCanvas_0)
 	{
 		wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 		if (TargetCamShape != null && TargetCloseShape != null)
@@ -503,7 +503,7 @@ public class ModifyLoopCommand : BaseCommand
 	{
 		if (FoundLeadPoint != null)
 		{
-			WPFCamCanvas camCanvas = CurrentCanvas as WPFCamCanvas;
+			CamCanvas camCanvas = CurrentCanvas as CamCanvas;
 			camCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
 			{
 				camCanvas.ToolPath[FoundLeadPoint.LeadPointIndex] = FoundLeadPoint.OriginalLeadPoint;

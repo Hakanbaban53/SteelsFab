@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam;
@@ -1149,7 +1149,7 @@ public class DataModel : IModel
 			return list;
 		}
 		IEnumerable<IDrawObject> enumerable = null;
-		enumerable = ((canvasLayer.Type != CommonEnums.CanvasLayers.ActiveLayer || !(canvas is WPFCadCanvas)) ? canvasLayer.Objects : MouseHoverObjects);
+		enumerable = ((canvasLayer.Type != CommonEnums.CanvasLayers.ActiveLayer || !(canvas is CadCanvas)) ? canvasLayer.Objects : MouseHoverObjects);
 		foreach (IDrawObject item in enumerable)
 		{
 			if (item.PointInObject(canvas, point))
@@ -1167,7 +1167,7 @@ public class DataModel : IModel
 		if (layer.Visible && !layer.Objects.IsNullOrEmpty())
 		{
 			IEnumerable<IDrawObject> enumerable = null;
-			enumerable = ((layer.Type != CommonEnums.CanvasLayers.ActiveLayer || !(canvas is WPFCadCanvas)) ? method_3(point, layer, canvas.CoOrdinateSys.GetHitWidth()) : MouseHoverObjects);
+			enumerable = ((layer.Type != CommonEnums.CanvasLayers.ActiveLayer || !(canvas is CadCanvas)) ? method_3(point, layer, canvas.CoOrdinateSys.GetHitWidth()) : MouseHoverObjects);
 			{
 				foreach (IDrawObject item in enumerable)
 				{
@@ -1222,11 +1222,11 @@ public class DataModel : IModel
 
 	public override IDrawObject GetHitObject(ICanvas canvas, IDrawObject currentObject, UnitPoint mousePoint)
 	{
-		if (!(canvas is WPFCamCanvas))
+		if (!(canvas is CamCanvas))
 		{
 			return currentObject;
 		}
-		WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = canvas as CamCanvas;
 		if (!wPFCamCanvas.IsBevelEdgeSelectionModeOn)
 		{
 			return currentObject;

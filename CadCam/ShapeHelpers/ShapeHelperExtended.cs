@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ExceptionHandling;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -357,7 +357,7 @@ public class ShapeHelperExtended
 		return false;
 	}
 
-	public static void CheckForCloseShape(ref WPFCadCanvas wpfcadCanvas_0)
+	public static void CheckForCloseShape(ref CadCanvas wpfcadCanvas_0)
 	{
 		Configuration configuration = Configuration.GetConfiguration();
 		ToleranceInput toleranceInput = new ToleranceInput();
@@ -427,7 +427,7 @@ public class ShapeHelperExtended
 		}
 	}
 
-	private static bool smethod_2(double double_0, ref WPFCadCanvas wpfcadCanvas_0, ref List<IShapeParameter> list_0)
+	private static bool smethod_2(double double_0, ref CadCanvas wpfcadCanvas_0, ref List<IShapeParameter> list_0)
 	{
 		if (wpfcadCanvas_0.DataModel.SelectedCount == 0)
 		{

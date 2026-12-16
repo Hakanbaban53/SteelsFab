@@ -1,5 +1,5 @@
 using Avalonia.Controls;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.Desktop;
 

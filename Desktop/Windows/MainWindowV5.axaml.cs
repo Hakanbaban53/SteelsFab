@@ -22,15 +22,15 @@ using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.Appearance;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFCustomControlsLib.NumericTextBox;
-using SteelsCAM.CadCam.WPFCustomControlsLib.RulerControl;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
-using SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls;
-using SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.Controls.NumericTextBox;
+using SteelsCAM.CadCam.Controls.RulerControl;
+using SteelsCAM.CadCam.DrawingDialogs;
+using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
+using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 using SteelsCAM.CommonResources.Properties;
 using SteelsCAM.Data;
 using SteelsCAM.Data.Providers;
@@ -59,7 +59,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 		public MainWindowV5 mainWindowV5_0;
 
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		private static Action<CAMShapeTool> action_0;
 
@@ -79,7 +79,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			if (camCanvas.MCommandHelper.LastPartInfo is GroupedPartInfo groupedPartInfo)
 			{
 				groupedPartInfo.UpdateNestedPartQuantity(1, camCanvas.CurrentSheetReplicateCount);
-				WPFManualNesting.ClearAll();
+				ManualNesting.ClearAll();
 				List<CAMShapeTool> list = sender as List<CAMShapeTool>;
 				list.ForEach((CAMShapeTool camshapeTool_0) =>
 				{
@@ -89,7 +89,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			}
 			else
 			{
-				WPFManualNesting.ClearAll();
+				ManualNesting.ClearAll();
 			}
 		}
 
@@ -104,7 +104,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 	{
 		public MainWindowV5 mainWindowV5_0;
 
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public void method_0(object sender, EventArgs e)
 		{
@@ -113,14 +113,14 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 				if (camCanvas.MCommandHelper.LastPartInfo is ConnectedPartInfo connectedPartInfo)
 				{
 					connectedPartInfo.UpdateNestedPartQuantity(1, camCanvas.CurrentSheetReplicateCount);
-					WPFManualNesting.ClearAll();
+					ManualNesting.ClearAll();
 					CAMShapeTool cAMShapeTool = (sender as List<CAMShapeTool>)[0];
 					cAMShapeTool.UpdateMeasurementsAndLocation();
 					mainWindowV5_0.method_46(connectedPartInfo, camCanvas, cAMShapeTool);
 				}
 				else
 				{
-					WPFManualNesting.ClearAll();
+					ManualNesting.ClearAll();
 				}
 			}
 		}
@@ -131,7 +131,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 	{
 		public MainWindowV5 mainWindowV5_0;
 
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public void method_0(object sender, EventArgs e)
 		{
@@ -140,14 +140,14 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 				if (camCanvas.MCommandHelper.LastPartInfo is CommonCutPartInfo commonCutPartInfo)
 				{
 					commonCutPartInfo.UpdateNestedPartQuantity(1, camCanvas.CurrentSheetReplicateCount);
-					WPFManualNesting.ClearAll();
+					ManualNesting.ClearAll();
 					CAMShapeTool cAMShapeTool = (sender as List<CAMShapeTool>)[0];
 					cAMShapeTool.UpdateMeasurementsAndLocation();
 					mainWindowV5_0.method_47(commonCutPartInfo, camCanvas, cAMShapeTool);
 				}
 				else
 				{
-					WPFManualNesting.ClearAll();
+					ManualNesting.ClearAll();
 				}
 			}
 		}
@@ -1446,8 +1446,8 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		CloseCommandDrawers();
 	}
 
-	private readonly WPFCadCanvasDirect2D cadCanvasDx;
-	private readonly WPFCamCanvasDirect2D camCanvasDx;
+	private readonly CadCanvasControl cadCanvasDx;
+	private readonly CamCanvasControl camCanvasDx;
 	private readonly UcBevelCuttingSequence ucBevelCuttingSequence;
 	private UcImageOpacity ucImageOpacity => cadCanvasDx.ImageOpacityControl;
 	private CanvasContextMenu canvasContextMenu;
@@ -1459,8 +1459,8 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 	private readonly MainWindowSideTools sideTools;
 	private readonly MainWindowTopTools topTools;
 	private readonly DrawingWorkspaceSurface drawingSurface;
-	private WPFCadCanvas cadCanvas = new();
-	private WPFCamCanvas camCanvas = new();
+	private CadCanvas cadCanvas = new();
+	private CamCanvas camCanvas = new();
 
 	public MainWindowV5()
 	{
@@ -1474,8 +1474,8 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		AddHandler(KeyUpEvent, HandleWorkspaceKeyUp, RoutingStrategies.Tunnel);
 		sideTools = new MainWindowSideTools();
 		topTools = new MainWindowTopTools();
-		cadCanvasDx = new WPFCadCanvasDirect2D { CurrentCanvas = cadCanvas };
-		camCanvasDx = new WPFCamCanvasDirect2D { CurrentCanvas = camCanvas };
+		cadCanvasDx = new CadCanvasControl { CurrentCanvas = cadCanvas };
+		camCanvasDx = new CamCanvasControl { CurrentCanvas = camCanvas };
 		camCanvasDx.SheetMirrorRequested += method_298;
 		camCanvasDx.SheetRotationRequested += method_299;
 		RefreshDrawingSurfaceResources();
@@ -1810,13 +1810,13 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 	{
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
-			if (cadCanvasDx.CanvasD2D.RenderTargetD2D != null)
+			if (cadCanvasDx.CanvasD2D.CanvasRenderTarget != null)
 			{
 				cadCanvasDx.FitToWindow(cadCanvas.GetObjectsForFitToWindow());
 				cadCanvasDx.DoInvalidate();
 			}
 		}
-		else if (camCanvasDx.CanvasD2D.RenderTargetD2D != null)
+		else if (camCanvasDx.CanvasD2D.CanvasRenderTarget != null)
 		{
 			camCanvasDx.FitToWindow(new SteelsCAM.DrawingGeometry.RectangleF(0.0, 0.0, camCanvas.Width, camCanvas.Height));
 			camCanvasDx.DoInvalidate();
@@ -2004,7 +2004,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		{
 			(CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvasDx.CanvasD2D : camCanvasDx.CanvasD2D)
 				.InputModifiers = e.KeyModifiers;
-			(CurrentAppMode == CommonEnums.eApplicationMode.CAD ? (WPFCommonCanvas)cadCanvas : camCanvas)
+			(CurrentAppMode == CommonEnums.eApplicationMode.CAD ? (CommonCanvas)cadCanvas : camCanvas)
 				.HandleDrawingKeyUp(e.Key);
 		}
 	}
@@ -2027,28 +2027,28 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 	{
 		if (cadCanvas.SetDrawingInputControl == null)
 		{
-			WPFCadCanvas wPFCadCanvas = cadCanvas;
-			wPFCadCanvas.SetDrawingInputControl = (WPFCommonCanvas.DelegateSetDrawingInputControl)Delegate.Combine(wPFCadCanvas.SetDrawingInputControl, new WPFCommonCanvas.DelegateSetDrawingInputControl(method_280));
+			CadCanvas wPFCadCanvas = cadCanvas;
+			wPFCadCanvas.SetDrawingInputControl = (CommonCanvas.DelegateSetDrawingInputControl)Delegate.Combine(wPFCadCanvas.SetDrawingInputControl, new CommonCanvas.DelegateSetDrawingInputControl(method_280));
 		}
 		if (cadCanvas.SetOtherInputControl == null)
 		{
-			WPFCadCanvas wPFCadCanvas2 = cadCanvas;
-			wPFCadCanvas2.SetOtherInputControl = (WPFCommonCanvas.DelegateSetOtherInputControl)Delegate.Combine(wPFCadCanvas2.SetOtherInputControl, new WPFCommonCanvas.DelegateSetOtherInputControl(method_279));
+			CadCanvas wPFCadCanvas2 = cadCanvas;
+			wPFCadCanvas2.SetOtherInputControl = (CommonCanvas.DelegateSetOtherInputControl)Delegate.Combine(wPFCadCanvas2.SetOtherInputControl, new CommonCanvas.DelegateSetOtherInputControl(method_279));
 		}
 		if (cadCanvas.GetDrawingInputControl == null)
 		{
-			WPFCadCanvas wPFCadCanvas3 = cadCanvas;
-			wPFCadCanvas3.GetDrawingInputControl = (WPFCommonCanvas.DelegateGetDrawingInputControl)Delegate.Combine(wPFCadCanvas3.GetDrawingInputControl, new WPFCommonCanvas.DelegateGetDrawingInputControl(method_282));
+			CadCanvas wPFCadCanvas3 = cadCanvas;
+			wPFCadCanvas3.GetDrawingInputControl = (CommonCanvas.DelegateGetDrawingInputControl)Delegate.Combine(wPFCadCanvas3.GetDrawingInputControl, new CommonCanvas.DelegateGetDrawingInputControl(method_282));
 		}
 		if (cadCanvas.ShowDrawingInputControl == null)
 		{
-			WPFCadCanvas wPFCadCanvas4 = cadCanvas;
-			wPFCadCanvas4.ShowDrawingInputControl = (WPFCommonCanvas.DelegateShowDrawingInputControl)Delegate.Combine(wPFCadCanvas4.ShowDrawingInputControl, new WPFCommonCanvas.DelegateShowDrawingInputControl(method_284));
+			CadCanvas wPFCadCanvas4 = cadCanvas;
+			wPFCadCanvas4.ShowDrawingInputControl = (CommonCanvas.DelegateShowDrawingInputControl)Delegate.Combine(wPFCadCanvas4.ShowDrawingInputControl, new CommonCanvas.DelegateShowDrawingInputControl(method_284));
 		}
 		if (cadCanvas.HideDrawingInputControl == null)
 		{
-			WPFCadCanvas wPFCadCanvas5 = cadCanvas;
-			wPFCadCanvas5.HideDrawingInputControl = (WPFCommonCanvas.DelegateHideDrawingInputControl)Delegate.Combine(wPFCadCanvas5.HideDrawingInputControl, new WPFCommonCanvas.DelegateHideDrawingInputControl(method_285));
+			CadCanvas wPFCadCanvas5 = cadCanvas;
+			wPFCadCanvas5.HideDrawingInputControl = (CommonCanvas.DelegateHideDrawingInputControl)Delegate.Combine(wPFCadCanvas5.HideDrawingInputControl, new CommonCanvas.DelegateHideDrawingInputControl(method_285));
 		}
 	}
 
@@ -2739,10 +2739,10 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		}
 		bool switchingToCam = modeChanged && mode == CommonEnums.eApplicationMode.CAM;
 		ApplicationInfo.ApplicationMode = mode;
-		bool resizeWasDisabled = CanvasDirect2D.DisableResize;
+		bool resizeWasDisabled = DrawingCanvasSurface.DisableResize;
 		if (switchingToCam)
 		{
-			CanvasDirect2D.DisableResize = true;
+			DrawingCanvasSurface.DisableResize = true;
 		}
 		try
 		{
@@ -2764,7 +2764,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		{
 			if (switchingToCam)
 			{
-				CanvasDirect2D.DisableResize = resizeWasDisabled;
+				DrawingCanvasSurface.DisableResize = resizeWasDisabled;
 			}
 		}
 		if (switchingToCam)
@@ -2773,7 +2773,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			{
 				topTools.btnBevelOperations.Flyout.Hide();
 			}
-			CanvasDirect2D.InitializeRendering(camCanvas.DirectXCanvas.CanvasD2D);
+			DrawingCanvasSurface.InitializeRendering(camCanvas.DirectXCanvas.CanvasD2D);
 			method_11();
 		}
 	}
@@ -3053,14 +3053,14 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		sideTools?.CloseMenus();
 	}
 
-	private void method_44(IPartInfo ipartInfo_0, WPFCamCanvas wpfcamCanvas_0)
+	private void method_44(IPartInfo ipartInfo_0, CamCanvas wpfcamCanvas_0)
 	{
 		if (ipartInfo_0.RemainingParts > 0 && !ipartInfo_0.Exclude)
 		{
-			WPFManualNesting.SetCommand(wpfcamCanvas_0);
+			ManualNesting.SetCommand(wpfcamCanvas_0);
 			if (PartPanelHelper.LoadPartObjectsToCanvasForManualNesting(ipartInfo_0, wpfcamCanvas_0))
 			{
-				WPFManualNesting.PartFile = ipartInfo_0.Data;
+				ManualNesting.PartFile = ipartInfo_0.Data;
 				wpfcamCanvas_0.isManualNesting = true;
 				ManualNestingCommand manualNestingCommand = new ManualNestingCommand();
 				manualNestingCommand.CurrentCanvas = wpfcamCanvas_0;
@@ -3070,7 +3070,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		}
 	}
 
-	private void method_45(GroupedPartInfo groupedPartInfo_0, WPFCamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_2 = null)
+	private void method_45(GroupedPartInfo groupedPartInfo_0, CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_2 = null)
 	{
 		bool flag = false;
 		if (!PartPanelHelper.IsValidGroupPartForNesting(groupedPartInfo_0, ref flag))
@@ -3124,7 +3124,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 				if (wpfcamCanvas_0.MCommandHelper.LastPartInfo is GroupedPartInfo groupedPartInfo)
 				{
 					groupedPartInfo.UpdateNestedPartQuantity(1, wpfcamCanvas_0.CurrentSheetReplicateCount);
-					WPFManualNesting.ClearAll();
+					ManualNesting.ClearAll();
 					List<CAMShapeTool> list2 = sender as List<CAMShapeTool>;
 					list2.ForEach((CAMShapeTool camshapeTool_0) =>
 					{
@@ -3134,7 +3134,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 				}
 				else
 				{
-					WPFManualNesting.ClearAll();
+					ManualNesting.ClearAll();
 				}
 			}
 		};
@@ -3142,7 +3142,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		wpfcamCanvas_0.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended(list_3.Cast<IDrawObject>().ToList(), ref unitPoint_, CommonEnums.eCommandType.GroupObjects, wpfcamCanvas_0, groupedPartInfo_0);
 	}
 
-	private void method_46(ConnectedPartInfo connectedPartInfo_0, WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0 = null)
+	private void method_46(ConnectedPartInfo connectedPartInfo_0, CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0 = null)
 	{
 		bool flag = false;
 		if (!PartPanelHelper.IsValidConnectedPartForNesting(connectedPartInfo_0, ref flag))
@@ -3190,14 +3190,14 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 				if (wpfcamCanvas_0.MCommandHelper.LastPartInfo is ConnectedPartInfo connectedPartInfo)
 				{
 					connectedPartInfo.UpdateNestedPartQuantity(1, wpfcamCanvas_0.CurrentSheetReplicateCount);
-					WPFManualNesting.ClearAll();
+					ManualNesting.ClearAll();
 					CAMShapeTool cAMShapeTool2 = (sender as List<CAMShapeTool>)[0];
 					cAMShapeTool2.UpdateMeasurementsAndLocation();
 					method_46(connectedPartInfo, wpfcamCanvas_0, cAMShapeTool2);
 				}
 				else
 				{
-					WPFManualNesting.ClearAll();
+					ManualNesting.ClearAll();
 				}
 			}
 		};
@@ -3206,7 +3206,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		wpfcamCanvas_0.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended(new List<IDrawObject> { cAMShapeTool }, ref unitPoint_, CommonEnums.eCommandType.ConnectObjects, wpfcamCanvas_0, connectedPartInfo_0);
 	}
 
-	private void method_47(CommonCutPartInfo commonCutPartInfo_0, WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0 = null)
+	private void method_47(CommonCutPartInfo commonCutPartInfo_0, CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0 = null)
 	{
 		bool flag = false;
 		if (!PartPanelHelper.IsValidCommonCutPartForNesting(commonCutPartInfo_0, ref flag))
@@ -3254,14 +3254,14 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 				if (wpfcamCanvas_0.MCommandHelper.LastPartInfo is CommonCutPartInfo commonCutPartInfo)
 				{
 					commonCutPartInfo.UpdateNestedPartQuantity(1, wpfcamCanvas_0.CurrentSheetReplicateCount);
-					WPFManualNesting.ClearAll();
+					ManualNesting.ClearAll();
 					CAMShapeTool cAMShapeTool2 = (sender as List<CAMShapeTool>)[0];
 					cAMShapeTool2.UpdateMeasurementsAndLocation();
 					method_47(commonCutPartInfo, wpfcamCanvas_0, cAMShapeTool2);
 				}
 				else
 				{
-					WPFManualNesting.ClearAll();
+					ManualNesting.ClearAll();
 				}
 			}
 		};
@@ -3274,8 +3274,8 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 	{
 		if (!bool_6)
 		{
-			WPFManualNesting.ClearAll();
-			WPFManualNesting.SetSheetRectange(camCanvas);
+			ManualNesting.ClearAll();
+			ManualNesting.SetSheetRectange(camCanvas);
 		}
 		if (ipartInfo_0 is SinglePartInfo)
 		{
@@ -4139,7 +4139,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	private static CAMShapeTool smethod_2(string string_1)
 	{
-		List<IDrawObject> list = WPFStaticCanvas.OpenFile(string_1);
+		List<IDrawObject> list = StaticCanvas.OpenFile(string_1);
 		list.RemoveAll((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.MText || idrawObject_0.ObjectType == CommonEnums.eShape.Text || idrawObject_0.ObjectType == CommonEnums.eShape.Insert || idrawObject_0.ObjectType == CommonEnums.eShape.Dimension);
 		return new CAMShapeTool(list);
 	}
@@ -4147,9 +4147,9 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 	private void method_66()
 	{
 		camCanvas.ClearAllExceptInformerLayer();
-		WPFManualNesting.ClearAll();
-		WPFManualNesting.SetCommand(camCanvas);
-		WPFManualNesting.SetSheetRectange(camCanvas);
+		ManualNesting.ClearAll();
+		ManualNesting.SetCommand(camCanvas);
+		ManualNesting.SetSheetRectange(camCanvas);
 	}
 
 	private void method_67(object sender, RoutedEventArgs e)
@@ -4291,7 +4291,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		if (SheetHelper.LoadSheetToCanvas(ucSheetInfo_1.Name, camCanvas))
 		{
 			camCanvas.DataModel.UndoRedoBuffer.Dirty = false;
-			WPFManualNesting.SetSheetRectange(camCanvas);
+			ManualNesting.SetSheetRectange(camCanvas);
 			ucSheetInfo_1.IsSelected = true;
 			SelectedPanel = ucSheetInfo_1;
 			camCanvas.SelectedPanel = SelectedPanel;
@@ -4488,9 +4488,9 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			}
 			cAMShapeTool.IsSelected = false;
 		}
-		if (WPFManualNesting.CurrentShape != null)
+		if (ManualNesting.CurrentShape != null)
 		{
-			camCanvas.DataModel.DeleteObject(WPFManualNesting.CurrentShape);
+			camCanvas.DataModel.DeleteObject(ManualNesting.CurrentShape);
 		}
 		camCanvas.DataModel.ClearAllRTree();
 		camCanvas.SetCommand(CommonEnums.eCommandType.Select);
@@ -4512,7 +4512,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		if (SheetHelper.LoadSheetToCanvas(SelectedPanel.Name, camCanvas))
 		{
 			camCanvas.DataModel.UndoRedoBuffer.Dirty = false;
-			WPFManualNesting.SetSheetRectange(camCanvas);
+			ManualNesting.SetSheetRectange(camCanvas);
 			SelectedPanel.SheetRepeatCount = camCanvas.CurrentSheetReplicateCount;
 			SelectedPanel.SetDynamicSheetImage();
 			DistanceBwShapes = camCanvas.ConfigurationSettings.DistanceBetweenShapes.ToString();
@@ -4580,7 +4580,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		camCanvas.ClearObjectsWithoutSelection();
 		if (SheetHelper.LoadSheetToCanvas(SelectedPanel.Name, camCanvas))
 		{
-			WPFManualNesting.SetSheetRectange(camCanvas);
+			ManualNesting.SetSheetRectange(camCanvas);
 			bool_1 = false;
 			method_134(bool_6: true);
 			camCanvas.DoInvalidate();
@@ -4630,14 +4630,14 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 				continue;
 			}
 			camCanvas.MCommandHelper.HandleCancelMove();
-			WPFManualNesting.ClearAll();
+			ManualNesting.ClearAll();
 			break;
 		}
 	}
 
 	private void method_85(object sender, EventArgs e)
 	{
-		IPartInfo partInfoFromData = PartPanelHelper.GetPartInfoFromData(WPFManualNesting.PartFile, camCanvas);
+		IPartInfo partInfoFromData = PartPanelHelper.GetPartInfoFromData(ManualNesting.PartFile, camCanvas);
 		if (partInfoFromData != null && partInfoFromData.NestedParts != partInfoFromData.TotalParts)
 		{
 			partInfoFromData.UpdateNestedPartQuantity(1, camCanvas.CurrentSheetReplicateCount);
@@ -4648,7 +4648,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			method_48(partInfoFromData, bool_6: true);
 			return;
 		}
-		WPFManualNesting.ClearAll();
+		ManualNesting.ClearAll();
 		camCanvas.LstCamShapes.ForEach((CAMShapeTool camshapeTool_0) =>
 		{
 			camshapeTool_0.IsSelected = false;
@@ -4678,7 +4678,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 				}
 				break;
 			}
-			WPFManualNesting.ClearAll();
+			ManualNesting.ClearAll();
 			break;
 		}
 	}
@@ -4706,7 +4706,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 				}
 				break;
 			}
-			WPFManualNesting.ClearAll();
+			ManualNesting.ClearAll();
 			break;
 		}
 	}
@@ -5451,7 +5451,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			camCanvas.UpdateConfiguration();
 			if (camCanvas.MCanvasSize.Height != configuration.SheetHeight || camCanvas.MCanvasSize.Width != configuration.SheetWidth)
 			{
-				WPFManualNesting.SetSheetRectange(camCanvas);
+				ManualNesting.SetSheetRectange(camCanvas);
 				if (SelectedPanel != null)
 				{
 					SelectedPanel.SheetSize = new SteelsCAM.DrawingGeometry.SizeF(camCanvas.MCanvasSize.Width, camCanvas.MCanvasSize.Height);
@@ -5622,10 +5622,10 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		method_1(openFileCommand);
 		openFileCommand.Execute();
 		UpdateDocumentTitle();
-		if (openFileCommand.CurrentCanvas is WPFCamCanvas)
+		if (openFileCommand.CurrentCanvas is CamCanvas)
 		{
 			method_17();
-			if ((openFileCommand.CurrentCanvas as WPFCamCanvas).ToolPath.Count > 0)
+			if ((openFileCommand.CurrentCanvas as CamCanvas).ToolPath.Count > 0)
 			{
 				bool_1 = true;
 			}
@@ -6956,7 +6956,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		return true;
 	}
 
-	private bool method_177(WPFCamCanvas canvas, string name)
+	private bool method_177(CamCanvas canvas, string name)
 	{
 		string directory = ApplicationExtensions.SheetStockHoldingDirectory();
 		Directory.CreateDirectory(directory);
@@ -6997,7 +6997,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		}
 	}
 
-	private static void RestoreStockSaveSheet(WPFCamCanvas canvas, int index)
+	private static void RestoreStockSaveSheet(CamCanvas canvas, int index)
 	{
 		if (SheetHelper.LoadSheet(canvas.MultiSheetFileNames[index], out var sheet))
 		{
@@ -7023,7 +7023,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		return text2;
 	}
 
-	private bool method_179(string stockName, string metadataPath, WPFCamCanvas canvas)
+	private bool method_179(string stockName, string metadataPath, CamCanvas canvas)
 	{
 		var settings = canvas.ConfigurationSettings;
 		DataSet machine = new MachineMaster().FetchByMachineID(settings.MachineId);
@@ -7172,7 +7172,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			camCanvas.SelectedPanel = SelectedPanel;
 			camCanvas.CurrentSheetName = SelectedPanel.Name;
 			SelectedPanel.IsSelected = true;
-			WPFManualNesting.SetSheetRectange(camCanvas);
+			ManualNesting.SetSheetRectange(camCanvas);
 			SelectedPanel.SheetRepeatCount = camCanvas.CurrentSheetReplicateCount;
 			SelectedPanel.SetDynamicSheetImage();
 			method_134(bool_6: true);
@@ -7242,7 +7242,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		}
 	}
 
-	private void method_184(WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0)
+	private void method_184(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0)
 	{
 		wpfcamCanvas_0.SaveShapesToMultiSheetDirectory();
 		wpfcamCanvas_0.ClearAll();
@@ -7287,7 +7287,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		wpfcamCanvas_0.DoInvalidate();
 	}
 
-	private void method_185(WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_1)
+	private void method_185(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_1)
 	{
 		double num = Convert.ToDouble(new MaterialThickness().GetOffSetValueforSelectedThicknessId(int_1));
 		if (wpfcamCanvas_0.MultiSheetFileNames.Count == 0)
@@ -7688,7 +7688,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		OpenCanvasContextMenu(camCanvasDx, method_204(hasToolPath), camCanvas.EnableMouseMove);
 	}
 
-	private void OpenCanvasContextMenu(WPFCanvasDirect2D surface, CanvasContextMenu menu, Action onClose)
+	private void OpenCanvasContextMenu(DrawingCanvasControl surface, CanvasContextMenu menu, Action onClose)
 	{
 		canvasContextMenu = menu;
 		menu.Closed += (_, _) =>
@@ -7828,7 +7828,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			return;
 		}
 		List<IPartInfo> deletedPartsCollection = frmSortPartsDialog.GetDeletedPartsCollection();
-		camCanvas.SetPartSort(WPFCamCanvas.PartSort.Manual);
+		camCanvas.SetPartSort(CamCanvas.PartSort.Manual);
 		camCanvas.PartsCollection.Clear();
 		sortedPartsCollection.ForEach((IPartInfo ipartInfo_0) =>
 		{
@@ -8138,7 +8138,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			return;
 		}
 		bool isCam = CurrentAppMode is CommonEnums.eApplicationMode.CAM or CommonEnums.eApplicationMode.PipeCam;
-		WPFCommonCanvas canvas = isCam ? camCanvas : cadCanvas;
+		CommonCanvas canvas = isCam ? camCanvas : cadCanvas;
 		var settings = canvas.ConfigurationSettings;
 		if ((isCam ? settings.CAMMouseRightClickTipShow : settings.CADMouseRightClickTipShow) != true)
 		{
@@ -8201,7 +8201,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 				configuration.SheetBottomMargin = sheetMargins5.Bottom;
 				Configuration.Save(configuration);
 				Configuration.ReadAndUpdateLastJobConfig();
-				WPFManualNesting.SetSheetRectange(camCanvas);
+				ManualNesting.SetSheetRectange(camCanvas);
 				camCanvas.DoInvalidate();
 			}
 		}
@@ -8243,13 +8243,13 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 				configuration.SheetRightMargin = sheetMargins5.Right;
 				Configuration.Save(configuration);
 				Configuration.ReadAndUpdateLastJobConfig();
-				WPFManualNesting.SetSheetRectange(camCanvas);
+				ManualNesting.SetSheetRectange(camCanvas);
 				camCanvas.DoInvalidate();
 			}
 		}
 	}
 
-	private bool method_245(WPFCamCanvas wpfcamCanvas_0, SheetMargins sheetMargins_0, SheetMargins sheetMargins_1, bool bool_6)
+	private bool method_245(CamCanvas wpfcamCanvas_0, SheetMargins sheetMargins_0, SheetMargins sheetMargins_1, bool bool_6)
 	{
 		if (wpfcamCanvas_0 == null)
 		{
@@ -8296,7 +8296,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 					foreach (UsedPortionTool item2 in list2)
 					{
 						CloseShapeTool closedShapeOuterLayer = item2.CAMShapeParam.ClosedShapeOuterLayer;
-						if (WPFCommandHelper.CheckIntersection(closeShapeTool2, closeShapeTool, closedShapeOuterLayer, null, flag4, flag5, bool_3: false, bool_4: false) != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+						if (CanvasCommandHelper.CheckIntersection(closeShapeTool2, closeShapeTool, closedShapeOuterLayer, null, flag4, flag5, bool_3: false, bool_4: false) != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 						{
 							flag3 = true;
 							break;
@@ -8365,7 +8365,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		return false;
 	}
 
-	private void method_247(WPFCamCanvas wpfcamCanvas_0, SheetMargins sheetMargins_0, SheetMargins sheetMargins_1)
+	private void method_247(CamCanvas wpfcamCanvas_0, SheetMargins sheetMargins_0, SheetMargins sheetMargins_1)
 	{
 		foreach (var command in UndoRedoSheetMargin.Changes(sheetMargins_0, sheetMargins_1))
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(command);
@@ -8714,31 +8714,31 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	private void btnZoomWindowZoomIn_Click(object sender, RoutedEventArgs e)
 	{
-		WPFCanvasDirect2D surface = CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvasDx : camCanvasDx;
+		DrawingCanvasControl surface = CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvasDx : camCanvasDx;
 		surface.ZoomAt(surface.LastMouseWheelPoint, zoomIn: true);
 	}
 
 	private void btnZoomWindowZoomOut_Click(object sender, RoutedEventArgs e)
 	{
-		WPFCanvasDirect2D surface = CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvasDx : camCanvasDx;
+		DrawingCanvasControl surface = CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvasDx : camCanvasDx;
 		surface.ZoomAt(surface.LastMouseWheelPoint, zoomIn: false);
 	}
 
 	private void method_294(object sender, Avalonia.Input.VectorEventArgs e)
 	{
-		CanvasDirect2D.DisableResizing();
+		DrawingCanvasSurface.DisableResizing();
 	}
 
 	private void method_295(object sender, Avalonia.Input.VectorEventArgs e)
 	{
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
-			CanvasDirect2D.EnableResizing(cadCanvasDx.CanvasD2D);
+			DrawingCanvasSurface.EnableResizing(cadCanvasDx.CanvasD2D);
 			cadCanvasDx.DoInvalidate();
 		}
 		else
 		{
-			CanvasDirect2D.EnableResizing(camCanvasDx.CanvasD2D);
+			DrawingCanvasSurface.EnableResizing(camCanvasDx.CanvasD2D);
 			camCanvasDx.DoInvalidate();
 		}
 	}
@@ -8753,7 +8753,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			{
 				MirrorHelper.MirrorWholeSheet(eFlipType_0, camCanvas.CanvasRect, list, camCanvas.GetCurrentCamShapes(), camCanvas);
 				CAxisHelper.ShowInvalidCAxisWarningMessage(camCanvas);
-				WPFManualNesting.SetSheetRectange(camCanvas);
+				ManualNesting.SetSheetRectange(camCanvas);
 				SelectedPanel.SetDynamicSheetImage();
 				if (method_300())
 				{
@@ -8779,7 +8779,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 				camCanvas.SetSizeOfCanvas(new SheetDimensions(camCanvas.CanvasRect.Height, camCanvas.CanvasRect.Width));
 				camCanvas.RebuildCanvasGeometry();
 				SelectedPanel.SheetSize = new SteelsCAM.DrawingGeometry.SizeF(camCanvas.MCanvasSize.Width, camCanvas.MCanvasSize.Height);
-				WPFManualNesting.SetSheetRectange(camCanvas);
+				ManualNesting.SetSheetRectange(camCanvas);
 				SelectedPanel.SetDynamicSheetImage();
 				if (method_300())
 				{

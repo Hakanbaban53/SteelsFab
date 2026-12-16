@@ -3,7 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.Desktop;
 
@@ -34,7 +34,7 @@ public partial class CamWorkspacePanel : UserControl
 	internal event Action SheetMarginsRequested;
 	internal event Action CuttingStrategyRequested;
 	internal event Action CustomPartSortRequested;
-	internal event Action<WPFCamCanvas.PartSort, bool> PartSortRequested;
+	internal event Action<CamCanvas.PartSort, bool> PartSortRequested;
 	internal event Action<TextBox> PartSpacingCommitRequested;
 
 	internal CamPartStrip Parts => camPartStrip;
@@ -132,7 +132,7 @@ public partial class CamWorkspacePanel : UserControl
 
 	private void SortPartClick(MenuItem item, bool ascending)
 	{
-		if (item.Parent is MenuItem { Tag: string key } && Enum.TryParse<WPFCamCanvas.PartSort>(key, out var criterion))
+		if (item.Parent is MenuItem { Tag: string key } && Enum.TryParse<CamCanvas.PartSort>(key, out var criterion))
 			PartSortRequested?.Invoke(criterion, ascending);
 	}
 }

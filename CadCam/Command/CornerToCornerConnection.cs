@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -179,7 +179,7 @@ public class CornerToCornerConnection : IConnectionStrategy
 		_ = cornerToCornerConnectionStrategyInput_1.LineOffset;
 		double hitWidth = GetHitWidth(cornerToCornerConnectionStrategyInput_1.CamCanvas);
 		_ = cornerToCornerConnectionStrategyInput_1.ConnectionIndex;
-		WPFCamCanvas camCanvas = cornerToCornerConnectionStrategyInput_1.CamCanvas;
+		CamCanvas camCanvas = cornerToCornerConnectionStrategyInput_1.CamCanvas;
 		UnitPoint unitPoint = UnitPoint.Null;
 		UnitPoint unitPoint2 = UnitPoint.Null;
 		LineTool lineTool = null;

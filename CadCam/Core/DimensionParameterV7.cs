@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCustomControlsLib.RulerControl;
+using SteelsCAM.CadCam.Controls.RulerControl;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam;

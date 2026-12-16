@@ -1,7 +1,7 @@
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -10,7 +10,7 @@ public class BevelPiercingCommand : BaseCommand
 	[CompilerGenerated]
 	private sealed class Class776
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public SelectedLeadPoint selectedLeadPoint_0;
 
@@ -50,14 +50,14 @@ public class BevelPiercingCommand : BaseCommand
 	{
 		if (CurrentCanvas != null)
 		{
-			return CurrentCanvas is WPFCamCanvas;
+			return CurrentCanvas is CamCanvas;
 		}
 		return false;
 	}
 
 	private void method_0(UnitPoint unitPoint_1)
 	{
-		WPFCamCanvas camCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas camCanvas = CurrentCanvas as CamCanvas;
 		SelectedLeadPoint selectedLeadPoint_0 = LeadSelectionHelper.GetLeadPoint(camCanvas, unitPoint_1);
 		if (selectedLeadPoint_0 == null)
 		{

@@ -7,7 +7,7 @@ using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.Command;
@@ -218,7 +218,7 @@ public class ConnectPartsAutomaticallyCommand_old : BaseCommand
 	[CompilerGenerated]
 	private sealed class Class2121
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public ConnectedPartInfo connectedPartInfo_0;
 
@@ -642,7 +642,7 @@ public class ConnectPartsAutomaticallyCommand_old : BaseCommand
 						if (flag = method_18(cAMShapeTool2, cAMShapeTool3, drawObject, drawObject2, unitPoint_, unitPoint_2, out camshapeTool_, out lineTool_, out lineTool_2))
 						{
 							camshapeTool_.DrawingFillColor = cAMShapeTool2.DrawingFillColor;
-							ConnectPartCommandHelper.UpdateCommonCutGroupId(CurrentCanvas as WPFCamCanvas, camshapeTool_, cAMShapeTool2, cAMShapeTool3);
+							ConnectPartCommandHelper.UpdateCommonCutGroupId(CurrentCanvas as CamCanvas, camshapeTool_, cAMShapeTool2, cAMShapeTool3);
 							list6.Add(camshapeTool_);
 							list7.Add(new List<LineTool> { lineTool_, lineTool_2 });
 						}
@@ -669,7 +669,7 @@ public class ConnectPartsAutomaticallyCommand_old : BaseCommand
 				list5.AddRange(item2);
 				ConnectPartCommandHelper.DeleteFromCanvas(CurrentCanvas, cAMShapeTool2);
 				ConnectPartCommandHelper.DeleteFromCanvas(CurrentCanvas, cAMShapeTool3);
-				WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+				CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 				wPFCamCanvas.ToolPath.DeleteAllLeadsOfCamShape(cAMShapeTool2);
 				wPFCamCanvas.ToolPath.DeleteAllLeadsOfCamShape(cAMShapeTool3);
 				ConnectPartCommandHelper.AddToCanavs(CurrentCanvas, camshapeTool_2);
@@ -996,7 +996,7 @@ public class ConnectPartsAutomaticallyCommand_old : BaseCommand
 		{
 			return;
 		}
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		CAMShapeTool cAMShapeTool = null;
 		List<CAMShapeTool> list_3 = new List<CAMShapeTool>();
 		List<List<CAMShapeTool>> list = new List<List<CAMShapeTool>>();
@@ -1294,7 +1294,7 @@ public class ConnectPartsAutomaticallyCommand_old : BaseCommand
 		});
 	}
 
-	private void method_11(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, Dictionary<string, UndoRedoPartConnectionData> dictionary_0)
+	private void method_11(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, Dictionary<string, UndoRedoPartConnectionData> dictionary_0)
 	{
 		IEnumerable<CAMShapeTool> enumerable = from cAMShapeTool in wpfcamCanvas_0.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
 			where cAMShapeTool.CommoncutGroupId == camshapeTool_0.CommoncutGroupId
@@ -1408,7 +1408,7 @@ public class ConnectPartsAutomaticallyCommand_old : BaseCommand
 						if (flag = method_18(cAMShapeTool3, cAMShapeTool4, drawObject, drawObject2, unitPoint_2, unitPoint_3, out camshapeTool_, out lineTool_, out lineTool_2))
 						{
 							camshapeTool_.DrawingFillColor = cAMShapeTool3.DrawingFillColor;
-							ConnectPartCommandHelper.UpdateCommonCutGroupId(CurrentCanvas as WPFCamCanvas, camshapeTool_, cAMShapeTool3, cAMShapeTool4);
+							ConnectPartCommandHelper.UpdateCommonCutGroupId(CurrentCanvas as CamCanvas, camshapeTool_, cAMShapeTool3, cAMShapeTool4);
 							list10.Add(camshapeTool_);
 							list11.Add(new List<LineTool> { lineTool_, lineTool_2 });
 						}
@@ -1456,7 +1456,7 @@ public class ConnectPartsAutomaticallyCommand_old : BaseCommand
 				list5.AddRange(list12);
 				ConnectPartCommandHelper.DeleteFromCanvas(CurrentCanvas, cAMShapeTool3);
 				ConnectPartCommandHelper.DeleteFromCanvas(CurrentCanvas, cAMShapeTool4);
-				WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+				CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 				wPFCamCanvas.ToolPath.DeleteAllLeadsOfCamShape(cAMShapeTool3);
 				wPFCamCanvas.ToolPath.DeleteAllLeadsOfCamShape(cAMShapeTool4);
 				ConnectPartCommandHelper.AddToCanavs(CurrentCanvas, camshapeTool_2);
@@ -1591,7 +1591,7 @@ public class ConnectPartsAutomaticallyCommand_old : BaseCommand
 						if (flag = method_16(closedShapeOuterLayer, closedShapeOuterLayer2, drawObject, drawObject2, unitPoint_2, unitPoint_3, list_2.Skip(2).ToList(), out camshapeTool_, out lineTool_, out lineTool_2))
 						{
 							camshapeTool_.DrawingFillColor = cAMShapeTool2.DrawingFillColor;
-							ConnectPartCommandHelper.UpdateCommonCutGroupId(CurrentCanvas as WPFCamCanvas, camshapeTool_, cAMShapeTool2, cAMShapeTool3);
+							ConnectPartCommandHelper.UpdateCommonCutGroupId(CurrentCanvas as CamCanvas, camshapeTool_, cAMShapeTool2, cAMShapeTool3);
 							list10.Add(camshapeTool_);
 							list11.Add(new List<LineTool> { lineTool_, lineTool_2 });
 						}
@@ -1642,7 +1642,7 @@ public class ConnectPartsAutomaticallyCommand_old : BaseCommand
 				list5.AddRange(list12);
 				ConnectPartCommandHelper.DeleteFromCanvas(CurrentCanvas, cAMShapeTool2);
 				ConnectPartCommandHelper.DeleteFromCanvas(CurrentCanvas, cAMShapeTool3);
-				WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+				CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 				wPFCamCanvas.ToolPath.DeleteAllLeadsOfCamShape(cAMShapeTool2);
 				wPFCamCanvas.ToolPath.DeleteAllLeadsOfCamShape(cAMShapeTool3);
 				ConnectPartCommandHelper.AddToCanavs(CurrentCanvas, camshapeTool_2);
@@ -2039,7 +2039,7 @@ public class ConnectPartsAutomaticallyCommand_old : BaseCommand
 		CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoPartConnectionAutomatically(list_2, camshapeTool_0, dictionary_0));
 		camshapeTool_0.IsSelected = false;
 		CAMShapeTool camshapeTool_1 = camshapeTool_0.Clone() as CAMShapeTool;
-		WPFCamCanvas camCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas camCanvas = CurrentCanvas as CamCanvas;
 		ConnectedPartInfo connectedPartInfo_0 = PartPanelHelper.CreateConnectedPart(camshapeTool_1, list, list2, camCanvas);
 		connectedPartInfo_0.NestedParts = 1;
 		CurrentCanvas.Dispatcher.EnsureUIThread(() =>

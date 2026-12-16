@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
@@ -198,7 +198,7 @@ public class ModifyLeadWithDialogBoxOnCanvasCommand : BaseCommand
 
 	private bool method_0()
 	{
-		if (!(CurrentCanvas is WPFCamCanvas wPFCamCanvas))
+		if (!(CurrentCanvas is CamCanvas wPFCamCanvas))
 		{
 			return false;
 		}
@@ -274,7 +274,7 @@ public class ModifyLeadWithDialogBoxOnCanvasCommand : BaseCommand
 				select camshapeTool_0).ToList();
 			if (!LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_0, ienumerable_))
 			{
-				(CurrentCanvas as WPFCamCanvas).ToolPath[int_0] = leadPoint_0;
+				(CurrentCanvas as CamCanvas).ToolPath[int_0] = leadPoint_0;
 				return;
 			}
 		}
@@ -285,7 +285,7 @@ public class ModifyLeadWithDialogBoxOnCanvasCommand : BaseCommand
 		}
 		else
 		{
-			(CurrentCanvas as WPFCamCanvas).ToolPath[int_0] = leadPoint_0;
+			(CurrentCanvas as CamCanvas).ToolPath[int_0] = leadPoint_0;
 		}
 	}
 

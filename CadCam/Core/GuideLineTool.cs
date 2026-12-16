@@ -1,5 +1,5 @@
-using SteelsCAM.CadCam.Directx2D;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Rendering;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam;
 
@@ -26,7 +26,7 @@ public class GuideLineTool : LineTool
 		return guideLineTool;
 	}
 
-	public override void DrawDx(RenderTargetD2D target, ICanvas canvas)
+	public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)
 	{
 		if (!ShapeParam.HasEmptyPoint)
 		{
@@ -34,7 +34,7 @@ public class GuideLineTool : LineTool
 		}
 	}
 
-	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+	public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
         Display.Instance.DrawLine(target, lineBrush, strokeStyle, strokeWidth, LineParam.StartPoint, LineParam.EndPoint);
 	}

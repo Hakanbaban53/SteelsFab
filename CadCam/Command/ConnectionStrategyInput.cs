@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -31,7 +31,7 @@ public class ConnectionStrategyInput
 	private double double_0;
 
 	[CompilerGenerated]
-	private WPFCamCanvas wpfcamCanvas_0;
+	private CamCanvas wpfcamCanvas_0;
 
 	[CompilerGenerated]
 	private List<CAMShapeTool> list_0;
@@ -148,7 +148,7 @@ public class ConnectionStrategyInput
 		}
 	}
 
-	public WPFCamCanvas CamCanvas
+	public CamCanvas CamCanvas
 	{
 		[CompilerGenerated]
 		get

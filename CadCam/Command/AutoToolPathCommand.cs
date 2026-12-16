@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -17,7 +17,7 @@ public class AutoToolPathCommand : BaseCommand
 		{
 			public Class1860 class1860_0;
 
-			public WPFCamCanvas camCanvas;
+			public CamCanvas camCanvas;
 
 			public SheetInfo sheetInfo_0;
 
@@ -35,7 +35,7 @@ public class AutoToolPathCommand : BaseCommand
 		{
 			public Class1860 class1860_0;
 
-			public WPFCamCanvas camCanvas;
+			public CamCanvas camCanvas;
 
 			public SheetInfo sheetInfo_0;
 
@@ -51,9 +51,9 @@ public class AutoToolPathCommand : BaseCommand
 
 		public AutoToolPathCommand autoToolPathCommand_0;
 
-		public WPFCamCanvas wpfcamCanvas_0;
+		public CamCanvas wpfcamCanvas_0;
 
-		public void method_0(WPFCamCanvas wpfcamCanvas_1, SheetInfo sheetInfo_0, int int_0, bool bool_0)
+		public void method_0(CamCanvas wpfcamCanvas_1, SheetInfo sheetInfo_0, int int_0, bool bool_0)
 		{
 			LeadHelper.SetLeadValidationParameters();
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -75,7 +75,7 @@ public class AutoToolPathCommand : BaseCommand
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 		}
 
-		public void method_1(WPFCamCanvas wpfcamCanvas_1, SheetInfo sheetInfo_0, int int_0)
+		public void method_1(CamCanvas wpfcamCanvas_1, SheetInfo sheetInfo_0, int int_0)
 		{
 			LeadHelper.SetLeadValidationParameters();
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -123,7 +123,7 @@ public class AutoToolPathCommand : BaseCommand
 
 	private void method_0()
 	{
-		WPFCamCanvas wPFCamCanvas = (WPFCamCanvas)CurrentCanvas;
+		CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
 		if (sheetOperationMode_0 == CommonEnums.SheetOperationMode.Selected)
 		{
 			GenerateToolPathForSelectedSheet(wPFCamCanvas);
@@ -136,7 +136,7 @@ public class AutoToolPathCommand : BaseCommand
 		CurrentOperationStatus = CommandEnums.CommandStatus.AutoToolPathGenerated;
 	}
 
-	public void GenerateToolPathForSelectedSheet(WPFCamCanvas wpfcamCanvas_0)
+	public void GenerateToolPathForSelectedSheet(CamCanvas wpfcamCanvas_0)
 	{
 		_ = wpfcamCanvas_0.ConfigurationSettings.BevelSetting.BevelCuttingSequence;
 		LeadHelper.smethod_112(bool_2: false);
@@ -150,13 +150,13 @@ public class AutoToolPathCommand : BaseCommand
 		CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
 	}
 
-	public void GenerateToolPathForAllSheet(WPFCamCanvas wpfcamCanvas_0)
+	public void GenerateToolPathForAllSheet(CamCanvas wpfcamCanvas_0)
 	{
 		_ = wpfcamCanvas_0.ConfigurationSettings.BevelSetting.BevelCuttingSequence;
 		LeadHelper.smethod_112(bool_2: false);
 		LeadHelper.smethod_4(bool_2: false, bool_3: true);
 		LeadHelper.InitializeLeadValidationParameters(wpfcamCanvas_0);
-		SheetHelper.ExecuteOnSheets(wpfcamCanvas_0, (WPFCamCanvas wPFCamCanvas, SheetInfo sheetInfo_0, int int_0, bool bool_0) =>
+		SheetHelper.ExecuteOnSheets(wpfcamCanvas_0, (CamCanvas wPFCamCanvas, SheetInfo sheetInfo_0, int int_0, bool bool_0) =>
 		{
 			LeadHelper.SetLeadValidationParameters();
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -176,7 +176,7 @@ public class AutoToolPathCommand : BaseCommand
 			wPFCamCanvas.ToolPath = sheetInfo_0.ToolPath;
 			wPFCamCanvas.ToolPath.GenerateToolPathAsPerSequence();
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-		}, (WPFCamCanvas wPFCamCanvas, SheetInfo sheetInfo_0, int int_0) =>
+		}, (CamCanvas wPFCamCanvas, SheetInfo sheetInfo_0, int int_0) =>
 		{
 			LeadHelper.SetLeadValidationParameters();
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -198,7 +198,7 @@ public class AutoToolPathCommand : BaseCommand
 		CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
 	}
 
-	private void method_1(WPFCamCanvas wpfcamCanvas_0, ref SheetInfo sheetInfo_0)
+	private void method_1(CamCanvas wpfcamCanvas_0, ref SheetInfo sheetInfo_0)
 	{
 		if (!ApplicationInfo.IsPipeCAM())
 		{

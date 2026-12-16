@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo;
@@ -62,9 +62,9 @@ public class UndoRedoTextMark : IUndoRedoBase
 
 	public bool DoUndo(ICanvas canvas)
 	{
-		if (((WPFCommonCanvas)canvas).CurrentApplicationMode == CommonEnums.eApplicationMode.CAM)
+		if (((CommonCanvas)canvas).CurrentApplicationMode == CommonEnums.eApplicationMode.CAM)
 		{
-			WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = canvas as CamCanvas;
 			foreach (KeyValuePair<string, List<CloseShapeTool>> item in _camShapeMarkingShapesPair)
 			{
 				string string_0 = item.Key;
@@ -83,9 +83,9 @@ public class UndoRedoTextMark : IUndoRedoBase
 
 	public bool DoRedo(ICanvas canvas)
 	{
-		if (((WPFCommonCanvas)canvas).CurrentApplicationMode == CommonEnums.eApplicationMode.CAM)
+		if (((CommonCanvas)canvas).CurrentApplicationMode == CommonEnums.eApplicationMode.CAM)
 		{
-			WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = canvas as CamCanvas;
 			foreach (KeyValuePair<string, List<CloseShapeTool>> item in _camShapeMarkingShapesPair)
 			{
 				string string_0 = item.Key;

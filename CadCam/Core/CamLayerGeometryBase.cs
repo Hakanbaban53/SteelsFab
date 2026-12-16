@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.Directx2D;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Rendering;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam;
 
@@ -11,7 +11,7 @@ public abstract class CamLayerGeometryBase : LayerGeometryBase
 
 	public bool StopGeometryEditing { get; set; }
 
-	protected CamLayerGeometryBase(RenderTargetD2D target, ICanvas canvas, ICanvasLayer layer) : base(target, canvas, layer)
+	protected CamLayerGeometryBase(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : base(target, canvas, layer)
 	{
 	}
 
@@ -25,7 +25,7 @@ public abstract class CamLayerGeometryBase : LayerGeometryBase
 			{
 				var geometry = new CamGeometry(shape);
 				geometry.CreateCamGeometry();
-				if (drawingCanvas is WPFCamCanvas canvas)
+				if (drawingCanvas is CamCanvas canvas)
 					geometry.SetBevelGeometry(canvas.ToolPath);
 				geometries[shape] = geometry;
 			}

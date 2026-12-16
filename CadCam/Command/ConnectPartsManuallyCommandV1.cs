@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CommonResources;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -418,7 +418,7 @@ public class ConnectPartsManuallyCommandV1 : BaseCommand
 		}
 		LineTool item = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineToConnect) as LineTool;
 		LineTool item2 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineToConnect2) as LineTool;
-		if (!ConnectPartCommandHelper.IsValidConnection(item, item2, camshapeTool_2, camshapeTool_3, CurrentCanvas as WPFCamCanvas))
+		if (!ConnectPartCommandHelper.IsValidConnection(item, item2, camshapeTool_2, camshapeTool_3, CurrentCanvas as CamCanvas))
 		{
 			MessageBoxResult dialogResult = Common.ShowMessage(CustomResourceManager.GetUIMessage("INVALID_PART_CONNECTION_MESSAGE"), CustomResourceManager.GetUIMessage("INVALID_PART_CONNECTION"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 			if (dialogResult == MessageBoxResult.No)
@@ -439,7 +439,7 @@ public class ConnectPartsManuallyCommandV1 : BaseCommand
 		list4.AddRange(camshapeTool_3.CAMShapeParam.OpenShapes.ToList());
 		List<IDrawObject> list5 = camshapeTool_2.CAMShapeParam.CommonCutObjects.ToList();
 		list5.AddRange(camshapeTool_3.CAMShapeParam.CommonCutObjects.ToList());
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		List<CloseShapeTool> closeShapes = ConnectPartCommandHelper.GetCloseShapes(list);
 		closeShapes.AddRange(list2);
 		CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapes, list3, list4, list5);
@@ -475,7 +475,7 @@ public class ConnectPartsManuallyCommandV1 : BaseCommand
 		}
 		ConnectPartCommandHelper.DeleteFromCanvas(CurrentCanvas, camshapeTool_2);
 		ConnectPartCommandHelper.DeleteFromCanvas(CurrentCanvas, camshapeTool_3);
-		WPFCamCanvas wPFCamCanvas2 = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas2 = CurrentCanvas as CamCanvas;
 		wPFCamCanvas2.ToolPath.DeleteAllLeadsOfCamShape(camshapeTool_2);
 		wPFCamCanvas2.ToolPath.DeleteAllLeadsOfCamShape(camshapeTool_3);
 		ConnectPartCommandHelper.UpdateCommonCutGroupId(wPFCamCanvas, cAMShapeTool, camshapeTool_2, camshapeTool_3);
@@ -496,7 +496,7 @@ public class ConnectPartsManuallyCommandV1 : BaseCommand
 		partConnectionEventArgs_0.RealShapesToConnect = list6;
 		partConnectionEventArgs_0.ConnectingLines.InsertRange(0, list_);
 		CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoPartConnection(camshapeTool_2, camshapeTool_3, cAMShapeTool, dictionary));
-		ConnectPartCommandHelper.ConnectPartManually_OnPartConnected(CurrentCanvas as WPFCamCanvas, partConnectionEventArgs_0);
+		ConnectPartCommandHelper.ConnectPartManually_OnPartConnected(CurrentCanvas as CamCanvas, partConnectionEventArgs_0);
 	}
 
 	public static List<LineTool> GetConnectingLinesFromPoints(UnitPoint unitPoint_4, UnitPoint unitPoint_5, double double_1)
@@ -531,7 +531,7 @@ public class ConnectPartsManuallyCommandV1 : BaseCommand
 
 	private bool method_3()
 	{
-		if (!(CurrentCanvas is WPFCamCanvas wPFCamCanvas))
+		if (!(CurrentCanvas is CamCanvas wPFCamCanvas))
 		{
 			return false;
 		}
@@ -584,7 +584,7 @@ public class ConnectPartsManuallyCommandV1 : BaseCommand
 
 	private bool method_5()
 	{
-		if (!(CurrentCanvas is WPFCamCanvas wPFCamCanvas))
+		if (!(CurrentCanvas is CamCanvas wPFCamCanvas))
 		{
 			return false;
 		}
@@ -679,7 +679,7 @@ public class ConnectPartsManuallyCommandV1 : BaseCommand
 
 	private bool method_9(UnitPoint unitPoint_4)
 	{
-		if (!(CurrentCanvas is WPFCamCanvas wPFCamCanvas))
+		if (!(CurrentCanvas is CamCanvas wPFCamCanvas))
 		{
 			return false;
 		}
@@ -793,7 +793,7 @@ public class ConnectPartsManuallyCommandV1 : BaseCommand
 		}
 	}
 
-	private void method_12(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_2, Dictionary<string, UndoRedoPartConnectionData> dictionary_0)
+	private void method_12(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_2, Dictionary<string, UndoRedoPartConnectionData> dictionary_0)
 	{
 		IEnumerable<CAMShapeTool> enumerable = from cAMShapeTool in wpfcamCanvas_0.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
 			where cAMShapeTool.CommoncutGroupId == camshapeTool_2.CommoncutGroupId

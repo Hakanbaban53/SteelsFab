@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo;
@@ -32,9 +32,9 @@ public class UndoRedoPartConnectionAutomatically : IUndoRedoBase
 		canvas.DataModel.DeleteObject(_newConnectedShape);
 		canvas.DataModel.AddObjects(_shapes.Cast<IDrawObject>().ToList());
 		UndoRedoPartConnectionData.SwapDictionaryValue(_dicShapeWithCommonCutGroupId);
-		(canvas as WPFCamCanvas).ToolPath.Clear();
+		(canvas as CamCanvas).ToolPath.Clear();
 		canvas.DataModel.UndoRedoBuffer.CanCapture = true;
-		(canvas as WPFCamCanvas).RaiseOnUndoRedoConnectedPartsQuantityChanged(new List<CAMShapeTool> { _newConnectedShape });
+		(canvas as CamCanvas).RaiseOnUndoRedoConnectedPartsQuantityChanged(new List<CAMShapeTool> { _newConnectedShape });
 		return true;
 	}
 
@@ -45,8 +45,8 @@ public class UndoRedoPartConnectionAutomatically : IUndoRedoBase
 		_newConnectedShape.UpdateMeasurementsAndLocation();
 		canvas.DataModel.AddObject(_newConnectedShape);
 		UndoRedoPartConnectionData.SwapDictionaryValue(_dicShapeWithCommonCutGroupId);
-		(canvas as WPFCamCanvas).ToolPath.Clear();
-		(canvas as WPFCamCanvas).RaiseOnUndoRedoConnectedPartsQuantityChanged(new List<CAMShapeTool> { _newConnectedShape });
+		(canvas as CamCanvas).ToolPath.Clear();
+		(canvas as CamCanvas).RaiseOnUndoRedoConnectedPartsQuantityChanged(new List<CAMShapeTool> { _newConnectedShape });
 		canvas.DataModel.UndoRedoBuffer.CanCapture = true;
 		return true;
 	}

@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -65,12 +65,12 @@ public class DeleteMicroJointAllCommand : BaseCommand
 
 	public override bool CanExecute()
 	{
-		return CurrentCanvas is WPFCamCanvas;
+		return CurrentCanvas is CamCanvas;
 	}
 
 	private void method_0()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 		List<IDrawObject> list = wPFCamCanvas.DataModel.SelectedObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension).ToList();
 		foreach (CAMShapeTool item in list)
@@ -95,7 +95,7 @@ public class DeleteMicroJointAllCommand : BaseCommand
 		wPFCamCanvas.DoInvalidate();
 	}
 
-	private bool method_1(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0)
+	private bool method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0)
 	{
 		bool flag;
 		if (!(flag = MicroJointHelper.HasMicroJoint(closeShapeTool_0)))

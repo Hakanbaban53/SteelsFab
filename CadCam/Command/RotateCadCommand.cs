@@ -5,8 +5,8 @@ using System.Runtime.CompilerServices;
 using Avalonia.Input;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
-using SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base;
+using SteelsCAM.CadCam.DrawingDialogs;
+using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -169,7 +169,7 @@ public class RotateCadCommand : BaseCommand
 		{
 			return false;
 		}
-		if (CurrentCanvas.DataModel.SelectedCount == 0 && WPFManualNesting.CurrentShape == null && CurrentCanvas.MCommandHelper.CopyOfCAMShapes.Count == 0)
+		if (CurrentCanvas.DataModel.SelectedCount == 0 && ManualNesting.CurrentShape == null && CurrentCanvas.MCommandHelper.CopyOfCAMShapes.Count == 0)
 		{
 			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			CurrentCanvas.SetCommand(new NoneCommand());
@@ -478,11 +478,11 @@ public class RotateCadCommand : BaseCommand
 		}
 		if (CurrentCanvas.CanDrawStraight)
 		{
-			MousePoint = WPFCommandHelper.GetAngleSnapPoints(GuideLine.LineParam.StartPoint, MousePoint);
+			MousePoint = CanvasCommandHelper.GetAngleSnapPoints(GuideLine.LineParam.StartPoint, MousePoint);
 		}
 		if (CurrentCanvas.CanRotateWithInterval)
 		{
-			MousePoint = WPFCommandHelper.GetAngleSnapPointsAtInterval(GuideLine.LineParam.StartPoint, MousePoint, 5.0);
+			MousePoint = CanvasCommandHelper.GetAngleSnapPointsAtInterval(GuideLine.LineParam.StartPoint, MousePoint, 5.0);
 		}
 		if (ucDrawingInputControlBase_0 != null)
 		{
@@ -516,11 +516,11 @@ public class RotateCadCommand : BaseCommand
 		}
 		if (CurrentCanvas.CanDrawStraight)
 		{
-			MousePoint = WPFCommandHelper.GetAngleSnapPoints(GuideLine.LineParam.StartPoint, MousePoint);
+			MousePoint = CanvasCommandHelper.GetAngleSnapPoints(GuideLine.LineParam.StartPoint, MousePoint);
 		}
 		if (CurrentCanvas.CanRotateWithInterval)
 		{
-			MousePoint = WPFCommandHelper.GetAngleSnapPointsAtInterval(GuideLine.LineParam.StartPoint, MousePoint, 5.0);
+			MousePoint = CanvasCommandHelper.GetAngleSnapPointsAtInterval(GuideLine.LineParam.StartPoint, MousePoint, 5.0);
 		}
 		if (ucDrawingInputControlBase_0 != null)
 		{

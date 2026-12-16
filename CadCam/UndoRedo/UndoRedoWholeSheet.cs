@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo;
@@ -26,7 +26,7 @@ public class UndoRedoWholeSheet : IUndoRedoBase
 		{
 			return false;
 		}
-		return method_1(canvas as WPFCamCanvas);
+		return method_1(canvas as CamCanvas);
 	}
 
 	public bool DoRedo(ICanvas canvas)
@@ -35,7 +35,7 @@ public class UndoRedoWholeSheet : IUndoRedoBase
 		{
 			return false;
 		}
-		return method_2(canvas as WPFCamCanvas);
+		return method_2(canvas as CamCanvas);
 	}
 
 	private bool method_0(ICanvas icanvas_0)
@@ -44,24 +44,24 @@ public class UndoRedoWholeSheet : IUndoRedoBase
 		{
 			return false;
 		}
-		if (!(icanvas_0 is WPFCamCanvas))
+		if (!(icanvas_0 is CamCanvas))
 		{
 			return false;
 		}
 		return true;
 	}
 
-	private bool method_1(WPFCamCanvas wpfcamCanvas_0)
+	private bool method_1(CamCanvas wpfcamCanvas_0)
 	{
 		return method_3(bool_0: true, wpfcamCanvas_0);
 	}
 
-	private bool method_2(WPFCamCanvas wpfcamCanvas_0)
+	private bool method_2(CamCanvas wpfcamCanvas_0)
 	{
 		return method_3(bool_0: false, wpfcamCanvas_0);
 	}
 
-	private bool method_3(bool bool_0, WPFCamCanvas wpfcamCanvas_0)
+	private bool method_3(bool bool_0, CamCanvas wpfcamCanvas_0)
 	{
 		if (wpfcamCanvas_0 != null && !string.IsNullOrEmpty(_OldSheetInfoPath))
 		{
@@ -76,7 +76,7 @@ public class UndoRedoWholeSheet : IUndoRedoBase
 				string fileName = SheetHelper.GetFileName();
 				SheetHelper.SaveSheet(wpfcamCanvas_0, fileName);
 				SheetHelper.LoadCanvasFromSheetInfo(sheetInfo, wpfcamCanvas_0, bool_0: true);
-				WPFManualNesting.SetSheetRectange(wpfcamCanvas_0);
+				ManualNesting.SetSheetRectange(wpfcamCanvas_0);
 				_OldSheetInfoPath = string.Empty;
 				wpfcamCanvas_0.DataModel.UndoRedoBuffer.EnableCapture();
 				if (bool_0)

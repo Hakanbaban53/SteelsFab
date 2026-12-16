@@ -6,8 +6,8 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
@@ -69,9 +69,9 @@ public class SaveFileCommandV7 : BaseCommand
 	public override void Execute()
 	{
 		WorkspaceSaved = false;
-		if (CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas is CamCanvas)
 		{
-			method_0(CurrentCanvas as WPFCamCanvas);
+			method_0(CurrentCanvas as CamCanvas);
 		}
 	}
 
@@ -80,7 +80,7 @@ public class SaveFileCommandV7 : BaseCommand
 		ApplicationMode = eApplicationMode_1;
 	}
 
-	private void method_0(WPFCamCanvas wpfcamCanvas_0)
+	private void method_0(CamCanvas wpfcamCanvas_0)
 	{
 		if (wpfcamCanvas_0.SelectedPanel == null)
 		{
@@ -247,7 +247,7 @@ public class SaveFileCommandV7 : BaseCommand
 
 	private bool method_1(SaveFileDialogWithPreview saveFileDialogWithPreview_0)
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		string filePath = saveFileDialogWithPreview_0.GetFilePath();
 		return method_2(saveFileDialogWithPreview_0, wPFCamCanvas.MultiSheetFileNames.Count, filePath, wPFCamCanvas.ConfigurationSettings.PdfExportSettings.SymbolBetweenFileNameAndNumber);
 	}
@@ -394,7 +394,7 @@ public class SaveFileCommandV7 : BaseCommand
 		return new List<CommonEnums.FileExtension> { CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.DXF };
 	}
 
-	private string method_7(WPFCamCanvas wpfcamCanvas_0, CommonEnums.FileExtension fileExtension_0, SheetInfo sheetInfo_0)
+	private string method_7(CamCanvas wpfcamCanvas_0, CommonEnums.FileExtension fileExtension_0, SheetInfo sheetInfo_0)
 	{
 		string initialDirectory = string_0;
 		using var cursor = new OverrideCursor(wpfcamCanvas_0, Avalonia.Input.StandardCursorType.Arrow);

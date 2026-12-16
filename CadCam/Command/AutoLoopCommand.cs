@@ -5,8 +5,8 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -50,7 +50,7 @@ public class AutoLoopCommand : BaseCommand
 			CurrentCanvas.SetCommand(new NoneCommand());
 			return;
 		}
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		if (!bool_3 && LoopHelper.IsToolPathExist(wPFCamCanvas))
 		{
 			Common.ShowMessage(CurrentCanvas.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CurrentCanvas.GetUIMessage("INVALID_OPERATION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
@@ -84,12 +84,12 @@ public class AutoLoopCommand : BaseCommand
 
 	public override bool CanExecute()
 	{
-		return CurrentCanvas is WPFCamCanvas;
+		return CurrentCanvas is CamCanvas;
 	}
 
 	private void method_0()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
 		List<CAMShapeTool> selectedCAMShapes = wPFCamCanvas.GetSelectedCAMShapes();
 		IEnumerable<CAMShapeTool> camShapes = wPFCamCanvas.GetCamShapes();
@@ -110,7 +110,7 @@ public class AutoLoopCommand : BaseCommand
 		wPFCamCanvas.DoInvalidate();
 	}
 
-	private bool method_1(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, CloseShapeTool closeShapeTool_0, LoopSetting loopSetting_0)
+	private bool method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, CloseShapeTool closeShapeTool_0, LoopSetting loopSetting_0)
 	{
 		bool flag = false;
 		bool flag2 = false;
@@ -180,7 +180,7 @@ public class AutoLoopCommand : BaseCommand
 
 	private void method_2()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
 		List<CAMShapeTool> selectedCAMShapes = wPFCamCanvas.GetSelectedCAMShapes();
 		IEnumerable<CAMShapeTool> camShapes = wPFCamCanvas.GetCamShapes();
@@ -201,7 +201,7 @@ public class AutoLoopCommand : BaseCommand
 		wPFCamCanvas.DoInvalidate();
 	}
 
-	private bool method_3(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, CloseShapeTool closeShapeTool_0, LoopSetting loopSetting_0)
+	private bool method_3(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, CloseShapeTool closeShapeTool_0, LoopSetting loopSetting_0)
 	{
 		ToolPath toolPath = wpfcamCanvas_0.ToolPath;
 		LeadPoint leadPoint = toolPath.FindLeadPoint(closeShapeTool_0);

@@ -9,8 +9,8 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -114,13 +114,13 @@ public class MoveCommand : BaseCommand
 
 		public void method_0(CAMShapeTool camshapeTool_0)
 		{
-			WPFCommandHelper.MoveExceptOuter(camshapeTool_0, movingCamShapeData_0.Offset);
+			CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, movingCamShapeData_0.Offset);
 			camshapeTool_0.UpdateMeasurementsAndLocation();
 		}
 
 		public void method_1(CAMShapeTool camshapeTool_0)
 		{
-			WPFCommandHelper.MoveExceptOuter(camshapeTool_0, movingCamShapeData_0.ShadowOffset);
+			CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, movingCamShapeData_0.ShadowOffset);
 			camshapeTool_0.UpdateMeasurementsAndLocation();
 		}
 	}
@@ -177,7 +177,7 @@ public class MoveCommand : BaseCommand
 
 	private double double_0 = double.NaN;
 
-	private WPFCommonCanvas wpfcommonCanvas_1;
+	private CommonCanvas wpfcommonCanvas_1;
 
 	private UcDrawingInputControlBase ucDrawingInputControlBase_0;
 
@@ -253,7 +253,7 @@ public class MoveCommand : BaseCommand
 
 	public MoveParameter CommandParam { get; set; }
 
-	public override WPFCommonCanvas CurrentCanvas
+	public override CommonCanvas CurrentCanvas
 	{
 		get
 		{
@@ -630,12 +630,12 @@ public class MoveCommand : BaseCommand
 		MovingCamShapeData movingCamShapeData_0 = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData;
 		CurrentCanvas.MCommandHelper.CopyOfCAMShapes.ForEach((CAMShapeTool camshapeTool_0) =>
 		{
-			WPFCommandHelper.MoveExceptOuter(camshapeTool_0, movingCamShapeData_0.Offset);
+			CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, movingCamShapeData_0.Offset);
 			camshapeTool_0.UpdateMeasurementsAndLocation();
 		});
 		CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes.ForEach((CAMShapeTool camshapeTool_0) =>
 		{
-			WPFCommandHelper.MoveExceptOuter(camshapeTool_0, movingCamShapeData_0.ShadowOffset);
+			CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, movingCamShapeData_0.ShadowOffset);
 			camshapeTool_0.UpdateMeasurementsAndLocation();
 		});
 		method_4();
@@ -668,7 +668,7 @@ public class MoveCommand : BaseCommand
 		{
 			unitPoint_8 = method_15(unitPoint_8);
 		}
-		if (CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas is CamCanvas)
 		{
 			method_7(unitPoint_8);
 		}
@@ -682,7 +682,7 @@ public class MoveCommand : BaseCommand
 		}
 		if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
 		{
-			if (CurrentCanvas is WPFCadCanvas)
+			if (CurrentCanvas is CadCanvas)
 			{
 				CreateGuideLine(CommandParam.MousePoint);
 				ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
@@ -692,7 +692,7 @@ public class MoveCommand : BaseCommand
 				}
 			}
 		}
-		else if ((CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2 || CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3) && CurrentCanvas is WPFCadCanvas)
+		else if ((CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2 || CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3) && CurrentCanvas is CadCanvas)
 		{
 			if (ParentCommandType == CommonEnums.eCommandType.Move)
 			{
@@ -709,7 +709,7 @@ public class MoveCommand : BaseCommand
 	private void method_1(UnitPoint unitPoint_8)
 	{
 		unitPoint_8 = method_15(unitPoint_8);
-		if (CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas is CamCanvas)
 		{
 			method_8(CurrentCanvas.ConfigurationSettings.DistanceBetweenShapes, unitPoint_8);
 			return;
@@ -743,7 +743,7 @@ public class MoveCommand : BaseCommand
 
 	private void method_3(UnitPoint unitPoint_8)
 	{
-		if ((ParentCommandType != CommonEnums.eCommandType.Copy && ParentCommandType != CommonEnums.eCommandType.Move) || !(CurrentCanvas is WPFCadCanvas))
+		if ((ParentCommandType != CommonEnums.eCommandType.Copy && ParentCommandType != CommonEnums.eCommandType.Move) || !(CurrentCanvas is CadCanvas))
 		{
 			return;
 		}
@@ -798,8 +798,8 @@ public class MoveCommand : BaseCommand
 		List<CAMShapeTool> copyOfCAMShapes = CurrentCanvas.MCommandHelper.CopyOfCAMShapes;
 		_ = CommandParam.MousePoint;
 		double rotationAngle = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle;
-		RotationHelper.RotateParts(CurrentCanvas as WPFCamCanvas, shadowCopyOfCAMShapes, rotationAngle, unitPoint_1, bool_0: false);
-		RotationHelper.RotateParts(CurrentCanvas as WPFCamCanvas, copyOfCAMShapes, rotationAngle, unitPoint_2, bool_0: false);
+		RotationHelper.RotateParts(CurrentCanvas as CamCanvas, shadowCopyOfCAMShapes, rotationAngle, unitPoint_1, bool_0: false);
+		RotationHelper.RotateParts(CurrentCanvas as CamCanvas, copyOfCAMShapes, rotationAngle, unitPoint_2, bool_0: false);
 	}
 
 	private void method_5()
@@ -823,7 +823,7 @@ public class MoveCommand : BaseCommand
 
 	private void method_7(UnitPoint unitPoint_8)
 	{
-		WPFCamCanvas wPFCamCanvas = (WPFCamCanvas)CurrentCanvas;
+		CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
 		if (wPFCamCanvas.CrossSheetDragInProgress)
 			return;
 
@@ -848,7 +848,7 @@ public class MoveCommand : BaseCommand
 				wPFCamCanvas.CrossSheetDragInProgress = false;
 			}
 		}
-		CrossSheetCommandHelper = ((WPFCamCanvas)CurrentCanvas).CrossSheetCommandHelper;
+		CrossSheetCommandHelper = ((CamCanvas)CurrentCanvas).CrossSheetCommandHelper;
 		if (CrossSheetCommandHelper != null)
 		{
 			bool flag = CurrentCanvas.MCommandHelper.HandleMouseDownForMoveCAMShapesAcrossSheetsExtended(ref unitPoint_8, ParentCommandType, CrossSheetCommandHelper, wPFCamCanvas);
@@ -978,7 +978,7 @@ public class MoveCommand : BaseCommand
 
 	private void method_10()
 	{
-		if (CurrentCanvas is WPFCadCanvas)
+		if (CurrentCanvas is CadCanvas)
 		{
 			CaptureSnapPoint = true;
 		}
@@ -1035,7 +1035,7 @@ public class MoveCommand : BaseCommand
 	{
 		if (CurrentCanvas.CanDrawStraight && !CurrentCanvas.MCommandHelper.OriginPoint.IsNullOrEmpty())
 		{
-			unitPoint_8 = WPFCommandHelper.GetAngleSnapPoints(CurrentCanvas.MCommandHelper.OriginPoint, unitPoint_8);
+			unitPoint_8 = CanvasCommandHelper.GetAngleSnapPoints(CurrentCanvas.MCommandHelper.OriginPoint, unitPoint_8);
 			CommandParam.MousePoint = unitPoint_8;
 		}
 		return unitPoint_8;
@@ -1045,7 +1045,7 @@ public class MoveCommand : BaseCommand
 	{
 		if (CurrentCanvas.CanDrawStraight && !unitPoint_8.IsNullOrEmpty())
 		{
-			unitPoint_9 = WPFCommandHelper.GetAngleSnapPoints(unitPoint_8, unitPoint_9);
+			unitPoint_9 = CanvasCommandHelper.GetAngleSnapPoints(unitPoint_8, unitPoint_9);
 			CommandParam.MousePoint = unitPoint_9;
 		}
 		return unitPoint_9;

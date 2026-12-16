@@ -1,6 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:forms="using:SteelsCAM.CadCam.WPFDrawingHelperForms"
+        xmlns:forms="using:SteelsCAM.CadCam.DrawingDialogs"
         x:Class="SteelsCAM.Desktop.FrmOptionDialog"
         Title="{DynamicResource Settings}" Height="600" Width="950" CanResize="False"
         Icon="avares://SteelsCAM.CadCam/Assets/app.ico"

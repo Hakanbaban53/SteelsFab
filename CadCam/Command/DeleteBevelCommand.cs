@@ -5,8 +5,8 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -17,7 +17,7 @@ public class DeleteBevelCommand : BaseCommand
 	[CompilerGenerated]
 	private sealed class Class1038
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public CAMShapeTool camshapeTool_0;
 
@@ -216,7 +216,7 @@ public class DeleteBevelCommand : BaseCommand
 		{
 			return;
 		}
-		WPFCamCanvas camCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas camCanvas = CurrentCanvas as CamCanvas;
 		bool flag = false;
 		CAMShapeTool camshapeTool_0 = null;
 		List<string> list_0 = new List<string>();
@@ -727,7 +727,7 @@ public class DeleteBevelCommand : BaseCommand
 		}
 	}
 
-	private void method_7(WPFCamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_0, int int_2)
+	private void method_7(CamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_0, int int_2)
 	{
 		if (wpfcamCanvas_0.ToolPath.Count == 0)
 		{
@@ -756,7 +756,7 @@ public class DeleteBevelCommand : BaseCommand
 		}
 	}
 
-	private void method_8(WPFCamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0)
+	private void method_8(CamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0)
 	{
 		CloseShapeTool bevelCloseShape = BevelShapeHelper.GetBevelCloseShape(closeShapeTool_0, bevelCuttingType_0);
 		if (bevelCloseShape == null)
@@ -834,7 +834,7 @@ public class DeleteBevelCommand : BaseCommand
 		return true;
 	}
 
-	private void method_10(WPFCamCanvas wpfcamCanvas_0, bool bool_3)
+	private void method_10(CamCanvas wpfcamCanvas_0, bool bool_3)
 	{
 		if (bool_3)
 		{
@@ -849,7 +849,7 @@ public class DeleteBevelCommand : BaseCommand
 		}
 	}
 
-	private bool method_11(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, int int_2)
+	private bool method_11(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, int int_2)
 	{
 		try
 		{
@@ -882,7 +882,7 @@ public class DeleteBevelCommand : BaseCommand
 		return true;
 	}
 
-	private List<string> method_12(List<CAMShapeTool> list_0, CAMShapeTool camshapeTool_0, bool bool_3, int int_2, WPFCamCanvas wpfcamCanvas_0)
+	private List<string> method_12(List<CAMShapeTool> list_0, CAMShapeTool camshapeTool_0, bool bool_3, int int_2, CamCanvas wpfcamCanvas_0)
 	{
 		List<string> list = new List<string>();
 		for (int i = 0; i < list_0.Count; i++)
@@ -930,7 +930,7 @@ public class DeleteBevelCommand : BaseCommand
 			if (flag)
 			{
 				LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
-				List<CAMShapeTool> list_ = (from cAMShapeTool in (CurrentCanvas as WPFCamCanvas).GetCamShapes()
+				List<CAMShapeTool> list_ = (from cAMShapeTool in (CurrentCanvas as CamCanvas).GetCamShapes()
 					where cAMShapeTool.UniqueID != camshapeTool_0.UniqueID
 					select cAMShapeTool).ToList();
 				CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
@@ -945,7 +945,7 @@ public class DeleteBevelCommand : BaseCommand
 		camshapeTool_0.SetDirtyFlagOn();
 	}
 
-	private void method_14(CommonEnums.ApplyOperationMode applyOperationMode_0, CAMShapeTool camshapeTool_0, List<string> list_0, int int_2, WPFCamCanvas wpfcamCanvas_0)
+	private void method_14(CommonEnums.ApplyOperationMode applyOperationMode_0, CAMShapeTool camshapeTool_0, List<string> list_0, int int_2, CamCanvas wpfcamCanvas_0)
 	{
 		CloseShapeBevelShapeIndexMapping = new Dictionary<CloseShapeTool, Dictionary<int, IDrawObject>>();
 		InnerCloseShapeBevelShapeIndexMapping = new Dictionary<CloseShapeTool, Dictionary<IDrawObject, UnitPoint>>();
@@ -986,7 +986,7 @@ public class DeleteBevelCommand : BaseCommand
 		}
 	}
 
-	private bool method_15(CAMShapeTool camshapeTool_0, int int_2, WPFCamCanvas wpfcamCanvas_0)
+	private bool method_15(CAMShapeTool camshapeTool_0, int int_2, CamCanvas wpfcamCanvas_0)
 	{
 		CloseShapeTool closeShapeTool = null;
 		try
@@ -1071,7 +1071,7 @@ public class DeleteBevelCommand : BaseCommand
 		return true;
 	}
 
-	private bool method_16(CAMShapeTool camshapeTool_0, int int_2, WPFCamCanvas wpfcamCanvas_0)
+	private bool method_16(CAMShapeTool camshapeTool_0, int int_2, CamCanvas wpfcamCanvas_0)
 	{
 		CloseShapeTool closeShapeTool = null;
 		try
@@ -1127,7 +1127,7 @@ public class DeleteBevelCommand : BaseCommand
 		return true;
 	}
 
-	private bool method_17(CAMShapeTool camshapeTool_0, int int_2, WPFCamCanvas wpfcamCanvas_0)
+	private bool method_17(CAMShapeTool camshapeTool_0, int int_2, CamCanvas wpfcamCanvas_0)
 	{
 		CloseShapeTool closeShapeTool = null;
 		try
@@ -1162,7 +1162,7 @@ public class DeleteBevelCommand : BaseCommand
 		return true;
 	}
 
-	private List<string> method_18(List<CAMShapeTool> list_0, CAMShapeTool camshapeTool_0, bool bool_3, int int_2, WPFCamCanvas wpfcamCanvas_0)
+	private List<string> method_18(List<CAMShapeTool> list_0, CAMShapeTool camshapeTool_0, bool bool_3, int int_2, CamCanvas wpfcamCanvas_0)
 	{
 		List<string> list = new List<string>();
 		for (int i = 0; i < list_0.Count; i++)
@@ -1249,7 +1249,7 @@ public class DeleteBevelCommand : BaseCommand
 		return list;
 	}
 
-	private bool method_19(string string_1, Dictionary<CloseShapeTool, List<string>> dictionary_2, int int_2, WPFCamCanvas wpfcamCanvas_0)
+	private bool method_19(string string_1, Dictionary<CloseShapeTool, List<string>> dictionary_2, int int_2, CamCanvas wpfcamCanvas_0)
 	{
 		try
 		{
@@ -1552,7 +1552,7 @@ public class DeleteBevelCommand : BaseCommand
 	private List<string> method_28(CloseShapeTool closeShapeTool_0, List<UnitPoint> list_0, CloseShapeTool closeShapeTool_1)
 	{
 		List<IDrawObject> drawingObjects = closeShapeTool_0.CloseShapeParam.DrawingObjects;
-		double hitWidth = (CurrentCanvas as WPFCamCanvas).CoOrdinateSys.GetHitWidth();
+		double hitWidth = (CurrentCanvas as CamCanvas).CoOrdinateSys.GetHitWidth();
 		hitWidth = 0.1;
 		List<string> list = new List<string>();
 		if (!closeShapeTool_1.IsOuterShape && !closeShapeTool_0.IsOuterShape)
@@ -1584,7 +1584,7 @@ public class DeleteBevelCommand : BaseCommand
 
 	private void method_29()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		method_10(wPFCamCanvas, bool_3: true);
 		wPFCamCanvas.IsBevelEdgeSelectionModeOn = false;
 		wPFCamCanvas.CurrentBevelCamShapeId = string.Empty;

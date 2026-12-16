@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -44,7 +44,7 @@ public class DeleteMicroJointCommand : BaseCommand
 	[CompilerGenerated]
 	private sealed class Class1134
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public ShapeFinder.Class2134 class2134_0;
 
@@ -109,12 +109,12 @@ public class DeleteMicroJointCommand : BaseCommand
 
 	public override bool CanExecute()
 	{
-		return CurrentCanvas is WPFCamCanvas;
+		return CurrentCanvas is CamCanvas;
 	}
 
 	private void method_0()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		ShapeFinder.Class2134 @class = ShapeFinder.smethod_3(MousePoint, wPFCamCanvas, null, (IDrawObject idrawObject_0) => LeadHelper.HasMicroJoint(idrawObject_0));
 		if (@class == null)
 		{
@@ -203,7 +203,7 @@ public class DeleteMicroJointCommand : BaseCommand
 
 	private void method_1()
 	{
-		WPFCamCanvas camCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas camCanvas = CurrentCanvas as CamCanvas;
 		ShapeFinder.Class2134 class2134_0 = ShapeFinder.smethod_3(MousePoint, camCanvas, null, (IDrawObject idrawObject_0) => LeadHelper.HasMicroJoint(idrawObject_0));
 		if (class2134_0 == null)
 		{

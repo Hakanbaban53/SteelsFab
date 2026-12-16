@@ -3,7 +3,7 @@ using System.Globalization;
 using System.IO;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -13,7 +13,7 @@ public abstract class GenerateFileBaseCommand : BaseCommand
 
 	public const double PreviewHeight = 400.0;
 
-	private Func<WPFCamCanvas, CommonEnums.FileExtension, SheetInfo, string> func_0;
+	private Func<CamCanvas, CommonEnums.FileExtension, SheetInfo, string> func_0;
 
 	[CompilerGenerated]
 	private string string_0;
@@ -100,12 +100,12 @@ public abstract class GenerateFileBaseCommand : BaseCommand
 		}
 	}
 
-	public void SetFileNameUsingDialogMethod(Func<WPFCamCanvas, CommonEnums.FileExtension, SheetInfo, string> func_1)
+	public void SetFileNameUsingDialogMethod(Func<CamCanvas, CommonEnums.FileExtension, SheetInfo, string> func_1)
 	{
 		func_0 = func_1;
 	}
 
-	protected string GenerateFileNameToSave(WPFCamCanvas wpfcamCanvas_0, string string_3, int int_1, bool bool_4, string string_4, SheetInfo sheetInfo_0)
+	protected string GenerateFileNameToSave(CamCanvas wpfcamCanvas_0, string string_3, int int_1, bool bool_4, string string_4, SheetInfo sheetInfo_0)
 	{
 		string empty = string.Empty;
 		if (wpfcamCanvas_0.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName && func_0 != null)

@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFCustomControlsLib.RulerControl;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.Controls.RulerControl;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
 
@@ -187,7 +187,7 @@ public class CommonDimensionHelper
 		}
 	}
 
-	public static List<IDrawObject> GetAssociatedDimensions(WPFCommonCanvas wpfcommonCanvas_0, List<IDrawObject> list_0 = null)
+	public static List<IDrawObject> GetAssociatedDimensions(CommonCanvas wpfcommonCanvas_0, List<IDrawObject> list_0 = null)
 	{
 		List<IDrawObject> list = new List<IDrawObject>();
 		if (wpfcommonCanvas_0.DataModel.InactiveLayer.Objects != null && wpfcommonCanvas_0.DataModel.InactiveLayer.Objects.Count() != 0)

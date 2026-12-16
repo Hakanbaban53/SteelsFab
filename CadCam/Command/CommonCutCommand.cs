@@ -7,7 +7,7 @@ using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -1459,7 +1459,7 @@ public class CommonCutCommand : BaseCommand
 		{
 		case CommandEnums.CommandStatus.CommonCutEdgeSelect:
 		{
-			if (!(CurrentCanvas is WPFCamCanvas wpfcamCanvas_))
+			if (!(CurrentCanvas is CamCanvas wpfcamCanvas_))
 			{
 				break;
 			}
@@ -1486,7 +1486,7 @@ public class CommonCutCommand : BaseCommand
 		}
 	}
 
-	private bool method_1(CAMShapeTool camshapeTool_1, WPFCamCanvas wpfcamCanvas_0)
+	private bool method_1(CAMShapeTool camshapeTool_1, CamCanvas wpfcamCanvas_0)
 	{
 		if (camshapeTool_1 == null)
 		{
@@ -1521,7 +1521,7 @@ public class CommonCutCommand : BaseCommand
 			CurrentCanvas.SetCommand(new NoneCommand());
 			return;
 		}
-		if (CurrentCanvas is WPFCadCanvas)
+		if (CurrentCanvas is CadCanvas)
 		{
 			CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(list);
 			if (cAMShapeTool == null || cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer == null)
@@ -1543,7 +1543,7 @@ public class CommonCutCommand : BaseCommand
 			return;
 		}
 		CAMShapeTool cAMShapeTool;
-		if (CurrentCanvas is WPFCadCanvas)
+		if (CurrentCanvas is CadCanvas)
 		{
 			cAMShapeTool = CAMShapeTool.CreateCAMShape(list);
 			if (cAMShapeTool == null || cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer == null)
@@ -1575,7 +1575,7 @@ public class CommonCutCommand : BaseCommand
 		}
 		CurrentCanvas.DataModel.BackgroundLayer.DeleteAll();
 		this.camshapeTool_0 = cAMShapeTool;
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		method_1(this.camshapeTool_0, wPFCamCanvas);
 		this.camshapeTool_0 = smethod_39(this.camshapeTool_0.Clone() as CAMShapeTool, 3);
 		CAMShapeTool camshapeTool_0 = list.First() as CAMShapeTool;
@@ -1631,7 +1631,7 @@ public class CommonCutCommand : BaseCommand
 	private void method_5()
 	{
 		CurrentCanvas.DataModel.BackgroundLayer.DeleteAll();
-		if (CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas is CamCanvas)
 		{
 			if (shapesMatrix_0.ShapesMatrixEntries.Count == 0)
 			{
@@ -1670,7 +1670,7 @@ public class CommonCutCommand : BaseCommand
 			CAMShapeTool cAMShapeTool2 = camshapeTool_0;
 			int count = shapesMatrix_0.ShapesMatrixEntries.Count;
 			CAMShapeTool cAMShapeTool3 = cAMShapeTool;
-			WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 			if (count == 0)
 			{
 				return;

@@ -8,7 +8,7 @@ using System.Threading;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using Vector2 = System.Numerics.Vector2;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
@@ -21,7 +21,7 @@ public class CopyAsArrayCommand : BaseCommand
 	[CompilerGenerated]
 	private sealed class Class2036
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public void method_0(CAMShapeTool camshapeTool_0)
 		{
@@ -69,7 +69,7 @@ public class CopyAsArrayCommand : BaseCommand
 			}
 		}
 
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public Dictionary<string, int> dictionary_0;
 
@@ -189,7 +189,7 @@ public class CopyAsArrayCommand : BaseCommand
 	[CompilerGenerated]
 	private static Func<KeyValuePair<SinglePartInfo, int>, string> func_14;
 
-	public override WPFCommonCanvas CurrentCanvas
+	public override CommonCanvas CurrentCanvas
 	{
 		get
 		{
@@ -449,9 +449,9 @@ public class CopyAsArrayCommand : BaseCommand
 		{
 			return;
 		}
-		if (CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas is CamCanvas)
 		{
-			WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 			double num10 = wPFCamCanvas.ConfigurationSettings.SheetHeight - wPFCamCanvas.ConfigurationSettings.SheetTopMargin - wPFCamCanvas.ConfigurationSettings.SheetBottomMargin;
 			if ((double)num9 * num3 > num10)
 			{
@@ -559,7 +559,7 @@ public class CopyAsArrayCommand : BaseCommand
 			CommonCutBySelectionCommand.UpdateCommonCutGroupID(list2);
 			list.AddRange(list2);
 		}
-		WPFCamCanvas camCanvas = (WPFCamCanvas)CurrentCanvas;
+		CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
 		icanvasLayer_0.Objects.ToList();
 		List<CAMShapeTool> list3 = list;
 		camCanvas.DataModel.RemoveSelectedObjects();
@@ -871,7 +871,7 @@ public class CopyAsArrayCommand : BaseCommand
 
 	private Dictionary<string, int> method_7(IEnumerable<CAMShapeTool> ienumerable_0, out Dictionary<IPartInfo, int> dictionary_0)
 	{
-		WPFCamCanvas camCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas camCanvas = CurrentCanvas as CamCanvas;
 		int currentSheetReplicateCount = camCanvas.CurrentSheetReplicateCount;
 		Dictionary<string, int> dictionary_1 = new Dictionary<string, int>();
 		Dictionary<IPartInfo, int> dictionary = new Dictionary<IPartInfo, int>();
@@ -941,7 +941,7 @@ public class CopyAsArrayCommand : BaseCommand
 
 	private bool method_8(IEnumerable<CAMShapeTool> ienumerable_0)
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		bool result = true;
 		Dictionary<string, int> dictionary = method_11(ienumerable_0);
 		using (Dictionary<string, int>.Enumerator enumerator = dictionary.GetEnumerator())
@@ -988,7 +988,7 @@ public class CopyAsArrayCommand : BaseCommand
 
 	private IEnumerable<string> method_10(string string_0)
 	{
-		WPFCamCanvas wpfcamCanvas_ = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wpfcamCanvas_ = CurrentCanvas as CamCanvas;
 		return from keyValuePair_0 in PartPanelHelper.GetSingleParts(PartPanelHelper.GetPartInfoFromData(string_0, wpfcamCanvas_), 1)
 			select keyValuePair_0.Key.Data;
 	}

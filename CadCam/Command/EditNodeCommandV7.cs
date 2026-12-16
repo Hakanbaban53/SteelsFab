@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using Avalonia.Input;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFDrawingHelperForms.DrawingInputControls.Base;
+using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
 namespace SteelsCAM.CadCam.Command;
 

@@ -10,8 +10,8 @@ using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -24,7 +24,7 @@ public partial class StandardPartGallery : Window
 
 	public StandardPartWindowMode WindowMode { get; set; }
 
-	public WPFCommonCanvas CurrentCanvas { get; set; }
+	public CommonCanvas CurrentCanvas { get; set; }
 
 	public StandardPartGallery() : this(StandardPartWindowMode.CAD)
 	{
@@ -140,7 +140,7 @@ public partial class StandardPartGallery : Window
 
 	private static CAMShapeTool smethod_5(string string_0)
 	{
-		List<IDrawObject> list = WPFStaticCanvas.OpenFile(string_0);
+		List<IDrawObject> list = StaticCanvas.OpenFile(string_0);
 		list.RemoveAll((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.MText || idrawObject_0.ObjectType == CommonEnums.eShape.Text || idrawObject_0.ObjectType == CommonEnums.eShape.Insert || idrawObject_0.ObjectType == CommonEnums.eShape.Dimension);
 		for (int num = 0; num < list.Count; num++)
 		{

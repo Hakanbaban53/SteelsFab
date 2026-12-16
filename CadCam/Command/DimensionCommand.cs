@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -352,7 +352,7 @@ public class DimensionCommand : BaseCommand
 
 	private IDrawObject method_1(UnitPoint unitPoint_1)
 	{
-		if (CurrentCanvas is WPFCadCanvas)
+		if (CurrentCanvas is CadCanvas)
 		{
 			foreach (IDrawObject activeDrawingObject in CurrentCanvas.DataModel.ActiveDrawingObjects)
 			{
@@ -362,7 +362,7 @@ public class DimensionCommand : BaseCommand
 				}
 			}
 		}
-		else if (CurrentCanvas is WPFCamCanvas)
+		else if (CurrentCanvas is CamCanvas)
 		{
 			List<IDrawObject> hitObjects = CurrentCanvas.DataModel.GetHitObjects(CurrentCanvas, CurrentCanvas.DataModel.ActiveLayer, unitPoint_1);
 			if (hitObjects.IsNullOrEmpty())

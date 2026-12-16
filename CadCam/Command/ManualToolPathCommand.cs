@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -73,7 +73,7 @@ public class ManualToolPathCommand : BaseCommand
 
 	public void ManualCuttingOrder_MouseDown(UnitPoint unitPoint_1)
 	{
-		WPFCamCanvas wPFCamCanvas = (WPFCamCanvas)CurrentCanvas;
+		CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
 		if (wPFCamCanvas.MCurrentShape != CommonEnums.eShape.LeadInLeadOut)
 		{
 			return;
@@ -126,7 +126,7 @@ public class ManualToolPathCommand : BaseCommand
 		return false;
 	}
 
-	private bool method_1(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, LeadPoint leadPoint_0, UnitPoint unitPoint_1)
+	private bool method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, LeadPoint leadPoint_0, UnitPoint unitPoint_1)
 	{
 		ToolPath toolPath = wpfcamCanvas_0.ToolPath;
 		List<CAMShapeTool> currentCamShapes = wpfcamCanvas_0.GetCurrentCamShapes();

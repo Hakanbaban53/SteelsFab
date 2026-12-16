@@ -4,8 +4,8 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -104,12 +104,12 @@ public class ManualLoopCommand : BaseCommand
 
 	public override bool CanExecute()
 	{
-		return CurrentCanvas is WPFCamCanvas;
+		return CurrentCanvas is CamCanvas;
 	}
 
 	private void method_0()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
 		ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wPFCamCanvas, MousePoint);
 		if (@class == null || @class.Boolean_0)
@@ -175,7 +175,7 @@ public class ManualLoopCommand : BaseCommand
 
 	private void method_1()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		ToolPath toolPath = wPFCamCanvas.ToolPath;
 		LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
 		double num = wPFCamCanvas.CoOrdinateSys.GetHitWidth();
@@ -283,7 +283,7 @@ public class ManualLoopCommand : BaseCommand
 		}
 	}
 
-	private bool method_2(WPFCamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, UnitPoint unitPoint_1, double double_0, List<CAMShapeTool> list_0)
+	private bool method_2(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, UnitPoint unitPoint_1, double double_0, List<CAMShapeTool> list_0)
 	{
 		if (selectedLeadPoint_0 == null)
 		{

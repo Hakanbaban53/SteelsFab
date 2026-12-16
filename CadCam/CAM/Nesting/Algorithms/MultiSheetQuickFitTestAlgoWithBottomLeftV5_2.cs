@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -120,7 +120,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 	[CompilerGenerated]
 	private sealed class Class1765
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public void method_0()
 		{
@@ -131,7 +131,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 	[CompilerGenerated]
 	private sealed class Class1766
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public void method_0()
 		{
@@ -1590,7 +1590,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		nestingTaskContext_0.ReportProgress((double)int_1 / (double)int_0 * 100.0, string_0, string_1);
 	}
 
-	private void method_1(WPFCamCanvas wpfcamCanvas_0)
+	private void method_1(CamCanvas wpfcamCanvas_0)
 	{
 		if (nestingTaskContext_0.CancellationToken.IsCancellationRequested)
 		{
@@ -1599,14 +1599,14 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		}
 	}
 
-	private void method_2(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
+	private void method_2(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
 	{
 		camshapeTool_0.IsSelected = false;
 		wpfcamCanvas_0.DataModel.AddObject(camshapeTool_0);
 		method_0(wpfcamCanvas_0.CurrentSheetReplicateCount);
 	}
 
-	private void method_3(WPFCamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_10)
+	private void method_3(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_10)
 	{
 		list_10.ForEach((CAMShapeTool camshapeTool_0) =>
 		{
@@ -1618,7 +1618,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 
 	public List<CAMShapeTool> GetNestedShapes(List<CAMShapeTool> lstCloseShapes, ICanvas canvas, NestingTaskContext nestingTaskContext)
 	{
-		WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = canvas as CamCanvas;
 		bool isAddPart = wPFCamCanvas.IsAddPart;
 		List<string> multiSheetFileNames = wPFCamCanvas.MultiSheetFileNames;
 		int int_ = 0;
@@ -1637,7 +1637,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 
 	private List<CAMShapeTool> method_4(List<CAMShapeTool> list_10, ICanvas icanvas_0, List<string> list_11, int int_6, bool bool_0)
 	{
-		WPFCamCanvas camCanvas = icanvas_0 as WPFCamCanvas;
+		CamCanvas camCanvas = icanvas_0 as CamCanvas;
 		if (camCanvas == null)
 		{
 			return new List<CAMShapeTool>();
@@ -1677,7 +1677,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 
 	private List<CAMShapeTool> method_5(List<CAMShapeTool> list_10, ICanvas icanvas_0, List<string> list_11, int int_6, bool bool_0)
 	{
-		WPFCamCanvas camCanvas = icanvas_0 as WPFCamCanvas;
+		CamCanvas camCanvas = icanvas_0 as CamCanvas;
 		if (camCanvas == null)
 		{
 			return new List<CAMShapeTool>();
@@ -1733,7 +1733,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 	{
 		list_0.Clear();
 		double num = double_6 * 2.0;
-		WPFCamCanvas wpfcamCanvas_ = icanvas_0 as WPFCamCanvas;
+		CamCanvas wpfcamCanvas_ = icanvas_0 as CamCanvas;
 		if (wpfcamCanvas_ == null)
 		{
 			return new List<CAMShapeTool>();
@@ -1986,7 +1986,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		return list;
 	}
 
-	private List<CAMShapeTool> method_8(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, double double_14)
+	private List<CAMShapeTool> method_8(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, double double_14)
 	{
 		UnitPoint distanceOffset = new UnitPoint(0.0, 0.0);
 		double num = ((wpfcamCanvas_0.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 1.0 : 0.03937);
@@ -2219,7 +2219,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		return nestingShapeGroup;
 	}
 
-	private static List<CAMShapeTool> smethod_0(List<CAMShapeTool> list_10, int int_6, RectangleF rectangleF_2, WPFCamCanvas wpfcamCanvas_0, out SizeF sizeF_0)
+	private static List<CAMShapeTool> smethod_0(List<CAMShapeTool> list_10, int int_6, RectangleF rectangleF_2, CamCanvas wpfcamCanvas_0, out SizeF sizeF_0)
 	{
 		if (int_6 < list_10.Count)
 		{
@@ -2301,7 +2301,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 			select camshapeTool_0).ToList();
 	}
 
-	private static List<CAMShapeTool> smethod_1(List<CAMShapeTool> list_10, int int_6, RectangleF rectangleF_2, WPFCamCanvas wpfcamCanvas_0, out SizeF sizeF_0)
+	private static List<CAMShapeTool> smethod_1(List<CAMShapeTool> list_10, int int_6, RectangleF rectangleF_2, CamCanvas wpfcamCanvas_0, out SizeF sizeF_0)
 	{
 		List<CAMShapeTool> list_11 = new List<CAMShapeTool>();
 		sizeF_0 = default;
@@ -2379,7 +2379,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		Configuration configuration = Configuration.GetConfiguration();
 		double verticalScanDistance = configuration.VerticalScanDistance;
 		double horizontalScanDistance = configuration.HorizontalScanDistance;
-		WPFCamCanvas wPFCamCanvas = (WPFCamCanvas)icanvas_0;
+		CamCanvas wPFCamCanvas = (CamCanvas)icanvas_0;
 		if (wPFCamCanvas == null)
 		{
 			return default;
@@ -2515,7 +2515,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		return new SizeF((float)num7, (float)num4);
 	}
 
-	private void method_10(double double_14, double double_15, IEnumerable<CAMShapeTool> ienumerable_0, WPFCamCanvas wpfcamCanvas_0, ref int int_6)
+	private void method_10(double double_14, double double_15, IEnumerable<CAMShapeTool> ienumerable_0, CamCanvas wpfcamCanvas_0, ref int int_6)
 	{
 		RectangleF rectangleF = default;
 		List<CAMShapeTool> list = (from camshapeTool_0 in ienumerable_0
@@ -2576,7 +2576,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		}
 	}
 
-	private bool method_11(ref WPFCamCanvas wpfcamCanvas_0, ref List<CAMShapeTool> list_10, ref int int_6, RectangleF rectangleF_2, SizeF sizeF_0)
+	private bool method_11(ref CamCanvas wpfcamCanvas_0, ref List<CAMShapeTool> list_10, ref int int_6, RectangleF rectangleF_2, SizeF sizeF_0)
 	{
 		if (list_10.Count == 0)
 		{
@@ -2788,7 +2788,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		nestingShapeGroup_0.PossibleQuantity = ((num != -1) ? num : 0);
 	}
 
-	private int method_15(WPFCamCanvas wpfcamCanvas_0, ref IEnumerable<CAMShapeTool> ienumerable_0)
+	private int method_15(CamCanvas wpfcamCanvas_0, ref IEnumerable<CAMShapeTool> ienumerable_0)
 	{
 		List<CAMShapeTool> list = (from cAMShapeTool in wpfcamCanvas_0.DataModel.ActiveDrawingObjects.Cast<CAMShapeTool>().Distinct(new CAMShapeIDComparer())
 			orderby cAMShapeTool.Area() descending
@@ -2906,7 +2906,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 
 	private void method_17(ICanvas icanvas_0)
 	{
-		WPFCamCanvas wPFCamCanvas = (WPFCamCanvas)icanvas_0;
+		CamCanvas wPFCamCanvas = (CamCanvas)icanvas_0;
 		List<CAMShapeTool> currentCamShapes = wPFCamCanvas.GetCurrentCamShapes();
 		double num;
 		double num2;
@@ -3023,7 +3023,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		list_10.RemoveAll((CAMShapeTool camshapeTool_0) => camshapeTool_0.BoundingBox.Width > rectangleF_2.Width || camshapeTool_0.BoundingBox.Height > rectangleF_2.Height);
 	}
 
-	private static void smethod_13(List<CAMShapeTool> list_10, double double_14, WPFCamCanvas wpfcamCanvas_0)
+	private static void smethod_13(List<CAMShapeTool> list_10, double double_14, CamCanvas wpfcamCanvas_0)
 	{
 		if (list_10.Count == 0)
 		{
@@ -3496,7 +3496,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		return list.OrderBy((UnitPoint unitPoint_1) => unitPoint_1.YWhole).ToList();
 	}
 
-	private string method_23(WPFCamCanvas wpfcamCanvas_0)
+	private string method_23(CamCanvas wpfcamCanvas_0)
 	{
 		string path = string.Format("{0}_{1}{2}", DateTime.Now.Ticks, int_4, ".CCM");
 		string text = Path.Combine(ApplicationExtensions.MultiSheetDirectory(), path);
@@ -3504,7 +3504,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		return text;
 	}
 
-	private void method_24(string string_0, WPFCamCanvas wpfcamCanvas_0)
+	private void method_24(string string_0, CamCanvas wpfcamCanvas_0)
 	{
 		SheetHelper.SaveSheet(wpfcamCanvas_0, string_0);
 	}
@@ -3764,7 +3764,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 	{
 		this.list_0.Clear();
 		double num = double_6 * 2.0;
-		WPFCamCanvas wpfcamCanvas_ = icanvas_0 as WPFCamCanvas;
+		CamCanvas wpfcamCanvas_ = icanvas_0 as CamCanvas;
 		if (wpfcamCanvas_ == null)
 		{
 			return new List<CAMShapeTool>();
@@ -4002,7 +4002,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		return new List<CAMShapeTool>();
 	}
 
-	private List<CAMShapeTool> method_30(ref WPFCamCanvas wpfcamCanvas_0, ref IEnumerable<CAMShapeTool> ienumerable_0, out List<Class1763> list_10, out List<CAMShapeTool> list_11)
+	private List<CAMShapeTool> method_30(ref CamCanvas wpfcamCanvas_0, ref IEnumerable<CAMShapeTool> ienumerable_0, out List<Class1763> list_10, out List<CAMShapeTool> list_11)
 	{
 		List<CAMShapeTool> list = ienumerable_0.ToList();
 		List<CAMShapeTool> list2 = new List<CAMShapeTool>();
@@ -4112,7 +4112,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		return list2;
 	}
 
-	private void method_31(WPFCamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_10, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_11, double double_14)
+	private void method_31(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_10, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_11, double double_14)
 	{
 		if (list_10.Count == 0)
 		{
@@ -4181,7 +4181,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		return list_10.Where((Class1763 class1763_0) => class1763_0.List_0[0].List_0[0].Id == camshapeTool_0.Id).ToList();
 	}
 
-	private void method_32(ref NestingShapeGroup nestingShapeGroup_0, WPFCamCanvas wpfcamCanvas_0, ref int int_6)
+	private void method_32(ref NestingShapeGroup nestingShapeGroup_0, CamCanvas wpfcamCanvas_0, ref int int_6)
 	{
 		int currentSheetReplicateCount = wpfcamCanvas_0.CurrentSheetReplicateCount;
 		if (currentSheetReplicateCount > int_6)
@@ -4398,7 +4398,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		}
 	}
 
-	private void method_33(WPFCamCanvas wpfcamCanvas_0, ref IEnumerable<CAMShapeTool> ienumerable_0, double double_14)
+	private void method_33(CamCanvas wpfcamCanvas_0, ref IEnumerable<CAMShapeTool> ienumerable_0, double double_14)
 	{
 		if (wpfcamCanvas_0.DataModel.DrawingObjects.Count == 0)
 		{
@@ -4766,7 +4766,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		}
 	}
 
-	private void method_42(WPFCamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_10, double double_14, double double_15)
+	private void method_42(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_10, double double_14, double double_15)
 	{
 		int currentSheetReplicateCount = wpfcamCanvas_0.CurrentSheetReplicateCount;
 		for (int i = 0; i < list_8.Count; i++)
@@ -4862,7 +4862,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		}
 	}
 
-	private void method_43(WPFCamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_10, double double_14, double double_15)
+	private void method_43(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_10, double double_14, double double_15)
 	{
 		int currentSheetReplicateCount = wpfcamCanvas_0.CurrentSheetReplicateCount;
 		for (int i = 0; i < list_8.Count; i++)
@@ -4962,7 +4962,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		}
 	}
 
-	private void method_44(WPFCamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_10, double double_14, double double_15)
+	private void method_44(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_10, double double_14, double double_15)
 	{
 		int currentSheetReplicateCount = wpfcamCanvas_0.CurrentSheetReplicateCount;
 		for (int i = 0; i < list_8.Count; i++)
@@ -5312,7 +5312,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		return list5;
 	}
 
-	private List<CAMShapeTool> method_46(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, double double_14, RectangleF rectangleF_2)
+	private List<CAMShapeTool> method_46(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, double double_14, RectangleF rectangleF_2)
 	{
 		CAMShapeTool camshapeTool_2 = camshapeTool_0.Clone() as CAMShapeTool;
 		List<CAMShapeTool> list = method_18(camshapeTool_2);
@@ -5407,7 +5407,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		return source;
 	}
 
-	private void method_47(ref List<CAMShapeTool> list_10, ref CAMShapeTool camshapeTool_0, ref RectangleF rectangleF_2, ref WPFCamCanvas wpfcamCanvas_0, ref CAMShapeTool camshapeTool_1, ref CAMShapeTool camshapeTool_2, ref SizeF sizeF_0)
+	private void method_47(ref List<CAMShapeTool> list_10, ref CAMShapeTool camshapeTool_0, ref RectangleF rectangleF_2, ref CamCanvas wpfcamCanvas_0, ref CAMShapeTool camshapeTool_1, ref CAMShapeTool camshapeTool_2, ref SizeF sizeF_0)
 	{
 		SizeF sizeF = smethod_2(list_10, wpfcamCanvas_0);
 		double num = Math.Floor(rectangleF_2.Height / sizeF_0.Height);
@@ -5476,7 +5476,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		}
 	}
 
-	private List<CAMShapeTool> method_48(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, double double_14, RectangleF rectangleF_2)
+	private List<CAMShapeTool> method_48(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, double double_14, RectangleF rectangleF_2)
 	{
 		CAMShapeTool camshapeTool_2 = camshapeTool_0.Clone() as CAMShapeTool;
 		List<CAMShapeTool> list = method_18(camshapeTool_2);
@@ -5596,7 +5596,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		return source;
 	}
 
-	private static void smethod_16(ref List<CAMShapeTool> list_10, ref CAMShapeTool camshapeTool_0, ref RectangleF rectangleF_2, ref WPFCamCanvas wpfcamCanvas_0, ref CAMShapeTool camshapeTool_1, ref CAMShapeTool camshapeTool_2, ref SizeF sizeF_0)
+	private static void smethod_16(ref List<CAMShapeTool> list_10, ref CAMShapeTool camshapeTool_0, ref RectangleF rectangleF_2, ref CamCanvas wpfcamCanvas_0, ref CAMShapeTool camshapeTool_1, ref CAMShapeTool camshapeTool_2, ref SizeF sizeF_0)
 	{
 		SizeF sizeF = smethod_2(list_10, wpfcamCanvas_0);
 		double num = Math.Floor(rectangleF_2.Height / sizeF_0.Height);
@@ -5623,7 +5623,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		}
 	}
 
-	private List<CAMShapeTool> method_49(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, RectangleF rectangleF_2, ref SizeF sizeF_0)
+	private List<CAMShapeTool> method_49(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, RectangleF rectangleF_2, ref SizeF sizeF_0)
 	{
 		List<CAMShapeTool> list = new List<CAMShapeTool>();
 		list.Add(camshapeTool_0);
@@ -5689,7 +5689,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV5_2 : INestingAlgorithm
 		return source;
 	}
 
-	private void method_50(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, double double_14, RectangleF rectangleF_2)
+	private void method_50(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, double double_14, RectangleF rectangleF_2)
 	{
 		CAMShapeTool camshapeTool_1 = camshapeTool_0.Clone() as CAMShapeTool;
 		List<CAMShapeTool> list = method_18(camshapeTool_1);

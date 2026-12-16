@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.Command;
@@ -214,7 +214,7 @@ public abstract class IConnectionStrategy
 	{
 		public double double_0;
 
-		public WPFCommonCanvas camCanvas;
+		public CommonCanvas camCanvas;
 
 		public void method_0()
 		{
@@ -258,7 +258,7 @@ public abstract class IConnectionStrategy
 		ConnectionStrategyInput = connectionStrategyInput_1;
 	}
 
-	public static CAMShapeTool PerformConnection(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0, List<CAMShapeTool> list_0 = null)
+	public static CAMShapeTool PerformConnection(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0, List<CAMShapeTool> list_0 = null)
 	{
 		GetHitWidth(wpfcamCanvas_0);
 		ConnectingResult connectingResult = smethod_2(wpfcamCanvas_0, unitPoint_0, camshapeTool_0);
@@ -411,7 +411,7 @@ public abstract class IConnectionStrategy
 		return true;
 	}
 
-	private static ConnectingResult smethod_2(WPFCamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0, CAMShapeTool camshapeTool_0)
+	private static ConnectingResult smethod_2(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0, CAMShapeTool camshapeTool_0)
 	{
 		ConnectingResult connectingResult = new ConnectingResult();
 		connectingResult.IsClickedOnSPorEP = false;
@@ -1056,7 +1056,7 @@ public abstract class IConnectionStrategy
 		return list_0;
 	}
 
-	protected static double GetHitWidth(WPFCommonCanvas wpfcommonCanvas_0)
+	protected static double GetHitWidth(CommonCanvas wpfcommonCanvas_0)
 	{
 		double double_0 = 1.0;
 		wpfcommonCanvas_0.Dispatcher.EnsureUIThreadSync(() =>

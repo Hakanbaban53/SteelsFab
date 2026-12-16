@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.UndoRedo;
 
@@ -49,13 +49,13 @@ public class UndoRedoBatchExecuter
 
 	private void method_1()
 	{
-		WPFCamCanvas wPFCamCanvas = icanvas_0 as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = icanvas_0 as CamCanvas;
 		_ = wPFCamCanvas.ToolPath;
 	}
 
 	private void method_2()
 	{
-		WPFCamCanvas wPFCamCanvas = icanvas_0 as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = icanvas_0 as CamCanvas;
 		_ = wPFCamCanvas.ToolPath;
 	}
 

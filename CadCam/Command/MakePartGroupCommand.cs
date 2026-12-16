@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -15,7 +15,7 @@ public class MakePartGroupCommand : BaseCommand
 		{
 			return;
 		}
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		if (wPFCamCanvas.DataModel.SelectedCount == 0)
 		{
 			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
@@ -38,7 +38,7 @@ public class MakePartGroupCommand : BaseCommand
 
 	public override bool CanExecute()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		return wPFCamCanvas != null;
 	}
 }

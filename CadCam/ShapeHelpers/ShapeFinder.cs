@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
@@ -272,7 +272,7 @@ public class ShapeFinder
 		}
 	}
 
-	internal static List<Class2133> smethod_0(UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool> func_0 = null)
+	internal static List<Class2133> smethod_0(UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool> func_0 = null)
 	{
 		Configuration configurationSettings = wpfcamCanvas_0.ConfigurationSettings;
 		List<CAMShapeTool> currentCamShapes = wpfcamCanvas_0.GetCurrentCamShapes();
@@ -384,7 +384,7 @@ public class ShapeFinder
 		return list;
 	}
 
-	internal static Class2133 smethod_1(UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool> func_0 = null)
+	internal static Class2133 smethod_1(UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool> func_0 = null)
 	{
 		List<CAMShapeTool> currentCamShapes = wpfcamCanvas_0.GetCurrentCamShapes();
 		foreach (CAMShapeTool item in currentCamShapes)
@@ -398,7 +398,7 @@ public class ShapeFinder
 		return null;
 	}
 
-	internal static Class2133 smethod_2(UnitPoint unitPoint_0, CAMShapeTool camshapeTool_0, WPFCamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool> func_0 = null)
+	internal static Class2133 smethod_2(UnitPoint unitPoint_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool> func_0 = null)
 	{
 		IDrawObject idrawObject_ = null;
 		double double_ = 0.0;
@@ -419,7 +419,7 @@ public class ShapeFinder
 		return new Class2133(idrawObject_, unitPoint_0, cAMShapeTool, double_, bool_);
 	}
 
-	internal static Class2134 smethod_3(UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool> func_0 = null, Func<IDrawObject, bool> func_1 = null)
+	internal static Class2134 smethod_3(UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool> func_0 = null, Func<IDrawObject, bool> func_1 = null)
 	{
 		double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
 		Class2133 @class = smethod_1(unitPoint_0, wpfcamCanvas_0, func_0);
@@ -436,7 +436,7 @@ public class ShapeFinder
 		return null;
 	}
 
-	internal static Class2134 smethod_4(UnitPoint unitPoint_0, CAMShapeTool camshapeTool_0, WPFCamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool> func_0 = null, Func<IDrawObject, bool> func_1 = null)
+	internal static Class2134 smethod_4(UnitPoint unitPoint_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool> func_0 = null, Func<IDrawObject, bool> func_1 = null)
 	{
 		Class2133 @class = smethod_2(unitPoint_0, camshapeTool_0, wpfcamCanvas_0, func_0);
 		if (@class == null)
@@ -453,7 +453,7 @@ public class ShapeFinder
 		return new Class2134(num, closeShapeTool, unitPoint_0, @class.CAMShapeTool_0, @class.Double_0, @class.Boolean_0);
 	}
 
-	internal static Class2133 smethod_5(UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool> func_0 = null, Func<IDrawObject, bool> func_1 = null)
+	internal static Class2133 smethod_5(UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool> func_0 = null, Func<IDrawObject, bool> func_1 = null)
 	{
 		Class2133 @class = smethod_1(unitPoint_0, wpfcamCanvas_0, func_0);
 		if (@class != null && @class.IDrawObject_0 is CloseShapeTool)
@@ -463,7 +463,7 @@ public class ShapeFinder
 		return null;
 	}
 
-	internal static Class2134 smethod_6(Class2133 class2133_0, UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_0, Func<IDrawObject, bool> func_0 = null)
+	internal static Class2134 smethod_6(Class2133 class2133_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<IDrawObject, bool> func_0 = null)
 	{
 		double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
 		CloseShapeTool closeShapeTool = class2133_0.IDrawObject_0 as CloseShapeTool;
@@ -475,7 +475,7 @@ public class ShapeFinder
 		return new Class2134(num, closeShapeTool, unitPoint_0, class2133_0.CAMShapeTool_0, class2133_0.Double_0, class2133_0.Boolean_0);
 	}
 
-	internal static Class2134 smethod_7(Class2133 class2133_0, UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_0, Func<IDrawObject, bool> func_0 = null, double double_0 = -1.0, bool bool_0 = true)
+	internal static Class2134 smethod_7(Class2133 class2133_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<IDrawObject, bool> func_0 = null, double double_0 = -1.0, bool bool_0 = true)
 	{
 		if (double_0 == -1.0)
 		{
@@ -556,7 +556,7 @@ public class ShapeFinder
 		return num;
 	}
 
-	internal static Class2133 smethod_9(WPFCamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0, bool bool_0 = true, bool bool_1 = false)
+	internal static Class2133 smethod_9(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0, bool bool_0 = true, bool bool_1 = false)
 	{
 		List<CAMShapeTool> currentCamShapes = wpfcamCanvas_0.GetCurrentCamShapes();
 		if (currentCamShapes.IsNullOrEmpty())
@@ -566,7 +566,7 @@ public class ShapeFinder
 		return smethod_10(wpfcamCanvas_0, currentCamShapes, unitPoint_0, bool_0, bool_1);
 	}
 
-	private static Class2133 smethod_10(WPFCamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1)
+	private static Class2133 smethod_10(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1)
 	{
 		foreach (CAMShapeTool item in list_0)
 		{
@@ -579,7 +579,7 @@ public class ShapeFinder
 		return null;
 	}
 
-	private static Class2133 smethod_11(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1)
+	private static Class2133 smethod_11(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1)
 	{
 		CAMShapeTool cAMShapeTool = null;
 		IDrawObject idrawObject_ = null;
@@ -598,7 +598,7 @@ public class ShapeFinder
 		return new Class2133(idrawObject_, unitPoint_0, cAMShapeTool, double_, bool_2, bevelCuttingType_, idrawObject_2);
 	}
 
-	internal static List<CAMShapeTool> smethod_12(WPFCamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0, bool bool_0 = true)
+	internal static List<CAMShapeTool> smethod_12(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0, bool bool_0 = true)
 	{
 		IEnumerable<RTreeNode> ienumerable_ = wpfcamCanvas_0.DataModel.ActiveLayer.RTree.Search(unitPoint_0.XWhole, unitPoint_0.YWhole, wpfcamCanvas_0.CoOrdinateSys.GetHitWidth());
 		List<IDrawObject> list = RTreeHelper.ExtractIDrawObjects(ienumerable_);
@@ -917,7 +917,7 @@ public class ShapeFinder
 		return null;
 	}
 
-	internal static CAMShapeTool smethod_23(WPFCamCanvas wpfcamCanvas_0, string string_0)
+	internal static CAMShapeTool smethod_23(CamCanvas wpfcamCanvas_0, string string_0)
 	{
 		return wpfcamCanvas_0.DataModel.DrawingObjects.Find((IDrawObject idrawObject_0) => idrawObject_0 is CAMShapeTool && (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.InvariantCultureIgnoreCase)) as CAMShapeTool;
 	}

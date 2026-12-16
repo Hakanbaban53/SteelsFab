@@ -4,8 +4,8 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -190,7 +190,7 @@ public class OffsetCadCommand : BaseCommand
 	{
 		if (CurrentCanvas != null)
 		{
-			return CurrentCanvas is WPFCadCanvas;
+			return CurrentCanvas is CadCanvas;
 		}
 		return false;
 	}

@@ -5,7 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using SteelsCAM.Appearance;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.DrawingDialogs;
 
 using SteelsCAM.Data;
 

@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.CadCam.CAM.Lead;
 
@@ -13,7 +13,7 @@ public class LeadSelectionHelper
 	[CompilerGenerated]
 	private static Func<IDrawObject, bool> func_0;
 
-	public static SelectedLeadPoint GetLeadPoint(WPFCamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0)
+	public static SelectedLeadPoint GetLeadPoint(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0)
 	{
 		if (wpfcamCanvas_0 == null)
 		{
@@ -27,7 +27,7 @@ public class LeadSelectionHelper
 		return null;
 	}
 
-	public static SelectedLeadPoint GetLeadPoint(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, UnitPoint unitPoint_0)
+	public static SelectedLeadPoint GetLeadPoint(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, UnitPoint unitPoint_0)
 	{
 		if (wpfcamCanvas_0 == null)
 		{
@@ -40,7 +40,7 @@ public class LeadSelectionHelper
 		return smethod_2(wpfcamCanvas_0, toolPath_0, unitPoint_0);
 	}
 
-	public static SelectedLeadPoint GetLeadPoint(WPFCamCanvas wpfcamCanvas_0, LeadPoint leadPoint_0, ToolPath toolPath_0, UnitPoint unitPoint_0)
+	public static SelectedLeadPoint GetLeadPoint(CamCanvas wpfcamCanvas_0, LeadPoint leadPoint_0, ToolPath toolPath_0, UnitPoint unitPoint_0)
 	{
 		if (wpfcamCanvas_0 == null)
 		{
@@ -97,7 +97,7 @@ public class LeadSelectionHelper
 		return null;
 	}
 
-	public static SelectedLeadPoint GetLeadPointBasedOnLeadDrawingObjects(WPFCamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0)
+	public static SelectedLeadPoint GetLeadPointBasedOnLeadDrawingObjects(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0)
 	{
 		if (wpfcamCanvas_0 == null)
 		{
@@ -111,7 +111,7 @@ public class LeadSelectionHelper
 		return null;
 	}
 
-	public static SelectedLeadPoint GetLeadPointBasedOnLeadDrawingObjects(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, UnitPoint unitPoint_0)
+	public static SelectedLeadPoint GetLeadPointBasedOnLeadDrawingObjects(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, UnitPoint unitPoint_0)
 	{
 		if (wpfcamCanvas_0 == null)
 		{
@@ -124,7 +124,7 @@ public class LeadSelectionHelper
 		return smethod_3(wpfcamCanvas_0, toolPath_0, unitPoint_0);
 	}
 
-	public static SelectedLeadPoint GetLeadPointBasedOnPiercingHole(WPFCamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0)
+	public static SelectedLeadPoint GetLeadPointBasedOnPiercingHole(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0)
 	{
 		if (wpfcamCanvas_0 == null)
 		{
@@ -138,7 +138,7 @@ public class LeadSelectionHelper
 		return null;
 	}
 
-	public static SelectedLeadPoint GetLeadPointBasedOnPiercingHole(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, UnitPoint unitPoint_0)
+	public static SelectedLeadPoint GetLeadPointBasedOnPiercingHole(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, UnitPoint unitPoint_0)
 	{
 		if (wpfcamCanvas_0 == null)
 		{
@@ -219,7 +219,7 @@ public class LeadSelectionHelper
 		return null;
 	}
 
-	public static SelectedLeadPoint ConvertLeadPointToSelectedLeadPoint(SelectedLeadPoint selectedLeadPoint_0, LeadPoint leadPoint_0, ToolPath toolPath_0, WPFCamCanvas wpfcamCanvas_0)
+	public static SelectedLeadPoint ConvertLeadPointToSelectedLeadPoint(SelectedLeadPoint selectedLeadPoint_0, LeadPoint leadPoint_0, ToolPath toolPath_0, CamCanvas wpfcamCanvas_0)
 	{
 		if (selectedLeadPoint_0 == null)
 		{
@@ -373,7 +373,7 @@ public class LeadSelectionHelper
 		return true;
 	}
 
-	private static SelectedLeadPoint smethod_2(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, UnitPoint unitPoint_0)
+	private static SelectedLeadPoint smethod_2(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, UnitPoint unitPoint_0)
 	{
 		int num = 0;
 		SelectedLeadPoint selectedLeadPoint7;
@@ -449,7 +449,7 @@ public class LeadSelectionHelper
 		return selectedLeadPoint7;
 	}
 
-	private static SelectedLeadPoint smethod_3(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, UnitPoint unitPoint_0)
+	private static SelectedLeadPoint smethod_3(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, UnitPoint unitPoint_0)
 	{
 		int num = 0;
 		SelectedLeadPoint selectedLeadPoint6;
@@ -517,7 +517,7 @@ public class LeadSelectionHelper
 		return selectedLeadPoint6;
 	}
 
-	public static SelectedLeadPoint FindLeadPointBasedOnLeadPointOnly(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, UnitPoint unitPoint_0)
+	public static SelectedLeadPoint FindLeadPointBasedOnLeadPointOnly(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, UnitPoint unitPoint_0)
 	{
 		int num = 0;
 		SelectedLeadPoint selectedLeadPoint6;
@@ -582,7 +582,7 @@ public class LeadSelectionHelper
 		return selectedLeadPoint6;
 	}
 
-	public static LeadPoint FindBevelCloseShapeLeadpointBasedOnMousepoint(WPFCamCanvas wpfcamCanvas_0, BevelCuttingType bevelCuttingType_0, UnitPoint unitPoint_0)
+	public static LeadPoint FindBevelCloseShapeLeadpointBasedOnMousepoint(CamCanvas wpfcamCanvas_0, BevelCuttingType bevelCuttingType_0, UnitPoint unitPoint_0)
 	{
 		ToolPath toolPath = wpfcamCanvas_0.ToolPath;
 		for (int i = 0; i < toolPath.Count; i++)
@@ -608,7 +608,7 @@ public class LeadSelectionHelper
 		return null;
 	}
 
-	private static SelectedLeadPoint smethod_4(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, UnitPoint unitPoint_0)
+	private static SelectedLeadPoint smethod_4(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, UnitPoint unitPoint_0)
 	{
 		double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
 		int num = 0;
@@ -736,7 +736,7 @@ public class LeadSelectionHelper
 		return CircleHelper.IsPointInsideCircle(leadPoint_0.PiercingHoleCenterPoint, leadPoint_0.PiercingHoleRadius, unitPoint_0);
 	}
 
-	private static SelectedLeadPoint smethod_6(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, LeadPoint leadPoint_0, UnitPoint unitPoint_0)
+	private static SelectedLeadPoint smethod_6(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, LeadPoint leadPoint_0, UnitPoint unitPoint_0)
 	{
 		double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
 		if (!smethod_5(leadPoint_0, unitPoint_0, hitWidth) && !leadPoint_0.LeadInObject.PointInObject(wpfcamCanvas_0, unitPoint_0))
@@ -750,7 +750,7 @@ public class LeadSelectionHelper
 		return smethod_8(toolPath_0, leadPoint_0);
 	}
 
-	private static SelectedLeadPoint smethod_7(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, LeadPoint leadPoint_0, UnitPoint unitPoint_0)
+	private static SelectedLeadPoint smethod_7(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, LeadPoint leadPoint_0, UnitPoint unitPoint_0)
 	{
 		if (leadPoint_0.DrawObjects != null && leadPoint_0.DrawObjects.Count != 0)
 		{
@@ -795,7 +795,7 @@ public class LeadSelectionHelper
 		return selectedLeadPoint;
 	}
 
-	private static SelectedLeadPoint smethod_10(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
+	private static SelectedLeadPoint smethod_10(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
 	{
 		double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
 		int num = 0;
@@ -821,7 +821,7 @@ public class LeadSelectionHelper
 		return smethod_12(toolPath_0, bevelCloseShapeLeadPoint_0, bevelLeadPoint, num);
 	}
 
-	private static SelectedLeadPoint smethod_11(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
+	private static SelectedLeadPoint smethod_11(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
 	{
 		for (int i = 0; i < bevelCloseShapeLeadPoint_0.BevelLeadPoints.Count; i++)
 		{
@@ -876,7 +876,7 @@ public class LeadSelectionHelper
 		return selectedLeadPoint;
 	}
 
-	private static SelectedLeadPoint smethod_14(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
+	private static SelectedLeadPoint smethod_14(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
 	{
 		double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
 		int num = 0;
@@ -902,7 +902,7 @@ public class LeadSelectionHelper
 		return smethod_16(toolPath_0, lastCutCloseShapeLeadPoint_0, lastCutEdgeLeadPoint, num);
 	}
 
-	private static SelectedLeadPoint smethod_15(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
+	private static SelectedLeadPoint smethod_15(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
 	{
 		for (int i = 0; i < lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints.Count; i++)
 		{
@@ -957,7 +957,7 @@ public class LeadSelectionHelper
 		return selectedLeadPoint;
 	}
 
-	private static SelectedLeadPoint smethod_18(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
+	private static SelectedLeadPoint smethod_18(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
 	{
 		double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
 		int num = 0;
@@ -987,7 +987,7 @@ public class LeadSelectionHelper
 		return smethod_20(toolPath_0, microJointCloseShapeLeadPoint_0, microJointLeadPoint, num);
 	}
 
-	private static SelectedLeadPoint smethod_19(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
+	private static SelectedLeadPoint smethod_19(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
 	{
 		for (int i = 0; i < microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.Count; i++)
 		{
@@ -1042,7 +1042,7 @@ public class LeadSelectionHelper
 		return selectedLeadPoint;
 	}
 
-	private static SelectedLeadPoint smethod_22(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
+	private static SelectedLeadPoint smethod_22(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
 	{
 		double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
 		int num = 0;
@@ -1074,7 +1074,7 @@ public class LeadSelectionHelper
 		return smethod_24(toolPath_0, autoOrderedCommonCutCloseShapeLeadPoint_0, autoOrderedCommonCutLeadPoint, num);
 	}
 
-	private static SelectedLeadPoint smethod_23(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
+	private static SelectedLeadPoint smethod_23(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
 	{
 		for (int i = 0; i < autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.Count; i++)
 		{
@@ -1129,7 +1129,7 @@ public class LeadSelectionHelper
 		return selectedLeadPoint;
 	}
 
-	private static SelectedLeadPoint smethod_26(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
+	private static SelectedLeadPoint smethod_26(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
 	{
 		double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
 		int num = 0;
@@ -1160,7 +1160,7 @@ public class LeadSelectionHelper
 		return smethod_28(toolPath_0, cutEdgeNotCutEdgeCloseShapeLeadPoint_0, cutEdgeNotCutEdgeLeadPoint, num);
 	}
 
-	private static SelectedLeadPoint smethod_27(WPFCamCanvas wpfcamCanvas_0, ToolPath toolPath_0, CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
+	private static SelectedLeadPoint smethod_27(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
 	{
 		for (int i = 0; i < cutEdgeNotCutEdgeCloseShapeLeadPoint_0.CutEdgeNotCutEdgeLeadPoints.Count; i++)
 		{

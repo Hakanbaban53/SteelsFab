@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:input="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
+             xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
+             x:Class="SteelsCAM.CadCam.DrawingDialogs.SheetSizeSettings">
+    <Grid Margin="12" Background="{DynamicResource ThemeSurface}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="276" />
+      </Grid.ColumnDefinitions>
+      <Border Margin="0,0,12,0" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1"
+              CornerRadius="4" Background="{DynamicResource ThemeCanvas}" ClipToBounds="True">
+        <local:Uc3DPartPreview x:Name="uc3DPartPreview" />
+      </Border>
+      <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+          <Border Classes="sheet-settings">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Label Classes="sheet-settings" Target="{Binding #cmbMachine}" Content="{DynamicResource Machine}" />
+              <Label Grid.Row="1" Classes="sheet-settings" Target="{Binding #cmbMateril}" Content="{DynamicResource Material}" />
+              <Label Grid.Row="2" Classes="sheet-settings" Target="{Binding #cmbMaterilType}" Content="{DynamicResource MaterialType}" />
+              <Label Grid.Row="3" Classes="sheet-settings" Target="{Binding #cmbThickness}" Content="{DynamicResource Thickness}" />
+              <ComboBox Name="cmbMachine" AutomationProperties.Name="{DynamicResource Machine}" Grid.Column="1" SelectedValueBinding="{ReflectionBinding Key}" DisplayMemberBinding="{ReflectionBinding Value}" Classes="sheet-settings" />
+              <ComboBox Name="cmbMateril" AutomationProperties.Name="{DynamicResource Material}" Grid.Row="1" Grid.Column="1" SelectedValueBinding="{ReflectionBinding Key}" DisplayMemberBinding="{ReflectionBinding Value}" Classes="sheet-settings" />
+              <ComboBox Name="cmbMaterilType" AutomationProperties.Name="{DynamicResource MaterialType}" Grid.Row="2" Grid.Column="1" SelectedValueBinding="{ReflectionBinding Key}" DisplayMemberBinding="{ReflectionBinding Value}" Classes="sheet-settings" />
+              <ComboBox Name="cmbThickness" AutomationProperties.Name="{DynamicResource Thickness}" Grid.Row="3" Grid.Column="1" SelectedValueBinding="{ReflectionBinding Key}" DisplayMemberBinding="{ReflectionBinding Value}" Classes="sheet-settings" />
+            </Grid>
+          </Border>
+          <Border Margin="0,10,0,0" Classes="sheet-settings">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Label Classes="sheet-settings" Target="{Binding #txtSheetWidth}" Content="{DynamicResource SheetLength}" />
+              <input:DrawingNumericTextBox x:Name="txtSheetWidth" AutomationProperties.Name="{DynamicResource SheetLength}" Grid.Column="1" IsInputPositiveOnly="True" MaxLength="7"
+                                 Classes="application-dialog sheet-settings" />
+              <Label Grid.Row="1" Classes="sheet-settings" Target="{Binding #txtSheetHeight}" Content="{DynamicResource SheetWidth}" />
+              <input:DrawingNumericTextBox x:Name="txtSheetHeight" AutomationProperties.Name="{DynamicResource SheetWidth}" Grid.Row="1" Grid.Column="1" IsInputPositiveOnly="True" MaxLength="7"
+                                 Classes="application-dialog sheet-settings" />
+            </Grid>
+          </Border>
+          <Button Classes="application-dialog" Name="btnSheetStock" MinHeight="30" Margin="0,10,0,0"
+                  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Content="{DynamicResource StockManagement}" />
+          <Button Classes="application-dialog" Name="btnImportDxf" MinHeight="30" Margin="0,6,0,0"
+                  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Content="{DynamicResource ImportDxf}" />
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+</UserControl>

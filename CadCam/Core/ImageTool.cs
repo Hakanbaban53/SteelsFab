@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CommonResources;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
@@ -80,12 +80,12 @@ public class ImageTool : IDrawObject
 		throw new NotImplementedException();
 	}
 
-	public override void DrawDx(RenderTargetD2D target, ICanvas canvas)
+	public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)
 	{
 		method_0(target, canvas, target.StrokeWidth);
 	}
 
-	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+	public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		method_0(target, canvas, strokeWidth);
 	}
@@ -277,7 +277,7 @@ public class ImageTool : IDrawObject
 		return (bounds, rotation, fill);
 	}
 
-	private void method_0(RenderTargetD2D target, ICanvas canvas, float float_0)
+	private void method_0(CanvasRenderTarget target, ICanvas canvas, float float_0)
 	{
 		if (ImageParameter?.CanvasImage == null)
 		{
@@ -294,13 +294,13 @@ public class ImageTool : IDrawObject
 			method_1(target, canvas);
 	}
 
-	private void method_1(RenderTargetD2D target, ICanvas canvas)
+	private void method_1(CanvasRenderTarget target, ICanvas canvas)
 	{
 		if (canvas.Type != CommonEnums.CanvasType.CAD)
 		{
 			return;
 		}
-		WPFCadCanvas wPFCadCanvas = canvas as WPFCadCanvas;
+		CadCanvas wPFCadCanvas = canvas as CadCanvas;
 		if (!CanDrawCADSnapPoints(wPFCadCanvas) || !CanDrawCADSnapPointsForCurrentObject() || !wPFCadCanvas.CanDrawNonCalculativeSnapPoints(this))
 		{
 			return;

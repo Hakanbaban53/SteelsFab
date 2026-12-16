@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo;
@@ -14,7 +14,7 @@ public class UndoRedoRemove : IUndoRedoBase
 	[CompilerGenerated]
 	private sealed class Class2219
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public void method_0(UndoRedoLeadPoint undoRedoLeadPoint_0)
 		{
@@ -70,7 +70,7 @@ public class UndoRedoRemove : IUndoRedoBase
 	{
 		if (method_1(canvas.DataModel))
 		{
-			if (canvas is WPFCamCanvas wPFCamCanvas)
+			if (canvas is CamCanvas wPFCamCanvas)
 			{
 				if (wPFCamCanvas.ToolPath.Count > 1)
 				{
@@ -94,7 +94,7 @@ public class UndoRedoRemove : IUndoRedoBase
 	{
 		if (method_2(canvas.DataModel))
 		{
-			WPFCamCanvas camCanvas = canvas as WPFCamCanvas;
+			CamCanvas camCanvas = canvas as CamCanvas;
 			if (camCanvas != null)
 			{
 				_leadObjs.ForEach((UndoRedoLeadPoint undoRedoLeadPoint_0) =>

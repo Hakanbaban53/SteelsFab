@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
@@ -443,7 +443,7 @@ public class DimensionUpdateHelper
 		}
 	}
 
-	public static void UpdateDimensions(WPFCommonCanvas wpfcommonCanvas_0, List<IDrawObject> list_1, CommonEnums.eCommandType eCommandType_0, bool bool_3 = true)
+	public static void UpdateDimensions(CommonCanvas wpfcommonCanvas_0, List<IDrawObject> list_1, CommonEnums.eCommandType eCommandType_0, bool bool_3 = true)
 	{
 	}
 
@@ -858,7 +858,7 @@ public class DimensionUpdateHelper
 	}
 
 	[Obsolete("Not in use now", true)]
-	public static void MapOriginalCloneObject(WPFCommonCanvas wpfcommonCanvas_0, List<IDrawObject> list_1, IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+	public static void MapOriginalCloneObject(CommonCanvas wpfcommonCanvas_0, List<IDrawObject> list_1, IDrawObject idrawObject_0, IDrawObject idrawObject_1)
 	{
 		if (list_1.Count == 0)
 		{
@@ -1062,7 +1062,7 @@ public class DimensionUpdateHelper
 		return list;
 	}
 
-	public static bool IsAnyDimensionExistOnCanvas(WPFCommonCanvas wpfcommonCanvas_0)
+	public static bool IsAnyDimensionExistOnCanvas(CommonCanvas wpfcommonCanvas_0)
 	{
 		return wpfcommonCanvas_0.DataModel.InactiveLayer.Objects.Count() > 0;
 	}

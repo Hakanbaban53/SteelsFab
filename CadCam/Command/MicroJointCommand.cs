@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -198,7 +198,7 @@ public class MicroJointCommand : BaseCommand
 
 	private void method_0(ICanvas icanvas_0, UnitPoint unitPoint_1)
 	{
-		WPFCamCanvas wPFCamCanvas = icanvas_0 as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = icanvas_0 as CamCanvas;
 		double hitWidth = wPFCamCanvas.CoOrdinateSys.GetHitWidth();
 		ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wPFCamCanvas, unitPoint_1, bool_0: false);
 		if (@class == null)
@@ -263,7 +263,7 @@ public class MicroJointCommand : BaseCommand
 
 	private void method_1(ICanvas icanvas_0, UnitPoint unitPoint_1)
 	{
-		WPFCamCanvas wpfcamCanvas_ = icanvas_0 as WPFCamCanvas;
+		CamCanvas wpfcamCanvas_ = icanvas_0 as CamCanvas;
 		ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wpfcamCanvas_, unitPoint_1, bool_0: false);
 		if (@class == null)
 		{

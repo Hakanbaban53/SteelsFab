@@ -1,7 +1,7 @@
 using System.Numerics;
 using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.Directx2D;
-using SteelsCAM.CadCam.WPFCustomControlsLib.RulerControl;
+using SteelsCAM.CadCam.Rendering;
+using SteelsCAM.CadCam.Controls.RulerControl;
 using SteelsCAM.DrawingGeometry;
 using Xunit;
 

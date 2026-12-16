@@ -7,7 +7,7 @@ using Avalonia.Skia;
 using SkiaSharp;
 using Matrix = Avalonia.Matrix;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCustomControlsLib.RulerControl;
+using SteelsCAM.CadCam.Controls.RulerControl;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam;

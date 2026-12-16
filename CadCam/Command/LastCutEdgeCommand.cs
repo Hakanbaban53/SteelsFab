@@ -5,8 +5,8 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CommonResources;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -330,7 +330,7 @@ public class LastCutEdgeCommand : BaseCommand
 		MousePoint = mousePoint;
 		if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
 		{
-			WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 			if (!method_7(wPFCamCanvas))
 			{
 				return;
@@ -388,12 +388,12 @@ public class LastCutEdgeCommand : BaseCommand
 
 	public override bool CanExecute()
 	{
-		return CurrentCanvas is WPFCamCanvas;
+		return CurrentCanvas is CamCanvas;
 	}
 
 	private void method_0()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wPFCamCanvas, MousePoint);
 		if (@class == null)
 		{
@@ -711,7 +711,7 @@ public class LastCutEdgeCommand : BaseCommand
 
 	private void method_1()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wPFCamCanvas, MousePoint);
 		if (@class == null)
 		{
@@ -1153,7 +1153,7 @@ public class LastCutEdgeCommand : BaseCommand
 		return false;
 	}
 
-	private bool method_7(WPFCamCanvas wpfcamCanvas_0)
+	private bool method_7(CamCanvas wpfcamCanvas_0)
 	{
 		ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wpfcamCanvas_0, MousePoint);
 		if (@class == null)
@@ -1233,7 +1233,7 @@ public class LastCutEdgeCommand : BaseCommand
 		return true;
 	}
 
-	private bool method_8(WPFCamCanvas wpfcamCanvas_0, bool bool_3, UnitPoint unitPoint_1, out Class1029 class1029_0)
+	private bool method_8(CamCanvas wpfcamCanvas_0, bool bool_3, UnitPoint unitPoint_1, out Class1029 class1029_0)
 	{
 		class1029_0 = null;
 		bool flag = false;
@@ -1598,7 +1598,7 @@ public class LastCutEdgeCommand : BaseCommand
 
 	private void method_9(List<CAMShapeTool> list_3, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_1, Class1029 class1029_0, bool bool_3)
 	{
-		WPFCamCanvas wpfcamCanvas_ = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wpfcamCanvas_ = CurrentCanvas as CamCanvas;
 		for (int i = 0; i < list_3.Count; i++)
 		{
 			CAMShapeTool cAMShapeTool = list_3[i];
@@ -1641,7 +1641,7 @@ public class LastCutEdgeCommand : BaseCommand
 		}
 	}
 
-	private void method_10(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, int int_0)
+	private void method_10(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, int int_0)
 	{
 		if (!closeShapeTool_0.IsOuterShape)
 		{
@@ -1655,7 +1655,7 @@ public class LastCutEdgeCommand : BaseCommand
 		}
 	}
 
-	private void method_11(WPFCamCanvas wpfcamCanvas_0, List<CloseShapeTool> list_3, int int_0)
+	private void method_11(CamCanvas wpfcamCanvas_0, List<CloseShapeTool> list_3, int int_0)
 	{
 		for (int i = 0; i < list_3.Count; i++)
 		{

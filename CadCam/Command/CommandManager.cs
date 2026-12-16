@@ -1,5 +1,5 @@
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -30,7 +30,7 @@ public class CommandManager
 		}
 	}
 
-	public void SetCommand(ICommand icommand_1, WPFCommonCanvas wpfcommonCanvas_0)
+	public void SetCommand(ICommand icommand_1, CommonCanvas wpfcommonCanvas_0)
 	{
 		CurrentCommand = icommand_1;
 		CurrentCommand.CurrentCanvas = wpfcommonCanvas_0;

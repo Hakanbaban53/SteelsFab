@@ -7,7 +7,7 @@ using Avalonia;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -22,7 +22,7 @@ public class GenerateLXDCommand : GenerateFileBaseCommand
 
 		public GenerateLXDCommand generateLXDCommand_0;
 
-		public void method_0(WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0)
+		public void method_0(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0)
 		{
 			if (sheetInfo_0.ReplicationCount != 0 && !sheetInfo_0.ToolPath.IsNullOrEmpty())
 			{
@@ -31,7 +31,7 @@ public class GenerateLXDCommand : GenerateFileBaseCommand
 			}
 		}
 
-		public void method_1(WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0)
+		public void method_1(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0)
 		{
 			if (sheetInfo_0.ReplicationCount != 0 && !sheetInfo_0.ToolPath.IsNullOrEmpty())
 			{
@@ -49,12 +49,12 @@ public class GenerateLXDCommand : GenerateFileBaseCommand
 	private int int_1 = 1000;
 
 	[CompilerGenerated]
-	private WPFCamCanvas wpfcamCanvas_0;
+	private CamCanvas wpfcamCanvas_0;
 
 	[CompilerGenerated]
 	private static Func<LeadPoint, bool> func_1;
 
-	private WPFCamCanvas CamCanvas
+	private CamCanvas CamCanvas
 	{
 		[CompilerGenerated]
 		get
@@ -78,7 +78,7 @@ public class GenerateLXDCommand : GenerateFileBaseCommand
 		if (CanExecute())
 		{
 			CurrentCanvas.SetCommand(new NoneCommand());
-			CamCanvas = (WPFCamCanvas)CurrentCanvas;
+			CamCanvas = (CamCanvas)CurrentCanvas;
 			if (CamCanvas.ToolPath.Count < 2)
 			{
 				Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
@@ -95,9 +95,9 @@ public class GenerateLXDCommand : GenerateFileBaseCommand
 
 	public override bool CanExecute()
 	{
-		if (CurrentCanvas != null && CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas != null && CurrentCanvas is CamCanvas)
 		{
-			return (CurrentCanvas as WPFCamCanvas).ToolPath.Count > 1;
+			return (CurrentCanvas as CamCanvas).ToolPath.Count > 1;
 		}
 		return false;
 	}
@@ -109,14 +109,14 @@ public class GenerateLXDCommand : GenerateFileBaseCommand
 		Configuration.GetConfiguration();
 		_ = ExportDirectory;
 		string string_0 = ExportFileNameOnly;
-		SheetHelper.ExecuteOnSheets(CamCanvas, (WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0) =>
+		SheetHelper.ExecuteOnSheets(CamCanvas, (CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0) =>
 		{
 			if (sheetInfo_0.ReplicationCount != 0 && !sheetInfo_0.ToolPath.IsNullOrEmpty())
 			{
 				string string_1 = GenerateFileNameToSave(wpfcamCanvas_0, string_0, int_0, bool_0, CurrentFileExtension, sheetInfo_0);
 				method_3(string_1, sheetInfo_0.ToolPath);
 			}
-		}, (WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0) =>
+		}, (CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0) =>
 		{
 			if (sheetInfo_0.ReplicationCount != 0 && !sheetInfo_0.ToolPath.IsNullOrEmpty())
 			{

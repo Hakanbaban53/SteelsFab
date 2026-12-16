@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Avalonia;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 
 namespace SteelsCAM.CadCam;
 
@@ -12,7 +12,7 @@ public class TemporaryLayerGeometry : LayerGeometryBase
 	private readonly CanvasOperationPaths paths = new();
 	private IReadOnlyList<IDrawObject> importedObjects = [];
 
-	public TemporaryLayerGeometry(RenderTargetD2D target, ICanvas canvas, ICanvasLayer layer)
+	public TemporaryLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer)
 		: base(target, canvas, layer)
 	{
 	}
@@ -53,7 +53,7 @@ public class TemporaryLayerGeometry : LayerGeometryBase
 		layerToDraw.IsDirty = true;
 	}
 
-	internal void DrawPreview(RenderTargetD2D target, Matrix viewTransform, float opacity)
+	internal void DrawPreview(CanvasRenderTarget target, Matrix viewTransform, float opacity)
 	{
 		if (layerToDraw.IsDirty)
 			UpdatePaths();

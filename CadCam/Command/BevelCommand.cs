@@ -7,8 +7,8 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Data;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -152,7 +152,7 @@ public class BevelCommand : BaseCommand
 	[CompilerGenerated]
 	private sealed class Class758
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public List<string> list_0;
 
@@ -508,7 +508,7 @@ public class BevelCommand : BaseCommand
 		{
 			return;
 		}
-		WPFCamCanvas camCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas camCanvas = CurrentCanvas as CamCanvas;
 		bool isBevelEdgeSelectionModeOn;
 		if (!(isBevelEdgeSelectionModeOn = camCanvas.IsBevelEdgeSelectionModeOn) && camCanvas.DataModel.SelectedCount > 1)
 		{
@@ -732,7 +732,7 @@ public class BevelCommand : BaseCommand
 		if (CurrentCanvas.DataModel.SelectedCount == 0)
 		{
 			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-			WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 			method_2(wPFCamCanvas, wPFCamCanvas.IsBevelEdgeSelectionModeOn);
 			return false;
 		}
@@ -768,7 +768,7 @@ public class BevelCommand : BaseCommand
 		return dictionary;
 	}
 
-	private void method_2(WPFCamCanvas wpfcamCanvas_0, bool bool_5)
+	private void method_2(CamCanvas wpfcamCanvas_0, bool bool_5)
 	{
 		wpfcamCanvas_0.SetCommand(new SelectCommand());
 		wpfcamCanvas_0.IsBevelEdgeSelectionModeOn = bool_5;
@@ -1071,7 +1071,7 @@ public class BevelCommand : BaseCommand
 		return false;
 	}
 
-	private void method_9(WPFCamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0)
+	private void method_9(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0)
 	{
 		if (list_0.IsNullOrEmpty())
 		{
@@ -1133,7 +1133,7 @@ public class BevelCommand : BaseCommand
 		toolPath.UpdateToolPathDrawing();
 	}
 
-	private void method_10(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
+	private void method_10(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
 	{
 		if (camshapeTool_0 == null)
 		{
@@ -1176,11 +1176,11 @@ public class BevelCommand : BaseCommand
 		switch (ApplyOperationMode)
 		{
 		case CommonEnums.ApplyOperationMode.OnlyCurrentPart:
-			method_23(camshapeTool_0, CurrentCanvas as WPFCamCanvas);
+			method_23(camshapeTool_0, CurrentCanvas as CamCanvas);
 			break;
 		case CommonEnums.ApplyOperationMode.SamePositionParts:
 		{
-			method_23(camshapeTool_0, CurrentCanvas as WPFCamCanvas);
+			method_23(camshapeTool_0, CurrentCanvas as CamCanvas);
 			List<CAMShapeTool> list2 = (from cAMShapeTool in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
 				where cAMShapeTool.UniqueID != camshapeTool_0.UniqueID
 				select cAMShapeTool).ToList();
@@ -1188,13 +1188,13 @@ public class BevelCommand : BaseCommand
 			if (!list_2.IsNullOrEmpty())
 			{
 				List<CAMShapeTool> list_3 = list2.Where((CAMShapeTool cAMShapeTool) => list_2.Contains(cAMShapeTool.UniqueID)).ToList();
-				method_9(CurrentCanvas as WPFCamCanvas, list_3);
+				method_9(CurrentCanvas as CamCanvas, list_3);
 			}
 			break;
 		}
 		case CommonEnums.ApplyOperationMode.AllIdenticalParts:
 		{
-			method_23(camshapeTool_0, CurrentCanvas as WPFCamCanvas);
+			method_23(camshapeTool_0, CurrentCanvas as CamCanvas);
 			List<CAMShapeTool> list = (from cAMShapeTool in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
 				where cAMShapeTool.UniqueID != camshapeTool_0.UniqueID
 				select cAMShapeTool).ToList();
@@ -1202,7 +1202,7 @@ public class BevelCommand : BaseCommand
 			if (!list_0.IsNullOrEmpty())
 			{
 				List<CAMShapeTool> list_1 = list.Where((CAMShapeTool cAMShapeTool) => list_0.Contains(cAMShapeTool.UniqueID)).ToList();
-				method_9(CurrentCanvas as WPFCamCanvas, list_1);
+				method_9(CurrentCanvas as CamCanvas, list_1);
 			}
 			break;
 		}
@@ -1211,7 +1211,7 @@ public class BevelCommand : BaseCommand
 
 	private List<string> method_12(List<CAMShapeTool> list_0, CAMShapeTool camshapeTool_0, IBevel ibevel_0, bool bool_5)
 	{
-		WPFCamCanvas wpfcamCanvas_ = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wpfcamCanvas_ = CurrentCanvas as CamCanvas;
 		List<string> list = new List<string>();
 		for (int i = 0; i < list_0.Count; i++)
 		{
@@ -1243,11 +1243,11 @@ public class BevelCommand : BaseCommand
 		{
 		case CommonEnums.ApplyOperationMode.OnlyCurrentPart:
 		{
-			method_23(camshapeTool_0, CurrentCanvas as WPFCamCanvas);
+			method_23(camshapeTool_0, CurrentCanvas as CamCanvas);
 			List<CAMShapeTool> list3 = new List<CAMShapeTool>();
 			list3.Add(camshapeTool_0);
 			List<CAMShapeTool> list_5 = list3;
-			method_9(CurrentCanvas as WPFCamCanvas, list_5);
+			method_9(CurrentCanvas as CamCanvas, list_5);
 			break;
 		}
 		case CommonEnums.ApplyOperationMode.SamePositionParts:
@@ -1263,7 +1263,7 @@ public class BevelCommand : BaseCommand
 			if (!list_3.IsNullOrEmpty())
 			{
 				List<CAMShapeTool> list_4 = list2.Where((CAMShapeTool cAMShapeTool) => list_3.Contains(cAMShapeTool.UniqueID)).ToList();
-				method_9(CurrentCanvas as WPFCamCanvas, list_4);
+				method_9(CurrentCanvas as CamCanvas, list_4);
 			}
 			break;
 		}
@@ -1280,7 +1280,7 @@ public class BevelCommand : BaseCommand
 			if (!list_1.IsNullOrEmpty())
 			{
 				List<CAMShapeTool> list_2 = list.Where((CAMShapeTool cAMShapeTool) => list_1.Contains(cAMShapeTool.UniqueID)).ToList();
-				method_9(CurrentCanvas as WPFCamCanvas, list_2);
+				method_9(CurrentCanvas as CamCanvas, list_2);
 			}
 			break;
 		}
@@ -1449,7 +1449,7 @@ public class BevelCommand : BaseCommand
 	private List<string> method_18(CloseShapeTool closeShapeTool_0, List<UnitPoint> list_0, CloseShapeTool closeShapeTool_1)
 	{
 		List<IDrawObject> drawingObjects = closeShapeTool_0.CloseShapeParam.DrawingObjects;
-		double hitWidth = (CurrentCanvas as WPFCamCanvas).CoOrdinateSys.GetHitWidth();
+		double hitWidth = (CurrentCanvas as CamCanvas).CoOrdinateSys.GetHitWidth();
 		List<string> list = new List<string>();
 		hitWidth = 0.1;
 		if (!closeShapeTool_1.IsOuterShape && !closeShapeTool_0.IsOuterShape)
@@ -1701,12 +1701,12 @@ public class BevelCommand : BaseCommand
 
 	private bool method_22(CAMShapeTool camshapeTool_0, List<string> list_0, IBevel ibevel_0)
 	{
-		WPFCamCanvas wpfcamCanvas_ = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wpfcamCanvas_ = CurrentCanvas as CamCanvas;
 		DeleteAndApplyBevel(camshapeTool_0, list_0, ibevel_0);
 		return method_23(camshapeTool_0, wpfcamCanvas_);
 	}
 
-	private bool method_23(CAMShapeTool camshapeTool_0, WPFCamCanvas wpfcamCanvas_0)
+	private bool method_23(CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0)
 	{
 		bool result;
 		if (result = BevelOffset.ApplyBevelOffset(camshapeTool_0, bool_3: false, bool_4: true))

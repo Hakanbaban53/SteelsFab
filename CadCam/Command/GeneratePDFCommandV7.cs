@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam.Command;
 
 public class GeneratePDFCommandV7 : BaseCommand
 {
-	private WPFCamCanvas camCanvas;
+	private CamCanvas camCanvas;
 
 	[CompilerGenerated]
 	private string string_0;
@@ -105,7 +105,7 @@ public class GeneratePDFCommandV7 : BaseCommand
 		{
 			CurrentCanvas.SetCommand(new NoneCommand());
 			CurrentCanvas.DisableMouseMove();
-			camCanvas = (WPFCamCanvas)CurrentCanvas;
+			camCanvas = (CamCanvas)CurrentCanvas;
 			if (camCanvas.ToolPath.Count < 2)
 			{
 				Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();

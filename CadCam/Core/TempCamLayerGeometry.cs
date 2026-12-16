@@ -9,23 +9,23 @@ using AvMedia = Avalonia.Media;
 using IBrush = Avalonia.Media.IBrush;
 using RenderTargetBitmap = Avalonia.Media.Imaging.RenderTargetBitmap;
 using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam;
 
 public class TempCamLayerGeometry : CamLayerGeometryBase, ITempCamLayerGeometry
 {
-	public TempCamLayerGeometry(RenderTargetD2D target, ICanvas canvas, ICanvasLayer icanvasLayer_0)
+	public TempCamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer_0)
 		: base(target, canvas, icanvasLayer_0)
 	{
 	}
 
 	public override void Draw()
 	{
-		RenderTargetD2D renderTargetD2D = renderTarget;
+		CanvasRenderTarget renderTargetD2D = renderTarget;
 		float strokeWidth = renderTarget.StrokeWidth;
 		method_5(renderTargetD2D, strokeWidth);
 	}
@@ -69,7 +69,7 @@ public class TempCamLayerGeometry : CamLayerGeometryBase, ITempCamLayerGeometry
 
 	public void DrawShadow()
 	{
-		RenderTargetD2D renderTargetD2D = renderTarget;
+		CanvasRenderTarget renderTargetD2D = renderTarget;
 		var colors = renderTargetD2D.DisplayBrush.DisplayColor;
 		float strokeWidth = renderTarget.StrokeWidth;
 		if (layerToDraw.IsDirty && !StopGeometryEditing)
@@ -78,7 +78,7 @@ public class TempCamLayerGeometry : CamLayerGeometryBase, ITempCamLayerGeometry
 		}
 		Matrix3x2 transform = renderTargetD2D.Transform;
 		Matrix3x2 transform2 = transform;
-		if (drawingCanvas is WPFCommonCanvas canvas && canvas.CurrentCommand is ManualNestingCommand or MoveCommand)
+		if (drawingCanvas is CommonCanvas canvas && canvas.CurrentCommand is ManualNestingCommand or MoveCommand)
 		{
 			MovingCamShapeData manualNestingMovingCamShapeData = canvas.MCommandHelper.ManualNestingMovingCamShapeData;
 			UnitPoint movingStartPoint = manualNestingMovingCamShapeData.MovingStartPoint;
@@ -137,7 +137,7 @@ public class TempCamLayerGeometry : CamLayerGeometryBase, ITempCamLayerGeometry
 			CacheGeometry(shape);
 	}
 
-	private void method_5(RenderTargetD2D renderTargetD2D_0, float float_0)
+	private void method_5(CanvasRenderTarget renderTargetD2D_0, float float_0)
 	{
 		if (layerToDraw.IsDirty && !StopGeometryEditing)
 		{
@@ -148,7 +148,7 @@ public class TempCamLayerGeometry : CamLayerGeometryBase, ITempCamLayerGeometry
 		DrawGuideObjects();
 	}
 
-	private void method_6(RenderTargetD2D target, float strokeWidth)
+	private void method_6(CanvasRenderTarget target, float strokeWidth)
 	{
 		var shapes = GetGeometrySnapshot().Where(shape => !shape.CamShape.IsShadowShape);
 		CamGeometry.DrawLayer(target, shapes, strokeWidth,
@@ -169,7 +169,7 @@ public class TempCamLayerGeometry : CamLayerGeometryBase, ITempCamLayerGeometry
 		}
 	}
 
-	internal RenderTargetBitmap CreatePreviewBitmap(RenderTargetD2D target,
+	internal RenderTargetBitmap CreatePreviewBitmap(CanvasRenderTarget target,
 		SteelsCAM.DrawingGeometry.RectangleF drawingBounds, out RectangleF previewBounds, bool shadow = false)
 	{
 		RenderTargetBitmap bitmap = null;

@@ -5,7 +5,7 @@ using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
@@ -71,7 +71,7 @@ public class BevelOffset
 		}
 	}
 
-	public static WPFCommonCanvas CurrentCanvas;
+	public static CommonCanvas CurrentCanvas;
 
 	private static bool bool_0 = false;
 
@@ -875,7 +875,7 @@ public class BevelOffset
 		ShapeHelper.ConvertCurveToArc(closeShapeTool_0.CloseShapeParam.DrawingObjects, bool_0: true);
 	}
 
-	public static bool ValidateBevelOffset(WPFCommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0, BevelCuttingType bevelCuttingType_0, bool bool_3)
+	public static bool ValidateBevelOffset(CommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0, BevelCuttingType bevelCuttingType_0, bool bool_3)
 	{
 		bool result = true;
 		if (wpfcommonCanvas_0 == null)

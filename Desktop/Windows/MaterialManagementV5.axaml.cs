@@ -13,7 +13,7 @@ using Avalonia.Layout;
 using Avalonia.Threading;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Localization;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;

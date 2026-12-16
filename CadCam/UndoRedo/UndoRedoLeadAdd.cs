@@ -1,6 +1,6 @@
 using System;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo;
@@ -23,9 +23,9 @@ public class UndoRedoLeadAdd : IUndoRedoBase, IUndoRedoLeadBase
 
 	public bool DoUndo(ICanvas canvas)
 	{
-		if (canvas is WPFCamCanvas)
+		if (canvas is CamCanvas)
 		{
-			WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = canvas as CamCanvas;
 			if (_leadPointIndex >= 0 && _leadPointIndex < wPFCamCanvas.ToolPath.Count)
 			{
 				wPFCamCanvas.ToolPath.RemoveAt(_leadPointIndex);
@@ -38,9 +38,9 @@ public class UndoRedoLeadAdd : IUndoRedoBase, IUndoRedoLeadBase
 
 	public bool DoRedo(ICanvas canvas)
 	{
-		if (canvas is WPFCamCanvas)
+		if (canvas is CamCanvas)
 		{
-			WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = canvas as CamCanvas;
 			if (_leadPointIndex >= 0 && _leadPointIndex <= wPFCamCanvas.ToolPath.Count)
 			{
 				wPFCamCanvas.ToolPath.Insert(_leadPointIndex, _addedLeadPoint);

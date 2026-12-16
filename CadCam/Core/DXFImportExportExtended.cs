@@ -7,7 +7,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCustomControlsLib.RulerControl;
+using SteelsCAM.CadCam.Controls.RulerControl;
 using SteelsCAM.DrawingGeometry;
 using netDxf;
 using DXFLibrary;

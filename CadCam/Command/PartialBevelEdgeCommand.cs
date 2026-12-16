@@ -7,8 +7,8 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Data;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -294,7 +294,7 @@ public class PartialBevelEdgeCommand : BaseCommand
 		{
 			return;
 		}
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		bool isBevelEdgeSelectionModeOn;
 		if (!(isBevelEdgeSelectionModeOn = wPFCamCanvas.IsBevelEdgeSelectionModeOn) && wPFCamCanvas.DataModel.SelectedCount > 1)
 		{
@@ -494,7 +494,7 @@ public class PartialBevelEdgeCommand : BaseCommand
 		method_1(wPFCamCanvas, bool_5: false);
 	}
 
-	private void method_0(WPFCamCanvas wpfcamCanvas_0)
+	private void method_0(CamCanvas wpfcamCanvas_0)
 	{
 		if (wpfcamCanvas_0.CurrentCommand is PartialBevelEdgeCommand)
 		{
@@ -513,7 +513,7 @@ public class PartialBevelEdgeCommand : BaseCommand
 		}
 	}
 
-	private void method_1(WPFCamCanvas wpfcamCanvas_0, bool bool_5)
+	private void method_1(CamCanvas wpfcamCanvas_0, bool bool_5)
 	{
 		wpfcamCanvas_0.SetCommand(new SelectCommand());
 		wpfcamCanvas_0.IsBevelEdgeSelectionModeOn = bool_5;
@@ -760,7 +760,7 @@ public class PartialBevelEdgeCommand : BaseCommand
 		return false;
 	}
 
-	private void method_7(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
+	private void method_7(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
 	{
 		if (camshapeTool_0 == null)
 		{
@@ -807,7 +807,7 @@ public class PartialBevelEdgeCommand : BaseCommand
 		if (CurrentCanvas.DataModel.SelectedCount == 0)
 		{
 			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-			WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 			method_1(wPFCamCanvas, wPFCamCanvas.IsBevelEdgeSelectionModeOn);
 			return false;
 		}

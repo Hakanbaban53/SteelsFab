@@ -6,8 +6,8 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -452,7 +452,7 @@ public class TextCommandCAM : BaseCommand
 	private static Action<IDrawObject> action_3;
 
 	[CompilerGenerated]
-	private static Func<CAMShapeTool, WPFCommandHelper.PreparedDataShape> func_1;
+	private static Func<CAMShapeTool, CanvasCommandHelper.PreparedDataShape> func_1;
 
 	public TextMarkType TextMarkCommandType
 	{
@@ -537,7 +537,7 @@ public class TextCommandCAM : BaseCommand
 		{
 			return false;
 		}
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		if (OperationType == CommonEnums.TextMarkOperationType.InsertTextMark)
 		{
 			if (wPFCamCanvas.DataModel.SelectedCount == 0 && (wPFCamCanvas.RemnantShapes.IsNullOrEmpty() || wPFCamCanvas.RemnantShapes.Where((RemnantTool remnantTool_0) => remnantTool_0.IsValidRemnant).ToList().IsNullOrEmpty()))
@@ -599,7 +599,7 @@ public class TextCommandCAM : BaseCommand
 				}
 				else
 				{
-					method_1(CurrentCanvas as WPFCamCanvas);
+					method_1(CurrentCanvas as CamCanvas);
 				}
 			}
 		}
@@ -616,7 +616,7 @@ public class TextCommandCAM : BaseCommand
 
 	public override void Execute()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		if (!wPFCamCanvas.RemnantShapes.IsNullOrEmpty())
 		{
 			TextMarkCommandType = TextMarkType.OnRemnantArea;
@@ -645,7 +645,7 @@ public class TextCommandCAM : BaseCommand
 		}
 		else if (!(InputParam as TextToolInputData).IsPickLocationPoint)
 		{
-			method_1(CurrentCanvas as WPFCamCanvas);
+			method_1(CurrentCanvas as CamCanvas);
 		}
 	}
 
@@ -703,7 +703,7 @@ public class TextCommandCAM : BaseCommand
 		CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 	}
 
-	private void method_1(WPFCamCanvas wpfcamCanvas_0)
+	private void method_1(CamCanvas wpfcamCanvas_0)
 	{
 		TextToolInputData textToolInputData = InputParam as TextToolInputData;
 		VectorTextParam vectorTextParam = method_17(textToolInputData);
@@ -762,7 +762,7 @@ public class TextCommandCAM : BaseCommand
 		}
 	}
 
-	public void CreateAndAddRemnantTextsToCanvas(WPFCamCanvas wpfcamCanvas_0, List<RemnantTextMarkInfo> list_0)
+	public void CreateAndAddRemnantTextsToCanvas(CamCanvas wpfcamCanvas_0, List<RemnantTextMarkInfo> list_0)
 	{
 		if (list_0.IsNullOrEmpty())
 		{
@@ -816,7 +816,7 @@ public class TextCommandCAM : BaseCommand
 		}
 	}
 
-	private bool method_2(WPFCamCanvas wpfcamCanvas_0, List<CloseShapeTool> list_0, out MarkingFailtype markingFailtype_0)
+	private bool method_2(CamCanvas wpfcamCanvas_0, List<CloseShapeTool> list_0, out MarkingFailtype markingFailtype_0)
 	{
 		markingFailtype_0 = MarkingFailtype.None;
 		if (list_0.IsNullOrEmpty())
@@ -873,8 +873,8 @@ public class TextCommandCAM : BaseCommand
 	private bool method_5(RectangleLight rectangleLight_0, CAMShapeTool camshapeTool_0, out MarkingFailtype markingFailtype_0)
 	{
 		markingFailtype_0 = MarkingFailtype.None;
-		WPFCamCanvas sheetRectange = (WPFCamCanvas)CurrentCanvas;
-		RectangleLight rectangleLight_1 = WPFCommandHelper.SetSheetRectange(sheetRectange);
+		CamCanvas sheetRectange = (CamCanvas)CurrentCanvas;
+		RectangleLight rectangleLight_1 = CanvasCommandHelper.SetSheetRectange(sheetRectange);
 		return smethod_0(camshapeTool_0, rectangleLight_0, rectangleLight_1, out markingFailtype_0);
 	}
 
@@ -1335,27 +1335,27 @@ public class TextCommandCAM : BaseCommand
 		CloseShapeTool closeShapeTool = null;
 		bool checkBothSideShapes = false;
 		bool flag = false;
-		List<WPFCommandHelper.PreparedDataShape> source2 = source.Select((CAMShapeTool camshapeTool_0) => WPFCommandHelper.PrepareSideData(camshapeTool_0)).ToList();
+		List<CanvasCommandHelper.PreparedDataShape> source2 = source.Select((CAMShapeTool camshapeTool_0) => CanvasCommandHelper.PrepareSideData(camshapeTool_0)).ToList();
 		if (flag = BevelShapeHelper.HasBevelCloseShape(closeShapeTool_1, BevelCuttingType.Bottom))
 		{
 			closeShapeTool = closeShapeTool_1.BottomBevelCloseShape;
 			checkBothSideShapes = ShapeIntersectionRemovalHelper.CheckIntersectionForBothCloseShapes(closeShapeTool_0);
 		}
-		WPFCommandHelper.PreparedData preparedData = new WPFCommandHelper.PreparedData();
+		CanvasCommandHelper.PreparedData preparedData = new CanvasCommandHelper.PreparedData();
 		preparedData.sideShape = closeShapeTool_1;
 		preparedData.sideBevelShape = closeShapeTool;
 		preparedData.checkBothSideShapes = checkBothSideShapes;
 		preparedData.shapeHasBottomBevel = flag;
-		WPFCommandHelper.PreparedData outer = preparedData;
-		WPFCommandHelper.PreparedDataShape preparedDataShape = new WPFCommandHelper.PreparedDataShape();
+		CanvasCommandHelper.PreparedData outer = preparedData;
+		CanvasCommandHelper.PreparedDataShape preparedDataShape = new CanvasCommandHelper.PreparedDataShape();
 		preparedDataShape.Outer = outer;
 		bool result = false;
-		List<WPFCommandHelper.PreparedDataShape> list = source2.ToList();
+		List<CanvasCommandHelper.PreparedDataShape> list = source2.ToList();
 		for (int num = 0; num < list.Count; num++)
 		{
-			WPFCommandHelper.PreparedDataShape preparedDataShape2 = list[num];
-			WPFCommandHelper.PreparedData outer2 = preparedDataShape2.Outer;
-			switch (WPFCommandHelper.CheckIntersection(closeShapeTool_1, closeShapeTool, outer2.sideShape, outer2.sideBevelShape, checkBothSideShapes, flag, outer2.checkBothSideShapes, outer2.shapeHasBottomBevel))
+			CanvasCommandHelper.PreparedDataShape preparedDataShape2 = list[num];
+			CanvasCommandHelper.PreparedData outer2 = preparedDataShape2.Outer;
+			switch (CanvasCommandHelper.CheckIntersection(closeShapeTool_1, closeShapeTool, outer2.sideShape, outer2.sideBevelShape, checkBothSideShapes, flag, outer2.checkBothSideShapes, outer2.shapeHasBottomBevel))
 			{
 			case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
 				markingFailtype_0 = MarkingFailtype.MarkingShapeIsOutOfShape;
@@ -1363,9 +1363,9 @@ public class TextCommandCAM : BaseCommand
 			case IntersectionDetectionHelper.IntersectionResult.IsInside:
 				markingFailtype_0 = MarkingFailtype.None;
 				result = true;
-				foreach (WPFCommandHelper.PreparedData item in preparedDataShape2.Inner)
+				foreach (CanvasCommandHelper.PreparedData item in preparedDataShape2.Inner)
 				{
-					switch (WPFCommandHelper.CheckIntersection(closeShapeTool_1, closeShapeTool, item.sideShape, item.sideBevelShape, checkBothSideShapes, flag, item.checkBothSideShapes, item.shapeHasBottomBevel))
+					switch (CanvasCommandHelper.CheckIntersection(closeShapeTool_1, closeShapeTool, item.sideShape, item.sideBevelShape, checkBothSideShapes, flag, item.checkBothSideShapes, item.shapeHasBottomBevel))
 					{
 					case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
 						markingFailtype_0 = MarkingFailtype.None;
@@ -1389,7 +1389,7 @@ public class TextCommandCAM : BaseCommand
 
 	private void method_18(UnitPoint unitPoint_1)
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		TextMarkTool textMarkTool = method_19(wPFCamCanvas, unitPoint_1);
 		if (textMarkTool == null)
 		{
@@ -1409,7 +1409,7 @@ public class TextCommandCAM : BaseCommand
 		wPFCamCanvas.DoInvalidate();
 	}
 
-	private TextMarkTool method_19(WPFCamCanvas wpfcamCanvas_0, UnitPoint unitPoint_1)
+	private TextMarkTool method_19(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_1)
 	{
 		if (wpfcamCanvas_0.RemanantMarkingTexts.IsNullOrEmpty())
 		{
@@ -1465,8 +1465,8 @@ public class TextCommandCAM : BaseCommand
 	}
 
 	[CompilerGenerated]
-	private static WPFCommandHelper.PreparedDataShape smethod_7(CAMShapeTool camshapeTool_0)
+	private static CanvasCommandHelper.PreparedDataShape smethod_7(CAMShapeTool camshapeTool_0)
 	{
-		return WPFCommandHelper.PrepareSideData(camshapeTool_0);
+		return CanvasCommandHelper.PrepareSideData(camshapeTool_0);
 	}
 }

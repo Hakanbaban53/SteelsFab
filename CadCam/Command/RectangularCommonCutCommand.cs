@@ -8,7 +8,7 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -1867,7 +1867,7 @@ public class RectangularCommonCutCommand : BaseCommand
 		{
 		case CommandEnums.CommandStatus.CommonCutEdgeSelect:
 		{
-			if (!(CurrentCanvas is WPFCamCanvas wpfcamCanvas_))
+			if (!(CurrentCanvas is CamCanvas wpfcamCanvas_))
 			{
 				break;
 			}
@@ -1946,7 +1946,7 @@ public class RectangularCommonCutCommand : BaseCommand
 		}
 	}
 
-	private bool method_1(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_1)
+	private bool method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_1)
 	{
 		if (wpfcamCanvas_0.ToolPath.FindLeadPointIndex(camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer) != -1)
 		{
@@ -1966,7 +1966,7 @@ public class RectangularCommonCutCommand : BaseCommand
 		return true;
 	}
 
-	private bool method_2(CAMShapeTool camshapeTool_1, WPFCamCanvas wpfcamCanvas_0)
+	private bool method_2(CAMShapeTool camshapeTool_1, CamCanvas wpfcamCanvas_0)
 	{
 		if (camshapeTool_1 == null)
 		{
@@ -2000,7 +2000,7 @@ public class RectangularCommonCutCommand : BaseCommand
 		{
 			CurrentCanvas.SetCommand(new NoneCommand());
 		}
-		else if (!(CurrentCanvas is WPFCadCanvas))
+		else if (!(CurrentCanvas is CadCanvas))
 		{
 			bool_3 = false;
 			CurrentOperationStatus = CommandEnums.CommandStatus.CommonCutEdgeSelect;
@@ -2018,11 +2018,11 @@ public class RectangularCommonCutCommand : BaseCommand
 		}
 		else
 		{
-			if (CurrentCanvas is WPFCadCanvas)
+			if (CurrentCanvas is CadCanvas)
 			{
 				return;
 			}
-			WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 			if (list_0.Any((IDrawObject idrawObject_0) => (idrawObject_0 as CAMShapeTool).CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId))
 			{
 				List<CAMShapeTool> list = list_0.Cast<CAMShapeTool>().ToList();
@@ -2227,7 +2227,7 @@ public class RectangularCommonCutCommand : BaseCommand
 	private void method_6()
 	{
 		CurrentCanvas.DataModel.BackgroundLayer.DeleteAll();
-		if (CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas is CamCanvas)
 		{
 			if (bool_6)
 			{
@@ -2265,7 +2265,7 @@ public class RectangularCommonCutCommand : BaseCommand
 							camshapeTool_0.IsSelected = false;
 							camshapeTool_0.CommoncutGroupId = int_0;
 						});
-						WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+						CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 						PartPanelHelper.GetPartInfoFromData(camshapeTool_0.Data.ToString(), wPFCamCanvas)?.UpdateNestedPartQuantity(shapesInCuttingOrder.Count, wPFCamCanvas.CurrentSheetReplicateCount);
 						CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 					}
@@ -2290,7 +2290,7 @@ public class RectangularCommonCutCommand : BaseCommand
 					camshapeTool_0.IsSelected = false;
 					camshapeTool_0.CommoncutGroupId = int_1;
 				});
-				WPFCamCanvas wPFCamCanvas2 = CurrentCanvas as WPFCamCanvas;
+				CamCanvas wPFCamCanvas2 = CurrentCanvas as CamCanvas;
 				PartPanelHelper.GetPartInfoFromData(camshapeTool_0.Data.ToString(), wPFCamCanvas2)?.UpdateNestedPartQuantity(shapesInCuttingOrder2.Count, wPFCamCanvas2.CurrentSheetReplicateCount);
 				CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 			}

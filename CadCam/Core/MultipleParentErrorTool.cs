@@ -1,4 +1,4 @@
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 
 namespace SteelsCAM.CadCam;
 
@@ -16,7 +16,7 @@ public class MultipleParentErrorTool : ErrorToolV7
 		return new MultipleParentErrorTool(multipleParentErrorParameter_0);
 	}
 
-	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+	public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		if (MultipleParentErrorParameter == null || MultipleParentErrorParameter.ErrorDrawingObjects.IsNullOrEmpty())
 		{

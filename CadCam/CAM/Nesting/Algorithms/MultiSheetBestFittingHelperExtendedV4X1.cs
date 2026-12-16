@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CommonResources;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
@@ -258,7 +258,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 	{
 		int_3 = lstCloseShapes.Count;
 		nestingTaskContext_0 = nestingTaskContext;
-		WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = canvas as CamCanvas;
 		bool isAddPart = wPFCamCanvas.IsAddPart;
 		List<string> multiSheetFileNames = wPFCamCanvas.MultiSheetFileNames;
 		int int_ = 0;
@@ -275,7 +275,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 
 	public List<CAMShapeTool> GetNestedShapesExtended(List<CAMShapeTool> list_0, ICanvas icanvas_0, List<string> list_1, int int_5, bool bool_0)
 	{
-		if (!(icanvas_0 is WPFCamCanvas wPFCamCanvas))
+		if (!(icanvas_0 is CamCanvas wPFCamCanvas))
 		{
 			return new List<CAMShapeTool>();
 		}
@@ -804,7 +804,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 
 	public List<CAMShapeTool> GetNestedShapesExtendedForAddPart(List<CAMShapeTool> list_0, ICanvas icanvas_0, List<string> list_1, int int_5, bool bool_0)
 	{
-		if (!(icanvas_0 is WPFCamCanvas wPFCamCanvas))
+		if (!(icanvas_0 is CamCanvas wPFCamCanvas))
 		{
 			return new List<CAMShapeTool>();
 		}
@@ -1198,7 +1198,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 		nestingTaskContext_0.ReportProgress((double)int_4 / (double)int_3 * 100.0, string_0, string_1);
 	}
 
-	private void method_1(WPFCamCanvas wpfcamCanvas_0)
+	private void method_1(CamCanvas wpfcamCanvas_0)
 	{
 		if (nestingTaskContext_0.CancellationToken.IsCancellationRequested)
 		{
@@ -1225,7 +1225,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 
 	private void method_2(ICanvas icanvas_0)
 	{
-		List<CAMShapeTool> currentCamShapes = ((WPFCamCanvas)icanvas_0).GetCurrentCamShapes();
+		List<CAMShapeTool> currentCamShapes = ((CamCanvas)icanvas_0).GetCurrentCamShapes();
 		double num = currentCamShapes.Min((CAMShapeTool camshapeTool_0) => camshapeTool_0.CurrentLocation.Left);
 		double num2 = currentCamShapes.Min((CAMShapeTool camshapeTool_0) => camshapeTool_0.CurrentLocation.Top);
 		UnitPoint offSet = new UnitPoint(0.0 - num, 0.0 - num2);
@@ -1300,13 +1300,13 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 		camshapeTool_0.Move(new UnitPoint(0.0 - currentLocation.Left + unitPoint_1.XWhole, 0.0 - currentLocation.Top + unitPoint_1.YWhole));
 	}
 
-	private void method_3(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
+	private void method_3(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
 	{
 		method_4(wpfcamCanvas_0, camshapeTool_0);
 		wpfcamCanvas_0.DoInvalidate();
 	}
 
-	private void method_4(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
+	private void method_4(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
 	{
 		camshapeTool_0.UpdateMeasurements();
 		wpfcamCanvas_0.DataModel.AddObject(camshapeTool_0);
@@ -1358,7 +1358,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 		};
 	}
 
-	private string method_7(WPFCamCanvas wpfcamCanvas_0)
+	private string method_7(CamCanvas wpfcamCanvas_0)
 	{
 		string path = string.Format("{0}_{1}{2}", DateTime.Now.Ticks, int_2, ".CCM");
 		string text = Path.Combine(ApplicationExtensions.MultiSheetDirectory(), path);
@@ -1366,14 +1366,14 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 		return text;
 	}
 
-	private void method_8(WPFCamCanvas wpfcamCanvas_0, bool bool_0)
+	private void method_8(CamCanvas wpfcamCanvas_0, bool bool_0)
 	{
 		string name = wpfcamCanvas_0.SelectedPanel.Name;
 		string string_ = Path.Combine(ApplicationExtensions.MultiSheetDirectory(), name);
 		SheetHelper.SaveSheet(wpfcamCanvas_0, string_);
 	}
 
-	private void method_9(string string_0, WPFCamCanvas wpfcamCanvas_0)
+	private void method_9(string string_0, CamCanvas wpfcamCanvas_0)
 	{
 		SheetHelper.SaveSheet(wpfcamCanvas_0, string_0);
 	}

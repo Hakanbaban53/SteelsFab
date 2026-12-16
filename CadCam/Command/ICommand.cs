@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using Avalonia.Input;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -12,7 +12,7 @@ public interface ICommand
 
 	bool CaptureSnapPoint { get; set; }
 
-	WPFCommonCanvas CurrentCanvas { get; set; }
+	CommonCanvas CurrentCanvas { get; set; }
 
 	CommandEnums.CommandStatus CurrentOperationStatus { get; set; }
 

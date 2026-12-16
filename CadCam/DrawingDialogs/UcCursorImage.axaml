@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SteelsCAM.CadCam.DrawingDialogs.UcCursorImage"
+             IsHitTestVisible="False" IsVisible="False">
+  <Grid ColumnDefinitions="Auto,Auto">
+    <Image Name="cursorImage" HorizontalAlignment="Left" VerticalAlignment="Top" />
+    <Border Name="labelToolTip" Grid.Column="1" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1"
+            Background="{DynamicResource ThemeRaised}" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+            IsVisible="False" Padding="5">
+      <TextBlock Name="toolTipText" Foreground="{DynamicResource ThemeText}" />
+    </Border>
+  </Grid>
+</UserControl>

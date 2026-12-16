@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 
 namespace SteelsCAM.CadCam;
 
 public class TemporaryTrackingPointLayerGeometry : LayerGeometryBase
 {
-	public TemporaryTrackingPointLayerGeometry(RenderTargetD2D target, ICanvas canvas, ICanvasLayer icanvasLayer_0)
+	public TemporaryTrackingPointLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer_0)
 		: base(target, canvas, icanvasLayer_0)
 	{
 	}

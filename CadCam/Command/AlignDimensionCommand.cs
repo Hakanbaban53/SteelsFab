@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.CadCam.Command;
 

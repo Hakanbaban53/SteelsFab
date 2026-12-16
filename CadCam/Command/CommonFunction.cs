@@ -7,7 +7,7 @@ using System.Reflection;
 using System.Resources;
 using System.Threading;
 using Avalonia.Input;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CommonResources;
 
 namespace SteelsCAM.CadCam.Command;
@@ -64,7 +64,7 @@ public static class CommonFunction
 		return resourceManager_0.GetString(string_0, culture);
 	}
 
-	public static void HandleSelection(ICollection<IDrawObject> icollection_0, WPFCommonCanvas wpfcommonCanvas_0)
+	public static void HandleSelection(ICollection<IDrawObject> icollection_0, CommonCanvas wpfcommonCanvas_0)
 	{
 		bool flag = wpfcommonCanvas_0.InputModifiers == KeyModifiers.Shift;
 		bool flag2 = wpfcommonCanvas_0.InputModifiers == KeyModifiers.Control;

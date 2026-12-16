@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -16,7 +16,7 @@ public class MirrorCommand : BaseCommand
 	[CompilerGenerated]
 	private sealed class Class2071
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public List<int> list_0;
 
@@ -92,7 +92,7 @@ public class MirrorCommand : BaseCommand
 		{
 			return false;
 		}
-		if (CurrentCanvas.DataModel.SelectedCount == 0 && WPFManualNesting.CurrentShape == null && CurrentCanvas.MCommandHelper.CopyOfCAMShapes.Count == 0)
+		if (CurrentCanvas.DataModel.SelectedCount == 0 && ManualNesting.CurrentShape == null && CurrentCanvas.MCommandHelper.CopyOfCAMShapes.Count == 0)
 		{
 			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			CurrentCanvas.SetCommand(new NoneCommand());
@@ -112,7 +112,7 @@ public class MirrorCommand : BaseCommand
 
 	private void method_0(CommonEnums.eFlipType eFlipType_1)
 	{
-		if (CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas is CamCanvas)
 		{
 			if (CurrentCanvas.CurrentCommand is ManualNestingCommand)
 			{
@@ -157,11 +157,11 @@ public class MirrorCommand : BaseCommand
 		else
 		{
 			List<IDrawObject> list_ = CurrentCanvas.DataModel.SelectedObjects.ToList();
-			WPFCommandHelper.HandleFlipForCAD(list_, eFlipType_1);
+			CanvasCommandHelper.HandleFlipForCAD(list_, eFlipType_1);
 			CurrentCanvas.DataModel.SetUndoRedoMirrorShapes(CurrentCanvas.DataModel.SelectedObjects.Select((IDrawObject idrawObject_0) => idrawObject_0.Id), eFlipType_1);
 		}
 		CurrentCanvas.DoInvalidate();
-		if (CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas is CamCanvas)
 		{
 			LeadHelper.smethod_5();
 		}
@@ -194,29 +194,29 @@ public class MirrorCommand : BaseCommand
 
 	private void method_3(CommonEnums.eFlipType eFlipType_1)
 	{
-		if (WPFManualNesting.CurrentShape == null)
+		if (ManualNesting.CurrentShape == null)
 		{
 			method_6(eFlipType_1);
 			return;
 		}
-		WPFCommandHelper.MoveExceptOuter(WPFManualNesting.CurrentShapeShadow, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
-		WPFCommandHelper.MoveExceptOuter(WPFManualNesting.CurrentShape, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
-		method_7(new List<CAMShapeTool> { WPFManualNesting.CurrentShape }, eFlipType_1);
-		method_7(new List<CAMShapeTool> { WPFManualNesting.CurrentShapeShadow }, eFlipType_1);
-		UnitPoint offSet = WPFManualNesting.CurrentShapeShadow.BoundingBoxCenter - RectangleHelper.RectangleCenterPoint(WPFManualNesting.CurrentShapeOffsetted.BoundingBox);
-		WPFManualNesting.CurrentShapeOffsetted.Move(offSet);
-		WPFManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
+		CanvasCommandHelper.MoveExceptOuter(ManualNesting.CurrentShapeShadow, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
+		CanvasCommandHelper.MoveExceptOuter(ManualNesting.CurrentShape, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
+		method_7(new List<CAMShapeTool> { ManualNesting.CurrentShape }, eFlipType_1);
+		method_7(new List<CAMShapeTool> { ManualNesting.CurrentShapeShadow }, eFlipType_1);
+		UnitPoint offSet = ManualNesting.CurrentShapeShadow.BoundingBoxCenter - RectangleHelper.RectangleCenterPoint(ManualNesting.CurrentShapeOffsetted.BoundingBox);
+		ManualNesting.CurrentShapeOffsetted.Move(offSet);
+		ManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
 	}
 
 	private void method_4(CommonEnums.eFlipType eFlipType_1)
 	{
 		CurrentCanvas.MCommandHelper.CopyOfCAMShapes.ForEach((CAMShapeTool camshapeTool_0) =>
 		{
-			WPFCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
+			CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
 		});
 		CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes.ForEach((CAMShapeTool camshapeTool_0) =>
 		{
-			WPFCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
+			CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
 		});
 		method_7(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, eFlipType_1);
 		method_7(CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes, eFlipType_1);
@@ -226,11 +226,11 @@ public class MirrorCommand : BaseCommand
 	{
 		CurrentCanvas.MCommandHelper.CopyOfCAMShapes.ForEach((CAMShapeTool camshapeTool_0) =>
 		{
-			WPFCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
+			CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
 		});
 		CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes.ForEach((CAMShapeTool camshapeTool_0) =>
 		{
-			WPFCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
+			CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
 		});
 		method_7(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, eFlipType_1);
 		method_7(CurrentCanvas.MCommandHelper.OriginalCAMShapes, eFlipType_1);
@@ -239,7 +239,7 @@ public class MirrorCommand : BaseCommand
 
 	private void method_6(CommonEnums.eFlipType eFlipType_1)
 	{
-		WPFCamCanvas camCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas camCanvas = CurrentCanvas as CamCanvas;
 		List<CAMShapeTool> list = CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().ToList();
 		method_7(list, eFlipType_1);
 		CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -333,25 +333,25 @@ public class MirrorCommand : BaseCommand
 	[CompilerGenerated]
 	private void method_9(CAMShapeTool camshapeTool_0)
 	{
-		WPFCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
+		CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
 	}
 
 	[CompilerGenerated]
 	private void method_10(CAMShapeTool camshapeTool_0)
 	{
-		WPFCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
+		CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
 	}
 
 	[CompilerGenerated]
 	private void method_11(CAMShapeTool camshapeTool_0)
 	{
-		WPFCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
+		CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
 	}
 
 	[CompilerGenerated]
 	private void method_12(CAMShapeTool camshapeTool_0)
 	{
-		WPFCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
+		CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
 	}
 
 	[CompilerGenerated]

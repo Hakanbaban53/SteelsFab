@@ -5,8 +5,8 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.Rendering;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -36,7 +36,7 @@ public class ConvertToArcsCommand : BaseCommand
 	{
 		public int int_0;
 
-		public WPFCadCanvas cadCanvas;
+		public CadCanvas cadCanvas;
 
 		public int int_1;
 
@@ -331,7 +331,7 @@ public class ConvertToArcsCommand : BaseCommand
 
 	public override bool CanExecute()
 	{
-		if (CurrentCanvas is WPFCadCanvas)
+		if (CurrentCanvas is CadCanvas)
 		{
 			return CurrentCanvas.DataModel.SelectedCount > 0;
 		}
@@ -349,7 +349,7 @@ public class ConvertToArcsCommand : BaseCommand
 	private void ConvertToArcs()
 	{
 		int int_0 = this.int_1;
-		WPFCadCanvas cadCanvas = CurrentCanvas as WPFCadCanvas;
+		CadCanvas cadCanvas = CurrentCanvas as CadCanvas;
 		List<IDrawObject> list = cadCanvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Dimension, CommonEnums.eShape.Image).ToList();
 		if (list.IsNullOrEmpty())
 		{

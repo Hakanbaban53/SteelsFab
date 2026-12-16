@@ -1,0 +1,83 @@
+<base:PropertyDialogPanel x:Class="SteelsCAM.CadCam.DrawingDialogs.UcTextToolsInputDialog"
+        xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:base="using:SteelsCAM.CadCam.DrawingDialogs.Base"
+        Loaded="UcTextToolsInputDialog_Loaded" MinWidth="406" MaxWidth="560" x:CompileBindings="False">
+  <StackPanel Margin="16,15,16,8">
+    <Label Classes="form-label" Target="{Binding #txtText}" Content="{DynamicResource EnterText}" />
+    <base:PropertyInputBox x:Name="txtText" Classes="application-dialog property-input" MinHeight="34" Rule="RequiredText" Text="{Binding Text, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+
+    <Grid Margin="0,8,0,0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="3*" />
+        <ColumnDefinition Width="2*" />
+      </Grid.ColumnDefinitions>
+      <StackPanel Margin="0,0,10,0" IsVisible="{Binding !#cbVectorTextTool.IsChecked}">
+        <Label Classes="form-label" Target="{Binding #cbFontFamily}" Content="{DynamicResource TextFont}" />
+        <ComboBox x:Name="cbFontFamily" Classes="property-choice" IsEditable="True" HorizontalAlignment="Stretch">
+          <ComboBox.ItemTemplate>
+            <DataTemplate>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Aa" Width="26" Foreground="{DynamicResource ThemeMuted}" FontFamily="{Binding}" />
+                <TextBlock Text="{Binding}" />
+              </StackPanel>
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </StackPanel>
+      <StackPanel Grid.Column="1" IsVisible="{Binding !#cbVectorTextTool.IsChecked}">
+        <Label Classes="form-label" Target="{Binding #cbTextStyle}" Content="{DynamicResource TextStyle}" />
+        <ComboBox x:Name="cbTextStyle" Classes="property-choice" IsEditable="True" HorizontalAlignment="Stretch" SelectedItem="{Binding FontStyle, Mode=TwoWay}" />
+      </StackPanel>
+      <StackPanel Margin="0,0,10,0" IsVisible="{Binding #cbVectorTextTool.IsChecked}">
+        <Label Classes="form-label" Target="{Binding #cbVectorType}" Content="{DynamicResource TextFont}" />
+        <ComboBox x:Name="cbVectorType" Classes="property-choice" IsEditable="True" HorizontalAlignment="Stretch"
+                  SelectedItem="{Binding VectorTextType, Mode=TwoWay}" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" IsVisible="{Binding #cbVectorTextTool.IsChecked}">
+        <Label Classes="form-label" Target="{Binding #txtFontAngle}" Content="{DynamicResource TextAngle}" />
+        <base:PropertyInputBox x:Name="txtFontAngle" Classes="application-dialog property-input" TextAlignment="Left" Text="{Binding FontAngle, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+      </StackPanel>
+    </Grid>
+
+    <UniformGrid Columns="3" Margin="0,8,0,0">
+      <StackPanel Margin="0,0,10,0">
+        <Label Classes="form-label" Target="{Binding #txtTextHeight}" Content="{DynamicResource TextHeight}" />
+        <base:PropertyInputBox x:Name="txtTextHeight" Classes="application-dialog property-input" TextAlignment="Left" AllowNegative="False" DefaultToOne="True" Rule="NonZero" Text="{Binding FontSize, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+      </StackPanel>
+      <StackPanel Margin="0,0,10,0">
+        <Label Classes="form-label" Target="{Binding #txtTextWidth}" Content="{DynamicResource TextWidth}" />
+        <base:PropertyInputBox x:Name="txtTextWidth" Classes="application-dialog property-input" TextAlignment="Left" AllowNegative="False" DefaultToOne="True" Text="{Binding TextWidth, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+      </StackPanel>
+      <StackPanel>
+        <Label Classes="form-label" Target="{Binding #txtSkewAngle}" Content="{DynamicResource Slant}" />
+        <base:PropertyInputBox x:Name="txtSkewAngle" Classes="application-dialog property-input" TextAlignment="Left" Text="{Binding SkewAngle, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+      </StackPanel>
+    </UniformGrid>
+    <DockPanel Margin="0,8,0,0">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+        <TextBlock Text="{DynamicResource Units}" Foreground="{DynamicResource ThemeMuted}" Margin="0,0,5,0" />
+        <TextBlock Text="{Binding Units, Mode=OneWay}" />
+      </StackPanel>
+      <CheckBox x:Name="cbVectorTextTool" VerticalAlignment="Center" IsChecked="{Binding IsVector}"
+                Content="{DynamicResource TextMark}"
+              IsVisible="{Binding !IsForCam}" />
+    </DockPanel>
+    <Grid Margin="0,12,0,0" IsVisible="{Binding IsForRemnantMarking}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition />
+        <ColumnDefinition />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <StackPanel Margin="0,0,10,0">
+        <Label Classes="form-label" Target="{Binding #txtXLocation}" Content="X" />
+        <base:PropertyInputBox x:Name="txtXLocation" Classes="application-dialog property-input" TextAlignment="Left" Text="{Binding XLocation, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Margin="0,0,10,0">
+        <Label Classes="form-label" Target="{Binding #txtYLocation}" Content="Y" />
+        <base:PropertyInputBox x:Name="txtYLocation" Classes="application-dialog property-input" TextAlignment="Left" Text="{Binding YLocation, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+      </StackPanel>
+      <Button x:Name="btnPickLocation" Grid.Column="2" VerticalAlignment="Bottom" MinHeight="29" Margin="0,0,0,6"
+              Content="{DynamicResource PickTextLocation}" Click="btnPickLocation_Click" />
+    </Grid>
+  </StackPanel>
+</base:PropertyDialogPanel>

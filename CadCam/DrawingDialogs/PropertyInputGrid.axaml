@@ -1,0 +1,55 @@
+<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.PropertyInputGrid"
+             xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <UserControl.Styles>
+    <Style Selector="Border.property-cell">
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+      <Setter Property="BorderThickness" Value="0,0,1,1" />
+    </Style>
+    <Style Selector="TextBlock.property-label">
+      <Setter Property="Padding" Value="5,2" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <Style Selector="TextBox.property-editor, ComboBox.property-editor">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="MinHeight" Value="22" />
+      <Setter Property="Padding" Value="4,1" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="0" />
+    </Style>
+    <Style Selector="TextBox.property-editor:not(:focus):not(.invalid), ComboBox.property-editor:not(:focus):not(.invalid)">
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="TextBox.property-editor">
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Padding="3,2" Background="{DynamicResource ThemeRaised}"
+            BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,0,0,1">
+      <StackPanel Orientation="Horizontal" Spacing="3">
+        <Button Name="btnCategorized" Classes="application-dialog" Content="{DynamicResource Categorized}"
+                Click="Categorized_Click" />
+        <Button Name="btnAlphabetical" Classes="application-dialog" Content="{DynamicResource Alphabetical}"
+                Click="Alphabetical_Click" />
+      </StackPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource ThemeRaised}"
+            BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0"
+            Padding="5,3" MinHeight="52" MaxHeight="80">
+      <ScrollViewer>
+        <StackPanel>
+          <TextBlock Name="helpName" FontWeight="SemiBold" />
+          <TextBlock Name="helpDescription" Foreground="{DynamicResource ThemeMuted}" TextWrapping="Wrap" />
+          <TextBlock Name="inputError" Foreground="{DynamicResource ThemeDanger}"
+                     TextWrapping="Wrap" IsVisible="False" />
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+      <Grid Name="propertyRows" ColumnDefinitions="*,*" KeyboardNavigation.TabNavigation="Cycle"
+            Background="{DynamicResource ThemeSurface}" />
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -101,7 +101,7 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 
 	public override bool CanExecute()
 	{
-		return CurrentCanvas is WPFCamCanvas;
+		return CurrentCanvas is CamCanvas;
 	}
 
 	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
@@ -129,7 +129,7 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 
 	private void method_1(ICanvas icanvas_0, UnitPoint unitPoint_1)
 	{
-		WPFCamCanvas wPFCamCanvas = icanvas_0 as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = icanvas_0 as CamCanvas;
 		try
 		{
 			RemnantTool remnantTool = null;
@@ -186,7 +186,7 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
 	}
 
-	private void method_2(SelectedLeadPoint selectedLeadPoint_0, IDrawObject idrawObject_0, WPFCamCanvas wpfcamCanvas_0, UnitPoint unitPoint_1)
+	private void method_2(SelectedLeadPoint selectedLeadPoint_0, IDrawObject idrawObject_0, CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_1)
 	{
 		if (idrawObject_0 == null)
 		{
@@ -244,7 +244,7 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 		CurrentCanvas.SetStatusBarMessage(empty, string_);
 	}
 
-	public void ChangeCuttingDirection(SelectedLeadPoint selectedLeadPoint_0, IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, WPFCamCanvas wpfcamCanvas_0, bool bool_3, UnitPoint unitPoint_1, BevelCuttingType bevelCuttingType_0, ToolPath toolPath_0 = null)
+	public void ChangeCuttingDirection(SelectedLeadPoint selectedLeadPoint_0, IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, bool bool_3, UnitPoint unitPoint_1, BevelCuttingType bevelCuttingType_0, ToolPath toolPath_0 = null)
 	{
 		try
 		{
@@ -355,7 +355,7 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 		}
 	}
 
-	private LeadPoint method_3(WPFCamCanvas wpfcamCanvas_0, int int_0, LeadPoint leadPoint_0, SelectedLeadPoint selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, bool bool_3, double double_0 = 3.0)
+	private LeadPoint method_3(CamCanvas wpfcamCanvas_0, int int_0, LeadPoint leadPoint_0, SelectedLeadPoint selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, bool bool_3, double double_0 = 3.0)
 	{
 		LeadPoint result = null;
 		SelectedLeadPoint selectedLeadPoint = new SelectedLeadPoint();
@@ -539,7 +539,7 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 		return null;
 	}
 
-	private LeadPoint method_7(SelectedLeadPoint selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, WPFCamCanvas wpfcamCanvas_0)
+	private LeadPoint method_7(SelectedLeadPoint selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, CamCanvas wpfcamCanvas_0)
 	{
 		if (selectedLeadPoint_0 == null)
 		{
@@ -692,7 +692,7 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 		return null;
 	}
 
-	public bool ModifyInnerLeadPoints(WPFCamCanvas wpfcamCanvas_0, List<CloseShapeTool> list_0, UpdateLeadPointInput updateLeadPointInput_0, SelectedLeadPoint selectedLeadPoint_0, bool bool_3)
+	public bool ModifyInnerLeadPoints(CamCanvas wpfcamCanvas_0, List<CloseShapeTool> list_0, UpdateLeadPointInput updateLeadPointInput_0, SelectedLeadPoint selectedLeadPoint_0, bool bool_3)
 	{
 		int num = -1;
 		bool result = false;
@@ -728,7 +728,7 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 		return result;
 	}
 
-	private bool method_10(WPFCamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, bool bool_3)
+	private bool method_10(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, bool bool_3)
 	{
 		bool flag = false;
 		ToolPath toolPath = wpfcamCanvas_0.ToolPath;

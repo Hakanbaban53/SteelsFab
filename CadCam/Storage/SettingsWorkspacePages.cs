@@ -6,7 +6,7 @@ using Av = Avalonia.Controls;
 using AvMedia = Avalonia.Media;
 using AvLayout = Avalonia.Layout;
 
-namespace SteelsCAM.CadCam.WPFDrawingHelperForms;
+namespace SteelsCAM.CadCam.DrawingDialogs;
 
 public partial class UcOptionDialog
 {

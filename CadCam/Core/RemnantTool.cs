@@ -4,9 +4,9 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
 using DXFLibrary;
@@ -77,7 +77,7 @@ public class RemnantTool : IDrawObject
 		}
 	}
 
-	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+	public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
 		RemnantParam.Remnant.DrawShapeDx(target, canvas, lineBrush, strokeStyle, strokeWidth);
 	}
@@ -153,7 +153,7 @@ public class RemnantTool : IDrawObject
 
 	public override CommonEnums.eDrawObjectMouseDown OnMouseDown(ICanvas canvas, UnitPoint point)
 	{
-		WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = canvas as CamCanvas;
 		if (wPFCamCanvas.CurrentCommand is RemnantCommand)
 		{
 			if (PointToDraw != MaxDrawingPoints - 1)
@@ -167,7 +167,7 @@ public class RemnantTool : IDrawObject
 
 	public override void OnMouseMove(ICanvas canvas, UnitPoint point)
 	{
-		WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = canvas as CamCanvas;
 		if (wPFCamCanvas.CurrentCommand is RemnantCommand)
 		{
 			ShapeParam.SetPoint(PointToDraw, point);

@@ -90,7 +90,7 @@ public sealed class App : Application
 				return;
 			}
 
-			var simulator = new WPFSimulatorEx(path, RectangleF.Empty);
+			var simulator = new SimulationController(path, RectangleF.Empty);
 			desktop.MainWindow = simulator.Window;
 			simulator.Window.Show();
 		}

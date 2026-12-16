@@ -3,7 +3,7 @@ using System.Linq;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -38,12 +38,12 @@ public class DeleteLoopAllCommand : BaseCommand
 
 	public override bool CanExecute()
 	{
-		return CurrentCanvas is WPFCamCanvas;
+		return CurrentCanvas is CamCanvas;
 	}
 
 	private void method_0()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		if (LoopHelper.IsToolPathExist(wPFCamCanvas))
 		{
 			Common.ShowMessage(CurrentCanvas.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CurrentCanvas.GetUIMessage("INVALID_OPERATION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
@@ -69,7 +69,7 @@ public class DeleteLoopAllCommand : BaseCommand
 		wPFCamCanvas.DoInvalidate();
 	}
 
-	private void method_1(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
+	private void method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
 	{
 		CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
 		bool flag = LoopHelper.CanDeleteLoopsFromCloseShape(closedShapeOuterLayer);
@@ -83,7 +83,7 @@ public class DeleteLoopAllCommand : BaseCommand
 		}
 	}
 
-	private void method_2(bool bool_4, bool bool_5, bool bool_6, CloseShapeTool closeShapeTool_0, CAMShapeTool camshapeTool_0, WPFCamCanvas wpfcamCanvas_0)
+	private void method_2(bool bool_4, bool bool_5, bool bool_6, CloseShapeTool closeShapeTool_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0)
 	{
 		CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0, bool_0: true);
 		List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
@@ -150,7 +150,7 @@ public class DeleteLoopAllCommand : BaseCommand
 
 	private void method_4()
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 		List<CAMShapeTool> selectedCAMShapes = wPFCamCanvas.GetSelectedCAMShapes();
 		foreach (CAMShapeTool item in selectedCAMShapes)
@@ -169,7 +169,7 @@ public class DeleteLoopAllCommand : BaseCommand
 		wPFCamCanvas.DoInvalidate();
 	}
 
-	private void method_5(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
+	private void method_5(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
 	{
 		ToolPath toolPath = wpfcamCanvas_0.ToolPath;
 		CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;

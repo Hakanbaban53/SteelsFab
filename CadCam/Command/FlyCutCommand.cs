@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -144,7 +144,7 @@ public class FlyCutCommand : BaseCommand
 
 	private void method_0()
 	{
-		WPFCamCanvas wPFCamCanvas = (WPFCamCanvas)CurrentCanvas;
+		CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
 		wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 		bool flag = false;
 		List<IDrawObject> activeDrawingObjects = wPFCamCanvas.DataModel.ActiveDrawingObjects;
@@ -195,7 +195,7 @@ public class FlyCutCommand : BaseCommand
 	private List<List<IDrawObject>> method_1(CAMShapeTool camshapeTool_0, out Dictionary<CloseShapeTool, List<IDrawObject>> dictionary_0)
 	{
 		dictionary_0 = new Dictionary<CloseShapeTool, List<IDrawObject>>();
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		if (camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Count == 0)
 		{
 			return null;
@@ -381,7 +381,7 @@ public class FlyCutCommand : BaseCommand
 
 	private void method_7(UnitPoint unitPoint_1)
 	{
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		try
 		{
 			ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wPFCamCanvas, unitPoint_1);
@@ -493,7 +493,7 @@ public class FlyCutCommand : BaseCommand
 		}
 		try
 		{
-			WPFCamCanvas wPFCamCanvas = (WPFCamCanvas)CurrentCanvas;
+			CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
 			wPFCamCanvas.MCurrentShape = CommonEnums.eShape.LeadInLeadOut;
 			Configuration configuration = Configuration.GetConfiguration();
 			bool pipeZeroLeadInOut = configuration.PipeZeroLeadInOut;

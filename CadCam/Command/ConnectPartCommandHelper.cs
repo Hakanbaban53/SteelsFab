@@ -7,8 +7,8 @@ using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.Command;
@@ -18,7 +18,7 @@ public class ConnectPartCommandHelper
 	[CompilerGenerated]
 	private sealed class Class1919
 	{
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 	}
 
 	[CompilerGenerated]
@@ -417,7 +417,7 @@ public class ConnectPartCommandHelper
 	{
 		public double double_0;
 
-		public WPFCommonCanvas camCanvas;
+		public CommonCanvas camCanvas;
 
 		public void method_0()
 		{
@@ -511,7 +511,7 @@ public class ConnectPartCommandHelper
 		}
 	}
 
-	public static double GetLineOffset(WPFCommonCanvas wpfcommonCanvas_0, NestingTaskContext nestingTaskContext_0 = null)
+	public static double GetLineOffset(CommonCanvas wpfcommonCanvas_0, NestingTaskContext nestingTaskContext_0 = null)
 	{
 		FrmPropertyGridDialog frmPropertyGridDialog = new FrmPropertyGridDialog(CommonEnums.PropertyGridUserControlType.ConnectPartManually, new ConnectPartCommandHelper());
 		if (!frmPropertyGridDialog.ShowModal())
@@ -530,7 +530,7 @@ public class ConnectPartCommandHelper
 		return connectWidth;
 	}
 
-	public static void ConnectPartManually_OnPartConnected(WPFCamCanvas wpfcamCanvas_0, PartConnectionEventArgs partConnectionEventArgs_0)
+	public static void ConnectPartManually_OnPartConnected(CamCanvas wpfcamCanvas_0, PartConnectionEventArgs partConnectionEventArgs_0)
 	{
 		if (partConnectionEventArgs_0 == null || partConnectionEventArgs_0.ConnectedShape == null || partConnectionEventArgs_0.PartData == null || partConnectionEventArgs_0.PartData.Count == 0)
 		{
@@ -2053,7 +2053,7 @@ public class ConnectPartCommandHelper
 		icanvas_0.DataModel.UndoRedoBuffer.CanCapture = true;
 	}
 
-	public static bool IsValidConnection(LineTool lineTool_0, LineTool lineTool_1, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, WPFCamCanvas wpfcamCanvas_0)
+	public static bool IsValidConnection(LineTool lineTool_0, LineTool lineTool_1, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, CamCanvas wpfcamCanvas_0)
 	{
 		if (IsSameCommonCutGroupId(camshapeTool_0, camshapeTool_1))
 		{
@@ -2070,7 +2070,7 @@ public class ConnectPartCommandHelper
 		return true;
 	}
 
-	public static bool IsShapeSelfIntersecting(LineTool lineTool_0, LineTool lineTool_1, List<IDrawObject> list_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, WPFCamCanvas wpfcamCanvas_0)
+	public static bool IsShapeSelfIntersecting(LineTool lineTool_0, LineTool lineTool_1, List<IDrawObject> list_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, CamCanvas wpfcamCanvas_0)
 	{
 		return false;
 	}
@@ -2223,7 +2223,7 @@ public class ConnectPartCommandHelper
 
 	public static List<CAMShapeTool> GetRealParts(ICanvas icanvas_0, CAMShapeTool camshapeTool_0, ref List<LineTool> list_0)
 	{
-		WPFCamCanvas wPFCamCanvas = icanvas_0 as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = icanvas_0 as CamCanvas;
 		IPartInfo partInfo = wPFCamCanvas.PartsCollection.FirstOrDefault((IPartInfo ipartInfo_0) => Equals(ipartInfo_0.Data, camshapeTool_0.Data));
 		if (partInfo == null)
 		{
@@ -2881,7 +2881,7 @@ public class ConnectPartCommandHelper
 		return false;
 	}
 
-	public static double GetHitWidth(WPFCommonCanvas wpfcommonCanvas_0)
+	public static double GetHitWidth(CommonCanvas wpfcommonCanvas_0)
 	{
 		double double_0 = 1.0;
 		wpfcommonCanvas_0.Dispatcher.EnsureUIThreadSync(() =>
@@ -2895,7 +2895,7 @@ public class ConnectPartCommandHelper
 		return double_0;
 	}
 
-	public static bool IsConnectionOnAnotherConnectionOnCorner(WPFCamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0, ConnectionDataContainer connectionDataContainer_0)
+	public static bool IsConnectionOnAnotherConnectionOnCorner(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0, ConnectionDataContainer connectionDataContainer_0)
 	{
 		if (connectionDataContainer_0 != null && !connectionDataContainer_0.ConnectionsList.IsNullOrEmpty())
 		{
@@ -2922,7 +2922,7 @@ public class ConnectPartCommandHelper
 		return false;
 	}
 
-	public static bool IsvalidConnectionToConnection(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, List<IDrawObject> list_0, LineTool lineTool_0, LineTool lineTool_1)
+	public static bool IsvalidConnectionToConnection(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, List<IDrawObject> list_0, LineTool lineTool_0, LineTool lineTool_1)
 	{
 		if (AllowMultiCornerConnectingConnection(wpfcamCanvas_0, camshapeTool_0.CAMShapeParam.ConnectionDataContainer, list_0, lineTool_0, lineTool_1))
 		{
@@ -2931,7 +2931,7 @@ public class ConnectPartCommandHelper
 		return false;
 	}
 
-	public static bool AllowMultiCornerConnectingConnection(WPFCamCanvas wpfcamCanvas_0, ConnectionDataContainer connectionDataContainer_0, List<IDrawObject> list_0, LineTool lineTool_0, LineTool lineTool_1)
+	public static bool AllowMultiCornerConnectingConnection(CamCanvas wpfcamCanvas_0, ConnectionDataContainer connectionDataContainer_0, List<IDrawObject> list_0, LineTool lineTool_0, LineTool lineTool_1)
 	{
 		if (connectionDataContainer_0 != null && !connectionDataContainer_0.ConnectionsList.IsNullOrEmpty())
 		{
@@ -3110,7 +3110,7 @@ public class ConnectPartCommandHelper
 		return false;
 	}
 
-	public static void UpdateCommonCutGroupId(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, CAMShapeTool camshapeTool_2)
+	public static void UpdateCommonCutGroupId(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, CAMShapeTool camshapeTool_2)
 	{
 		camshapeTool_0.CommoncutGroupId = ((camshapeTool_1.CommoncutGroupId > CommonConstants.DefaultCommonCutGroupId) ? camshapeTool_1.CommoncutGroupId : camshapeTool_2.CommoncutGroupId);
 		if (camshapeTool_2.CommoncutGroupId > CommonConstants.DefaultCommonCutGroupId)

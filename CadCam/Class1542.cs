@@ -7,7 +7,7 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CommonResources;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
@@ -1336,7 +1336,7 @@ internal class Class1542
 		return ShapeHelper.ConvertCurveToArc(list_1);
 	}
 
-	public static ToolPath smethod_15(CAMShapeTool camshapeTool_0, WPFCamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0, ToolPath toolPath_0)
+	public static ToolPath smethod_15(CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0, ToolPath toolPath_0)
 	{
 		List<Class1550> list = new List<Class1550>();
 		CommonCutPartInfo commonCutPartInfo_ = smethod_16(camshapeTool_0, wpfcamCanvas_0).Clone() as CommonCutPartInfo;
@@ -1361,7 +1361,7 @@ internal class Class1542
 		return toolPath_0;
 	}
 
-	private static CommonCutPartInfo smethod_16(CAMShapeTool camshapeTool_0, WPFCamCanvas wpfcamCanvas_0)
+	private static CommonCutPartInfo smethod_16(CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0)
 	{
 		return wpfcamCanvas_0.PartsCollection.FirstOrDefault((IPartInfo ipartInfo_0) => ipartInfo_0 is CommonCutPartInfo && !(ipartInfo_0 is ConnectedPartInfo) && ipartInfo_0.Data.ToString() == camshapeTool_0.Data.ToString()) as CommonCutPartInfo;
 	}
@@ -1745,7 +1745,7 @@ internal class Class1542
 		return result;
 	}
 
-	private static bool smethod_27(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_0, bool bool_0, LeadPointValidityInput leadPointValidityInput_0, ToolPath toolPath_0)
+	private static bool smethod_27(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, bool bool_0, LeadPointValidityInput leadPointValidityInput_0, ToolPath toolPath_0)
 	{
 		Configuration configurationSettings = wpfcamCanvas_0.ConfigurationSettings;
 		double num = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();

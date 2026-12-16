@@ -1,11 +1,11 @@
 using System.Collections.Generic;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam;
 
 public class DimensionHelper
 {
-	public static List<DimensionToolV7> FindAssociatedDimensions(WPFCommonCanvas wpfcommonCanvas_0, IDrawObject idrawObject_0)
+	public static List<DimensionToolV7> FindAssociatedDimensions(CommonCanvas wpfcommonCanvas_0, IDrawObject idrawObject_0)
 	{
 		List<DimensionToolV7> allDimensionShapes = wpfcommonCanvas_0.GetAllDimensionShapes();
 		if (allDimensionShapes.IsNullOrEmpty())

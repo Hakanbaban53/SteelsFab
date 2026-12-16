@@ -5,8 +5,8 @@ using Avalonia.Input;
 using SteelsCAM.CadCam;
 using SteelsCAM.Localization;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.Desktop;
 
@@ -16,7 +16,7 @@ public partial class FrmOptionDialog : Window
 
 	private Mode mode_0;
 
-	public WPFCamCanvas CamCanvas
+	public CamCanvas CamCanvas
 	{
 		get => ucOptionDialog.CamCanvas;
 		set => ucOptionDialog.CamCanvas = value;

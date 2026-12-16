@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.DrawingGeometry;
 
@@ -449,7 +449,7 @@ public partial class ESSIImportExport : Interface0
 		return list6;
 	}
 
-	public bool Open(string string_3, ref WPFCamCanvas wpfcamCanvas_0, ref bool bool_0)
+	public bool Open(string string_3, ref CamCanvas wpfcamCanvas_0, ref bool bool_0)
 	{
 		try
 		{
@@ -2013,7 +2013,7 @@ public partial class ESSIImportExport : Interface0
 		});
 	}
 
-	private static void smethod_20(ref List<CAMShapeTool> list_0, ref WPFCamCanvas wpfcamCanvas_0, ref ToolPath toolPath_0)
+	private static void smethod_20(ref List<CAMShapeTool> list_0, ref CamCanvas wpfcamCanvas_0, ref ToolPath toolPath_0)
 	{
 		wpfcamCanvas_0.ToolPath.Clear();
 		int num = 1;
@@ -2112,7 +2112,7 @@ public partial class ESSIImportExport : Interface0
 		}
 	}
 
-	private static LeadPoint smethod_21(WPFCamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_0, List<LeadPoint> list_0)
+	private static LeadPoint smethod_21(CamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_0, List<LeadPoint> list_0)
 	{
 		LeadPoint result = null;
 		foreach (LeadPoint item in list_0)
@@ -2126,7 +2126,7 @@ public partial class ESSIImportExport : Interface0
 		return result;
 	}
 
-	private static void smethod_22(ref List<CAMShapeTool> list_0, ref WPFCamCanvas wpfcamCanvas_0, List<LeadPoint> list_1, List<LeadPoint> list_2, List<LeadPoint> list_3, List<LeadPoint> list_4)
+	private static void smethod_22(ref List<CAMShapeTool> list_0, ref CamCanvas wpfcamCanvas_0, List<LeadPoint> list_1, List<LeadPoint> list_2, List<LeadPoint> list_3, List<LeadPoint> list_4)
 	{
 		wpfcamCanvas_0.ToolPath.Clear();
 		for (int i = 0; i < Enumerable.Count(list_0); i++)

@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 using ProtoBuf;
 
@@ -32,9 +32,9 @@ public class UndoRedoMoveSingle : IUndoRedoBase
 		}
 		UnitPoint unitPoint = new UnitPoint(0.0 - _offset.X, 0.0 - _offset.Y);
 		drawObject.Move(unitPoint);
-		if (canvas is WPFCamCanvas)
+		if (canvas is CamCanvas)
 		{
-			WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = canvas as CamCanvas;
 			CAMShapeTool camshapeTool_ = drawObject as CAMShapeTool;
 			wPFCamCanvas.ToolPath.MoveLeadPoint(camshapeTool_, unitPoint);
 		}
@@ -50,9 +50,9 @@ public class UndoRedoMoveSingle : IUndoRedoBase
 			return false;
 		}
 		drawObject.Move(_offset);
-		if (canvas is WPFCamCanvas)
+		if (canvas is CamCanvas)
 		{
-			WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
+			CamCanvas wPFCamCanvas = canvas as CamCanvas;
 			CAMShapeTool camshapeTool_ = drawObject as CAMShapeTool;
 			wPFCamCanvas.ToolPath.MoveLeadPoint(camshapeTool_, _offset);
 		}

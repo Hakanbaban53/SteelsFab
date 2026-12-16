@@ -8,7 +8,7 @@ using System.Text;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.Data;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -36,7 +36,7 @@ public class GenerateESSICommand : BaseCommand
 
 		public string string_2;
 
-		public void method_0(WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_1, bool bool_1)
+		public void method_0(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_1, bool bool_1)
 		{
 			wpfcamCanvas_0.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
 			wpfcamCanvas_0.ToolPath = sheetInfo_0.ToolPath;
@@ -69,7 +69,7 @@ public class GenerateESSICommand : BaseCommand
 		}
 	}
 
-	private WPFCamCanvas camCanvas;
+	private CamCanvas camCanvas;
 
 	private static string string_0 = string.Empty;
 
@@ -149,7 +149,7 @@ public class GenerateESSICommand : BaseCommand
 		}
 		CurrentCanvas.SetCommand(new NoneCommand());
 		CurrentCanvas.DisableMouseMove();
-		camCanvas = (WPFCamCanvas)CurrentCanvas;
+		camCanvas = (CamCanvas)CurrentCanvas;
 		if (camCanvas.ToolPath.Count < 2)
 		{
 			Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
@@ -236,7 +236,7 @@ public class GenerateESSICommand : BaseCommand
 		string fileNameSuggestion = FileManager.GetFileNameSuggestion(configuration_0, CommonEnums.FileExtension.ESSI);
 		bool bool_0 = fileNameSuggestion.ToUpper().Equals(string_4.Trim().ToUpper());
 		string[] string_6 = new string[camCanvas.MultiSheetFileNames.Count];
-		SheetHelper.ExecuteOnSheetsInSquence(camCanvas, (WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int num, bool flag) =>
+		SheetHelper.ExecuteOnSheetsInSquence(camCanvas, (CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int num, bool flag) =>
 		{
 			wpfcamCanvas_0.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
 			wpfcamCanvas_0.ToolPath = sheetInfo_0.ToolPath;
@@ -266,7 +266,7 @@ public class GenerateESSICommand : BaseCommand
 				method_5(text);
 			}
 			string_6[num] = text;
-		}, (WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int num) =>
+		}, (CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int num) =>
 		{
 			wpfcamCanvas_0.ClearAll();
 			wpfcamCanvas_0.DataModel.ActiveLayer.AddObject(sheetInfo_0.ActiveLayer.Objects.ToList());
@@ -325,7 +325,7 @@ public class GenerateESSICommand : BaseCommand
 	{
 		if (camCanvas == null)
 		{
-			camCanvas = (WPFCamCanvas)CurrentCanvas;
+			camCanvas = (CamCanvas)CurrentCanvas;
 		}
 		if (camCanvas.ToolPath.Count <= 0 || camCanvas.CurrentSheetReplicateCount == 0)
 		{
@@ -685,7 +685,7 @@ public class GenerateESSICommand : BaseCommand
 	{
 		if (camCanvas == null)
 		{
-			camCanvas = (WPFCamCanvas)CurrentCanvas;
+			camCanvas = (CamCanvas)CurrentCanvas;
 		}
 		if (camCanvas.ToolPath.Count <= 0 || camCanvas.CurrentSheetReplicateCount == 0)
 		{
@@ -2241,7 +2241,7 @@ public class GenerateESSICommand : BaseCommand
 	{
 		if (camCanvas == null)
 		{
-			camCanvas = (WPFCamCanvas)CurrentCanvas;
+			camCanvas = (CamCanvas)CurrentCanvas;
 		}
 		if (camCanvas.ToolPath.Count <= 0 || camCanvas.CurrentSheetReplicateCount == 0)
 		{
@@ -2581,7 +2581,7 @@ public class GenerateESSICommand : BaseCommand
 	{
 		if (camCanvas == null)
 		{
-			camCanvas = (WPFCamCanvas)CurrentCanvas;
+			camCanvas = (CamCanvas)CurrentCanvas;
 		}
 		if (camCanvas.ToolPath.Count <= 0 || camCanvas.CurrentSheetReplicateCount == 0)
 		{
@@ -4133,7 +4133,7 @@ public class GenerateESSICommand : BaseCommand
 	{
 		if (camCanvas == null)
 		{
-			camCanvas = (WPFCamCanvas)CurrentCanvas;
+			camCanvas = (CamCanvas)CurrentCanvas;
 		}
 		if (camCanvas.ToolPath.Count <= 0 || camCanvas.CurrentSheetReplicateCount == 0)
 		{
@@ -4872,7 +4872,7 @@ public class GenerateESSICommand : BaseCommand
 		{
 			return false;
 		}
-		if (!(CurrentCanvas is WPFCamCanvas wPFCamCanvas))
+		if (!(CurrentCanvas is CamCanvas wPFCamCanvas))
 		{
 			return false;
 		}
@@ -4900,7 +4900,7 @@ public class GenerateESSICommand : BaseCommand
 	}
 
 	[CompilerGenerated]
-	private void method_16(WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0)
+	private void method_16(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0)
 	{
 		wpfcamCanvas_0.ClearAll();
 		wpfcamCanvas_0.DataModel.ActiveLayer.AddObject(sheetInfo_0.ActiveLayer.Objects.ToList());

@@ -5,7 +5,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam;
@@ -190,7 +190,7 @@ public class PartPanelHelper
 		SinglePartInfo singlePartInfo = new SinglePartInfo();
 		if (camshapeTool_0 == null)
 		{
-			camshapeTool_0 = WPFStaticCanvas.GetCamShapeFromFile(string_1);
+			camshapeTool_0 = StaticCanvas.GetCamShapeFromFile(string_1);
 		}
 		camshapeTool_0.DrawingFillColor = string_2;
 		IDrawObject realPart = camshapeTool_0.Clone();
@@ -230,7 +230,7 @@ public class PartPanelHelper
 		SinglePartInfo singlePartInfo = new SinglePartInfo();
 		if (camshapeTool_0 == null)
 		{
-			camshapeTool_0 = WPFStaticCanvas.GetCamShapeFromFile(string_1);
+			camshapeTool_0 = StaticCanvas.GetCamShapeFromFile(string_1);
 		}
 		camshapeTool_0.DrawingFillColor = string_2;
 		IDrawObject realPart = camshapeTool_0.Clone();
@@ -356,7 +356,7 @@ public class PartPanelHelper
 		return true;
 	}
 
-	public static bool IsValidShapesGrouping(IEnumerable<CAMShapeTool> ienumerable_0, WPFCamCanvas wpfcamCanvas_0)
+	public static bool IsValidShapesGrouping(IEnumerable<CAMShapeTool> ienumerable_0, CamCanvas wpfcamCanvas_0)
 	{
 		IEnumerable<CAMShapeTool> enumerable = ienumerable_0.Distinct(new CAMShapeToolDataComparer());
 		foreach (CAMShapeTool item in enumerable)
@@ -376,7 +376,7 @@ public class PartPanelHelper
 		return true;
 	}
 
-	public static GroupedPartInfo CreateGroupPart(List<CAMShapeTool> list_0, WPFCamCanvas wpfcamCanvas_0)
+	public static GroupedPartInfo CreateGroupPart(List<CAMShapeTool> list_0, CamCanvas wpfcamCanvas_0)
 	{
 		string uniqueGroupPartFileName = ApplicationExtensions.GetUniqueGroupPartFileName();
 		List<IDrawObject> list = new List<IDrawObject>();
@@ -398,7 +398,7 @@ public class PartPanelHelper
 		return new GroupedPartInfo(uniqueGroupPartFileName, dictionary);
 	}
 
-	public static ConnectedPartInfo CreateConnectedPart(CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, List<LineTool> list_1, WPFCamCanvas wpfcamCanvas_0)
+	public static ConnectedPartInfo CreateConnectedPart(CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, List<LineTool> list_1, CamCanvas wpfcamCanvas_0)
 	{
 		Dictionary<IPartInfo, int> dictionary = new Dictionary<IPartInfo, int>();
 		IEnumerable<object> enumerable = list_0.Select((CAMShapeTool cAMShapeTool) => cAMShapeTool.Data);
@@ -438,7 +438,7 @@ public class PartPanelHelper
 		return connectedPartInfo;
 	}
 
-	public static CommonCutPartInfo CreateCommonCutPart(CAMShapeTool camshapeTool_0, List<object> list_0, List<CommonCutType> list_1, WPFCamCanvas wpfcamCanvas_0)
+	public static CommonCutPartInfo CreateCommonCutPart(CAMShapeTool camshapeTool_0, List<object> list_0, List<CommonCutType> list_1, CamCanvas wpfcamCanvas_0)
 	{
 		Dictionary<IPartInfo, int> dictionary = new Dictionary<IPartInfo, int>();
 		foreach (string item in list_0)
@@ -499,35 +499,35 @@ public class PartPanelHelper
 		return num / int_0;
 	}
 
-	public static bool LoadPartObjectsToCanvasForManualNesting(IPartInfo ipartInfo_0, WPFCamCanvas wpfcamCanvas_0)
+	public static bool LoadPartObjectsToCanvasForManualNesting(IPartInfo ipartInfo_0, CamCanvas wpfcamCanvas_0)
 	{
-		wpfcamCanvas_0.DataModel.DeleteObject(WPFManualNesting.CurrentShape);
-		wpfcamCanvas_0.DataModel.DeleteObject(WPFManualNesting.CurrentShapeShadow);
+		wpfcamCanvas_0.DataModel.DeleteObject(ManualNesting.CurrentShape);
+		wpfcamCanvas_0.DataModel.DeleteObject(ManualNesting.CurrentShapeShadow);
 		wpfcamCanvas_0.DataModel.ClearTemporaryLayer();
 		IDrawObject part = ipartInfo_0.Part;
-		CAMShapeTool currentShape = WPFManualNesting.CurrentShape;
+		CAMShapeTool currentShape = ManualNesting.CurrentShape;
 		if (currentShape != null && currentShape.Id == ipartInfo_0.Part.Id)
 		{
-			if (WPFManualNesting.CurrentShape != null)
+			if (ManualNesting.CurrentShape != null)
 			{
-				WPFCommandHelper.MoveExceptOuter(WPFManualNesting.CurrentShape, wpfcamCanvas_0.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
-				WPFManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
+				CanvasCommandHelper.MoveExceptOuter(ManualNesting.CurrentShape, wpfcamCanvas_0.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
+				ManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
 			}
 			Configuration configuration = Configuration.GetConfiguration();
-			WPFManualNesting.CurrentShape.MoveShape(new PointF(configuration.SheetLeftMargin, configuration.SheetBottomMargin), WPFManualNesting.CurrentShape.BoundingBox);
-			WPFManualNesting.CurrentShape.DistanceOffset = new UnitPoint(0.0, 0.0);
-			WPFManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
-			WPFManualNesting.CurrentShapeShadow.MoveShape(new PointF(configuration.SheetLeftMargin, configuration.SheetBottomMargin), WPFManualNesting.CurrentShapeShadow.BoundingBox);
-			WPFManualNesting.CurrentShapeShadow.DistanceOffset = new UnitPoint(0.0, 0.0);
-			WPFManualNesting.CurrentShapeShadow.UpdateMeasurementsAndLocation();
-			UnitPoint offSet = WPFManualNesting.CurrentShape.BoundingBoxCenter - RectangleHelper.RectangleCenterPoint(WPFManualNesting.CurrentShapeOffsetted.CurrentLocation);
-			WPFManualNesting.CurrentShapeOffsetted.Move(offSet);
-			WPFManualNesting.CurrentShapeOffsetted.DistanceOffset = new UnitPoint(0.0, 0.0);
-			WPFManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
-			wpfcamCanvas_0.DataModel.AddObject(wpfcamCanvas_0.DataModel.TemporaryLayer, WPFManualNesting.CurrentShape);
-			wpfcamCanvas_0.DataModel.AddObject(wpfcamCanvas_0.DataModel.TemporaryLayer, WPFManualNesting.CurrentShapeShadow);
-			WPFManualNesting.ShapeLastPosition = new UnitPoint(WPFManualNesting.CurrentShape.CurrentLocation.Left, WPFManualNesting.CurrentShape.CurrentLocation.Top);
-			WPFManualNesting.SheetShapes = wpfcamCanvas_0.DataModel.DrawingObjects.OfType<CAMShapeTool>().ToList();
+			ManualNesting.CurrentShape.MoveShape(new PointF(configuration.SheetLeftMargin, configuration.SheetBottomMargin), ManualNesting.CurrentShape.BoundingBox);
+			ManualNesting.CurrentShape.DistanceOffset = new UnitPoint(0.0, 0.0);
+			ManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
+			ManualNesting.CurrentShapeShadow.MoveShape(new PointF(configuration.SheetLeftMargin, configuration.SheetBottomMargin), ManualNesting.CurrentShapeShadow.BoundingBox);
+			ManualNesting.CurrentShapeShadow.DistanceOffset = new UnitPoint(0.0, 0.0);
+			ManualNesting.CurrentShapeShadow.UpdateMeasurementsAndLocation();
+			UnitPoint offSet = ManualNesting.CurrentShape.BoundingBoxCenter - RectangleHelper.RectangleCenterPoint(ManualNesting.CurrentShapeOffsetted.CurrentLocation);
+			ManualNesting.CurrentShapeOffsetted.Move(offSet);
+			ManualNesting.CurrentShapeOffsetted.DistanceOffset = new UnitPoint(0.0, 0.0);
+			ManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
+			wpfcamCanvas_0.DataModel.AddObject(wpfcamCanvas_0.DataModel.TemporaryLayer, ManualNesting.CurrentShape);
+			wpfcamCanvas_0.DataModel.AddObject(wpfcamCanvas_0.DataModel.TemporaryLayer, ManualNesting.CurrentShapeShadow);
+			ManualNesting.ShapeLastPosition = new UnitPoint(ManualNesting.CurrentShape.CurrentLocation.Left, ManualNesting.CurrentShape.CurrentLocation.Top);
+			ManualNesting.SheetShapes = wpfcamCanvas_0.DataModel.DrawingObjects.OfType<CAMShapeTool>().ToList();
 			return true;
 		}
 		CAMShapeTool cAMShapeTool = (CAMShapeTool)part.Clone();
@@ -536,7 +536,7 @@ public class PartPanelHelper
 			return false;
 		}
 		wpfcamCanvas_0.DataModel.DeselectedAllShapes();
-		WPFManualNesting.SheetShapes = wpfcamCanvas_0.DataModel.DrawingObjects.OfType<CAMShapeTool>().ToList();
+		ManualNesting.SheetShapes = wpfcamCanvas_0.DataModel.DrawingObjects.OfType<CAMShapeTool>().ToList();
 		Configuration configuration2 = Configuration.GetConfiguration();
 		cAMShapeTool.IsSelected = true;
 		cAMShapeTool.MoveShape(new PointF(configuration2.SheetLeftMargin, configuration2.SheetBottomMargin), cAMShapeTool.BoundingBox);
@@ -546,8 +546,8 @@ public class PartPanelHelper
 		cAMShapeTool.ShapeName = ipartInfo_0.Title;
 		cAMShapeTool.DrawingFillColor = ipartInfo_0.DrawingFillColor;
 		wpfcamCanvas_0.DataModel.AddObject(wpfcamCanvas_0.DataModel.TemporaryLayer, cAMShapeTool);
-		WPFManualNesting.CurrentShape = cAMShapeTool;
-		CAMShapeTool cAMShapeTool2 = (CAMShapeTool)WPFManualNesting.CurrentShape.Clone();
+		ManualNesting.CurrentShape = cAMShapeTool;
+		CAMShapeTool cAMShapeTool2 = (CAMShapeTool)ManualNesting.CurrentShape.Clone();
 		double distanceBetweenShapes = configuration2.DistanceBetweenShapes;
 		CloseShapeTool closeShapeTool = (CloseShapeTool)cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer.Offset(distanceBetweenShapes, isInsideOffset: false, cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer, canResolveLoops: false);
 		if (closeShapeTool == null)
@@ -555,18 +555,18 @@ public class PartPanelHelper
 			closeShapeTool = cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer;
 		}
 		closeShapeTool.UpdateMeasurementsAndLocation();
-		WPFManualNesting.CurrentShapeOffsetted = closeShapeTool;
-		WPFManualNesting.DistanceBetweenShapes = configuration2.DistanceBetweenShapes;
-		WPFManualNesting.CurrentShape.OffsettedPart = closeShapeTool;
-		WPFManualNesting.CurrentShapeShadow = (CAMShapeTool)WPFManualNesting.CurrentShape.Clone();
-		WPFManualNesting.CurrentShapeShadow.IsShadowShape = true;
-		wpfcamCanvas_0.DataModel.AddObject(wpfcamCanvas_0.DataModel.TemporaryLayer, WPFManualNesting.CurrentShapeShadow);
-		RectangleF currentLocation = WPFManualNesting.CurrentShape.CurrentLocation;
-		WPFManualNesting.ShapeLastPosition = new UnitPoint(currentLocation.Left, currentLocation.Top);
+		ManualNesting.CurrentShapeOffsetted = closeShapeTool;
+		ManualNesting.DistanceBetweenShapes = configuration2.DistanceBetweenShapes;
+		ManualNesting.CurrentShape.OffsettedPart = closeShapeTool;
+		ManualNesting.CurrentShapeShadow = (CAMShapeTool)ManualNesting.CurrentShape.Clone();
+		ManualNesting.CurrentShapeShadow.IsShadowShape = true;
+		wpfcamCanvas_0.DataModel.AddObject(wpfcamCanvas_0.DataModel.TemporaryLayer, ManualNesting.CurrentShapeShadow);
+		RectangleF currentLocation = ManualNesting.CurrentShape.CurrentLocation;
+		ManualNesting.ShapeLastPosition = new UnitPoint(currentLocation.Left, currentLocation.Top);
 		return true;
 	}
 
-	public static void LoadPartsToCamCanvas(List<CAMShapeTool> list_0, WPFCamCanvas wpfcamCanvas_0, bool bool_0 = true)
+	public static void LoadPartsToCamCanvas(List<CAMShapeTool> list_0, CamCanvas wpfcamCanvas_0, bool bool_0 = true)
 	{
 		Dictionary<string, int> dictionary = new Dictionary<string, int>();
 		foreach (CAMShapeTool item in list_0)
@@ -616,12 +616,12 @@ public class PartPanelHelper
 		}
 	}
 
-	public static IPartInfo GetPartInfoFromData(string string_0, WPFCamCanvas wpfcamCanvas_0)
+	public static IPartInfo GetPartInfoFromData(string string_0, CamCanvas wpfcamCanvas_0)
 	{
 		return wpfcamCanvas_0.PartsCollection.SingleOrDefault((IPartInfo ipartInfo_0) => ipartInfo_0.Data.Equals(string_0, StringComparison.InvariantCultureIgnoreCase));
 	}
 
-	public static void UpdateDependentPartsQuantities(IPartInfo ipartInfo_0, WPFCamCanvas wpfcamCanvas_0)
+	public static void UpdateDependentPartsQuantities(IPartInfo ipartInfo_0, CamCanvas wpfcamCanvas_0)
 	{
 		IEnumerable<IPartInfo> enumerable = wpfcamCanvas_0.PartsCollection.Where((IPartInfo partInfo) => !(partInfo is SinglePartInfo) && partInfo.ParentParts.Keys.Contains(ipartInfo_0));
 		foreach (IPartInfo item in enumerable)
@@ -676,7 +676,7 @@ public class PartPanelHelper
 		return dictionary;
 	}
 
-	public static Dictionary<IPartInfo, int> GetPartInfosFromCamShapes(List<CAMShapeTool> list_0, WPFCamCanvas wpfcamCanvas_0)
+	public static Dictionary<IPartInfo, int> GetPartInfosFromCamShapes(List<CAMShapeTool> list_0, CamCanvas wpfcamCanvas_0)
 	{
 		List<string> list_1 = (from camshapeTool_0 in list_0
 			where !string.IsNullOrEmpty(camshapeTool_0.Data as string)
@@ -695,7 +695,7 @@ public class PartPanelHelper
 		return dictionary2;
 	}
 
-	public static Dictionary<SinglePartInfo, int> GetSinglePartInfosFromCamShapes(List<CAMShapeTool> list_0, WPFCamCanvas wpfcamCanvas_0)
+	public static Dictionary<SinglePartInfo, int> GetSinglePartInfosFromCamShapes(List<CAMShapeTool> list_0, CamCanvas wpfcamCanvas_0)
 	{
 		Dictionary<IPartInfo, int> partInfosFromCamShapes = GetPartInfosFromCamShapes(list_0, wpfcamCanvas_0);
 		Dictionary<SinglePartInfo, int> dictionary = new Dictionary<SinglePartInfo, int>();
@@ -715,7 +715,7 @@ public class PartPanelHelper
 		return dictionary;
 	}
 
-	public static void MergePartsCollection(List<IPartInfo> list_0, WPFCamCanvas wpfcamCanvas_0, double double_0)
+	public static void MergePartsCollection(List<IPartInfo> list_0, CamCanvas wpfcamCanvas_0, double double_0)
 	{
 		for (int i = 0; i < list_0.Count; i++)
 		{
@@ -820,7 +820,7 @@ public class PartPanelHelper
 		return list;
 	}
 
-	public static List<ConnectedPartInfo> GetConnectedPartInfoFromSinglePart(WPFCamCanvas wpfcamCanvas_0, SinglePartInfo singlePartInfo_0)
+	public static List<ConnectedPartInfo> GetConnectedPartInfoFromSinglePart(CamCanvas wpfcamCanvas_0, SinglePartInfo singlePartInfo_0)
 	{
 		List<ConnectedPartInfo> list_0 = new List<ConnectedPartInfo>();
 		List<ConnectedPartInfo> list_1 = wpfcamCanvas_0.PartsCollection.Where((IPartInfo ipartInfo_0) => ipartInfo_0 is ConnectedPartInfo).Cast<ConnectedPartInfo>().ToList();

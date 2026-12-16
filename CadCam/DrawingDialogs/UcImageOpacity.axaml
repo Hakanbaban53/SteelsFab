@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SteelsCAM.CadCam.DrawingDialogs.UcImageOpacity"
+             FontSize="12" Foreground="{DynamicResource ThemeText}">
+  <UserControl.Styles>
+    <Style Selector="Button.application-dialog">
+      <Setter Property="Margin" Value="0,5,5,5" />
+      <Setter Property="MinWidth" Value="60" />
+      <Setter Property="MinHeight" Value="23" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+  <Border Margin="5" CornerRadius="3" BorderBrush="{DynamicResource ThemeBorder}"
+          BorderThickness="1" Background="{DynamicResource ThemeSurface}">
+    <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
+      <TextBlock Name="lblImageOpacity" Margin="5" VerticalAlignment="Center" />
+      <Slider Name="sliderOpacity" Grid.Column="1" Margin="0,5,5,5" MinWidth="90" Height="24"
+              Minimum="0" Maximum="1"
+              IsSnapToTickEnabled="True" SmallChange="0.1" LargeChange="0.1" TickFrequency="0.01"
+              VerticalAlignment="Center" ValueChanged="method_0" />
+      <StackPanel Grid.Column="2" Margin="0,5,5,5" Orientation="Horizontal" VerticalAlignment="Center">
+        <TextBlock Name="lblPercentage" Text="0" MinWidth="30" TextAlignment="Right" />
+        <TextBlock Text="%" Margin="2,0,0,0" />
+      </StackPanel>
+      <Button Name="btnApply" Grid.Column="3" Classes="application-dialog" Click="btnApply_Click" />
+      <Button Name="btnReset" Grid.Column="4" Classes="application-dialog" IsEnabled="False" Click="btnReset_Click" />
+    </Grid>
+  </Border>
+</UserControl>

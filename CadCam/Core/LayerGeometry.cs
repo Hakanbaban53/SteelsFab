@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 using OperationMode = SteelsCAM.CadCam.CommonEnums.eOperationMode;
 
 namespace SteelsCAM.CadCam;
@@ -13,7 +13,7 @@ public class LayerGeometry : LayerGeometryBase
 	private readonly CanvasOperationPaths paths = new();
 	private readonly List<(OperationMode Mode, Geometry Geometry)> filledPoints = new();
 
-	public LayerGeometry(RenderTargetD2D target, ICanvas canvas, ICanvasLayer layer)
+	public LayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer)
 		: base(target, canvas, layer)
 	{
 	}
@@ -89,7 +89,7 @@ public class LayerGeometry : LayerGeometryBase
 		layerToDraw.IsDirty = false;
 	}
 
-	private void DrawLayer(RenderTargetD2D target, float strokeWidth, bool includePointFills)
+	private void DrawLayer(CanvasRenderTarget target, float strokeWidth, bool includePointFills)
 	{
 		if (layerToDraw.IsDirty)
 			UpdatePaths();
@@ -127,7 +127,7 @@ public class LayerGeometry : LayerGeometryBase
 		}
 	}
 
-	private void DrawSelection(RenderTargetD2D target, float strokeWidth)
+	private void DrawSelection(CanvasRenderTarget target, float strokeWidth)
 	{
 		bool simplifySplines = layerToDraw.SelectedObjects.Count >= 100;
 		GeometryGroup splines = null;

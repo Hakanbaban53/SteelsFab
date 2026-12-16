@@ -6,8 +6,8 @@ using System.Threading;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -238,7 +238,7 @@ public class RotateCommand : BaseCommand
 
 	public override void Cancel()
 	{
-		if (CurrentCanvas != null && CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas != null && CurrentCanvas is CamCanvas)
 		{
 			method_11();
 		}
@@ -267,7 +267,7 @@ public class RotateCommand : BaseCommand
 
 	private void method_0()
 	{
-		if (!(CurrentCanvas is WPFCamCanvas))
+		if (!(CurrentCanvas is CamCanvas))
 		{
 			return;
 		}
@@ -278,7 +278,7 @@ public class RotateCommand : BaseCommand
 				List<CAMShapeTool> list = CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().ToList();
 				if (list != null && list.Count > 0)
 				{
-					method_15(CurrentCanvas as WPFCamCanvas, list);
+					method_15(CurrentCanvas as CamCanvas, list);
 				}
 				method_16(IsRotateWithMouse);
 				bool_3 = true;
@@ -320,7 +320,7 @@ public class RotateCommand : BaseCommand
 
 	public void ProcessRotateWithAngleForCAM()
 	{
-		if (WPFManualNesting.CurrentShape == null && CurrentCanvas.DataModel.SelectedCount == 0)
+		if (ManualNesting.CurrentShape == null && CurrentCanvas.DataModel.SelectedCount == 0)
 		{
 			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			CurrentCanvas.SetCommand(CommonEnums.eCommandType.Select);
@@ -341,23 +341,23 @@ public class RotateCommand : BaseCommand
 	private void method_2(double double_2)
 	{
 		List<IDrawObject> list = new List<IDrawObject>();
-		if (WPFManualNesting.CurrentShape != null)
+		if (ManualNesting.CurrentShape != null)
 		{
-			list.Add(WPFManualNesting.CurrentShape);
-			list.Add(WPFManualNesting.CurrentShapeOffsetted);
-			WPFManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
-			WPFManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
-			UnitPoint boundingBoxCenter = WPFManualNesting.CurrentShape.BoundingBoxCenter;
+			list.Add(ManualNesting.CurrentShape);
+			list.Add(ManualNesting.CurrentShapeOffsetted);
+			ManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
+			ManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
+			UnitPoint boundingBoxCenter = ManualNesting.CurrentShape.BoundingBoxCenter;
 			CurrentCanvas.MCommandHelper.HandleRotate(double_2, boundingBoxCenter, list);
 			DimensionUpdateHelper.RotationAngle = double_2;
 			DimensionUpdateHelper.ReferencePoint = boundingBoxCenter;
 			DimensionUpdateHelper.UpdateDimensions(CurrentCanvas, CurrentCanvas.DataModel.SelectedObjects.ToList(), CommonEnums.eCommandType.Rotate);
 			CurrentCanvas.DataModel.SetUndoRedoRotatedShapes((from camshapeTool_0 in CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()
 				select camshapeTool_0.UniqueID).ToList(), double_2, boundingBoxCenter);
-			WPFManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
-			WPFManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
-			UnitPoint shapeLastPosition = new UnitPoint(WPFManualNesting.CurrentShape.CurrentLocation.Location);
-			WPFManualNesting.ShapeLastPosition = shapeLastPosition;
+			ManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
+			ManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
+			UnitPoint shapeLastPosition = new UnitPoint(ManualNesting.CurrentShape.CurrentLocation.Location);
+			ManualNesting.ShapeLastPosition = shapeLastPosition;
 			if (eventHandler_0 != null)
 			{
 				eventHandler_0(null, null);
@@ -440,7 +440,7 @@ public class RotateCommand : BaseCommand
 
 	private void method_8()
 	{
-		if (CurrentCanvas is WPFCamCanvas && IsRotateWithMouse)
+		if (CurrentCanvas is CamCanvas && IsRotateWithMouse)
 		{
 			List<CAMShapeTool> source = CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().ToList();
 			CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -525,7 +525,7 @@ public class RotateCommand : BaseCommand
 		double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(empty, MousePoint, 0.0)) * Math.PI / 180.0;
 		num2 = ((Convert.ToDouble(CurrentCanvas.Other1) > num) ? (0.0 - num2) : Math.Abs(num2));
 		CurrentCanvas.Other1 = num;
-		RotationHelper.RotateParts(CurrentCanvas as WPFCamCanvas, source, num2, empty, bool_0: false, bool_1: false, bool_2: false);
+		RotationHelper.RotateParts(CurrentCanvas as CamCanvas, source, num2, empty, bool_0: false, bool_1: false, bool_2: false);
 		unitPoint_2 = empty;
 		double_1 += num2;
 		if (IsRotateWithMouse)
@@ -541,11 +541,11 @@ public class RotateCommand : BaseCommand
 		{
 			return;
 		}
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		List<CAMShapeTool> list = wPFCamCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().ToList();
 		double_1 = wPFCamCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle;
 		UnitPoint rotationReferencePoint = wPFCamCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationReferencePoint;
-		RotationHelper.RotateParts(CurrentCanvas as WPFCamCanvas, list, double_1, rotationReferencePoint, bool_0: false, bool_1: false, bool_2: false);
+		RotationHelper.RotateParts(CurrentCanvas as CamCanvas, list, double_1, rotationReferencePoint, bool_0: false, bool_1: false, bool_2: false);
 		CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 		DimensionUpdateHelper.RotationAngle = 0.0;
 		DimensionUpdateHelper.ReferencePoint = unitPoint_2;
@@ -604,7 +604,7 @@ public class RotateCommand : BaseCommand
 		DimensionUpdateHelper.RotationAngle = 0.0;
 		DimensionUpdateHelper.ReferencePoint = unitPoint_2;
 		DimensionUpdateHelper.UpdateDimensions(CurrentCanvas, CurrentCanvas.DataModel.SelectedObjects.ToList(), CommonEnums.eCommandType.Rotate, bool_3: false);
-		WPFCamCanvas wPFCamCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		List<DimensionToolV7> list2 = new List<DimensionToolV7>();
 		for (int i = 0; i < list.Count; i++)
 		{
@@ -648,7 +648,7 @@ public class RotateCommand : BaseCommand
 		CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 	}
 
-	private bool method_13(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
+	private bool method_13(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
 	{
 		if (camshapeTool_0 == null)
 		{
@@ -676,7 +676,7 @@ public class RotateCommand : BaseCommand
 
 	private void method_14()
 	{
-		if (WPFManualNesting.CurrentShape == null && CurrentCanvas.DataModel.SelectedCount == 0)
+		if (ManualNesting.CurrentShape == null && CurrentCanvas.DataModel.SelectedCount == 0)
 		{
 			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			CurrentCanvas.SetCommand(CommonEnums.eCommandType.Select);
@@ -685,12 +685,12 @@ public class RotateCommand : BaseCommand
 		Rotation rotation = new Rotation();
 		rotation.Degree = CurrentCanvas.ConfigurationSettings.RotationAngle;
 		List<CAMShapeTool> list = CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().ToList();
-		RotationHelper.RotateParts(CurrentCanvas as WPFCamCanvas, list, rotation.Degree, bool_0: true);
+		RotationHelper.RotateParts(CurrentCanvas as CamCanvas, list, rotation.Degree, bool_0: true);
 		CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
 		CurrentCanvas.SetCommand(new NoneCommand());
 	}
 
-	private void method_15(WPFCamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_2)
+	private void method_15(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_2)
 	{
 		list_0 = new List<Class2090>();
 		if (wpfcamCanvas_0 == null || list_2 == null)

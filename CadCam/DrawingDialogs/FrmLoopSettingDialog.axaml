@@ -1,0 +1,42 @@
+<Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmLoopSettingDialog"
+    xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:icons="using:SteelsCAM.Appearance"
+    Opened="WindowBase_Loaded" WindowStartupLocation="CenterScreen" CanResize="False"
+    Width="400" MinHeight="300" SizeToContent="Height" ShowInTaskbar="False" Icon="/Assets/app.ico"
+    Title="{DynamicResource LoopCutSettingDialog}" Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
+  <StackPanel Margin="8">
+    <TextBlock Text="{DynamicResource SelectLoopCuttingStrategy}" Margin="4,0,4,3" />
+    <Border x:Name="grpRoundCornerCutStrategy" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" CornerRadius="5">
+      <DockPanel LastChildFill="False">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Center">
+          <StackPanel Margin="5,5,2.5,5" HorizontalAlignment="Center">
+            <icons:AvaloniaCommandIcon IconName="preview-round-corner" Width="150" Height="150" Foreground="{DynamicResource ThemeText}" />
+            <TextBlock HorizontalAlignment="Center" FontWeight="ExtraBold" FontSize="11" Text="{DynamicResource RoundCorner}" />
+            <RadioButton x:Name="rbtnStrategy1" IsChecked="True" HorizontalAlignment="Center" GroupName="CommonCut"
+                         AutomationProperties.Name="{DynamicResource RoundCorner}" />
+          </StackPanel>
+          <StackPanel Margin="2.5,5,5,5" HorizontalAlignment="Center">
+            <icons:AvaloniaCommandIcon IconName="preview-triangle-corner" Width="150" Height="150" Foreground="{DynamicResource ThemeText}" />
+            <TextBlock HorizontalAlignment="Center" FontWeight="ExtraBold" FontSize="11" Text="{DynamicResource TriangluarCorner}" />
+            <RadioButton x:Name="rbtnStrategy2" HorizontalAlignment="Center" GroupName="CommonCut"
+                         AutomationProperties.Name="{DynamicResource TriangluarCorner}" />
+          </StackPanel>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Center">
+          <Label Target="{Binding #txtRadius}" Content="{DynamicResource Radius}" IsVisible="{Binding #rbtnStrategy1.IsChecked}" />
+          <Label Target="{Binding #txtRadius}" Content="{DynamicResource Length}" IsVisible="{Binding #rbtnStrategy2.IsChecked}" />
+          <TextBox x:Name="txtRadius" Classes="application-dialog" Margin="10,0,0,0" Width="64"
+                   LostFocus="txtRadius_LostKeyboardFocus" TextChanged="Radius_TextChanged" />
+        </StackPanel>
+        <Border Margin="0,5,5,0" DockPanel.Dock="Bottom" CornerRadius="5" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="btnOk" Classes="application-dialog" Content="{DynamicResource Ok}" Margin="5" Width="100"
+                    IsDefault="True" Click="btnOk_Click" />
+            <Button x:Name="btnCancel" Classes="application-dialog" Content="{DynamicResource Cancel}" Margin="5" Width="100"
+                    IsCancel="True" Click="btnCancel_Click" />
+          </StackPanel>
+        </Border>
+      </DockPanel>
+    </Border>
+  </StackPanel>
+</Window>

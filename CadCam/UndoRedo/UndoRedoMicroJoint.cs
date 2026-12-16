@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo;
@@ -60,7 +60,7 @@ public class UndoRedoMicroJoint : IUndoRedoBase
 
 	private void method_0(ICanvas icanvas_0)
 	{
-		if (icanvas_0 is WPFCamCanvas wpfcamCanvas_)
+		if (icanvas_0 is CamCanvas wpfcamCanvas_)
 		{
 			ShapeFinder.smethod_23(wpfcamCanvas_, _camShapeUniqeId)?.CAMShapeParam.SetDirty(isDirty: true);
 		}

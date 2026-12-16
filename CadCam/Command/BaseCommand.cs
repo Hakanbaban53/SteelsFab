@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using Avalonia.Input;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -18,7 +18,7 @@ public abstract class BaseCommand : ICommand
 	private LineTool lineTool_0;
 
 	[CompilerGenerated]
-	private WPFCommonCanvas wpfcommonCanvas_0;
+	private CommonCanvas wpfcommonCanvas_0;
 
 	[CompilerGenerated]
 	private CommandEnums.CommandStatus commandStatus_0;
@@ -70,7 +70,7 @@ public abstract class BaseCommand : ICommand
 		}
 	}
 
-	public virtual WPFCommonCanvas CurrentCanvas
+	public virtual CommonCanvas CurrentCanvas
 	{
 		[CompilerGenerated]
 		get

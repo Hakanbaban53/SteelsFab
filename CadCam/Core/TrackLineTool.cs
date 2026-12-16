@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using Avalonia.Input;
 using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using ProtoBuf;
 
@@ -38,7 +38,7 @@ public partial class TrackLineTool : LineTool
 		return smethod_1(CommonEnums.TrackingTypes.ExtentionTracking, lineParameter_0, bool_0: false, bool_1: true);
 	}
 
-	public override void DrawDx(RenderTargetD2D target, ICanvas canvas) =>
+	public override void DrawDx(CanvasRenderTarget target, ICanvas canvas) =>
 		DrawTracking(canvas, color => Display.DrawTrackingPath(target, CanvasContour.CreateGeometry(this), color));
 
 	private void DrawTracking(ICanvas canvas, Action<CommonEnums.eDrawingColorType> draw)
@@ -46,7 +46,7 @@ public partial class TrackLineTool : LineTool
 		if (ShapeParam.HasEmptyPoint)
 			return;
 
-		var cadCanvas = canvas as WPFCadCanvas;
+		var cadCanvas = canvas as CadCanvas;
 		switch (TrackingType)
 		{
 		case CommonEnums.TrackingTypes.TemporaryTracking:
@@ -67,9 +67,9 @@ public partial class TrackLineTool : LineTool
 		{
 			return null;
 		}
-		if (snapPointMode == CommonEnums.SnapPointMode.Calculative && canvas is WPFCadCanvas)
+		if (snapPointMode == CommonEnums.SnapPointMode.Calculative && canvas is CadCanvas)
 		{
-			if (!(canvas is WPFCadCanvas wPFCadCanvas))
+			if (!(canvas is CadCanvas wPFCadCanvas))
 			{
 				return null;
 			}
@@ -134,7 +134,7 @@ public partial class TrackLineTool : LineTool
 		return trackLineTool2;
 	}
 
-	private void DrawTemporaryTracking(WPFCadCanvas cadCanvas, Action<CommonEnums.eDrawingColorType> draw)
+	private void DrawTemporaryTracking(CadCanvas cadCanvas, Action<CommonEnums.eDrawingColorType> draw)
 	{
 		SetMouseHover(isTrue: false);
 		if (method_6(cadCanvas))
@@ -145,7 +145,7 @@ public partial class TrackLineTool : LineTool
 		}
 	}
 
-	private void DrawCrossHair(WPFCadCanvas cadCanvas, Action<CommonEnums.eDrawingColorType> draw)
+	private void DrawCrossHair(CadCanvas cadCanvas, Action<CommonEnums.eDrawingColorType> draw)
 	{
 		if (method_7(cadCanvas))
 		{
@@ -154,7 +154,7 @@ public partial class TrackLineTool : LineTool
 		}
 	}
 
-	private void DrawExtension(WPFCadCanvas cadCanvas, Action<CommonEnums.eDrawingColorType> draw)
+	private void DrawExtension(CadCanvas cadCanvas, Action<CommonEnums.eDrawingColorType> draw)
 	{
 		SetMouseHover(isTrue: false);
 		if (!method_8(cadCanvas))
@@ -194,7 +194,7 @@ public partial class TrackLineTool : LineTool
 		cadCanvas.ShowTrackingObjectDetails(double_, num, uIMessage);
 	}
 
-	private bool method_6(WPFCadCanvas wpfcadCanvas_0)
+	private bool method_6(CadCanvas wpfcadCanvas_0)
 	{
 		if (wpfcadCanvas_0 == null)
 		{
@@ -238,7 +238,7 @@ public partial class TrackLineTool : LineTool
 		return false;
 	}
 
-	private bool method_7(WPFCadCanvas wpfcadCanvas_0)
+	private bool method_7(CadCanvas wpfcadCanvas_0)
 	{
 		if (wpfcadCanvas_0 == null)
 		{
@@ -260,7 +260,7 @@ public partial class TrackLineTool : LineTool
 		return true;
 	}
 
-	private bool method_8(WPFCadCanvas wpfcadCanvas_0)
+	private bool method_8(CadCanvas wpfcadCanvas_0)
 	{
 		if (wpfcadCanvas_0 == null)
 		{
@@ -305,7 +305,7 @@ public partial class TrackLineTool : LineTool
 		return false;
 	}
 
-	private void method_9(WPFCadCanvas wpfcadCanvas_0)
+	private void method_9(CadCanvas wpfcadCanvas_0)
 	{
 		if (wpfcadCanvas_0 == null)
 		{

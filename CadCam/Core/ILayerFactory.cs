@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 
 namespace SteelsCAM.CadCam;
 
 public interface ILayerFactory
 {
-	LayerGeometryBase CreateLayerGeometry(RenderTargetD2D target, ICanvas canvas, ICanvasLayer layer);
+	LayerGeometryBase CreateLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer);
 }

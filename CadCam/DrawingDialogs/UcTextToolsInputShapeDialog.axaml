@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base:UcPropertyGridControlBase x:Class="SteelsCAM.CadCam.DrawingDialogs.UcTextToolsInputShapeDialog"
+    xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:base="using:SteelsCAM.CadCam.DrawingDialogs.Base"
+    xmlns:input="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
+    xmlns:converters="using:SteelsCAM.CadCam.Converters"
+    Loaded="UcTextToolsInputDialog_Loaded" MinWidth="406" MaxWidth="560" x:CompileBindings="False">
+  <UserControl.Resources>
+    <converters:EnumToStringConverter x:Key="enumToStringConverter" />
+    <converters:DoubleToStringConverter x:Key="doubleTostringOrDefaultConverter" />
+    <converters:MixedValueConverter x:Key="mixedValueConverter" />
+  </UserControl.Resources>
+  <StackPanel Margin="16,15,16,8">
+    <Label Target="{Binding #txtText}" Content="{DynamicResource EnterText}" />
+    <TextBox x:Name="txtText" MinHeight="34" Text="{Binding TextToolInputData.Text, Mode=TwoWay, Converter={StaticResource mixedValueConverter}}" />
+
+    <Grid Margin="0,8,0,0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="3*" />
+        <ColumnDefinition Width="2*" />
+      </Grid.ColumnDefinitions>
+      <StackPanel Margin="0,0,10,0" IsVisible="{Binding !#cbVectorTextTool.IsChecked}">
+        <Label Target="{Binding #cbFontFamily}" Content="{DynamicResource TextFont}" />
+        <ComboBox x:Name="cbFontFamily" MinHeight="28" ItemsSource="{Binding ListFonts}" SelectedItem="{Binding TextToolInputData.FontFamilyValue, Mode=TwoWay}"
+                  GotFocus="cbFontFamily_GotFocus" LostFocus="cbFontFamily_LostFocus">
+          <ComboBox.ItemTemplate>
+            <DataTemplate>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Aa" Width="26" Foreground="{DynamicResource ThemeMuted}" FontFamily="{Binding}" />
+                <TextBlock Text="{Binding Converter={StaticResource mixedValueConverter}}" />
+              </StackPanel>
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+          
+        </ComboBox>
+      </StackPanel>
+      <StackPanel Grid.Column="1" IsVisible="{Binding !#cbVectorTextTool.IsChecked}">
+        <Label Target="{Binding #cbTextStyle2}" Content="{DynamicResource TextStyle}" />
+        <ComboBox x:Name="cbTextStyle2" MinHeight="28" ItemsSource="{Binding ListFontStyle}" SelectedItem="{Binding TextToolInputData.FontStyleValue, Mode=TwoWay}"
+                  GotFocus="cbTextStyle2_GotFocus" LostFocus="cbTextStyle2_LostFocus">
+          <ComboBox.ItemTemplate>
+            <DataTemplate><TextBlock Text="{Binding Converter={StaticResource mixedValueConverter}}" /></DataTemplate>
+          </ComboBox.ItemTemplate>
+          
+        </ComboBox>
+      </StackPanel>
+      <StackPanel Margin="0,0,10,0" IsVisible="{Binding #cbVectorTextTool.IsChecked}">
+        <Label Target="{Binding #cbVectorType}" Content="{DynamicResource TextFont}" />
+        <ComboBox x:Name="cbVectorType" MinHeight="28"
+                  SelectedItem="{Binding TextToolInputData.VectorTextType, Mode=TwoWay, Converter={StaticResource enumToStringConverter}}" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" IsVisible="{Binding #cbVectorTextTool.IsChecked}">
+        <Label Target="{Binding #txtFontAngle}" Content="{DynamicResource TextAngle}" />
+        <input:DrawingNumericTextBox x:Name="txtFontAngle" RestoreInvalidOnBlur="True" MinHeight="28" TextAlignment="Left" Text="{Binding TextToolInputData.FontAngle, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource doubleTostringOrDefaultConverter}}" />
+      </StackPanel>
+    </Grid>
+
+    <UniformGrid Columns="3" Margin="0,8,0,0">
+      <StackPanel Margin="0,0,10,0">
+        <Label Target="{Binding #txtTextHeight}" Content="{DynamicResource TextHeight}" />
+        <input:DrawingNumericTextBox x:Name="txtTextHeight" MinHeight="28" TextAlignment="Left" RestoreInvalidOnBlur="True" Text="{Binding TextToolInputData.FontSize, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource doubleTostringOrDefaultConverter}}" />
+      </StackPanel>
+      <StackPanel Margin="0,0,10,0">
+        <Label Target="{Binding #txtTextWidth}" Content="{DynamicResource TextWidth}" />
+        <input:DrawingNumericTextBox x:Name="txtTextWidth" RestoreInvalidOnBlur="True" MinHeight="28" TextAlignment="Left"
+                          Text="{Binding TextToolInputData.TextWidth, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource doubleTostringOrDefaultConverter}}" />
+      </StackPanel>
+      <StackPanel>
+        <Label Target="{Binding #txtSkewAngle}" Content="{DynamicResource Slant}" />
+        <input:DrawingNumericTextBox x:Name="txtSkewAngle" RestoreInvalidOnBlur="True" MinHeight="28" TextAlignment="Left"
+                          Text="{Binding TextToolInputData.SkewAngle, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource doubleTostringOrDefaultConverter}}" />
+      </StackPanel>
+    </UniformGrid>
+    <DockPanel Margin="0,8,0,0">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+        <TextBlock Text="{DynamicResource Units}" Foreground="{DynamicResource ThemeMuted}" Margin="0,0,5,0" />
+        <TextBlock Text="{Binding TextToolInputData.Units, Converter={StaticResource enumToStringConverter}, Mode=OneWay}" />
+      </StackPanel>
+      <CheckBox x:Name="cbVectorTextTool" VerticalAlignment="Center" IsChecked="{Binding TextToolInputData.IsVector, Mode=TwoWay}"
+                Content="{DynamicResource TextMark}" />
+    </DockPanel>
+  </StackPanel>
+</base:UcPropertyGridControlBase>

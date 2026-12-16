@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo;
@@ -368,7 +368,7 @@ public class UndoRedoAddMarkingOption : IUndoRedoBase
 			{
 			case MarkingOptions.MarkDrillingPoint:
 			{
-				if (((WPFCommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.CAM && ((WPFCommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.PipeCam)
+				if (((CommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.CAM && ((CommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.PipeCam)
 				{
 					foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape in DrawObjectsWithParentShapes)
 					{
@@ -392,7 +392,7 @@ public class UndoRedoAddMarkingOption : IUndoRedoBase
 					}
 					break;
 				}
-				WPFCamCanvas wPFCamCanvas3 = canvas as WPFCamCanvas;
+				CamCanvas wPFCamCanvas3 = canvas as CamCanvas;
 				foreach (KeyValuePair<string, List<MappedData>> item in CamShapeAndMarkedShapesMapping)
 				{
 					string string_2 = item.Key;
@@ -426,7 +426,7 @@ public class UndoRedoAddMarkingOption : IUndoRedoBase
 			}
 			case MarkingOptions.PierceDrillingPoint:
 			{
-				if (((WPFCommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.CAM && ((WPFCommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.PipeCam)
+				if (((CommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.CAM && ((CommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.PipeCam)
 				{
 					foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape2 in DrawObjectsWithParentShapes)
 					{
@@ -450,7 +450,7 @@ public class UndoRedoAddMarkingOption : IUndoRedoBase
 					}
 					break;
 				}
-				WPFCamCanvas wPFCamCanvas2 = canvas as WPFCamCanvas;
+				CamCanvas wPFCamCanvas2 = canvas as CamCanvas;
 				foreach (KeyValuePair<string, List<MappedData>> item2 in CamShapeAndMarkedShapesMapping)
 				{
 					string string_1 = item2.Key;
@@ -483,9 +483,9 @@ public class UndoRedoAddMarkingOption : IUndoRedoBase
 				break;
 			}
 			case MarkingOptions.MarkCirclePoint:
-				if (((WPFCommonCanvas)canvas).CurrentApplicationMode == CommonEnums.eApplicationMode.CAM)
+				if (((CommonCanvas)canvas).CurrentApplicationMode == CommonEnums.eApplicationMode.CAM)
 				{
-					WPFCamCanvas wPFCamCanvas4 = canvas as WPFCamCanvas;
+					CamCanvas wPFCamCanvas4 = canvas as CamCanvas;
 					foreach (KeyValuePair<string, List<MappedData>> item3 in CamShapeAndMarkedShapesMapping)
 					{
 						string string_3 = item3.Key;
@@ -536,7 +536,7 @@ public class UndoRedoAddMarkingOption : IUndoRedoBase
 				break;
 			case MarkingOptions.MarkCenterCross:
 			{
-				if (((WPFCommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.CAM && ((WPFCommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.PipeCam)
+				if (((CommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.CAM && ((CommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.PipeCam)
 				{
 					foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape4 in DrawObjectsWithParentShapes)
 					{
@@ -547,7 +547,7 @@ public class UndoRedoAddMarkingOption : IUndoRedoBase
 					}
 					break;
 				}
-				WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
+				CamCanvas wPFCamCanvas = canvas as CamCanvas;
 				foreach (KeyValuePair<string, List<MappedData>> item5 in CamShapeAndMarkedShapesMapping)
 				{
 					string string_0 = item5.Key;
@@ -597,7 +597,7 @@ public class UndoRedoAddMarkingOption : IUndoRedoBase
 			{
 			case MarkingOptions.MarkDrillingPoint:
 			{
-				if (((WPFCommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.CAM && ((WPFCommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.PipeCam)
+				if (((CommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.CAM && ((CommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.PipeCam)
 				{
 					foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape in DrawObjectsWithParentShapes)
 					{
@@ -608,7 +608,7 @@ public class UndoRedoAddMarkingOption : IUndoRedoBase
 					}
 					break;
 				}
-				WPFCamCanvas wPFCamCanvas3 = canvas as WPFCamCanvas;
+				CamCanvas wPFCamCanvas3 = canvas as CamCanvas;
 				foreach (KeyValuePair<string, List<MappedData>> item in CamShapeAndMarkedShapesMapping)
 				{
 					string string_2 = item.Key;
@@ -637,7 +637,7 @@ public class UndoRedoAddMarkingOption : IUndoRedoBase
 			}
 			case MarkingOptions.PierceDrillingPoint:
 			{
-				if (((WPFCommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.CAM && ((WPFCommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.PipeCam)
+				if (((CommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.CAM && ((CommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.PipeCam)
 				{
 					foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape2 in DrawObjectsWithParentShapes)
 					{
@@ -648,7 +648,7 @@ public class UndoRedoAddMarkingOption : IUndoRedoBase
 					}
 					break;
 				}
-				WPFCamCanvas wPFCamCanvas2 = canvas as WPFCamCanvas;
+				CamCanvas wPFCamCanvas2 = canvas as CamCanvas;
 				foreach (KeyValuePair<string, List<MappedData>> item3 in CamShapeAndMarkedShapesMapping)
 				{
 					string string_1 = item3.Key;
@@ -677,7 +677,7 @@ public class UndoRedoAddMarkingOption : IUndoRedoBase
 			}
 			case MarkingOptions.MarkCirclePoint:
 			{
-				if (((WPFCommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.CAM && ((WPFCommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.PipeCam)
+				if (((CommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.CAM && ((CommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.PipeCam)
 				{
 					foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape3 in DrawObjectsWithParentShapes)
 					{
@@ -692,7 +692,7 @@ public class UndoRedoAddMarkingOption : IUndoRedoBase
 					}
 					break;
 				}
-				WPFCamCanvas wPFCamCanvas4 = canvas as WPFCamCanvas;
+				CamCanvas wPFCamCanvas4 = canvas as CamCanvas;
 				foreach (KeyValuePair<string, List<MappedData>> item6 in CamShapeAndMarkedShapesMapping)
 				{
 					string string_3 = item6.Key;
@@ -731,7 +731,7 @@ public class UndoRedoAddMarkingOption : IUndoRedoBase
 			}
 			case MarkingOptions.MarkCenterCross:
 			{
-				if (((WPFCommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.CAM && ((WPFCommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.PipeCam)
+				if (((CommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.CAM && ((CommonCanvas)canvas).CurrentApplicationMode != CommonEnums.eApplicationMode.PipeCam)
 				{
 					foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape4 in DrawObjectsWithParentShapes)
 					{
@@ -742,7 +742,7 @@ public class UndoRedoAddMarkingOption : IUndoRedoBase
 					}
 					break;
 				}
-				WPFCamCanvas wPFCamCanvas = canvas as WPFCamCanvas;
+				CamCanvas wPFCamCanvas = canvas as CamCanvas;
 				foreach (KeyValuePair<string, List<MappedData>> item7 in CamShapeAndMarkedShapesMapping)
 				{
 					string string_0 = item7.Key;

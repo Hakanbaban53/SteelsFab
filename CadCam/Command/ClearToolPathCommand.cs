@@ -2,7 +2,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -15,7 +15,7 @@ public class ClearToolPathCommand : BaseCommand
 		{
 			public Class1864 class1864_0;
 
-			public WPFCamCanvas camCanvas;
+			public CamCanvas camCanvas;
 
 			public SheetInfo sheetInfo_0;
 
@@ -34,7 +34,7 @@ public class ClearToolPathCommand : BaseCommand
 		{
 			public Class1864 class1864_0;
 
-			public WPFCamCanvas camCanvas;
+			public CamCanvas camCanvas;
 
 			public SheetInfo sheetInfo_0;
 
@@ -49,9 +49,9 @@ public class ClearToolPathCommand : BaseCommand
 			}
 		}
 
-		public WPFCamCanvas wpfcamCanvas_0;
+		public CamCanvas wpfcamCanvas_0;
 
-		public void method_0(WPFCamCanvas wpfcamCanvas_1, SheetInfo sheetInfo_0, int int_0, bool bool_0)
+		public void method_0(CamCanvas wpfcamCanvas_1, SheetInfo sheetInfo_0, int int_0, bool bool_0)
 		{
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 			if (bool_0)
@@ -70,7 +70,7 @@ public class ClearToolPathCommand : BaseCommand
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool_0: true);
 		}
 
-		public void method_1(WPFCamCanvas wpfcamCanvas_1, SheetInfo sheetInfo_0, int int_0)
+		public void method_1(CamCanvas wpfcamCanvas_1, SheetInfo sheetInfo_0, int int_0)
 		{
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 			wpfcamCanvas_1.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
@@ -117,9 +117,9 @@ public class ClearToolPathCommand : BaseCommand
 
 	private void method_0()
 	{
-		WPFCamCanvas wpfcamCanvas_0 = (WPFCamCanvas)CurrentCanvas;
+		CamCanvas wpfcamCanvas_0 = (CamCanvas)CurrentCanvas;
 		LeadHelper.smethod_4(bool_2: false, bool_3: true);
-		SheetHelper.ExecuteOnSheets(wpfcamCanvas_0, (WPFCamCanvas wPFCamCanvas, SheetInfo sheetInfo_0, int int_0, bool bool_0) =>
+		SheetHelper.ExecuteOnSheets(wpfcamCanvas_0, (CamCanvas wPFCamCanvas, SheetInfo sheetInfo_0, int int_0, bool bool_0) =>
 		{
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 			if (bool_0)
@@ -136,7 +136,7 @@ public class ClearToolPathCommand : BaseCommand
 			}
 			wPFCamCanvas.ToolPath.Clear();
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool_0: true);
-		}, (WPFCamCanvas wPFCamCanvas, SheetInfo sheetInfo_0, int int_0) =>
+		}, (CamCanvas wPFCamCanvas, SheetInfo sheetInfo_0, int int_0) =>
 		{
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 			wPFCamCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
@@ -156,7 +156,7 @@ public class ClearToolPathCommand : BaseCommand
 
 	private void method_1()
 	{
-		WPFCamCanvas wPFCamCanvas = (WPFCamCanvas)CurrentCanvas;
+		CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
 		LeadHelper.smethod_4(bool_2: false, bool_3: true);
 		wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 		wPFCamCanvas.ToolPath.Clear();

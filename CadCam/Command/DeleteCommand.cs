@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -31,7 +31,7 @@ public class DeleteCommand : BaseCommand
 			}
 		}
 
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public void method_0(CAMShapeTool camshapeTool_0)
 		{
@@ -137,7 +137,7 @@ public class DeleteCommand : BaseCommand
 			CurrentCanvas.SetCommand(new NoneCommand());
 			return;
 		}
-		if (CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas is CamCanvas)
 		{
 			method_3();
 		}
@@ -226,7 +226,7 @@ public class DeleteCommand : BaseCommand
 
 	private void method_3()
 	{
-		WPFCamCanvas camCanvas = CurrentCanvas as WPFCamCanvas;
+		CamCanvas camCanvas = CurrentCanvas as CamCanvas;
 		List<CAMShapeTool> list = CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().ToList();
 		List<DimensionToolV7> list2 = CurrentCanvas.DataModel.SelectedObjects.OfType<DimensionToolV7>().ToList();
 		CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();

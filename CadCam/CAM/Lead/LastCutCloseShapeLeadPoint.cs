@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead;
@@ -2912,7 +2912,7 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 		return mOldLeadPoint;
 	}
 
-	public override void DeleteLead(WPFCamCanvas camCanvas, bool deleteLeadIn, int childLeadPointIndex)
+	public override void DeleteLead(CamCanvas camCanvas, bool deleteLeadIn, int childLeadPointIndex)
 	{
 		if (childLeadPointIndex < 0)
 		{

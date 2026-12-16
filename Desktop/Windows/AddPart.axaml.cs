@@ -21,8 +21,8 @@ using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -201,7 +201,7 @@ public partial class AddPart : Window
 						cAMShapeTool3.UpdateMeasurements();
 						cAMShapeTool = cAMShapeTool3;
 					}
-					BevelShapeHelper.ApplyBevelForPipeMode(cAMShapeTool, addPart_0._Canvas as WPFCamCanvas);
+					BevelShapeHelper.ApplyBevelForPipeMode(cAMShapeTool, addPart_0._Canvas as CamCanvas);
 					NestingHelper.AddRotationsToRealShapes(cAMShapeTool);
 					if (bool_0)
 					{
@@ -528,7 +528,7 @@ public partial class AddPart : Window
 
 		public void method_0()
 		{
-			list_0 = WPFStaticCanvas.OpenFile(string_0);
+			list_0 = StaticCanvas.OpenFile(string_0);
 		}
 	}
 
@@ -541,7 +541,7 @@ public partial class AddPart : Window
 
 		public void method_0()
 		{
-			list_0 = WPFStaticCanvas.OpenFile(string_0);
+			list_0 = StaticCanvas.OpenFile(string_0);
 		}
 	}
 
@@ -651,7 +651,7 @@ public partial class AddPart : Window
 	private bool bool_7;
 
 	[CompilerGenerated]
-	private WPFCommonCanvas wpfcommonCanvas_0;
+	private CommonCanvas wpfcommonCanvas_0;
 
 	[CompilerGenerated]
 	private Configuration configuration_0;
@@ -745,7 +745,7 @@ public partial class AddPart : Window
 
 	public List<NestingShapeGroup> lstNestingShapeGroup => list_0;
 
-	private WPFCommonCanvas _Canvas
+	private CommonCanvas _Canvas
 	{
 		[CompilerGenerated]
 		get
@@ -836,7 +836,7 @@ public partial class AddPart : Window
 		string_2 = LocalizedText.Get("Common.PleaseWait");
 	}
 
-	public AddPart(WPFCommonCanvas wpfcommonCanvas_1, List<IPartInfo> list_2)
+	public AddPart(CommonCanvas wpfcommonCanvas_1, List<IPartInfo> list_2)
 		: this()
 	{
 		list_1 = list_2;
@@ -1025,7 +1025,7 @@ public partial class AddPart : Window
 						cAMShapeTool3.UpdateMeasurements();
 						cAMShapeTool = cAMShapeTool3;
 					}
-					BevelShapeHelper.ApplyBevelForPipeMode(cAMShapeTool, _Canvas as WPFCamCanvas);
+					BevelShapeHelper.ApplyBevelForPipeMode(cAMShapeTool, _Canvas as CamCanvas);
 					NestingHelper.AddRotationsToRealShapes(cAMShapeTool);
 					if (bool_9)
 					{
@@ -2671,7 +2671,7 @@ public partial class AddPart : Window
 		List<IDrawObject> list_3 = null;
 		Dispatcher.UIThread.Invoke(() =>
 		{
-			list_3 = WPFStaticCanvas.OpenFile(string_3);
+			list_3 = StaticCanvas.OpenFile(string_3);
 		});
 		if (list_3 == null)
 		{
@@ -2715,7 +2715,7 @@ public partial class AddPart : Window
 		List<IDrawObject> list_3 = null;
 		Dispatcher.UIThread.Invoke(() =>
 		{
-			list_3 = WPFStaticCanvas.OpenFile(string_3);
+			list_3 = StaticCanvas.OpenFile(string_3);
 		});
 		return method_57(string_3, list_3, out list_2, bool_9);
 	}

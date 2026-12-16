@@ -8,7 +8,7 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
 using DXFLibrary;
@@ -4402,7 +4402,7 @@ public partial class CloseShapeTool : IDrawObject
 			}
 			else if (leadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint)
 			{
-				List<LeadPoint> list2 = WPFCamCanvas.CurrentInstance.ToolPath.Where((LeadPoint leadPoint_0) => leadPoint_0 is CutEdgeNotCutEdgeCloseShapeLeadPoint && leadPoint_0.OriginalDrawObject.Id == Id).ToList();
+				List<LeadPoint> list2 = CamCanvas.CurrentInstance.ToolPath.Where((LeadPoint leadPoint_0) => leadPoint_0 is CutEdgeNotCutEdgeCloseShapeLeadPoint && leadPoint_0.OriginalDrawObject.Id == Id).ToList();
 				if (!list2.IsNullOrEmpty() && list2.Count > 1)
 				{
 					list = new List<IDrawObject>();

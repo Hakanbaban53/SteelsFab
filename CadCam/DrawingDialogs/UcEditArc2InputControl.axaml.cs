@@ -1,0 +1,333 @@
+using Avalonia.Controls;
+using Avalonia.Interactivity;
+using System;
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
+
+namespace SteelsCAM.CadCam.DrawingDialogs;
+
+public partial class UcEditArc2InputControl : UcArc2InputControlBase
+{
+	private bool bool_0;
+
+	[CompilerGenerated]
+	private CommandEnums.CommandStatusExtended commandStatusExtended_0;
+
+	private CommandEnums.CommandStatusExtended _CommandStatus
+	{
+		[CompilerGenerated]
+		get
+		{
+			return commandStatusExtended_0;
+		}
+		[CompilerGenerated]
+		set
+		{
+			commandStatusExtended_0 = value;
+		}
+	}
+
+	public UcEditArc2InputControl() : this(CommandEnums.CommandStatusExtended.Step1)
+	{
+	}
+
+	public UcEditArc2InputControl(CommandEnums.CommandStatusExtended commandStatusExtended_1)
+	{
+		InitializeComponent();
+		SetLanguangeDictionary();
+		InitializeDrawingInputControl(commandStatusExtended_1);
+	}
+
+	private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
+	{
+		DataContext = this;
+		switch (_CommandStatus)
+		{
+		default:
+			txtStartPointX.Focus();
+			break;
+		case CommandEnums.CommandStatusExtended.Step2:
+			txtLength.Focus();
+			break;
+		case CommandEnums.CommandStatusExtended.Step3:
+			txtRadius.Focus();
+			break;
+		}
+	}
+
+	private void txtStartPointX_LostFocus(object sender, RoutedEventArgs e)
+	{
+		OnStartPointXLostFocus(txtStartPointX);
+	}
+
+	private void txtStartPointY_LostFocus(object sender, RoutedEventArgs e)
+	{
+		OnStartPointYLostFocus(txtStartPointY);
+	}
+
+	private void txtLength_LostFocus(object sender, RoutedEventArgs e)
+	{
+		OnLengthLostFocus(txtLength);
+	}
+
+	private void txtAngle_LostFocus(object sender, RoutedEventArgs e)
+	{
+		OnAngleLostFocus(txtAngle);
+	}
+
+	private void txtRadius_LostFocus(object sender, RoutedEventArgs e)
+	{
+		OnRadiusLostFocus(txtRadius);
+	}
+
+	protected override void InitializeDrawingInputControl(CommandEnums.CommandStatusExtended commandStatus)
+	{
+		InitializeProperties();
+		UpdateControl(commandStatus);
+	}
+
+	protected override void InitializeProperties()
+	{
+		if (StartPoint == null)
+		{
+			StartPoint = new UnitPointProperty(txtStartPointX, txtStartPointY);
+		}
+		else
+		{
+			StartPoint.ResetStatus();
+		}
+		if (Length == null)
+		{
+			Length = new DoubleProperty(txtLength);
+		}
+		else
+		{
+			Length.ResetStatus();
+		}
+		if (Angle == null)
+		{
+			Angle = new DoubleProperty(txtAngle);
+		}
+		else
+		{
+			Angle.ResetStatus();
+		}
+		if (Radius == null)
+		{
+			Radius = new DoubleProperty(txtRadius);
+		}
+		else
+		{
+			Radius.ResetStatus();
+		}
+	}
+
+	public override void OnKeyDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject, Avalonia.Input.Key key)
+	{
+		if (key != Avalonia.Input.Key.Enter)
+		{
+			return;
+		}
+		switch (commandStatus)
+		{
+		case CommandEnums.CommandStatusExtended.Step2:
+		{
+			Control focusedElement2 = GetFocusedElement();
+			if (focusedElement2 != null)
+			{
+				if (focusedElement2.Equals(txtLength))
+				{
+					MoveFocus(txtLength, txtAngle, CanMoveFocusFromLength(txtLength));
+				}
+				else if (focusedElement2.Equals(txtAngle))
+				{
+					MoveFocus(txtAngle, null);
+				}
+			}
+			break;
+		}
+		case CommandEnums.CommandStatusExtended.Step3:
+		{
+			Control focusedElement3 = GetFocusedElement();
+			if (focusedElement3 != null && focusedElement3.Equals(txtRadius) && IsValidRadius(txtRadius.Text.ConvertToDoubleSafe()))
+			{
+				OnRadiusLostFocus(txtRadius);
+			}
+			break;
+		}
+		case CommandEnums.CommandStatusExtended.None:
+		case CommandEnums.CommandStatusExtended.Step1:
+		{
+			Control focusedElement = GetFocusedElement();
+			if (focusedElement == null)
+			{
+				break;
+			}
+			if (focusedElement.Equals(txtStartPointX))
+			{
+				MoveFocus(txtStartPointX, txtStartPointY, CanMoveFocusFromStartPointX(txtStartPointX));
+				if (StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked)
+				{
+					MoveFocus(txtStartPointY, txtLength);
+					StartPoint.SetPointYStatus(CommandEnums.InputPropertyStatus.Locked);
+				}
+			}
+			else if (focusedElement.Equals(txtStartPointY))
+			{
+				MoveFocus(txtStartPointY, txtLength, CanMoveFocusFromStartPointY(txtStartPointY));
+				if (StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked)
+				{
+					StartPoint.SetPointXStatus(CommandEnums.InputPropertyStatus.Locked);
+				}
+			}
+			break;
+		}
+		}
+	}
+
+	public override void OnMouseLeftButtonDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
+	{
+		_CommandStatus = commandStatus;
+		switch (commandStatus)
+		{
+		case CommandEnums.CommandStatusExtended.Step2:
+			StartPoint.SetPoint(mousePoint.X, mousePoint.Y);
+			break;
+		case CommandEnums.CommandStatusExtended.Step3:
+		{
+			Arc3Parameter arc3Parameter = drawingObject.ShapeParam as Arc3Parameter;
+			StartPoint.SetPoint(mousePoint.X, mousePoint.Y);
+			MinRadius = (PointHelper.Distance(arc3Parameter.P1, arc3Parameter.P3) / 2.0).RoundToThreePrecision();
+			break;
+		}
+		}
+		UpdateControl(commandStatus);
+	}
+
+	public override UnitPoint GetMousePoint(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
+	{
+		if (drawingObject == null)
+		{
+			return mousePoint;
+		}
+		if (!(drawingObject.ShapeParam is Arc3Parameter arc3Parameter))
+		{
+			return mousePoint;
+		}
+		switch (commandStatus)
+		{
+		case CommandEnums.CommandStatusExtended.Step2:
+			if (Length.Status == CommandEnums.InputPropertyStatus.Locked && Angle.Status == CommandEnums.InputPropertyStatus.Locked)
+			{
+				mousePoint = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, bool_0: false);
+			}
+			else if (Length.Status == CommandEnums.InputPropertyStatus.Locked && Angle.Status == CommandEnums.InputPropertyStatus.Unlocked)
+			{
+				Angle.SetValue(LineHelper.LineAngle(StartPoint.Point, mousePoint));
+				mousePoint = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, bool_0: false);
+			}
+			else if (Length.Status == CommandEnums.InputPropertyStatus.Unlocked && Angle.Status == CommandEnums.InputPropertyStatus.Locked)
+			{
+				Length.SetValue(PointHelper.Distance(StartPoint.Point, mousePoint));
+				mousePoint = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, bool_0: false);
+			}
+			else
+			{
+				Length.SetValue(PointHelper.Distance(StartPoint.Point, mousePoint));
+				Angle.SetValue(LineHelper.LineAngle(StartPoint.Point, mousePoint));
+			}
+			break;
+		case CommandEnums.CommandStatusExtended.Step3:
+			if (Radius.Status == CommandEnums.InputPropertyStatus.Locked)
+			{
+				double num = LineHelper.LineAngle(arc3Parameter.P1, arc3Parameter.P3);
+				double x = PointHelper.Distance(arc3Parameter.P1, arc3Parameter.P3) / 2.0;
+				double double_ = Math.Sqrt(Math.Pow(Radius.Value, 2.0) - Math.Pow(x, 2.0));
+				UnitPoint unitPoint_ = LineHelper.LineMidpoint(arc3Parameter.P1, arc3Parameter.P3);
+				UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(num + 90.0), double_, bool_0: false);
+				UnitPoint unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(num - 90.0), double_, bool_0: false);
+				UnitPoint unitPoint = HitUtil.LineEndpointFloating(unitPoint_2, ConversionHelper.DegressToRadians(num + 90.0), Radius.Value, bool_0: false);
+				UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint_3, ConversionHelper.DegressToRadians(num - 90.0), Radius.Value, bool_0: false);
+				List<UnitPoint> list = new List<UnitPoint>();
+				list.Add(arc3Parameter.P1);
+				list.Add(unitPoint);
+				list.Add(arc3Parameter.P3);
+				list.Add(arc3Parameter.P1);
+				CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(list);
+				if (direction == arc3Parameter.Direction)
+				{
+					mousePoint = unitPoint;
+				}
+				else
+				{
+					List<UnitPoint> list2 = new List<UnitPoint>();
+					list2.Add(arc3Parameter.P1);
+					list2.Add(unitPoint2);
+					list2.Add(arc3Parameter.P3);
+					list2.Add(arc3Parameter.P1);
+					direction = ShapeHelper.GetDirection(list2);
+					mousePoint = ((direction != arc3Parameter.Direction) ? unitPoint : unitPoint2);
+				}
+				Radius.SetValue(Radius.Value);
+			}
+			else
+			{
+				Radius.SetValue(arc3Parameter.Radius);
+			}
+			break;
+		}
+		SelectAllText(GetFocusedElement());
+		return mousePoint;
+	}
+
+	public override bool CanCompleteOnKeyDown()
+	{
+		if (Length.Status != CommandEnums.InputPropertyStatus.Locked && Angle.Status != CommandEnums.InputPropertyStatus.Locked && (Radius.Status != CommandEnums.InputPropertyStatus.Locked || !IsValidRadius(Radius.Value)))
+		{
+			return false;
+		}
+		return true;
+	}
+
+	protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
+	{
+		method_1(bool_1: true);
+		method_0(false);
+		switch (commandStatus)
+		{
+		case CommandEnums.CommandStatusExtended.Step2:
+			SetControlsVisibility(true, txtLength, txtAngle);
+			EnableDisableControls(false, txtStartPointX, txtStartPointY);
+			SetFocus(txtLength);
+			break;
+		case CommandEnums.CommandStatusExtended.Step3:
+			SetControlsVisibility(true, txtRadius);
+			EnableDisableControls(false, txtStartPointX, txtStartPointY, txtLength, txtAngle);
+			SetFocus(txtRadius);
+			break;
+		}
+	}
+
+	private void method_0(bool visible)
+	{
+		txtStartPointX.IsVisible = visible;
+		txtStartPointY.IsVisible = visible;
+		txtLength.IsVisible = visible;
+		txtAngle.IsVisible = visible;
+		txtRadius.IsVisible = visible;
+		IsVisible = visible;
+	}
+
+	private void method_1(bool bool_1)
+	{
+		txtStartPointX.IsEnabled = bool_1;
+		txtStartPointY.IsEnabled = bool_1;
+		txtLength.IsEnabled = bool_1;
+		txtAngle.IsEnabled = bool_1;
+		txtRadius.IsEnabled = bool_1;
+	}
+
+}

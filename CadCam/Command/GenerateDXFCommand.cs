@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -23,7 +23,7 @@ public class GenerateDXFCommand : BaseCommand
 
 		public GenerateDXFCommand generateDXFCommand_0;
 
-		public void method_0(WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0)
+		public void method_0(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0)
 		{
 			string string_ = Path.Combine(string_0, $"{string_1}.dxf");
 			if (bool_0)
@@ -37,7 +37,7 @@ public class GenerateDXFCommand : BaseCommand
 			generateDXFCommand_0.method_2(string_);
 		}
 
-		public void method_1(WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0)
+		public void method_1(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0)
 		{
 			wpfcamCanvas_0.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
 			wpfcamCanvas_0.ToolPath = sheetInfo_0.ToolPath;
@@ -70,7 +70,7 @@ public class GenerateDXFCommand : BaseCommand
 		}
 	}
 
-	private WPFCamCanvas camCanvas;
+	private CamCanvas camCanvas;
 
 	[CompilerGenerated]
 	private string string_0;
@@ -134,7 +134,7 @@ public class GenerateDXFCommand : BaseCommand
 		if (CanExecute())
 		{
 			CurrentCanvas.SetCommand(new NoneCommand());
-			camCanvas = CurrentCanvas as WPFCamCanvas;
+			camCanvas = CurrentCanvas as CamCanvas;
 			camCanvas.DisableMouseMove();
 			method_0(IsQuickExport);
 			camCanvas.EnableMouseMove();
@@ -162,7 +162,7 @@ public class GenerateDXFCommand : BaseCommand
 			string_2 = ExportDirectory;
 			string_1 = ExportFileNameOnly;
 		}
-		SheetHelper.ExecuteOnSheets(camCanvas, (WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool flag) =>
+		SheetHelper.ExecuteOnSheets(camCanvas, (CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool flag) =>
 		{
 			string string_3 = Path.Combine(string_2, $"{string_1}.dxf");
 			if (flag)
@@ -174,7 +174,7 @@ public class GenerateDXFCommand : BaseCommand
 				string_3 = Path.Combine(string_2, $"{string_1}{int_0 + 1}.dxf");
 			}
 			method_2(string_3);
-		}, (WPFCamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0) =>
+		}, (CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0) =>
 		{
 			wpfcamCanvas_0.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
 			wpfcamCanvas_0.ToolPath = sheetInfo_0.ToolPath;

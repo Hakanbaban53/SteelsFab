@@ -1,20 +1,20 @@
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Rendering;
 using Avalonia.Media;
 
 namespace SteelsCAM.CadCam;
 
 public class InformerCamLayerGeometry : CamLayerGeometryBase
 {
-	public InformerCamLayerGeometry(RenderTargetD2D target, ICanvas canvas, ICanvasLayer icanvasLayer_0)
+	public InformerCamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer_0)
 		: base(target, canvas, icanvasLayer_0)
 	{
 	}
 
 	public override void Draw()
 	{
-		RenderTargetD2D renderTargetD2D = renderTarget;
+		CanvasRenderTarget renderTargetD2D = renderTarget;
 		float strokeWidth = renderTarget.StrokeWidth;
 		method_4(renderTargetD2D, strokeWidth);
 	}
@@ -51,7 +51,7 @@ public class InformerCamLayerGeometry : CamLayerGeometryBase
 			CacheGeometry(shape);
 	}
 
-	private void method_4(RenderTargetD2D renderTargetD2D_0, float float_0)
+	private void method_4(CanvasRenderTarget renderTargetD2D_0, float float_0)
 	{
 		if (layerToDraw.IsDirty)
 		{

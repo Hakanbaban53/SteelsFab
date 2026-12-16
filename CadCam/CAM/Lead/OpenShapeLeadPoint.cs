@@ -1,5 +1,5 @@
 using System;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead;
@@ -54,7 +54,7 @@ public class OpenShapeLeadPoint : MarkingShapeLeadPoint
 		return new OpenShapeLeadPoint(this);
 	}
 
-	public override void DeleteLead(WPFCamCanvas camCanvas, bool deleteLeadIn, int childLeadPointIndex)
+	public override void DeleteLead(CamCanvas camCanvas, bool deleteLeadIn, int childLeadPointIndex)
 	{
 		DeleteLeadInLeadOutHelper.DeleteLeadIn(camCanvas.ToolPath, this);
 	}

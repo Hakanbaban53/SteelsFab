@@ -7,7 +7,7 @@ using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
@@ -417,7 +417,7 @@ public class StockHelper
 		return null;
 	}
 
-	private static bool smethod_3(WPFCamCanvas wpfcamCanvas_0, SaveRemnantInput saveRemnantInput_0)
+	private static bool smethod_3(CamCanvas wpfcamCanvas_0, SaveRemnantInput saveRemnantInput_0)
 	{
 		StockUsedPortionInfo usedPortionInfo = saveRemnantInput_0.UsedPortionInfo;
 		RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(usedPortionInfo.UsedSheetDrawObjs.ToList());
@@ -467,7 +467,7 @@ public class StockHelper
 		return true;
 	}
 
-	private static bool smethod_4(WPFCamCanvas wpfcamCanvas_0, SaveRemnantInput saveRemnantInput_0, StockSheetInfo stockSheetInfo_0)
+	private static bool smethod_4(CamCanvas wpfcamCanvas_0, SaveRemnantInput saveRemnantInput_0, StockSheetInfo stockSheetInfo_0)
 	{
 		StockUsedPortionInfo usedPortionInfo = saveRemnantInput_0.UsedPortionInfo;
 		RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(usedPortionInfo.UsedSheetDrawObjs.ToList());
@@ -524,7 +524,7 @@ public class StockHelper
 		return new RectangleF(num, num2, num3 - num, num4 - num2);
 	}
 
-	public static bool SaveStockUsedSheet(WPFCamCanvas wpfcamCanvas_0, SaveRemnantInput saveRemnantInput_0)
+	public static bool SaveStockUsedSheet(CamCanvas wpfcamCanvas_0, SaveRemnantInput saveRemnantInput_0)
 	{
 		if (!smethod_3(wpfcamCanvas_0, saveRemnantInput_0))
 		{
@@ -534,7 +534,7 @@ public class StockHelper
 		return true;
 	}
 
-	public static bool SaveStockUsedSheet(WPFCamCanvas wpfcamCanvas_0, SaveRemnantInput saveRemnantInput_0, StockSheetInfo stockSheetInfo_0)
+	public static bool SaveStockUsedSheet(CamCanvas wpfcamCanvas_0, SaveRemnantInput saveRemnantInput_0, StockSheetInfo stockSheetInfo_0)
 	{
 		if (!smethod_4(wpfcamCanvas_0, saveRemnantInput_0, stockSheetInfo_0))
 		{
@@ -572,7 +572,7 @@ public class StockHelper
 		return FindStockSheetInfo(int_0) is StockUsedSheetInfo;
 	}
 
-	public static void UpdateSheetStock(WPFCamCanvas wpfcamCanvas_0, bool bool_0)
+	public static void UpdateSheetStock(CamCanvas wpfcamCanvas_0, bool bool_0)
 	{
 		List<SheetInfo> list = new List<SheetInfo>();
 		if (bool_0)
@@ -626,7 +626,7 @@ public class StockHelper
 		}
 	}
 
-	internal static DummyUsedSheetInfo smethod_7(WPFCamCanvas wpfcamCanvas_0)
+	internal static DummyUsedSheetInfo smethod_7(CamCanvas wpfcamCanvas_0)
 	{
 		if (wpfcamCanvas_0.DataModel.ActiveDrawingObjects.Count == 0)
 		{

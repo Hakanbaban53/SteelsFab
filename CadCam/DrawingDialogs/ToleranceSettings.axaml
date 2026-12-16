@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:input="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
+             x:Class="SteelsCAM.CadCam.DrawingDialogs.ToleranceSettings"
+             Foreground="{DynamicResource ThemeText}" x:CompileBindings="False">
+  <StackPanel MaxWidth="650" HorizontalAlignment="Left">
+    <HeaderedContentControl Classes="settings-group" Margin="5 15 5 5">
+      <HeaderedContentControl.Header>
+        <TextBlock Text="{DynamicResource ToleranceValues}" FontWeight="Bold" />
+      </HeaderedContentControl.Header>
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Row="0" Grid.Column="0" Margin="5" Text="{DynamicResource ConvertToArcs}" HorizontalAlignment="Left" VerticalAlignment="Center" />
+        <input:DrawingNumericTextBox Classes="application-dialog" x:Name="txtConvertToArcsTolerance" AutomationProperties.Name="{DynamicResource ConvertToArcs}" Grid.Row="0" Grid.Column="1" Margin="0 5" MinWidth="60" TextBoxType="Double" TextAlignment="Left" HorizontalAlignment="Left" VerticalAlignment="Center" VerticalContentAlignment="Center" IsInputNonZeroPositiveOnly="True" />
+        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+          <TextBlock Margin="5" Text="{DynamicResource DetectErrorAndPartTolerance}" HorizontalAlignment="Left" VerticalAlignment="Center" />
+        </StackPanel>
+        <input:DrawingNumericTextBox Classes="application-dialog" x:Name="txtDetectErrorTolerance" AutomationProperties.Name="{DynamicResource DetectErrorAndPartTolerance}" Grid.Row="1" Grid.Column="1" Margin="0 5" MinWidth="60" TextBoxType="Double" TextAlignment="Left" HorizontalAlignment="Left" VerticalAlignment="Top" VerticalContentAlignment="Center" IsInputNonZeroPositiveOnly="True" />
+        <TextBlock Grid.Row="2" Grid.Column="0" Margin="5" Text="{DynamicResource ReduceNodes}" HorizontalAlignment="Left" VerticalAlignment="Top" />
+        <input:DrawingNumericTextBox Classes="application-dialog" x:Name="txtReduceNodesTolerance" AutomationProperties.Name="{DynamicResource ReduceNodes}" Grid.Row="2" Grid.Column="1" Margin="0 5" MinWidth="60" TextBoxType="Double" TextAlignment="Left" HorizontalAlignment="Left" VerticalAlignment="Center" VerticalContentAlignment="Center" IsInputNonZeroPositiveOnly="True" />
+      </Grid>
+    </HeaderedContentControl>
+  </StackPanel>
+</UserControl>

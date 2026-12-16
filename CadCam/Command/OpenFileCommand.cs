@@ -5,8 +5,8 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.Command;
@@ -304,7 +304,7 @@ public class OpenFileCommand : BaseCommand
 		{
 			return;
 		}
-		if (CurrentCanvas is WPFCadCanvas)
+		if (CurrentCanvas is CadCanvas)
 		{
 			SupportedFileTypes = (eFileType)3;
 			CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFStart;
@@ -318,7 +318,7 @@ public class OpenFileCommand : BaseCommand
 			CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFMove;
 			CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
 		}
-		if (CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas is CamCanvas)
 		{
 			SupportedFileTypes = eFileType.ESSI;
 			method_7();
@@ -327,7 +327,7 @@ public class OpenFileCommand : BaseCommand
 
 	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
 	{
-		if (!(CurrentCanvas is WPFCamCanvas))
+		if (!(CurrentCanvas is CamCanvas))
 		{
 			MousePoint = mousePoint;
 			switch (commandSenderType)
@@ -391,7 +391,7 @@ public class OpenFileCommand : BaseCommand
 		{
 			using (new OverrideCursor(CurrentCanvas))
 			{
-				list_0 = WPFStaticCanvas.OpenFile(file);
+				list_0 = StaticCanvas.OpenFile(file);
 			}
 			if (list_0.IsNullOrEmpty())
 			{
@@ -412,7 +412,7 @@ public class OpenFileCommand : BaseCommand
 
 	private void method_5()
 	{
-		if (CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas is CamCanvas)
 		{
 			return;
 		}
@@ -423,7 +423,7 @@ public class OpenFileCommand : BaseCommand
 		}
 		if (Class1276.smethod_1(text))
 		{
-			(CurrentCanvas as WPFCadCanvas).AddCadImage(text, CurrentCanvas.SelectionRectangle.Selection(CurrentCanvas));
+			(CurrentCanvas as CadCanvas).AddCadImage(text, CurrentCanvas.SelectionRectangle.Selection(CurrentCanvas));
 		}
 		else
 		{
@@ -494,7 +494,7 @@ public class OpenFileCommand : BaseCommand
 			return;
 		}
 
-		using OpenFileDialogWithPreview openFileDialogWithPreview = new OpenFileDialogWithPreview(CurrentCanvas as WPFCamCanvas, types);
+		using OpenFileDialogWithPreview openFileDialogWithPreview = new OpenFileDialogWithPreview(CurrentCanvas as CamCanvas, types);
 		openFileDialogWithPreview.OpenForSelection();
 		if (openFileDialogWithPreview.SelectedFiles.Count == 0)
 		{
@@ -543,7 +543,7 @@ public class OpenFileCommand : BaseCommand
 	private void method_9()
 	{
 		string text = ImportFiles.First();
-		WPFCamCanvas wpfcamCanvas_ = CurrentCanvas as WPFCamCanvas;
+		CamCanvas wpfcamCanvas_ = CurrentCanvas as CamCanvas;
 		bool isNewSheet = false;
 		if (CurrentCanvas.DataModel.DrawingObjects.Count > 0)
 		{

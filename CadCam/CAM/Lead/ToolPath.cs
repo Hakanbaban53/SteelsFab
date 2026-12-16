@@ -7,7 +7,7 @@ using System.Runtime.Serialization;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.CAM.Lead;
@@ -289,7 +289,7 @@ public class ToolPath : Collection<LeadPoint>
 	}
 
 	[NonSerialized]
-	private WPFCamCanvas _parentCamCanvas;
+	private CamCanvas _parentCamCanvas;
 
 	[NonSerialized]
 	private bool _isToolPathDirty;
@@ -300,7 +300,7 @@ public class ToolPath : Collection<LeadPoint>
 
 	private ToolPathGeometryDrawingObjects _toolPathGeometryDrawingObjects;
 
-	public WPFCamCanvas ParentCamCanvas
+	public CamCanvas ParentCamCanvas
 	{
 		get
 		{
@@ -320,7 +320,7 @@ public class ToolPath : Collection<LeadPoint>
 		_originalDrawingObjectsEx = new Dictionary<string, List<LeadPoint>>();
 	}
 
-	public ToolPath(WPFCamCanvas wpfcamCanvas_0)
+	public ToolPath(CamCanvas wpfcamCanvas_0)
 	{
 		ParentCamCanvas = wpfcamCanvas_0;
 		_originalDrawingObjects = new Dictionary<string, LeadPoint>();
@@ -739,7 +739,7 @@ public class ToolPath : Collection<LeadPoint>
 		UpdateToolPathDrawing();
 	}
 
-	public bool RotateLeadPoint(CAMShapeTool camshapeTool_0, double double_0, UnitPoint unitPoint_0, WPFCamCanvas wpfcamCanvas_0 = null)
+	public bool RotateLeadPoint(CAMShapeTool camshapeTool_0, double double_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0 = null)
 	{
 		bool result = true;
 		int num = FindIndex((LeadPoint leadPoint_0) => leadPoint_0.IsMatching(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer));
@@ -829,7 +829,7 @@ public class ToolPath : Collection<LeadPoint>
 		return result;
 	}
 
-	public bool RotateLeadPoints(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, double double_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1 = true)
+	public bool RotateLeadPoints(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, double double_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1 = true)
 	{
 		if (!bool_1)
 		{
@@ -848,7 +848,7 @@ public class ToolPath : Collection<LeadPoint>
 		return false;
 	}
 
-	public bool RotateLeadPoints(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, double double_0, UnitPoint unitPoint_0, bool bool_0)
+	public bool RotateLeadPoints(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, double double_0, UnitPoint unitPoint_0, bool bool_0)
 	{
 		if (Count < 2)
 		{
@@ -990,7 +990,7 @@ public class ToolPath : Collection<LeadPoint>
 		return true;
 	}
 
-	public bool MirrorLeadPoints(CAMShapeTool camshapeTool_0, CommonEnums.eFlipType eFlipType_0, WPFCamCanvas wpfcamCanvas_0 = null, double double_0 = -1.0, bool bool_0 = true)
+	public bool MirrorLeadPoints(CAMShapeTool camshapeTool_0, CommonEnums.eFlipType eFlipType_0, CamCanvas wpfcamCanvas_0 = null, double double_0 = -1.0, bool bool_0 = true)
 	{
 		new Dictionary<int, LeadPoint>();
 		RectangleF boundingRectWOThreshold = camshapeTool_0.GetBoundingRectWOThreshold();

@@ -5,8 +5,8 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.Directx2D;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.Rendering;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -21,7 +21,7 @@ public class ErrorDisplayCommand : BaseCommand
 		{
 			public Class1967 class1967_0;
 
-			public WPFCadCanvas cadCanvas;
+			public CadCanvas cadCanvas;
 
 			public void method_0()
 			{
@@ -40,7 +40,7 @@ public class ErrorDisplayCommand : BaseCommand
 			bool_0 = errorDisplayCommand_0.method_8(errorDisplayCommand_0.CurrentCanvas, errorDisplayCommand_0.double_3);
 			if (bool_0)
 			{
-				WPFCadCanvas cadCanvas = errorDisplayCommand_0.CurrentCanvas as WPFCadCanvas;
+				CadCanvas cadCanvas = errorDisplayCommand_0.CurrentCanvas as CadCanvas;
 				errorDisplayCommand_0.CurrentCanvas.Dispatcher.EnsureUIThread(() =>
 				{
 					ShapeHelper.CheckForCloseShape(ref cadCanvas, errorDisplayCommand_0.double_3);
@@ -87,7 +87,7 @@ public class ErrorDisplayCommand : BaseCommand
 		{
 			if (list_0.Count == 0)
 			{
-				WPFCadCanvas wpfcadCanvas_ = errorDisplayCommand_0.CurrentCanvas as WPFCadCanvas;
+				CadCanvas wpfcadCanvas_ = errorDisplayCommand_0.CurrentCanvas as CadCanvas;
 				ShapeHelper.CheckForCloseShape(ref wpfcadCanvas_, errorDisplayCommand_0.double_3);
 				return;
 			}
@@ -796,7 +796,7 @@ public class ErrorDisplayCommand : BaseCommand
 			bool_0 = method_8(CurrentCanvas, double_3);
 			if (bool_0)
 			{
-				WPFCadCanvas cadCanvas = CurrentCanvas as WPFCadCanvas;
+				CadCanvas cadCanvas = CurrentCanvas as CadCanvas;
 				CurrentCanvas.Dispatcher.EnsureUIThread(() =>
 				{
 					ShapeHelper.CheckForCloseShape(ref cadCanvas, double_3);
@@ -843,7 +843,7 @@ public class ErrorDisplayCommand : BaseCommand
 		{
 			if (list_0.Count == 0)
 			{
-				WPFCadCanvas wpfcadCanvas_ = CurrentCanvas as WPFCadCanvas;
+				CadCanvas wpfcadCanvas_ = CurrentCanvas as CadCanvas;
 				ShapeHelper.CheckForCloseShape(ref wpfcadCanvas_, double_3);
 			}
 			else

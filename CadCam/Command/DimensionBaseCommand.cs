@@ -3,8 +3,8 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
-using SteelsCAM.CadCam.WPFDrawingHelperForms;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -13,7 +13,7 @@ public abstract class DimensionBaseCommand : BaseCommand
 	[CompilerGenerated]
 	private sealed class Class980
 	{
-		public WPFCommonCanvas wpfcommonCanvas_0;
+		public CommonCanvas wpfcommonCanvas_0;
 
 		public bool method_0(IDrawObject idrawObject_0)
 		{
@@ -61,7 +61,7 @@ public abstract class DimensionBaseCommand : BaseCommand
 		}
 	}
 
-	protected virtual void CompleteDimensionTool(WPFCommonCanvas wpfcommonCanvas_1)
+	protected virtual void CompleteDimensionTool(CommonCanvas wpfcommonCanvas_1)
 	{
 		if (wpfcommonCanvas_1 != null && wpfcommonCanvas_1.NewDrawingObject != null)
 		{
@@ -72,7 +72,7 @@ public abstract class DimensionBaseCommand : BaseCommand
 		}
 	}
 
-	protected void CancelDimensionCommand(WPFCommonCanvas wpfcommonCanvas_1)
+	protected void CancelDimensionCommand(CommonCanvas wpfcommonCanvas_1)
 	{
 		if (wpfcommonCanvas_1 != null && wpfcommonCanvas_1.NewDrawingObject != null && wpfcommonCanvas_1.NewDrawingObject.ObjectType == CommonEnums.eShape.Dimension)
 		{
@@ -84,11 +84,11 @@ public abstract class DimensionBaseCommand : BaseCommand
 		}
 	}
 
-	protected virtual IDrawObject GetDrawingObjectToMeasure(UnitPoint unitPoint_1, WPFCommonCanvas wpfcommonCanvas_1)
+	protected virtual IDrawObject GetDrawingObjectToMeasure(UnitPoint unitPoint_1, CommonCanvas wpfcommonCanvas_1)
 	{
 		if (!unitPoint_1.IsEmpty && wpfcommonCanvas_1 != null)
 		{
-			if (wpfcommonCanvas_1 is WPFCadCanvas)
+			if (wpfcommonCanvas_1 is CadCanvas)
 			{
 				foreach (IDrawObject activeDrawingObject in wpfcommonCanvas_1.DataModel.ActiveDrawingObjects)
 				{
@@ -98,16 +98,16 @@ public abstract class DimensionBaseCommand : BaseCommand
 					}
 				}
 			}
-			else if (wpfcommonCanvas_1 is WPFCamCanvas)
+			else if (wpfcommonCanvas_1 is CamCanvas)
 			{
-				return ShapeFinder.smethod_9(wpfcommonCanvas_1 as WPFCamCanvas, unitPoint_1)?.CAMShapeTool_0;
+				return ShapeFinder.smethod_9(wpfcommonCanvas_1 as CamCanvas, unitPoint_1)?.CAMShapeTool_0;
 			}
 			return null;
 		}
 		return null;
 	}
 
-	protected IDrawObject GetChildDrawingObject(UnitPoint unitPoint_1, IDrawObject idrawObject_0, WPFCommonCanvas wpfcommonCanvas_1)
+	protected IDrawObject GetChildDrawingObject(UnitPoint unitPoint_1, IDrawObject idrawObject_0, CommonCanvas wpfcommonCanvas_1)
 	{
 		if (idrawObject_0 != null && wpfcommonCanvas_1 != null)
 		{
@@ -181,7 +181,7 @@ public abstract class DimensionBaseCommand : BaseCommand
 		return null;
 	}
 
-	private IDrawObject method_0(UnitPoint unitPoint_1, WPFCommonCanvas wpfcommonCanvas_1, List<IDrawObject> list_0)
+	private IDrawObject method_0(UnitPoint unitPoint_1, CommonCanvas wpfcommonCanvas_1, List<IDrawObject> list_0)
 	{
 		if (list_0.IsNullOrEmpty())
 		{
@@ -206,7 +206,7 @@ public abstract class DimensionBaseCommand : BaseCommand
 		return drawObject;
 	}
 
-	private IDrawObject method_1(UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_0, WPFCommonCanvas wpfcommonCanvas_1)
+	private IDrawObject method_1(UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_0, CommonCanvas wpfcommonCanvas_1)
 	{
 		if (closeShapeTool_0 == null)
 		{
@@ -230,7 +230,7 @@ public abstract class DimensionBaseCommand : BaseCommand
 		return null;
 	}
 
-	private IDrawObject method_2(UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_0, WPFCommonCanvas wpfcommonCanvas_1)
+	private IDrawObject method_2(UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_0, CommonCanvas wpfcommonCanvas_1)
 	{
 		if (closeShapeTool_0 == null)
 		{

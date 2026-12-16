@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead;
@@ -41,7 +41,7 @@ public class AutoOrderedCommonCutCloseShapeLeadPoint : LeadPoint
 	[CompilerGenerated]
 	private sealed class Class263
 	{
-		public WPFCamCanvas wpfcamCanvas_0;
+		public CamCanvas wpfcamCanvas_0;
 
 		public UnitPoint unitPoint_0;
 
@@ -85,7 +85,7 @@ public class AutoOrderedCommonCutCloseShapeLeadPoint : LeadPoint
 	[CompilerGenerated]
 	private sealed class Class266
 	{
-		public WPFCamCanvas wpfcamCanvas_0;
+		public CamCanvas wpfcamCanvas_0;
 
 		public UnitPoint unitPoint_0;
 
@@ -265,7 +265,7 @@ public class AutoOrderedCommonCutCloseShapeLeadPoint : LeadPoint
 	{
 		public int int_0;
 
-		public WPFCamCanvas camCanvas;
+		public CamCanvas camCanvas;
 
 		public bool method_0(LeadPoint leadPoint_0)
 		{
@@ -306,7 +306,7 @@ public class AutoOrderedCommonCutCloseShapeLeadPoint : LeadPoint
 		}
 	}
 
-	public static WPFCamCanvas CurrentCanvas { get; set; }
+	public static CamCanvas CurrentCanvas { get; set; }
 
 	public AutoOrderedCommonCutCloseShapeLeadPoint()
 	{
@@ -961,7 +961,7 @@ public class AutoOrderedCommonCutCloseShapeLeadPoint : LeadPoint
 		return null;
 	}
 
-	internal static bool smethod_25(WPFCamCanvas wpfcamCanvas_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, NewLeadPointInput newLeadPointInput_0, List<CloseShapeTool> list_0, UnitPoint unitPoint_0)
+	internal static bool smethod_25(CamCanvas wpfcamCanvas_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, NewLeadPointInput newLeadPointInput_0, List<CloseShapeTool> list_0, UnitPoint unitPoint_0)
 	{
 		List<CloseShapeTool> list = smethod_28(list_0);
 		if (list != null && list.Count != 0)
@@ -1132,7 +1132,7 @@ public class AutoOrderedCommonCutCloseShapeLeadPoint : LeadPoint
 		return false;
 	}
 
-	internal static bool smethod_26(WPFCamCanvas wpfcamCanvas_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, NewLeadPointInput newLeadPointInput_0, List<CloseShapeTool> list_0, UnitPoint unitPoint_0)
+	internal static bool smethod_26(CamCanvas wpfcamCanvas_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, NewLeadPointInput newLeadPointInput_0, List<CloseShapeTool> list_0, UnitPoint unitPoint_0)
 	{
 		List<CloseShapeTool> list = smethod_28(list_0);
 		if (list != null && list.Count != 0)
@@ -1250,7 +1250,7 @@ public class AutoOrderedCommonCutCloseShapeLeadPoint : LeadPoint
 		return false;
 	}
 
-	public static List<CloseShapeTool> TestSlictingCut(WPFCommonCanvas wpfcommonCanvas_0)
+	public static List<CloseShapeTool> TestSlictingCut(CommonCanvas wpfcommonCanvas_0)
 	{
 		List<CAMShapeTool> list = wpfcommonCanvas_0.DataModel.DrawingObjects.Cast<CAMShapeTool>().ToList();
 		new CommonCutBySelectionCommand().PrepeareShapeForToolPathGeneration(list);
@@ -1975,7 +1975,7 @@ public class AutoOrderedCommonCutCloseShapeLeadPoint : LeadPoint
 		return (360.0 + double_0) % 360.0;
 	}
 
-	public void DeleteLeadOld(WPFCamCanvas wpfcamCanvas_0, bool bool_0, int int_0)
+	public void DeleteLeadOld(CamCanvas wpfcamCanvas_0, bool bool_0, int int_0)
 	{
 		int int_1 = CamShape.CommoncutGroupId;
 		List<LeadPoint> list = wpfcamCanvas_0.ToolPath.Where((LeadPoint leadPoint_0) => leadPoint_0.CamShape != null && leadPoint_0.CamShape.CommoncutGroupId == int_1).ToList();
@@ -1986,7 +1986,7 @@ public class AutoOrderedCommonCutCloseShapeLeadPoint : LeadPoint
 		});
 	}
 
-	public override void DeleteLead(WPFCamCanvas camCanvas, bool deleteLeadIn, int childLeadPointIndex)
+	public override void DeleteLead(CamCanvas camCanvas, bool deleteLeadIn, int childLeadPointIndex)
 	{
 		if (childLeadPointIndex < 0)
 		{

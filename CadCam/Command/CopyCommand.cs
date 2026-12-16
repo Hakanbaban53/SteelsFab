@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -108,7 +108,7 @@ public class CopyCommand : BaseCommand
 
 	private void method_0()
 	{
-		if (CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas is CamCanvas)
 		{
 			CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
 		}
@@ -120,7 +120,7 @@ public class CopyCommand : BaseCommand
 
 	private void method_1(UnitPoint unitPoint_1)
 	{
-		if (CurrentCanvas is WPFCamCanvas)
+		if (CurrentCanvas is CamCanvas)
 		{
 			if (CurrentCanvas.MCommandHelper.HandleMouseMoveCAMShapeForMoveExtended(CurrentCanvas.ConfigurationSettings.DistanceBetweenShapes, ref unitPoint_1))
 			{

@@ -10,7 +10,7 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.ExceptionHandling;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam;
@@ -1029,14 +1029,14 @@ public class Utils
 		return CommonEnums.eIntersectionResult.IsIntersect;
 	}
 
-	public static bool IsShapeInsideSheet(IDrawObject idrawObject_0, WPFCamCanvas wpfcamCanvas_0)
+	public static bool IsShapeInsideSheet(IDrawObject idrawObject_0, CamCanvas wpfcamCanvas_0)
 	{
 		RectangleF canvasRect = wpfcamCanvas_0.CanvasRect;
 		RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(canvasRect.X + wpfcamCanvas_0.ConfigurationSettings.SheetLeftMargin, canvasRect.Y + wpfcamCanvas_0.ConfigurationSettings.SheetBottomMargin), new UnitPoint(canvasRect.X + canvasRect.Width - wpfcamCanvas_0.ConfigurationSettings.SheetRightMargin, canvasRect.Y + canvasRect.Height - wpfcamCanvas_0.ConfigurationSettings.SheetTopMargin)));
 		return rectangle.GetRectangle().Contains(idrawObject_0.GetBoundingBox());
 	}
 
-	public static bool IsShapeOutOfSheet(IDrawObject idrawObject_0, WPFCamCanvas wpfcamCanvas_0)
+	public static bool IsShapeOutOfSheet(IDrawObject idrawObject_0, CamCanvas wpfcamCanvas_0)
 	{
 		RectangleF canvasRect = wpfcamCanvas_0.CanvasRect;
 		RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(canvasRect.X + wpfcamCanvas_0.ConfigurationSettings.SheetLeftMargin, canvasRect.Y + wpfcamCanvas_0.ConfigurationSettings.SheetBottomMargin), new UnitPoint(canvasRect.X + canvasRect.Width - wpfcamCanvas_0.ConfigurationSettings.SheetRightMargin, canvasRect.Y + canvasRect.Height - wpfcamCanvas_0.ConfigurationSettings.SheetTopMargin)));
@@ -1045,15 +1045,15 @@ public class Utils
 		return polylinePoints.Any((UnitPoint unitPoint_0) => !closeShapeTool_0.IsPointInside(unitPoint_0));
 	}
 
-	public static bool IsPartOutOfSheet(CloseShapeTool closeShapeTool_0, WPFCamCanvas wpfcamCanvas_0)
+	public static bool IsPartOutOfSheet(CloseShapeTool closeShapeTool_0, CamCanvas wpfcamCanvas_0)
 	{
 		RectangleF rectangleF = new RectangleF(wpfcamCanvas_0.CanvasRect.X + wpfcamCanvas_0.ConfigurationSettings.SheetLeftMargin, wpfcamCanvas_0.CanvasRect.Y + wpfcamCanvas_0.ConfigurationSettings.SheetBottomMargin, wpfcamCanvas_0.CanvasRect.X + wpfcamCanvas_0.CanvasRect.Width - wpfcamCanvas_0.ConfigurationSettings.SheetRightMargin, wpfcamCanvas_0.CanvasRect.Y + wpfcamCanvas_0.CanvasRect.Height - wpfcamCanvas_0.ConfigurationSettings.SheetTopMargin);
 		RectangleF boundingBox = closeShapeTool_0.BoundingBox;
-		boundingBox.Inflate(0.0 - WPFManualNesting.DistanceBetweenShapes, 0.0 - WPFManualNesting.DistanceBetweenShapes);
+		boundingBox.Inflate(0.0 - ManualNesting.DistanceBetweenShapes, 0.0 - ManualNesting.DistanceBetweenShapes);
 		return !rectangleF.Contains(boundingBox);
 	}
 
-	public static bool IsPartOutOfSheet(RectangleF rectangleF_0, WPFCamCanvas wpfcamCanvas_0)
+	public static bool IsPartOutOfSheet(RectangleF rectangleF_0, CamCanvas wpfcamCanvas_0)
 	{
 		double double_ = wpfcamCanvas_0.CanvasRect.X + wpfcamCanvas_0.ConfigurationSettings.SheetLeftMargin;
 		double double_2 = wpfcamCanvas_0.CanvasRect.Y + wpfcamCanvas_0.ConfigurationSettings.SheetBottomMargin;
@@ -1067,7 +1067,7 @@ public class Utils
 		return rectangleLight_1.ContainsIn4Precision(ref rectangleLight_0);
 	}
 
-	public static bool IsXValueInsideCanvas(WPFCamCanvas wpfcamCanvas_0, double double_0)
+	public static bool IsXValueInsideCanvas(CamCanvas wpfcamCanvas_0, double double_0)
 	{
 		double num = wpfcamCanvas_0.CanvasRect.X + wpfcamCanvas_0.ConfigurationSettings.SheetLeftMargin;
 		double num2 = wpfcamCanvas_0.CanvasRect.X + wpfcamCanvas_0.CanvasRect.Width - wpfcamCanvas_0.ConfigurationSettings.SheetRightMargin;
@@ -1078,7 +1078,7 @@ public class Utils
 		return false;
 	}
 
-	public static bool IsYValueInsideCanvas(WPFCamCanvas wpfcamCanvas_0, double double_0)
+	public static bool IsYValueInsideCanvas(CamCanvas wpfcamCanvas_0, double double_0)
 	{
 		double num = wpfcamCanvas_0.CanvasRect.Y + wpfcamCanvas_0.ConfigurationSettings.SheetTopMargin;
 		double num2 = wpfcamCanvas_0.CanvasRect.Y + wpfcamCanvas_0.CanvasRect.Height - wpfcamCanvas_0.ConfigurationSettings.SheetBottomMargin;
@@ -1285,7 +1285,7 @@ public class Utils
 		return DateTime.Now.ToString("yyyy-MM-dd-hh-mm-ss-ffff");
 	}
 
-	private static void smethod_1(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, ref PerimeterDetail perimeterDetail_0)
+	private static void smethod_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, ref PerimeterDetail perimeterDetail_0)
 	{
 		ToolPath toolPath = wpfcamCanvas_0.ToolPath;
 		List<LeadPoint> list = toolPath.Where((LeadPoint leadPoint) => !(leadPoint is OriginLeadPoint) && leadPoint.CamShape != null && leadPoint.CamShape.Id == camshapeTool_0.Id).ToList();
@@ -1372,7 +1372,7 @@ public class Utils
 		}
 	}
 
-	public static PerimeterDetail CalculatePerimeterRealParts(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0 = null)
+	public static PerimeterDetail CalculatePerimeterRealParts(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0 = null)
 	{
 		PerimeterDetail perimeterDetail_ = new PerimeterDetail();
 		smethod_2(wpfcamCanvas_0, camshapeTool_0, ref perimeterDetail_);
@@ -1391,7 +1391,7 @@ public class Utils
 		return perimeterDetail_;
 	}
 
-	private static void smethod_2(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, ref PerimeterDetail perimeterDetail_0)
+	private static void smethod_2(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, ref PerimeterDetail perimeterDetail_0)
 	{
 		List<LeadPoint> source = wpfcamCanvas_0.ToolPath.Where((LeadPoint leadPoint_0) => !(leadPoint_0 is OriginLeadPoint)).ToList();
 		List<LeadPoint> list_0 = source.Where((LeadPoint leadPoint_0) => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint && (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut).ToList();
@@ -1525,7 +1525,7 @@ public class Utils
 		return double_0;
 	}
 
-	private static void smethod_3(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, ref PerimeterDetail perimeterDetail_0)
+	private static void smethod_3(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, ref PerimeterDetail perimeterDetail_0)
 	{
 		if (list_0 == null)
 		{
@@ -1653,7 +1653,7 @@ public class Utils
 		return perimeterDetail;
 	}
 
-	private static void smethod_4(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, ref PerimeterDetail perimeterDetail_0)
+	private static void smethod_4(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, ref PerimeterDetail perimeterDetail_0)
 	{
 		ToolPath toolPath = wpfcamCanvas_0.ToolPath;
 		List<LeadPoint> list = toolPath.Where((LeadPoint leadPoint) => !(leadPoint is OriginLeadPoint) && leadPoint.CamShape != null && leadPoint.CamShape.UniqueID == camshapeTool_0.UniqueID).ToList();
@@ -1745,7 +1745,7 @@ public class Utils
 		}
 	}
 
-	private static List<CAMShapeTool> smethod_5(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
+	private static List<CAMShapeTool> smethod_5(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
 	{
 		List<IPartInfo> list = wpfcamCanvas_0.PartsCollection.Where((IPartInfo ipartInfo_0) => ipartInfo_0 is ConnectedPartInfo).ToList();
 		if (list != null && list.Count != 0)
@@ -1768,7 +1768,7 @@ public class Utils
 		return null;
 	}
 
-	public static int CalculateQuantity(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0 = null)
+	public static int CalculateQuantity(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0 = null)
 	{
 		int int_ = 0;
 		smethod_6(wpfcamCanvas_0, camshapeTool_0, ref int_);
@@ -1778,7 +1778,7 @@ public class Utils
 		return int_;
 	}
 
-	private static void smethod_6(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, ref int int_0)
+	private static void smethod_6(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, ref int int_0)
 	{
 		List<CAMShapeTool> list = (from cAMShapeTool in wpfcamCanvas_0.GetCurrentCamShapes()
 			where cAMShapeTool.Id == camshapeTool_0.Id
@@ -1804,7 +1804,7 @@ public class Utils
 		}
 	}
 
-	private static void smethod_7(WPFCamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0, ref int int_0)
+	private static void smethod_7(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0, ref int int_0)
 	{
 		if (list_0 == null)
 		{
@@ -1829,7 +1829,7 @@ public class Utils
 		}
 	}
 
-	private static void smethod_8(WPFCamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, ref int int_0)
+	private static void smethod_8(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, ref int int_0)
 	{
 		if (list_0 == null)
 		{

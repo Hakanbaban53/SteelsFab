@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:input="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
+             xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
+             x:Class="SteelsCAM.CadCam.DrawingDialogs.SheetMarginSettings">
+    <Grid Margin="12" Background="{DynamicResource ThemeSurface}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="276" />
+      </Grid.ColumnDefinitions>
+      <Border Margin="0,0,12,0" Padding="12" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1"
+              CornerRadius="4" Background="{DynamicResource ThemeCanvas}">
+        <Viewbox Stretch="Uniform">
+          <Canvas Width="490" Height="256">
+            <Rectangle Canvas.Left="76" Canvas.Top="60" Width="336" Height="148"
+                       Fill="{DynamicResource ThemeSheet}" Stroke="{DynamicResource ThemeMuted}" />
+            <Path Fill="{DynamicResource ThemeSelected}" Stroke="{DynamicResource ThemeAccent}"
+                  Data="M 94,75 H 186 V 123 H 94 Z M 199,75 H 291 V 123 H 199 Z M 304,75 H 396 V 123 H 304 Z
+                        M 94,137 H 186 V 191 H 94 Z M 199,137 H 291 V 191 H 199 Z M 304,137 H 396 V 191 H 304 Z" />
+            <Path Stroke="{DynamicResource ThemeMuted}" StrokeThickness="1"
+                  Data="M 76,51 V 31 M 94,51 V 31 M 76,40 H 94
+                        M 396,51 V 31 M 412,51 V 31 M 396,40 H 412
+                        M 419,60 H 441 M 419,75 H 441 M 431,60 V 75
+                        M 419,191 H 441 M 419,208 H 441 M 431,191 V 208
+                        M 186,130 H 199 M 192.5,130 V 232 H 218" />
+            <TextBlock Canvas.Left="0" Canvas.Top="12" Width="170" TextAlignment="Center" TextWrapping="Wrap"
+                       Foreground="{DynamicResource ThemeText}" Text="{DynamicResource LeftMargin}" />
+            <TextBlock Canvas.Left="319" Canvas.Top="12" Width="170" TextAlignment="Center" TextWrapping="Wrap"
+                       Foreground="{DynamicResource ThemeText}" Text="{DynamicResource RightMargin}" />
+            <TextBlock Canvas.Left="327" Canvas.Top="36" Width="162" TextAlignment="Right" TextWrapping="Wrap"
+                       Foreground="{DynamicResource ThemeText}" Text="{DynamicResource TopMargin}" />
+            <TextBlock Canvas.Left="327" Canvas.Top="215" Width="162" TextAlignment="Right" TextWrapping="Wrap"
+                       Foreground="{DynamicResource ThemeText}" Text="{DynamicResource BottomMargin}" />
+            <TextBlock Canvas.Left="223" Canvas.Top="224" Width="145" TextWrapping="Wrap"
+                       Foreground="{DynamicResource ThemeText}" Text="{DynamicResource PartSpacing}" />
+          </Canvas>
+        </Viewbox>
+      </Border>
+      <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+        <Border Classes="sheet-settings">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Label Classes="sheet-settings" Target="{Binding #txtSheetTopMargin}" Content="{DynamicResource TopMargin}" />
+            <Label Grid.Row="1" Classes="sheet-settings" Target="{Binding #txtSheetBottomMargin}" Content="{DynamicResource BottomMargin}" />
+            <Label Grid.Row="2" Classes="sheet-settings" Target="{Binding #txtSheetLeftMargin}" Content="{DynamicResource LeftMargin}" />
+            <Label Grid.Row="3" Classes="sheet-settings" Target="{Binding #txtSheetRightMargin}" Content="{DynamicResource RightMargin}" />
+            <Label Grid.Row="4" Classes="sheet-settings" Target="{Binding #txtDistanceBetweenShapes}" Content="{DynamicResource PartSpacing}" />
+            <input:DrawingNumericTextBox x:Name="txtSheetTopMargin" AutomationProperties.Name="{DynamicResource TopMargin}" Grid.Column="1" IsInputPositiveOnly="True" Classes="application-dialog sheet-settings" />
+            <input:DrawingNumericTextBox x:Name="txtSheetBottomMargin" AutomationProperties.Name="{DynamicResource BottomMargin}" Grid.Row="1" Grid.Column="1" IsInputPositiveOnly="True" Classes="application-dialog sheet-settings" />
+            <input:DrawingNumericTextBox x:Name="txtSheetLeftMargin" AutomationProperties.Name="{DynamicResource LeftMargin}" Grid.Row="2" Grid.Column="1" IsInputPositiveOnly="True" Classes="application-dialog sheet-settings" />
+            <input:DrawingNumericTextBox x:Name="txtSheetRightMargin" AutomationProperties.Name="{DynamicResource RightMargin}" Grid.Row="3" Grid.Column="1" IsInputPositiveOnly="True" Classes="application-dialog sheet-settings" />
+            <input:DrawingNumericTextBox x:Name="txtDistanceBetweenShapes" AutomationProperties.Name="{DynamicResource PartSpacing}" Grid.Row="4" Grid.Column="1" IsInputPositiveOnly="True" Classes="application-dialog sheet-settings" />
+          </Grid>
+        </Border>
+      </ScrollViewer>
+    </Grid>
+</UserControl>
