@@ -599,15 +599,4 @@ public class SheetHelper
 		return empty;
 	}
 
-	[CompilerGenerated]
-	private static void smethod_2(IPartInfo ipartInfo_0)
-	{
-		ipartInfo_0.NestedParts = 0;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_3(IPartInfo ipartInfo_0)
-	{
-		return !(ipartInfo_0 is GroupedPartInfo);
-	}
 }

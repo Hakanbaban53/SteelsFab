@@ -314,45 +314,4 @@ public class CopyAsArrayCadCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_1(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.IsCopyAsArrayObject;
-	}
-
-	[CompilerGenerated]
-	private void method_5(IDrawObject idrawObject_0)
-	{
-		CurrentCanvas.DataModel.DeleteObject(idrawObject_0);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_2(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.IsCopyAsArrayObject;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_3(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.IsCopyAsArrayOriginal = false;
-	}
-
-	[CompilerGenerated]
-	private static IDrawObject smethod_4(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Clone();
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_5(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.IsCopyAsArrayObject;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_6(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.IsCopyAsArrayObject;
-	}
 }

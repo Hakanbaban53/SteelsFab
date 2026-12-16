@@ -397,15 +397,4 @@ public class AngularDimensionHelper
 		return result;
 	}
 
-	[CompilerGenerated]
-	private static double smethod_3(Class1253 class1253_0)
-	{
-		return class1253_0.Line.LineParam.Angle;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_4(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Line;
-	}
 }

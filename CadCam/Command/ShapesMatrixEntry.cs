@@ -279,27 +279,9 @@ public class ShapesMatrixEntry
 	}
 
 	[CompilerGenerated]
-	private static bool smethod_0(Edge edge_0)
-	{
-		return !edge_0.IsAdded;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_1(Edge edge_0)
-	{
-		return edge_0.IsAdded;
-	}
-
-	[CompilerGenerated]
 	private bool method_0(IDrawObject idrawObject_0)
 	{
 		return !ReflectedLineIds.Contains(idrawObject_0.Id);
-	}
-
-	[CompilerGenerated]
-	private static Edge smethod_2(IDrawObject idrawObject_0)
-	{
-		return new Edge(idrawObject_0);
 	}
 
 	[CompilerGenerated]

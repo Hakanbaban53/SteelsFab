@@ -106,13 +106,4 @@ public class CommonCutHelper
 		return true;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_0(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.CommonCutConsider)
-		{
-			return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore;
-		}
-		return true;
-	}
 }

@@ -140,21 +140,4 @@ public class MarkingHelper
 		return smethod_0(list_0, double_0);
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_1(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_2(CloseShapeTool closeShapeTool_0)
-	{
-		closeShapeTool_0.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_3(IDrawObject idrawObject_0)
-	{
-		return Utils.CalculatePerimeter(idrawObject_0);
-	}
 }

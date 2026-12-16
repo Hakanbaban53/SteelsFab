@@ -401,18 +401,4 @@ public class GenerateDXFCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_0(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0 is CAMShapeTool;
-	}
-
-	[CompilerGenerated]
-	private static IEnumerable<IDrawObject> smethod_1(IDrawObject idrawObject_0)
-	{
-		CAMShapeTool cAMShapeTool = idrawObject_0 as CAMShapeTool;
-		List<IDrawObject> drawingObjects = cAMShapeTool.GetDrawingObjects();
-		drawingObjects.AddRange(BevelShapeHelper.smethod_15(cAMShapeTool));
-		return drawingObjects;
-	}
 }

@@ -555,15 +555,4 @@ public class ScaleCommand : BaseCommand
 		return PointHelper.GetScaledPoint(unitPoint_2, unitPoint_3, double_0, double_1);
 	}
 
-	[CompilerGenerated]
-	private static void smethod_2(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.IsSelected = false;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_3(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Image;
-	}
 }

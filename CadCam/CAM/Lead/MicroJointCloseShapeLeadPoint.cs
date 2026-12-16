@@ -510,9 +510,4 @@ public class MicroJointCloseShapeLeadPoint : LeadPoint
 		return MicroJointLeadPoints.Cast<LeadPoint>().ToList();
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_27(IDrawObject idrawObject_0)
-	{
-		return !LeadHelper.HasMicroJoint(idrawObject_0);
-	}
 }

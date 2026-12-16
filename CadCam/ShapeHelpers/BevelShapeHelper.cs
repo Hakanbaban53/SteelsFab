@@ -1762,33 +1762,4 @@ public class BevelShapeHelper
 		return frmBevelPartsSelectionDialog;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_29(IDrawObject idrawObject_0)
-	{
-		return !idrawObject_0.ShapeParam.IsGeneratedObject();
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_30(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ShapeParam.Bevel != null;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_31(CloseShapeTool closeShapeTool_0)
-	{
-		DisableSideCutting(closeShapeTool_0);
-	}
-
-	[CompilerGenerated]
-	private static void smethod_32(CloseShapeTool closeShapeTool_0)
-	{
-		EnableSideCutting(closeShapeTool_0);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_33(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ShapeParam.HasBevel();
-	}
 }

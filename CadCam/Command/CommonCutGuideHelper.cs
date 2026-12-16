@@ -751,9 +751,4 @@ public class CommonCutGuideHelper
 		return mCommonCutCombination;
 	}
 
-	[CompilerGenerated]
-	private static double smethod_14(Class777 class777_0)
-	{
-		return class777_0.Double_0;
-	}
 }

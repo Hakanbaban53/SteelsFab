@@ -184,15 +184,4 @@ public class UndoRedoMirror : IUndoRedoBase
 		return false;
 	}
 
-	[CompilerGenerated]
-	private static void smethod_0(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.UpdateInRTree();
-	}
-
-	[CompilerGenerated]
-	private static void smethod_1(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.UpdateInRTree();
-	}
 }

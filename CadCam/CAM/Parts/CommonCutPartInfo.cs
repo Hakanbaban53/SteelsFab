@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Parts;
@@ -76,9 +75,4 @@ public class CommonCutPartInfo : BasePartInfo
 		return commonCutPartInfo;
 	}
 
-	[CompilerGenerated]
-	private static CommonCutType smethod_0(CommonCutType commonCutType_0)
-	{
-		return commonCutType_0.Clone() as CommonCutType;
-	}
 }

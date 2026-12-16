@@ -139,15 +139,4 @@ public class UndoRedoRemove : IUndoRedoBase
 		return true;
 	}
 
-	[CompilerGenerated]
-	private static int smethod_0(UndoRedoLeadPoint undoRedoLeadPoint_0)
-	{
-		return undoRedoLeadPoint_0.LeadPointIndex;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_1(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.IsSelected = false;
-	}
 }

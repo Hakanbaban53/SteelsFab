@@ -7,9 +7,7 @@ using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 using netDxf;
-using netDxf.Blocks;
 using netDxf.Entities;
-using netDxf.Tables;
 using DXFLibrary;
 
 namespace SteelsCAM.CadCam;
@@ -266,27 +264,4 @@ public class InsertTool : IDrawObject
 		return insert;
 	}
 
-	[CompilerGenerated]
-	private static double smethod_0(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Minimum().XWhole;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_1(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Minimum().YWhole;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_2(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Maximum().XWhole;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_3(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Maximum().YWhole;
-	}
 }

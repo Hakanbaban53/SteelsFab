@@ -1278,27 +1278,4 @@ public abstract class IConnectionStrategy
 		return null;
 	}
 
-	[CompilerGenerated]
-	private static IEnumerable<IDrawObject> smethod_6(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.CloseShapeParam.DrawingObjects;
-	}
-
-	[CompilerGenerated]
-	private static IEnumerable<IDrawObject> smethod_7(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.CloseShapeParam.DrawingObjects;
-	}
-
-	[CompilerGenerated]
-	private static IEnumerable<IDrawObject> smethod_8(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.CloseShapeParam.DrawingObjects;
-	}
-
-	[CompilerGenerated]
-	private static IEnumerable<IDrawObject> smethod_9(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.CloseShapeParam.DrawingObjects;
-	}
 }

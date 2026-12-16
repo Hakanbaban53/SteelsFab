@@ -1122,38 +1122,9 @@ public partial class JoinTool : IDrawObject
 	}
 
 	[CompilerGenerated]
-	private UnitPoint method_13(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0 + _geometryOffset;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_3(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.XWhole;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_4(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.YWhole;
-	}
-
-	[CompilerGenerated]
 	private static double smethod_5(UnitPoint unitPoint_0)
 	{
 		return unitPoint_0.XWhole;
 	}
 
-	[CompilerGenerated]
-	private static double smethod_6(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.YWhole;
-	}
-
-	[CompilerGenerated]
-	private Polyline2DVertex method_14(IDrawObject idrawObject_0)
-	{
-		return method_8(idrawObject_0, bool_0: true);
-	}
 }

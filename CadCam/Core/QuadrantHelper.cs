@@ -486,15 +486,4 @@ public class QuadrantHelper
 		return rectangleF;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_11(KeyValuePair<CommonEnums.Quadrant, List<QuadrantDrawingObject>> keyValuePair_0)
-	{
-		return !keyValuePair_0.Value.IsNullOrEmpty();
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_12(bool bool_0)
-	{
-		return !bool_0;
-	}
 }

@@ -2930,35 +2930,4 @@ public class GeneratedCurveAddRemoveHelper
 		return true;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_31(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.ShapeParam.SpExtendedDistance == 0.0)
-		{
-			return idrawObject_0.ShapeParam.EpExtendedDistance == 0.0;
-		}
-		return false;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_32(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.ShapeParam.SpExtendedDistance == 0.0)
-		{
-			return idrawObject_0.ShapeParam.EpExtendedDistance == 0.0;
-		}
-		return false;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_33(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ShapeParam.IsReplacementObject;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_34(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ShapeParam.IsReplacementObject;
-	}
 }

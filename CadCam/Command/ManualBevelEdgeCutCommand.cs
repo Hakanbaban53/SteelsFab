@@ -621,27 +621,4 @@ public class ManualBevelEdgeCutCommand : BaseCommand
 		return camshapeTool_0.UniqueID != ReferenceCamShapeDetail.CAMShapeTool_0.UniqueID;
 	}
 
-	[CompilerGenerated]
-	private bool method_13(CAMShapeTool camshapeTool_0)
-	{
-		return camshapeTool_0.UniqueID != ReferenceCamShapeDetail.CAMShapeTool_0.UniqueID;
-	}
-
-	[CompilerGenerated]
-	private static int smethod_0(KeyValuePair<int, BevelLeadPoint> keyValuePair_0)
-	{
-		return keyValuePair_0.Key;
-	}
-
-	[CompilerGenerated]
-	private static int smethod_1(KeyValuePair<int, BevelLeadPoint> keyValuePair_0)
-	{
-		return keyValuePair_0.Key;
-	}
-
-	[CompilerGenerated]
-	private static BevelLeadPoint smethod_2(KeyValuePair<int, BevelLeadPoint> keyValuePair_0)
-	{
-		return keyValuePair_0.Value;
-	}
 }

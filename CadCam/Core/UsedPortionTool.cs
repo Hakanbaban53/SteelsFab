@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam;
@@ -85,9 +83,4 @@ public class UsedPortionTool : CAMShapeTool, IStaticObject
 		return usedPortionTool_0;
 	}
 
-	[CompilerGenerated]
-	private static IDrawObject smethod_48(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Clone();
-	}
 }

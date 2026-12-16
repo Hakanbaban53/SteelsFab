@@ -33,9 +33,4 @@ public partial class CCOMBBGenerator
 		return list;
 	}
 
-	[CompilerGenerated]
-	private static UnitPoint[] smethod_2(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.GetPolylinePoints(isAllPoints: false);
-	}
 }

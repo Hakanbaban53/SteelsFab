@@ -1742,9 +1742,4 @@ public class OffsetCAD
 		return result;
 	}
 
-	[CompilerGenerated]
-	private static UnitPoint[] smethod_29(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.GetPolylinePoints(isAllPoints: true);
-	}
 }

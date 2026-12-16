@@ -134,13 +134,4 @@ public class UndoRedoBunch : IUndoRedoBase
 		return _lstUndoRedoCommands.Where((IUndoRedoBase iundoRedoBase_0) => iundoRedoBase_0.GetType() == typeof(UndoRedoAddMarkingOption) || iundoRedoBase_0.GetType() == typeof(UndoRedoRemoveMarkingOption)).ToList();
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_0(IUndoRedoBase iundoRedoBase_0)
-	{
-		if (!(iundoRedoBase_0.GetType() == typeof(UndoRedoAddMarkingOption)))
-		{
-			return iundoRedoBase_0.GetType() == typeof(UndoRedoRemoveMarkingOption);
-		}
-		return true;
-	}
 }

@@ -852,9 +852,4 @@ public partial class ArcHelper
 		return arc3Parameter;
 	}
 
-	[CompilerGenerated]
-	private static double smethod_1(double double_0)
-	{
-		return double_0;
-	}
 }

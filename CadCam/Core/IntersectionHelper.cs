@@ -1,10 +1,8 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.DrawingGeometry;
 using Vector = Avalonia.Vector;
 
 namespace SteelsCAM.CadCam;
@@ -4143,15 +4141,4 @@ public class IntersectionHelper
 		return new IntersectionResultData(collisionStatus2, list2);
 	}
 
-	[CompilerGenerated]
-	private static Enum24 smethod_17(KeyValuePair<Enum24, double> keyValuePair_0)
-	{
-		return keyValuePair_0.Key;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_18(KeyValuePair<Enum24, double> keyValuePair_0)
-	{
-		return keyValuePair_0.Value;
-	}
 }

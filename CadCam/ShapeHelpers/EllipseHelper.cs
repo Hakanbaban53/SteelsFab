@@ -511,23 +511,4 @@ public class EllipseHelper
 		return list;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_4(UnitPoint unitPoint_0)
-	{
-		if (!(unitPoint_0 == UnitPoint.Empty))
-		{
-			return unitPoint_0 == UnitPoint.Null;
-		}
-		return true;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_5(UnitPoint unitPoint_0)
-	{
-		if (!(unitPoint_0 == UnitPoint.Empty))
-		{
-			return unitPoint_0 == UnitPoint.Null;
-		}
-		return true;
-	}
 }

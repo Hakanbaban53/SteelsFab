@@ -233,21 +233,4 @@ public class EllipseToArcsHelper
 		return false;
 	}
 
-	[CompilerGenerated]
-	private static IDrawObject smethod_8(LineTool lineTool_0)
-	{
-		return lineTool_0;
-	}
-
-	[CompilerGenerated]
-	private static IDrawObject smethod_9(LineTool lineTool_0)
-	{
-		return lineTool_0;
-	}
-
-	[CompilerGenerated]
-	private static IDrawObject smethod_10(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Clone();
-	}
 }

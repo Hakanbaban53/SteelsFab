@@ -1091,43 +1091,4 @@ public class MicroJointHelper
 		}
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_17(IDrawObject idrawObject_0)
-	{
-		return LeadHelper.HasMicroJoint(idrawObject_0);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_18(IDrawObject idrawObject_0)
-	{
-		return LeadHelper.HasMicroJoint(idrawObject_0);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_19(List<IDrawObject> list_0)
-	{
-		if (list_0 != null)
-		{
-			return list_0.Count == 0;
-		}
-		return true;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_20(List<IDrawObject> list_0)
-	{
-		smethod_16(ref list_0);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_21(List<IDrawObject> list_0)
-	{
-		return list_0.IsNullOrEmpty();
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_22(List<IDrawObject> list_0)
-	{
-		return list_0.Count > 0;
-	}
 }

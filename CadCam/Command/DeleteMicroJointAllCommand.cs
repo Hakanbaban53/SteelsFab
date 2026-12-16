@@ -218,33 +218,4 @@ public class DeleteMicroJointAllCommand : BaseCommand
 		return flag2;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_0(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType != CommonEnums.eShape.Dimension;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_1(IDrawObject idrawObject_0)
-	{
-		return LeadHelper.HasMicroJoint(idrawObject_0);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_2(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Arc;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_3(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_4(IDrawObject idrawObject_0)
-	{
-		return LeadHelper.HasMicroJoint(idrawObject_0);
-	}
 }

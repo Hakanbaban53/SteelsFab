@@ -330,25 +330,4 @@ public class DeleteCommand : BaseCommand
 		});
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_0(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Image;
-	}
-
-	[CompilerGenerated]
-	private void method_9(IDrawObject idrawObject_0)
-	{
-		method_5(idrawObject_0);
-		method_6(idrawObject_0);
-	}
-
-	[CompilerGenerated]
-	private static void smethod_1(ICanvasLayer icanvasLayer_0)
-	{
-		if (icanvasLayer_0.Objects.IsNullOrEmpty())
-		{
-			icanvasLayer_0.ClearRTree();
-		}
-	}
 }

@@ -7904,23 +7904,4 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 		return leadPoint_0.GetCuttingSequence();
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_29(string string_4)
-	{
-		return string.IsNullOrEmpty(string_4);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_30(string string_4)
-	{
-		return !string.IsNullOrEmpty(string_4);
-	}
-
-	[CompilerGenerated]
-	private void method_32(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_1)
-	{
-		wpfcamCanvas_0.ClearAll();
-		SheetHelper.LoadCanvasFromSheetInfo(sheetInfo_0, wpfcamCanvas_0);
-		camCanvas.RebuildCanvasGeometry();
-	}
 }

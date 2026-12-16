@@ -345,9 +345,4 @@ public class GenerateLXDCommand : GenerateFileBaseCommand
 		return string.Empty;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_1(LeadPoint leadPoint_0)
-	{
-		return leadPoint_0 is BevelLeadPoint;
-	}
 }

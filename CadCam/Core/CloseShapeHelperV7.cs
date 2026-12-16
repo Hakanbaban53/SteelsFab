@@ -1377,15 +1377,4 @@ public class CloseShapeHelperV7
 		return false;
 	}
 
-	[CompilerGenerated]
-	private static IDrawObject smethod_1(QuadrantDrawingObject quadrantDrawingObject_0)
-	{
-		return quadrantDrawingObject_0.DrawingObject;
-	}
-
-	[CompilerGenerated]
-	private static IDrawObject smethod_2(QuadrantDrawingObject quadrantDrawingObject_0)
-	{
-		return quadrantDrawingObject_0.DrawingObject;
-	}
 }

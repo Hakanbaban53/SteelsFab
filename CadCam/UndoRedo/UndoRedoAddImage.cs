@@ -100,12 +100,6 @@ public class UndoRedoAddImage : IUndoRedoBase
 	}
 
 	[CompilerGenerated]
-	private static string smethod_0(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Id;
-	}
-
-	[CompilerGenerated]
 	private void method_3(string string_0)
 	{
 		IDrawObject drawObject = _CanvasLayer.Objects.FirstOrDefault((IDrawObject idrawObject_0) => idrawObject_0.Id.Equals(string_0, StringComparison.InvariantCulture));
@@ -115,9 +109,4 @@ public class UndoRedoAddImage : IUndoRedoBase
 		}
 	}
 
-	[CompilerGenerated]
-	private static void smethod_1(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.IsSelected = false;
-	}
 }

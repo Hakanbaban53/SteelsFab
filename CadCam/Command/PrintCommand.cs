@@ -154,9 +154,4 @@ public class PrintCommand : BaseCommand
 		return rectangleF;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_0(IDrawObject idrawObject_0)
-	{
-		return BevelShapeHelper.HasAnyBevelCloseShape(idrawObject_0 as CAMShapeTool);
-	}
 }

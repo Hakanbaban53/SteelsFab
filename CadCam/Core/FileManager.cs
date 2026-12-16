@@ -345,9 +345,4 @@ public class FileManager
 		return $"{string_0.Trim()}{int_0 + 1}".Trim();
 	}
 
-	[CompilerGenerated]
-	private static CommonEnums.FileExtension smethod_2(CommonEnums.FileExtension fileExtension_0)
-	{
-		return fileExtension_0;
-	}
 }

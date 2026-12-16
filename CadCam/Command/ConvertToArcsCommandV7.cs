@@ -938,33 +938,4 @@ public class ConvertToArcsCommandV7 : BaseCommand
 		convertToArcsInputParam_0.TotalVectorNumber = convertToArcsInputParam_0.LinesCount + convertToArcsInputParam_0.ArcCount + convertToArcsInputParam_0.PolyLinesCount + convertToArcsInputParam_0.SplineCount;
 	}
 
-	[CompilerGenerated]
-	private void method_24()
-	{
-		DialogHelper.ShowMessage(GetParentWindow(), string.Concat(string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_1, int_2), Environment.NewLine + Environment.NewLine, string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_ARCS"), int_4), Environment.NewLine, string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_LINES"), int_3)), string_0, MessageBoxButtons.Ok, MessageBoxIcon.Information);
-	}
-
-	[CompilerGenerated]
-	private void method_25()
-	{
-		ibusyIndicator_0.IsBusy = true;
-	}
-
-	[CompilerGenerated]
-	private void method_26(KeyValuePair<CommonEnums.eOperationMode, List<List<IDrawObject>>> keyValuePair_0)
-	{
-		ConvertToArcs(keyValuePair_0.Key, keyValuePair_0.Value);
-	}
-
-	[CompilerGenerated]
-	private void method_27()
-	{
-		ibusyIndicator_0.IsBusy = false;
-	}
-
-	[CompilerGenerated]
-	private void method_28()
-	{
-		ibusyIndicator_0.IsBusy = true;
-	}
 }

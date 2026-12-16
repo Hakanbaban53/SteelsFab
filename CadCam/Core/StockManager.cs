@@ -239,12 +239,6 @@ public class StockManager
 	}
 
 	[CompilerGenerated]
-	private static void smethod_1(StockSheetInfo stockSheetInfo_1)
-	{
-		stockSheetInfo_1.Save();
-	}
-
-	[CompilerGenerated]
 	private void method_1(SheetInfo sheetInfo_0)
 	{
 		StockSheetInfo stockSheetInfo = StockSheetInfos.Find((StockSheetInfo stockSheetInfo_0) => stockSheetInfo_0.StockSheetInfoId == sheetInfo_0.StockSheetId);

@@ -444,9 +444,4 @@ public partial class CadCanvasControl : DrawingCanvasControl
 		CanvasD2D.bitmaps.method_0();
 	}
 
-	[CompilerGenerated]
-	private void method_16(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
-	}
 }

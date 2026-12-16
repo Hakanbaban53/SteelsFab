@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -8,7 +7,6 @@ using System.Threading;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Controls.RulerControl;
-using SteelsCAM.DrawingGeometry;
 using netDxf;
 using DXFLibrary;
 
@@ -1599,107 +1597,4 @@ public class DXFImportExportExtended : Interface0
 		return ShapeFactory.CreateShape(CommonEnums.eShape.Text, textParameter2, text.Color);
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_13(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.ObjectType != CommonEnums.eShape.Spline && idrawObject_0.ObjectType != CommonEnums.eShape.JoinTool && idrawObject_0.ObjectType != CommonEnums.eShape.Ellipse)
-		{
-			return idrawObject_0.ObjectType == CommonEnums.eShape.Dimension;
-		}
-		return true;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_14(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_15(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_16(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.ObjectType != CommonEnums.eShape.MText && idrawObject_0.ObjectType != CommonEnums.eShape.Text && idrawObject_0.ObjectType != CommonEnums.eShape.Insert && idrawObject_0.ObjectType != CommonEnums.eShape.Dimension)
-		{
-			return idrawObject_0.ObjectType != CommonEnums.eShape.ErrorTool;
-		}
-		return false;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_17(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_18(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_19(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.BoundingArea;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_20(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_21(CAMShapeTool camshapeTool_0)
-	{
-		return camshapeTool_0.BoundingArea;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_22(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_23(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_24(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_25(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_26(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.BoundingBox.Area();
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_27(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting;
-	}
-
-	[CompilerGenerated]
-	private static IEnumerable<IDrawObject> smethod_28(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.CloseShapeParam.DrawingObjects;
-	}
 }

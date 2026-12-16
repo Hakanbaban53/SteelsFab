@@ -2188,9 +2188,4 @@ public class ShapeHelperExtended
 		ArrangeShapesInStartEndFormat(ref list_0);
 	}
 
-	[CompilerGenerated]
-	private static UnitPoint[] smethod_8(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.GetPolylinePoints(isAllPoints: true);
-	}
 }

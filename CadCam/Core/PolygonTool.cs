@@ -6,7 +6,6 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CommonResources;
 using SteelsCAM.DrawingGeometry;
 using netDxf;
@@ -397,27 +396,4 @@ public class PolygonTool : IDrawObject
 		ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.MidPointSnapPoint, list);
 	}
 
-	[CompilerGenerated]
-	private static double smethod_2(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.XWhole;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_3(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.YWhole;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_4(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.XWhole;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_5(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.YWhole;
-	}
 }

@@ -484,15 +484,4 @@ public class PreNestingHelper
 		return new SizeF((float)num9, (float)num6);
 	}
 
-	[CompilerGenerated]
-	private static void smethod_0(CAMShapeTool camshapeTool_0)
-	{
-		NestingHelper.MoveAndUpdateShape(ref camshapeTool_0, new UnitPoint(0.0 - camshapeTool_0.CurrentLocation.Left, 0.0 - camshapeTool_0.CurrentLocation.Top));
-	}
-
-	[CompilerGenerated]
-	private static double smethod_1(CAMShapeTool camshapeTool_0)
-	{
-		return camshapeTool_0.CurrentLocation.Location.Y;
-	}
 }

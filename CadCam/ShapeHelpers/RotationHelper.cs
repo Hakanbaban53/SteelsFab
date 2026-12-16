@@ -990,21 +990,4 @@ public class RotationHelper
 		return Tuple.Create(item1: true, dictionary);
 	}
 
-	[CompilerGenerated]
-	private static string smethod_0(CAMShapeTool camshapeTool_0)
-	{
-		return camshapeTool_0.UniqueID;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_1(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.X;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_2(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.Y;
-	}
 }

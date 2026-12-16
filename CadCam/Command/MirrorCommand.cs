@@ -319,44 +319,9 @@ public class MirrorCommand : BaseCommand
 	}
 
 	[CompilerGenerated]
-	private static bool smethod_0(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0 is CAMShapeTool;
-	}
-
-	[CompilerGenerated]
-	private static string smethod_1(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Id;
-	}
-
-	[CompilerGenerated]
-	private void method_9(CAMShapeTool camshapeTool_0)
-	{
-		CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
-	}
-
-	[CompilerGenerated]
-	private void method_10(CAMShapeTool camshapeTool_0)
-	{
-		CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
-	}
-
-	[CompilerGenerated]
-	private void method_11(CAMShapeTool camshapeTool_0)
-	{
-		CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
-	}
-
-	[CompilerGenerated]
 	private void method_12(CAMShapeTool camshapeTool_0)
 	{
 		CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
 	}
 
-	[CompilerGenerated]
-	private static string smethod_2(CAMShapeTool camshapeTool_0)
-	{
-		return camshapeTool_0.UniqueID;
-	}
 }

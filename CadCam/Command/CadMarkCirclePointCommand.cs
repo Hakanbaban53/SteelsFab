@@ -174,29 +174,9 @@ public class CadMarkCirclePointCommand : CadMarkingCommand
 	}
 
 	[CompilerGenerated]
-	private static bool smethod_1(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.ObjectType == CommonEnums.eShape.Circle)
-		{
-			return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking;
-		}
-		return false;
-	}
-
-	[CompilerGenerated]
 	private bool method_0(CircleTool circleTool_0)
 	{
 		return IsSmallerThan(circleTool_0.CircleParam.Radius * 2.0, MarkingCommandArgs.SelectedMarkingValue);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_2(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.ObjectType == CommonEnums.eShape.Circle)
-		{
-			return idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Marking;
-		}
-		return false;
 	}
 
 	[CompilerGenerated]
@@ -205,25 +185,4 @@ public class CadMarkCirclePointCommand : CadMarkingCommand
 		return IsSmallerThan(circleTool_0.CircleParam.Radius * 2.0, MarkingCommandArgs.SelectedMarkingValue);
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_3(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.IsMarkingCommandApplied)
-		{
-			return idrawObject_0.ObjectType != CommonEnums.eShape.Circle;
-		}
-		return false;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_4(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Point;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_5(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Line;
-	}
 }

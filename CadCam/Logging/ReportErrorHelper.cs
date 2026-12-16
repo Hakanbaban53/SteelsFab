@@ -108,21 +108,4 @@ public static class ReportErrorHelper
 		return text;
 	}
 
-	[CompilerGenerated]
-	private static string smethod_2(NestingShape nestingShape_0)
-	{
-		return nestingShape_0.ShapeFilePath;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_3(string string_0)
-	{
-		return File.Exists(string_0);
-	}
-
-	[CompilerGenerated]
-	private static void smethod_4(string string_0)
-	{
-		File.Delete(string_0);
-	}
 }

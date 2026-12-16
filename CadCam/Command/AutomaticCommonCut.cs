@@ -154,15 +154,4 @@ public class AutomaticCommonCut : BaseCommand
 		return new Tuple<CAMShapeTool, List<CommonCutType>>(cAMShapeTool, list_1);
 	}
 
-	[CompilerGenerated]
-	private static double smethod_0(CAMShapeTool camshapeTool_2)
-	{
-		return camshapeTool_2.CAMShapeParam.CommonCutObjects.Sum((IDrawObject idrawObject_0) => PolylineHelper.GetLength((idrawObject_0 as PolyLineTool).PolyLineParam.Points));
-	}
-
-	[CompilerGenerated]
-	private static double smethod_1(IDrawObject idrawObject_0)
-	{
-		return PolylineHelper.GetLength((idrawObject_0 as PolyLineTool).PolyLineParam.Points);
-	}
 }

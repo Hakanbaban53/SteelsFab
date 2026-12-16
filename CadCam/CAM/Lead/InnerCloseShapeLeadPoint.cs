@@ -984,21 +984,4 @@ public class InnerCloseShapeLeadPoint : CloseShapeLeadPoint
 		}
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_31(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Marking;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_32(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Marking;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_33(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Line;
-	}
 }

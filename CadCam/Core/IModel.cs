@@ -420,9 +420,4 @@ public abstract class IModel
 
 	public abstract void UpdateAllLayerGeometries();
 
-	[CompilerGenerated]
-	private static void smethod_0(ICanvasLayer icanvasLayer_9)
-	{
-		icanvasLayer_9.DeleteAll();
-	}
 }

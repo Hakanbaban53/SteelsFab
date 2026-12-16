@@ -845,37 +845,4 @@ public class TemporaryTrackSnapPointHelper
 		return false;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_20(TemporaryTrackPointData temporaryTrackPointData_0)
-	{
-		return temporaryTrackPointData_0.TrackObject.IsMouseHover;
-	}
-
-	[CompilerGenerated]
-	private static UnitPoint smethod_21(TemporaryTrackPointData temporaryTrackPointData_0)
-	{
-		return temporaryTrackPointData_0.PointOnTrackObject;
-	}
-
-	[CompilerGenerated]
-	private static UnitPoint smethod_22(TemporaryTrackPointData temporaryTrackPointData_0)
-	{
-		return temporaryTrackPointData_0.PointOnTrackObject;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_23(UnitPoint unitPoint_0)
-	{
-		if (!(unitPoint_0 == UnitPoint.Empty))
-		{
-			return unitPoint_0 == UnitPoint.Null;
-		}
-		return true;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_24(ISnapPoint isnapPoint_0)
-	{
-		return isnapPoint_0.Type == CommonEnums.SnapPointType.ExtensionSnapPoint;
-	}
 }

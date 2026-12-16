@@ -398,9 +398,4 @@ public class ModifyLeadWithDialogBoxOnCanvasCommand : BaseCommand
 		method_2();
 	}
 
-	[CompilerGenerated]
-	private bool method_5(CAMShapeTool camshapeTool_0)
-	{
-		return camshapeTool_0.UniqueID != leadPoint_0.CamShape.UniqueID;
-	}
 }

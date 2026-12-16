@@ -773,21 +773,4 @@ public class OneBlastingHelper
 		return false;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_17(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_18(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_19(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ShapeParam.IsGeneratedObject();
-	}
 }

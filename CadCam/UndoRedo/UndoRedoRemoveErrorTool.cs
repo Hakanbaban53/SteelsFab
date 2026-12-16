@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo;
@@ -71,9 +70,4 @@ public class UndoRedoRemoveErrorTool : IUndoRedoBase
 		return true;
 	}
 
-	[CompilerGenerated]
-	private static void smethod_0(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.IsSelected = false;
-	}
 }

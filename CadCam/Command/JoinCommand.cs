@@ -121,15 +121,4 @@ public class JoinCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private static IDrawObject smethod_0(JoinTool joinTool_0)
-	{
-		return joinTool_0;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_1(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.IsSelected;
-	}
 }

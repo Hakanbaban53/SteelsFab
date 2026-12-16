@@ -1466,9 +1466,4 @@ public class BevelLeadPoint : LeadPoint
 		return list;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_24(IDrawObject idrawObject_0)
-	{
-		return !LeadHelper.HasMicroJoint(idrawObject_0);
-	}
 }

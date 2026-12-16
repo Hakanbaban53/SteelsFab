@@ -319,30 +319,4 @@ public class EssiCloseShape
 		return true;
 	}
 
-	[CompilerGenerated]
-	private static double smethod_0(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.GetNetArea();
-	}
-
-	[CompilerGenerated]
-	private static double smethod_1(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.GetNetArea();
-	}
-
-	[CompilerGenerated]
-	private static double smethod_2(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.GetNetArea();
-	}
-
-	[CompilerGenerated]
-	private static void smethod_3(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.CommoncutIgnore)
-		{
-			idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
-		}
-	}
 }

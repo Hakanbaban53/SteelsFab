@@ -1514,27 +1514,4 @@ public class ToolPath : Collection<LeadPoint>
 		}
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_2(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_3(MicroJointLeadPoint microJointLeadPoint_0)
-	{
-		return microJointLeadPoint_0.DrawObjects.Any((IDrawObject idrawObject_0) => idrawObject_0.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel);
-	}
-
-	[CompilerGenerated]
-	private static IEnumerable<IDrawObject> smethod_4(MicroJointLeadPoint microJointLeadPoint_0)
-	{
-		return microJointLeadPoint_0.DrawObjects;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_5(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel;
-	}
 }

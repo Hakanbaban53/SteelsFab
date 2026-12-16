@@ -630,12 +630,6 @@ public class CorrectContourCommand : BaseCommand
 	}
 
 	[CompilerGenerated]
-	private void method_2()
-	{
-		method_1();
-	}
-
-	[CompilerGenerated]
 	private void method_3()
 	{
 		method_1(CurrentCanvas.DataModel.SelectedObjects.ToList());
@@ -647,57 +641,4 @@ public class CorrectContourCommand : BaseCommand
 		method_0();
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_13(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.ObjectType != CommonEnums.eShape.Text && idrawObject_0.ObjectType != CommonEnums.eShape.Insert && idrawObject_0.ObjectType != CommonEnums.eShape.Dimension && idrawObject_0.ObjectType != CommonEnums.eShape.MText && idrawObject_0.ObjectType != CommonEnums.eShape.ErrorTool && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Marking)
-		{
-			return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape;
-		}
-		return true;
-	}
-
-	[CompilerGenerated]
-	private void method_5()
-	{
-		DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("CORRECT_CONTOUR_FAIL"), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-	}
-
-	[CompilerGenerated]
-	private static IDrawObject smethod_14(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_15(KeyValuePair<IDrawObject, double> keyValuePair_0)
-	{
-		return keyValuePair_0.Value;
-	}
-
-	[CompilerGenerated]
-	private static IDrawObject smethod_16(KeyValuePair<IDrawObject, double> keyValuePair_0)
-	{
-		return keyValuePair_0.Key;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_17(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.ObjectType != CommonEnums.eShape.Text && idrawObject_0.ObjectType != CommonEnums.eShape.Insert && idrawObject_0.ObjectType != CommonEnums.eShape.Dimension && idrawObject_0.ObjectType != CommonEnums.eShape.ErrorTool)
-		{
-			return idrawObject_0.ObjectType == CommonEnums.eShape.MText;
-		}
-		return true;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_18(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.ObjectType != CommonEnums.eShape.Text && idrawObject_0.ObjectType != CommonEnums.eShape.Insert && idrawObject_0.ObjectType != CommonEnums.eShape.Dimension && idrawObject_0.ObjectType != CommonEnums.eShape.MText)
-		{
-			return idrawObject_0.ObjectType == CommonEnums.eShape.ErrorTool;
-		}
-		return true;
-	}
 }

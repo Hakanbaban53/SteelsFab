@@ -841,39 +841,4 @@ public class PartPanelHelper
 		return list_0;
 	}
 
-	[CompilerGenerated]
-	private static object smethod_0(CAMShapeTool camshapeTool_0)
-	{
-		return camshapeTool_0.Data;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_1(CAMShapeTool camshapeTool_0)
-	{
-		return !string.IsNullOrEmpty(camshapeTool_0.Data as string);
-	}
-
-	[CompilerGenerated]
-	private static string smethod_2(CAMShapeTool camshapeTool_0)
-	{
-		return camshapeTool_0.Data as string;
-	}
-
-	[CompilerGenerated]
-	private static string smethod_3(string string_0)
-	{
-		return string_0;
-	}
-
-	[CompilerGenerated]
-	private static IPartInfo smethod_4(IPartInfo ipartInfo_0)
-	{
-		return ipartInfo_0.Clone() as IPartInfo;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_5(IPartInfo ipartInfo_0)
-	{
-		return ipartInfo_0 is ConnectedPartInfo;
-	}
 }

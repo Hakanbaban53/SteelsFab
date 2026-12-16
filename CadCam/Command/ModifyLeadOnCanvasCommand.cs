@@ -2752,39 +2752,4 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_1(AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0)
-	{
-		return autoOrderedCommonCutCloseShapeLeadPoint_0.IsSliceCut;
-	}
-
-	[CompilerGenerated]
-	private static int smethod_2(AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0)
-	{
-		return autoOrderedCommonCutCloseShapeLeadPoint_0.CamShape.CommoncutGroupId;
-	}
-
-	[CompilerGenerated]
-	private static List<AutoOrderedCommonCutCloseShapeLeadPoint> smethod_3(IGrouping<int, AutoOrderedCommonCutCloseShapeLeadPoint> igrouping_0)
-	{
-		return igrouping_0.ToList();
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_4(AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0)
-	{
-		return autoOrderedCommonCutCloseShapeLeadPoint_0.IsSliceCut;
-	}
-
-	[CompilerGenerated]
-	private static int smethod_5(AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0)
-	{
-		return autoOrderedCommonCutCloseShapeLeadPoint_0.CamShape.CommoncutGroupId;
-	}
-
-	[CompilerGenerated]
-	private static List<AutoOrderedCommonCutCloseShapeLeadPoint> smethod_6(IGrouping<int, AutoOrderedCommonCutCloseShapeLeadPoint> igrouping_0)
-	{
-		return igrouping_0.ToList();
-	}
 }

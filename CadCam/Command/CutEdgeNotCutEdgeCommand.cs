@@ -568,31 +568,4 @@ public class CutEdgeNotCutEdgeCommand : BaseCommand
 		return true;
 	}
 
-	[CompilerGenerated]
-	private static void smethod_0(CAMShapeTool camshapeTool_0)
-	{
-		camshapeTool_0.InvalidateOverlayGeometry();
-	}
-
-	[CompilerGenerated]
-	private static void smethod_1(CAMShapeTool camshapeTool_0)
-	{
-		camshapeTool_0.InvalidateOverlayGeometry();
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_2(LineTool lineTool_1)
-	{
-		if (lineTool_1.OperationMode.Mode != CommonEnums.eOperationMode.CommoncutIgnore)
-		{
-			return lineTool_1.OperationMode.Mode == CommonEnums.eOperationMode.CommonCutConsider;
-		}
-		return true;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_3(CAMShapeTool camshapeTool_0)
-	{
-		camshapeTool_0.InvalidateOverlayGeometry();
-	}
 }

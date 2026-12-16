@@ -1072,21 +1072,4 @@ public class DimensionUpdateHelper
 		return icanvasLayer_0.Objects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Dimension).Count() > 0;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_9(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Dimension;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_10(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Dimension;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_11(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Dimension;
-	}
 }

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
@@ -222,15 +221,4 @@ public class ConsumableCostHelper
 		return int.Parse(text);
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_1(LeadPoint leadPoint_0)
-	{
-		return leadPoint_0.OperationMode == CommonEnums.eOperationMode.Marking;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_2(LeadPoint leadPoint_0)
-	{
-		return leadPoint_0.OperationMode == CommonEnums.eOperationMode.Marking;
-	}
 }

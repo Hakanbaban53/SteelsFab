@@ -259,9 +259,4 @@ internal class Class822
 		return list;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_7(List<IDrawObject> list_0)
-	{
-		return list_0.IsNullOrEmpty();
-	}
 }

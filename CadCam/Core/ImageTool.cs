@@ -7,7 +7,6 @@ using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CommonResources;
-using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
 using DXFLibrary;
 using ProtoBuf;
@@ -321,30 +320,6 @@ public class ImageTool : IDrawObject
                 Display.DrawSnapPoint(target, snapPoints[i]);
 			}
 		}
-	}
-
-	[CompilerGenerated]
-	private static double smethod_0(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.XWhole;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_1(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.YWhole;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_2(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.XWhole;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_3(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.YWhole;
 	}
 
 }

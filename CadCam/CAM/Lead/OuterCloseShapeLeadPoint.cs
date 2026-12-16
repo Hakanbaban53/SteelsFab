@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
@@ -2032,77 +2031,4 @@ public class OuterCloseShapeLeadPoint : CloseShapeLeadPoint
 		}
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_50(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_51(IDrawObject idrawObject_0)
-	{
-		return !LeadHelper.HasMicroJoint(idrawObject_0);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_52(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_53(IDrawObject idrawObject_0)
-	{
-		return LeadHelper.HasMicroJoint(idrawObject_0);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_54(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop;
-	}
-
-	[CompilerGenerated]
-	private static IDrawObject smethod_55(IDrawObject idrawObject_0)
-	{
-		IDrawObject drawObject = idrawObject_0.Clone();
-		drawObject.Id = idrawObject_0.Id;
-		return drawObject;
-	}
-
-	[CompilerGenerated]
-	private static IDrawObject smethod_56(IDrawObject idrawObject_0)
-	{
-		IDrawObject drawObject = idrawObject_0.Clone();
-		drawObject.Id = idrawObject_0.Id;
-		return drawObject;
-	}
-
-	[CompilerGenerated]
-	private static IDrawObject smethod_57(IDrawObject idrawObject_0)
-	{
-		IDrawObject drawObject = idrawObject_0.Clone();
-		drawObject.Id = idrawObject_0.Id;
-		return drawObject;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_58(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.ShapeParam.Bevel != null)
-		{
-			return GetTransitType(idrawObject_0) == BevelCuttingType.Top;
-		}
-		return false;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_59(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.ShapeParam.Bevel != null)
-		{
-			return GetTransitType(idrawObject_0) == BevelCuttingType.Bottom;
-		}
-		return false;
-	}
 }

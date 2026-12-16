@@ -779,21 +779,4 @@ public class RemnantCommand : BaseCommand
 		CurrentCanvas.SetStatusBarMessage(empty, string_);
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_0(LeadPoint leadPoint_0)
-	{
-		return leadPoint_0 is RemnantLeadPoint;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_1(RemnantTool remnantTool_0)
-	{
-		return !remnantTool_0.IsValidRemnant;
-	}
-
-	[CompilerGenerated]
-	private void method_13(RemnantTool remnantTool_0)
-	{
-		camCanvas.AddRemnant(remnantTool_0, bool_12: true);
-	}
 }

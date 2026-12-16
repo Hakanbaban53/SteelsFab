@@ -192,15 +192,4 @@ public class StockUsedPortionInfo : ICloneable
 		return stockUsedPortionInfo;
 	}
 
-	[CompilerGenerated]
-	private static IDrawObject smethod_0(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Clone();
-	}
-
-	[CompilerGenerated]
-	private static UnitPoint smethod_1(UnitPoint unitPoint_0)
-	{
-		return new UnitPoint(unitPoint_0);
-	}
 }

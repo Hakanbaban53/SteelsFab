@@ -55,9 +55,4 @@ public class NestingAlgorithmHelper
 		return null;
 	}
 
-	[CompilerGenerated]
-	private static IEnumerable<Type> smethod_0(Assembly assembly_0)
-	{
-		return assembly_0.GetTypes();
-	}
 }

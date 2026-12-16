@@ -4899,15 +4899,4 @@ public class GenerateESSICommand : BaseCommand
 		return true;
 	}
 
-	[CompilerGenerated]
-	private void method_16(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0)
-	{
-		wpfcamCanvas_0.ClearAll();
-		wpfcamCanvas_0.DataModel.ActiveLayer.AddObject(sheetInfo_0.ActiveLayer.Objects.ToList());
-		wpfcamCanvas_0.DataModel.InformerLayer.AddObject(sheetInfo_0.InformerLayer.Objects.ToList());
-		wpfcamCanvas_0.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
-		wpfcamCanvas_0.ToolPath = sheetInfo_0.ToolPath;
-		wpfcamCanvas_0.LoadRemnantFromSheetInfo(sheetInfo_0);
-		camCanvas.RebuildCanvasGeometry();
-	}
 }

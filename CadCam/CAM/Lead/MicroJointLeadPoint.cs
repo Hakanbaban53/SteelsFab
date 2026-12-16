@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
@@ -866,45 +865,4 @@ public class MicroJointLeadPoint : LeadPoint
 		return false;
 	}
 
-	[CompilerGenerated]
-	private static IDrawObject smethod_34(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Clone();
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_35(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_36(IDrawObject idrawObject_0)
-	{
-		return !LeadHelper.HasMicroJoint(idrawObject_0);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_37(IDrawObject idrawObject_0)
-	{
-		return !LeadHelper.HasMicroJoint(idrawObject_0);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_38(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_39(IDrawObject idrawObject_0)
-	{
-		return !LeadHelper.HasMicroJoint(idrawObject_0);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_40(IDrawObject idrawObject_0)
-	{
-		return !LeadHelper.HasMicroJoint(idrawObject_0);
-	}
 }

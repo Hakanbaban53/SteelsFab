@@ -579,27 +579,4 @@ public class OpenFileCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private static string smethod_1(string string_0, string string_1)
-	{
-		return string_0 + "|" + string_1;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_2(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Dimension;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_3(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType != CommonEnums.eShape.Dimension;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_4(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Dimension;
-	}
 }

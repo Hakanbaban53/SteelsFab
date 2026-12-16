@@ -1780,9 +1780,4 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 		return flag;
 	}
 
-	[CompilerGenerated]
-	private static IDrawObject smethod_26(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Clone();
-	}
 }

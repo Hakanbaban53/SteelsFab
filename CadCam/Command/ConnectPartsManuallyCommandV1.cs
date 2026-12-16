@@ -896,15 +896,4 @@ public class ConnectPartsManuallyCommandV1 : BaseCommand
 		return list_0;
 	}
 
-	[CompilerGenerated]
-	private double method_13(UnitPoint unitPoint_4)
-	{
-		return PointHelper.Distance(PointOnShape1.XWhole, PointOnShape1.YWhole, unitPoint_4.XWhole, unitPoint_4.YWhole, bool_0: false);
-	}
-
-	[CompilerGenerated]
-	private double method_14(Class923 class923_0)
-	{
-		return PointHelper.Distance(PointOnShape1.XWhole, PointOnShape1.YWhole, class923_0.unitPoint_0.XWhole, class923_0.unitPoint_0.YWhole, bool_0: true);
-	}
 }

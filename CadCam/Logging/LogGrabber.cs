@@ -39,21 +39,4 @@ public class LogGrabber
 			select fileInfo_0.FullName).ToArray();
 	}
 
-	[CompilerGenerated]
-	private static FileInfo smethod_1(string string_0)
-	{
-		return new FileInfo(string_0);
-	}
-
-	[CompilerGenerated]
-	private static DateTime smethod_2(FileInfo fileInfo_0)
-	{
-		return fileInfo_0.CreationTime;
-	}
-
-	[CompilerGenerated]
-	private static string smethod_3(FileInfo fileInfo_0)
-	{
-		return fileInfo_0.FullName;
-	}
 }

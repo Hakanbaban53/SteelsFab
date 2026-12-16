@@ -109,9 +109,4 @@ public class DeletePartConnectionAllCommand_Old : BaseCommand
 		});
 	}
 
-	[CompilerGenerated]
-	private static void smethod_0(CAMShapeTool camshapeTool_0)
-	{
-		camshapeTool_0.IsSelected = false;
-	}
 }

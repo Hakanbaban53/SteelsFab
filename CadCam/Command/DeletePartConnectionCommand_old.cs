@@ -579,39 +579,4 @@ public class DeletePartConnectionCommand_old : BaseCommand
 		return null;
 	}
 
-	[CompilerGenerated]
-	private static void smethod_0(CAMShapeTool camshapeTool_0)
-	{
-		camshapeTool_0.UpdateMeasurementsAndLocation();
-	}
-
-	[CompilerGenerated]
-	private static void smethod_1(CAMShapeTool camshapeTool_0)
-	{
-		camshapeTool_0.UpdateMeasurementsAndLocation();
-	}
-
-	[CompilerGenerated]
-	private static void smethod_2(CAMShapeTool camshapeTool_0)
-	{
-		camshapeTool_0.IsSelected = false;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_3(CAMShapeTool camshapeTool_0)
-	{
-		camshapeTool_0.UpdateMeasurementsAndLocation();
-	}
-
-	[CompilerGenerated]
-	private static void smethod_4(CAMShapeTool camshapeTool_0)
-	{
-		camshapeTool_0.UpdateMeasurementsAndLocation();
-	}
-
-	[CompilerGenerated]
-	private static void smethod_5(CAMShapeTool camshapeTool_0)
-	{
-		camshapeTool_0.IsSelected = false;
-	}
 }

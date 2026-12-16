@@ -112,13 +112,4 @@ public class UndoRedoRotateSingle : IUndoRedoBase
 		return _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID);
 	}
 
-	[CompilerGenerated]
-	private bool method_2(IDrawObject idrawObject_0)
-	{
-		if (!(idrawObject_0 is CAMShapeTool))
-		{
-			return _shapeId.Contains(idrawObject_0.Id);
-		}
-		return _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID);
-	}
 }

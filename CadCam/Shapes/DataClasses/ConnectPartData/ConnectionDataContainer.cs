@@ -223,15 +223,4 @@ public class ConnectionDataContainer : IShapeMovement
 		return connectionDataContainer_0;
 	}
 
-	[CompilerGenerated]
-	private static CAMShapeTool smethod_0(CAMShapeTool camshapeTool_0)
-	{
-		return camshapeTool_0.Clone() as CAMShapeTool;
-	}
-
-	[CompilerGenerated]
-	private static ConnectionData smethod_1(ConnectionData connectionData_0)
-	{
-		return connectionData_0.Clone();
-	}
 }

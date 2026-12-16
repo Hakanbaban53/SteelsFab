@@ -79,12 +79,6 @@ public class UndoRedoNodeMove : IUndoRedoBase
 	}
 
 	[CompilerGenerated]
-	private bool method_2(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Id.Equals(_shapeId);
-	}
-
-	[CompilerGenerated]
 	private bool method_3(IDrawObject idrawObject_0)
 	{
 		return idrawObject_0.Id.Equals(_shapeId);

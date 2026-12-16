@@ -33,27 +33,4 @@ public class NestingShapesOrderManager
 			select camshapeTool_0).ToList();
 	}
 
-	[CompilerGenerated]
-	private static double smethod_0(NestingShapeGroup nestingShapeGroup_0)
-	{
-		return nestingShapeGroup_0.Shapes[0].BoundingBox.Width * nestingShapeGroup_0.Shapes[0].BoundingBox.Height;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_1(NestingShapeGroup nestingShapeGroup_0)
-	{
-		return nestingShapeGroup_0.Shapes[0].CAMShapeParam.ClosedShapeOuterLayer.Area();
-	}
-
-	[CompilerGenerated]
-	private static double smethod_2(CAMShapeTool camshapeTool_0)
-	{
-		return camshapeTool_0.BoundingBox.Width * camshapeTool_0.BoundingBox.Height;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_3(CAMShapeTool camshapeTool_0)
-	{
-		return camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.Area();
-	}
 }

@@ -3745,9 +3745,4 @@ public class ConnectPartsManuallyCommand : BaseCommand
 		return PointHelper.Distance(PointOnShape1.XWhole, PointOnShape1.YWhole, unitPoint_5.XWhole, unitPoint_5.YWhole, bool_0: false);
 	}
 
-	[CompilerGenerated]
-	private double method_32(Class1943 class1943_0)
-	{
-		return PointHelper.Distance(PointOnShape1.XWhole, PointOnShape1.YWhole, class1943_0.unitPoint_0.XWhole, class1943_0.unitPoint_0.YWhole, bool_0: true);
-	}
 }

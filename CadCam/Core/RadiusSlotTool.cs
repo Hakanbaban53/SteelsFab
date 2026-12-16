@@ -318,27 +318,4 @@ public class RadiusSlotTool : IDrawObject
 		throw new NotImplementedException();
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_0(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Line;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_1(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Arc;
-	}
-
-	[CompilerGenerated]
-	private static UnitPoint[] smethod_2(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.GetPolylinePoints(isAllPoints: true);
-	}
-
-	[CompilerGenerated]
-	private static Entity smethod_3(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.GetDXFEntity();
-	}
 }

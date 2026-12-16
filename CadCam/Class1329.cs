@@ -273,33 +273,4 @@ internal class Class1329
 		return null;
 	}
 
-	[CompilerGenerated]
-	private static CloseShapeTool smethod_12(Class1335 class1335_0)
-	{
-		return class1335_0.CloseShapeTool_0;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_13(Class1335 class1335_0)
-	{
-		return class1335_0.CloseShapeTool_0.BoundingBox.Area();
-	}
-
-	[CompilerGenerated]
-	private static CloseShapeTool smethod_14(Class1335 class1335_0)
-	{
-		return class1335_0.CloseShapeTool_0;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_15(Class1336 class1336_0)
-	{
-		return class1336_0.CAMShapeTool_0.BoundingBox.Area();
-	}
-
-	[CompilerGenerated]
-	private static CAMShapeTool smethod_16(Class1336 class1336_0)
-	{
-		return class1336_0.CAMShapeTool_0;
-	}
 }

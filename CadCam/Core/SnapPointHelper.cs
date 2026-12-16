@@ -991,9 +991,4 @@ public class SnapPointHelper
 		return list_0;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_43(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0 == UnitPoint.Empty;
-	}
 }

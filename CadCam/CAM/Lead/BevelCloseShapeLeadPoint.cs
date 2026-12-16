@@ -808,9 +808,4 @@ public class BevelCloseShapeLeadPoint : LeadPoint
 		return BevelLeadPoints.Any((BevelLeadPoint bevelLeadPoint_0) => bevelLeadPoint_0.IsPointOnLeadPointDrawingObjects(point, halfLineWidth));
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_26(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting;
-	}
 }

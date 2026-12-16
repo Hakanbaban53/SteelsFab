@@ -253,35 +253,4 @@ public class DetectErrorCommand : ErrorBaseCommand
 		CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 	}
 
-	[CompilerGenerated]
-	private void method_42()
-	{
-		method_40();
-		CurrentCanvas.Dispatcher.EnsureUIThread(() =>
-		{
-			_BusyIndicator.IsBusy = false;
-			CurrentCanvas.DoInvalidate();
-			CurrentCanvas.SetCommand(new SelectCommand());
-		});
-	}
-
-	[CompilerGenerated]
-	private void method_43()
-	{
-		_BusyIndicator.IsBusy = false;
-		CurrentCanvas.DoInvalidate();
-		CurrentCanvas.SetCommand(new SelectCommand());
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_4(IDrawObject idrawObject_0)
-	{
-		return !idrawObject_0.IsSelected;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_5(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.IsSelected;
-	}
 }

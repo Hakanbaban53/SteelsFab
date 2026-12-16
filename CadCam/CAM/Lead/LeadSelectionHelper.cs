@@ -1229,9 +1229,4 @@ public class LeadSelectionHelper
 		return flag;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_31(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint;
-	}
 }

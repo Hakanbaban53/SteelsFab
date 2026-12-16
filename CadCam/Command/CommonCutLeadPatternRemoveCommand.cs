@@ -449,43 +449,4 @@ public class CommonCutLeadPatternRemoveCommand : BaseCommand
 		return true;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_0(IDrawObject idrawObject_0)
-	{
-		return (idrawObject_0 as CAMShapeTool).CommoncutGroupId == CommonConstants.DefaultCommonCutGroupId;
-	}
-
-	[CompilerGenerated]
-	private static int smethod_1(IDrawObject idrawObject_0)
-	{
-		return (idrawObject_0 as CAMShapeTool).CommoncutGroupId;
-	}
-
-	[CompilerGenerated]
-	private bool method_9(CommonCutLeadPatternSelectionHelper.CommonCutLeadDetail commonCutLeadDetail_1)
-	{
-		return commonCutLeadDetail_1.CommonCutGroupId == mCommonCutShape.First().CommoncutGroupId;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_2(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.CommonCutConsider && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.CommoncutIgnore)
-		{
-			return true;
-		}
-		return idrawObject_0.ShapeParam.IsGenerated;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_3(CloseShapeTool closeShapeTool_1)
-	{
-		return closeShapeTool_1.BoundingArea;
-	}
-
-	[CompilerGenerated]
-	private bool method_10(CommonCutLeadPatternSelectionHelper.CommonCutLeadDetail commonCutLeadDetail_1)
-	{
-		return commonCutLeadDetail_1.CommonCutGroupId == mCommonCutLeadDetail.CommonCutGroupId;
-	}
 }

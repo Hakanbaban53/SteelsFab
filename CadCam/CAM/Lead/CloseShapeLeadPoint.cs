@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
@@ -1580,9 +1579,4 @@ public abstract class CloseShapeLeadPoint : LeadPoint
 		return false;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_27(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop;
-	}
 }

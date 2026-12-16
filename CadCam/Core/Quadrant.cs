@@ -381,9 +381,4 @@ public class Quadrant
 		return $"Q-{quadrant_1.ToString()}-L{int_2}";
 	}
 
-	[CompilerGenerated]
-	private static int smethod_0(Quadrant quadrant_1)
-	{
-		return quadrant_1.TotalDistributedDrawingObjects;
-	}
 }

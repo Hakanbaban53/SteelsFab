@@ -275,21 +275,4 @@ public class MirrorCadCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_0(IDrawObject idrawObject_0)
-	{
-		return string.IsNullOrEmpty(idrawObject_0.MarkingGroupId);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_1(IDrawObject idrawObject_0)
-	{
-		return !string.IsNullOrEmpty(idrawObject_0.MarkingGroupId);
-	}
-
-	[CompilerGenerated]
-	private static string smethod_2(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.MarkingGroupId;
-	}
 }

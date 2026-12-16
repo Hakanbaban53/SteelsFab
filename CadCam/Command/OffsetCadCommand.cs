@@ -614,32 +614,9 @@ public class OffsetCadCommand : BaseCommand
 	}
 
 	[CompilerGenerated]
-	private static Class2615<OffsetCadParameter.OffsetData, IDrawObject> smethod_12(OffsetCadParameter.OffsetData offsetData_0)
-	{
-		return new Class2615<OffsetCadParameter.OffsetData, IDrawObject>(offsetData_0, offsetData_0.DrawingObject);
-	}
-
-	[CompilerGenerated]
 	private IDrawObject method_3(Class2615<OffsetCadParameter.OffsetData, IDrawObject> class2615_0)
 	{
 		return smethod_0(class2615_0.drawObj, class2615_0.offsetLine.OffsetBy, class2615_0.offsetLine.OffsetSide, CurrentCanvas);
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_13(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0 != null;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_14(UnitPoint unitPoint_1)
-	{
-		return unitPoint_1.XWhole;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_15(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.IsSelected = true;
-	}
 }

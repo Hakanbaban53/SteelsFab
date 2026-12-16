@@ -71,9 +71,4 @@ public abstract class BaseInputParam<T> : INotifyPropertyChanged
 		}
 	}
 
-	[CompilerGenerated]
-	private static string smethod_0(PropertyInfo propertyInfo_0)
-	{
-		return propertyInfo_0.Name;
-	}
 }

@@ -785,15 +785,4 @@ public class UndoRedoAddMarkingOption : IUndoRedoBase
 		return closeShapeTool_0.CloseShapeParam.MarkingMappingShapes != null;
 	}
 
-	[CompilerGenerated]
-	private static CloseShapeTool smethod_1(MappedData mappedData_0)
-	{
-		return mappedData_0.MarkedCloseShape;
-	}
-
-	[CompilerGenerated]
-	private static CloseShapeTool smethod_2(MappedData mappedData_0)
-	{
-		return mappedData_0.MarkedCloseShape;
-	}
 }

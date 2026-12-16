@@ -1376,21 +1376,4 @@ public class DrawCommand : BaseCommand
 		CurrentCanvas.DoInvalidate();
 	}
 
-	[CompilerGenerated]
-	private static void smethod_0(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.IsSelected = false;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_1(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.IsSelected = false;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_2(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.IsSelected = false;
-	}
 }

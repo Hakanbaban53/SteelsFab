@@ -254,21 +254,4 @@ public class MaterialTypeDataProvider
 		GetMaterialTypeDataProvider();
 	}
 
-	[CompilerGenerated]
-	private static long smethod_2(MaterialDataSet.MaterialThicknessRow materialThicknessRow_0)
-	{
-		return materialThicknessRow_0.MaterialTypeId;
-	}
-
-	[CompilerGenerated]
-	private static string smethod_3(long long_0)
-	{
-		return long_0.ToString();
-	}
-
-	[CompilerGenerated]
-	private static string smethod_4(string string_0, string string_1)
-	{
-		return string_0 + "," + string_1;
-	}
 }

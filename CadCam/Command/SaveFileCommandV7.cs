@@ -423,27 +423,4 @@ public class SaveFileCommandV7 : BaseCommand
 		return result;
 	}
 
-	[CompilerGenerated]
-	private static string smethod_0(FileInfo fileInfo_0)
-	{
-		return fileInfo_0.Name;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_1(FileInfo fileInfo_0)
-	{
-		return Regex.IsMatch(Path.GetFileName(fileInfo_0.Name), "^[0-9]+");
-	}
-
-	[CompilerGenerated]
-	private static string smethod_2(FileInfo fileInfo_0)
-	{
-		return fileInfo_0.FullName;
-	}
-
-	[CompilerGenerated]
-	private static string smethod_3(string string_1)
-	{
-		return string_1;
-	}
 }

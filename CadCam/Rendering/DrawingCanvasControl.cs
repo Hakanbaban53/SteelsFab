@@ -3,7 +3,6 @@ using Vector2 = System.Numerics.Vector2;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using Avalonia;
@@ -13,7 +12,6 @@ using Avalonia.Threading;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
-using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.Rendering;
 
@@ -685,12 +683,4 @@ public class DrawingCanvasControl : UserControl
 		return result;
 	}
 
-	[CompilerGenerated]
-	private void method_2()
-	{
-		if (CurrentCanvas != null)
-		{
-			CanvasD2D.DoInvalidate();
-		}
-	}
 }

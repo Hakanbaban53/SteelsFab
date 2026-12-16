@@ -183,15 +183,4 @@ public class StockUsedSheetInfo : StockSheetInfo, ICloneable
 		return weight - num3;
 	}
 
-	[CompilerGenerated]
-	private static PolyLineTool smethod_0(List<UnitPoint> list_1)
-	{
-		return PolyLineTool.GetPolyLine(new PolyLineParameter(list_1.ToArray()));
-	}
-
-	[CompilerGenerated]
-	private static double smethod_1(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Area();
-	}
 }

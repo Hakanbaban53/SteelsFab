@@ -2531,15 +2531,4 @@ public class CollisionDetection
 		return manualNestingCollisionResult;
 	}
 
-	[CompilerGenerated]
-	private static double smethod_10(Edge edge_0)
-	{
-		return Math.Abs(edge_0.StartPoint.Y - edge_0.EndPoint.Y);
-	}
-
-	[CompilerGenerated]
-	private static double smethod_11(Edge edge_0)
-	{
-		return Math.Min(edge_0.StartPoint.Y, edge_0.EndPoint.Y);
-	}
 }

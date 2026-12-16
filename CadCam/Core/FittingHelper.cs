@@ -69,15 +69,4 @@ public class FittingHelper
 		return new Location(double_5, double_6);
 	}
 
-	[CompilerGenerated]
-	private static double smethod_0(RectangleF rectangleF_0)
-	{
-		return rectangleF_0.Left;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_1(RectangleF rectangleF_0)
-	{
-		return rectangleF_0.Bottom;
-	}
 }

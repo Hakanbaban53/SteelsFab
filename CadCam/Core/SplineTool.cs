@@ -273,33 +273,4 @@ public class SplineTool : IDrawObject
 		ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
 	}
 
-	[CompilerGenerated]
-	private static double smethod_4(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.XWhole;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_5(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.YWhole;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_6(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.XWhole;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_7(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.YWhole;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_8(float float_0)
-	{
-		return float_0;
-	}
 }

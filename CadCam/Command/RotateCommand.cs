@@ -741,21 +741,4 @@ public class RotateCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private static IDrawObject smethod_0(CAMShapeTool camshapeTool_0)
-	{
-		return camshapeTool_0.Clone();
-	}
-
-	[CompilerGenerated]
-	private static string smethod_1(CAMShapeTool camshapeTool_0)
-	{
-		return camshapeTool_0.UniqueID;
-	}
-
-	[CompilerGenerated]
-	private static string smethod_2(CAMShapeTool camshapeTool_0)
-	{
-		return camshapeTool_0.UniqueID;
-	}
 }

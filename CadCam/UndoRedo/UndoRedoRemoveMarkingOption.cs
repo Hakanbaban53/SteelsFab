@@ -812,21 +812,4 @@ public class UndoRedoRemoveMarkingOption : IUndoRedoBase
 		return mappedData_0.MarkedCloseShape;
 	}
 
-	[CompilerGenerated]
-	private static CloseShapeTool smethod_1(MappedData mappedData_0)
-	{
-		return mappedData_0.MarkedCloseShape;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_2(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.SetOperationMode(CommonEnums.eOperationMode.Cutting);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_3(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.CloseShapeParam.MarkingMappingShapes != null;
-	}
 }

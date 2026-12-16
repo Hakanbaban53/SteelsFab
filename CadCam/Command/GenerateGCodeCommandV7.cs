@@ -388,9 +388,4 @@ public class GenerateGCodeCommandV7 : GenerateFileBaseCommand
 		stringWriter_0.WriteLine(string_3);
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_1(LeadPoint leadPoint_0)
-	{
-		return leadPoint_0 is BevelLeadPoint;
-	}
 }

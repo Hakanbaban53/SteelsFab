@@ -317,21 +317,4 @@ public class DeleteMicroJointCommand : BaseCommand
 		camCanvas.DoInvalidate();
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_0(IDrawObject idrawObject_0)
-	{
-		return LeadHelper.HasMicroJoint(idrawObject_0);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_1(IDrawObject idrawObject_0)
-	{
-		return LeadHelper.HasMicroJoint(idrawObject_0);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_2(IDrawObject idrawObject_0)
-	{
-		return LeadHelper.HasMicroJoint(idrawObject_0);
-	}
 }

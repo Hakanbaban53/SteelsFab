@@ -84,9 +84,4 @@ public class ExplodeCommand : BaseCommand
 		return list;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_1(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.IsSelected;
-	}
 }

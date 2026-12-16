@@ -207,9 +207,4 @@ public class ManualToolPathCommand : BaseCommand
 		return result;
 	}
 
-	[CompilerGenerated]
-	private static CloseShapeTool smethod_0(CAMShapeTool camshapeTool_0)
-	{
-		return camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
-	}
 }

@@ -239,19 +239,4 @@ public class PropertyCommand : BaseCommand
 		ShowCommandStatus(CommandEnums.CommandStatusExtended.Select);
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_1(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0 is DimensionToolV7;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_2(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.ObjectType != CommonEnums.eShape.JoinTool)
-		{
-			return idrawObject_0.ObjectType != CommonEnums.eShape.PolyLine;
-		}
-		return false;
-	}
 }

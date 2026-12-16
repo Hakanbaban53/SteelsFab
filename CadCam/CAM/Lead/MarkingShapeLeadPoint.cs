@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
@@ -531,9 +530,4 @@ public class MarkingShapeLeadPoint : LeadPoint
 		DeleteLeadInLeadOutHelper.DeleteLeadIn(camCanvas.ToolPath, this);
 	}
 
-	[CompilerGenerated]
-	private static IDrawObject smethod_24(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Clone();
-	}
 }

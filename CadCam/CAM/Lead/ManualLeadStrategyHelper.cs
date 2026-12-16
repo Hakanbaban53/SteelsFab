@@ -1888,27 +1888,4 @@ public class ManualLeadStrategyHelper
 		}
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_15(IDrawObject idrawObject_0)
-	{
-		return !LeadHelper.HasMicroJoint(idrawObject_0);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_16(IDrawObject idrawObject_0)
-	{
-		return !LeadHelper.HasMicroJoint(idrawObject_0);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_17(IDrawObject idrawObject_0)
-	{
-		return !LeadHelper.HasMicroJoint(idrawObject_0);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_18(IDrawObject idrawObject_0)
-	{
-		return !LeadHelper.HasMicroJoint(idrawObject_0);
-	}
 }

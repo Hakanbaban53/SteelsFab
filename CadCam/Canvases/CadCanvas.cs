@@ -347,16 +347,4 @@ public class CadCanvas : CommonCanvas
 		return DirectXCanvas.GetViewPort();
 	}
 
-	[CompilerGenerated]
-	private bool method_49(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0 == NewDrawingObject;
-	}
-
-	[CompilerGenerated]
-	private bool method_50(ISnapPoint isnapPoint_2)
-	{
-		return isnapPoint_2.SnapPoint.EqualsInPrecision4(MousePoint);
-	}
-
 }

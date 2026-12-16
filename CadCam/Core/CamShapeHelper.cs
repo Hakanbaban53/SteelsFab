@@ -217,9 +217,4 @@ public class CamShapeHelper
 		return cAMShapeTool;
 	}
 
-	[CompilerGenerated]
-	private static double smethod_0(QuadrantDrawingObject quadrantDrawingObject_0)
-	{
-		return quadrantDrawingObject_0.CamShapeData.Area;
-	}
 }

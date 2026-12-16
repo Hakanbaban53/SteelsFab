@@ -871,27 +871,4 @@ public partial class UcPipeOptionDialog : UserControl, INotifyPropertyChanged
 			btnUpdate.Focus();
 	}
 
-	[CompilerGenerated]
-	private static CommonEnums.PipeOptionDialogTabs smethod_0(CommonEnums.PipeOptionDialogTabs pipeOptionDialogTabs_0)
-	{
-		return pipeOptionDialogTabs_0;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_1(KeyValuePair<int, string> keyValuePair_0)
-	{
-		return keyValuePair_0.Value.ToLower() == "PLASMA".ToLower();
-	}
-
-	[CompilerGenerated]
-	private static int smethod_2(KeyValuePair<int, string> keyValuePair_0)
-	{
-		return keyValuePair_0.Key;
-	}
-
-	[CompilerGenerated]
-	private static string smethod_3(KeyValuePair<int, string> keyValuePair_0)
-	{
-		return keyValuePair_0.Value;
-	}
 }

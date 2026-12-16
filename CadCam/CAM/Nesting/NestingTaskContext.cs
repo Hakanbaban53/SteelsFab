@@ -674,37 +674,4 @@ public class NestingTaskContext
 		method_11();
 	}
 
-	[CompilerGenerated]
-	private void method_13(Task task_1)
-	{
-		if (nestingCancellationHandler_0 != null)
-		{
-			nestingCancellationHandler_0();
-		}
-		if (nestingCompletionHandler_0 != null)
-		{
-			nestingCompletionHandler_0(NestingCompletedEventArg);
-		}
-		Dispose();
-	}
-
-	[CompilerGenerated]
-	private void method_14(Task task_1)
-	{
-		if (nestingExceptionHandler_0 != null)
-		{
-			nestingExceptionHandler_0(task_1.Exception);
-		}
-		Dispose();
-	}
-
-	[CompilerGenerated]
-	private void method_15(Task task_1)
-	{
-		if (nestingCompletionHandler_0 != null)
-		{
-			nestingCompletionHandler_0(NestingCompletedEventArg);
-		}
-		Dispose();
-	}
 }

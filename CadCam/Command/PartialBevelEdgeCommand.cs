@@ -814,41 +814,4 @@ public class PartialBevelEdgeCommand : BaseCommand
 		return true;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_0(KeyValuePair<IPartInfo, int> keyValuePair_0)
-	{
-		return keyValuePair_0.Key is ConnectedPartInfo;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_1(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ShapeParam.Bevel != null;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_2(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.ShapeParam.Bevel != null)
-		{
-			return idrawObject_0.ShapeParam.Bevel.OffsetBottomBevel;
-		}
-		return false;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_3(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.ShapeParam.Bevel != null)
-		{
-			return idrawObject_0.ShapeParam.Bevel.OffsetTopBevel;
-		}
-		return false;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_4(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ShapeParam.IsGeneratedObject();
-	}
 }

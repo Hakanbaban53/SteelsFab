@@ -1434,39 +1434,4 @@ public class TextCommandCAM : BaseCommand
 		return null;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_2(RemnantTool remnantTool_0)
-	{
-		return remnantTool_0.IsValidRemnant;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_3(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_4(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_5(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_6(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
-	}
-
-	[CompilerGenerated]
-	private static CanvasCommandHelper.PreparedDataShape smethod_7(CAMShapeTool camshapeTool_0)
-	{
-		return CanvasCommandHelper.PrepareSideData(camshapeTool_0);
-	}
 }

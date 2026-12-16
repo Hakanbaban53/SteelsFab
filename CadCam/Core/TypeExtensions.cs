@@ -585,37 +585,4 @@ public static partial class TypeExtensions
 		}
 	}
 
-	[CompilerGenerated]
-	private static T smethod_7<T>(T gparam_0)
-	{
-		return gparam_0;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_8(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.ObjectType != CommonEnums.eShape.Dimension && idrawObject_0.ObjectType != CommonEnums.eShape.Text && idrawObject_0.ObjectType != CommonEnums.eShape.MText && idrawObject_0.ObjectType != CommonEnums.eShape.Insert && idrawObject_0.ObjectType != CommonEnums.eShape.ErrorTool && idrawObject_0.ObjectType != CommonEnums.eShape.Remnant && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Marking)
-		{
-			return idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.OpenShape;
-		}
-		return false;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_9(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.ObjectType != CommonEnums.eShape.Dimension && idrawObject_0.ObjectType != CommonEnums.eShape.Text && idrawObject_0.ObjectType != CommonEnums.eShape.MText && idrawObject_0.ObjectType != CommonEnums.eShape.Insert && idrawObject_0.ObjectType != CommonEnums.eShape.ErrorTool && idrawObject_0.ObjectType != CommonEnums.eShape.Remnant && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Marking)
-		{
-			return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape;
-		}
-		return true;
-	}
-
-	[CompilerGenerated]
-	private static IDrawObject smethod_10(IDrawObject idrawObject_0)
-	{
-		IDrawObject drawObject = idrawObject_0.Clone();
-		drawObject.Id = idrawObject_0.Id;
-		return drawObject;
-	}
 }

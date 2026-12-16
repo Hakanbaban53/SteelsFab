@@ -366,12 +366,6 @@ public class DeletePartConnectionCommand : BaseCommand
 	}
 
 	[CompilerGenerated]
-	private static void smethod_0(CAMShapeTool camshapeTool_0)
-	{
-		camshapeTool_0.IsSelected = false;
-	}
-
-	[CompilerGenerated]
 	private IEnumerable<LineTool> method_8(ConnectionData connectionData_0)
 	{
 		return method_7(connectionData_0);

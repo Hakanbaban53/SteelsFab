@@ -254,73 +254,9 @@ public class CadMarkDrillingCommand : CadMarkingCommand
 	}
 
 	[CompilerGenerated]
-	private static bool smethod_1(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Circle;
-	}
-
-	[CompilerGenerated]
-	private bool method_2(CircleTool circleTool_0)
-	{
-		return IsSmallerThan(circleTool_0.CircleParam.Radius * 2.0, MarkingCommandArgs.SelectedMarkingValue);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_2(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.IsMarkingCommandApplied;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_3(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0.ObjectType == CommonEnums.eShape.Point)
-		{
-			return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking;
-		}
-		return false;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_4(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Circle;
-	}
-
-	[CompilerGenerated]
 	private bool method_3(CircleTool circleTool_0)
 	{
 		return IsSmallerThan(circleTool_0.CircleParam.Radius * 2.0, MarkingCommandArgs.SelectedMarkingValue);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_5(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.IsMarkingCommandApplied;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_6(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Point;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_7(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Line;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_8(CircleTool circleTool_0)
-	{
-		return circleTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_9(CircleTool circleTool_0)
-	{
-		return circleTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking;
 	}
 
 	[CompilerGenerated]

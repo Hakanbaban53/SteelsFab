@@ -95,21 +95,4 @@ public class OpenShapeHelper
 		return false;
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_1(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_2(CloseShapeTool closeShapeTool_0)
-	{
-		closeShapeTool_0.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_3(CloseShapeTool closeShapeTool_0)
-	{
-		closeShapeTool_0.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
-	}
 }

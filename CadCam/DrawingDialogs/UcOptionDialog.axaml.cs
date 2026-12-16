@@ -2695,15 +2695,4 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 	}
 
 
-	[CompilerGenerated]
-	private static CommonEnums.OptionDialogTabs smethod_1(CommonEnums.OptionDialogTabs optionDialogTabs_0)
-	{
-		return optionDialogTabs_0;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_2(CommonEnums.OptionDialogTabs optionDialogTabs_0)
-	{
-		return optionDialogTabs_0 == CommonEnums.OptionDialogTabs.All;
-	}
 }

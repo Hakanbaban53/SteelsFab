@@ -116,15 +116,4 @@ public class CCOMBBManager
 		return list;
 	}
 
-	[CompilerGenerated]
-	private static IDrawObject smethod_5(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Clone();
-	}
-
-	[CompilerGenerated]
-	private static IDrawObject smethod_6(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Clone();
-	}
 }

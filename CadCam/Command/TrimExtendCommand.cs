@@ -187,9 +187,4 @@ public class TrimExtendCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private static IDrawObject smethod_0(LineTool lineTool_1)
-	{
-		return lineTool_1.Clone();
-	}
 }

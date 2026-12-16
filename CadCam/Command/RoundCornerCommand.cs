@@ -577,9 +577,4 @@ public class RoundCornerCommand : BaseCommand
 		return LineHelper.FindApparentIntersectPoint(lineTool_1, line, bool_0: true, bool_1: true);
 	}
 
-	[CompilerGenerated]
-	private bool method_16(IDrawObject idrawObject_0)
-	{
-		return method_1(idrawObject_0);
-	}
 }

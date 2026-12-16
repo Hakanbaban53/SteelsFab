@@ -705,27 +705,4 @@ public class RotateCadCommand : BaseCommand
 		list_2 = new List<IDrawObject>();
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_0(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.IsRotateObject;
-	}
-
-	[CompilerGenerated]
-	private static IDrawObject smethod_1(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Clone();
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_2(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.IsRotateObject;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_3(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.IsRotateObject = false;
-	}
 }

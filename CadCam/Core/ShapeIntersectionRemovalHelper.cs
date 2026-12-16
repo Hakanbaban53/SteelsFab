@@ -2486,27 +2486,4 @@ public class ShapeIntersectionRemovalHelper
 		return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.NoIntersection);
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_7(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_8(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_9(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_10(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop;
-	}
 }

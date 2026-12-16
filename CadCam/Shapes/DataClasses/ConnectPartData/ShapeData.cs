@@ -140,9 +140,4 @@ public class ShapeData : IShapeMovement
 		return shapeData;
 	}
 
-	[CompilerGenerated]
-	private static IDrawObject smethod_0(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Clone();
-	}
 }

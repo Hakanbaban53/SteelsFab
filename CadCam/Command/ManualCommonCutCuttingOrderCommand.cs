@@ -54,13 +54,4 @@ public class ManualCommonCutCuttingOrderCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_0(CAMShapeTool camshapeTool_0, IDrawObject idrawObject_0)
-	{
-		if (camshapeTool_0.CAMShapeParam.CommonCutObjects != null && camshapeTool_0.CAMShapeParam.CommonCutObjects.Count != 0)
-		{
-			return true;
-		}
-		return false;
-	}
 }

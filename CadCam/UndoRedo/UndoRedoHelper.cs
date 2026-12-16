@@ -210,22 +210,4 @@ public static class UndoRedoHelper
 		});
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_0(IUndoRedoBase iundoRedoBase_0)
-	{
-		return iundoRedoBase_0 is IUndoRedoLeadBase;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_1(IUndoRedoBase iundoRedoBase_0)
-	{
-		if (iundoRedoBase_0 is UndoRedoAdd)
-		{
-			(iundoRedoBase_0 as UndoRedoAdd).ClearLeadDetails();
-		}
-		else if (iundoRedoBase_0 is UndoRedoRemove)
-		{
-			(iundoRedoBase_0 as UndoRedoRemove).ClearLeadDetails();
-		}
-	}
 }

@@ -22,9 +22,4 @@ public class OrderedPropertyObjectConverter : ExpandableObjectConverter
 		return new NoneSortingPropertyDescriptorCollection(list.ToArray());
 	}
 
-	[CompilerGenerated]
-	private static int smethod_0(PropertyDescriptor propertyDescriptor_0)
-	{
-		return propertyDescriptor_0.Attributes.OfType<Attribute0>().FirstOrDefault()?.Int32_0 ?? int.MaxValue;
-	}
 }

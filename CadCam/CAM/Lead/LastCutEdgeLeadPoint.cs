@@ -2279,15 +2279,4 @@ public class LastCutEdgeLeadPoint : LeadPoint
 		return OriginalSideCloseShape;
 	}
 
-	[CompilerGenerated]
-	private bool method_40(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.FamilyId == targetCloseShape.FamilyId;
-	}
-
-	[CompilerGenerated]
-	private bool method_41(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.FamilyId == targetCloseShape.FamilyId;
-	}
 }

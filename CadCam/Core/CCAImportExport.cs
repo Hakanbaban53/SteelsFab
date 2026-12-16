@@ -71,15 +71,4 @@ public class CCAImportExport : Interface0
 		return list;
 	}
 
-	[CompilerGenerated]
-	private static void smethod_0(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.IsSelected = false;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_1(CAMShapeTool camshapeTool_0)
-	{
-		camshapeTool_0.IsSelected = false;
-	}
 }

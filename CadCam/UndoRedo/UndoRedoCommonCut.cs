@@ -148,38 +148,9 @@ public class UndoRedoCommonCut : IUndoRedoBase
 	}
 
 	[CompilerGenerated]
-	private void method_2(CAMShapeTool camshapeTool_0)
-	{
-		camshapeTool_0.CommoncutGroupId = _oldGroupId;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_0(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.Cutting;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_1(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.Cutting;
-	}
-
-	[CompilerGenerated]
 	private void method_3(CAMShapeTool camshapeTool_0)
 	{
 		camshapeTool_0.CommoncutGroupId = _newGroupId;
 	}
 
-	[CompilerGenerated]
-	private static void smethod_2(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.CommonCutConsider;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_3(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.CommoncutIgnore;
-	}
 }

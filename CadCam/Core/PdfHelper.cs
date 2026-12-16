@@ -13,7 +13,6 @@ using MigraDoc.DocumentObjectModel.Shapes;
 using MigraDoc.DocumentObjectModel.Tables;
 using MigraDoc.Rendering;
 using PdfSharp.Fonts;
-using PdfSharp.Pdf;
 
 namespace SteelsCAM.CadCam;
 
@@ -2113,43 +2112,4 @@ public class PdfHelper
 		}
 	}
 
-	[CompilerGenerated]
-	private static string smethod_27(NestingReportSheet nestingReportSheet_0)
-	{
-		return nestingReportSheet_0.EssiFileName;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_28(NestingReportSheet nestingReportSheet_0)
-	{
-		nestingReportSheet_0.ShapesImgFilePaths.ForEach(File.Delete);
-	}
-
-	[CompilerGenerated]
-	private static string smethod_29(NestingReportSheet nestingReportSheet_0)
-	{
-		return nestingReportSheet_0.EssiFileName;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_30(NestingReportSheet nestingReportSheet_0)
-	{
-		nestingReportSheet_0.ShapesImgFilePaths.ForEach(File.Delete);
-	}
-
-	[CompilerGenerated]
-	private static void smethod_31(NestingReportSheet nestingReportSheet_0)
-	{
-		nestingReportSheet_0.ShapesImgFilePaths.ForEach(File.Delete);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_32(PartInfo partInfo_0)
-	{
-		if (!partInfo_0.BevelParts.IsNullOrEmpty())
-		{
-			return partInfo_0.BevelParts.Any();
-		}
-		return false;
-	}
 }

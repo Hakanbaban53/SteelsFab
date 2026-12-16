@@ -1469,21 +1469,4 @@ public class TrimCommand : BaseCommand
 		CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBunch(ienumerable_));
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_0(List<UnitPoint> list_1)
-	{
-		return list_1.Count == 0;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_1(double double_0)
-	{
-		return double_0;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_2(double double_0)
-	{
-		return double_0;
-	}
 }

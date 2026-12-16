@@ -211,15 +211,4 @@ public class UndoRedoAdd : IUndoRedoBase
 		wpfcamCanvas_0.RaiseUndoRedoPartsQuantityChanged(ienumerable_0, !bool_0);
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_0(List<LeadPoint> list_0)
-	{
-		return list_0.Count > 0;
-	}
-
-	[CompilerGenerated]
-	private static IEnumerable<LeadPoint> smethod_1(List<LeadPoint> list_0)
-	{
-		return list_0;
-	}
 }

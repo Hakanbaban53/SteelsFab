@@ -124,9 +124,4 @@ public abstract class CadMarkingCommand : MarkingCommand
 		throw new NotImplementedException();
 	}
 
-	[CompilerGenerated]
-	private static double smethod_0(CircleTool circleTool_0)
-	{
-		return circleTool_0.CircleParam.Radius;
-	}
 }

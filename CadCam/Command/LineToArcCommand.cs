@@ -185,33 +185,4 @@ public class LineToArcCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_0(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Line;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_1(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Line;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_2(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.PolyLine;
-	}
-
-	[CompilerGenerated]
-	private static List<IDrawObject> smethod_3(IDrawObject idrawObject_0)
-	{
-		return PolyLineTool.GetLines(idrawObject_0.ShapeParam.Points);
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_4(List<IDrawObject> list_0)
-	{
-		return list_0.Count > 0;
-	}
 }

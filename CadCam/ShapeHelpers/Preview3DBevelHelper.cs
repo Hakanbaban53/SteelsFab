@@ -4761,39 +4761,4 @@ public class Preview3DBevelHelper
 		GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(closeShapeTool_0);
 	}
 
-	[CompilerGenerated]
-	private static CloseShapeTool smethod_62(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.Clone() as CloseShapeTool;
-	}
-
-	[CompilerGenerated]
-	private static CloseShapeTool smethod_63(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.Clone() as CloseShapeTool;
-	}
-
-	[CompilerGenerated]
-	private static CloseShapeTool smethod_64(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.Clone() as CloseShapeTool;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_65(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0 == null;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_66(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.Id == string_0;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_67(Class1310 class1310_0)
-	{
-		return class1310_0.Bevel != null;
-	}
 }

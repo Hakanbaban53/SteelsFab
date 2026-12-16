@@ -115,27 +115,4 @@ public class PdfImageHelper
 		return list3.OrderByDescending((LineTool lineTool_0) => lineTool_0.LineParam.Length).FirstOrDefault();
 	}
 
-	[CompilerGenerated]
-	private static IEnumerable<IShapeParameter> smethod_1(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.LineCurvesLight;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_2(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.YWhole;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_3(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.XWhole;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_4(LineTool lineTool_0)
-	{
-		return lineTool_0.LineParam.Length;
-	}
 }

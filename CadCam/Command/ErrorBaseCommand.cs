@@ -1877,27 +1877,4 @@ public class ErrorBaseCommand : BaseCommand
 		return closeShapeTestResult;
 	}
 
-	[CompilerGenerated]
-	private static int smethod_0(KeyValuePair<string, Dictionary<CommonEnums.DisConnectedPoint, ConnectionErrorToolData>> keyValuePair_0)
-	{
-		return keyValuePair_0.Value.Count;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_1(QuadrantDrawingObject quadrantDrawingObject_0)
-	{
-		return quadrantDrawingObject_0.DetectErrorData.Perimeter;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_2(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.Area();
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_3(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.mlstParentObjects.Count > 1;
-	}
 }

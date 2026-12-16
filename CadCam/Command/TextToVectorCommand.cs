@@ -155,15 +155,4 @@ public class TextToVectorCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private static void smethod_2(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.IsSelected = true;
-	}
-
-	[CompilerGenerated]
-	private static void smethod_3(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.IsSelected = false;
-	}
 }

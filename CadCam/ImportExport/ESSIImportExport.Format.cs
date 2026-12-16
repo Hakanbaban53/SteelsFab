@@ -212,11 +212,6 @@ public partial class ESSIImportExport
 			return list;
 		}
 
-		[CompilerGenerated]
-		private static bool smethod_3(string string_2)
-		{
-			return string_2.Contains("Origin");
-		}
 	}
 
 	internal static EssiHeaderDetail ReadEssiComment(TextReader reader, ref string line, ref int lineNumber, ref string shapeId)

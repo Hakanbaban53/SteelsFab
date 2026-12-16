@@ -348,27 +348,4 @@ public class DeleteLeadInLeadOutCommand : BaseCommand
 		selectedLeadPoint_0?.OriginalLeadPoint.DeleteLead(wpfcamCanvas_0, !selectedLeadPoint_0.IsLeadOutSelected, selectedLeadPoint_0.ChildLeadPointIndex);
 	}
 
-	[CompilerGenerated]
-	private static bool smethod_0(AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0)
-	{
-		return autoOrderedCommonCutCloseShapeLeadPoint_0.IsSliceCut;
-	}
-
-	[CompilerGenerated]
-	private static int smethod_1(AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0)
-	{
-		return autoOrderedCommonCutCloseShapeLeadPoint_0.CamShape.CommoncutGroupId;
-	}
-
-	[CompilerGenerated]
-	private static List<AutoOrderedCommonCutCloseShapeLeadPoint> smethod_2(IGrouping<int, AutoOrderedCommonCutCloseShapeLeadPoint> igrouping_0)
-	{
-		return igrouping_0.ToList();
-	}
-
-	[CompilerGenerated]
-	private static int smethod_3(int int_0)
-	{
-		return int_0;
-	}
 }

@@ -515,15 +515,4 @@ public class DimensionCommand : BaseCommand
 		return ShapeFactory.CreateShape(CommonEnums.eShape.Dimension, dimensionParameter);
 	}
 
-	[CompilerGenerated]
-	private bool method_6(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Id == CurrentCanvas.NewDrawingObject.Id;
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_0(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType != CommonEnums.eShape.ErrorTool;
-	}
 }

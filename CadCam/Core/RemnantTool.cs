@@ -235,27 +235,4 @@ public class RemnantTool : IDrawObject
 		RemnantParam.Remnant.GetLXDEntity(list, pointOnShape);
 	}
 
-	[CompilerGenerated]
-	private static double smethod_1(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.XWhole;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_2(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.YWhole;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_3(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.XWhole;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_4(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.YWhole;
-	}
 }
