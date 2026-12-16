@@ -30,12 +30,6 @@ public class ManualToolPathCommand : BaseCommand
 		}
 	}
 
-	public void SetDeleteLeadInOut()
-	{
-		CurrentCanvas.CurrentShape = CommonEnums.eShape.LeadInLeadOut;
-		CurrentOperationStatus = CommandEnums.CommandStatus.DeleteLeadsAndAutoGenerate;
-	}
-
 	public void ManualCuttingOrder_MouseDown(UnitPoint unitPoint_1)
 	{
 		CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;

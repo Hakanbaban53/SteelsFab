@@ -3690,11 +3690,6 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 		stream.Close();
 	}
 
-	public void IsESSICodeFileValid(string string_4)
-	{
-		method_29(string_4);
-	}
-
 	private void method_29(string string_4)
 	{
 		if (string.IsNullOrEmpty(string_4) || !File.Exists(string_4))

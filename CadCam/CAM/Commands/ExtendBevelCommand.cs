@@ -117,29 +117,6 @@ public class ExtendBevelCommand : BaseCommand
 		CurrentCanvas.SetStatusBarMessage(empty, string_);
 	}
 
-	public void IncreaseObjectGradually()
-	{
-		method_6(bool_3: true);
-		CurrentCanvas.DoInvalidate();
-	}
-
-	public void DecreaseObjectGradually()
-	{
-		method_6(bool_3: false);
-		CurrentCanvas.DoInvalidate();
-	}
-
-	public void IncreaseObjectInstantly()
-	{
-		if (FirstObject != null && SecondObject != null)
-		{
-			method_11();
-			method_0();
-			CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
-			CurrentCanvas.DoInvalidate();
-		}
-	}
-
 	private void method_0()
 	{
 		CamShape = null;

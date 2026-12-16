@@ -322,37 +322,6 @@ public class PdfExportSettings
 		return pdfExportSettings;
 	}
 
-	public string GetPartNotes(SinglePartInfo singlePartInfo)
-	{
-		if (PartNotes == null)
-		{
-			return string.Empty;
-		}
-		if (!PartNotes.ContainsKey(singlePartInfo))
-		{
-			return string.Empty;
-		}
-		return PartNotes[singlePartInfo];
-	}
-
-	public string GetPartNotes(IPartInfo iPartInfo)
-	{
-		if (PartNotes == null)
-		{
-			return string.Empty;
-		}
-		if (!PartNotes.ContainsKey(iPartInfo))
-		{
-			return string.Empty;
-		}
-		return PartNotes[iPartInfo];
-	}
-
-	public void SetCustomerLogoPath()
-	{
-		mCustomerLogo = string.Empty;
-	}
-
 	public string GetCustomerLogoLocalValue()
 	{
 		return mCustomerLogo;

@@ -2505,11 +2505,6 @@ public class GenerateESSICommand : BaseCommand
 		stream.Close();
 	}
 
-	public void IsESSICodeFileValid(string string_3)
-	{
-		method_13(string_3);
-	}
-
 	private void method_13(string string_3)
 	{
 		if (string.IsNullOrEmpty(string_3) || !File.Exists(string_3))
