@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Avalonia.Input;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
@@ -323,59 +322,6 @@ public class DrawCommand : BaseCommand
 			text = string.IsNullOrEmpty(text) ? text2 : $"{text} | {text2}";
 		}
 		CurrentCanvas.SetStatusBarMessage(string_, text);
-	}
-
-	public void EndCadDrawing()
-	{
-		method_3();
-		CommonEnums.eDrawObjectMouseDown mouseDownDrawingStatus = CurrentCanvas.NewDrawingObject.GetMouseDownDrawingStatus();
-		if (!(CurrentCanvas.NewDrawingObject is EllipseTool) && !(CurrentCanvas.NewDrawingObject is ArcTool) && !(CurrentCanvas.NewDrawingObject is Arc3Tool) && !(CurrentCanvas.NewDrawingObject is OvalTool))
-		{
-			switch (mouseDownDrawingStatus)
-			{
-			default:
-				return;
-			case CommonEnums.eDrawObjectMouseDown.Done:
-				CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
-				method_21();
-				CurrentCanvas.SetCommand(new NoneCommand());
-				ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
-				return;
-			case CommonEnums.eDrawObjectMouseDown.DoneRepeat:
-				CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
-				CurrentCanvas.NewDrawingObject.CompleteDrawingOperation();
-				method_0(CurrentCanvas.NewDrawingObject);
-				CurrentCanvas.NewDrawingObject = ShapeFactory.smethod_0(CurrentCanvas.CurrentShape, CurrentCanvas.NewDrawingObject.ShapeParam.Points.Last());
-				CurrentCanvas.NewDrawingObject.OnMouseDown(CurrentCanvas, MousePoint);
-				CurrentCanvas.ClearSnapPoint();
-				CurrentCanvas.DoInvalidate();
-				return;
-			case CommonEnums.eDrawObjectMouseDown.Continue:
-				CurrentCanvas.DoInvalidate();
-				return;
-			case CommonEnums.eDrawObjectMouseDown.DoneRepeatNew:
-				break;
-			}
-		}
-		else
-		{
-			mouseDownDrawingStatus = CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
-			CommonEnums.eDrawObjectMouseDown eDrawObjectMouseDown = CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
-		}
-		if (CurrentCanvas.NewDrawingObject is OvalTool)
-		{
-			(CurrentCanvas.NewDrawingObject as OvalTool).OvalParam.DrawingObjects.ForEach((IDrawObject idrawObject_0) =>
-			{
-				idrawObject_0.IsSelected = false;
-			});
-			CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, (CurrentCanvas.NewDrawingObject as OvalTool).OvalParam.DrawingObjects);
-		}
-		else
-		{
-			CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
-		}
-		method_21();
-		bool_4 = true;
 	}
 
 	private void method_0(IDrawObject idrawObject_0)
