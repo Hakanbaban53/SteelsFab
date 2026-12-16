@@ -2,7 +2,6 @@ using RectangleF = System.Drawing.RectangleF;
 using Vector2 = System.Numerics.Vector2;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using Avalonia;
@@ -20,8 +19,6 @@ public class DrawingCanvasControl : UserControl
 	public delegate void delegateOnMeasurementChange();
 
 	public delegate void delOnMouseMoveHanldle(object sender, EventArgs e);
-
-	private bool bool_0;
 
 	protected bool _IsBitmapRefreshRequired;
 
@@ -457,10 +454,6 @@ public class DrawingCanvasControl : UserControl
 		}
 		if (CanvasD2D.CanvasRenderTarget.DisplayBrush == null)
 		{
-			if (!bool_0 && Debugger.IsAttached)
-			{
-				Debugger.Break();
-			}
 			InitializeDisplayBrushes(CurrentCanvas.ConfigurationSettings);
 		}
 		return true;
