@@ -207,7 +207,7 @@ public class CloseShapeHelperV7
 			QuadrantDrawingObject quadrantDrawingObject = list.First();
 			QuadrantDrawingObject quadrantDrawingObject2 = list.Last();
 			bool flag;
-			Enum11 @enum = ((flag = object.ReferenceEquals(quadrantDrawingObject, quadrantDrawingObject2)) ? closeShapeHelperV7_0.method_17(quadrantDrawingObject_0, quadrantDrawingObject_1, quadrantDrawingObject) : closeShapeHelperV7_0.method_18(quadrantDrawingObject_0, quadrantDrawingObject_1, quadrantDrawingObject, quadrantDrawingObject2));
+			Enum11 @enum = ((flag = ReferenceEquals(quadrantDrawingObject, quadrantDrawingObject2)) ? closeShapeHelperV7_0.method_17(quadrantDrawingObject_0, quadrantDrawingObject_1, quadrantDrawingObject) : closeShapeHelperV7_0.method_18(quadrantDrawingObject_0, quadrantDrawingObject_1, quadrantDrawingObject, quadrantDrawingObject2));
 			if (@enum != 0)
 			{
 				class1240_0.Index = int_0;
@@ -734,7 +734,7 @@ public class CloseShapeHelperV7
 			QuadrantDrawingObject quadrantDrawingObject = list.First();
 			QuadrantDrawingObject quadrantDrawingObject2 = list.Last();
 			bool flag;
-			Enum11 @enum = ((flag = object.ReferenceEquals(quadrantDrawingObject, quadrantDrawingObject2)) ? method_17(quadrantDrawingObject_0, quadrantDrawingObject_1, quadrantDrawingObject) : method_18(quadrantDrawingObject_0, quadrantDrawingObject_1, quadrantDrawingObject, quadrantDrawingObject2));
+			Enum11 @enum = ((flag = ReferenceEquals(quadrantDrawingObject, quadrantDrawingObject2)) ? method_17(quadrantDrawingObject_0, quadrantDrawingObject_1, quadrantDrawingObject) : method_18(quadrantDrawingObject_0, quadrantDrawingObject_1, quadrantDrawingObject, quadrantDrawingObject2));
 			if (@enum != 0)
 			{
 				class1240_0.Index = int_0;

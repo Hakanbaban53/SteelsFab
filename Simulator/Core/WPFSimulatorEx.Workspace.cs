@@ -125,8 +125,8 @@ public partial class WPFSimulatorEx
 		workspaceTimer.Tick += (_, _) => UpdatePlaybackPosition();
 		workspaceTimer.Start();
 
-		// The viewport receives its final size after the inspector has been arranged.
-		Avalonia.Threading.Dispatcher.UIThread.Post(method_75, DispatcherPriority.Loaded);
+        // The viewport receives its final size after the inspector has been arranged.
+        Dispatcher.UIThread.Post(method_75, DispatcherPriority.Loaded);
 	}
 
 	private void RebuildPlannedTrace()

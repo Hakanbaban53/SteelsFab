@@ -31,7 +31,7 @@ public class ViewQuadrantObjectsCommand : BaseCommand
 	{
 		if (CurrentCanvas == null)
 		{
-			Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cad.CanvasNotFound"), SteelsCAM.Localization.LocalizedText.Get("Cad.QuadrantObjects"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			Common.ShowMessage(Localization.LocalizedText.Get("Cad.CanvasNotFound"), Localization.LocalizedText.Get("Cad.QuadrantObjects"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return false;
 		}
 		return true;
@@ -62,7 +62,7 @@ public class ViewQuadrantObjectsCommand : BaseCommand
 		{
 			if (quadrant_0 == null)
 			{
-				Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cad.QuadrantNotFound"), SteelsCAM.Localization.LocalizedText.Get("Cad.QuadrantObjects"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+				Common.ShowMessage(Localization.LocalizedText.Get("Cad.QuadrantNotFound"), Localization.LocalizedText.Get("Cad.QuadrantObjects"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				return;
 			}
 			FrmQuadrantObjectsViewer frmQuadrantObjectsViewer = new FrmQuadrantObjectsViewer(method_3());

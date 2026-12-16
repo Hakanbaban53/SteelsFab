@@ -21,7 +21,7 @@ public class UsedPortionTool : CAMShapeTool, IStaticObject
 	{
 		DrawingFillColor = Avalonia.Media.Colors.LightGray.ToString("X", null);
 		ShapeParam = new CAMShapeParameter();
-		UniqueID = IDrawObject.GenerateNewID("UsedPortion");
+		UniqueID = GenerateNewID("UsedPortion");
 		UsedIDrawObjs = new List<IDrawObject>();
 		IsSelected = false;
 	}
@@ -74,7 +74,7 @@ public class UsedPortionTool : CAMShapeTool, IStaticObject
 		usedPortionTool_0.ShowNodePoint = ShowNodePoint;
 		usedPortionTool_0.Data = Data;
 		usedPortionTool_0.ShapeName = ShapeName;
-		usedPortionTool_0.UniqueID = IDrawObject.GenerateNewID("UsedPortion");
+		usedPortionTool_0.UniqueID = GenerateNewID("UsedPortion");
 		usedPortionTool_0.OperationMode = OperationMode;
 		usedPortionTool_0.GroupId = GroupId;
 		usedPortionTool_0.Rotation = Rotation;

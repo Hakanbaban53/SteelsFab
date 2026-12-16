@@ -258,7 +258,7 @@ public partial class WPFSimulatorEx
 
 	private void RefreshScenePalette(object sender, EventArgs args)
 	{
-		bool dark = Avalonia.Application.Current.ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark;
+		bool dark = Application.Current.ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark;
 		UpdateWorkspacePalette(dark);
 		scenePalette.Update(dark);
 		sheetOutline.Color = SimulationPalette.OutlineFor(dark);

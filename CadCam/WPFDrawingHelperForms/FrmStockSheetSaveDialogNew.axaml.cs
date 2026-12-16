@@ -536,7 +536,7 @@ public partial class FrmStockSheetSaveDialogNew : Window
 			return;
 		}
 		StockUsedPortionInfo stockUsedPortionInfo = null;
-		CAMShapeTool cAMShapeTool = RemnantHelper.smethod_36(class2419_1.StockUsedSheetInfo_0.RemainingSheetBoundingBox, Avalonia.Media.Colors.White);
+		CAMShapeTool cAMShapeTool = RemnantHelper.smethod_36(class2419_1.StockUsedSheetInfo_0.RemainingSheetBoundingBox, AvMedia.Colors.White);
 		if (cAMShapeTool != null)
 		{
 			using var pathGeometry = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool));

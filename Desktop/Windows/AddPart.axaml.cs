@@ -260,7 +260,7 @@ public partial class AddPart : Window
 
 		public bool method_0(NestingShapeGroup nestingShapeGroup_0)
 		{
-			return object.Equals(nestingShapeGroup_0.Shapes[0].Data, addPart_0.observableCollection_0[int_0].FilePath);
+			return Equals(nestingShapeGroup_0.Shapes[0].Data, addPart_0.observableCollection_0[int_0].FilePath);
 		}
 	}
 
@@ -1078,7 +1078,7 @@ public partial class AddPart : Window
 			smethod_6(btnQuickNesting);
 			if (wPFExplorerTree1 != null)
 			{
-				wPFExplorerTree1.SetSelectionMode(Avalonia.Controls.SelectionMode.Multiple);
+				wPFExplorerTree1.SetSelectionMode(SelectionMode.Multiple);
 			}
 			method_19();
 			if (ApplicationInfo.IsPipeCAM() && IsAddPart)
@@ -1428,7 +1428,7 @@ public partial class AddPart : Window
 			{
 				if (int_0 < observableCollection_0.Count)
 				{
-					NestingShapeGroup nestingShapeGroup = lstNestingShapeGroup.First((NestingShapeGroup nestingShapeGroup_0) => object.Equals(nestingShapeGroup_0.Shapes[0].Data, observableCollection_0[int_0].FilePath));
+					NestingShapeGroup nestingShapeGroup = lstNestingShapeGroup.First((NestingShapeGroup nestingShapeGroup_0) => Equals(nestingShapeGroup_0.Shapes[0].Data, observableCollection_0[int_0].FilePath));
 					string text = nestingShapeGroup.Shapes[0].Data.ToString();
 					string shapeName = observableCollection_0[int_0].ShapeName;
 					if (File.Exists(text))

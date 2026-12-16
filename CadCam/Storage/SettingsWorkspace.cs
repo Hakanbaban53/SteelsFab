@@ -30,8 +30,8 @@ public partial class UcOptionDialog
     public event EventHandler WorkspaceLanguageChanged;
 
     private bool SettingsInTurkish => Configuration.GetConfiguration().CurrentLanguage == CommonEnums.eLanguare.Turkey;
-    private string SettingsText(string key) => SteelsCAM.Localization.LocalizedText.Get(key,
-        SettingsInTurkish ? System.Globalization.CultureInfo.GetCultureInfo("tr-TR") : null);
+    private string SettingsText(string key) => Localization.LocalizedText.Get(key,
+        SettingsInTurkish ? CultureInfo.GetCultureInfo("tr-TR") : null);
 
     public void EnableAutosaveWorkspace()
     {
@@ -261,7 +261,7 @@ public partial class UcOptionDialog
                 finishTextEdit = null;
                 save();
             };
-            editor.AddHandler(Av.TextBox.KeyDownEvent, (_, args) =>
+            editor.AddHandler(KeyDownEvent, (_, args) =>
             {
                 if (args.Key == Avalonia.Input.Key.Enter && !editor.AcceptsReturn)
                 {
@@ -561,7 +561,7 @@ public partial class UcOptionDialog
             setResetEnabled(!saved.Equals(defaultValue));
             box.LostFocus += (sender, args) => { finishTextEdit = null; Save(false); };
             box.GotFocus += (sender, args) => finishTextEdit = () => Save(false);
-            box.AddHandler(Av.TextBox.KeyDownEvent, (_, args) =>
+            box.AddHandler(KeyDownEvent, (_, args) =>
             {
                 if (args.Key == Avalonia.Input.Key.Enter)
                 {

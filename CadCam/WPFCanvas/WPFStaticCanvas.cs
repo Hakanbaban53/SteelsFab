@@ -173,7 +173,7 @@ public class WPFStaticCanvas : ICanvas
 			using (context.PushTransform(transform))
 			{
 				context.DrawGeometry(AvMedia.Brushes.White, sheetPen,
-					Directx2D.Display.CreateCamSheetGeometry(sheet, usedPortions));
+                    Display.CreateCamSheetGeometry(sheet, usedPortions));
 				context.DrawRectangle(sheetPen, sheet);
 
 				foreach (var remnant in canvas.RemnantShapes ?? [])

@@ -70,11 +70,11 @@ public class CurveTool : IDrawObject
 	{
 		if (CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
 		{
-			SteelsCAM.CadCam.Directx2D.Display.Instance.DrawArc(target, lineBrush, strokeStyle, strokeWidth, CurveParam.EndPoint, CurveParam.StartPoint, (float)CurveParam.Radius, (float)CurveParam.SweepAngle);
+            Display.Instance.DrawArc(target, lineBrush, strokeStyle, strokeWidth, CurveParam.EndPoint, CurveParam.StartPoint, (float)CurveParam.Radius, (float)CurveParam.SweepAngle);
 		}
 		else
 		{
-			SteelsCAM.CadCam.Directx2D.Display.Instance.DrawArc(target, lineBrush, strokeStyle, strokeWidth, CurveParam.StartPoint, CurveParam.EndPoint, (float)CurveParam.Radius, (float)CurveParam.SweepAngle);
+            Display.Instance.DrawArc(target, lineBrush, strokeStyle, strokeWidth, CurveParam.StartPoint, CurveParam.EndPoint, (float)CurveParam.Radius, (float)CurveParam.SweepAngle);
 		}
 	}
 

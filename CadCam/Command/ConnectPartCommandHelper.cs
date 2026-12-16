@@ -223,7 +223,7 @@ public class ConnectPartCommandHelper
 
 		public bool method_0(IPartInfo ipartInfo_0)
 		{
-			return object.Equals(ipartInfo_0.Data, camshapeTool_0.Data);
+			return Equals(ipartInfo_0.Data, camshapeTool_0.Data);
 		}
 	}
 
@@ -2224,7 +2224,7 @@ public class ConnectPartCommandHelper
 	public static List<CAMShapeTool> GetRealParts(ICanvas icanvas_0, CAMShapeTool camshapeTool_0, ref List<LineTool> list_0)
 	{
 		WPFCamCanvas wPFCamCanvas = icanvas_0 as WPFCamCanvas;
-		IPartInfo partInfo = wPFCamCanvas.PartsCollection.FirstOrDefault((IPartInfo ipartInfo_0) => object.Equals(ipartInfo_0.Data, camshapeTool_0.Data));
+		IPartInfo partInfo = wPFCamCanvas.PartsCollection.FirstOrDefault((IPartInfo ipartInfo_0) => Equals(ipartInfo_0.Data, camshapeTool_0.Data));
 		if (partInfo == null)
 		{
 			return new List<CAMShapeTool>();

@@ -2311,7 +2311,7 @@ public abstract class WPFCommonCanvas : ICanvas
 			rectangleF_2 = SelectionRectangle.ScreenRect();
 			SteelsCAM.DrawingGeometry.RectangleF rectangleF = SelectionRectangle.Selection(this);
 			CommonEnums.SelectionRectangleType type = SelectionRectangle.Type;
-			list_0 = ((rectangleF != SteelsCAM.DrawingGeometry.RectangleF.Empty) ? DataModel.GetHitObjects(rectangleF, type) : dataModel_0.GetHitObjects(this, unitPoint_1));
+			list_0 = ((rectangleF != RectangleF.Empty) ? DataModel.GetHitObjects(rectangleF, type) : dataModel_0.GetHitObjects(this, unitPoint_1));
 			if (CommandType != CommonEnums.eCommandType.ZoomWindow && !(icommand_1 is ZoomWindowCommand) && !method_19())
 			{
 				SelectionRectangle = null;
@@ -3012,7 +3012,7 @@ public abstract class WPFCommonCanvas : ICanvas
 			return;
 		}
 		List<IDrawObject> list_ = null;
-		SteelsCAM.DrawingGeometry.RectangleF rectangleF_ = SteelsCAM.DrawingGeometry.RectangleF.Empty;
+		SteelsCAM.DrawingGeometry.RectangleF rectangleF_ = RectangleF.Empty;
 		MMouseDownPoint = position;
 		MousePoint = GetMousePoint(MMouseDownPoint);
 		method_18(MousePoint, ref list_, ref rectangleF_);

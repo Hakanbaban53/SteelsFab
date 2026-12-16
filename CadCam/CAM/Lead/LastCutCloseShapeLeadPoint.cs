@@ -385,7 +385,7 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 		}
 		if (flag4 && !bool_0)
 		{
-			flag = LeadPoint.smethod_3(newLeadPointInput_0.OriginalSideCloseShape);
+			flag = smethod_3(newLeadPointInput_0.OriginalSideCloseShape);
 		}
 		if (flag4 && !flag)
 		{
@@ -507,7 +507,7 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 				bool flag6 = false;
 				if (closeShapeTool6.IsOuterShape)
 				{
-					flag6 = LeadPoint.smethod_3(closeShapeTool6);
+					flag6 = smethod_3(closeShapeTool6);
 				}
 				LastCutEdgeLeadPoint.smethod_24(list);
 				for (int num3 = 0; num3 < list.Count; num3++)
@@ -855,7 +855,7 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 
 	private LastCutEdgeLeadPoint method_11(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, NewLeadPointInput newLeadPointInput_0)
 	{
-		BevelCuttingType transitType = LeadPoint.GetTransitType(closeShapeTool_1.CloseShapeParam.DrawingObjects.First());
+		BevelCuttingType transitType = GetTransitType(closeShapeTool_1.CloseShapeParam.DrawingObjects.First());
 		if (transitType != BevelCuttingType.Side)
 		{
 			bool bool_ = false;
@@ -997,7 +997,7 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 		}
 		if (flag4 && !bool_0)
 		{
-			flag = LeadPoint.smethod_3(newLeadPointInput_0.OriginalSideCloseShape);
+			flag = smethod_3(newLeadPointInput_0.OriginalSideCloseShape);
 		}
 		if (flag4 && !flag)
 		{
@@ -1101,7 +1101,7 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 				}
 			}
 		}
-		LeadPoint.IsAnyNonTransitBevelFound((closeShapeTool3 == null) ? topBevelCloseShape : closeShapeTool3, out var bool_1, out var bool_2);
+        IsAnyNonTransitBevelFound((closeShapeTool3 == null) ? topBevelCloseShape : closeShapeTool3, out var bool_1, out var bool_2);
 		foreach (BevelCuttingType item2 in bevelCuttingSequence)
 		{
 			switch (item2)
@@ -1124,7 +1124,7 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 					bool flag11 = false;
 					if (closeShapeTool12.IsOuterShape)
 					{
-						flag11 = LeadPoint.smethod_3(closeShapeTool12);
+						flag11 = smethod_3(closeShapeTool12);
 					}
 					LastCutEdgeLeadPoint.smethod_25(list);
 					for (int num9 = 0; num9 < list.Count; num9++)
@@ -1207,7 +1207,7 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 				bool flag13 = false;
 				if (closeShapeTool12.IsOuterShape)
 				{
-					flag13 = LeadPoint.smethod_3(closeShapeTool12);
+					flag13 = smethod_3(closeShapeTool12);
 				}
 				LastCutEdgeLeadPoint.smethod_24(list);
 				for (int num10 = 0; num10 < list.Count; num10++)
@@ -1610,7 +1610,7 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 		bool result = false;
 		foreach (IDrawObject drawingObject in closeShapeTool_0.CloseShapeParam.DrawingObjects)
 		{
-			if (!LeadPoint.IsSideAndBevelTransitionApplicable(drawingObject, bool_0))
+			if (!IsSideAndBevelTransitionApplicable(drawingObject, bool_0))
 			{
 				list.Add(drawingObject);
 			}
@@ -2824,8 +2824,8 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 
 	public override bool Mirror(double axisForFlip, CommonEnums.eFlipType flipType)
 	{
-		LiPointOnShape = LeadPoint.GetMirroredPoint(LiPointOnShape, axisForFlip, flipType);
-		LoPointOnShape = LeadPoint.GetMirroredPoint(LoPointOnShape, axisForFlip, flipType);
+		LiPointOnShape = GetMirroredPoint(LiPointOnShape, axisForFlip, flipType);
+		LoPointOnShape = GetMirroredPoint(LoPointOnShape, axisForFlip, flipType);
 		UnitPoint liPointOnShape = LiPointOnShape;
 		LiPointOnShape = LoPointOnShape;
 		LoPointOnShape = liPointOnShape;

@@ -350,7 +350,7 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 		}
 		catch (Exception exception_)
 		{
-			Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.CuttingDirectionChangeFailed"), SteelsCAM.Localization.LocalizedText.Get("Common.OperationFailed"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			Common.ShowMessage(Localization.LocalizedText.Get("Cam.CuttingDirectionChangeFailed"), Localization.LocalizedText.Get("Common.OperationFailed"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			ExceptionHelper.LogError(exception_);
 		}
 	}
@@ -744,7 +744,7 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 		{
 			foreach (LeadPoint leadPoint_0 in toolPath.ToList())
 			{
-				if (object.ReferenceEquals(leadPoint_0, selectedLeadPoint_0) || !smethod_0(selectedLeadPoint_0, leadPoint_0, bool_3))
+				if (ReferenceEquals(leadPoint_0, selectedLeadPoint_0) || !smethod_0(selectedLeadPoint_0, leadPoint_0, bool_3))
 				{
 					continue;
 				}

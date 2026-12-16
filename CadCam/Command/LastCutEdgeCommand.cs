@@ -1085,7 +1085,7 @@ public class LastCutEdgeCommand : BaseCommand
 
 	private bool method_2(LeadPoint leadPoint_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0)
 	{
-		if (object.ReferenceEquals(leadPoint_0.CamShape, camshapeTool_0))
+		if (ReferenceEquals(leadPoint_0.CamShape, camshapeTool_0))
 		{
 			return string.Equals(leadPoint_0.OriginalDrawObject.FamilyId, closeShapeTool_0.FamilyId);
 		}

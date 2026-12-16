@@ -672,7 +672,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 										wPFCamCanvas.CurrentSheetName = method_7(wPFCamCanvas);
 										return new List<CAMShapeTool>();
 									}
-									Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.UseLargerSheet"), SteelsCAM.Localization.LocalizedText.Get("Cam.OutOfSheet"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+									Common.ShowMessage(Localization.LocalizedText.Get("Cam.UseLargerSheet"), Localization.LocalizedText.Get("Cam.OutOfSheet"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 									return new List<CAMShapeTool>();
 								}
 								list_4.Clear();
@@ -1046,7 +1046,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 										}
 										Dispatcher.UIThread.EnsureUIThread(() =>
 										{
-											Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.UseLargerSheet"), SteelsCAM.Localization.LocalizedText.Get("Cam.OutOfSheet"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+											Common.ShowMessage(Localization.LocalizedText.Get("Cam.UseLargerSheet"), Localization.LocalizedText.Get("Cam.OutOfSheet"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 										});
 										return new List<CAMShapeTool>();
 									}
@@ -2064,7 +2064,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 	[CompilerGenerated]
 	private static void smethod_23()
 	{
-		Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.UseLargerSheet"), SteelsCAM.Localization.LocalizedText.Get("Cam.OutOfSheet"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+		Common.ShowMessage(Localization.LocalizedText.Get("Cam.UseLargerSheet"), Localization.LocalizedText.Get("Cam.OutOfSheet"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 	}
 
 	[CompilerGenerated]

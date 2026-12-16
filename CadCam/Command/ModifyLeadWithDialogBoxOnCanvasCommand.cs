@@ -278,7 +278,7 @@ public class ModifyLeadWithDialogBoxOnCanvasCommand : BaseCommand
 				return;
 			}
 		}
-		MessageBoxResult dialogResult = Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.ContinueWithInvalidLead"), SteelsCAM.Localization.LocalizedText.Get("Cam.InvalidLead"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+		MessageBoxResult dialogResult = Common.ShowMessage(Localization.LocalizedText.Get("Cam.ContinueWithInvalidLead"), Localization.LocalizedText.Get("Cam.InvalidLead"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 		if (dialogResult == MessageBoxResult.No)
 		{
 			leadPoint_0 = leadPoint_1;

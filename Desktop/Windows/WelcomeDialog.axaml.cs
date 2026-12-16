@@ -38,7 +38,7 @@ public partial class WelcomeDialog : Window
 		}
 		else
 		{
-			DialogHelper.ShowMessage(null, SteelsCAM.Localization.LocalizedText.Get("MainWindow.TutorialsUnavailable"), "Not Available", MessageBoxButtons.Ok, MessageBoxIcon.Information);
+			DialogHelper.ShowMessage(null, Localization.LocalizedText.Get("MainWindow.TutorialsUnavailable"), "Not Available", MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		}
 	}
 }

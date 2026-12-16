@@ -80,7 +80,7 @@ public class Block : Element
 		bool flag3 = false;
 		Data data2 = default;
 		Data data3 = default;
-		foreach (Data datum in base.data)
+		foreach (Data datum in data)
 		{
 			if (datum.code == 10)
 			{

@@ -1217,7 +1217,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		Dictionary<CAMShapeTool, string> dictionary = new Dictionary<CAMShapeTool, string>();
 		foreach (LeadPoint item in toolPath.ToList())
 		{
-			if (object.ReferenceEquals(item, selectedLeadPoint_1) || !smethod_0(selectedLeadPoint_1, item, bool_4))
+			if (ReferenceEquals(item, selectedLeadPoint_1) || !smethod_0(selectedLeadPoint_1, item, bool_4))
 			{
 				continue;
 			}

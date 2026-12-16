@@ -65,7 +65,7 @@ public partial class Arc3Tool : IDrawObject
 		Arc3Parameter arc3Param = Arc3Param;
 		if (!arc3Param.IsPointsInLine() && arc3Param.Radius > 0.0 && arc3Param.Radius < 100000000.0)
 		{
-			SteelsCAM.CadCam.Directx2D.Display.Instance.DrawArcByDirection(target, lineBrush, strokeStyle, strokeWidth, arc3Param.P1, arc3Param.P3, (float)arc3Param.Radius, (float)arc3Param.SweepAngle, arc3Param.Direction);
+            Display.Instance.DrawArcByDirection(target, lineBrush, strokeStyle, strokeWidth, arc3Param.P1, arc3Param.P3, (float)arc3Param.Radius, (float)arc3Param.SweepAngle, arc3Param.Direction);
 		}
 	}
 

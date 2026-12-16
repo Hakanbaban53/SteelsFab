@@ -74,10 +74,10 @@ public class SplineTool : IDrawObject
 
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
-		SteelsCAM.CadCam.Directx2D.Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, SplineParam.SplinePoints, closed: false);
+        Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, SplineParam.SplinePoints, closed: false);
 		if (IsSelected)
 		{
-			SteelsCAM.CadCam.Directx2D.Display.Instance.DrawConnectedPoints(target, target.DisplayBrush.ErrorBrush, Avalonia.Media.DashStyle.Dash, strokeWidth, SplineParam.ControlPoints, closed: false);
+            Display.Instance.DrawConnectedPoints(target, target.DisplayBrush.ErrorBrush, Avalonia.Media.DashStyle.Dash, strokeWidth, SplineParam.ControlPoints, closed: false);
 		}
 	}
 

@@ -102,7 +102,7 @@ public class MicroJointCloseShapeLeadPoint : LeadPoint
 			}
 		}
 		bool flag;
-		if (flag = LeadPoint.smethod_3(closeShapeTool))
+		if (flag = smethod_3(closeShapeTool))
 		{
 			List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(DrawObjects, CuttingDirection, closeShapeTool.IsOuterShape, bool_3: true);
 			if (list == null)
@@ -153,7 +153,7 @@ public class MicroJointCloseShapeLeadPoint : LeadPoint
 			}
 		}
 		bool flag;
-		if (flag = LeadPoint.smethod_3(closeShapeTool))
+		if (flag = smethod_3(closeShapeTool))
 		{
 			List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(DrawObjects, CuttingDirection, closeShapeTool.IsOuterShape, bool_3: true);
 			if (list == null)
@@ -263,8 +263,8 @@ public class MicroJointCloseShapeLeadPoint : LeadPoint
 
 	public override bool Mirror(double axisForFlip, CommonEnums.eFlipType flipType)
 	{
-		LiPointOnShape = LeadPoint.GetMirroredPoint(LiPointOnShape, axisForFlip, flipType);
-		LoPointOnShape = LeadPoint.GetMirroredPoint(LoPointOnShape, axisForFlip, flipType);
+		LiPointOnShape = GetMirroredPoint(LiPointOnShape, axisForFlip, flipType);
+		LoPointOnShape = GetMirroredPoint(LoPointOnShape, axisForFlip, flipType);
 		UnitPoint liPointOnShape = LiPointOnShape;
 		LiPointOnShape = LoPointOnShape;
 		LoPointOnShape = liPointOnShape;

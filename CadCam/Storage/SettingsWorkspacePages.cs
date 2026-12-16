@@ -185,7 +185,7 @@ public partial class UcOptionDialog
     {
         string Text() => key.StartsWith("Settings.", StringComparison.Ordinal)
             ? SettingsText(key)
-            : SteelsCAM.Localization.LocalizedText.Get("Wpf.ucoptiondialog." + key);
+            : Localization.LocalizedText.Get("Wpf.ucoptiondialog." + key);
         var label = new Av.TextBlock
         {
             Text = Text(),
@@ -268,7 +268,7 @@ public partial class UcOptionDialog
             VerticalScrollBarVisibility = Av.Primitives.ScrollBarVisibility.Auto
         };
         if (fitWidth)
-            page.Bind(Av.Control.WidthProperty, new Avalonia.Data.Binding("Viewport.Width") { Source = scroll });
+            page.Bind(WidthProperty, new Avalonia.Data.Binding("Viewport.Width") { Source = scroll });
         view.Content = scroll;
     }
 

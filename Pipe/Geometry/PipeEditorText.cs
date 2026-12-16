@@ -5,7 +5,7 @@ namespace SteelsCAM.Pipe;
 internal static class PipeEditorText
 {
     internal static string PipeText(string key) =>
-        SteelsCAM.Localization.LocalizedText.Get("Pipe." + key);
+        Localization.LocalizedText.Get("Pipe." + key);
 
     internal static bool IsFinite(double value) => !double.IsNaN(value) && !double.IsInfinity(value);
 

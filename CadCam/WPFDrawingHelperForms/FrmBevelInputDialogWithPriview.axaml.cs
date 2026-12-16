@@ -648,7 +648,7 @@ public partial class FrmBevelInputDialogWithPriview : Window
 		string message = CommonFunction.GetUIMessage("BEVEL_SHAPE_DISTORT_DUE_TO_SELECTED_BEVEL_EDGES") + " " +
 			CommonFunction.GetUIMessage("DO_YOU_WANT_TO_CONTINUE");
 		var dialog = new FrmMessageBoxExtended(message, CommonFunction.GetUIMessage("BEVEL"),
-			CommonEnums.MessageBoxButtons.YesNo, CommonEnums.MessageBoxIcon.Warning,
+            MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
 			CommonFunction.GetUIMessage("DO_NOT_SHOW_THIS_MESSAGE_AGAIN"));
 		DialogHelper.ApplyDialogResources(dialog);
 		await dialog.ShowDialog(this);

@@ -89,7 +89,7 @@ public partial class FrmMessageBoxExtended : Window
 			_ => ("about", "ThemeAccent")
 		};
 		imgMessageBoxIcon.IconName = name;
-		imgMessageBoxIcon[!SteelsCAM.Appearance.AvaloniaCommandIcon.ForegroundProperty] = new DynamicResourceExtension(color);
+		imgMessageBoxIcon[!Appearance.AvaloniaCommandIcon.ForegroundProperty] = new DynamicResourceExtension(color);
 	}
 
 	private static void ConfigureButton(Button button, Result result, string label, bool isCancel = false)

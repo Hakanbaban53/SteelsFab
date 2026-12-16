@@ -67,11 +67,11 @@ public partial class EllipseTool : IDrawObject
 		{
 			UnitPoint startPoint = EllipseParam.StartPoint;
 			UnitPoint endPoint = EllipseParam.EndPoint;
-			SteelsCAM.CadCam.Directx2D.Display.Instance.DrawEllipticalArc(target, lineBrush, strokeStyle, strokeWidth, centerPoint, startPoint, endPoint, (float)EllipseParam.XRadius, (float)EllipseParam.YRadius, (float)EllipseParam.Angle, (float)EllipseParam.SweepAngleR, CommonEnums.eArc3PDirection.kCCW);
+            Display.Instance.DrawEllipticalArc(target, lineBrush, strokeStyle, strokeWidth, centerPoint, startPoint, endPoint, (float)EllipseParam.XRadius, (float)EllipseParam.YRadius, (float)EllipseParam.Angle, (float)EllipseParam.SweepAngleR, CommonEnums.eArc3PDirection.kCCW);
 		}
 		else
 		{
-			SteelsCAM.CadCam.Directx2D.Display.Instance.DrawEllipse(target, lineBrush, strokeStyle, strokeWidth, centerPoint, (float)EllipseParam.XRadius, (float)EllipseParam.YRadius, (float)EllipseParam.Angle);
+            Display.Instance.DrawEllipse(target, lineBrush, strokeStyle, strokeWidth, centerPoint, (float)EllipseParam.XRadius, (float)EllipseParam.YRadius, (float)EllipseParam.Angle);
 		}
 	}
 

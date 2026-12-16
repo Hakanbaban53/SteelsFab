@@ -1014,7 +1014,7 @@ public class Preview3DBevelHelper
 		switch (ibevel_0.AppliedOn)
 		{
 		case 0:
-			if (!string.IsNullOrEmpty(Preview3DBevelHelper.string_0))
+			if (!string.IsNullOrEmpty(string_0))
 			{
 				closeShapeTool = smethod_26(camshapeTool_1);
 				if (closeShapeTool == null)

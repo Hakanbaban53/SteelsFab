@@ -4008,7 +4008,7 @@ public class IntersectionHelper
 
 	public static CollisionStatus QuickLineEllipseIntersectionOnly(LineTool lineTool_0, EllipseTool ellipseTool_0, bool bool_0)
 	{
-		SteelsCAM.DrawingGeometry.RectangleF empty = SteelsCAM.DrawingGeometry.RectangleF.Empty;
+		SteelsCAM.DrawingGeometry.RectangleF empty = DrawingGeometry.RectangleF.Empty;
 		UnitPoint rotationReferencePoint = UnitPoint.Empty;
 		double angle = ellipseTool_0.EllipseParam.Angle;
 		bool applyRotation;
@@ -4069,7 +4069,7 @@ public class IntersectionHelper
 
 	public static IntersectionResultData LineEllipseIntersection(LineTool lineTool_0, EllipseTool ellipseTool_0, bool bool_0)
 	{
-		SteelsCAM.DrawingGeometry.RectangleF empty = SteelsCAM.DrawingGeometry.RectangleF.Empty;
+		SteelsCAM.DrawingGeometry.RectangleF empty = DrawingGeometry.RectangleF.Empty;
 		UnitPoint rotationReferencePoint = UnitPoint.Empty;
 		double angle = ellipseTool_0.EllipseParam.Angle;
 		bool applyRotation;

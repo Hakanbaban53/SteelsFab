@@ -4,7 +4,7 @@ using System.ComponentModel;
 namespace SteelsCAM.CadCam;
 
 [Serializable]
-[DefaultValue(BevelCutProcessType.FewPiercing)]
+[DefaultValue(FewPiercing)]
 public enum BevelCutProcessType
 {
 	FewPiercing,

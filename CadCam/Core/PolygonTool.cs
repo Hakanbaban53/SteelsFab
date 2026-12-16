@@ -115,7 +115,7 @@ public class PolygonTool : IDrawObject
 	{
 		PolygonParam.InclinedAngle = LineHelper.LineAngle(PolygonParam.CenterPoint, PolygonParam.PolygonPoints[0]);
 		method_0(PolygonParam.PolygonPoints[0]);
-		SteelsCAM.CadCam.Directx2D.Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, PolygonParam.PolygonPoints.Take(PolygonParam.PolygonPoints.Count - 1).ToList(), closed: true);
+        Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, PolygonParam.PolygonPoints.Take(PolygonParam.PolygonPoints.Count - 1).ToList(), closed: true);
 	}
 
 	public override string GetInfoAsString()

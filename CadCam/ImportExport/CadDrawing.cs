@@ -99,7 +99,7 @@ public sealed class CadDrawing
 		EntityObject entity = tool switch
 		{
 			CommonEnums.eShape.Line => DxfGeometry.CreateLine(first, second),
-			CommonEnums.eShape.Circle => DxfGeometry.CreateCircle(first, ShapeHelpers.PointHelper.Distance(first, second)),
+			CommonEnums.eShape.Circle => DxfGeometry.CreateCircle(first, PointHelper.Distance(first, second)),
 			CommonEnums.eShape.Rectangle when first.X != second.X && first.Y != second.Y =>
 				new Polyline2D(new Vector2[] { DxfGeometry.ToVector(first), new(second.X, first.Y),
 					DxfGeometry.ToVector(second), new(first.X, second.Y) }, true),

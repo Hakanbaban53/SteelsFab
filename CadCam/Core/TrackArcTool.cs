@@ -28,7 +28,7 @@ public partial class TrackArcTool : ArcTool
 	}
 
 	public override void DrawDx(RenderTargetD2D target, ICanvas canvas) =>
-		DrawTracking(canvas, () => SteelsCAM.CadCam.Directx2D.Display.DrawTrackingPath(target, CanvasContour.DescribeArc(ArcParam).CreateGeometry(),
+		DrawTracking(canvas, () => Display.DrawTrackingPath(target, CanvasContour.DescribeArc(ArcParam).CreateGeometry(),
 			CommonEnums.eDrawingColorType.TrackLineColor));
 
 	protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)

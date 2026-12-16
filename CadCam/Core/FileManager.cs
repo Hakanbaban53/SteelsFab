@@ -160,7 +160,7 @@ public class FileManager
 				dictionary.Add(item, "CADCAM Files .CCA (*.CCA)");
 				break;
 			case CommonEnums.FileExtension.Zip:
-				dictionary.Add(item, SteelsCAM.Localization.LocalizedText.Get("FileDialog.ZipArchive"));
+				dictionary.Add(item, Localization.LocalizedText.Get("FileDialog.ZipArchive"));
 				break;
 			case CommonEnums.FileExtension.LogoImage:
 				dictionary.Add(item, "*.jpeg, *.png, *.jpg, *.gif");

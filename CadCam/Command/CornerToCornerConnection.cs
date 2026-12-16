@@ -177,7 +177,7 @@ public class CornerToCornerConnection : IConnectionStrategy
 		_ = cornerToCornerConnectionStrategyInput_1.Point1;
 		UnitPoint point = cornerToCornerConnectionStrategyInput_1.Point2;
 		_ = cornerToCornerConnectionStrategyInput_1.LineOffset;
-		double hitWidth = IConnectionStrategy.GetHitWidth(cornerToCornerConnectionStrategyInput_1.CamCanvas);
+		double hitWidth = GetHitWidth(cornerToCornerConnectionStrategyInput_1.CamCanvas);
 		_ = cornerToCornerConnectionStrategyInput_1.ConnectionIndex;
 		WPFCamCanvas camCanvas = cornerToCornerConnectionStrategyInput_1.CamCanvas;
 		UnitPoint unitPoint = UnitPoint.Null;
@@ -197,7 +197,7 @@ public class CornerToCornerConnection : IConnectionStrategy
 		}
 		if (idrawObject_0 is LineTool && idrawObject_1 is LineTool)
 		{
-			unitPoint2 = IConnectionStrategy.ExtendObjectForLineLine(idrawObject_0 as LineTool, idrawObject_1 as LineTool);
+			unitPoint2 = ExtendObjectForLineLine(idrawObject_0 as LineTool, idrawObject_1 as LineTool);
 			if (unitPoint2 == UnitPoint.Null)
 			{
 				return null;
@@ -205,7 +205,7 @@ public class CornerToCornerConnection : IConnectionStrategy
 		}
 		else if (idrawObject_0 is CurveTool && idrawObject_1 is LineTool)
 		{
-			unitPoint2 = IConnectionStrategy.ExtendObjectForCurveLine(idrawObject_0 as CurveTool, idrawObject_1 as LineTool);
+			unitPoint2 = ExtendObjectForCurveLine(idrawObject_0 as CurveTool, idrawObject_1 as LineTool);
 			if (unitPoint2 == UnitPoint.Null)
 			{
 				return null;
@@ -213,7 +213,7 @@ public class CornerToCornerConnection : IConnectionStrategy
 		}
 		else if (idrawObject_1 is CurveTool && idrawObject_0 is LineTool)
 		{
-			unitPoint2 = IConnectionStrategy.ExtendObjectForLineCurve(idrawObject_0 as LineTool, idrawObject_1 as CurveTool);
+			unitPoint2 = ExtendObjectForLineCurve(idrawObject_0 as LineTool, idrawObject_1 as CurveTool);
 			if (unitPoint2 == UnitPoint.Null)
 			{
 				return null;
@@ -235,7 +235,7 @@ public class CornerToCornerConnection : IConnectionStrategy
 		bool bool_ = true;
 		if (idrawObject_2 is LineTool && idrawObject_3 is LineTool)
 		{
-			unitPoint = IConnectionStrategy.ExtendObjectForLineLine(idrawObject_2 as LineTool, idrawObject_3 as LineTool);
+			unitPoint = ExtendObjectForLineLine(idrawObject_2 as LineTool, idrawObject_3 as LineTool);
 			if (unitPoint == UnitPoint.Null)
 			{
 				return null;
@@ -253,7 +253,7 @@ public class CornerToCornerConnection : IConnectionStrategy
 		}
 		else if (idrawObject_2 is CurveTool && idrawObject_3 is LineTool)
 		{
-			unitPoint = IConnectionStrategy.ExtendObjectForCurveLine(idrawObject_2 as CurveTool, idrawObject_3 as LineTool);
+			unitPoint = ExtendObjectForCurveLine(idrawObject_2 as CurveTool, idrawObject_3 as LineTool);
 			if (unitPoint == UnitPoint.Null)
 			{
 				return null;
@@ -272,7 +272,7 @@ public class CornerToCornerConnection : IConnectionStrategy
 		}
 		else if (idrawObject_3 is CurveTool && idrawObject_2 is LineTool)
 		{
-			unitPoint = IConnectionStrategy.ExtendObjectForLineCurve(idrawObject_2 as LineTool, idrawObject_3 as CurveTool);
+			unitPoint = ExtendObjectForLineCurve(idrawObject_2 as LineTool, idrawObject_3 as CurveTool);
 			if (unitPoint == UnitPoint.Null)
 			{
 				return null;

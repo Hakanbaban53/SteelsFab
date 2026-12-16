@@ -516,7 +516,7 @@ public class MarkingShapeLeadPoint : LeadPoint
 		bool result;
 		if ((result = base.Mirror(axisForFlip, flipType)) && !PiercingHoleCenterPoint.IsEmpty)
 		{
-			PiercingHoleCenterPoint = LeadPoint.GetMirroredPoint(PiercingHoleCenterPoint, axisForFlip, flipType);
+			PiercingHoleCenterPoint = GetMirroredPoint(PiercingHoleCenterPoint, axisForFlip, flipType);
 		}
 		return result;
 	}

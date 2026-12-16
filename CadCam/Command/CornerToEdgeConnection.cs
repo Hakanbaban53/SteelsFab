@@ -143,7 +143,7 @@ public class CornerToEdgeConnection : IConnectionStrategy
 		UnitPoint point = cornerToEdgeConnectionStrategyInput_1.Point2;
 		unitPoint_0 = cornerToEdgeConnectionStrategyInput_1.CornerConnectingPoint1;
 		double lineOffset = cornerToEdgeConnectionStrategyInput_1.LineOffset;
-		double hitWidth = IConnectionStrategy.GetHitWidth(cornerToEdgeConnectionStrategyInput_1.CamCanvas);
+		double hitWidth = GetHitWidth(cornerToEdgeConnectionStrategyInput_1.CamCanvas);
 		int connectionIndex = cornerToEdgeConnectionStrategyInput_1.ConnectionIndex;
 		WPFCamCanvas camCanvas = cornerToEdgeConnectionStrategyInput_1.CamCanvas;
 		LineTool lineTool = null;
@@ -161,7 +161,7 @@ public class CornerToEdgeConnection : IConnectionStrategy
 		{
 			LineTool lineTool3 = (LineTool)idrawObject_0;
 			LineTool lineTool4 = (LineTool)idrawObject_1;
-			if (IConnectionStrategy.ExtendObjectForLineLine(lineTool3, lineTool4) == UnitPoint.Null)
+			if (ExtendObjectForLineLine(lineTool3, lineTool4) == UnitPoint.Null)
 			{
 				return null;
 			}
@@ -179,7 +179,7 @@ public class CornerToEdgeConnection : IConnectionStrategy
 		{
 			CurveTool curveTool = (CurveTool)idrawObject_0;
 			LineTool lineTool5 = (LineTool)idrawObject_1;
-			if (IConnectionStrategy.ExtendObjectForCurveLine(curveTool, lineTool5) == UnitPoint.Null)
+			if (ExtendObjectForCurveLine(curveTool, lineTool5) == UnitPoint.Null)
 			{
 				return null;
 			}
@@ -198,7 +198,7 @@ public class CornerToEdgeConnection : IConnectionStrategy
 		{
 			LineTool lineTool7 = (LineTool)idrawObject_0;
 			CurveTool curveTool2 = (CurveTool)idrawObject_1;
-			if (IConnectionStrategy.ExtendObjectForLineCurve(lineTool7, curveTool2) == UnitPoint.Null)
+			if (ExtendObjectForLineCurve(lineTool7, curveTool2) == UnitPoint.Null)
 			{
 				return null;
 			}
@@ -542,7 +542,7 @@ public class CornerToEdgeConnection : IConnectionStrategy
 			{
 				Predicate<UnitPoint> predicate = null;
 				IDrawObject idrawObject_0 = enumerator.Current;
-				List<UnitPoint> intersectingPoint = IConnectionStrategy.GetIntersectingPoint(idrawObject_0, lineParam);
+				List<UnitPoint> intersectingPoint = GetIntersectingPoint(idrawObject_0, lineParam);
 				predicate = (UnitPoint unitPoint2) => !ShapeHelper.smethod_105(idrawObject_0, unitPoint2, GetHitWidth());
 				intersectingPoint.RemoveAll(predicate);
 				if (intersectingPoint.Count > 0)

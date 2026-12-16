@@ -766,7 +766,7 @@ public partial class CAMShapeTool : IDrawObject
 				CAMShapeParam.CommonCutObjects.AddRange(ienumerable_2);
 			}
 			ShowNodePoint = false;
-			UniqueID = IDrawObject.GenerateNewID("CAM");
+			UniqueID = GenerateNewID("CAM");
 		}
 		catch
 		{
@@ -939,7 +939,7 @@ public partial class CAMShapeTool : IDrawObject
 		CAMShapeTool camshapeTool_0 = new CAMShapeTool();
 		camshapeTool_0.ShapeParam = ShapeParam.CloneParameter();
 		camshapeTool_0.Id = Id;
-		camshapeTool_0.UniqueID = IDrawObject.GenerateNewID("CAM");
+		camshapeTool_0.UniqueID = GenerateNewID("CAM");
 		camshapeTool_0.GroupId = GroupId;
 		camshapeTool_0.CommoncutGroupId = CommoncutGroupId;
 		camshapeTool_0.Data = Data;
@@ -957,7 +957,7 @@ public partial class CAMShapeTool : IDrawObject
 	private void method_4(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1)
 	{
 		CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_1);
-		closeShapeTool.Id = IDrawObject.GenerateNewID(closeShapeTool.ObjectType.ToString());
+		closeShapeTool.Id = GenerateNewID(closeShapeTool.ObjectType.ToString());
 		switch (bevelCuttingType_0)
 		{
 		case BevelCuttingType.Top:

@@ -792,8 +792,8 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 			else
 				chkFillPartsWithColor_Unchecked(sender, new RoutedEventArgs());
 		};
-		txtSymbolBetweenFileNameAndNumber.AddHandler(Av.TextBox.TextInputEvent,
-			txtSymbolBetweenFileNameAndNumber_PreviewTextInput, Avalonia.Interactivity.RoutingStrategies.Tunnel);
+		txtSymbolBetweenFileNameAndNumber.AddHandler(TextInputEvent,
+			txtSymbolBetweenFileNameAndNumber_PreviewTextInput, RoutingStrategies.Tunnel);
 		cmbMachine.SelectionChanged += cmbMachine_SelectionChanged;
 		cmbMateril.SelectionChanged += cmbMateril_SelectionChanged;
 		cmbMaterilType.SelectionChanged += cmbMaterilType_SelectionChanged;
@@ -992,7 +992,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		}
 		if (tabItem?.Content is Control content)
 			foreach (var field in content.GetLogicalDescendants().OfType<Control>())
-				if (field is Av.TextBox or Av.ComboBox)
+				if (field is SheetTextBox or SheetComboBox)
 					field.IsEnabled = false;
 	}
 
@@ -1740,13 +1740,13 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		if (leadSettings.CheckLeadInLeadOutLength(num))
 		{
 			FrmLeadInLeadOutValidationErrorDialog frmLeadInLeadOutValidationErrorDialog = new FrmLeadInLeadOutValidationErrorDialog();
-			DialogHelper.ShowOwnedAvaloniaDialog((Av.Window)Av.TopLevel.GetTopLevel(this), frmLeadInLeadOutValidationErrorDialog);
+			DialogHelper.ShowOwnedAvaloniaDialog((Av.Window)TopLevel.GetTopLevel(this), frmLeadInLeadOutValidationErrorDialog);
 			result = frmLeadInLeadOutValidationErrorDialog.IsOkClicked;
 		}
 		else if (txtSheetLeftMargin.Text.Trim().ConvertToDoubleSafe() > num || txtSheetRightMargin.Text.Trim().ConvertToDoubleSafe() > num || txtSheetTopMargin.Text.Trim().ConvertToDoubleSafe() > num || txtSheetBottomMargin.Text.Trim().ConvertToDoubleSafe() > num)
 		{
 			FrmLeadInLeadOutValidationErrorDialog frmLeadInLeadOutValidationErrorDialog3 = new FrmLeadInLeadOutValidationErrorDialog();
-			DialogHelper.ShowOwnedAvaloniaDialog((Av.Window)Av.TopLevel.GetTopLevel(this), frmLeadInLeadOutValidationErrorDialog3);
+			DialogHelper.ShowOwnedAvaloniaDialog((Av.Window)TopLevel.GetTopLevel(this), frmLeadInLeadOutValidationErrorDialog3);
 			result = frmLeadInLeadOutValidationErrorDialog3.IsOkClicked;
 		}
 		return result;
@@ -1914,7 +1914,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 
 	private async Task BrowseSettingsDirectoryAsync(Av.TextBox field, string titleKey, Action save)
 	{
-		if (Av.TopLevel.GetTopLevel(this) is not Av.Window owner)
+		if (TopLevel.GetTopLevel(this) is not Av.Window owner)
 			return;
 
 		var path = await DialogHelper.SelectDirectoryAsync(owner, OptionText(titleKey).ToString(), field.Text);
@@ -2095,7 +2095,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 	private async void btnSheetStock_Click(object sender, RoutedEventArgs e)
 	{
 		FrmStockSheetSelection frmStockSheetSelection = new FrmStockSheetSelection();
-		await frmStockSheetSelection.ShowDialog((Av.Window)Av.TopLevel.GetTopLevel(this));
+		await frmStockSheetSelection.ShowDialog((Av.Window)TopLevel.GetTopLevel(this));
 		if (frmStockSheetSelection.Accepted)
 		{
 			_CanGenerate3DSheet = false;
@@ -2177,7 +2177,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		CommonEnums.FileExtension[] fileExtension_ = new CommonEnums.FileExtension[1];
 		using (OpenFileDialogWithPreview openFileDialogWithPreview = new OpenFileDialogWithPreview(fileExtension_))
 		{
-			if (!openFileDialogWithPreview.OpenForSelection(Av.TopLevel.GetTopLevel(this) as Av.Window))
+			if (!openFileDialogWithPreview.OpenForSelection(TopLevel.GetTopLevel(this) as Av.Window))
 			{
 				return;
 			}
@@ -2314,7 +2314,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 			{
 				Title = OptionText("Logo").ToString()
 			};
-			if (!dialog.OpenForSelection(Av.TopLevel.GetTopLevel(pdfReportSettings) as Av.Window))
+			if (!dialog.OpenForSelection(TopLevel.GetTopLevel(pdfReportSettings) as Av.Window))
 				return;
 			var image = ReadPdfLogo(dialog.SelectedFiles[0]);
 			if (autosaveWorkspace)
@@ -2371,8 +2371,8 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 			return previous;
 
 		string path = Path.Combine(ApplicationExtensions.PdfReportData(), "custom-report-logo.png");
-		SteelsCAM.Data.Storage.AtomicUserFile.Update(path, () =>
-			SteelsCAM.Data.Storage.AtomicUserFile.Replace(path, stream => pendingPdfLogo.Save(stream, AvImaging.PngBitmapEncoderOptions.Default)));
+        Data.Storage.AtomicUserFile.Update(path, () =>
+            Data.Storage.AtomicUserFile.Replace(path, stream => pendingPdfLogo.Save(stream, AvImaging.PngBitmapEncoderOptions.Default)));
 		pendingPdfLogo = null;
 		return path;
 	}

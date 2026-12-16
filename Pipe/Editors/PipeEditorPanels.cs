@@ -34,7 +34,7 @@ internal sealed class PipeEditorPanels : Grid
         Name = "PipeEditorPanels";
         ColumnDefinitions = new ColumnDefinitions("0,*");
         RowDefinitions = new RowDefinitions("Auto,*");
-        dimensions = new ScrollViewer { Name = "PipeDimensions", HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
+        dimensions = new ScrollViewer { Name = "PipeDimensions", HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
             Content = parameters, Padding = new Thickness(0, 0, 0, 3), TabIndex = 1 };
         navigation = new WrapPanel { Name = "PipeViewSelector", MinHeight = 44 };
         dimensionsButton = ModeButton("ShowPipeDimensions", PipeText("Dimensions"), () => showDimensions = true);
@@ -97,18 +97,18 @@ internal sealed class PipeEditorPanels : Grid
 
         Margin = new Thickness(gutter);
         ColumnDefinitions[0].Width = new GridLength(narrow ? 0 : sidebarWidth + gutter);
-        Grid.SetColumn(dimensions, narrow ? 1 : 0);
-        Grid.SetRow(dimensions, narrow ? 1 : 0);
-        Grid.SetRowSpan(dimensions, narrow ? 1 : 2);
+        SetColumn(dimensions, narrow ? 1 : 0);
+        SetRow(dimensions, narrow ? 1 : 0);
+        SetRowSpan(dimensions, narrow ? 1 : 2);
         dimensions.Margin = narrow ? default : new Thickness(0, 0, gutter, 0);
         navigation.IsVisible = !wide;
         dimensionsButton.IsVisible = narrow;
         dimensions.IsVisible = !narrow || showDimensions;
         model.IsVisible = wide || ((!narrow || !showDimensions) && showModel);
         development.IsVisible = wide || ((!narrow || !showDimensions) && !showModel);
-        Grid.SetColumn(development, wide ? 1 : 0);
-        Grid.SetColumnSpan(model, wide ? 1 : 2);
-        Grid.SetColumnSpan(development, wide ? 1 : 2);
+        SetColumn(development, wide ? 1 : 0);
+        SetColumnSpan(model, wide ? 1 : 2);
+        SetColumnSpan(development, wide ? 1 : 2);
         model.Margin = wide ? new Thickness(0, 0, gutter / 2.0, 0) : default;
         development.Margin = wide ? new Thickness(gutter / 2.0, 0, 0, 0) : default;
         dimensionsButton.IsChecked = narrow && showDimensions;

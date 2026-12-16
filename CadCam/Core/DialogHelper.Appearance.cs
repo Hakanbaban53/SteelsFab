@@ -59,7 +59,7 @@ public partial class DialogHelper
 		void EndFrameOnClose(object sender, EventArgs e) => frame.Continue = false;
 		void EndFrameOnHide(object sender, AvaloniaPropertyChangedEventArgs e)
 		{
-			if (e.Property == Window.IsVisibleProperty && !dialog.IsVisible)
+			if (e.Property == Visual.IsVisibleProperty && !dialog.IsVisible)
 				frame.Continue = false;
 		}
 

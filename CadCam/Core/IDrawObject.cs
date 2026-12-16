@@ -354,7 +354,7 @@ public abstract partial class IDrawObject : IDisposable
 					{
 						snapPoints[i].IsAcquired = wPFCadCanvas.SnapPoint.IsAcquired;
 					}
-					SteelsCAM.CadCam.Directx2D.Display.DrawSnapPoint(target, snapPoints[i]);
+                    Display.DrawSnapPoint(target, snapPoints[i]);
 				}
 			}
 		}
@@ -382,7 +382,7 @@ public abstract partial class IDrawObject : IDisposable
 					{
 						snapPoints2[j].IsAcquired = wPFCamCanvas.SnapPoint.IsAcquired;
 					}
-					SteelsCAM.CadCam.Directx2D.Display.DrawSnapPoint(target, snapPoints2[j]);
+                    Display.DrawSnapPoint(target, snapPoints2[j]);
 				}
 			}
 		}
@@ -390,7 +390,7 @@ public abstract partial class IDrawObject : IDisposable
 
 	public virtual void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
-		SteelsCAM.CadCam.Directx2D.Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, ShapeParam.Points.ToList(), IsCloseShape);
+        Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, ShapeParam.Points.ToList(), IsCloseShape);
 	}
 
 	protected bool CanDrawCADSnapPoints(WPFCadCanvas cadCanvas)

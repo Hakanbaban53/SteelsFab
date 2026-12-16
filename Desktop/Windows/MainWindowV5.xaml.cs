@@ -1470,8 +1470,8 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		DialogHelper.ApplyLocalizedResources(this, "mainwindow");
 		cadCanvas.Initialize();
 		camCanvas.Initialize();
-		AddHandler(KeyDownEvent, HandleWorkspaceKeyDown, Avalonia.Interactivity.RoutingStrategies.Tunnel);
-		AddHandler(KeyUpEvent, HandleWorkspaceKeyUp, Avalonia.Interactivity.RoutingStrategies.Tunnel);
+		AddHandler(KeyDownEvent, HandleWorkspaceKeyDown, RoutingStrategies.Tunnel);
+		AddHandler(KeyUpEvent, HandleWorkspaceKeyUp, RoutingStrategies.Tunnel);
 		sideTools = new MainWindowSideTools();
 		topTools = new MainWindowTopTools();
 		cadCanvasDx = new WPFCadCanvasDirect2D { CurrentCanvas = cadCanvas };
@@ -1589,7 +1589,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		ibusyIndicator_0 = cadCanvasDx.ProgressOverlay;
 		ibusyIndicator_1 = camCanvasDx.ProgressOverlay;
 		camCanvasDx.ProgressOverlay.BusyChanged += (_, _) => SetValue(IsCamBusyProperty, ibusyIndicator_1.IsBusy);
-		sideTools.btnAddPart.Bind(Avalonia.Input.InputElement.IsEnabledProperty,
+		sideTools.btnAddPart.Bind(IsEnabledProperty,
 			new Avalonia.Data.Binding(nameof(CanAddCamPart)) { Source = this });
 	}
 
@@ -1858,7 +1858,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			return;
 		}
 		if (!drawingHasFocus && (e.Source is Avalonia.Controls.TextBox
-			|| e.Source is not Avalonia.Visual source || Avalonia.Controls.TopLevel.GetTopLevel(source) != this))
+			|| e.Source is not Avalonia.Visual source || GetTopLevel(source) != this))
 			return;
 		if (e.Key == DrawingKey.Escape)
 		{
@@ -2781,7 +2781,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		{
 			SelectPathOnly = true
 		};
-		dialog.Resources["TitleSave"] = SteelsCAM.Localization.LocalizedText.Get("Pipe.ExportPipeDevelopment");
+		dialog.Resources["TitleSave"] = Localization.LocalizedText.Get("Pipe.ExportPipeDevelopment");
 		return dialog.ShowForSave() ? dialog.GetFilePath() : null;
 	}
 
@@ -2902,12 +2902,12 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		BindCommand(sideTools.qabtnExit, qabtnExit_Click);
 		sideTools.LeftCamAngle.KeyDown += (sender, args) =>
 		{
-			if (args.Key == Avalonia.Input.Key.Enter)
+			if (args.Key == DrawingKey.Enter)
 			{
 				args.Handled = true;
 				qabtnRotateWithAngleCAM_Click(sender, new RoutedEventArgs());
 			}
-			else if (args.Key == Avalonia.Input.Key.Escape)
+			else if (args.Key == DrawingKey.Escape)
 			{
 				args.Handled = true;
 				sideTools.LeftRotateCam.Flyout.Hide();
@@ -4426,7 +4426,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			return;
 		}
 		camCanvas.CrossSheetCommandHelper = null;
-		if ((modifiers & Avalonia.Input.KeyModifiers.Control) == 0)
+		if ((modifiers & DrawingModifiers.Control) == 0)
 		{
 			bool_0 = false;
 			list_0.Clear();
@@ -5506,7 +5506,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 	private async void btnExportDirctoryBrowse_Click(object sender, RoutedEventArgs e)
 	{
 		Configuration configuration = Configuration.GetConfiguration();
-		var title = SteelsCAM.Localization.LocalizedText.Get("Wpf.ucoptiondialog.ExportDirectory");
+		var title = Localization.LocalizedText.Get("Wpf.ucoptiondialog.ExportDirectory");
 		var path = await DialogHelper.SelectDirectoryAsync(this, title, configuration.ExportDirectoryPath, allowNewFolder: false);
 		if (Directory.Exists(path))
 		{
@@ -6274,7 +6274,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		}
 		else
 		{
-			DialogHelper.ShowMessage(null, SteelsCAM.Localization.LocalizedText.Get("MainWindow.TutorialsUnavailable"), SteelsCAM.Localization.LocalizedText.Get("Common.NotAvailable"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+			DialogHelper.ShowMessage(null, Localization.LocalizedText.Get("MainWindow.TutorialsUnavailable"), Localization.LocalizedText.Get("Common.NotAvailable"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		}
 	}
 
@@ -6777,7 +6777,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 	{
 		if (cadCanvas.DataModel.SelectedCount == 0)
 		{
-			DialogHelper.ShowMessage(null, SteelsCAM.Localization.LocalizedText.Get("Common.SelectionError"));
+			DialogHelper.ShowMessage(null, Localization.LocalizedText.Get("Common.SelectionError"));
 			return;
 		}
 		List<IDrawObject> list = cadCanvas.DataModel.SelectedObjects.ToList();
@@ -6834,7 +6834,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			StreamWriter streamWriter = File.CreateText("invalidDXFFiles.txt");
 			list_0.ForEach(streamWriter.WriteLine);
 			streamWriter.Close();
-			DialogHelper.ShowMessage(null, string.Format(SteelsCAM.Localization.LocalizedText.Get("Diagnostics.ProcessedWithFailures"), list_0.Count));
+			DialogHelper.ShowMessage(null, string.Format(Localization.LocalizedText.Get("Diagnostics.ProcessedWithFailures"), list_0.Count));
 		}
 		else
 		{
@@ -7922,7 +7922,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 	private void CancelCommand(object sender, RoutedEventArgs e)
 	{
 		DismissDrawingOverlays();
-		cadCanvas.HandleDrawingKeyDown(Avalonia.Input.Key.Escape, Avalonia.Input.KeyModifiers.None);
+		cadCanvas.HandleDrawingKeyDown(DrawingKey.Escape, DrawingModifiers.None);
 		method_304();
 		cadCanvas.EnableMouseMove();
 		method_286(cadCanvas.CurrentCommand);

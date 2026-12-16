@@ -139,7 +139,7 @@ public class WPFCamCanvas : WPFCommonCanvas
 
 		public bool method_0(CAMShapeTool camshapeTool_1)
 		{
-			return object.Equals(camshapeTool_1.Data, camshapeTool_0.Data);
+			return Equals(camshapeTool_1.Data, camshapeTool_0.Data);
 		}
 	}
 
@@ -1625,7 +1625,7 @@ public class WPFCamCanvas : WPFCommonCanvas
 				CAMShapeTool camshapeTool_0 = enumerator.Current;
 				IPartInfo partInfoFromData = PartPanelHelper.GetPartInfoFromData(camshapeTool_0.Data.ToString(), this);
 				IEnumerable<CAMShapeTool> source = DataModel.DrawingObjects.OfType<CAMShapeTool>();
-				func = (CAMShapeTool cAMShapeTool) => object.Equals(cAMShapeTool.Data, camshapeTool_0.Data);
+				func = (CAMShapeTool cAMShapeTool) => Equals(cAMShapeTool.Data, camshapeTool_0.Data);
 				int num = source.Count(func);
 				if (partInfoFromData != null && partInfoFromData is ConnectedPartInfo)
 				{

@@ -130,7 +130,7 @@ public class BevelCloseShapeLeadPoint : LeadPoint
 			}
 			else if (bool_1 && newLeadPointInput_0.OriginalSideCloseShape.IsOuterShape && LeadHelper.smethod_43(newLeadPointInput_0.OriginalSideCloseShape))
 			{
-				DrawObjects = LeadPoint.GetApplicableBevelObjectsForLeadGeneration(newLeadPointInput_0.OriginalSideCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId(), closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId());
+				DrawObjects = GetApplicableBevelObjectsForLeadGeneration(newLeadPointInput_0.OriginalSideCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId(), closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId());
 			}
 			else
 			{
@@ -635,8 +635,8 @@ public class BevelCloseShapeLeadPoint : LeadPoint
 
 	public override bool Mirror(double axisForFlip, CommonEnums.eFlipType flipType)
 	{
-		LiPointOnShape = LeadPoint.GetMirroredPoint(LiPointOnShape, axisForFlip, flipType);
-		LoPointOnShape = LeadPoint.GetMirroredPoint(LoPointOnShape, axisForFlip, flipType);
+		LiPointOnShape = GetMirroredPoint(LiPointOnShape, axisForFlip, flipType);
+		LoPointOnShape = GetMirroredPoint(LoPointOnShape, axisForFlip, flipType);
 		UnitPoint liPointOnShape = LiPointOnShape;
 		LiPointOnShape = LoPointOnShape;
 		LoPointOnShape = liPointOnShape;
@@ -663,7 +663,7 @@ public class BevelCloseShapeLeadPoint : LeadPoint
 		NewLeadPointInput newLeadPointInput2 = newLeadPointInput;
 		newLeadPointInput2.Validity.IsCheckIntersectionWithOtherShapes = !bool_0;
 		bool flag = false;
-		if (!bool_0 && LeadPoint.smethod_3(closeShapeTool_0))
+		if (!bool_0 && smethod_3(closeShapeTool_0))
 		{
 			flag = true;
 		}
@@ -703,7 +703,7 @@ public class BevelCloseShapeLeadPoint : LeadPoint
 		NewLeadPointInput newLeadPointInput2 = newLeadPointInput;
 		newLeadPointInput2.Validity.IsCheckIntersectionWithOtherShapes = !bool_0;
 		bool flag = false;
-		if (!bool_0 && LeadPoint.smethod_3(closeShapeTool_0))
+		if (!bool_0 && smethod_3(closeShapeTool_0))
 		{
 			flag = true;
 		}

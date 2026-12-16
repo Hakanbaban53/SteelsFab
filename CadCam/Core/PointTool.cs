@@ -71,7 +71,7 @@ public class PointTool : IDrawObject
 		{
 			UnitPoint unitPoint_ = new UnitPoint(PointParam.Point.XWhole - pointRadius, PointParam.Point.YWhole);
 			UnitPoint unitPoint_2 = new UnitPoint(PointParam.Point.XWhole + pointRadius, PointParam.Point.YWhole);
-			SteelsCAM.CadCam.Directx2D.Display.Instance.DrawLine(target, lineBrush, strokeStyle, strokeWidth, unitPoint_, unitPoint_2);
+            Display.Instance.DrawLine(target, lineBrush, strokeStyle, strokeWidth, unitPoint_, unitPoint_2);
 			return;
 		}
 		var center = CanvasContour.ToContourPoint(PointParam.Point);

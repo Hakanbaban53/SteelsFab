@@ -460,7 +460,7 @@ public class MoveLeadCommand : BaseCommand
 			for (int num2 = 1; num2 < list2.Count; num2++)
 			{
 				LeadPoint leadPoint = list2[num2];
-				if (object.ReferenceEquals(camshapeTool_0, leadPoint.CamShape))
+				if (ReferenceEquals(camshapeTool_0, leadPoint.CamShape))
 				{
 					continue;
 				}
@@ -810,7 +810,7 @@ public class MoveLeadCommand : BaseCommand
 		for (int i = 0; i < list_0.Count; i++)
 		{
 			closeShapeTool = list_0[i];
-			if (closeShapeTool == null || object.ReferenceEquals(closeShapeTool, closeShapeTool_0))
+			if (closeShapeTool == null || ReferenceEquals(closeShapeTool, closeShapeTool_0))
 			{
 				continue;
 			}

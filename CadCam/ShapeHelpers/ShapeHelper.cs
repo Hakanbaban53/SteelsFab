@@ -3514,14 +3514,14 @@ public partial class ShapeHelper
 		{
 			return true;
 		}
-		SteelsCAM.DrawingGeometry.RectangleF rectangleF_1 = SteelsCAM.DrawingGeometry.RectangleF.Empty;
-		SteelsCAM.DrawingGeometry.RectangleF rectangleF_2 = SteelsCAM.DrawingGeometry.RectangleF.Empty;
+		SteelsCAM.DrawingGeometry.RectangleF rectangleF_1 = DrawingGeometry.RectangleF.Empty;
+		SteelsCAM.DrawingGeometry.RectangleF rectangleF_2 = DrawingGeometry.RectangleF.Empty;
 		double num = 0.0;
 		double num2 = 0.0;
 		for (int i = int_0 + 1; i < int_1; i++)
 		{
 			IDrawObject drawObject = list_0[i];
-			rectangleF_1 = ((i == int_0 + 1) ? drawObject.GetBoundingRect() : SteelsCAM.DrawingGeometry.RectangleF.Union(rectangleF_1, drawObject.GetBoundingRect()));
+			rectangleF_1 = ((i == int_0 + 1) ? drawObject.GetBoundingRect() : DrawingGeometry.RectangleF.Union(rectangleF_1, drawObject.GetBoundingRect()));
 			switch (drawObject.ObjectType)
 			{
 			case CommonEnums.eShape.Curve:
@@ -3541,7 +3541,7 @@ public partial class ShapeHelper
 		for (int j = int_1 + 1; j < list_0.Count; j++)
 		{
 			IDrawObject drawObject = list_0[j];
-			rectangleF_2 = ((j == int_1 + 1) ? drawObject.GetBoundingRect() : SteelsCAM.DrawingGeometry.RectangleF.Union(rectangleF_2, drawObject.GetBoundingRect()));
+			rectangleF_2 = ((j == int_1 + 1) ? drawObject.GetBoundingRect() : DrawingGeometry.RectangleF.Union(rectangleF_2, drawObject.GetBoundingRect()));
 			switch (drawObject.ObjectType)
 			{
 			case CommonEnums.eShape.Curve:
@@ -3563,7 +3563,7 @@ public partial class ShapeHelper
 			for (int k = 0; k < int_0; k++)
 			{
 				IDrawObject drawObject = list_0[k];
-				rectangleF_2 = ((k == 0) ? drawObject.GetBoundingRect() : SteelsCAM.DrawingGeometry.RectangleF.Union(rectangleF_2, drawObject.GetBoundingRect()));
+				rectangleF_2 = ((k == 0) ? drawObject.GetBoundingRect() : DrawingGeometry.RectangleF.Union(rectangleF_2, drawObject.GetBoundingRect()));
 				switch (drawObject.ObjectType)
 				{
 				case CommonEnums.eShape.Curve:

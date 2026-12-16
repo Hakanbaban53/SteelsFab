@@ -6,11 +6,11 @@ public class CAMShapeIDComparer : IEqualityComparer<CAMShapeTool>
 {
 	public bool Equals(CAMShapeTool x, CAMShapeTool y)
 	{
-		if (object.ReferenceEquals(x, y))
+		if (ReferenceEquals(x, y))
 		{
 			return true;
 		}
-		if (!object.ReferenceEquals(x, null) && !object.ReferenceEquals(y, null))
+		if (!ReferenceEquals(x, null) && !ReferenceEquals(y, null))
 		{
 			return x.Id == y.Id;
 		}
@@ -19,7 +19,7 @@ public class CAMShapeIDComparer : IEqualityComparer<CAMShapeTool>
 
 	public int GetHashCode(CAMShapeTool obj)
 	{
-		if (!object.ReferenceEquals(obj, null))
+		if (!ReferenceEquals(obj, null))
 		{
 			return obj.Id.GetHashCode();
 		}

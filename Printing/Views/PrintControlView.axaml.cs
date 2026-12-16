@@ -81,9 +81,9 @@ public partial class PrintControlView : UserControl
 	private void RestorePrinterSelection()
 	{
 		_changingSelection = true;
-		PrinterChoice.SetCurrentValue(ComboBox.SelectedItemProperty, _viewModel.CurrentPrinter);
-		PaperChoice.SetCurrentValue(ComboBox.SelectedItemProperty, _viewModel.CurrentPaper);
-		OrientationChoice.SetCurrentValue(ComboBox.SelectedValueProperty, _viewModel.PageOrientation);
+		PrinterChoice.SetCurrentValue(Avalonia.Controls.Primitives.SelectingItemsControl.SelectedItemProperty, _viewModel.CurrentPrinter);
+		PaperChoice.SetCurrentValue(Avalonia.Controls.Primitives.SelectingItemsControl.SelectedItemProperty, _viewModel.CurrentPaper);
+		OrientationChoice.SetCurrentValue(Avalonia.Controls.Primitives.SelectingItemsControl.SelectedValueProperty, _viewModel.PageOrientation);
 		_changingSelection = false;
 	}
 

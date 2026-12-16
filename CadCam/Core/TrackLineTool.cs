@@ -39,7 +39,7 @@ public partial class TrackLineTool : LineTool
 	}
 
 	public override void DrawDx(RenderTargetD2D target, ICanvas canvas) =>
-		DrawTracking(canvas, color => SteelsCAM.CadCam.Directx2D.Display.DrawTrackingPath(target, CanvasContour.CreateGeometry(this), color));
+		DrawTracking(canvas, color => Display.DrawTrackingPath(target, CanvasContour.CreateGeometry(this), color));
 
 	private void DrawTracking(ICanvas canvas, Action<CommonEnums.eDrawingColorType> draw)
 	{

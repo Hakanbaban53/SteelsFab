@@ -74,7 +74,7 @@ public partial class PolyLineTool : IDrawObject
 
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
 	{
-		SteelsCAM.CadCam.Directx2D.Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, PolyLineParam.PolylinePoints, closed: false);
+        Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, PolyLineParam.PolylinePoints, closed: false);
 	}
 
 	public override void OnKeyDown(ICanvas canvas, Avalonia.Input.Key key)

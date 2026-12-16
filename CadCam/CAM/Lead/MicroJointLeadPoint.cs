@@ -115,8 +115,8 @@ public class MicroJointLeadPoint : LeadPoint
 
 	public override bool Mirror(double axisForFlip, CommonEnums.eFlipType flipType)
 	{
-		LiPointOnShape = LeadPoint.GetMirroredPoint(LiPointOnShape, axisForFlip, flipType);
-		LoPointOnShape = LeadPoint.GetMirroredPoint(LoPointOnShape, axisForFlip, flipType);
+		LiPointOnShape = GetMirroredPoint(LiPointOnShape, axisForFlip, flipType);
+		LoPointOnShape = GetMirroredPoint(LoPointOnShape, axisForFlip, flipType);
 		UnitPoint liPointOnShape = LiPointOnShape;
 		LiPointOnShape = LoPointOnShape;
 		LoPointOnShape = liPointOnShape;
@@ -153,8 +153,8 @@ public class MicroJointLeadPoint : LeadPoint
 		}
 		if (flag && configuration_0.UseManualLeadInLeadOutSettings && !bool_1)
 		{
-			bool flag2 = !LeadPoint.IsSideAndBevelTransitionApplicable(idrawObject_);
-			bool flag3 = !LeadPoint.IsSideAndBevelTransitionApplicable(drawObject);
+			bool flag2 = !IsSideAndBevelTransitionApplicable(idrawObject_);
+			bool flag3 = !IsSideAndBevelTransitionApplicable(drawObject);
 			bool bool_3 = false;
 			if (flag2)
 			{
@@ -223,8 +223,8 @@ public class MicroJointLeadPoint : LeadPoint
 		}
 		if (flag && configuration_0.UseManualLeadInLeadOutSettings && !bool_1)
 		{
-			bool flag2 = !LeadPoint.IsSideAndBevelTransitionApplicable(idrawObject_);
-			bool flag3 = !LeadPoint.IsSideAndBevelTransitionApplicable(drawObject);
+			bool flag2 = !IsSideAndBevelTransitionApplicable(idrawObject_);
+			bool flag3 = !IsSideAndBevelTransitionApplicable(drawObject);
 			bool bool_3 = false;
 			if (flag2)
 			{
@@ -293,8 +293,8 @@ public class MicroJointLeadPoint : LeadPoint
 		flag = true;
 		if (configuration_0.UseManualLeadInLeadOutSettings && !bool_1)
 		{
-			bool flag2 = !LeadPoint.IsSideAndBevelTransitionApplicable(idrawObject_);
-			bool flag3 = !LeadPoint.IsSideAndBevelTransitionApplicable(drawObject);
+			bool flag2 = !IsSideAndBevelTransitionApplicable(idrawObject_);
+			bool flag3 = !IsSideAndBevelTransitionApplicable(drawObject);
 			bool bool_3 = false;
 			if (flag2)
 			{
@@ -355,8 +355,8 @@ public class MicroJointLeadPoint : LeadPoint
 		flag = true;
 		if (configuration_0.UseManualLeadInLeadOutSettings && !bool_1)
 		{
-			bool flag2 = !LeadPoint.IsSideAndBevelTransitionApplicable(idrawObject_);
-			bool flag3 = !LeadPoint.IsSideAndBevelTransitionApplicable(drawObject);
+			bool flag2 = !IsSideAndBevelTransitionApplicable(idrawObject_);
+			bool flag3 = !IsSideAndBevelTransitionApplicable(drawObject);
 			bool bool_3 = false;
 			if (flag2)
 			{

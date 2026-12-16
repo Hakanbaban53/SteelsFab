@@ -40,7 +40,7 @@ public class OuterCloseShapeLeadPoint : CloseShapeLeadPoint
 		OriginalDrawObject = closeShapeTool;
 		CamShape = targetCamShape;
 		IsOuterLead = true;
-		bool flag = LeadPoint.smethod_3(closeShapeTool);
+		bool flag = smethod_3(closeShapeTool);
 		bool useManualLeadInLeadOutSettings = newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings;
 		bool flag2 = false;
 		if (useManualLeadInLeadOutSettings && !flag)
@@ -72,7 +72,7 @@ public class OuterCloseShapeLeadPoint : CloseShapeLeadPoint
 		DrawObjects = MergeBevelToSideWhileSideIsZero(closedShapeOuterLayer, newLeadPointInput_0.NestedShapes);
 		OriginalDrawObject = closedShapeOuterLayer;
 		IsOuterLead = true;
-		bool flag = LeadPoint.smethod_3(closedShapeOuterLayer);
+		bool flag = smethod_3(closedShapeOuterLayer);
 		bool useManualLeadInLeadOutSettings = newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings;
 		bool flag2 = false;
 		newLeadPointInput_0.IsValid = ((!useManualLeadInLeadOutSettings || flag) ? LeadStrategyHelper.GetOuterCloseShapeLeadPoint(newLeadPointInput_0.BevelType, this, mOldLeadPoint, nestedShapes, HitWidth, int_0, unitPoint_0, ref bool_, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.CanUseAlternativeLeadSettings, IsClickedOnLoop, TryAtBisectionalAngle, newLeadPointInput_0.TryLeadAt, flag) : ManualLeadStrategyHelper.GetOuterCloseShapeLeadPoint(this, mOldLeadPoint, nestedShapes, HitWidth, int_0, unitPoint_0, ref bool_, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.CanUseAlternativeLeadSettings, IsClickedOnLoop, TryAtBisectionalAngle, newLeadPointInput_0.TryLeadAt));
@@ -90,7 +90,7 @@ public class OuterCloseShapeLeadPoint : CloseShapeLeadPoint
 		DrawObjects = MergeBevelToSideWhileSideIsZero(closeShapeTool, updateLeadPointInput_0.NestedShapes);
 		OriginalDrawObject = closeShapeTool;
 		IsOuterLead = true;
-		bool flag = LeadPoint.smethod_3(closeShapeTool);
+		bool flag = smethod_3(closeShapeTool);
 		bool useManualLeadInLeadOutSettings = updateLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings;
 		mOldLeadPoint = updateLeadPointInput_0.OldLeadPoint;
 		bool flag2 = false;
@@ -145,7 +145,7 @@ public class OuterCloseShapeLeadPoint : CloseShapeLeadPoint
 		mOldLeadPoint = updateLeadPointInput_0.OldLeadPoint;
 		DrawObjects = mOldLeadPoint.DrawObjects.CloneWithSameId();
 		OriginalDrawObject = closeShapeTool;
-		bool bool_1 = LeadPoint.smethod_3(closeShapeTool);
+		bool bool_1 = smethod_3(closeShapeTool);
 		bool bool_2 = false;
 		bool bool_3 = false;
 		bool bool_4 = false;
@@ -2011,8 +2011,8 @@ public class OuterCloseShapeLeadPoint : CloseShapeLeadPoint
 	{
 		if (list_0 != null)
 		{
-			list_0.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top);
-			list_0.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
+			list_0.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Bevel != null && GetTransitType(idrawObject_0) == BevelCuttingType.Top);
+			list_0.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Bevel != null && GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
 		}
 	}
 
@@ -2091,7 +2091,7 @@ public class OuterCloseShapeLeadPoint : CloseShapeLeadPoint
 	{
 		if (idrawObject_0.ShapeParam.Bevel != null)
 		{
-			return LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top;
+			return GetTransitType(idrawObject_0) == BevelCuttingType.Top;
 		}
 		return false;
 	}
@@ -2101,7 +2101,7 @@ public class OuterCloseShapeLeadPoint : CloseShapeLeadPoint
 	{
 		if (idrawObject_0.ShapeParam.Bevel != null)
 		{
-			return LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom;
+			return GetTransitType(idrawObject_0) == BevelCuttingType.Bottom;
 		}
 		return false;
 	}

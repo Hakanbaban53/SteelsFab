@@ -552,11 +552,11 @@ public abstract class CloseShapeLeadPoint : LeadPoint
 			bool flag16 = false;
 			if (!bool_0)
 			{
-				flag16 = LeadPoint.smethod_3(closeShapeTool_0);
+				flag16 = smethod_3(closeShapeTool_0);
 			}
 			if (flag16)
 			{
-				flag15 = LeadPoint.IsSideAndBevelTransitionApplicable(drawObject5);
+				flag15 = IsSideAndBevelTransitionApplicable(drawObject5);
 			}
 			if (flag15)
 			{

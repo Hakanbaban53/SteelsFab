@@ -58,7 +58,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 		public void method_1(Class384 class384_0)
 		{
 			list_0.Add(class384_0);
-			RectangleF_0 = ((list_0.Count == 1) ? class384_0.RectangleF_0 : SteelsCAM.DrawingGeometry.RectangleF.Union(RectangleF_0, class384_0.RectangleF_0));
+			RectangleF_0 = ((list_0.Count == 1) ? class384_0.RectangleF_0 : DrawingGeometry.RectangleF.Union(RectangleF_0, class384_0.RectangleF_0));
 		}
 	}
 
@@ -103,7 +103,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 		public void method_1(CAMShapeTool camshapeTool_0)
 		{
 			shapes.Add(camshapeTool_0);
-			RectangleF_0 = ((shapes.Count == 1) ? camshapeTool_0.BoundingBox : SteelsCAM.DrawingGeometry.RectangleF.Union(RectangleF_0, camshapeTool_0.BoundingBox));
+			RectangleF_0 = ((shapes.Count == 1) ? camshapeTool_0.BoundingBox : DrawingGeometry.RectangleF.Union(RectangleF_0, camshapeTool_0.BoundingBox));
 		}
 
 		public Class384 method_2()
@@ -2377,7 +2377,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 						method_5(wpfcamCanvas_1, cAMShapeTool2);
 						method_25(cAMShapeTool2);
 						int_4 -= currentSheetReplicateCount;
-						rectangleF2 = ((!(rectangleF2 == rectangleF)) ? SteelsCAM.DrawingGeometry.RectangleF.Union(rectangleF2, cAMShapeTool2.CurrentLocation) : cAMShapeTool2.CurrentLocation);
+						rectangleF2 = ((!(rectangleF2 == rectangleF)) ? DrawingGeometry.RectangleF.Union(rectangleF2, cAMShapeTool2.CurrentLocation) : cAMShapeTool2.CurrentLocation);
 						list2.Add(cAMShapeTool2);
 						class2.method_1(cAMShapeTool2);
 						if (int_4 < currentSheetReplicateCount)
@@ -2477,7 +2477,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 					{
 						int_4 = 0;
 					}
-					rectangleF2 = ((!(rectangleF2 == rectangleF)) ? SteelsCAM.DrawingGeometry.RectangleF.Union(rectangleF2, cAMShapeTool2.CurrentLocation) : cAMShapeTool2.CurrentLocation);
+					rectangleF2 = ((!(rectangleF2 == rectangleF)) ? DrawingGeometry.RectangleF.Union(rectangleF2, cAMShapeTool2.CurrentLocation) : cAMShapeTool2.CurrentLocation);
 					list2.Add(cAMShapeTool2);
 					class2.method_1(cAMShapeTool2);
 					if (int_4 < currentSheetReplicateCount)
@@ -2614,7 +2614,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 					{
 						int_4 = 0;
 					}
-					rectangleF2 = ((!(rectangleF2 == rectangleF)) ? SteelsCAM.DrawingGeometry.RectangleF.Union(rectangleF2, shape.CurrentLocation) : shape.CurrentLocation);
+					rectangleF2 = ((!(rectangleF2 == rectangleF)) ? DrawingGeometry.RectangleF.Union(rectangleF2, shape.CurrentLocation) : shape.CurrentLocation);
 					list2.Add(shape);
 					class2.method_1(shape);
 					if (int_4 >= currentSheetReplicateCount)
@@ -3620,7 +3620,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 		new SteelsCAM.DrawingGeometry.RectangleF(rectangleF_2.Right, rectangleF_2.Top, boundingBox.Right - rectangleF_2.Right, boundingBox.Top - rectangleF_2.Top);
 		double num = list_10.Sum((CAMShapeTool cAMShapeTool) => cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.Area());
 		double num2 = num / rectangleF_2.Area() * 100.0;
-		SteelsCAM.DrawingGeometry.RectangleF rectangleF = SteelsCAM.DrawingGeometry.RectangleF.Union(rectangleF_2, boundingBox);
+		SteelsCAM.DrawingGeometry.RectangleF rectangleF = DrawingGeometry.RectangleF.Union(rectangleF_2, boundingBox);
 		double num3 = num + camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.Area();
 		double num4 = num3 / rectangleF.Area() * 100.0;
 		return num4 > num2;
@@ -3777,7 +3777,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 									list_11.RemoveAll((CAMShapeTool camshapeTool_0) => camshapeTool_0.Id == nestingShapeGroup.Shapes[0].Id);
 								});
 							}
-							dictionary_[i] = SteelsCAM.DrawingGeometry.RectangleF.Null;
+							dictionary_[i] = DrawingGeometry.RectangleF.Null;
 						}
 						if (nestingShapeGroup_.PossibleQuantity > 0 && flag2)
 						{
@@ -4159,7 +4159,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 								list_12.RemoveAll((CAMShapeTool camshapeTool_0) => camshapeTool_0.Id == nestingShapeGroup.Shapes[0].Id);
 							});
 						}
-						dictionary_[num5] = SteelsCAM.DrawingGeometry.RectangleF.Null;
+						dictionary_[num5] = DrawingGeometry.RectangleF.Null;
 					}
 					if (nestingShapeGroup_.PossibleQuantity > 0 && flag2)
 					{
@@ -4952,7 +4952,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 				CAMShapeTool camshapeTool_3 = list4[j].Clone() as CAMShapeTool;
 				if (list3.Count == 0)
 				{
-					if (rectangleF_2 == SteelsCAM.DrawingGeometry.RectangleF.Null)
+					if (rectangleF_2 == DrawingGeometry.RectangleF.Null)
 					{
 						NestingHelper.MoveShapeToAbosoluteLocation(camshapeTool_3, 0.0 - num, 0.0 - num);
 					}

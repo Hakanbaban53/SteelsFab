@@ -99,7 +99,7 @@ public class QuadrantMatrixHelper
 		Dictionary<string, QuadrantDrawingObject> dictionary = new Dictionary<string, QuadrantDrawingObject>();
 		foreach (Quadrant quadrant in quadrantDrawingObject_0.Quadrants)
 		{
-			if (quadrant.IsProcessed || quadrant.QuadrantDrawingObjects.IsNullOrEmpty() || object.ReferenceEquals(quadrant, quadrant_0))
+			if (quadrant.IsProcessed || quadrant.QuadrantDrawingObjects.IsNullOrEmpty() || ReferenceEquals(quadrant, quadrant_0))
 			{
 				continue;
 			}

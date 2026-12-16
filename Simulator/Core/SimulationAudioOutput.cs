@@ -138,7 +138,7 @@ internal abstract unsafe class SimulationAudioOutput : IDisposable
 		{
 			var format = new SampleSpec { Format = BitConverter.IsLittleEndian ? 3 : 4, Rate = SimulationSoundBank.SampleRate, Channels = 1 };
 			var attributes = new BufferAttributes { Maximum = uint.MaxValue, Length = BlockBytes * 3, Minimum = BlockBytes, FragmentSize = uint.MaxValue };
-			stream = pa_simple_new(0, SteelsCAM.Data.ProductIdentity.Name, 1, 0, "Simulation", in format, 0, in attributes, out int error);
+			stream = pa_simple_new(0, Data.ProductIdentity.Name, 1, 0, "Simulation", in format, 0, in attributes, out int error);
 			if (stream == 0)
 				throw new InvalidOperationException($"The simulation could not open a PulseAudio playback stream ({error}).");
 		}

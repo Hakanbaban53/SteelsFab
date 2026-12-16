@@ -318,7 +318,7 @@ public class ImageTool : IDrawObject
 				{
 					snapPoints[i].IsAcquired = wPFCadCanvas.SnapPoint.IsAcquired;
 				}
-				SteelsCAM.CadCam.Directx2D.Display.DrawSnapPoint(target, snapPoints[i]);
+                Display.DrawSnapPoint(target, snapPoints[i]);
 			}
 		}
 	}

@@ -30,7 +30,7 @@ public class PartPanelHelper
 
 		public bool method_0(CAMShapeTool camshapeTool_1)
 		{
-			return object.Equals(camshapeTool_1.Data, camshapeTool_0.Data);
+			return Equals(camshapeTool_1.Data, camshapeTool_0.Data);
 		}
 	}
 
@@ -392,7 +392,7 @@ public class PartPanelHelper
 			IPartInfo partInfoFromData = GetPartInfoFromData(camshapeTool_0.Data as string, wpfcamCanvas_0);
 			if (partInfoFromData != null)
 			{
-				dictionary.Add(partInfoFromData, Enumerable.Count(list_0, (CAMShapeTool cAMShapeTool) => object.Equals(cAMShapeTool.Data, camshapeTool_0.Data)));
+				dictionary.Add(partInfoFromData, Enumerable.Count(list_0, (CAMShapeTool cAMShapeTool) => Equals(cAMShapeTool.Data, camshapeTool_0.Data)));
 			}
 		}
 		return new GroupedPartInfo(uniqueGroupPartFileName, dictionary);

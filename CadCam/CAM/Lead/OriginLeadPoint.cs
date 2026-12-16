@@ -77,23 +77,23 @@ public class OriginLeadPoint : LeadPoint
 	{
 		if (!LiloPointOnShape.IsEmpty)
 		{
-			LiloPointOnShape = LeadPoint.GetMirroredPoint(LiloPointOnShape, axisForFlip, flipType);
+			LiloPointOnShape = GetMirroredPoint(LiloPointOnShape, axisForFlip, flipType);
 		}
 		if (!LiPointOnShape.IsEmpty)
 		{
-			LiPointOnShape = LeadPoint.GetMirroredPoint(LiPointOnShape, axisForFlip, flipType);
+			LiPointOnShape = GetMirroredPoint(LiPointOnShape, axisForFlip, flipType);
 		}
 		if (!LoPointOnShape.IsEmpty)
 		{
-			LoPointOnShape = LeadPoint.GetMirroredPoint(LoPointOnShape, axisForFlip, flipType);
+			LoPointOnShape = GetMirroredPoint(LoPointOnShape, axisForFlip, flipType);
 		}
 		if (!LeadInPoint.IsEmpty)
 		{
-			LeadInPoint = LeadPoint.GetMirroredPoint(LeadInPoint, axisForFlip, flipType);
+			LeadInPoint = GetMirroredPoint(LeadInPoint, axisForFlip, flipType);
 		}
 		if (!LeadOutPoint.IsEmpty)
 		{
-			LeadOutPoint = LeadPoint.GetMirroredPoint(LeadOutPoint, axisForFlip, flipType);
+			LeadOutPoint = GetMirroredPoint(LeadOutPoint, axisForFlip, flipType);
 		}
 		return true;
 	}

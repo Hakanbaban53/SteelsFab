@@ -381,7 +381,7 @@ public class CamGeometry
 		var outer = new List<List<Preview3DBevelHelper.PointsData>>();
 		var inner = new List<List<List<Preview3DBevelHelper.PointsData>>>();
 		var camShapes = Preview3DBevelHelper.GetCamShapes(CamShape, ref outer, ref inner);
-		bottomFace = CanvasContour.CreateGeometry(camShapes[1], _retainFigures);
+		bottomFace = CreateGeometry(camShapes[1], _retainFigures);
 		outerBevelFaces = CreateOuterBevelFaces(outer[0], outer[1]);
 		innerBevelFaces = inner.Select(pair => CreateInnerBevelFace(pair[0], pair[1])).ToList();
 	}

@@ -396,7 +396,7 @@ public class ConnectPartsManuallyCommandV1 : BaseCommand
 
 	private void method_2(CAMShapeTool camshapeTool_2, CAMShapeTool camshapeTool_3, IDrawObject idrawObject_2, IDrawObject idrawObject_3, UnitPoint unitPoint_4, UnitPoint unitPoint_5)
 	{
-		if (partConnectionEventArgs_0.PartData.Count > 0 && !object.Equals(camshapeTool_2.Data, string_0) && !object.Equals(camshapeTool_3.Data, string_0))
+		if (partConnectionEventArgs_0.PartData.Count > 0 && !Equals(camshapeTool_2.Data, string_0) && !Equals(camshapeTool_3.Data, string_0))
 		{
 			string_0 = string.Empty;
 			partConnectionEventArgs_0.PartData.Clear();

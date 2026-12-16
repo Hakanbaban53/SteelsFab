@@ -420,7 +420,7 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 		string extension = Path.GetExtension(filePath);
 		bool isImage = Class1276.smethod_0(extension);
 		if (!isImage && extension.ToLowerInvariant() is not (".dxf" or ".mpg" or ".nc" or ".cca")
-			&& !string.Equals(extension, SteelsCAM.CommonResources.Properties.Resources.PIPE_FILE_EXT, StringComparison.OrdinalIgnoreCase))
+			&& !string.Equals(extension, CommonResources.Properties.Resources.PIPE_FILE_EXT, StringComparison.OrdinalIgnoreCase))
 			return;
 
 		var source = new CancellationTokenSource();

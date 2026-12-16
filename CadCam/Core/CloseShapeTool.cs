@@ -2021,7 +2021,7 @@ public partial class CloseShapeTool : IDrawObject
 		{
 			objB = closeShapeTool_1.mlstParentObjects.First();
 		}
-		if (drawObject != null && object.ReferenceEquals(drawObject, objB))
+		if (drawObject != null && ReferenceEquals(drawObject, objB))
 		{
 			return true;
 		}

@@ -2745,7 +2745,7 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 			string path = Path.GetFileNameWithoutExtension(string_4) + "_Modified_" + DateTime.Now.ToString("yyyy-MM-dd-hh-mm-ss-tt-fffff") + ".mpg";
 			string text = Path.Combine(directoryName, path);
 			method_26(text, stringBuilder_);
-			Common.ShowMessage(string.Format(SteelsCAM.Localization.LocalizedText.Get("Diagnostics.SavedFile"), text));
+			Common.ShowMessage(string.Format(Localization.LocalizedText.Get("Diagnostics.SavedFile"), text));
 		}
 		catch (Exception exception_)
 		{

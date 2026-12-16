@@ -71,7 +71,7 @@ public class InnerCloseShapeLeadPoint : CloseShapeLeadPoint
 		bool isAllowedToValidate = newLeadPointInput_0.IsAllowedToValidate;
 		OriginalDrawObject = closeShapeTool;
 		DrawObjects = MergeBevelToSideWhileSideIsZero(closeShapeTool, newLeadPointInput_0.NestedShapes);
-		bool bool_ = LeadPoint.smethod_3(closeShapeTool);
+		bool bool_ = smethod_3(closeShapeTool);
 		CamShape = targetCamShape;
 		IsOuterLead = false;
 		bool useManualLeadInLeadOutSettings = newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings;

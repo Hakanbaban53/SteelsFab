@@ -84,7 +84,7 @@ internal sealed partial class PrintUtility
 			if (paper == null)
 			{
 				paper = new PrintPaper(string.Empty,
-					mediaSize.PageMediaSizeName?.ToString() ?? SteelsCAM.Localization.LocalizedText.Get("PrintPreview.CustomPaper"),
+					mediaSize.PageMediaSizeName?.ToString() ?? Localization.LocalizedText.Get("PrintPreview.CustomPaper"),
 					new Size(width, height));
 				sizes.Add(paper);
 			}

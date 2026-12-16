@@ -39,7 +39,7 @@ public class DeletePartConnectionCommand : BaseCommand
 
 		public bool method_0(IPartInfo ipartInfo_0)
 		{
-			return object.Equals(ipartInfo_0.Data, camshapeTool_0.Data);
+			return Equals(ipartInfo_0.Data, camshapeTool_0.Data);
 		}
 
 		public void method_1()
@@ -79,7 +79,7 @@ public class DeletePartConnectionCommand : BaseCommand
 
 		public bool method_0(IPartInfo ipartInfo_0)
 		{
-			return object.Equals(ipartInfo_0.Data, camshapeTool_0.Data);
+			return Equals(ipartInfo_0.Data, camshapeTool_0.Data);
 		}
 
 		public void method_1()
@@ -286,7 +286,7 @@ public class DeletePartConnectionCommand : BaseCommand
 				}
 			}
 			list.Add(camshapeTool_0);
-			if (!camCanvas.PartsCollection.Any((IPartInfo ipartInfo_0) => object.Equals(ipartInfo_0.Data, camshapeTool_0.Data)))
+			if (!camCanvas.PartsCollection.Any((IPartInfo ipartInfo_0) => Equals(ipartInfo_0.Data, camshapeTool_0.Data)))
 			{
 				ConnectedPartInfo connectedPartInfo_0 = PartPanelHelper.CreateConnectedPart(camshapeTool_0.Clone() as CAMShapeTool, list2, list3, camCanvas);
 				connectedPartInfo_0.NestedParts = 1;
@@ -343,7 +343,7 @@ public class DeletePartConnectionCommand : BaseCommand
 	private void method_6(CAMShapeTool camshapeTool_0)
 	{
 		WPFCamCanvas camCanvas = CurrentCanvas as WPFCamCanvas;
-		if (!camCanvas.PartsCollection.Any((IPartInfo ipartInfo_0) => object.Equals(ipartInfo_0.Data, camshapeTool_0.Data)))
+		if (!camCanvas.PartsCollection.Any((IPartInfo ipartInfo_0) => Equals(ipartInfo_0.Data, camshapeTool_0.Data)))
 		{
 			CAMShapeTool cAMShapeTool = camshapeTool_0.Clone() as CAMShapeTool;
 			List<CAMShapeTool> participantCamShapes = cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ParticipantCamShapes;

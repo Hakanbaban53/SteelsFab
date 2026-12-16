@@ -142,12 +142,12 @@ public class Display
 			{
 				foreach (var used in usedPortions)
 				{
-					var group = new Avalonia.Media.GeometryGroup { FillRule = Avalonia.Media.FillRule.EvenOdd };
+					var group = new Avalonia.Media.GeometryGroup { FillRule = AvMedia.FillRule.EvenOdd };
 					AddContour(used.CAMShapeParam.ClosedShapeOuterLayer);
 					foreach (var inner in used.CAMShapeParam.ClosedShapeInnerObjects)
 						AddContour(inner);
 					if (group.Children.Count != 0)
-						remaining = new Avalonia.Media.CombinedGeometry(Avalonia.Media.GeometryCombineMode.Exclude, remaining, group);
+						remaining = new Avalonia.Media.CombinedGeometry(AvMedia.GeometryCombineMode.Exclude, remaining, group);
 
 					void AddContour(CloseShapeTool shape)
 					{

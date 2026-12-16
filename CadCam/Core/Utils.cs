@@ -1185,7 +1185,7 @@ public class Utils
 	{
 		foreach (IDrawObject item in list_0)
 		{
-			if (!object.ReferenceEquals(idrawObject_0, item) && item.GetType() == type_0)
+			if (!ReferenceEquals(idrawObject_0, item) && item.GetType() == type_0)
 			{
 				return item;
 			}

@@ -163,7 +163,7 @@ public class CutEdgeNotCutEdgeCloseShapeLeadPoint : LeadPoint
 			BevelShapeHelper.smethod_8(closeShapeTool3, closeShapeTool2);
 			DrawObjects = MergeBevelToSideWhileSideIsZero(closeShapeTool3, newLeadPointInput_0.NestedShapes);
 		}
-		if (LeadPoint.smethod_3(closeShapeTool2))
+		if (smethod_3(closeShapeTool2))
 		{
 			List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(DrawObjects, CuttingDirection, closeShapeTool2.IsOuterShape, bool_3: true);
 			if (list == null)

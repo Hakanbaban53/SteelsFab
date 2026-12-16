@@ -57,7 +57,7 @@ internal class ShortCutUtilExtended
 		{
 			if (!(Path.GetExtension(string_0).ToLower() != ".lnk"))
 			{
-				FileStream fileStream = System.IO.File.Open(string_0, FileMode.Open, FileAccess.Read);
+				FileStream fileStream = File.Open(string_0, FileMode.Open, FileAccess.Read);
 				using BinaryReader binaryReader = new BinaryReader(fileStream);
 				fileStream.Seek(20L, SeekOrigin.Begin);
 				uint num = binaryReader.ReadUInt32();

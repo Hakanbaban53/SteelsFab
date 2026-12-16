@@ -37,8 +37,8 @@ public abstract class CommonCutLeadPoint : LeadPoint
 
 	public override bool Mirror(double axisForFlip, CommonEnums.eFlipType flipType)
 	{
-		LiPointOnShape = LeadPoint.GetMirroredPoint(LiPointOnShape, axisForFlip, flipType);
-		LoPointOnShape = LeadPoint.GetMirroredPoint(LoPointOnShape, axisForFlip, flipType);
+		LiPointOnShape = GetMirroredPoint(LiPointOnShape, axisForFlip, flipType);
+		LoPointOnShape = GetMirroredPoint(LoPointOnShape, axisForFlip, flipType);
 		UnitPoint liPointOnShape = LiPointOnShape;
 		LiPointOnShape = LoPointOnShape;
 		LoPointOnShape = liPointOnShape;

@@ -190,7 +190,7 @@ public partial class UcSheetInfo : UserControl
 
 				txtRepeatCount.Text = lastRepeatCount.ToString();
 				if (exceedsStock)
-					Common.ShowMessage(string.Format(SteelsCAM.Localization.LocalizedText.Get("Cam.AvailableStockQuantity"), stockSheetInfo_0.Quantity));
+					Common.ShowMessage(string.Format(Localization.LocalizedText.Get("Cam.AvailableStockQuantity"), stockSheetInfo_0.Quantity));
 			});
 			return;
 		}
@@ -213,11 +213,11 @@ public partial class UcSheetInfo : UserControl
 			stockSheetInfo_0 = StockHelper.FindStockSheetInfo(sheetInfo_.StockSheetId);
 			if (stockSheetInfo_0 is StockUsedSheetInfo)
 			{
-				ToolTip.SetTip(this, SteelsCAM.Localization.LocalizedText.Get("Cam.UsedStockSheet"));
+				ToolTip.SetTip(this, Localization.LocalizedText.Get("Cam.UsedStockSheet"));
 			}
 			else if (stockSheetInfo_0 != null)
 			{
-				ToolTip.SetTip(this, SteelsCAM.Localization.LocalizedText.Get("Cam.StockSheet"));
+				ToolTip.SetTip(this, Localization.LocalizedText.Get("Cam.StockSheet"));
 			}
 			else
 			{

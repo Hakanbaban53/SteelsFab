@@ -2187,7 +2187,7 @@ public class LeadHelper
 		}
 		catch (Exception exception_)
 		{
-			Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"));
+			Common.ShowMessage(Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"));
 			ExceptionHelper.LogError(exception_);
 			return false;
 		}
@@ -3658,7 +3658,7 @@ public class LeadHelper
 		}
 		catch (Exception exception_)
 		{
-			Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"));
+			Common.ShowMessage(Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"));
 			ExceptionHelper.LogError(exception_);
 			return null;
 		}
@@ -4596,7 +4596,7 @@ public class LeadHelper
 		}
 		catch (Exception exception_)
 		{
-			Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"));
+			Common.ShowMessage(Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"));
 			ExceptionHelper.LogError(exception_);
 			return null;
 		}
@@ -4678,7 +4678,7 @@ public class LeadHelper
 		}
 		catch (Exception exception_)
 		{
-			Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"));
+			Common.ShowMessage(Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"));
 			ExceptionHelper.LogError(exception_);
 			return null;
 		}
@@ -4950,7 +4950,7 @@ public class LeadHelper
 		}
 		catch (Exception exception_)
 		{
-			Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"));
+			Common.ShowMessage(Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"));
 			ExceptionHelper.LogError(exception_);
 			return null;
 		}
@@ -5691,7 +5691,7 @@ public class LeadHelper
 		}
 		catch (Exception exception_)
 		{
-			Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"));
+			Common.ShowMessage(Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"));
 			ExceptionHelper.LogError(exception_);
 			return null;
 		}

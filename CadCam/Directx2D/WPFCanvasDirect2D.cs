@@ -507,7 +507,7 @@ public class WPFCanvasDirect2D : UserControl
 		if (objects.Count == 0)
 			CanvasD2D.SetDefaultTransform();
 		else
-			CanvasD2D.SetFitToWindow(SteelsCAM.CadCam.ShapeHelpers.RectangleHelper.GetFullBoundingRectangle(objects));
+			CanvasD2D.SetFitToWindow(ShapeHelpers.RectangleHelper.GetFullBoundingRectangle(objects));
 	}
 
 	public virtual void FitToWindow(SteelsCAM.DrawingGeometry.RectangleF rectangleF_0)

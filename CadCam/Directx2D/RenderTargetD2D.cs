@@ -102,7 +102,7 @@ public class RenderTargetD2D
 
 	internal void DrawMarker(AvaloniaGeometry geometry, Avalonia.Media.Color color, bool fill, float x, float y)
 	{
-		using var transform = frame.PushTransform(Avalonia.Matrix.CreateTranslation(x, y));
+		using var transform = frame.PushTransform(Matrix.CreateTranslation(x, y));
 		var brush = DisplayBrush.DisplayColor.GetBrush(color);
 		frame.DrawGeometry(fill ? brush : null, new Pen(brush), geometry);
 	}
@@ -129,7 +129,7 @@ public class RenderTargetD2D
 		var viewport = new Avalonia.Rect(0, 0, size.Width, size.Height);
 		if (viewport.Width <= 0 || viewport.Height <= 0)
 			return;
-		DrawAvaloniaLayer(viewport, DrawLines, EdgeMode.Aliased, Avalonia.Matrix.Identity);
+		DrawAvaloniaLayer(viewport, DrawLines, EdgeMode.Aliased, Matrix.Identity);
 
 		void DrawLines(Avalonia.Media.DrawingContext context)
 		{
@@ -166,7 +166,7 @@ public class RenderTargetD2D
 	}
 
 	internal void DrawAvaloniaLayer(Avalonia.Media.Drawing drawing, float margin,
-		Avalonia.Media.EdgeMode edgeMode = Avalonia.Media.EdgeMode.Aliased)
+		Avalonia.Media.EdgeMode edgeMode = EdgeMode.Aliased)
 	{
 		if (drawing is Avalonia.Media.DrawingGroup { Children.Count: 0 })
 			return;
@@ -174,7 +174,7 @@ public class RenderTargetD2D
 	}
 
 	internal void DrawAvaloniaLayer(Avalonia.Rect bounds, Action<Avalonia.Media.DrawingContext> draw,
-		Avalonia.Media.EdgeMode edgeMode = Avalonia.Media.EdgeMode.Aliased, Avalonia.Matrix? viewTransform = null, float opacity = 1f)
+		Avalonia.Media.EdgeMode edgeMode = EdgeMode.Aliased, Avalonia.Matrix? viewTransform = null, float opacity = 1f)
 	{
 		var view = viewTransform ?? ViewTransform;
 		var visible = bounds.TransformToAABB(view).Intersect(new Rect(Size.ToSize(1)));

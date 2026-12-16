@@ -148,7 +148,7 @@ public class MeetLinesCommand : BaseCommand
 			UnitPoint unitPoint3 = LineHelper.FindApparentIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3, bool_0: true, bool_1: true);
 			if (unitPoint3 == UnitPoint.Empty)
 			{
-				Common.ShowMessage(SteelsCAM.Localization.LocalizedText.Get("Cad.ParallelLines"));
+				Common.ShowMessage(Localization.LocalizedText.Get("Cad.ParallelLines"));
 				return;
 			}
 			lineParameter.ExtendLineToPoint(unitPoint3);

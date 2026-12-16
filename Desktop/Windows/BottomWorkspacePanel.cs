@@ -69,8 +69,8 @@ public partial class MainWindowV5
 	private void ConnectWorkspaceFileDrops(Avalonia.Controls.Control workspace)
 	{
 		void OnDragOver(object sender, Avalonia.Input.DragEventArgs e) =>
-			e.DragEffects = !IsPipeWorkspaceSelected && e.DataTransfer.Contains(Avalonia.Input.DataFormat.File)
-				? Avalonia.Input.DragDropEffects.Copy : Avalonia.Input.DragDropEffects.None;
+			e.DragEffects = !IsPipeWorkspaceSelected && e.DataTransfer.Contains(DataFormat.File)
+				? DragDropEffects.Copy : DragDropEffects.None;
 		AvaloniaDragDrop.SetAllowDrop(workspace, true);
 		AvaloniaDragDrop.AddDragEnterHandler(workspace, OnDragOver);
 		AvaloniaDragDrop.AddDragOverHandler(workspace, OnDragOver);
@@ -79,7 +79,7 @@ public partial class MainWindowV5
 			if (!IsPipeWorkspaceSelected && e.DataTransfer.TryGetFiles() is { Length: > 0 } files && files[0].TryGetLocalPath() is { } path)
 			{
 				OpenDroppedFile(path);
-				e.DragEffects = Avalonia.Input.DragDropEffects.Copy;
+				e.DragEffects = DragDropEffects.Copy;
 				e.Handled = true;
 			}
 		});

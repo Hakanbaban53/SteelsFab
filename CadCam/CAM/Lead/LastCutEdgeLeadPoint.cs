@@ -278,13 +278,13 @@ public class LastCutEdgeLeadPoint : LeadPoint
 		BevelCuttingType bevelCuttingType2 = bevelCuttingType_0;
 		if (!bool_0)
 		{
-			if (LeadPoint.IsSideAndBevelTransitionApplicable(idrawObject_0))
+			if (IsSideAndBevelTransitionApplicable(idrawObject_0))
 			{
-				bevelCuttingType = LeadPoint.GetTransitType(idrawObject_0);
+				bevelCuttingType = GetTransitType(idrawObject_0);
 			}
-			if (LeadPoint.IsSideAndBevelTransitionApplicable(idrawObject_1))
+			if (IsSideAndBevelTransitionApplicable(idrawObject_1))
 			{
-				bevelCuttingType2 = LeadPoint.GetTransitType(idrawObject_1);
+				bevelCuttingType2 = GetTransitType(idrawObject_1);
 			}
 		}
 		mExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_0, bevelCuttingType);
@@ -366,13 +366,13 @@ public class LastCutEdgeLeadPoint : LeadPoint
 		BevelCuttingType bevelCuttingType2 = bevelCuttingType_0;
 		if (!bool_0)
 		{
-			if (LeadPoint.IsSideAndBevelTransitionApplicable(idrawObject_0))
+			if (IsSideAndBevelTransitionApplicable(idrawObject_0))
 			{
-				bevelCuttingType = LeadPoint.GetTransitType(idrawObject_0);
+				bevelCuttingType = GetTransitType(idrawObject_0);
 			}
-			if (LeadPoint.IsSideAndBevelTransitionApplicable(idrawObject_1))
+			if (IsSideAndBevelTransitionApplicable(idrawObject_1))
 			{
-				bevelCuttingType2 = LeadPoint.GetTransitType(idrawObject_1);
+				bevelCuttingType2 = GetTransitType(idrawObject_1);
 			}
 		}
 		mExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_0, bevelCuttingType);
