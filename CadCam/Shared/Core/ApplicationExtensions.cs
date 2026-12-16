@@ -126,11 +126,6 @@ public static class ApplicationExtensions
 		return Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, $"Part-{GetNextBaseIndex()}.png");
 	}
 
-	public static Uri GetPartPreviewNotAvailableURI()
-	{
-		return new Uri(ApplicationPaths.MissingPartPreview, UriKind.Absolute);
-	}
-
 	public static void AddToDictionaryToIncrease<T>(this Dictionary<T, int> dictionary_0, T gparam_0, int int_1)
 	{
 		if (dictionary_0.ContainsKey(gparam_0))

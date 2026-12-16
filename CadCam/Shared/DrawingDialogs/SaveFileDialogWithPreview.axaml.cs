@@ -189,8 +189,7 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 		catch (Exception error)
 		{
 			ExceptionHelper.LogError(error);
-			var path = ApplicationPaths.MissingPartPreview;
-			SetPreviewBitmap(File.Exists(path) ? new Bitmap(path) : null);
+			SetPreviewBitmap(null);
 		}
 	}
 

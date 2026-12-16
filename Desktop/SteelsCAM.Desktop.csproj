@@ -23,7 +23,7 @@
     <RuntimeAssetsDir>$(MSBuildThisFileDirectory)..\RuntimeAssets\</RuntimeAssetsDir>
   </PropertyGroup>
   <ItemGroup>
-    <RuntimeAsset Include="$(RuntimeAssetsDir)Images\**" Dest="Images\" />
+    <RuntimeAsset Include="$(MSBuildThisFileDirectory)..\Assets\Icons\Product\logo-128.png" Dest="Images\" />
     <RuntimeAsset Include="$(RuntimeAssetsDir)Media\**" Dest="Media\" />
     <RuntimeAsset Include="$(RuntimeAssetsDir)Help\**" Dest="Help\" />
     <RuntimeAsset Include="$(RuntimeAssetsDir)StandardParts\**" Dest="StandardParts\" />

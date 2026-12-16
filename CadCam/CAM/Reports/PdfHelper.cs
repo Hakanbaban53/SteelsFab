@@ -1258,7 +1258,7 @@ public class PdfHelper
 				row20.Cells[9].Borders.Right.Color = Colors.Black;
 				row20.Cells[9].Borders.Right.Width = float_0;
 				row20.Cells[5].MergeRight = 2;
-				string text2 = string.Concat(ApplicationPaths.TempPreviewImagesDirectory, "\\", Guid.NewGuid(), ".bmp");
+				string text2 = Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".bmp");
 				BarcodeHelper.GenerateBarcode((name.Length > 15) ? name.Substring(0, 15) : name, text2);
 				smethod_26(text2, 18, row20.Cells[5]);
 				nestingReportSheet_0.BarcodeImgFilePaths.Add(text2);
@@ -1857,7 +1857,7 @@ public class PdfHelper
 						row22.Cells[5].Borders.Bottom.Color = Colors.Black;
 						row22.Cells[5].Borders.Bottom.Width = float_0;
 					}
-					string text3 = string.Concat(ApplicationPaths.TempPreviewImagesDirectory, "\\", Guid.NewGuid(), ".bmp");
+					string text3 = Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".bmp");
 					BarcodeHelper.GenerateBarcode((partSummary2.PartName.Length > 15) ? partSummary2.PartName.Substring(0, 15) : partSummary2.PartName, text3);
 					smethod_26(text3, 18, row22.Cells[5]);
 					if (nestingReport_0.Content[0].BarcodeImgFilePaths == null)

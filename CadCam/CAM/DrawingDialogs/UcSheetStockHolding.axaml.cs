@@ -169,8 +169,7 @@ public partial class UcSheetStockHolding : UserControl, IDisposable
 		catch (Exception error)
 		{
 			ExceptionHelper.LogError(error);
-			string path = ApplicationPaths.MissingPartPreview;
-			SetPreviewBitmap(File.Exists(path) ? new Bitmap(path) : null);
+			SetPreviewBitmap(null);
 		}
 	}
 

@@ -13,7 +13,6 @@ using SteelsCAM.DrawingGeometry;
 using Av = Avalonia;
 using AvImaging = Avalonia.Media.Imaging;
 using AvMedia = Avalonia.Media;
-using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.Canvases;
 
@@ -198,7 +197,7 @@ public static class StaticCanvas
 		{
 			bitmap?.Dispose();
 			ExceptionHelper.LogError(error);
-			return new AvImaging.Bitmap(ApplicationPaths.MissingPartPreview);
+			return CreateEmptyReportImage();
 		}
 	}
 
@@ -324,7 +323,15 @@ public static class StaticCanvas
 		{
 			bitmap?.Dispose();
 			ExceptionHelper.LogError(error);
-			return new AvImaging.Bitmap(ApplicationPaths.MissingPartPreview);
+			return CreateEmptyReportImage();
 		}
+	}
+
+	private static AvImaging.Bitmap CreateEmptyReportImage()
+	{
+		var bitmap = new AvImaging.RenderTargetBitmap(new Av.PixelSize(1, 1), new Av.Vector(96, 96));
+		using var context = bitmap.CreateDrawingContext();
+		context.FillRectangle(AvMedia.Brushes.White, new Av.Rect(0, 0, 1, 1));
+		return bitmap;
 	}
 }

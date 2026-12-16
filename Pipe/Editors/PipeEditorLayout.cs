@@ -96,7 +96,7 @@ internal static class PipeEditorLayout
     internal static async Task ShowDiagram(Control owner, Func<Window, Task> showDialog, params string[] diagrams)
     {
         var title = PipeText("DimensionDiagram");
-        var assets = new Uri("avares://SteelsCAM.Pipe/Assets/Diagrams/");
+        var assets = new Uri("avares://SteelsCAM.Pipe/Diagrams/");
         var dialog = new Window
         {
             Title = title,
