@@ -261,7 +261,7 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 		fileBrowser.CancelRequested += Close;
 		fileBrowserHost.Content = fileBrowser;
 		fileBrowser.SetSelectedFilePath(Directory.Exists(initialDirectory) ? initialDirectory
-			: Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory));
+			: ApplicationExtensions.DefaultUserFolder());
 		fileBrowser.SelectedItemChanged += RefreshFileList;
 		fileBrowser.OnFileExplorerSelectionChanged += wpfFileExplorer_OnSelectionChanged;
 	}

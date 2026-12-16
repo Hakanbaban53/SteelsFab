@@ -213,22 +213,29 @@ public static class ApplicationExtensions
 		return CreatePath(Path.Combine("Temp", "NestedJobs"), bool_0: false);
 	}
 
-	public static string NestedJobsDirectory(string string_6)
+	internal static string DefaultUserFolder()
 	{
+		string desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+		if (Directory.Exists(desktop))
+			return desktop;
+		string userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+		return Directory.Exists(userProfile) ? userProfile : GetLocalAppDataPath();
+	}
+
+	public static string NestedJobsDirectory(string directory)
+	{
+		if (string.IsNullOrWhiteSpace(directory))
+			return DefaultUserFolder();
+
 		try
 		{
-			if (!Directory.Exists(string_6))
-			{
-				Directory.CreateDirectory(string_6);
-			}
+			Directory.CreateDirectory(directory);
+			return directory;
 		}
-		catch (Exception)
+		catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
 		{
-			string folderPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
-			Directory.CreateDirectory(folderPath);
-			string_6 = folderPath;
+			return DefaultUserFolder();
 		}
-		return string_6;
 	}
 
 	public static string GetNestedJobsFileName(string string_6)

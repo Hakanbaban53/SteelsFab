@@ -547,7 +547,7 @@ public sealed partial class Configuration
 		{
 			if (string.IsNullOrEmpty(mOpenFileDialogFolderPath))
 			{
-				mOpenFileDialogFolderPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+				mOpenFileDialogFolderPath = ApplicationExtensions.DefaultUserFolder();
 			}
 			return mOpenFileDialogFolderPath;
 		}
@@ -974,7 +974,7 @@ public sealed partial class Configuration
 		{
 			if (string.IsNullOrEmpty(mExportDirectoryPath))
 			{
-				mExportDirectoryPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+				mExportDirectoryPath = ApplicationExtensions.DefaultUserFolder();
 			}
 			return mExportDirectoryPath;
 		}
@@ -1212,7 +1212,7 @@ public sealed partial class Configuration
 		{
 			if (string.IsNullOrEmpty(sheetStockHoldingDirectoryPath))
 			{
-				sheetStockHoldingDirectoryPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+				sheetStockHoldingDirectoryPath = ApplicationExtensions.DefaultUserFolder();
 			}
 			return sheetStockHoldingDirectoryPath;
 		}
@@ -1387,7 +1387,7 @@ public sealed partial class Configuration
 		configuration.PointRadius = 0.3;
 		configuration.EssiDistanceTolerance = 0.1;
 		configuration.PipeDiameter = 100.0;
-		string desktop = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+		string desktop = ApplicationExtensions.DefaultUserFolder();
 		configuration.mOpenFileDialogFolderPath = desktop;
 		configuration.mExportDirectoryPath = desktop;
 		configuration.sheetStockHoldingDirectoryPath = desktop;
@@ -1421,7 +1421,7 @@ public sealed partial class Configuration
 			}
 			if (!string.IsNullOrEmpty(configuration.ExportDirectoryPath) && !Directory.Exists(configuration.ExportDirectoryPath))
 			{
-				configuration.ExportDirectoryPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+				configuration.ExportDirectoryPath = ApplicationExtensions.DefaultUserFolder();
 				corrected = true;
 			}
 			if (configuration.LastNestingShapes != null && configuration.LastNestingShapes.Any())
@@ -1441,7 +1441,7 @@ public sealed partial class Configuration
 					corrected = true;
 				}
 			}
-			string desktop = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+			string desktop = ApplicationExtensions.DefaultUserFolder();
 			if (configuration.OpenFileDialogFolderPath != desktop && !Directory.Exists(configuration.OpenFileDialogFolderPath))
 			{
 				configuration.OpenFileDialogFolderPath = desktop;

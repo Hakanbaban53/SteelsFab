@@ -34,6 +34,8 @@ public sealed class App : Application
 		catch (Exception exception)
 		{
 			ExceptionHelper.LogError(exception);
+			if (args is ["--verify-startup", _])
+				Console.Error.WriteLine(exception);
 			return 1;
 		}
 	}
@@ -100,6 +102,8 @@ public sealed class App : Application
 		catch (Exception exception)
 		{
 			ExceptionHelper.LogError(exception);
+			if (desktop.Args is ["--verify-startup", _])
+				Console.Error.WriteLine(exception);
 			desktop.Shutdown(1);
 		}
 		finally
