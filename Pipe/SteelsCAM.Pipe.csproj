@@ -20,4 +20,14 @@
     <ProjectReference Include="..\CadCam\SteelsCAM.CadCam.csproj" />
     <ProjectReference Include="..\Localization\SteelsCAM.Localization.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.InteropServices.ComVisibleAttribute">
+      <_Parameter1>false</_Parameter1>
+      <_Parameter1_TypeName>System.Boolean</_Parameter1_TypeName>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Runtime.InteropServices.GuidAttribute">
+      <_Parameter1>f51ffb0d-2aa1-4b5c-9bfe-bd8032c586fa</_Parameter1>
+    </AssemblyAttribute>
+    <InternalsVisibleTo Include="SteelsCAM.Tests" />
+  </ItemGroup>
 </Project>
