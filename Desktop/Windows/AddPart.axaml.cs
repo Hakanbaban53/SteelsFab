@@ -1954,44 +1954,6 @@ public partial class AddPart : Window
 		partWorkspace.IsEnabled = !busy;
 	}
 
-	public void SaveNestingJob(List<NestingShape> list_2, string string_3)
-	{
-		string path = ApplicationPaths.NestedJobsDirectory;
-		string uIMessage = CommonFunction.GetUIMessage("CCN_FILE_EXT");
-		if (!string_3.ToLowerInvariant().EndsWith(uIMessage.ToLowerInvariant()))
-		{
-			string_3 += uIMessage;
-		}
-		while (string_3.StartsWith("\\"))
-		{
-			string_3 = string_3.Remove(0, 1);
-		}
-		string path2 = Path.Combine(path, string_3);
-		Directory.CreateDirectory(Path.GetDirectoryName(path2));
-		if (File.Exists(path2))
-		{
-			File.Delete(path2);
-		}
-		SerializationHelper.ProtoSerialize(list_2, path2);
-	}
-
-	public List<NestingShape> ReadNestingJob(string string_3)
-	{
-		List<NestingShape> result = new List<NestingShape>();
-		string path = ApplicationPaths.NestedJobsDirectory;
-		string uIMessage = CommonFunction.GetUIMessage("CCN_FILE_EXT");
-		if (!string_3.ToLowerInvariant().EndsWith(uIMessage.ToLowerInvariant()))
-		{
-			string_3 += uIMessage;
-		}
-		string path2 = Path.Combine(path, string_3);
-		if (!File.Exists(path2))
-		{
-			return result;
-		}
-		return SerializationHelper.ProtoDeserialize<List<NestingShape>>(path2);
-	}
-
 	private static bool smethod_9(List<NestingShape> list_2)
 	{
 		if (list_2 != null && list_2.Any())
