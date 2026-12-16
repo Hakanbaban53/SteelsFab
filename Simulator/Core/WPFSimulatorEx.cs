@@ -72,8 +72,6 @@ public partial class WPFSimulatorEx
 
 	private RectangleF rectangleF_1;
 
-	private string string_0 = "D:\\SimulationTest1.CCA";
-
 	private static readonly Configuration configuration_0 = Configuration.LoadSimulationProfile();
 	private readonly SimulationPlaybackPreferences preferences = SimulationPlaybackPreferences.Load(configuration_0.IsMute);
 
@@ -89,11 +87,7 @@ public partial class WPFSimulatorEx
 
 	public double UnitScale => configuration_0.SimulationUnitScale;
 
-	public string SimulationFileName
-	{
-		get => string_0;
-		set => string_0 = value;
-	}
+	public string SimulationFileName { get; set; }
 
 	public RectangleF CanvasDimension
 	{
