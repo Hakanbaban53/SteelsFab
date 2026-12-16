@@ -3,22 +3,22 @@
     <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="0" ShadingStart="180,144" ShadingEnd="180,182" Data="M 47,144 L 315,144 Q 322,163 315,182 L 47,182 Z" />
     <ContentControl Classes="pipe-opening left" Canvas.Left="39" Canvas.Top="144" Width="16" Height="38" />
     <Path Classes="centerline" Data="M 56,164 L 309,164" />
-    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="3" ShadingStart="137,96" ShadingEnd="118,116" Data="M 92,76 L 114,72 L 188,143 Q 184,153 169,155 Z" />
+    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="3" ShadingStart="144,91" ShadingEnd="123,108" Data="M 91,60 L 115,52 L 188,143 Q 184,153 169,155 Z" />
     <Path Classes="joint" Data="M 169,155 Q 184,153 188,143" />
-    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="1" ShadingStart="231,96" ShadingEnd="249,111" Data="M 187,146 L 268,56 L 298,54 L 211,155 Q 201,161 187,146 Z" />
+    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="1" ShadingStart="225,92" ShadingEnd="245,106" Data="M 187,146 L 261,43 L 285,37 L 211,155 Q 201,161 187,146 Z" />
     <Path Classes="joint" Data="M 187,146 Q 201,161 211,155" />
-    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="2" ShadingStart="173,106" ShadingEnd="199,106" Data="M 173,66 L 199,64 L 199,154 C 196,170 177,170 173,154 Z" />
+    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="2" ShadingStart="173,106" ShadingEnd="199,106" Data="M 173,51 L 199,46 L 199,154 C 196,170 177,170 173,154 Z" />
     <Path Classes="joint" Data="M 173,154 C 177,170 196,170 199,154" />
     <Path Classes="plate-edge" Data="M 48,34 L 96,77 L 326,55 L 326,61 L 96,83 L 48,40 Z" />
     <Path Classes="plate" Data="M 48,34 L 278,12 L 326,55 L 96,77 Z" />
-    <ContentControl Classes="pipe-opening" Canvas.Left="81" Canvas.Top="47" Width="37" Height="15"
+    <ContentControl Classes="pipe-opening" Canvas.Left="88.5" Canvas.Top="49" Width="29" Height="14"
                     RenderTransform="rotate(-6deg)" RenderTransformOrigin="50%,50%" />
-    <ContentControl Classes="pipe-opening" Canvas.Left="171" Canvas.Top="39" Width="29" Height="15"
+    <ContentControl Classes="pipe-opening" Canvas.Left="173" Canvas.Top="41.5" Width="26" Height="14"
                     RenderTransform="rotate(-6deg)" RenderTransformOrigin="50%,50%" />
-    <ContentControl Classes="pipe-opening" Canvas.Left="260" Canvas.Top="32" Width="38" Height="15"
+    <ContentControl Classes="pipe-opening" Canvas.Left="258.5" Canvas.Top="33" Width="29" Height="14"
                     RenderTransform="rotate(-6deg)" RenderTransformOrigin="50%,50%" />
     <Path Classes="edge-light" Data="M 97,76 L 323,54" />
-    <Path Classes="joint" Data="M 100,83 Q 110,84 122,81 M 174,76 Q 186,77 198,74 M 261,67 Q 274,68 286,65" />
+    <Path Classes="joint" Data="M 109,82 Q 120,86 137,79 M 174,76 Q 186,78 198,74 M 249,68 Q 262,70 277,65" />
     <Border Classes="part-label" Canvas.Left="55.5" Canvas.Top="153" Width="23" Height="20">
       <TextBlock Text="A" />
     </Border>

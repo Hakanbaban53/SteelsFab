@@ -49,10 +49,10 @@
     <Border Classes="dimension-label" Canvas.Left="225.5" Canvas.Top="204" Width="25" Height="20">
       <TextBlock Text="K2" />
     </Border>
-    <Path Classes="dimension" Data="M 147,143 A 31,31 0 0 1 164.4,115.1" />
-    <Path Classes="arrow" Data="M 147,143 L 150.2,136.1 L 144.4,135.9 Z" />
-    <Path Classes="arrow" Data="M 164.4,115.1 L 156.9,115.9 L 159.6,121 Z" />
-    <Border Classes="dimension-label" Canvas.Left="126.5" Canvas.Top="102" Width="25" Height="20">
+    <Path Classes="dimension" Data="M 152.4,123 A 35,35 0 0 1 170.6,92.3" />
+    <Path Classes="arrow" Data="M 152.4,123 L 149.5,116 L 155.3,116 Z" />
+    <Path Classes="arrow" Data="M 170.6,92.3 L 163.1,93.1 L 165.9,98.2 Z" />
+    <Border Classes="dimension-label" Canvas.Left="132" Canvas.Top="97" Width="25" Height="20">
       <TextBlock Text="W1" />
     </Border>
   </Canvas>

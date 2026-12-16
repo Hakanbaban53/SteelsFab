@@ -3,15 +3,15 @@
     <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="0" ShadingStart="180,144" ShadingEnd="180,182" Data="M 47,144 L 315,144 Q 322,163 315,182 L 47,182 Z" />
     <ContentControl Classes="pipe-opening left" Canvas.Left="39" Canvas.Top="144" Width="16" Height="38" />
     <Path Classes="centerline" Data="M 56,164 L 309,164" />
+    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="3" ShadingStart="135,103" ShadingEnd="116,125" Data="M 86,90 Q 93,83 109,84 L 188,143 Q 183,154 169,155 Z" />
+    <Path Classes="joint" Data="M 169,155 Q 183,154 188,143" />
+    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="1" ShadingStart="230,97" ShadingEnd="248,115" Data="M 186,146 L 265,70 Q 279,66 288,71 L 211,155 Q 201,161 186,146 Z" />
+    <Path Classes="joint" Data="M 186,146 Q 201,161 211,155" />
+    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="2" ShadingStart="173,108" ShadingEnd="199,108" Data="M 173,80 Q 185,74 199,77 L 199,154 C 196,170 177,170 173,154 Z" />
+    <Path Classes="joint" Data="M 173,154 C 177,170 196,170 199,154" />
     <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="4" ShadingStart="183,53" ShadingEnd="186,82" Data="M 50,66 L 311,40 Q 324,53 315,71 L 54,97 Z" />
     <ContentControl Classes="pipe-opening left" Canvas.Left="44" Canvas.Top="66" Width="14" Height="31" RenderTransform="rotate(-6deg)" RenderTransformOrigin="50%,50%" />
-    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="3" ShadingStart="135,103" ShadingEnd="116,125" Data="M 84,89 Q 91,82 107,83 L 188,143 Q 183,154 169,155 Z" />
-    <Path Classes="joint" Data="M 84,89 Q 91,82 107,83 M 169,155 Q 183,154 188,143" />
-    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="1" ShadingStart="230,97" ShadingEnd="248,115" Data="M 186,146 L 265,67 Q 279,63 288,70 L 211,155 Q 201,161 186,146 Z" />
-    <Path Classes="joint" Data="M 265,67 Q 279,63 288,70 M 186,146 Q 201,161 211,155" />
-    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="2" ShadingStart="173,108" ShadingEnd="199,108" Data="M 173,81 Q 185,71 199,78 L 199,154 C 196,170 177,170 173,154 Z" />
-    <Path Classes="joint" Data="M 173,81 Q 185,71 199,78 M 173,154 C 177,170 196,170 199,154" />
-    <Path Classes="edge-light" Data="M 176,83 Q 185,76 196,80" />
+    <Path Classes="joint" Data="M 91,93.3 Q 102,98 120,90.4 M 173,85.1 Q 186,89.5 199,82.5 M 259,76.6 Q 272,81 285,74" />
     <Border Classes="part-label" Canvas.Left="55.5" Canvas.Top="153" Width="23" Height="20">
       <TextBlock Text="A" />
     </Border>

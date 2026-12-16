@@ -49,7 +49,7 @@
     <Border Classes="dimension-label" Canvas.Left="179.5" Canvas.Top="98" Width="23" Height="20">
       <TextBlock Text="W" />
     </Border>
-    <Path Classes="dimension" Data="M 127,168 L 109,191" />
+    <Path Classes="dimension" Data="M 104,123 L 109,191 L 159,167" />
     <Border Classes="dimension-label" Canvas.Left="87.5" Canvas.Top="188" Width="23" Height="20">
       <TextBlock Text="C" />
     </Border>
