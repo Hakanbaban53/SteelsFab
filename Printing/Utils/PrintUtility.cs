@@ -1,66 +1,34 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing.Printing;
-using System.Globalization;
 using System.IO;
 using System.Printing;
-using System.Windows;
-using System.Windows.Documents;
-using System.Windows.Media;
+using System.Threading.Tasks;
+using Avalonia;
+using Avalonia.Media;
+using SkiaSharp;
 using SteelsCAM.Printing.Paginators;
 
 namespace SteelsCAM.Printing.Utils;
 
 public class PrintUtility
 {
-	private sealed class WindowsPrintDocument(VisualPaginator layout, Drawing source) : DocumentPaginator
+	internal static async Task SubmitDocumentAsync(PrintQueue printer, VisualPaginator layout, Drawing drawing, string title)
 	{
-		public override bool IsPageCountValid => true;
-		public override int PageCount => layout.PageCount;
-		public override IDocumentPaginatorSource Source => null;
-		public override Size PageSize
+		var directory = Directory.CreateTempSubdirectory("steelscam-print-");
+		string path = Path.Combine(directory.FullName, "drawing.xps");
+		try
 		{
-			get => new Size(layout.PageSize.Width, layout.PageSize.Height);
-			set { }
+			using (var document = SKDocument.CreateXps(path, 300))
+				await VectorPrintDocument.WriteAsync(document, layout, drawing);
+
+			using var job = printer.AddJob(title, path, false, printer.UserPrintTicket);
 		}
-
-		public override DocumentPage GetPage(int pageNumber)
+		finally
 		{
-			if (pageNumber < 0 || pageNumber >= PageCount)
-				return DocumentPage.Missing;
-
-			var frame = layout.ContentFrame;
-			var printFrame = new Rect(frame.X, frame.Y, frame.Width, frame.Height);
-			var view = layout.GetSourceTransform(pageNumber);
-			var page = new DrawingVisual();
-			using (var context = page.RenderOpen())
-			{
-				context.PushClip(new RectangleGeometry(printFrame));
-				context.PushTransform(new MatrixTransform(view.M11, view.M12, view.M21, view.M22, view.M31, view.M32));
-				context.DrawDrawing(source);
-				context.Pop();
-				context.Pop();
-
-				if (layout.ShowPageNumbers)
-				{
-					var label = new FormattedText($"{pageNumber + 1}/{PageCount}", CultureInfo.CurrentCulture,
-						FlowDirection.LeftToRight, new Typeface("Verdana"), 15, Brushes.Black, 1.0);
-					var origin = layout.GetPageNumberOrigin(new Avalonia.Size(label.Width, label.Height));
-					context.DrawText(label, new Point(origin.X, origin.Y));
-				}
-			}
-			return new DocumentPage(page, PageSize, printFrame, printFrame);
+			File.Delete(path);
+			directory.Delete();
 		}
-	}
-
-	internal static void SubmitDocument(PrintQueue printer, VisualPaginator layout, Avalonia.Media.Drawing drawing, string title)
-	{
-		var dialog = new System.Windows.Controls.PrintDialog
-		{
-			PrintQueue = printer,
-			PrintTicket = printer.UserPrintTicket
-		};
-		dialog.PrintDocument(new WindowsPrintDocument(layout, WindowsPrintDrawing.Convert(drawing)), title);
 	}
 
 	private readonly CacheHelper _cacheHelper;

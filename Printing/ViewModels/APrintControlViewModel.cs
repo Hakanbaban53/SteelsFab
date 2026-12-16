@@ -299,7 +299,7 @@ public abstract class APrintControlViewModel : BindableBase
 		try
 		{
 			await Dispatcher.Yield(DispatcherPriority.Background);
-			PrintUtility.SubmitDocument(printer, layout, _printDrawing, PrintControlView.PreviewLabel);
+			await PrintUtility.SubmitDocumentAsync(printer, layout, _printDrawing, PrintControlView.PreviewLabel);
 		}
 		catch (System.Printing.PrintingCanceledException)
 		{

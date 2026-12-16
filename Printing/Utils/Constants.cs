@@ -1,6 +1,6 @@
 using System;
 using System.IO;
-using System.Windows;
+using Avalonia;
 
 using SteelsCAM.Branding;
 

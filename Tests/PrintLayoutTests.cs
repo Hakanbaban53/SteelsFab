@@ -1,13 +1,60 @@
+using System;
+using System.IO;
+using System.IO.Compression;
+using System.Text;
+using System.Threading.Tasks;
+using System.Xml.Linq;
 using Avalonia;
 using Avalonia.Media;
+using Avalonia.Skia;
+using SkiaSharp;
 using SteelsCAM.CadCam;
 using SteelsCAM.Printing.Paginators;
+using SteelsCAM.Printing.Utils;
 using Xunit;
 
 namespace SteelsCAM.Tests;
 
 public sealed class PrintLayoutTests
 {
+    [Fact]
+    public async Task VectorPrintFilesPreservePaperSizeAndVectorContent()
+    {
+        SkiaPlatform.Initialize();
+        var drawing = new GeometryDrawing
+        {
+            Brush = Brushes.Blue,
+            Geometry = new RectangleGeometry(new Rect(20, 30, 40, 60))
+        };
+        var layout = new VisualPaginator(new Rect(0, 0, 100, 100), 1,
+            new Size(400, 600), new Thickness(10), false);
+
+        using var pdf = new MemoryStream();
+        using (var document = SKDocument.CreatePdf(pdf))
+            await VectorPrintDocument.WriteAsync(document, layout, drawing);
+
+        string pdfContents = Encoding.Latin1.GetString(pdf.ToArray());
+        Assert.Contains("/MediaBox [0 0 300 450]", pdfContents);
+        Assert.DoesNotContain("/Subtype /Image", pdfContents);
+
+        if (!OperatingSystem.IsWindows())
+            return;
+
+        using var xps = new MemoryStream();
+        using (var document = SKDocument.CreateXps(xps, 300))
+            await VectorPrintDocument.WriteAsync(document, layout, drawing);
+
+        xps.Position = 0;
+        using var archive = new ZipArchive(xps);
+        var pageEntry = Assert.Single(archive.Entries, entry => entry.Name.EndsWith(".fpage", StringComparison.Ordinal));
+        using var pageStream = pageEntry.Open();
+        XElement page = XDocument.Load(pageStream).Root;
+        XNamespace ns = page.Name.Namespace;
+        Assert.Equal("400", (string)page.Attribute("Width"));
+        Assert.Equal("600", (string)page.Attribute("Height"));
+        Assert.Equal("#0000ff", (string)Assert.Single(page.Descendants(ns + "Path")).Attribute("Fill"));
+    }
+
     [Fact]
     public void PrintPagesKeepTheSameScaleAndClipWhenTheDrawingStartsOutsideTheOrigin()
     {
