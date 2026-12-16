@@ -15,7 +15,6 @@
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="12.2.2" />
     <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
-    <AvaloniaResource Include="Assets/Diagrams/*.jpg" />
     <Compile Include="../Assets/Appearance/ThemeColors.cs" Link="Appearance/ThemeColors.cs" />
     <ProjectReference Include="..\CadCam\SteelsCAM.CadCam.csproj" />
     <ProjectReference Include="..\Localization\SteelsCAM.Localization.csproj" />

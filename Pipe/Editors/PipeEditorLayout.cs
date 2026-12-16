@@ -6,9 +6,9 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
+using Avalonia.Markup.Xaml;
+using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
-using Avalonia.Media.Imaging;
-using Avalonia.Platform;
 using Avalonia.Styling;
 using SteelsCAM.Appearance;
 using static SteelsCAM.Pipe.PipeEditorText;
@@ -96,48 +96,61 @@ internal static class PipeEditorLayout
     internal static async Task ShowDiagram(Control owner, Func<Window, Task> showDialog, params string[] diagrams)
     {
         var title = PipeText("DimensionDiagram");
+        var assets = new Uri("avares://SteelsCAM.Pipe/Assets/Diagrams/");
         var dialog = new Window
         {
-            Title = title, Width = Math.Clamp(owner.Bounds.Width, 310, 660), Height = Math.Clamp(owner.Bounds.Height, 260, 500),
-            MinWidth = 300, MinHeight = 245, WindowStartupLocation = WindowStartupLocation.CenterOwner, ShowInTaskbar = false
+            Title = title,
+            Width = Math.Clamp(owner.Bounds.Width, 350, diagrams.Length == 1 ? 520 : 1120),
+            Height = Math.Clamp(owner.Bounds.Height, 300, diagrams.Length == 1 ? 365 : 625),
+            MinWidth = 320, MinHeight = 245, WindowStartupLocation = WindowStartupLocation.CenterOwner, ShowInTaskbar = false
         };
-        dialog.KeyDown += (_, e) => { if (e.Key == Key.Escape) dialog.Close(); };
-        var layout = new Grid { Margin = new Thickness(10) };
-        var images = new Bitmap[diagrams.Length];
-        try
+        dialog.Styles.Add(new StyleInclude(assets) { Source = new Uri(assets, "DiagramStyles.axaml") });
+        dialog.Resources["PipeDiagramOffset"] = PipeText("Offset");
+        dialog.KeyDown += (_, e) =>
         {
+            if (e.Key != Key.Escape)
+                return;
+
+            e.Handled = true;
+            dialog.Close();
+        };
+        var layout = new Grid { Margin = new Thickness(9) };
+        for (int i = 0; i < diagrams.Length; i++)
+        {
+            var diagram = (Viewbox)AvaloniaXamlLoader.Load(new Uri(assets, diagrams[i] + ".axaml"));
+            diagram.MaxHeight = 340;
+            var frame = new Border
+            {
+                Child = diagram, Margin = new Thickness(4), VerticalAlignment = VerticalAlignment.Top
+            };
+            frame.Classes.Add("pipe-diagram");
+            AutomationProperties.SetName(frame, diagrams.Length == 1 ? title : $"{title} {i + 1}");
+            layout.Children.Add(frame);
+        }
+
+        void Arrange(double width)
+        {
+            int columns = Math.Min(diagrams.Length, Math.Max(1, (int)((width - 24) / 320)));
+            if (layout.ColumnDefinitions.Count == columns)
+                return;
+            layout.ColumnDefinitions.Clear();
+            layout.RowDefinitions.Clear();
+            for (int column = 0; column < columns; column++)
+                layout.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+            for (int row = 0; row < (diagrams.Length + columns - 1) / columns; row++)
+                layout.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
             for (int i = 0; i < diagrams.Length; i++)
             {
-                using var resource = AssetLoader.Open(new Uri($"avares://SteelsCAM.Pipe/Assets/Diagrams/{diagrams[i]}.jpg"));
-                images[i] = new Bitmap(resource);
-                var image = new Image { Source = images[i], Stretch = Stretch.Uniform, Margin = new Thickness(4) };
-                AutomationProperties.SetName(image, $"{title} {i + 1}");
-                layout.Children.Add(image);
+                Grid.SetColumn(layout.Children[i], i % columns);
+                Grid.SetRow(layout.Children[i], i / columns);
             }
-            void Arrange()
-            {
-                int columns = dialog.Bounds.Width < 500 ? 1 : images.Length;
-                layout.ColumnDefinitions.Clear();
-                layout.RowDefinitions.Clear();
-                for (int column = 0; column < columns; column++)
-                    layout.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
-                for (int row = 0; row < (images.Length + columns - 1) / columns; row++)
-                    layout.RowDefinitions.Add(new RowDefinition(GridLength.Star));
-                for (int i = 0; i < images.Length; i++)
-                {
-                    Grid.SetColumn(layout.Children[i], i % columns);
-                    Grid.SetRow(layout.Children[i], i / columns);
-                }
-            }
-            dialog.Content = layout;
-            dialog.SizeChanged += (_, _) => Arrange();
-            Arrange();
-            await showDialog(dialog);
         }
-        finally
-        {
-            foreach (var image in images)
-                image?.Dispose();
-        }
+
+        var scroll = new ScrollViewer { Content = layout, Focusable = true };
+        scroll.SizeChanged += (_, e) => Arrange(e.NewSize.Width);
+        dialog.Content = scroll;
+        dialog.Opened += (_, _) => scroll.Focus();
+        Arrange(dialog.Width);
+        await showDialog(dialog);
     }
 }

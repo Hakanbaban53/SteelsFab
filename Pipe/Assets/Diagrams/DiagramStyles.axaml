@@ -1,0 +1,139 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="DiagramSurface">#F0F5FA</SolidColorBrush>
+          <SolidColorBrush x:Key="DiagramInk">#233F54</SolidColorBrush>
+          <SolidColorBrush x:Key="DiagramOutline">#385979</SolidColorBrush>
+          <SolidColorBrush x:Key="DiagramGuide">#56758B</SolidColorBrush>
+          <SolidColorBrush x:Key="DiagramPlateEdge">#516A7C</SolidColorBrush>
+          <SolidColorBrush x:Key="DiagramOpeningOutline">#39566B</SolidColorBrush>
+          <SolidColorBrush x:Key="DiagramShadow">#142B3E</SolidColorBrush>
+          <SolidColorBrush x:Key="DiagramEdgeLight">#DBECF4</SolidColorBrush>
+          <LinearGradientBrush x:Key="DiagramPlate" StartPoint="15%,0%" EndPoint="70%,100%">
+            <GradientStop Color="#DFEAF0" Offset="0" />
+            <GradientStop Color="#ADBFCD" Offset=".54" />
+            <GradientStop Color="#819BAC" Offset="1" />
+          </LinearGradientBrush>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="DiagramSurface">#192733</SolidColorBrush>
+          <SolidColorBrush x:Key="DiagramInk">#EDF6FD</SolidColorBrush>
+          <SolidColorBrush x:Key="DiagramOutline">#92B6CE</SolidColorBrush>
+          <SolidColorBrush x:Key="DiagramGuide">#A6C2D4</SolidColorBrush>
+          <SolidColorBrush x:Key="DiagramPlateEdge">#233849</SolidColorBrush>
+          <SolidColorBrush x:Key="DiagramOpeningOutline">#ABC4D4</SolidColorBrush>
+          <SolidColorBrush x:Key="DiagramShadow">#061522</SolidColorBrush>
+          <SolidColorBrush x:Key="DiagramEdgeLight">#D9EDF8</SolidColorBrush>
+          <LinearGradientBrush x:Key="DiagramPlate" StartPoint="15%,0%" EndPoint="70%,100%">
+            <GradientStop Color="#88A4B8" Offset="0" />
+            <GradientStop Color="#566F84" Offset=".54" />
+            <GradientStop Color="#3C5368" Offset="1" />
+          </LinearGradientBrush>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+      <LinearGradientBrush x:Key="DiagramCutFace" StartPoint="20%,4%" EndPoint="72%,100%">
+        <GradientStop Color="#BBCED9" Offset="0" />
+        <GradientStop Color="#697F8F" Offset=".38" />
+        <GradientStop Color="#E2EFF4" Offset=".79" />
+        <GradientStop Color="#8DA6B6" Offset="1" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="DiagramBore" StartPoint="48%,0%" EndPoint="60%,100%">
+        <GradientStop Color="#1A303D" Offset="0" />
+        <GradientStop Color="#0B1A25" Offset=".31" />
+        <GradientStop Color="#0A1720" Offset=".53" />
+        <GradientStop Color="#1C3443" Offset=".77" />
+        <GradientStop Color="#526E7F" Offset="1" />
+      </LinearGradientBrush>
+    </ResourceDictionary>
+  </Styles.Resources>
+  <Style Selector="Border.pipe-diagram">
+    <Setter Property="Background" Value="{DynamicResource DiagramSurface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="6" />
+  </Style>
+  <Style Selector="Path.body">
+    <Setter Property="Stroke" Value="{DynamicResource DiagramOutline}" />
+    <Setter Property="StrokeThickness" Value="1.3" />
+  </Style>
+  <Style Selector="Path.tube">
+    <Setter Property="Effect">
+      <DropShadowEffect Color="#071626" BlurRadius="8" OffsetX="2" OffsetY="4" Opacity=".38" />
+    </Setter>
+  </Style>
+  <Style Selector="Path.plate">
+    <Setter Property="Fill" Value="{DynamicResource DiagramPlate}" />
+    <Setter Property="Stroke" Value="{DynamicResource DiagramOutline}" />
+    <Setter Property="StrokeThickness" Value="1.65" />
+  </Style>
+  <Style Selector="Path.plate-edge">
+    <Setter Property="Fill" Value="{DynamicResource DiagramPlateEdge}" />
+    <Setter Property="Stroke" Value="{DynamicResource DiagramOutline}" />
+    <Setter Property="StrokeThickness" Value="1" />
+  </Style>
+  <Style Selector="ContentControl.pipe-opening">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Viewbox Stretch="Fill">
+          <Canvas Classes="opening-drawing" Width="100" Height="100" RenderTransformOrigin="50%,50%">
+            <Ellipse Width="100" Height="100" Fill="{StaticResource DiagramCutFace}"
+                     Stroke="{DynamicResource DiagramOpeningOutline}" StrokeThickness="2" />
+            <Ellipse Canvas.Left="6" Canvas.Top="8" Width="88" Height="76" Fill="{StaticResource DiagramBore}" />
+            <Path Data="M 10,66 C 22,86 69,91 89,68" Stroke="#B8D3DF" StrokeThickness="2.4" Opacity=".6" />
+          </Canvas>
+        </Viewbox>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ContentControl.pipe-opening.left /template/ Canvas.opening-drawing">
+    <Setter Property="RenderTransform" Value="rotate(90deg)" />
+  </Style>
+  <Style Selector="ContentControl.pipe-opening.right /template/ Canvas.opening-drawing">
+    <Setter Property="RenderTransform" Value="rotate(-90deg)" />
+  </Style>
+  <Style Selector="Path.joint">
+    <Setter Property="Stroke" Value="{DynamicResource DiagramShadow}" />
+    <Setter Property="StrokeThickness" Value="1.8" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+    <Setter Property="Opacity" Value=".8" />
+  </Style>
+  <Style Selector="Path.edge-light">
+    <Setter Property="Stroke" Value="{DynamicResource DiagramEdgeLight}" />
+    <Setter Property="StrokeThickness" Value="1.15" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+    <Setter Property="Opacity" Value=".62" />
+  </Style>
+  <Style Selector="Path.cutout">
+    <Setter Property="Fill" Value="{StaticResource DiagramBore}" />
+    <Setter Property="Stroke" Value="{DynamicResource DiagramOutline}" />
+    <Setter Property="StrokeThickness" Value="1.1" />
+  </Style>
+  <Style Selector="Path.guide, Path.centerline, Path.dimension, Path.hidden-edge, Ellipse.hidden-edge">
+    <Setter Property="Stroke" Value="{DynamicResource DiagramGuide}" />
+    <Setter Property="StrokeThickness" Value="1.15" />
+  </Style>
+  <Style Selector="Path.centerline">
+    <Setter Property="StrokeDashArray" Value="6,3,1,3" />
+  </Style>
+  <Style Selector="Path.hidden-edge, Ellipse.hidden-edge">
+    <Setter Property="StrokeDashArray" Value="3,3" />
+  </Style>
+  <Style Selector="Path.arrow">
+    <Setter Property="Fill" Value="{DynamicResource DiagramInk}" />
+  </Style>
+  <Style Selector="Border.dimension-label, Border.offset-label, Border.part-label">
+    <Setter Property="Background" Value="{DynamicResource DiagramSurface}" />
+    <Setter Property="CornerRadius" Value="4" />
+  </Style>
+  <Style Selector="Border.dimension-label > TextBlock, Border.offset-label > TextBlock, Border.part-label > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource DiagramInk}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+</Styles>

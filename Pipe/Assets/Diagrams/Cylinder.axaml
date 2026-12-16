@@ -1,0 +1,24 @@
+<Viewbox xmlns="https://github.com/avaloniaui" xmlns:pipe="using:SteelsCAM.Pipe" Stretch="Uniform">
+  <Canvas Width="380" Height="250">
+    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="0" ShadingStart="105,130" ShadingEnd="275,130" Data="M 105,64 Q 105,49 190,49 Q 275,49 275,64 L 275,181 Q 275,197 190,197 Q 105,197 105,181 Z" />
+    <ContentControl Classes="pipe-opening" Canvas.Left="105" Canvas.Top="49" Width="170" Height="30" />
+    <Path Classes="edge-light" Data="M 109,181 C 118,194 262,194 271,181" />
+    <Path Classes="centerline" Data="M 190,80 L 190,195" />
+    <Path Classes="guide" Data="M 105,64 L 105,23" />
+    <Path Classes="guide" Data="M 275,64 L 275,23" />
+    <Path Classes="dimension" Data="M 105,27 L 275,27" />
+    <Path Classes="arrow" Data="M 105,27 L 112,29.9 L 112,24.1 Z" />
+    <Path Classes="arrow" Data="M 275,27 L 268,24.1 L 268,29.9 Z" />
+    <Border Classes="dimension-label" Canvas.Left="178.5" Canvas.Top="17" Width="23" Height="20">
+      <TextBlock Text="A" />
+    </Border>
+    <Path Classes="guide" Data="M 105,64 L 72,64" />
+    <Path Classes="guide" Data="M 105,181 L 72,181" />
+    <Path Classes="dimension" Data="M 76,64 L 76,181" />
+    <Path Classes="arrow" Data="M 76,64 L 73.1,71 L 78.9,71 Z" />
+    <Path Classes="arrow" Data="M 76,181 L 78.9,174 L 73.1,174 Z" />
+    <Border Classes="dimension-label" Canvas.Left="52.5" Canvas.Top="112.5" Width="23" Height="20">
+      <TextBlock Text="H" />
+    </Border>
+  </Canvas>
+</Viewbox>

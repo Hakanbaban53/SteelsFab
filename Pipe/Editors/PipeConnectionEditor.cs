@@ -187,8 +187,9 @@ internal sealed class PipeConnectionEditor : UserControl
 
     private Task ShowDiagram() => PipeEditorLayout.ShowDiagram(this, showDialog, template switch
     {
-        ConnectionTemplate.Radial => "radialpipe2",
-        ConnectionTemplate.Axial => "expertt4",
-        _ => "expertduz"
+        ConnectionTemplate.Radial => "RadialConnection",
+        ConnectionTemplate.Axial => "AxialConnection",
+        ConnectionTemplate.Plane => "PlaneConnection",
+        _ => "ExpertConnection"
     });
 }

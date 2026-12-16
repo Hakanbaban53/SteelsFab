@@ -1,0 +1,18 @@
+<Viewbox xmlns="https://github.com/avaloniaui" xmlns:pipe="using:SteelsCAM.Pipe" Stretch="Uniform">
+  <Canvas Width="380" Height="250">
+    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="1" ShadingStart="205,70" ShadingEnd="244,70" Data="M 205,47 L 244,47 L 244,145 L 205,145 Z" />
+    <ContentControl Classes="pipe-opening" Canvas.Left="205" Canvas.Top="40" Width="39" Height="15" />
+    <ContentControl Classes="pipe-opening" Canvas.Left="114" Canvas.Top="88" Width="123" Height="123" />
+    <Path Classes="centerline" Data="M 104,149 L 250,149" />
+    <Path Classes="centerline" Data="M 175,76 L 175,225" />
+    <Path Classes="centerline" Data="M 224,50 L 224,225" />
+    <Path Classes="guide" Data="M 175,209 L 175,228" />
+    <Path Classes="guide" Data="M 224,146 L 224,228" />
+    <Path Classes="dimension" Data="M 175,224 L 224,224" />
+    <Path Classes="arrow" Data="M 175,224 L 182,226.9 L 182,221.1 Z" />
+    <Path Classes="arrow" Data="M 224,224 L 217,221.1 L 217,226.9 Z" />
+    <Border Classes="offset-label" Canvas.Left="155.5" Canvas.Top="229" Width="88" Height="20">
+      <TextBlock Text="{DynamicResource PipeDiagramOffset}" />
+    </Border>
+  </Canvas>
+</Viewbox>

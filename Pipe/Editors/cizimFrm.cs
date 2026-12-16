@@ -44,15 +44,15 @@ internal sealed class cizimFrm : UserControl
         var parameters = new StackPanel { Margin = new Thickness(12) };
         string[] diagrams = secim switch
         {
-            1 => ["0dikdirsek3"],
-            2 => ["pipesurface1"],
-            3 => ["0acilidirsek1"],
-            4 => ["0threepipeintersect3"],
-            5 => ["0twopipeintersect1", "0twopipeintersect3"],
-            6 => ["0pipeonpipeaxis"],
-            7 => ["pipesurface3"],
-            9 => ["vessel1", "vessel2", "vesselpipe1"],
-            12 => ["huni2"],
+            1 => ["TwoPieceElbow"],
+            2 => ["Cylinder"],
+            3 => ["MultiPieceElbow"],
+            4 => ["YConnection"],
+            5 => ["AngledOffsetConnection", "AngledOffsetConnectionEndView"],
+            6 => ["RightAngleConnection"],
+            7 => ["PipeOnFlatSurface"],
+            9 => ["VesselFrontView", "VesselSideView", "VesselRadialBranchAngles"],
+            12 => ["Cone"],
             _ => []
         };
         parameters.Children.Add(PipeEditorLayout.SectionHeader(PipeText("PartDimensions"),

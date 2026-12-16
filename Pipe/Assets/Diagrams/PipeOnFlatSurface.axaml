@@ -1,0 +1,36 @@
+<Viewbox xmlns="https://github.com/avaloniaui" xmlns:pipe="using:SteelsCAM.Pipe" Stretch="Uniform">
+  <Canvas Width="380" Height="250">
+    <Path Classes="plate-edge" Data="M 65,187 L 117,213 L 323,155 L 323,162 L 117,220 L 65,194 Z" />
+    <Path Classes="plate" Data="M 65,187 L 271,129 L 323,155 L 117,213 Z" />
+    <Path Classes="edge-light" Data="M 68,187 L 117,212 L 320,155" />
+    <Path Classes="cutout" Data="M 109,184 C 109,168 238,133 258,146 C 280,166 121,211 109,184 Z" />
+    <Path Classes="edge-light" Data="M 110,187 C 125,207 265,168 261,151" />
+    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="1" ShadingStart="117,112" ShadingEnd="252,112" Data="M 117,62 L 252,62 L 252,151 C 252,169 151,203 117,189 Z" />
+    <Path Classes="joint" Data="M 118,189 C 151,203 250,169 252,152" />
+    <ContentControl Classes="pipe-opening" Canvas.Left="117" Canvas.Top="52" Width="135" Height="20" />
+    <Path Classes="centerline" Data="M 189,73 L 189,168" />
+    <Path Classes="centerline" Data="M 117,213 L 300,213" />
+    <Path Classes="guide" Data="M 117,62 L 117,28" />
+    <Path Classes="guide" Data="M 252,62 L 252,28" />
+    <Path Classes="dimension" Data="M 117,32 L 252,32" />
+    <Path Classes="arrow" Data="M 117,32 L 124,34.9 L 124,29.1 Z" />
+    <Path Classes="arrow" Data="M 252,32 L 245,29.1 L 245,34.9 Z" />
+    <Border Classes="dimension-label" Canvas.Left="173" Canvas.Top="22" Width="23" Height="20">
+      <TextBlock Text="A" />
+    </Border>
+    <Path Classes="guide" Data="M 117,62 L 82,62" />
+    <Path Classes="guide" Data="M 117,189 L 82,189" />
+    <Path Classes="dimension" Data="M 86,62 L 86,189" />
+    <Path Classes="arrow" Data="M 86,62 L 83.1,69 L 88.9,69 Z" />
+    <Path Classes="arrow" Data="M 86,189 L 88.9,182 L 83.1,182 Z" />
+    <Border Classes="dimension-label" Canvas.Left="62.5" Canvas.Top="115.5" Width="23" Height="20">
+      <TextBlock Text="H" />
+    </Border>
+    <Path Classes="dimension" Data="M 284.5,166.1 A 174,174 0 0 1 291,213" />
+    <Path Classes="arrow" Data="M 284.5,166.1 L 283.5,173.6 L 289,172 Z" />
+    <Path Classes="arrow" Data="M 291,213 L 288,206 L 294,206 Z" />
+    <Border Classes="dimension-label" Canvas.Left="295" Canvas.Top="182" Width="25" Height="20">
+      <TextBlock Text="W1" />
+    </Border>
+  </Canvas>
+</Viewbox>

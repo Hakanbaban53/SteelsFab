@@ -1,0 +1,40 @@
+<Viewbox xmlns="https://github.com/avaloniaui" xmlns:pipe="using:SteelsCAM.Pipe" Stretch="Uniform">
+  <Canvas Width="380" Height="250">
+    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="0" ShadingStart="80,120" ShadingEnd="226,120" Data="M 80,55 Q 80,45 153,45 Q 226,45 226,55 L 226,183 Q 226,196 153,196 Q 80,196 80,183 Z" />
+    <ContentControl Classes="pipe-opening" Canvas.Left="80" Canvas.Top="45" Width="146" Height="25" />
+    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="1" ShadingStart="255,94" ShadingEnd="255,148" Data="M 224,94 L 286,94 L 286,148 L 224,148 Q 209,121 224,94 Z" />
+    <Path Classes="joint" Data="M 224,95 Q 210,121 224,147" />
+    <Path Classes="edge-light" Data="M 226,96 Q 213,121 226,146" />
+    <ContentControl Classes="pipe-opening right" Canvas.Left="279" Canvas.Top="94" Width="15" Height="54" />
+    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="2" ShadingStart="200,109" ShadingEnd="200,154" Data="M 176,109 L 225,109 L 225,154 L 176,154 Q 165,132 176,109 Z" />
+    <Path Classes="joint" Data="M 176,110 Q 166,132 176,153" />
+    <Path Classes="edge-light" Data="M 178,111 Q 169,132 178,152" />
+    <ContentControl Classes="pipe-opening right" Canvas.Left="214" Canvas.Top="109" Width="22" Height="45" />
+    <Path Classes="centerline" Data="M 153,72 L 153,191" />
+    <Path Classes="centerline" Data="M 216,121 L 288,121" />
+    <Path Classes="guide" Data="M 286,94 L 321,94" />
+    <Path Classes="guide" Data="M 286,148 L 321,148" />
+    <Path Classes="dimension" Data="M 317,94 L 317,148" />
+    <Path Classes="arrow" Data="M 317,94 L 314.1,101 L 319.9,101 Z" />
+    <Path Classes="arrow" Data="M 317,148 L 319.9,141 L 314.1,141 Z" />
+    <Border Classes="dimension-label" Canvas.Left="317.5" Canvas.Top="111" Width="23" Height="20">
+      <TextBlock Text="B" />
+    </Border>
+    <Path Classes="guide" Data="M 175,132 L 54,132" />
+    <Path Classes="guide" Data="M 80,196 L 54,196" />
+    <Path Classes="dimension" Data="M 58,132 L 58,196" />
+    <Path Classes="arrow" Data="M 58,132 L 55.1,139 L 60.9,139 Z" />
+    <Path Classes="arrow" Data="M 58,196 L 60.9,189 L 55.1,189 Z" />
+    <Border Classes="dimension-label" Canvas.Left="35.5" Canvas.Top="154" Width="25" Height="20">
+      <TextBlock Text="L2" />
+    </Border>
+    <Path Classes="guide" Data="M 226,185 L 226,222" />
+    <Path Classes="guide" Data="M 286,148 L 286,222" />
+    <Path Classes="dimension" Data="M 226,218 L 286,218" />
+    <Path Classes="arrow" Data="M 226,218 L 233,220.9 L 233,215.1 Z" />
+    <Path Classes="arrow" Data="M 286,218 L 279,215.1 L 279,220.9 Z" />
+    <Border Classes="dimension-label" Canvas.Left="243.5" Canvas.Top="208" Width="25" Height="20">
+      <TextBlock Text="L1" />
+    </Border>
+  </Canvas>
+</Viewbox>

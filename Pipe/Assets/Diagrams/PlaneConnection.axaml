@@ -1,0 +1,62 @@
+<Viewbox xmlns="https://github.com/avaloniaui" xmlns:pipe="using:SteelsCAM.Pipe" Stretch="Uniform">
+  <Canvas Width="380" Height="250">
+    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="0" ShadingStart="180,144" ShadingEnd="180,182" Data="M 47,144 L 315,144 Q 322,163 315,182 L 47,182 Z" />
+    <ContentControl Classes="pipe-opening left" Canvas.Left="39" Canvas.Top="144" Width="16" Height="38" />
+    <Path Classes="centerline" Data="M 56,164 L 309,164" />
+    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="3" ShadingStart="137,96" ShadingEnd="118,116" Data="M 92,76 L 114,72 L 188,143 Q 184,153 169,155 Z" />
+    <Path Classes="joint" Data="M 169,155 Q 184,153 188,143" />
+    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="1" ShadingStart="231,96" ShadingEnd="249,111" Data="M 187,146 L 268,56 L 298,54 L 211,155 Q 201,161 187,146 Z" />
+    <Path Classes="joint" Data="M 187,146 Q 201,161 211,155" />
+    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="2" ShadingStart="173,106" ShadingEnd="199,106" Data="M 173,66 L 199,64 L 199,154 C 196,170 177,170 173,154 Z" />
+    <Path Classes="joint" Data="M 173,154 C 177,170 196,170 199,154" />
+    <Path Classes="plate-edge" Data="M 48,34 L 96,77 L 326,55 L 326,61 L 96,83 L 48,40 Z" />
+    <Path Classes="plate" Data="M 48,34 L 278,12 L 326,55 L 96,77 Z" />
+    <ContentControl Classes="pipe-opening" Canvas.Left="81" Canvas.Top="47" Width="37" Height="15"
+                    RenderTransform="rotate(-6deg)" RenderTransformOrigin="50%,50%" />
+    <ContentControl Classes="pipe-opening" Canvas.Left="171" Canvas.Top="39" Width="29" Height="15"
+                    RenderTransform="rotate(-6deg)" RenderTransformOrigin="50%,50%" />
+    <ContentControl Classes="pipe-opening" Canvas.Left="260" Canvas.Top="32" Width="38" Height="15"
+                    RenderTransform="rotate(-6deg)" RenderTransformOrigin="50%,50%" />
+    <Path Classes="edge-light" Data="M 97,76 L 323,54" />
+    <Path Classes="joint" Data="M 100,83 Q 110,84 122,81 M 174,76 Q 186,77 198,74 M 261,67 Q 274,68 286,65" />
+    <Border Classes="part-label" Canvas.Left="55.5" Canvas.Top="153" Width="23" Height="20">
+      <TextBlock Text="A" />
+    </Border>
+    <Border Classes="part-label" Canvas.Left="312.5" Canvas.Top="23" Width="23" Height="20">
+      <TextBlock Text="B" />
+    </Border>
+    <Border Classes="part-label" Canvas.Left="242.5" Canvas.Top="106" Width="25" Height="20">
+      <TextBlock Text="B1" />
+    </Border>
+    <Border Classes="part-label" Canvas.Left="188.5" Canvas.Top="98" Width="25" Height="20">
+      <TextBlock Text="B2" />
+    </Border>
+    <Border Classes="part-label" Canvas.Left="87.5" Canvas.Top="101" Width="25" Height="20">
+      <TextBlock Text="B3" />
+    </Border>
+    <Path Classes="guide" Data="M 326,57 L 346,57" />
+    <Path Classes="guide" Data="M 315,163 L 346,163" />
+    <Path Classes="dimension" Data="M 342,57 L 342,163" />
+    <Path Classes="arrow" Data="M 342,57 L 339.1,64 L 344.9,64 Z" />
+    <Path Classes="arrow" Data="M 342,163 L 344.9,156 L 339.1,156 Z" />
+    <Border Classes="dimension-label" Canvas.Left="339.5" Canvas.Top="100" Width="25" Height="20">
+      <TextBlock Text="K2" />
+    </Border>
+    <Path Classes="guide" Data="M 47,182 L 47,205" />
+    <Path Classes="guide" Data="M 185,182 L 185,205" />
+    <Path Classes="dimension" Data="M 47,201 L 185,201" />
+    <Path Classes="arrow" Data="M 47,201 L 54,203.9 L 54,198.1 Z" />
+    <Path Classes="arrow" Data="M 185,201 L 178,198.1 L 178,203.9 Z" />
+    <Border Classes="dimension-label" Canvas.Left="103.5" Canvas.Top="191" Width="25" Height="20">
+      <TextBlock Text="K1" />
+    </Border>
+    <Path Classes="guide" Data="M 47,203 L 47,229" />
+    <Path Classes="guide" Data="M 315,182 L 315,229" />
+    <Path Classes="dimension" Data="M 47,225 L 315,225" />
+    <Path Classes="arrow" Data="M 47,225 L 54,227.9 L 54,222.1 Z" />
+    <Path Classes="arrow" Data="M 315,225 L 308,222.1 L 308,227.9 Z" />
+    <Border Classes="dimension-label" Canvas.Left="169.5" Canvas.Top="215" Width="23" Height="20">
+      <TextBlock Text="L" />
+    </Border>
+  </Canvas>
+</Viewbox>
