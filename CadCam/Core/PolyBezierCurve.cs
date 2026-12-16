@@ -1,11 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-#if WINDOWS
 using System.Windows;
-#else
-using Avalonia;
-#endif
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.DrawingGeometry;

@@ -3,11 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-#if WINDOWS
-using System.Windows.Media;
-#else
-using Avalonia.Media;
-#endif
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
@@ -20,42 +15,6 @@ namespace SteelsCAM.CadCam;
 [ProtoContract(SkipConstructor = true)]
 public class TextMarkTool : IDrawObject
 {
-	[CompilerGenerated]
-	private sealed class Class1354
-	{
-		public int int_0;
-
-		public TextMarkTool textMarkTool_0;
-
-		public void method_0()
-		{
-			int_0 = textMarkTool_0._transformGroup.Children.Count;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1355
-	{
-		public TextMarkTool textMarkTool_0;
-
-		public Geometry geometry_0;
-
-		public void method_0()
-		{
-			textMarkTool_0._markingShapesGeometry = geometry_0;
-		}
-	}
-
-	private UnitPoint _drawingOffset = new UnitPoint(0.0, 0.0);
-
-	[NonSerialized]
-	private TransformGroup _transformGroup = new TransformGroup();
-
-	private readonly object _geomSyncLock = new object();
-
-	[NonSerialized]
-	private Geometry _markingShapesGeometry;
-
 	public TextMarkParameters TextMarkToolParam => (TextMarkParameters)ShapeParam;
 
 	public override bool IsCloseShape => false;
@@ -63,76 +22,6 @@ public class TextMarkTool : IDrawObject
 	public override CommonEnums.eShape ObjectType => CommonEnums.eShape.TextMark;
 
 	public override int MaxDrawingPoints => -1;
-
-	public UnitPoint DrawingOffset
-	{
-		get
-		{
-			return _drawingOffset;
-		}
-		set
-		{
-			_drawingOffset = value;
-		}
-	}
-
-	private TransformGroup TransformGroup
-	{
-		get
-		{
-			return _transformGroup;
-		}
-		set
-		{
-			_transformGroup = value;
-		}
-	}
-
-	public Geometry MarkingShapesGeometry
-	{
-		get
-		{
-			lock (_geomSyncLock)
-			{
-				if (_markingShapesGeometry == null)
-				{
-					_markingShapesGeometry = ShapeHelper.GetTextMarkingGeometry(TextMarkToolParam.TextMarkCloseShapes, out _markingShapesGeometry);
-					_transformGroup = new TransformGroup();
-					TransformGroup.Children.Add(new TranslateTransform());
-					_transformGroup.Children.Add(new ScaleTransform());
-					if (_markingShapesGeometry != null)
-					{
-						_markingShapesGeometry.Transform = TransformGroup;
-					}
-				}
-				else
-				{
-					int int_0 = 0;
-					_transformGroup.Dispatcher.EnsureUIThread(() =>
-					{
-						int_0 = _transformGroup.Children.Count;
-					});
-					if (_transformGroup == null || int_0 != 2)
-					{
-						_transformGroup = new TransformGroup();
-						_transformGroup.Children.Add(new TranslateTransform());
-						_transformGroup.Children.Add(new ScaleTransform());
-						_markingShapesGeometry.Transform = TransformGroup;
-					}
-					if (!DrawingOffset.IsZero)
-					{
-						System.Windows.Point drawingPoint = DrawingOffset.DrawingPoint;
-						_transformGroup.Children[0] = new TranslateTransform(drawingPoint.X, drawingPoint.Y);
-					}
-				}
-				return _markingShapesGeometry;
-			}
-		}
-		set
-		{
-			Avalonia.Threading.Dispatcher.UIThread.EnsureUIThread(() => _markingShapesGeometry = value);
-		}
-	}
 
 	private TextMarkTool(TextMarkParameters textMarkParameters_0)
 	{

@@ -1,11 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-#if WINDOWS
-using System.Windows.Media;
-#else
-using Avalonia.Media;
-#endif
 using Avalonia.Input;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -780,7 +775,7 @@ public class SelectCommand : BaseCommand
 			if (num < list.Count)
 			{
 				errorToolV = list[num];
-				if (errorToolV != null && errorToolV.ErrorParameter.OuterDrawingObject != null && errorToolV.ErrorParameter.OuterDrawingObjectGeometry.FillContains(MousePoint.DrawingPoint, 0.0, ToleranceType.Absolute))
+				if (errorToolV?.ErrorParameter.OverlayGeometry?.FillContains(CanvasContour.ToContourPoint(MousePoint)) == true)
 				{
 					break;
 				}

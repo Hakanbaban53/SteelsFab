@@ -1,19 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-#if WINDOWS
-using System.Windows.Media;
-#else
-using Avalonia.Media;
-#endif
 using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam;
 
 public class ErrorParameterV7 : IShapeParameter
 {
-	private Geometry _OuterDrawingObjectGeometry;
-
 	private Avalonia.Media.Geometry overlayGeometry;
 
 	public IDrawObject OuterDrawingObject { get; protected set; }
@@ -21,18 +14,6 @@ public class ErrorParameterV7 : IShapeParameter
 	public List<IDrawObject> InnerDrawingObjects { get; protected set; }
 
 	public List<IDrawObject> ErrorDrawingObjects { get; protected set; }
-
-	public Geometry OuterDrawingObjectGeometry
-	{
-		get
-		{
-			if (_OuterDrawingObjectGeometry == null)
-			{
-				_OuterDrawingObjectGeometry = GetCloseShapeGeometry();
-			}
-			return _OuterDrawingObjectGeometry;
-		}
-	}
 
 	internal Avalonia.Media.Geometry OverlayGeometry =>
 		OuterDrawingObject == null ? null : overlayGeometry ??= CanvasContour.CreateGeometry(OuterDrawingObject);
@@ -76,30 +57,6 @@ public class ErrorParameterV7 : IShapeParameter
 	public override IShapeParameter CloneParameter()
 	{
 		return null;
-	}
-
-	private Geometry GetCloseShapeGeometry()
-	{
-		if (OuterDrawingObject == null)
-		{
-			return Geometry.Empty;
-		}
-		List<IDrawObject> list = new List<IDrawObject>();
-		switch (OuterDrawingObject.ObjectType)
-		{
-		case CommonEnums.eShape.Circle:
-			list.Add(OuterDrawingObject);
-			break;
-		case CommonEnums.eShape.Rectangle:
-		case CommonEnums.eShape.Polygon:
-			list.AddRange(PolyLineTool.GetLines(OuterDrawingObject.GetPolylinePoints(isAllPoints: false)));
-			break;
-		}
-		if (list.IsNullOrEmpty())
-		{
-			return Geometry.Empty;
-		}
-		return ShapeHelper.GetShapesGeometry(list, bool_0: true);
 	}
 
 }

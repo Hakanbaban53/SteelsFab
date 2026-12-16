@@ -4,16 +4,8 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
-#if WINDOWS
 using System.Windows.Media;
-#else
-using Avalonia.Media;
-#endif
-#if WINDOWS
 using System.Windows.Threading;
-#else
-using Avalonia.Threading;
-#endif
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.Command;

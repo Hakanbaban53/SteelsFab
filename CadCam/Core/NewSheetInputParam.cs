@@ -2,15 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-#if WINDOWS
-using System.Windows.Media;
-#else
-using Avalonia.Media;
-#endif
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
 using SteelsCAM.DrawingGeometry;
 
@@ -173,32 +168,20 @@ public class NewSheetInputParam
 			UsedPortionTool item2 = ImportDxfHelper.CreateUsedPortionTool(closeShapeTool_2, bool_0: true);
 			list2.Add(item2);
 		}
-		StockUsedSheetInfo stockUsedSheetInfo = new StockUsedSheetInfo();
-		stockUsedSheetInfo.StockSheetInfoId = -1;
-		stockUsedSheetInfo.MeasurementUnit = Configuration.GetConfiguration().MeasurementUnit;
-		stockUsedSheetInfo.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(list2);
-		StockUsedSheetInfo stockUsedSheetInfo2 = stockUsedSheetInfo;
-		RectangleGeometry rectangleGeometry = new RectangleGeometry(new System.Windows.Rect(rectangleF.X, rectangleF.Y, rectangleF.Width, rectangleF.Height));
-		rectangleGeometry.Transform = Display.CurrentTransform as Transform;
-		Geometry geometry = rectangleGeometry;
-		for (int k = 0; k < list2.Count; k++)
-		{
-			UsedPortionTool usedPortionTool = list2[k];
-			if (usedPortionTool != null)
-			{
-				Geometry geometry2 = usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeGeometry.Clone();
-				geometry2.Transform = Display.CurrentTransform as Transform;
-				geometry = Geometry.Combine(geometry, geometry2, GeometryCombineMode.Exclude, Transform.Identity);
-			}
-		}
-		stockUsedSheetInfo2.Height = geometry.Bounds.Height.Round(2);
-		stockUsedSheetInfo2.Width = geometry.Bounds.Width.Round(2);
-		stockUsedSheetInfo2.UsedPortionInfo = null;
-		StockUsedPortionInfo stockUsedPortionInfo = (stockUsedSheetInfo2.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(list2));
+		var geometry = Display.CreateCamSheetGeometry(
+			new Avalonia.Rect(rectangleF.X, rectangleF.Y, rectangleF.Width, rectangleF.Height), list2);
+		var stockUsedPortionInfo = StockHelper.CreateUsedPortionInfo(list2);
 		RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(stockUsedPortionInfo.UsedSheetDrawObjs.ToList());
-		stockUsedSheetInfo2.RemainingSheetWidth = Math.Round(boundingRectangle.Width, 2);
-		stockUsedSheetInfo2.RemainingSheetHeight = Math.Round(boundingRectangle.Height, 2);
-		SelectedStockSheetInfo = stockUsedSheetInfo2;
+		SelectedStockSheetInfo = new StockUsedSheetInfo
+		{
+			StockSheetInfoId = -1,
+			MeasurementUnit = Configuration.GetConfiguration().MeasurementUnit,
+			Height = geometry.Bounds.Height.Round(2),
+			Width = geometry.Bounds.Width.Round(2),
+			UsedPortionInfo = stockUsedPortionInfo,
+			RemainingSheetWidth = Math.Round(boundingRectangle.Width, 2),
+			RemainingSheetHeight = Math.Round(boundingRectangle.Height, 2)
+		};
 		IsDXFSheet = true;
 		HasSheetStock = true;
 		owner.Accept();

@@ -417,20 +417,6 @@ public class CutEdgeNotCutEdgeCloseShapeLeadPoint : LeadPoint
 		return cutEdgeNotCutEdgeCloseShapeLeadPoint_0;
 	}
 
-	public override void DrawLeadPoint(ICanvas canvas)
-	{
-		LeadPoint leadPoint = null;
-		foreach (CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint in CutEdgeNotCutEdgeLeadPoints)
-		{
-			if (leadPoint != null)
-			{
-				Display.DrawLine(leadPoint.LeadOutPoint.DrawingPoint, cutEdgeNotCutEdgeLeadPoint.LeadInPoint.DrawingPoint, CommonEnums.eDrawingColorType.ToolPathColor);
-			}
-			cutEdgeNotCutEdgeLeadPoint.DrawLeadPoint(canvas);
-			leadPoint = cutEdgeNotCutEdgeLeadPoint;
-		}
-	}
-
 	public override IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLeadPointIDrawObjs()
 	{
 		LeadPoint leadPoint = null;

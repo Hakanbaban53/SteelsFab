@@ -93,6 +93,38 @@ public class DisplayColors
 		OriginPointColor = ResolveInk(Colors.Red);
 	}
 
+	internal Color ColorFromEnum(CommonEnums.eDrawingColorType type) => type switch
+	{
+		CommonEnums.eDrawingColorType.BackgroundColor => BackgroundColor,
+		CommonEnums.eDrawingColorType.DrawingColor => DrawingColor,
+		CommonEnums.eDrawingColorType.SelectedObjectColor => SelectedObjectColor,
+		CommonEnums.eDrawingColorType.MarkingColor => MarkingColor,
+		CommonEnums.eDrawingColorType.OpenShapeColor => OpenShapeColor,
+		CommonEnums.eDrawingColorType.ToolPathColor => ToolPathColor,
+		CommonEnums.eDrawingColorType.RemnantColor => RemnantColor,
+		CommonEnums.eDrawingColorType.LeadInColor => LeadInColor,
+		CommonEnums.eDrawingColorType.LeadOutColor => LeadOutColor,
+		CommonEnums.eDrawingColorType.ShadowShape => ShadowShapeColor,
+		CommonEnums.eDrawingColorType.CommonCutColor => CommonCutColor,
+		CommonEnums.eDrawingColorType.OverlappingColor => Colors.Orange,
+		CommonEnums.eDrawingColorType.ErrorColor => Colors.Red,
+		CommonEnums.eDrawingColorType.PiercingHoleColor => PiercingHoleColor,
+		CommonEnums.eDrawingColorType.TopBevelColor => TopBevelColor,
+		CommonEnums.eDrawingColorType.BottomBevelColor => BottomBevelColor,
+		CommonEnums.eDrawingColorType.BevelPiercingHoleColor => BevelPiercingHoleColor,
+		CommonEnums.eDrawingColorType.InvalidRemnantColor => InvalidRemnantColor,
+		CommonEnums.eDrawingColorType.SnapPointColor => SnapPointColor,
+		CommonEnums.eDrawingColorType.TrackLineColor => TrackLineColor,
+		CommonEnums.eDrawingColorType.AcquiredSnapPointColor => AcquiredSnapPointColor,
+		CommonEnums.eDrawingColorType.GuideLineColor => GuideLineColor,
+		CommonEnums.eDrawingColorType.ZeroPiercingHoleColor => ZeroPiercingHoleColor,
+		CommonEnums.eDrawingColorType.CrossHairLinesColor => CrossHairLinesColor,
+		CommonEnums.eDrawingColorType.CutEdgeColor => CutEdgeColor,
+		CommonEnums.eDrawingColorType.NotCutEdgeColor => NotCutEdgeColor,
+		CommonEnums.eDrawingColorType.OriginPointColor => OriginPointColor,
+		_ => DrawingColor,
+	};
+
 	private Color ResolveInk(Color configured) => UsesScreenColors ? CanvasTheme.Ink(configured, BackgroundColor) : configured;
 
 	internal IBrush GetStrokeCasing(Color stroke)

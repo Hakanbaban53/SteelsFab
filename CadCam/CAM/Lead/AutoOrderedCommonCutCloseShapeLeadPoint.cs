@@ -849,20 +849,6 @@ public class AutoOrderedCommonCutCloseShapeLeadPoint : LeadPoint
 		return autoOrderedCommonCutCloseShapeLeadPoint_0;
 	}
 
-	public override void DrawLeadPoint(ICanvas canvas)
-	{
-		LeadPoint leadPoint = null;
-		foreach (AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint in AutoOrderedCommonCutLeadPoints)
-		{
-			if (leadPoint != null)
-			{
-				Display.DrawLine(leadPoint.LeadOutPoint.DrawingPoint, autoOrderedCommonCutLeadPoint.LeadInPoint.DrawingPoint, CommonEnums.eDrawingColorType.ToolPathColor);
-			}
-			autoOrderedCommonCutLeadPoint.DrawLeadPoint(canvas);
-			leadPoint = autoOrderedCommonCutLeadPoint;
-		}
-	}
-
 	public override IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLeadPointIDrawObjs()
 	{
 		LeadPoint leadPoint = null;

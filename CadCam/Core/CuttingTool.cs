@@ -2,13 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
-using System.Runtime.CompilerServices;
-#if WINDOWS
-using System.Windows;
-#else
-using Avalonia;
-#endif
-using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
 using DXFLibrary;
@@ -20,46 +13,6 @@ namespace SteelsCAM.CadCam;
 [ProtoContract]
 public class CuttingTool : IDrawObject
 {
-	[CompilerGenerated]
-	private sealed class Class2458
-	{
-		public UnitPoint[] points;
-
-		public CommonEnums.eDrawingColorType eDrawingColorType_0;
-
-		private static Converter<UnitPoint, System.Windows.Point> converter_0;
-
-		public void method_0(CloseShapeTool closeShapeTool_0)
-		{
-			points = closeShapeTool_0.GetPolylinePoints(isAllPoints: true);
-			Display.FillPolygon(Array.ConvertAll(points, (UnitPoint unitPoint_0) => unitPoint_0.DrawingPoint), eDrawingColorType_0);
-		}
-
-		private static System.Windows.Point smethod_0(UnitPoint unitPoint_0)
-		{
-			return unitPoint_0.DrawingPoint;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2459
-	{
-		public UnitPoint[] points;
-
-		private static Converter<UnitPoint, System.Windows.Point> converter_0;
-
-		public void method_0(CloseShapeTool closeShapeTool_0)
-		{
-			points = closeShapeTool_0.GetPolylinePoints(isAllPoints: true);
-			Display.FillPolygon(Array.ConvertAll(points, (UnitPoint unitPoint_0) => unitPoint_0.DrawingPoint), CommonEnums.eDrawingColorType.DrawingColor);
-		}
-
-		private static System.Windows.Point smethod_0(UnitPoint unitPoint_0)
-		{
-			return unitPoint_0.DrawingPoint;
-		}
-	}
-
 	[ProtoMember(1)]
 	private bool mIsValidCuttingToolShape = true;
 
@@ -306,15 +259,4 @@ public class CuttingTool : IDrawObject
 		return null;
 	}
 
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_0(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_1(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
 }

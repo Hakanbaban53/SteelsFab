@@ -2,8 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Avalonia;
-using Avalonia.Media;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
@@ -38,8 +36,6 @@ public class WPFCadCanvas : WPFCommonCanvas
 	private List<TemporaryTrackPointData> list_0;
 
 	[CompilerGenerated]
-	private static Converter<UnitPoint, Point> converter_0;
-
 	public override CommonEnums.CanvasType Type => CommonEnums.CanvasType.CAD;
 
 	public List<TemporaryTrackPointData> TemporaryTrackPointData
@@ -351,19 +347,6 @@ public class WPFCadCanvas : WPFCommonCanvas
 		return DirectXCanvas.GetViewPort();
 	}
 
-	private void method_48()
-	{
-		UnitPoint p = new UnitPoint(ViewPort.X, ViewPort.Y);
-		UnitPoint p2 = new UnitPoint(ViewPort.X + ViewPort.Width, ViewPort.Y + ViewPort.Height);
-		if (ShapeFactory.CreateShape(CommonEnums.eShape.Rectangle, new RectangleParameter(p, p2)) is RectangleTool rectangleTool)
-		{
-			List<Point> list = rectangleTool.ShapeParam.Points.ToList().ConvertAll((UnitPoint unitPoint_1) => unitPoint_1.DrawingPoint);
-			Point point = list.Last();
-			Display.FillRectangle(point.X, point.Y, rectangleTool.RectangleParam.Width, rectangleTool.RectangleParam.Height, Brushes.LightGreen);
-			Display.DrawRectangle(list, CommonEnums.eDrawingColorType.SelectedObjectColor);
-		}
-	}
-
 	[CompilerGenerated]
 	private bool method_49(IDrawObject idrawObject_0)
 	{
@@ -376,9 +359,4 @@ public class WPFCadCanvas : WPFCommonCanvas
 		return isnapPoint_2.SnapPoint.EqualsInPrecision4(MousePoint);
 	}
 
-	[CompilerGenerated]
-	private static Point smethod_24(UnitPoint unitPoint_1)
-	{
-		return unitPoint_1.DrawingPoint;
-	}
 }

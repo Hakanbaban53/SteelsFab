@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
 using DXFLibrary;
@@ -101,36 +100,6 @@ public class ErrorTool : IDrawObject
 		throw new NotImplementedException();
 	}
 
-	private void method_0(ICanvas icanvas_0, List<IDrawObject> list_0)
-	{
-		if (list_0.IsNullOrEmpty())
-		{
-			return;
-		}
-		List<CAMShapeTool> list = list_0.OfType<CAMShapeTool>().ToList();
-		if (list.IsNullOrEmpty())
-		{
-			return;
-		}
-		for (int i = 0; i < list.Count; i++)
-		{
-			CAMShapeTool cAMShapeTool = list[i];
-			if (cAMShapeTool == null)
-			{
-				continue;
-			}
-			CAMShapeParameter cAMShapeParam = cAMShapeTool.CAMShapeParam;
-			Display.DrawGeometryWithOpacity(cAMShapeParam.ClosedShapeOuterLayer.CloseShapeGeometry.Clone(), CommonEnums.eDrawingColorType.ErrorColor, "Red", 0.2);
-			if (!cAMShapeParam.ClosedShapeInnerObjects.IsNullOrEmpty())
-			{
-				cAMShapeParam.ClosedShapeInnerObjects.ForEach((CloseShapeTool closeShapeTool_0) =>
-				{
-					Display.DrawGeometryWithOpacity(closeShapeTool_0.CloseShapeGeometry.Clone(), CommonEnums.eDrawingColorType.ErrorColor, "Red", 0.0);
-				});
-			}
-		}
-	}
-
 	public override string GetInfoAsString()
 	{
 		throw new NotImplementedException();
@@ -200,9 +169,4 @@ public class ErrorTool : IDrawObject
 		return null;
 	}
 
-	[CompilerGenerated]
-	private static void smethod_0(CloseShapeTool closeShapeTool_0)
-	{
-		Display.DrawGeometryWithOpacity(closeShapeTool_0.CloseShapeGeometry.Clone(), CommonEnums.eDrawingColorType.ErrorColor, "Red", 0.0);
-	}
 }

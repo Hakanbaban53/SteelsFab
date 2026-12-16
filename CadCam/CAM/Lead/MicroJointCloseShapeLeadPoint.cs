@@ -208,20 +208,6 @@ public class MicroJointCloseShapeLeadPoint : LeadPoint
 		return microJointCloseShapeLeadPoint_0;
 	}
 
-	public override void DrawLeadPoint(ICanvas canvas)
-	{
-		LeadPoint leadPoint = null;
-		foreach (MicroJointLeadPoint microJointLeadPoint in MicroJointLeadPoints)
-		{
-			if (leadPoint != null)
-			{
-				Display.DrawLine(leadPoint.LeadOutPoint.DrawingPoint, microJointLeadPoint.LeadInPoint.DrawingPoint, CommonEnums.eDrawingColorType.ToolPathColor);
-			}
-			microJointLeadPoint.DrawLeadPoint(canvas);
-			leadPoint = microJointLeadPoint;
-		}
-	}
-
 	public override IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLeadPointIDrawObjs()
 	{
 		LeadPoint leadPoint = null;

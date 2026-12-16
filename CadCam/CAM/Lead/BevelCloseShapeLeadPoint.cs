@@ -563,20 +563,6 @@ public class BevelCloseShapeLeadPoint : LeadPoint
 		return list_2;
 	}
 
-	public override void DrawLeadPoint(ICanvas canvas)
-	{
-		LeadPoint leadPoint = null;
-		foreach (BevelLeadPoint bevelLeadPoint in BevelLeadPoints)
-		{
-			if (leadPoint != null)
-			{
-				Display.DrawLine(leadPoint.LeadOutPoint.DrawingPoint, bevelLeadPoint.LeadInPoint.DrawingPoint, CommonEnums.eDrawingColorType.ToolPathColor);
-			}
-			bevelLeadPoint.DrawLeadPoint(canvas);
-			leadPoint = bevelLeadPoint;
-		}
-	}
-
 	public override IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLeadPointIDrawObjs()
 	{
 		LeadPoint leadPoint = null;

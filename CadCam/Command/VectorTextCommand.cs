@@ -2,16 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-#if WINDOWS
 using System.Windows;
-#else
-using Avalonia;
-#endif
-#if WINDOWS
 using System.Windows.Media;
-#else
-using Avalonia.Media;
-#endif
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;

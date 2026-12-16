@@ -2,11 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
-#if WINDOWS
 using System.Windows;
-#else
-using Avalonia;
-#endif
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;

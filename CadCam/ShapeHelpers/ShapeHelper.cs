@@ -6118,31 +6118,18 @@ public partial class ShapeHelper
 
 	public static string CreateRandomColor()
 	{
-		System.Windows.Media.Color color_;
+		var palette = new Directx2D.DisplayColors(Configuration.GetConfiguration());
+		var reservedColors = Enum.GetValues<CommonEnums.eDrawingColorType>()
+			.Select(palette.ColorFromEnum).ToHashSet();
+		int rgb;
+		Avalonia.Media.Color color;
 		do
 		{
-			color_ = (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString($"#{random_0.Next(16777216):X6}");
+			rgb = random_0.Next(16777216);
+			color = Avalonia.Media.Color.FromUInt32(0xff000000u | (uint)rgb);
 		}
-		while (!smethod_21(color_));
-		return color_.ToString();
-	}
-
-	private static bool smethod_21(System.Windows.Media.Color color_0)
-	{
-		if (color_0.Equals(Display.ColorFromEnum(CommonEnums.eDrawingColorType.BackgroundColor)))
-		{
-			return true;
-		}
-		Array values = Enum.GetValues(typeof(CommonEnums.eDrawingColorType));
-		foreach (CommonEnums.eDrawingColorType item in values)
-		{
-			System.Windows.Media.Color color = Display.ColorFromEnum(item);
-			if (color_0.Equals(color))
-			{
-				return false;
-			}
-		}
-		return true;
+		while (color != palette.BackgroundColor && reservedColors.Contains(color));
+		return $"#FF{rgb:X6}";
 	}
 
 	public static string ConvertColotToHexString(System.Drawing.Color color_0)
@@ -6302,23 +6289,6 @@ public partial class ShapeHelper
 		}
 	}
 
-	public static Geometry GetTextMarkingGeometry(List<CloseShapeTool> list_0, out Geometry geometry_0)
-	{
-		new StreamGeometry();
-		geometry_0 = new StreamGeometry();
-		using (StreamGeometryContext streamGeometryContext_ = (geometry_0 as StreamGeometry).Open())
-		{
-			if (list_0 != null)
-			{
-				foreach (CloseShapeTool item in list_0)
-				{
-					smethod_25(streamGeometryContext_, item.CloseShapeParam.DrawingObjects, bool_0: false, bool_1: false);
-				}
-			}
-		}
-		return geometry_0;
-	}
-
 	private static void smethod_23(List<IDrawObject> list_0, List<IDrawObject> list_1, StreamGeometryContext streamGeometryContext_0, bool bool_0)
 	{
 		if (list_0 == null || list_0.Count == 0 || list_1 == null || list_1.Count == 0)
@@ -6410,66 +6380,6 @@ public partial class ShapeHelper
 		return list;
 	}
 
-	public static void DrawLastCutObjects(List<IDrawObject> list_0)
-	{
-		if (list_0 != null)
-		{
-			IDrawObject drawObject = list_0.FirstOrDefault((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.IsLastCut);
-			if (drawObject != null)
-			{
-				DrawIDrawObject(drawObject, CommonEnums.eDrawingColorType.LastCutEdge);
-			}
-		}
-	}
-
-	public static void DrawIDrawObject(IDrawObject idrawObject_0, CommonEnums.eDrawingColorType eDrawingColorType_0)
-	{
-		if (idrawObject_0 == null)
-		{
-			return;
-		}
-		switch (idrawObject_0.ObjectType)
-		{
-		case CommonEnums.eShape.Curve:
-		{
-			dynamic lineParam = (idrawObject_0 as CurveTool).CurveParam;
-			Display.DrawArc(lineParam.StartPoint.DrawingPoint, lineParam.EndPoint.DrawingPoint, lineParam.Radius, lineParam.Direction, lineParam.SweepAngle, eDrawingColorType_0);
-			break;
-		}
-		case CommonEnums.eShape.Line:
-		{
-			dynamic lineParam = (idrawObject_0 as LineTool).LineParam;
-			Display.DrawLine(lineParam.StartPoint.DrawingPoint, lineParam.EndPoint.DrawingPoint, eDrawingColorType_0);
-			break;
-		}
-		case CommonEnums.eShape.Circle:
-		{
-			dynamic lineParam = (idrawObject_0 as CircleTool).CircleParam;
-			Display.DrawCircle(lineParam.CenterPoint.DrawingPoint, lineParam.Radius, eDrawingColorType_0);
-			break;
-		}
-		case CommonEnums.eShape.Arc:
-		{
-			dynamic lineParam = (idrawObject_0 as ArcTool).ArcParam;
-			Display.DrawArc(lineParam.StartPoint.DrawingPoint, lineParam.EndPoint.DrawingPoint, lineParam.Radius, lineParam.Direction, lineParam.SweepAngle, eDrawingColorType_0);
-			break;
-		}
-		case CommonEnums.eShape.Ellipse:
-		{
-			dynamic lineParam = (idrawObject_0 as EllipseTool).EllipseParam;
-			Display.DrawEllipse(lineParam.XRadius, lineParam.YRadius, lineParam.CenterPoint.DrawingPoint.X, lineParam.CenterPoint.DrawingPoint.Y, lineParam.Angle, eDrawingColorType_0);
-			break;
-		}
-		case CommonEnums.eShape.PolyLine:
-		{
-			PolyLineParameter polyLineParam = (idrawObject_0 as PolyLineTool).PolyLineParam;
-			IEnumerable<System.Windows.Point> ienumerable_ = polyLineParam.PolylinePoints.Select((UnitPoint unitPoint_0) => unitPoint_0.DrawingPoint);
-			Display.DrawPolyLine(ienumerable_, eDrawingColorType_0);
-			break;
-		}
-		}
-	}
-
 	public static Geometry GetCloseShapeGeometry(CloseShapeParameter closeShapeParameter)
 	{
 		StreamGeometry streamGeometry = new StreamGeometry();
@@ -6479,24 +6389,6 @@ public partial class ShapeHelper
 			if (closeShapeParameter != null)
 			{
 				smethod_25(streamGeometryContext_, closeShapeParameter.DrawingObjects, bool_0: true, bool_1: true);
-			}
-		}
-		catch (Exception exception_)
-		{
-			ExceptionHelper.LogError(exception_);
-		}
-		return streamGeometry;
-	}
-
-	public static Geometry GetShapesGeometry(List<IDrawObject> list_0, bool bool_0 = false)
-	{
-		StreamGeometry streamGeometry = new StreamGeometry();
-		try
-		{
-			using StreamGeometryContext streamGeometryContext_ = streamGeometry.Open();
-			if (list_0 != null)
-			{
-				smethod_25(streamGeometryContext_, list_0, bool_0: true, bool_0);
 			}
 		}
 		catch (Exception exception_)

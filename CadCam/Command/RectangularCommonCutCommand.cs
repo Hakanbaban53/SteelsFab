@@ -3,16 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-#if WINDOWS
 using System.Windows;
-#else
-using Avalonia;
-#endif
-#if WINDOWS
 using System.Windows.Media;
-#else
-using Avalonia.Media;
-#endif
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;

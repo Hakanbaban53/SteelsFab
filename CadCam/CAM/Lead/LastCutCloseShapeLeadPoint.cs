@@ -2764,20 +2764,6 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 		return lastCutCloseShapeLeadPoint_0;
 	}
 
-	public override void DrawLeadPoint(ICanvas canvas)
-	{
-		LeadPoint leadPoint = null;
-		foreach (LastCutEdgeLeadPoint lastCutEdgeLeadPoint in LastCutEdgeLeadPoints)
-		{
-			if (leadPoint != null)
-			{
-				Display.DrawLine(leadPoint.LeadOutPoint.DrawingPoint, lastCutEdgeLeadPoint.LeadInPoint.DrawingPoint, CommonEnums.eDrawingColorType.ToolPathColor);
-			}
-			lastCutEdgeLeadPoint.DrawLeadPoint(canvas);
-			leadPoint = lastCutEdgeLeadPoint;
-		}
-	}
-
 	public override IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLeadPointIDrawObjs()
 	{
 		LeadPoint leadPoint = null;

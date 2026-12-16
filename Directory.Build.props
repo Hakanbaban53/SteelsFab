@@ -49,7 +49,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <UsesCadLibs Condition="'$(MSBuildProjectName)' == 'SteelsCAM.CadCam'">true</UsesCadLibs>
+    <UsesCadLibs Condition="'$(TargetFramework)' != 'net11.0' And '$(MSBuildProjectName)' == 'SteelsCAM.CadCam'">true</UsesCadLibs>
     <UsesPrintLibs Condition="'$(MSBuildProjectName)' == 'SteelsCAM.Printing'">true</UsesPrintLibs>
   </PropertyGroup>
 

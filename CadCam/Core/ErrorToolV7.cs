@@ -2,11 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
-#if WINDOWS
-using System.Windows.Media;
-#else
-using Avalonia.Media;
-#endif
 using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.DrawingGeometry;
@@ -47,8 +42,6 @@ public class ErrorToolV7 : IDrawObject
 			throw new NotImplementedException();
 		}
 	}
-
-	protected string FillColor => Colors.Red.ToString();
 
 	protected double Opacity => 0.2;
 

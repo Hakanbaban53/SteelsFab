@@ -5473,7 +5473,6 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			method_101(configuration);
 			topTools.txtRotationAngle.Text = configuration.RotationAngle.ToString();
 			drawingSurface.SetRulersVisible(configuration.IsRulerVisible);
-			SteelsCAM.CadCam.WPFCanvas.Display.ResetDrawingColors();
 			UpdateCanvasTheme();
 
 			RefreshInterfaceLanguage();
@@ -5725,7 +5724,6 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 	{
 		if (cadCanvas != null && camCanvas != null)
 		{
-			SteelsCAM.CadCam.WPFCanvas.Display.ResetDrawingColors();
 			UpdateCanvasTheme();
 		}
 	}
