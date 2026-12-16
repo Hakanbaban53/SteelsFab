@@ -1,6 +1,4 @@
 using System;
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.Data;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Data.Model;
 using ProtoBuf;
@@ -356,86 +354,6 @@ public class LeadSettings
 		mInnerLeadOutArcLength = configMeasurementUnitConverter_0.GetConvertedValue(mInnerLeadOutArcLength);
 		mInnerLeadOutArcRadius = configMeasurementUnitConverter_0.GetConvertedValue(mInnerLeadOutArcRadius);
 		mInnerLeadOutLength = configMeasurementUnitConverter_0.GetConvertedValue(mInnerLeadOutLength);
-	}
-
-	private void method_1(int int_0, bool bool_0)
-	{
-		MaterialThickness materialThickness = new MaterialThickness();
-		double num = materialThickness.GetOffSetValueforSelectedThicknessId(int_0).ConvertToDouble();
-		double double_ = num;
-		double double_2 = num;
-		if (bool_0)
-		{
-			double_ = Class208.smethod_2(bool_0: true);
-			double_2 = Class208.smethod_2(bool_0: false);
-		}
-		LeadFormulaOutput leadFormulaOutput = Class208.smethod_3(new Class209(CommonEnums.LeadFormulaType.OnlyLine, double_, 0.0, bool_2: true, bool_0));
-		if (leadFormulaOutput == null || leadFormulaOutput.LeadIn == null)
-		{
-			return;
-		}
-		LeadFormulaOutput leadFormulaOutput2 = Class208.smethod_3(new Class209(CommonEnums.LeadFormulaType.OnlyArc, double_, 0.0, bool_2: true, bool_0));
-		if (leadFormulaOutput2 == null || leadFormulaOutput2.LeadIn == null)
-		{
-			return;
-		}
-		OuterLeadInAngle = 0.0;
-		OuterLeadInLength = leadFormulaOutput.LeadIn.Length;
-		OuterLeadInArcRadius = leadFormulaOutput2.LeadIn.Radius;
-		OuterLeadInArcLength = leadFormulaOutput2.LeadIn.Length;
-		LeadFormulaOutput leadFormulaOutput3 = Class208.smethod_4(new Class209(CommonEnums.LeadFormulaType.OnlyLine, double_, 0.0, bool_2: true, bool_0));
-		if (leadFormulaOutput3 == null || leadFormulaOutput3.LeadOut == null)
-		{
-			return;
-		}
-		LeadFormulaOutput leadFormulaOutput4 = Class208.smethod_4(new Class209(CommonEnums.LeadFormulaType.OnlyArc, double_, 0.0, bool_2: true, bool_0));
-		if (leadFormulaOutput4 == null || leadFormulaOutput4.LeadOut == null)
-		{
-			return;
-		}
-		OuterLeadOutAngle = 0.0;
-		OuterLeadOutLength = leadFormulaOutput3.LeadOut.Length;
-		OuterLeadOutArcRadius = leadFormulaOutput4.LeadOut.Radius;
-		OuterLeadOutArcLength = leadFormulaOutput4.LeadOut.Length;
-		if (bool_0)
-		{
-			OuterLeadOutLength = 0.0;
-			OuterLeadOutArcRadius = 0.0;
-			OuterLeadOutArcLength = 0.0;
-		}
-		LeadFormulaOutput leadFormulaOutput5 = Class208.smethod_3(new Class209(CommonEnums.LeadFormulaType.OnlyLine, double_2, 0.0, bool_2: false, bool_0));
-		if (leadFormulaOutput5 == null || leadFormulaOutput5.LeadIn == null)
-		{
-			return;
-		}
-		LeadFormulaOutput leadFormulaOutput6 = Class208.smethod_3(new Class209(CommonEnums.LeadFormulaType.OnlyArc, double_2, 0.0, bool_2: false, bool_0));
-		if (leadFormulaOutput6 == null || leadFormulaOutput6.LeadIn == null)
-		{
-			return;
-		}
-		InnerLeadInAngle = 0.0;
-		InnerLeadInLength = leadFormulaOutput5.LeadIn.Length;
-		InnerLeadInArcRadius = leadFormulaOutput6.LeadIn.Radius;
-		InnerLeadInArcLength = leadFormulaOutput6.LeadIn.Length;
-		LeadFormulaOutput leadFormulaOutput7 = Class208.smethod_4(new Class209(CommonEnums.LeadFormulaType.OnlyLine, double_2, 0.0, bool_2: false, bool_0));
-		if (leadFormulaOutput7 == null || leadFormulaOutput7.LeadOut == null)
-		{
-			return;
-		}
-		LeadFormulaOutput leadFormulaOutput8 = Class208.smethod_4(new Class209(CommonEnums.LeadFormulaType.OnlyArc, double_2, 0.0, bool_2: false, bool_0));
-		if (leadFormulaOutput8 != null && leadFormulaOutput8.LeadOut != null)
-		{
-			InnerLeadOutAngle = 0.0;
-			InnerLeadOutLength = leadFormulaOutput7.LeadOut.Length;
-			InnerLeadOutArcRadius = leadFormulaOutput8.LeadOut.Radius;
-			InnerLeadOutArcLength = leadFormulaOutput8.LeadOut.Length;
-			if (bool_0)
-			{
-				InnerLeadOutLength = 0.0;
-				InnerLeadOutArcRadius = 0.0;
-				InnerLeadOutArcLength = 0.0;
-			}
-		}
 	}
 
 	private void method_2(int int_0, bool bool_0)

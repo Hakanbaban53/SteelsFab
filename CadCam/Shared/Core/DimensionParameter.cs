@@ -272,45 +272,6 @@ public class DimensionParameter : IShapeParameter
 		return result;
 	}
 
-	private UnitPoint GetDimensionLineEP(UnitPoint referencePoint, UnitPoint mousePoint, double angleR, double dimensionLineDistance)
-	{
-		UnitPoint result = UnitPoint.Null;
-		switch (DimensionType)
-		{
-		case CommonEnums.DimensionType.Horizontal:
-			result = new UnitPoint(referencePoint.X, mousePoint.Y);
-			break;
-		case CommonEnums.DimensionType.Vertical:
-			result = new UnitPoint(mousePoint.X, referencePoint.Y);
-			break;
-		case CommonEnums.DimensionType.Align:
-			result = HitUtil.LineEndpoint(referencePoint, angleR, dimensionLineDistance, bool_0: false);
-			break;
-		}
-		return result;
-	}
-
-	private bool method_0(LineTool lineTool_0, UnitPoint unitPoint_0)
-	{
-		double num = ((lineTool_0.LineParam.Angle > 90.0) ? (0.0 - (lineTool_0.LineParam.Angle - 90.0)) : (90.0 - lineTool_0.LineParam.Angle));
-		UnitPoint startPoint = lineTool_0.LineParam.StartPoint;
-		lineTool_0.RotateShape(num, startPoint);
-		unitPoint_0 = PointHelper.GetRotatedPoint(unitPoint_0, startPoint, num);
-		if (!(unitPoint_0.XWhole > startPoint.XWhole))
-		{
-			return false;
-		}
-		return true;
-	}
-
-	private double GetDimensionLineDistance(UnitPoint mousePoint, UnitPoint referencePoint, double referenceLineAngle)
-	{
-		LineTool line = LineTool.GetLine(new LineParameter(referencePoint, mousePoint));
-		double double_ = referenceLineAngle - line.LineParam.Angle;
-		double value = line.LineParam.Length * Math.Sin(ConversionHelper.DegressToRadians(double_));
-		return Math.Abs(value);
-	}
-
 	internal Avalonia.Size GetTextSize(string text, double fontSize) =>
 		CommonDimensionHelper.GetTextSize(text, fontSize);
 }

@@ -753,60 +753,6 @@ public partial class CAMShapeTool : IDrawObject
 		return camshapeTool_0;
 	}
 
-	private void method_4(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1)
-	{
-		CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_1);
-		closeShapeTool.Id = GenerateNewID(closeShapeTool.ObjectType.ToString());
-		switch (bevelCuttingType_0)
-		{
-		case BevelCuttingType.Top:
-			closeShapeTool_0.SetTopBevelCloseShape(closeShapeTool);
-			break;
-		case BevelCuttingType.Bottom:
-			closeShapeTool_0.SetBottomBevelCloseShape(closeShapeTool);
-			break;
-		}
-		method_6(closeShapeTool_0, closeShapeTool, bevelCuttingType_0);
-	}
-
-	private List<CloseShapeTool> method_5(List<CloseShapeTool> list_0)
-	{
-		List<CloseShapeTool> list = new List<CloseShapeTool>();
-		if (list_0.IsNullOrEmpty())
-		{
-			return list;
-		}
-		foreach (CloseShapeTool item in list_0)
-		{
-			list.Add(item.Clone() as CloseShapeTool);
-		}
-		return list;
-	}
-
-	private void method_6(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, BevelCuttingType bevelCuttingType_0)
-	{
-		if (closeShapeTool_0 != null && closeShapeTool_1 != null)
-		{
-			method_7(closeShapeTool_0.CloseShapeParam.DrawingObjects, closeShapeTool_1.CloseShapeParam.DrawingObjects, bevelCuttingType_0);
-		}
-	}
-
-	private void method_7(List<IDrawObject> list_0, List<IDrawObject> list_1, BevelCuttingType bevelCuttingType_0)
-	{
-		List<IDrawObject> distinctBevelDrawingObjects = BevelShapeHelper.GetDistinctBevelDrawingObjects(list_0, bevelCuttingType_0);
-		for (int i = 0; i < distinctBevelDrawingObjects.Count; i++)
-		{
-			for (int j = 0; j < list_1.Count; j++)
-			{
-				if (!(distinctBevelDrawingObjects[i].FamilyId != list_1[j].FamilyId))
-				{
-					list_1[j].Id = distinctBevelDrawingObjects[i].Id;
-					break;
-				}
-			}
-		}
-	}
-
 	public override SteelsCAM.DrawingGeometry.RectangleF GetBoundingRectWOThreshold()
 	{
 		return CAMShapeParam.ClosedShapeOuterLayer.BoundingBox;

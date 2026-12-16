@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
@@ -49,15 +48,4 @@ public class UndoRedoRotateImageSingle : IUndoRedoBase
 		return true;
 	}
 
-	[CompilerGenerated]
-	private bool method_0(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Id == _shapeId;
-	}
-
-	[CompilerGenerated]
-	private bool method_1(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Id == _shapeId;
-	}
 }

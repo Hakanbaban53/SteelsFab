@@ -435,31 +435,6 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 		}
 	}
 
-	private List<IDrawObject> method_7(List<List<IDrawObject>> list_0, List<IDrawObject> list_1)
-	{
-		int index = -1;
-		for (int i = 0; i < list_0.Count; i++)
-		{
-			List<IDrawObject> list_2 = list_0[i];
-			if (!method_8(bool_0: true, list_1.FirstOrDefault(), list_2))
-			{
-				if (method_8(bool_0: false, list_1.LastOrDefault(), list_2))
-				{
-					index = i;
-					break;
-				}
-				continue;
-			}
-			index = i;
-			break;
-		}
-		if (!index.Equals(-1))
-		{
-			return list_0[index];
-		}
-		return null;
-	}
-
 	public void GetMovedSlicedCommonCutLeadPoint(NewLeadPointInput newLeadPointInput_0, CamCanvas wpfcamCanvas_0, LeadPoint leadPoint_0, UnitPoint unitPoint_0, List<IDrawObject> list_0 = null)
 	{
 		CloseShapeTool closeShapeTool = newLeadPointInput_0.TargetShape as CloseShapeTool;

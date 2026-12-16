@@ -173,17 +173,6 @@ public partial class LineTool : IDrawObject
 		return LineHelper.LineMidpoint(LineParam.StartPoint, LineParam.EndPoint);
 	}
 
-	private static UnitPoint smethod_0(ICanvas icanvas_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2)
-	{
-		UnitPoint unitPoint = LineHelper.LineMidpoint(unitPoint_0, unitPoint_1);
-		double hitWidth = icanvas_0.CoOrdinateSys.GetHitWidth();
-		if (!CircleHelper.CircleHitPoint(unitPoint, hitWidth, unitPoint_2))
-		{
-			return UnitPoint.Empty;
-		}
-		return unitPoint;
-	}
-
 	public override List<EndPointsInfo> GetEndPointsInfo()
 	{
 		List<EndPointsInfo> list = new List<EndPointsInfo>();

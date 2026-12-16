@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
@@ -119,12 +118,6 @@ public class UndoRedoCommonCut : IUndoRedoBase
 			drawObject.Move(_offset);
 		}
 		return true;
-	}
-
-	[CompilerGenerated]
-	private void method_3(CAMShapeTool camshapeTool_0)
-	{
-		camshapeTool_0.CommoncutGroupId = _newGroupId;
 	}
 
 }

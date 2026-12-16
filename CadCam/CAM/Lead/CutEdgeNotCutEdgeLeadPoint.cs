@@ -40,8 +40,6 @@ public class CutEdgeNotCutEdgeLeadPoint : LeadPoint
 
 	private static double mExtraOffsetDistance { get; set; }
 
-	private static List<CloseShapeTool> mLastCutCloseShapes { get; set; }
-
 	[ProtoMember(1, AsReference = true)]
 	private CloseShapeTool targetCloseShape { get; set; }
 

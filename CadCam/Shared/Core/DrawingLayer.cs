@@ -278,26 +278,6 @@ public partial class DrawingLayer : ICanvasLayer
 		}
 	}
 
-	private void method_6(List<IDrawObject> list_0)
-	{
-		List<IDrawObject> list = new List<IDrawObject>();
-		foreach (IDrawObject item in list_0)
-		{
-			if (item.IsSelected && !_SelectedObjects.Contains(item))
-			{
-				list.Add(item);
-			}
-			else if (Type == CommonEnums.CanvasLayers.BackgroundLayer || item.IsGuideObject())
-			{
-				list.Add(item);
-			}
-		}
-		foreach (IDrawObject item2 in list)
-		{
-			_SelectedObjects.Add(item2);
-		}
-	}
-
 	private void method_7(IDrawObject idrawObject_0)
 	{
 		if (LayerGeometry != null)

@@ -1779,42 +1779,6 @@ public partial class CloseShapeTool : IDrawObject
 		return new UnitPoint(num, num2);
 	}
 
-	private UnitPoint method_4()
-	{
-		double num = 0.0;
-		double num2 = 0.0;
-		double num3 = 0.0;
-		double num4 = 0.0;
-		double num5 = 0.0;
-		double num6 = 0.0;
-		double num7 = 0.0;
-		double num8 = 0.0;
-		int num9 = 0;
-		for (num9 = 0; num9 < PolylinePoints.Count - 1; num9++)
-		{
-			num4 = PolylinePoints[num9].X;
-			num5 = PolylinePoints[num9].Y;
-			num6 = PolylinePoints[num9 + 1].X;
-			num7 = PolylinePoints[num9 + 1].Y;
-			num8 = num4 * num7 - num6 * num5;
-			num3 += num8;
-			num += (num4 + num6) * num8;
-			num2 += (num5 + num7) * num8;
-		}
-		num4 = PolylinePoints[num9].X;
-		num5 = PolylinePoints[num9].Y;
-		num6 = PolylinePoints[0].X;
-		num7 = PolylinePoints[0].Y;
-		num8 = num4 * num7 - num6 * num5;
-		num3 += num8;
-		num += (num4 + num6) * num8;
-		num2 += (num5 + num7) * num8;
-		num3 *= 0.5;
-		num /= 6.0 * num3;
-		num2 /= 6.0 * num3;
-		return new UnitPoint(num, num2);
-	}
-
 	public override UnitPoint CenterOfGravity()
 	{
 		if (CloseShapeParam.DrawingObjects.Count != 1)
@@ -1920,12 +1884,6 @@ public partial class CloseShapeTool : IDrawObject
 	{
 		Configuration configuration = Configuration.GetConfiguration();
 		return smethod_5(list_0, configuration.ToleranceValue);
-	}
-
-	[Obsolete]
-	private static List<CloseShapeTool> smethod_4(List<IDrawObject> list_0)
-	{
-		return smethod_5(list_0, 0.5);
 	}
 
 	public static List<CloseShapeTool> GetClosedShapes(List<IDrawObject> list_0, double double_0, ref List<IShapeParameter> list_1)
@@ -2829,82 +2787,6 @@ public partial class CloseShapeTool : IDrawObject
 		return list_1;
 	}
 
-	[Obsolete]
-	private static List<CloseShapeTool> smethod_7(List<IDrawObject> list_0)
-	{
-		list_0 = list_0.Where((IDrawObject drawObject2) => drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.Marking).ToList();
-		List<CloseShapeTool> list_1 = new List<CloseShapeTool>();
-		List<PointOfShape> list_2 = new List<PointOfShape>();
-		list_0.ForEach((IDrawObject drawObject2) =>
-		{
-			if (drawObject2.IsCloseShape)
-			{
-				list_1.Add(CreateCloseShapeFromDrawObject(drawObject2));
-			}
-			else
-			{
-				smethod_8(list_2, drawObject2.Clone());
-			}
-		});
-		IDrawObject drawObject = null;
-		UnitPoint unitPoint_0 = UnitPoint.Empty;
-		CommonEnums.eShapePoints eShapePoints = CommonEnums.eShapePoints.Start;
-		CloseShapeTool closeShapeTool = null;
-		bool flag = true;
-		while (list_2.Count > 0)
-		{
-			if (drawObject == null)
-			{
-				drawObject = list_2[0].DrawObject;
-				unitPoint_0 = list_2[0].PointOfObject;
-				eShapePoints = list_2[0].WhichPoint;
-				list_2.RemoveAt(0);
-				closeShapeTool = CreateCloseShapeFromDrawObject(drawObject);
-				list_1.Add(closeShapeTool);
-			}
-			List<UnitPoint> points = (from pointOfShape_0 in list_2
-				where CircleHelper.PointInPoint(pointOfShape_0.PointOfObject, unitPoint_0, 0.5)
-				select pointOfShape_0.PointOfObject).ToList();
-			int int_0 = PointHelper.GetNearestPointIndex(unitPoint_0, points);
-			if (int_0 != -1)
-			{
-				int_0 = list_2.FindIndex((PointOfShape pointOfShape_0) => pointOfShape_0.PointOfObject == points[int_0]);
-			}
-			if (int_0 != -1)
-			{
-				IDrawObject idrawObject_0 = list_2[int_0].DrawObject;
-				if (eShapePoints == list_2[int_0].WhichPoint)
-				{
-					idrawObject_0.ShapeParam.ChangeParameterOrder();
-				}
-				list_2.RemoveAt(int_0);
-				if (list_2.Count == 0)
-				{
-					break;
-				}
-				int num = list_2.FindIndex((PointOfShape pointOfShape_0) => pointOfShape_0.DrawObject == idrawObject_0);
-				if (num < 0)
-				{
-					drawObject = null;
-					continue;
-				}
-				closeShapeTool.CloseShapeParam.DrawingObjects.Insert(0, idrawObject_0);
-				PointOfShape pointOfShape = list_2[num];
-				drawObject = pointOfShape.DrawObject;
-				unitPoint_0 = pointOfShape.PointOfObject;
-				list_2.Remove(pointOfShape);
-				continue;
-			}
-			flag = false;
-			break;
-		}
-		if (flag)
-		{
-			return list_1;
-		}
-		return new List<CloseShapeTool>();
-	}
-
 	private static void smethod_8(List<PointOfShape> list_0, IDrawObject idrawObject_0)
 	{
 		PointOfShape pointOfShape = new PointOfShape();
@@ -3447,18 +3329,6 @@ public partial class CloseShapeTool : IDrawObject
 	public void UpdateLightLineCurveObjects()
 	{
 		mLinesCurvesLightList.Clear();
-	}
-
-	private void method_6()
-	{
-		_mPolylinePointsAll.Clear();
-		_mPolylinePointsAll.AddRange(GetPolylinePoints(isAllPoints: true));
-	}
-
-	private void method_7()
-	{
-		mPolylinePoints.Clear();
-		mPolylinePoints.AddRange(GetPolylinePoints(isAllPoints: false));
 	}
 
 	public void SetBoundingBox()

@@ -681,37 +681,6 @@ public class BevelCloseShapeLeadPoint : LeadPoint
 		}
 	}
 
-	private static bool smethod_24(List<IDrawObject> list_0, List<IDrawObject> list_1)
-	{
-		if (list_0 != null && list_1 != null)
-		{
-			IDrawObject drawObject = list_0.First();
-			IDrawObject drawObject2 = list_1.First();
-			bool flag;
-			if (!(flag = drawObject.Id == drawObject2.Id))
-			{
-				flag = drawObject.FamilyId == drawObject2.FamilyId;
-			}
-			if (!flag)
-			{
-				return false;
-			}
-			IDrawObject drawObject3 = list_0.Last();
-			IDrawObject drawObject4 = list_1.Last();
-			bool flag2;
-			if (!(flag2 = drawObject3.Id == drawObject4.Id))
-			{
-				flag2 = drawObject3.FamilyId == drawObject4.FamilyId;
-			}
-			if (!flag2)
-			{
-				return false;
-			}
-			return true;
-		}
-		return false;
-	}
-
 	internal static BevelCloseShapeLeadPoint smethod_25()
 	{
 		return mOldLeadPoint;

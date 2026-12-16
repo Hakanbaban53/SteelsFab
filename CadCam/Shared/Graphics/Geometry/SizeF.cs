@@ -118,21 +118,6 @@ public struct SizeF
 		localisNull = null;
 	}
 
-	private void method_1()
-	{
-		localisEmpty = null;
-	}
-
-	private void method_2()
-	{
-		localisNaN = null;
-	}
-
-	private void method_3()
-	{
-		localisNull = null;
-	}
-
 	internal void method_4()
 	{
 		localisEmpty = true;

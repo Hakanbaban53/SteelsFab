@@ -103,17 +103,4 @@ public class TextMarkParameters : IShapeParameter
 		return new TextMarkParameters(cloneShapes, TextInputParameter, Location);
 	}
 
-	private List<CloseShapeTool> GetClonedCloseShapes(List<CloseShapeTool> closeShapes)
-	{
-		List<CloseShapeTool> list = new List<CloseShapeTool>();
-		if (closeShapes.IsNullOrEmpty())
-		{
-			return list;
-		}
-		foreach (CloseShapeTool closeShape in closeShapes)
-		{
-			list.Add(closeShape.Clone() as CloseShapeTool);
-		}
-		return list;
-	}
 }

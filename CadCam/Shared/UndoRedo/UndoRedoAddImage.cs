@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo;
@@ -86,16 +85,6 @@ public class UndoRedoAddImage : IUndoRedoBase
 			imodel_0.AddObjects(_CanvasLayer, _ImageTools);
 		}
 		return true;
-	}
-
-	[CompilerGenerated]
-	private void method_3(string string_0)
-	{
-		IDrawObject drawObject = _CanvasLayer.Objects.FirstOrDefault((IDrawObject idrawObject_0) => idrawObject_0.Id.Equals(string_0, StringComparison.InvariantCulture));
-		if (drawObject != null)
-		{
-			_ImageTools.Add(drawObject);
-		}
 	}
 
 }

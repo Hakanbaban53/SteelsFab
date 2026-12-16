@@ -201,26 +201,6 @@ public partial struct UnitPoint
 		localisZero = null;
 	}
 
-	private void method_1()
-	{
-		localisEmpty = null;
-	}
-
-	private void method_2()
-	{
-		localisNaN = null;
-	}
-
-	private void method_3()
-	{
-		localisNull = null;
-	}
-
-	private void method_4()
-	{
-		localisZero = null;
-	}
-
 	internal void method_5()
 	{
 		localisEmpty = true;

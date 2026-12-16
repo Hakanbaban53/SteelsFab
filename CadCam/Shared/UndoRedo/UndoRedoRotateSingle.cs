@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
@@ -100,16 +99,6 @@ public class UndoRedoRotateSingle : IUndoRedoBase
 		DimensionUpdateHelper.RotationAngle = double_0;
 		DimensionUpdateHelper.ReferencePoint = _referencePoint;
 		DimensionUpdateHelper.UpdateDimensions(wpfcamCanvas_0, new List<IDrawObject> { idrawObject_0 }, CommonEnums.eCommandType.Rotate, bool_3: false);
-	}
-
-	[CompilerGenerated]
-	private bool method_1(IDrawObject idrawObject_0)
-	{
-		if (!(idrawObject_0 is CAMShapeTool))
-		{
-			return _shapeId.Contains(idrawObject_0.Id);
-		}
-		return _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID);
 	}
 
 }

@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo;
@@ -50,9 +49,4 @@ public class UndoRedoMoveDimensionSingle : IUndoRedoBase
 		return icanvas_0.DataModel.DimensionLayer.Objects.OfType<DimensionToolV7>().FirstOrDefault((DimensionToolV7 dimensionToolV7_0) => _shapeId.Contains(dimensionToolV7_0.Id));
 	}
 
-	[CompilerGenerated]
-	private bool method_1(DimensionToolV7 dimensionToolV7_0)
-	{
-		return _shapeId.Contains(dimensionToolV7_0.Id);
-	}
 }

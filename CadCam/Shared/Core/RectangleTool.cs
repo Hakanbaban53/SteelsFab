@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -339,18 +338,6 @@ public partial class RectangleTool : IDrawObject
 			list.Add(new VertextSnapPoint(canvas, this, unitPoint_4));
 		}
 		ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.MidPointSnapPoint, list);
-	}
-
-	[CompilerGenerated]
-	private static double smethod_2(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.XWhole;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_4(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.XWhole;
 	}
 
 }

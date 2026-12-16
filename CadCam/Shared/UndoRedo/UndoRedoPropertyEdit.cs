@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo;
@@ -56,9 +55,4 @@ public class UndoRedoPropertyEdit : IUndoRedoBase
 		return false;
 	}
 
-	[CompilerGenerated]
-	private bool method_3(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.Id.Equals(_shapeId);
-	}
 }

@@ -7,10 +7,6 @@ namespace SteelsCAM.CadCam;
 [ProtoContract(SkipConstructor = true)]
 public class OperationInfo
 {
-	private const int MarkingShapeColorIndex = 100;
-
-	private const int OpenShapeColorIndex = 40;
-
 	[ProtoMember(1)]
 	private CommonEnums.eOperationMode mMode;
 

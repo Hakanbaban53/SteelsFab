@@ -1570,13 +1570,4 @@ public abstract class CloseShapeLeadPoint : LeadPoint
 		return CircleHelper.PointOnCircle(unitPoint_0, double_0, 180.0 + double_1, bool_0: true);
 	}
 
-	private static bool smethod_26(LeadPoint leadPoint_0)
-	{
-		if (leadPoint_0.IsLeadInAsArcSelected && leadPoint_0.IsLeadOutAsArcSelected)
-		{
-			return true;
-		}
-		return false;
-	}
-
 }

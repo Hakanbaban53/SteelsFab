@@ -20,8 +20,6 @@ public class PolygonTool : IDrawObject
 {
 	public PolygonParameter PolygonParam => (PolygonParameter)ShapeParam;
 
-	private double InclinedAngleR => ConversionHelper.DegressToRadians(PolygonParam.InclinedAngle);
-
 	public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Polygon;
 
 	public override int MaxDrawingPoints => PolygonParam.Sides;

@@ -838,31 +838,4 @@ public class MicroJointLeadPoint : LeadPoint
 		}
 	}
 
-	private static bool smethod_33(bool bool_0, IDrawObject idrawObject_0, List<IDrawObject> list_0, ref List<IDrawObject> list_1)
-	{
-		if (idrawObject_0 != null && list_0 != null && list_0.Count != 0)
-		{
-			double double_ = 0.01;
-			UnitPoint unitPoint_ = (bool_0 ? ShapeHelper.GetStartPoint(idrawObject_0) : ShapeHelper.GetEndPoint(idrawObject_0));
-			for (int i = 0; i < list_0.Count; i++)
-			{
-				IDrawObject drawObject = list_0[i];
-				if (drawObject != null)
-				{
-					bool flag;
-					if (!(flag = ShapeHelper.GetStartPoint(drawObject).EqualsInPrecision(unitPoint_, double_)))
-					{
-						flag = ShapeHelper.GetEndPoint(drawObject).EqualsInPrecision(unitPoint_, double_);
-					}
-					if (flag)
-					{
-						list_1.Add(drawObject);
-					}
-				}
-			}
-			return false;
-		}
-		return false;
-	}
-
 }

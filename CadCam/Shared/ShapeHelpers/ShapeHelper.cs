@@ -10155,33 +10155,6 @@ public partial class ShapeHelper
 		return null;
 	}
 
-	internal static List<CloseShapeTool> smethod_73(ToolPath toolPath_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0)
-	{
-		if (camshapeTool_0 != null && closeShapeTool_0 != null && !closeShapeTool_0.IsOuterShape)
-		{
-			List<CloseShapeTool> list = new List<CloseShapeTool>();
-			List<CloseShapeTool> closedShapeInnerObjects = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects;
-			foreach (CloseShapeTool item in closedShapeInnerObjects)
-			{
-				CloseShapeTool closeShapeTool = item;
-				if (bevelCuttingType_0 == BevelCuttingType.Top)
-				{
-					closeShapeTool = item.TopBevelCloseShape;
-				}
-				if (bevelCuttingType_0 == BevelCuttingType.Bottom)
-				{
-					closeShapeTool = item.BottomBevelCloseShape;
-				}
-				if (closeShapeTool != closeShapeTool_0 && toolPath_0.FindLeadPointByCloseShapeID(item.Id, BevelCuttingType.Side) != null)
-				{
-					list.Add(closeShapeTool);
-				}
-			}
-			return smethod_78(list, closeShapeTool_0);
-		}
-		return null;
-	}
-
 	internal static List<CloseShapeTool> smethod_74(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0, List<CloseShapeTool> list_0)
 	{
 		if (closeShapeTool_0 != null && list_0 != null && list_0.Count != 0)

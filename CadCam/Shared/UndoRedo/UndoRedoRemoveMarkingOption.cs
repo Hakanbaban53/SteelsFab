@@ -39,8 +39,6 @@ public class UndoRedoRemoveMarkingOption : IUndoRedoBase
 
 		public CAMShapeTool camshapeTool_0;
 
-		private static Func<CloseShapeTool, bool> func_0;
-
 		public bool method_0(CAMShapeTool camshapeTool_1)
 		{
 			return camshapeTool_1.UniqueID.Equals(string_0);
@@ -62,10 +60,6 @@ public class UndoRedoRemoveMarkingOption : IUndoRedoBase
 			});
 		}
 
-		private static bool smethod_0(CloseShapeTool closeShapeTool_0)
-		{
-			return closeShapeTool_0.CloseShapeParam.MarkingMappingShapes != null;
-		}
 	}
 
 	[CompilerGenerated]
@@ -95,8 +89,6 @@ public class UndoRedoRemoveMarkingOption : IUndoRedoBase
 
 		public CAMShapeTool camshapeTool_0;
 
-		private static Func<CloseShapeTool, bool> func_0;
-
 		public bool method_0(CAMShapeTool camshapeTool_1)
 		{
 			return camshapeTool_1.UniqueID.Equals(string_0);
@@ -118,10 +110,6 @@ public class UndoRedoRemoveMarkingOption : IUndoRedoBase
 			});
 		}
 
-		private static bool smethod_0(CloseShapeTool closeShapeTool_0)
-		{
-			return closeShapeTool_0.CloseShapeParam.MarkingMappingShapes != null;
-		}
 	}
 
 	[CompilerGenerated]
@@ -658,12 +646,6 @@ public class UndoRedoRemoveMarkingOption : IUndoRedoBase
 			return false;
 		}
 		return true;
-	}
-
-	[CompilerGenerated]
-	private static CloseShapeTool smethod_0(MappedData mappedData_0)
-	{
-		return mappedData_0.MarkedCloseShape;
 	}
 
 }

@@ -378,11 +378,6 @@ public class CurveParameter : IShapeParameter
 		EndPoint = AnglePoint(endAngle);
 	}
 
-	private void UpdateDirection()
-	{
-		Direction = ((!(StartAngle > EndAngle)) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-	}
-
 	public double GetCurveBisectorAngle()
 	{
 		return StartAngle + SweepAngle / 2.0;

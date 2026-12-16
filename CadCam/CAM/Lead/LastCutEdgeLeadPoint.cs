@@ -2123,35 +2123,6 @@ public class LastCutEdgeLeadPoint : LeadPoint
 		leadPoint_0.LeadOutAngle = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, leadPoint_0.LeadOutPoint);
 	}
 
-	private void method_36(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
-	{
-		double shapeAngle = ShapeHelper.GetShapeAngle(idrawObject_0);
-		leadPoint_0.IsLeadOutAsArcSelected = false;
-		double double_ = leadPoint_0.LeadOutLength;
-		double double_2 = leadPoint_0.LeadOutRadius;
-		double leadOutLength = leadPoint_0.LeadOutLength;
-		leadOutLength = CommonConstants.MMScan;
-		if (configuration_0.IsLaserMachine)
-		{
-			LeadStrategyHelper.smethod_73(ref double_, ref double_2, ref leadOutLength);
-			LeadStrategyHelper.smethod_70(leadPoint_0);
-		}
-		if (leadOutLength == 0.0)
-		{
-			leadPoint_0.LeadOutPoint = leadPoint_0.LoPointOnShape;
-			leadPoint_0.LeadOutArcCenterPoint = leadPoint_0.LoPointOnShape;
-			return;
-		}
-		double double_3 = shapeAngle + 45.0;
-		if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW)
-		{
-			double_3 = shapeAngle - 45.0;
-		}
-		leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LoPointOnShape, leadOutLength, double_3, bool_0: true);
-		leadPoint_0.LeadOutLength = leadOutLength;
-		leadPoint_0.LeadOutAngle = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, leadPoint_0.LeadOutPoint);
-	}
-
 	private void method_37(CurveTool curveTool_0, LeadPoint leadPoint_0, Configuration configuration_0)
 	{
 		leadPoint_0.IsLeadOutAsArcSelected = false;

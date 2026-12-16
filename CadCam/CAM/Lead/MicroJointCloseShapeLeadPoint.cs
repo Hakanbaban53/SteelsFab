@@ -421,18 +421,6 @@ public class MicroJointCloseShapeLeadPoint : LeadPoint
 		return method_9(list_1, closeShapeTool.CloseShapeCuttingSequence, bool_0: true);
 	}
 
-	private CloseShapeTool method_8(List<IDrawObject> list_0, bool bool_0)
-	{
-		if (bool_0)
-		{
-			return OriginalDrawObject as CloseShapeTool;
-		}
-		List<IDrawObject> list_1 = list_0.CloneWithSameId();
-		CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list_1);
-		closeShapeTool.IsOuterShape = !bool_0;
-		return closeShapeTool;
-	}
-
 	private CloseShapeTool method_9(List<IDrawObject> list_0, CloseShapeCuttingSequence closeShapeCuttingSequence_0, bool bool_0)
 	{
 		CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list_0);

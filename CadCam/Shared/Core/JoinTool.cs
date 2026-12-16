@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
@@ -584,24 +583,6 @@ public partial class JoinTool : IDrawObject
 		return IsPointOnOrInside(unitPoint_0, bool_0: false);
 	}
 
-	private static double smethod_1(double double_0, double double_1)
-	{
-		if (!(double_0 < double_1))
-		{
-			return double_1;
-		}
-		return double_0;
-	}
-
-	private static double smethod_2(double double_0, double double_1)
-	{
-		if (!(double_0 > double_1))
-		{
-			return double_1;
-		}
-		return double_0;
-	}
-
 	public override double Area()
 	{
 		if (JointToolParameter.DrawingObjects.Count != 1)
@@ -824,18 +805,6 @@ public partial class JoinTool : IDrawObject
 		ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
 	}
 
-	private void method_4()
-	{
-		_mPolylinePointsAll.Clear();
-		_mPolylinePointsAll.AddRange(GetPolylinePoints(isAllPoints: true));
-	}
-
-	private void method_5()
-	{
-		mPolylinePoints.Clear();
-		mPolylinePoints.AddRange(GetPolylinePoints(isAllPoints: false));
-	}
-
 	public void SetBoundingBox()
 	{
 		mBoundingBox = GetBoundingRectangle();
@@ -997,12 +966,6 @@ public partial class JoinTool : IDrawObject
 			return new Vertex(unitPoint2.X, unitPoint2.Y, string_0, method_9(double_));
 		}
 		}
-	}
-
-	[CompilerGenerated]
-	private static double smethod_5(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.XWhole;
 	}
 
 }

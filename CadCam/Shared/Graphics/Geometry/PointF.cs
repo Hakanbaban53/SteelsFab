@@ -119,16 +119,6 @@ public struct PointF
 		localisNull = null;
 	}
 
-	private void method_1()
-	{
-		localisEmpty = null;
-	}
-
-	private void method_2()
-	{
-		localisZero = null;
-	}
-
 	internal void method_3()
 	{
 		localisEmpty = true;
