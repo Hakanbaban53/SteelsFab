@@ -14,7 +14,6 @@ public class RotatedCommonCut : CommonCutType
 	[ProtoMember(2)]
 	public UnitPoint RefPoint { get; set; }
 
-#if FULL_CADCAM
 	public override void Move(UnitPoint movementOffset)
 	{
 		RefPoint += movementOffset;
@@ -36,5 +35,4 @@ public class RotatedCommonCut : CommonCutType
 		rotatedCommonCut.Angle = Angle;
 		return rotatedCommonCut;
 	}
-#endif
 }

@@ -33,7 +33,6 @@ public class GroupedPartInfo : BasePartInfo
 	{
 	}
 
-#if FULL_CADCAM
 	public GroupedPartInfo(string string_0, Dictionary<IPartInfo, int> dictionary_0)
 	{
 		base.ParentParts = dictionary_0;
@@ -56,7 +55,6 @@ public class GroupedPartInfo : BasePartInfo
 			base.Data = string_0;
 		}
 	}
-#endif
 
 	public override void UpdateNestedPartQuantity(int quantity, int sheetRepeatCount)
 	{
@@ -65,9 +63,7 @@ public class GroupedPartInfo : BasePartInfo
 		{
 			parentPart.Key.UpdateNestedPartQuantity(quantity * parentPart.Value, sheetRepeatCount);
 		}
-#if FULL_CADCAM
 		PartPanelHelper.UpdateDependentPartsQuantities(this);
-#endif
 	}
 
 	public override void UpdateTotalPartsQuantity()
@@ -97,7 +93,6 @@ public class GroupedPartInfo : BasePartInfo
 		}
 	}
 
-#if FULL_CADCAM
 	public override object Clone()
 	{
 		GroupedPartInfo groupedPartInfo = base.Clone() as GroupedPartInfo;
@@ -105,5 +100,4 @@ public class GroupedPartInfo : BasePartInfo
 		groupedPartInfo.Parts.AddRange(Parts);
 		return groupedPartInfo;
 	}
-#endif
 }

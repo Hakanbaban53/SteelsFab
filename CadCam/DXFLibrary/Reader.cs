@@ -30,8 +30,6 @@ public partial class Reader
 	private StreamReader streamReader_0;
 	private bool leaveOpen;
 
-	private CancellationToken cancellationToken_0;
-
 	[CompilerGenerated]
 	private int int_2;
 
@@ -111,8 +109,10 @@ public partial class Reader
 		{
 			cancellationToken.ThrowIfCancellationRequested();
 			reader.ReadLines();
-			reader.ReadDXF(cancellationToken);
+			bool valid = reader.ReadDrawing(cancellationToken);
 			cancellationToken.ThrowIfCancellationRequested();
+			if (!valid)
+				throw new InvalidDataException("The file is not a supported DXF drawing.");
 			return reader.D;
 		}
 		finally
@@ -171,23 +171,19 @@ public partial class Reader
 
 	public void ReadDXF()
 	{
-		method_0(null);
+		ReadDXF(default);
 	}
 
-	public void ReadDXF(CancellationToken cancellationToken_1)
+	public void ReadDXF(CancellationToken cancellationToken)
 	{
-		cancellationToken_0 = cancellationToken_1;
-		method_0(null);
+		if (!ReadDrawing(cancellationToken) && !cancellationToken.IsCancellationRequested)
+			ReportInvalidFormat();
 	}
 
-	private void method_0(Element element_0)
+	private bool ReadDrawing(CancellationToken cancellationToken)
 	{
-		while (true)
+		while (!cancellationToken.IsCancellationRequested)
 		{
-			if (cancellationToken_0.IsCancellationRequested)
-			{
-				return;
-			}
 			if (IsStartElement())
 			{
 				if (IsSectionByNextLine(CommonEnums.eDXFSections.SECTION))
@@ -220,7 +216,7 @@ public partial class Reader
 				}
 				else if (IsSectionByNextLine(CommonEnums.eDXFSections.EOF))
 				{
-					return;
+					return true;
 				}
 				IncreaseCurrentLineNumberBy1();
 			}
@@ -235,7 +231,7 @@ public partial class Reader
 				IncreaseCurrentLineNumberBy1();
 			}
 		}
-		ReportInvalidFormat();
+		return false;
 	}
 
 	partial void ReportInvalidFormat();

@@ -15,14 +15,12 @@ Steel's CAM is a desktop application for CAD drawing, CAM nesting and toolpaths,
 - Remove superseded WPF screens, code, assets, and dependencies after their Avalonia replacements are verified. The completed migration must build and run through Avalonia on Windows, Linux, and macOS.
 - Put user-visible strings in the existing localization resources. Reuse shared colors and icons. Keep inputs and actions reachable at the minimum supported window size.
 - Use a stable package version. If a newer version removes a required API, document the specific API and the compatible version. Test package upgrades against the features and files that use them.
-- In changed C# files, remove unused `using` directives (`IDE0005`) and simplify qualified names (`IDE0002`) when they still resolve to the same symbols. Check affected target frameworks and conditional compilation branches. To apply these fixes in bulk, use `dotnet format style SteelsCAM.sln --diagnostics IDE0002 IDE0005 --severity hidden --include <changed-files>` and inspect the diff.
+- In changed C# files, remove unused `using` directives (`IDE0005`) and simplify qualified names (`IDE0002`) when they still resolve to the same symbols. Keep imports used by any supported target framework or conditional compilation branch. To apply these fixes in bulk, use `dotnet format style SteelsCAM.sln --diagnostics IDE0002 IDE0005 --severity hidden --include <changed-files>` and inspect the diff.
 - Inspect the diff before handing off. Keep unrelated refactors, formatting changes, generated files, and binaries out of the change.
 
 ## Running the application
 
-From the repository root on Windows, build the solution and run `dotnet run --project Desktop/SteelsCAM.Desktop.csproj -c Release --no-build`. Before a manual session, set `STEELSCAM_PROFILE_ROOT` to an absolute temporary directory.
-
-On Linux and macOS, build the desktop app with `dotnet build Desktop/SteelsCAM.Desktop.csproj -c Release -warnaserror -p:BuildFullPortableDesktop=true` and run it with `dotnet run --project Desktop/SteelsCAM.Desktop.csproj -c Release -p:BuildFullPortableDesktop=true --no-build`. Printing uses the system CUPS service on these platforms.
+On Windows, Linux, and macOS, build the solution from the repository root and run `dotnet run --project Desktop/SteelsCAM.Desktop.csproj -c Release --no-build`. Before a manual session, set `STEELSCAM_PROFILE_ROOT` to an absolute temporary directory. Printing on Linux and macOS uses the system CUPS service.
 
 ## Tests
 
@@ -42,4 +40,4 @@ git diff --check
 
 ## Cross-platform CI
 
-The GitHub Actions workflow uses the SDK from `global.json`. The Windows runner builds the solution. The Linux and macOS runners build the full Avalonia desktop project and the test project. All three run the existing test suite. Run source builds unless the task explicitly requests release packaging.
+The GitHub Actions workflow uses the SDK from `global.json`. The Windows, Linux, and macOS runners build the full solution and run the existing test suite. Run source builds unless the task explicitly requests release packaging.

@@ -1,7 +1,5 @@
 using System.Collections.Generic;
-#if FULL_CADCAM
 using SteelsCAM.CadCam.UndoRedo;
-#endif
 
 namespace SteelsCAM.CadCam;
 
@@ -21,7 +19,6 @@ public interface ICanvasLayer
 
 	bool Visible { get; }
 
-#if FULL_CADCAM
 	bool IsSelectionDirty { get; set; }
 
 	LayerGeometryBase LayerGeometry { get; set; }
@@ -59,5 +56,4 @@ public interface ICanvasLayer
 	void SuspendRTreeUpdate();
 
 	void ResumeRTreeUpdate();
-#endif
 }

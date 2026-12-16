@@ -1370,7 +1370,7 @@ public sealed partial class Configuration
 	{
 	}
 
-	private static Configuration CreateApplicationDefaults()
+	internal static Configuration CreateApplicationDefaults()
 	{
 		Configuration configuration = CreateSimulationDefaults();
 		configuration.ShapesDisplayCount = 1;

@@ -7,7 +7,6 @@ namespace SteelsCAM.CadCam.CAM.Parts;
 [ProtoContract]
 public class NormalCommonCut : CommonCutType
 {
-#if FULL_CADCAM
 	public override object Clone()
 	{
 		NormalCommonCut normalCommonCut = new NormalCommonCut();
@@ -15,5 +14,4 @@ public class NormalCommonCut : CommonCutType
 		normalCommonCut.OriginalShape = OriginalShape.Clone() as CAMShapeTool;
 		return normalCommonCut;
 	}
-#endif
 }

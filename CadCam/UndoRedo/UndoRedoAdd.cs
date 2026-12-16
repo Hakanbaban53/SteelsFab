@@ -1,11 +1,9 @@
 using System;
 using System.Collections.Generic;
-#if FULL_CADCAM
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.WPFCanvas;
-#endif
 
 using ProtoBuf;
 
@@ -15,7 +13,6 @@ namespace SteelsCAM.CadCam.UndoRedo;
 [ProtoContract(SkipConstructor = true)]
 public class UndoRedoAdd : IUndoRedoBase
 {
-#if FULL_CADCAM
 	[CompilerGenerated]
 	private sealed class Class2204
 	{
@@ -56,15 +53,12 @@ public class UndoRedoAdd : IUndoRedoBase
 			camCanvas.ToolPath.Remove(undoRedoLeadPoint_0.LeadPoint);
 		}
 	}
-#endif
 
 	[ProtoMember(1, AsReference = true)]
 	private List<IDrawObject> _drawObjects;
 
-#if FULL_CADCAM
 	[ProtoMember(2, AsReference = true)]
 	private List<UndoRedoLeadPoint> _leadObjs;
-#endif
 
 	[ProtoMember(3)]
 	private CommonEnums.CanvasLayers _CanvasLayerType;
@@ -87,7 +81,6 @@ public class UndoRedoAdd : IUndoRedoBase
 		_drawObjects.AddRange(list_0);
 	}
 
-#if FULL_CADCAM
 	public void ClearLeadDetails()
 	{
 		if (_leadObjs != null)
@@ -229,5 +222,4 @@ public class UndoRedoAdd : IUndoRedoBase
 	{
 		return list_0;
 	}
-#endif
 }

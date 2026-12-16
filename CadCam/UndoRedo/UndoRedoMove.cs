@@ -1,10 +1,8 @@
 using System;
 using System.Collections.Generic;
-#if FULL_CADCAM
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.WPFCanvas;
-#endif
 
 using ProtoBuf;
 
@@ -14,7 +12,6 @@ namespace SteelsCAM.CadCam.UndoRedo;
 [ProtoContract(SkipConstructor = true)]
 public class UndoRedoMove : IUndoRedoBase
 {
-#if FULL_CADCAM
 	[CompilerGenerated]
 	private sealed class Class2217
 	{
@@ -40,7 +37,6 @@ public class UndoRedoMove : IUndoRedoBase
 			camCanvas.ToolPath.MoveLeadPoint(camshapeTool_0, undoRedoMove_0._offset);
 		}
 	}
-#endif
 
 	[ProtoMember(1, AsReference = true)]
 	private readonly List<IDrawObject> _drawObjects = new List<IDrawObject>();
@@ -54,16 +50,13 @@ public class UndoRedoMove : IUndoRedoBase
 		_offset = unitPoint_0;
 	}
 
-#if !FULL_CADCAM
 	internal void Apply(bool undo)
 	{
 		var offset = undo ? new UnitPoint(-_offset.XWhole, -_offset.YWhole) : _offset;
 		foreach (var shape in _drawObjects)
 			shape.Move(offset);
 	}
-#endif
 
-#if FULL_CADCAM
 	public bool DoUndo(ICanvas canvas)
 	{
 		if (method_0(canvas.DataModel))
@@ -125,5 +118,4 @@ public class UndoRedoMove : IUndoRedoBase
 		imodel_0.UpdateRTree();
 		return true;
 	}
-#endif
 }

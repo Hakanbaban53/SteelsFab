@@ -3,21 +3,14 @@
     <RootNamespace>SteelsCAM.Desktop</RootNamespace>
     <AssemblyName>$(ApplicationExecutableName)</AssemblyName>
     <AssemblyTitle>$(ApplicationName)</AssemblyTitle>
-    <TargetFramework>net11.0-windows</TargetFramework>
-    <TargetFramework Condition="'$(BuildFullPortableDesktop)' == 'true'">net11.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <OutputType>WinExe</OutputType>
     <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
-  </PropertyGroup>
-  <PropertyGroup>
-    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
   </PropertyGroup>
   <PropertyGroup>
     <LangVersion>12.0</LangVersion>
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
     <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
-  </PropertyGroup>
-  <PropertyGroup>
-    <ApplicationIcon>..\Assets\Icons\Product\app.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\CadCam\SteelsCAM.CadCam.csproj" />
@@ -35,7 +28,7 @@
     <RuntimeAsset Include="$(RuntimeAssetsDir)Media\**" Dest="Media\" />
     <RuntimeAsset Include="$(RuntimeAssetsDir)Help\**" Dest="Help\" />
     <RuntimeAsset Include="$(RuntimeAssetsDir)StandardParts\**" Dest="StandardParts\" />
-    <ProjectReference Include="..\Simulator\SteelsCAM.Simulator.csproj" ReferenceOutputAssembly="false" OutputItemType="SimulatorExe" />
+    <ProjectReference Include="..\Simulator\SteelsCAM.Simulator.csproj" ReferenceOutputAssembly="false" Private="false" OutputItemType="SimulatorExe" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />

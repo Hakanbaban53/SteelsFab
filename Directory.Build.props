@@ -24,8 +24,6 @@
     <Compile Include="$(MSBuildThisFileDirectory)Assets\Branding\ProductBuildMetadata.cs" Link="Branding\ProductBuildMetadata.cs" />
   </ItemGroup>
   <PropertyGroup>
-    <BuildWindowsDesktopTargets Condition="'$(BuildWindowsDesktopTargets)' == ''">$([System.OperatingSystem]::IsWindows())</BuildWindowsDesktopTargets>
-    <BuildFullPortableDesktop Condition="'$(BuildFullPortableDesktop)' == ''">false</BuildFullPortableDesktop>
     <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
     <DebugType>full</DebugType>
     <ErrorReport>none</ErrorReport>
@@ -35,12 +33,8 @@
     <EnableDefaultPageItems>false</EnableDefaultPageItems>
     <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(TargetFramework)' != 'net11.0' And '$(MSBuildProjectName)' == 'SteelsCAM.Desktop'">
+  <PropertyGroup Condition="$([System.OperatingSystem]::IsWindows()) And '$(MSBuildProjectName)' == 'SteelsCAM.Desktop'">
     <ApplicationManifest>$(MSBuildThisFileDirectory)Assets\Appearance\CommonControls.manifest</ApplicationManifest>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
-    <NoWarn>$(NoWarn);WFO2000</NoWarn>
-    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1701</WarningsNotAsErrors>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)' != 'Release'">
     <Optimize>false</Optimize>
@@ -50,7 +44,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <UsesCadLibs Condition="('$(TargetFramework)' != 'net11.0' Or '$(BuildFullPortableDesktop)' == 'true') And '$(MSBuildProjectName)' == 'SteelsCAM.CadCam'">true</UsesCadLibs>
+    <UsesCadLibs Condition="'$(MSBuildProjectName)' == 'SteelsCAM.CadCam'">true</UsesCadLibs>
     <UsesPrintLibs Condition="'$(MSBuildProjectName)' == 'SteelsCAM.Printing'">true</UsesPrintLibs>
   </PropertyGroup>
 

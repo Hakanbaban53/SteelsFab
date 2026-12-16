@@ -49,7 +49,6 @@ public class ConnectedPartInfo : CommonCutPartInfo
 		_lines = list_1;
 	}
 
-#if FULL_CADCAM
 	public override object Clone()
 	{
 		ConnectedPartInfo connectedPartInfo = base.Clone() as ConnectedPartInfo;
@@ -59,5 +58,4 @@ public class ConnectedPartInfo : CommonCutPartInfo
 		connectedPartInfo.Lines.AddRange(_lines);
 		return connectedPartInfo;
 	}
-#endif
 }

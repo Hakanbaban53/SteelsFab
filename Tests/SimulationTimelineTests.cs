@@ -43,7 +43,7 @@ public sealed class SimulationTimelineTests
             else
                 ConfigurationOverrides.Save(path, settings, new ApplicationSettingsFixture());
 
-            var profile = ConfigurationOverrides.Load(path, () => new Configuration());
+            var profile = ConfigurationOverrides.Load(path, Configuration.CreateApplicationDefaults);
 
             Assert.Equal(120, profile.SimulationSheet.Width);
             Assert.Equal(CommonEnums.eMeasurementUnit.INCH, profile.SimulationMeasurementUnit);

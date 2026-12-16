@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-#if FULL_CADCAM
 using SteelsCAM.CadCam.WPFCanvas;
-#endif
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo;
@@ -35,7 +33,6 @@ public class UndoRedoSheetMargin : IUndoRedoBase
 		yield return new UndoRedoSheetMargin(CommonEnums.MarginType.Bottom, previous.Bottom, next.Bottom);
 	}
 
-#if !FULL_CADCAM
 	internal void Apply(SheetMargins margins, bool undo)
 	{
 		double value = undo ? _oldMarginValue : _newMarginValue;
@@ -47,7 +44,7 @@ public class UndoRedoSheetMargin : IUndoRedoBase
 			case CommonEnums.MarginType.Bottom: margins.Bottom = value; break;
 		}
 	}
-#else
+
 	public bool DoUndo(ICanvas canvas)
 	{
 		if (!method_0(canvas))
@@ -114,5 +111,4 @@ public class UndoRedoSheetMargin : IUndoRedoBase
 		WPFManualNesting.SetSheetRectange(wpfcamCanvas_0);
 		return true;
 	}
-#endif
 }

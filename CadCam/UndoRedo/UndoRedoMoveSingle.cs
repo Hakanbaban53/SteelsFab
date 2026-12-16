@@ -1,9 +1,7 @@
 using System;
-#if FULL_CADCAM
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.WPFCanvas;
-#endif
 
 using ProtoBuf;
 
@@ -25,7 +23,6 @@ public class UndoRedoMoveSingle : IUndoRedoBase
 		_offset = unitPoint_0;
 	}
 
-#if FULL_CADCAM
 	public bool DoUndo(ICanvas canvas)
 	{
 		IDrawObject drawObject = canvas.DataModel.DrawingObjects.Where((IDrawObject idrawObject_0) => (!(idrawObject_0 is CAMShapeTool)) ? _shapeId.Contains(idrawObject_0.Id) : _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID)).FirstOrDefault();
@@ -82,5 +79,4 @@ public class UndoRedoMoveSingle : IUndoRedoBase
 		}
 		return _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID);
 	}
-#endif
 }

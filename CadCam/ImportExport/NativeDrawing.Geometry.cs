@@ -78,23 +78,20 @@ public abstract partial class IDrawObject
 	{
 		if (entity.Normal != Vector3.UnitZ)
 			throw new InvalidDataException("The CCA drawing supports planar geometry in the XY plane.");
-		(IDrawObject Shape, IShapeParameter Parameter, CommonEnums.eShape Kind) converted = entity switch
+		IDrawObject shape = entity switch
 		{
 			Line line when line.StartPoint.Z == 0 && line.EndPoint.Z == 0 =>
-				(new LineTool(), LineParameter.FromDxf(line), CommonEnums.eShape.Line),
+				LineTool.GetLine(LineParameter.FromDxf(line)),
 			Circle circle when circle.Center.Z == 0 =>
-				(new CircleTool(), CircleParameter.FromDxf(circle), CommonEnums.eShape.Circle),
+				CircleTool.GetCircle(CircleParameter.FromDxf(circle)),
 			Arc arc when arc.Center.Z == 0 =>
-				(new ArcTool(), ArcParameter.FromDxf(arc), CommonEnums.eShape.Arc),
+				ArcTool.GetArc(ArcParameter.FromDxf(arc)),
 			Polyline2D polyline when polyline.Elevation == 0 && polyline.Vertexes.All(vertex => vertex.Bulge == 0) =>
-				(new PolyLineTool(), PolyLineParameter.FromDxf(polyline), CommonEnums.eShape.PolyLine),
+				PolyLineTool.GetPolyLine(PolyLineParameter.FromDxf(polyline)),
 			Ellipse ellipse when ellipse.Center.Z == 0 =>
-				(new EllipseTool(), EllipseParameter.FromDxf(ellipse), CommonEnums.eShape.Ellipse),
+				EllipseTool.GetEllipse(EllipseParameter.FromDxf(ellipse)),
 			_ => throw new InvalidDataException($"The shape {entity.Type} cannot be written to CCA.")
 		};
-		var shape = converted.Shape;
-		shape.mShapeParam = converted.Parameter;
-		shape._objectTypePresentingFor = converted.Kind;
 		shape.mId = Guid.NewGuid().ToString("N");
 		shape.mFamilyId = Guid.NewGuid().ToString("N");
 		shape.mIsParent = true;
@@ -115,35 +112,22 @@ public abstract partial class IDrawObject
 public partial class LineParameter
 {
 	internal Line ToDxf() => DxfGeometry.CreateLine(mStartPoint, mEndPoint);
-	internal static LineParameter FromDxf(Line line) => new()
-	{
-		mStartPoint = IDrawObject.Point(line.StartPoint),
-		mEndPoint = IDrawObject.Point(line.EndPoint)
-	};
+	internal static LineParameter FromDxf(Line line) =>
+		new(IDrawObject.Point(line.StartPoint), IDrawObject.Point(line.EndPoint));
 }
 
 public partial class CircleParameter
 {
 	internal Circle ToDxf() => DxfGeometry.CreateCircle(mCenterPoint, mRadius);
-	internal static CircleParameter FromDxf(Circle circle) => new()
-	{
-		mCenterPoint = IDrawObject.Point(circle.Center), mRadius = circle.Radius
-	};
+	internal static CircleParameter FromDxf(Circle circle) =>
+		new(IDrawObject.Point(circle.Center), circle.Radius);
 }
 
 public partial class ArcParameter
 {
 	internal Arc ToDxf() => DxfGeometry.CreateArc(mCenterPoint, mRadius, mStartAngle, mEndAngle);
-	internal static ArcParameter FromDxf(Arc arc)
-	{
-		var center = IDrawObject.Point(arc.Center);
-		return new ArcParameter
-		{
-			mCenterPoint = center, mRadius = arc.Radius, mStartAngle = arc.StartAngle, mEndAngle = arc.EndAngle,
-			mStartPoint = CircleHelper.PointOnCircle(center, arc.Radius, arc.StartAngle, true),
-			mEndPoint = CircleHelper.PointOnCircle(center, arc.Radius, arc.EndAngle, true)
-		};
-	}
+	internal static ArcParameter FromDxf(Arc arc) =>
+		new(IDrawObject.Point(arc.Center), arc.Radius, arc.StartAngle, arc.EndAngle);
 }
 
 public partial class Arc3Parameter
@@ -174,7 +158,7 @@ public partial class PolyLineParameter
 		var points = polyline.Vertexes.Select(vertex => new UnitPoint(vertex.Position.X, vertex.Position.Y)).ToList();
 		if (polyline.IsClosed && points.Count > 0)
 			points.Add(points[0]);
-		return new PolyLineParameter { mlstPolyLinePoints = points };
+		return new PolyLineParameter(points);
 	}
 }
 
@@ -194,10 +178,8 @@ public partial class EllipseParameter
 		return ellipse;
 	}
 
-	internal static EllipseParameter FromDxf(Ellipse ellipse) => new()
-	{
-		mCenterPoint = IDrawObject.Point(ellipse.Center), mXRadius = ellipse.MajorAxis / 2, mYRadius = ellipse.MinorAxis / 2,
-		mAngle = ellipse.Rotation, mStartAngleR = ConversionHelper.DegressToRadians(ellipse.StartAngle),
-		mEndAngleR = ellipse.IsFullEllipse ? Math.PI * 2 : ConversionHelper.DegressToRadians(ellipse.EndAngle)
-	};
+	internal static EllipseParameter FromDxf(Ellipse ellipse) =>
+		new(IDrawObject.Point(ellipse.Center), ellipse.MajorAxis / 2, ellipse.MinorAxis / 2, ellipse.Rotation,
+			ConversionHelper.DegressToRadians(ellipse.StartAngle),
+			ellipse.IsFullEllipse ? Math.PI * 2 : ConversionHelper.DegressToRadians(ellipse.EndAngle));
 }

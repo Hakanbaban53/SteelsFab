@@ -1,14 +1,12 @@
 using System;
 using System.Diagnostics;
 using System.Globalization;
-using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Layout;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
-using Avalonia.Platform.Storage;
 using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
@@ -66,12 +64,12 @@ public sealed class App : Application
 				ExceptionHelper.LogError(e.Exception);
 				Dispatcher.UIThread.Post(() => desktop.Shutdown(1));
 			};
-			Dispatcher.UIThread.Post(async () => await OpenFromArguments(desktop.Args ?? []));
+			Dispatcher.UIThread.Post(() => OpenFromArguments(desktop.Args ?? []));
 		}
 		base.OnFrameworkInitializationCompleted();
 	}
 
-	private async Task OpenFromArguments(string[] arguments)
+	private void OpenFromArguments(string[] arguments)
 	{
 		try
 		{
@@ -82,7 +80,7 @@ public sealed class App : Application
 			}
 			string path = GetArgument(arguments, "filepath");
 			if (arguments.Length == 0 && Debugger.IsAttached)
-				path = await ChooseDebugFile();
+				path = FileManager.SelectFile(CommonEnums.FileExtension.ESSI);
 			if (string.IsNullOrWhiteSpace(path))
 			{
 				if (arguments.Length != 0 || !Debugger.IsAttached)
@@ -168,22 +166,5 @@ public sealed class App : Application
 	{
 		int index = Array.IndexOf(arguments, name);
 		return index >= 0 && index + 1 < arguments.Length ? arguments[index + 1] : null;
-	}
-
-	private static async Task<string> ChooseDebugFile()
-	{
-		var owner = new Window();
-		try
-		{
-			var files = await owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
-			{
-				FileTypeFilter = [new FilePickerFileType("MPG") { Patterns = ["*.mpg"] }, FilePickerFileTypes.All]
-			});
-			return files.Count > 0 ? files[0].TryGetLocalPath() : null;
-		}
-		finally
-		{
-			owner.Close();
-		}
 	}
 }

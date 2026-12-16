@@ -6,9 +6,7 @@ namespace SteelsCAM.CadCam.CAM.Parts;
 
 [ProtoContract(AsReferenceDefault = true)]
 public interface IPartInfo
-#if FULL_CADCAM
 	: ICloneable
-#endif
 {
 	bool IsVisible { get; set; }
 

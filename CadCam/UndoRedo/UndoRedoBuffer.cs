@@ -11,7 +11,6 @@ namespace SteelsCAM.CadCam.UndoRedo;
 [ProtoContract]
 public class UndoRedoBuffer : INotifyPropertyChanged
 {
-#if FULL_CADCAM
 	[CompilerGenerated]
 	private sealed class Class2206
 	{
@@ -47,7 +46,6 @@ public class UndoRedoBuffer : INotifyPropertyChanged
 			undoRedoBuffer_0._undoBuffer.Add(undoRedoBase);
 		}
 	}
-#endif
 
 	[ProtoMember(1)]
 	private bool _canCapture = true;
@@ -142,13 +140,11 @@ public class UndoRedoBuffer : INotifyPropertyChanged
 		method_2();
 	}
 
-#if FULL_CADCAM
 	public void ClearAllLeads()
 	{
 		UndoRedoHelper.RemoveLeadDetailsFromCommands(ref _undoBuffer);
 		UndoRedoHelper.RemoveLeadDetailsFromCommands(ref _redoBuffer);
 	}
-#endif
 
 	public void DisableCapture()
 	{
@@ -222,7 +218,6 @@ public class UndoRedoBuffer : INotifyPropertyChanged
 		return _redoBuffer.LastOrDefault();
 	}
 
-#if !FULL_CADCAM
 	internal bool TryApply(bool undo, Predicate<IUndoRedoBase> apply)
 	{
 		var source = undo ? _undoBuffer : _redoBuffer;
@@ -235,9 +230,7 @@ public class UndoRedoBuffer : INotifyPropertyChanged
 		Dirty = true;
 		return true;
 	}
-#endif
 
-#if FULL_CADCAM
 	public IList<IUndoRedoBase> GetAllMarkingCommandsFromUndoRedoBunch()
 	{
 		List<UndoRedoBunch> list = _undoBuffer.OfType<UndoRedoBunch>().ToList();
@@ -252,7 +245,6 @@ public class UndoRedoBuffer : INotifyPropertyChanged
 		}
 		return list2;
 	}
-#endif
 
 	public List<IUndoRedoBase> GetAllCommandsFromUndoRedoBunch<T>(T gparam_0) where T : class
 	{
@@ -269,7 +261,6 @@ public class UndoRedoBuffer : INotifyPropertyChanged
 		return list2;
 	}
 
-#if FULL_CADCAM
 	public bool DoUndo(ICanvas icanvas_0)
 	{
 		if (_undoBuffer.Count == 0)
@@ -312,7 +303,6 @@ public class UndoRedoBuffer : INotifyPropertyChanged
 		method_2();
 		Dirty = true;
 	}
-#endif
 
 	public void StartNewCommandBunch()
 	{

@@ -31,7 +31,6 @@ public class BevelVGroove : IBevel
 		return bevelVGroove;
 	}
 
-#if FULL_CADCAM
 	public double GetKerfOld(BevelCuttingType bevelCuttingType_0, double double_0, double double_1, double double_2, Configuration configuration_0, out double double_3)
 	{
 		double result = 0.0;
@@ -187,5 +186,4 @@ public class BevelVGroove : IBevel
 		}
 		return result;
 	}
-#endif
 }

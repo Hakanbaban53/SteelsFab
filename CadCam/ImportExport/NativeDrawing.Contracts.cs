@@ -24,9 +24,7 @@ public abstract partial class IDrawObject
 		set
 		{
 			mShapeParam = value;
-#if FULL_CADCAM
 			SetDirty(isDirty: true);
-#endif
 		}
 	}
 
@@ -396,9 +394,7 @@ public partial class DrawingLayer : ICanvasLayer
 		_CanUpdate = bool_0;
 		_CanSuspendResumeRTreeUpdate = bool_0;
 		_guideObjects = new List<IDrawObject>();
-#if FULL_CADCAM
 		_RTree = new RTree();
-#endif
 	}
 
 	public bool Enabled

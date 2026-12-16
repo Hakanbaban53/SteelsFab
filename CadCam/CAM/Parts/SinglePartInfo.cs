@@ -23,9 +23,7 @@ public class SinglePartInfo : BasePartInfo
 		set
 		{
 			base.TotalParts = value;
-#if FULL_CADCAM
 			UpdateTotalPartsQuantity();
-#endif
 		}
 	}
 
@@ -46,10 +44,8 @@ public class SinglePartInfo : BasePartInfo
 		mExtraInfo = new ExtraInfo();
 	}
 
-#if FULL_CADCAM
 	public override void UpdateTotalPartsQuantity()
 	{
 		PartPanelHelper.UpdateDependentPartsQuantities(this);
 	}
-#endif
 }

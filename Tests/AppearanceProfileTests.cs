@@ -34,16 +34,16 @@ public sealed class AppearanceProfileTests
                 ConfigurationOverrides.Save(path, oldSettings, new LegacyDrawingColors());
             }
 
-            var configuration = ConfigurationOverrides.Load(path, () => new Configuration());
+            var configuration = ConfigurationOverrides.Load(path, Configuration.CreateApplicationDefaults);
             var palette = new DisplayColors(configuration);
             Assert.Equal(Colors.Snow, palette.BackgroundColor);
             Assert.Equal(Color.FromArgb(128, 18, 52, 86), palette.DrawingColor);
             Assert.Equal(Colors.Blue, palette.SnapPointColor);
 
             configuration.DrawingColor = Color.FromArgb(0, 86, 52, 18);
-            ConfigurationOverrides.Save(path, configuration, new Configuration());
+            ConfigurationOverrides.Save(path, configuration, Configuration.CreateApplicationDefaults());
 
-            var reloaded = ConfigurationOverrides.Load(path, () => new Configuration());
+            var reloaded = ConfigurationOverrides.Load(path, Configuration.CreateApplicationDefaults);
             Assert.Equal(configuration.DrawingColor, reloaded.DrawingColor);
             Assert.Equal(Colors.Snow, reloaded.BackgroundColor);
             var legacyView = ConfigurationOverrides.Load(path, () => new LegacyDrawingColors());
