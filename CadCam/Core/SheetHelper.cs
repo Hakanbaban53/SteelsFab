@@ -4,7 +4,11 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
+#if WINDOWS
 using System.Windows.Media;
+#else
+using Avalonia.Media;
+#endif
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;

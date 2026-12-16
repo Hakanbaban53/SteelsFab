@@ -1,7 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+#if WINDOWS
 using System.Windows.Media;
+#else
+using Avalonia.Media;
+#endif
 using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam;

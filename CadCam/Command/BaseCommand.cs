@@ -1,7 +1,11 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
+#if WINDOWS
 using System.Windows;
+#else
+using Avalonia;
+#endif
 using Avalonia.Input;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.ShapeHelpers;

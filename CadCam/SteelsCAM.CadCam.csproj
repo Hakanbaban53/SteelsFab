@@ -123,6 +123,7 @@
     <Compile Include="../Assets/Appearance/CanvasTheme.cs;../Assets/Appearance/ThemeColors.cs" Link="Appearance/%(Filename)%(Extension)" />
     <Compile Include="Directx2D/CanvasDirect2D.cs;Directx2D/RenderTargetD2D.cs;Directx2D/DisplayBrushes.cs;Directx2D/DisplayColors.cs" />
     <Compile Include="Directx2D/BusyIndicatorManager.axaml.cs;Directx2D/IBusyIndicator.cs" />
+    <Compile Include="Core/UnitPoint.Avalonia.cs;ExceptionHandling/*.cs;WPFCanvas/WPFCommonCanvas.cs;WPFCanvas/WPFCadCanvas.cs;WPFCanvas/WPFCamCanvas.cs;WPFCanvas/WPFStaticCanvas.cs;WPFCanvas/Display.Avalonia.cs" />
     <Compile Include="WPFDrawingHelperForms/UcCursorImage.axaml.cs;WPFDrawingHelperForms/UcCursorToolTip.axaml.cs;WPFDrawingHelperForms/UcImageOpacity.axaml.cs" />
     <Compile Include="WPFCustomControlsLib/RulerControl/RulerControl.cs;WPFCustomControlsLib/RulerControl/SheetRulerDrawing.cs;WPFCustomControlsLib/RulerControl/RulerTracking.cs;WPFCustomControlsLib/RulerControl/enumOrientation.cs;WPFCustomControlsLib/RulerControl/enumRulerAlignment.cs" />
     <Compile Include="Core/CommonEnums.cs;Core/Expressions.cs;Core/OCSToWCSUtil.cs;Core/OperationInfo.cs;ShapeHelpers/ConversionHelper.cs;Exception0.cs" />
@@ -143,6 +144,14 @@
     <Compile Include="CAM/Sheets/SheetGeometryTranslation.cs" />
     <Compile Include="UndoRedo/IUndoRedoBase.cs;UndoRedo/UndoRedoBuffer.cs;UndoRedo/UndoRedoAdd.cs;UndoRedo/UndoRedoBunch.cs;UndoRedo/UndoRedoMove.cs;UndoRedo/UndoRedoMoveSingle.cs" />
     <Compile Include="UndoRedo/UndoRedoSheetMargin.cs" />
+    <Compile Remove="Core/*.cs" />
+    <Compile Include="Core/*.cs" Exclude="Core/UnitPoint.Windows.cs;Core/WPFConfiguration.cs;Core/WPFManualNesting.cs;Core/WindowsInputLanguage.cs;Core/LocalizedTextExtension.cs;Core/MostRecentlyUsedList.cs" />
+    <Compile Include="Command/*.cs" Exclude="Command/*_old.cs;Command/*_old*.cs" />
+    <Compile Include="CAM/Lead/*.cs" />
+    <Compile Include="CAM/Nesting/**/*.cs" />
+    <Compile Include="Command/CommandParameter/*.cs;Command/CommandHelper/*.cs;Shapes/**/*.cs;Interfaces/*.cs" />
+    <Compile Include="DrawingHelperForms/**/*.cs" />
+    <Compile Include="WPFDrawingHelperForms/DrawingInputControls/Base/*.cs" />
     <EmbeddedResource Remove="**/*.resx" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">

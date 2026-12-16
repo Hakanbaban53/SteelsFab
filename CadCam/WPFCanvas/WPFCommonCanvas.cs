@@ -8,7 +8,6 @@ using System.Resources;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
-using System.Windows;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ExceptionHandling;

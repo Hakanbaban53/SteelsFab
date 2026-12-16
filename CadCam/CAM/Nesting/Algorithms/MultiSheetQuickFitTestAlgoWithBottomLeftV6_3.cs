@@ -4,8 +4,16 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
+#if WINDOWS
 using System.Windows;
+#else
+using Avalonia;
+#endif
+#if WINDOWS
 using System.Windows.Threading;
+#else
+using Avalonia.Threading;
+#endif
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;

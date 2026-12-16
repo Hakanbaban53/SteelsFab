@@ -5,8 +5,16 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
+#if WINDOWS
 using System.Windows;
+#else
+using Avalonia;
+#endif
+#if WINDOWS
 using System.Windows.Media;
+#else
+using Avalonia.Media;
+#endif
 
 namespace SteelsCAM.CadCam;
 

@@ -1,5 +1,9 @@
 using System.Runtime.CompilerServices;
+#if WINDOWS
 using System.Windows;
+#else
+using Avalonia;
+#endif
 
 namespace SteelsCAM.CadCam;
 

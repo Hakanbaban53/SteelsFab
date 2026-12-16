@@ -1,5 +1,9 @@
 using System;
+#if WINDOWS
 using System.Windows.Threading;
+#else
+using Avalonia.Threading;
+#endif
 using AvaloniaDispatcher = Avalonia.Threading.Dispatcher;
 using AvaloniaDispatcherPriority = Avalonia.Threading.DispatcherPriority;
 

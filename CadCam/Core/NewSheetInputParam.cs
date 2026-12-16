@@ -2,7 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+#if WINDOWS
 using System.Windows.Media;
+#else
+using Avalonia.Media;
+#endif
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using SteelsCAM.CadCam.ShapeHelpers;
