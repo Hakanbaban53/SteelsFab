@@ -281,7 +281,6 @@ public class ExcelReportHelper
 
 	public bool CreateSheetForPartSummaryOnly(string string_4, NestingReport nestingReport_0, PdfExportSettings pdfExportSettings_0, PdfExportSettings pdfExportSettings_1)
 	{
-		SpreadsheetDocument spreadsheetDocument = null;
 		try
 		{
 			list_0 = new List<Class2229>();
@@ -291,9 +290,9 @@ public class ExcelReportHelper
 			string directoryName = System.IO.Path.GetDirectoryName(string_4);
 			string fileNameWithoutExtension = System.IO.Path.GetFileNameWithoutExtension(string_4);
 			nestingReport_0.Content.Select((NestingReportSheet nestingReportSheet_0) => nestingReportSheet_0.EssiFileName).Distinct().Count();
-			string empty = string.Empty;
-			empty = $"{directoryName}\\{fileNameWithoutExtension}{pdfExportSettings_1.SymbolBetweenFileNameAndNumber}JobSummary.xlsx";
-			spreadsheetDocument = SpreadsheetDocument.Create(empty, SpreadsheetDocumentType.Workbook);
+			string summaryPath = System.IO.Path.Combine(directoryName ?? string.Empty,
+				$"{fileNameWithoutExtension}{pdfExportSettings_1.SymbolBetweenFileNameAndNumber}JobSummary.xlsx");
+			using var spreadsheetDocument = SpreadsheetDocument.Create(summaryPath, SpreadsheetDocumentType.Workbook);
 			WorkbookPart workbookPart = spreadsheetDocument.AddWorkbookPart();
 			method_0(workbookPart);
 			method_1(workbookPart);
@@ -316,7 +315,6 @@ public class ExcelReportHelper
 			method_21(worksheetPart);
 			worksheetPart.Worksheet.Append(method_22());
 			spreadsheetDocument.WorkbookPart.Workbook.Save();
-			spreadsheetDocument.Dispose();
 		}
 		catch (IOException)
 		{
@@ -332,7 +330,6 @@ public class ExcelReportHelper
 
 	public bool CreateSheetForBevelPartSummaryOnly(string string_4, NestingReport nestingReport_0, PdfExportSettings pdfExportSettings_0, PdfExportSettings pdfExportSettings_1)
 	{
-		SpreadsheetDocument spreadsheetDocument = null;
 		try
 		{
 			list_0 = new List<Class2229>();
@@ -342,9 +339,9 @@ public class ExcelReportHelper
 			string directoryName = System.IO.Path.GetDirectoryName(string_4);
 			string fileNameWithoutExtension = System.IO.Path.GetFileNameWithoutExtension(string_4);
 			nestingReport_0.Content.Select((NestingReportSheet nestingReportSheet_0) => nestingReportSheet_0.EssiFileName).Distinct().Count();
-			string empty = string.Empty;
-			empty = $"{directoryName}\\{fileNameWithoutExtension}{pdfExportSettings_1.SymbolBetweenFileNameAndNumber}BevelSummary.xlsx";
-			spreadsheetDocument = SpreadsheetDocument.Create(empty, SpreadsheetDocumentType.Workbook);
+			string summaryPath = System.IO.Path.Combine(directoryName ?? string.Empty,
+				$"{fileNameWithoutExtension}{pdfExportSettings_1.SymbolBetweenFileNameAndNumber}BevelSummary.xlsx");
+			using var spreadsheetDocument = SpreadsheetDocument.Create(summaryPath, SpreadsheetDocumentType.Workbook);
 			WorkbookPart workbookPart = spreadsheetDocument.AddWorkbookPart();
 			method_0(workbookPart);
 			method_1(workbookPart);
@@ -364,7 +361,6 @@ public class ExcelReportHelper
 			method_21(worksheetPart);
 			worksheetPart.Worksheet.Append(method_22());
 			spreadsheetDocument.WorkbookPart.Workbook.Save();
-			spreadsheetDocument.Dispose();
 		}
 		catch (IOException)
 		{
@@ -3162,10 +3158,9 @@ public class ExcelReportHelper
 
 	private HeaderFooter method_19()
 	{
-		Thread.CurrentThread.CurrentUICulture.DateTimeFormat.DateSeparator = ((Thread.CurrentThread.CurrentUICulture.DateTimeFormat.DateSeparator != "/") ? "/" : Thread.CurrentThread.CurrentUICulture.DateTimeFormat.DateSeparator);
 		HeaderFooter headerFooter = new HeaderFooter();
 		OddHeader oddHeader = new OddHeader();
-		oddHeader.Text = "&L&G&R\n&\"Arial,Regular\"&8 " + DateTime.Now.ToString("dd MMMM yyyy / HH:mm", Thread.CurrentThread.CurrentUICulture);
+		oddHeader.Text = "&L&G&R\n&\"Arial,Regular\"&8 " + DateTime.Now.ToString("dd MMMM yyyy '/' HH:mm", CultureInfo.CurrentUICulture);
 		OddFooter oddFooter = new OddFooter();
 		oddFooter.Text = "&R&\"Arial,Regular\"&8" + method_33("PAGE") + " : &P";
 		headerFooter.Append(oddHeader);

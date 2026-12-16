@@ -223,12 +223,8 @@ public class FileManager
 		{
 			return string.Empty;
 		}
-		List<string> list = string_0.Split('\\').ToList();
-		if (list != null && list.Count != 0)
-		{
-			return smethod_0(list.LastOrDefault());
-		}
-		return smethod_0(string_0);
+		int separator = string_0.LastIndexOfAny(['/', '\\']);
+		return smethod_0(string_0[(separator + 1)..]);
 	}
 
 	private static string smethod_0(string string_0)

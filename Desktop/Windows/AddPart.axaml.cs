@@ -1635,7 +1635,7 @@ public partial class AddPart : Window
 		{
 			return;
 		}
-		string value = instanceBaseDirectoryPath.Substring(instanceBaseDirectoryPath.LastIndexOf("\\") + 1);
+		string value = Path.GetFileName(instanceBaseDirectoryPath);
 		string tmpStandardPartDirectory = ApplicationPaths.TempStandardPartsDirectory;
 		List<int> list = new List<int>();
 		foreach (NestingShape item in list_2)
@@ -1643,7 +1643,7 @@ public partial class AddPart : Window
 			if (item.ShapeFilePath.Contains("StandardPart") && !item.ShapeFilePath.Contains(value))
 			{
 				string text = Path.Combine(tmpStandardPartDirectory, Path.GetFileName(item.ShapeFilePath));
-				File.Copy(item.ShapeFilePath, Path.Combine(tmpStandardPartDirectory, text), overwrite: true);
+				File.Copy(item.ShapeFilePath, text, overwrite: true);
 				item.ShapeFilePath = text;
 				int result = -1;
 				if (int.TryParse(Path.GetFileNameWithoutExtension(item.ShapeFilePath), out result))
