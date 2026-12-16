@@ -22,7 +22,7 @@ public sealed class StandardPartTests
 			CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("tr-TR");
 			foreach (string folder in new[] { "MM", "INCH" })
 			{
-				var files = Directory.EnumerateFiles(Path.GetDirectoryName(TemplatePath(folder, "Shape1.cca")))
+				var files = StandardPartLibHelper.EnumeratePartFiles(Path.GetDirectoryName(TemplatePath(folder, "Shape1.cca")))
 					.ToDictionary(file => int.Parse(Path.GetFileNameWithoutExtension(file).AsSpan(5), CultureInfo.InvariantCulture));
 				Assert.Equal(25, files.Count);
 				foreach (var (number, path) in files)

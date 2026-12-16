@@ -44,7 +44,7 @@ public partial class StandardPartGallery : Window
 		Configuration configuration = Configuration.GetConfiguration();
 		string units = configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? "INCH" : "MM";
 		string directory = Path.Combine(StandardPartLibHelper.Stdpartpath, units);
-		foreach (string file in Directory.GetFiles(directory, "*.cca").OrderBy(method_2))
+		foreach (string file in StandardPartLibHelper.EnumeratePartFiles(directory).OrderBy(method_2))
 		{
 			var card = new UcStandardPartInfo(file);
 			card.PointerPressed += method_3;

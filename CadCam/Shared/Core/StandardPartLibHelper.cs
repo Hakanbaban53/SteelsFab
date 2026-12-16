@@ -11,6 +11,10 @@ public partial class StandardPartLibHelper
 {
 	public static string Stdpartpath = ApplicationPaths.StandardPartsDirectory;
 
+	internal static IEnumerable<string> EnumeratePartFiles(string directory) =>
+		Directory.EnumerateFiles(directory)
+			.Where(path => Path.GetExtension(path).Equals(".cca", StringComparison.OrdinalIgnoreCase));
+
 	public static List<IDrawObject> ReadStandradPart(string fileName)
 	{
 		PartLibShape partLibShape = DeserializePart(fileName);
