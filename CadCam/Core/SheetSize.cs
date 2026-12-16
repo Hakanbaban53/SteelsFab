@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using System.Windows;
 
 namespace SteelsCAM.CadCam;
 
@@ -43,10 +42,5 @@ public class SheetSize
 		{
 			double_1 = value;
 		}
-	}
-
-	public Size GetSize()
-	{
-		return new Size(Width, Height);
 	}
 }

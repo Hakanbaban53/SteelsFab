@@ -274,30 +274,6 @@ public class SplineTool : IDrawObject
 	}
 
 	[CompilerGenerated]
-	private static System.Windows.Point smethod_0(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_1(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_2(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_3(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
 	private static double smethod_4(UnitPoint unitPoint_0)
 	{
 		return unitPoint_0.XWhole;

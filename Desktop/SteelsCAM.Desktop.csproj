@@ -7,9 +7,6 @@
     <OutputType>WinExe</OutputType>
     <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
   </PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
-  </ItemGroup>
   <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
     <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
   </PropertyGroup>

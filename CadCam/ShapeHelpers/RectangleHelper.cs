@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
@@ -336,11 +335,6 @@ public partial class RectangleHelper
 		list.Add(new UnitPoint(rectangleF_0.Right, rectangleF_0.Top));
 		list.Add(new UnitPoint(rectangleF_0.Right, rectangleF_0.Bottom));
 		return list;
-	}
-
-	public static RectangleF GetRectangleF(Rect rect_0)
-	{
-		return new RectangleF(rect_0.X, Math.Abs(rect_0.Y), rect_0.Width, rect_0.Height);
 	}
 
 	public static RectangleF Rotate(double double_0, UnitPoint unitPoint_0, RectangleF rectangleF_0)

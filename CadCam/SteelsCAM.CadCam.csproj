@@ -4,9 +4,6 @@
     <TargetFrameworks>net11.0</TargetFrameworks>
     <TargetFrameworks Condition="'$(BuildWindowsDesktopTargets)' == 'true'">net11.0-windows;net11.0</TargetFrameworks>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
-    <UseWPF>True</UseWPF>
-  </PropertyGroup>
   <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0'">
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>

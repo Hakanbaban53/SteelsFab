@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows;
 using SteelsCAM.CadCam.Command;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
@@ -1123,9 +1122,8 @@ public partial class LineHelper
 			{
 				lineTool2.RotateShape(180.0, lineTool2.GetCenterPoint());
 			}
-			Vector vector = new Vector(lineTool.LineParam.StartPoint.X - lineTool.LineParam.EndPoint.X, lineTool.LineParam.StartPoint.Y - lineTool.LineParam.EndPoint.Y);
-			Vector vector2 = new Vector(lineTool2.LineParam.StartPoint.X - lineTool2.LineParam.EndPoint.X, lineTool2.LineParam.StartPoint.Y - lineTool2.LineParam.EndPoint.Y);
-			return Math.Abs(Vector.AngleBetween(vector, vector2));
+			return AngleBetweenTwoLines(lineTool.LineParam.EndPoint, lineTool.LineParam.StartPoint,
+				lineTool2.LineParam.EndPoint, lineTool2.LineParam.StartPoint);
 		}
 		return -1.0;
 	}

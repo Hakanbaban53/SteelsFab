@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Windows;
-using System.Windows.Media;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
 
@@ -291,72 +289,6 @@ public class CommonConstants
 	public static readonly string CLIENTAPPNAME = "Steel's CAM Pipe";
 
 	public static readonly double CLIENTAPPVERSION = 0.0;
-
-	public static SolidColorBrush PipeThemeColor
-	{
-		get
-		{
-			try
-			{
-				Color color = (Color)ColorConverter.ConvertFromString("#FEF8DE");
-				return new SolidColorBrush(color);
-			}
-			catch (Exception)
-			{
-				return new SolidColorBrush(Color.FromRgb(254, 248, 222));
-			}
-		}
-	}
-
-	public static LinearGradientBrush PipeThemeSeparatorBorderBackgrounGradian
-	{
-		get
-		{
-			LinearGradientBrush linearGradientBrush = new LinearGradientBrush();
-			Color color = (Color)ColorConverter.ConvertFromString("#EDBA12");
-			new SolidColorBrush(color);
-			linearGradientBrush.StartPoint = new Point(0.5, 0.0);
-			linearGradientBrush.EndPoint = new Point(0.5, 1.0);
-			GradientStop gradientStop = new GradientStop();
-			gradientStop.Color = color;
-			gradientStop.Offset = 1.0;
-			GradientStop value = gradientStop;
-			linearGradientBrush.GradientStops.Add(value);
-			color = (Color)ColorConverter.ConvertFromString("#FDF8E8");
-			new SolidColorBrush(color);
-			GradientStop gradientStop2 = new GradientStop();
-			gradientStop2.Color = color;
-			gradientStop2.Offset = 0.0;
-			GradientStop value2 = gradientStop2;
-			linearGradientBrush.GradientStops.Add(value2);
-			return linearGradientBrush;
-		}
-	}
-
-	public static LinearGradientBrush PipeThemeSeparatorBorderBrushGradian
-	{
-		get
-		{
-			LinearGradientBrush linearGradientBrush = new LinearGradientBrush();
-			Color color = (Color)ColorConverter.ConvertFromString("#FDF8E8");
-			new SolidColorBrush(color);
-			linearGradientBrush.StartPoint = new Point(0.5, 0.0);
-			linearGradientBrush.EndPoint = new Point(0.5, 1.0);
-			GradientStop gradientStop = new GradientStop();
-			gradientStop.Color = color;
-			gradientStop.Offset = 0.0;
-			GradientStop value = gradientStop;
-			linearGradientBrush.GradientStops.Add(value);
-			color = (Color)ColorConverter.ConvertFromString("#FFFFCC");
-			new SolidColorBrush(color);
-			GradientStop gradientStop2 = new GradientStop();
-			gradientStop2.Color = color;
-			gradientStop2.Offset = 1.0;
-			GradientStop value2 = gradientStop2;
-			linearGradientBrush.GradientStops.Add(value2);
-			return linearGradientBrush;
-		}
-	}
 
 	private static double smethod_0()
 	{

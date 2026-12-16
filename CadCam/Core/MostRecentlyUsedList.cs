@@ -1,21 +1,22 @@
+using System;
 using System.IO;
-using System.Windows.Shell;
+using System.Runtime.InteropServices;
 
 namespace SteelsCAM.CadCam;
 
-public class MostRecentlyUsedList
+public partial class MostRecentlyUsedList
 {
-	public static void AddToRecentCategory(string string_0)
+	private const uint SHARD_PATHW = 3;
+
+	public static void AddToRecentCategory(string path)
 	{
-		if (File.Exists(string_0) && smethod_0(Path.GetExtension(string_0)))
+		if (OperatingSystem.IsWindows() && File.Exists(path)
+			&& !string.Equals(Path.GetExtension(path), ".nest", StringComparison.OrdinalIgnoreCase))
 		{
-			JumpList.AddToRecentCategory(string_0);
+			SHAddToRecentDocs(SHARD_PATHW, Path.GetFullPath(path));
 		}
 	}
 
-	private static bool smethod_0(string string_0)
-	{
-		return string_0.ToLowerInvariant() != ".nest";
-	}
-
+	[LibraryImport("shell32.dll", StringMarshalling = StringMarshalling.Utf16)]
+	private static partial void SHAddToRecentDocs(uint flags, string path);
 }

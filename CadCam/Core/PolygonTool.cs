@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using System.Windows;
 using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
@@ -396,18 +395,6 @@ public class PolygonTool : IDrawObject
 			list.Add(new VertextSnapPoint(canvas, this, unitPoint_3));
 		}
 		ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.MidPointSnapPoint, list);
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_0(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_1(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
 	}
 
 	[CompilerGenerated]

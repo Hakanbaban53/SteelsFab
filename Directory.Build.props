@@ -67,6 +67,7 @@
     <Reference Include="Triangle"><HintPath>$(PkgTriangle)\lib\net45\Triangle.dll</HintPath></Reference>
     <!-- 6.5 requires selecting an AGPL or commercial license at runtime. -->
     <PackageReference Include="PDFsharp-MigraDoc" Version="6.2.4" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
       <PackageReference Include="Aether.Physics2D" Version="2.2.0" />
   </ItemGroup>
   <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsCAM.CadCam'">

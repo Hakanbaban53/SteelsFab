@@ -19,17 +19,6 @@ namespace SteelsCAM.CadCam;
 [ProtoContract(SkipConstructor = true)]
 public class MTextTool : IDrawObject
 {
-	[CompilerGenerated]
-	private sealed class Class2464
-	{
-		public ICanvas icanvas_0;
-
-		public UnitPoint method_0(System.Windows.Point point_0)
-		{
-			return icanvas_0.CoOrdinateSys.ToUnit(new PointF(point_0.X, point_0.Y));
-		}
-	}
-
 	public MTextParameter MTextParam => (MTextParameter)ShapeParam;
 
 	public override CommonEnums.eShape ObjectType => CommonEnums.eShape.MText;

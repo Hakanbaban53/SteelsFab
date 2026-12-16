@@ -5,8 +5,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using System.Windows;
-using System.Windows.Media;
 
 namespace SteelsCAM.CadCam;
 
@@ -189,29 +187,6 @@ public class DebugHelper
 	public static void CheckObjectExist(List<IDrawObject> list_0, string string_0)
 	{
 		list_0.Any((IDrawObject idrawObject_0) => idrawObject_0.FamilyId == string_0);
-	}
-
-	public static void WriteGeometryAndPoint(Geometry geometry_0, Point point_0)
-	{
-		Random random = new Random();
-		int num = random.Next();
-		string text = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "GeometryData");
-		if (!string.IsNullOrEmpty(text))
-		{
-			if (!Directory.Exists(text))
-			{
-				Directory.CreateDirectory(text);
-			}
-			string string_ = Path.Combine(text, num + ".txt");
-			string value = $"Geometry: {geometry_0.ToString()}";
-			string value2 = $"Point: {point_0.ToString()}";
-			StringBuilder stringBuilder = new StringBuilder();
-			stringBuilder.Append(value);
-			stringBuilder.Append(Environment.NewLine);
-			stringBuilder.Append(Environment.NewLine);
-			stringBuilder.Append(value2);
-			WriteToFile(stringBuilder.ToString(), string_, bool_0: true);
-		}
 	}
 
 	public static TimeSpan UsingStopWatch(Action action_0)
