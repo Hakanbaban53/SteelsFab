@@ -112,22 +112,22 @@ internal static class PipeConnection
         switch (template)
         {
             case Template.Radial:
-                engine.VesselPipes(values[1], values[2], values[3], values[5], values[10], values[9], values[8], values[7],
+                engine.CalculateRadialConnection(values[1], values[2], values[3], values[5], values[10], values[9], values[8], values[7],
                     values[15], values[14], values[13], values[12], values[20], values[19], values[18], values[17], values[6],
                     lines[0], indices[0], lines[1], indices[1], lines[2], indices[2], lines[3], indices[3]);
                 break;
             case Template.Axial:
-                engine.UcBoruluExpert3(values[1], values[2], values[3], values[5], values[10], values[9], values[8], values[7],
+                engine.CalculateAxialConnection(values[1], values[2], values[3], values[5], values[10], values[9], values[8], values[7],
                     values[15], values[14], values[13], values[12], values[20], values[19], values[18], values[17],
                     lines[0], indices[0], lines[1], indices[1], lines[2], indices[2], lines[3], indices[3]);
                 break;
             case Template.Expert:
-                engine.expertduz(values[1], values[2], values[3], values[5], values[10], values[9], values[8], values[7],
+                engine.CalculateMultiPipeConnection(values[1], values[2], values[3], values[5], values[10], values[9], values[8], values[7],
                     values[15], values[14], values[13], values[12], values[20], values[19], values[18], values[17],
                     values[6], values[21], values[16], lines[0], indices[0], lines[1], indices[1], lines[2], indices[2], lines[3], indices[3]);
                 break;
             case Template.Plane:
-                engine.planepipe(values[1], values[2], values[3], values[5], values[10], values[9], values[8], values[7],
+                engine.CalculatePlaneConnection(values[1], values[2], values[3], values[5], values[10], values[9], values[8], values[7],
                     values[15], values[14], values[13], values[12], values[20], values[19], values[18], values[17],
                     values[6], values[21], values[16], lines[0], indices[0], lines[1], indices[1], lines[2], indices[2], lines[3], indices[3]);
                 break;

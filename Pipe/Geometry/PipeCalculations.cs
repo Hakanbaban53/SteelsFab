@@ -17,7 +17,7 @@ public class PipeCalculations
 
 	public double HA = 0.0;
 
-	public void silindirAcilim(double Diameter, double alength, ArrayList drwList, ArrayList objIdentifier)
+	public void CalculateCylinder(double Diameter, double alength, ArrayList drwList, ArrayList objIdentifier)
 	{
 		int ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * (Diameter / 2.0)));
 		objIdentifier.Add(new DrawingObject(2, ix));
@@ -29,7 +29,7 @@ public class PipeCalculations
 		objIdentifier.Add(new DrawingObject(2, ix));
 	}
 
-	public void AciliBoruHesaplama(double Diameter, double clength, double Angle, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2)
+	public void CalculatePipeOnFlatSurface(double Diameter, double clength, double Angle, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2)
 	{
 		if (Angle == 0.0)
 		{
@@ -89,7 +89,7 @@ public class PipeCalculations
 		objIdentifier2.Add(new DrawingObject(2, ix));
 	}
 
-	public void HuniHesaplama(double BuyukR, double R1, double H, ArrayList drwList, ArrayList objIdentifier)
+	public void CalculateCone(double BuyukR, double R1, double H, ArrayList drwList, ArrayList objIdentifier)
 	{
 		double difference = BuyukR - R1;
 		double slant = Math.Sqrt(difference * difference + H * H);
@@ -120,7 +120,7 @@ public class PipeCalculations
 		}
 	}
 
-	public void DirsekHesaplama(double Diameter, double Angle, double alength, double blength, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2)
+	public void CalculateTwoPieceElbow(double Diameter, double Angle, double alength, double blength, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2)
 	{
 		double num = Diameter / 2.0;
 		double num2;
@@ -163,7 +163,7 @@ public class PipeCalculations
 		objIdentifier2.Add(new DrawingObject(2, ix));
 	}
 
-	public void AciliDirsekHesaplama(double Diameter, double Angle, double ParcaSayisi, double dlength, double elength, double rlength, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3)
+	public void CalculateMultiPieceElbow(double Diameter, double Angle, double ParcaSayisi, double dlength, double elength, double rlength, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3)
 	{
 		double num = Diameter / 2.0;
 		double num2;
@@ -227,7 +227,7 @@ public class PipeCalculations
 		objIdentifier3.Add(new DrawingObject(2, ix));
 	}
 
-	public void YBoruAraKesitHesaplama(double Diameter, double Blength, double Clength, double Dlength, double EAngle, double FAngle, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3)
+	public void CalculateYConnection(double Diameter, double Blength, double Clength, double Dlength, double EAngle, double FAngle, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3)
 	{
 		double num = Diameter / 2.0;
 		double num2;
@@ -306,7 +306,7 @@ public class PipeCalculations
 		objIdentifier3.Add(new DrawingObject(2, ix));
 	}
 
-	public void PipeOnPipeAxis3(double diameterA, double diameterB, double clength, double dlength, double hlength, double hassasiyet, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2)
+	public void CalculateRightAngleConnection(double diameterA, double diameterB, double clength, double dlength, double hlength, double hassasiyet, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2)
 	{
 		double num = 0.0;
 		double num2 = 90.0;
@@ -424,7 +424,7 @@ public class PipeCalculations
 		objIdentifier2.Add(new DrawingObject(2, ix));
 	}
 
-	public void AciliKesimSonSon(double diameterA, double diameterB, double clength, double dlength, double hlength, double angle, double offset, double hassasiyet, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2)
+	public void CalculateAngledOffsetConnection(double diameterA, double diameterB, double clength, double dlength, double hlength, double angle, double offset, double hassasiyet, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2)
 	{
 		double num = diameterA / 2.0;
 		double num2 = diameterB / 2.0;
@@ -540,7 +540,7 @@ public class PipeCalculations
 		objIdentifier2.Add(new DrawingObject(2, ix));
 	}
 
-	public void VesselRadialPipeCalculate(double diameterA, double hlength, double hassasiyet, ArrayList PipesArray,
+	public void CalculateVesselWithRadialBranches(double diameterA, double hlength, double hassasiyet, ArrayList PipesArray,
 		ArrayList[] drwList, ArrayList[] objIdentifier)
 	{
 		double radius = diameterA * .5;
@@ -563,7 +563,7 @@ public class PipeCalculations
 		RadialVesselCut.Add(drwList[0], objIdentifier[0], -hlength, 0, 0, 0, 1);
 	}
 
-	public void UcBoruluExpert2(double diameterA, double diameterB, double thickness, double w1, double w2, double w3, double l1, double l2, double l3, double k1, double k2, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
+	public void CalculateThreeBranchConnection(double diameterA, double diameterB, double thickness, double w1, double w2, double w3, double l1, double l2, double l3, double k1, double k2, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
 	{
 		double num = diameterA / 2.0;
 		double num2 = diameterB / 2.0 - thickness;
@@ -894,7 +894,7 @@ public class PipeCalculations
 		objIdentifier4.Add(new DrawingObject(2, ix));
 	}
 
-	public void UcBoruluExpert3(double A_Diamater, double A_Thick, double A_Length, double k1, double B1_Diameter, double B1_Thick, double B1_Length, double B1_Aci, double B2_Diameter, double B2_Thick, double B2_Length, double B2_Aci, double B3_Diameter, double B3_Thick, double B3_Length, double B3_Aci, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
+	public void CalculateAxialConnection(double A_Diamater, double A_Thick, double A_Length, double k1, double B1_Diameter, double B1_Thick, double B1_Length, double B1_Aci, double B2_Diameter, double B2_Thick, double B2_Length, double B2_Aci, double B3_Diameter, double B3_Thick, double B3_Length, double B3_Aci, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
 	{
 		double num = A_Diamater / 2.0;
 		double num2 = B1_Diameter / 2.0 - B1_Thick;
@@ -1596,7 +1596,7 @@ public class PipeCalculations
 		objIdentifier4.Add(new DrawingObject(2, ix));
 	}
 
-	public void ExpertPipesCalculate(double diameterA, double hlength, ArrayList PipesArray, ArrayList[] drwList, ArrayList[] objIdentifier)
+	public void CalculateExpertPipeConnection(double diameterA, double hlength, ArrayList PipesArray, ArrayList[] drwList, ArrayList[] objIdentifier)
 	{
 		double num = diameterA / 2.0;
 		double num2;
@@ -1852,7 +1852,7 @@ public class PipeCalculations
 		}
 	}
 
-	public void VesselPipes(double A_Diamater, double A_Thick, double A_Length, double k1, double B1_Diameter, double B1_Thick, double B1_Length, double B1_Aci, double B2_Diameter, double B2_Thick, double B2_Length, double B2_Aci, double B3_Diameter, double B3_Thick, double B3_Length, double B3_Aci, double StepDaire, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
+	public void CalculateRadialConnection(double A_Diamater, double A_Thick, double A_Length, double k1, double B1_Diameter, double B1_Thick, double B1_Length, double B1_Aci, double B2_Diameter, double B2_Thick, double B2_Length, double B2_Aci, double B3_Diameter, double B3_Thick, double B3_Length, double B3_Aci, double StepDaire, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
 	{
 		double num = A_Diamater / 2.0;
 		double num2 = B1_Diameter / 2.0 - B1_Thick;
@@ -2867,7 +2867,7 @@ public class PipeCalculations
 		objIdentifier3.Add(new DrawingObject(2, ix));
 	}
 
-	public void expertduz(double A_Diamater, double A_Thick, double A_Length, double k1, double B1_Diameter, double B1_Thick, double B1_Length, double B1_Aci, double B2_Diameter, double B2_Thick, double B2_Length, double B2_Aci, double B3_Diameter, double B3_Thick, double B3_Length, double B3_Aci, double digerCap, double digerAcigelen, double digerlength, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
+	public void CalculateMultiPipeConnection(double A_Diamater, double A_Thick, double A_Length, double k1, double B1_Diameter, double B1_Thick, double B1_Length, double B1_Aci, double B2_Diameter, double B2_Thick, double B2_Length, double B2_Aci, double B3_Diameter, double B3_Thick, double B3_Length, double B3_Aci, double digerCap, double digerAcigelen, double digerlength, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
 	{
 		double num = A_Diamater / 2.0;
 		double num2 = B1_Diameter / 2.0 - B1_Thick;
@@ -3629,7 +3629,7 @@ public class PipeCalculations
 		objIdentifier4.Add(new DrawingObject(2, ix));
 	}
 
-	public void planepipe(double A_Diamater, double A_Thick, double A_Length, double k1, double B1_Diameter, double B1_Thick, double B1_Length, double B1_Aci, double B2_Diameter, double B2_Thick, double B2_Length, double B2_Aci, double B3_Diameter, double B3_Thick, double B3_Length, double B3_Aci, double digerCap, double digerAcigelen, double digerlength, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
+	public void CalculatePlaneConnection(double A_Diamater, double A_Thick, double A_Length, double k1, double B1_Diameter, double B1_Thick, double B1_Length, double B1_Aci, double B2_Diameter, double B2_Thick, double B2_Length, double B2_Aci, double B3_Diameter, double B3_Thick, double B3_Length, double B3_Aci, double digerCap, double digerAcigelen, double digerlength, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
 	{
 		double num = A_Diamater / 2.0;
 		double num2 = B1_Diameter / 2.0 - B1_Thick;

@@ -120,26 +120,26 @@ internal static class PipeDrawing
 					return new PipeDrawingResult(values[3] < minimum ? 3 : 4,
 						$"{PipeText("MinimumPipeLength")} {Format(minimum)} mm.");
 				}
-				calculator.DirsekHesaplama(values[1], values[2], values[3], values[4], geometry[0], indices[0], geometry[1], indices[1]);
+				calculator.CalculateTwoPieceElbow(values[1], values[2], values[3], values[4], geometry[0], indices[0], geometry[1], indices[1]);
 				break;
 			}
 			case 2:
-				calculator.silindirAcilim(values[1], values[2], geometry[0], indices[0]);
+				calculator.CalculateCylinder(values[1], values[2], geometry[0], indices[0]);
 				break;
 			case 3:
-				calculator.AciliDirsekHesaplama(values[1], values[2], values[3], values[4], values[5], values[6],
+				calculator.CalculateMultiPieceElbow(values[1], values[2], values[3], values[4], values[5], values[6],
 					geometry[0], indices[0], geometry[1], indices[1], geometry[2], indices[2]);
 				break;
 			case 4:
-				calculator.YBoruAraKesitHesaplama(values[1], values[2], values[4], values[3], values[5], values[6],
+				calculator.CalculateYConnection(values[1], values[2], values[4], values[3], values[5], values[6],
 					geometry[0], indices[0], geometry[1], indices[1], geometry[2], indices[2]);
 				break;
 			case 5:
-				calculator.AciliKesimSonSon(values[1], values[2], values[3], values[4], values[5], values[6], values[7], values[16],
+				calculator.CalculateAngledOffsetConnection(values[1], values[2], values[3], values[4], values[5], values[6], values[7], values[16],
 					geometry[0], indices[0], geometry[1], indices[1]);
 				break;
 			case 6:
-				calculator.PipeOnPipeAxis3(values[1], values[2], values[3], values[4], values[5], values[16],
+				calculator.CalculateRightAngleConnection(values[1], values[2], values[3], values[4], values[5], values[16],
 					geometry[0], indices[0], geometry[1], indices[1]);
 				break;
 			case 7:
@@ -153,7 +153,7 @@ internal static class PipeDrawing
 				{
 					return new PipeDrawingResult(2, $"{PipeText("MinimumPipeLength")} {Format(minimum)} mm.");
 				}
-				calculator.AciliBoruHesaplama(values[1], values[2], values[3], geometry[0], indices[0], geometry[1], indices[1]);
+				calculator.CalculatePipeOnFlatSurface(values[1], values[2], values[3], geometry[0], indices[0], geometry[1], indices[1]);
 				break;
 			}
 			case 8:
@@ -161,14 +161,14 @@ internal static class PipeDrawing
 				{
 					return new PipeDrawingResult(2, PipeText("CheckTheBranchAngles"));
 				}
-				calculator.UcBoruluExpert2(values[1], values[10], values[11], values[2], values[3], values[4], values[5], values[6],
+				calculator.CalculateThreeBranchConnection(values[1], values[10], values[11], values[2], values[3], values[4], values[5], values[6],
 					values[7], values[8], values[9], geometry[0], indices[0], geometry[1], indices[1], geometry[2], indices[2], geometry[3], indices[3]);
 				break;
 			case 9:
-				calculator.VesselRadialPipeCalculate(values[1], values[2], values[16], radialBranches, geometry, indices);
+				calculator.CalculateVesselWithRadialBranches(values[1], values[2], values[16], radialBranches, geometry, indices);
 				break;
 			case 10:
-				calculator.ExpertPipesCalculate(values[1], values[2], expertBranches, geometry, indices);
+				calculator.CalculateExpertPipeConnection(values[1], values[2], expertBranches, geometry, indices);
 				break;
 			case 12:
 				if (values[2] <= values[1] || values[3] <= 0)
@@ -176,7 +176,7 @@ internal static class PipeDrawing
 					return new PipeDrawingResult(values[2] <= values[1] ? 2 : 3,
 						PipeText("D2MustExceedD1AndThe"));
 				}
-				calculator.HuniHesaplama(values[2] / 2, values[1] / 2, values[3], geometry[0], indices[0]);
+				calculator.CalculateCone(values[2] / 2, values[1] / 2, values[3], geometry[0], indices[0]);
 				break;
 		}
 
