@@ -1,4 +1,5 @@
 using System;
+using System.Buffers.Binary;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -89,6 +90,29 @@ public sealed class SimulationTimelineTests
         track.Mix(mixed);
         Assert.False(track.IsRequested);
         Assert.All(mixed, sample => Assert.Equal(0f, sample));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void PierceAudioBeginsWithTheRecordedImpact(bool laser)
+    {
+        var voice = laser ? SimulationSoundBank.Voice.LaserPierce : SimulationSoundBank.Voice.PlasmaPierce;
+        using var resource = typeof(SimulationSoundBank).Assembly.GetManifestResourceStream("SteelsCAM.Simulator.PierceImpact.pcm");
+        int onsetSamples = SimulationSoundBank.SampleRate / 5;
+        var recording = new byte[onsetSamples * sizeof(short)];
+        resource.ReadExactly(recording);
+        short[] samples = SimulationSoundBank.Create(voice);
+        double recordingEnergy = 0;
+        double sharedEnergy = 0;
+        for (int i = 0; i < onsetSamples; i++)
+        {
+            double recorded = BinaryPrimitives.ReadInt16LittleEndian(recording.AsSpan(i * sizeof(short)));
+            recordingEnergy += recorded * recorded;
+            sharedEnergy += recorded * samples[i];
+        }
+        Assert.True(recordingEnergy > 0);
+        Assert.True(sharedEnergy / recordingEnergy > .25);
     }
 
     [Fact]

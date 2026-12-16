@@ -26,6 +26,7 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Core/SimulationTorch.xml" LogicalName="SteelsCAM.Simulator.SimulationTorch.xml" />
+    <EmbeddedResource Include="Core/Audio/PierceImpact.pcm" LogicalName="SteelsCAM.Simulator.PierceImpact.pcm" />
     <ProjectReference Include="../Localization/SteelsCAM.Localization.csproj" />
     <ProjectReference Include="..\CadCam\SteelsCAM.CadCam.csproj" />
     <ProjectReference Include="..\Resources\SteelsCAM.CommonResources.csproj" />

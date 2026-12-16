@@ -1,4 +1,5 @@
 using System;
+using System.Buffers.Binary;
 
 namespace SteelsCAM.Simulator;
 
@@ -10,6 +11,8 @@ internal static class SimulationSoundBank
 	internal static short[] Create(Voice voice)
 	{
 		bool oneShot = voice is Voice.PlasmaIgnition or Voice.PlasmaPierce or Voice.LaserPierce;
+		byte[] impact = voice is Voice.PlasmaPierce or Voice.LaserPierce ? LoadPierceImpact() : [];
+		double impactLevel = voice == Voice.PlasmaPierce ? .68 : .38;
 		int samples = voice == Voice.PlasmaIgnition ? SampleRate * 13 / 100 : oneShot ? SampleRate * 2 : SampleRate * 3;
 		int crossfade = oneShot ? 0 : SampleRate / 16;
 		var wave = new double[samples + crossfade];
@@ -46,6 +49,8 @@ internal static class SimulationSoundBank
 					+ pierceTail * (.08 * midBand + .25 * hiss),
 				_ => 0
 			};
+			if (i < impact.Length / sizeof(short))
+				wave[i] += impactLevel * BinaryPrimitives.ReadInt16LittleEndian(impact.AsSpan(i * sizeof(short))) / short.MaxValue;
 			if (oneShot)
 				wave[i] *= Math.Min(1, (samples / (double)SampleRate - time) * 80);
 		}
@@ -64,5 +69,14 @@ internal static class SimulationSoundBank
 		return buffer;
 
 		static double Tone(double frequency, double time) => Math.Sin(2 * Math.PI * frequency * time);
+	}
+
+	private static byte[] LoadPierceImpact()
+	{
+		// RuntimeAssets/Media/blastingsound.mp3 converted to 24 kHz mono, signed 16-bit little-endian PCM.
+		using var stream = typeof(SimulationSoundBank).Assembly.GetManifestResourceStream("SteelsCAM.Simulator.PierceImpact.pcm");
+		var pcm = new byte[stream.Length];
+		stream.ReadExactly(pcm);
+		return pcm;
 	}
 }
