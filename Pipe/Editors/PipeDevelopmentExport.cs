@@ -1,45 +1,36 @@
 using System;
 using System.IO;
-using System.Threading.Tasks;
 using Avalonia.Controls;
-using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
+using SteelsCAM.CadCam;
 
 namespace SteelsCAM.Pipe;
 
 internal static class PipeDevelopmentExport
 {
-    internal static async Task<string> Save(PipeDevelopment drawing, Control owner)
+    internal static string Save(PipeDevelopment drawing, Control owner)
     {
         try
         {
+            string path;
             if (owner.FindAncestorOfType<PipeWorkspace>()?.SelectDxfExportPath is { } selectPath)
             {
-                if (selectPath() is { Length: > 0 } path)
-                {
-                    using var output = File.Create(path);
-                    Hesaplamalar.WriteDxf(output, drawing.Lines);
-                }
-                return null;
+                path = selectPath();
+            }
+            else
+            {
+                if (TopLevel.GetTopLevel(owner) is not Window window)
+                    return PipeEditorText.PipeText("TheDXFFileCouldNotBe");
+
+                path = FileManager.SelectSaveFile(window, PipeEditorText.PipeText("ExportPipeDevelopment"),
+                    initialDirectory: null, fileName: string.Empty, CommonEnums.FileExtension.DXF);
             }
 
-            if (TopLevel.GetTopLevel(owner)?.StorageProvider is not { CanSave: true } storage)
-                return PipeEditorText.PipeText("TheDXFFileCouldNotBe");
-
-            var file = await storage.SaveFilePickerAsync(new FilePickerSaveOptions
-            {
-                Title = PipeEditorText.PipeText("ExportPipeDevelopment"),
-                DefaultExtension = "dxf",
-                ShowOverwritePrompt = true,
-                FileTypeChoices = [new FilePickerFileType("DXF") { Patterns = ["*.dxf"] }]
-            });
-            if (file == null)
+            if (string.IsNullOrEmpty(path))
                 return null;
 
-            await using var stream = await file.OpenWriteAsync();
-            if (stream.CanSeek)
-                stream.SetLength(0);
-            Hesaplamalar.WriteDxf(stream, drawing.Lines);
+            using var output = File.Create(path);
+            Hesaplamalar.WriteDxf(output, drawing.Lines);
             return null;
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)

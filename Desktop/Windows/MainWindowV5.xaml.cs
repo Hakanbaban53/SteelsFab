@@ -2704,7 +2704,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			if (pipeWorkspace == null)
 			{
 				pipeWorkspace = new SteelsCAM.Pipe.PipeWorkspace(FindText("PipeCatalogTitle"),
-					dialog => DialogHelper.ShowOwnedAvaloniaDialog(this, dialog), SelectPipeDevelopmentPath);
+					dialog => DialogHelper.ShowOwnedAvaloniaDialog(this, dialog));
 				workspace.PipeHost.Child = pipeWorkspace;
 				var header = new PipeWorkspaceHeader(pipeWorkspace, FindText("PipeModule"),
 					FindText("PipeCloseEditor"), FindText("PipeDraftPending"));
@@ -2773,16 +2773,6 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			CanvasDirect2D.InitializeRendering(camCanvas.DirectXCanvas.CanvasD2D);
 			method_11();
 		}
-	}
-
-	private string SelectPipeDevelopmentPath()
-	{
-		using var dialog = new SaveFileDialogWithPreview(CommonEnums.eApplicationMode.CAD, CommonEnums.FileExtension.DXF)
-		{
-			SelectPathOnly = true
-		};
-		dialog.Resources["TitleSave"] = Localization.LocalizedText.Get("Pipe.ExportPipeDevelopment");
-		return dialog.ShowForSave() ? dialog.GetFilePath() : null;
 	}
 
 	private void ApplyRibbonMode(int selectedIndex, EventArgs e)

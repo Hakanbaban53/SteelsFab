@@ -31,7 +31,7 @@ internal sealed partial class PipeDevelopmentPane : UserControl
         zoomOut.Click += (_, _) => View.ZoomBy(1 / 1.18);
         zoomIn.Click += (_, _) => View.ZoomBy(1.18);
         export.Content = PipeEditorText.PipeText("ExportDXF");
-        export.Click += async (_, _) =>
+        export.Click += (_, _) =>
         {
             if (exporting || outdated || View.Drawing is not { IsValid: true } drawing)
                 return;
@@ -39,7 +39,7 @@ internal sealed partial class PipeDevelopmentPane : UserControl
             export.IsEnabled = false;
             try
             {
-                if (await PipeDevelopmentExport.Save(drawing, this) is { } error)
+                if (PipeDevelopmentExport.Save(drawing, this) is { } error)
                     status.Text = error;
             }
             finally

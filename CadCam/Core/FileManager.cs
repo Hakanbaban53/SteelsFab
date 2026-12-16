@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using Avalonia.Controls;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
 
@@ -295,6 +296,10 @@ public class FileManager
 	}
 
 	public static string SelectSaveFile(string initialDirectory, string fileName, params CommonEnums.FileExtension[] types)
+		=> SelectSaveFile(null, null, initialDirectory, fileName, types);
+
+	public static string SelectSaveFile(Window owner, string title, string initialDirectory, string fileName,
+		params CommonEnums.FileExtension[] types)
 	{
 		if (types.Length == 0)
 			return null;
@@ -305,7 +310,9 @@ public class FileManager
 			InitialDirectory = initialDirectory,
 			FileName = fileName
 		};
-		return dialog.ShowForSave() ? dialog.GetFilePath() : null;
+		if (title != null)
+			dialog.Resources["TitleSave"] = title;
+		return dialog.ShowForSave(owner) ? dialog.GetFilePath() : null;
 	}
 
 	internal static bool HasSupportedExtension(string path, CommonEnums.FileExtension[] types)
