@@ -119,7 +119,7 @@ public partial class TrackArcTool : ArcTool
 		{
 			return;
 		}
-		UnitPoint empty = UnitPoint.Empty;
+		UnitPoint empty;
 		if (ArcHelper.IsPointOnArc(ArcParam, wPFCadCanvas.MousePoint, 0.0001))
 		{
 			empty = wPFCadCanvas.MousePoint;

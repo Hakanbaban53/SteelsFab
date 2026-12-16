@@ -507,7 +507,7 @@ public partial class CAMShapeTool : IDrawObject
 		CloseShapeHelperV7 closeShapeHelperV = new CloseShapeHelperV7();
 		List<CloseShapeTool> markingCloseShapes = MarkingHelper.GetMarkingCloseShapes(list_1);
 		List<CloseShapeTool> openCloseShapes = OpenShapeHelper.GetOpenCloseShapes(list_2);
-		List<CloseShapeTool> list_4 = (double.IsNaN(double_0) ? closeShapeHelperV.GetCloseShapes(list_0) : closeShapeHelperV.GetCloseShapes(double_0, list_0));
+		List<CloseShapeTool> list_4 = double.IsNaN(double_0) ? closeShapeHelperV.GetCloseShapes(list_0) : closeShapeHelperV.GetCloseShapes(double_0, list_0);
 		method_1(list_4, markingCloseShapes, openCloseShapes, list_3, bool_0, camshapeToolOptions_0);
 	}
 
@@ -1477,7 +1477,7 @@ public partial class CAMShapeTool : IDrawObject
 		UnitPoint[] points = CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.Points;
 		for (int i = 0; i < points.Length; i++)
 		{
-			num += ((points[i].X < points[i].Y) ? points[i].X : points[i].Y);
+			num += (points[i].X < points[i].Y) ? points[i].X : points[i].Y;
 		}
 		return num / (double)points.Length;
 	}
@@ -1582,7 +1582,7 @@ public partial class CAMShapeTool : IDrawObject
 
 	public CAMShapeTool Offset(double double_0, bool bool_0, bool bool_1 = false)
 	{
-		CloseShapeTool closeShapeTool = (bool_1 ? (CAMShapeParam.ClosedShapeOuterLayer.Clone() as CloseShapeTool) : CAMShapeParam.ClosedShapeOuterLayer);
+		CloseShapeTool closeShapeTool = bool_1 ? (CAMShapeParam.ClosedShapeOuterLayer.Clone() as CloseShapeTool) : CAMShapeParam.ClosedShapeOuterLayer;
 		CloseShapeTool closeShapeTool2 = closeShapeTool.Offset(double_0, bool_0, bool_1);
 		if (closeShapeTool2 == null)
 		{
@@ -1590,7 +1590,7 @@ public partial class CAMShapeTool : IDrawObject
 		}
 		double double_1 = double_0 * 2.0;
 		int int_0 = CAMShapeParam.ClosedShapeInnerObjects.Count;
-		List<CloseShapeTool> list_0 = (bool_1 ? CAMShapeParam.ClosedShapeInnerObjects.Select((CloseShapeTool closeShapeTool3) => closeShapeTool3.Clone() as CloseShapeTool).ToList() : CAMShapeParam.ClosedShapeInnerObjects);
+		List<CloseShapeTool> list_0 = bool_1 ? CAMShapeParam.ClosedShapeInnerObjects.Select((CloseShapeTool closeShapeTool3) => closeShapeTool3.Clone() as CloseShapeTool).ToList() : CAMShapeParam.ClosedShapeInnerObjects;
 		List<CloseShapeTool> list = new List<CloseShapeTool>();
 		list.Add(closeShapeTool2);
 		List<CloseShapeTool> list2 = list;

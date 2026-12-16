@@ -116,10 +116,10 @@ public class ScreenUtils
 			flag3 = !(270.0 >= double_1) || !(270.0 <= double_0);
 			flag4 = !(360.0 >= double_1) || !(360.0 <= double_0);
 		}
-		double num = (flag4 ? (unitPoint_2.XWhole + double_2) : Math.Max(unitPoint_0.XWhole, unitPoint_1.XWhole));
-		double num2 = (flag ? (unitPoint_2.YWhole + double_2) : Math.Max(unitPoint_0.YWhole, unitPoint_1.YWhole));
-		double num3 = (flag2 ? (unitPoint_2.XWhole - double_2) : Math.Min(unitPoint_0.XWhole, unitPoint_1.XWhole));
-		double num4 = (flag3 ? (unitPoint_2.YWhole - double_2) : Math.Min(unitPoint_0.YWhole, unitPoint_1.YWhole));
+		double num = flag4 ? (unitPoint_2.XWhole + double_2) : Math.Max(unitPoint_0.XWhole, unitPoint_1.XWhole);
+		double num2 = flag ? (unitPoint_2.YWhole + double_2) : Math.Max(unitPoint_0.YWhole, unitPoint_1.YWhole);
+		double num3 = flag2 ? (unitPoint_2.XWhole - double_2) : Math.Min(unitPoint_0.XWhole, unitPoint_1.XWhole);
+		double num4 = flag3 ? (unitPoint_2.YWhole - double_2) : Math.Min(unitPoint_0.YWhole, unitPoint_1.YWhole);
 		return new RectangleF(num3, num4, num - num3, num2 - num4);
 	}
 
@@ -131,10 +131,8 @@ public class ScreenUtils
 
 	public static RectangleF GetRect(CurveParameter curveParam)
 	{
-		double num = 0.0;
-		double num2 = 0.0;
-		double num3 = 0.0;
-		double num4 = 0.0;
+		double num;
+		double num2;
 		if (curveParam.StartPoint.XWhole < curveParam.EndPoint.XWhole)
 		{
 			num = curveParam.StartPoint.XWhole;
@@ -145,6 +143,9 @@ public class ScreenUtils
 			num = curveParam.EndPoint.XWhole;
 			num2 = curveParam.StartPoint.XWhole;
 		}
+
+		double num3;
+		double num4;
 		if (curveParam.StartPoint.YWhole < curveParam.EndPoint.YWhole)
 		{
 			num3 = curveParam.StartPoint.YWhole;
@@ -272,10 +273,10 @@ public class ScreenUtils
 			flag3 = !flag3;
 			flag4 = !flag4;
 		}
-		double double_3 = (flag4 ? (unitPoint_2.XWhole + double_2) : Math.Max(unitPoint_0.XWhole, unitPoint_1.XWhole));
-		double double_4 = (flag ? (unitPoint_2.YWhole + double_2) : Math.Max(unitPoint_0.YWhole, unitPoint_1.YWhole));
-		double double_5 = (flag2 ? (unitPoint_2.XWhole - double_2) : Math.Min(unitPoint_0.XWhole, unitPoint_1.XWhole));
-		double double_6 = (flag3 ? (unitPoint_2.YWhole - double_2) : Math.Min(unitPoint_0.YWhole, unitPoint_1.YWhole));
+		double double_3 = flag4 ? (unitPoint_2.XWhole + double_2) : Math.Max(unitPoint_0.XWhole, unitPoint_1.XWhole);
+		double double_4 = flag ? (unitPoint_2.YWhole + double_2) : Math.Max(unitPoint_0.YWhole, unitPoint_1.YWhole);
+		double double_5 = flag2 ? (unitPoint_2.XWhole - double_2) : Math.Min(unitPoint_0.XWhole, unitPoint_1.XWhole);
+		double double_6 = flag3 ? (unitPoint_2.YWhole - double_2) : Math.Min(unitPoint_0.YWhole, unitPoint_1.YWhole);
 		return GetEnvelope(double_5, double_6, double_3, double_4);
 	}
 
@@ -287,10 +288,8 @@ public class ScreenUtils
 
 	internal static Envelope GetEnvelope(CurveParameter curveParam)
 	{
-		double num = 0.0;
-		double num2 = 0.0;
-		double num3 = 0.0;
-		double num4 = 0.0;
+		double num;
+		double num2;
 		if (curveParam.StartPoint.XWhole < curveParam.EndPoint.XWhole)
 		{
 			num = curveParam.StartPoint.XWhole;
@@ -301,6 +300,9 @@ public class ScreenUtils
 			num = curveParam.EndPoint.XWhole;
 			num2 = curveParam.StartPoint.XWhole;
 		}
+
+		double num3;
+		double num4;
 		if (curveParam.StartPoint.YWhole < curveParam.EndPoint.YWhole)
 		{
 			num3 = curveParam.StartPoint.YWhole;

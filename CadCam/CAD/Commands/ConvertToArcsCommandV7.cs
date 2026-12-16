@@ -454,7 +454,7 @@ public class ConvertToArcsCommandV7 : BaseCommand
 			{
 				list2.AddRange(list5);
 			}
-			item = UnitPoint.Empty;
+
 			list.Clear();
 		}
 		if (list2.IsNullOrEmpty())
@@ -734,7 +734,7 @@ public class ConvertToArcsCommandV7 : BaseCommand
 		{
 			try
 			{
-				CommonEnums.eShape key = ((item.ObjectType == CommonEnums.eShape.Arc || item.ObjectType == CommonEnums.eShape.Arc3 || item.ObjectType == CommonEnums.eShape.Arc2) ? CommonEnums.eShape.Arc : item.ObjectType);
+				CommonEnums.eShape key = (item.ObjectType == CommonEnums.eShape.Arc || item.ObjectType == CommonEnums.eShape.Arc3 || item.ObjectType == CommonEnums.eShape.Arc2) ? CommonEnums.eShape.Arc : item.ObjectType;
 				if (!dictionary_1.ContainsKey(key))
 				{
 					dictionary_1.Add(key, 1);
@@ -753,10 +753,10 @@ public class ConvertToArcsCommandV7 : BaseCommand
 
 	private void method_23(ConvertToArcsInputParam convertToArcsInputParam_0)
 	{
-		convertToArcsInputParam_0.LinesCount = (dictionary_1.ContainsKey(CommonEnums.eShape.Line) ? dictionary_1[CommonEnums.eShape.Line] : 0);
-		convertToArcsInputParam_0.ArcCount = (dictionary_1.ContainsKey(CommonEnums.eShape.Arc) ? dictionary_1[CommonEnums.eShape.Arc] : 0);
-		convertToArcsInputParam_0.PolyLinesCount = (dictionary_1.ContainsKey(CommonEnums.eShape.PolyLine) ? dictionary_1[CommonEnums.eShape.PolyLine] : 0);
-		convertToArcsInputParam_0.SplineCount = (dictionary_1.ContainsKey(CommonEnums.eShape.Spline) ? dictionary_1[CommonEnums.eShape.Spline] : 0);
+		convertToArcsInputParam_0.LinesCount = dictionary_1.ContainsKey(CommonEnums.eShape.Line) ? dictionary_1[CommonEnums.eShape.Line] : 0;
+		convertToArcsInputParam_0.ArcCount = dictionary_1.ContainsKey(CommonEnums.eShape.Arc) ? dictionary_1[CommonEnums.eShape.Arc] : 0;
+		convertToArcsInputParam_0.PolyLinesCount = dictionary_1.ContainsKey(CommonEnums.eShape.PolyLine) ? dictionary_1[CommonEnums.eShape.PolyLine] : 0;
+		convertToArcsInputParam_0.SplineCount = dictionary_1.ContainsKey(CommonEnums.eShape.Spline) ? dictionary_1[CommonEnums.eShape.Spline] : 0;
 		convertToArcsInputParam_0.TotalVectorNumber = convertToArcsInputParam_0.LinesCount + convertToArcsInputParam_0.ArcCount + convertToArcsInputParam_0.PolyLinesCount + convertToArcsInputParam_0.SplineCount;
 	}
 

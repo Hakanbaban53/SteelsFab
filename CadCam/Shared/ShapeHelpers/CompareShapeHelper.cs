@@ -284,7 +284,7 @@ public class CompareShapeHelper
 
 	private static double smethod_4(double double_0, double double_1)
 	{
-		double num = ((double_0 < double_1) ? (double_0 - (double_1 - 360.0)) : (double_0 - double_1));
+		double num = (double_0 < double_1) ? (double_0 - (double_1 - 360.0)) : (double_0 - double_1);
 		if (num < 0.0)
 		{
 			num = 360.0 + num;
@@ -422,7 +422,6 @@ public class CompareShapeHelper
 
 	private static bool smethod_10(CloseShapeTool closeShapeTool_0, ref List<CompareLineData> list_0, ref List<CompareCurveData> list_1, ref List<CompareCircleData> list_2, ref List<CompareEllipseData> list_3)
 	{
-		CompareShapeDataBase compareShapeDataBase = null;
 		CompareShapeDataBase compareShapeDataBase2 = null;
 		CompareShapeDataBase compareShapeDataBase3 = null;
 		int num = 0;
@@ -433,7 +432,7 @@ public class CompareShapeHelper
 				IDrawObject drawObject = closeShapeTool_0.CloseShapeParam.DrawingObjects[num];
 				if (!drawObject.ShapeParam.IsGenerated)
 				{
-					compareShapeDataBase = null;
+					CompareShapeDataBase compareShapeDataBase;
 					if (drawObject.ObjectType == CommonEnums.eShape.Line)
 					{
 						LineParameter lineParameter = (LineParameter)drawObject.ShapeParam;

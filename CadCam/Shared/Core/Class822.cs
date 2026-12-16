@@ -131,7 +131,7 @@ internal class Class822
 
 	private static List<List<IDrawObject>> smethod_4(double double_0, List<List<IDrawObject>> list_0)
 	{
-		bool flag = false;
+		bool flag;
 		for (int i = 0; i < list_0.Count; i++)
 		{
 			int nextIndex = ShapeHelper.GetNextIndex(i, list_0.Count);
@@ -162,7 +162,6 @@ internal class Class822
 				if (flag)
 				{
 					i = -1;
-					flag = false;
 					list.AddRange(list2);
 					list_0.Remove(list2);
 				}

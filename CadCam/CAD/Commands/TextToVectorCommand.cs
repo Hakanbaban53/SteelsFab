@@ -98,7 +98,7 @@ public class TextToVectorCommand : BaseCommand
 		{
 			bool flag = nullable_1.Value.Width.RoundToSmallPrecision() > 0.0;
 			RectangleF boundingRect = textTool_0.GetBoundingRect();
-			double num = (flag ? (nullable_1.Value.Width / boundingRect.Width) : 1.0);
+			double num = flag ? (nullable_1.Value.Width / boundingRect.Width) : 1.0;
 			double double_2 = nullable_1.Value.Height / boundingRect.Height;
 			list = ScaleCommand.ScaleShapes(list, new UnitPoint(boundingRect.Location), num, double_2);
 		}

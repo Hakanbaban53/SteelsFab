@@ -389,7 +389,7 @@ public class NestingHelper
 		closeShapeTool_.Move(unitPoint);
 		closeShapeTool_.DistanceOffset = distanceOffset;
 		closeShapeTool_.UpdateMeasurements();
-		double num2 = ((Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394);
+		double num2 = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394;
 		ManualNestingCollisionResult manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(closeShapeTool_, closedShapeOuterLayer);
 		while (true)
 		{
@@ -562,7 +562,7 @@ public class NestingHelper
 						{
 							sizeForCopyAsArray.Height = boundingBox.Height;
 						}
-						num7 = ((!(sizeForCopyAsArray.Width < sizeForCopyAsArray.Height)) ? (currentLocation.Width * (currentLocation.Height + (sizeForCopyAsArray.Height - double_1 * 2.0))) : ((currentLocation.Width + (sizeForCopyAsArray.Width - double_1 * 2.0)) * currentLocation.Height));
+						num7 = (!(sizeForCopyAsArray.Width < sizeForCopyAsArray.Height)) ? (currentLocation.Width * (currentLocation.Height + (sizeForCopyAsArray.Height - double_1 * 2.0))) : ((currentLocation.Width + (sizeForCopyAsArray.Width - double_1 * 2.0)) * currentLocation.Height);
 						if (!(num7.RoundToSmallPrecision() > double_2.RoundToSmallPrecision()))
 						{
 							List<CAMShapeTool> list4 = new List<CAMShapeTool>();
@@ -600,7 +600,7 @@ public class NestingHelper
 		closeShapeTool_.Move(unitPoint);
 		closeShapeTool_.DistanceOffset = distanceOffset;
 		closeShapeTool_.UpdateMeasurements();
-		double num2 = ((Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394);
+		double num2 = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394;
 		ManualNestingCollisionResult manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(closeShapeTool_, closedShapeOuterLayer);
 		while (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 		{
@@ -738,7 +738,7 @@ public class NestingHelper
 		{
 			sizeForCopyAsArray.Height = boundingBox.Height;
 		}
-		num7 = ((!(sizeForCopyAsArray.Width < sizeForCopyAsArray.Height)) ? (currentLocation.Width * (currentLocation.Height + (sizeForCopyAsArray.Height - double_1 * 2.0))) : ((currentLocation.Width + (sizeForCopyAsArray.Width - double_1 * 2.0)) * currentLocation.Height));
+		num7 = (!(sizeForCopyAsArray.Width < sizeForCopyAsArray.Height)) ? (currentLocation.Width * (currentLocation.Height + (sizeForCopyAsArray.Height - double_1 * 2.0))) : ((currentLocation.Width + (sizeForCopyAsArray.Width - double_1 * 2.0)) * currentLocation.Height);
 		if (!(num7.RoundToSmallPrecision() > double_2.RoundToSmallPrecision()))
 		{
 			List<CAMShapeTool> list4 = new List<CAMShapeTool>();
@@ -817,11 +817,11 @@ public class NestingHelper
 
 	private static void smethod_4(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, double double_1)
 	{
-		UnitPoint empty = UnitPoint.Empty;
-		double num = ((Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394);
+		double num = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394;
 		RectangleF sheetRectangle = SheetRectangle;
 		sheetRectangle.Inflate(double_1, double_1);
 		bool flag = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(closeShapeTool_0, closeShapeTool_1).IntersectionResult == IntersectionDetectionHelper.IntersectionResult.Intersection;
+		UnitPoint empty;
 		while (!flag)
 		{
 			empty = new UnitPoint(0.0 - num, 0.0);
@@ -999,8 +999,7 @@ public class NestingHelper
 		OBBData oBBData = CCOMBBGenerator.CreateOrientedBoundingBox(closeShapeTool.CloseShapeParam.DrawingObjects);
 		double double_3 = PointHelper.Distance(oBBData.OBB[0], oBBData.OBB[1]);
 		double double_4 = PointHelper.Distance(oBBData.OBB[0], oBBData.OBB[3]);
-		double num = 0.0;
-		num = ((!double_3.GreaterThanInP4(double_4)) ? LineHelper.LineAngle(oBBData.OBB[0], oBBData.OBB[3]) : LineHelper.LineAngle(oBBData.OBB[0], oBBData.OBB[1]));
+		double num = !double_3.GreaterThanInP4(double_4) ? LineHelper.LineAngle(oBBData.OBB[0], oBBData.OBB[3]) : LineHelper.LineAngle(oBBData.OBB[0], oBBData.OBB[1]);
 		int num2 = 90;
 		if (num != 90.0)
 		{

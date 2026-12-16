@@ -170,7 +170,7 @@ public class AngularDimensionHelper
 		double num12 = PointHelper.Distance(unitPoint, unitPoint_0);
 		double angle3 = list2[num8].Line.LineParam.Angle;
 		double angle4 = list2[num9].Line.LineParam.Angle;
-		angle4 = ((angle4 < angle3) ? (angle4 + 360.0) : angle4);
+		angle4 = (angle4 < angle3) ? (angle4 + 360.0) : angle4;
 		double num13 = Math.Round(Math.Abs(angle3 - angle4), 0);
 		CurveParameter curveParameter = new CurveParameter(unitPoint, num12, list2[num8].Line.LineParam.Angle, list2[num9].Line.LineParam.Angle);
 		curveParameter.Direction = CommonEnums.eArc3PDirection.kCCW;

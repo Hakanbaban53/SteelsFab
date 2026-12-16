@@ -126,7 +126,7 @@ public class GenerateLXDCommand : GenerateFileBaseCommand
 				{
 					continue;
 				}
-				UnitPoint unitPoint = (item.IsLiloPointOnShapeDifferent ? item.LiPointOnShape : item.LiloPointOnShape);
+				UnitPoint unitPoint = item.IsLiloPointOnShapeDifferent ? item.LiPointOnShape : item.LiloPointOnShape;
 				if (item is RemnantLeadPoint)
 				{
 					RemnantTool remnantTool = item.DrawObjects.First() as RemnantTool;
@@ -267,7 +267,6 @@ public class GenerateLXDCommand : GenerateFileBaseCommand
 			streamWriter_0.WriteLine(item2.ToString());
 		}
 		streamWriter_0.WriteLine("</Polyline2D>");
-		list_0 = null;
 	}
 
 	private void AddArc(List<LXDEntity> list, ArcParameter arc)
@@ -299,15 +298,15 @@ public class GenerateLXDCommand : GenerateFileBaseCommand
 	{
 		if (bevelCuttingType_0 != BevelCuttingType.Side && ibevel_0 != null)
 		{
-			double double_1 = ((bevelCuttingType_0 == BevelCuttingType.Top) ? ibevel_0.TopAngle : ibevel_0.BottomAngle);
+			double double_1 = (bevelCuttingType_0 == BevelCuttingType.Top) ? ibevel_0.TopAngle : ibevel_0.BottomAngle;
 			double_1 = BevelDAngleRange.ValidateDAngle(double_1);
 			string result = string.Empty;
 			if (ibevel_0 != null && double_1 != 0.0)
 			{
 				double num = double_0;
 				double num2 = double_1;
-				string arg = ((num >= 0.0) ? ("+" + num) : ("-" + Math.Abs(num)));
-				string arg2 = ((num2 >= 0.0) ? ("+" + num2) : ("-" + Math.Abs(num2)));
+				string arg = (num >= 0.0) ? ("+" + num) : ("-" + Math.Abs(num));
+				string arg2 = (num2 >= 0.0) ? ("+" + num2) : ("-" + Math.Abs(num2));
 				result = string.Format(mDefaultBevelString, arg, arg2);
 			}
 			return result;

@@ -190,7 +190,7 @@ public class PreNestingHelper
 		double num2 = boundingRectangleLight.Width * boundingRectangleLight.Height;
 		double num3 = currentLocation.Width * 2.0 * currentLocation.Height;
 		SizeF sizeF = method_4(new List<CAMShapeTool> { source[0] });
-		num3 = ((!(sizeF.Width < sizeF.Height)) ? (currentLocation.Width * (currentLocation.Height + (sizeF.Height - double_4 * 2.0))) : ((currentLocation.Width + (sizeF.Width - double_4 * 2.0)) * currentLocation.Height));
+		num3 = (!(sizeF.Width < sizeF.Height)) ? (currentLocation.Width * (currentLocation.Height + (sizeF.Height - double_4 * 2.0))) : ((currentLocation.Width + (sizeF.Width - double_4 * 2.0)) * currentLocation.Height);
 		if (!(num3.RoundToSmallPrecision() > num2.RoundToSmallPrecision()))
 		{
 			List<CAMShapeTool> list2 = new List<CAMShapeTool>();

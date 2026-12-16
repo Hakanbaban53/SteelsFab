@@ -357,7 +357,7 @@ public partial class ESSIImportExport : Interface0
 			{
 				if (!string.IsNullOrEmpty(item.CamShapeId))
 				{
-					camshapeTool_0.Id = (bool_0 ? empty : item.CamShapeId);
+					camshapeTool_0.Id = bool_0 ? empty : item.CamShapeId;
 					bool_1 = true;
 				}
 				list5.ForEach((EssiCloseShape essiCloseShape_0) =>
@@ -394,8 +394,7 @@ public partial class ESSIImportExport : Interface0
 	public List<EssiCloseShape> OpenAllEssiShapes(string string_3)
 	{
 		List<LeadPoint> list_ = new List<LeadPoint>();
-		EssiHeaderDetail essiHeaderDetail_;
-		return method_3(string_3, ref list_, out essiHeaderDetail_);
+		return method_3(string_3, ref list_, out _);
 	}
 
 	public List<EssiCloseShape> OpenAllEssiShapes(string string_3, out EssiHeaderDetail essiHeaderDetail_0)
@@ -420,9 +419,9 @@ public partial class ESSIImportExport : Interface0
 				for (int i = 0; i < list.Count; i++)
 				{
 					empty = list[i];
-					int index = ((list.Count - 1 > i) ? (i + 1) : i);
-					empty3 = ((list.Count - 1 > i) ? list[i + 1] : list[i]);
-					empty2 = ((i == 0) ? list[i] : list[i - 1]);
+					int index = (list.Count - 1 > i) ? (i + 1) : i;
+					empty3 = (list.Count - 1 > i) ? list[i + 1] : list[i];
+					empty2 = (i == 0) ? list[i] : list[i - 1];
 					string empty4 = string.Empty;
 					if (empty.Contains("#") && empty3.Contains("#"))
 					{
@@ -496,11 +495,11 @@ public partial class ESSIImportExport : Interface0
 								num5 = (result3 - num5 * (double)num8).Round(5);
 								num6 = (result4 - num6 * (double)num8).Round(5);
 							}
-							string text3 = ((num5 >= 0.0) ? ("+" + num5) : num5.ToString());
-							string text4 = ((num6 >= 0.0) ? ("+" + num6) : num6.ToString());
-							string text5 = ((num3 >= 0.0) ? ("+" + num3) : num3.ToString());
-							string text6 = ((num7 >= 0.0) ? ("+" + num7) : num7.ToString());
-							empty4 = ((!flag2) ? $"{text3}{text4}#{text5}{text6}" : $"{text3}{text4}{text2}#{text5}{text6}");
+							string text3 = (num5 >= 0.0) ? ("+" + num5) : num5.ToString();
+							string text4 = (num6 >= 0.0) ? ("+" + num6) : num6.ToString();
+							string text5 = (num3 >= 0.0) ? ("+" + num3) : num3.ToString();
+							string text6 = (num7 >= 0.0) ? ("+" + num7) : num7.ToString();
+							empty4 = (!flag2) ? $"{text3}{text4}#{text5}{text6}" : $"{text3}{text4}{text2}#{text5}{text6}";
 							list5.Add(empty4);
 						}
 						list.RemoveAt(index);
@@ -637,7 +636,7 @@ public partial class ESSIImportExport : Interface0
 		{
 			return false;
 		}
-		string string_4 = ((array.Length > 1) ? array[1] : string.Empty);
+		string string_4 = (array.Length > 1) ? array[1] : string.Empty;
 		List<string> list = ReadLine(string_4);
 		if (list.Count != 2)
 		{
@@ -663,13 +662,10 @@ public partial class ESSIImportExport : Interface0
 
 	public static List<string> ProcessXAndYInterpolation(List<string> list_0)
 	{
-		double num = 0.0;
 		List<string> list = new List<string>();
 		Configuration configuration = Configuration.GetConfiguration();
 		double num2 = configuration.PipeSegmentLength * 10.0;
 		int selectedEssiFileMethodType = configuration.SelectedEssiFileMethodType;
-		string text = null;
-		bool flag = false;
 		double num3 = double.NaN;
 		for (int i = 0; i < list_0.Count; i++)
 		{
@@ -708,12 +704,12 @@ public partial class ESSIImportExport : Interface0
 			}
 			string[] array = text2.Split(new char[1] { '#' }, StringSplitOptions.RemoveEmptyEntries);
 			List<string> list2 = ReadLine(array[0]);
-			flag = list2.Count != 2;
-			text = ((array.Length > 1) ? array[1] : string.Empty);
+			bool flag = list2.Count != 2;
+			string text = (array.Length > 1) ? array[1] : string.Empty;
 			if (!flag && !string.IsNullOrEmpty(text))
 			{
 				List<string> list3 = ReadLine(text);
-				double result = num3;
+				double result;
 				double.TryParse(list3[1], out result);
 				bool flag2 = false;
 				if (configuration.MergeLinesHavingSameDAngle)
@@ -722,7 +718,7 @@ public partial class ESSIImportExport : Interface0
 				}
 				double.TryParse(list2[0], out var result2);
 				double.TryParse(list2[1], out var result3);
-				num = PointHelper.Distance(0.0, 0.0, result2, result3);
+				double num = PointHelper.Distance(0.0, 0.0, result2, result3);
 				if (!flag2 && num > num2)
 				{
 					List<string> collection = smethod_8(result2, result3, num, num2, text, selectedEssiFileMethodType);
@@ -757,9 +753,9 @@ public partial class ESSIImportExport : Interface0
 				for (int i = 0; i < list_0.Count; i++)
 				{
 					empty = list_0[i];
-					int index = ((list_0.Count - 1 > i) ? (i + 1) : i);
-					empty3 = ((list_0.Count - 1 > i) ? list_0[i + 1] : list_0[i]);
-					empty2 = ((i == 0) ? list_0[i] : list_0[i - 1]);
+					int index = (list_0.Count - 1 > i) ? (i + 1) : i;
+					empty3 = (list_0.Count - 1 > i) ? list_0[i + 1] : list_0[i];
+					empty2 = (i == 0) ? list_0[i] : list_0[i - 1];
 					string empty4 = string.Empty;
 					if (empty.Contains("#") && empty3.Contains("#"))
 					{
@@ -837,9 +833,9 @@ public partial class ESSIImportExport : Interface0
 							num7 = 0.0;
 							string text3 = "+" + num6;
 							string text4 = "+" + num7;
-							string text5 = ((num3 >= 0.0) ? ("+" + num3) : num3.ToString());
-							string text6 = ((num8 >= 0.0) ? ("+" + num8) : num8.ToString());
-							empty4 = ((!flag2) ? $"{text3}{text4}#{text6}{text5}" : $"{text3}{text4}{text2}#{text6}{text5}");
+							string text5 = (num3 >= 0.0) ? ("+" + num3) : num3.ToString();
+							string text6 = (num8 >= 0.0) ? ("+" + num8) : num8.ToString();
+							empty4 = (!flag2) ? $"{text3}{text4}#{text6}{text5}" : $"{text3}{text4}{text2}#{text6}{text5}";
 							list4.Add(empty4);
 						}
 						list_0.RemoveAt(index);
@@ -885,16 +881,16 @@ public partial class ESSIImportExport : Interface0
 				for (int i = 0; i < list_0.Count; i++)
 				{
 					empty = list_0[i];
-					int index = ((list_0.Count - 1 > i) ? (i + 1) : i);
-					empty3 = ((list_0.Count - 1 > i) ? list_0[i + 1] : list_0[i]);
-					empty2 = ((i == 0) ? list_0[i] : list_0[i - 1]);
+					int index = (list_0.Count - 1 > i) ? (i + 1) : i;
+					empty3 = (list_0.Count - 1 > i) ? list_0[i + 1] : list_0[i];
+					empty2 = (i == 0) ? list_0[i] : list_0[i - 1];
 					string empty4 = string.Empty;
 					bool flag2 = false;
 					bool flag3 = empty.Contains("#");
 					while (flag3 && empty3.StartsWith("+0+0#"))
 					{
 						list_0.RemoveAt(index);
-						empty3 = ((!(flag2 = ((list_0.Count - 1 <= i) ? true : false))) ? list_0[index] : list_0[i]);
+						empty3 = (!(flag2 = (list_0.Count - 1 <= i) ? true : false)) ? list_0[index] : list_0[i];
 						if (flag2)
 						{
 							break;
@@ -1004,8 +1000,8 @@ public partial class ESSIImportExport : Interface0
 							string text2 = "+" + num10;
 							string text3 = "+" + num11;
 							double num13 = list2[j];
-							string text4 = ((num13 >= 0.0) ? ("+" + num13) : num13.ToString());
-							string text5 = ((num12 >= 0.0) ? ("+" + num12) : num12.ToString());
+							string text4 = (num13 >= 0.0) ? ("+" + num13) : num13.ToString();
+							string text5 = (num12 >= 0.0) ? ("+" + num12) : num12.ToString();
 							empty4 = $"{text2}{text3}#{text5}{text4}";
 							list5.Add(empty4);
 						}
@@ -1068,7 +1064,7 @@ public partial class ESSIImportExport : Interface0
 		string[] array = string_3.Split(new char[1] { '#' }, StringSplitOptions.RemoveEmptyEntries);
 		List<string> list = ReadLine(array[0]);
 		bool flag = list.Count != 2;
-		string string_4 = ((array.Length > 1) ? array[1] : string.Empty);
+		string string_4 = (array.Length > 1) ? array[1] : string.Empty;
 		if (flag)
 		{
 			return string_3;
@@ -1085,8 +1081,8 @@ public partial class ESSIImportExport : Interface0
 
 	private static string sReadMove(double double_0, double double_1, string string_3)
 	{
-		string arg = ((double_0 >= 0.0) ? ("+" + smethod_6(double_0)) : smethod_6(double_0));
-		string arg2 = ((double_1 >= 0.0) ? ("+" + smethod_6(double_1)) : smethod_6(double_1));
+		string arg = (double_0 >= 0.0) ? ("+" + smethod_6(double_0)) : smethod_6(double_0);
+		string arg2 = (double_1 >= 0.0) ? ("+" + smethod_6(double_1)) : smethod_6(double_1);
 		if (string.IsNullOrEmpty(string_3.Trim()))
 		{
 			return $"{arg}{arg2}";
@@ -1096,8 +1092,8 @@ public partial class ESSIImportExport : Interface0
 
 	public static string GetFormattedStringV1(double double_0, double double_1, string string_3)
 	{
-		string arg = ((double_0 >= 0.0) ? ("+" + double_0) : double_0.ToString());
-		string arg2 = ((double_1 >= 0.0) ? ("+" + double_1) : double_1.ToString());
+		string arg = (double_0 >= 0.0) ? ("+" + double_0) : double_0.ToString();
+		string arg2 = (double_1 >= 0.0) ? ("+" + double_1) : double_1.ToString();
 		if (string.IsNullOrEmpty(string_3.Trim()))
 		{
 			return $"{arg}{arg2}";
@@ -1124,7 +1120,7 @@ public partial class ESSIImportExport : Interface0
 		if (int_0 == 1)
 		{
 			int num = (int)(double_2 / double_3);
-			int num2 = ((double_2 % double_3 == 0.0) ? num : (num + 1));
+			int num2 = (double_2 % double_3 == 0.0) ? num : (num + 1);
 			double double_4 = double_0 / (double)num2;
 			double double_5 = double_1 / (double)num2;
 			string item = sReadMove(double_4, double_5, string_3);
@@ -1184,13 +1180,11 @@ public partial class ESSIImportExport : Interface0
 		double pipeSegmentLength = configuration.PipeSegmentLength;
 		List<string> list = new List<string>();
 		list.AddRange(list_0);
-		string empty = string.Empty;
-		string empty2 = string.Empty;
 		for (int i = 0; i < list.Count; i++)
 		{
-			empty = list[i];
-			int num = ((list.Count - 1 > i) ? (i + 1) : i);
-			empty2 = ((list.Count - 1 > i) ? list[i + 1] : list[i]);
+			string empty = list[i];
+			int num = (list.Count - 1 > i) ? (i + 1) : i;
+			string empty2 = (list.Count - 1 > i) ? list[i + 1] : list[i];
 			if (i != 0)
 			{
 				_ = list[i - 1];
@@ -1222,7 +1216,7 @@ public partial class ESSIImportExport : Interface0
 			List<string> list2 = ReadLine(array[0]);
 			List<string> list3 = ReadLine(array2[0]);
 			bool flag = list3.Count > 2;
-			double result = 0.0;
+			double result;
 			double.TryParse(list2[0], out result);
 			double.TryParse(list2[1], out var result2);
 			double.TryParse(list3[0], out var result3);
@@ -1303,11 +1297,10 @@ public partial class ESSIImportExport : Interface0
 
 	private static string smethod_11(double double_0, double double_1, double double_2, double double_3, bool bool_0, string string_3)
 	{
-		string empty = string.Empty;
-		string text = ((double_0 >= 0.0) ? ("+" + double_0) : double_0.ToString());
-		string text2 = ((double_1 >= 0.0) ? ("+" + double_1) : double_1.ToString());
-		string text3 = ((double_3 >= 0.0) ? ("+" + double_3) : double_3.ToString());
-		string text4 = ((double_2 >= 0.0) ? ("+" + double_2) : double_2.ToString());
+		string text = (double_0 >= 0.0) ? ("+" + double_0) : double_0.ToString();
+		string text2 = (double_1 >= 0.0) ? ("+" + double_1) : double_1.ToString();
+		string text3 = (double_3 >= 0.0) ? ("+" + double_3) : double_3.ToString();
+		string text4 = (double_2 >= 0.0) ? ("+" + double_2) : double_2.ToString();
 		if (bool_0)
 		{
 			return $"{text}{text2}{string_3}#{text3}{text4}";
@@ -1319,7 +1312,7 @@ public partial class ESSIImportExport : Interface0
 	{
 		List<UnitPoint> list = new List<UnitPoint>();
 		int num = (int)(double_0 / double_1);
-		int num2 = ((double_0 % double_1 == 0.0) ? num : (num + 1));
+		int num2 = (double_0 % double_1 == 0.0) ? num : (num + 1);
 		double double_2 = unitPoint_0.XWhole / (double)num2;
 		double double_3 = unitPoint_0.YWhole / (double)num2;
 		for (int i = 0; i < num2; i++)
@@ -1352,8 +1345,8 @@ public partial class ESSIImportExport : Interface0
 				for (int i = 0; i < list.Count; i++)
 				{
 					empty = list[i];
-					empty3 = ((list.Count - 1 > i) ? list[i + 1] : list[i]);
-					empty2 = ((i == 0) ? list[i] : list[i - 1]);
+					empty3 = (list.Count - 1 > i) ? list[i + 1] : list[i];
+					empty2 = (i == 0) ? list[i] : list[i - 1];
 					string empty4 = string.Empty;
 					if (empty.Contains("#") && empty3.Contains("#"))
 					{
@@ -1392,8 +1385,8 @@ public partial class ESSIImportExport : Interface0
 							{
 								continue;
 							}
-							string arg = ((num3 >= 0.0) ? ("+" + num3) : num3.ToString());
-							string arg2 = ((num4 >= 0.0) ? ("+" + num4) : num4.ToString());
+							string arg = (num3 >= 0.0) ? ("+" + num3) : num3.ToString();
+							string arg2 = (num4 >= 0.0) ? ("+" + num4) : num4.ToString();
 							empty4 = $"+0+0#{arg}{arg2}";
 							if (!string.IsNullOrEmpty(empty4))
 							{
@@ -1428,7 +1421,6 @@ public partial class ESSIImportExport : Interface0
 
 	private static double smethod_15(double double_0, double double_1)
 	{
-		double num = 0.0;
 		return Math.Abs(double_0 - double_1).RoundToThreePrecision();
 	}
 
@@ -1492,7 +1484,7 @@ public partial class ESSIImportExport : Interface0
 				if (list_1.FirstOrDefault() != null)
 				{
 					LeadPoint leadPoint = null;
-					leadPoint = ((!closeShapeTool.PointInObject(wpfcamCanvas_0, list_1.FirstOrDefault().LiloPointOnShape)) ? smethod_21(wpfcamCanvas_0, closeShapeTool, list_1) : list_1.FirstOrDefault());
+					leadPoint = (!closeShapeTool.PointInObject(wpfcamCanvas_0, list_1.FirstOrDefault().LiloPointOnShape)) ? smethod_21(wpfcamCanvas_0, closeShapeTool, list_1) : list_1.FirstOrDefault();
 					if (leadPoint != null)
 					{
 						MarkingShapeLeadPoint markingShapeLeadPoint = new MarkingShapeLeadPoint();
@@ -1526,7 +1518,7 @@ public partial class ESSIImportExport : Interface0
 				if (list_2.FirstOrDefault() != null)
 				{
 					LeadPoint leadPoint2 = null;
-					leadPoint2 = ((!closeShapeTool2.PointInObject(wpfcamCanvas_0, list_2.FirstOrDefault().LiloPointOnShape)) ? smethod_21(wpfcamCanvas_0, closeShapeTool2, list_2) : list_2.FirstOrDefault());
+					leadPoint2 = (!closeShapeTool2.PointInObject(wpfcamCanvas_0, list_2.FirstOrDefault().LiloPointOnShape)) ? smethod_21(wpfcamCanvas_0, closeShapeTool2, list_2) : list_2.FirstOrDefault();
 					if (leadPoint2 != null)
 					{
 						OpenShapeLeadPoint openShapeLeadPoint = new OpenShapeLeadPoint();
@@ -1560,7 +1552,7 @@ public partial class ESSIImportExport : Interface0
 				if (list_3.FirstOrDefault() != null)
 				{
 					LeadPoint leadPoint3 = null;
-					leadPoint3 = ((!closeShapeTool3.PointInObject(wpfcamCanvas_0, list_3.FirstOrDefault().LiloPointOnShape)) ? smethod_21(wpfcamCanvas_0, closeShapeTool3, list_3) : list_3.FirstOrDefault());
+					leadPoint3 = (!closeShapeTool3.PointInObject(wpfcamCanvas_0, list_3.FirstOrDefault().LiloPointOnShape)) ? smethod_21(wpfcamCanvas_0, closeShapeTool3, list_3) : list_3.FirstOrDefault();
 					if (leadPoint3 != null)
 					{
 						InnerCloseShapeLeadPoint innerCloseShapeLeadPoint = new InnerCloseShapeLeadPoint();
@@ -1591,8 +1583,7 @@ public partial class ESSIImportExport : Interface0
 			closeShapeTool4.CloseShapeParam.DrawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool4.CloseShapeParam.DrawingObjects);
 			if (list_4.FirstOrDefault() != null)
 			{
-				LeadPoint leadPoint4 = null;
-				leadPoint4 = ((!closeShapeTool4.PointInObject(wpfcamCanvas_0, list_4.FirstOrDefault().LiloPointOnShape)) ? smethod_21(wpfcamCanvas_0, closeShapeTool4, list_4) : list_4.FirstOrDefault());
+				LeadPoint leadPoint4 = (!closeShapeTool4.PointInObject(wpfcamCanvas_0, list_4.FirstOrDefault().LiloPointOnShape)) ? smethod_21(wpfcamCanvas_0, closeShapeTool4, list_4) : list_4.FirstOrDefault();
 				if (leadPoint4 != null)
 				{
 					OuterCloseShapeLeadPoint outerCloseShapeLeadPoint = new OuterCloseShapeLeadPoint();
@@ -1725,7 +1716,7 @@ public partial class ESSIImportExport : Interface0
 								string text2 = array[0];
 								index = text2.Length - 1;
 							}
-							CommonEnums.eArc3PDirection eArc3PDirection2 = ((text[index] == '+') ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+							CommonEnums.eArc3PDirection eArc3PDirection2 = (text[index] == '+') ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 							if (eArc3PDirection2 == CommonEnums.eArc3PDirection.kCCW)
 							{
 								unitPoint5 = list6[1];
@@ -1783,7 +1774,7 @@ public partial class ESSIImportExport : Interface0
 								string text3 = array2[0];
 								index2 = text3.Length - 1;
 							}
-							CommonEnums.eArc3PDirection eArc3PDirection3 = ((text[index2] == '+') ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+							CommonEnums.eArc3PDirection eArc3PDirection3 = (text[index2] == '+') ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 							if (eArc3PDirection3 == CommonEnums.eArc3PDirection.kCCW)
 							{
 								unitPoint9 = list7[1];
@@ -1911,12 +1902,12 @@ public partial class ESSIImportExport : Interface0
 					{
 						if (eArc3PDirection.HasValue)
 						{
-							leadPoint.CuttingDirection = ((eArc3PDirection != CommonEnums.eArc3PDirection.kCCW) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
+							leadPoint.CuttingDirection = (eArc3PDirection != CommonEnums.eArc3PDirection.kCCW) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
 						}
 					}
 					else
 					{
-						leadPoint.CuttingDirection = ((ShapeHelper.GetDirection(leadPoint.DrawObjects) != CommonEnums.eArc3PDirection.kCCW) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
+						leadPoint.CuttingDirection = (ShapeHelper.GetDirection(leadPoint.DrawObjects) != CommonEnums.eArc3PDirection.kCCW) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
 					}
 					if (essiCloseShape.OperationMode == CommonEnums.eOperationMode.OpenShape)
 					{
@@ -1989,7 +1980,7 @@ public partial class ESSIImportExport : Interface0
 							string text4 = array3[0];
 							index3 = text4.Length - 1;
 						}
-						CommonEnums.eArc3PDirection eArc3PDirection4 = ((text[index3] == '+') ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+						CommonEnums.eArc3PDirection eArc3PDirection4 = (text[index3] == '+') ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 						if (eArc3PDirection4 == CommonEnums.eArc3PDirection.kCCW)
 						{
 							unitPoint14 = list9[1];
@@ -2048,7 +2039,7 @@ public partial class ESSIImportExport : Interface0
 								string text5 = array4[0];
 								index4 = text5.Length - 1;
 							}
-							CommonEnums.eArc3PDirection eArc3PDirection5 = ((text[index4] == '+') ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+							CommonEnums.eArc3PDirection eArc3PDirection5 = (text[index4] == '+') ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 							if (eArc3PDirection5 == CommonEnums.eArc3PDirection.kCCW)
 							{
 								unitPoint18 = list10[1];
@@ -2092,7 +2083,7 @@ public partial class ESSIImportExport : Interface0
 					leadPoint.DrawObjects = new List<IDrawObject>();
 					leadPoint.DrawObjects.AddRange(list2);
 					leadPoint.LiloPointOnShape = leadPoint.LeadInPoint;
-					leadPoint = (essiCloseShape2.LeadInOutPoint = new MarkingShapeLeadPoint(leadPoint));
+					leadPoint = essiCloseShape2.LeadInOutPoint = new MarkingShapeLeadPoint(leadPoint);
 					essiCloseShape2.OperationMode = CommonEnums.eOperationMode.Marking;
 					essiCloseShape2.EssiCommandLineNos.AddRange(list4);
 					essiCloseShape2.IsLeadInPresent = false;

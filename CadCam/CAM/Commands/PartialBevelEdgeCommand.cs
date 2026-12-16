@@ -269,7 +269,7 @@ public class PartialBevelEdgeCommand : BaseCommand
 			int_1 = 0;
 			IDrawObject idrawObject_0 = SelectedEdges.Last();
 			CloseShapeTool closeShapeTool = null;
-			closeShapeTool = ((!cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any((IDrawObject drawObject2) => drawObject2.Id == idrawObject_0.Id)) ? cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault((CloseShapeTool closeShapeTool2) => closeShapeTool2.CloseShapeParam.DrawingObjects.Any((IDrawObject drawObject2) => drawObject2.Id == idrawObject_0.Id)) : cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer);
+			closeShapeTool = (!cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any((IDrawObject drawObject2) => drawObject2.Id == idrawObject_0.Id)) ? cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault((CloseShapeTool closeShapeTool2) => closeShapeTool2.CloseShapeParam.DrawingObjects.Any((IDrawObject drawObject2) => drawObject2.Id == idrawObject_0.Id)) : cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
 			if (closeShapeTool != null)
 			{
 				closeShapeCuttingSequence = closeShapeTool.CloseShapeCuttingSequence;
@@ -513,7 +513,6 @@ public class PartialBevelEdgeCommand : BaseCommand
 		}
 		if (!flag3 && (flag || flag2))
 		{
-			flag3 = true;
 			bool_3 = true;
 			drawingObject.ShapeParam.Bevel.AppliedOn = newBevel.AppliedOn;
 			drawingObject.ShapeParam.Bevel.OffsetBottomBevel = true;
@@ -608,7 +607,7 @@ public class PartialBevelEdgeCommand : BaseCommand
 			{
 				if (ShapeHelper.IsObjectsConnected(item, item2))
 				{
-					int value = 0;
+					int value;
 					if (dictionary.TryGetValue(item2, out value))
 					{
 						dictionary[item2] = value + 1;

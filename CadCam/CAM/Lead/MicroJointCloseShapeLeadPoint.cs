@@ -86,7 +86,6 @@ public class MicroJointCloseShapeLeadPoint : LeadPoint
 			DrawObjects = list;
 		}
 		List<List<IDrawObject>> list_ = MicroJointHelper.smethod_13(DrawObjects);
-		CloseShapeTool closeShapeTool3 = null;
 		newLeadPointInput_0.IsValid = method_5(this, list_, newLeadPointInput_0, bool_0, (!flag) ? ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool) : method_7(list_, bool_0), flag);
 		newLeadPointInput_0.IsAllowedToValidate = isAllowedToValidate;
 		if (!newLeadPointInput_0.IsValid.Value)
@@ -137,7 +136,6 @@ public class MicroJointCloseShapeLeadPoint : LeadPoint
 			DrawObjects = list;
 		}
 		List<List<IDrawObject>> list_ = MicroJointHelper.smethod_13(DrawObjects);
-		CloseShapeTool closeShapeTool3 = null;
 		newLeadPointManuallyInput_0.IsValid = method_5(this, list_, newLeadPointManuallyInput_0, bool_0, (!flag) ? ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool) : method_7(list_, bool_0), flag);
 		newLeadPointManuallyInput_0.IsAllowedToValidate = isAllowedToValidate;
 		if (!newLeadPointManuallyInput_0.IsValid.Value)
@@ -159,8 +157,7 @@ public class MicroJointCloseShapeLeadPoint : LeadPoint
 		IsOuterLead = !bool_0;
 		DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool_0: true);
 		List<List<IDrawObject>> list_ = MicroJointHelper.smethod_13(DrawObjects);
-		CloseShapeTool closeShapeTool2 = null;
-		closeShapeTool2 = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool);
+		CloseShapeTool closeShapeTool2 = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool);
 		updateLeadPointInput_0.IsValid = method_6(this, list_, updateLeadPointInput_0, bool_0, closeShapeTool2, bool_1: false);
 		updateLeadPointInput_0.IsAllowedToValidate = isAllowedToValidate;
 		if (!updateLeadPointInput_0.IsValid.Value)
@@ -443,7 +440,7 @@ public class MicroJointCloseShapeLeadPoint : LeadPoint
 		}
 		ToolPath toolPath = camCanvas.ToolPath;
 		int int_ = toolPath.IndexOf(this);
-		MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint = (Clone() as LeadPoint) as MicroJointCloseShapeLeadPoint;
+		MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint = Clone() as LeadPoint as MicroJointCloseShapeLeadPoint;
 		MicroJointLeadPoint leadPoint_ = microJointCloseShapeLeadPoint.MicroJointLeadPoints[childLeadPointIndex];
 		if (deleteLeadIn)
 		{

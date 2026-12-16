@@ -88,7 +88,7 @@ public partial class FrmStockSheetSelection : Window
 			{
 				num++;
 				flag = false;
-				text = ((num >= 10) ? num.ToString() : ("0" + num));
+				text = (num >= 10) ? num.ToString() : ("0" + num);
 				string value = text + "1";
 				string[] files = Directory.GetFiles(configuration_0.ExportDirectoryPath.Trim());
 				foreach (string path in files)
@@ -218,17 +218,18 @@ public partial class FrmStockSheetSelection : Window
 	private bool method_2()
 	{
 		Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMasterDataProvider().GetMachineMastersMachineNames();
-		bool bool_ = false;
-		string string_ = string.Empty;
+		bool bool_;
+		string string_;
 		if (!method_3(machineMastersMachineNames, out bool_, out string_))
 		{
 			string uIMessage = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE");
 			ShowMessage(string.Format(uIMessage, SelectedStockSheetInfo.MachineName, SelectedStockSheetInfo.MachineId), CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 			return false;
 		}
-		bool bool_2 = false;
+
 		Dictionary<int, string> materialMasterByMachineId = MaterialMasterDataProvider.GetMaterialMasterDataProvider().GetMaterialMasterByMachineId(SelectedStockSheetInfo.MachineId);
-		string string_2 = string.Empty;
+		bool bool_2;
+		string string_2;
 		if (!method_4(materialMasterByMachineId, SelectedStockSheetInfo, out bool_2, out string_2))
 		{
 			string uIMessage2 = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE4");

@@ -42,13 +42,13 @@ public class CAxisHelper
 		bool flag2 = true;
 		bool flag3 = true;
 		bool flag4 = false;
-		int num6 = ((bevelCuttingType_0 != BevelCuttingType.Top) ? 1 : 0);
+		int num6 = (bevelCuttingType_0 != BevelCuttingType.Top) ? 1 : 0;
 		if (flag)
 		{
-			num6 = ((bevelCuttingType_0 == BevelCuttingType.Top) ? 1 : 0);
+			num6 = (bevelCuttingType_0 == BevelCuttingType.Top) ? 1 : 0;
 		}
-		int num7 = (bool_2 ? 2 : 3);
-		num = ((num7 != 2) ? 0.0 : 360.0);
+		int num7 = bool_2 ? 2 : 3;
+		num = (num7 != 2) ? 0.0 : 360.0;
 		CommonEnums.eArc3PDirection eArc3PDirection = CommonEnums.eArc3PDirection.kCW;
 		list_0 = smethod_25(bool_2, list_0);
 		list_0 = smethod_26(list_0);
@@ -95,7 +95,7 @@ public class CAxisHelper
 						flag4 = false;
 						num4 = 0.0;
 						num5 = 360.0;
-						eArc3PDirection = ((eRotationDirection_0 != CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+						eArc3PDirection = (eRotationDirection_0 != CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 						break;
 					case CommonEnums.eShape.Arc:
 					{
@@ -223,7 +223,7 @@ public class CAxisHelper
 								list_0.Remove(curveTool2);
 								list2.AddRange(list4);
 								num8 = -1;
-								num = ((num7 != 2) ? 0.0 : 360.0);
+								num = (num7 != 2) ? 0.0 : 360.0;
 								if (drawObject == edge)
 								{
 									drawObject = list4.First();
@@ -242,7 +242,7 @@ public class CAxisHelper
 								list_0.Remove(arcTool2);
 								list2.AddRange(list3);
 								num8 = -1;
-								num = ((num7 != 2) ? 0.0 : 360.0);
+								num = (num7 != 2) ? 0.0 : 360.0;
 								if (drawObject == edge)
 								{
 									drawObject = list3.First();
@@ -272,7 +272,7 @@ public class CAxisHelper
 						}
 						if (flag3)
 						{
-							num = ((num7 != 2) ? 0.0 : 360.0);
+							num = (num7 != 2) ? 0.0 : 360.0;
 							List<IDrawObject> list5 = smethod_4(list_0);
 							list_0 = list5;
 							num8 = -1;
@@ -307,8 +307,8 @@ public class CAxisHelper
 		IDrawObject drawObject = list_0[0];
 		bool flag2 = false;
 		bool flag3 = false;
-		CommonEnums.eArc3PDirection eArc3PDirection_ = ((!bool_2) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-		double double_1 = (bool_2 ? 360.0 : 0.0);
+		CommonEnums.eArc3PDirection eArc3PDirection_ = (!bool_2) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
+		double double_1 = bool_2 ? 360.0 : 0.0;
 		List<IDrawObject> list2 = new List<IDrawObject>();
 		int num = 0;
 		while (true)
@@ -327,7 +327,7 @@ public class CAxisHelper
 						eArc3PDirection_2 = (edge as CurveTool).CurveParam.Direction;
 						break;
 					case CommonEnums.eShape.Line:
-						eArc3PDirection_2 = ((!bool_2) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+						eArc3PDirection_2 = (!bool_2) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 						break;
 					case CommonEnums.eShape.Arc:
 						eArc3PDirection_2 = (edge as ArcTool).ArcParam.Direction;
@@ -424,7 +424,7 @@ public class CAxisHelper
 		double num3 = 0.0;
 		double num4 = 0.0;
 		bool flag = false;
-		int num5 = ((bevelCuttingType_0 != BevelCuttingType.Top) ? 1 : 0);
+		int num5 = (bevelCuttingType_0 != BevelCuttingType.Top) ? 1 : 0;
 		if (double_1 != -1.0)
 		{
 			double_0 = double_1;
@@ -820,7 +820,7 @@ public class CAxisHelper
 		{
 			return null;
 		}
-		bool bool_3 = ((!flag || !flag2) ? true : false);
+		bool bool_3 = (!flag || !flag2) ? true : false;
 		return smethod_7(list_0, eRotationDirection_0, bool_2, flag, flag2, bool_3);
 	}
 
@@ -1485,7 +1485,7 @@ public class CAxisHelper
 		{
 			num++;
 			IDrawObject value = item.Value;
-			num2 = ((!flag || num == 0) ? item.Key : list2.IndexOf(value));
+			num2 = (!flag || num == 0) ? item.Key : list2.IndexOf(value);
 			List<IDrawObject> list6 = list2.Skip(num2).ToList();
 			list6.AddRange(list2.Take(num2));
 			list5.Clear();
@@ -1782,7 +1782,7 @@ public class CAxisHelper
 				if (drawObject2 != null)
 				{
 					int num5 = -1;
-					num5 = ((!ShapeHelper.IsObjectsConnected(drawObject2, item2, bool_0: true)) ? ShapeHelper.GetNextIndex(num4, list_1.Count) : num4);
+					num5 = (!ShapeHelper.IsObjectsConnected(drawObject2, item2, bool_0: true)) ? ShapeHelper.GetNextIndex(num4, list_1.Count) : num4;
 					if (num5 >= 0)
 					{
 						list_1.Insert(num5, item2);

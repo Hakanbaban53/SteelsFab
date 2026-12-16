@@ -32,11 +32,11 @@ public class DiameterDimensionHelper
 			break;
 		}
 		}
-		bool flag = false;
+
 		CircleTool circle = CircleTool.GetCircle(new CircleParameter(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius));
-		flag = CircleHelper.IsPointInsideCircle(circle.CircleParam, unitPoint_0);
-		LineTool lineTool = null;
+		bool flag = CircleHelper.IsPointInsideCircle(circle.CircleParam, unitPoint_0);
 		LineTool line = LineTool.GetLine(new LineParameter(curveTool.CurveParam.CenterPoint, unitPoint_0));
+		LineTool lineTool;
 		if (flag)
 		{
 			double double_ = curveTool.CurveParam.Radius - line.LineParam.Length;
@@ -51,7 +51,6 @@ public class DiameterDimensionHelper
 		}
 		LineTool arrowLine = CommonDimensionHelper.GetArrowLine(lineTool.LineParam.EndPoint, lineTool.LineParam.Angle, 0.0 - CommonDimensionHelper.ArrowAngle, 0.0 - dimensionArrowLength);
 		LineTool arrowLine2 = CommonDimensionHelper.GetArrowLine(lineTool.LineParam.EndPoint, lineTool.LineParam.Angle, CommonDimensionHelper.ArrowAngle, 0.0 - dimensionArrowLength);
-		CurveTool curveTool2 = null;
 		bool flag2 = ArcHelper.IsPointOnCurve(curveTool.CurveParam, lineTool.LineParam.EndPoint);
 		if (lineTool.LineParam.Length == 0.0)
 		{
@@ -62,10 +61,10 @@ public class DiameterDimensionHelper
 			double num = Math.Abs(curveTool.CurveParam.StartAngle - curveTool.CurveParam.EndAngle) % 360.0;
 			if (num != 0.0)
 			{
-				CommonEnums.eArc3PDirection direction = ((curveTool.CurveParam.Direction != CommonEnums.eArc3PDirection.kCCW) ? curveTool.CurveParam.Direction : CommonEnums.eArc3PDirection.kCW);
+				CommonEnums.eArc3PDirection direction = (curveTool.CurveParam.Direction != CommonEnums.eArc3PDirection.kCCW) ? curveTool.CurveParam.Direction : CommonEnums.eArc3PDirection.kCW;
 				CurveParameter curveParameter2 = new CurveParameter(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, curveTool.CurveParam.StartAngle, curveTool.CurveParam.EndAngle);
 				curveParameter2.Direction = direction;
-				curveTool2 = CurveTool.GetCurve(curveParameter2);
+				CurveTool curveTool2 = CurveTool.GetCurve(curveParameter2);
 				list.Add(curveTool2);
 			}
 		}

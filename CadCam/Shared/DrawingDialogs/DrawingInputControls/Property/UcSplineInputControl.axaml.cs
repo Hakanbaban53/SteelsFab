@@ -86,7 +86,7 @@ public partial class UcSplineInputControl : UcDrawingPropertyInputControlBase
 		InitializeComponent();
 		DialogHelper.ApplyLocalizedResources(this, "ucsplineinputcontrol");
 		ShapeType = CommonEnums.eShape.Spline;
-		CheckPoint = ((drawingObjectParameter.SplineInputParamActual.SplinePoints.Count > 0) ? drawingObjectParameter.SplineInputParamActual.Points.Count() : (-1));
+		CheckPoint = (drawingObjectParameter.SplineInputParamActual.SplinePoints.Count > 0) ? drawingObjectParameter.SplineInputParamActual.Points.Count() : (-1);
 		DataContext = this;
 	}
 

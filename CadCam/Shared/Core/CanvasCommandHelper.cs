@@ -197,7 +197,7 @@ public class CanvasCommandHelper
 		}
 		else
 		{
-			double_ = ((!(xWhole > sheetRectangle.Right)) ? (xWhole - num) : (sheetRectangle.Right - rectangleLight.Right));
+			double_ = (!(xWhole > sheetRectangle.Right)) ? (xWhole - num) : (sheetRectangle.Right - rectangleLight.Right);
 		}
 		double double_2;
 		if (yWhole < sheetRectangle.Top)
@@ -206,7 +206,7 @@ public class CanvasCommandHelper
 		}
 		else
 		{
-			double_2 = ((!(yWhole > sheetRectangle.Bottom)) ? (yWhole - num2) : (sheetRectangle.Bottom - rectangleLight.Bottom));
+			double_2 = (!(yWhole > sheetRectangle.Bottom)) ? (yWhole - num2) : (sheetRectangle.Bottom - rectangleLight.Bottom);
 		}
 		UnitPoint unitPoint = new UnitPoint(double_, double_2);
 		if (unitPoint.IsZero)
@@ -440,7 +440,7 @@ public class CanvasCommandHelper
 			}
 			else
 			{
-				double_1 = ((!(xWhole > right)) ? (xWhole - unitPoint_1.X) : (right - boundingRectangleLightCachedIncludingBevel.Right));
+				double_1 = (!(xWhole > right)) ? (xWhole - unitPoint_1.X) : (right - boundingRectangleLightCachedIncludingBevel.Right);
 			}
 			double top = rectangleLight.Top;
 			double bottom = rectangleLight.Bottom;
@@ -451,7 +451,7 @@ public class CanvasCommandHelper
 			}
 			else
 			{
-				double_2 = ((!(yWhole > bottom)) ? (yWhole - unitPoint_1.Y) : (bottom - boundingRectangleLightCachedIncludingBevel.Bottom));
+				double_2 = (!(yWhole > bottom)) ? (yWhole - unitPoint_1.Y) : (bottom - boundingRectangleLightCachedIncludingBevel.Bottom);
 			}
 			UnitPoint unitPoint = new UnitPoint(double_1, double_2);
 			if (unitPoint.IsZero)
@@ -669,7 +669,6 @@ public class CanvasCommandHelper
 			{
 				list_1.AddRange(dictionary.Keys);
 				dictionary.Clear();
-				dictionary = new Dictionary<DimensionToolV7, object>();
 			}
 		}
 		(mCanvas.DataModel.TemporaryLayer.LayerGeometry as TemporaryLayerGeometry).ImportObjects(list_2);
@@ -785,7 +784,7 @@ public class CanvasCommandHelper
 				IDrawObject value = item.Value;
 				foreach (DimensionToolV7 item2 in list)
 				{
-					DimensionToolV7 value2 = null;
+					DimensionToolV7 value2;
 					if (dictionary3.TryGetValue(item2, out value2))
 					{
 						value2.UpdateOwnerObject(item.Key, value);
@@ -807,7 +806,7 @@ public class CanvasCommandHelper
 				IDrawObject value3 = item3.Value;
 				foreach (DimensionToolV7 item4 in list2)
 				{
-					DimensionToolV7 value4 = null;
+					DimensionToolV7 value4;
 					if (dictionary3.TryGetValue(item4, out value4))
 					{
 						value4.UpdateOwnerObject(item3.Key, value3);
@@ -834,9 +833,6 @@ public class CanvasCommandHelper
 			mCanvas.DataModel.AddObjects(mCanvas.DataModel.DimensionLayer, dictionary3.Values.Cast<IDrawObject>().ToList());
 		}
 		mCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-		dictionary = new Dictionary<IDrawObject, IDrawObject>();
-		dictionary2 = new Dictionary<IDrawObject, IDrawObject>();
-		dictionary3 = new Dictionary<DimensionToolV7, DimensionToolV7>();
 	}
 
 	public bool HandleMouseDownForMoveCAMShapesExtended(List<IDrawObject> list_9, ref UnitPoint unitPoint_3, CommonEnums.eCommandType eCommandType_0, CamCanvas wpfcamCanvas_0, IPartInfo ipartInfo_1 = null)
@@ -1249,7 +1245,7 @@ public class CanvasCommandHelper
 		{
 			CAMShapeTool cAMShapeTool = list[j];
 			bool flag;
-			ManualNestingCollisionResult manualNestingCollisionResult = ((flag = cAMShapeTool.BoundingArea < closeShapeTool_0.BoundingArea) ? ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(closeShapeTool_0, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer) : ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, closeShapeTool_0));
+			ManualNestingCollisionResult manualNestingCollisionResult = (flag = cAMShapeTool.BoundingArea < closeShapeTool_0.BoundingArea) ? ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(closeShapeTool_0, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer) : ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, closeShapeTool_0);
 			switch (manualNestingCollisionResult.IntersectionResult)
 			{
 			case IntersectionDetectionHelper.IntersectionResult.IsInside:
@@ -1259,7 +1255,7 @@ public class CanvasCommandHelper
 					for (int k = 0; k < cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Count; k++)
 					{
 						CloseShapeTool closeShapeTool = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects[k];
-						ManualNestingCollisionResult manualNestingCollisionResult2 = ((flag = closeShapeTool.BoundingArea < closeShapeTool_0.BoundingArea) ? ShapeIntersectionRemovalHelper.ManualNestingInsideCloseShapeIntersects(closeShapeTool_0, closeShapeTool) : ShapeIntersectionRemovalHelper.ManualNestingInsideCloseShapeIntersects(closeShapeTool, closeShapeTool_0));
+						ManualNestingCollisionResult manualNestingCollisionResult2 = (flag = closeShapeTool.BoundingArea < closeShapeTool_0.BoundingArea) ? ShapeIntersectionRemovalHelper.ManualNestingInsideCloseShapeIntersects(closeShapeTool_0, closeShapeTool) : ShapeIntersectionRemovalHelper.ManualNestingInsideCloseShapeIntersects(closeShapeTool, closeShapeTool_0);
 						switch (manualNestingCollisionResult2.IntersectionResult)
 						{
 						case IntersectionDetectionHelper.IntersectionResult.IsInside:
@@ -1299,7 +1295,7 @@ public class CanvasCommandHelper
 		{
 			if (selectedObject.ObjectType == CommonEnums.eShape.Polygon || selectedObject.ObjectType == CommonEnums.eShape.Arc || selectedObject.ObjectType == CommonEnums.eShape.Circle)
 			{
-				sizeF_0 = ((!(sizeF_0.Height <= sizeF_0.Width)) ? new SizeF(sizeF_0.Width, sizeF_0.Width) : new SizeF(sizeF_0.Height, sizeF_0.Height));
+				sizeF_0 = (!(sizeF_0.Height <= sizeF_0.Width)) ? new SizeF(sizeF_0.Width, sizeF_0.Width) : new SizeF(sizeF_0.Height, sizeF_0.Height);
 			}
 			selectedObject.ScaleShape(sizeF_0, unitPoint_3);
 		}
@@ -1336,10 +1332,9 @@ public class CanvasCommandHelper
 
 	public void HandleRotate(double double_0, UnitPoint unitPoint_3, IEnumerable<IDrawObject> ienumerable_0)
 	{
-		bool flag = true;
 		foreach (IDrawObject item in ienumerable_0)
 		{
-			flag = true;
+			bool flag = true;
 			item.RotateShape(double_0, unitPoint_3);
 			if (mCanvas is CamCanvas && item is CAMShapeTool)
 			{
@@ -1365,10 +1360,9 @@ public class CanvasCommandHelper
 
 	public bool HandleRotateForCAM(double double_0, UnitPoint unitPoint_3)
 	{
-		bool flag = true;
 		foreach (CAMShapeTool selectedObject in mCanvas.DataModel.SelectedObjects)
 		{
-			flag = true;
+			bool flag = true;
 			selectedObject.RotateShape(double_0, unitPoint_3);
 			if (mCanvas is CamCanvas && selectedObject != null)
 			{
@@ -1408,14 +1402,14 @@ public class CanvasCommandHelper
 	{
 		RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_9);
 		PointF location = boundingRectangle.Location;
-		double double_ = ((eFlipType_0 == CommonEnums.eFlipType.XFlip) ? LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + boundingRectangle.Width, location.Y)).X : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + boundingRectangle.Height)).Y);
+		double double_ = (eFlipType_0 == CommonEnums.eFlipType.XFlip) ? LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + boundingRectangle.Width, location.Y)).X : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + boundingRectangle.Height)).Y;
 		MirrorHelper.MirrorDrawingObjects(double_, list_9, eFlipType_0);
 	}
 
 	public static void HandleFlipForCAD(List<IDrawObject> list_9, CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
 	{
 		PointF location = rectangleF_0.Location;
-		double double_ = ((eFlipType_0 == CommonEnums.eFlipType.XFlip) ? LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + rectangleF_0.Width, location.Y)).X : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + rectangleF_0.Height)).Y);
+		double double_ = (eFlipType_0 == CommonEnums.eFlipType.XFlip) ? LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + rectangleF_0.Width, location.Y)).X : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + rectangleF_0.Height)).Y;
 		MirrorHelper.MirrorDrawingObjects(double_, list_9, eFlipType_0);
 	}
 
@@ -1444,7 +1438,7 @@ public class CanvasCommandHelper
 		});
 		RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_9.Where((IDrawObject idrawObject_0) => idrawObject_0 is CAMShapeTool).ToList());
 		UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle);
-		double double_ = (DimensionUpdateHelper.AxisForFlip = ((eFlipType_0 == CommonEnums.eFlipType.XFlip) ? unitPoint.X : unitPoint.Y));
+		double double_ = DimensionUpdateHelper.AxisForFlip = (eFlipType_0 == CommonEnums.eFlipType.XFlip) ? unitPoint.X : unitPoint.Y;
 		foreach (IDrawObject item in list_9)
 		{
 			if (item.ObjectType == CommonEnums.eShape.CAMShape)
@@ -1466,8 +1460,7 @@ public class CanvasCommandHelper
 			rectangleF_ = RectangleF.Union(rectangleF_, list_9[i].GetBoundingRectWOThreshold());
 		}
 		PointF location = rectangleF_.Location;
-		double num = 0.0;
-		num = ((eFlipType_0 != CommonEnums.eFlipType.XFlip) ? LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + rectangleF_.Height)).Y : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + rectangleF_.Width, location.Y)).X);
+		double num = eFlipType_0 != CommonEnums.eFlipType.XFlip ? LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + rectangleF_.Height)).Y : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + rectangleF_.Width, location.Y)).X;
 		foreach (CAMShapeTool item in list_9)
 		{
 			MirrorHelper.MirrorCamShape(num, eFlipType_0, item);
@@ -1648,30 +1641,24 @@ public class CanvasCommandHelper
 
 	public static IntersectionDetectionHelper.IntersectionResult CheckIntersection(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, CloseShapeTool closeShapeTool_2, CloseShapeTool closeShapeTool_3, bool bool_1, bool bool_2, bool bool_3, bool bool_4)
 	{
-		IntersectionDetectionHelper.IntersectionResult intersectionResult = IntersectionDetectionHelper.IntersectionResult.NoIntersection;
-		bool flag = false;
-		bool flag2 = false;
+		IntersectionDetectionHelper.IntersectionResult intersectionResult;
+		bool flag;
+		bool flag2;
 		if (bool_1)
 		{
 			if (bool_3)
 			{
 				flag = true;
-				flag2 = true;
 				intersectionResult = smethod_8(closeShapeTool_1, closeShapeTool_3, bool_1: true, bool_2: true);
 				if (intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 				{
-					flag2 = false;
 					intersectionResult = smethod_8(closeShapeTool_1, closeShapeTool_2, flag, bool_2: false);
 				}
 				if (intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 				{
-					flag = false;
-					flag2 = true;
 					intersectionResult = smethod_8(closeShapeTool_0, closeShapeTool_3, bool_1: false, bool_2: true);
 					if (intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 					{
-						flag = false;
-						flag2 = false;
 						intersectionResult = smethod_8(closeShapeTool_0, closeShapeTool_2, bool_1: false, bool_2: false);
 					}
 				}
@@ -1681,21 +1668,17 @@ public class CanvasCommandHelper
 				flag2 = false;
 				if (bool_4)
 				{
-					flag = true;
 					intersectionResult = smethod_8(closeShapeTool_1, closeShapeTool_3, bool_1: true, flag2);
 					if (intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 					{
-						flag = false;
 						intersectionResult = smethod_8(closeShapeTool_0, closeShapeTool_3, bool_1: false, flag2);
 					}
 				}
 				else
 				{
-					flag = true;
 					IntersectionDetectionHelper.IntersectionResult intersectionResult2 = smethod_8(closeShapeTool_1, closeShapeTool_2, bool_1: true, flag2);
-					flag = false;
 					IntersectionDetectionHelper.IntersectionResult intersectionResult3 = smethod_8(closeShapeTool_0, closeShapeTool_2, bool_1: false, flag2);
-					intersectionResult = ((intersectionResult2 != IntersectionDetectionHelper.IntersectionResult.NoIntersection || intersectionResult3 != IntersectionDetectionHelper.IntersectionResult.NoIntersection) ? ((intersectionResult2 != IntersectionDetectionHelper.IntersectionResult.IsInside || intersectionResult3 != IntersectionDetectionHelper.IntersectionResult.IsInside) ? IntersectionDetectionHelper.IntersectionResult.Intersection : IntersectionDetectionHelper.IntersectionResult.IsInside) : IntersectionDetectionHelper.IntersectionResult.NoIntersection);
+					intersectionResult = (intersectionResult2 != IntersectionDetectionHelper.IntersectionResult.NoIntersection || intersectionResult3 != IntersectionDetectionHelper.IntersectionResult.NoIntersection) ? ((intersectionResult2 != IntersectionDetectionHelper.IntersectionResult.IsInside || intersectionResult3 != IntersectionDetectionHelper.IntersectionResult.IsInside) ? IntersectionDetectionHelper.IntersectionResult.Intersection : IntersectionDetectionHelper.IntersectionResult.IsInside) : IntersectionDetectionHelper.IntersectionResult.NoIntersection;
 				}
 			}
 		}
@@ -1706,34 +1689,30 @@ public class CanvasCommandHelper
 			{
 				if (bool_3)
 				{
-					flag2 = true;
 					intersectionResult = smethod_8(closeShapeTool_1, closeShapeTool_3, flag, bool_2: true);
 					if (intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 					{
-						flag2 = false;
 						intersectionResult = smethod_8(closeShapeTool_1, closeShapeTool_2, flag, bool_2: false);
 					}
 				}
 				else
 				{
 					flag2 = false;
-					intersectionResult = ((!bool_4) ? smethod_8(closeShapeTool_1, closeShapeTool_2, flag, flag2) : smethod_8(closeShapeTool_1, closeShapeTool_3, flag, flag2));
+					intersectionResult = (!bool_4) ? smethod_8(closeShapeTool_1, closeShapeTool_2, flag, flag2) : smethod_8(closeShapeTool_1, closeShapeTool_3, flag, flag2);
 				}
 			}
 			else if (bool_3)
 			{
-				flag2 = true;
 				intersectionResult = smethod_8(closeShapeTool_0, closeShapeTool_3, flag, bool_2: true);
 				if (intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 				{
-					flag2 = false;
 					intersectionResult = smethod_8(closeShapeTool_0, closeShapeTool_2, flag, bool_2: false);
 				}
 			}
 			else
 			{
 				flag2 = false;
-				intersectionResult = ((!bool_4) ? smethod_8(closeShapeTool_0, closeShapeTool_2, flag, flag2) : smethod_8(closeShapeTool_0, closeShapeTool_3, flag, flag2));
+				intersectionResult = (!bool_4) ? smethod_8(closeShapeTool_0, closeShapeTool_2, flag, flag2) : smethod_8(closeShapeTool_0, closeShapeTool_3, flag, flag2);
 			}
 		}
 		return intersectionResult;
@@ -1742,7 +1721,7 @@ public class CanvasCommandHelper
 	private static IntersectionDetectionHelper.IntersectionResult smethod_8(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, bool bool_1, bool bool_2)
 	{
 		bool flag;
-		ManualNestingCollisionResult manualNestingCollisionResult = ((flag = closeShapeTool_1.BoundingArea < closeShapeTool_0.BoundingArea) ? ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_0, closeShapeTool_1, bool_1, bool_2) : ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_0, bool_2, bool_1));
+		ManualNestingCollisionResult manualNestingCollisionResult = (flag = closeShapeTool_1.BoundingArea < closeShapeTool_0.BoundingArea) ? ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_0, closeShapeTool_1, bool_1, bool_2) : ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_0, bool_2, bool_1);
 		switch (manualNestingCollisionResult.IntersectionResult)
 		{
 		default:
@@ -1809,8 +1788,8 @@ public class CanvasCommandHelper
 				break;
 			}
 		}
-		double num = ((unitPoint_3.XWhole < 0.001) ? 0.0 : unitPoint_3.XWhole);
-		double num2 = ((unitPoint_3.YWhole < 0.001) ? 0.0 : unitPoint_3.YWhole);
+		double num = (unitPoint_3.XWhole < 0.001) ? 0.0 : unitPoint_3.XWhole;
+		double num2 = (unitPoint_3.YWhole < 0.001) ? 0.0 : unitPoint_3.YWhole;
 		while (flag)
 		{
 			unitPoint_3 += new UnitPoint(num, num2);
@@ -1915,8 +1894,8 @@ public class CanvasCommandHelper
 			}
 		}
 		result += unitPoint_3;
-		double num = ((Math.Abs(unitPoint_3.X.RoundToThreePrecision()) < 0.001) ? 0.0 : unitPoint_3.X);
-		double num2 = ((Math.Abs(unitPoint_3.Y.RoundToThreePrecision()) < 0.001) ? 0.0 : unitPoint_3.Y);
+		double num = (Math.Abs(unitPoint_3.X.RoundToThreePrecision()) < 0.001) ? 0.0 : unitPoint_3.X;
+		double num2 = (Math.Abs(unitPoint_3.Y.RoundToThreePrecision()) < 0.001) ? 0.0 : unitPoint_3.Y;
 		while (flag && (num != 0.0 || num2 != 0.0))
 		{
 			unitPoint_3 += new UnitPoint(num, num2);

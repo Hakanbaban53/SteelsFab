@@ -156,7 +156,7 @@ public class LeadSelectionHelper
 		IDrawObject idrawObject_ = null;
 		CAMShapeTool camShape = selectedLeadPoint_0.LeadPoint.CamShape;
 		BevelCuttingType bevelCuttingType_ = BevelCuttingType.Side;
-		IDrawObject drawObject = null;
+		IDrawObject drawObject;
 		if (selectedLeadPoint_0.LeadPoint is BevelCloseShapeLeadPoint)
 		{
 			bevelCuttingType_ = selectedLeadPoint_0.Type;
@@ -838,7 +838,7 @@ public class LeadSelectionHelper
 
 	private static SelectedLeadPoint smethod_12(ToolPath toolPath_0, BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, BevelLeadPoint bevelLeadPoint_0, int int_0)
 	{
-		BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = (bevelCloseShapeLeadPoint_0.Clone() as LeadPoint) as BevelCloseShapeLeadPoint;
+		BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = bevelCloseShapeLeadPoint_0.Clone() as LeadPoint as BevelCloseShapeLeadPoint;
 		SelectedLeadPoint selectedLeadPoint = new SelectedLeadPoint();
 		selectedLeadPoint.OriginalLeadPoint = bevelCloseShapeLeadPoint_0;
 		selectedLeadPoint.OriginalChildLeadPoint = bevelLeadPoint_0;
@@ -855,7 +855,7 @@ public class LeadSelectionHelper
 
 	private static SelectedLeadPoint smethod_13(ToolPath toolPath_0, BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, BevelLeadPoint bevelLeadPoint_0, int int_0)
 	{
-		BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = (bevelCloseShapeLeadPoint_0.Clone() as LeadPoint) as BevelCloseShapeLeadPoint;
+		BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = bevelCloseShapeLeadPoint_0.Clone() as LeadPoint as BevelCloseShapeLeadPoint;
 		_ = bevelLeadPoint_0.OriginalDrawObject;
 		SelectedLeadPoint selectedLeadPoint = new SelectedLeadPoint();
 		selectedLeadPoint.OriginalLeadPoint = bevelCloseShapeLeadPoint_0;
@@ -919,7 +919,7 @@ public class LeadSelectionHelper
 
 	private static SelectedLeadPoint smethod_16(ToolPath toolPath_0, LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_0, LastCutEdgeLeadPoint lastCutEdgeLeadPoint_0, int int_0)
 	{
-		LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint = (lastCutCloseShapeLeadPoint_0.Clone() as LeadPoint) as LastCutCloseShapeLeadPoint;
+		LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint = lastCutCloseShapeLeadPoint_0.Clone() as LeadPoint as LastCutCloseShapeLeadPoint;
 		SelectedLeadPoint selectedLeadPoint = new SelectedLeadPoint();
 		selectedLeadPoint.OriginalLeadPoint = lastCutCloseShapeLeadPoint_0;
 		selectedLeadPoint.OriginalChildLeadPoint = lastCutEdgeLeadPoint_0;
@@ -936,7 +936,7 @@ public class LeadSelectionHelper
 
 	private static SelectedLeadPoint smethod_17(ToolPath toolPath_0, LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_0, LastCutEdgeLeadPoint lastCutEdgeLeadPoint_0, int int_0)
 	{
-		LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint = (lastCutCloseShapeLeadPoint_0.Clone() as LeadPoint) as LastCutCloseShapeLeadPoint;
+		LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint = lastCutCloseShapeLeadPoint_0.Clone() as LeadPoint as LastCutCloseShapeLeadPoint;
 		_ = lastCutEdgeLeadPoint_0.OriginalDrawObject;
 		SelectedLeadPoint selectedLeadPoint = new SelectedLeadPoint();
 		selectedLeadPoint.OriginalLeadPoint = lastCutCloseShapeLeadPoint_0;
@@ -1004,7 +1004,7 @@ public class LeadSelectionHelper
 
 	private static SelectedLeadPoint smethod_20(ToolPath toolPath_0, MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, MicroJointLeadPoint microJointLeadPoint_0, int int_0)
 	{
-		MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint = (microJointCloseShapeLeadPoint_0.Clone() as LeadPoint) as MicroJointCloseShapeLeadPoint;
+		MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint = microJointCloseShapeLeadPoint_0.Clone() as LeadPoint as MicroJointCloseShapeLeadPoint;
 		SelectedLeadPoint selectedLeadPoint = new SelectedLeadPoint();
 		selectedLeadPoint.OriginalLeadPoint = microJointCloseShapeLeadPoint_0;
 		selectedLeadPoint.OriginalChildLeadPoint = microJointLeadPoint_0;
@@ -1021,7 +1021,7 @@ public class LeadSelectionHelper
 
 	private static SelectedLeadPoint smethod_21(ToolPath toolPath_0, MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, MicroJointLeadPoint microJointLeadPoint_0, int int_0)
 	{
-		MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint = (microJointCloseShapeLeadPoint_0.Clone() as LeadPoint) as MicroJointCloseShapeLeadPoint;
+		MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint = microJointCloseShapeLeadPoint_0.Clone() as LeadPoint as MicroJointCloseShapeLeadPoint;
 		_ = microJointLeadPoint_0.OriginalDrawObject;
 		SelectedLeadPoint selectedLeadPoint = new SelectedLeadPoint();
 		selectedLeadPoint.OriginalLeadPoint = microJointCloseShapeLeadPoint_0;
@@ -1091,7 +1091,7 @@ public class LeadSelectionHelper
 
 	private static SelectedLeadPoint smethod_24(ToolPath toolPath_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint_0, int int_0)
 	{
-		AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint = (autoOrderedCommonCutCloseShapeLeadPoint_0.Clone() as LeadPoint) as AutoOrderedCommonCutCloseShapeLeadPoint;
+		AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint = autoOrderedCommonCutCloseShapeLeadPoint_0.Clone() as LeadPoint as AutoOrderedCommonCutCloseShapeLeadPoint;
 		SelectedLeadPoint selectedLeadPoint = new SelectedLeadPoint();
 		selectedLeadPoint.OriginalLeadPoint = autoOrderedCommonCutCloseShapeLeadPoint_0;
 		selectedLeadPoint.OriginalChildLeadPoint = autoOrderedCommonCutLeadPoint_0;
@@ -1108,7 +1108,7 @@ public class LeadSelectionHelper
 
 	private static SelectedLeadPoint smethod_25(ToolPath toolPath_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint_0, int int_0)
 	{
-		AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint = (autoOrderedCommonCutCloseShapeLeadPoint_0.Clone() as LeadPoint) as AutoOrderedCommonCutCloseShapeLeadPoint;
+		AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint = autoOrderedCommonCutCloseShapeLeadPoint_0.Clone() as LeadPoint as AutoOrderedCommonCutCloseShapeLeadPoint;
 		_ = autoOrderedCommonCutLeadPoint_0.OriginalDrawObject;
 		SelectedLeadPoint selectedLeadPoint = new SelectedLeadPoint();
 		selectedLeadPoint.OriginalLeadPoint = autoOrderedCommonCutCloseShapeLeadPoint_0;
@@ -1177,7 +1177,7 @@ public class LeadSelectionHelper
 
 	private static SelectedLeadPoint smethod_28(ToolPath toolPath_0, CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint_0, CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint_0, int int_0)
 	{
-		CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint = (cutEdgeNotCutEdgeCloseShapeLeadPoint_0.Clone() as LeadPoint) as CutEdgeNotCutEdgeCloseShapeLeadPoint;
+		CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint_0.Clone() as LeadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint;
 		SelectedLeadPoint selectedLeadPoint = new SelectedLeadPoint();
 		selectedLeadPoint.OriginalLeadPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint_0;
 		selectedLeadPoint.OriginalChildLeadPoint = cutEdgeNotCutEdgeLeadPoint_0;
@@ -1194,7 +1194,7 @@ public class LeadSelectionHelper
 
 	private static SelectedLeadPoint smethod_29(ToolPath toolPath_0, CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint_0, CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint_0, int int_0)
 	{
-		CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint = (cutEdgeNotCutEdgeCloseShapeLeadPoint_0.Clone() as LeadPoint) as CutEdgeNotCutEdgeCloseShapeLeadPoint;
+		CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint_0.Clone() as LeadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint;
 		_ = cutEdgeNotCutEdgeLeadPoint_0.OriginalDrawObject;
 		SelectedLeadPoint selectedLeadPoint = new SelectedLeadPoint();
 		selectedLeadPoint.OriginalLeadPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint_0;

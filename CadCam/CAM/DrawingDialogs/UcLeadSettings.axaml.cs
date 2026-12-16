@@ -530,7 +530,7 @@ public partial class UcLeadSettings : UserControl
 		LeadValues leadSettingsFromFormulas = ReadLeadFormulaValues();
 		if (leadSettingsFromFormulas != null)
 		{
-			int num = ((configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 1 : 3);
+			int num = (configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 1 : 3;
 			txtDefaultOuterLeadInLineAngle.Text = leadSettingsFromFormulas.OuterLeadInAngle.Round(num).ToString();
 			txtDefaultOuterLeadInLineLength.Text = leadSettingsFromFormulas.OuterLeadInLength.Round(num).ToString();
 			txtDefaultOuterLeadInArcRadius.Text = leadSettingsFromFormulas.OuterLeadInArcRadius.Round(num).ToString();

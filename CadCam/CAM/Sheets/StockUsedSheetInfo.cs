@@ -152,7 +152,7 @@ public class StockUsedSheetInfo : StockSheetInfo, ICloneable
 			return weight;
 		}
 		MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.GetMaterialMasterDataProvider();
-		double num = ((MeasurementUnit != CommonEnums.eMeasurementUnit.INCH) ? materialMasterDataProvider.GetMaterialDensityMm(MaterialId) : materialMasterDataProvider.GetMaterialDensityInch(MaterialId));
+		double num = (MeasurementUnit != CommonEnums.eMeasurementUnit.INCH) ? materialMasterDataProvider.GetMaterialDensityMm(MaterialId) : materialMasterDataProvider.GetMaterialDensityInch(MaterialId);
 		List<IDrawObject> list = ((IEnumerable<IDrawObject>)UsedPortionInfo.UsedSheetPoints.Select((List<UnitPoint> list_1) => PolyLineTool.GetPolyLine(new PolyLineParameter(list_1.ToArray())))).ToList();
 		List<IDrawObject> list2 = new List<IDrawObject>();
 		foreach (IDrawObject item in list)

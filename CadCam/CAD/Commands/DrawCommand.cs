@@ -320,7 +320,7 @@ public class DrawCommand : BaseCommand
 		else
 		{
 			string text2 = string.Format("{0} {1}", CurrentCanvas.GetStatusBarMessage("TEMPORARY_TRACKING_STATUS"), CurrentCanvas.GetStatusBarMessage("OFF"));
-			text = (string.IsNullOrEmpty(text) ? text2 : $"{text} | {text2}");
+			text = string.IsNullOrEmpty(text) ? text2 : $"{text} | {text2}";
 		}
 		CurrentCanvas.SetStatusBarMessage(string_, text);
 	}
@@ -485,10 +485,10 @@ public class DrawCommand : BaseCommand
 				{
 				case 1:
 				case 2:
-					unitPoint_2 = ((!arcParam.StartPoint.IsNaN) ? arcParam.StartPoint : MousePoint);
+					unitPoint_2 = (!arcParam.StartPoint.IsNaN) ? arcParam.StartPoint : MousePoint;
 					break;
 				case 3:
-					unitPoint_2 = ((!arcParam.EndPoint.IsNaN) ? arcParam.EndPoint : MousePoint);
+					unitPoint_2 = (!arcParam.EndPoint.IsNaN) ? arcParam.EndPoint : MousePoint;
 					break;
 				}
 			}

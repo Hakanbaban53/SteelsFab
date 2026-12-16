@@ -139,11 +139,10 @@ public class Meet : IShapeMovement, IRevertConnectionType
 		IDrawObject drawObject = list_0.First().Clone();
 		IDrawObject drawObject2 = list_0.Last().Clone();
 		IDrawObject drawObject3 = list_0.First();
-		IDrawObject idrawObject_ = ((list_0.Count == 1) ? drawObject3 : list_0.Last());
-		bool flag = false;
-		bool flag2 = false;
+		IDrawObject idrawObject_ = (list_0.Count == 1) ? drawObject3 : list_0.Last();
 		UnitPoint unitPoint_ = UnitPoint.Null;
 		UnitPoint unitPoint_2 = UnitPoint.Null;
+		bool flag;
 		if (!(flag = ShapeHelper.IsObjectsConnected(lineTool_0, drawObject3)))
 		{
 			flag = ShapeHelper.IsObjectsConnected(lineTool_0, idrawObject_);
@@ -153,6 +152,8 @@ public class Meet : IShapeMovement, IRevertConnectionType
 		{
 			unitPoint_ = ShapeHelper.GetConnectionPoint(lineTool_0, drawObject3);
 		}
+
+		bool flag2;
 		if (!(flag2 = ShapeHelper.IsObjectsConnected(lineTool_1, drawObject3)))
 		{
 			flag2 = ShapeHelper.IsObjectsConnected(lineTool_1, idrawObject_);

@@ -74,8 +74,9 @@ public class ContourHelper
 				list.Add(item);
 			}
 		}
-		bool flag = false;
+
 		int num = list.Count - 1;
+		bool flag;
 		for (int i = 0; i <= num; i++)
 		{
 			flag = false;
@@ -138,10 +139,6 @@ public class ContourHelper
 
 	public static CorrectContourResult RunCorrectContours(double double_0, List<ObjectForCorrectContour> list_0)
 	{
-		ObjectForCorrectContour objectForCorrectContour = null;
-		ObjectForCorrectContour objectForCorrectContour2 = null;
-		int num = -1;
-		double num2 = 0.0;
 		List<MeetShapesPair> list = new List<MeetShapesPair>();
 		Dictionary<int, int> dictionary = new Dictionary<int, int>();
 		int num3 = 0;
@@ -151,16 +148,17 @@ public class ContourHelper
 			{
 				if (!dictionary.ContainsKey(num3))
 				{
-					objectForCorrectContour = list_0[num3];
-					num2 = double.MinValue;
-					num = -1;
+					ObjectForCorrectContour objectForCorrectContour = list_0[num3];
+					double num2 = double.MinValue;
+					int num = -1;
 					for (int i = 0; i < list_0.Count; i++)
 					{
 						if (num3 == i || dictionary.ContainsKey(i))
 						{
 							continue;
 						}
-						objectForCorrectContour2 = list_0[i];
+
+						ObjectForCorrectContour objectForCorrectContour2 = list_0[i];
 						if (UnitPoint.IsConnected(objectForCorrectContour.Point, objectForCorrectContour2.Point, double_0))
 						{
 							double num4 = PointHelper.Distance(objectForCorrectContour.Point, objectForCorrectContour2.Point);
@@ -215,13 +213,14 @@ public class ContourHelper
 		{
 			return CorrectContourResult.Failure;
 		}
-		ObjectForCorrectContour objectForCorrectContour = null;
-		ObjectForCorrectContour objectForCorrectContour2 = null;
-		IDrawObject drawObject = null;
+
 		List<MeetShapesPair> list = new List<MeetShapesPair>();
 		int num = list_0.Count - 1;
 		bool bool_1 = false;
 		bool bool_2 = false;
+		ObjectForCorrectContour objectForCorrectContour;
+		ObjectForCorrectContour objectForCorrectContour2;
+		IDrawObject drawObject;
 		if (bool_0)
 		{
 			for (int i = 0; i < num; i++)
@@ -336,13 +335,14 @@ public class ContourHelper
 		{
 			return CorrectContourResult.Failure;
 		}
-		ObjectForCorrectContour objectForCorrectContour = null;
-		ObjectForCorrectContour objectForCorrectContour2 = null;
-		IDrawObject drawObject = null;
+
 		List<MeetShapesPair> list = new List<MeetShapesPair>();
 		int num = list_0.Count - 1;
 		bool bool_1 = false;
 		bool bool_2 = false;
+		ObjectForCorrectContour objectForCorrectContour;
+		ObjectForCorrectContour objectForCorrectContour2;
+		IDrawObject drawObject;
 		if (bool_0)
 		{
 			for (int i = 0; i < num; i++)
@@ -441,8 +441,8 @@ public class ContourHelper
 		{
 			if (!RunMeetShape(item.First, item.Second))
 			{
-				UnitPoint unitPoint = (item.First.ChangeStartPoint ? item.First.Shape.ShapeParam.Points[0] : item.First.Shape.ShapeParam.Points[item.First.Shape.ShapeParam.Points.Length - 1]);
-				UnitPoint unitPoint2 = (item.Second.ChangeStartPoint ? item.Second.Shape.ShapeParam.Points[0] : item.Second.Shape.ShapeParam.Points[item.Second.Shape.ShapeParam.Points.Length - 1]);
+				UnitPoint unitPoint = item.First.ChangeStartPoint ? item.First.Shape.ShapeParam.Points[0] : item.First.Shape.ShapeParam.Points[item.First.Shape.ShapeParam.Points.Length - 1];
+				UnitPoint unitPoint2 = item.Second.ChangeStartPoint ? item.Second.Shape.ShapeParam.Points[0] : item.Second.Shape.ShapeParam.Points[item.Second.Shape.ShapeParam.Points.Length - 1];
 				double num4 = PointHelper.Distance(unitPoint, unitPoint2);
 				UnitPoint c = LineHelper.LineMidpoint(unitPoint, unitPoint2);
 				ArcParameter arcParameter = new ArcParameter(c, num4 / 2.0);
@@ -577,10 +577,10 @@ public class ContourHelper
 				return false;
 			}
 		}
-		UnitPoint unitPoint_ = (objectForCorrectContour_0.ChangeStartPoint ? objectForCorrectContour_0.StartPoint : objectForCorrectContour_0.EndPoint);
+		UnitPoint unitPoint_ = objectForCorrectContour_0.ChangeStartPoint ? objectForCorrectContour_0.StartPoint : objectForCorrectContour_0.EndPoint;
 		double num2 = PointHelper.Distance(unitPoint_, unitPoint);
 		double num3 = PointHelper.Distance(unitPoint_, unitPoint2);
-		unitPoint_ = ((!(num2 < num3)) ? unitPoint2 : unitPoint);
+		unitPoint_ = (!(num2 < num3)) ? unitPoint2 : unitPoint;
 		if (objectForCorrectContour_0.ChangeStartPoint)
 		{
 			arcParameter.StartPoint = unitPoint_;
@@ -635,12 +635,12 @@ public class ContourHelper
 			break;
 		case 2:
 		{
-			UnitPoint unitPoint_ = (objectForCorrectContour_0.ChangeStartPoint ? objectForCorrectContour_0.StartPoint : objectForCorrectContour_0.EndPoint);
+			UnitPoint unitPoint_ = objectForCorrectContour_0.ChangeStartPoint ? objectForCorrectContour_0.StartPoint : objectForCorrectContour_0.EndPoint;
 			UnitPoint unitPoint = new UnitPoint(double_, double_2);
 			UnitPoint unitPoint2 = new UnitPoint(double_3, double_4);
 			double num = PointHelper.Distance(unitPoint, unitPoint_);
 			double num2 = PointHelper.Distance(unitPoint2, unitPoint_);
-			unitPoint_ = ((!(num < num2)) ? unitPoint2 : unitPoint);
+			unitPoint_ = (!(num < num2)) ? unitPoint2 : unitPoint;
 			if (objectForCorrectContour_0.ChangeStartPoint)
 			{
 				lineParameter.StartPoint = unitPoint_;
@@ -669,7 +669,7 @@ public class ContourHelper
 		PolyLineParameter polyLineParameter = objectForCorrectContour_0.Shape.ShapeParam as PolyLineParameter;
 		ArcParameter arcParameter = objectForCorrectContour_1.Shape.ShapeParam as ArcParameter;
 		UnitPoint[] points = polyLineParameter.Points;
-		LineParameter lineParameter = ((!objectForCorrectContour_0.ChangeStartPoint) ? new LineParameter(polyLineParameter.Points[polyLineParameter.Points.Length - 2], polyLineParameter.Points[polyLineParameter.Points.Length - 1]) : new LineParameter(polyLineParameter.Points[1], polyLineParameter.Points[0]));
+		LineParameter lineParameter = (!objectForCorrectContour_0.ChangeStartPoint) ? new LineParameter(polyLineParameter.Points[polyLineParameter.Points.Length - 2], polyLineParameter.Points[polyLineParameter.Points.Length - 1]) : new LineParameter(polyLineParameter.Points[1], polyLineParameter.Points[0]);
 		double double_ = 0.0;
 		double double_2 = 0.0;
 		double double_3 = 0.0;
@@ -702,12 +702,12 @@ public class ContourHelper
 			break;
 		case 2:
 		{
-			UnitPoint unitPoint_ = (objectForCorrectContour_0.ChangeStartPoint ? lineParameter.StartPoint : lineParameter.EndPoint);
+			UnitPoint unitPoint_ = objectForCorrectContour_0.ChangeStartPoint ? lineParameter.StartPoint : lineParameter.EndPoint;
 			UnitPoint unitPoint = new UnitPoint(double_, double_2);
 			UnitPoint unitPoint2 = new UnitPoint(double_3, double_4);
 			double num = PointHelper.Distance(unitPoint, unitPoint_);
 			double num2 = PointHelper.Distance(unitPoint2, unitPoint_);
-			unitPoint_ = ((!(num < num2)) ? unitPoint2 : unitPoint);
+			unitPoint_ = (!(num < num2)) ? unitPoint2 : unitPoint;
 			if (objectForCorrectContour_0.ChangeStartPoint)
 			{
 				points[0] = unitPoint_;
@@ -736,8 +736,8 @@ public class ContourHelper
 	{
 		LineParameter lineParameter = objectForCorrectContour_0.Shape.ShapeParam as LineParameter;
 		LineParameter lineParameter2 = objectForCorrectContour_1.Shape.ShapeParam as LineParameter;
-		LineParameter lineParameter3 = ((!objectForCorrectContour_0.ChangeStartPoint) ? new LineParameter(lineParameter.StartPoint, lineParameter.EndPoint) : new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint));
-		LineParameter lineParameter4 = ((!objectForCorrectContour_1.ChangeStartPoint) ? new LineParameter(lineParameter2.StartPoint, lineParameter2.EndPoint) : new LineParameter(lineParameter2.EndPoint, lineParameter2.StartPoint));
+		LineParameter lineParameter3 = (!objectForCorrectContour_0.ChangeStartPoint) ? new LineParameter(lineParameter.StartPoint, lineParameter.EndPoint) : new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint);
+		LineParameter lineParameter4 = (!objectForCorrectContour_1.ChangeStartPoint) ? new LineParameter(lineParameter2.StartPoint, lineParameter2.EndPoint) : new LineParameter(lineParameter2.EndPoint, lineParameter2.StartPoint);
 		UnitPoint unitPoint_ = new UnitPoint(lineParameter3.StartPoint);
 		UnitPoint unitPoint_2 = new UnitPoint(lineParameter3.EndPoint);
 		UnitPoint unitPoint_3 = new UnitPoint(lineParameter4.StartPoint);
@@ -780,11 +780,11 @@ public class ContourHelper
 	public static bool MeetPolyLineToPolyLine(ObjectForCorrectContour objectForCorrectContour_0, ObjectForCorrectContour objectForCorrectContour_1)
 	{
 		PolyLineParameter polyLineParameter = objectForCorrectContour_0.Shape.ShapeParam as PolyLineParameter;
-		LineParameter lineParameter = ((!objectForCorrectContour_0.ChangeStartPoint) ? new LineParameter(polyLineParameter.Points[polyLineParameter.Points.Length - 1], polyLineParameter.Points[polyLineParameter.Points.Length - 2]) : new LineParameter(polyLineParameter.Points[0], polyLineParameter.Points[1]));
+		LineParameter lineParameter = (!objectForCorrectContour_0.ChangeStartPoint) ? new LineParameter(polyLineParameter.Points[polyLineParameter.Points.Length - 1], polyLineParameter.Points[polyLineParameter.Points.Length - 2]) : new LineParameter(polyLineParameter.Points[0], polyLineParameter.Points[1]);
 		PolyLineParameter polyLineParameter2 = objectForCorrectContour_1.Shape.ShapeParam as PolyLineParameter;
-		LineParameter lineParameter2 = ((!objectForCorrectContour_1.ChangeStartPoint) ? new LineParameter(polyLineParameter2.Points[polyLineParameter2.Points.Length - 1], polyLineParameter2.Points[polyLineParameter2.Points.Length - 2]) : new LineParameter(polyLineParameter2.Points[0], polyLineParameter2.Points[1]));
-		LineParameter lineParameter3 = ((!objectForCorrectContour_0.ChangeStartPoint) ? new LineParameter(lineParameter.StartPoint, lineParameter.EndPoint) : new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint));
-		LineParameter lineParameter4 = ((!objectForCorrectContour_1.ChangeStartPoint) ? new LineParameter(lineParameter2.StartPoint, lineParameter2.EndPoint) : new LineParameter(lineParameter2.EndPoint, lineParameter2.StartPoint));
+		LineParameter lineParameter2 = (!objectForCorrectContour_1.ChangeStartPoint) ? new LineParameter(polyLineParameter2.Points[polyLineParameter2.Points.Length - 1], polyLineParameter2.Points[polyLineParameter2.Points.Length - 2]) : new LineParameter(polyLineParameter2.Points[0], polyLineParameter2.Points[1]);
+		LineParameter lineParameter3 = (!objectForCorrectContour_0.ChangeStartPoint) ? new LineParameter(lineParameter.StartPoint, lineParameter.EndPoint) : new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint);
+		LineParameter lineParameter4 = (!objectForCorrectContour_1.ChangeStartPoint) ? new LineParameter(lineParameter2.StartPoint, lineParameter2.EndPoint) : new LineParameter(lineParameter2.EndPoint, lineParameter2.StartPoint);
 		UnitPoint unitPoint_ = new UnitPoint(lineParameter3.StartPoint);
 		UnitPoint unitPoint_2 = new UnitPoint(lineParameter3.EndPoint);
 		UnitPoint unitPoint_3 = new UnitPoint(lineParameter4.StartPoint);
@@ -836,9 +836,9 @@ public class ContourHelper
 	{
 		LineParameter lineParameter = objectForCorrectContour_0.Shape.ShapeParam as LineParameter;
 		PolyLineParameter polyLineParameter = objectForCorrectContour_1.Shape.ShapeParam as PolyLineParameter;
-		LineParameter lineParameter2 = ((!objectForCorrectContour_1.ChangeStartPoint) ? new LineParameter(polyLineParameter.Points[polyLineParameter.Points.Length - 1], polyLineParameter.Points[polyLineParameter.Points.Length - 2]) : new LineParameter(polyLineParameter.Points[0], polyLineParameter.Points[1]));
-		LineParameter lineParameter3 = ((!objectForCorrectContour_0.ChangeStartPoint) ? new LineParameter(lineParameter.StartPoint, lineParameter.EndPoint) : new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint));
-		LineParameter lineParameter4 = ((!objectForCorrectContour_1.ChangeStartPoint) ? new LineParameter(lineParameter2.StartPoint, lineParameter2.EndPoint) : new LineParameter(lineParameter2.EndPoint, lineParameter2.StartPoint));
+		LineParameter lineParameter2 = (!objectForCorrectContour_1.ChangeStartPoint) ? new LineParameter(polyLineParameter.Points[polyLineParameter.Points.Length - 1], polyLineParameter.Points[polyLineParameter.Points.Length - 2]) : new LineParameter(polyLineParameter.Points[0], polyLineParameter.Points[1]);
+		LineParameter lineParameter3 = (!objectForCorrectContour_0.ChangeStartPoint) ? new LineParameter(lineParameter.StartPoint, lineParameter.EndPoint) : new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint);
+		LineParameter lineParameter4 = (!objectForCorrectContour_1.ChangeStartPoint) ? new LineParameter(lineParameter2.StartPoint, lineParameter2.EndPoint) : new LineParameter(lineParameter2.EndPoint, lineParameter2.StartPoint);
 		UnitPoint unitPoint_ = new UnitPoint(lineParameter3.StartPoint);
 		UnitPoint unitPoint_2 = new UnitPoint(lineParameter3.EndPoint);
 		UnitPoint unitPoint_3 = new UnitPoint(lineParameter4.StartPoint);

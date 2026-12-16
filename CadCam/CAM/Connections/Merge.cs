@@ -117,13 +117,14 @@ public class Merge : IShapeMovement, IRevertConnectionType
 	private List<IDrawObject> method_0(List<IDrawObject> list_0, LineTool lineTool_0, LineTool lineTool_1, IDrawObject idrawObject_0)
 	{
 		IDrawObject drawObject = list_0.First();
-		IDrawObject drawObject2 = ((list_0.Count == 1) ? drawObject : list_0.Last());
-		bool flag = false;
-		bool flag2 = false;
+		IDrawObject drawObject2 = (list_0.Count == 1) ? drawObject : list_0.Last();
+		bool flag;
 		if (!(flag = ShapeHelper.IsObjectsConnected(lineTool_0, drawObject)))
 		{
 			flag = ShapeHelper.IsObjectsConnected(lineTool_0, drawObject2);
 		}
+
+		bool flag2;
 		if (!(flag2 = ShapeHelper.IsObjectsConnected(lineTool_1, drawObject)))
 		{
 			flag2 = ShapeHelper.IsObjectsConnected(lineTool_1, drawObject2);
@@ -188,8 +189,10 @@ public class Merge : IShapeMovement, IRevertConnectionType
 		{
 			LineTool lineTool = idrawObject_0 as LineTool;
 			LineTool lineTool2 = idrawObject_1 as LineTool;
-			UnitPoint startPoint = ShapeHelper.GetStartPoint(idrawObject_0);
-			UnitPoint endPoint = ShapeHelper.GetEndPoint(idrawObject_1);
+			ShapeHelper.GetStartPoint(idrawObject_0);
+			ShapeHelper.GetEndPoint(idrawObject_1);
+			UnitPoint startPoint;
+			UnitPoint endPoint;
 			if (LineHelper.LineAngle(lineTool.LineParam.StartPoint, lineTool2.LineParam.StartPoint).RoundToThreePrecision() == lineTool.LineParam.Angle.RoundToThreePrecision())
 			{
 				startPoint = lineTool.LineParam.StartPoint;
@@ -231,7 +234,7 @@ public class Merge : IShapeMovement, IRevertConnectionType
 			UnitPoint unitPoint = new UnitPoint(double_, double_2);
 			UnitPoint unitPoint2 = new UnitPoint(double_3, double_4);
 			UnitPoint startPoint2 = ShapeHelper.GetStartPoint(idrawObject_1);
-			UnitPoint unitPoint3 = ((PointHelper.Distance(startPoint2, unitPoint) < PointHelper.Distance(startPoint2, unitPoint2)) ? unitPoint : unitPoint2);
+			UnitPoint unitPoint3 = (PointHelper.Distance(startPoint2, unitPoint) < PointHelper.Distance(startPoint2, unitPoint2)) ? unitPoint : unitPoint2;
 			if (idrawObject_0 is LineTool && idrawObject_1 is CurveTool)
 			{
 				lineTool3.LineParam.EndPoint = unitPoint3;

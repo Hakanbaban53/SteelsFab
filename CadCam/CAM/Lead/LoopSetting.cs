@@ -21,7 +21,7 @@ public class LoopSetting
 		}
 		set
 		{
-			_radius = ((value == 0.0) ? 5.0 : value);
+			_radius = (value == 0.0) ? 5.0 : value;
 		}
 	}
 

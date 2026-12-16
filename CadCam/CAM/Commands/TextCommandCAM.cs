@@ -623,7 +623,7 @@ public class TextCommandCAM : BaseCommand
 			{
 				if (!method_2(wpfcamCanvas_0, list, out markingFailtype_) && markingFailtype_ != MarkingFailtype.None)
 				{
-					string string_ = ((markingFailtype_ == MarkingFailtype.MarkingTextFailed) ? CommonFunction.GetUIMessage("REMNANT_MARKING_NOT_ALLOW") : CommonFunction.GetUIMessage("MARKING_OUT_OF_REMNANT"));
+					string string_ = (markingFailtype_ == MarkingFailtype.MarkingTextFailed) ? CommonFunction.GetUIMessage("REMNANT_MARKING_NOT_ALLOW") : CommonFunction.GetUIMessage("MARKING_OUT_OF_REMNANT");
 					Common.ShowMessage(string_, CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 					list.ToList();
 					list.Clear();

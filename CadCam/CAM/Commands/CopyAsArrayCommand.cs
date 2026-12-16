@@ -355,8 +355,8 @@ public class CopyAsArrayCommand : BaseCommand
 		{
 			MousePoint = new UnitPoint(MousePoint.XWhole, unitPoint.Y);
 		}
-		int num5 = ((!(MousePoint.YWhole < unitPoint_1.YWhole)) ? 1 : (-1));
-		int num6 = ((!(MousePoint.XWhole < unitPoint_1.XWhole)) ? 1 : (-1));
+		int num5 = (!(MousePoint.YWhole < unitPoint_1.YWhole)) ? 1 : (-1);
+		int num6 = (!(MousePoint.XWhole < unitPoint_1.XWhole)) ? 1 : (-1);
 		double num7 = Math.Abs(MousePoint.YWhole - unitPoint_1.YWhole);
 		double num8 = Math.Abs(MousePoint.XWhole - unitPoint_1.XWhole);
 		int num9 = Convert.ToInt32(Math.Ceiling(num7 / num3));
@@ -458,7 +458,7 @@ public class CopyAsArrayCommand : BaseCommand
 						CAMShapeTool cAMShapeTool2 = (CAMShapeTool)cAMShapeTool.Clone();
 						UnitPoint item = tuple_0.Item2;
 						cAMShapeTool2.Move(item);
-						cAMShapeTool2.OffsettedPart = ((cAMShapeTool.OffsettedPart != null) ? cAMShapeTool.OffsettedPart.CloneWithSameId(bool_0: true) : null);
+						cAMShapeTool2.OffsettedPart = (cAMShapeTool.OffsettedPart != null) ? cAMShapeTool.OffsettedPart.CloneWithSameId(bool_0: true) : null;
 						if (cAMShapeTool2.OffsettedPart != null)
 						{
 							cAMShapeTool2.OffsettedPart.Move(item);
@@ -637,30 +637,25 @@ public class CopyAsArrayCommand : BaseCommand
 			closeShapeTool_5 = closeShapeTool_3.BottomBevelCloseShape;
 			flag3 = ShapeIntersectionRemovalHelper.CheckIntersectionForBothCloseShapes(closeShapeTool_2);
 		}
-		ManualNestingCollisionResult manualNestingCollisionResult = null;
-		bool flag5 = false;
-		bool flag6 = false;
+
+		ManualNestingCollisionResult manualNestingCollisionResult;
+		bool flag5;
+		bool flag6;
 		if (flag)
 		{
 			if (flag3)
 			{
 				flag5 = true;
-				flag6 = true;
 				manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_5, bool_0: true, bool_1: true);
 				if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 				{
-					flag6 = false;
 					manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_3, flag5, bool_1: false);
 				}
 				if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 				{
-					flag5 = false;
-					flag6 = true;
 					manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_5, bool_0: false, bool_1: true);
 					if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 					{
-						flag5 = false;
-						flag6 = false;
 						manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_3, bool_0: false, bool_1: false);
 					}
 				}
@@ -670,19 +665,15 @@ public class CopyAsArrayCommand : BaseCommand
 				flag6 = false;
 				if (flag4)
 				{
-					flag5 = true;
 					manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_5, bool_0: true, flag6);
 					if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 					{
-						flag5 = false;
 						manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_5, bool_0: false, flag6);
 					}
 				}
 				else
 				{
-					flag5 = true;
 					IntersectionDetectionHelper.IntersectionResult intersectionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_3, bool_0: true, flag6).IntersectionResult;
-					flag5 = false;
 					IntersectionDetectionHelper.IntersectionResult intersectionResult2 = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_3, bool_0: false, flag6).IntersectionResult;
 					if (intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection && intersectionResult2 == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 					{
@@ -690,7 +681,7 @@ public class CopyAsArrayCommand : BaseCommand
 					}
 					else
 					{
-						manualNestingCollisionResult = ((intersectionResult != IntersectionDetectionHelper.IntersectionResult.IsInside || intersectionResult2 != IntersectionDetectionHelper.IntersectionResult.IsInside) ? new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection) : new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside));
+						manualNestingCollisionResult = (intersectionResult != IntersectionDetectionHelper.IntersectionResult.IsInside || intersectionResult2 != IntersectionDetectionHelper.IntersectionResult.IsInside) ? new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection) : new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
 					}
 				}
 			}
@@ -702,34 +693,30 @@ public class CopyAsArrayCommand : BaseCommand
 			{
 				if (flag3)
 				{
-					flag6 = true;
 					manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_5, flag5, bool_1: true);
 					if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 					{
-						flag6 = false;
 						manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_5, flag5, bool_1: false);
 					}
 				}
 				else
 				{
 					flag6 = false;
-					manualNestingCollisionResult = ((!flag4) ? ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_3, flag5, flag6) : ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_5, flag5, flag6));
+					manualNestingCollisionResult = (!flag4) ? ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_3, flag5, flag6) : ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_5, flag5, flag6);
 				}
 			}
 			else if (flag3)
 			{
-				flag6 = true;
 				manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_5, flag5, bool_1: true);
 				if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 				{
-					flag6 = false;
 					manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_3, flag5, bool_1: false);
 				}
 			}
 			else
 			{
 				flag6 = false;
-				manualNestingCollisionResult = ((!flag4) ? ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_3, flag5, flag6) : ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_5, flag5, flag6));
+				manualNestingCollisionResult = (!flag4) ? ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_3, flag5, flag6) : ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_5, flag5, flag6);
 			}
 		}
 		return manualNestingCollisionResult;

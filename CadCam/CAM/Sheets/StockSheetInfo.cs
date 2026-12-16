@@ -478,7 +478,7 @@ public class StockSheetInfo : ICloneable, IDataErrorInfo, INotifyPropertyChanged
 		{
 			MachineMasterDataProvider machineMasterDataProvider = MachineMasterDataProvider.GetMachineMasterDataProvider();
 			Dictionary<int, string> machineMastersMachineNames = machineMasterDataProvider.GetMachineMastersMachineNames();
-			KeyValuePair<int, string> keyValuePair = ((mMachineId <= 0) ? machineMastersMachineNames.FirstOrDefault() : machineMastersMachineNames.FirstOrDefault((KeyValuePair<int, string> keyValuePair_0) => keyValuePair_0.Key == mMachineId));
+			KeyValuePair<int, string> keyValuePair = (mMachineId <= 0) ? machineMastersMachineNames.FirstOrDefault() : machineMastersMachineNames.FirstOrDefault((KeyValuePair<int, string> keyValuePair_0) => keyValuePair_0.Key == mMachineId);
 			_ = keyValuePair.Key;
 			if (keyValuePair.Key != 0)
 			{

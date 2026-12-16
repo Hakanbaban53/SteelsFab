@@ -364,7 +364,7 @@ public class MicroJointCommand : BaseCommand
 			{
 				num6 = num2;
 				num2 = num4;
-				num4 = ((num2 == 0) ? (list_0.Count - 1) : (num2 - 1));
+				num4 = (num2 == 0) ? (list_0.Count - 1) : (num2 - 1);
 			}
 		}
 		double num7 = num5;
@@ -417,7 +417,7 @@ public class MicroJointCommand : BaseCommand
 		if (num8 != num2 + 1)
 		{
 			UnitPoint empty = UnitPoint.Empty;
-			empty = ((num8 != 0) ? method_13(list_0[num8], list_0[num8 - 1]) : method_13(list_0[num8], list_0.Last()));
+			empty = (num8 != 0) ? method_13(list_0[num8], list_0[num8 - 1]) : method_13(list_0[num8], list_0.Last());
 			if (!empty.IsEmpty && !empty.IsNaN && !empty.IsNull)
 			{
 				unitPoint = empty;
@@ -425,7 +425,7 @@ public class MicroJointCommand : BaseCommand
 		}
 		UnitPoint unitPoint_2 = method_8(list_0[num8], num7, unitPoint);
 		List<IDrawObject> list_2 = method_9(list_0[num8], ref unitPoint_2);
-		num4 = ((num8 == 0) ? (list_0.Count - 1) : (num8 - 1));
+		num4 = (num8 == 0) ? (list_0.Count - 1) : (num8 - 1);
 		method_12(list_0[num4], ref list_2);
 		if (list_2.Count > 1)
 		{
@@ -500,7 +500,7 @@ public class MicroJointCommand : BaseCommand
 		if (num12 != num2)
 		{
 			UnitPoint empty2 = UnitPoint.Empty;
-			empty2 = ((num12 != list_0.Count - 1) ? method_13(list_0[num12], list_0[num12 + 1]) : method_13(list_0[num12], list_0[0]));
+			empty2 = (num12 != list_0.Count - 1) ? method_13(list_0[num12], list_0[num12 + 1]) : method_13(list_0[num12], list_0[0]);
 			if (!empty2.IsEmpty && !empty2.IsNaN && !empty2.IsNull)
 			{
 				unitPoint = empty2;
@@ -508,7 +508,7 @@ public class MicroJointCommand : BaseCommand
 		}
 		unitPoint_2 = method_8(list_0[num12], num11, unitPoint);
 		list_2 = method_9(list_0[num12], ref unitPoint_2);
-		num4 = ((num12 == 0) ? (list_0.Count - 1) : (num12 - 1));
+		num4 = (num12 == 0) ? (list_0.Count - 1) : (num12 - 1);
 		method_12(list_0[num4], ref list_2);
 		if (list_2.Count > 1)
 		{
@@ -768,7 +768,7 @@ public class MicroJointCommand : BaseCommand
 
 	private UnitPoint method_10(IDrawObject idrawObject_0, UnitPoint unitPoint_1)
 	{
-		double num = 0.0;
+		double num;
 		switch (idrawObject_0.ObjectType)
 		{
 		case CommonEnums.eShape.Curve:
@@ -780,7 +780,7 @@ public class MicroJointCommand : BaseCommand
 			{
 				double double_ = Math.Abs(LineHelper.LineAngle(curveParameter.CenterPoint, curveParameter.StartPoint) - num);
 				double double_2 = Math.Abs(LineHelper.LineAngle(curveParameter.CenterPoint, curveParameter.EndPoint) - num);
-				unitPoint_1 = ((!double_.LessThanInP4(double_2)) ? curveParameter.EndPoint : curveParameter.StartPoint);
+				unitPoint_1 = (!double_.LessThanInP4(double_2)) ? curveParameter.EndPoint : curveParameter.StartPoint;
 			}
 			break;
 		}
@@ -790,7 +790,7 @@ public class MicroJointCommand : BaseCommand
 			unitPoint_1 = LineHelper.NearestPointOnLine(lineParameter.StartPoint, lineParameter.EndPoint, unitPoint_1);
 			if (!LineHelper.IsFloatingPointInLine(lineParameter, unitPoint_1, 0.0001))
 			{
-				unitPoint_1 = ((!PointHelper.Distance(lineParameter.StartPoint, unitPoint_1).LessThanInP4(PointHelper.Distance(lineParameter.EndPoint, unitPoint_1))) ? lineParameter.EndPoint : lineParameter.StartPoint);
+				unitPoint_1 = (!PointHelper.Distance(lineParameter.StartPoint, unitPoint_1).LessThanInP4(PointHelper.Distance(lineParameter.EndPoint, unitPoint_1))) ? lineParameter.EndPoint : lineParameter.StartPoint;
 			}
 			break;
 		}
@@ -810,7 +810,7 @@ public class MicroJointCommand : BaseCommand
 			{
 				double double_3 = Math.Abs(LineHelper.LineAngle(arcParameter.CenterPoint, arcParameter.StartPoint) - num);
 				double double_4 = Math.Abs(LineHelper.LineAngle(arcParameter.CenterPoint, arcParameter.EndPoint) - num);
-				unitPoint_1 = ((!double_3.LessThanInP4(double_4)) ? arcParameter.EndPoint : arcParameter.StartPoint);
+				unitPoint_1 = (!double_3.LessThanInP4(double_4)) ? arcParameter.EndPoint : arcParameter.StartPoint;
 			}
 			break;
 		}
@@ -828,7 +828,7 @@ public class MicroJointCommand : BaseCommand
 					unitPoint_1 = LineHelper.NearestPointOnLine(unitPoint, unitPoint2, unitPoint_1);
 					if (!LineHelper.IsFloatingPointInLine(unitPoint, unitPoint2, unitPoint_1, 0.0))
 					{
-						unitPoint_1 = ((!PointHelper.Distance(unitPoint, unitPoint_1).LessThanInP4(PointHelper.Distance(unitPoint2, unitPoint_1))) ? unitPoint2 : unitPoint);
+						unitPoint_1 = (!PointHelper.Distance(unitPoint, unitPoint_1).LessThanInP4(PointHelper.Distance(unitPoint2, unitPoint_1))) ? unitPoint2 : unitPoint;
 					}
 					break;
 				}

@@ -18,7 +18,7 @@ internal class Class2453
 		}
 		else
 		{
-			@interface = ((!Regex.IsMatch(extension, pattern, RegexOptions.IgnoreCase)) ? ((Interface0)new CCAImportExport()) : ((Interface0)new ESSIImportExport()));
+			@interface = (!Regex.IsMatch(extension, pattern, RegexOptions.IgnoreCase)) ? ((Interface0)new CCAImportExport()) : ((Interface0)new ESSIImportExport());
 		}
 		if (@interface == null)
 		{

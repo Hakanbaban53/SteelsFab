@@ -803,11 +803,10 @@ public class LastCutEdgeCommand : BaseCommand
 	{
 		for (int i = 0; i < list_3.Count; i++)
 		{
-			Class1029 class1029_ = null;
 			CloseShapeTool closeShapeTool = list_3[i];
 			IDrawObject idrawObject_ = closeShapeTool.CloseShapeParam.DrawingObjects[int_0];
 			UnitPoint midPoint = ShapeHelper.GetMidPoint(idrawObject_);
-			method_8(wpfcamCanvas_0, bool_3: false, midPoint, out class1029_);
+			method_8(wpfcamCanvas_0, bool_3: false, midPoint, out _);
 		}
 	}
 

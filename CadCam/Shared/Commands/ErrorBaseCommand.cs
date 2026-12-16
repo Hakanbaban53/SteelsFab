@@ -1097,8 +1097,7 @@ public class ErrorBaseCommand : BaseCommand
 			{
 				return true;
 			}
-			UnitPoint empty = UnitPoint.Empty;
-			empty = ((quadrantDrawingObject_0.ObjectType != CommonEnums.eShape.Curve) ? LineHelper.LineMidpointWhole(list_0.First(), list_0.Last()) : (quadrantDrawingObject_0.DrawingObject.ShapeParam as CurveParameter).ArcCenter);
+			UnitPoint empty = (quadrantDrawingObject_0.ObjectType != CommonEnums.eShape.Curve) ? LineHelper.LineMidpointWhole(list_0.First(), list_0.Last()) : (quadrantDrawingObject_0.DrawingObject.ShapeParam as CurveParameter).ArcCenter;
 			if (!ShapeHelper.smethod_105(quadrantDrawingObject_1.DrawingObject, empty, double_3))
 			{
 				return false;

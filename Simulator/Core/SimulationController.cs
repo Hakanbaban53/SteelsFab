@@ -651,14 +651,15 @@ public partial class SimulationController
 				flag = true;
 			}
 		}
-		double result = 0.0;
+
 		double num2 = configuration_0.SimulationCuttingOffset;
 		if (inspector.cmbSimulationKurf.SelectedItem is not string kerfOption)
 		{
 			return;
 		}
+		double result;
 		bool flag2 = double.TryParse(kerfOption, out result);
-		configuration_0.SimulationKerf = (flag2 ? result : num2);
+		configuration_0.SimulationKerf = flag2 ? result : num2;
 		configuration_0.SimulationKerfIsReal = !flag2;
 		if (flag || !simulationKerf.EqualsInPrecision4(configuration_0.SimulationKerf) || simulationKerfIsReal != configuration_0.SimulationKerfIsReal)
 		{

@@ -53,7 +53,7 @@ public class QuadrantHelper
 		{
 			return num;
 		}
-		double num2 = ((rectangleF_0.Width > rectangleF_0.Height) ? rectangleF_0.Height : rectangleF_0.Width);
+		double num2 = (rectangleF_0.Width > rectangleF_0.Height) ? rectangleF_0.Height : rectangleF_0.Width;
 		double num3 = num2 * 0.1;
 		if (num2.LessOrEqualsInPrecision4(num))
 		{

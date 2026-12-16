@@ -623,7 +623,7 @@ public class CamCanvas : CommonCanvas
 	internal override bool OnMouseRightButtonDown(PointF position)
 	{
 		MMouseDownPoint = position;
-		UnitPoint unitPoint = (MousePoint = MCoOrdinateSystem.ToUnit(position));
+		UnitPoint unitPoint = MousePoint = MCoOrdinateSystem.ToUnit(position);
 		if (CurrentCommand is ZoomCommand)
 		{
 			CurrentCommand.Execute(unitPoint, CommandEnums.CommandSenderType.MouseDownRight);
@@ -1434,7 +1434,7 @@ public class CamCanvas : CommonCanvas
 
 	protected override void RotateShapesOnKeyPress(bool isReverseRotate)
 	{
-		double num = (isReverseRotate ? (0.0 - Common.RotationAngle) : Common.RotationAngle);
+		double num = isReverseRotate ? (0.0 - Common.RotationAngle) : Common.RotationAngle;
 		UnitPoint unitPoint_0 = MCommandHelper.ManualNestingMovingCamShapeData.Offset;
 		UnitPoint unitPoint_1 = MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset;
 		if (ManualNesting.CurrentShape != null)

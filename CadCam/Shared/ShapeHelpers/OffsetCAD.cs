@@ -285,7 +285,7 @@ public class OffsetCAD
 		}
 		smethod_24(ref list_);
 		IEnumerable<UnitPoint> enumerable = smethod_21(list_);
-		IEnumerable<UnitPoint> ienumerable_ = (enumerable.First().IsEqual(enumerable.Last()) ? enumerable.Take(enumerable.Count() - 1) : enumerable);
+		IEnumerable<UnitPoint> ienumerable_ = enumerable.First().IsEqual(enumerable.Last()) ? enumerable.Take(enumerable.Count() - 1) : enumerable;
 		CommonEnums.eArc3PDirection eArc3PDirection = smethod_20(ienumerable_);
 		if (offsetShape_0.OffsetInside)
 		{
@@ -384,7 +384,7 @@ public class OffsetCAD
 					CurveTool curveTool_2 = (CurveTool)ShapeFactory.CreateShape(CommonEnums.eShape.Curve, drawObject6.ShapeParam);
 					LineTool lineTool_4 = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, drawObject7.ShapeParam);
 					CurveParameter curveParameter = (CurveParameter)list[num].ShapeParam;
-					list2 = ((drawObject5 == null) ? smethod_8(curveTool_2, lineTool_4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter.EndPoint, eArc3PDirection) : smethod_8(drawObject5 as CurveTool, lineTool_4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter.EndPoint, eArc3PDirection));
+					list2 = (drawObject5 == null) ? smethod_8(curveTool_2, lineTool_4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter.EndPoint, eArc3PDirection) : smethod_8(drawObject5 as CurveTool, lineTool_4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter.EndPoint, eArc3PDirection);
 				}
 				else if (drawObject6.ObjectType == CommonEnums.eShape.Curve && drawObject7.ObjectType == CommonEnums.eShape.Curve)
 				{
@@ -493,8 +493,8 @@ public class OffsetCAD
 		}
 		UnitPoint unitPoint_1 = UnitPoint.Empty;
 		bool flag = LineHelper.LinesIntersect(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint, lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint, ref unitPoint_1, bool_0: true, bool_1: true);
-		UnitPoint unitPoint_2 = ((PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_1) < PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_1)) ? lineTool_0.LineParam.StartPoint : lineTool_0.LineParam.EndPoint);
-		UnitPoint unitPoint_3 = ((PointHelper.Distance(lineTool_1.LineParam.StartPoint, unitPoint_1) < PointHelper.Distance(lineTool_1.LineParam.EndPoint, unitPoint_1)) ? lineTool_1.LineParam.StartPoint : lineTool_1.LineParam.EndPoint);
+		UnitPoint unitPoint_2 = (PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_1) < PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_1)) ? lineTool_0.LineParam.StartPoint : lineTool_0.LineParam.EndPoint;
+		UnitPoint unitPoint_3 = (PointHelper.Distance(lineTool_1.LineParam.StartPoint, unitPoint_1) < PointHelper.Distance(lineTool_1.LineParam.EndPoint, unitPoint_1)) ? lineTool_1.LineParam.StartPoint : lineTool_1.LineParam.EndPoint;
 		if (PointHelper.Distance(unitPoint_2, unitPoint_1) > lineTool_0.LineParam.Length || PointHelper.Distance(unitPoint_3, unitPoint_1) > lineTool_1.LineParam.Length)
 		{
 			flag = false;
@@ -783,7 +783,7 @@ public class OffsetCAD
 	private static LineTool smethod_14(CurveTool curveTool_0, bool bool_0)
 	{
 		UnitPoint[] polylinePoints = curveTool_0.GetPolylinePoints(isAllPoints: false);
-		List<UnitPoint> list = (bool_0 ? polylinePoints.Take(2).ToList() : polylinePoints.Skip(polylinePoints.Count() - 2).ToList());
+		List<UnitPoint> list = bool_0 ? polylinePoints.Take(2).ToList() : polylinePoints.Skip(polylinePoints.Count() - 2).ToList();
 		return (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(list[0], list[1]));
 	}
 
@@ -797,7 +797,7 @@ public class OffsetCAD
 		bool flag5 = (flag6 = ArcHelper.IsPointOnCurve(curveTool_0.CurveParam, unitPoint_1, CommonConstants.LineIntersectionTolerance)) && flag4;
 		if (flag2 && flag5)
 		{
-			UnitPoint result = ((!bool_0) ? ((PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0) : ((PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0));
+			UnitPoint result = (!bool_0) ? ((PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0) : ((PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0);
 			return result;
 		}
 		if (!flag3 && !flag6)
@@ -813,22 +813,22 @@ public class OffsetCAD
 			UnitPoint result2;
 			if (bool_0)
 			{
-				result2 = ((PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0);
+				result2 = (PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0;
 			}
 			else
 			{
-				result2 = ((PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0);
+				result2 = (PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0;
 			}
 			return result2;
 		}
 		UnitPoint result3;
 		if (bool_0)
 		{
-			result3 = ((PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0);
+			result3 = (PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0;
 		}
 		else
 		{
-			result3 = ((PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0);
+			result3 = (PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0;
 		}
 		return result3;
 	}

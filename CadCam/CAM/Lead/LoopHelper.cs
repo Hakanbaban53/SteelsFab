@@ -390,14 +390,14 @@ public class LoopHelper
 	{
 		if (closeShapeTool_0 != null && loopSetting_0 != null)
 		{
-			IDrawObject drawObject = null;
-			IDrawObject drawObject2 = null;
 			bool bool_ = false;
 			IDrawObject drawObject3 = closeShapeTool_0.CloseShapeParam.DrawingObjects[int_0];
 			if (!smethod_32(drawObject3))
 			{
 				return false;
 			}
+			IDrawObject drawObject;
+			IDrawObject drawObject2;
 			if (drawObject3.ShapeParam.IsGeneratedObject())
 			{
 				int previousIndex = ShapeHelper.GetPreviousIndex(int_0, closeShapeTool_0.CloseShapeParam.DrawingObjects.Count);
@@ -433,7 +433,7 @@ public class LoopHelper
 			{
 				return false;
 			}
-			bool flag = false;
+
 			if (bevelCuttingType_0 == BevelCuttingType.Side)
 			{
 				return smethod_1(closeShapeTool_0, drawObject, drawObject2, int_0, loopSetting_0, list_0, bool_);
@@ -454,7 +454,7 @@ public class LoopHelper
 				{
 					return false;
 				}
-				bool flag = false;
+
 				if (bevelCuttingType_0 == BevelCuttingType.Side)
 				{
 					return smethod_1(closeShapeTool_0, idrawObject_0, idrawObject_1, int_0, loopSetting_0, list_0, bool_);
@@ -801,7 +801,7 @@ public class LoopHelper
 		{
 			unitPoint = ShapeHelper.SelectLineAndArcIntersectionPointExtended(lineTool_0, curveTool_0, unitPoint, unitPoint_, bool_0: true);
 		}
-		double num2 = 0.0;
+		double num2;
 		if (unitPoint.EqualsInPrecision(curveTool_0.CurveParam.StartPoint, double_3))
 		{
 			LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curveTool_0, bool_0: true);
@@ -829,10 +829,6 @@ public class LoopHelper
 	private static List<IDrawObject> smethod_6(CurveTool curveTool_0, CurveTool curveTool_1, LoopSetting loopSetting_0, double double_3 = 0.01)
 	{
 		List<IDrawObject> list = new List<IDrawObject>();
-		double num = 0.0;
-		double num2 = 0.0;
-		double num3 = 0.0;
-		double num4 = 0.0;
 		List<IDrawObject> list2 = new List<IDrawObject>();
 		list2.Add(curveTool_1);
 		list2.Add(curveTool_0);
@@ -847,13 +843,13 @@ public class LoopHelper
 		{
 			return null;
 		}
-		num = unitPoint.XWhole;
-		num2 = unitPoint.YWhole;
-		num3 = unitPoint.XWhole;
-		num4 = unitPoint.YWhole;
+		double num = unitPoint.XWhole;
+		double num2 = unitPoint.YWhole;
+		double num3 = unitPoint.XWhole;
+		double num4 = unitPoint.YWhole;
 		UnitPoint unitPoint2 = new UnitPoint(num, num2);
-		UnitPoint unitPoint3 = new UnitPoint(num3, num4);
-		double num5 = 0.0;
+		new UnitPoint(num3, num4);
+		double num5;
 		if (unitPoint2.EqualsInPrecision(curveTool_0.CurveParam.StartPoint, double_3))
 		{
 			LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curveTool_0, bool_0: true);
@@ -946,7 +942,7 @@ public class LoopHelper
 		double num2 = num / 2.0;
 		double num3 = PointHelper.Distance(unitPoint, lineTool_1.LineParam.StartPoint);
 		double num4 = PointHelper.Distance(unitPoint, lineTool_1.LineParam.EndPoint);
-		UnitPoint unitPoint_ = ((num3 > num4) ? lineTool_1.LineParam.StartPoint : lineTool_1.LineParam.EndPoint);
+		UnitPoint unitPoint_ = (num3 > num4) ? lineTool_1.LineParam.StartPoint : lineTool_1.LineParam.EndPoint;
 		double num5 = ConversionHelper.DegressToRadians(lineTool_1.LineParam.Angle + num2);
 		UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint, num5, radius, bool_0: false);
 		double num6 = PointHelper.Distance(unitPoint_, unitPoint2);
@@ -1063,7 +1059,7 @@ public class LoopHelper
 						}
 						IDrawObject idrawObject_ = drawingObjects[previousIndex];
 						IDrawObject idrawObject_2 = drawingObjects[num2];
-						bool flag2 = ((bevelCuttingType_0 != BevelCuttingType.Bottom || closeShapeTool_1 == null) ? smethod_11(closeShapeTool_0, item, idrawObject_, idrawObject_2, num) : smethod_12(bevelCuttingType_0, closeShapeTool_0, item, idrawObject_, idrawObject_2, num, closeShapeTool_1));
+						bool flag2 = (bevelCuttingType_0 != BevelCuttingType.Bottom || closeShapeTool_1 == null) ? smethod_11(closeShapeTool_0, item, idrawObject_, idrawObject_2, num) : smethod_12(bevelCuttingType_0, closeShapeTool_0, item, idrawObject_, idrawObject_2, num, closeShapeTool_1);
 						if (!flag)
 						{
 							flag = flag2;
@@ -1096,7 +1092,6 @@ public class LoopHelper
 		}
 		IDrawObject idrawObject_ = drawingObjects[previousIndex];
 		IDrawObject idrawObject_2 = drawingObjects[num2];
-		bool flag = false;
 		if (bevelCuttingType_0 == BevelCuttingType.Side)
 		{
 			return smethod_11(closeShapeTool_0, list_0, idrawObject_, idrawObject_2, num);
@@ -1176,7 +1171,7 @@ public class LoopHelper
 		IDrawObject drawObject = null;
 		OffsetShape offsetShape = new OffsetShape();
 		offsetShape.KeepOriginalShape = true;
-		offsetShape.OffsetBy = ((bevelCuttingType_0 == BevelCuttingType.Bottom) ? idrawObject_0.ShapeParam.Bevel.BottomOffsetValue : idrawObject_0.ShapeParam.Bevel.TopOffsetValue);
+		offsetShape.OffsetBy = (bevelCuttingType_0 == BevelCuttingType.Bottom) ? idrawObject_0.ShapeParam.Bevel.BottomOffsetValue : idrawObject_0.ShapeParam.Bevel.TopOffsetValue;
 		offsetShape.OffsetInside = bevelCuttingType_0 != BevelCuttingType.Bottom;
 		OffsetShape offsetShape_ = offsetShape;
 		if (!endPoint.IsConnected(startPoint, CommonConstants.MeetTolerance))
@@ -1322,7 +1317,7 @@ public class LoopHelper
 			CurveTool curveTool_2 = (CurveTool)ShapeFactory.CreateShape(CommonEnums.eShape.Curve, idrawObject_0.ShapeParam);
 			LineTool lineTool_4 = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, idrawObject_1.ShapeParam);
 			UnitPoint unitPoint_3 = smethod_19(drawObject2 as CurveTool, drawObject as LineTool);
-			list = ((drawObject3 == null) ? ShapeHelper.MeetCurveLine(curveTool_2, lineTool_4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, unitPoint_3, eArc3PDirection_0) : ShapeHelper.MeetCurveLine(drawObject3 as CurveTool, lineTool_4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, unitPoint_3, eArc3PDirection_0));
+			list = (drawObject3 == null) ? ShapeHelper.MeetCurveLine(curveTool_2, lineTool_4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, unitPoint_3, eArc3PDirection_0) : ShapeHelper.MeetCurveLine(drawObject3 as CurveTool, lineTool_4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, unitPoint_3, eArc3PDirection_0);
 		}
 		else if (idrawObject_0.ObjectType == CommonEnums.eShape.Curve && idrawObject_1.ObjectType == CommonEnums.eShape.Curve)
 		{
@@ -1508,7 +1503,7 @@ public class LoopHelper
 	{
 		foreach (CloseShapeTool item in list_0)
 		{
-			IEnumerable<IDrawObject> enumerable = ((closeShapeTool_0.CloseShapeParam.DrawingObjects.Count > 3) ? closeShapeTool_0.CloseShapeParam.DrawingObjects.Skip(1).Take(3) : closeShapeTool_0.CloseShapeParam.DrawingObjects);
+			IEnumerable<IDrawObject> enumerable = (closeShapeTool_0.CloseShapeParam.DrawingObjects.Count > 3) ? closeShapeTool_0.CloseShapeParam.DrawingObjects.Skip(1).Take(3) : closeShapeTool_0.CloseShapeParam.DrawingObjects;
 			foreach (IDrawObject item2 in enumerable)
 			{
 				if (item.IsPointInside(item2.ShapeParam.Points.First()) && item.IsPointInside(item2.ShapeParam.Points.Last()))
@@ -2219,7 +2214,7 @@ public class LoopHelper
 			selectedLeadPoint_0.LeadPoint.DrawObjects.AddRange(closeShapeTool_0.CloseShapeParam.DrawingObjects);
 			return;
 		}
-		List<IDrawObject> list = null;
+		List<IDrawObject> list;
 		if (selectedLeadPoint_0.ChildLeadPoint.Type != BevelCuttingType.Side)
 		{
 			bool isOuterShape = (selectedLeadPoint_0.LeadPoint.OriginalDrawObject as CloseShapeTool).IsOuterShape;
@@ -2251,7 +2246,7 @@ public class LoopHelper
 		{
 			return;
 		}
-		List<IDrawObject> list = null;
+		List<IDrawObject> list;
 		if (bevelCuttingType_0 != BevelCuttingType.Side)
 		{
 			if (bool_0)
@@ -2603,12 +2598,11 @@ public class LoopHelper
 			return null;
 		}
 		LeadPoint leadPoint = null;
-		LeadPoint leadPoint2 = null;
 		if (closeShapeTool_0.BottomBevelCloseShape != null)
 		{
 			leadPoint = closeShapeTool_0.BottomBevelCloseShape.LeadPoint;
 		}
-		leadPoint2 = closeShapeTool_0.LeadPoint;
+		LeadPoint leadPoint2 = closeShapeTool_0.LeadPoint;
 		if (leadPoint2 == null && leadPoint == null)
 		{
 			return null;
@@ -2703,7 +2697,7 @@ public class LoopHelper
 		UnitPoint p = HitUtil.LineEndpointFloating(lineTool.LineParam.StartPoint, ConversionHelper.DegressToRadians(num2), CommonConstants.MMScan, bool_0: false);
 		LineTool line = LineTool.GetLine(new LineParameter(lineTool.LineParam.StartPoint, p));
 		bool flag2;
-		double num4 = ((flag2 = ((num3 < num2) ? true : false)) ? (line.LineParam.Angle + 180.0 + 90.0) : (line.LineParam.Angle + 180.0 - 90.0));
+		double num4 = (flag2 = (num3 < num2) ? true : false) ? (line.LineParam.Angle + 180.0 + 90.0) : (line.LineParam.Angle + 180.0 - 90.0);
 		UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint_0, ConversionHelper.DegressToRadians(num4), CommonConstants.MMScan, bool_0: false);
 		LineTool line2 = LineTool.GetLine(new LineParameter(unitPoint_0, p2));
 		UnitPoint unitPoint = LineHelper.LinesIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, line2.LineParam.StartPoint, line2.LineParam.EndPoint, bool_0: true, bool_1: true);
@@ -2716,10 +2710,10 @@ public class LoopHelper
 		{
 			num5 = 180.0 - Math.Abs(90.0 + num);
 		}
-		double num6 = (flag2 ? (line.LineParam.Angle + 180.0 + num5) : (line.LineParam.Angle + 180.0 - num5));
+		double num6 = flag2 ? (line.LineParam.Angle + 180.0 + num5) : (line.LineParam.Angle + 180.0 - num5);
 		UnitPoint p3 = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(num6), CommonConstants.MMScan, bool_0: false);
 		LineTool line3 = LineTool.GetLine(new LineParameter(unitPoint, p3));
-		LineTool lineTool3 = (flag2 ? lineTool : lineTool2);
+		LineTool lineTool3 = flag2 ? lineTool : lineTool2;
 		UnitPoint unitPoint2 = LineHelper.LinesIntersectPoint(lineTool3.LineParam.StartPoint, lineTool3.LineParam.EndPoint, line3.LineParam.StartPoint, line3.LineParam.EndPoint, bool_0: true, bool_1: true);
 		if (unitPoint2 == UnitPoint.Empty)
 		{
@@ -2944,7 +2938,7 @@ public class LoopHelper
 
 	public static bool IsValidLoop(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, SelectedLeadPoint selectedLeadPoint_0, List<IDrawObject> list_0)
 	{
-		BevelCuttingType bevelCuttingType_ = ((selectedLeadPoint_0.ChildLeadPoint == null) ? selectedLeadPoint_0.LeadPoint.Type : selectedLeadPoint_0.ChildLeadPoint.Type);
+		BevelCuttingType bevelCuttingType_ = (selectedLeadPoint_0.ChildLeadPoint == null) ? selectedLeadPoint_0.LeadPoint.Type : selectedLeadPoint_0.ChildLeadPoint.Type;
 		if (selectedLeadPoint_0.LeadPoint is BevelCloseShapeLeadPoint)
 		{
 			BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = selectedLeadPoint_0.LeadPoint as BevelCloseShapeLeadPoint;

@@ -58,7 +58,7 @@ public class FlyCutCommand : BaseCommand
 					return;
 				}
 				List<CloseShapeTool> list2 = new List<CloseShapeTool>();
-				list2 = ((flyCutAxisOption_0 != CommonEnums.FlyCutAxisOption.XAxisCuttingDirection) ? CuttingOrderHelper.SetCloseShapesAsStrategy2(CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Negetive, ienumerable_) : CuttingOrderHelper.SetCloseShapesAsStrategy4(CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, ienumerable_));
+				list2 = (flyCutAxisOption_0 != CommonEnums.FlyCutAxisOption.XAxisCuttingDirection) ? CuttingOrderHelper.SetCloseShapesAsStrategy2(CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Negetive, ienumerable_) : CuttingOrderHelper.SetCloseShapesAsStrategy4(CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, ienumerable_);
 				List<IDrawObject> list_2 = list[1];
 				method_2(list_2);
 				flag = true;
@@ -122,7 +122,7 @@ public class FlyCutCommand : BaseCommand
 				{
 					list.AddRange(list5);
 				}
-				List<IDrawObject> list6 = ((list4.Count > 1) ? list4[1] : null);
+				List<IDrawObject> list6 = (list4.Count > 1) ? list4[1] : null;
 				if (list6 != null)
 				{
 					list2.AddRange(list6);

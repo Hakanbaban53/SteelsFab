@@ -57,7 +57,7 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 		CAMShapeTool targetCamShape = newLeadPointInput_0.TargetCamShape;
 		bool bool_1 = false;
 		IsOuterLead = true;
-		CuttingDirection = (closeShapeTool.IsOuterShape ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
+		CuttingDirection = closeShapeTool.IsOuterShape ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
 		LeadCuttingDirection.SetDirection(CuttingDirection);
 		OperationMode = CommonEnums.eOperationMode.OpenShape;
 		DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
@@ -100,7 +100,7 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 		CAMShapeTool targetCamShape = newLeadPointInput_0.TargetCamShape;
 		bool bool_1 = false;
 		IsOuterLead = true;
-		CuttingDirection = (closeShapeTool.IsOuterShape ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
+		CuttingDirection = closeShapeTool.IsOuterShape ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
 		OperationMode = CommonEnums.eOperationMode.OpenShape;
 		DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
 		CamShape = targetCamShape;
@@ -143,7 +143,7 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 		CloseShapeTool closeShapeTool = newLeadPointInput_0.TargetShape as CloseShapeTool;
 		CAMShapeTool targetCamShape = newLeadPointInput_0.TargetCamShape;
 		bool bool_ = false;
-		CuttingDirection = (closeShapeTool.IsOuterShape ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
+		CuttingDirection = closeShapeTool.IsOuterShape ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
 		OperationMode = CommonEnums.eOperationMode.OpenShape;
 		CamShape = targetCamShape;
 		OriginalDrawObject = idrawObject_0;
@@ -196,7 +196,6 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 		if (drawObject != null && !(unitPoint == UnitPoint.Empty))
 		{
 			bool flag = false;
-			bool flag2 = false;
 			bool flag3 = false;
 			bool flag4 = false;
 			List<IDrawObject> list = new List<IDrawObject>();
@@ -238,7 +237,7 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 					flag4 = curveTool2.CurveParam.EndPoint.EqualsInPrecision4(unitPoint);
 				}
 			}
-			flag2 = flag3 || flag4;
+			bool flag2 = flag3 || flag4;
 			int num = list_1.IndexOf(drawObject);
 			if (num < 0)
 			{
@@ -347,7 +346,7 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 		CAMShapeTool targetCamShape = newLeadPointInput_0.TargetCamShape;
 		bool bool_1 = false;
 		IsOuterLead = true;
-		CuttingDirection = (closeShapeTool.IsOuterShape ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
+		CuttingDirection = closeShapeTool.IsOuterShape ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
 		OperationMode = CommonEnums.eOperationMode.OpenShape;
 		DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
 		CamShape = targetCamShape;
@@ -363,8 +362,7 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 		LeadCuttingDirection.SetDirection((LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CW) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
 		IDrawObject idrawObject_1 = DrawObjects.First();
 		IDrawObject idrawObject_2 = DrawObjects.Last();
-		bool flag = false;
-		flag = method_5(idrawObject_1, idrawObject_2, autoOrderedCommonCutLeadPoint);
+		bool flag = method_5(idrawObject_1, idrawObject_2, autoOrderedCommonCutLeadPoint);
 		if (leadPoint_0.IsModified && closeShapeTool.OperationMode.Mode.Equals(CommonEnums.eOperationMode.OpenShape) && !flag)
 		{
 			GetMovedSlicedCommonCutLeadPoint(newLeadPointInput_0, wpfcamCanvas_0, autoOrderedCommonCutLeadPoint, unitPoint_0, list_0);
@@ -507,7 +505,7 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 		if (idrawObject_0 != null && list_0 != null && list_0.Count != 0)
 		{
 			double double_ = 0.01;
-			UnitPoint unitPoint_ = (bool_0 ? ShapeHelper.GetStartPoint(idrawObject_0) : ShapeHelper.GetEndPoint(idrawObject_0));
+			UnitPoint unitPoint_ = bool_0 ? ShapeHelper.GetStartPoint(idrawObject_0) : ShapeHelper.GetEndPoint(idrawObject_0);
 			int num = 0;
 			while (true)
 			{
@@ -546,10 +544,8 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 		smethod_25(idrawObject_, list_1);
 		smethod_25(idrawObject_2, list_1);
 		leadPoint_0.DrawObjects = list_1;
-		bool flag = false;
-		bool flag2 = false;
-		flag = method_8(bool_0: true, leadPoint_0.DrawObjects.FirstOrDefault(), list_0);
-		flag2 = method_8(bool_0: false, leadPoint_0.DrawObjects.LastOrDefault(), list_0);
+		bool flag = method_8(bool_0: true, leadPoint_0.DrawObjects.FirstOrDefault(), list_0);
+		bool flag2 = method_8(bool_0: false, leadPoint_0.DrawObjects.LastOrDefault(), list_0);
 		OriginalLiPointOnShape = ShapeHelper.GetStartPoint(leadPoint_0.DrawObjects.FirstOrDefault());
 		OriginalLoPointOnShape = ShapeHelper.GetEndPoint(leadPoint_0.DrawObjects.LastOrDefault());
 		if (!flag && !CommonCutHelper.GetTrimmedShapes(bool_0: true, double_0, leadPoint_0.DrawObjects))
@@ -585,10 +581,8 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 		IDrawObject drawObject2 = list_2.Last();
 		smethod_25(drawObject, list_2);
 		smethod_25(drawObject2, list_2);
-		bool flag = false;
-		bool flag2 = false;
-		flag = method_8(bool_0: true, drawObject, list_0);
-		flag2 = method_8(bool_0: false, drawObject2, list_0);
+		bool flag = method_8(bool_0: true, drawObject, list_0);
+		bool flag2 = method_8(bool_0: false, drawObject2, list_0);
 		OriginalLiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
 		OriginalLoPointOnShape = ShapeHelper.GetEndPoint(drawObject2);
 		if (!flag && !CommonCutHelper.GetTrimmedShapes(bool_0: true, double_0, list_2))
@@ -924,12 +918,12 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 		else
 		{
 			double num4 = shapeAngle;
-			double num5 = leadInAngle;
+			double num5;
 			if (!useManualLeadInLeadOutSettings)
 			{
-				int num6 = (bool_1 ? 90 : 180);
-				num5 = ((leadPoint_0.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CCW) ? (num4 + (double)num6) : (num4 - (double)num6));
-				double_3 = ((!isModified) ? (2.0 * num + double_0) : double_3);
+				int num6 = bool_1 ? 90 : 180;
+				num5 = (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CCW) ? (num4 + (double)num6) : (num4 - (double)num6);
+				double_3 = (!isModified) ? (2.0 * num + double_0) : double_3;
 			}
 			else
 			{
@@ -1001,9 +995,9 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 			double num4 = shapeAngle + leadPoint_0.LeadOutAngle;
 			if (!useManualLeadInLeadOutSettings)
 			{
-				int num5 = (bool_1 ? 90 : 0);
-				num4 = ((leadPoint_0.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CCW) ? (shapeAngle + (double)num5) : (shapeAngle - (double)num5));
-				double_3 = ((!isModified) ? (num + double_0) : double_3);
+				int num5 = bool_1 ? 90 : 0;
+				num4 = (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CCW) ? (shapeAngle + (double)num5) : (shapeAngle - (double)num5);
+				double_3 = (!isModified) ? (num + double_0) : double_3;
 			}
 			else
 			{
@@ -1078,7 +1072,7 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 		else
 		{
 			double num7 = shapeAngle;
-			double num8 = leadInAngle;
+			double num8;
 			if (!useManualLeadInLeadOutSettings)
 			{
 				num8 = num7 + 180.0;
@@ -1227,7 +1221,7 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 		else
 		{
 			double num7 = shapeAngle;
-			double num8 = leadInAngle;
+			double num8;
 			if (!useManualLeadInLeadOutSettings)
 			{
 				num8 = num7 + 180.0;
@@ -1649,14 +1643,14 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 		List<CAMShapeTool> nestedShapes = newLeadPointInput_0.NestedShapes;
 		bool flag2 = list_0 != null && list_0.Count > 0;
 		leadPoint_0.IsOuterLead = false;
-		leadPoint_0.IsLiloPointOnShapeDifferent = (flag2 ? true : false);
+		leadPoint_0.IsLiloPointOnShapeDifferent = flag2 ? true : false;
 		if (flag2)
 		{
 			flag = MicroJointLeadPoint.smethod_24(bool_0: true, bool_1: false, newLeadPointInput_0, this, newLeadPointInput_0.OriginalSideCloseShape);
 		}
 		else
 		{
-			flag = ((!newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings) ? LeadStrategyHelper.GetInnerCloseShapeLeadPoint(newLeadPointInput_0.BevelType, leadPoint_0, nestedShapes, newLeadPointInput_0.Configuration, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.IsAllowedToValidate, newLeadPointInput_0.CanUseAlternativeLeadSettings) : ManualLeadStrategyHelper.GetInnerCloseShapeLeadPoint(leadPoint_0, nestedShapes, newLeadPointInput_0.IsAllowedToValidate, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction));
+			flag = (!newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings) ? LeadStrategyHelper.GetInnerCloseShapeLeadPoint(newLeadPointInput_0.BevelType, leadPoint_0, nestedShapes, newLeadPointInput_0.Configuration, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.IsAllowedToValidate, newLeadPointInput_0.CanUseAlternativeLeadSettings) : ManualLeadStrategyHelper.GetInnerCloseShapeLeadPoint(leadPoint_0, nestedShapes, newLeadPointInput_0.IsAllowedToValidate, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction);
 		}
 		if (flag && !bool_0)
 		{
@@ -1679,7 +1673,6 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 
 	private bool method_28(NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0)
 	{
-		bool flag = false;
 		List<CAMShapeTool> nestedShapes = newLeadPointInput_0.NestedShapes;
 		leadPoint_0.IsOuterLead = false;
 		leadPoint_0.IsLiloPointOnShapeDifferent = false;
@@ -1697,14 +1690,13 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 		closeShapeTool2.CloseShapeParam.DrawingObjects.AddRange(list);
 		bool bool_ = false;
 		bool bool_2 = false;
-		flag = LeadStrategyHelper.smethod_21(newLeadPointInput_0.BevelType, list, 0, closeShapeTool2, closeShapeTool, nestedShapes, newLeadPointInput_0.Configuration, ref leadPoint_0, ref bool_, ref bool_2, bool_2: false);
+		bool flag = LeadStrategyHelper.smethod_21(newLeadPointInput_0.BevelType, list, 0, closeShapeTool2, closeShapeTool, nestedShapes, newLeadPointInput_0.Configuration, ref leadPoint_0, ref bool_, ref bool_2, bool_2: false);
 		leadPoint_0.IsOuterLead = false;
 		return flag;
 	}
 
 	private bool method_29(NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0)
 	{
-		bool flag = false;
 		List<CAMShapeTool> nestedShapes = newLeadPointInput_0.NestedShapes;
 		leadPoint_0.IsOuterLead = false;
 		leadPoint_0.IsLiloPointOnShapeDifferent = false;
@@ -1720,7 +1712,7 @@ public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 		closeShapeTool2.CloseShapeParam.DrawingObjects.Clear();
 		closeShapeTool2.CloseShapeParam.DrawingObjects.AddRange(list);
 		bool bool_ = false;
-		flag = LeadStrategyHelper.smethod_22(newLeadPointInput_0.BevelType, list, 0, closeShapeTool2, closeShapeTool, nestedShapes, newLeadPointInput_0.Configuration, ref leadPoint_0, ref bool_, newLeadPointInput_0.CanUseAlternativeLeadSettings);
+		bool flag = LeadStrategyHelper.smethod_22(newLeadPointInput_0.BevelType, list, 0, closeShapeTool2, closeShapeTool, nestedShapes, newLeadPointInput_0.Configuration, ref leadPoint_0, ref bool_, newLeadPointInput_0.CanUseAlternativeLeadSettings);
 		leadPoint_0.IsOuterLead = false;
 		return flag;
 	}

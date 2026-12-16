@@ -88,7 +88,7 @@ public class PdfImageHelper
 			}
 		}
 		list = list.Distinct(new UnitPointComparer(0.0001)).ToList();
-		list = ((!unitPoint_0.XWhole.EqualsInPrecision4(unitPoint_1.XWhole)) ? list.OrderBy((UnitPoint unitPoint) => unitPoint.XWhole).ToList() : list.OrderBy((UnitPoint unitPoint) => unitPoint.YWhole).ToList());
+		list = (!unitPoint_0.XWhole.EqualsInPrecision4(unitPoint_1.XWhole)) ? list.OrderBy((UnitPoint unitPoint) => unitPoint.XWhole).ToList() : list.OrderBy((UnitPoint unitPoint) => unitPoint.YWhole).ToList();
 		if (list.Count % 2 != 0)
 		{
 			return null;

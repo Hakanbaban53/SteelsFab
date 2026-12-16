@@ -568,7 +568,7 @@ public class PdfHelper
 					}
 					else
 					{
-						empty = ((num2 != 0) ? func_3(num2) : string_5);
+						empty = (num2 != 0) ? func_3(num2) : string_5;
 						if (string.IsNullOrEmpty(empty))
 						{
 							continue;
@@ -679,7 +679,7 @@ public class PdfHelper
 				string empty = string.Empty;
 				if (flag)
 				{
-					string text = (bool_0 ? $"{fileNameWithoutExtension2}-{num2 + 1}.pdf" : $"{fileNameWithoutExtension2}.pdf");
+					string text = bool_0 ? $"{fileNameWithoutExtension2}-{num2 + 1}.pdf" : $"{fileNameWithoutExtension2}.pdf";
 					empty = Path.Combine(directoryName, text);
 					nestingReportHeader.FileName = text;
 				}
@@ -1390,7 +1390,7 @@ public class PdfHelper
 						string_6 = $"{partInfo.StrCirlceDiameters}{Environment.NewLine}{partInfo.Note}";
 					}
 					ParagraphFormat format = row3.Cells[3].Format;
-					Unit rightIndent = (row3.Cells[3].Format.LeftIndent = 2);
+					Unit rightIndent = row3.Cells[3].Format.LeftIndent = 2;
 					format.RightIndent = rightIndent;
 					smethod_22(string_6, row3.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center);
 					row3.Cells[2].Borders.Left.Color = Colors.White;
@@ -1710,7 +1710,7 @@ public class PdfHelper
 				TimeSpan timeSpan_ = TimeSpan.FromSeconds(value);
 				DisplayTimeDetails displayTimeDetails = new DisplayTimeDetails(content.PiercingTime, content.LeadInLeadOutTime, timeSpan_, content.RapidTraversingTime, content.ExtraTime.LoopsCuttingTime, content.ExtraTime.MicroJointCuttingTime, content.ExtraTime.CommonConsiderLinesCuttingTime, content.MarkingTime);
 				TimeSpan timeSpan2 = TimeSpan.FromSeconds(displayTimeDetails.TotalCuttingTime.TotalSeconds * (double)content.SheetRepeatCount);
-				timeSpan = (timeSpan += timeSpan2);
+				timeSpan = timeSpan += timeSpan2;
 				int int_0;
 				for (int_0 = 0; int_0 < content.Parts.Count; int_0++)
 				{
@@ -1722,7 +1722,7 @@ public class PdfHelper
 						flag = true;
 						partSummary = new PartSummary();
 					}
-					partSummary.Page += (flag ? (i + 1).ToString() : (", " + (i + 1)));
+					partSummary.Page += flag ? (i + 1).ToString() : (", " + (i + 1));
 					partSummary.Picture = content.ShapesImgFilePaths[int_0];
 					partSummary.PartName = partInfo.Name;
 					string text2 = partInfo.Width.ToString(".###") + "X" + partInfo.Height.ToString(".###");

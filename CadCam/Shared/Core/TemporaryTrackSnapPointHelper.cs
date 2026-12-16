@@ -156,7 +156,7 @@ public class TemporaryTrackSnapPointHelper
 		if (!(rectangleF_0 == RectangleF.Empty) && trackLineTool_0 != null && (RectangleHelper.IsPointInsideRectangle(rectangleF_0, trackLineTool_0.LineParam.StartPoint) || RectangleHelper.IsPointInsideRectangle(rectangleF_0, trackLineTool_0.LineParam.EndPoint)))
 		{
 			double angle = trackLineTool_0.LineParam.Angle;
-			double double_ = ((rectangleF_0.Height > rectangleF_0.Width) ? rectangleF_0.Height : rectangleF_0.Width);
+			double double_ = (rectangleF_0.Height > rectangleF_0.Width) ? rectangleF_0.Height : rectangleF_0.Width;
 			UnitPoint startPoint = CircleHelper.PointOnCircle(unitPoint_0, double_, ConversionHelper.DegressToRadians(angle));
 			UnitPoint endPoint = CircleHelper.PointOnCircle(unitPoint_0, double_, ConversionHelper.DegressToRadians(angle + 180.0));
 			trackLineTool_0.LineParam.StartPoint = startPoint;
@@ -205,9 +205,9 @@ public class TemporaryTrackSnapPointHelper
 		if (wPFCadCanvas.TemporaryTrackPointData != null && wPFCadCanvas.TemporaryTrackPointData.Count != 0)
 		{
 			List<UnitPoint> list = null;
-			list = ((!bool_0) ? wPFCadCanvas.TemporaryTrackPointData.Select((TemporaryTrackPointData temporaryTrackPointData_0) => temporaryTrackPointData_0.PointOnTrackObject).ToList() : (from temporaryTrackPointData_0 in wPFCadCanvas.TemporaryTrackPointData
+			list = (!bool_0) ? wPFCadCanvas.TemporaryTrackPointData.Select((TemporaryTrackPointData temporaryTrackPointData_0) => temporaryTrackPointData_0.PointOnTrackObject).ToList() : (from temporaryTrackPointData_0 in wPFCadCanvas.TemporaryTrackPointData
 				where temporaryTrackPointData_0.TrackObject.IsMouseHover
-				select temporaryTrackPointData_0.PointOnTrackObject).ToList());
+				select temporaryTrackPointData_0.PointOnTrackObject).ToList();
 			if (list != null && list.Count != 0)
 			{
 				list.RemoveAll((UnitPoint unitPoint_0) => unitPoint_0 == UnitPoint.Empty || unitPoint_0 == UnitPoint.Null);
@@ -269,7 +269,7 @@ public class TemporaryTrackSnapPointHelper
 		if (!(rectangleF_0 == RectangleF.Empty) && trackLineTool_0 != null)
 		{
 			double angle = trackLineTool_0.LineParam.Angle;
-			double double_ = ((rectangleF_0.Height > rectangleF_0.Width) ? rectangleF_0.Height : rectangleF_0.Width);
+			double double_ = (rectangleF_0.Height > rectangleF_0.Width) ? rectangleF_0.Height : rectangleF_0.Width;
 			List<UnitPoint> list = smethod_16(angle, double_, unitPoint_0, bool_0);
 			if (list != null && list.Count >= 2)
 			{
@@ -524,7 +524,7 @@ public class TemporaryTrackSnapPointHelper
 			{
 				return null;
 			}
-			double double_ = ((viewPort.Height > viewPort.Width) ? viewPort.Height : viewPort.Width);
+			double double_ = (viewPort.Height > viewPort.Width) ? viewPort.Height : viewPort.Width;
 			List<IDrawObject> list = new List<IDrawObject>();
 			for (int i = 0; i < list_0.Count; i++)
 			{
@@ -550,7 +550,7 @@ public class TemporaryTrackSnapPointHelper
 			{
 				return null;
 			}
-			double double_ = ((rectangleF.Height > rectangleF.Width) ? rectangleF.Height : rectangleF.Width);
+			double double_ = (rectangleF.Height > rectangleF.Width) ? rectangleF.Height : rectangleF.Width;
 			List<IDrawObject> list = new List<IDrawObject>();
 			for (int i = 0; i < list_0.Count; i++)
 			{
@@ -584,9 +584,9 @@ public class TemporaryTrackSnapPointHelper
 			{
 				return null;
 			}
-			double double_ = ((rectangleF.Height > rectangleF.Width) ? rectangleF.Height : rectangleF.Width);
+			double double_ = (rectangleF.Height > rectangleF.Width) ? rectangleF.Height : rectangleF.Width;
 			LineParameter lineParameter = idrawObject_0.ShapeParam as LineParameter;
-			UnitPoint unitPoint = (bool_0 ? lineParameter.StartPoint : lineParameter.EndPoint);
+			UnitPoint unitPoint = bool_0 ? lineParameter.StartPoint : lineParameter.EndPoint;
 			double num = LineHelper.LineAngle(lineParameter.StartPoint, lineParameter.EndPoint);
 			if (bool_0)
 			{
@@ -599,10 +599,11 @@ public class TemporaryTrackSnapPointHelper
 		{
 			return null;
 		}
-		double num2 = 0.0;
-		UnitPoint empty = UnitPoint.Empty;
-		UnitPoint empty2 = UnitPoint.Empty;
-		UnitPoint empty3 = UnitPoint.Empty;
+
+		double num2;
+		UnitPoint empty;
+		UnitPoint empty2;
+		UnitPoint empty3;
 		if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc3)
 		{
 			Arc3Parameter arc3Parameter = idrawObject_0.ShapeParam as Arc3Parameter;
@@ -632,8 +633,8 @@ public class TemporaryTrackSnapPointHelper
 
 	private static List<UnitPoint> smethod_16(double double_0, double double_1, UnitPoint unitPoint_0, bool bool_0)
 	{
-		UnitPoint empty = UnitPoint.Empty;
-		UnitPoint empty2 = UnitPoint.Empty;
+		UnitPoint empty;
+		UnitPoint empty2;
 		if (bool_0)
 		{
 			empty = CircleHelper.PointOnCircle(unitPoint_0, double_1, ConversionHelper.DegressToRadians(double_0));

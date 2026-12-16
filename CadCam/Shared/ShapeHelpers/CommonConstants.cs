@@ -235,9 +235,9 @@ public class CommonConstants
 
 	public static double MaximumSheetHeight = GetMaximumSheetHeight();
 
-	public static double DefaultSheetLength = ((Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 3000.0 : 118.11000000000001);
+	public static double DefaultSheetLength = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 3000.0 : 118.11000000000001;
 
-	public static double DefaultSheetHeight = ((Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 1500.0 : 59.05500000000001);
+	public static double DefaultSheetHeight = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 1500.0 : 59.05500000000001;
 
 	public static double ArrangeTolerance = 0.5;
 
@@ -277,7 +277,7 @@ public class CommonConstants
 
 	public static string ReferenceLineId = "RefLine1";
 
-	public static double IntersectionRemovalVerticalDistance = ((Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394);
+	public static double IntersectionRemovalVerticalDistance = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394;
 
 	public static readonly string CLIENTAPPNAME = "Steel's CAM Pipe";
 
@@ -321,7 +321,7 @@ public class CommonConstants
 
 	public static void SetMMScan(CommonEnums.eMeasurementUnit eMeasurementUnit_0)
 	{
-		MMScan = ((eMeasurementUnit_0 == CommonEnums.eMeasurementUnit.MM) ? 1.0 : 0.03937);
+		MMScan = (eMeasurementUnit_0 == CommonEnums.eMeasurementUnit.MM) ? 1.0 : 0.03937;
 	}
 
 	public static void Initialize()

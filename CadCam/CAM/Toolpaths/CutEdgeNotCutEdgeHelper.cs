@@ -460,7 +460,7 @@ public class CutEdgeNotCutEdgeHelper
 						});
 					}
 				}
-				List<List<IDrawObject>> list_ = (LoopHelper.HasLoops(list) ? LoopHelper.GetLoops(list) : null);
+				List<List<IDrawObject>> list_ = LoopHelper.HasLoops(list) ? LoopHelper.GetLoops(list) : null;
 				smethod_25(list_, list);
 				List<IDrawObject> list_2 = list2.Where((IDrawObject drawObject2) => drawObject2.ShapeParam.IsGenerated).ToList();
 				smethod_24(list_2, list);
@@ -482,7 +482,7 @@ public class CutEdgeNotCutEdgeHelper
 					smethod_26(bool_0, cutEdgeNotCutEdgeMode_0, list[num]);
 				}
 			}
-			List<List<IDrawObject>> list_1 = (LoopHelper.HasLoops(list_0) ? LoopHelper.GetLoops(list_0) : null);
+			List<List<IDrawObject>> list_1 = LoopHelper.HasLoops(list_0) ? LoopHelper.GetLoops(list_0) : null;
 			smethod_25(list_1, list_0);
 			List<IDrawObject> list_2 = list_0.Where((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.IsGenerated).ToList();
 			smethod_24(list_2, list_0);

@@ -222,8 +222,7 @@ public partial class ArcParameter : IShapeParameter
 
 	public override void SetPoint(int pointtochange, UnitPoint point)
 	{
-		double num = 0.0;
-		num = ConversionHelper.DegressToRadians(0.0);
+		double num = ConversionHelper.DegressToRadians(0.0);
 		double angle = StartAngle;
 		double num2 = EndAngle;
 		switch (pointtochange)
@@ -331,12 +330,12 @@ public partial class ArcParameter : IShapeParameter
 
 	public void SwapDirection()
 	{
-		Direction = ((Direction != CommonEnums.eArc3PDirection.kCCW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+		Direction = (Direction != CommonEnums.eArc3PDirection.kCCW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 	}
 
 	private void UpdateDirection()
 	{
-		Direction = ((!(StartAngle > EndAngle)) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+		Direction = (!(StartAngle > EndAngle)) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 	}
 
 	public override void AddOffset(UnitPoint offset)
@@ -369,11 +368,11 @@ public partial class ArcParameter : IShapeParameter
 		}
 		if (direction == CommonEnums.eArc3PDirection.kCCW)
 		{
-			result = ((!(end >= start)) ? (360.0 - (start - end)) : (end - start));
+			result = (!(end >= start)) ? (360.0 - (start - end)) : (end - start);
 		}
 		if (direction == CommonEnums.eArc3PDirection.kCW)
 		{
-			result = ((!(end >= start)) ? (0.0 - (start - end)) : (0.0 - (360.0 - (end - start))));
+			result = (!(end >= start)) ? (0.0 - (start - end)) : (0.0 - (360.0 - (end - start)));
 		}
 		return result;
 	}
@@ -398,7 +397,7 @@ public partial class ArcParameter : IShapeParameter
 		}
 		if (num == 0.0)
 		{
-			eArc3PDirection = ((num3 < -180.0) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+			eArc3PDirection = (num3 < -180.0) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 		}
 		if (num == 90.0 && num3 < -180.0)
 		{

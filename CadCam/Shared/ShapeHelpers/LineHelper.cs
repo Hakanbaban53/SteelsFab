@@ -30,10 +30,10 @@ public partial class LineHelper
 		{
 			double num3 = num2 / num;
 			double num4 = double_1 - num3 * double_0;
-			num = ((double_2 > double_0) ? 1 : (-1));
+			num = (double_2 > double_0) ? 1 : (-1);
 			while ((float)double_0 != (float)double_2)
 			{
-				double_0 = ((!(Math.Abs(double_2 - double_0) < 1.0)) ? (double_0 + num) : double_2);
+				double_0 = (!(Math.Abs(double_2 - double_0) < 1.0)) ? (double_0 + num) : double_2;
 				double_1 = num3 * double_0 + num4;
 				list.Add(new UnitPoint(double_0, double_1));
 			}
@@ -456,7 +456,7 @@ public partial class LineHelper
 		double double_ = 0.0;
 		double double_2 = 0.0;
 		bool flag = LinesIntersect(unitPoint_0, unitPoint_1, unitPoint_2, unitPoint_3, ref double_, ref double_2, bool_0: true, bool_0, bool_1);
-		unitPoint_4 = (flag ? new UnitPoint(double_, double_2) : UnitPoint.Empty);
+		unitPoint_4 = flag ? new UnitPoint(double_, double_2) : UnitPoint.Empty;
 		return flag;
 	}
 
@@ -1143,8 +1143,7 @@ public partial class LineHelper
 				lineTool2.RotateShape(180.0, lineTool2.GetCenterPoint());
 			}
 			double radius = 5.0;
-			CommonEnums.eArc3PDirection eArc3PDirection = CommonEnums.eArc3PDirection.kCW;
-			eArc3PDirection = (bool_0 ? ((!bool_1) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW) : (bool_1 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW));
+			CommonEnums.eArc3PDirection eArc3PDirection = bool_0 ? ((!bool_1) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW) : (bool_1 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
 			CurveParameter curveParameter = new CurveParameter(unitPoint_0, radius, lineTool.LineParam.Angle, lineTool2.LineParam.Angle);
 			curveParameter.Direction = eArc3PDirection;
 			CurveParameter curveParameter2 = curveParameter;
@@ -1155,15 +1154,15 @@ public partial class LineHelper
 
 	public static bool IsAngleInBetween(double double_0, double double_1, double double_2)
 	{
-		double_2 = ((double_2 - double_1 < 0.0) ? (double_2 - double_1 + 360.0) : (double_2 - double_1));
-		double_0 = ((double_0 - double_1 < 0.0) ? (double_0 - double_1 + 360.0) : (double_0 - double_1));
+		double_2 = (double_2 - double_1 < 0.0) ? (double_2 - double_1 + 360.0) : (double_2 - double_1);
+		double_0 = (double_0 - double_1 < 0.0) ? (double_0 - double_1 + 360.0) : (double_0 - double_1);
 		return double_0 < double_2;
 	}
 
 	public static bool IsAngleInBetween(double double_0, double double_1, double double_2, int int_0)
 	{
-		double_2 = ((double_2 - double_1 < 0.0) ? (double_2 - double_1 + 360.0) : (double_2 - double_1));
-		double_0 = ((double_0 - double_1 < 0.0) ? (double_0 - double_1 + 360.0) : (double_0 - double_1));
+		double_2 = (double_2 - double_1 < 0.0) ? (double_2 - double_1 + 360.0) : (double_2 - double_1);
+		double_0 = (double_0 - double_1 < 0.0) ? (double_0 - double_1 + 360.0) : (double_0 - double_1);
 		return double_0.LessThanInPrecision(double_2, int_0);
 	}
 

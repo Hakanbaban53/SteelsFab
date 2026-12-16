@@ -20,7 +20,7 @@ public class CommonDimensionHelper
 
 	public static bool GetMousePointDirection(LineTool lineTool_0, UnitPoint unitPoint_0)
 	{
-		double degree = ((lineTool_0.LineParam.Angle > 90.0) ? (0.0 - (lineTool_0.LineParam.Angle - 90.0)) : (90.0 - lineTool_0.LineParam.Angle));
+		double degree = (lineTool_0.LineParam.Angle > 90.0) ? (0.0 - (lineTool_0.LineParam.Angle - 90.0)) : (90.0 - lineTool_0.LineParam.Angle);
 		UnitPoint startPoint = lineTool_0.LineParam.StartPoint;
 		lineTool_0.RotateShape(degree, startPoint);
 		unitPoint_0 = PointHelper.GetRotatedPoint(unitPoint_0, startPoint, degree);
@@ -33,7 +33,7 @@ public class CommonDimensionHelper
 
 	public static bool GetMousePointDirection(LineTool lineTool_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1)
 	{
-		double degree = ((lineTool_0.LineParam.Angle > 90.0) ? (0.0 - (lineTool_0.LineParam.Angle - 90.0)) : (90.0 - lineTool_0.LineParam.Angle));
+		double degree = (lineTool_0.LineParam.Angle > 90.0) ? (0.0 - (lineTool_0.LineParam.Angle - 90.0)) : (90.0 - lineTool_0.LineParam.Angle);
 		lineTool_0.RotateShape(degree, unitPoint_0);
 		unitPoint_1 = PointHelper.GetRotatedPoint(unitPoint_1, unitPoint_0, degree);
 		if (!(unitPoint_1.XWhole > unitPoint_0.XWhole))
@@ -45,7 +45,7 @@ public class CommonDimensionHelper
 
 	public static bool GetMousePointDirection(LineTool lineTool_0, LineTool lineTool_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1)
 	{
-		double degree = ((lineTool_0.LineParam.Angle > 0.0) ? (0.0 - lineTool_0.LineParam.Angle) : 0.0);
+		double degree = (lineTool_0.LineParam.Angle > 0.0) ? (0.0 - lineTool_0.LineParam.Angle) : 0.0;
 		lineTool_0.RotateShape(degree, unitPoint_0);
 		lineTool_1.RotateShape(degree, unitPoint_0);
 		unitPoint_1 = PointHelper.GetRotatedPoint(unitPoint_1, unitPoint_0, degree);
@@ -161,7 +161,7 @@ public class CommonDimensionHelper
 		List<IDrawObject> list = new List<IDrawObject>();
 		if (wpfcommonCanvas_0.DataModel.InactiveLayer.Objects != null && wpfcommonCanvas_0.DataModel.InactiveLayer.Objects.Count() != 0)
 		{
-			List<IDrawObject> list2 = ((list_0 == null) ? wpfcommonCanvas_0.DataModel.SelectedObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension).ToList() : list_0.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension).ToList());
+			List<IDrawObject> list2 = (list_0 == null) ? wpfcommonCanvas_0.DataModel.SelectedObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension).ToList() : list_0.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension).ToList();
 			{
 				foreach (DimensionTool dimensionTool_0 in wpfcommonCanvas_0.DataModel.InactiveLayer.Objects.ToList())
 				{

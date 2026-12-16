@@ -8,8 +8,8 @@ public class GreaterThanZeroValueAttribute : ValidationAttribute
 {
 	public override bool IsValid(object value)
 	{
-		double result = 0.0;
-		if (value != null && double.TryParse(value.ToString(), out result))
+		double result;
+		if (value != null && double.TryParse(value.ToString(), out _))
 		{
 			double.TryParse(value.ToString(), out result);
 			if (result <= 0.0)

@@ -52,7 +52,7 @@ public class UndoRedoBunch : IUndoRedoBase
 		bool bool_0 = true;
 		_lstUndoRedoCommands.ForEach((IUndoRedoBase iundoRedoBase_0) =>
 		{
-			bool_0 = ((iundoRedoBase_0.DoUndo(canvas) && bool_0) ? true : false);
+			bool_0 = (iundoRedoBase_0.DoUndo(canvas) && bool_0) ? true : false;
 		});
 		canvas.DataModel.UpdateAllLayerGeometries();
 		canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: true);
@@ -66,7 +66,7 @@ public class UndoRedoBunch : IUndoRedoBase
 		canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: false);
 		_lstUndoRedoCommands.ForEach((IUndoRedoBase iundoRedoBase_0) =>
 		{
-			bool_0 = ((iundoRedoBase_0.DoRedo(canvas) && bool_0) ? true : false);
+			bool_0 = (iundoRedoBase_0.DoRedo(canvas) && bool_0) ? true : false;
 		});
 		canvas.DataModel.UpdateAllLayerGeometries();
 		canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: true);

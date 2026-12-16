@@ -117,7 +117,7 @@ public class GuideParameter : IShapeParameter
 		List<IDrawObject> list = new List<IDrawObject>();
 		List<IDrawObject> list2 = new List<IDrawObject>();
 		double angle = lineTool_0.LineParam.Angle;
-		UnitPoint unitPoint_ = (ArrowReferencePoint = LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint));
+		UnitPoint unitPoint_ = ArrowReferencePoint = LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint);
 		UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(angle), GuideArrowTailWidth / 2.0, bool_0: false);
 		UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint_2, ConversionHelper.DegressToRadians(angle + 90.0), GuideArrowTailLength / 2.0, bool_0: false);
 		UnitPoint unitPoint3 = HitUtil.LineEndpointFloating(unitPoint_2, ConversionHelper.DegressToRadians(angle - 90.0), GuideArrowTailLength / 2.0, bool_0: false);
@@ -158,7 +158,7 @@ public class GuideParameter : IShapeParameter
 		double radius = line3.LineParam.Length / 2.0 + line4.LineParam.Length;
 		CurveTool curve = CurveTool.GetCurve(new CurveParameter(centerPoint, radius, line4.LineParam.EndPoint, line5.LineParam.EndPoint, CommonEnums.eArc3PDirection.kCW));
 		CurveTool curve2 = CurveTool.GetCurve(new CurveParameter(centerPoint, radius, line4.LineParam.EndPoint, line5.LineParam.EndPoint, CommonEnums.eArc3PDirection.kCCW));
-		UnitPoint p = ((PointHelper.Distance(unitPoint_4, curve.CurveParam.ArcCenter) > PointHelper.Distance(unitPoint_4, curve2.CurveParam.ArcCenter)) ? curve.CurveParam.ArcCenter : curve2.CurveParam.ArcCenter);
+		UnitPoint p = (PointHelper.Distance(unitPoint_4, curve.CurveParam.ArcCenter) > PointHelper.Distance(unitPoint_4, curve2.CurveParam.ArcCenter)) ? curve.CurveParam.ArcCenter : curve2.CurveParam.ArcCenter;
 		LineTool line6 = LineTool.GetLine(new LineParameter(unitPoint9, p));
 		LineTool line7 = LineTool.GetLine(new LineParameter(unitPoint10, p));
 		list.Add(line);
@@ -207,12 +207,12 @@ public class GuideParameter : IShapeParameter
 		int num3 = 20;
 		double num4 = 2.0 * CommonConstants.MMScan;
 		double num5 = 10.0 * CommonConstants.MMScan;
-		double num6 = ((lineTool_0.LineParam.Length / 2.0 < 10.0 * CommonConstants.MMScan) ? ((double)num * (lineTool_0.LineParam.Length / 2.0) / 100.0) : num4);
-		num6 = ((num6 > num4) ? num4 : num6);
+		double num6 = (lineTool_0.LineParam.Length / 2.0 < 10.0 * CommonConstants.MMScan) ? ((double)num * (lineTool_0.LineParam.Length / 2.0) / 100.0) : num4;
+		num6 = (num6 > num4) ? num4 : num6;
 		double num7 = lineTool_0.LineParam.Length / 2.0 - num6;
 		double num8 = (double)num2 * num7 / 100.0;
 		double num9 = (double)num3 * num8 / 100.0;
-		num9 = ((num9 > num5) ? num5 : num9);
+		num9 = (num9 > num5) ? num5 : num9;
 		double double_ = num6;
 		UnitPoint unitPoint_ = UnitPoint.Empty;
 		UnitPoint unitPoint_2 = UnitPoint.Empty;
@@ -256,8 +256,8 @@ public class GuideParameter : IShapeParameter
 		int num3 = 5;
 		double num4 = 2.0 * CommonConstants.MMScan;
 		double arcLenght = ArcHelper.GetArcLenght(arcTool_0.ArcParam);
-		double num5 = ((arcLenght / 2.0 < 10.0 * CommonConstants.MMScan) ? ((double)num * (arcLenght / 2.0) / 100.0) : num4);
-		num5 = ((num5 > num4) ? num4 : num5);
+		double num5 = (arcLenght / 2.0 < 10.0 * CommonConstants.MMScan) ? ((double)num * (arcLenght / 2.0) / 100.0) : num4;
+		num5 = (num5 > num4) ? num4 : num5;
 		double num6 = arcLenght / 2.0 - num5;
 		double double_ = (double)num2 * num6 / 100.0;
 		double double_2 = (double)num3 * num6 / 100.0;
@@ -329,10 +329,10 @@ public class GuideParameter : IShapeParameter
 		double num2 = 10.0 * CommonConstants.MMScan;
 		int num3 = 5;
 		int num4 = 5;
-		double num5 = ((lineTool_0.LineParam.Length < num) ? ((double)num3 * lineTool_0.LineParam.Length / 100.0) : num);
-		num5 = ((num5 > num) ? num : num5);
-		double num6 = ((lineTool_0.LineParam.Length < num2) ? ((double)num4 * lineTool_0.LineParam.Length / 100.0) : num2);
-		num6 = ((num6 > num) ? num : num6);
+		double num5 = (lineTool_0.LineParam.Length < num) ? ((double)num3 * lineTool_0.LineParam.Length / 100.0) : num;
+		num5 = (num5 > num) ? num : num5;
+		double num6 = (lineTool_0.LineParam.Length < num2) ? ((double)num4 * lineTool_0.LineParam.Length / 100.0) : num2;
+		num6 = (num6 > num) ? num : num6;
 		UnitPoint midPoint = GetMidPoint(lineTool_0);
 		UnitPoint unitPoint_ = midPoint;
 		UnitPoint unitPoint_2 = UnitPoint.Empty;
@@ -367,18 +367,16 @@ public class GuideParameter : IShapeParameter
 		int num3 = 5;
 		int num4 = 5;
 		double arcLenght = ArcHelper.GetArcLenght(arcTool_0.ArcParam);
-		double num5 = ((arcLenght < num) ? ((double)num3 * arcLenght / 100.0) : num);
-		num5 = ((num5 > num) ? num : num5);
-		double num6 = ((arcLenght < num2) ? ((double)num4 * arcLenght / 100.0) : num2);
-		num6 = ((num6 > num) ? num : num6);
-		UnitPoint midPoint = GetMidPoint(arcTool_0);
-		UnitPoint unitPoint = midPoint;
-		UnitPoint empty = UnitPoint.Empty;
+		double num5 = (arcLenght < num) ? ((double)num3 * arcLenght / 100.0) : num;
+		num5 = (num5 > num) ? num : num5;
+		double num6 = (arcLenght < num2) ? ((double)num4 * arcLenght / 100.0) : num2;
+		num6 = (num6 > num) ? num : num6;
+		GetMidPoint(arcTool_0);
 		UnitPoint midPoint2 = GetMidPoint(arcTool_0);
 		CurveTool curveTool = null;
 		double num7 = 0.0;
 		double num8 = 0.0;
-		double num9 = 0.0;
+		double num9;
 		switch (ArrowDirection)
 		{
 		case CommonCutLeadGuideArrowDirections.MidPointToStartPoint:
@@ -454,12 +452,13 @@ public class GuideParameter : IShapeParameter
 			break;
 		}
 		}
-		unitPoint = CircleHelper.PointOnCircleAtAngle(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, num7);
+		UnitPoint unitPoint = CircleHelper.PointOnCircleAtAngle(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, num7);
 		if (unitPoint == UnitPoint.Empty)
 		{
 			return null;
 		}
-		empty = CircleHelper.PointOnCircleAtAngle(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, num8);
+
+		UnitPoint empty = CircleHelper.PointOnCircleAtAngle(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, num8);
 		if (empty == UnitPoint.Empty)
 		{
 			return null;
@@ -525,7 +524,7 @@ public class GuideParameter : IShapeParameter
 		CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(list);
 		if (cAMShapeTool != null)
 		{
-			cAMShapeTool.DrawingFillColor = (string.IsNullOrEmpty(string_0) ? "Black" : string_0);
+			cAMShapeTool.DrawingFillColor = string.IsNullOrEmpty(string_0) ? "Black" : string_0;
 		}
 		ArrowAngle = LineHelper.LineAngle(line2.LineParam.StartPoint, line2.LineParam.EndPoint);
 		return cAMShapeTool;
@@ -580,7 +579,7 @@ public class GuideParameter : IShapeParameter
 		CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(list);
 		if (cAMShapeTool != null)
 		{
-			cAMShapeTool.DrawingFillColor = (string.IsNullOrEmpty(string_0) ? "Black" : string_0);
+			cAMShapeTool.DrawingFillColor = string.IsNullOrEmpty(string_0) ? "Black" : string_0;
 		}
 		ArrowAngle = 0.0;
 		return cAMShapeTool;
@@ -603,7 +602,7 @@ public class GuideParameter : IShapeParameter
 		CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(list);
 		if (cAMShapeTool != null)
 		{
-			cAMShapeTool.DrawingFillColor = (string.IsNullOrEmpty(string_0) ? "Black" : string_0);
+			cAMShapeTool.DrawingFillColor = string.IsNullOrEmpty(string_0) ? "Black" : string_0;
 		}
 		ArrowAngle = num;
 		return cAMShapeTool;
@@ -624,7 +623,7 @@ public class GuideParameter : IShapeParameter
 		CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(list);
 		if (cAMShapeTool != null)
 		{
-			cAMShapeTool.DrawingFillColor = (string.IsNullOrEmpty(string_0) ? "Black" : string_0);
+			cAMShapeTool.DrawingFillColor = string.IsNullOrEmpty(string_0) ? "Black" : string_0;
 		}
 		ArrowAngle = 0.0;
 		return cAMShapeTool;

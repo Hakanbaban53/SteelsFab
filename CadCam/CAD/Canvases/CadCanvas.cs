@@ -277,7 +277,7 @@ public class CadCanvas : CommonCanvas
 		}
 		if (!double.IsNaN(double_0))
 		{
-			text = ((!string.IsNullOrEmpty(text)) ? string.Format("{0} | {1}: {2}{3}", text, CommonFunction.GetUIMessage("ANGLE"), double_0.ToString(), '°') : string.Format("{0}: {1}{2}", CommonFunction.GetUIMessage("ANGLE"), double_0.ToString(), '°'));
+			text = (!string.IsNullOrEmpty(text)) ? string.Format("{0} | {1}: {2}{3}", text, CommonFunction.GetUIMessage("ANGLE"), double_0.ToString(), '°') : string.Format("{0}: {1}{2}", CommonFunction.GetUIMessage("ANGLE"), double_0.ToString(), '°');
 		}
 		if (!string.IsNullOrEmpty(text))
 		{

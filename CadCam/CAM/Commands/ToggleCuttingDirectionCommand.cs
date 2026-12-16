@@ -305,11 +305,11 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 		SelectedLeadPoint selectedLeadPoint = new SelectedLeadPoint();
 		selectedLeadPoint.LeadPoint = leadPoint_0;
 		selectedLeadPoint.LeadPointIndex = int_0;
-		selectedLeadPoint.ChildLeadPointIndex = ((selectedLeadPoint_0.OriginalChildLeadPoint != null) ? selectedLeadPoint_0.ChildLeadPointIndex : (-1));
+		selectedLeadPoint.ChildLeadPointIndex = (selectedLeadPoint_0.OriginalChildLeadPoint != null) ? selectedLeadPoint_0.ChildLeadPointIndex : (-1);
 		SelectedLeadPoint selectedLeadPoint2 = selectedLeadPoint;
 		if (leadPoint_0 is CloseShapeLeadPoint)
 		{
-			IDrawObject targetShape = ((!bool_3) ? leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer : leadPoint_0.OriginalDrawObject);
+			IDrawObject targetShape = (!bool_3) ? leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer : leadPoint_0.OriginalDrawObject;
 			updateLeadPointInput_0.TargetShape = targetShape;
 			result = method_4(selectedLeadPoint2, updateLeadPointInput_0, double_0, bool_3);
 		}
@@ -320,20 +320,20 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 			{
 				return null;
 			}
-			IDrawObject targetShape2 = ((!bool_3) ? leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer : leadPoint_0.OriginalDrawObject);
+			IDrawObject targetShape2 = (!bool_3) ? leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer : leadPoint_0.OriginalDrawObject;
 			updateLeadPointInput_0.TargetShape = targetShape2;
 			selectedLeadPoint2.ChildLeadPoint = (leadPoint_0 as MicroJointCloseShapeLeadPoint).MicroJointLeadPoints[childLeadPointIndex].Clone() as MicroJointLeadPoint;
 			result = method_5(selectedLeadPoint2, updateLeadPointInput_0);
 		}
 		else if (leadPoint_0 is OpenShapeLeadPoint)
 		{
-			IDrawObject targetShape3 = ((!bool_3) ? leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer : leadPoint_0.OriginalDrawObject);
+			IDrawObject targetShape3 = (!bool_3) ? leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer : leadPoint_0.OriginalDrawObject;
 			updateLeadPointInput_0.TargetShape = targetShape3;
 			result = LeadPointFactory.smethod_5(updateLeadPointInput_0, bool_3);
 		}
 		else if (leadPoint_0 is MarkingShapeLeadPoint)
 		{
-			IDrawObject targetShape4 = ((!bool_3) ? leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer : leadPoint_0.OriginalDrawObject);
+			IDrawObject targetShape4 = (!bool_3) ? leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer : leadPoint_0.OriginalDrawObject;
 			updateLeadPointInput_0.TargetShape = targetShape4;
 			result = LeadPointFactory.smethod_2(updateLeadPointInput_0, bool_3);
 		}
@@ -365,7 +365,7 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 				return null;
 			}
 			selectedLeadPoint2.ChildLeadPoint = (leadPoint_0 as BevelCloseShapeLeadPoint).BevelLeadPoints[childLeadPointIndex4].Clone() as BevelLeadPoint;
-			IDrawObject targetShape5 = ((!bool_3) ? leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer : leadPoint_0.OriginalDrawObject);
+			IDrawObject targetShape5 = (!bool_3) ? leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer : leadPoint_0.OriginalDrawObject;
 			updateLeadPointInput_0.TargetShape = targetShape5;
 			result = method_8(selectedLeadPoint2, updateLeadPointInput_0, bool_3);
 		}
@@ -378,7 +378,7 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 			}
 			selectedLeadPoint2.ChildLeadPoint = (leadPoint_0 as LastCutCloseShapeLeadPoint).LastCutEdgeLeadPoints[childLeadPointIndex5].Clone() as LastCutEdgeLeadPoint;
 			selectedLeadPoint2.OriginalChildLeadPoint = (leadPoint_0 as LastCutCloseShapeLeadPoint).LastCutEdgeLeadPoints[childLeadPointIndex5];
-			IDrawObject targetShape6 = ((!bool_3) ? leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer : leadPoint_0.OriginalDrawObject);
+			IDrawObject targetShape6 = (!bool_3) ? leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer : leadPoint_0.OriginalDrawObject;
 			updateLeadPointInput_0.TargetShape = targetShape6;
 			result = method_9(selectedLeadPoint2, updateLeadPointInput_0, bool_3);
 		}
@@ -448,7 +448,7 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 		bool flag = MicroJointHelper.HasMicroJoint(closeShapeTool);
 		bool flag2 = CommonCutHelper.HasCommonCut(closeShapeTool);
 		List<IDrawObject> list = new List<IDrawObject>();
-		list = ((!flag2) ? childLeadPoint.DrawObjects.CloneWithSameId() : (childLeadPoint.OriginalDrawObject as CloseShapeTool).CloseShapeParam.DrawingObjects.CloneWithSameId());
+		list = (!flag2) ? childLeadPoint.DrawObjects.CloneWithSameId() : (childLeadPoint.OriginalDrawObject as CloseShapeTool).CloseShapeParam.DrawingObjects.CloneWithSameId();
 		if (childLeadPoint.DrawObjects.Any((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Arc))
 		{
 			list = ShapeHelper.ConvertArcToCurve(list);
@@ -619,7 +619,7 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 		{
 			flag2 = true;
 		}
-		LastCutEdgeLeadPoint lastCutEdgeLeadPoint2 = null;
+
 		if (LeadPointFactory.smethod_36(newLeadPointInput, closeShapeTool, lastCutEdgeLeadPoint, flag2) is LastCutEdgeLeadPoint lastCutEdgeLeadPoint3)
 		{
 			lastCutEdgeLeadPoint3.SetLeadObject();

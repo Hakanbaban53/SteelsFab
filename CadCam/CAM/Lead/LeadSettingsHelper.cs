@@ -9,7 +9,7 @@ public class LeadSettingsHelper
 	{
 		LeadValues leadValues = new LeadValues();
 		MaterialThickness materialThickness = new MaterialThickness();
-		double num = ((int_0 > 0) ? materialThickness.GetOffSetValueforSelectedThicknessId(int_0).ConvertToDouble() : 1.0);
+		double num = (int_0 > 0) ? materialThickness.GetOffSetValueforSelectedThicknessId(int_0).ConvertToDouble() : 1.0;
 		double double_ = num;
 		double double_2 = num;
 		if (bool_0)

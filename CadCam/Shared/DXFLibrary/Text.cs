@@ -359,7 +359,6 @@ public class Text : Entity
 	{
 		string string_ = string.Empty;
 		string string_2 = string.Empty;
-		Text text = null;
 		double double_ = 0.0;
 		double double_2 = 0.0;
 		double double_3 = 1.0;

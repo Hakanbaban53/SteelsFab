@@ -305,7 +305,7 @@ public sealed class DiameterDimensionParameter : DimensionParameterV7
 				if (num6 != 0.0)
 				{
 					CurveParameter curveParameter2 = new CurveParameter(centerPoint, num, num4, num5);
-					curveParameter2.Direction = ((eArc3PDirection != CommonEnums.eArc3PDirection.kCCW) ? eArc3PDirection : CommonEnums.eArc3PDirection.kCW);
+					curveParameter2.Direction = (eArc3PDirection != CommonEnums.eArc3PDirection.kCCW) ? eArc3PDirection : CommonEnums.eArc3PDirection.kCW;
 					CurveTool curve = CurveTool.GetCurve(curveParameter2);
 					list.Add(curve);
 				}

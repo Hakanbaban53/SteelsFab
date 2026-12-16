@@ -267,7 +267,7 @@ public partial class UcEditArc2InputControl : UcArc2InputControlBase
 					list2.Add(arc3Parameter.P3);
 					list2.Add(arc3Parameter.P1);
 					direction = ShapeHelper.GetDirection(list2);
-					mousePoint = ((direction != arc3Parameter.Direction) ? unitPoint : unitPoint2);
+					mousePoint = (direction != arc3Parameter.Direction) ? unitPoint : unitPoint2;
 				}
 				Radius.SetValue(Radius.Value);
 			}

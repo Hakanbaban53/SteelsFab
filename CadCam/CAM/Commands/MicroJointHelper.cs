@@ -201,7 +201,7 @@ public class MicroJointHelper
 
 	public static List<IDrawObject> DeleteMicroJoints(List<IDrawObject> list_0, bool bool_0, int int_0 = -1)
 	{
-		int int_1 = ((int_0 != -1) ? int_0 : list_0.IndexOf(list_0.Where((IDrawObject idrawObject_0) => LeadHelper.HasMicroJoint(idrawObject_0)).FirstOrDefault()));
+		int int_1 = (int_0 != -1) ? int_0 : list_0.IndexOf(list_0.Where((IDrawObject idrawObject_0) => LeadHelper.HasMicroJoint(idrawObject_0)).FirstOrDefault());
 		int_0 = int_1;
 		int int_2 = -1;
 		GetIndexies(ref int_1, ref int_2, list_0, bool_0);
@@ -348,7 +348,7 @@ public class MicroJointHelper
 					double radius = arcTool_1.ArcParam.Radius;
 					UnitPoint startPoint = arcTool_1.ArcParam.StartPoint;
 					UnitPoint endPoint = arcTool_1.ArcParam.EndPoint;
-					CommonEnums.eArc3PDirection dir = (arcTool_1.ArcParam.Direction = arcTool_0.ArcParam.Direction);
+					CommonEnums.eArc3PDirection dir = arcTool_1.ArcParam.Direction = arcTool_0.ArcParam.Direction;
 					ArcParameter arcParameter = new ArcParameter(centerPoint, radius, startPoint, endPoint, dir, arcTool_1.ArcParam.IsGenerated);
 					arcParameter.IsLastCut = arcTool_1.ArcParam.IsLastCut;
 					arcParameter.CutEdgeNotCutEdgeInfo = arcTool_1.ArcParam.CutEdgeNotCutEdgeInfo.Clone();
@@ -369,7 +369,7 @@ public class MicroJointHelper
 					double radius2 = arcTool_1.ArcParam.Radius;
 					UnitPoint startPoint2 = arcTool_1.ArcParam.StartPoint;
 					UnitPoint endPoint2 = arcTool_1.ArcParam.EndPoint;
-					CommonEnums.eArc3PDirection dir2 = (arcTool_1.ArcParam.Direction = arcTool_0.ArcParam.Direction);
+					CommonEnums.eArc3PDirection dir2 = arcTool_1.ArcParam.Direction = arcTool_0.ArcParam.Direction;
 					ArcParameter arcParameter2 = new ArcParameter(centerPoint2, radius2, startPoint2, endPoint2, dir2, arcTool_1.ArcParam.IsGenerated);
 					arcParameter2.IsLastCut = arcTool_1.ArcParam.IsLastCut;
 					arcParameter2.CutEdgeNotCutEdgeInfo = arcTool_1.ArcParam.CutEdgeNotCutEdgeInfo.Clone();
@@ -578,7 +578,7 @@ public class MicroJointHelper
 		{
 			List<IDrawObject> list_0 = new List<IDrawObject>();
 			List<IDrawObject> list_1 = closeShapeTool_0.CloseShapeParam.DrawingObjects.CloneWithSameId();
-			CommonEnums.eArc3PDirection eArc3PDirection_ = ((!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+			CommonEnums.eArc3PDirection eArc3PDirection_ = (!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 			list_1 = ShapeHelper.ArrangeShapesInContinuousOrder(list_1, eArc3PDirection_, bool_0: true);
 			List<List<IDrawObject>> list = smethod_13(list_1);
 			if (list != null && list.Count != 0)
@@ -630,7 +630,7 @@ public class MicroJointHelper
 		{
 			List<List<IDrawObject>> list_0 = new List<List<IDrawObject>>();
 			List<IDrawObject> list_1 = closeShapeTool_0.CloseShapeParam.DrawingObjects.CloneWithSameId();
-			CommonEnums.eArc3PDirection eArc3PDirection_ = ((!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+			CommonEnums.eArc3PDirection eArc3PDirection_ = (!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 			list_1 = ShapeHelper.ArrangeShapesInContinuousOrder(list_1, eArc3PDirection_, bool_0: true);
 			List<List<IDrawObject>> list = smethod_15(list_1, bool_0);
 			if (list != null && list.Count != 0)
@@ -834,8 +834,7 @@ public class MicroJointHelper
 			return null;
 		}
 		List<IDrawObject> list_ = closeShapeTool_0.CloseShapeParam.DrawingObjects.CloneWithSameId();
-		List<List<IDrawObject>> list = new List<List<IDrawObject>>();
-		list = smethod_13(list_);
+		List<List<IDrawObject>> list = smethod_13(list_);
 		if (list != null && list.Count != 0)
 		{
 			List<CloseShapeTool> list2 = new List<CloseShapeTool>();

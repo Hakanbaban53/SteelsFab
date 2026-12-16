@@ -161,7 +161,7 @@ public partial class ArcTool : IDrawObject
 		{
 			num3 = num2;
 		}
-		num2 = ((num2 == 0.0) ? 1.0 : num2);
+		num2 = (num2 == 0.0) ? 1.0 : num2;
 		double num4 = num2 / num3;
 		list.Add(ArcParam.StartPoint);
 		double num5 = startAngle;
@@ -199,7 +199,7 @@ public partial class ArcTool : IDrawObject
 		Math.Abs(ArcParam.SweepAngle);
 		int num = 2;
 		double num2 = endAngle - startAngle;
-		num2 = ((num2 == 0.0) ? 1.0 : num2);
+		num2 = (num2 == 0.0) ? 1.0 : num2;
 		double num3 = num2 / (double)num;
 		double num4 = startAngle * (Math.PI / 180.0);
 		UnitPoint item = new UnitPoint
@@ -322,7 +322,7 @@ public partial class ArcTool : IDrawObject
 		}
 		else
 		{
-			double_ = ((ArcParam.StartPoint.XWhole < ArcParam.EndPoint.XWhole) ? ArcParam.StartPoint.XWhole : ArcParam.EndPoint.XWhole);
+			double_ = (ArcParam.StartPoint.XWhole < ArcParam.EndPoint.XWhole) ? ArcParam.StartPoint.XWhole : ArcParam.EndPoint.XWhole;
 		}
 		double double_2;
 		if (ArcParam.IsAngleOnArc(270.0, CommonConstants.IntersectionTestTolerance))
@@ -331,7 +331,7 @@ public partial class ArcTool : IDrawObject
 		}
 		else
 		{
-			double_2 = ((ArcParam.StartPoint.YWhole < ArcParam.EndPoint.YWhole) ? ArcParam.StartPoint.YWhole : ArcParam.EndPoint.YWhole);
+			double_2 = (ArcParam.StartPoint.YWhole < ArcParam.EndPoint.YWhole) ? ArcParam.StartPoint.YWhole : ArcParam.EndPoint.YWhole;
 		}
 		return new UnitPoint(double_, double_2);
 	}
@@ -345,7 +345,7 @@ public partial class ArcTool : IDrawObject
 		}
 		else
 		{
-			double_ = ((ArcParam.StartPoint.XWhole > ArcParam.EndPoint.XWhole) ? ArcParam.StartPoint.XWhole : ArcParam.EndPoint.XWhole);
+			double_ = (ArcParam.StartPoint.XWhole > ArcParam.EndPoint.XWhole) ? ArcParam.StartPoint.XWhole : ArcParam.EndPoint.XWhole;
 		}
 		double double_2;
 		if (ArcParam.IsAngleOnArc(90.0, CommonConstants.IntersectionTestTolerance))
@@ -354,7 +354,7 @@ public partial class ArcTool : IDrawObject
 		}
 		else
 		{
-			double_2 = ((ArcParam.StartPoint.YWhole > ArcParam.EndPoint.YWhole) ? ArcParam.StartPoint.YWhole : ArcParam.EndPoint.YWhole);
+			double_2 = (ArcParam.StartPoint.YWhole > ArcParam.EndPoint.YWhole) ? ArcParam.StartPoint.YWhole : ArcParam.EndPoint.YWhole;
 		}
 		return new UnitPoint(double_, double_2);
 	}

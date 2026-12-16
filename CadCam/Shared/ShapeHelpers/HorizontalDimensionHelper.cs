@@ -13,12 +13,11 @@ public class HorizontalDimensionHelper
 		double dimensionTextGuideLineLength = CommonDimensionHelper.GetDimensionTextGuideLineLength();
 		List<IDrawObject> list = new List<IDrawObject>();
 		CommonDimensionHelper.DecideLineStartPointEndPoint(ref unitPoint_0, ref unitPoint_1);
-		LineTool lineTool = null;
 		UnitPoint p = unitPoint_0;
 		UnitPoint p2 = new UnitPoint(unitPoint_1.X, unitPoint_0.Y);
-		lineTool = LineTool.GetLine(new LineParameter(p, p2));
+		LineTool lineTool = LineTool.GetLine(new LineParameter(p, p2));
 		double double_ = Math.Abs(unitPoint_2.Y - unitPoint_2.Y);
-		double double_2 = (CommonDimensionHelper.GetMousePointDirection(lineTool.Clone() as LineTool, unitPoint_2) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle + 90.0));
+		double double_2 = CommonDimensionHelper.GetMousePointDirection(lineTool.Clone() as LineTool, unitPoint_2) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle + 90.0);
 		double double_3 = ConversionHelper.DegressToRadians(double_2);
 		LineTool dimensionLine = CommonDimensionHelper.GetDimensionLine(unitPoint_0, unitPoint_2, double_3, double_, dimensionType_0);
 		LineTool dimensionLine2 = CommonDimensionHelper.GetDimensionLine(unitPoint_1, unitPoint_2, double_3, double_, dimensionType_0);

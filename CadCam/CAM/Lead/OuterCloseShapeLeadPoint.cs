@@ -73,7 +73,7 @@ public class OuterCloseShapeLeadPoint : CloseShapeLeadPoint
 		bool flag = smethod_3(closedShapeOuterLayer);
 		bool useManualLeadInLeadOutSettings = newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings;
 		bool flag2 = false;
-		newLeadPointInput_0.IsValid = ((!useManualLeadInLeadOutSettings || flag) ? LeadStrategyHelper.GetOuterCloseShapeLeadPoint(newLeadPointInput_0.BevelType, this, mOldLeadPoint, nestedShapes, HitWidth, int_0, unitPoint_0, ref bool_, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.CanUseAlternativeLeadSettings, IsClickedOnLoop, TryAtBisectionalAngle, newLeadPointInput_0.TryLeadAt, flag) : ManualLeadStrategyHelper.GetOuterCloseShapeLeadPoint(this, mOldLeadPoint, nestedShapes, HitWidth, int_0, unitPoint_0, ref bool_, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.CanUseAlternativeLeadSettings, IsClickedOnLoop, TryAtBisectionalAngle, newLeadPointInput_0.TryLeadAt));
+		newLeadPointInput_0.IsValid = (!useManualLeadInLeadOutSettings || flag) ? LeadStrategyHelper.GetOuterCloseShapeLeadPoint(newLeadPointInput_0.BevelType, this, mOldLeadPoint, nestedShapes, HitWidth, int_0, unitPoint_0, ref bool_, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.CanUseAlternativeLeadSettings, IsClickedOnLoop, TryAtBisectionalAngle, newLeadPointInput_0.TryLeadAt, flag) : ManualLeadStrategyHelper.GetOuterCloseShapeLeadPoint(this, mOldLeadPoint, nestedShapes, HitWidth, int_0, unitPoint_0, ref bool_, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.CanUseAlternativeLeadSettings, IsClickedOnLoop, TryAtBisectionalAngle, newLeadPointInput_0.TryLeadAt);
 		newLeadPointInput_0.IsAllowedToValidate = bool_;
 		IsGeneratedBasedOnNewStrategy = true;
 	}
@@ -223,7 +223,7 @@ public class OuterCloseShapeLeadPoint : CloseShapeLeadPoint
 			return;
 		}
 		int int_ = toolPath.IndexOf(this);
-		OuterCloseShapeLeadPoint outerCloseShapeLeadPoint = (Clone() as LeadPoint) as OuterCloseShapeLeadPoint;
+		OuterCloseShapeLeadPoint outerCloseShapeLeadPoint = Clone() as LeadPoint as OuterCloseShapeLeadPoint;
 		if (DeleteLeadInLeadOutHelper.DeleteLeadOut(outerCloseShapeLeadPoint))
 		{
 			LeadHelper.smethod_91(camCanvas, toolPath, this, outerCloseShapeLeadPoint, int_);

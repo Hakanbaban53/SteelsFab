@@ -23,11 +23,6 @@ public class ESSIHelper
 		StringBuilder stringBuilder = new StringBuilder();
 		double_0 = configuration.EssiDistanceTolerance;
 		smethod_0(stringBuilder, configuration, wpfcamCanvas_0.CurrentSheetReplicateCount);
-		UnitPoint unitPoint = new UnitPoint
-		{
-			X = 0.0,
-			Y = 0.0
-		};
 		UnitPoint unitPoint_ = new UnitPoint
 		{
 			X = 0.0,
@@ -71,7 +66,6 @@ public class ESSIHelper
 		string value = string.Empty;
 		string value2 = string.Empty;
 		string value3 = string.Empty;
-		string empty = string.Empty;
 		if (configuration_0.MaterialId > 0)
 		{
 			MaterialMaster materialMaster = new MaterialMaster();
@@ -87,7 +81,7 @@ public class ESSIHelper
 			MaterialThickness materialThickness = new MaterialThickness();
 			value3 = materialThickness.FetchThicknessByMaterialThicknessID(configuration_0.MaterialThicknessId);
 		}
-		empty = configuration_0.CuttingOffset.ToString();
+		string empty = configuration_0.CuttingOffset.ToString();
 		stringBuilder_0.AppendLine("3");
 		stringBuilder_0.AppendLine(ProductIdentity.Name + " V" + ProductIdentity.Version);
 		stringBuilder_0.AppendFormat("Sheet {0}X{1}", configuration_0.SheetWidth, configuration_0.SheetHeight);
@@ -172,7 +166,7 @@ public class ESSIHelper
 		{
 			return;
 		}
-		UnitPoint unitPoint_1 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
+		UnitPoint unitPoint_1 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
 		if (leadPoint_0.CuttingDirection == CommonEnums.eRotationDirection.CCW)
 		{
 			if (leadPoint_0.IsLeadInAsArcSelected && leadPoint_0.OperationMode != CommonEnums.eOperationMode.Marking)
@@ -222,7 +216,7 @@ public class ESSIHelper
 		{
 			return;
 		}
-		UnitPoint unitPoint_1 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+		UnitPoint unitPoint_1 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 		if (leadPoint_0.CuttingDirection == CommonEnums.eRotationDirection.CCW)
 		{
 			if (leadPoint_0.IsLeadOutAsArcSelected && leadPoint_0.OperationMode != CommonEnums.eOperationMode.Marking)
@@ -300,7 +294,7 @@ public class ESSIHelper
 			case CommonEnums.eShape.Circle:
 			{
 				CircleTool circleTool = (CircleTool)drawObject;
-				UnitPoint unitPoint_3 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
+				UnitPoint unitPoint_3 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
 				if (!smethod_12(unitPoint_3, unitPoint_0))
 				{
 					stringBuilder_0.AppendLine(smethod_10(unitPoint_3, ref unitPoint_0, ref double_1, ref double_2));

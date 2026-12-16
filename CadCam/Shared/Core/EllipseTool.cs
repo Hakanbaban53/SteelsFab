@@ -217,14 +217,13 @@ public partial class EllipseTool : IDrawObject
 	public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
 	{
 		double num = 0.0;
-		double num2 = 360.0;
 		double num3 = 360.0;
-		int num4 = (isAllPoints ? 1 : 5);
+		int num4 = isAllPoints ? 1 : 5;
 		int num5 = num4;
 		if (!EllipseParam.IsFullEllipse)
 		{
 			num = EllipseParam.StartAngleR * (180.0 / Math.PI);
-			num2 = EllipseParam.SweepAngleR * (180.0 / Math.PI);
+			double num2 = EllipseParam.SweepAngleR * (180.0 / Math.PI);
 			num3 = num + num2;
 			num5 = Convert.ToInt32(num + ((double)num4 - num % (double)num4));
 		}
@@ -241,7 +240,6 @@ public partial class EllipseTool : IDrawObject
 	public override UnitPoint[] GetPolyLinePointsForDirection()
 	{
 		double num = 0.0;
-		double num2 = 360.0;
 		double num3 = 360.0;
 		double num4 = 90.0;
 		double num5 = num4;
@@ -249,7 +247,7 @@ public partial class EllipseTool : IDrawObject
 		{
 			num4 *= 180.0 / Math.PI;
 			num = EllipseParam.StartAngleR * (180.0 / Math.PI);
-			num2 = EllipseParam.SweepAngleR * (180.0 / Math.PI);
+			double num2 = EllipseParam.SweepAngleR * (180.0 / Math.PI);
 			num3 = num + num2;
 			num5 = Convert.ToInt32(num + (num4 - num % num4));
 		}
@@ -275,9 +273,8 @@ public partial class EllipseTool : IDrawObject
 
 	public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
 	{
-		double num = 0.0;
 		UnitPoint[] points = EllipseParam.Points;
-		num = PointHelper.Distance(referencePoint, points[1]);
+		double num = PointHelper.Distance(referencePoint, points[1]);
 		UnitPoint result = points[1];
 		for (int i = 2; i < points.Length; i++)
 		{
@@ -364,8 +361,8 @@ public partial class EllipseTool : IDrawObject
 	public override EntityObject GetNetDXFEntity()
 	{
 		bool flag;
-		double num = ((flag = EllipseParam.XRadius < EllipseParam.YRadius) ? EllipseParam.YRadius : EllipseParam.XRadius);
-		double num2 = (flag ? EllipseParam.XRadius : EllipseParam.YRadius);
+		double num = (flag = EllipseParam.XRadius < EllipseParam.YRadius) ? EllipseParam.YRadius : EllipseParam.XRadius;
+		double num2 = flag ? EllipseParam.XRadius : EllipseParam.YRadius;
 		double num3 = EllipseParam.Angle;
 		if (flag)
 		{
@@ -415,8 +412,7 @@ public partial class EllipseTool : IDrawObject
 				UnitPoint pointOnEllipseUsingLinearEqn = EllipseHelper.GetPointOnEllipseUsingLinearEqn(EllipseParam, ConversionHelper.DegressToRadians(num4));
 				if (EllipseHelper.IsPointOnEllipse(EllipseParam, pointOnEllipseUsingLinearEqn))
 				{
-					ISnapPoint snapPoint = null;
-					snapPoint = ((snapPointMode != CommonEnums.SnapPointMode.Calculative) ? ((SnapPointBase)new VertextSnapPoint(canvas, this, pointOnEllipseUsingLinearEqn)) : ((SnapPointBase)new QuadrantSnapPoint(canvas, this, pointOnEllipseUsingLinearEqn)));
+					ISnapPoint snapPoint = (snapPointMode != CommonEnums.SnapPointMode.Calculative) ? ((SnapPointBase)new VertextSnapPoint(canvas, this, pointOnEllipseUsingLinearEqn)) : ((SnapPointBase)new QuadrantSnapPoint(canvas, this, pointOnEllipseUsingLinearEqn));
 					list.Add(snapPoint);
 				}
 				num += (double)num3;

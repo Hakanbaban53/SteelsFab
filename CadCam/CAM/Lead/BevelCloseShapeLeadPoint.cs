@@ -276,7 +276,7 @@ public class BevelCloseShapeLeadPoint : LeadPoint
 	{
 		CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(DrawObjects.ToList());
 		LeadPointsObjectsCollection.Add(closeShapeTool.CloseShapeParam.DrawingObjects.ToList());
-		closeShapeTool.IsOuterShape = (IsOuterLead ? true : false);
+		closeShapeTool.IsOuterShape = IsOuterLead ? true : false;
 		UpdateLeadPointInput updateLeadPointInput = new UpdateLeadPointInput(closeShapeTool, updateLeadPointInput_0.TargetCamShape, list_1, updateLeadPointInput_0.Validity, updateLeadPointInput_0.WarnIntersectionAction, null, updateLeadPointInput_0.MousePoint, updateLeadPointInput_0.Configuration);
 		updateLeadPointInput.OriginalSideCloseShape = updateLeadPointInput_0.OriginalSideCloseShape;
 		updateLeadPointInput.BevelType = updateLeadPointInput_0.BevelType;
@@ -694,7 +694,7 @@ public class BevelCloseShapeLeadPoint : LeadPoint
 		}
 		ToolPath toolPath = camCanvas.ToolPath;
 		int int_ = toolPath.IndexOf(this);
-		BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = (Clone() as LeadPoint) as BevelCloseShapeLeadPoint;
+		BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = Clone() as LeadPoint as BevelCloseShapeLeadPoint;
 		BevelLeadPoint leadPoint_ = bevelCloseShapeLeadPoint.BevelLeadPoints[childLeadPointIndex];
 		if (deleteLeadIn)
 		{

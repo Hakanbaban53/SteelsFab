@@ -416,7 +416,7 @@ public class FixErrorCommand : ErrorBaseCommand
 			}
 			if (!flag)
 			{
-				if (flag = method_48(connectionErrorTool))
+				if (_ = method_48(connectionErrorTool))
 				{
 					list.Add(connectionErrorTool);
 					method_57(connectionErrorTool);
@@ -617,8 +617,8 @@ public class FixErrorCommand : ErrorBaseCommand
 
 	private Class990 method_51(IDrawObject idrawObject_0)
 	{
-		IDrawObject value = null;
-		IDrawObject key = ((idrawObject_0.ShapeParam.OriginalDrawing == null) ? idrawObject_0 : idrawObject_0.ShapeParam.OriginalDrawing);
+		IDrawObject key = (idrawObject_0.ShapeParam.OriginalDrawing == null) ? idrawObject_0 : idrawObject_0.ShapeParam.OriginalDrawing;
+		IDrawObject value;
 		if (dictionary_3.TryGetValue(key, out value))
 		{
 			Class990 @class = new Class990();
@@ -638,7 +638,7 @@ public class FixErrorCommand : ErrorBaseCommand
 	{
 		if (!class990_0.Boolean_0)
 		{
-			IDrawObject key = ((class990_0.IDrawObject_0.ShapeParam.OriginalDrawing == null) ? class990_0.IDrawObject_0 : class990_0.IDrawObject_0.ShapeParam.OriginalDrawing);
+			IDrawObject key = (class990_0.IDrawObject_0.ShapeParam.OriginalDrawing == null) ? class990_0.IDrawObject_0 : class990_0.IDrawObject_0.ShapeParam.OriginalDrawing;
 			dictionary_3.Add(key, class990_0.IDrawObject_1);
 		}
 	}
@@ -929,9 +929,9 @@ public class FixErrorCommand : ErrorBaseCommand
 	{
 		for (int i = 0; i < list_0.Count; i++)
 		{
-			IDrawObject value = null;
 			IDrawObject drawObject = list_0[i];
-			IDrawObject key = ((drawObject.ShapeParam.OriginalDrawing == null) ? drawObject : drawObject.ShapeParam.OriginalDrawing);
+			IDrawObject key = (drawObject.ShapeParam.OriginalDrawing == null) ? drawObject : drawObject.ShapeParam.OriginalDrawing;
+			IDrawObject value;
 			if (dictionary_3.TryGetValue(key, out value))
 			{
 				list_0[i] = value;
@@ -1027,8 +1027,8 @@ public class FixErrorCommand : ErrorBaseCommand
 			return null;
 		}
 		IntersectionErrorParameter intersectionErrorParameter = intersectionErrorTool_0.IntersectionErrorParameter;
-		IDrawObject idrawObject_ = (@class.Boolean_0 ? @class.IDrawObject_1 : @class.IDrawObject_0);
-		IDrawObject idrawObject_2 = (class2.Boolean_0 ? class2.IDrawObject_1 : class2.IDrawObject_0);
+		IDrawObject idrawObject_ = @class.Boolean_0 ? @class.IDrawObject_1 : @class.IDrawObject_0;
+		IDrawObject idrawObject_2 = class2.Boolean_0 ? class2.IDrawObject_1 : class2.IDrawObject_0;
 		List<IntersectionErrorTool> list = ErrorToolFactory.CreateIntersectionErrorToolsV7(new IntersectionErrorToolData(idrawObject_, idrawObject_2, new List<UnitPoint> { intersectionErrorParameter.IntersectionPoint }));
 		if (list.IsNullOrEmpty())
 		{
@@ -1062,8 +1062,8 @@ public class FixErrorCommand : ErrorBaseCommand
 			return null;
 		}
 		OverlapErrorParameter overlapErrorParameter = overlapErrorTool_0.OverlapErrorParameter;
-		IDrawObject idrawObject_ = (@class.Boolean_0 ? @class.IDrawObject_1 : @class.IDrawObject_0);
-		IDrawObject idrawObject_2 = (class2.Boolean_0 ? class2.IDrawObject_1 : class2.IDrawObject_0);
+		IDrawObject idrawObject_ = @class.Boolean_0 ? @class.IDrawObject_1 : @class.IDrawObject_0;
+		IDrawObject idrawObject_2 = class2.Boolean_0 ? class2.IDrawObject_1 : class2.IDrawObject_0;
 		List<OverlapErrorTool> list = ErrorToolFactory.CreateOverlappingErrorToolV7(new OverlapErrorToolData(overlapErrorParameter.IsFullOverlap, overlapErrorParameter.OverlappingPoint, idrawObject_, idrawObject_2));
 		if (list.IsNullOrEmpty())
 		{
@@ -1083,15 +1083,15 @@ public class FixErrorCommand : ErrorBaseCommand
 			{
 				dictionary.Add(item, null);
 			}
-			bool flag = false;
+
 			int num;
 			for (num = 0; num < list.Count; num++)
 			{
 				ErrorToolV7 errorToolV = list[num];
-				flag = false;
+				bool flag = false;
 				foreach (IDrawObject errorDrawingObject in errorToolV.ErrorParameter.ErrorDrawingObjects)
 				{
-					IDrawObject key = ((errorDrawingObject.ShapeParam.OriginalDrawing == null) ? errorDrawingObject : errorDrawingObject.ShapeParam.OriginalDrawing);
+					IDrawObject key = (errorDrawingObject.ShapeParam.OriginalDrawing == null) ? errorDrawingObject : errorDrawingObject.ShapeParam.OriginalDrawing;
 					if (dictionary.ContainsKey(key))
 					{
 						flag = true;

@@ -313,7 +313,7 @@ public class ScaleCommand : BaseCommand
 				UnitPoint scaledPoint5 = PointHelper.GetScaledPoint(arcParam.CenterPoint, double_0, double_1);
 				double r = arcParam.Radius * Math.Max(double_0, double_1);
 				IDrawObject drawObject2 = null;
-				drawObject2 = ((double_0 < 0.0 || !(double_1 >= 0.0)) ? (ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(scaledPoint5, r, scaledPoint4, scaledPoint3, arcParam.Direction)) as ArcTool) : (ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(scaledPoint5, r, scaledPoint3, scaledPoint4, arcParam.Direction)) as ArcTool));
+				drawObject2 = (double_0 < 0.0 || !(double_1 >= 0.0)) ? (ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(scaledPoint5, r, scaledPoint4, scaledPoint3, arcParam.Direction)) as ArcTool) : (ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(scaledPoint5, r, scaledPoint3, scaledPoint4, arcParam.Direction)) as ArcTool);
 				drawObject2.Id = item.Id;
 				list.Add(drawObject2);
 			}

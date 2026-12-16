@@ -189,7 +189,7 @@ public class EssiCloseShape
 			}
 			else
 			{
-				originalDrawObject = ((markingShapes.Count != 1) ? CloseShapeTool.CreateCloseShapeFromShapes(DrawingShapes) : markingShapes.First());
+				originalDrawObject = (markingShapes.Count != 1) ? CloseShapeTool.CreateCloseShapeFromShapes(DrawingShapes) : markingShapes.First();
 			}
 			LeadInOutPoint.OriginalDrawObject = originalDrawObject;
 			return markingShapes;
@@ -209,7 +209,7 @@ public class EssiCloseShape
 			}
 			else
 			{
-				originalDrawObject = ((openShapes.Count != 1) ? CloseShapeTool.CreateCloseShapeFromShapes(DrawingShapes) : openShapes.First());
+				originalDrawObject = (openShapes.Count != 1) ? CloseShapeTool.CreateCloseShapeFromShapes(DrawingShapes) : openShapes.First();
 			}
 			LeadInOutPoint.OriginalDrawObject = originalDrawObject;
 			return openShapes;
@@ -231,7 +231,7 @@ public class EssiCloseShape
 		}
 		else
 		{
-			closeShapeTool = ((closedShape.Count != 1) ? CloseShapeTool.CreateCloseShapeFromShapes(DrawingShapes) : closedShape.First());
+			closeShapeTool = (closedShape.Count != 1) ? CloseShapeTool.CreateCloseShapeFromShapes(DrawingShapes) : closedShape.First();
 		}
 		LeadInOutPoint.OriginalDrawObject = closeShapeTool;
 		return closeShapeTool;

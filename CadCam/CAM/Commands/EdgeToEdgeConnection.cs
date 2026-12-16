@@ -135,7 +135,6 @@ public class EdgeToEdgeConnection : IConnectionStrategy
 			return null;
 		}
 		LineParameter lineParameter = null;
-		LineParameter lineParameter2 = null;
 		if (pointOnShapeV.Any())
 		{
 			PossibleConnectionObject possibleConnectionObject = pointOnShapeV.First();
@@ -161,7 +160,7 @@ public class EdgeToEdgeConnection : IConnectionStrategy
 			{
 				connectionData2.ShapeData2.EffectiveObject2 = possibleConnectionObject4.DrawObject.CloneDrawingObjectWithSameId();
 			}
-			lineParameter2 = new LineParameter(possibleConnectionObject4.IntersectingPoint, possibleConnectionObject3.IntersectingPoint);
+			LineParameter lineParameter2 = new LineParameter(possibleConnectionObject4.IntersectingPoint, possibleConnectionObject3.IntersectingPoint);
 			LineTool connectionLine = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter) as LineTool;
 			LineTool connectionLine2 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter2) as LineTool;
 			connectionData2.ConnectionLine1 = connectionLine;

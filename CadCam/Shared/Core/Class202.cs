@@ -79,7 +79,7 @@ internal class Class202
 				unitPoint2 = list_0[i];
 			}
 			int num2 = i + 1;
-			UnitPoint empty = UnitPoint.Empty;
+			UnitPoint empty;
 			if (num2 < list_0.Count)
 			{
 				empty = list_0[num2];
@@ -101,7 +101,7 @@ internal class Class202
 				}
 				else
 				{
-					int index = ((num > 0) ? (num - 1) : 0);
+					int index = (num > 0) ? (num - 1) : 0;
 					UnitPoint unitPoint3 = list_0[index];
 					empty = unitPoint2;
 					unitPoint2 = unitPoint;

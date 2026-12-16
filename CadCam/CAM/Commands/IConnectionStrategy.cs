@@ -140,7 +140,7 @@ public abstract class IConnectionStrategy
 		bool isClickedOnSPorEP = connectionStrategyInput_1.ConnectingResult1.IsClickedOnSPorEP;
 		bool isClickedOnSPorEP2 = connectionStrategyInput_1.ConnectingResult2.IsClickedOnSPorEP;
 		double hitWidth = GetHitWidth(connectionStrategyInput_1.CamCanvas);
-		IConnectionStrategy connectionStrategy = null;
+		IConnectionStrategy connectionStrategy;
 		if (isClickedOnSPorEP && isClickedOnSPorEP2)
 		{
 			CornerToCornerConnectionStrategyInput cornerToCornerConnectionStrategyInput = new CornerToCornerConnectionStrategyInput(connectionStrategyInput_1);
@@ -158,7 +158,7 @@ public abstract class IConnectionStrategy
 		{
 			connectionStrategy = new EdgeToEdgeConnection(connectionStrategyInput_1);
 		}
-		CAMShapeTool resultCamshape = null;
+		CAMShapeTool resultCamshape;
 		connectionStrategy.PerfromConnection(out resultCamshape);
 		if (resultCamshape != null)
 		{
@@ -281,7 +281,7 @@ public abstract class IConnectionStrategy
 				list2 = EllipseHelper.ConvertEllipseToLines(list2[0] as EllipseTool).Cast<IDrawObject>().ToList();
 				if (list2.Any())
 				{
-					list2 = (connectingResult2.OuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(list2, CommonEnums.eArc3PDirection.kCW, bool_0: true));
+					list2 = connectingResult2.OuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(list2, CommonEnums.eArc3PDirection.kCW, bool_0: true);
 					closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
 					closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list2);
 					int num3 = ShapeFinder.smethod_8(closeShapeTool, unitPoint_0, num);
@@ -382,7 +382,7 @@ public abstract class IConnectionStrategy
 		{
 			return int_1;
 		}
-		int num = ((int_1 == 0) ? (drawingObjects.Count - 1) : (int_1 - 1));
+		int num = (int_1 == 0) ? (drawingObjects.Count - 1) : (int_1 - 1);
 		UnitPoint startPoint = ShapeHelper.GetStartPoint(idrawObject_);
 		UnitPoint endPoint = ShapeHelper.GetEndPoint(idrawObject_);
 		double num2 = PointHelper.Distance(startPoint, unitPoint_0);
@@ -1011,8 +1011,6 @@ public abstract class IConnectionStrategy
 	{
 		UnitPoint unitPoint_ = UnitPoint.Empty;
 		UnitPoint unitPoint_2 = UnitPoint.Empty;
-		CurveParameter curveParameter = null;
-		LineParameter lineParameter = null;
 		if (lineTool_0 != null && curveTool_0 != null)
 		{
 			if (IntersectionHelper.CurveLineIntersection(curveTool_0, lineTool_0, ref unitPoint_, ref unitPoint_2, bool_0: false) == 0)
@@ -1020,8 +1018,8 @@ public abstract class IConnectionStrategy
 				return UnitPoint.Null;
 			}
 			UnitPoint result = unitPoint_;
-			curveParameter = curveTool_0.CurveParam;
-			lineParameter = lineTool_0.LineParam;
+			CurveParameter curveParameter = curveTool_0.CurveParam;
+			LineParameter lineParameter = lineTool_0.LineParam;
 			if (bool_0)
 			{
 				curveParameter.StartPoint = unitPoint_;
@@ -1036,8 +1034,6 @@ public abstract class IConnectionStrategy
 	{
 		UnitPoint unitPoint_ = UnitPoint.Empty;
 		UnitPoint unitPoint_2 = UnitPoint.Empty;
-		CurveParameter curveParameter = null;
-		LineParameter lineParameter = null;
 		if (curveTool_0 != null && lineTool_0 != null)
 		{
 			if (IntersectionHelper.CurveLineIntersection(curveTool_0, lineTool_0, ref unitPoint_, ref unitPoint_2, bool_0: false) == 0)
@@ -1045,8 +1041,8 @@ public abstract class IConnectionStrategy
 				return UnitPoint.Null;
 			}
 			UnitPoint result = unitPoint_;
-			curveParameter = curveTool_0.CurveParam;
-			lineParameter = lineTool_0.LineParam;
+			CurveParameter curveParameter = curveTool_0.CurveParam;
+			LineParameter lineParameter = lineTool_0.LineParam;
 			if (bool_0)
 			{
 				curveParameter.EndPoint = unitPoint_;
@@ -1061,7 +1057,7 @@ public abstract class IConnectionStrategy
 	{
 		IDrawObject drawObject = list_0.First();
 		IDrawObject drawObject2 = list_0.Last();
-		UnitPoint empty = UnitPoint.Empty;
+		UnitPoint empty;
 		if (drawObject is LineTool && drawObject2 is LineTool)
 		{
 			empty = ExtendObjectForLineLine(drawObject as LineTool, drawObject2 as LineTool, bool_0: false);

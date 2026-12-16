@@ -69,8 +69,8 @@ public class PolygonInputParameter : BaseInputParameterV2
 			if (item.ObjectType == CommonEnums.eShape.Polygon)
 			{
 				PolygonParameter polygonParameter = (PolygonParameter)item.ShapeParam;
-				double double_ = (ParameterHelper.IsValidValue(Xs) ? Xs : polygonParameter.CenterPoint.XWhole);
-				double double_2 = (ParameterHelper.IsValidValue(Ys) ? Ys : polygonParameter.CenterPoint.YWhole);
+				double double_ = ParameterHelper.IsValidValue(Xs) ? Xs : polygonParameter.CenterPoint.XWhole;
+				double double_2 = ParameterHelper.IsValidValue(Ys) ? Ys : polygonParameter.CenterPoint.YWhole;
 				polygonParameter.CenterPoint = new UnitPoint(double_, double_2);
 				if (ParameterHelper.IsValidValue(Radius))
 				{

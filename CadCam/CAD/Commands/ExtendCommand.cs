@@ -309,7 +309,7 @@ public class ExtendCommand : BaseCommand
 			case CommonEnums.eShape.Arc:
 			case CommonEnums.eShape.Curve:
 			{
-				CurveParameter arc = ((cuttingObject.ObjectType != CommonEnums.eShape.Arc) ? (cuttingObject.ShapeParam as CurveParameter) : (cuttingObject.ShapeParam as ArcParameter).GetCurveParameter());
+				CurveParameter arc = (cuttingObject.ObjectType != CommonEnums.eShape.Arc) ? (cuttingObject.ShapeParam as CurveParameter) : (cuttingObject.ShapeParam as ArcParameter).GetCurveParameter();
 				num = WillCurveLineIntersect(arc, lineParam, double_0, ref iP, ref iP2, isLineToExtend: true);
 				break;
 			}
@@ -439,7 +439,7 @@ public class ExtendCommand : BaseCommand
 			case CommonEnums.eShape.Arc:
 			case CommonEnums.eShape.Curve:
 			{
-				CurveParameter curve = ((cuttingObject.ObjectType != CommonEnums.eShape.Arc) ? (cuttingObject.ShapeParam as CurveParameter) : (cuttingObject.ShapeParam as ArcParameter).GetCurveParameter());
+				CurveParameter curve = (cuttingObject.ObjectType != CommonEnums.eShape.Arc) ? (cuttingObject.ShapeParam as CurveParameter) : (cuttingObject.ShapeParam as ArcParameter).GetCurveParameter();
 				num = WillCurveCurveIntersect(curve, curveTool_0.CurveParam, double_0, ref iP, ref iP2);
 				break;
 			}
@@ -712,7 +712,6 @@ public class ExtendCommand : BaseCommand
 		}
 		iP1 = new UnitPoint(double_, double_2);
 		iP2 = new UnitPoint(double_3, double_4);
-		num = 2;
 		return 2;
 	}
 
@@ -729,7 +728,6 @@ public class ExtendCommand : BaseCommand
 		}
 		iP1 = new UnitPoint(double_, double_2);
 		iP2 = new UnitPoint(double_3, double_4);
-		result = 2;
 		return 2;
 	}
 

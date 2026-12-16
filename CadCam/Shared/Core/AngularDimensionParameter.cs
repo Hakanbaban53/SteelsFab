@@ -118,7 +118,7 @@ public sealed class AngularDimensionParameter : DimensionParameterV7
 
 	private string GetDimensionText(double startAngle, double endAngle)
 	{
-		endAngle = ((endAngle < startAngle) ? (endAngle + 360.0) : endAngle);
+		endAngle = (endAngle < startAngle) ? (endAngle + 360.0) : endAngle;
 		double num = Math.Round(Math.Abs(startAngle - endAngle), 0);
 		return $"{num} {'°'}";
 	}
@@ -566,14 +566,13 @@ public sealed class AngularDimensionParameter : DimensionParameterV7
 		{
 			return;
 		}
-		UnitPoint empty = UnitPoint.Empty;
-		UnitPoint empty2 = UnitPoint.Empty;
-		UnitPoint empty3 = UnitPoint.Empty;
-		UnitPoint empty4 = UnitPoint.Empty;
+
 		bool flag = false;
 		bool flag2 = false;
 		DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
 		DimensionOwnerDetail dimensionOwnerDetail2 = participatedOwnerDetails.FirstOrDefault();
+		UnitPoint empty;
+		UnitPoint empty2;
 		if (IsNullOrEmpty(dimensionOwnerDetail2))
 		{
 			dimensionOwnerDetail2 = dimensionOwnerDetail;
@@ -608,6 +607,8 @@ public sealed class AngularDimensionParameter : DimensionParameterV7
 		}
 		DimensionOwnerDetail dimensionOwnerDetail3 = DimensionOwnerDetails.LastOrDefault();
 		DimensionOwnerDetail dimensionOwnerDetail4 = participatedOwnerDetails.LastOrDefault();
+		UnitPoint empty3;
+		UnitPoint empty4;
 		if (IsNullOrEmpty(dimensionOwnerDetail4))
 		{
 			dimensionOwnerDetail4 = dimensionOwnerDetail3;

@@ -979,10 +979,10 @@ public class Preview3DBevelHelper
 
 	private static void smethod_5(CloseShapeTool closeShapeTool_0, int int_0)
 	{
-		bool isInsideOffset = (closeShapeTool_0.IsOuterShape ? true : false);
+		bool isInsideOffset = closeShapeTool_0.IsOuterShape ? true : false;
 		CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0);
 		CloseShapeTool closeShapeTool2 = null;
-		closeShapeTool2 = ((!bool_1) ? closeShapeTool : (closeShapeTool.ReverseOffset(double_0, isInsideOffset, closeShapeTool) as CloseShapeTool));
+		closeShapeTool2 = (!bool_1) ? closeShapeTool : (closeShapeTool.ReverseOffset(double_0, isInsideOffset, closeShapeTool) as CloseShapeTool);
 		CloseShapeTool closeShapeTool3 = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool2);
 		List<IDrawObject> drawingObjects = closeShapeTool3.CloseShapeParam.DrawingObjects;
 		drawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects);
@@ -995,7 +995,7 @@ public class Preview3DBevelHelper
 			list.AddRange(drawingObjects.Take(num));
 			drawingObjects = list;
 		}
-		CommonEnums.eArc3PDirection eArc3PDirection_ = ((!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+		CommonEnums.eArc3PDirection eArc3PDirection_ = (!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 		drawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawingObjects, eArc3PDirection_);
 		closeShapeTool3.CloseShapeParam.DrawingObjects.Clear();
 		closeShapeTool3.CloseShapeParam.DrawingObjects.AddRange(drawingObjects);
@@ -1246,7 +1246,7 @@ public class Preview3DBevelHelper
 				offsetBy = smethod_25(drawObject.ShapeParam.Bevel.BottomAngle, drawObject.ShapeParam.Bevel.BottomHeight);
 				break;
 			}
-			bool offsetInside = (closeShapeTool_0.IsOuterShape ? true : false);
+			bool offsetInside = closeShapeTool_0.IsOuterShape ? true : false;
 			OffsetShape offsetShape = new OffsetShape();
 			offsetShape.OffsetBy = offsetBy;
 			offsetShape.OffsetInside = offsetInside;
@@ -1272,7 +1272,7 @@ public class Preview3DBevelHelper
 	private static void smethod_12(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, BevelCuttingType bevelCuttingType_0, CommonEnums.eArc3PDirection eArc3PDirection_0)
 	{
 		double offsetBy = 0.0;
-		bool flag = (closeShapeTool_0.IsOuterShape ? true : false);
+		bool flag = closeShapeTool_0.IsOuterShape ? true : false;
 		List<IDrawObject> list = new List<IDrawObject>();
 		List<IDrawObject> list2 = new List<IDrawObject>();
 		for (int i = 0; i < closeShapeTool_0.CloseShapeParam.DrawingObjects.Count; i++)
@@ -1337,7 +1337,7 @@ public class Preview3DBevelHelper
 		{
 			OneBlastingHelper.smethod_14(list2, closeShapeTool_1.CloseShapeParam.DrawingObjects);
 		}
-		List<IDrawObject> list_ = (flag ? smethod_19(list, closeShapeTool_0.CloseShapeParam.DrawingObjects, flag, eArc3PDirection_0) : smethod_14(list, closeShapeTool_0.CloseShapeParam.DrawingObjects, flag, eArc3PDirection_0));
+		List<IDrawObject> list_ = flag ? smethod_19(list, closeShapeTool_0.CloseShapeParam.DrawingObjects, flag, eArc3PDirection_0) : smethod_14(list, closeShapeTool_0.CloseShapeParam.DrawingObjects, flag, eArc3PDirection_0);
 		if (list_ != null)
 		{
 			smethod_20(ref list_);
@@ -1405,12 +1405,12 @@ public class Preview3DBevelHelper
 					if (list_2[num].ObjectType == CommonEnums.eShape.Line)
 					{
 						LineParameter lineParameter3 = (LineParameter)list_2[num].ShapeParam;
-						list = ((drawObject == null) ? MeetCurveLine(curveTool2, lineTool4, double_, bool_4, lineParameter3.EndPoint, eArc3PDirection_0) : MeetCurveLine(drawObject as CurveTool, lineTool4, double_, bool_4, lineParameter3.EndPoint, eArc3PDirection_0));
+						list = (drawObject == null) ? MeetCurveLine(curveTool2, lineTool4, double_, bool_4, lineParameter3.EndPoint, eArc3PDirection_0) : MeetCurveLine(drawObject as CurveTool, lineTool4, double_, bool_4, lineParameter3.EndPoint, eArc3PDirection_0);
 					}
 					else if (list_2[num].ObjectType == CommonEnums.eShape.Curve)
 					{
 						CurveParameter curveParameter3 = (CurveParameter)list_2[num].ShapeParam;
-						list = ((drawObject == null) ? MeetCurveLine(curveTool2, lineTool4, double_, bool_4, curveParameter3.EndPoint, eArc3PDirection_0) : MeetCurveLine(drawObject as CurveTool, lineTool4, double_, bool_4, curveParameter3.EndPoint, eArc3PDirection_0));
+						list = (drawObject == null) ? MeetCurveLine(curveTool2, lineTool4, double_, bool_4, curveParameter3.EndPoint, eArc3PDirection_0) : MeetCurveLine(drawObject as CurveTool, lineTool4, double_, bool_4, curveParameter3.EndPoint, eArc3PDirection_0);
 					}
 				}
 				else if (drawObject2.ObjectType == CommonEnums.eShape.Curve && drawObject3.ObjectType == CommonEnums.eShape.Curve)
@@ -1602,7 +1602,7 @@ public class Preview3DBevelHelper
 					list2.Add(line);
 					list2.Add(lineTool_1);
 					IEnumerable<UnitPoint> shapePoints = ShapeHelper.GetShapePoints(list2);
-					IEnumerable<UnitPoint> ienumerable_ = (shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints);
+					IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
 					CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(ienumerable_);
 					CurveParameter curveParameter = new CurveParameter(unitPoint_0, double_2, lineTool_0.LineParam.EndPoint, lineTool_1.LineParam.StartPoint, direction);
 					curveParameter.IsGenerated = true;
@@ -2078,7 +2078,7 @@ public class Preview3DBevelHelper
 	private static LineTool smethod_15(CurveTool curveTool_0, bool bool_4)
 	{
 		UnitPoint[] polylinePoints = curveTool_0.GetPolylinePoints(isAllPoints: true);
-		List<UnitPoint> list = (bool_4 ? polylinePoints.Take(2).ToList() : polylinePoints.Skip(polylinePoints.Count() - 3).ToList());
+		List<UnitPoint> list = bool_4 ? polylinePoints.Take(2).ToList() : polylinePoints.Skip(polylinePoints.Count() - 3).ToList();
 		return (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(list[0], list.Last()));
 	}
 
@@ -2159,7 +2159,7 @@ public class Preview3DBevelHelper
 		bool flag5 = (flag6 = ArcHelper.IsPointOnCurve(curveTool_0.CurveParam, unitPoint_1, CommonConstants.LineIntersectionTolerance)) && flag4;
 		if (flag2 && flag5)
 		{
-			UnitPoint result = ((!bool_4) ? ((PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0) : ((PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0));
+			UnitPoint result = (!bool_4) ? ((PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0) : ((PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0);
 			return result;
 		}
 		if (!flag3 && !flag6)
@@ -2175,22 +2175,22 @@ public class Preview3DBevelHelper
 			UnitPoint result2;
 			if (bool_4)
 			{
-				result2 = ((PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0);
+				result2 = (PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0;
 			}
 			else
 			{
-				result2 = ((PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0);
+				result2 = (PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0;
 			}
 			return result2;
 		}
 		UnitPoint result3;
 		if (bool_4)
 		{
-			result3 = ((PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0);
+			result3 = (PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0;
 		}
 		else
 		{
-			result3 = ((PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0);
+			result3 = (PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0;
 		}
 		return result3;
 	}
@@ -2252,12 +2252,12 @@ public class Preview3DBevelHelper
 					if (list_2[num].ObjectType == CommonEnums.eShape.Line)
 					{
 						LineParameter lineParameter3 = (LineParameter)list_2[num].ShapeParam;
-						list = ((drawObject == null) ? MeetCurveLineInternal(curveTool2, lineTool4, double_, bool_4, lineParameter3.EndPoint, eArc3PDirection_0) : MeetCurveLineInternal(drawObject as CurveTool, lineTool4, double_, bool_4, lineParameter3.EndPoint, eArc3PDirection_0));
+						list = (drawObject == null) ? MeetCurveLineInternal(curveTool2, lineTool4, double_, bool_4, lineParameter3.EndPoint, eArc3PDirection_0) : MeetCurveLineInternal(drawObject as CurveTool, lineTool4, double_, bool_4, lineParameter3.EndPoint, eArc3PDirection_0);
 					}
 					else if (list_2[num].ObjectType == CommonEnums.eShape.Curve)
 					{
 						CurveParameter curveParameter3 = (CurveParameter)list_2[num].ShapeParam;
-						list = ((drawObject == null) ? MeetCurveLineInternal(curveTool2, lineTool4, double_, bool_4, curveParameter3.EndPoint, eArc3PDirection_0) : MeetCurveLineInternal(drawObject as CurveTool, lineTool4, double_, bool_4, curveParameter3.EndPoint, eArc3PDirection_0));
+						list = (drawObject == null) ? MeetCurveLineInternal(curveTool2, lineTool4, double_, bool_4, curveParameter3.EndPoint, eArc3PDirection_0) : MeetCurveLineInternal(drawObject as CurveTool, lineTool4, double_, bool_4, curveParameter3.EndPoint, eArc3PDirection_0);
 					}
 				}
 				else if (drawObject2.ObjectType == CommonEnums.eShape.Curve && drawObject3.ObjectType == CommonEnums.eShape.Curve)
@@ -2434,7 +2434,7 @@ public class Preview3DBevelHelper
 						list2.Add(line);
 						list2.Add(lineTool_1);
 						IEnumerable<UnitPoint> shapePoints = ShapeHelper.GetShapePoints(list2);
-						IEnumerable<UnitPoint> ienumerable_ = (shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints);
+						IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
 						CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(ienumerable_);
 						CurveParameter curveParameter = new CurveParameter(unitPoint_0, double_2, lineTool_0.LineParam.EndPoint, lineTool_1.LineParam.StartPoint, direction);
 						curveParameter.IsGenerated = true;
@@ -3213,7 +3213,6 @@ public class Preview3DBevelHelper
 				if (closeShapeTool != null && closeShapeTool.Id == string_0)
 				{
 					result = closeShapeTool;
-					flag = true;
 					break;
 				}
 			}
@@ -3223,9 +3222,8 @@ public class Preview3DBevelHelper
 
 	private static List<UnitPoint> smethod_27(IDrawObject idrawObject_0)
 	{
-		int int_ = (bool_0 ? 360 : 180);
-		int int_2 = (bool_0 ? 360 : 180);
-		List<UnitPoint> list = new List<UnitPoint>();
+		int int_ = bool_0 ? 360 : 180;
+		int int_2 = bool_0 ? 360 : 180;
 		return idrawObject_0.ObjectType switch
 		{
 			CommonEnums.eShape.Curve => ArcHelper.GetPolylinePoints(idrawObject_0 as CurveTool, int_).ToList(), 
@@ -3636,7 +3634,7 @@ public class Preview3DBevelHelper
 				}
 				if (ibevel_0.AppliedOn == 1)
 				{
-					CloseShapeTool closeShapeTool = ((class1311_3.CloseShapeTool_0.Id == string_0) ? class1311_3.CloseShapeTool_0 : class1311_3.List_0.FirstOrDefault((CloseShapeTool closeShapeTool3) => closeShapeTool3.Id == string_0));
+					CloseShapeTool closeShapeTool = (class1311_3.CloseShapeTool_0.Id == string_0) ? class1311_3.CloseShapeTool_0 : class1311_3.List_0.FirstOrDefault((CloseShapeTool closeShapeTool3) => closeShapeTool3.Id == string_0);
 					if (closeShapeTool == null)
 					{
 						return false;
@@ -4016,8 +4014,9 @@ public class Preview3DBevelHelper
 		{
 			return null;
 		}
-		double num = 0.0;
+
 		List<Point> list = new List<Point>();
+		double num;
 		if (bool_4)
 		{
 			num = @class.Class1314_0.Double_1 + @class.Class1314_0.Double_0 + @class.Class1314_0.Double_2;

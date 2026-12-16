@@ -68,15 +68,15 @@ public class ManualToolPathCommand : BaseCommand
 		}
 		LeadHelper.SetLeadValidationParameters();
 		wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-		bool flag = false;
+		bool flag;
 		if (num < 0)
 		{
-			flag = ((!method_0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(iDrawObject_, cAMShapeTool_, unitPoint_1, wPFCamCanvas, boolean_) : method_1(wPFCamCanvas, @class.CAMShapeTool_0, null, unitPoint_1));
+			flag = (!method_0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(iDrawObject_, cAMShapeTool_, unitPoint_1, wPFCamCanvas, boolean_) : method_1(wPFCamCanvas, @class.CAMShapeTool_0, null, unitPoint_1);
 		}
 		else
 		{
 			LeadPoint leadPoint2 = wPFCamCanvas.ToolPath[num];
-			flag = ((!method_0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(leadPoint2.OriginalDrawObject, cAMShapeTool_, unitPoint_1, wPFCamCanvas, boolean_) : method_1(wPFCamCanvas, @class.CAMShapeTool_0, leadPoint2, unitPoint_1));
+			flag = (!method_0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(leadPoint2.OriginalDrawObject, cAMShapeTool_, unitPoint_1, wPFCamCanvas, boolean_) : method_1(wPFCamCanvas, @class.CAMShapeTool_0, leadPoint2, unitPoint_1);
 		}
 		wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 		wPFCamCanvas.DoInvalidate();
@@ -143,7 +143,7 @@ public class ManualToolPathCommand : BaseCommand
 					}
 					return false;
 				}
-				CAMShapeTool cAMShapeTool = (newLeadPointInput.TargetCamShape = shapesInCuttingOrder[num2]);
+				CAMShapeTool cAMShapeTool = newLeadPointInput.TargetCamShape = shapesInCuttingOrder[num2];
 				newLeadPointInput.NestedShapes = currentCamShapes;
 				CloseShapeTool closedShapeOuterLayer = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
 				newLeadPointInput.TargetShape = closedShapeOuterLayer;

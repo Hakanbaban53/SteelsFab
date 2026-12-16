@@ -390,7 +390,7 @@ public class CommonCutGuideHelper
 		List<CAMShapeTool> list = new List<CAMShapeTool>();
 		new List<CAMShapeTool>();
 		double arrowAngle = guideTool_1.GuideParam.ArrowAngle;
-		double double_ = ((wpfcommonCanvas_0.Width > wpfcommonCanvas_0.Height) ? wpfcommonCanvas_0.Width : wpfcommonCanvas_0.Height);
+		double double_ = (wpfcommonCanvas_0.Width > wpfcommonCanvas_0.Height) ? wpfcommonCanvas_0.Width : wpfcommonCanvas_0.Height;
 		UnitPoint p = HitUtil.LineEndpointFloating(lineTool_0.LineParam.StartPoint, ConversionHelper.DegressToRadians(arrowAngle), double_, bool_0: false);
 		LineTool line = LineTool.GetLine(new LineParameter(lineTool_0.LineParam.StartPoint, p));
 		UnitPoint unitPoint_ = LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint);
@@ -532,12 +532,11 @@ public class CommonCutGuideHelper
 	{
 		List<Class777> list = new List<Class777>();
 		UnitPoint empty = UnitPoint.Empty;
-		int num = -1;
 		foreach (CAMShapeTool item8 in list_0.ToList())
 		{
 			foreach (IDrawObject drawingObject in item8.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects)
 			{
-				num = -1;
+				int num = -1;
 				empty = UnitPoint.Empty;
 				switch (drawingObject.ObjectType)
 				{

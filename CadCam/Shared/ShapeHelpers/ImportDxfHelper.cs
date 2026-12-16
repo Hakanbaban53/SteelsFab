@@ -83,8 +83,7 @@ public class ImportDxfHelper
 
 	public static List<IDrawObject> GetAutoCorrectDrawObjects(List<IDrawObject> list_0)
 	{
-		List<IDrawObject> list = null;
-		list = ErrorDisplayCommand.CorrectObjectsForCloseshape(list_0, 0.001);
+		List<IDrawObject> list = ErrorDisplayCommand.CorrectObjectsForCloseshape(list_0, 0.001);
 		if (list != null && list.Count > 0)
 		{
 			return list;
@@ -577,10 +576,9 @@ public class ImportDxfHelper
 						}
 						list3.Remove(drawObject2);
 						flag2 = true;
-						flag3 = false;
 						break;
 					}
-					flag3 = false;
+
 					break;
 				}
 			}
@@ -604,10 +602,9 @@ public class ImportDxfHelper
 						}
 						list3.Remove(drawObject3);
 						flag2 = true;
-						flag4 = false;
 						break;
 					}
-					flag4 = false;
+
 					break;
 				}
 			}
@@ -628,7 +625,7 @@ public class ImportDxfHelper
 				if (!(item6.Id == closeShapeObject3.Id))
 				{
 					bool flag5 = false;
-					flag5 = ((!closeShapeObject3.ConnectedAtSp) ? ShapeHelper.IsObjectsConnected(drawObject4, item6.OuterObject, bool_0: true, bool_1: false) : ShapeHelper.IsObjectsConnected(drawObject4, item6.OuterObject, bool_0: false, bool_1: true));
+					flag5 = (!closeShapeObject3.ConnectedAtSp) ? ShapeHelper.IsObjectsConnected(drawObject4, item6.OuterObject, bool_0: true, bool_1: false) : ShapeHelper.IsObjectsConnected(drawObject4, item6.OuterObject, bool_0: false, bool_1: true);
 					if (!flag5)
 					{
 						flag5 = drawObject4.Id == item6.OuterObject.Id;

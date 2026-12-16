@@ -905,7 +905,7 @@ public partial class CloseShapeTool : IDrawObject
 		closeShapeTool.BoundingArea = BoundingArea;
 		closeShapeTool.CenterOfGravityPoint = CenterOfGravityPoint - GeometryOffset;
 		closeShapeTool.GeometryOffset = GeometryOffset;
-		closeShapeTool.CloseShapeCuttingSequence = ((mCloseShapeCuttingSequence == null) ? null : mCloseShapeCuttingSequence.Clone());
+		closeShapeTool.CloseShapeCuttingSequence = (mCloseShapeCuttingSequence == null) ? null : mCloseShapeCuttingSequence.Clone();
 		return closeShapeTool;
 	}
 
@@ -1381,7 +1381,7 @@ public partial class CloseShapeTool : IDrawObject
 	public bool IsPointInside_OLD(UnitPoint unitPoint_0, bool bool_0)
 	{
 		int num = 0;
-		List<UnitPoint> list = (bool_0 ? PolylinePointsAll : PolylinePoints);
+		List<UnitPoint> list = bool_0 ? PolylinePointsAll : PolylinePoints;
 		UnitPoint unitPoint = list[0];
 		for (int i = 1; i <= list.Count; i++)
 		{
@@ -1425,7 +1425,7 @@ public partial class CloseShapeTool : IDrawObject
 	public bool IsPointInsideExtended(UnitPoint unitPoint_0, bool bool_0)
 	{
 		int num = 0;
-		List<UnitPoint> list = (bool_0 ? PolylinePointsAll : PolylinePoints);
+		List<UnitPoint> list = bool_0 ? PolylinePointsAll : PolylinePoints;
 		UnitPoint unitPoint = list[0];
 		for (int i = 1; i <= list.Count; i++)
 		{
@@ -1741,7 +1741,7 @@ public partial class CloseShapeTool : IDrawObject
 		List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects);
 		ShapeHelper.ConnectShapes(ref list_);
 		IEnumerable<UnitPoint> enumerable = ShapeHelper.GetShapePoints(list_);
-		IEnumerable<UnitPoint> ienumerable_ = (enumerable.First().IsEqual(enumerable.Last()) ? enumerable.Take(enumerable.Count() - 1) : enumerable);
+		IEnumerable<UnitPoint> ienumerable_ = enumerable.First().IsEqual(enumerable.Last()) ? enumerable.Take(enumerable.Count() - 1) : enumerable;
 		CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(ienumerable_);
 		if (direction == CommonEnums.eArc3PDirection.kCCW)
 		{
@@ -1771,7 +1771,7 @@ public partial class CloseShapeTool : IDrawObject
 			num2 += (PolylinePoints[i].Y + PolylinePoints[index].Y) * num3;
 		}
 		double boundingArea = BoundingArea;
-		boundingArea = (mIsCogAreaPositive ? boundingArea : (0.0 - boundingArea));
+		boundingArea = mIsCogAreaPositive ? boundingArea : (0.0 - boundingArea);
 		boundingArea *= 6.0;
 		num3 = 1.0 / boundingArea;
 		num *= num3;
@@ -2402,7 +2402,7 @@ public partial class CloseShapeTool : IDrawObject
 		pointOfShape3.DrawObject = idrawObject_0;
 		pointOfShape3.PointOfObject = ShapeHelper.GetEndPoint(idrawObject_0);
 		pointOfShape3.WhichPoint = CommonEnums.eShapePoints.End;
-		PointOfShape pointOfShape4 = (pointOfShape2.OtherReference = pointOfShape3);
+		PointOfShape pointOfShape4 = pointOfShape2.OtherReference = pointOfShape3;
 		pointOfShape4.OtherReference = pointOfShape2;
 		return new PointOfShape[2] { pointOfShape2, pointOfShape4 };
 	}
@@ -2987,7 +2987,7 @@ public partial class CloseShapeTool : IDrawObject
 			case CommonEnums.eShape.Spline:
 			{
 				UnitPoint[] polylinePoints3 = drawObject.GetPolylinePoints(isAllPoints: true);
-				List<UnitPoint> unitPoints = ((!polylinePoints3[0].IsConnected(polylinePoints3[polylinePoints3.Length - 1])) ? polylinePoints3.Distinct().ToList() : polylinePoints3.Take(polylinePoints3.Length - 1).Distinct().ToList());
+				List<UnitPoint> unitPoints = (!polylinePoints3[0].IsConnected(polylinePoints3[polylinePoints3.Length - 1])) ? polylinePoints3.Distinct().ToList() : polylinePoints3.Take(polylinePoints3.Length - 1).Distinct().ToList();
 				IEnumerable<LightLineParameter> lines3 = LightLineParameter.GetLines(unitPoints);
 				list.AddRange(lines3.Cast<IShapeParameter>());
 				break;
@@ -3534,7 +3534,7 @@ public partial class CloseShapeTool : IDrawObject
 		if (flag3)
 		{
 			flag = false;
-			CommonEnums.eArc3PDirection eArc3PDirection_ = ((!IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+			CommonEnums.eArc3PDirection eArc3PDirection_ = (!IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 			list_0 = ShapeHelper.ArrangeShapesInContinuousOrderExtended(list_0, eArc3PDirection_, bool_0: true);
 			ShapeHelper.ConvertCurveToArc(list_0, bool_0: true);
 		}
@@ -3895,7 +3895,7 @@ public partial class CloseShapeTool : IDrawObject
 			case CommonEnums.eShape.Spline:
 			{
 				UnitPoint[] polylinePoints2 = drawObject.GetPolylinePoints(isAllPoints: true);
-				List<UnitPoint> unitPoints = ((!polylinePoints2[0].IsConnected(polylinePoints2[polylinePoints2.Length - 1])) ? polylinePoints2.Distinct().ToList() : polylinePoints2.Take(polylinePoints2.Length - 1).Distinct().ToList());
+				List<UnitPoint> unitPoints = (!polylinePoints2[0].IsConnected(polylinePoints2[polylinePoints2.Length - 1])) ? polylinePoints2.Distinct().ToList() : polylinePoints2.Take(polylinePoints2.Length - 1).Distinct().ToList();
 				IEnumerable<LineParameter> lines2 = LineParameter.GetLines(unitPoints);
 				list.AddRange(lines2.Cast<IShapeParameter>());
 				break;

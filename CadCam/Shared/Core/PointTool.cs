@@ -42,7 +42,7 @@ public class PointTool : IDrawObject
 	public IDrawObject GetIDrawForCAM()
 	{
 		CommonEnums.eOperationMode mode = OperationMode.Mode;
-		IDrawObject drawObject = ((!isPointAsLine) ? ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(PointParam.Point, pointRadius)) : ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(PointParam.Point.XWhole - pointRadius, PointParam.Point.YWhole), new UnitPoint(PointParam.Point.XWhole + pointRadius, PointParam.Point.YWhole))));
+		IDrawObject drawObject = (!isPointAsLine) ? ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(PointParam.Point, pointRadius)) : ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(PointParam.Point.XWhole - pointRadius, PointParam.Point.YWhole), new UnitPoint(PointParam.Point.XWhole + pointRadius, PointParam.Point.YWhole)));
 		drawObject.ObjectTypePresentingFor = CommonEnums.eShape.Point;
 		drawObject.OperationMode.Mode = mode;
 		return drawObject;

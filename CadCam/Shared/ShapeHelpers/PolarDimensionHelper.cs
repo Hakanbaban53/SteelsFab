@@ -16,9 +16,9 @@ public class PolarDimensionHelper
 		LineTool line = LineTool.GetLine(new LineParameter(unitPoint_0, unitPoint_1));
 		double num = PointHelper.Distance(unitPoint_2, unitPoint_0, bool_0: false);
 		double num2 = PointHelper.Distance(unitPoint_2, unitPoint_1, bool_0: false);
-		UnitPoint unitPoint_3 = ((num < num2) ? unitPoint_0 : unitPoint_1);
+		UnitPoint unitPoint_3 = (num < num2) ? unitPoint_0 : unitPoint_1;
 		double double_ = smethod_0(unitPoint_2, unitPoint_3, line.LineParam.Angle);
-		double double_2 = (CommonDimensionHelper.GetMousePointDirection(line.Clone() as LineTool, unitPoint_2) ? (line.LineParam.Angle - 90.0) : (line.LineParam.Angle + 90.0));
+		double double_2 = CommonDimensionHelper.GetMousePointDirection(line.Clone() as LineTool, unitPoint_2) ? (line.LineParam.Angle - 90.0) : (line.LineParam.Angle + 90.0);
 		double double_3 = ConversionHelper.DegressToRadians(double_2);
 		LineTool dimensionLine = CommonDimensionHelper.GetDimensionLine(unitPoint_0, unitPoint_2, double_3, double_, dimensionType_0);
 		LineTool dimensionLine2 = CommonDimensionHelper.GetDimensionLine(unitPoint_1, unitPoint_2, double_3, double_, dimensionType_0);

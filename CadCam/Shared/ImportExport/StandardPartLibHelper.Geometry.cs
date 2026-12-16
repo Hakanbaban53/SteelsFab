@@ -116,7 +116,7 @@ public partial class StandardPartLibHelper
 	private static void AddOrbit(List<PartContour> contours, UnitPoint center, double orbit, double radius, int count)
 	{
 		for (int i = 0; i < count; i++)
-			AddCircle(contours, CircleHelper.PointOnCircle(center, orbit, (360.0 / count) * i, true), radius);
+			AddCircle(contours, CircleHelper.PointOnCircle(center, orbit, 360.0 / count * i, true), radius);
 	}
 
 	private static void AddCornerCircles(List<PartContour> contours, UnitPoint position, double width, double height, double radius)

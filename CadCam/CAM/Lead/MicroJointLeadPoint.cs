@@ -43,7 +43,7 @@ public class MicroJointLeadPoint : LeadPoint
 		IsOuterLead = !bool_0;
 		bool useManualLeadInLeadOutSettings = newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings;
 		bool flag = false;
-		newLeadPointInput_0.IsValid = ((!useManualLeadInLeadOutSettings || bool_1) ? smethod_25(this, nestedShapes, ref bool_2, bool_0, closeShapeTool_0, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction) : ManualLeadStrategyHelper.GetMicroJointCloseShapeLeadPoint(this, closeShapeTool_0, nestedShapes, ref bool_2, newLeadPointInput_0.CanUseAlternativeLeadSettings, !bool_0));
+		newLeadPointInput_0.IsValid = (!useManualLeadInLeadOutSettings || bool_1) ? smethod_25(this, nestedShapes, ref bool_2, bool_0, closeShapeTool_0, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction) : ManualLeadStrategyHelper.GetMicroJointCloseShapeLeadPoint(this, closeShapeTool_0, nestedShapes, ref bool_2, newLeadPointInput_0.CanUseAlternativeLeadSettings, !bool_0);
 		newLeadPointInput_0.IsAllowedToValidate = bool_2;
 		if (!newLeadPointInput_0.IsValid.Value)
 		{
@@ -55,7 +55,7 @@ public class MicroJointLeadPoint : LeadPoint
 		: base(updateLeadPointInput_0.Configuration.DefaultLeadSettings, bool_0)
 	{
 		IsLiloPointOnShapeDifferent = true;
-		CuttingDirection = ((!bool_0) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
+		CuttingDirection = (!bool_0) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
 		CloseShapeTool originalDrawObject = updateLeadPointInput_0.TargetShape as CloseShapeTool;
 		CAMShapeTool targetCamShape = updateLeadPointInput_0.TargetCamShape;
 		List<CAMShapeTool> nestedShapes = updateLeadPointInput_0.NestedShapes;
@@ -72,7 +72,7 @@ public class MicroJointLeadPoint : LeadPoint
 		}
 		bool useManualLeadInLeadOutSettings = updateLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings;
 		bool flag = false;
-		updateLeadPointInput_0.IsValid = ((!useManualLeadInLeadOutSettings || bool_1) ? smethod_26(this, updateLeadPointInput_0.OldLeadPoint, nestedShapes, ref bool_2, bool_0, closeShapeTool_0, updateLeadPointInput_0.Configuration, updateLeadPointInput_0.OldLeadPoint.IsModified, updateLeadPointInput_0.WarnIntersectionAction) : ManualLeadStrategyHelper.GetMicroJointCloseShapeLeadPoint(this, closeShapeTool_0, nestedShapes, ref bool_2, bool_1: false, !bool_0));
+		updateLeadPointInput_0.IsValid = (!useManualLeadInLeadOutSettings || bool_1) ? smethod_26(this, updateLeadPointInput_0.OldLeadPoint, nestedShapes, ref bool_2, bool_0, closeShapeTool_0, updateLeadPointInput_0.Configuration, updateLeadPointInput_0.OldLeadPoint.IsModified, updateLeadPointInput_0.WarnIntersectionAction) : ManualLeadStrategyHelper.GetMicroJointCloseShapeLeadPoint(this, closeShapeTool_0, nestedShapes, ref bool_2, bool_1: false, !bool_0);
 		updateLeadPointInput_0.IsAllowedToValidate = bool_2;
 		CuttingDrawingObjects = null;
 		if (!updateLeadPointInput_0.IsValid.Value)

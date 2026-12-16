@@ -106,7 +106,7 @@ internal static class PipeConnection
                 return failure;
         }
 
-        var engine = new Hesaplamalar();
+        var engine = new PipeCalculations();
         var lines = Enumerable.Range(0, 4).Select(_ => new ArrayList()).ToArray();
         var indices = Enumerable.Range(0, 4).Select(_ => new ArrayList()).ToArray();
         switch (template)

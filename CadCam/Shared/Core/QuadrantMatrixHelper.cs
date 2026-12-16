@@ -35,7 +35,7 @@ public class QuadrantMatrixHelper
 		List<string> locationKeysOfSurroundingQuadrants = quadrant_0.Location.GetLocationKeysOfSurroundingQuadrants(quadrantMatrix_0.TotalRows, quadrantMatrix_0.TotalColumns);
 		foreach (string item in locationKeysOfSurroundingQuadrants)
 		{
-			Quadrant value = null;
+			Quadrant value;
 			if (quadrantMatrix_0.Quadrants.TryGetValue(item, out value))
 			{
 				dictionary.Add(item, value);

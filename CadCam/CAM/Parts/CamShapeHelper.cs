@@ -69,7 +69,6 @@ public class CamShapeHelper
 		{
 			camShapeTestResult.IsPassed = true;
 			camShapeTestResult.CamShape = cAMShapeTool;
-			quadrant = null;
 			dictionary_1 = null;
 			dictionary_0 = null;
 			return camShapeTestResult;

@@ -99,7 +99,7 @@ public class EllipseHelper
 		{
 			num2 += 360.0;
 		}
-		int num3 = ((!(num2 > 90.0) || num2 > 270.0) ? 1 : (-1));
+		int num3 = (!(num2 > 90.0) || num2 > 270.0) ? 1 : (-1);
 		double num4 = xRadius * xRadius;
 		double num5 = yRadius * yRadius;
 		double num6 = Math.Tan(angleR);
@@ -252,7 +252,7 @@ public class EllipseHelper
 		List<UnitPoint> focusPoints = GetFocusPoints(ellipseParam);
 		UnitPoint unitPoint_1 = focusPoints.First();
 		UnitPoint p = focusPoints.Last();
-		double num = (ellipseParam.XRadius.GreaterThanInP4(ellipseParam.YRadius) ? ellipseParam.XRadius : ellipseParam.YRadius);
+		double num = ellipseParam.XRadius.GreaterThanInP4(ellipseParam.YRadius) ? ellipseParam.XRadius : ellipseParam.YRadius;
 		double r = 2.0 * num;
 		CircleParameter fixedCircle = new CircleParameter(unitPoint_0, PointHelper.Distance(unitPoint_0, unitPoint_1));
 		CircleParameter movingCircle = new CircleParameter(p, r);

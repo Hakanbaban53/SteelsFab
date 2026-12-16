@@ -694,13 +694,13 @@ public partial class FrmPropertyDialogV2 : Window
 				textToolInputDataParameter.Text = firstObjectfromList.Text;
 			}
 			bool flag = selectedObjectShapeParamList.All((TextParameter x) => x.FontSize.Equals(firstObjectfromList.FontSize));
-			textToolInputDataParameter.FontSize = (flag ? firstObjectfromList.FontSize : double.NaN);
+			textToolInputDataParameter.FontSize = flag ? firstObjectfromList.FontSize : double.NaN;
 			bool flag2 = selectedObjectShapeParamList.All((TextParameter x) => x.TextWidth.Equals(firstObjectfromList.TextWidth));
-			textToolInputDataParameter.TextWidth = (flag2 ? firstObjectfromList.TextWidth : double.NaN);
+			textToolInputDataParameter.TextWidth = flag2 ? firstObjectfromList.TextWidth : double.NaN;
 			bool flag3 = selectedObjectShapeParamList.All((TextParameter x) => x.ObliqueAngle.Equals(firstObjectfromList.ObliqueAngle));
-			textToolInputDataParameter.SkewAngle = (flag3 ? firstObjectfromList.ObliqueAngle : double.NaN);
+			textToolInputDataParameter.SkewAngle = flag3 ? firstObjectfromList.ObliqueAngle : double.NaN;
 			bool flag4 = selectedObjectShapeParamList.All((TextParameter x) => x.Angle.Equals(firstObjectfromList.Angle));
-			textToolInputDataParameter.FontAngle = (flag4 ? firstObjectfromList.Angle : double.NaN);
+			textToolInputDataParameter.FontAngle = flag4 ? firstObjectfromList.Angle : double.NaN;
 			if (selectedObjectShapeParamList.All((TextParameter x) => x.FontStyle.Equals(firstObjectfromList.FontStyle)))
 			{
 				textToolInputDataParameter.FontStyleValue = firstObjectfromList.FontStyle.ToString();
@@ -802,9 +802,9 @@ public partial class FrmPropertyDialogV2 : Window
 					ellipseParameter2.CenterPoint = firstEllipseParam.CenterPoint;
 				}
 				bool flag = selectedObjectShapeParamList.All((EllipseParameter x) => x.XRadius.EqualsInPrecision4(firstEllipseParam.XRadius));
-				ellipseParameter2.XRadius = (flag ? firstEllipseParam.XRadius : double.PositiveInfinity);
+				ellipseParameter2.XRadius = flag ? firstEllipseParam.XRadius : double.PositiveInfinity;
 				bool flag2 = selectedObjectShapeParamList.All((EllipseParameter x) => x.YRadius.EqualsInPrecision4(firstEllipseParam.YRadius));
-				ellipseParameter2.YRadius = (flag2 ? firstEllipseParam.YRadius : double.PositiveInfinity);
+				ellipseParameter2.YRadius = flag2 ? firstEllipseParam.YRadius : double.PositiveInfinity;
 			}
 			else
 			{
@@ -829,7 +829,7 @@ public partial class FrmPropertyDialogV2 : Window
 			if (selectedObjectShapeParamList.Count > 1)
 			{
 				bool flag = selectedObjectShapeParamList.All((LineParameter x) => x.Angle.EqualsInPrecision4(firstLineParam.Angle));
-				lineParameter2.Angle = (flag ? firstLineParam.Angle : double.PositiveInfinity);
+				lineParameter2.Angle = flag ? firstLineParam.Angle : double.PositiveInfinity;
 				if (selectedObjectShapeParamList.All((LineParameter x) => x.StartPoint.EqualsInPrecision4(firstLineParam.StartPoint)))
 				{
 					lineParameter2.StartPoint = firstLineParam.StartPoint;
@@ -867,7 +867,7 @@ public partial class FrmPropertyDialogV2 : Window
 			{
 				bool flag = selectedObjectShapeParamList.All((RectangleParameter x) => x.StartPoint.EqualsInPrecision4(firstrectangleParam.StartPoint));
 				bool flag2 = selectedObjectShapeParamList.All((RectangleParameter x) => x.Angle.EqualsInPrecision4(firstrectangleParam.Angle));
-				rectangleInputParameter.Angle = (flag2 ? firstrectangleParam.Angle : double.PositiveInfinity);
+				rectangleInputParameter.Angle = flag2 ? firstrectangleParam.Angle : double.PositiveInfinity;
 				if (flag)
 				{
 					rectangleInputParameter.StartPoint = firstrectangleParam.StartPoint;
@@ -905,9 +905,9 @@ public partial class FrmPropertyDialogV2 : Window
 					rectangleInputParameter.EndPoint = new UnitPoint(double_3, double_4);
 				}
 				bool flag3 = selectedObjectShapeParamList.All((RectangleParameter x) => x.Height.EqualsInPrecision4(firstrectangleParam.Height));
-				rectangleInputParameter.Height = (flag3 ? firstrectangleParam.Height : double.PositiveInfinity);
+				rectangleInputParameter.Height = flag3 ? firstrectangleParam.Height : double.PositiveInfinity;
 				bool flag4 = selectedObjectShapeParamList.All((RectangleParameter x) => x.Width.EqualsInPrecision4(firstrectangleParam.Width));
-				rectangleInputParameter.Width = (flag4 ? firstrectangleParam.Width : double.PositiveInfinity);
+				rectangleInputParameter.Width = flag4 ? firstrectangleParam.Width : double.PositiveInfinity;
 				return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Rectangle, new RectangleInputParameter(rectangleInputParameter));
 			}
 			RectangleParameter rectParam = new RectangleParameter(firstrectangleParam);
@@ -934,7 +934,7 @@ public partial class FrmPropertyDialogV2 : Window
 					circleParameter2.CenterPoint = firstCircleParam.CenterPoint;
 				}
 				bool flag = selectedObjectShapeParamList.All((CircleParameter x) => x.Radius.EqualsInPrecision4(firstCircleParam.Radius));
-				circleParameter2.Radius = (flag ? firstCircleParam.Radius : double.PositiveInfinity);
+				circleParameter2.Radius = flag ? firstCircleParam.Radius : double.PositiveInfinity;
 			}
 			else
 			{
@@ -963,7 +963,7 @@ public partial class FrmPropertyDialogV2 : Window
 					polygonParameter2.CenterPoint = firstPolygonParam.CenterPoint;
 				}
 				bool flag = selectedObjectShapeParamList.All((PolygonParameter x) => x.Radius.EqualsInPrecision4(firstPolygonParam.Radius));
-				polygonParameter2.Radius = (flag ? firstPolygonParam.Radius : double.PositiveInfinity);
+				polygonParameter2.Radius = flag ? firstPolygonParam.Radius : double.PositiveInfinity;
 				if (selectedObjectShapeParamList.All((PolygonParameter x) => x.Sides.Equals(firstPolygonParam.Sides)))
 				{
 					polygonParameter2.Sides = firstPolygonParam.Sides;
@@ -984,7 +984,7 @@ public partial class FrmPropertyDialogV2 : Window
 		CommonEnums.eShape drawingObjectType = CommonEnums.eShape.Arc;
 		if (existingInputParam == null)
 		{
-			ArcParameter firstArcParam = ((shapeParameter is Arc3Parameter) ? (shapeParameter as Arc3Parameter).GetArcParameter() : (shapeParameter as ArcParameter));
+			ArcParameter firstArcParam = (shapeParameter is Arc3Parameter) ? (shapeParameter as Arc3Parameter).GetArcParameter() : (shapeParameter as ArcParameter);
 			if (selectedObjectShapeParamList.Count > 1)
 			{
 				if (firstArcParam == null)
@@ -1012,13 +1012,13 @@ public partial class FrmPropertyDialogV2 : Window
 				}
 				int num = Enumerable.Count(selectedObjectShapeParamList, (IShapeParameter x) => ((x is ArcParameter) ? (x as ArcParameter) : (x as Arc3Parameter).GetArcParameter()).Radius.EqualsInPrecision4(firstArcParam.Radius));
 				bool flag = num == selectedObjectShapeParamList.Count;
-				arcInputParameter.Radius = (flag ? firstArcParam.Radius : double.NaN);
+				arcInputParameter.Radius = flag ? firstArcParam.Radius : double.NaN;
 				int num2 = Enumerable.Count(selectedObjectShapeParamList, (IShapeParameter x) => ((x is ArcParameter) ? (x as ArcParameter) : (x as Arc3Parameter).GetArcParameter()).StartAngle.EqualsInPrecision4(firstArcParam.StartAngle));
 				bool flag2 = num2 == selectedObjectShapeParamList.Count;
-				arcInputParameter.StartAngle = (flag2 ? firstArcParam.StartAngle : double.NaN);
+				arcInputParameter.StartAngle = flag2 ? firstArcParam.StartAngle : double.NaN;
 				int num3 = Enumerable.Count(selectedObjectShapeParamList, (IShapeParameter x) => ((x is ArcParameter) ? (x as ArcParameter) : (x as Arc3Parameter).GetArcParameter()).EndAngle.EqualsInPrecision4(firstArcParam.EndAngle));
 				bool flag3 = num3 == selectedObjectShapeParamList.Count;
-				arcInputParameter.EndAngle = (flag3 ? firstArcParam.EndAngle : double.NaN);
+				arcInputParameter.EndAngle = flag3 ? firstArcParam.EndAngle : double.NaN;
 				return DrawingInputControlHelper.GetPropertyInputControlV2(drawingObjectType, new ArcInputParameter(arcInputParameter));
 			}
 			ArcInputParameter drawingObjectParameter = new ArcInputParameter(firstArcParam);

@@ -1687,19 +1687,19 @@ public class CuttingOrderHelper
 		List<CAMShapeTool> source = ienumerable_0.ToList();
 		if (axisDirection_0 != CommonEnums.AxisDirection.Positive)
 		{
-			source = ((axisDirection_1 != CommonEnums.AxisDirection.Positive) ? (from camshapeTool_0 in source
+			source = (axisDirection_1 != CommonEnums.AxisDirection.Positive) ? (from camshapeTool_0 in source
 				orderby camshapeTool_0.BoundingBox.Bottom.Round() descending, camshapeTool_0.BoundingBox.Right.Round() descending
 				select camshapeTool_0).ToList() : (from camshapeTool_0 in source
 				orderby camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Right.Round() descending
-				select camshapeTool_0).ToList());
+				select camshapeTool_0).ToList();
 		}
 		else
 		{
-			source = ((axisDirection_1 != CommonEnums.AxisDirection.Positive) ? (from camshapeTool_0 in source
+			source = (axisDirection_1 != CommonEnums.AxisDirection.Positive) ? (from camshapeTool_0 in source
 				orderby camshapeTool_0.BoundingBox.Bottom.Round() descending, camshapeTool_0.BoundingBox.Left.Round()
 				select camshapeTool_0).ToList() : (from camshapeTool_0 in source
 				orderby camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Left.Round()
-				select camshapeTool_0).ToList());
+				select camshapeTool_0).ToList();
 		}
 		if (source.Count <= 2)
 		{
@@ -1820,27 +1820,27 @@ public class CuttingOrderHelper
 		foreach (CloseShapeTool item in ienumerable_0.ToList())
 		{
 			IEnumerable<UnitPoint> shapePoints = ShapeHelper.GetShapePoints(item.CloseShapeParam.DrawingObjects, false);
-			IEnumerable<UnitPoint> ienumerable_1 = (shapePoints.First().EqualsInPrecision4(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints);
+			IEnumerable<UnitPoint> ienumerable_1 = shapePoints.First().EqualsInPrecision4(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
 			CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(ienumerable_1);
-			UnitPoint unitPoint_ = ((direction == CommonEnums.eArc3PDirection.kCCW) ? shapePoints.Last() : shapePoints.First());
+			UnitPoint unitPoint_ = (direction == CommonEnums.eArc3PDirection.kCCW) ? shapePoints.Last() : shapePoints.First();
 			list.Add(new CuttingOrderLeadPointData(unitPoint_, item));
 		}
 		if (axisDirection_0 != CommonEnums.AxisDirection.Positive)
 		{
-			list = ((axisDirection_1 != CommonEnums.AxisDirection.Positive) ? (from cuttingOrderLeadPointData_0 in list
+			list = (axisDirection_1 != CommonEnums.AxisDirection.Positive) ? (from cuttingOrderLeadPointData_0 in list
 				orderby cuttingOrderLeadPointData_0.LeadPoint.Y.Round() descending
 				orderby cuttingOrderLeadPointData_0.LeadPoint.X.Round() descending
 				select cuttingOrderLeadPointData_0).ToList() : (from cuttingOrderLeadPointData_0 in list
 				orderby cuttingOrderLeadPointData_0.LeadPoint.X.Round() descending, cuttingOrderLeadPointData_0.LeadPoint.Y.Round()
-				select cuttingOrderLeadPointData_0).ToList());
+				select cuttingOrderLeadPointData_0).ToList();
 		}
 		else
 		{
-			list = ((axisDirection_1 != CommonEnums.AxisDirection.Positive) ? (from cuttingOrderLeadPointData_0 in list
+			list = (axisDirection_1 != CommonEnums.AxisDirection.Positive) ? (from cuttingOrderLeadPointData_0 in list
 				orderby cuttingOrderLeadPointData_0.LeadPoint.X.Round(), cuttingOrderLeadPointData_0.LeadPoint.Y.Round() descending, cuttingOrderLeadPointData_0.LeadPoint.X.Round(), cuttingOrderLeadPointData_0.LeadPoint.Y.Round()
 				select cuttingOrderLeadPointData_0).ToList() : (from cuttingOrderLeadPointData_0 in list
 				orderby cuttingOrderLeadPointData_0.LeadPoint.X.Round(), cuttingOrderLeadPointData_0.LeadPoint.Y.Round(), cuttingOrderLeadPointData_0.LeadPoint.X.Round(), cuttingOrderLeadPointData_0.LeadPoint.Y.Round()
-				select cuttingOrderLeadPointData_0).ToList());
+				select cuttingOrderLeadPointData_0).ToList();
 		}
 		return list.Select((CuttingOrderLeadPointData cuttingOrderLeadPointData_0) => cuttingOrderLeadPointData_0.CloseShape).ToList();
 	}
@@ -2349,9 +2349,9 @@ public class CuttingOrderHelper
 		foreach (CloseShapeTool item in ienumerable_0.ToList())
 		{
 			IEnumerable<UnitPoint> shapePoints = ShapeHelper.GetShapePoints(item.CloseShapeParam.DrawingObjects, false);
-			IEnumerable<UnitPoint> ienumerable_1 = (shapePoints.First().EqualsInPrecision4(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints);
+			IEnumerable<UnitPoint> ienumerable_1 = shapePoints.First().EqualsInPrecision4(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
 			CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(ienumerable_1);
-			UnitPoint unitPoint_ = ((direction == CommonEnums.eArc3PDirection.kCCW) ? shapePoints.Last() : shapePoints.First());
+			UnitPoint unitPoint_ = (direction == CommonEnums.eArc3PDirection.kCCW) ? shapePoints.Last() : shapePoints.First();
 			list.Add(new CuttingOrderLeadPointData(unitPoint_, item));
 		}
 		if (axisDirection_0 == CommonEnums.AxisDirection.Positive)
@@ -2653,26 +2653,26 @@ public class CuttingOrderHelper
 		foreach (CloseShapeTool item in ienumerable_0.ToList())
 		{
 			IEnumerable<UnitPoint> shapePoints = ShapeHelper.GetShapePoints(item.CloseShapeParam.DrawingObjects, false);
-			IEnumerable<UnitPoint> ienumerable_1 = (shapePoints.First().EqualsInPrecision4(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints);
+			IEnumerable<UnitPoint> ienumerable_1 = shapePoints.First().EqualsInPrecision4(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
 			CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(ienumerable_1);
-			UnitPoint unitPoint_ = ((direction == CommonEnums.eArc3PDirection.kCCW) ? shapePoints.Last() : shapePoints.First());
+			UnitPoint unitPoint_ = (direction == CommonEnums.eArc3PDirection.kCCW) ? shapePoints.Last() : shapePoints.First();
 			list.Add(new CuttingOrderLeadPointData(unitPoint_, item));
 		}
 		if (axisDirection_0 != CommonEnums.AxisDirection.Positive)
 		{
-			list = ((axisDirection_1 != CommonEnums.AxisDirection.Positive) ? (from cuttingOrderLeadPointData_0 in list
+			list = (axisDirection_1 != CommonEnums.AxisDirection.Positive) ? (from cuttingOrderLeadPointData_0 in list
 				orderby cuttingOrderLeadPointData_0.LeadPoint.Y.Round() descending, cuttingOrderLeadPointData_0.LeadPoint.X.Round() descending, cuttingOrderLeadPointData_0.LeadPoint.X.Round(), cuttingOrderLeadPointData_0.LeadPoint.Y.Round()
 				select cuttingOrderLeadPointData_0).ToList() : (from cuttingOrderLeadPointData_0 in list
 				orderby cuttingOrderLeadPointData_0.LeadPoint.Y.Round(), cuttingOrderLeadPointData_0.LeadPoint.X.Round() descending, cuttingOrderLeadPointData_0.LeadPoint.X.Round(), cuttingOrderLeadPointData_0.LeadPoint.Y.Round()
-				select cuttingOrderLeadPointData_0).ToList());
+				select cuttingOrderLeadPointData_0).ToList();
 		}
 		else
 		{
-			list = ((axisDirection_1 != CommonEnums.AxisDirection.Positive) ? (from cuttingOrderLeadPointData_0 in list
+			list = (axisDirection_1 != CommonEnums.AxisDirection.Positive) ? (from cuttingOrderLeadPointData_0 in list
 				orderby cuttingOrderLeadPointData_0.LeadPoint.Y.Round() descending, cuttingOrderLeadPointData_0.LeadPoint.X.Round(), cuttingOrderLeadPointData_0.LeadPoint.X.Round(), cuttingOrderLeadPointData_0.LeadPoint.Y.Round()
 				select cuttingOrderLeadPointData_0).ToList() : (from cuttingOrderLeadPointData_0 in list
 				orderby cuttingOrderLeadPointData_0.LeadPoint.Y.Round(), cuttingOrderLeadPointData_0.LeadPoint.X.Round(), cuttingOrderLeadPointData_0.LeadPoint.X.Round(), cuttingOrderLeadPointData_0.LeadPoint.Y.Round()
-				select cuttingOrderLeadPointData_0).ToList());
+				select cuttingOrderLeadPointData_0).ToList();
 		}
 		return list.Select((CuttingOrderLeadPointData cuttingOrderLeadPointData_0) => cuttingOrderLeadPointData_0.CloseShape).ToList();
 	}
@@ -3181,9 +3181,9 @@ public class CuttingOrderHelper
 		foreach (CloseShapeTool item in ienumerable_0.ToList())
 		{
 			IEnumerable<UnitPoint> shapePoints = ShapeHelper.GetShapePoints(item.CloseShapeParam.DrawingObjects, false);
-			IEnumerable<UnitPoint> ienumerable_1 = (shapePoints.First().EqualsInPrecision4(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints);
+			IEnumerable<UnitPoint> ienumerable_1 = shapePoints.First().EqualsInPrecision4(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
 			CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(ienumerable_1);
-			UnitPoint unitPoint_ = ((direction == CommonEnums.eArc3PDirection.kCCW) ? shapePoints.Last() : shapePoints.First());
+			UnitPoint unitPoint_ = (direction == CommonEnums.eArc3PDirection.kCCW) ? shapePoints.Last() : shapePoints.First();
 			list.Add(new CuttingOrderLeadPointData(unitPoint_, item));
 		}
 		if (axisDirection_0 == CommonEnums.AxisDirection.Positive)
@@ -3436,19 +3436,19 @@ public class CuttingOrderHelper
 		List<CloseShapeTool> source = ienumerable_0.ToList();
 		if (axisDirection_0 != CommonEnums.AxisDirection.Positive)
 		{
-			source = ((axisDirection_1 != CommonEnums.AxisDirection.Positive) ? (from closeShapeTool_0 in source
+			source = (axisDirection_1 != CommonEnums.AxisDirection.Positive) ? (from closeShapeTool_0 in source
 				orderby closeShapeTool_0.BoundingBox.Bottom.Round() descending, closeShapeTool_0.BoundingBox.Right.Round() descending
 				select closeShapeTool_0).ToList() : (from closeShapeTool_0 in source
 				orderby closeShapeTool_0.BoundingBox.Top.Round(), closeShapeTool_0.BoundingBox.Right.Round() descending
-				select closeShapeTool_0).ToList());
+				select closeShapeTool_0).ToList();
 		}
 		else
 		{
-			source = ((axisDirection_1 != CommonEnums.AxisDirection.Positive) ? (from closeShapeTool_0 in source
+			source = (axisDirection_1 != CommonEnums.AxisDirection.Positive) ? (from closeShapeTool_0 in source
 				orderby closeShapeTool_0.BoundingBox.Bottom.Round() descending, closeShapeTool_0.BoundingBox.Left.Round()
 				select closeShapeTool_0).ToList() : (from closeShapeTool_0 in source
 				orderby closeShapeTool_0.BoundingBox.Top.Round(), closeShapeTool_0.BoundingBox.Left.Round()
-				select closeShapeTool_0).ToList());
+				select closeShapeTool_0).ToList();
 		}
 		if (source.Count <= 2)
 		{
@@ -3527,26 +3527,26 @@ public class CuttingOrderHelper
 		foreach (CloseShapeTool item in ienumerable_0.ToList())
 		{
 			IEnumerable<UnitPoint> shapePoints = ShapeHelper.GetShapePoints(item.CloseShapeParam.DrawingObjects, false);
-			IEnumerable<UnitPoint> ienumerable_1 = (shapePoints.First().EqualsInPrecision4(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints);
+			IEnumerable<UnitPoint> ienumerable_1 = shapePoints.First().EqualsInPrecision4(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
 			CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(ienumerable_1);
-			UnitPoint unitPoint_ = ((direction == CommonEnums.eArc3PDirection.kCCW) ? shapePoints.Last() : shapePoints.First());
+			UnitPoint unitPoint_ = (direction == CommonEnums.eArc3PDirection.kCCW) ? shapePoints.Last() : shapePoints.First();
 			list.Add(new CuttingOrderLeadPointData(unitPoint_, item));
 		}
 		if (axisDirection_0 != CommonEnums.AxisDirection.Positive)
 		{
-			list = ((axisDirection_1 != CommonEnums.AxisDirection.Positive) ? (from cuttingOrderLeadPointData_0 in list
+			list = (axisDirection_1 != CommonEnums.AxisDirection.Positive) ? (from cuttingOrderLeadPointData_0 in list
 				orderby cuttingOrderLeadPointData_0.LeadPoint.Y.Round() descending, cuttingOrderLeadPointData_0.LeadPoint.X.Round() descending
 				select cuttingOrderLeadPointData_0).ToList() : (from cuttingOrderLeadPointData_0 in list
 				orderby cuttingOrderLeadPointData_0.LeadPoint.Y.Round(), cuttingOrderLeadPointData_0.LeadPoint.X.Round() descending
-				select cuttingOrderLeadPointData_0).ToList());
+				select cuttingOrderLeadPointData_0).ToList();
 		}
 		else
 		{
-			list = ((axisDirection_1 != CommonEnums.AxisDirection.Positive) ? (from cuttingOrderLeadPointData_0 in list
+			list = (axisDirection_1 != CommonEnums.AxisDirection.Positive) ? (from cuttingOrderLeadPointData_0 in list
 				orderby cuttingOrderLeadPointData_0.LeadPoint.Y.Round() descending, cuttingOrderLeadPointData_0.LeadPoint.X.Round()
 				select cuttingOrderLeadPointData_0).ToList() : (from cuttingOrderLeadPointData_0 in list
 				orderby cuttingOrderLeadPointData_0.LeadPoint.Y.Round(), cuttingOrderLeadPointData_0.LeadPoint.X.Round()
-				select cuttingOrderLeadPointData_0).ToList());
+				select cuttingOrderLeadPointData_0).ToList();
 		}
 		if (list.Count <= 2)
 		{
@@ -3887,7 +3887,7 @@ public class CuttingOrderHelper
 							{
 								return unitPoint_;
 							}
-							pointOnCurveAtAngle = ((!(PointHelper.Distance(item2.LineParam.StartPoint, unitPoint_) < PointHelper.Distance(item2.LineParam.StartPoint, unitPoint_2))) ? unitPoint_2 : unitPoint_);
+							pointOnCurveAtAngle = (!(PointHelper.Distance(item2.LineParam.StartPoint, unitPoint_) < PointHelper.Distance(item2.LineParam.StartPoint, unitPoint_2))) ? unitPoint_2 : unitPoint_;
 							if (startPoint.EqualsInPrecision(pointOnCurveAtAngle, double_))
 							{
 								return startPoint;
@@ -4364,8 +4364,7 @@ public class CuttingOrderHelper
 			if (lineTool != null && lineTool2 != null && !lineTool.LineParam.Angle.LessOrEqualsInPrecision(lineTool2.LineParam.Angle, 2.0))
 			{
 				UnitPoint connectionPoint = ShapeHelper.GetConnectionPoint(lineTool, lineTool2);
-				double num2 = -1.0;
-				num2 = ((!connectionPoint.IsEmpty) ? LineHelper.GetAngleBetweenLines(bool_0, bool_1: true, connectionPoint, lineTool, lineTool2) : LineHelper.GetAngleBetweenLines(bool_0, bool_1: true, lineTool, lineTool2));
+				double num2 = (!connectionPoint.IsEmpty) ? LineHelper.GetAngleBetweenLines(bool_0, bool_1: true, connectionPoint, lineTool, lineTool2) : LineHelper.GetAngleBetweenLines(bool_0, bool_1: true, lineTool, lineTool2);
 				if (!(num2 < 0.0) && (num < 0.0 || num2.GreaterThanInPrecision(num, 1)))
 				{
 					num = num2;

@@ -48,8 +48,7 @@ internal sealed class Class2616<_003Clayer_003Ej__TPar, _003Cdrawobject_003Ej__T
 	[DebuggerHidden]
 	public override int GetHashCode()
 	{
-		int num = 407336301;
-		num = -610271371 + EqualityComparer<_003Clayer_003Ej__TPar>.Default.GetHashCode(gparam_0);
+		int num = -610271371 + EqualityComparer<_003Clayer_003Ej__TPar>.Default.GetHashCode(gparam_0);
 		return -1521134295 * num + EqualityComparer<_003Cdrawobject_003Ej__TPar>.Default.GetHashCode(gparam_1);
 	}
 }

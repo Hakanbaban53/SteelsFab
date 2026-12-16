@@ -1024,8 +1024,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		if (array != null && array.Length != 0)
 		{
 			string text = string.Empty;
-			double result2;
-			for (int i = 0; i < array.Length && double.TryParse(array[i].ToString(), out result2); i++)
+			for (int i = 0; i < array.Length && double.TryParse(array[i].ToString(), out _); i++)
 			{
 				text += array[i];
 			}
@@ -1207,7 +1206,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		configuration.SnapPointSettings.ExtensionSnapPointEnable = cbExtensionSnapPoint.IsChecked.Value;
 		configuration.SnapPointSettings.IsAcquisitionModeAutomatic = rbAutomatic.IsChecked.Value;
 		configuration.SnapPointSettings.TrackOrthogonallyOnly = rbTrackOrthogonalOnly.IsChecked.Value;
-		configuration.SnapPointSettings.IncrementAngles = ((lbIncrementTrackAngles.Items == null || lbIncrementTrackAngles.Items.Count == 0) ? new List<double>() : lbIncrementTrackAngles.Items.Cast<double>().ToList());
+		configuration.SnapPointSettings.IncrementAngles = (lbIncrementTrackAngles.Items == null || lbIncrementTrackAngles.Items.Count == 0) ? new List<double>() : lbIncrementTrackAngles.Items.Cast<double>().ToList();
 		if (txtPolarDistance != null && !string.IsNullOrEmpty(txtPolarDistance.Text))
 		{
 			configuration.SnapPointSettings.PolarDistance = txtPolarDistance.Text.ConvertToDoubleSafe();
@@ -1232,7 +1231,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		configuration.PdfExportSettings.ShowTotalJobList = chbPdfShowTotalJobList.IsChecked ?? false;
 		configuration.PdfExportSettings.IsAddNumberCounterForFileName = chkAddNumberCounterForFileName.IsChecked ?? true;
 		configuration.PdfExportSettings.IsExcludeFirstFileFromCounting = chkExcludeFirstfileFromCounting.IsChecked ?? false;
-		configuration.PdfExportSettings.FileCounterV7 = (string.IsNullOrEmpty(txtFileCounter.Text.Trim()) ? 1 : (Convert.ToInt32(txtFileCounter.Text.Trim()).Equals(0) ? 1 : Convert.ToInt32(txtFileCounter.Text.Trim())));
+		configuration.PdfExportSettings.FileCounterV7 = string.IsNullOrEmpty(txtFileCounter.Text.Trim()) ? 1 : (Convert.ToInt32(txtFileCounter.Text.Trim()).Equals(0) ? 1 : Convert.ToInt32(txtFileCounter.Text.Trim()));
 		configuration.PdfExportSettings.SymbolBetweenFileNameAndNumber = txtSymbolBetweenFileNameAndNumber.Text?.Trim() ?? string.Empty;
 		configuration.ExcelExportSettings = PdfExportSettings.GetDefaultPdfExportSettings();
 		configuration.ExcelExportSettings.IsFillColorAllowed = chbExIsFillColorAllowed.IsChecked ?? false;
@@ -1304,16 +1303,16 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 			}
 		}
 		double cuttingOffset = configuration.CuttingOffset;
-		double result = 0.0;
 		object content = (cmbSimulationKurf.SelectedItem as Av.ComboBoxItem).Content;
+		double result;
 		bool flag = double.TryParse(content.ToString(), out result);
-		configuration.SimulationKerf = (flag ? result : cuttingOffset);
+		configuration.SimulationKerf = flag ? result : cuttingOffset;
 		configuration.SimulationKerfIsReal = !flag;
 		configuration.ConvertToArcsTolerance = txtConvertToArcsTolerance.Text.ConvertToDoubleSafe();
 		configuration.ToleranceValue = txtDetectErrorTolerance.Text.ConvertToDoubleSafe();
 		configuration.ReduceNodesTolerance = txtReduceNodesTolerance.Text.ConvertToDoubleSafe();
 		double num = txtCAxis.Text.Trim().ConvertToDoubleSafe();
-		configuration.PipeCAxis = ((num < -90.0 || num > 450.0) ? (num % 360.0) : num);
+		configuration.PipeCAxis = (num < -90.0 || num > 450.0) ? (num % 360.0) : num;
 		if (configuration.PipeCAxis < -90.0)
 		{
 			configuration.PipeCAxis = -90.0;
@@ -1323,13 +1322,13 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		configuration.PipeSegmentLength = txtSegmentLength.Text.Trim().ConvertToDoubleSafe();
 		configuration.PipeZeroLeadInOut = chkZeroLeadInOut.IsChecked ?? true;
 		double num2 = txtDAIBValue.Text.Trim().ConvertToDoubleSafe();
-		configuration.DAngleIncreaseByValue = ((num2 <= 0.0) ? configuration.DAngleIncreaseByValue : num2);
+		configuration.DAngleIncreaseByValue = (num2 <= 0.0) ? configuration.DAngleIncreaseByValue : num2;
 		configuration.MergeLinesHavingSameDAngle = chkMergeLinesHavingSameDangle.IsChecked ?? false;
 		CommonEnums.eMeasurementUnit eMeasurementUnit = (CommonEnums.eMeasurementUnit)Enum.Parse(typeof(CommonEnums.eMeasurementUnit), cmbMeasurementUnit.SelectedItem.ToString());
 		if (eMeasurementUnit != configuration.MeasurementUnit)
 		{
 			configuration.SetDraftMeasurementUnit(eMeasurementUnit);
-			configuration.SimulationKerf = (flag ? result : configuration.CuttingOffset);
+			configuration.SimulationKerf = flag ? result : configuration.CuttingOffset;
 		}
 		leadSettings.Save(configuration.UseManualLeadInLeadOutSettings);
 		IsShowBevelTopChanged = bool_2 != configuration.ShowBevelTopObjects;
@@ -2019,9 +2018,8 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 			MaterialTypeDataProvider.Flush();
 			cmbMaterilType.ItemsSource = MaterialTypeDataProvider.GetMaterialTypeDataProvider().GetMaterialTypeNames(CurrentMaterialId);
 			Dictionary<int, string> dictionary_ = (Dictionary<int, string>)stockSheetInfo_0.method_1();
-			int num = -1;
-			int int_ = -1;
-			num = method_22(dictionary_, out int_);
+			int int_;
+			int num = method_22(dictionary_, out int_);
 			if (num >= 0)
 			{
 				cmbMaterilType.SelectedIndex = num;
@@ -2065,7 +2063,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		int result = -1;
 		if (dictionary_0.Count > 0)
 		{
-			int num = (int_0 = dictionary_0.FirstOrDefault().Key);
+			int num = int_0 = dictionary_0.FirstOrDefault().Key;
 			for (int i = 0; i < cmbMaterilType.Items.Count; i++)
 			{
 				if (((KeyValuePair<int, string>)cmbMaterilType.Items[i]).Key == num)
@@ -2140,7 +2138,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		stockUsedSheetInfo2.Height = Math.Round(bounds.Height, 2);
 		stockUsedSheetInfo2.Width = Math.Round(bounds.Width, 2);
 		stockUsedSheetInfo2.UsedPortionInfo = null;
-		StockUsedPortionInfo stockUsedPortionInfo = (stockUsedSheetInfo2.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(list2));
+		StockUsedPortionInfo stockUsedPortionInfo = stockUsedSheetInfo2.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(list2);
 		RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(stockUsedPortionInfo.UsedSheetDrawObjs.ToList());
 		stockUsedSheetInfo2.RemainingSheetWidth = Math.Round(boundingRectangle.Width, 2);
 		stockUsedSheetInfo2.RemainingSheetHeight = Math.Round(boundingRectangle.Height, 2);

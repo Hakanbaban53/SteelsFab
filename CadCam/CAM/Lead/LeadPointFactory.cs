@@ -344,7 +344,7 @@ public class LeadPointFactory
 		{
 			return smethod_49((NewLeadPointManuallyInput newLeadPointManuallyInput_1) =>
 			{
-				LeadPoint leadPoint = ((!bool_0) ? ((CloseShapeLeadPoint)new OuterCloseShapeLeadPoint(newLeadPointManuallyInput_1, double_0)) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(newLeadPointManuallyInput_1, double_0)));
+				LeadPoint leadPoint = (!bool_0) ? ((CloseShapeLeadPoint)new OuterCloseShapeLeadPoint(newLeadPointManuallyInput_1, double_0)) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(newLeadPointManuallyInput_1, double_0));
 				leadPoint?.SetLeadObject();
 				return leadPoint;
 			}, newLeadPointManuallyInput_0);
@@ -366,7 +366,7 @@ public class LeadPointFactory
 		{
 			return smethod_48((UpdateLeadPointInput updateLeadPointInput) =>
 			{
-				LeadPoint leadPoint = ((!bool_0) ? ((CloseShapeLeadPoint)new OuterCloseShapeLeadPoint(updateLeadPointInput, double_0)) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(updateLeadPointInput, double_0)));
+				LeadPoint leadPoint = (!bool_0) ? ((CloseShapeLeadPoint)new OuterCloseShapeLeadPoint(updateLeadPointInput, double_0)) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(updateLeadPointInput, double_0));
 				if (leadPoint != null && !((!updateLeadPointInput.IsValid) ?? false))
 				{
 					leadPoint.SetLeadObject();
@@ -395,7 +395,7 @@ public class LeadPointFactory
 		{
 			return smethod_48((UpdateLeadPointInput updateLeadPointInput) =>
 			{
-				LeadPoint leadPoint = ((!bool_0) ? ((CloseShapeLeadPoint)new OuterCloseShapeLeadPoint(updateLeadPointInput, double_0, bool_0: true)) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(updateLeadPointInput, bool_0: true)));
+				LeadPoint leadPoint = (!bool_0) ? ((CloseShapeLeadPoint)new OuterCloseShapeLeadPoint(updateLeadPointInput, double_0, bool_0: true)) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(updateLeadPointInput, bool_0: true));
 				if (leadPoint != null && !((!updateLeadPointInput.IsValid) ?? false))
 				{
 					leadPoint.SetLeadObject();
@@ -1119,7 +1119,7 @@ public class LeadPointFactory
 		{
 			return null;
 		}
-		LeadPoint leadPoint = null;
+		LeadPoint leadPoint;
 		try
 		{
 			gparam_0.CanUseAlternativeLeadSettings = false;

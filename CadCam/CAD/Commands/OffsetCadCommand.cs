@@ -301,12 +301,12 @@ public class OffsetCadCommand : BaseCommand
 		{
 			double num5 = LineHelper.LineAngleR(unitPoint3, unitPoint_2, 0.0);
 			double num6 = num5;
-			double num7 = ((!(num6 >= num3) || num6 > num4) ? 4.71238898038469 : (Math.PI / 2.0));
+			double num7 = (!(num6 >= num3) || num6 > num4) ? 4.71238898038469 : (Math.PI / 2.0);
 			num7 += num2;
 			double double_2 = num2;
 			UnitPoint unitPoint4 = HitUtil.LineEndpoint(unitPoint3, num7, double_0, bool_0: false);
 			UnitPoint unitPoint5 = HitUtil.LineEndpoint(unitPoint4, double_2, double_1, bool_0: false);
-			LineParameter shapeParam = (flag ? new LineParameter(unitPoint5, unitPoint4) : new LineParameter(unitPoint4, unitPoint5));
+			LineParameter shapeParam = flag ? new LineParameter(unitPoint5, unitPoint4) : new LineParameter(unitPoint4, unitPoint5);
 			return (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, shapeParam);
 		}
 		return null;

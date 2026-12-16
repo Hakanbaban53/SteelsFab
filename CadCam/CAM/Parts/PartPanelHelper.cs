@@ -52,7 +52,7 @@ public class PartPanelHelper
 			CAMShapeTool cAMShapeTool = camshapeTool_0;
 			if (bool_0)
 			{
-				cAMShapeTool = ((camshapeTool_1 != null) ? (camshapeTool_1.Clone() as CAMShapeTool) : (camshapeTool_0.Offset(configuration.CuttingOffset / 2.0, isInsideOffset: false, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer) as CAMShapeTool));
+				cAMShapeTool = (camshapeTool_1 != null) ? (camshapeTool_1.Clone() as CAMShapeTool) : (camshapeTool_0.Offset(configuration.CuttingOffset / 2.0, isInsideOffset: false, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer) as CAMShapeTool);
 			}
 			if (cAMShapeTool == null)
 			{

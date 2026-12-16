@@ -217,7 +217,7 @@ public class CorrectContourCommand : BaseCommand
 		int int_0 = int_1;
 		try
 		{
-			List<IDrawObject> list = ((CurrentCanvas.DataModel.SelectedCount != 0) ? CurrentCanvas.DataModel.SelectedObjects.ToList() : CurrentCanvas.DataModel.DrawingObjects);
+			List<IDrawObject> list = (CurrentCanvas.DataModel.SelectedCount != 0) ? CurrentCanvas.DataModel.SelectedObjects.ToList() : CurrentCanvas.DataModel.DrawingObjects;
 			if (list.Count == 0)
 			{
 				return false;
@@ -489,7 +489,7 @@ public class CorrectContourCommand : BaseCommand
 
 	private void method_1(List<IDrawObject> list_1 = null)
 	{
-		List<IDrawObject> list = ((list_1 != null) ? list_1 : CurrentCanvas.DataModel.DrawingObjects.ToList());
+		List<IDrawObject> list = (list_1 != null) ? list_1 : CurrentCanvas.DataModel.DrawingObjects.ToList();
 		if (list.Count != 0)
 		{
 			List<IDrawObject> list2 = list.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Text || idrawObject_0.ObjectType == CommonEnums.eShape.Insert || idrawObject_0.ObjectType == CommonEnums.eShape.Dimension || idrawObject_0.ObjectType == CommonEnums.eShape.ErrorTool || idrawObject_0.ObjectType == CommonEnums.eShape.MText).ToList();

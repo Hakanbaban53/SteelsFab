@@ -614,7 +614,7 @@ public class RemnantCommand : BaseCommand
 		{
 			return false;
 		}
-		bool flag = true;
+
 		SaveRemnantInput saveRemnantInput = new SaveRemnantInput();
 		saveRemnantInput.Code = stockUsedSheetInfo_0.Code;
 		saveRemnantInput.UserData = stockUsedSheetInfo_0.UserData;
@@ -679,7 +679,7 @@ public class RemnantCommand : BaseCommand
 	private UnitPoint method_12(UnitPoint unitPoint_1)
 	{
 		RemnantTool remnantShape = camCanvas.RemnantShape;
-		UnitPoint unitPoint = ((remnantShape.PointToDraw < remnantShape.RemnantParam.Points.Count()) ? remnantShape.RemnantParam.Points[remnantShape.RemnantParam.Points.Length - 2] : remnantShape.RemnantParam.Points[remnantShape.RemnantParam.Points.Length - 1]);
+		UnitPoint unitPoint = (remnantShape.PointToDraw < remnantShape.RemnantParam.Points.Count()) ? remnantShape.RemnantParam.Points[remnantShape.RemnantParam.Points.Length - 2] : remnantShape.RemnantParam.Points[remnantShape.RemnantParam.Points.Length - 1];
 		double num = LineHelper.LineAngle(unitPoint, unitPoint_1);
 		double double_ = PointHelper.Distance(unitPoint, unitPoint_1);
 		double double_2 = num;
@@ -757,7 +757,7 @@ public class RemnantCommand : BaseCommand
 		if (currentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
 		{
 			CommandEnums.CommandType remnantType = GetRemnantType();
-			string_ = ((remnantType != CommandEnums.CommandType.RemnantDelete) ? CurrentCanvas.GetStatusBarMessage("DRAW_REMNANT_PATH") : CurrentCanvas.GetStatusBarMessage("DELETE_REMNANT_PATH"));
+			string_ = (remnantType != CommandEnums.CommandType.RemnantDelete) ? CurrentCanvas.GetStatusBarMessage("DRAW_REMNANT_PATH") : CurrentCanvas.GetStatusBarMessage("DELETE_REMNANT_PATH");
 		}
 		CurrentCanvas.SetStatusBarMessage(empty, string_);
 	}

@@ -23,7 +23,7 @@ public class LeadConvertionHelper
 			{
 				return smethod_2(closeShapeTool_, leadPoint_0, idrawObject_0, drawObjects.First(), drawObjects.Last(), bool_0);
 			}
-			IDrawObject idrawObject_1 = (bool_0 ? drawObjects.First() : drawObjects.Last());
+			IDrawObject idrawObject_1 = bool_0 ? drawObjects.First() : drawObjects.Last();
 			return smethod_7(closeShapeTool_, leadPoint_0, idrawObject_0, idrawObject_1, bool_0);
 		}
 		return smethod_8(closeShapeTool_, leadPoint_0, idrawObject_0, drawObjects.First(), drawObjects.Last(), bool_0);
@@ -52,7 +52,7 @@ public class LeadConvertionHelper
 		Configuration configuration = Configuration.GetConfiguration();
 		CloseShapeTool closeShapeTool_ = MicroJointHelper.smethod_5(microJointCloseShapeLeadPoint_0, bool_0: true);
 		List<IDrawObject> drawObjects = microJointLeadPoint_0.DrawObjects;
-		IDrawObject idrawObject_1 = (bool_0 ? drawObjects.First() : drawObjects.Last());
+		IDrawObject idrawObject_1 = bool_0 ? drawObjects.First() : drawObjects.Last();
 		if (closeShapeTool.IsOuterShape)
 		{
 			return smethod_24(closeShapeTool_, microJointLeadPoint_0, idrawObject_0, idrawObject_1, configuration, bool_0);
@@ -73,7 +73,7 @@ public class LeadConvertionHelper
 		Configuration configuration = Configuration.GetConfiguration();
 		CloseShapeTool closeShapeTool_ = CutEdgeNotCutEdgeHelper.smethod_20(BevelCuttingType.Side, cutEdgeNotCutEdgeCloseShapeLeadPoint_0);
 		List<IDrawObject> drawObjects = cutEdgeNotCutEdgeLeadPoint_0.DrawObjects;
-		IDrawObject idrawObject_1 = (bool_0 ? drawObjects.First() : drawObjects.Last());
+		IDrawObject idrawObject_1 = bool_0 ? drawObjects.First() : drawObjects.Last();
 		bool flag = MicroJointHelper.HasMicroJoint(closeShapeTool);
 		if (closeShapeTool.IsOuterShape)
 		{
@@ -98,7 +98,7 @@ public class LeadConvertionHelper
 		}
 		List<IDrawObject> drawObjects = leadPoint_0.DrawObjects;
 		CloseShapeTool closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects);
-		IDrawObject idrawObject_1 = (bool_0 ? drawObjects.First() : drawObjects.Last());
+		IDrawObject idrawObject_1 = bool_0 ? drawObjects.First() : drawObjects.Last();
 		return smethod_30(closeShapeTool_, leadPoint_0, idrawObject_0, idrawObject_1, leadSettings_0, bool_0, bool_1, bool_2);
 	}
 
@@ -1299,7 +1299,7 @@ public class LeadConvertionHelper
 					num4 = LineHelper.LineAngle(unitPoint, curveTool.CurveParam.CenterPoint);
 				}
 				UnitPoint unitPoint3 = HitUtil.LineEndpoint(unitPoint, bool_0 ? ConversionHelper.DegressToRadians(num4) : ConversionHelper.DegressToRadians(num4 + 180.0), double_1, bool_0: false);
-				double double_3 = (bool_0 ? (num4 - num3 + 180.0) : (num4 - num3));
+				double double_3 = bool_0 ? (num4 - num3 + 180.0) : (num4 - num3);
 				leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(unitPoint3, double_1, double_3, bool_0: true);
 				leadPoint_0.LeadInArcCenterPoint = unitPoint3;
 				leadPoint_0.LeadInRadius = double_1;
@@ -1340,7 +1340,7 @@ public class LeadConvertionHelper
 				num = LineHelper.LineAngle(unitPoint, curveTool.CurveParam.CenterPoint);
 			}
 			double num2 = 0.0;
-			num2 = ((!bool_0) ? (num - 90.0 - double_1) : (num + 90.0 - double_1));
+			num2 = (!bool_0) ? (num - 90.0 - double_1) : (num + 90.0 - double_1);
 			leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, double_0, num2, bool_0: true);
 			leadPoint_0.LeadInLength = double_0;
 			leadPoint_0.LeadInAngle = double_1;
@@ -1381,7 +1381,7 @@ public class LeadConvertionHelper
 					num4 = LineHelper.LineAngle(unitPoint, curveTool.CurveParam.CenterPoint);
 				}
 				UnitPoint unitPoint3 = HitUtil.LineEndpoint(unitPoint, bool_0 ? ConversionHelper.DegressToRadians(num4) : ConversionHelper.DegressToRadians(num4 + 180.0), double_1, bool_0: false);
-				double double_3 = (bool_0 ? (num4 + num3 + 180.0) : (num4 + num3));
+				double double_3 = bool_0 ? (num4 + num3 + 180.0) : (num4 + num3);
 				leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint3, double_1, double_3, bool_0: true);
 				leadPoint_0.LeadOutArcCenterPoint = unitPoint3;
 				leadPoint_0.LeadOutRadius = double_1;
@@ -1421,7 +1421,7 @@ public class LeadConvertionHelper
 				num2 = LineHelper.LineAngle(unitPoint, curveTool.CurveParam.CenterPoint);
 			}
 			double num3 = 0.0;
-			num3 = ((!bool_0) ? (num2 + 90.0 + double_1) : (num2 - 90.0 + double_1));
+			num3 = (!bool_0) ? (num2 + 90.0 + double_1) : (num2 - 90.0 + double_1);
 			leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint, double_0, num3, bool_0: true);
 			leadPoint_0.LeadOutLength = double_0;
 			leadPoint_0.LeadOutAngle = num3;

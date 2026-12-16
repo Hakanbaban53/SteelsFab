@@ -148,7 +148,7 @@ public class GenerateGCodeCommandV7 : GenerateFileBaseCommand
 					method_4(streamWriter, "G01 X" + Math.Round(item.LeadOutPoint.X, 1) + " Y" + Math.Round(item.LeadOutPoint.Y, 1));
 					continue;
 				}
-				UnitPoint unitPoint_ = (item.IsLiloPointOnShapeDifferent ? item.LiPointOnShape : item.LiloPointOnShape);
+				UnitPoint unitPoint_ = item.IsLiloPointOnShapeDifferent ? item.LiPointOnShape : item.LiloPointOnShape;
 				if (item.LeadInObject != null && item.LeadInObject.ShapeParam.HasBevel())
 				{
 					double cAxisStartAngle = item.LeadInObject.ShapeParam.Bevel.CAxisStartAngle;
@@ -198,7 +198,7 @@ public class GenerateGCodeCommandV7 : GenerateFileBaseCommand
 				}
 				method_4(streamWriter, "M07");
 				string empty2 = string.Empty;
-				UnitPoint unitPoint2 = (item.IsLiloPointOnShapeDifferent ? item.LiPointOnShape : item.LiloPointOnShape);
+				UnitPoint unitPoint2 = item.IsLiloPointOnShapeDifferent ? item.LiPointOnShape : item.LiloPointOnShape;
 				if (item.IsLeadInAsArcSelected)
 				{
 					UnitPoint unitPoint3 = item.LeadInArcCenterPoint - item.LeadInPoint;
@@ -221,12 +221,12 @@ public class GenerateGCodeCommandV7 : GenerateFileBaseCommand
 				List<IDrawObject> drawingObjects = ((CloseShapeParameter)closeShapeTool.ShapeParam).DrawingObjects;
 				for (int num2 = 0; num2 < drawingObjects.Count; num2++)
 				{
-					UnitPoint unitPoint4 = (item.IsLiloPointOnShapeDifferent ? item.LiPointOnShape : item.LiloPointOnShape);
+					UnitPoint unitPoint4 = item.IsLiloPointOnShapeDifferent ? item.LiPointOnShape : item.LiloPointOnShape;
 					if (drawingObjects[num2].ObjectType == CommonEnums.eShape.Circle)
 					{
 						method_4(streamWriter, "G01 X" + Math.Round(unitPoint4.X, 1) + " Y" + Math.Round(unitPoint4.Y, 1));
 						CircleTool circleTool = (CircleTool)drawingObjects[num2];
-						string text2 = ((item.CuttingDirection == CommonEnums.eRotationDirection.CCW) ? "G03 X" : "G02 X");
+						string text2 = (item.CuttingDirection == CommonEnums.eRotationDirection.CCW) ? "G03 X" : "G02 X";
 						double num3 = LineHelper.LineAngleR(circleTool.CircleParam.CenterPoint, unitPoint4, 0.0);
 						double double_ = num3 + ConversionHelper.DegressToRadians(180.0);
 						double value = PointHelper.Distance(unitPoint4, circleTool.CircleParam.CenterPoint);
@@ -246,7 +246,7 @@ public class GenerateGCodeCommandV7 : GenerateFileBaseCommand
 					}
 				}
 				method_4(streamWriter, "M08");
-				UnitPoint unitPoint7 = (item.IsLiloPointOnShapeDifferent ? item.LoPointOnShape : item.LiloPointOnShape);
+				UnitPoint unitPoint7 = item.IsLiloPointOnShapeDifferent ? item.LoPointOnShape : item.LiloPointOnShape;
 				string empty3 = string.Empty;
 				text = string.Empty;
 				if (item.LeadOutObject != null && item.LeadInObject.ShapeParam.HasBevel())
@@ -332,15 +332,15 @@ public class GenerateGCodeCommandV7 : GenerateFileBaseCommand
 	{
 		if (bevelCuttingType_0 != BevelCuttingType.Side && ibevel_0 != null)
 		{
-			double double_1 = ((bevelCuttingType_0 == BevelCuttingType.Top) ? ibevel_0.TopAngle : ibevel_0.BottomAngle);
+			double double_1 = (bevelCuttingType_0 == BevelCuttingType.Top) ? ibevel_0.TopAngle : ibevel_0.BottomAngle;
 			double_1 = BevelDAngleRange.ValidateDAngle(double_1);
 			string result = string.Empty;
 			if (ibevel_0 != null && double_1 != 0.0)
 			{
 				double num = double_0;
 				double num2 = double_1;
-				string arg = ((num >= 0.0) ? ("+" + num) : ("-" + Math.Abs(num)));
-				string arg2 = ((num2 >= 0.0) ? ("+" + num2) : ("-" + Math.Abs(num2)));
+				string arg = (num >= 0.0) ? ("+" + num) : ("-" + Math.Abs(num));
+				string arg2 = (num2 >= 0.0) ? ("+" + num2) : ("-" + Math.Abs(num2));
 				result = string.Format(mDefaultBevelString, arg, arg2);
 			}
 			return result;

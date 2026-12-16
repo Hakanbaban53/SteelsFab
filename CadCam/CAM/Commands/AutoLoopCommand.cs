@@ -89,7 +89,6 @@ public class AutoLoopCommand : BaseCommand
 
 	private bool method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, CloseShapeTool closeShapeTool_0, LoopSetting loopSetting_0)
 	{
-		bool flag = false;
 		bool flag2 = false;
 		bool flag3 = false;
 		CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0, bool_0: true);
@@ -113,7 +112,7 @@ public class AutoLoopCommand : BaseCommand
 			closeShapeTool_0.BottomBevelCloseShape.CloseShapeParam.DrawingObjects.Clear();
 			closeShapeTool_0.BottomBevelCloseShape.CloseShapeParam.DrawingObjects.AddRange(collection3);
 		}
-		flag = LoopHelper.CreateLoopsAutomatic(closeShapeTool_0, loopSetting_0, list_0);
+		bool flag = LoopHelper.CreateLoopsAutomatic(closeShapeTool_0, loopSetting_0, list_0);
 		if (flag4)
 		{
 			flag2 = LoopHelper.CreateLoopsAutomatic(closeShapeTool_0.TopBevelCloseShape, loopSetting_0, list_0);
@@ -313,7 +312,7 @@ public class AutoLoopCommand : BaseCommand
 			int int_3 = toolPath.IndexOf(leadPoint3);
 			LeadHelper.smethod_91(wpfcamCanvas_0, toolPath, leadPoint3, leadPoint6, int_3);
 		}
-		bool flag5 = false;
+
 		bool flag6 = false;
 		bool flag7 = false;
 		CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0, bool_0: true);
@@ -337,7 +336,7 @@ public class AutoLoopCommand : BaseCommand
 			closeShapeTool_0.BottomBevelCloseShape.CloseShapeParam.DrawingObjects.Clear();
 			closeShapeTool_0.BottomBevelCloseShape.CloseShapeParam.DrawingObjects.AddRange(collection3);
 		}
-		flag5 = LoopHelper.CreateLoopsAutomatic(closeShapeTool_0, loopSetting_0, list_0);
+		bool flag5 = LoopHelper.CreateLoopsAutomatic(closeShapeTool_0, loopSetting_0, list_0);
 		if (flag8)
 		{
 			if (leadPoint != null && leadPoint.LeadPointType != CommonEnums.LeadPointType.TransitBevelLeadpoint)

@@ -116,7 +116,6 @@ public partial class CircleTool : IDrawObject
 
 	public override void GetGCodeEntity(StreamWriter streamWriter, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
 	{
-		isCircle = true;
 		UnitPoint unitPoint_ = CircleParam.AnglePoint(0.0);
 		UnitPoint unitPoint_2 = CircleParam.AnglePoint(90.0);
 		UnitPoint unitPoint_3 = CircleParam.AnglePoint(180.0);
@@ -342,8 +341,7 @@ public partial class CircleTool : IDrawObject
 			{
 				double double_ = ConversionHelper.DegressToRadians(i);
 				UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, double_, CircleParam.Radius, bool_0: false);
-				ISnapPoint snapPoint = null;
-				snapPoint = ((snapPointMode != CommonEnums.SnapPointMode.Calculative) ? ((SnapPointBase)new VertextSnapPoint(canvas, this, unitPoint_)) : ((SnapPointBase)new QuadrantSnapPoint(canvas, this, unitPoint_)));
+				ISnapPoint snapPoint = (snapPointMode != CommonEnums.SnapPointMode.Calculative) ? ((SnapPointBase)new VertextSnapPoint(canvas, this, unitPoint_)) : ((SnapPointBase)new QuadrantSnapPoint(canvas, this, unitPoint_));
 				list.Add(snapPoint);
 			}
 		}
@@ -394,8 +392,7 @@ public partial class CircleTool : IDrawObject
 		{
 			double double_ = ConversionHelper.DegressToRadians(i);
 			UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, double_, CircleParam.Radius, bool_0: false);
-			ISnapPoint snapPoint = null;
-			snapPoint = new VertextSnapPoint(canvas, this, unitPoint_);
+			ISnapPoint snapPoint = new VertextSnapPoint(canvas, this, unitPoint_);
 			list.Add(snapPoint);
 		}
 		ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.QuadrantSnapPoint, list);
@@ -405,8 +402,7 @@ public partial class CircleTool : IDrawObject
 		{
 			double double_2 = ConversionHelper.DegressToRadians(i);
 			UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, double_2, CircleParam.Radius, bool_0: false);
-			ISnapPoint snapPoint2 = null;
-			snapPoint2 = new VertextSnapPoint(canvas, this, unitPoint_2);
+			ISnapPoint snapPoint2 = new VertextSnapPoint(canvas, this, unitPoint_2);
 			list.Add(snapPoint2);
 		}
 		ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.DivisionSnapPoint, list);

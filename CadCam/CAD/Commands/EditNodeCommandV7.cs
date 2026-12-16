@@ -734,7 +734,7 @@ public class EditNodeCommandV7 : BaseCommand
 		{
 			return;
 		}
-		Class997 @class = (bool_3 ? class997_0 : class996_0.Class997_0);
+		Class997 @class = bool_3 ? class997_0 : class996_0.Class997_0;
 		if (@class != null)
 		{
 			ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, @class.IDrawObject_0, Key.Enter);

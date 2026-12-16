@@ -169,7 +169,7 @@ public class CurveTool : IDrawObject
 			num = (int)num2;
 		}
 		double num3 = Math.Round(num2);
-		num3 = ((num3 == 0.0) ? 1.0 : num3);
+		num3 = (num3 == 0.0) ? 1.0 : num3;
 		double num4 = num3 / (double)(num - 2) * (Math.PI / 180.0);
 		if (num4 < 0.0)
 		{
@@ -293,7 +293,7 @@ public class CurveTool : IDrawObject
 			num3 = (int)num4;
 		}
 		double num5 = Math.Round(num4);
-		num5 = ((num5 == 0.0) ? 1.0 : num5);
+		num5 = (num5 == 0.0) ? 1.0 : num5;
 		double num6 = num5 / (double)(num3 - 2) * (Math.PI / 180.0);
 		if (num6 < 0.0)
 		{
@@ -433,7 +433,7 @@ public class CurveTool : IDrawObject
 			num4 = (int)num5;
 		}
 		double num6 = Math.Round(num5);
-		num6 = ((num6 == 0.0) ? 1.0 : num6);
+		num6 = (num6 == 0.0) ? 1.0 : num6;
 		double num7 = num6 / (num4 - 2.0) * (Math.PI / 180.0);
 		if (num7 < 0.0)
 		{
@@ -564,7 +564,7 @@ public class CurveTool : IDrawObject
 		double a = Math.Abs(CurveParam.SweepAngle);
 		int num3 = 4;
 		double num4 = Math.Round(a);
-		num4 = ((num4 == 0.0) ? 1.0 : num4);
+		num4 = (num4 == 0.0) ? 1.0 : num4;
 		double num5 = num4 / (double)(num3 - 2) * (Math.PI / 180.0);
 		if (num5 < 0.0)
 		{
@@ -708,7 +708,7 @@ public class CurveTool : IDrawObject
 	public void GetGCodeEntityBackup(StreamWriter streamWriter_0)
 	{
 		streamWriter_0.WriteLine("G01 X" + Math.Round(CurveParam.StartPoint.X, 1) + " Y" + Math.Round(CurveParam.StartPoint.Y, 1) + "\n");
-		string text = ((CurveParam.Direction == CommonEnums.eArc3PDirection.kCCW) ? "G03 X" : "G02 X");
+		string text = (CurveParam.Direction == CommonEnums.eArc3PDirection.kCCW) ? "G03 X" : "G02 X";
 		streamWriter_0.WriteLine(text + Math.Round(CurveParam.EndPoint.X, 1) + " Y" + Math.Round(CurveParam.EndPoint.Y, 1) + " R" + Math.Round(CurveParam.Radius, 1) + "\n");
 	}
 
@@ -721,7 +721,7 @@ public class CurveTool : IDrawObject
 		}
 		string text = string.Empty;
 		string empty = string.Empty;
-		double num3 = (ShapeParam.HasBevel() ? ShapeParam.Bevel.CAxisEndAngle : double.NaN);
+		double num3 = ShapeParam.HasBevel() ? ShapeParam.Bevel.CAxisEndAngle : double.NaN;
 		if (ShapeParam.HasBevel())
 		{
 			num3 = ShapeParam.Bevel.CAxisEndAngle;
@@ -731,7 +731,7 @@ public class CurveTool : IDrawObject
 		{
 			text = string.Format(GenerateGCodeCommandV7.mDefaultBevelString, "+0", "+0");
 		}
-		string text2 = ((CurveParam.Direction == CommonEnums.eArc3PDirection.kCCW) ? "G03 X" : "G02 X");
+		string text2 = (CurveParam.Direction == CommonEnums.eArc3PDirection.kCCW) ? "G03 X" : "G02 X";
 		UnitPoint unitPoint = CurveParam.CenterPoint.Subtract(CurveParam.StartPoint);
 		empty = (text2 + Math.Round(CurveParam.EndPoint.X, 1) + " Y" + Math.Round(CurveParam.EndPoint.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1) + text).Trim();
 		sr.WriteGcodeLine(empty);
@@ -771,7 +771,7 @@ public class CurveTool : IDrawObject
 		}
 		else
 		{
-			double_ = ((CurveParam.StartPoint.XWhole < CurveParam.EndPoint.XWhole) ? CurveParam.StartPoint.XWhole : CurveParam.EndPoint.XWhole);
+			double_ = (CurveParam.StartPoint.XWhole < CurveParam.EndPoint.XWhole) ? CurveParam.StartPoint.XWhole : CurveParam.EndPoint.XWhole;
 		}
 		double double_2;
 		if (CurveParam.IsAngleOnCurve(270.0, CommonConstants.IntersectionTestTolerance))
@@ -780,7 +780,7 @@ public class CurveTool : IDrawObject
 		}
 		else
 		{
-			double_2 = ((CurveParam.StartPoint.YWhole < CurveParam.EndPoint.YWhole) ? CurveParam.StartPoint.YWhole : CurveParam.EndPoint.YWhole);
+			double_2 = (CurveParam.StartPoint.YWhole < CurveParam.EndPoint.YWhole) ? CurveParam.StartPoint.YWhole : CurveParam.EndPoint.YWhole;
 		}
 		return new UnitPoint(double_, double_2);
 	}
@@ -794,7 +794,7 @@ public class CurveTool : IDrawObject
 		}
 		else
 		{
-			double_ = ((CurveParam.StartPoint.XWhole > CurveParam.EndPoint.XWhole) ? CurveParam.StartPoint.XWhole : CurveParam.EndPoint.XWhole);
+			double_ = (CurveParam.StartPoint.XWhole > CurveParam.EndPoint.XWhole) ? CurveParam.StartPoint.XWhole : CurveParam.EndPoint.XWhole;
 		}
 		double double_2;
 		if (CurveParam.IsAngleOnCurve(270.0, CommonConstants.IntersectionTestTolerance))
@@ -803,7 +803,7 @@ public class CurveTool : IDrawObject
 		}
 		else
 		{
-			double_2 = ((CurveParam.StartPoint.YWhole > CurveParam.EndPoint.YWhole) ? CurveParam.StartPoint.YWhole : CurveParam.EndPoint.YWhole);
+			double_2 = (CurveParam.StartPoint.YWhole > CurveParam.EndPoint.YWhole) ? CurveParam.StartPoint.YWhole : CurveParam.EndPoint.YWhole;
 		}
 		return new UnitPoint(double_, double_2);
 	}

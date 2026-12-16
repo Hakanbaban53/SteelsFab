@@ -55,7 +55,7 @@ internal class Class1182
 
 	public Class1182(string string_2)
 	{
-		String_0 = (String_1 = string_2);
+		String_0 = String_1 = string_2;
 		Boolean_0 = false;
 	}
 

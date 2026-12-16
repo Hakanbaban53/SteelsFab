@@ -64,8 +64,7 @@ internal sealed class Class2621<_003CTopAngle_003Ej__TPar, _003CTopHeight_003Ej_
 	[DebuggerHidden]
 	public override int GetHashCode()
 	{
-		int num = 160547235;
-		num = 1203905051 + EqualityComparer<_003CTopAngle_003Ej__TPar>.Default.GetHashCode(gparam_0);
+		int num = 1203905051 + EqualityComparer<_003CTopAngle_003Ej__TPar>.Default.GetHashCode(gparam_0);
 		num = -1521134295 * num + EqualityComparer<_003CTopHeight_003Ej__TPar>.Default.GetHashCode(gparam_1);
 		num = -1521134295 * num + EqualityComparer<_003CBottomAngle_003Ej__TPar>.Default.GetHashCode(gparam_2);
 		return -1521134295 * num + EqualityComparer<_003CBottomHeight_003Ej__TPar>.Default.GetHashCode(gparam_3);

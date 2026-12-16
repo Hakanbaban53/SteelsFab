@@ -30,11 +30,11 @@ public class PipeSheetSizeCommand : BaseCommand
 			CurrentCanvas.SetCommand(new NoneCommand());
 			return;
 		}
-		double num = -1.0;
+
 		double num2 = 0.0;
 		double num3 = 0.0;
 		Configuration configuration = Configuration.GetConfiguration();
-		num = configuration.SheetWidth;
+		double num = configuration.SheetWidth;
 		_ = configuration.SheetHeight;
 		if (wPFCamCanvas.GetCamShapes().Count() != 0)
 		{
@@ -58,8 +58,7 @@ public class PipeSheetSizeCommand : BaseCommand
 		newSheetSize.Width = num;
 		newSheetSize.UsedWidth = num2;
 		NewSheetSize object_ = newSheetSize;
-		FrmPropertyGridDialog frmPropertyGridDialog = null;
-		frmPropertyGridDialog = new FrmPropertyGridDialog(CommonEnums.PropertyGridUserControlType.PipeSheetSize, object_);
+		FrmPropertyGridDialog frmPropertyGridDialog = new FrmPropertyGridDialog(CommonEnums.PropertyGridUserControlType.PipeSheetSize, object_);
 		if (!frmPropertyGridDialog.ShowModal())
 		{
 			CurrentCanvas.SetCommand(new NoneCommand());

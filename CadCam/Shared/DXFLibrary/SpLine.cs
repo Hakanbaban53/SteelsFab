@@ -306,9 +306,8 @@ public class SpLine : Entity
 				goto IL_037a;
 			case "10":
 			{
-				SteelsCAM.DrawingGeometry.PointF empty = SteelsCAM.DrawingGeometry.PointF.Empty;
 				System.Drawing.PointF startXY = reader_0.GetStartXY();
-				empty = new SteelsCAM.DrawingGeometry.PointF(startXY.X, startXY.Y);
+						SteelsCAM.DrawingGeometry.PointF empty = new SteelsCAM.DrawingGeometry.PointF(startXY.X, startXY.Y);
 				if (!empty.IsEmpty)
 				{
 					list.Add(empty);

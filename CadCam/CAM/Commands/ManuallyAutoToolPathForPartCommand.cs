@@ -89,7 +89,7 @@ public class ManuallyAutoToolPathForPartCommand : BaseCommand
 	private static UnitPoint smethod_0(CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_1)
 	{
 		RectangleF boundingBox = closeShapeTool_0.BoundingBox;
-		double double_ = ((boundingBox.Height > boundingBox.Width) ? boundingBox.Height : boundingBox.Width);
+		double double_ = (boundingBox.Height > boundingBox.Width) ? boundingBox.Height : boundingBox.Width;
 		double num = LineHelper.LineAngleR(closeShapeTool_0.CenterOfGravityPoint, unitPoint_1, 0.0);
 		UnitPoint p = HitUtil.LineEndpointFloating(unitPoint_1, num, double_, bool_0: true);
 		UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint_1, num + Math.PI, double_, bool_0: true);

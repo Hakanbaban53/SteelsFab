@@ -23,7 +23,7 @@ public abstract class CloseShapeLeadPoint : LeadPoint
 		: base(leadSettings_0, bool_0)
 	{
 		OperationMode = CommonEnums.eOperationMode.Cutting;
-		CuttingDirection = ((!bool_0) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
+		CuttingDirection = (!bool_0) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
 		LeadCuttingDirection.SetDirection(CuttingDirection);
 	}
 
@@ -904,10 +904,10 @@ public abstract class CloseShapeLeadPoint : LeadPoint
 							{
 								double num31 = double_4 / (Math.PI * 2.0 * double_2) * 360.0;
 								UnitPoint unitPoint10 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(flag20 ? (num + 180.0) : num), double_2, bool_0: false);
-								double double_6 = (flag20 ? (num - num31) : (num + 180.0 - num31));
+								double double_6 = flag20 ? (num - num31) : (num + 180.0 - num31);
 								if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW)
 								{
-									double_6 = (flag20 ? (num + num31) : (num + 180.0 + num31));
+									double_6 = flag20 ? (num + num31) : (num + 180.0 + num31);
 								}
 								leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(unitPoint10, double_2, double_6, bool_0: true);
 								leadPoint_0.LeadInArcCenterPoint = unitPoint10;
@@ -956,7 +956,7 @@ public abstract class CloseShapeLeadPoint : LeadPoint
 								bool flag21 = ArcHelper.IsCurveCenterPointInsideShape(closeShapeTool_1, curveTool);
 								double num32 = double_5 / (Math.PI * 2.0 * double_3) * 360.0;
 								UnitPoint unitPoint11 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(flag21 ? (num + 180.0) : num), double_3, bool_0: false);
-								double double_7 = (flag21 ? (num + num32) : (num + 180.0 + num32));
+								double double_7 = flag21 ? (num + num32) : (num + 180.0 + num32);
 								leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint11, double_3, double_7, bool_0: true);
 								leadPoint_0.LeadOutArcCenterPoint = unitPoint11;
 							}
@@ -997,10 +997,10 @@ public abstract class CloseShapeLeadPoint : LeadPoint
 							{
 								double num33 = double_4 * 360.0 / (Math.PI * 2.0 * double_2);
 								UnitPoint unitPoint12 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(flag22 ? num : (num + 180.0)), double_2, bool_0: false);
-								double double_6 = (flag22 ? (num + 180.0 - num33) : (num - num33));
+								double double_6 = flag22 ? (num + 180.0 - num33) : (num - num33);
 								if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CCW)
 								{
-									double_6 = (flag22 ? (num + num33 + 180.0) : (num + num33));
+									double_6 = flag22 ? (num + num33 + 180.0) : (num + num33);
 								}
 								leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(unitPoint12, double_2, double_6, bool_0: true);
 								leadPoint_0.LeadInArcCenterPoint = unitPoint12;
@@ -1031,10 +1031,10 @@ public abstract class CloseShapeLeadPoint : LeadPoint
 								bool flag23 = ArcHelper.IsCurveCenterPointInsideShape(closeShapeTool, curveTool);
 								double num34 = double_5 * 360.0 / (Math.PI * 2.0 * double_3);
 								UnitPoint unitPoint13 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(flag23 ? num : (num + 180.0)), double_3, bool_0: false);
-								double double_7 = (flag23 ? (num + 180.0 + num34) : (num + num34));
+								double double_7 = flag23 ? (num + 180.0 + num34) : (num + num34);
 								if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CCW)
 								{
-									double_7 = (flag23 ? (num - num34 + 180.0) : (num - num34));
+									double_7 = flag23 ? (num - num34 + 180.0) : (num - num34);
 								}
 								leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint13, double_3, double_7, bool_0: true);
 								leadPoint_0.LeadOutArcCenterPoint = unitPoint13;
@@ -1262,7 +1262,7 @@ public abstract class CloseShapeLeadPoint : LeadPoint
 					if (flag17)
 					{
 						double num30 = num + 180.0;
-						CommonEnums.eArc3PDirection direction2 = (bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+						CommonEnums.eArc3PDirection direction2 = bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 						CurveParameter curveParameter2 = new CurveParameter(circleParameter2.CenterPoint, circleParameter2.Radius, num, num30);
 						curveParameter2.Direction = direction2;
 						curveParameter2.IsGenerated = circleParameter2.IsGenerated;
@@ -1353,9 +1353,9 @@ public abstract class CloseShapeLeadPoint : LeadPoint
 				case CommonEnums.eShape.Ellipse:
 					{
 						EllipseTool ellipseTool = drawObject5 as EllipseTool;
-						CommonEnums.eArc3PDirection eArc3PDirection_ = (bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+						CommonEnums.eArc3PDirection eArc3PDirection_ = bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 						num = LineHelper.LineAngle(ellipseTool.EllipseParam.CenterPoint, unitPoint_0);
-						double num15 = ((ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius);
+						double num15 = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;
 						num15 += CommonConstants.MMScan;
 						List<IDrawObject> list2 = new List<IDrawObject>();
 						list2 = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
@@ -1367,7 +1367,7 @@ public abstract class CloseShapeLeadPoint : LeadPoint
 							int num16 = list2.IndexOf(ellipsePolyLineAtAngle);
 							if (num16 != -1)
 							{
-								num16 = ((num16 == 0) ? (list2.Count - 1) : (num16 - 1));
+								num16 = (num16 == 0) ? (list2.Count - 1) : (num16 - 1);
 								drawObject6 = list2[num16];
 							}
 							leadPoint_0.LiloPointOnShape = (ellipsePolyLineAtAngle as LineTool).LineParam.StartPoint;

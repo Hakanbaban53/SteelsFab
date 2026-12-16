@@ -25,7 +25,7 @@ public class GeneratedCurveAddRemoveHelper
 		closeShapeTool_0.CloseShapeParam.DrawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW);
 		List<IDrawObject> list_ = closeShapeTool_0.CloseShapeParam.DrawingObjects;
 		IEnumerable<UnitPoint> shapePoints = ShapeHelper.GetShapePoints(list_);
-		IEnumerable<UnitPoint> ienumerable_ = (shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints);
+		IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
 		CommonEnums.eArc3PDirection eArc3PDirection = ShapeHelper.GetDirection(ienumerable_);
 		if (eArc3PDirection == CommonEnums.eArc3PDirection.kCCW)
 		{
@@ -199,7 +199,7 @@ public class GeneratedCurveAddRemoveHelper
 		closeShapeTool_0.CloseShapeParam.DrawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool_0: true);
 		List<IDrawObject> list_ = closeShapeTool_0.CloseShapeParam.DrawingObjects;
 		IEnumerable<UnitPoint> shapePoints = ShapeHelper.GetShapePoints(list_);
-		IEnumerable<UnitPoint> ienumerable_ = (shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints);
+		IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
 		CommonEnums.eArc3PDirection eArc3PDirection = ShapeHelper.GetDirection(ienumerable_);
 		if (eArc3PDirection == CommonEnums.eArc3PDirection.kCCW)
 		{
@@ -441,9 +441,9 @@ public class GeneratedCurveAddRemoveHelper
 				continue;
 			}
 			int num = i;
-			int index = ((num + 1 != list_0.Count) ? (num + 1) : 0);
-			int index2 = ((num - 1 < 0) ? (list_0.Count - 1) : (num - 1));
-			CurveTool idrawObject_ = ((list_0[i].ObjectType == CommonEnums.eShape.Curve) ? (list_0[num].Clone() as CurveTool) : ArcHelper.ConvertArcToCurve(list_0[num].Clone() as ArcTool));
+			int index = (num + 1 != list_0.Count) ? (num + 1) : 0;
+			int index2 = (num - 1 < 0) ? (list_0.Count - 1) : (num - 1);
+			CurveTool idrawObject_ = (list_0[i].ObjectType == CommonEnums.eShape.Curve) ? (list_0[num].Clone() as CurveTool) : ArcHelper.ConvertArcToCurve(list_0[num].Clone() as ArcTool);
 			IDrawObject drawObject = list_0[index].Clone();
 			IDrawObject drawObject2 = list_0[index2].Clone();
 			if (drawObject2.ObjectType == CommonEnums.eShape.Line && drawObject.ObjectType == CommonEnums.eShape.Line)
@@ -458,8 +458,8 @@ public class GeneratedCurveAddRemoveHelper
 				UnitPoint unitPoint = LineHelper.LinesIntersectPoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint, bool_0: true, bool_1: true);
 				if (unitPoint != UnitPoint.Empty)
 				{
-					UnitPoint unitPoint_ = ((PointHelper.Distance(lineTool.LineParam.StartPoint, unitPoint) < PointHelper.Distance(lineTool.LineParam.EndPoint, unitPoint)) ? lineTool.LineParam.StartPoint : lineTool.LineParam.EndPoint);
-					UnitPoint unitPoint_2 = ((PointHelper.Distance(lineTool2.LineParam.StartPoint, unitPoint) < PointHelper.Distance(lineTool2.LineParam.EndPoint, unitPoint)) ? lineTool2.LineParam.StartPoint : lineTool2.LineParam.EndPoint);
+					UnitPoint unitPoint_ = (PointHelper.Distance(lineTool.LineParam.StartPoint, unitPoint) < PointHelper.Distance(lineTool.LineParam.EndPoint, unitPoint)) ? lineTool.LineParam.StartPoint : lineTool.LineParam.EndPoint;
+					UnitPoint unitPoint_2 = (PointHelper.Distance(lineTool2.LineParam.StartPoint, unitPoint) < PointHelper.Distance(lineTool2.LineParam.EndPoint, unitPoint)) ? lineTool2.LineParam.StartPoint : lineTool2.LineParam.EndPoint;
 					if (PointHelper.Distance(unitPoint_, unitPoint) > lineTool.LineParam.Length || PointHelper.Distance(unitPoint_2, unitPoint) > lineTool2.LineParam.Length)
 					{
 						continue;
@@ -469,8 +469,8 @@ public class GeneratedCurveAddRemoveHelper
 					if (connectionPoint != UnitPoint.Empty)
 					{
 						bool flag;
-						UnitPoint unitPoint_3 = ((flag = ShapeHelper.smethod_66(lineTool, connectionPoint)) ? unitPoint2 : connectionPoint);
-						UnitPoint unitPoint_4 = (flag ? connectionPoint : unitPoint2);
+						UnitPoint unitPoint_3 = (flag = ShapeHelper.smethod_66(lineTool, connectionPoint)) ? unitPoint2 : connectionPoint;
+						UnitPoint unitPoint_4 = flag ? connectionPoint : unitPoint2;
 						LineTool lineTool3 = list_0[index2] as LineTool;
 						if (flag)
 						{
@@ -487,8 +487,8 @@ public class GeneratedCurveAddRemoveHelper
 					if (connectionPoint != UnitPoint.Empty)
 					{
 						bool flag2;
-						UnitPoint unitPoint_5 = ((flag2 = ShapeHelper.smethod_66(lineTool2, connectionPoint)) ? unitPoint2 : connectionPoint);
-						UnitPoint unitPoint_6 = (flag2 ? connectionPoint : unitPoint2);
+						UnitPoint unitPoint_5 = (flag2 = ShapeHelper.smethod_66(lineTool2, connectionPoint)) ? unitPoint2 : connectionPoint;
+						UnitPoint unitPoint_6 = flag2 ? connectionPoint : unitPoint2;
 						LineTool lineTool4 = list_0[index] as LineTool;
 						if (flag2)
 						{
@@ -508,7 +508,7 @@ public class GeneratedCurveAddRemoveHelper
 			{
 				UnitPoint unitPoint_7 = UnitPoint.Empty;
 				UnitPoint unitPoint_8 = UnitPoint.Empty;
-				CurveTool curveTool = ((drawObject2.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject2 as ArcTool) : (drawObject2 as CurveTool));
+				CurveTool curveTool = (drawObject2.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject2 as ArcTool) : (drawObject2 as CurveTool);
 				LineTool lineTool5 = drawObject as LineTool;
 				smethod_28(curveTool, idrawObject_, lineTool5);
 				if (IntersectionHelper.CurveLineIntersection(curveTool, lineTool5, ref unitPoint_7, ref unitPoint_8, bool_0: false) != 0 && unitPoint_7 != UnitPoint.Empty)
@@ -529,8 +529,8 @@ public class GeneratedCurveAddRemoveHelper
 						{
 							ArcTool idrawObject_2 = drawObject2 as ArcTool;
 							bool flag3;
-							UnitPoint unitPoint_9 = ((flag3 = ShapeHelper.smethod_66(idrawObject_2, connectionPoint2)) ? unitPoint3 : connectionPoint2);
-							UnitPoint unitPoint_10 = (flag3 ? connectionPoint2 : unitPoint3);
+							UnitPoint unitPoint_9 = (flag3 = ShapeHelper.smethod_66(idrawObject_2, connectionPoint2)) ? unitPoint3 : connectionPoint2;
+							UnitPoint unitPoint_10 = flag3 ? connectionPoint2 : unitPoint3;
 							ArcTool arcTool = list_0[index2] as ArcTool;
 							if (flag3)
 							{
@@ -546,8 +546,8 @@ public class GeneratedCurveAddRemoveHelper
 						else
 						{
 							bool flag4;
-							UnitPoint unitPoint_11 = ((flag4 = ShapeHelper.smethod_66(curveTool, connectionPoint2)) ? unitPoint3 : connectionPoint2);
-							UnitPoint unitPoint_12 = (flag4 ? connectionPoint2 : unitPoint3);
+							UnitPoint unitPoint_11 = (flag4 = ShapeHelper.smethod_66(curveTool, connectionPoint2)) ? unitPoint3 : connectionPoint2;
+							UnitPoint unitPoint_12 = flag4 ? connectionPoint2 : unitPoint3;
 							CurveTool curveTool2 = list_0[index2] as CurveTool;
 							if (flag4)
 							{
@@ -565,8 +565,8 @@ public class GeneratedCurveAddRemoveHelper
 					if (connectionPoint2 != UnitPoint.Empty)
 					{
 						bool flag5;
-						UnitPoint unitPoint_13 = ((flag5 = ShapeHelper.smethod_66(lineTool5, connectionPoint2)) ? unitPoint3 : connectionPoint2);
-						UnitPoint unitPoint_14 = (flag5 ? connectionPoint2 : unitPoint3);
+						UnitPoint unitPoint_13 = (flag5 = ShapeHelper.smethod_66(lineTool5, connectionPoint2)) ? unitPoint3 : connectionPoint2;
+						UnitPoint unitPoint_14 = flag5 ? connectionPoint2 : unitPoint3;
 						LineTool lineTool6 = list_0[index] as LineTool;
 						if (flag5)
 						{
@@ -586,7 +586,7 @@ public class GeneratedCurveAddRemoveHelper
 			{
 				UnitPoint unitPoint_15 = UnitPoint.Empty;
 				UnitPoint unitPoint_16 = UnitPoint.Empty;
-				CurveTool curveTool3 = ((drawObject.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject as ArcTool) : (drawObject as CurveTool));
+				CurveTool curveTool3 = (drawObject.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject as ArcTool) : (drawObject as CurveTool);
 				LineTool lineTool7 = drawObject2 as LineTool;
 				smethod_28(lineTool7, idrawObject_, curveTool3);
 				if (IntersectionHelper.CurveLineIntersection(curveTool3, lineTool7, ref unitPoint_15, ref unitPoint_16, bool_0: true) != 0 && unitPoint_15 != UnitPoint.Empty)
@@ -604,8 +604,8 @@ public class GeneratedCurveAddRemoveHelper
 					if (connectionPoint3 != UnitPoint.Empty)
 					{
 						bool flag6;
-						UnitPoint unitPoint_17 = ((flag6 = ShapeHelper.smethod_66(lineTool7, connectionPoint3)) ? unitPoint4 : connectionPoint3);
-						UnitPoint unitPoint_18 = (flag6 ? connectionPoint3 : unitPoint4);
+						UnitPoint unitPoint_17 = (flag6 = ShapeHelper.smethod_66(lineTool7, connectionPoint3)) ? unitPoint4 : connectionPoint3;
+						UnitPoint unitPoint_18 = flag6 ? connectionPoint3 : unitPoint4;
 						LineTool lineTool8 = list_0[index2] as LineTool;
 						if (flag6)
 						{
@@ -625,8 +625,8 @@ public class GeneratedCurveAddRemoveHelper
 						{
 							ArcTool idrawObject_3 = drawObject as ArcTool;
 							bool flag7;
-							UnitPoint unitPoint_19 = ((flag7 = ShapeHelper.smethod_66(idrawObject_3, connectionPoint3)) ? unitPoint4 : connectionPoint3);
-							UnitPoint unitPoint_20 = (flag7 ? connectionPoint3 : unitPoint4);
+							UnitPoint unitPoint_19 = (flag7 = ShapeHelper.smethod_66(idrawObject_3, connectionPoint3)) ? unitPoint4 : connectionPoint3;
+							UnitPoint unitPoint_20 = flag7 ? connectionPoint3 : unitPoint4;
 							ArcTool arcTool2 = list_0[index] as ArcTool;
 							if (flag7)
 							{
@@ -642,8 +642,8 @@ public class GeneratedCurveAddRemoveHelper
 						else
 						{
 							bool flag8;
-							UnitPoint unitPoint_21 = ((flag8 = ShapeHelper.smethod_66(curveTool3, connectionPoint3)) ? unitPoint4 : connectionPoint3);
-							UnitPoint unitPoint_22 = (flag8 ? connectionPoint3 : unitPoint4);
+							UnitPoint unitPoint_21 = (flag8 = ShapeHelper.smethod_66(curveTool3, connectionPoint3)) ? unitPoint4 : connectionPoint3;
+							UnitPoint unitPoint_22 = flag8 ? connectionPoint3 : unitPoint4;
 							CurveTool curveTool4 = list_0[index] as CurveTool;
 							if (flag8)
 							{
@@ -666,8 +666,8 @@ public class GeneratedCurveAddRemoveHelper
 			}
 			UnitPoint unitPoint_23 = UnitPoint.Empty;
 			UnitPoint unitPoint_24 = UnitPoint.Empty;
-			CurveTool curveTool5 = ((drawObject2.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject2 as ArcTool) : (drawObject2 as CurveTool));
-			CurveTool curveTool6 = ((drawObject.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject as ArcTool) : (drawObject as CurveTool));
+			CurveTool curveTool5 = (drawObject2.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject2 as ArcTool) : (drawObject2 as CurveTool);
+			CurveTool curveTool6 = (drawObject.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject as ArcTool) : (drawObject as CurveTool);
 			smethod_28(curveTool5, idrawObject_, curveTool6);
 			if (IntersectionHelper.CurveCurveIntersectionByConsideringCircles(curveTool5, curveTool6, ref unitPoint_23, ref unitPoint_24) == 0 || !(unitPoint_23 != UnitPoint.Empty))
 			{
@@ -713,8 +713,8 @@ public class GeneratedCurveAddRemoveHelper
 				{
 					ArcTool idrawObject_4 = drawObject2 as ArcTool;
 					bool flag9;
-					UnitPoint unitPoint_25 = ((flag9 = ShapeHelper.smethod_66(idrawObject_4, connectionPoint5)) ? unitPoint5 : connectionPoint5);
-					UnitPoint unitPoint_26 = (flag9 ? connectionPoint5 : unitPoint5);
+					UnitPoint unitPoint_25 = (flag9 = ShapeHelper.smethod_66(idrawObject_4, connectionPoint5)) ? unitPoint5 : connectionPoint5;
+					UnitPoint unitPoint_26 = flag9 ? connectionPoint5 : unitPoint5;
 					ArcTool arcTool3 = list_0[index2] as ArcTool;
 					if (flag9)
 					{
@@ -730,8 +730,8 @@ public class GeneratedCurveAddRemoveHelper
 				else
 				{
 					bool flag10;
-					UnitPoint unitPoint_27 = ((flag10 = ShapeHelper.smethod_66(curveTool5, connectionPoint5)) ? unitPoint5 : connectionPoint5);
-					UnitPoint unitPoint_28 = (flag10 ? connectionPoint5 : unitPoint5);
+					UnitPoint unitPoint_27 = (flag10 = ShapeHelper.smethod_66(curveTool5, connectionPoint5)) ? unitPoint5 : connectionPoint5;
+					UnitPoint unitPoint_28 = flag10 ? connectionPoint5 : unitPoint5;
 					CurveTool curveTool7 = list_0[index2] as CurveTool;
 					if (flag10)
 					{
@@ -752,8 +752,8 @@ public class GeneratedCurveAddRemoveHelper
 				{
 					ArcTool idrawObject_5 = drawObject as ArcTool;
 					bool flag11;
-					UnitPoint unitPoint_29 = ((flag11 = ShapeHelper.smethod_66(idrawObject_5, connectionPoint5)) ? unitPoint5 : connectionPoint5);
-					UnitPoint unitPoint_30 = (flag11 ? connectionPoint5 : unitPoint5);
+					UnitPoint unitPoint_29 = (flag11 = ShapeHelper.smethod_66(idrawObject_5, connectionPoint5)) ? unitPoint5 : connectionPoint5;
+					UnitPoint unitPoint_30 = flag11 ? connectionPoint5 : unitPoint5;
 					ArcTool arcTool4 = list_0[index] as ArcTool;
 					if (flag11)
 					{
@@ -769,8 +769,8 @@ public class GeneratedCurveAddRemoveHelper
 				else
 				{
 					bool flag12;
-					UnitPoint unitPoint_31 = ((flag12 = ShapeHelper.smethod_66(curveTool6, connectionPoint5)) ? unitPoint5 : connectionPoint5);
-					UnitPoint unitPoint_32 = (flag12 ? connectionPoint5 : unitPoint5);
+					UnitPoint unitPoint_31 = (flag12 = ShapeHelper.smethod_66(curveTool6, connectionPoint5)) ? unitPoint5 : connectionPoint5;
+					UnitPoint unitPoint_32 = flag12 ? connectionPoint5 : unitPoint5;
 					CurveTool curveTool8 = list_0[index] as CurveTool;
 					if (flag12)
 					{
@@ -808,7 +808,7 @@ public class GeneratedCurveAddRemoveHelper
 		new List<IDrawObject>();
 		if (bool_0)
 		{
-			CommonEnums.eArc3PDirection eArc3PDirection_ = ((!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+			CommonEnums.eArc3PDirection eArc3PDirection_ = (!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 			List<IDrawObject> list = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, eArc3PDirection_, bool_0: true);
 			if (list != null)
 			{
@@ -836,7 +836,7 @@ public class GeneratedCurveAddRemoveHelper
 		new List<IDrawObject>();
 		if (bool_0)
 		{
-			CommonEnums.eArc3PDirection eArc3PDirection_ = ((!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+			CommonEnums.eArc3PDirection eArc3PDirection_ = (!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 			List<IDrawObject> list = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, eArc3PDirection_, bool_0: true);
 			if (list != null)
 			{
@@ -1039,7 +1039,7 @@ public class GeneratedCurveAddRemoveHelper
 		{
 			return false;
 		}
-		CurveTool curveTool = ((idrawObject_0.ObjectType == CommonEnums.eShape.Curve) ? (idrawObject_0.Clone() as CurveTool) : ArcHelper.ConvertArcToCurve(idrawObject_0.Clone() as ArcTool));
+		CurveTool curveTool = (idrawObject_0.ObjectType == CommonEnums.eShape.Curve) ? (idrawObject_0.Clone() as CurveTool) : ArcHelper.ConvertArcToCurve(idrawObject_0.Clone() as ArcTool);
 		if (curveTool == null)
 		{
 			return false;
@@ -1083,8 +1083,8 @@ public class GeneratedCurveAddRemoveHelper
 				if (connectionPoint != UnitPoint.Empty)
 				{
 					bool flag;
-					UnitPoint unitPoint_ = ((flag = ShapeHelper.smethod_66(lineTool, connectionPoint)) ? unitPoint2 : connectionPoint);
-					UnitPoint unitPoint_2 = (flag ? connectionPoint : unitPoint2);
+					UnitPoint unitPoint_ = (flag = ShapeHelper.smethod_66(lineTool, connectionPoint)) ? unitPoint2 : connectionPoint;
+					UnitPoint unitPoint_2 = flag ? connectionPoint : unitPoint2;
 					LineTool lineTool3 = list_0[num2] as LineTool;
 					if (flag)
 					{
@@ -1101,8 +1101,8 @@ public class GeneratedCurveAddRemoveHelper
 				if (connectionPoint != UnitPoint.Empty)
 				{
 					bool flag2;
-					UnitPoint unitPoint_3 = ((flag2 = ShapeHelper.smethod_66(lineTool2, connectionPoint)) ? unitPoint2 : connectionPoint);
-					UnitPoint unitPoint_4 = (flag2 ? connectionPoint : unitPoint2);
+					UnitPoint unitPoint_3 = (flag2 = ShapeHelper.smethod_66(lineTool2, connectionPoint)) ? unitPoint2 : connectionPoint;
+					UnitPoint unitPoint_4 = flag2 ? connectionPoint : unitPoint2;
 					LineTool lineTool4 = list_0[num3] as LineTool;
 					if (flag2)
 					{
@@ -1128,7 +1128,7 @@ public class GeneratedCurveAddRemoveHelper
 		{
 			UnitPoint unitPoint_5 = UnitPoint.Empty;
 			UnitPoint unitPoint_6 = UnitPoint.Empty;
-			CurveTool curveTool2 = ((drawObject.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject as ArcTool) : (drawObject as CurveTool));
+			CurveTool curveTool2 = (drawObject.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject as ArcTool) : (drawObject as CurveTool);
 			LineTool lineTool5 = drawObject2 as LineTool;
 			smethod_28(curveTool2, curveTool, lineTool5);
 			if (!smethod_10(curveTool2, lineTool5))
@@ -1153,8 +1153,8 @@ public class GeneratedCurveAddRemoveHelper
 					{
 						ArcTool idrawObject_3 = drawObject as ArcTool;
 						bool flag3;
-						UnitPoint unitPoint_7 = ((flag3 = ShapeHelper.smethod_66(idrawObject_3, connectionPoint2)) ? unitPoint3 : connectionPoint2);
-						UnitPoint unitPoint_8 = (flag3 ? connectionPoint2 : unitPoint3);
+						UnitPoint unitPoint_7 = (flag3 = ShapeHelper.smethod_66(idrawObject_3, connectionPoint2)) ? unitPoint3 : connectionPoint2;
+						UnitPoint unitPoint_8 = flag3 ? connectionPoint2 : unitPoint3;
 						ArcTool arcTool = list_0[num2] as ArcTool;
 						if (flag3)
 						{
@@ -1170,8 +1170,8 @@ public class GeneratedCurveAddRemoveHelper
 					else
 					{
 						bool flag4;
-						UnitPoint unitPoint_9 = ((flag4 = ShapeHelper.smethod_66(curveTool2, connectionPoint2)) ? unitPoint3 : connectionPoint2);
-						UnitPoint unitPoint_10 = (flag4 ? connectionPoint2 : unitPoint3);
+						UnitPoint unitPoint_9 = (flag4 = ShapeHelper.smethod_66(curveTool2, connectionPoint2)) ? unitPoint3 : connectionPoint2;
+						UnitPoint unitPoint_10 = flag4 ? connectionPoint2 : unitPoint3;
 						CurveTool curveTool3 = list_0[num2] as CurveTool;
 						if (flag4)
 						{
@@ -1189,8 +1189,8 @@ public class GeneratedCurveAddRemoveHelper
 				if (connectionPoint2 != UnitPoint.Empty)
 				{
 					bool flag5;
-					UnitPoint unitPoint_11 = ((flag5 = ShapeHelper.smethod_66(lineTool5, connectionPoint2)) ? unitPoint3 : connectionPoint2);
-					UnitPoint unitPoint_12 = (flag5 ? connectionPoint2 : unitPoint3);
+					UnitPoint unitPoint_11 = (flag5 = ShapeHelper.smethod_66(lineTool5, connectionPoint2)) ? unitPoint3 : connectionPoint2;
+					UnitPoint unitPoint_12 = flag5 ? connectionPoint2 : unitPoint3;
 					LineTool lineTool6 = list_0[num3] as LineTool;
 					if (flag5)
 					{
@@ -1216,7 +1216,7 @@ public class GeneratedCurveAddRemoveHelper
 		{
 			UnitPoint unitPoint_13 = UnitPoint.Empty;
 			UnitPoint unitPoint_14 = UnitPoint.Empty;
-			CurveTool curveTool4 = ((drawObject2.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject2 as ArcTool) : (drawObject2 as CurveTool));
+			CurveTool curveTool4 = (drawObject2.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject2 as ArcTool) : (drawObject2 as CurveTool);
 			LineTool lineTool7 = drawObject as LineTool;
 			smethod_28(lineTool7, curveTool, curveTool4);
 			if (!smethod_9(lineTool7, curveTool4))
@@ -1238,8 +1238,8 @@ public class GeneratedCurveAddRemoveHelper
 				if (connectionPoint3 != UnitPoint.Empty)
 				{
 					bool flag6;
-					UnitPoint unitPoint_15 = ((flag6 = ShapeHelper.smethod_66(lineTool7, connectionPoint3)) ? unitPoint4 : connectionPoint3);
-					UnitPoint unitPoint_16 = (flag6 ? connectionPoint3 : unitPoint4);
+					UnitPoint unitPoint_15 = (flag6 = ShapeHelper.smethod_66(lineTool7, connectionPoint3)) ? unitPoint4 : connectionPoint3;
+					UnitPoint unitPoint_16 = flag6 ? connectionPoint3 : unitPoint4;
 					LineTool lineTool8 = list_0[num2] as LineTool;
 					if (flag6)
 					{
@@ -1259,8 +1259,8 @@ public class GeneratedCurveAddRemoveHelper
 					{
 						ArcTool idrawObject_4 = drawObject2 as ArcTool;
 						bool flag7;
-						UnitPoint unitPoint_17 = ((flag7 = ShapeHelper.smethod_66(idrawObject_4, connectionPoint3)) ? unitPoint4 : connectionPoint3);
-						UnitPoint unitPoint_18 = (flag7 ? connectionPoint3 : unitPoint4);
+						UnitPoint unitPoint_17 = (flag7 = ShapeHelper.smethod_66(idrawObject_4, connectionPoint3)) ? unitPoint4 : connectionPoint3;
+						UnitPoint unitPoint_18 = flag7 ? connectionPoint3 : unitPoint4;
 						ArcTool arcTool2 = list_0[num3] as ArcTool;
 						if (flag7)
 						{
@@ -1276,8 +1276,8 @@ public class GeneratedCurveAddRemoveHelper
 					else
 					{
 						bool flag8;
-						UnitPoint unitPoint_19 = ((flag8 = ShapeHelper.smethod_66(curveTool4, connectionPoint3)) ? unitPoint4 : connectionPoint3);
-						UnitPoint unitPoint_20 = (flag8 ? connectionPoint3 : unitPoint4);
+						UnitPoint unitPoint_19 = (flag8 = ShapeHelper.smethod_66(curveTool4, connectionPoint3)) ? unitPoint4 : connectionPoint3;
+						UnitPoint unitPoint_20 = flag8 ? connectionPoint3 : unitPoint4;
 						CurveTool curveTool5 = list_0[num3] as CurveTool;
 						if (flag8)
 						{
@@ -1304,8 +1304,8 @@ public class GeneratedCurveAddRemoveHelper
 		{
 			UnitPoint unitPoint_21 = UnitPoint.Empty;
 			UnitPoint unitPoint_22 = UnitPoint.Empty;
-			CurveTool curveTool6 = ((drawObject.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject as ArcTool) : (drawObject as CurveTool));
-			CurveTool curveTool7 = ((drawObject2.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject2 as ArcTool) : (drawObject2 as CurveTool));
+			CurveTool curveTool6 = (drawObject.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject as ArcTool) : (drawObject as CurveTool);
+			CurveTool curveTool7 = (drawObject2.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject2 as ArcTool) : (drawObject2 as CurveTool);
 			smethod_28(curveTool6, curveTool, curveTool7);
 			if (!smethod_11(curveTool6, curveTool7))
 			{
@@ -1353,8 +1353,8 @@ public class GeneratedCurveAddRemoveHelper
 					{
 						ArcTool idrawObject_5 = drawObject as ArcTool;
 						bool flag9;
-						UnitPoint unitPoint_23 = ((flag9 = ShapeHelper.smethod_66(idrawObject_5, connectionPoint5)) ? unitPoint5 : connectionPoint5);
-						UnitPoint unitPoint_24 = (flag9 ? connectionPoint5 : unitPoint5);
+						UnitPoint unitPoint_23 = (flag9 = ShapeHelper.smethod_66(idrawObject_5, connectionPoint5)) ? unitPoint5 : connectionPoint5;
+						UnitPoint unitPoint_24 = flag9 ? connectionPoint5 : unitPoint5;
 						ArcTool arcTool3 = list_0[num2] as ArcTool;
 						if (flag9)
 						{
@@ -1370,8 +1370,8 @@ public class GeneratedCurveAddRemoveHelper
 					else
 					{
 						bool flag10;
-						UnitPoint unitPoint_25 = ((flag10 = ShapeHelper.smethod_66(curveTool6, connectionPoint5)) ? unitPoint5 : connectionPoint5);
-						UnitPoint unitPoint_26 = (flag10 ? connectionPoint5 : unitPoint5);
+						UnitPoint unitPoint_25 = (flag10 = ShapeHelper.smethod_66(curveTool6, connectionPoint5)) ? unitPoint5 : connectionPoint5;
+						UnitPoint unitPoint_26 = flag10 ? connectionPoint5 : unitPoint5;
 						CurveTool curveTool8 = list_0[num2] as CurveTool;
 						if (flag10)
 						{
@@ -1392,8 +1392,8 @@ public class GeneratedCurveAddRemoveHelper
 					{
 						ArcTool idrawObject_6 = drawObject2 as ArcTool;
 						bool flag11;
-						UnitPoint unitPoint_27 = ((flag11 = ShapeHelper.smethod_66(idrawObject_6, connectionPoint5)) ? unitPoint5 : connectionPoint5);
-						UnitPoint unitPoint_28 = (flag11 ? connectionPoint5 : unitPoint5);
+						UnitPoint unitPoint_27 = (flag11 = ShapeHelper.smethod_66(idrawObject_6, connectionPoint5)) ? unitPoint5 : connectionPoint5;
+						UnitPoint unitPoint_28 = flag11 ? connectionPoint5 : unitPoint5;
 						ArcTool arcTool4 = list_0[num3] as ArcTool;
 						if (flag11)
 						{
@@ -1409,8 +1409,8 @@ public class GeneratedCurveAddRemoveHelper
 					else
 					{
 						bool flag12;
-						UnitPoint unitPoint_29 = ((flag12 = ShapeHelper.smethod_66(curveTool7, connectionPoint5)) ? unitPoint5 : connectionPoint5);
-						UnitPoint unitPoint_30 = (flag12 ? connectionPoint5 : unitPoint5);
+						UnitPoint unitPoint_29 = (flag12 = ShapeHelper.smethod_66(curveTool7, connectionPoint5)) ? unitPoint5 : connectionPoint5;
+						UnitPoint unitPoint_30 = flag12 ? connectionPoint5 : unitPoint5;
 						CurveTool curveTool9 = list_0[num3] as CurveTool;
 						if (flag12)
 						{
@@ -1453,7 +1453,7 @@ public class GeneratedCurveAddRemoveHelper
 		{
 			return false;
 		}
-		CurveTool curveTool = ((idrawObject_0.ObjectType == CommonEnums.eShape.Curve) ? (idrawObject_0.Clone() as CurveTool) : ArcHelper.ConvertArcToCurve(idrawObject_0.Clone() as ArcTool));
+		CurveTool curveTool = (idrawObject_0.ObjectType == CommonEnums.eShape.Curve) ? (idrawObject_0.Clone() as CurveTool) : ArcHelper.ConvertArcToCurve(idrawObject_0.Clone() as ArcTool);
 		if (curveTool == null)
 		{
 			return false;
@@ -1497,8 +1497,8 @@ public class GeneratedCurveAddRemoveHelper
 				if (connectionPoint != UnitPoint.Empty)
 				{
 					bool flag;
-					UnitPoint unitPoint_ = ((flag = ShapeHelper.smethod_66(lineTool, connectionPoint)) ? unitPoint2 : connectionPoint);
-					UnitPoint unitPoint_2 = (flag ? connectionPoint : unitPoint2);
+					UnitPoint unitPoint_ = (flag = ShapeHelper.smethod_66(lineTool, connectionPoint)) ? unitPoint2 : connectionPoint;
+					UnitPoint unitPoint_2 = flag ? connectionPoint : unitPoint2;
 					LineTool lineTool3 = list_0[num2] as LineTool;
 					if (flag)
 					{
@@ -1515,8 +1515,8 @@ public class GeneratedCurveAddRemoveHelper
 				if (connectionPoint != UnitPoint.Empty)
 				{
 					bool flag2;
-					UnitPoint unitPoint_3 = ((flag2 = ShapeHelper.smethod_66(lineTool2, connectionPoint)) ? unitPoint2 : connectionPoint);
-					UnitPoint unitPoint_4 = (flag2 ? connectionPoint : unitPoint2);
+					UnitPoint unitPoint_3 = (flag2 = ShapeHelper.smethod_66(lineTool2, connectionPoint)) ? unitPoint2 : connectionPoint;
+					UnitPoint unitPoint_4 = flag2 ? connectionPoint : unitPoint2;
 					LineTool lineTool4 = list_0[num3] as LineTool;
 					if (flag2)
 					{
@@ -1542,7 +1542,7 @@ public class GeneratedCurveAddRemoveHelper
 		{
 			UnitPoint unitPoint_5 = UnitPoint.Empty;
 			UnitPoint unitPoint_6 = UnitPoint.Empty;
-			CurveTool curveTool2 = ((drawObject.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject as ArcTool) : (drawObject as CurveTool));
+			CurveTool curveTool2 = (drawObject.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject as ArcTool) : (drawObject as CurveTool);
 			LineTool lineTool5 = drawObject2 as LineTool;
 			smethod_28(curveTool2, curveTool, lineTool5);
 			if (!smethod_10(curveTool2, lineTool5))
@@ -1567,8 +1567,8 @@ public class GeneratedCurveAddRemoveHelper
 					{
 						ArcTool idrawObject_3 = drawObject as ArcTool;
 						bool flag3;
-						UnitPoint unitPoint_7 = ((flag3 = ShapeHelper.smethod_66(idrawObject_3, connectionPoint2)) ? unitPoint3 : connectionPoint2);
-						UnitPoint unitPoint_8 = (flag3 ? connectionPoint2 : unitPoint3);
+						UnitPoint unitPoint_7 = (flag3 = ShapeHelper.smethod_66(idrawObject_3, connectionPoint2)) ? unitPoint3 : connectionPoint2;
+						UnitPoint unitPoint_8 = flag3 ? connectionPoint2 : unitPoint3;
 						ArcTool arcTool = list_0[num2] as ArcTool;
 						if (flag3)
 						{
@@ -1584,8 +1584,8 @@ public class GeneratedCurveAddRemoveHelper
 					else
 					{
 						bool flag4;
-						UnitPoint unitPoint_9 = ((flag4 = ShapeHelper.smethod_66(curveTool2, connectionPoint2)) ? unitPoint3 : connectionPoint2);
-						UnitPoint unitPoint_10 = (flag4 ? connectionPoint2 : unitPoint3);
+						UnitPoint unitPoint_9 = (flag4 = ShapeHelper.smethod_66(curveTool2, connectionPoint2)) ? unitPoint3 : connectionPoint2;
+						UnitPoint unitPoint_10 = flag4 ? connectionPoint2 : unitPoint3;
 						CurveTool curveTool3 = list_0[num2] as CurveTool;
 						if (flag4)
 						{
@@ -1603,8 +1603,8 @@ public class GeneratedCurveAddRemoveHelper
 				if (connectionPoint2 != UnitPoint.Empty)
 				{
 					bool flag5;
-					UnitPoint unitPoint_11 = ((flag5 = ShapeHelper.smethod_66(lineTool5, connectionPoint2)) ? unitPoint3 : connectionPoint2);
-					UnitPoint unitPoint_12 = (flag5 ? connectionPoint2 : unitPoint3);
+					UnitPoint unitPoint_11 = (flag5 = ShapeHelper.smethod_66(lineTool5, connectionPoint2)) ? unitPoint3 : connectionPoint2;
+					UnitPoint unitPoint_12 = flag5 ? connectionPoint2 : unitPoint3;
 					LineTool lineTool6 = list_0[num3] as LineTool;
 					if (flag5)
 					{
@@ -1630,7 +1630,7 @@ public class GeneratedCurveAddRemoveHelper
 		{
 			UnitPoint unitPoint_13 = UnitPoint.Empty;
 			UnitPoint unitPoint_14 = UnitPoint.Empty;
-			CurveTool curveTool4 = ((drawObject2.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject2 as ArcTool) : (drawObject2 as CurveTool));
+			CurveTool curveTool4 = (drawObject2.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject2 as ArcTool) : (drawObject2 as CurveTool);
 			LineTool lineTool7 = drawObject as LineTool;
 			smethod_28(lineTool7, curveTool, curveTool4);
 			if (!smethod_9(lineTool7, curveTool4))
@@ -1652,8 +1652,8 @@ public class GeneratedCurveAddRemoveHelper
 				if (connectionPoint3 != UnitPoint.Empty)
 				{
 					bool flag6;
-					UnitPoint unitPoint_15 = ((flag6 = ShapeHelper.smethod_66(lineTool7, connectionPoint3)) ? unitPoint4 : connectionPoint3);
-					UnitPoint unitPoint_16 = (flag6 ? connectionPoint3 : unitPoint4);
+					UnitPoint unitPoint_15 = (flag6 = ShapeHelper.smethod_66(lineTool7, connectionPoint3)) ? unitPoint4 : connectionPoint3;
+					UnitPoint unitPoint_16 = flag6 ? connectionPoint3 : unitPoint4;
 					LineTool lineTool8 = list_0[num2] as LineTool;
 					if (flag6)
 					{
@@ -1673,8 +1673,8 @@ public class GeneratedCurveAddRemoveHelper
 					{
 						ArcTool idrawObject_4 = drawObject2 as ArcTool;
 						bool flag7;
-						UnitPoint unitPoint_17 = ((flag7 = ShapeHelper.smethod_66(idrawObject_4, connectionPoint3)) ? unitPoint4 : connectionPoint3);
-						UnitPoint unitPoint_18 = (flag7 ? connectionPoint3 : unitPoint4);
+						UnitPoint unitPoint_17 = (flag7 = ShapeHelper.smethod_66(idrawObject_4, connectionPoint3)) ? unitPoint4 : connectionPoint3;
+						UnitPoint unitPoint_18 = flag7 ? connectionPoint3 : unitPoint4;
 						ArcTool arcTool2 = list_0[num3] as ArcTool;
 						if (flag7)
 						{
@@ -1690,8 +1690,8 @@ public class GeneratedCurveAddRemoveHelper
 					else
 					{
 						bool flag8;
-						UnitPoint unitPoint_19 = ((flag8 = ShapeHelper.smethod_66(curveTool4, connectionPoint3)) ? unitPoint4 : connectionPoint3);
-						UnitPoint unitPoint_20 = (flag8 ? connectionPoint3 : unitPoint4);
+						UnitPoint unitPoint_19 = (flag8 = ShapeHelper.smethod_66(curveTool4, connectionPoint3)) ? unitPoint4 : connectionPoint3;
+						UnitPoint unitPoint_20 = flag8 ? connectionPoint3 : unitPoint4;
 						CurveTool curveTool5 = list_0[num3] as CurveTool;
 						if (flag8)
 						{
@@ -1718,8 +1718,8 @@ public class GeneratedCurveAddRemoveHelper
 		{
 			UnitPoint unitPoint_21 = UnitPoint.Empty;
 			UnitPoint unitPoint_22 = UnitPoint.Empty;
-			CurveTool curveTool6 = ((drawObject.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject as ArcTool) : (drawObject as CurveTool));
-			CurveTool curveTool7 = ((drawObject2.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject2 as ArcTool) : (drawObject2 as CurveTool));
+			CurveTool curveTool6 = (drawObject.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject as ArcTool) : (drawObject as CurveTool);
+			CurveTool curveTool7 = (drawObject2.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject2 as ArcTool) : (drawObject2 as CurveTool);
 			smethod_28(curveTool6, curveTool, curveTool7);
 			if (!smethod_11(curveTool6, curveTool7))
 			{
@@ -1767,8 +1767,8 @@ public class GeneratedCurveAddRemoveHelper
 					{
 						ArcTool idrawObject_5 = drawObject as ArcTool;
 						bool flag9;
-						UnitPoint unitPoint_23 = ((flag9 = ShapeHelper.smethod_66(idrawObject_5, connectionPoint5)) ? unitPoint5 : connectionPoint5);
-						UnitPoint unitPoint_24 = (flag9 ? connectionPoint5 : unitPoint5);
+						UnitPoint unitPoint_23 = (flag9 = ShapeHelper.smethod_66(idrawObject_5, connectionPoint5)) ? unitPoint5 : connectionPoint5;
+						UnitPoint unitPoint_24 = flag9 ? connectionPoint5 : unitPoint5;
 						ArcTool arcTool3 = list_0[num2] as ArcTool;
 						if (flag9)
 						{
@@ -1784,8 +1784,8 @@ public class GeneratedCurveAddRemoveHelper
 					else
 					{
 						bool flag10;
-						UnitPoint unitPoint_25 = ((flag10 = ShapeHelper.smethod_66(curveTool6, connectionPoint5)) ? unitPoint5 : connectionPoint5);
-						UnitPoint unitPoint_26 = (flag10 ? connectionPoint5 : unitPoint5);
+						UnitPoint unitPoint_25 = (flag10 = ShapeHelper.smethod_66(curveTool6, connectionPoint5)) ? unitPoint5 : connectionPoint5;
+						UnitPoint unitPoint_26 = flag10 ? connectionPoint5 : unitPoint5;
 						CurveTool curveTool8 = list_0[num2] as CurveTool;
 						if (flag10)
 						{
@@ -1806,8 +1806,8 @@ public class GeneratedCurveAddRemoveHelper
 					{
 						ArcTool idrawObject_6 = drawObject2 as ArcTool;
 						bool flag11;
-						UnitPoint unitPoint_27 = ((flag11 = ShapeHelper.smethod_66(idrawObject_6, connectionPoint5)) ? unitPoint5 : connectionPoint5);
-						UnitPoint unitPoint_28 = (flag11 ? connectionPoint5 : unitPoint5);
+						UnitPoint unitPoint_27 = (flag11 = ShapeHelper.smethod_66(idrawObject_6, connectionPoint5)) ? unitPoint5 : connectionPoint5;
+						UnitPoint unitPoint_28 = flag11 ? connectionPoint5 : unitPoint5;
 						ArcTool arcTool4 = list_0[num3] as ArcTool;
 						if (flag11)
 						{
@@ -1823,8 +1823,8 @@ public class GeneratedCurveAddRemoveHelper
 					else
 					{
 						bool flag12;
-						UnitPoint unitPoint_29 = ((flag12 = ShapeHelper.smethod_66(curveTool7, connectionPoint5)) ? unitPoint5 : connectionPoint5);
-						UnitPoint unitPoint_30 = (flag12 ? connectionPoint5 : unitPoint5);
+						UnitPoint unitPoint_29 = (flag12 = ShapeHelper.smethod_66(curveTool7, connectionPoint5)) ? unitPoint5 : connectionPoint5;
+						UnitPoint unitPoint_30 = flag12 ? connectionPoint5 : unitPoint5;
 						CurveTool curveTool9 = list_0[num3] as CurveTool;
 						if (flag12)
 						{
@@ -1865,7 +1865,7 @@ public class GeneratedCurveAddRemoveHelper
 		List<IDrawObject> list = new List<IDrawObject>();
 		foreach (IDrawObject item in list_0)
 		{
-			CurveTool curveTool = ((item.ObjectType == CommonEnums.eShape.Curve) ? (item.Clone() as CurveTool) : ArcHelper.ConvertArcToCurve(item.Clone() as ArcTool));
+			CurveTool curveTool = (item.ObjectType == CommonEnums.eShape.Curve) ? (item.Clone() as CurveTool) : ArcHelper.ConvertArcToCurve(item.Clone() as ArcTool);
 			if (curveTool != null)
 			{
 				list.Add(curveTool);
@@ -1925,8 +1925,8 @@ public class GeneratedCurveAddRemoveHelper
 					LineTool lineTool3 = idrawObject_0 as LineTool;
 					UnitPoint connectionPoint = ShapeHelper.GetConnectionPoint(lineTool3, idrawObject_2, CommonConstants.CamCorrectCountourTolerance);
 					bool flag;
-					UnitPoint unitPoint_ = ((flag = ShapeHelper.smethod_66(lineTool3, connectionPoint)) ? unitPoint : connectionPoint);
-					UnitPoint unitPoint_2 = (flag ? connectionPoint : unitPoint);
+					UnitPoint unitPoint_ = (flag = ShapeHelper.smethod_66(lineTool3, connectionPoint)) ? unitPoint : connectionPoint;
+					UnitPoint unitPoint_2 = flag ? connectionPoint : unitPoint;
 					if (flag)
 					{
 						lineTool3.LineParam.SpExtendedDistance = PointHelper.Distance(unitPoint_, unitPoint_2);
@@ -1943,7 +1943,7 @@ public class GeneratedCurveAddRemoveHelper
 				{
 					UnitPoint unitPoint_3 = UnitPoint.Empty;
 					UnitPoint unitPoint_4 = UnitPoint.Empty;
-					CurveTool curveTool_ = ((drawObject.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject as ArcTool) : (drawObject as CurveTool));
+					CurveTool curveTool_ = (drawObject.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject as ArcTool) : (drawObject as CurveTool);
 					LineTool lineTool_ = drawObject3.Clone() as LineTool;
 					int num3 = IntersectionHelper.CurveLineIntersection(curveTool_, lineTool_, ref unitPoint_3, ref unitPoint_4, bool_0: false);
 					UnitPoint unitPoint2 = unitPoint_3;
@@ -1956,8 +1956,8 @@ public class GeneratedCurveAddRemoveHelper
 						ArcTool arcTool = idrawObject_0 as ArcTool;
 						UnitPoint connectionPoint2 = ShapeHelper.GetConnectionPoint(arcTool, idrawObject_2, CommonConstants.CamCorrectCountourTolerance);
 						bool flag2;
-						UnitPoint unitPoint_5 = ((flag2 = ShapeHelper.smethod_66(arcTool, connectionPoint2)) ? unitPoint2 : connectionPoint2);
-						UnitPoint unitPoint_6 = (flag2 ? connectionPoint2 : unitPoint2);
+						UnitPoint unitPoint_5 = (flag2 = ShapeHelper.smethod_66(arcTool, connectionPoint2)) ? unitPoint2 : connectionPoint2;
+						UnitPoint unitPoint_6 = flag2 ? connectionPoint2 : unitPoint2;
 						if (flag2)
 						{
 							arcTool.ArcParam.SpExtendedDistance = PointHelper.Distance(unitPoint_5, unitPoint_6);
@@ -1974,8 +1974,8 @@ public class GeneratedCurveAddRemoveHelper
 						CurveTool curveTool2 = idrawObject_0 as CurveTool;
 						UnitPoint connectionPoint3 = ShapeHelper.GetConnectionPoint(curveTool2, idrawObject_2, CommonConstants.CamCorrectCountourTolerance);
 						bool flag3;
-						UnitPoint unitPoint_7 = ((flag3 = ShapeHelper.smethod_66(curveTool2, connectionPoint3)) ? unitPoint2 : connectionPoint3);
-						UnitPoint unitPoint_8 = (flag3 ? connectionPoint3 : unitPoint2);
+						UnitPoint unitPoint_7 = (flag3 = ShapeHelper.smethod_66(curveTool2, connectionPoint3)) ? unitPoint2 : connectionPoint3;
+						UnitPoint unitPoint_8 = flag3 ? connectionPoint3 : unitPoint2;
 						if (flag3)
 						{
 							curveTool2.CurveParam.SpExtendedDistance = PointHelper.Distance(unitPoint_7, unitPoint_8);
@@ -2001,8 +2001,8 @@ public class GeneratedCurveAddRemoveHelper
 					LineTool lineTool6 = idrawObject_1 as LineTool;
 					UnitPoint connectionPoint4 = ShapeHelper.GetConnectionPoint(lineTool6, idrawObject_3, CommonConstants.CamCorrectCountourTolerance);
 					bool flag4;
-					UnitPoint unitPoint_9 = ((flag4 = ShapeHelper.smethod_66(lineTool6, connectionPoint4)) ? unitPoint3 : connectionPoint4);
-					UnitPoint unitPoint_10 = (flag4 ? connectionPoint4 : unitPoint3);
+					UnitPoint unitPoint_9 = (flag4 = ShapeHelper.smethod_66(lineTool6, connectionPoint4)) ? unitPoint3 : connectionPoint4;
+					UnitPoint unitPoint_10 = flag4 ? connectionPoint4 : unitPoint3;
 					if (flag4)
 					{
 						lineTool6.LineParam.SpExtendedDistance = PointHelper.Distance(unitPoint_9, unitPoint_10);
@@ -2019,7 +2019,7 @@ public class GeneratedCurveAddRemoveHelper
 				{
 					UnitPoint unitPoint_11 = UnitPoint.Empty;
 					UnitPoint unitPoint_12 = UnitPoint.Empty;
-					CurveTool curveTool_2 = ((drawObject2.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject2 as ArcTool) : (drawObject2 as CurveTool));
+					CurveTool curveTool_2 = (drawObject2.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject2 as ArcTool) : (drawObject2 as CurveTool);
 					LineTool lineTool_2 = drawObject4.Clone() as LineTool;
 					int num4 = IntersectionHelper.CurveLineIntersection(curveTool_2, lineTool_2, ref unitPoint_11, ref unitPoint_12, bool_0: true);
 					UnitPoint unitPoint4 = unitPoint_11;
@@ -2032,8 +2032,8 @@ public class GeneratedCurveAddRemoveHelper
 						ArcTool arcTool2 = idrawObject_1 as ArcTool;
 						UnitPoint connectionPoint5 = ShapeHelper.GetConnectionPoint(arcTool2, idrawObject_3, CommonConstants.CamCorrectCountourTolerance);
 						bool flag5;
-						UnitPoint unitPoint_13 = ((flag5 = ShapeHelper.smethod_66(arcTool2, connectionPoint5)) ? unitPoint4 : connectionPoint5);
-						UnitPoint unitPoint_14 = (flag5 ? connectionPoint5 : unitPoint4);
+						UnitPoint unitPoint_13 = (flag5 = ShapeHelper.smethod_66(arcTool2, connectionPoint5)) ? unitPoint4 : connectionPoint5;
+						UnitPoint unitPoint_14 = flag5 ? connectionPoint5 : unitPoint4;
 						if (flag5)
 						{
 							arcTool2.ArcParam.SpExtendedDistance = PointHelper.Distance(unitPoint_13, unitPoint_14);
@@ -2050,8 +2050,8 @@ public class GeneratedCurveAddRemoveHelper
 						CurveTool curveTool3 = idrawObject_1 as CurveTool;
 						UnitPoint connectionPoint6 = ShapeHelper.GetConnectionPoint(curveTool3, idrawObject_3, CommonConstants.CamCorrectCountourTolerance);
 						bool flag6;
-						UnitPoint unitPoint_15 = ((flag6 = ShapeHelper.smethod_66(curveTool3, connectionPoint6)) ? unitPoint4 : connectionPoint6);
-						UnitPoint unitPoint_16 = (flag6 ? connectionPoint6 : unitPoint4);
+						UnitPoint unitPoint_15 = (flag6 = ShapeHelper.smethod_66(curveTool3, connectionPoint6)) ? unitPoint4 : connectionPoint6;
+						UnitPoint unitPoint_16 = flag6 ? connectionPoint6 : unitPoint4;
 						if (flag6)
 						{
 							curveTool3.CurveParam.SpExtendedDistance = PointHelper.Distance(unitPoint_15, unitPoint_16);
@@ -2152,8 +2152,7 @@ public class GeneratedCurveAddRemoveHelper
 				list2.Add(tangentLineAtBisectorAngle2);
 				return list2;
 			}
-			tangentLineAtBisectorAngle = null;
-			tangentLineAtBisectorAngle2 = null;
+
 			return null;
 		}
 		return null;
@@ -2175,8 +2174,8 @@ public class GeneratedCurveAddRemoveHelper
 					LineTool lineTool3 = list_0[int_1] as LineTool;
 					UnitPoint connectionPoint = ShapeHelper.GetConnectionPoint(lineTool3, curveTool_0, CommonConstants.CamCorrectCountourTolerance);
 					bool flag;
-					UnitPoint unitPoint_ = ((flag = ShapeHelper.smethod_66(lineTool3, connectionPoint)) ? unitPoint : connectionPoint);
-					UnitPoint unitPoint_2 = (flag ? connectionPoint : unitPoint);
+					UnitPoint unitPoint_ = (flag = ShapeHelper.smethod_66(lineTool3, connectionPoint)) ? unitPoint : connectionPoint;
+					UnitPoint unitPoint_2 = flag ? connectionPoint : unitPoint;
 					if (flag)
 					{
 						lineTool3.LineParam.SpExtendedDistance = PointHelper.Distance(unitPoint_, unitPoint_2);
@@ -2195,8 +2194,8 @@ public class GeneratedCurveAddRemoveHelper
 					LineTool lineTool4 = list_0[int_2] as LineTool;
 					UnitPoint connectionPoint2 = ShapeHelper.GetConnectionPoint(lineTool4, curveTool_0, CommonConstants.CamCorrectCountourTolerance);
 					bool flag2;
-					UnitPoint unitPoint_3 = ((flag2 = ShapeHelper.smethod_66(lineTool4, connectionPoint2)) ? unitPoint : connectionPoint2);
-					UnitPoint unitPoint_4 = (flag2 ? connectionPoint2 : unitPoint);
+					UnitPoint unitPoint_3 = (flag2 = ShapeHelper.smethod_66(lineTool4, connectionPoint2)) ? unitPoint : connectionPoint2;
+					UnitPoint unitPoint_4 = flag2 ? connectionPoint2 : unitPoint;
 					if (flag2)
 					{
 						lineTool4.LineParam.SpExtendedDistance = PointHelper.Distance(unitPoint_3, unitPoint_4);
@@ -2234,8 +2233,8 @@ public class GeneratedCurveAddRemoveHelper
 					LineTool lineTool3 = list_0[int_1] as LineTool;
 					UnitPoint connectionPoint = ShapeHelper.GetConnectionPoint(lineTool3, curveTool_0, CommonConstants.CamCorrectCountourTolerance);
 					bool flag;
-					UnitPoint unitPoint_ = ((flag = ShapeHelper.smethod_66(lineTool3, connectionPoint)) ? unitPoint : connectionPoint);
-					UnitPoint unitPoint_2 = (flag ? connectionPoint : unitPoint);
+					UnitPoint unitPoint_ = (flag = ShapeHelper.smethod_66(lineTool3, connectionPoint)) ? unitPoint : connectionPoint;
+					UnitPoint unitPoint_2 = flag ? connectionPoint : unitPoint;
 					if (flag)
 					{
 						lineTool3.LineParam.SpExtendedDistance = PointHelper.Distance(unitPoint_, unitPoint_2);
@@ -2259,8 +2258,8 @@ public class GeneratedCurveAddRemoveHelper
 						ArcTool arcTool = list_0[int_2] as ArcTool;
 						UnitPoint connectionPoint2 = ShapeHelper.GetConnectionPoint(arcTool, curveTool_0, CommonConstants.CamCorrectCountourTolerance);
 						bool flag2;
-						UnitPoint unitPoint_5 = ((flag2 = ShapeHelper.smethod_66(arcTool, connectionPoint2)) ? unitPoint : connectionPoint2);
-						UnitPoint unitPoint_6 = (flag2 ? connectionPoint2 : unitPoint);
+						UnitPoint unitPoint_5 = (flag2 = ShapeHelper.smethod_66(arcTool, connectionPoint2)) ? unitPoint : connectionPoint2;
+						UnitPoint unitPoint_6 = flag2 ? connectionPoint2 : unitPoint;
 						if (flag2)
 						{
 							arcTool.ArcParam.SpExtendedDistance = PointHelper.Distance(unitPoint_5, unitPoint_6);
@@ -2277,8 +2276,8 @@ public class GeneratedCurveAddRemoveHelper
 						CurveTool curveTool = list_0[int_2] as CurveTool;
 						UnitPoint connectionPoint3 = ShapeHelper.GetConnectionPoint(curveTool, curveTool_0, CommonConstants.CamCorrectCountourTolerance);
 						bool flag3;
-						UnitPoint unitPoint_7 = ((flag3 = ShapeHelper.smethod_66(curveTool, connectionPoint3)) ? unitPoint : connectionPoint3);
-						UnitPoint unitPoint_8 = (flag3 ? connectionPoint3 : unitPoint);
+						UnitPoint unitPoint_7 = (flag3 = ShapeHelper.smethod_66(curveTool, connectionPoint3)) ? unitPoint : connectionPoint3;
+						UnitPoint unitPoint_8 = flag3 ? connectionPoint3 : unitPoint;
 						if (flag3)
 						{
 							curveTool.CurveParam.SpExtendedDistance = PointHelper.Distance(unitPoint_7, unitPoint_8);
@@ -2322,8 +2321,8 @@ public class GeneratedCurveAddRemoveHelper
 						ArcTool arcTool = list_0[int_1] as ArcTool;
 						UnitPoint connectionPoint = ShapeHelper.GetConnectionPoint(arcTool, curveTool_0, CommonConstants.CamCorrectCountourTolerance);
 						bool flag;
-						UnitPoint unitPoint_3 = ((flag = ShapeHelper.smethod_66(arcTool, connectionPoint)) ? unitPoint : connectionPoint);
-						UnitPoint unitPoint_4 = (flag ? connectionPoint : unitPoint);
+						UnitPoint unitPoint_3 = (flag = ShapeHelper.smethod_66(arcTool, connectionPoint)) ? unitPoint : connectionPoint;
+						UnitPoint unitPoint_4 = flag ? connectionPoint : unitPoint;
 						if (flag)
 						{
 							arcTool.ArcParam.SpExtendedDistance = PointHelper.Distance(unitPoint_3, unitPoint_4);
@@ -2340,8 +2339,8 @@ public class GeneratedCurveAddRemoveHelper
 						CurveTool curveTool = list_0[int_1] as CurveTool;
 						UnitPoint connectionPoint2 = ShapeHelper.GetConnectionPoint(curveTool, curveTool_0, CommonConstants.CamCorrectCountourTolerance);
 						bool flag2;
-						UnitPoint unitPoint_5 = ((flag2 = ShapeHelper.smethod_66(curveTool, connectionPoint2)) ? unitPoint : connectionPoint2);
-						UnitPoint unitPoint_6 = (flag2 ? connectionPoint2 : unitPoint);
+						UnitPoint unitPoint_5 = (flag2 = ShapeHelper.smethod_66(curveTool, connectionPoint2)) ? unitPoint : connectionPoint2;
+						UnitPoint unitPoint_6 = flag2 ? connectionPoint2 : unitPoint;
 						if (flag2)
 						{
 							curveTool.CurveParam.SpExtendedDistance = PointHelper.Distance(unitPoint_5, unitPoint_6);
@@ -2361,8 +2360,8 @@ public class GeneratedCurveAddRemoveHelper
 					LineTool lineTool3 = list_0[int_2] as LineTool;
 					UnitPoint connectionPoint3 = ShapeHelper.GetConnectionPoint(list_0[int_2], curveTool_0, CommonConstants.CamCorrectCountourTolerance);
 					bool flag3;
-					UnitPoint unitPoint_7 = ((flag3 = ShapeHelper.smethod_66(lineTool3, connectionPoint3)) ? unitPoint : connectionPoint3);
-					UnitPoint unitPoint_8 = (flag3 ? connectionPoint3 : unitPoint);
+					UnitPoint unitPoint_7 = (flag3 = ShapeHelper.smethod_66(lineTool3, connectionPoint3)) ? unitPoint : connectionPoint3;
+					UnitPoint unitPoint_8 = flag3 ? connectionPoint3 : unitPoint;
 					if (flag3)
 					{
 						lineTool3.LineParam.SpExtendedDistance = PointHelper.Distance(unitPoint_7, unitPoint_8);
@@ -2405,8 +2404,8 @@ public class GeneratedCurveAddRemoveHelper
 						ArcTool arcTool = list_0[int_1] as ArcTool;
 						UnitPoint connectionPoint = ShapeHelper.GetConnectionPoint(arcTool, curveTool_0, CommonConstants.CamCorrectCountourTolerance);
 						bool flag;
-						UnitPoint unitPoint_3 = ((flag = ShapeHelper.smethod_66(arcTool, connectionPoint)) ? unitPoint : connectionPoint);
-						UnitPoint unitPoint_4 = (flag ? connectionPoint : unitPoint);
+						UnitPoint unitPoint_3 = (flag = ShapeHelper.smethod_66(arcTool, connectionPoint)) ? unitPoint : connectionPoint;
+						UnitPoint unitPoint_4 = flag ? connectionPoint : unitPoint;
 						if (flag)
 						{
 							arcTool.ArcParam.SpExtendedDistance = PointHelper.Distance(unitPoint_3, unitPoint_4);
@@ -2423,8 +2422,8 @@ public class GeneratedCurveAddRemoveHelper
 						CurveTool curveTool = list_0[int_1] as CurveTool;
 						UnitPoint connectionPoint2 = ShapeHelper.GetConnectionPoint(curveTool, curveTool_0, CommonConstants.CamCorrectCountourTolerance);
 						bool flag2;
-						UnitPoint unitPoint_5 = ((flag2 = ShapeHelper.smethod_66(curveTool, connectionPoint2)) ? unitPoint : connectionPoint2);
-						UnitPoint unitPoint_6 = (flag2 ? connectionPoint2 : unitPoint);
+						UnitPoint unitPoint_5 = (flag2 = ShapeHelper.smethod_66(curveTool, connectionPoint2)) ? unitPoint : connectionPoint2;
+						UnitPoint unitPoint_6 = flag2 ? connectionPoint2 : unitPoint;
 						if (flag2)
 						{
 							curveTool.CurveParam.SpExtendedDistance = PointHelper.Distance(unitPoint_5, unitPoint_6);
@@ -2449,8 +2448,8 @@ public class GeneratedCurveAddRemoveHelper
 						ArcTool arcTool2 = list_0[int_2] as ArcTool;
 						UnitPoint connectionPoint3 = ShapeHelper.GetConnectionPoint(arcTool2, curveTool_0, CommonConstants.CamCorrectCountourTolerance);
 						bool flag3;
-						UnitPoint unitPoint_7 = ((flag3 = ShapeHelper.smethod_66(arcTool2, connectionPoint3)) ? unitPoint : connectionPoint3);
-						UnitPoint unitPoint_8 = (flag3 ? connectionPoint3 : unitPoint);
+						UnitPoint unitPoint_7 = (flag3 = ShapeHelper.smethod_66(arcTool2, connectionPoint3)) ? unitPoint : connectionPoint3;
+						UnitPoint unitPoint_8 = flag3 ? connectionPoint3 : unitPoint;
 						if (flag3)
 						{
 							arcTool2.ArcParam.SpExtendedDistance = PointHelper.Distance(unitPoint_7, unitPoint_8);
@@ -2467,8 +2466,8 @@ public class GeneratedCurveAddRemoveHelper
 						CurveTool curveTool2 = list_0[int_2] as CurveTool;
 						UnitPoint connectionPoint4 = ShapeHelper.GetConnectionPoint(curveTool2, curveTool_0, CommonConstants.CamCorrectCountourTolerance);
 						bool flag4;
-						UnitPoint unitPoint_9 = ((flag4 = ShapeHelper.smethod_66(curveTool2, connectionPoint4)) ? unitPoint : connectionPoint4);
-						UnitPoint unitPoint_10 = (flag4 ? connectionPoint4 : unitPoint);
+						UnitPoint unitPoint_9 = (flag4 = ShapeHelper.smethod_66(curveTool2, connectionPoint4)) ? unitPoint : connectionPoint4;
+						UnitPoint unitPoint_10 = flag4 ? connectionPoint4 : unitPoint;
 						if (flag4)
 						{
 							curveTool2.CurveParam.SpExtendedDistance = PointHelper.Distance(unitPoint_9, unitPoint_10);

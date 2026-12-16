@@ -269,7 +269,7 @@ public class LeadStrategyHelper
 			{
 				num2++;
 				IDrawObject value = item.Value;
-				int num3 = ((!flag2 || num2 == 0) ? item.Key : closeShapeTool2.CloseShapeParam.DrawingObjects.IndexOf(value));
+				int num3 = (!flag2 || num2 == 0) ? item.Key : closeShapeTool2.CloseShapeParam.DrawingObjects.IndexOf(value);
 				LoopDetails loopDetails = null;
 				UnitPoint unitPoint = CuttingOrderHelper.smethod_37(leadLocationStrategy_0, value, tryLeadAt_0);
 				if (flag2)
@@ -1155,7 +1155,7 @@ public class LeadStrategyHelper
 							{
 								double num29 = double_6 / (Math.PI * 2.0 * double_4) * 360.0;
 								UnitPoint unitPoint6 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(flag19 ? (num + 180.0) : num), double_4, bool_0: false);
-								double num20 = (flag19 ? (num - num29) : (num + 180.0 - num29));
+								double num20 = flag19 ? (num - num29) : (num + 180.0 - num29);
 								leadPoint_1.LeadInPoint = CircleHelper.PointOnCircle(unitPoint6, double_4, num20, bool_0: true);
 								leadPoint_1.LeadInArcCenterPoint = unitPoint6;
 							}
@@ -1203,7 +1203,7 @@ public class LeadStrategyHelper
 								bool flag20 = ArcHelper.IsCurveCenterPointInsideShape(closeShapeTool_1, curveTool);
 								double num30 = double_7 / (Math.PI * 2.0 * double_5) * 360.0;
 								UnitPoint unitPoint7 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(flag20 ? (num + 180.0) : num), double_5, bool_0: false);
-								double num23 = (flag20 ? (num + num30) : (num + 180.0 + num30));
+								double num23 = flag20 ? (num + num30) : (num + 180.0 + num30);
 								leadPoint_1.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint7, double_5, num23, bool_0: true);
 								leadPoint_1.LeadOutArcCenterPoint = unitPoint7;
 							}
@@ -1236,7 +1236,7 @@ public class LeadStrategyHelper
 							{
 								double num31 = double_6 * 360.0 / (Math.PI * 2.0 * double_4);
 								UnitPoint unitPoint8 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(flag21 ? num : (num + 180.0)), double_4, bool_0: false);
-								double num20 = (flag21 ? (num + 180.0 - num31) : (num - num31));
+								double num20 = flag21 ? (num + 180.0 - num31) : (num - num31);
 								leadPoint_1.LeadInPoint = CircleHelper.PointOnCircle(unitPoint8, double_4, num20, bool_0: true);
 								leadPoint_1.LeadInArcCenterPoint = unitPoint8;
 							}
@@ -1266,7 +1266,7 @@ public class LeadStrategyHelper
 								bool flag22 = ArcHelper.IsCurveCenterPointInsideShape(closeShapeTool, curveTool);
 								double num32 = double_7 * 360.0 / (Math.PI * 2.0 * double_5);
 								UnitPoint unitPoint9 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(flag22 ? num : (num + 180.0)), double_5, bool_0: false);
-								double num23 = (flag22 ? (num + 180.0 + num32) : (num + num32));
+								double num23 = flag22 ? (num + 180.0 + num32) : (num + num32);
 								leadPoint_1.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint9, double_5, num23, bool_0: true);
 								leadPoint_1.LeadOutArcCenterPoint = unitPoint9;
 							}
@@ -1465,7 +1465,7 @@ public class LeadStrategyHelper
 					if (flag3)
 					{
 						double num37 = num + 180.0;
-						CommonEnums.eArc3PDirection direction2 = (bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+						CommonEnums.eArc3PDirection direction2 = bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 						CurveParameter curveParameter6 = new CurveParameter(circleParameter2.CenterPoint, circleParameter2.Radius, num, num37);
 						curveParameter6.Direction = direction2;
 						curveParameter6.IsGenerated = circleParameter2.IsGenerated;
@@ -1554,9 +1554,9 @@ public class LeadStrategyHelper
 				case CommonEnums.eShape.Ellipse:
 					{
 						EllipseTool ellipseTool = drawObject5 as EllipseTool;
-						CommonEnums.eArc3PDirection eArc3PDirection_ = (bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+						CommonEnums.eArc3PDirection eArc3PDirection_ = bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 						num = LineHelper.LineAngle(ellipseTool.EllipseParam.CenterPoint, unitPoint_0);
-						double num16 = ((ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius);
+						double num16 = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;
 						num16 += CommonConstants.MMScan;
 						List<IDrawObject> list2 = new List<IDrawObject>();
 						list2 = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
@@ -1568,7 +1568,7 @@ public class LeadStrategyHelper
 							int num17 = list2.IndexOf(ellipsePolyLineAtAngle);
 							if (num17 != -1)
 							{
-								num17 = ((num17 == 0) ? (list2.Count - 1) : (num17 - 1));
+								num17 = (num17 == 0) ? (list2.Count - 1) : (num17 - 1);
 								drawObject6 = list2[num17];
 							}
 							leadPoint_1.LiloPointOnShape = (ellipsePolyLineAtAngle as LineTool).LineParam.StartPoint;
@@ -2194,7 +2194,7 @@ public class LeadStrategyHelper
 				{
 					UnitPoint unitPoint_5 = drawObject5.ShapeParam.Points[0];
 					UnitPoint unitPoint_6 = drawObject5.ShapeParam.Points[1];
-					unitPoint = ((leadPoint_1.LiloPointOnShape.IsEmpty || leadPoint_1.LiloPointOnShape.IsNull || leadPoint_1.LiloPointOnShape.IsNaN || leadPoint_1.LiloPointOnShape.IsZero) ? LineHelper.NearestPointOnLineShortExtendedWithoutCastingToFloat(ref unitPoint_5, ref unitPoint_6, ref unitPoint_0, bool_0: false) : leadPoint_1.LiloPointOnShape);
+					unitPoint = (leadPoint_1.LiloPointOnShape.IsEmpty || leadPoint_1.LiloPointOnShape.IsNull || leadPoint_1.LiloPointOnShape.IsNaN || leadPoint_1.LiloPointOnShape.IsZero) ? LineHelper.NearestPointOnLineShortExtendedWithoutCastingToFloat(ref unitPoint_5, ref unitPoint_6, ref unitPoint_0, bool_0: false) : leadPoint_1.LiloPointOnShape;
 					if (unitPoint.X.AbsoluteEqualsInPrecision(unitPoint_6.X, double_3) && unitPoint.Y.AbsoluteEqualsInPrecision(unitPoint_6.Y, double_3))
 					{
 						if (num12 == list_.Count - 1)
@@ -2228,7 +2228,7 @@ public class LeadStrategyHelper
 								double num38 = double_6 / (Math.PI * 2.0 * double_4) * 360.0;
 								UnitPoint unitPoint14 = HitUtil.LineEndpoint(leadPoint_1.LiloPointOnShape, ConversionHelper.DegressToRadians(shapeAngle + 90.0), double_4, bool_0: false);
 								double num39 = LineHelper.LineAngle(unitPoint14, leadPoint_1.LiloPointOnShape);
-								double num20 = ((leadPoint_1.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CW) ? (num39 + num38) : (num39 - num38));
+								double num20 = (leadPoint_1.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CW) ? (num39 + num38) : (num39 - num38);
 								leadPoint_1.LeadInPoint = CircleHelper.PointOnCircle(unitPoint14, double_4, num20, bool_0: true);
 								leadPoint_1.LeadInArcCenterPoint = unitPoint14;
 							}
@@ -2497,7 +2497,7 @@ public class LeadStrategyHelper
 							{
 								double num29 = double_6 / (Math.PI * 2.0 * double_4) * 360.0;
 								UnitPoint unitPoint6 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(flag19 ? (num + 180.0) : num), double_4, bool_0: false);
-								double num20 = (flag19 ? (num - num29) : (num + 180.0 - num29));
+								double num20 = flag19 ? (num - num29) : (num + 180.0 - num29);
 								leadPoint_1.LeadInPoint = CircleHelper.PointOnCircle(unitPoint6, double_4, num20, bool_0: true);
 								leadPoint_1.LeadInArcCenterPoint = unitPoint6;
 							}
@@ -2545,7 +2545,7 @@ public class LeadStrategyHelper
 								bool flag20 = ArcHelper.IsCurveCenterPointInsideShape(closeShapeTool_1, curveTool);
 								double num30 = double_7 / (Math.PI * 2.0 * double_5) * 360.0;
 								UnitPoint unitPoint7 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(flag20 ? (num + 180.0) : num), double_5, bool_0: false);
-								double num23 = (flag20 ? (num + num30) : (num + 180.0 + num30));
+								double num23 = flag20 ? (num + num30) : (num + 180.0 + num30);
 								leadPoint_1.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint7, double_5, num23, bool_0: true);
 								leadPoint_1.LeadOutArcCenterPoint = unitPoint7;
 							}
@@ -2578,7 +2578,7 @@ public class LeadStrategyHelper
 							{
 								double num31 = double_6 * 360.0 / (Math.PI * 2.0 * double_4);
 								UnitPoint unitPoint8 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(flag21 ? num : (num + 180.0)), double_4, bool_0: false);
-								double num20 = (flag21 ? (num + 180.0 - num31) : (num - num31));
+								double num20 = flag21 ? (num + 180.0 - num31) : (num - num31);
 								leadPoint_1.LeadInPoint = CircleHelper.PointOnCircle(unitPoint8, double_4, num20, bool_0: true);
 								leadPoint_1.LeadInArcCenterPoint = unitPoint8;
 							}
@@ -2608,7 +2608,7 @@ public class LeadStrategyHelper
 								bool flag22 = ArcHelper.IsCurveCenterPointInsideShape(closeShapeTool, curveTool);
 								double num32 = double_7 * 360.0 / (Math.PI * 2.0 * double_5);
 								UnitPoint unitPoint9 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(flag22 ? num : (num + 180.0)), double_5, bool_0: false);
-								double num23 = (flag22 ? (num + 180.0 + num32) : (num + num32));
+								double num23 = flag22 ? (num + 180.0 + num32) : (num + num32);
 								leadPoint_1.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint9, double_5, num23, bool_0: true);
 								leadPoint_1.LeadOutArcCenterPoint = unitPoint9;
 							}
@@ -2807,7 +2807,7 @@ public class LeadStrategyHelper
 					if (flag3)
 					{
 						double num37 = num + 180.0;
-						CommonEnums.eArc3PDirection direction2 = (bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+						CommonEnums.eArc3PDirection direction2 = bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 						CurveParameter curveParameter6 = new CurveParameter(circleParameter2.CenterPoint, circleParameter2.Radius, num, num37);
 						curveParameter6.Direction = direction2;
 						curveParameter6.IsGenerated = circleParameter2.IsGenerated;
@@ -2896,9 +2896,9 @@ public class LeadStrategyHelper
 				case CommonEnums.eShape.Ellipse:
 					{
 						EllipseTool ellipseTool = drawObject5 as EllipseTool;
-						CommonEnums.eArc3PDirection eArc3PDirection_ = (bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+						CommonEnums.eArc3PDirection eArc3PDirection_ = bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 						num = LineHelper.LineAngle(ellipseTool.EllipseParam.CenterPoint, unitPoint_0);
-						double num16 = ((ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius);
+						double num16 = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;
 						num16 += CommonConstants.MMScan;
 						List<IDrawObject> list2 = new List<IDrawObject>();
 						list2 = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
@@ -2910,7 +2910,7 @@ public class LeadStrategyHelper
 							int num17 = list2.IndexOf(ellipsePolyLineAtAngle);
 							if (num17 != -1)
 							{
-								num17 = ((num17 == 0) ? (list2.Count - 1) : (num17 - 1));
+								num17 = (num17 == 0) ? (list2.Count - 1) : (num17 - 1);
 								drawObject6 = list2[num17];
 							}
 							leadPoint_1.LiloPointOnShape = (ellipsePolyLineAtAngle as LineTool).LineParam.StartPoint;
@@ -3164,7 +3164,7 @@ public class LeadStrategyHelper
 				return false;
 			}
 			int item = tuple.Item1;
-			flag3 = ((!flag) ? smethod_7(updateLeadPointInput_0, closeShapeTool3.CloseShapeParam.DrawingObjects, item, collection, closeShapeTool2, closeShapeTool3, ref leadPoint_1, ref bool_4, ref bool_0, bool_1, bool_2, CuttingOrderHelper.smethod_34(), bool_3) : smethod_1(leadPoint_1, closeShapeTool3, ref updateLeadPointInput_0.OldLeadPoint.LiloPointOnShape, bool_0: false, double_2));
+			flag3 = (!flag) ? smethod_7(updateLeadPointInput_0, closeShapeTool3.CloseShapeParam.DrawingObjects, item, collection, closeShapeTool2, closeShapeTool3, ref leadPoint_1, ref bool_4, ref bool_0, bool_1, bool_2, CuttingOrderHelper.smethod_34(), bool_3) : smethod_1(leadPoint_1, closeShapeTool3, ref updateLeadPointInput_0.OldLeadPoint.LiloPointOnShape, bool_0: false, double_2);
 		}
 		else
 		{
@@ -3225,7 +3225,7 @@ public class LeadStrategyHelper
 			flag2 = updateLeadPointInput_0.IsAllowedToValidate;
 			func = updateLeadPointInput_0.WarnIntersectionAction;
 		}
-		List<IDrawObject> list = ((leadPoint_1.LeadCuttingDirection.ManualCuttingDirection != leadPoint_1.CuttingDirection) ? closeShapeTool_1.CloseShapeParam.DrawingObjects.CloneWithSameId() : leadPoint_1.DrawObjects);
+		List<IDrawObject> list = (leadPoint_1.LeadCuttingDirection.ManualCuttingDirection != leadPoint_1.CuttingDirection) ? closeShapeTool_1.CloseShapeParam.DrawingObjects.CloneWithSameId() : leadPoint_1.DrawObjects;
 		bool flag3 = leadPoint_1.DrawObjects.Any((IDrawObject drawObject4) => drawObject4.OperationMode.Mode == CommonEnums.eOperationMode.Loop);
 		double num = 0.0;
 		double double_3 = 0.01;
@@ -3428,7 +3428,7 @@ public class LeadStrategyHelper
 					if (IsValidConfigurationForInnnerLeadOutZero(configuration2.MachineId, configuration2.MaterialId, configuration2.MaterialTypeId, configuration2.MaterialThicknessId))
 					{
 						double_11 = 0.0;
-						double_9 = (leadPoint_1.LeadOutRadius = 0.0);
+						double_9 = leadPoint_1.LeadOutRadius = 0.0;
 						leadPoint_1.LeadOutLength = double_11;
 					}
 					if (drawObject.ObjectType == CommonEnums.eShape.Circle)
@@ -3851,10 +3851,10 @@ public class LeadStrategyHelper
 							{
 								double num34 = double_10 / (Math.PI * 2.0 * double_8) * 360.0;
 								UnitPoint unitPoint14 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(flag17 ? (num + 180.0) : num), double_8, bool_0: false);
-								double num10 = (flag17 ? (num - num34) : (num + 180.0 - num34));
+								double num10 = flag17 ? (num - num34) : (num + 180.0 - num34);
 								if (leadPoint_1.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW)
 								{
-									num10 = (flag17 ? (num + num34) : (num + 180.0 + num34));
+									num10 = flag17 ? (num + num34) : (num + 180.0 + num34);
 								}
 								leadPoint_1.LeadInPoint = CircleHelper.PointOnCircle(unitPoint14, double_8, num10, bool_0: true);
 								leadPoint_1.LeadInArcCenterPoint = unitPoint14;
@@ -3903,7 +3903,7 @@ public class LeadStrategyHelper
 								bool flag18 = ArcHelper.IsCurveCenterPointInsideShape(closeShapeTool_2, curveTool);
 								double num35 = double_11 / (Math.PI * 2.0 * double_9) * 360.0;
 								UnitPoint unitPoint15 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(flag18 ? (num + 180.0) : num), double_9, bool_0: false);
-								double num13 = (flag18 ? (num + num35) : (num + 180.0 + num35));
+								double num13 = flag18 ? (num + num35) : (num + 180.0 + num35);
 								leadPoint_1.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint15, double_9, num13, bool_0: true);
 								leadPoint_1.LeadOutArcCenterPoint = unitPoint15;
 							}
@@ -3940,10 +3940,10 @@ public class LeadStrategyHelper
 							{
 								double num36 = double_10 * 360.0 / (Math.PI * 2.0 * double_8);
 								UnitPoint unitPoint16 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(flag19 ? num : (num + 180.0)), double_8, bool_0: false);
-								double num10 = (flag19 ? (num + 180.0 - num36) : (num - num36));
+								double num10 = flag19 ? (num + 180.0 - num36) : (num - num36);
 								if (leadPoint_1.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CCW)
 								{
-									num10 = (flag19 ? (num + num36 + 180.0) : (num + num36));
+									num10 = flag19 ? (num + num36 + 180.0) : (num + num36);
 								}
 								leadPoint_1.LeadInPoint = CircleHelper.PointOnCircle(unitPoint16, double_8, num10, bool_0: true);
 								leadPoint_1.LeadInArcCenterPoint = unitPoint16;
@@ -3995,10 +3995,10 @@ public class LeadStrategyHelper
 								bool flag20 = ArcHelper.IsCurveCenterPointInsideShape(closeShapeTool_1, curveTool);
 								double num37 = double_11 * 360.0 / (Math.PI * 2.0 * double_9);
 								UnitPoint unitPoint17 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(flag20 ? num : (num + 180.0)), double_9, bool_0: false);
-								double num13 = (flag20 ? (num + 180.0 + num37) : (num + num37));
+								double num13 = flag20 ? (num + 180.0 + num37) : (num + num37);
 								if (leadPoint_1.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CCW)
 								{
-									num13 = (flag20 ? (num - num37 + 180.0) : (num - num37));
+									num13 = flag20 ? (num - num37 + 180.0) : (num - num37);
 								}
 								leadPoint_1.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint17, double_9, num13, bool_0: true);
 								leadPoint_1.LeadOutArcCenterPoint = unitPoint17;
@@ -4216,7 +4216,7 @@ public class LeadStrategyHelper
 					if (flag4)
 					{
 						double num33 = num + 180.0;
-						CommonEnums.eArc3PDirection direction = (bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+						CommonEnums.eArc3PDirection direction = bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 						CurveParameter curveParameter2 = new CurveParameter(circleParameter2.CenterPoint, circleParameter2.Radius, num, num33);
 						curveParameter2.Direction = direction;
 						curveParameter2.IsGenerated = circleParameter2.IsGenerated;
@@ -4313,9 +4313,9 @@ public class LeadStrategyHelper
 				case CommonEnums.eShape.Ellipse:
 					{
 						EllipseTool ellipseTool = drawObject as EllipseTool;
-						CommonEnums.eArc3PDirection eArc3PDirection_ = (bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+						CommonEnums.eArc3PDirection eArc3PDirection_ = bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 						num = LineHelper.LineAngle(ellipseTool.EllipseParam.CenterPoint, unitPoint_0);
-						double num6 = ((ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius);
+						double num6 = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;
 						num6 += CommonConstants.MMScan;
 						List<IDrawObject> list4 = new List<IDrawObject>();
 						list4 = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
@@ -4327,7 +4327,7 @@ public class LeadStrategyHelper
 							int num7 = list4.IndexOf(ellipsePolyLineAtAngle);
 							if (num7 != -1)
 							{
-								num7 = ((num7 == 0) ? (list4.Count - 1) : (num7 - 1));
+								num7 = (num7 == 0) ? (list4.Count - 1) : (num7 - 1);
 								drawObject2 = list4[num7];
 							}
 							leadPoint_1.LiloPointOnShape = (ellipsePolyLineAtAngle as LineTool).LineParam.StartPoint;
@@ -4772,7 +4772,7 @@ public class LeadStrategyHelper
 			if (flag4)
 			{
 				flag2 = list_0.Count == 1 && list_0[0].ObjectType == CommonEnums.eShape.Circle;
-				flag4 = ((leadPoint_1.LeadCuttingDirection.ManualCuttingDirection == leadPoint_1.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint_1, updateLeadPointInput_0.BevelType, bool_2: true, bool_3: false, bool_4: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint_1, updateLeadPointInput_0.BevelType, bool_2: true, bool_3: false, bool_4: false));
+				flag4 = (leadPoint_1.LeadCuttingDirection.ManualCuttingDirection == leadPoint_1.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint_1, updateLeadPointInput_0.BevelType, bool_2: true, bool_3: false, bool_4: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint_1, updateLeadPointInput_0.BevelType, bool_2: true, bool_3: false, bool_4: false);
 			}
 			smethod_81();
 			mOldLeadPoint = null;
@@ -5049,13 +5049,13 @@ public class LeadStrategyHelper
 		case CommonEnums.eShape.Curve:
 		{
 			CurveParameter curveParameter = idrawObject_0.ShapeParam as CurveParameter;
-			result = ((!bool_0) ? unitPoint_0.IsConnected(curveParameter.EndPoint, double_2) : unitPoint_0.IsConnected(curveParameter.StartPoint, double_2));
+			result = (!bool_0) ? unitPoint_0.IsConnected(curveParameter.EndPoint, double_2) : unitPoint_0.IsConnected(curveParameter.StartPoint, double_2);
 			break;
 		}
 		case CommonEnums.eShape.Line:
 		{
 			LineParameter lineParameter = idrawObject_0.ShapeParam as LineParameter;
-			result = ((!bool_0) ? unitPoint_0.IsConnected(lineParameter.EndPoint, double_2) : unitPoint_0.IsConnected(lineParameter.StartPoint, double_2));
+			result = (!bool_0) ? unitPoint_0.IsConnected(lineParameter.EndPoint, double_2) : unitPoint_0.IsConnected(lineParameter.StartPoint, double_2);
 			break;
 		}
 		}
@@ -5240,7 +5240,7 @@ public class LeadStrategyHelper
 		if (flag && drawObject2.ObjectType != CommonEnums.eShape.Circle)
 		{
 			int num2 = -1;
-			num2 = ((!closeShapeTool_1.CloseShapeParam.DrawingObjects.Contains(drawObject2)) ? closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject3) : closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject2));
+			num2 = (!closeShapeTool_1.CloseShapeParam.DrawingObjects.Contains(drawObject2)) ? closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject3) : closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject2);
 			List<IDrawObject> list = closeShapeTool_1.CloseShapeParam.DrawingObjects.Skip(num2).ToList();
 			list.AddRange(closeShapeTool_1.CloseShapeParam.DrawingObjects.Take(num2));
 			leadPoint_1.DrawObjects.Clear();
@@ -5270,7 +5270,7 @@ public class LeadStrategyHelper
 		int previousIndex = ShapeHelper.GetPreviousIndex(int_0, list_1.Count);
 		ShapeHelper.GetNextIndex(int_0, list_1.Count);
 		IDrawObject drawObject = list_1[previousIndex];
-		IDrawObject drawObject2 = (flag ? list_0[int_0] : list_1[int_0]);
+		IDrawObject drawObject2 = flag ? list_0[int_0] : list_1[int_0];
 		bool flag2 = false;
 		if (!bool_3)
 		{
@@ -5308,7 +5308,7 @@ public class LeadStrategyHelper
 					}
 					break;
 				case CommonEnums.eShape.Line:
-					flag2 = ((leadPoint_1.Type != BevelCuttingType.Side) ? smethod_46(drawObject2 as LineTool, drawObject as LineTool, null, liloPointOnShape, closeShapeTool_0, closeShapeTool_1, nestedShapes, configuration, list_0.Count, ref leadPoint_1, bool_0: false, ref bool_0, ref bool_1, bool_2) : smethod_9(drawObject2 as LineTool, drawObject as LineTool, null, liloPointOnShape, closeShapeTool_0, closeShapeTool_1, nestedShapes, configuration, list_0.Count, ref leadPoint_1, bool_0: false, ref bool_0, ref bool_1, bool_2));
+					flag2 = (leadPoint_1.Type != BevelCuttingType.Side) ? smethod_46(drawObject2 as LineTool, drawObject as LineTool, null, liloPointOnShape, closeShapeTool_0, closeShapeTool_1, nestedShapes, configuration, list_0.Count, ref leadPoint_1, bool_0: false, ref bool_0, ref bool_1, bool_2) : smethod_9(drawObject2 as LineTool, drawObject as LineTool, null, liloPointOnShape, closeShapeTool_0, closeShapeTool_1, nestedShapes, configuration, list_0.Count, ref leadPoint_1, bool_0: false, ref bool_0, ref bool_1, bool_2);
 					break;
 				}
 				break;
@@ -5325,13 +5325,13 @@ public class LeadStrategyHelper
 			switch (drawObject2.ObjectType)
 			{
 			case CommonEnums.eShape.Curve:
-				flag2 = ((leadPoint_1.Type != BevelCuttingType.Side) ? smethod_54(drawObject2 as CurveTool, null, null, liloPointOnShape, closeShapeTool_0, closeShapeTool_1, nestedShapes, configuration, list_0.Count, ref leadPoint_1, bool_3, ref bool_0, ref bool_1, bool_2) : smethod_14(drawObject2 as CurveTool, null, null, liloPointOnShape, closeShapeTool_0, closeShapeTool_1, nestedShapes, configuration, list_0.Count, ref leadPoint_1, bool_3, ref bool_0, ref bool_1, bool_2, leadLocationStrategy_0, tryLeadAt));
+				flag2 = (leadPoint_1.Type != BevelCuttingType.Side) ? smethod_54(drawObject2 as CurveTool, null, null, liloPointOnShape, closeShapeTool_0, closeShapeTool_1, nestedShapes, configuration, list_0.Count, ref leadPoint_1, bool_3, ref bool_0, ref bool_1, bool_2) : smethod_14(drawObject2 as CurveTool, null, null, liloPointOnShape, closeShapeTool_0, closeShapeTool_1, nestedShapes, configuration, list_0.Count, ref leadPoint_1, bool_3, ref bool_0, ref bool_1, bool_2, leadLocationStrategy_0, tryLeadAt);
 				break;
 			case CommonEnums.eShape.Line:
-				flag2 = ((leadPoint_1.Type != BevelCuttingType.Side) ? smethod_48(drawObject2 as LineTool, drawObject as LineTool, null, liloPointOnShape, closeShapeTool_0, closeShapeTool_1, nestedShapes, configuration, list_0.Count, ref leadPoint_1, bool_0: false, ref bool_0, ref bool_1, bool_2) : GetLeadOnLineBisect(drawObject2 as LineTool, liloPointOnShape, int_0, closeShapeTool_1, ref leadPoint_1, configuration));
+				flag2 = (leadPoint_1.Type != BevelCuttingType.Side) ? smethod_48(drawObject2 as LineTool, drawObject as LineTool, null, liloPointOnShape, closeShapeTool_0, closeShapeTool_1, nestedShapes, configuration, list_0.Count, ref leadPoint_1, bool_0: false, ref bool_0, ref bool_1, bool_2) : GetLeadOnLineBisect(drawObject2 as LineTool, liloPointOnShape, int_0, closeShapeTool_1, ref leadPoint_1, configuration);
 				break;
 			case CommonEnums.eShape.Circle:
-				flag2 = ((leadPoint_1.Type != BevelCuttingType.Side) ? smethod_56(drawObject2 as CircleTool, closeShapeTool_0, closeShapeTool_1, nestedShapes, configuration, ref leadPoint_1, ref bool_0, ref bool_1, bool_2) : smethod_16(drawObject2 as CircleTool, closeShapeTool_0, closeShapeTool_1, nestedShapes, configuration, ref leadPoint_1, ref bool_0, ref bool_1, bool_2, leadLocationStrategy_0));
+				flag2 = (leadPoint_1.Type != BevelCuttingType.Side) ? smethod_56(drawObject2 as CircleTool, closeShapeTool_0, closeShapeTool_1, nestedShapes, configuration, ref leadPoint_1, ref bool_0, ref bool_1, bool_2) : smethod_16(drawObject2 as CircleTool, closeShapeTool_0, closeShapeTool_1, nestedShapes, configuration, ref leadPoint_1, ref bool_0, ref bool_1, bool_2, leadLocationStrategy_0);
 				break;
 			}
 		}
@@ -5386,7 +5386,7 @@ public class LeadStrategyHelper
 		int previousIndex = ShapeHelper.GetPreviousIndex(int_0, list_1.Count);
 		int nextIndex = ShapeHelper.GetNextIndex(int_0, list_1.Count);
 		IDrawObject drawObject = list_1[previousIndex];
-		IDrawObject drawObject2 = (flag ? list_0[int_0] : list_1[int_0]);
+		IDrawObject drawObject2 = flag ? list_0[int_0] : list_1[int_0];
 		IDrawObject item = list_1[nextIndex];
 		bool flag2 = false;
 		if (!bool_3)
@@ -5440,12 +5440,12 @@ public class LeadStrategyHelper
 		if (flag2)
 		{
 			int num = -1;
-			num = ((!closeShapeTool_1.CloseShapeParam.DrawingObjects.Contains(drawObject2)) ? closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(item) : closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject2));
+			num = (!closeShapeTool_1.CloseShapeParam.DrawingObjects.Contains(drawObject2)) ? closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(item) : closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject2);
 			List<IDrawObject> list = closeShapeTool_1.CloseShapeParam.DrawingObjects.Skip(num).ToList();
 			list.AddRange(closeShapeTool_1.CloseShapeParam.DrawingObjects.Take(num));
 			leadPoint_1.DrawObjects.Clear();
 			leadPoint_1.DrawObjects.AddRange(list);
-			flag2 = ((leadPoint_1.LeadCuttingDirection.ManualCuttingDirection == leadPoint_1.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint_1, updateLeadPointInput_0.BevelType, bool_2: false, bool_3: false, bool_4: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint_1, updateLeadPointInput_0.BevelType, bool_2: false, bool_3: false, bool_4: false));
+			flag2 = (leadPoint_1.LeadCuttingDirection.ManualCuttingDirection == leadPoint_1.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint_1, updateLeadPointInput_0.BevelType, bool_2: false, bool_3: false, bool_4: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint_1, updateLeadPointInput_0.BevelType, bool_2: false, bool_3: false, bool_4: false);
 			if (!flag2)
 			{
 				smethod_78(list_0);
@@ -5603,9 +5603,9 @@ public class LeadStrategyHelper
 		{
 			num = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
 			num2 = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
-			num3 = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001);
+			num3 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
 			double_ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
-			double_2 = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001);
+			double_2 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
 			double_3 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
 		}
 		leadPoint_1.LeadInRadius = num3;
@@ -5716,9 +5716,9 @@ public class LeadStrategyHelper
 		{
 			num = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
 			num2 = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
-			num3 = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001);
+			num3 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
 			double_ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
-			double_2 = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001);
+			double_2 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
 			double_3 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
 		}
 		leadPoint_1.LeadInRadius = num3;
@@ -5828,9 +5828,9 @@ public class LeadStrategyHelper
 		{
 			num = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
 			double_ = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
-			num2 = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001);
+			num2 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
 			double_2 = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
-			double_3 = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001);
+			double_3 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
 			double_4 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
 		}
 		leadPoint_1.LeadInRadius = num2;
@@ -5993,9 +5993,9 @@ public class LeadStrategyHelper
 		{
 			leadInLength = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
 			double_ = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
-			num = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001);
+			num = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
 			double_2 = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
-			leadOutRadius = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001);
+			leadOutRadius = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
 			num2 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
 		}
 		leadPoint_1.LeadInRadius = num;
@@ -6049,7 +6049,7 @@ public class LeadStrategyHelper
 				}
 				else
 				{
-					leadInLength = (leadInLength = 2.0 * num3 + mExtraOffsetDistance);
+					leadInLength = leadInLength = 2.0 * num3 + mExtraOffsetDistance;
 				}
 				if (mOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Arc && leadPoint_1.IsLeadOutAsArcSelected)
 				{
@@ -6164,9 +6164,9 @@ public class LeadStrategyHelper
 		{
 			leadInLength = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
 			num = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
-			num2 = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001);
+			num2 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
 			num3 = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
-			double_ = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001);
+			double_ = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
 			double_2 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
 		}
 		leadPoint_1.LeadInRadius = num2;
@@ -6327,9 +6327,9 @@ public class LeadStrategyHelper
 		{
 			leadInLength = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
 			double_ = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
-			num = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001);
+			num = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
 			num2 = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
-			double_2 = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001);
+			double_2 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
 			double_3 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
 		}
 		leadPoint_1.LeadInRadius = num;
@@ -6784,9 +6784,9 @@ public class LeadStrategyHelper
 		{
 			double_ = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
 			double_2 = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
-			double_3 = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001);
+			double_3 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
 			double_4 = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
-			double_5 = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001);
+			double_5 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
 			double_6 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
 		}
 		leadPoint_1.LeadInRadius = double_3;
@@ -6951,9 +6951,9 @@ public class LeadStrategyHelper
 		{
 			num = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
 			double_ = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
-			leadInRadius = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001);
+			leadInRadius = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
 			num2 = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
-			leadOutRadius = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001);
+			leadOutRadius = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
 			num3 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
 		}
 		leadPoint_1.LeadInRadius = leadInRadius;
@@ -7106,9 +7106,9 @@ public class LeadStrategyHelper
 		{
 			num = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
 			double_ = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
-			leadInRadius = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001);
+			leadInRadius = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
 			num2 = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
-			leadOutRadius = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001);
+			leadOutRadius = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
 			num3 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
 		}
 		leadPoint_1.LeadInRadius = leadInRadius;
@@ -7146,7 +7146,7 @@ public class LeadStrategyHelper
 		if (num2 != 0.0 && leadInRadius != 0.0)
 		{
 			double num6 = num2 / (Math.PI * 2.0 * leadInRadius) * 360.0;
-			num6 = ((leadPoint_1.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CCW) ? (num5 + 180.0 - num6) : (num5 - 180.0 + num6));
+			num6 = (leadPoint_1.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CCW) ? (num5 + 180.0 - num6) : (num5 - 180.0 + num6);
 			UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint_1.LiloPointOnShape, ConversionHelper.DegressToRadians(num5), leadInRadius, bool_0: false);
 			leadPoint_1.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, leadInRadius, num6, bool_0: true);
 			leadPoint_1.LeadInArcCenterPoint = unitPoint;
@@ -7162,7 +7162,7 @@ public class LeadStrategyHelper
 		if (num3 != 0.0 && leadOutRadius != 0.0)
 		{
 			double num7 = num3 / (Math.PI * 2.0 * leadOutRadius) * 360.0;
-			num7 = ((leadPoint_1.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CW) ? (num5 + 180.0 - num7) : (num5 - 180.0 + num7));
+			num7 = (leadPoint_1.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CW) ? (num5 + 180.0 - num7) : (num5 - 180.0 + num7);
 			UnitPoint unitPoint2 = HitUtil.LineEndpoint(leadPoint_1.LiloPointOnShape, ConversionHelper.DegressToRadians(num5), leadOutRadius, bool_0: false);
 			leadPoint_1.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint2, leadOutRadius, num7, bool_0: true);
 			leadPoint_1.LeadOutArcCenterPoint = unitPoint2;
@@ -7213,9 +7213,9 @@ public class LeadStrategyHelper
 		{
 			num = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
 			double_ = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
-			leadInRadius = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001);
+			leadInRadius = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
 			num2 = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
-			leadOutRadius = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001);
+			leadOutRadius = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
 			num3 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
 		}
 		leadPoint_1.LeadInRadius = leadInRadius;
@@ -7247,7 +7247,7 @@ public class LeadStrategyHelper
 		List<IDrawObject> list = new List<IDrawObject>();
 		list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool_0);
 		list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCW);
-		double num5 = ((ellipseTool_0.EllipseParam.XRadius > ellipseTool_0.EllipseParam.YRadius) ? ellipseTool_0.EllipseParam.XRadius : ellipseTool_0.EllipseParam.YRadius);
+		double num5 = (ellipseTool_0.EllipseParam.XRadius > ellipseTool_0.EllipseParam.YRadius) ? ellipseTool_0.EllipseParam.XRadius : ellipseTool_0.EllipseParam.YRadius;
 		num5 += CommonConstants.MMScan;
 		int num6 = -45;
 		IDrawObject ellipsePolyLineAtAngle;
@@ -7266,7 +7266,7 @@ public class LeadStrategyHelper
 					int num7 = list.IndexOf(ellipsePolyLineAtAngle);
 					if (num7 != -1)
 					{
-						num7 = ((num7 == 0) ? (list.Count - 1) : (num7 - 1));
+						num7 = (num7 == 0) ? (list.Count - 1) : (num7 - 1);
 						drawObject = list[num7];
 					}
 					leadPoint_1.LiloPointOnShape = (ellipsePolyLineAtAngle as LineTool).LineParam.StartPoint;
@@ -7975,7 +7975,7 @@ public class LeadStrategyHelper
 			List<IDrawObject> list3 = new List<IDrawObject>();
 			list3 = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
 			list3 = ShapeHelper.ArrangeShapesInContinuousOrder(list3, CommonEnums.eArc3PDirection.kCCW);
-			double num26 = ((ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius);
+			double num26 = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;
 			num26 += CommonConstants.MMScan;
 			for (int i = -45; i < 360; i += 45)
 			{
@@ -7992,7 +7992,7 @@ public class LeadStrategyHelper
 				int num27 = list3.IndexOf(ellipsePolyLineAtAngle);
 				if (num27 != -1)
 				{
-					num27 = ((num27 == 0) ? (list3.Count - 1) : (num27 - 1));
+					num27 = (num27 == 0) ? (list3.Count - 1) : (num27 - 1);
 					idrawObject_ = list3[num27];
 				}
 				leadPoint_1.LiloPointOnShape = (ellipsePolyLineAtAngle as LineTool).LineParam.StartPoint;
@@ -8544,7 +8544,7 @@ public class LeadStrategyHelper
 				List<IDrawObject> list = new List<IDrawObject>();
 				list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
 				list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCCW);
-				double num2 = ((ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius);
+				double num2 = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;
 				num2 += CommonConstants.MMScan;
 				for (int i = -45; i < 360; i += 45)
 				{
@@ -8561,7 +8561,7 @@ public class LeadStrategyHelper
 					int num3 = list.IndexOf(ellipsePolyLineAtAngle);
 					if (num3 != -1)
 					{
-						num3 = ((num3 == 0) ? (list.Count - 1) : (num3 - 1));
+						num3 = (num3 == 0) ? (list.Count - 1) : (num3 - 1);
 						idrawObject_ = list[num3];
 					}
 					leadPoint_2.LiloPointOnShape = (ellipsePolyLineAtAngle as LineTool).LineParam.StartPoint;
@@ -8977,7 +8977,7 @@ public class LeadStrategyHelper
 			List<IDrawObject> list = new List<IDrawObject>();
 			list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
 			list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCCW);
-			double num23 = ((ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius);
+			double num23 = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;
 			num23 += CommonConstants.MMScan;
 			for (int i = -45; i < 360; i += 45)
 			{
@@ -8994,7 +8994,7 @@ public class LeadStrategyHelper
 				int num24 = list.IndexOf(ellipsePolyLineAtAngle);
 				if (num24 != -1)
 				{
-					num24 = ((num24 == 0) ? (list.Count - 1) : (num24 - 1));
+					num24 = (num24 == 0) ? (list.Count - 1) : (num24 - 1);
 					idrawObject_ = list[num24];
 				}
 				leadPoint_1.LiloPointOnShape = (ellipsePolyLineAtAngle as LineTool).LineParam.StartPoint;
@@ -9254,13 +9254,13 @@ public class LeadStrategyHelper
 			bool flag3 = false;
 			if (eShape_0 == CommonEnums.eShape.IrregularShape)
 			{
-				flag3 = ((drawObject7 != null) ? LineHelper.GetAngleBetweenLines(bool_0: false, bool_1: true, drawObject5 as LineTool, drawObject6 as LineTool).GreaterThanInPrecision(180.0, 1) : LineHelper.GetAngleBetweenLines(bool_0: false, bool_1: true, unitPoint_1, drawObject5 as LineTool, drawObject6 as LineTool).GreaterThanInPrecision(180.0, 1));
+				flag3 = (drawObject7 != null) ? LineHelper.GetAngleBetweenLines(bool_0: false, bool_1: true, drawObject5 as LineTool, drawObject6 as LineTool).GreaterThanInPrecision(180.0, 1) : LineHelper.GetAngleBetweenLines(bool_0: false, bool_1: true, unitPoint_1, drawObject5 as LineTool, drawObject6 as LineTool).GreaterThanInPrecision(180.0, 1);
 			}
-			flag2 = ((!flag3) ? smethod_25(bool_2, unitPoint_0, drawObject5 as LineTool, drawObject6 as LineTool, (drawObject7 == null) ? null : (drawObject7 as CurveTool), unitPoint_1, closeShapeTool_0, closeShapeTool_1, list_1, configuration_0, list_0.Count, ref leadPoint_1, drawObject7 != null, ref bool_0, ref bool_1) : smethod_27(drawObject5 as LineTool, drawObject6 as LineTool, (drawObject7 == null) ? null : (drawObject7 as CurveTool), unitPoint_1, closeShapeTool_0, closeShapeTool_1, list_1, configuration_0, list_0.Count, ref leadPoint_1, drawObject7 != null, ref bool_1, ref bool_0));
+			flag2 = (!flag3) ? smethod_25(bool_2, unitPoint_0, drawObject5 as LineTool, drawObject6 as LineTool, (drawObject7 == null) ? null : (drawObject7 as CurveTool), unitPoint_1, closeShapeTool_0, closeShapeTool_1, list_1, configuration_0, list_0.Count, ref leadPoint_1, drawObject7 != null, ref bool_0, ref bool_1) : smethod_27(drawObject5 as LineTool, drawObject6 as LineTool, (drawObject7 == null) ? null : (drawObject7 as CurveTool), unitPoint_1, closeShapeTool_0, closeShapeTool_1, list_1, configuration_0, list_0.Count, ref leadPoint_1, drawObject7 != null, ref bool_1, ref bool_0);
 			if (flag2 && drawObject2.ObjectType != CommonEnums.eShape.Circle)
 			{
 				int num = -1;
-				num = ((!closeShapeTool_1.CloseShapeParam.DrawingObjects.Contains(drawObject2)) ? closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject3) : closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject2));
+				num = (!closeShapeTool_1.CloseShapeParam.DrawingObjects.Contains(drawObject2)) ? closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject3) : closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject2);
 				List<IDrawObject> list = closeShapeTool_1.CloseShapeParam.DrawingObjects.Skip(num).ToList();
 				list.AddRange(closeShapeTool_1.CloseShapeParam.DrawingObjects.Take(num));
 				leadPoint_1.DrawObjects.Clear();
@@ -9338,13 +9338,13 @@ public class LeadStrategyHelper
 			bool flag2 = false;
 			if (eShape_0 == CommonEnums.eShape.IrregularShape)
 			{
-				flag2 = ((drawObject5 != null) ? LineHelper.GetAngleBetweenLines(bool_0: false, bool_1: true, drawObject3 as LineTool, drawObject4 as LineTool).GreaterThanInPrecision(180.0, 1) : LineHelper.GetAngleBetweenLines(bool_0: false, bool_1: true, unitPoint_1, drawObject3 as LineTool, drawObject4 as LineTool).GreaterThanInPrecision(180.0, 1));
+				flag2 = (drawObject5 != null) ? LineHelper.GetAngleBetweenLines(bool_0: false, bool_1: true, drawObject3 as LineTool, drawObject4 as LineTool).GreaterThanInPrecision(180.0, 1) : LineHelper.GetAngleBetweenLines(bool_0: false, bool_1: true, unitPoint_1, drawObject3 as LineTool, drawObject4 as LineTool).GreaterThanInPrecision(180.0, 1);
 			}
-			flag = ((!flag2) ? smethod_25(bool_2, unitPoint_0, drawObject3 as LineTool, drawObject4 as LineTool, (drawObject5 == null) ? null : (drawObject5 as CurveTool), unitPoint_1, closeShapeTool_0, closeShapeTool_1, list_1, configuration_0, list_0.Count, ref leadPoint_2, drawObject5 != null, ref bool_0, ref bool_1) : smethod_28(drawObject3 as LineTool, drawObject4 as LineTool, (drawObject5 == null) ? null : (drawObject5 as CurveTool), unitPoint_1, closeShapeTool_0, closeShapeTool_1, list_1, configuration_0, list_0.Count, ref leadPoint_2, drawObject5 != null, ref bool_1, ref bool_0));
+			flag = (!flag2) ? smethod_25(bool_2, unitPoint_0, drawObject3 as LineTool, drawObject4 as LineTool, (drawObject5 == null) ? null : (drawObject5 as CurveTool), unitPoint_1, closeShapeTool_0, closeShapeTool_1, list_1, configuration_0, list_0.Count, ref leadPoint_2, drawObject5 != null, ref bool_0, ref bool_1) : smethod_28(drawObject3 as LineTool, drawObject4 as LineTool, (drawObject5 == null) ? null : (drawObject5 as CurveTool), unitPoint_1, closeShapeTool_0, closeShapeTool_1, list_1, configuration_0, list_0.Count, ref leadPoint_2, drawObject5 != null, ref bool_1, ref bool_0);
 			if (flag && drawObject2.ObjectType != CommonEnums.eShape.Circle)
 			{
 				int num = -1;
-				num = ((!closeShapeTool_1.CloseShapeParam.DrawingObjects.Contains(drawObject2)) ? closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(item) : closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject2));
+				num = (!closeShapeTool_1.CloseShapeParam.DrawingObjects.Contains(drawObject2)) ? closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(item) : closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject2);
 				List<IDrawObject> list = closeShapeTool_1.CloseShapeParam.DrawingObjects.Skip(num).ToList();
 				list.AddRange(closeShapeTool_1.CloseShapeParam.DrawingObjects.Take(num));
 				leadPoint_2.DrawObjects.Clear();
@@ -9385,7 +9385,7 @@ public class LeadStrategyHelper
 			leadPoint_1.LiloPointOnShape = unitPoint_1;
 			if (smethod_38(leadPoint_1, mOldLeadPoint))
 			{
-				num = ((!bool_0) ? Class208.smethod_0(configuration_0) : PointHelper.Distance(leadPoint_1.LiloPointOnShape, unitPoint_0));
+				num = (!bool_0) ? Class208.smethod_0(configuration_0) : PointHelper.Distance(leadPoint_1.LiloPointOnShape, unitPoint_0);
 				if (configuration_0.IsLaserMachine)
 				{
 					smethod_71(ref double_);
@@ -9701,7 +9701,7 @@ public class LeadStrategyHelper
 		if (flag2 && drawObject2.ObjectType != CommonEnums.eShape.Circle)
 		{
 			int num = -1;
-			num = ((!closeShapeTool_1.CloseShapeParam.DrawingObjects.Contains(drawObject2)) ? closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject3) : closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject2));
+			num = (!closeShapeTool_1.CloseShapeParam.DrawingObjects.Contains(drawObject2)) ? closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject3) : closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject2);
 			List<IDrawObject> list = closeShapeTool_1.CloseShapeParam.DrawingObjects.Skip(num).ToList();
 			list.AddRange(closeShapeTool_1.CloseShapeParam.DrawingObjects.Take(num));
 			leadPoint_1.DrawObjects.Clear();
@@ -9878,7 +9878,7 @@ public class LeadStrategyHelper
 		if (flag2 && drawObject2.ObjectType != CommonEnums.eShape.Circle)
 		{
 			int num = -1;
-			num = ((!closeShapeTool_1.CloseShapeParam.DrawingObjects.Contains(drawObject2)) ? closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject3) : closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject2));
+			num = (!closeShapeTool_1.CloseShapeParam.DrawingObjects.Contains(drawObject2)) ? closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject3) : closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject2);
 			List<IDrawObject> list = closeShapeTool_1.CloseShapeParam.DrawingObjects.Skip(num).ToList();
 			list.AddRange(closeShapeTool_1.CloseShapeParam.DrawingObjects.Take(num));
 			leadPoint_1.DrawObjects.Clear();
@@ -9917,7 +9917,7 @@ public class LeadStrategyHelper
 			leadPoint_1.LiloPointOnShape = unitPoint_1;
 			if (smethod_38(leadPoint_1, mOldLeadPoint))
 			{
-				num = ((!bool_0) ? Class208.smethod_0(configuration_0) : PointHelper.Distance(leadPoint_1.LiloPointOnShape, unitPoint_0));
+				num = (!bool_0) ? Class208.smethod_0(configuration_0) : PointHelper.Distance(leadPoint_1.LiloPointOnShape, unitPoint_0);
 				if (configuration_0.IsLaserMachine)
 				{
 					smethod_71(ref double_);
@@ -10761,7 +10761,7 @@ public class LeadStrategyHelper
 		List<IDrawObject> list = new List<IDrawObject>();
 		list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool_0);
 		list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCW);
-		double num3 = ((ellipseTool_0.EllipseParam.XRadius > ellipseTool_0.EllipseParam.YRadius) ? ellipseTool_0.EllipseParam.XRadius : ellipseTool_0.EllipseParam.YRadius);
+		double num3 = (ellipseTool_0.EllipseParam.XRadius > ellipseTool_0.EllipseParam.YRadius) ? ellipseTool_0.EllipseParam.XRadius : ellipseTool_0.EllipseParam.YRadius;
 		num3 += CommonConstants.MMScan;
 		int num4 = -45;
 		IDrawObject ellipsePolyLineAtAngle;
@@ -10780,7 +10780,7 @@ public class LeadStrategyHelper
 					int num5 = list.IndexOf(ellipsePolyLineAtAngle);
 					if (num5 != -1)
 					{
-						num5 = ((num5 == 0) ? (list.Count - 1) : (num5 - 1));
+						num5 = (num5 == 0) ? (list.Count - 1) : (num5 - 1);
 						drawObject = list[num5];
 					}
 					leadPoint_1.LiloPointOnShape = (ellipsePolyLineAtAngle as LineTool).LineParam.StartPoint;
@@ -10893,14 +10893,14 @@ public class LeadStrategyHelper
 	private static IDrawObject smethod_39(IDrawObject idrawObject_0, List<IDrawObject> list_0)
 	{
 		int num = list_0.IndexOf(idrawObject_0);
-		int index = ((num == 0) ? (list_0.Count - 1) : (num - 1));
+		int index = (num == 0) ? (list_0.Count - 1) : (num - 1);
 		return list_0[index];
 	}
 
 	private static IDrawObject smethod_40(IDrawObject idrawObject_0, List<IDrawObject> list_0)
 	{
 		int num = list_0.IndexOf(idrawObject_0);
-		int index = ((num != list_0.Count - 1) ? (num + 1) : 0);
+		int index = (num != list_0.Count - 1) ? (num + 1) : 0;
 		return list_0[index];
 	}
 
@@ -11145,8 +11145,8 @@ public class LeadStrategyHelper
 		Configuration configuration = Configuration.GetConfiguration();
 		IDrawObject idrawObject_ = list_0.FirstOrDefault((IDrawObject drawObject9) => !drawObject9.ShapeParam.IsGeneratedObject() && drawObject9.ShapeParam.Bevel != null);
 		mExtraOffsetDistance = GetExtraOffsetDistance(idrawObject_, bevelCuttingType_0);
-		int index = ((int_0 == 0) ? (list_0.Count - 1) : (int_0 - 1));
-		int index2 = ((int_0 != list_0.Count - 1) ? (int_0 + 1) : 0);
+		int index = (int_0 == 0) ? (list_0.Count - 1) : (int_0 - 1);
+		int index2 = (int_0 != list_0.Count - 1) ? (int_0 + 1) : 0;
 		IDrawObject drawObject = list_0[index];
 		IDrawObject drawObject2 = list_0[int_0];
 		IDrawObject drawObject3 = list_0[index2];
@@ -11335,8 +11335,8 @@ public class LeadStrategyHelper
 		Configuration configuration = Configuration.GetConfiguration();
 		IDrawObject idrawObject_ = list_0.FirstOrDefault((IDrawObject drawObject9) => !drawObject9.ShapeParam.IsGeneratedObject() && drawObject9.ShapeParam.Bevel != null);
 		mExtraOffsetDistance = GetExtraOffsetDistance(idrawObject_, bevelCuttingType_0);
-		int index = ((int_0 == 0) ? (list_0.Count - 1) : (int_0 - 1));
-		int index2 = ((int_0 != list_0.Count - 1) ? (int_0 + 1) : 0);
+		int index = (int_0 == 0) ? (list_0.Count - 1) : (int_0 - 1);
+		int index2 = (int_0 != list_0.Count - 1) ? (int_0 + 1) : 0;
 		IDrawObject drawObject = list_0[index];
 		IDrawObject drawObject2 = list_0[int_0];
 		IDrawObject drawObject3 = list_0[index2];
@@ -11532,9 +11532,9 @@ public class LeadStrategyHelper
 		{
 			num = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
 			num2 = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
-			num3 = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001);
+			num3 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
 			double_ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
-			double_2 = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001);
+			double_2 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
 			double_3 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
 			if (configuration_0.IsLaserMachine)
 			{
@@ -11645,9 +11645,9 @@ public class LeadStrategyHelper
 		{
 			num = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
 			num2 = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
-			num3 = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001);
+			num3 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
 			double_ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
-			double_2 = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001);
+			double_2 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
 			double_3 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
 			if (configuration_0.IsLaserMachine)
 			{
@@ -11758,9 +11758,9 @@ public class LeadStrategyHelper
 		{
 			num = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
 			num2 = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
-			num3 = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001);
+			num3 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
 			double_ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
-			double_2 = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001);
+			double_2 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
 			double_3 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
 			if (configuration_0.IsLaserMachine)
 			{
@@ -12878,7 +12878,7 @@ public class LeadStrategyHelper
 		List<IDrawObject> list = new List<IDrawObject>();
 		list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool_0);
 		list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCW);
-		double num4 = ((ellipseTool_0.EllipseParam.XRadius > ellipseTool_0.EllipseParam.YRadius) ? ellipseTool_0.EllipseParam.XRadius : ellipseTool_0.EllipseParam.YRadius);
+		double num4 = (ellipseTool_0.EllipseParam.XRadius > ellipseTool_0.EllipseParam.YRadius) ? ellipseTool_0.EllipseParam.XRadius : ellipseTool_0.EllipseParam.YRadius;
 		num4 += CommonConstants.MMScan;
 		int num5 = -45;
 		IDrawObject ellipsePolyLineAtAngle;
@@ -12897,7 +12897,7 @@ public class LeadStrategyHelper
 					int num6 = list.IndexOf(ellipsePolyLineAtAngle);
 					if (num6 != -1)
 					{
-						num6 = ((num6 == 0) ? (list.Count - 1) : (num6 - 1));
+						num6 = (num6 == 0) ? (list.Count - 1) : (num6 - 1);
 						drawObject = list[num6];
 					}
 					leadPoint_1.LiloPointOnShape = (ellipsePolyLineAtAngle as LineTool).LineParam.StartPoint;
@@ -13233,7 +13233,7 @@ public class LeadStrategyHelper
 			List<IDrawObject> list3 = new List<IDrawObject>();
 			list3 = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
 			list3 = ShapeHelper.ArrangeShapesInContinuousOrder(list3, CommonEnums.eArc3PDirection.kCCW);
-			double num18 = ((ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius);
+			double num18 = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;
 			num18 += CommonConstants.MMScan;
 			for (int j = -45; j < 360; j += 45)
 			{
@@ -13250,7 +13250,7 @@ public class LeadStrategyHelper
 				int num19 = list3.IndexOf(ellipsePolyLineAtAngle);
 				if (num19 != -1)
 				{
-					num19 = ((num19 == 0) ? (list3.Count - 1) : (num19 - 1));
+					num19 = (num19 == 0) ? (list3.Count - 1) : (num19 - 1);
 					idrawObject_ = list3[num19];
 				}
 				leadPoint_1.LiloPointOnShape = (ellipsePolyLineAtAngle as LineTool).LineParam.StartPoint;
@@ -13626,7 +13626,7 @@ public class LeadStrategyHelper
 		if (flag2 && drawObject2.ObjectType != CommonEnums.eShape.Circle)
 		{
 			int num = -1;
-			num = ((!closeShapeTool_1.CloseShapeParam.DrawingObjects.Contains(drawObject2)) ? closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject3) : closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject2));
+			num = (!closeShapeTool_1.CloseShapeParam.DrawingObjects.Contains(drawObject2)) ? closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject3) : closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(drawObject2);
 			List<IDrawObject> list = closeShapeTool_1.CloseShapeParam.DrawingObjects.Skip(num).ToList();
 			list.AddRange(closeShapeTool_1.CloseShapeParam.DrawingObjects.Take(num));
 			leadPoint_1.DrawObjects.Clear();
@@ -14882,7 +14882,7 @@ public class LeadStrategyHelper
 		List<IDrawObject> list = new List<IDrawObject>();
 		list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool_0);
 		list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCW);
-		double num3 = ((ellipseTool_0.EllipseParam.XRadius > ellipseTool_0.EllipseParam.YRadius) ? ellipseTool_0.EllipseParam.XRadius : ellipseTool_0.EllipseParam.YRadius);
+		double num3 = (ellipseTool_0.EllipseParam.XRadius > ellipseTool_0.EllipseParam.YRadius) ? ellipseTool_0.EllipseParam.XRadius : ellipseTool_0.EllipseParam.YRadius;
 		num3 += CommonConstants.MMScan;
 		int num4 = -45;
 		IDrawObject ellipsePolyLineAtAngle;
@@ -14901,7 +14901,7 @@ public class LeadStrategyHelper
 					int num5 = list.IndexOf(ellipsePolyLineAtAngle);
 					if (num5 != -1)
 					{
-						num5 = ((num5 == 0) ? (list.Count - 1) : (num5 - 1));
+						num5 = (num5 == 0) ? (list.Count - 1) : (num5 - 1);
 						drawObject = list[num5];
 					}
 					leadPoint_1.LiloPointOnShape = (ellipsePolyLineAtAngle as LineTool).LineParam.StartPoint;
@@ -15026,7 +15026,7 @@ public class LeadStrategyHelper
 		{
 			leadPoint_1.LeadOutRadius = double_2;
 			leadPoint_1.LeadOutLength = double_3;
-			leadPoint_1.LeadOutPoint = (leadPoint_1.IsLiloPointOnShapeDifferent ? leadPoint_1.LoPointOnShape : leadPoint_1.LiloPointOnShape);
+			leadPoint_1.LeadOutPoint = leadPoint_1.IsLiloPointOnShapeDifferent ? leadPoint_1.LoPointOnShape : leadPoint_1.LiloPointOnShape;
 			leadPoint_1.LeadOutArcCenterPoint = leadPoint_1.LeadOutPoint;
 		}
 	}
@@ -15158,9 +15158,9 @@ public class LeadStrategyHelper
 		{
 			leadInLength = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
 			double_ = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
-			leadInRadius = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001);
+			leadInRadius = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
 			num = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
-			double_2 = (LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001);
+			double_2 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
 			double_3 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
 		}
 		leadPoint_1.LeadInRadius = leadInRadius;
@@ -15224,7 +15224,7 @@ public class LeadStrategyHelper
 				}
 				else
 				{
-					double_ = (double_ = 1.5 * num2 + mExtraOffsetDistance);
+					double_ = double_ = 1.5 * num2 + mExtraOffsetDistance;
 				}
 			}
 			double num3 = 0.0;

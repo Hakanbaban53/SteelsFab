@@ -180,7 +180,7 @@ public class SaveFileCommandV7 : BaseCommand
 				generateGCodeCommandV.ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path);
 				generateGCodeCommandV.SetFileNameUsingDialogMethod(method_7);
 				generateGCodeCommandV.ExistingCounter = int_0;
-				generateGCodeCommandV.CurrentFileExtension = ((text == ".NC") ? ".NC".Substring(1) : ".CAM".Substring(1));
+				generateGCodeCommandV.CurrentFileExtension = (text == ".NC") ? ".NC".Substring(1) : ".CAM".Substring(1);
 				wpfcamCanvas_0.SetCommand(generateGCodeCommandV);
 				wpfcamCanvas_0.CurrentCommand.Execute();
 				break;
@@ -247,11 +247,11 @@ public class SaveFileCommandV7 : BaseCommand
 			}
 			else
 			{
-				path = ((!Path.GetFileNameWithoutExtension(string_1).Equals(pdfExportSettings.FileCounterV7.ToString())) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{string_2}{i}{extension}") : Path.Combine(directoryName, $"{i}{extension}"));
+				path = (!Path.GetFileNameWithoutExtension(string_1).Equals(pdfExportSettings.FileCounterV7.ToString())) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{string_2}{i}{extension}") : Path.Combine(directoryName, $"{i}{extension}");
 			}
 			if (pdfExportSettings.IsAddNumberCounterForFileName && pdfExportSettings.IsExcludeFirstFileFromCounting)
 			{
-				path = ((i != fileCounterV) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{string_2}{i - 1}{extension}") : Path.Combine(directoryName, $"{fileNameWithoutExtension}{extension}"));
+				path = (i != fileCounterV) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{string_2}{i - 1}{extension}") : Path.Combine(directoryName, $"{fileNameWithoutExtension}{extension}");
 			}
 			if (File.Exists(path))
 			{
@@ -286,7 +286,7 @@ public class SaveFileCommandV7 : BaseCommand
 		string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string_1);
 		string extension = Path.GetExtension(string_1);
 		string directoryName = Path.GetDirectoryName(string_1);
-		string text = (Regex.IsMatch(fileNameWithoutExtension, "^\\d+") ? $"{string_2}*" : $"{fileNameWithoutExtension}{string_2}*");
+		string text = Regex.IsMatch(fileNameWithoutExtension, "^\\d+") ? $"{string_2}*" : $"{fileNameWithoutExtension}{string_2}*";
 		bool flag = Regex.IsMatch(fileNameWithoutExtension, "^\\d+");
 		DirectoryInfo directoryInfo = new DirectoryInfo(directoryName);
 		IEnumerable<FileInfo> source = directoryInfo.EnumerateFiles(text + extension, SearchOption.TopDirectoryOnly).OrderByNaturalDescending((FileInfo fileInfo_0) => fileInfo_0.Name);
@@ -308,7 +308,7 @@ public class SaveFileCommandV7 : BaseCommand
 
 	private int method_4(string string_1, string string_2)
 	{
-		int result = -1;
+		int result;
 		if (!string.IsNullOrEmpty(string_2))
 		{
 			string s = string_1.Split(string_2.ToArray()).Last();

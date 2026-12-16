@@ -300,8 +300,7 @@ public class TrimCommand : BaseCommand
 
 	private void method_5()
 	{
-		List<ArcParameter> list = new List<ArcParameter>();
-		list = SelectedObjectToTrim.ObjectType switch
+		List<ArcParameter> list = SelectedObjectToTrim.ObjectType switch
 		{
 			CommonEnums.eShape.Circle => method_16(SelectedObjectToTrim as CircleTool), 
 			CommonEnums.eShape.Arc => method_13(SelectedObjectToTrim as ArcTool), 
@@ -866,7 +865,7 @@ public class TrimCommand : BaseCommand
 			case CommonEnums.eShape.Arc:
 			case CommonEnums.eShape.Curve:
 			{
-				CurveParameter arc = ((cuttingObject.ObjectType != CommonEnums.eShape.Arc) ? (cuttingObject.ShapeParam as CurveParameter) : (cuttingObject.ShapeParam as ArcParameter).GetCurveParameter());
+				CurveParameter arc = (cuttingObject.ObjectType != CommonEnums.eShape.Arc) ? (cuttingObject.ShapeParam as CurveParameter) : (cuttingObject.ShapeParam as ArcParameter).GetCurveParameter();
 				num = IntersectionHelper.CurveLineIntersection(arc, lineTool_1.LineParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
 				if (num > 0 && (method_17(iP, lineTool_1.LineParam.StartPoint) || method_17(iP, lineTool_1.LineParam.EndPoint)))
 				{
@@ -975,7 +974,7 @@ public class TrimCommand : BaseCommand
 			case CommonEnums.eShape.Arc:
 			case CommonEnums.eShape.Curve:
 			{
-				CurveParameter first = ((cuttingObject.ObjectType != CommonEnums.eShape.Arc) ? (cuttingObject.ShapeParam as CurveParameter) : (cuttingObject.ShapeParam as ArcParameter).GetCurveParameter());
+				CurveParameter first = (cuttingObject.ObjectType != CommonEnums.eShape.Arc) ? (cuttingObject.ShapeParam as CurveParameter) : (cuttingObject.ShapeParam as ArcParameter).GetCurveParameter();
 				num = IntersectionHelper.CurveCurveIntersection(first, selectedCurveParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
 				break;
 			}
@@ -1004,7 +1003,7 @@ public class TrimCommand : BaseCommand
 		{
 			return list2;
 		}
-		ArcParameter arcParameter = ((selectedCurveParam.Direction == CommonEnums.eArc3PDirection.kCW) ? new ArcParameter(selectedCurveParam.CenterPoint, selectedCurveParam.Radius, selectedCurveParam.EndAngle, selectedCurveParam.StartAngle) : new ArcParameter(selectedCurveParam.CenterPoint, selectedCurveParam.Radius, selectedCurveParam.StartAngle, selectedCurveParam.EndAngle));
+		ArcParameter arcParameter = (selectedCurveParam.Direction == CommonEnums.eArc3PDirection.kCW) ? new ArcParameter(selectedCurveParam.CenterPoint, selectedCurveParam.Radius, selectedCurveParam.EndAngle, selectedCurveParam.StartAngle) : new ArcParameter(selectedCurveParam.CenterPoint, selectedCurveParam.Radius, selectedCurveParam.StartAngle, selectedCurveParam.EndAngle);
 		if (arcParameter.Direction == CommonEnums.eArc3PDirection.kCW)
 		{
 			arcParameter.Direction = CommonEnums.eArc3PDirection.kCCW;
@@ -1128,7 +1127,7 @@ public class TrimCommand : BaseCommand
 			case CommonEnums.eShape.Arc:
 			case CommonEnums.eShape.Curve:
 			{
-				CurveParameter first = ((cuttingObject.ObjectType != CommonEnums.eShape.Arc) ? (cuttingObject.ShapeParam as CurveParameter) : (cuttingObject.ShapeParam as ArcParameter).GetCurveParameter());
+				CurveParameter first = (cuttingObject.ObjectType != CommonEnums.eShape.Arc) ? (cuttingObject.ShapeParam as CurveParameter) : (cuttingObject.ShapeParam as ArcParameter).GetCurveParameter();
 				num = IntersectionHelper.CurveCircleIntersection(first, selectedCircleParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2, ref c, ref c2);
 				break;
 			}

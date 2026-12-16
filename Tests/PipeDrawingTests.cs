@@ -98,7 +98,7 @@ public sealed class PipeDrawingTests
         Assert.Equal(2, drawing.Lines.Count(line => line.GetRenk == 1));
 
         using var stream = new MemoryStream();
-        Hesaplamalar.WriteDxf(stream, drawing.Lines);
+        PipeCalculations.WriteDxf(stream, drawing.Lines);
         var dxf = Encoding.UTF8.GetString(stream.ToArray()).ReplaceLineEndings("\n");
         Assert.Equal(2, dxf.Split("\nPOLYLINE\n").Length - 1);
         Assert.Equal(4, dxf.Split("\nVERTEX\n").Length - 1);

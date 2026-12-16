@@ -258,7 +258,6 @@ public class MText : Entity
 	{
 		string string_ = string.Empty;
 		string string_2 = string.Empty;
-		MText mText = null;
 		double double_ = 0.0;
 		double double_2 = 0.0;
 		double double_3 = 0.0;
@@ -272,7 +271,7 @@ public class MText : Entity
 		{
 			if (!Regex.IsMatch(reader_0.CurrentLineString, "^\\d*$") || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader_0.CurrentLineString)))
 			{
-				int result = 0;
+				int result;
 				if (int.TryParse(reader_0.CurrentLineString, out result) && result >= 1000 && result <= 1071)
 				{
 					reader_0.IncreaseCurrentLineNumberBy2();
@@ -383,7 +382,7 @@ public class MText : Entity
 		{
 			if (!Expressions.NumericRegex.IsMatch(reader_0.CurrentLineString) || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader_0.CurrentLineString)))
 			{
-				int result = 0;
+				int result;
 				if (int.TryParse(reader_0.CurrentLineString, out result) && result >= 1000 && result <= 1071)
 				{
 					reader_0.IncreaseCurrentLineNumberBy2();

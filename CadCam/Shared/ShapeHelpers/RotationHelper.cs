@@ -285,12 +285,12 @@ public class RotationHelper
 				wpfcamCanvas_0.ToolPath.DeleteAllLeadsOfCamShape(cAMShapeTool);
 			}
 		}
-		UnitPoint empty = UnitPoint.Empty;
+
 		if (bool_1)
 		{
 			RectangleLight boundingRectangleLight = RectangleHelper.GetBoundingRectangleLight(list_0);
 			UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangleLight);
-			empty = unitPoint_0 - unitPoint;
+			UnitPoint empty = unitPoint_0 - unitPoint;
 			if (wpfcamCanvas_0.CurrentCommand is MoveCommand)
 			{
 				(wpfcamCanvas_0.CurrentCommand as MoveCommand).OffsetToMaintainReferencePointLocation = empty;

@@ -190,7 +190,6 @@ public class ManualLeadStrategyHelper
 				LeadHelper.AddLoop(loopDetails2, closeShapeTool.CloseShapeParam.DrawingObjects);
 				LeadHelper.AddLoop(loopDetails2, list_1);
 				closeShapeTool.InvalidateContourRegion();
-				bool_2 = false;
 				if (list_1[int_0].OperationMode.Mode == CommonEnums.eOperationMode.Loop)
 				{
 					return false;
@@ -218,16 +217,16 @@ public class ManualLeadStrategyHelper
 	public static bool UpdateOuterCloseShapeLeadInOrLeadOut(LeadPoint leadPoint_1, IDrawObject idrawObject_0, CloseShapeTool closeShapeTool_0, Configuration configuration_0, List<CAMShapeTool> list_0, bool bool_0, bool bool_1, ref bool bool_2, bool bool_3, CommonEnums.LeadLocationStrategy leadLocationStrategy_0, CommonEnums.TryLeadAt tryLeadAt_0)
 	{
 		bool bool_4 = false;
-		LeadSettings leadSettings_ = (bool_3 ? configuration_0.AlternativeLeadSettings : configuration_0.DefaultLeadSettings);
+		LeadSettings leadSettings_ = bool_3 ? configuration_0.AlternativeLeadSettings : configuration_0.DefaultLeadSettings;
 		smethod_13(leadPoint_1, leadSettings_, bool_0);
-		bool flag = false;
+		bool flag;
 		if (bool_0)
 		{
-			flag = smethod_1(leadPoint_1, idrawObject_0, leadPoint_1.LiloPointOnShape, closeShapeTool_0, ref bool_4, leadLocationStrategy_0, tryLeadAt_0);
+			smethod_1(leadPoint_1, idrawObject_0, leadPoint_1.LiloPointOnShape, closeShapeTool_0, ref bool_4, leadLocationStrategy_0, tryLeadAt_0);
 		}
 		else
 		{
-			flag = smethod_2(leadPoint_1, idrawObject_0, leadPoint_1.LiloPointOnShape, closeShapeTool_0, ref bool_4, leadLocationStrategy_0, tryLeadAt_0);
+			smethod_2(leadPoint_1, idrawObject_0, leadPoint_1.LiloPointOnShape, closeShapeTool_0, ref bool_4, leadLocationStrategy_0, tryLeadAt_0);
 		}
 		flag = !bool_1 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_0, ref leadPoint_1, bool_0: false);
 		if (!flag)
@@ -361,7 +360,7 @@ public class ManualLeadStrategyHelper
 		{
 			bool flag4 = smethod_1(leadPoint_1, drawObject2, unitPoint_0, closeShapeTool_0, ref bool_4, leadLocationStrategy_0, tryLeadAt_0);
 			bool flag5 = false;
-			flag5 = ((!bool_4) ? smethod_2(leadPoint_1, drawObject, unitPoint_0, closeShapeTool_0, ref bool_4, leadLocationStrategy_0, tryLeadAt_0) : smethod_2(leadPoint_1, drawObject2, unitPoint_0, closeShapeTool_0, ref bool_4, leadLocationStrategy_0, tryLeadAt_0));
+			flag5 = (!bool_4) ? smethod_2(leadPoint_1, drawObject, unitPoint_0, closeShapeTool_0, ref bool_4, leadLocationStrategy_0, tryLeadAt_0) : smethod_2(leadPoint_1, drawObject2, unitPoint_0, closeShapeTool_0, ref bool_4, leadLocationStrategy_0, tryLeadAt_0);
 			if (!flag4 && !flag5)
 			{
 				return false;
@@ -721,8 +720,7 @@ public class ManualLeadStrategyHelper
 						double double_2 = (double)(num - 90) + leadPoint_1.LeadOutAngle;
 						leadPoint_1.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_1.LiloPointOnShape, leadPoint_1.LeadOutLength, double_2, bool_0: true);
 					}
-					bool flag = false;
-					flag = !bool_1 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_0, ref leadPoint_1, bool_0: false);
+					bool flag = !bool_1 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_0, ref leadPoint_1, bool_0: false);
 					if (!flag)
 					{
 						flag = false;
@@ -866,7 +864,7 @@ public class ManualLeadStrategyHelper
 	private static bool smethod_4(List<IDrawObject> list_0, int int_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_1, ref LeadPoint leadPoint_1, ref bool bool_0, ref bool bool_1, bool bool_2)
 	{
 		IDrawObject drawObject = list_0[int_0];
-		bool flag = false;
+		bool flag;
 		if (drawObject.ObjectType == CommonEnums.eShape.Circle)
 		{
 			flag = smethod_8(leadPoint_1, drawObject, closeShapeTool_0, closeShapeTool_1, list_1, ref bool_0, ref bool_1);
@@ -1320,8 +1318,7 @@ public class ManualLeadStrategyHelper
 						double double_2 = (double)(num + 90) + leadPoint_1.LeadOutAngle;
 						leadPoint_1.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_1.LiloPointOnShape, leadPoint_1.LeadOutLength, double_2, bool_0: true);
 					}
-					bool flag = false;
-					flag = !bool_0 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_0, ref leadPoint_1, bool_0: true);
+					bool flag = !bool_0 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_0, ref leadPoint_1, bool_0: true);
 					if (!flag)
 					{
 						flag = false;
@@ -1405,16 +1402,16 @@ public class ManualLeadStrategyHelper
 
 	public static bool UpdateMicroJointCloseShapeLeadInOrLeadOut(LeadPoint leadPoint_1, IDrawObject idrawObject_0, CloseShapeTool closeShapeTool_0, Configuration configuration_0, List<CAMShapeTool> list_0, bool bool_0, bool bool_1, ref bool bool_2, bool bool_3)
 	{
-		LeadSettings leadSettings_ = (bool_3 ? configuration_0.AlternativeLeadSettings : configuration_0.DefaultLeadSettings);
+		LeadSettings leadSettings_ = bool_3 ? configuration_0.AlternativeLeadSettings : configuration_0.DefaultLeadSettings;
 		smethod_13(leadPoint_1, leadSettings_, bool_0);
-		bool flag = false;
+		bool flag;
 		if (bool_0)
 		{
-			flag = smethod_11(leadPoint_1, idrawObject_0, closeShapeTool_0, bool_0: true);
+			smethod_11(leadPoint_1, idrawObject_0, closeShapeTool_0, bool_0: true);
 		}
 		else
 		{
-			flag = smethod_12(leadPoint_1, idrawObject_0, closeShapeTool_0, bool_0: true);
+			smethod_12(leadPoint_1, idrawObject_0, closeShapeTool_0, bool_0: true);
 		}
 		flag = !bool_1 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_0, ref leadPoint_1, bool_0: false);
 		if (!flag)
@@ -1449,8 +1446,7 @@ public class ManualLeadStrategyHelper
 			{
 				return false;
 			}
-			bool flag3 = false;
-			flag3 = !bool_0 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_0, ref leadPoint_1, !bool_3);
+			bool flag3 = !bool_0 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_0, ref leadPoint_1, !bool_3);
 			if (!flag3)
 			{
 				flag3 = false;
@@ -1486,8 +1482,7 @@ public class ManualLeadStrategyHelper
 			{
 				return false;
 			}
-			bool flag3 = false;
-			flag3 = !bool_0 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_0, ref leadPoint_1, !bool_3);
+			bool flag3 = !bool_0 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_0, ref leadPoint_1, !bool_3);
 			if (!flag3)
 			{
 				flag3 = false;
@@ -1498,11 +1493,9 @@ public class ManualLeadStrategyHelper
 			{
 				if (!LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_1, list_1))
 				{
-					flag3 = true;
 				}
 				else
 				{
-					flag3 = false;
 					bool_1 = true;
 				}
 			}
@@ -1570,7 +1563,7 @@ public class ManualLeadStrategyHelper
 							num4 = LineHelper.LineAngle(leadPoint_1.LiPointOnShape, curveTool.CurveParam.CenterPoint);
 						}
 						UnitPoint unitPoint2 = HitUtil.LineEndpoint(leadPoint_1.LiPointOnShape, bool_0 ? ConversionHelper.DegressToRadians(num4) : ConversionHelper.DegressToRadians(num4 + 180.0), leadPoint_1.LeadInRadius, bool_0: false);
-						double double_3 = (bool_0 ? (num4 - num3 + 180.0) : (num4 - num3));
+						double double_3 = bool_0 ? (num4 - num3 + 180.0) : (num4 - num3);
 						leadPoint_1.LeadInPoint = CircleHelper.PointOnCircle(unitPoint2, leadPoint_1.LeadInRadius, double_3, bool_0: true);
 						leadPoint_1.LeadInArcCenterPoint = unitPoint2;
 					}
@@ -1587,7 +1580,7 @@ public class ManualLeadStrategyHelper
 					{
 						num5 = LineHelper.LineAngle(leadPoint_1.LiPointOnShape, curveTool.CurveParam.CenterPoint);
 					}
-					double double_4 = (bool_0 ? (num5 + 90.0 - leadPoint_1.LeadInAngle) : (num5 - 90.0 - leadPoint_1.LeadInAngle));
+					double double_4 = bool_0 ? (num5 + 90.0 - leadPoint_1.LeadInAngle) : (num5 - 90.0 - leadPoint_1.LeadInAngle);
 					leadPoint_1.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_1.LiPointOnShape, leadPoint_1.LeadInLength, double_4, bool_0: true);
 				}
 			}
@@ -1654,7 +1647,7 @@ public class ManualLeadStrategyHelper
 							num4 = LineHelper.LineAngle(leadPoint_1.LoPointOnShape, curveTool.CurveParam.CenterPoint);
 						}
 						UnitPoint unitPoint2 = HitUtil.LineEndpoint(leadPoint_1.LoPointOnShape, bool_0 ? ConversionHelper.DegressToRadians(num4) : ConversionHelper.DegressToRadians(num4 + 180.0), leadPoint_1.LeadOutRadius, bool_0: false);
-						double double_3 = (bool_0 ? (num4 + num3 + 180.0) : (num4 + num3));
+						double double_3 = bool_0 ? (num4 + num3 + 180.0) : (num4 + num3);
 						leadPoint_1.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint2, leadPoint_1.LeadOutRadius, double_3, bool_0: true);
 						leadPoint_1.LeadOutArcCenterPoint = unitPoint2;
 					}
@@ -1671,7 +1664,7 @@ public class ManualLeadStrategyHelper
 					{
 						num5 = LineHelper.LineAngle(leadPoint_1.LoPointOnShape, curveTool.CurveParam.CenterPoint);
 					}
-					double double_4 = (bool_0 ? (num5 - 90.0 + leadPoint_1.LeadOutAngle) : (num5 + 90.0 + leadPoint_1.LeadOutAngle));
+					double double_4 = bool_0 ? (num5 - 90.0 + leadPoint_1.LeadOutAngle) : (num5 + 90.0 + leadPoint_1.LeadOutAngle);
 					leadPoint_1.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_1.LoPointOnShape, leadPoint_1.LeadOutLength, double_4, bool_0: true);
 				}
 			}

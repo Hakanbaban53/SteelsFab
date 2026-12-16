@@ -69,7 +69,6 @@ public class MeetLinesCommand : BaseCommand
 			List<LineTool> lines = LineHelper.GetLines(list_1);
 			if (lines.Count == 0)
 			{
-				list_1 = null;
 			}
 			else if (lines.Count > 1)
 			{

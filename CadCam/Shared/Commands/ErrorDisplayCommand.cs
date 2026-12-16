@@ -1685,7 +1685,7 @@ public class ErrorDisplayCommand : BaseCommand
 						{
 							if (num7 == 2)
 							{
-								iP13 = (LineHelper.IsFloatingPointInLine(lineParam3, lineParam4.StartPoint, double_4) ? lineParam4.StartPoint : lineParam4.EndPoint);
+								iP13 = LineHelper.IsFloatingPointInLine(lineParam3, lineParam4.StartPoint, double_4) ? lineParam4.StartPoint : lineParam4.EndPoint;
 								num7 = 1;
 							}
 							UpdateDrawObjectParam(lineParam3, iP13, UnitPoint.Empty, num7, double_4);
@@ -1910,7 +1910,7 @@ public class ErrorDisplayCommand : BaseCommand
 						{
 							if (num11 == 2)
 							{
-								iP13 = (LineHelper.IsFloatingPointInLine(lineParam3, lineParam4.StartPoint, double_4) ? lineParam4.StartPoint : lineParam4.EndPoint);
+								iP13 = LineHelper.IsFloatingPointInLine(lineParam3, lineParam4.StartPoint, double_4) ? lineParam4.StartPoint : lineParam4.EndPoint;
 								num11 = 1;
 							}
 							UpdateDrawObjectParam(lineParam3, iP13, UnitPoint.Empty, num11, double_4);

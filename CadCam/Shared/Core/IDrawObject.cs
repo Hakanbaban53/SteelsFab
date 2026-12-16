@@ -43,7 +43,7 @@ public abstract partial class IDrawObject : IDisposable
 	{
 		get
 		{
-			return mBevelObjects = ((mBevelObjects == null) ? new BevelObjects() : mBevelObjects);
+			return mBevelObjects = (mBevelObjects == null) ? new BevelObjects() : mBevelObjects;
 		}
 		set
 		{

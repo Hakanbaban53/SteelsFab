@@ -165,8 +165,8 @@ public class CommonCutBySelectionCommand : BaseCommand
 			CAMShapeTool cAMShapeTool = list_1.First((CAMShapeTool camshapeTool_0) => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => idrawObject_0 == lineTool_0));
 			List<IDrawObject> drawingObjects = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
 			int num = drawingObjects.IndexOf(lineTool_0);
-			int index = ((num == 0) ? (drawingObjects.Count - 1) : (num - 1));
-			int index2 = ((num != drawingObjects.Count - 1) ? (num + 1) : 0);
+			int index = (num == 0) ? (drawingObjects.Count - 1) : (num - 1);
+			int index2 = (num != drawingObjects.Count - 1) ? (num + 1) : 0;
 			IDrawObject drawObject = drawingObjects[index];
 			if (drawObject.ShapeParam.IsGenerated && drawObject.OperationMode.Mode != CommonEnums.eOperationMode.Loop)
 			{
@@ -186,8 +186,8 @@ public class CommonCutBySelectionCommand : BaseCommand
 			CAMShapeTool cAMShapeTool = list_1.First((CAMShapeTool camshapeTool_0) => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => idrawObject_0 == lineTool_0));
 			List<IDrawObject> drawingObjects = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
 			int num = drawingObjects.IndexOf(lineTool_0);
-			int index = ((num == 0) ? (drawingObjects.Count - 1) : (num - 1));
-			int index2 = ((num != drawingObjects.Count - 1) ? (num + 1) : 0);
+			int index = (num == 0) ? (drawingObjects.Count - 1) : (num - 1);
+			int index2 = (num != drawingObjects.Count - 1) ? (num + 1) : 0;
 			IDrawObject drawObject = drawingObjects[index];
 			if (drawObject.ShapeParam.IsGenerated && drawObject.OperationMode.Mode != CommonEnums.eOperationMode.Loop)
 			{
@@ -247,8 +247,8 @@ public class CommonCutBySelectionCommand : BaseCommand
 			CAMShapeTool cAMShapeTool = list_1.First((CAMShapeTool camshapeTool_0) => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => idrawObject_0 == lineTool_0));
 			List<IDrawObject> drawingObjects = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
 			int num = drawingObjects.IndexOf(lineTool_0);
-			int index = ((num == 0) ? (drawingObjects.Count - 1) : (num - 1));
-			int index2 = ((num != drawingObjects.Count - 1) ? (num + 1) : 0);
+			int index = (num == 0) ? (drawingObjects.Count - 1) : (num - 1);
+			int index2 = (num != drawingObjects.Count - 1) ? (num + 1) : 0;
 			IDrawObject drawObject = drawingObjects[index];
 			if (drawObject.ShapeParam.IsGenerated)
 			{
@@ -765,8 +765,8 @@ public class CommonCutBySelectionCommand : BaseCommand
 			int num4 = list5.IndexOf(list[num3]);
 			if (num4 != -1)
 			{
-				int index = ((num4 == 0) ? (list5.Count - 1) : (num4 - 1));
-				int index2 = ((num4 != list5.Count - 1) ? (num4 + 1) : 0);
+				int index = (num4 == 0) ? (list5.Count - 1) : (num4 - 1);
+				int index2 = (num4 != list5.Count - 1) ? (num4 + 1) : 0;
 				IDrawObject drawObject = list5[index];
 				IDrawObject drawObject2 = list5[index2];
 				list5.RemoveAt(num4);
@@ -785,8 +785,8 @@ public class CommonCutBySelectionCommand : BaseCommand
 			int num6 = list5.IndexOf(list2[num5]);
 			if (num6 != -1)
 			{
-				int index3 = ((num6 == 0) ? (list5.Count - 1) : (num6 - 1));
-				int index4 = ((num6 != list5.Count - 1) ? (num6 + 1) : 0);
+				int index3 = (num6 == 0) ? (list5.Count - 1) : (num6 - 1);
+				int index4 = (num6 != list5.Count - 1) ? (num6 + 1) : 0;
 				IDrawObject drawObject3 = list5[index3];
 				IDrawObject drawObject4 = list5[index4];
 				list5.RemoveAt(num6);
@@ -806,8 +806,8 @@ public class CommonCutBySelectionCommand : BaseCommand
 			int num8 = list6.IndexOf(list3[num7]);
 			if (num8 != -1)
 			{
-				int index5 = ((num8 == 0) ? (list6.Count - 1) : (num8 - 1));
-				int index6 = ((num8 != list6.Count - 1) ? (num8 + 1) : 0);
+				int index5 = (num8 == 0) ? (list6.Count - 1) : (num8 - 1);
+				int index6 = (num8 != list6.Count - 1) ? (num8 + 1) : 0;
 				IDrawObject drawObject5 = list6[index5];
 				IDrawObject drawObject6 = list6[index6];
 				list6.RemoveAt(num8);
@@ -826,8 +826,8 @@ public class CommonCutBySelectionCommand : BaseCommand
 			int num10 = list6.IndexOf(list4[num9]);
 			if (num10 != -1)
 			{
-				int index7 = ((num10 == 0) ? (list6.Count - 1) : (num10 - 1));
-				int index8 = ((num10 != list6.Count - 1) ? (num10 + 1) : 0);
+				int index7 = (num10 == 0) ? (list6.Count - 1) : (num10 - 1);
+				int index8 = (num10 != list6.Count - 1) ? (num10 + 1) : 0;
 				IDrawObject drawObject7 = list6[index7];
 				IDrawObject drawObject8 = list6[index8];
 				list6.RemoveAt(num10);
@@ -977,7 +977,7 @@ public class CommonCutBySelectionCommand : BaseCommand
 			IDrawObject drawObject2 = list2.FirstOrDefault((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Points.First().IsConnected(unitPoint_1, double_0) || idrawObject_0.ShapeParam.Points.Last().IsConnected(unitPoint_1, double_0));
 			if (!drawObject.ShapeParam.IsGenerated && drawObject2.ShapeParam.IsGenerated && (drawObject2 is ArcTool || drawObject2 is CurveTool))
 			{
-				ArcParameter arcParameter = ((drawObject2 is CurveTool) ? ArcHelper.ConvertCurveToArc(drawObject2 as CurveTool).ArcParam : (drawObject2.ShapeParam as ArcParameter));
+				ArcParameter arcParameter = (drawObject2 is CurveTool) ? ArcHelper.ConvertCurveToArc(drawObject2 as CurveTool).ArcParam : (drawObject2.ShapeParam as ArcParameter);
 				UnitPoint unitPoint = lineTool_4.LineParam.Points.First((UnitPoint unitPoint13) => !unitPoint13.IsEqual(unitPoint_1));
 				double double_1 = LineHelper.LineAngle(unitPoint, unitPoint_1);
 				double double_2 = ConversionHelper.DegressToRadians(double_1);
@@ -991,7 +991,7 @@ public class CommonCutBySelectionCommand : BaseCommand
 			}
 			if (drawObject.ShapeParam.IsGenerated && !drawObject2.ShapeParam.IsGenerated && (drawObject is ArcTool || drawObject is CurveTool))
 			{
-				ArcParameter arcParameter2 = ((drawObject is CurveTool) ? ArcHelper.ConvertCurveToArc(drawObject as CurveTool).ArcParam : (drawObject.ShapeParam as ArcParameter));
+				ArcParameter arcParameter2 = (drawObject is CurveTool) ? ArcHelper.ConvertCurveToArc(drawObject as CurveTool).ArcParam : (drawObject.ShapeParam as ArcParameter);
 				UnitPoint unitPoint4 = lineTool_3.LineParam.Points.First((UnitPoint unitPoint13) => !unitPoint13.IsEqual(unitPoint_0));
 				double double_3 = LineHelper.LineAngle(unitPoint4, unitPoint_0);
 				double double_4 = ConversionHelper.DegressToRadians(double_3);
@@ -1019,7 +1019,7 @@ public class CommonCutBySelectionCommand : BaseCommand
 		IDrawObject drawObject4 = list4.FirstOrDefault((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Points.First().IsConnected(unitPoint_3, double_0) || idrawObject_0.ShapeParam.Points.Last().IsConnected(unitPoint_3, double_0));
 		if (!drawObject3.ShapeParam.IsGenerated && drawObject4.ShapeParam.IsGenerated && (drawObject4 is ArcTool || drawObject4 is CurveTool))
 		{
-			ArcParameter arcParameter3 = ((drawObject4 is CurveTool) ? ArcHelper.ConvertCurveToArc(drawObject4 as CurveTool).ArcParam : (drawObject4.ShapeParam as ArcParameter));
+			ArcParameter arcParameter3 = (drawObject4 is CurveTool) ? ArcHelper.ConvertCurveToArc(drawObject4 as CurveTool).ArcParam : (drawObject4.ShapeParam as ArcParameter);
 			UnitPoint unitPoint7 = lineTool_4.LineParam.Points.First((UnitPoint unitPoint13) => !unitPoint13.IsEqual(unitPoint_3));
 			double double_5 = LineHelper.LineAngle(unitPoint7, unitPoint_3);
 			double double_6 = ConversionHelper.DegressToRadians(double_5);
@@ -1033,7 +1033,7 @@ public class CommonCutBySelectionCommand : BaseCommand
 		}
 		if (drawObject3.ShapeParam.IsGenerated && !drawObject4.ShapeParam.IsGenerated && (drawObject3 is ArcTool || drawObject3 is CurveTool))
 		{
-			ArcParameter arcParameter4 = ((drawObject3 is CurveTool) ? ArcHelper.ConvertCurveToArc(drawObject3 as CurveTool).ArcParam : (drawObject3.ShapeParam as ArcParameter));
+			ArcParameter arcParameter4 = (drawObject3 is CurveTool) ? ArcHelper.ConvertCurveToArc(drawObject3 as CurveTool).ArcParam : (drawObject3.ShapeParam as ArcParameter);
 			UnitPoint unitPoint10 = lineTool_3.LineParam.Points.First((UnitPoint unitPoint13) => !unitPoint13.IsEqual(unitPoint_2));
 			double double_7 = LineHelper.LineAngle(unitPoint10, unitPoint_2);
 			double double_8 = ConversionHelper.DegressToRadians(double_7);
@@ -1291,8 +1291,8 @@ public class CommonCutBySelectionCommand : BaseCommand
 					CAMShapeTool cAMShapeTool = list_2.First((CAMShapeTool camshapeTool_0) => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => idrawObject_0 == lineTool_0));
 					List<IDrawObject> drawingObjects = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
 					int num6 = drawingObjects.IndexOf(lineTool_0);
-					int index = ((num6 == 0) ? (drawingObjects.Count - 1) : (num6 - 1));
-					int index2 = ((num6 != drawingObjects.Count - 1) ? (num6 + 1) : 0);
+					int index = (num6 == 0) ? (drawingObjects.Count - 1) : (num6 - 1);
+					int index2 = (num6 != drawingObjects.Count - 1) ? (num6 + 1) : 0;
 					IDrawObject drawObject = drawingObjects[index];
 					if (drawObject.ShapeParam.IsGenerated && drawObject.OperationMode.Mode != CommonEnums.eOperationMode.Loop)
 					{
@@ -1311,8 +1311,8 @@ public class CommonCutBySelectionCommand : BaseCommand
 					CAMShapeTool cAMShapeTool = list_2.First((CAMShapeTool camshapeTool_0) => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => idrawObject_0 == lineTool_0));
 					List<IDrawObject> drawingObjects = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
 					int num6 = drawingObjects.IndexOf(lineTool_0);
-					int index = ((num6 == 0) ? (drawingObjects.Count - 1) : (num6 - 1));
-					int index2 = ((num6 != drawingObjects.Count - 1) ? (num6 + 1) : 0);
+					int index = (num6 == 0) ? (drawingObjects.Count - 1) : (num6 - 1);
+					int index2 = (num6 != drawingObjects.Count - 1) ? (num6 + 1) : 0;
 					IDrawObject drawObject = drawingObjects[index];
 					if (drawObject.ShapeParam.IsGenerated && drawObject.OperationMode.Mode != CommonEnums.eOperationMode.Loop)
 					{

@@ -50,7 +50,7 @@ public class CloseShapeCuttingSequence
 
 	public override string ToString()
 	{
-		string text = "";
+		string text;
 		if (mBevelCuttingSequence.Count() > 0)
 		{
 			text = mBevelCuttingSequence.ElementAt(0).ToString();

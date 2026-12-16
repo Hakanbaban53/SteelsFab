@@ -148,10 +148,10 @@ public class LineInputParameter : BaseInputParameterV2
 			if (item.ObjectType == CommonEnums.eShape.Line)
 			{
 				LineParameter lineParameter = (LineParameter)item.ShapeParam;
-				double double_ = (ParameterHelper.IsValidValue(Xs) ? Xs : lineParameter.StartPoint.XWhole);
-				double double_2 = (ParameterHelper.IsValidValue(Ys) ? Ys : lineParameter.StartPoint.YWhole);
-				double double_3 = (ParameterHelper.IsValidValue(Xe) ? Xe : lineParameter.EndPoint.XWhole);
-				double double_4 = (ParameterHelper.IsValidValue(Ye) ? Ye : lineParameter.EndPoint.YWhole);
+				double double_ = ParameterHelper.IsValidValue(Xs) ? Xs : lineParameter.StartPoint.XWhole;
+				double double_2 = ParameterHelper.IsValidValue(Ys) ? Ys : lineParameter.StartPoint.YWhole;
+				double double_3 = ParameterHelper.IsValidValue(Xe) ? Xe : lineParameter.EndPoint.XWhole;
+				double double_4 = ParameterHelper.IsValidValue(Ye) ? Ye : lineParameter.EndPoint.YWhole;
 				lineParameter.StartPoint = new UnitPoint(double_, double_2);
 				lineParameter.EndPoint = new UnitPoint(double_3, double_4);
 				if (ParameterHelper.IsValidValue(Angle))

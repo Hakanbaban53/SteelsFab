@@ -168,11 +168,11 @@ public class SelectCommand : BaseCommand
 
 	public override void ShowCommandStatus()
 	{
-		string empty = string.Empty;
 		string string_ = CurrentCanvas.GetStatusBarMessage("SELECTSHAPE");
+		string empty;
 		if (CurrentCanvas is CamCanvas)
 		{
-			empty = ((!(CurrentCanvas as CamCanvas).IsBevelEdgeSelectionModeOn) ? CurrentCanvas.GetStatusBarMessage("SELECT_OBJECT_PRESS_CTRL_FOR_MULTI_SELECTION_OR_RIGHT_CLICK_FOR_EDGE_SELECTION_MODE") : CurrentCanvas.GetStatusBarMessage("SELECT_EDGE_PRESS_CTRL_FOR_MULTI_SELECTION_OR_RIGHT_CLICK_FOR_OBJECT_SELECTION_MODE"));
+			empty = (!(CurrentCanvas as CamCanvas).IsBevelEdgeSelectionModeOn) ? CurrentCanvas.GetStatusBarMessage("SELECT_OBJECT_PRESS_CTRL_FOR_MULTI_SELECTION_OR_RIGHT_CLICK_FOR_EDGE_SELECTION_MODE") : CurrentCanvas.GetStatusBarMessage("SELECT_EDGE_PRESS_CTRL_FOR_MULTI_SELECTION_OR_RIGHT_CLICK_FOR_OBJECT_SELECTION_MODE");
 		}
 		else
 		{
@@ -181,7 +181,7 @@ public class SelectCommand : BaseCommand
 			{
 				IDrawObject drawObject = CurrentCanvas.DataModel.SelectedObjects.First();
 				string_ = string.Empty;
-				empty = ((drawObject.ObjectType != CommonEnums.eShape.PolyLine) ? drawObject.GetInfoAsString() : (drawObject as PolyLineTool).GetInfoAsString(bool_0: false));
+				empty = (drawObject.ObjectType != CommonEnums.eShape.PolyLine) ? drawObject.GetInfoAsString() : (drawObject as PolyLineTool).GetInfoAsString(bool_0: false);
 			}
 		}
 		CurrentCanvas.SetStatusBarMessage(string_, empty);
@@ -347,19 +347,18 @@ public class SelectCommand : BaseCommand
 			return;
 		}
 		List<IDrawObject> list_ = null;
-		RectangleF empty = RectangleF.Empty;
 		if (CurrentCanvas.SelectionRectangle == null)
 		{
 			return;
 		}
-		empty = CurrentCanvas.SelectionRectangle.ScreenRect();
+		RectangleF empty = CurrentCanvas.SelectionRectangle.ScreenRect();
 		if (empty != RectangleF.Empty)
 		{
 			if (!HitList.IsNullOrEmpty())
 			{
 				CommonEnums.SelectionRectangleType type = CurrentCanvas.SelectionRectangle.Type;
 				List<CAMShapeTool> list = HitList.OfType<CAMShapeTool>().ToList();
-				list_ = ((type != CommonEnums.SelectionRectangleType.LeftToRight) ? CuttingOrderHelper.smethod_2(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Negetive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>().ToList() : CuttingOrderHelper.smethod_2(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>().ToList());
+				list_ = (type != CommonEnums.SelectionRectangleType.LeftToRight) ? CuttingOrderHelper.smethod_2(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Negetive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>().ToList() : CuttingOrderHelper.smethod_2(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>().ToList();
 				empty = CurrentCanvas.SelectionRectangle.ScreenRect();
 			}
 			else

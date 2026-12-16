@@ -178,13 +178,13 @@ public partial class RectangleHelper
 			}
 			else
 			{
-				rectangleF = ((!(list[0] is CloseShapeTool)) ? list[0].GetBoundingRect() : (list[0] as CloseShapeTool).BoundingBox);
+				rectangleF = (!(list[0] is CloseShapeTool)) ? list[0].GetBoundingRect() : (list[0] as CloseShapeTool).BoundingBox;
 			}
 			for (int num = 1; num < list.Count; num++)
 			{
 				if (!(list[num] is CloseShapeTool))
 				{
-					rectangleF = ((!(list[num] is CAMShapeTool)) ? RectangleF.Union(rectangleF, list[num].GetBoundingRect()) : RectangleF.Union(rectangleF, (list[num] as CAMShapeTool).BoundingBox));
+					rectangleF = (!(list[num] is CAMShapeTool)) ? RectangleF.Union(rectangleF, list[num].GetBoundingRect()) : RectangleF.Union(rectangleF, (list[num] as CAMShapeTool).BoundingBox);
 				}
 				else
 				{
@@ -216,10 +216,10 @@ public partial class RectangleHelper
 
 	public static bool IntersectsWithHavingZeroHeightOrWidth(RectangleF rectangleF_0, RectangleF rectangleF_1)
 	{
-		bool flag = ((!(rectangleF_0.Width > 0.0)) ? (rectangleF_1.X.EqualsInPrecision4(rectangleF_0.X) || rectangleF_1.Right.EqualsInPrecision4(rectangleF_0.X)) : (smethod_0(rectangleF_1.X, rectangleF_0.X + rectangleF_0.Width) && rectangleF_1.Right.GreaterThanInP4(rectangleF_0.X)));
-		bool flag2 = ((!(rectangleF_1.Width > 0.0)) ? (rectangleF_0.X.EqualsInPrecision4(rectangleF_1.X) || rectangleF_0.Right.EqualsInPrecision4(rectangleF_1.X)) : (smethod_0(rectangleF_0.X, rectangleF_1.X + rectangleF_1.Width) && rectangleF_0.Right.GreaterThanInP4(rectangleF_1.X)));
-		bool flag3 = ((!(rectangleF_0.Height > 0.0)) ? (rectangleF_1.Y.EqualsInPrecision4(rectangleF_0.Y) || rectangleF_1.Bottom.EqualsInPrecision4(rectangleF_0.Y)) : (smethod_0(rectangleF_1.Y, rectangleF_0.Y + rectangleF_0.Height) && rectangleF_1.Bottom.GreaterThanInP4(rectangleF_0.Y)));
-		bool result = ((rectangleF_1.Height > 0.0) ? smethod_0(rectangleF_0.Y, rectangleF_1.Y + rectangleF_1.Height) : (rectangleF_0.Y.EqualsInPrecision4(rectangleF_1.Y) || rectangleF_0.Bottom.EqualsInPrecision4(rectangleF_1.Y)));
+		bool flag = (!(rectangleF_0.Width > 0.0)) ? (rectangleF_1.X.EqualsInPrecision4(rectangleF_0.X) || rectangleF_1.Right.EqualsInPrecision4(rectangleF_0.X)) : (smethod_0(rectangleF_1.X, rectangleF_0.X + rectangleF_0.Width) && rectangleF_1.Right.GreaterThanInP4(rectangleF_0.X));
+		bool flag2 = (!(rectangleF_1.Width > 0.0)) ? (rectangleF_0.X.EqualsInPrecision4(rectangleF_1.X) || rectangleF_0.Right.EqualsInPrecision4(rectangleF_1.X)) : (smethod_0(rectangleF_0.X, rectangleF_1.X + rectangleF_1.Width) && rectangleF_0.Right.GreaterThanInP4(rectangleF_1.X));
+		bool flag3 = (!(rectangleF_0.Height > 0.0)) ? (rectangleF_1.Y.EqualsInPrecision4(rectangleF_0.Y) || rectangleF_1.Bottom.EqualsInPrecision4(rectangleF_0.Y)) : (smethod_0(rectangleF_1.Y, rectangleF_0.Y + rectangleF_0.Height) && rectangleF_1.Bottom.GreaterThanInP4(rectangleF_0.Y));
+		bool result = (rectangleF_1.Height > 0.0) ? smethod_0(rectangleF_0.Y, rectangleF_1.Y + rectangleF_1.Height) : (rectangleF_0.Y.EqualsInPrecision4(rectangleF_1.Y) || rectangleF_0.Bottom.EqualsInPrecision4(rectangleF_1.Y));
 		if (flag && flag2 && flag3)
 		{
 			return result;
@@ -230,12 +230,13 @@ public partial class RectangleHelper
 	public static bool IsIntersects(RectangleF rectangleF_0, RectangleF rectangleF_1)
 	{
 		bool result = false;
-		bool flag = false;
-		bool flag2 = false;
+		bool flag;
 		if (!(flag = rectangleF_0.Left.LessOrEqualsInPrecision4(rectangleF_1.Left) && rectangleF_0.Right.GreaterOrEqualsInPrecision4(rectangleF_1.Left)))
 		{
 			flag = rectangleF_0.Left.LessOrEqualsInPrecision4(rectangleF_1.Right) && rectangleF_0.Right.GreaterOrEqualsInPrecision4(rectangleF_1.Right);
 		}
+
+		bool flag2;
 		if (!(flag2 = rectangleF_0.Top.LessOrEqualsInPrecision4(rectangleF_1.Top) && rectangleF_0.Bottom.GreaterOrEqualsInPrecision4(rectangleF_1.Top)))
 		{
 			flag2 = rectangleF_0.Top.LessOrEqualsInPrecision4(rectangleF_1.Bottom) && rectangleF_0.Bottom.GreaterOrEqualsInPrecision4(rectangleF_1.Bottom);
@@ -347,7 +348,7 @@ public partial class RectangleHelper
 				foreach (CAMShapeTool item in list_0)
 				{
 					RectangleF boundingRectangleIncludingBevel = GetBoundingRectangleIncludingBevel(item);
-					rectangleF = ((!(rectangleF == RectangleF.Empty)) ? RectangleF.Union(rectangleF, boundingRectangleIncludingBevel) : boundingRectangleIncludingBevel);
+					rectangleF = (!(rectangleF == RectangleF.Empty)) ? RectangleF.Union(rectangleF, boundingRectangleIncludingBevel) : boundingRectangleIncludingBevel;
 				}
 				return rectangleF;
 			}

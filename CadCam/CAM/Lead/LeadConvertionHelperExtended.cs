@@ -27,7 +27,7 @@ public class LeadConvertionHelperExtended
 			{
 				return smethod_10(closeShapeTool_, leadPoint_0, idrawObject_0, drawObjects.First(), drawObjects.Last(), bool_0);
 			}
-			IDrawObject idrawObject_1 = (bool_0 ? drawObjects.First() : drawObjects.Last());
+			IDrawObject idrawObject_1 = bool_0 ? drawObjects.First() : drawObjects.Last();
 			return smethod_15(closeShapeTool_, leadPoint_0, idrawObject_0, idrawObject_1, bool_0);
 		}
 		return smethod_16(closeShapeTool_, leadPoint_0, idrawObject_0, drawObjects.First(), drawObjects.Last(), bool_0);
@@ -87,7 +87,7 @@ public class LeadConvertionHelperExtended
 		Configuration configuration = Configuration.GetConfiguration();
 		CloseShapeTool closeShapeTool_ = MicroJointHelper.smethod_5(microJointCloseShapeLeadPoint_0, bool_0: true);
 		List<IDrawObject> drawObjects = microJointLeadPoint_0.DrawObjects;
-		IDrawObject idrawObject_1 = (bool_0 ? drawObjects.First() : drawObjects.Last());
+		IDrawObject idrawObject_1 = bool_0 ? drawObjects.First() : drawObjects.Last();
 		if (closeShapeTool.IsOuterShape)
 		{
 			return smethod_33(closeShapeTool_, microJointLeadPoint_0, idrawObject_0, idrawObject_1, configuration, bool_0);
@@ -104,7 +104,7 @@ public class LeadConvertionHelperExtended
 		}
 		if (flag)
 		{
-			IDrawObject idrawObject_1 = (bool_0 ? leadPoint_0.DrawObjects.First() : leadPoint_0.DrawObjects.Last());
+			IDrawObject idrawObject_1 = bool_0 ? leadPoint_0.DrawObjects.First() : leadPoint_0.DrawObjects.Last();
 			return smethod_19(bevelCuttingType_0, leadPoint_0 as BevelLeadPoint, idrawObject_0, idrawObject_1, bool_0);
 		}
 		CloseShapeTool closeShapeTool_1 = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects);
@@ -505,7 +505,7 @@ public class LeadConvertionHelperExtended
 		}
 		if (flag)
 		{
-			IDrawObject idrawObject_1 = (bool_0 ? leadPoint_0.DrawObjects.First() : leadPoint_0.DrawObjects.Last());
+			IDrawObject idrawObject_1 = bool_0 ? leadPoint_0.DrawObjects.First() : leadPoint_0.DrawObjects.Last();
 			return smethod_22(bevelCuttingType_0, leadPoint_0 as BevelLeadPoint, idrawObject_0, idrawObject_1, bool_0);
 		}
 		List<IDrawObject> drawObjects = leadPoint_0.DrawObjects;

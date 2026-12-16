@@ -40,7 +40,7 @@ public class CollisionDetection
 					double num7 = LineHelper.LinesIntersectPoint(new UnitPoint(unitPoint_2.X, 0.0), new UnitPoint(unitPoint_2.X, int_0), unitPoint, unitPoint2).Y - unitPoint_2.Y;
 					double num8 = Math.Max(double.IsNaN(num4) ? double.NegativeInfinity : num4, double.IsNaN(num5) ? double.NegativeInfinity : num5);
 					double num9 = Math.Max(double.IsNaN(num6) ? double.NegativeInfinity : num6, double.IsNaN(num7) ? double.NegativeInfinity : num7);
-					double num10 = ((num8 > num9) ? num8 : num9);
+					double num10 = (num8 > num9) ? num8 : num9;
 					if (double.IsNegativeInfinity(num10))
 					{
 						num10 = Math.Abs(unitPoint_.Y - unitPoint_2.Y);
@@ -128,7 +128,7 @@ public class CollisionDetection
 					double num7 = LineHelper.LinesIntersectPoint(new UnitPoint(unitPoint_2.X, 0.0), new UnitPoint(unitPoint_2.X, int_0), unitPoint, unitPoint2).Y - unitPoint_2.Y;
 					double num8 = Math.Max(double.IsNaN(num4) ? double.NegativeInfinity : num4, double.IsNaN(num5) ? double.NegativeInfinity : num5);
 					double num9 = Math.Max(double.IsNaN(num6) ? double.NegativeInfinity : num6, double.IsNaN(num7) ? double.NegativeInfinity : num7);
-					double num10 = ((num8 > num9) ? num8 : num9);
+					double num10 = (num8 > num9) ? num8 : num9;
 					if (double.IsNegativeInfinity(num10))
 					{
 						num10 = Math.Abs(unitPoint_.Y - unitPoint_2.Y);
@@ -286,7 +286,7 @@ public class CollisionDetection
 					double num11 = LineHelper.LinesIntersectPoint(new UnitPoint(unitPoint_2.X, 0.0), new UnitPoint(unitPoint_2.X, int_0), unitPoint, unitPoint2).Y - unitPoint_2.Y;
 					double num12 = Math.Max(double.IsNaN(num8) ? double.NegativeInfinity : num8, double.IsNaN(num9) ? double.NegativeInfinity : num9);
 					double num13 = Math.Max(double.IsNaN(num10) ? double.NegativeInfinity : num10, double.IsNaN(num11) ? double.NegativeInfinity : num11);
-					double num14 = ((num12 > num13) ? num12 : num13);
+					double num14 = (num12 > num13) ? num12 : num13;
 					if (double.IsNegativeInfinity(num14))
 					{
 						num14 = Math.Abs(unitPoint_.Y - unitPoint_2.Y);
@@ -446,7 +446,7 @@ public class CollisionDetection
 					double num11 = LineHelper.LinesIntersectPoint(new UnitPoint(unitPoint_2.X, 0.0), new UnitPoint(unitPoint_2.X, int_0), unitPoint, unitPoint2).Y - unitPoint_2.Y;
 					double num12 = Math.Max(double.IsNaN(num8) ? double.NegativeInfinity : num8, double.IsNaN(num9) ? double.NegativeInfinity : num9);
 					double num13 = Math.Max(double.IsNaN(num10) ? double.NegativeInfinity : num10, double.IsNaN(num11) ? double.NegativeInfinity : num11);
-					double num14 = ((num12 > num13) ? num12 : num13);
+					double num14 = (num12 > num13) ? num12 : num13;
 					if (double.IsNegativeInfinity(num14))
 					{
 						num14 = Math.Abs(unitPoint_.Y - unitPoint_2.Y);
@@ -599,7 +599,7 @@ public class CollisionDetection
 					double num11 = LineHelper.LinesIntersectPoint(new UnitPoint(unitPoint_2.X, 0.0), new UnitPoint(unitPoint_2.X, int_0), unitPoint, unitPoint2).Y - unitPoint_2.Y;
 					double num12 = Math.Max(double.IsNaN(num8) ? double.NegativeInfinity : num8, double.IsNaN(num9) ? double.NegativeInfinity : num9);
 					double num13 = Math.Max(double.IsNaN(num10) ? double.NegativeInfinity : num10, double.IsNaN(num11) ? double.NegativeInfinity : num11);
-					double num14 = ((num12 > num13) ? num12 : num13);
+					double num14 = (num12 > num13) ? num12 : num13;
 					if (double.IsNegativeInfinity(num14))
 					{
 						num14 = Math.Abs(unitPoint_.Y - unitPoint_2.Y);
@@ -953,7 +953,7 @@ public class CollisionDetection
 					double num9 = LineHelper.LinesIntersectPoint(new UnitPoint(list2[l].EndPoint.X, 0.0), new UnitPoint(list2[l].EndPoint.X, int_0), list[k].StartPoint, list[k].EndPoint).Y - list2[l].EndPoint.Y;
 					double num10 = Math.Max(double.IsNaN(num6) ? double.NegativeInfinity : num6, double.IsNaN(num7) ? double.NegativeInfinity : num7);
 					double num11 = Math.Max(double.IsNaN(num8) ? double.NegativeInfinity : num8, double.IsNaN(num9) ? double.NegativeInfinity : num9);
-					double num12 = ((num10 > num11) ? num10 : num11);
+					double num12 = (num10 > num11) ? num10 : num11;
 					if (double.IsNegativeInfinity(num12))
 					{
 						num12 = Math.Abs(list2[l].StartPoint.Y - list2[l].EndPoint.Y);
@@ -1218,7 +1218,7 @@ public class CollisionDetection
 					num2++;
 					continue;
 				}
-				result.IntersectionResult = (closeShapeTool_0.IsPointInside(closeShapeTool_1.CenterOfGravityPoint) ? CommonEnums.eIntersectionResult.IsInSide : CommonEnums.eIntersectionResult.NotIntersect);
+				result.IntersectionResult = closeShapeTool_0.IsPointInside(closeShapeTool_1.CenterOfGravityPoint) ? CommonEnums.eIntersectionResult.IsInSide : CommonEnums.eIntersectionResult.NotIntersect;
 				result.Intersect = false;
 				result.WillIntersect = false;
 				return result;
@@ -1243,7 +1243,7 @@ public class CollisionDetection
 					num4++;
 					continue;
 				}
-				result.IntersectionResult = (closeShapeTool_0.IsPointInside(closeShapeTool_1.CenterOfGravityPoint) ? CommonEnums.eIntersectionResult.IsInSide : CommonEnums.eIntersectionResult.NotIntersect);
+				result.IntersectionResult = closeShapeTool_0.IsPointInside(closeShapeTool_1.CenterOfGravityPoint) ? CommonEnums.eIntersectionResult.IsInSide : CommonEnums.eIntersectionResult.NotIntersect;
 				result.Intersect = false;
 				result.WillIntersect = false;
 				return result;
@@ -1376,7 +1376,7 @@ public class CollisionDetection
 					num2++;
 					continue;
 				}
-				result.IntersectionResult = (closeShapeTool_0.IsPointInside(closeShapeTool_1.CenterOfGravityPoint) ? CommonEnums.eIntersectionResult.IsInSide : CommonEnums.eIntersectionResult.NotIntersect);
+				result.IntersectionResult = closeShapeTool_0.IsPointInside(closeShapeTool_1.CenterOfGravityPoint) ? CommonEnums.eIntersectionResult.IsInSide : CommonEnums.eIntersectionResult.NotIntersect;
 				result.Intersect = false;
 				result.WillIntersect = false;
 				return result;
@@ -1401,7 +1401,7 @@ public class CollisionDetection
 					num4++;
 					continue;
 				}
-				result.IntersectionResult = (closeShapeTool_0.IsPointInside(closeShapeTool_1.CenterOfGravityPoint) ? CommonEnums.eIntersectionResult.IsInSide : CommonEnums.eIntersectionResult.NotIntersect);
+				result.IntersectionResult = closeShapeTool_0.IsPointInside(closeShapeTool_1.CenterOfGravityPoint) ? CommonEnums.eIntersectionResult.IsInSide : CommonEnums.eIntersectionResult.NotIntersect;
 				result.Intersect = false;
 				result.WillIntersect = false;
 				return result;
@@ -1530,7 +1530,7 @@ public class CollisionDetection
 					num2++;
 					continue;
 				}
-				result.IntersectionResult = (closeShapeTool_0.IsPointInside(closeShapeTool_1.PolylinePoints[0]) ? CommonEnums.eIntersectionResult.IsInSide : CommonEnums.eIntersectionResult.NotIntersect);
+				result.IntersectionResult = closeShapeTool_0.IsPointInside(closeShapeTool_1.PolylinePoints[0]) ? CommonEnums.eIntersectionResult.IsInSide : CommonEnums.eIntersectionResult.NotIntersect;
 				result.Intersect = false;
 				result.WillIntersect = false;
 				return result;
@@ -1555,7 +1555,7 @@ public class CollisionDetection
 					num4++;
 					continue;
 				}
-				result.IntersectionResult = (closeShapeTool_0.IsPointInside(closeShapeTool_1.PolylinePoints[0]) ? CommonEnums.eIntersectionResult.IsInSide : CommonEnums.eIntersectionResult.NotIntersect);
+				result.IntersectionResult = closeShapeTool_0.IsPointInside(closeShapeTool_1.PolylinePoints[0]) ? CommonEnums.eIntersectionResult.IsInSide : CommonEnums.eIntersectionResult.NotIntersect;
 				result.Intersect = false;
 				result.WillIntersect = false;
 				return result;
@@ -1680,7 +1680,7 @@ public class CollisionDetection
 					num2++;
 					continue;
 				}
-				result.IntersectionResult = (closeShapeTool_0.IsPointInside(closeShapeTool_1.PolylinePoints[0]) ? CommonEnums.eIntersectionResult.IsInSide : CommonEnums.eIntersectionResult.NotIntersect);
+				result.IntersectionResult = closeShapeTool_0.IsPointInside(closeShapeTool_1.PolylinePoints[0]) ? CommonEnums.eIntersectionResult.IsInSide : CommonEnums.eIntersectionResult.NotIntersect;
 				result.Intersect = false;
 				result.WillIntersect = false;
 				return result;
@@ -1705,7 +1705,7 @@ public class CollisionDetection
 					num4++;
 					continue;
 				}
-				result.IntersectionResult = (closeShapeTool_0.IsPointInside(closeShapeTool_1.PolylinePoints[0]) ? CommonEnums.eIntersectionResult.IsInSide : CommonEnums.eIntersectionResult.NotIntersect);
+				result.IntersectionResult = closeShapeTool_0.IsPointInside(closeShapeTool_1.PolylinePoints[0]) ? CommonEnums.eIntersectionResult.IsInSide : CommonEnums.eIntersectionResult.NotIntersect;
 				result.Intersect = false;
 				result.WillIntersect = false;
 				return result;
@@ -2069,7 +2069,7 @@ public class CollisionDetection
 					double num11 = LineHelper.LinesIntersectPoint(new UnitPoint(unitPoint_2.X, 0.0), new UnitPoint(unitPoint_2.X, int_0), unitPoint, unitPoint2).Y - unitPoint_2.Y;
 					double num12 = Math.Max(double.IsNaN(num8) ? double.NegativeInfinity : num8, double.IsNaN(num9) ? double.NegativeInfinity : num9);
 					double num13 = Math.Max(double.IsNaN(num10) ? double.NegativeInfinity : num10, double.IsNaN(num11) ? double.NegativeInfinity : num11);
-					double num14 = ((num12 > num13) ? num12 : num13);
+					double num14 = (num12 > num13) ? num12 : num13;
 					if (double.IsNegativeInfinity(num14))
 					{
 						num14 = Math.Abs(unitPoint_.Y - unitPoint_2.Y);
@@ -2231,7 +2231,7 @@ public class CollisionDetection
 					double num11 = LineHelper.LinesIntersectPoint(new UnitPoint(unitPoint_2.X, 0.0), new UnitPoint(unitPoint_2.X, int_0), unitPoint, unitPoint2).Y - unitPoint_2.Y;
 					double num12 = Math.Max(double.IsNaN(num8) ? double.NegativeInfinity : num8, double.IsNaN(num9) ? double.NegativeInfinity : num9);
 					double num13 = Math.Max(double.IsNaN(num10) ? double.NegativeInfinity : num10, double.IsNaN(num11) ? double.NegativeInfinity : num11);
-					double num14 = ((num12 > num13) ? num12 : num13);
+					double num14 = (num12 > num13) ? num12 : num13;
 					if (double.IsNegativeInfinity(num14))
 					{
 						num14 = Math.Abs(unitPoint_.Y - unitPoint_2.Y);
@@ -2374,7 +2374,7 @@ public class CollisionDetection
 					num2++;
 					continue;
 				}
-				manualNestingCollisionResult.IntersectionResult = (closeShapeTool_0.IsPointInside(closeShapeTool_1.CenterOfGravityPoint) ? IntersectionDetectionHelper.IntersectionResult.IsInside : IntersectionDetectionHelper.IntersectionResult.NoIntersection);
+				manualNestingCollisionResult.IntersectionResult = closeShapeTool_0.IsPointInside(closeShapeTool_1.CenterOfGravityPoint) ? IntersectionDetectionHelper.IntersectionResult.IsInside : IntersectionDetectionHelper.IntersectionResult.NoIntersection;
 				return manualNestingCollisionResult;
 			}
 			manualNestingCollisionResult.IntersectionResult = intersectionResult;
@@ -2398,7 +2398,7 @@ public class CollisionDetection
 					num4++;
 					continue;
 				}
-				manualNestingCollisionResult.IntersectionResult = (closeShapeTool_0.IsPointInside(circleParameter4.CenterPoint) ? IntersectionDetectionHelper.IntersectionResult.IsInside : IntersectionDetectionHelper.IntersectionResult.NoIntersection);
+				manualNestingCollisionResult.IntersectionResult = closeShapeTool_0.IsPointInside(circleParameter4.CenterPoint) ? IntersectionDetectionHelper.IntersectionResult.IsInside : IntersectionDetectionHelper.IntersectionResult.NoIntersection;
 				return manualNestingCollisionResult;
 			}
 			manualNestingCollisionResult.IntersectionResult = intersectionResult2;
@@ -2458,7 +2458,7 @@ public class CollisionDetection
 				}
 			}
 		}
-		manualNestingCollisionResult.IntersectionResult = (closeShapeTool_0.IsPointInside(closeShapeTool_1.PolylinePoints[0]) ? IntersectionDetectionHelper.IntersectionResult.IsInside : IntersectionDetectionHelper.IntersectionResult.NoIntersection);
+		manualNestingCollisionResult.IntersectionResult = closeShapeTool_0.IsPointInside(closeShapeTool_1.PolylinePoints[0]) ? IntersectionDetectionHelper.IntersectionResult.IsInside : IntersectionDetectionHelper.IntersectionResult.NoIntersection;
 		return manualNestingCollisionResult;
 	}
 

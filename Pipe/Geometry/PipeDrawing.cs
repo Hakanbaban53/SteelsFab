@@ -93,7 +93,7 @@ internal static class PipeDrawing
 			return new PipeDrawingResult(0, PipeText("EachOpeningMustFitInsideThe"));
 		}
 
-		var calculator = new Hesaplamalar();
+		var calculator = new PipeCalculations();
 		int count = template switch
 		{
 			1 or 5 or 6 or 7 => 2,

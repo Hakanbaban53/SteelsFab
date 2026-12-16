@@ -16,13 +16,12 @@ public class Tables : Section
 
 	public static Tables ReadTables(Reader reader_0, Tables tables_0)
 	{
-		Table table = null;
 		while (true)
 		{
 			if (reader_0.IsStartElement() && reader_0.IsSectionByNextLine(CommonEnums.eDXFSections.TABLE))
 			{
 				reader_0.IncreaseCurrentLineNumberBy2();
-				table = Table.ReadTable(reader_0);
+				Table table = Table.ReadTable(reader_0);
 				tables_0.addTable(table);
 			}
 			if (reader_0.IsEndSection())

@@ -266,7 +266,7 @@ public class CurveParameter : IShapeParameter
 		}
 		if (pointtochange == 2)
 		{
-			startAngle = (StartAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(CenterPoint, point, num)));
+			startAngle = StartAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(CenterPoint, point, num));
 			StartPoint = AnglePoint(startAngle);
 		}
 		if (pointtochange == 3)
@@ -322,7 +322,7 @@ public class CurveParameter : IShapeParameter
 
 	public void SwapDirection()
 	{
-		Direction = ((Direction != CommonEnums.eArc3PDirection.kCCW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+		Direction = (Direction != CommonEnums.eArc3PDirection.kCCW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 	}
 
 	public override void AddOffset(UnitPoint offset)
@@ -344,7 +344,7 @@ public class CurveParameter : IShapeParameter
 		UnitPoint startPoint = StartPoint;
 		StartPoint = EndPoint;
 		EndPoint = startPoint;
-		Direction = ((Direction != CommonEnums.eArc3PDirection.kCCW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+		Direction = (Direction != CommonEnums.eArc3PDirection.kCCW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 		double spExtendedDistance = SpExtendedDistance;
 		SpExtendedDistance = EpExtendedDistance;
 		EpExtendedDistance = spExtendedDistance;
@@ -359,11 +359,11 @@ public class CurveParameter : IShapeParameter
 		}
 		if (direction == CommonEnums.eArc3PDirection.kCCW)
 		{
-			num = ((!(end >= start)) ? (360.0 - (start - end)) : (end - start));
+			num = (!(end >= start)) ? (360.0 - (start - end)) : (end - start);
 		}
 		if (direction == CommonEnums.eArc3PDirection.kCW)
 		{
-			num = ((!(end >= start)) ? (0.0 - (start - end)) : (0.0 - (360.0 - (end - start))));
+			num = (!(end >= start)) ? (0.0 - (start - end)) : (0.0 - (360.0 - (end - start)));
 		}
 		return num % 360.0;
 	}
@@ -434,7 +434,7 @@ public class CurveParameter : IShapeParameter
 		}
 		if (num == 0.0)
 		{
-			direction = ((num3 < -180.0) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+			direction = (num3 < -180.0) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 		}
 		if (num == 90.0 && num3 < -180.0)
 		{

@@ -21,7 +21,7 @@ public class CopyAsArrayHelper
 
 			public bool method_0(CloseShapeTool closeShapeTool_1)
 			{
-				return (closeShapeTool_0.CompareContour(closeShapeTool_1) == ContourRelation.Disjoint);
+				return closeShapeTool_0.CompareContour(closeShapeTool_1) == ContourRelation.Disjoint;
 			}
 		}
 
@@ -29,7 +29,7 @@ public class CopyAsArrayHelper
 
 		public bool method_0(CloseShapeTool closeShapeTool_0)
 		{
-			return list_0.All((CloseShapeTool closeShapeTool) => (closeShapeTool_0.CompareContour(closeShapeTool) == ContourRelation.Disjoint));
+			return list_0.All((CloseShapeTool closeShapeTool) => closeShapeTool_0.CompareContour(closeShapeTool) == ContourRelation.Disjoint);
 		}
 	}
 
@@ -671,7 +671,7 @@ public class CopyAsArrayHelper
 					while (shapeIntersectionResult.IntersectionResult != CommonEnums.eIntersectionResult.NotIntersect)
 					{
 						smethod_6(list_1, shapeIntersectionResult.VerticalDistance, double_0);
-						num += ((shapeIntersectionResult.VerticalDistance < double_0) ? double_0 : shapeIntersectionResult.VerticalDistance);
+						num += (shapeIntersectionResult.VerticalDistance < double_0) ? double_0 : shapeIntersectionResult.VerticalDistance;
 						shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(closeShapeTool_2, closeShapeTool_, int_0);
 					}
 					i = -1;
@@ -683,7 +683,7 @@ public class CopyAsArrayHelper
 
 	private static void smethod_6(List<CloseShapeTool> list_0, double double_0, double double_1)
 	{
-		double double_2 = ((double_0 < double_1) ? double_1 : double_0);
+		double double_2 = (double_0 < double_1) ? double_1 : double_0;
 		list_0.ForEach((CloseShapeTool closeShapeTool_0) =>
 		{
 			closeShapeTool_0.MoveShape(new UnitPoint(0.0, double_2));
@@ -714,11 +714,11 @@ public class CopyAsArrayHelper
 	public static SizeF GetSizeForCopyAsArray_1__Back28March2018(IEnumerable<CAMShapeTool> ienumerable_0, RectangleF rectangleF_0, Action action_0 = null)
 	{
 		bool bool_;
-		double num = ((bool_ = ienumerable_0.Any((CAMShapeTool camshapeTool_0) => BevelShapeHelper.HasBevelCloseShape(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, BevelCuttingType.Bottom))) ? 0.0 : 0.002);
+		double num = (bool_ = ienumerable_0.Any((CAMShapeTool camshapeTool_0) => BevelShapeHelper.HasBevelCloseShape(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, BevelCuttingType.Bottom))) ? 0.0 : 0.002;
 		Configuration configuration = Configuration.GetConfiguration();
 		double double_0 = configuration.VerticalScanDistance;
 		double double_1 = configuration.HorizontalScanDistance;
-		double num2 = ((configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394);
+		double num2 = (configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394;
 		List<double> list = new List<double>();
 		UnitPoint unitPoint_0 = default;
 		ref UnitPoint reference = ref unitPoint_0;
@@ -841,7 +841,7 @@ public class CopyAsArrayHelper
 				List<CloseShapeTool> list7 = source.Select((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.CloneWithSameId(bool_0: true)).ToList();
 				list7.ForEach((CloseShapeTool closeShapeTool_0) =>
 				{
-					double double_6 = ((int_0 > 1) ? (double_4 - double_5) : 0.0);
+					double double_6 = (int_0 > 1) ? (double_4 - double_5) : 0.0;
 					smethod_0(closeShapeTool_0, new UnitPoint(double_6, double_3 * (double)(int_0 - 1)));
 				});
 				list3.AddRange(list7);

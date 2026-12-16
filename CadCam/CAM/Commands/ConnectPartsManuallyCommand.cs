@@ -539,7 +539,6 @@ public class ConnectPartsManuallyCommand : BaseCommand
 			return null;
 		}
 		LineParameter lineParameter = null;
-		LineParameter lineParameter2 = null;
 		if (list.Any())
 		{
 			Class1943 @class = list.First();
@@ -565,7 +564,7 @@ public class ConnectPartsManuallyCommand : BaseCommand
 			{
 				connectionData2.ShapeData2.EffectiveObject2 = class4.idrawObject_0.CloneDrawingObjectWithSameId();
 			}
-			lineParameter2 = new LineParameter(class4.unitPoint_0, class3.unitPoint_0);
+			LineParameter lineParameter2 = new LineParameter(class4.unitPoint_0, class3.unitPoint_0);
 			LineTool connectionLine = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter) as LineTool;
 			LineTool connectionLine2 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter2) as LineTool;
 			connectionData2.ConnectionLine1 = connectionLine;
@@ -656,8 +655,7 @@ public class ConnectPartsManuallyCommand : BaseCommand
 		}
 		else if (num2 < num3)
 		{
-			List<LineTool> list2 = new List<LineTool>();
-			list2 = method_4(lineTool3, idrawObject_3, idrawObject_2, unitPoint_6, unitPoint_5, LineOffset);
+			List<LineTool> list2 = method_4(lineTool3, idrawObject_3, idrawObject_2, unitPoint_6, unitPoint_5, LineOffset);
 			lineTool3 = list2[0];
 			bool_4 = true;
 		}
@@ -716,10 +714,10 @@ public class ConnectPartsManuallyCommand : BaseCommand
 		LineTool lineTool3 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p3, p4)) as LineTool;
 		lineTool2.RotateShape(num, CornerConnectingPoint);
 		lineTool3.RotateShape(num, CornerConnectingPoint);
-		IDrawObject drawObject = list_1.First();
-		IDrawObject drawObject2 = list_1.Last();
-		IDrawObject drawObject3 = list_2.First();
-		IDrawObject drawObject4 = list_2.Last();
+		list_1.First();
+		list_1.Last();
+		list_2.First();
+		list_2.Last();
 		List<Class1943> list = method_27(lineTool3.LineParam.EndPoint, lineTool3.LineParam.StartPoint, list_3, list_4);
 		if (list != null && list.Any())
 		{
@@ -727,10 +725,12 @@ public class ConnectPartsManuallyCommand : BaseCommand
 			{
 				Class1943 @class = list.First();
 				Class1943 class2 = list.Last();
+				IDrawObject drawObject2;
+				IDrawObject drawObject3;
 				if (num2 > num3)
 				{
-					drawObject4 = class2.idrawObject_0;
-					drawObject = @class.idrawObject_0;
+					IDrawObject drawObject4 = class2.idrawObject_0;
+					IDrawObject drawObject = @class.idrawObject_0;
 					list_2[1] = drawObject4;
 					list_1[0] = drawObject;
 					List<LineTool> list2 = method_4(lineTool3, drawObject4, drawObject, unitPoint_6, unitPoint_5, double_1);
@@ -743,8 +743,7 @@ public class ConnectPartsManuallyCommand : BaseCommand
 					drawObject3 = class2.idrawObject_0;
 					list_2[0] = drawObject3;
 					list_1[1] = drawObject2;
-					List<LineTool> list3 = new List<LineTool>();
-					list3 = method_4(lineTool3, drawObject3, drawObject2, unitPoint_6, unitPoint_5, double_1);
+					List<LineTool> list3 = method_4(lineTool3, drawObject3, drawObject2, unitPoint_6, unitPoint_5, double_1);
 					lineTool3 = list3[0];
 					bool_4 = true;
 				}
@@ -754,8 +753,7 @@ public class ConnectPartsManuallyCommand : BaseCommand
 					drawObject3 = class2.idrawObject_0;
 					list_2[0] = drawObject3;
 					list_1[1] = drawObject2;
-					List<LineTool> list4 = new List<LineTool>();
-					list4 = method_4(lineTool3, drawObject3, drawObject2, unitPoint_6, unitPoint_5, LineOffset);
+					List<LineTool> list4 = method_4(lineTool3, drawObject3, drawObject2, unitPoint_6, unitPoint_5, LineOffset);
 					lineTool3 = list4[0];
 					bool_4 = true;
 				}
@@ -864,10 +862,8 @@ public class ConnectPartsManuallyCommand : BaseCommand
 
 	private void method_11(UnitPoint unitPoint_5, double double_1)
 	{
-		CurveParameter curveParameter = null;
-		LineParameter lineParameter = null;
-		CurveParameter curveParameter2 = null;
-		LineParameter lineParameter2 = null;
+		LineParameter lineParameter;
+		LineParameter lineParameter2;
 		if (PreviousObject is LineTool && NextObject is LineTool)
 		{
 			lineParameter = (NextObject as LineTool).LineParam;
@@ -878,13 +874,13 @@ public class ConnectPartsManuallyCommand : BaseCommand
 		if (PreviousObject is CurveTool && NextObject is LineTool)
 		{
 			lineParameter = (NextObject as LineTool).LineParam;
-			curveParameter2 = (PreviousObject as CurveTool).CurveParam;
+			CurveParameter curveParameter2 = (PreviousObject as CurveTool).CurveParam;
 			LineTool lineTool = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(curveParameter2.ArcCenter, CornerConnectingPoint)) as LineTool;
 			method_12(unitPoint_5, double_1, lineParameter.EndPoint, lineParameter.StartPoint, lineTool.LineParam.EndPoint, lineTool.LineParam.StartPoint, lineParameter.Angle, lineTool.LineParam.Angle);
 		}
 		if (PreviousObject is LineTool && NextObject is CurveTool)
 		{
-			curveParameter = (NextObject as CurveTool).CurveParam;
+			CurveParameter curveParameter = (NextObject as CurveTool).CurveParam;
 			lineParameter2 = (PreviousObject as LineTool).LineParam;
 			LineTool lineTool2 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(curveParameter.ArcCenter, CornerConnectingPoint)) as LineTool;
 			method_12(unitPoint_5, double_1, lineTool2.LineParam.EndPoint, lineTool2.LineParam.StartPoint, lineParameter2.EndPoint, lineParameter2.StartPoint, lineTool2.LineParam.Angle, lineParameter2.Angle);
@@ -898,14 +894,16 @@ public class ConnectPartsManuallyCommand : BaseCommand
 		lineTool.LineParam.Angle = angle;
 		double num = LineHelper.AngleBetweenTwoLines(unitPoint_6, unitPoint_7, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
 		double num2 = LineHelper.AngleBetweenTwoLines(unitPoint_8, unitPoint_9, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
-		double num3 = ConversionHelper.DegressToRadians(-90.0);
-		double num4 = ConversionHelper.DegressToRadians(90.0);
+		ConversionHelper.DegressToRadians(-90.0);
+		ConversionHelper.DegressToRadians(90.0);
 		UnitPoint unitPoint = UnitPoint.Empty;
 		UnitPoint unitPoint2 = UnitPoint.Empty;
 		UnitPoint unitPoint3 = UnitPoint.Empty;
 		UnitPoint unitPoint4 = UnitPoint.Empty;
 		double double_4 = PointHelper.Distance(CornerConnectingPoint, unitPoint_5);
 		UnitPoint unitPoint5 = HitUtil.LineEndpointFloating(CornerConnectingPoint, ConversionHelper.DegressToRadians(0.0), double_4, bool_0: false);
+		double num3;
+		double num4;
 		if (num > num2)
 		{
 			num3 = ConversionHelper.DegressToRadians(double_3);
@@ -1053,8 +1051,6 @@ public class ConnectPartsManuallyCommand : BaseCommand
 	{
 		UnitPoint empty = UnitPoint.Empty;
 		UnitPoint empty2 = UnitPoint.Empty;
-		CurveParameter curveParameter = null;
-		LineParameter lineParameter = null;
 		if (lineTool_5 != null && curveTool_0 != null)
 		{
 			if (IntersectionHelper.CurveLineIntersection(curveTool_0, lineTool_5, ref empty, ref empty2, bool_0: false) == 0)
@@ -1062,8 +1058,8 @@ public class ConnectPartsManuallyCommand : BaseCommand
 				return UnitPoint.Null;
 			}
 			UnitPoint result = empty;
-			curveParameter = curveTool_0.CurveParam;
-			lineParameter = lineTool_5.LineParam;
+			CurveParameter curveParameter = curveTool_0.CurveParam;
+			LineParameter lineParameter = lineTool_5.LineParam;
 			if (bool_4)
 			{
 				curveParameter.StartPoint = empty;
@@ -1078,8 +1074,6 @@ public class ConnectPartsManuallyCommand : BaseCommand
 	{
 		UnitPoint empty = UnitPoint.Empty;
 		UnitPoint empty2 = UnitPoint.Empty;
-		CurveParameter curveParameter = null;
-		LineParameter lineParameter = null;
 		if (curveTool_0 != null && lineTool_5 != null)
 		{
 			if (IntersectionHelper.CurveLineIntersection(curveTool_0, lineTool_5, ref empty, ref empty2, bool_0: false) == 0)
@@ -1087,8 +1081,8 @@ public class ConnectPartsManuallyCommand : BaseCommand
 				return UnitPoint.Null;
 			}
 			UnitPoint result = empty;
-			curveParameter = curveTool_0.CurveParam;
-			lineParameter = lineTool_5.LineParam;
+			CurveParameter curveParameter = curveTool_0.CurveParam;
+			LineParameter lineParameter = lineTool_5.LineParam;
 			if (bool_4)
 			{
 				curveParameter.EndPoint = empty;
@@ -1126,8 +1120,8 @@ public class ConnectPartsManuallyCommand : BaseCommand
 	{
 		UnitPoint empty = UnitPoint.Empty;
 		UnitPoint empty2 = UnitPoint.Empty;
-		CurveParameter curveParameter = null;
-		LineParameter lineParameter = null;
+		CurveParameter curveParameter;
+		LineParameter lineParameter;
 		if (PreviousObject is CurveTool && NextObject is LineTool)
 		{
 			CurveTool curveTool = PreviousObject as CurveTool;
@@ -1193,7 +1187,7 @@ public class ConnectPartsManuallyCommand : BaseCommand
 		{
 			return int_1;
 		}
-		int num = ((int_1 == 0) ? (drawingObjects.Count - 1) : (int_1 - 1));
+		int num = (int_1 == 0) ? (drawingObjects.Count - 1) : (int_1 - 1);
 		UnitPoint startPoint = ShapeHelper.GetStartPoint(idrawObject_);
 		UnitPoint endPoint = ShapeHelper.GetEndPoint(idrawObject_);
 		double num2 = PointHelper.Distance(startPoint, unitPoint_5);
@@ -1275,7 +1269,7 @@ public class ConnectPartsManuallyCommand : BaseCommand
 				list2 = EllipseHelper.ConvertEllipseToLines(list2[0] as EllipseTool).Cast<IDrawObject>().ToList();
 				if (list2.Any())
 				{
-					list2 = (connectingResult2.OuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(list2, CommonEnums.eArc3PDirection.kCW, bool_0: true));
+					list2 = connectingResult2.OuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(list2, CommonEnums.eArc3PDirection.kCW, bool_0: true);
 					closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
 					closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list2);
 					int num2 = ShapeFinder.smethod_8(closeShapeTool, unitPoint_5, num);
@@ -2199,8 +2193,8 @@ public class ConnectPartsManuallyCommand : BaseCommand
 		List<IDrawObject> list = new List<IDrawObject>();
 		list.Add(lineTool2);
 		list.Add(lineTool3);
-		IDrawObject drawObject = list_1.First();
-		IDrawObject drawObject2 = list_1.Last();
+		list_1.First();
+		list_1.Last();
 		Class1943 @class = method_28(lineTool2, list_4, unitPoint_5);
 		if (@class == null)
 		{
@@ -2216,11 +2210,12 @@ public class ConnectPartsManuallyCommand : BaseCommand
 				Class1943 class3 = list2.First();
 				Class1943 class4 = list2.Last();
 				list = new List<IDrawObject>();
+				IDrawObject drawObject2;
 				if (num2 > num3)
 				{
 					list_2.Add(class2.idrawObject_0);
 					list_2.Add(class4.idrawObject_0);
-					drawObject = class3.idrawObject_0;
+					IDrawObject drawObject = class3.idrawObject_0;
 					list_1[0] = drawObject;
 					List<LineTool> list3 = method_4(lineTool3, list_2.Last(), drawObject, unitPoint_6, unitPoint_5, LineOffset);
 					lineTool3 = list3[0];
@@ -2232,8 +2227,7 @@ public class ConnectPartsManuallyCommand : BaseCommand
 					list_2.Add(class2.idrawObject_0);
 					list_2.Add(class4.idrawObject_0);
 					list_1[1] = drawObject2;
-					List<LineTool> list4 = new List<LineTool>();
-					list4 = method_4(lineTool3, list_2.Last(), drawObject2, unitPoint_6, unitPoint_5, LineOffset);
+					List<LineTool> list4 = method_4(lineTool3, list_2.Last(), drawObject2, unitPoint_6, unitPoint_5, LineOffset);
 					lineTool3 = list4[0];
 					bool_4 = true;
 				}
@@ -2243,8 +2237,7 @@ public class ConnectPartsManuallyCommand : BaseCommand
 					list_2.Add(class2.idrawObject_0);
 					list_2.Add(class4.idrawObject_0);
 					list_1[1] = drawObject2;
-					List<LineTool> list5 = new List<LineTool>();
-					list5 = method_4(lineTool3, list_2.First(), drawObject2, unitPoint_6, unitPoint_5, LineOffset);
+					List<LineTool> list5 = method_4(lineTool3, list_2.First(), drawObject2, unitPoint_6, unitPoint_5, LineOffset);
 					lineTool3 = list5[0];
 					bool_4 = true;
 				}
@@ -2706,7 +2699,7 @@ public class ConnectPartsManuallyCommand : BaseCommand
 	{
 		IDrawObject drawObject = list_1.First();
 		IDrawObject drawObject2 = list_1.Last();
-		UnitPoint empty = UnitPoint.Empty;
+		UnitPoint empty;
 		if (drawObject is LineTool && drawObject2 is LineTool)
 		{
 			empty = method_14(drawObject as LineTool, drawObject2 as LineTool, bool_4: false);

@@ -117,7 +117,7 @@ public class ManualLoopCommand : BaseCommand
 		}
 		CloseShapeTool closeShapeTool_ = class2.CloseShapeTool_0;
 		CloseShapeTool closeShapeTool = null;
-		closeShapeTool = ((@class.BevelCuttingType_0 != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool_0: true) : ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_, bool_0: true));
+		closeShapeTool = (@class.BevelCuttingType_0 != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool_0: true) : ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_, bool_0: true);
 		List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
 		CloseShapeTool topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
 		CloseShapeTool bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
@@ -212,7 +212,7 @@ public class ManualLoopCommand : BaseCommand
 					return;
 				}
 				CloseShapeTool closeShapeTool2 = null;
-				closeShapeTool2 = ((@class.BevelCuttingType_0 != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool_0: true) : ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool_0: true));
+				closeShapeTool2 = (@class.BevelCuttingType_0 != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool_0: true) : ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool_0: true);
 				List<IDrawObject> drawingObjects = closeShapeTool2.CloseShapeParam.DrawingObjects;
 				CloseShapeTool topBevelCloseShape = closeShapeTool2.TopBevelCloseShape;
 				CloseShapeTool bottomBevelCloseShape = closeShapeTool2.BottomBevelCloseShape;
@@ -271,8 +271,9 @@ public class ManualLoopCommand : BaseCommand
 		{
 			return false;
 		}
-		BevelCuttingType bevelCuttingType = BevelCuttingType.Side;
+
 		bool flag = false;
+		BevelCuttingType bevelCuttingType;
 		if (!(selectedLeadPoint_0.LeadPoint is BevelCloseShapeLeadPoint) && !(selectedLeadPoint_0.LeadPoint is LastCutCloseShapeLeadPoint) && !(selectedLeadPoint_0.LeadPoint is MicroJointCloseShapeLeadPoint) && !(selectedLeadPoint_0.LeadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint) && !(selectedLeadPoint_0.LeadPoint is AutoOrderedCommonCutCloseShapeLeadPoint))
 		{
 			bevelCuttingType = selectedLeadPoint_0.LeadPoint.Type;
@@ -326,7 +327,7 @@ public class ManualLoopCommand : BaseCommand
 		{
 			return int_0;
 		}
-		int num = ((int_0 == 0) ? (drawingObjects.Count - 1) : (int_0 - 1));
+		int num = (int_0 == 0) ? (drawingObjects.Count - 1) : (int_0 - 1);
 		UnitPoint startPoint = ShapeHelper.GetStartPoint(idrawObject_);
 		UnitPoint endPoint = ShapeHelper.GetEndPoint(idrawObject_);
 		double num2 = PointHelper.Distance(startPoint, unitPoint_1);

@@ -230,14 +230,14 @@ public partial class AddPart : Window
 	private void method_1(object sender, NotifyCollectionChangedEventArgs e)
 	{
 		AddPartDataGrid addPartDataGrid_0 = null;
-		double double_0 = ((OptionDialog == null) ? CurrentConfiguration.DistanceBetweenShapes : OptionDialog.DistanceBwShapes);
-		double num = ((OptionDialog == null) ? CurrentConfiguration.CuttingOffset : OptionDialog.CuttingOffset);
-		double num2 = ((OptionDialog == null) ? CurrentConfiguration.SheetTopMargin : OptionDialog.SheetTopMargin);
-		double num3 = ((OptionDialog == null) ? CurrentConfiguration.SheetBottomMargin : OptionDialog.SheetBottomMargin);
-		double num4 = ((OptionDialog == null) ? CurrentConfiguration.SheetLeftMargin : OptionDialog.SheetLeftMargin);
-		double num5 = ((OptionDialog == null) ? CurrentConfiguration.SheetRightMargin : OptionDialog.SheetRightMargin);
-		double double_1 = ((OptionDialog == null) ? (CurrentConfiguration.SheetHeight - num2 - num3 - num) : (OptionDialog.SheetHeight - num2 - num3 - num));
-		double double_2 = ((OptionDialog == null) ? (CurrentConfiguration.SheetWidth - num4 - num5 - num) : (OptionDialog.SheetWidth - num4 - num5 - num));
+		double double_0 = (OptionDialog == null) ? CurrentConfiguration.DistanceBetweenShapes : OptionDialog.DistanceBwShapes;
+		double num = (OptionDialog == null) ? CurrentConfiguration.CuttingOffset : OptionDialog.CuttingOffset;
+		double num2 = (OptionDialog == null) ? CurrentConfiguration.SheetTopMargin : OptionDialog.SheetTopMargin;
+		double num3 = (OptionDialog == null) ? CurrentConfiguration.SheetBottomMargin : OptionDialog.SheetBottomMargin;
+		double num4 = (OptionDialog == null) ? CurrentConfiguration.SheetLeftMargin : OptionDialog.SheetLeftMargin;
+		double num5 = (OptionDialog == null) ? CurrentConfiguration.SheetRightMargin : OptionDialog.SheetRightMargin;
+		double double_1 = (OptionDialog == null) ? (CurrentConfiguration.SheetHeight - num2 - num3 - num) : (OptionDialog.SheetHeight - num2 - num3 - num);
+		double double_2 = (OptionDialog == null) ? (CurrentConfiguration.SheetWidth - num4 - num5 - num) : (OptionDialog.SheetWidth - num4 - num5 - num);
 		Task.Factory.StartNew(() =>
 		{
 			new DateTimeOffset(DateTime.Now);
@@ -316,14 +316,14 @@ public partial class AddPart : Window
 
 	private void method_2(bool bool_9)
 	{
-		double double_0 = ((OptionDialog == null) ? CurrentConfiguration.DistanceBetweenShapes : OptionDialog.DistanceBwShapes);
-		double double_1 = ((OptionDialog == null) ? CurrentConfiguration.CuttingOffset : OptionDialog.CuttingOffset);
-		double num = ((OptionDialog == null) ? CurrentConfiguration.SheetTopMargin : OptionDialog.SheetTopMargin);
-		double num2 = ((OptionDialog == null) ? CurrentConfiguration.SheetBottomMargin : OptionDialog.SheetBottomMargin);
-		double num3 = ((OptionDialog == null) ? CurrentConfiguration.SheetLeftMargin : OptionDialog.SheetLeftMargin);
-		double num4 = ((OptionDialog == null) ? CurrentConfiguration.SheetRightMargin : OptionDialog.SheetRightMargin);
-		double double_2 = ((OptionDialog == null) ? (CurrentConfiguration.SheetHeight - num - num2 - double_1) : (OptionDialog.SheetHeight - num - num2 - double_1));
-		double double_3 = ((OptionDialog == null) ? (CurrentConfiguration.SheetWidth - num3 - num4 - double_1) : (OptionDialog.SheetWidth - num3 - num4 - double_1));
+		double double_0 = (OptionDialog == null) ? CurrentConfiguration.DistanceBetweenShapes : OptionDialog.DistanceBwShapes;
+		double double_1 = (OptionDialog == null) ? CurrentConfiguration.CuttingOffset : OptionDialog.CuttingOffset;
+		double num = (OptionDialog == null) ? CurrentConfiguration.SheetTopMargin : OptionDialog.SheetTopMargin;
+		double num2 = (OptionDialog == null) ? CurrentConfiguration.SheetBottomMargin : OptionDialog.SheetBottomMargin;
+		double num3 = (OptionDialog == null) ? CurrentConfiguration.SheetLeftMargin : OptionDialog.SheetLeftMargin;
+		double num4 = (OptionDialog == null) ? CurrentConfiguration.SheetRightMargin : OptionDialog.SheetRightMargin;
+		double double_2 = (OptionDialog == null) ? (CurrentConfiguration.SheetHeight - num - num2 - double_1) : (OptionDialog.SheetHeight - num - num2 - double_1);
+		double double_3 = (OptionDialog == null) ? (CurrentConfiguration.SheetWidth - num3 - num4 - double_1) : (OptionDialog.SheetWidth - num3 - num4 - double_1);
 		Task.Factory.StartNew(() =>
 		{
 			lock (stopwatch_0)
@@ -924,7 +924,7 @@ public partial class AddPart : Window
 				string text = Path.Combine(tmpStandardPartDirectory, Path.GetFileName(item.ShapeFilePath));
 				File.Copy(item.ShapeFilePath, text, overwrite: true);
 				item.ShapeFilePath = text;
-				int result = -1;
+				int result;
 				if (int.TryParse(Path.GetFileNameWithoutExtension(item.ShapeFilePath), out result))
 				{
 					list.Add(result);
@@ -1502,7 +1502,7 @@ public partial class AddPart : Window
 			string empty = string.Empty;
 			if (ApplicationInfo.IsPipeCAM())
 			{
-				empty = ((!(Path.GetExtension(text).ToLowerInvariant() == ".pipe".ToLowerInvariant())) ? "#000000" : camshapeTool_0.DrawingFillColor);
+				empty = (!(Path.GetExtension(text).ToLowerInvariant() == ".pipe".ToLowerInvariant())) ? "#000000" : camshapeTool_0.DrawingFillColor;
 			}
 			else
 			{
@@ -1517,7 +1517,7 @@ public partial class AddPart : Window
 				Height = size.Height.Round(2),
 				Width = size.Width.Round(2),
 				DrawingFillColor = empty,
-				Notes = (extraInfo_0 ?? new ExtraInfo())
+				Notes = extraInfo_0 ?? new ExtraInfo()
 			};
 			addPartDataGrid_0.OffsetDrawingShapes.Add(camshapeTool_1);
 			camshapeTool_0.DrawingFillColor = addPartDataGrid_0.DrawingFillColor;
@@ -1904,8 +1904,7 @@ public partial class AddPart : Window
 
 	private static List<IDrawObject> smethod_4(List<IDrawObject> list_2)
 	{
-		List<IDrawObject> list = null;
-		list = ErrorDisplayCommand.CorrectObjectsForCloseshape(list_2, 0.001);
+		List<IDrawObject> list = ErrorDisplayCommand.CorrectObjectsForCloseshape(list_2, 0.001);
 		if (list != null && list.Count > 0)
 		{
 			return list;

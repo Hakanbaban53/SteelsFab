@@ -40,7 +40,6 @@ internal sealed class Class2613<_003CUniqueID_003Ej__TPar>
 	[DebuggerHidden]
 	public override int GetHashCode()
 	{
-		int num = 867874756;
 		return -1610644892 + EqualityComparer<_003CUniqueID_003Ej__TPar>.Default.GetHashCode(gparam_0);
 	}
 }

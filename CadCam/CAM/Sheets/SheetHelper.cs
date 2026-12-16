@@ -515,7 +515,7 @@ public class SheetHelper
 	public static string TakeSheetBackup(CommonCanvas wpfcommonCanvas_0, string string_0)
 	{
 		string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(GetFileName());
-		string empty = string.Empty;
+		string empty;
 		do
 		{
 			string fileNameWithoutExtension2 = Path.GetFileNameWithoutExtension(string_0);

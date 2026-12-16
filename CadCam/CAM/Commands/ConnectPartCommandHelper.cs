@@ -106,7 +106,7 @@ public class ConnectPartCommandHelper
 		}
 		set
 		{
-			double_0 = ((value <= 0.0) ? Configuration.GetConfiguration().ConnectPartOffset : value);
+			double_0 = (value <= 0.0) ? Configuration.GetConfiguration().ConnectPartOffset : value;
 		}
 	}
 
@@ -675,12 +675,12 @@ public class ConnectPartCommandHelper
 				}
 				if (!flag && !flag2)
 				{
-					list = (list3.Any() ? list3 : list2);
+					list = list3.Any() ? list3 : list2;
 				}
 			}
 			else
 			{
-				list = (list3.Any() ? list3 : list2);
+				list = list3.Any() ? list3 : list2;
 			}
 			if (!ShapeHelper.IsObjectsConnected(idrawObject_0, idrawObject_1))
 			{
@@ -748,12 +748,10 @@ public class ConnectPartCommandHelper
 	public static Tuple<List<IDrawObject>, List<IDrawObject>> UpdateEffectiveObjects(List<IDrawObject> list_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, LineTool lineTool_0, LineTool lineTool_1, double double_1, List<IDrawObject> list_1, List<IDrawObject> list_2, out UnitPoint unitPoint_0, out UnitPoint unitPoint_1, ref ConnectionData connectionData_0)
 	{
 		List<IDrawObject> list = list_0.ToList();
-		List<IDrawObject> list2 = new List<IDrawObject>();
-		List<IDrawObject> list3 = new List<IDrawObject>();
 		List<IDrawObject> list_3 = UpdateShapeV4(list, idrawObject_0, lineTool_0, lineTool_1, double_1, out unitPoint_0);
 		Tuple<List<IDrawObject>, List<IDrawObject>> updatedShape = GetUpdatedShape(list_3, list_1, list_2, list, idrawObject_0);
-		list2 = updatedShape.Item1;
-		list3 = updatedShape.Item2;
+		List<IDrawObject> list2 = updatedShape.Item1;
+		List<IDrawObject> list3 = updatedShape.Item2;
 		list_3 = UpdateShapeV4(list, idrawObject_1, lineTool_0, lineTool_1, double_1, out unitPoint_1);
 		Tuple<List<IDrawObject>, List<IDrawObject>> updatedShape2 = GetUpdatedShape(list_3, list_1, list_2, list, idrawObject_1);
 		List<IDrawObject> item = updatedShape2.Item1;
@@ -777,9 +775,9 @@ public class ConnectPartCommandHelper
 			{
 				list.AddRange(list_1);
 				IDrawObject drawObject3 = list_1.First();
-				IDrawObject idrawObject_1 = ((list_1.Count == 1) ? drawObject3 : list_1.Last());
-				bool flag = false;
+				IDrawObject idrawObject_1 = (list_1.Count == 1) ? drawObject3 : list_1.Last();
 				bool flag2 = false;
+				bool flag;
 				if (!(flag = ShapeHelper.IsObjectsConnected(drawObject, drawObject3)))
 				{
 					flag = ShapeHelper.IsObjectsConnected(drawObject, idrawObject_1);
@@ -801,9 +799,9 @@ public class ConnectPartCommandHelper
 			{
 				list2.AddRange(list_2);
 				IDrawObject drawObject3 = list_2.First();
-				IDrawObject idrawObject_1 = ((list_2.Count == 1) ? drawObject3 : list_2.Last());
-				bool flag3 = false;
+				IDrawObject idrawObject_1 = (list_2.Count == 1) ? drawObject3 : list_2.Last();
 				bool flag4 = false;
+				bool flag3;
 				if (!(flag3 = ShapeHelper.IsObjectsConnected(drawObject, drawObject3)))
 				{
 					flag3 = ShapeHelper.IsObjectsConnected(drawObject, idrawObject_1);
@@ -1122,12 +1120,10 @@ public class ConnectPartCommandHelper
 	private static List<IDrawObject> smethod_4(CircleTool circleTool_0, LineTool lineTool_0, LineTool lineTool_1, double double_1)
 	{
 		CircleTool circleTool = circleTool_0.Clone() as CircleTool;
-		UnitPoint empty = UnitPoint.Empty;
-		UnitPoint empty2 = UnitPoint.Empty;
 		UnitPoint centerPoint = circleTool.CircleParam.CenterPoint;
 		double radius = circleTool.CircleParam.Radius;
-		empty = ((!CircleHelper.IsPointInCircle(centerPoint, radius, lineTool_0.LineParam.StartPoint, double_1)) ? lineTool_0.LineParam.EndPoint : lineTool_0.LineParam.StartPoint);
-		empty2 = ((!CircleHelper.IsPointInCircle(centerPoint, radius, lineTool_1.LineParam.StartPoint, double_1)) ? lineTool_1.LineParam.EndPoint : lineTool_1.LineParam.StartPoint);
+		UnitPoint empty = !CircleHelper.IsPointInCircle(centerPoint, radius, lineTool_0.LineParam.StartPoint, double_1) ? lineTool_0.LineParam.EndPoint : lineTool_0.LineParam.StartPoint;
+		UnitPoint empty2 = !CircleHelper.IsPointInCircle(centerPoint, radius, lineTool_1.LineParam.StartPoint, double_1) ? lineTool_1.LineParam.EndPoint : lineTool_1.LineParam.StartPoint;
 		CurveParameter curveParameter = new CurveParameter(centerPoint, radius, empty, empty2, CommonEnums.eArc3PDirection.kCCW);
 		CurveParameter curveParameter2 = new CurveParameter(centerPoint, radius, empty, empty2, CommonEnums.eArc3PDirection.kCW);
 		double curveLenght = ArcHelper.GetCurveLenght(curveParameter);
@@ -1144,10 +1140,8 @@ public class ConnectPartCommandHelper
 	private static List<IDrawObject> smethod_5(CurveTool curveTool_0, LineTool lineTool_0, LineTool lineTool_1, double double_1)
 	{
 		CurveTool curveTool = curveTool_0.Clone() as CurveTool;
-		UnitPoint empty = UnitPoint.Empty;
-		UnitPoint empty2 = UnitPoint.Empty;
-		empty = ((!ArcHelper.IsPointOnCurve(curveTool.CurveParam, lineTool_0.LineParam.StartPoint, double_1)) ? lineTool_0.LineParam.EndPoint : lineTool_0.LineParam.StartPoint);
-		empty2 = ((!ArcHelper.IsPointOnCurve(curveTool.CurveParam, lineTool_1.LineParam.StartPoint, double_1)) ? lineTool_1.LineParam.EndPoint : lineTool_1.LineParam.StartPoint);
+		UnitPoint empty = !ArcHelper.IsPointOnCurve(curveTool.CurveParam, lineTool_0.LineParam.StartPoint, double_1) ? lineTool_0.LineParam.EndPoint : lineTool_0.LineParam.StartPoint;
+		UnitPoint empty2 = !ArcHelper.IsPointOnCurve(curveTool.CurveParam, lineTool_1.LineParam.StartPoint, double_1) ? lineTool_1.LineParam.EndPoint : lineTool_1.LineParam.StartPoint;
 		UnitPoint centerPoint = curveTool.CurveParam.CenterPoint;
 		double radius = curveTool.CurveParam.Radius;
 		CurveParameter curveParameter = new CurveParameter(centerPoint, radius, curveTool.CurveParam.StartPoint, empty, curveTool.CurveParam.Direction);
@@ -1174,9 +1168,10 @@ public class ConnectPartCommandHelper
 		CurveParameter curveParameter2 = null;
 		UnitPoint centerPoint = curveTool.CurveParam.CenterPoint;
 		double radius = curveTool.CurveParam.Radius;
-		double num = LineHelper.LineAngle(centerPoint, empty);
+		LineHelper.LineAngle(centerPoint, empty);
 		double startAngle = curveTool.CurveParam.StartAngle;
 		double endAngle = curveTool.CurveParam.EndAngle;
+		double num;
 		if (ArcHelper.IsPointOnCurve(curveTool.CurveParam, lineTool_0.LineParam.StartPoint, double_1))
 		{
 			empty = lineTool_0.LineParam.StartPoint;
@@ -1270,8 +1265,8 @@ public class ConnectPartCommandHelper
 		double num = LineHelper.LineAngle(centerPoint, unitPoint_1);
 		double startAngle = curveTool.CurveParam.StartAngle;
 		double endAngle = curveTool.CurveParam.EndAngle;
-		CurveParameter curveParameter = new CurveParameter(centerPoint, radius, startAngle % 360.0, num);
-		curveParameter = ((!bool_0) ? new CurveParameter(centerPoint, radius, startAngle % 360.0, num) : new CurveParameter(centerPoint, radius, num, endAngle % 360.0));
+		new CurveParameter(centerPoint, radius, startAngle % 360.0, num);
+		CurveParameter curveParameter = !bool_0 ? new CurveParameter(centerPoint, radius, startAngle % 360.0, num) : new CurveParameter(centerPoint, radius, num, endAngle % 360.0);
 		if (curveParameter.Direction != curveTool.CurveParam.Direction)
 		{
 			curveParameter.SwapDirection();
@@ -1285,10 +1280,8 @@ public class ConnectPartCommandHelper
 	private static List<IDrawObject> smethod_8(ArcTool arcTool_0, LineTool lineTool_0, LineTool lineTool_1, double double_1)
 	{
 		ArcTool arcTool = arcTool_0.Clone() as ArcTool;
-		UnitPoint empty = UnitPoint.Empty;
-		UnitPoint empty2 = UnitPoint.Empty;
-		empty = ((!ArcHelper.IsPointOnArc(arcTool.ArcParam, lineTool_0.LineParam.StartPoint, double_1)) ? lineTool_0.LineParam.EndPoint : lineTool_0.LineParam.StartPoint);
-		empty2 = ((!ArcHelper.IsPointOnArc(arcTool.ArcParam, lineTool_1.LineParam.StartPoint, double_1)) ? lineTool_1.LineParam.EndPoint : lineTool_1.LineParam.StartPoint);
+		UnitPoint empty = !ArcHelper.IsPointOnArc(arcTool.ArcParam, lineTool_0.LineParam.StartPoint, double_1) ? lineTool_0.LineParam.EndPoint : lineTool_0.LineParam.StartPoint;
+		UnitPoint empty2 = !ArcHelper.IsPointOnArc(arcTool.ArcParam, lineTool_1.LineParam.StartPoint, double_1) ? lineTool_1.LineParam.EndPoint : lineTool_1.LineParam.StartPoint;
 		UnitPoint centerPoint = arcTool.ArcParam.CenterPoint;
 		double radius = arcTool.ArcParam.Radius;
 		double num = LineHelper.LineAngle(centerPoint, empty);
@@ -1301,11 +1294,9 @@ public class ConnectPartCommandHelper
 		}
 		if (num2 > endAngle)
 		{
-			endAngle += 360.0;
 		}
 		else if (startAngle > endAngle && arcTool.ArcParam.Direction == CommonEnums.eArc3PDirection.kCCW)
 		{
-			endAngle += 360.0;
 		}
 		if (num2 < startAngle)
 		{
@@ -1392,7 +1383,6 @@ public class ConnectPartCommandHelper
 		}
 		if (num < startAngle % 360.0)
 		{
-			num += 360.0;
 		}
 		if (arcParameter.Direction != arcTool.ArcParam.Direction)
 		{
@@ -1451,14 +1441,13 @@ public class ConnectPartCommandHelper
 		}
 		if (num2 < startAngle)
 		{
-			num2 += 360.0;
 		}
 		ArcParameter arcParameter = new ArcParameter(centerPoint, radius, startAngle % 360.0, num);
 		if (arcParameter.Direction != arcTool.ArcParam.Direction)
 		{
 			arcParameter.SwapDirection();
 		}
-		arcParameter = ((!bool_0) ? new ArcParameter(centerPoint, radius, startAngle % 360.0, num) : new ArcParameter(centerPoint, radius, num, endAngle % 360.0));
+		arcParameter = (!bool_0) ? new ArcParameter(centerPoint, radius, startAngle % 360.0, num) : new ArcParameter(centerPoint, radius, num, endAngle % 360.0);
 		List<IDrawObject> list = new List<IDrawObject>();
 		IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, arcParameter);
 		list.Add(item);
@@ -1468,10 +1457,8 @@ public class ConnectPartCommandHelper
 	private static List<IDrawObject> smethod_11(LineTool lineTool_0, LineTool lineTool_1, LineTool lineTool_2, double double_1)
 	{
 		LineTool lineTool = lineTool_0.Clone() as LineTool;
-		UnitPoint empty = UnitPoint.Empty;
-		UnitPoint empty2 = UnitPoint.Empty;
-		empty = ((!LineHelper.IsFloatingPointInLine(lineTool.LineParam, lineTool_1.LineParam.StartPoint, double_1)) ? lineTool_1.LineParam.EndPoint : lineTool_1.LineParam.StartPoint);
-		empty2 = ((!LineHelper.IsFloatingPointInLine(lineTool.LineParam, lineTool_2.LineParam.StartPoint, double_1)) ? lineTool_2.LineParam.EndPoint : lineTool_2.LineParam.StartPoint);
+		UnitPoint empty = !LineHelper.IsFloatingPointInLine(lineTool.LineParam, lineTool_1.LineParam.StartPoint, double_1) ? lineTool_1.LineParam.EndPoint : lineTool_1.LineParam.StartPoint;
+		UnitPoint empty2 = !LineHelper.IsFloatingPointInLine(lineTool.LineParam, lineTool_2.LineParam.StartPoint, double_1) ? lineTool_2.LineParam.EndPoint : lineTool_2.LineParam.StartPoint;
 		LineParameter lineParameter = new LineParameter(lineTool.LineParam.StartPoint, empty);
 		LineParameter lineParameter2 = new LineParameter(empty2, lineTool.LineParam.EndPoint);
 		if (LineHelper.IsFloatingPointInLine(lineParameter, empty2, double_1))
@@ -1490,10 +1477,8 @@ public class ConnectPartCommandHelper
 	private static List<IDrawObject> smethod_12(LineTool lineTool_0, LineTool lineTool_1, LineTool lineTool_2, double double_1, ref ConnectionData connectionData_0)
 	{
 		LineTool lineTool = lineTool_0.Clone() as LineTool;
-		UnitPoint empty = UnitPoint.Empty;
-		UnitPoint empty2 = UnitPoint.Empty;
-		empty = ((!LineHelper.IsFloatingPointInLine(lineTool.LineParam, lineTool_1.LineParam.StartPoint, double_1)) ? lineTool_1.LineParam.EndPoint : lineTool_1.LineParam.StartPoint);
-		empty2 = ((!LineHelper.IsFloatingPointInLine(lineTool.LineParam, lineTool_2.LineParam.StartPoint, double_1)) ? lineTool_2.LineParam.EndPoint : lineTool_2.LineParam.StartPoint);
+		UnitPoint empty = !LineHelper.IsFloatingPointInLine(lineTool.LineParam, lineTool_1.LineParam.StartPoint, double_1) ? lineTool_1.LineParam.EndPoint : lineTool_1.LineParam.StartPoint;
+		UnitPoint empty2 = !LineHelper.IsFloatingPointInLine(lineTool.LineParam, lineTool_2.LineParam.StartPoint, double_1) ? lineTool_2.LineParam.EndPoint : lineTool_2.LineParam.StartPoint;
 		LineParameter lineParameter = new LineParameter(lineTool.LineParam.StartPoint, empty);
 		LineParameter lineParameter2 = new LineParameter(empty2, lineTool.LineParam.EndPoint);
 		if (LineHelper.IsFloatingPointInLine(lineParameter, empty2, double_1))
@@ -1512,10 +1497,10 @@ public class ConnectPartCommandHelper
 	private static List<IDrawObject> smethod_15(LineTool lineTool_0, LineTool lineTool_1, LineTool lineTool_2, double double_1, out UnitPoint unitPoint_0)
 	{
 		LineTool lineTool = lineTool_0.Clone() as LineTool;
-		UnitPoint empty = UnitPoint.Empty;
 		unitPoint_0 = UnitPoint.Null;
 		LineParameter shapeParam = null;
 		LineParameter lineParameter = null;
+		UnitPoint empty;
 		if (LineHelper.IsFloatingPointInLine(lineTool.LineParam, lineTool_1.LineParam.StartPoint, double_1))
 		{
 			empty = lineTool_1.LineParam.StartPoint;
@@ -1558,9 +1543,9 @@ public class ConnectPartCommandHelper
 	private static List<IDrawObject> smethod_16(LineTool lineTool_0, LineTool lineTool_1, LineTool lineTool_2, double double_1, out UnitPoint unitPoint_0, bool bool_0)
 	{
 		LineTool lineTool = lineTool_0.Clone() as LineTool;
-		UnitPoint empty = UnitPoint.Empty;
 		unitPoint_0 = UnitPoint.Null;
 		LineParameter lineParameter = null;
+		UnitPoint empty;
 		if (LineHelper.IsFloatingPointInLine(lineTool.LineParam, lineTool_2.LineParam.StartPoint, double_1))
 		{
 			empty = lineTool_2.LineParam.StartPoint;
@@ -2355,8 +2340,10 @@ public class ConnectPartCommandHelper
 		{
 			LineTool lineTool = idrawObject_0 as LineTool;
 			LineTool lineTool2 = idrawObject_1 as LineTool;
-			UnitPoint startPoint = ShapeHelper.GetStartPoint(idrawObject_0);
-			UnitPoint endPoint = ShapeHelper.GetEndPoint(idrawObject_1);
+			ShapeHelper.GetStartPoint(idrawObject_0);
+			ShapeHelper.GetEndPoint(idrawObject_1);
+			UnitPoint startPoint;
+			UnitPoint endPoint;
 			if (LineHelper.LineAngle(lineTool.LineParam.StartPoint, lineTool2.LineParam.StartPoint).Round() == lineTool.LineParam.Angle.Round())
 			{
 				startPoint = lineTool.LineParam.StartPoint;
@@ -2381,7 +2368,7 @@ public class ConnectPartCommandHelper
 			CurveTool curveTool2 = idrawObject_1 as CurveTool;
 			double radius = curveTool.CurveParam.Radius;
 			UnitPoint centerPoint = curveTool.CurveParam.CenterPoint;
-			int num = -1;
+			int num;
 			if (idrawObject_0 == idrawObject_1)
 			{
 				CircleTool circle = CircleTool.GetCircle(new CircleParameter(centerPoint, radius));
@@ -2424,7 +2411,7 @@ public class ConnectPartCommandHelper
 			UnitPoint unitPoint = new UnitPoint(double_, double_2);
 			UnitPoint unitPoint2 = new UnitPoint(double_3, double_4);
 			UnitPoint startPoint2 = ShapeHelper.GetStartPoint(idrawObject_1);
-			UnitPoint unitPoint3 = ((PointHelper.Distance(startPoint2, unitPoint) < PointHelper.Distance(startPoint2, unitPoint2)) ? unitPoint : unitPoint2);
+			UnitPoint unitPoint3 = (PointHelper.Distance(startPoint2, unitPoint) < PointHelper.Distance(startPoint2, unitPoint2)) ? unitPoint : unitPoint2;
 			if (idrawObject_0 is LineTool && idrawObject_1 is CurveTool)
 			{
 				lineTool3.LineParam.EndPoint = unitPoint3;
@@ -2641,7 +2628,7 @@ public class ConnectPartCommandHelper
 			UnitPoint unitPoint = new UnitPoint(double_, double_2);
 			UnitPoint unitPoint2 = new UnitPoint(double_3, double_4);
 			UnitPoint startPoint2 = ShapeHelper.GetStartPoint(idrawObject_1);
-			UnitPoint unitPoint3 = ((PointHelper.Distance(startPoint2, unitPoint) < PointHelper.Distance(startPoint2, unitPoint2)) ? unitPoint : unitPoint2);
+			UnitPoint unitPoint3 = (PointHelper.Distance(startPoint2, unitPoint) < PointHelper.Distance(startPoint2, unitPoint2)) ? unitPoint : unitPoint2;
 			if (idrawObject_0 is LineTool && idrawObject_1 is CurveTool)
 			{
 				LineParameter lineParameter_2 = new LineParameter(lineTool.LineParam.EndPoint, unitPoint3);
@@ -2671,7 +2658,7 @@ public class ConnectPartCommandHelper
 
 	public static void UpdateCommonCutGroupId(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, CAMShapeTool camshapeTool_2)
 	{
-		camshapeTool_0.CommoncutGroupId = ((camshapeTool_1.CommoncutGroupId > CommonConstants.DefaultCommonCutGroupId) ? camshapeTool_1.CommoncutGroupId : camshapeTool_2.CommoncutGroupId);
+		camshapeTool_0.CommoncutGroupId = (camshapeTool_1.CommoncutGroupId > CommonConstants.DefaultCommonCutGroupId) ? camshapeTool_1.CommoncutGroupId : camshapeTool_2.CommoncutGroupId;
 		if (camshapeTool_2.CommoncutGroupId > CommonConstants.DefaultCommonCutGroupId)
 		{
 			(from CAMShapeTool cAMShapeTool in wpfcamCanvas_0.DataModel.ActiveDrawingObjects

@@ -236,27 +236,26 @@ public class RepeatLeadOnIdenticalPartsCommand : BaseCommand
 
 	private SelectedLeadPoint method_3(ToolPath toolPath_0, SelectedLeadPoint selectedLeadPoint_0, LeadPoint leadPoint_0)
 	{
-		SelectedLeadPoint selectedLeadPoint = null;
 		if (selectedLeadPoint_0.Type == BevelCuttingType.Side)
 		{
 			LeadPoint leadPoint = leadPoint_0.Clone() as LeadPoint;
 			SelectedLeadPoint selectedLeadPoint2 = new SelectedLeadPoint();
 			selectedLeadPoint2.OriginalLeadPoint = leadPoint_0;
 			selectedLeadPoint2.LeadPoint = leadPoint;
-			selectedLeadPoint2.LeadObject = (selectedLeadPoint_0.IsLeadOutSelected ? leadPoint.LeadOutObject : leadPoint.LeadInObject);
+			selectedLeadPoint2.LeadObject = selectedLeadPoint_0.IsLeadOutSelected ? leadPoint.LeadOutObject : leadPoint.LeadInObject;
 			selectedLeadPoint2.IsLeadOutSelected = selectedLeadPoint_0.IsLeadOutSelected;
 			selectedLeadPoint2.LeadPointIndex = toolPath_0.IndexOf(leadPoint_0);
 			selectedLeadPoint2.Type = leadPoint.Type;
 			return selectedLeadPoint2;
 		}
 		BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = leadPoint_0 as BevelCloseShapeLeadPoint;
-		BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint2 = (bevelCloseShapeLeadPoint.Clone() as LeadPoint) as BevelCloseShapeLeadPoint;
+		BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint2 = bevelCloseShapeLeadPoint.Clone() as LeadPoint as BevelCloseShapeLeadPoint;
 		SelectedLeadPoint selectedLeadPoint3 = new SelectedLeadPoint();
 		selectedLeadPoint3.OriginalLeadPoint = bevelCloseShapeLeadPoint;
 		selectedLeadPoint3.OriginalChildLeadPoint = bevelCloseShapeLeadPoint.BevelLeadPoints[selectedLeadPoint_0.ChildLeadPointIndex];
 		selectedLeadPoint3.LeadPoint = bevelCloseShapeLeadPoint2;
 		selectedLeadPoint3.ChildLeadPoint = bevelCloseShapeLeadPoint2.BevelLeadPoints[selectedLeadPoint_0.ChildLeadPointIndex];
-		selectedLeadPoint3.LeadObject = (selectedLeadPoint_0.IsLeadOutSelected ? bevelCloseShapeLeadPoint2.BevelLeadPoints[selectedLeadPoint_0.ChildLeadPointIndex].LeadOutObject : bevelCloseShapeLeadPoint2.BevelLeadPoints[selectedLeadPoint_0.ChildLeadPointIndex].LeadInObject);
+		selectedLeadPoint3.LeadObject = selectedLeadPoint_0.IsLeadOutSelected ? bevelCloseShapeLeadPoint2.BevelLeadPoints[selectedLeadPoint_0.ChildLeadPointIndex].LeadOutObject : bevelCloseShapeLeadPoint2.BevelLeadPoints[selectedLeadPoint_0.ChildLeadPointIndex].LeadInObject;
 		selectedLeadPoint3.IsLeadOutSelected = selectedLeadPoint_0.IsLeadOutSelected;
 		selectedLeadPoint3.LeadPointIndex = toolPath_0.IndexOf(bevelCloseShapeLeadPoint);
 		selectedLeadPoint3.ChildLeadPointIndex = selectedLeadPoint_0.ChildLeadPointIndex;
@@ -394,9 +393,9 @@ public class RepeatLeadOnIdenticalPartsCommand : BaseCommand
 		selectedLeadPoint_0.LeadObject.OnMouseMove(CurrentCanvas, unitPoint_1);
 		if (selectedLeadPoint_0.LeadObject is ArcTool && selectedLeadPoint_0.LeadObject is ArcTool { ArcParam: var arcParam })
 		{
-			UnitPoint unitPoint = (selectedLeadPoint_0.IsLeadOutSelected ? arcParam.StartPoint : arcParam.EndPoint);
+			UnitPoint unitPoint = selectedLeadPoint_0.IsLeadOutSelected ? arcParam.StartPoint : arcParam.EndPoint;
 			double num = PointHelper.Distance(arcParam.CenterPoint, unitPoint_1);
-			double double_ = (selectedLeadPoint_0.IsLeadOutSelected ? arcParam.StartAngle : arcParam.EndAngle);
+			double double_ = selectedLeadPoint_0.IsLeadOutSelected ? arcParam.StartAngle : arcParam.EndAngle;
 			double double_2 = ConversionHelper.DegressToRadians(double_);
 			UnitPoint unitPoint2 = CircleHelper.PointOnCircle(arcParam.CenterPoint, num, double_2);
 			double num2 = unitPoint.XWhole - unitPoint2.XWhole;
@@ -533,11 +532,11 @@ public class RepeatLeadOnIdenticalPartsCommand : BaseCommand
 			{
 				flag5 = true;
 			}
-			if (flag5 && flag3 && !(flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadOutPoint, leadPoint_0.IsOuterLead, bool_1: true)))
+			if (flag5 && flag3 && !(_ = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadOutPoint, leadPoint_0.IsOuterLead, bool_1: true)))
 			{
 				return false;
 			}
-			CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = ((!bool_5) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly);
+			CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = (!bool_5) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly;
 			flag5 = LeadHelper.CheckLeadPointInsideCanvasForModifyLead(leadPoint_0, checkLeadPointValidation_);
 		}
 		if (!flag5)

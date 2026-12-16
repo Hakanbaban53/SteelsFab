@@ -395,7 +395,7 @@ public sealed partial class Configuration
 		}
 		set
 		{
-			mPipeSegmentLength = ((value == 0.0) ? (3.0 * CommonConstants.MMScan) : value);
+			mPipeSegmentLength = (value == 0.0) ? (3.0 * CommonConstants.MMScan) : value;
 		}
 	}
 
@@ -2012,7 +2012,7 @@ public sealed partial class Configuration
 		}
 		mDistanceBetweenShapes = mMUnitConverter.GetConvertedValue(mDistanceBetweenShapes);
 		mdblHorizontalScanningDistance = mMUnitConverter.GetConvertedValue(mdblHorizontalScanningDistance);
-		mdblVerticalScanningDistance = ((mMUnitConverter.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394);
+		mdblVerticalScanningDistance = (mMUnitConverter.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394;
 		DefaultLeadSettings.method_0(mMUnitConverter);
 		AlternativeLeadSettings.method_0(mMUnitConverter);
 		mSheetHeight = mMUnitConverter.GetConvertedValue(mSheetHeight);
@@ -2174,7 +2174,7 @@ public sealed partial class Configuration
 	[ProtoAfterDeserialization]
 	private void OnProtoAfterDeserialization()
 	{
-		mPipeSegmentLength = ((mPipeSegmentLength == 0.0) ? (2.0 * CommonConstants.MMScan) : mPipeSegmentLength);
+		mPipeSegmentLength = (mPipeSegmentLength == 0.0) ? (2.0 * CommonConstants.MMScan) : mPipeSegmentLength;
 		if (LastNestingShapes != null)
 		{
 			foreach (NestingShape lastNestingShape in LastNestingShapes)

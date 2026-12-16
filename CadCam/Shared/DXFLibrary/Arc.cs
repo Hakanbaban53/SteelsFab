@@ -241,9 +241,9 @@ public class Arc : Entity
 			{
 				string_ = layerName;
 			}
-			SteelsCAM.DrawingGeometry.PointF empty = SteelsCAM.DrawingGeometry.PointF.Empty;
+
 			System.Drawing.PointF startXY = reader_0.GetStartXY();
-			empty = new SteelsCAM.DrawingGeometry.PointF(startXY.X, startXY.Y);
+			SteelsCAM.DrawingGeometry.PointF empty = new SteelsCAM.DrawingGeometry.PointF(startXY.X, startXY.Y);
 			if (!empty.IsEmpty)
 			{
 				double_ = empty.X;
@@ -310,9 +310,8 @@ public class Arc : Entity
 			}
 			case CommonEnums.eDXFCodes.X_10:
 			{
-				SteelsCAM.DrawingGeometry.PointF empty = SteelsCAM.DrawingGeometry.PointF.Empty;
 				System.Drawing.PointF startXY = reader_0.GetStartXY();
-				empty = new SteelsCAM.DrawingGeometry.PointF(startXY.X, startXY.Y);
+						SteelsCAM.DrawingGeometry.PointF empty = new SteelsCAM.DrawingGeometry.PointF(startXY.X, startXY.Y);
 				if (!empty.IsEmpty)
 				{
 					double_ = empty.X;

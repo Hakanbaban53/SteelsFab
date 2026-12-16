@@ -24,7 +24,7 @@ public partial class ToolPathCuttingPathStrategyWindow : Window
 
 	private void btnApply_Click(object sender, RoutedEventArgs e)
 	{
-		cuttingPathStragtegyMode_0 = ((!(rbtnApplyForThisSheetOnly.IsChecked ?? false)) ? CommonEnums.CuttingPathStragtegyMode.AllSheetsmarkThenCut : CommonEnums.CuttingPathStragtegyMode.AllShapeMarkThenCut);
+		cuttingPathStragtegyMode_0 = (!(rbtnApplyForThisSheetOnly.IsChecked ?? false)) ? CommonEnums.CuttingPathStragtegyMode.AllSheetsmarkThenCut : CommonEnums.CuttingPathStragtegyMode.AllShapeMarkThenCut;
 		Close();
 	}
 

@@ -57,7 +57,7 @@ public class LeadValidationHelper
 				flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadOutPoint, leadPoint_0.IsOuterLead, bool_1: true);
 			}
 		}
-		if (!(flag5 = ((!flag5) ? smethod_0(leadPoint_0) : flag5)))
+		if (!(flag5 = (!flag5) ? smethod_0(leadPoint_0) : flag5))
 		{
 			return false;
 		}
@@ -106,7 +106,7 @@ public class LeadValidationHelper
 		{
 			flag3 = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadOutPoint, leadPoint_0.IsOuterLead, bool_1: true);
 		}
-		if (!(flag3 = ((!flag3) ? smethod_0(leadPoint_0) : flag3)))
+		if (!(flag3 = (!flag3) ? smethod_0(leadPoint_0) : flag3))
 		{
 			return false;
 		}
@@ -284,8 +284,8 @@ public class LeadValidationHelper
 		}
 		if (leadPoint_0 is AutoOrderedCommonCutLeadPoint)
 		{
-			UnitPoint unitPoint = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
-			UnitPoint unitPoint2 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
+			UnitPoint unitPoint2 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (leadPoint_0.IsOuterLead && leadPoint_0 is AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint)
 			{
 				if (bool_0 && !autoOrderedCommonCutLeadPoint.OriginalLiPointOnShape.IsEmpty)
@@ -432,8 +432,8 @@ public class LeadValidationHelper
 		}
 		if (leadPoint_0 is LastCutEdgeLeadPoint)
 		{
-			UnitPoint unitPoint3 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
-			UnitPoint unitPoint4 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint3 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
+			UnitPoint unitPoint4 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (closeShapeTool_0.IsOuterShape)
 			{
 				if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
@@ -569,8 +569,8 @@ public class LeadValidationHelper
 		}
 		if (leadPoint_0 is BevelLeadPoint)
 		{
-			UnitPoint unitPoint5 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
-			UnitPoint unitPoint6 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint5 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
+			UnitPoint unitPoint6 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (closeShapeTool_0.IsOuterShape)
 			{
 				if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
@@ -706,8 +706,8 @@ public class LeadValidationHelper
 		}
 		if (leadPoint_0 is MicroJointLeadPoint)
 		{
-			UnitPoint unitPoint7 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
-			UnitPoint unitPoint8 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint7 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
+			UnitPoint unitPoint8 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (closeShapeTool_0.IsOuterShape)
 			{
 				if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
@@ -843,8 +843,8 @@ public class LeadValidationHelper
 		}
 		if (leadPoint_0 is CutEdgeNotCutEdgeLeadPoint)
 		{
-			UnitPoint unitPoint9 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
-			UnitPoint unitPoint10 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint9 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
+			UnitPoint unitPoint10 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (closeShapeTool_0.IsOuterShape)
 			{
 				if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
@@ -1122,8 +1122,8 @@ public class LeadValidationHelper
 		}
 		if (leadPoint_0 is AutoOrderedCommonCutLeadPoint)
 		{
-			UnitPoint unitPoint = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
-			UnitPoint unitPoint2 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
+			UnitPoint unitPoint2 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (leadPoint_0.IsOuterLead && leadPoint_0 is AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint)
 			{
 				if (bool_0 && !autoOrderedCommonCutLeadPoint.OriginalLiPointOnShape.IsEmpty)
@@ -1270,8 +1270,8 @@ public class LeadValidationHelper
 		}
 		if (leadPoint_0 is LastCutEdgeLeadPoint)
 		{
-			UnitPoint unitPoint3 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
-			UnitPoint unitPoint4 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint3 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
+			UnitPoint unitPoint4 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (closeShapeTool_0.IsOuterShape)
 			{
 				if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
@@ -1407,8 +1407,8 @@ public class LeadValidationHelper
 		}
 		if (leadPoint_0 is BevelLeadPoint)
 		{
-			UnitPoint unitPoint5 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
-			UnitPoint unitPoint6 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint5 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
+			UnitPoint unitPoint6 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (closeShapeTool_0.IsOuterShape)
 			{
 				if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
@@ -1544,8 +1544,8 @@ public class LeadValidationHelper
 		}
 		if (leadPoint_0 is MicroJointLeadPoint)
 		{
-			UnitPoint unitPoint7 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
-			UnitPoint unitPoint8 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint7 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
+			UnitPoint unitPoint8 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (closeShapeTool_0.IsOuterShape)
 			{
 				if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
@@ -1681,8 +1681,8 @@ public class LeadValidationHelper
 		}
 		if (leadPoint_0 is CutEdgeNotCutEdgeLeadPoint)
 		{
-			UnitPoint unitPoint9 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
-			UnitPoint unitPoint10 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint9 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
+			UnitPoint unitPoint10 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (closeShapeTool_0.IsOuterShape)
 			{
 				if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
@@ -2108,8 +2108,8 @@ public class LeadValidationHelper
 		}
 		if (leadPoint_0 is BevelLeadPoint)
 		{
-			UnitPoint unitPoint = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
-			UnitPoint unitPoint2 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
+			UnitPoint unitPoint2 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
 			{
 				double radius9 = PointHelper.Distance(leadPoint_0.LeadInArcCenterPoint, leadPoint_0.LeadInPoint);
@@ -2327,8 +2327,8 @@ public class LeadValidationHelper
 		}
 		if (leadPoint_0 is CutEdgeNotCutEdgeLeadPoint)
 		{
-			UnitPoint unitPoint3 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
-			UnitPoint unitPoint4 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint3 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
+			UnitPoint unitPoint4 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
 			{
 				double radius17 = PointHelper.Distance(leadPoint_0.LeadInArcCenterPoint, leadPoint_0.LeadInPoint);
@@ -2547,8 +2547,8 @@ public class LeadValidationHelper
 		if (leadPoint_0 is LastCutEdgeLeadPoint)
 		{
 			_ = (leadPoint_0.OriginalDrawObject as CloseShapeTool).IsOuterShape;
-			UnitPoint unitPoint5 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
-			UnitPoint unitPoint6 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint5 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
+			UnitPoint unitPoint6 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
 			{
 				double radius25 = PointHelper.Distance(leadPoint_0.LeadInArcCenterPoint, leadPoint_0.LeadInPoint);
@@ -2767,8 +2767,8 @@ public class LeadValidationHelper
 		if (leadPoint_0 is AutoOrderedCommonCutLeadPoint)
 		{
 			bool isOuterLead = leadPoint_0.IsOuterLead;
-			UnitPoint unitPoint7 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
-			UnitPoint unitPoint8 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint7 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
+			UnitPoint unitPoint8 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (isOuterLead)
 			{
 				if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
@@ -2990,8 +2990,8 @@ public class LeadValidationHelper
 		else if (leadPoint_0 is MicroJointLeadPoint)
 		{
 			bool isOuterShape = (leadPoint_0.OriginalDrawObject as CloseShapeTool).IsOuterShape;
-			UnitPoint unitPoint9 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
-			UnitPoint unitPoint10 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint9 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
+			UnitPoint unitPoint10 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (isOuterShape)
 			{
 				if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
@@ -3500,8 +3500,8 @@ public class LeadValidationHelper
 		}
 		if (leadPoint_0 is BevelLeadPoint)
 		{
-			UnitPoint unitPoint = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
-			UnitPoint unitPoint2 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
+			UnitPoint unitPoint2 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
 			{
 				double radius9 = PointHelper.Distance(leadPoint_0.LeadInArcCenterPoint, leadPoint_0.LeadInPoint);
@@ -3719,8 +3719,8 @@ public class LeadValidationHelper
 		}
 		if (leadPoint_0 is CutEdgeNotCutEdgeLeadPoint)
 		{
-			UnitPoint unitPoint3 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
-			UnitPoint unitPoint4 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint3 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
+			UnitPoint unitPoint4 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
 			{
 				double radius17 = PointHelper.Distance(leadPoint_0.LeadInArcCenterPoint, leadPoint_0.LeadInPoint);
@@ -3939,8 +3939,8 @@ public class LeadValidationHelper
 		if (leadPoint_0 is LastCutEdgeLeadPoint)
 		{
 			_ = (leadPoint_0.OriginalDrawObject as CloseShapeTool).IsOuterShape;
-			UnitPoint unitPoint5 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
-			UnitPoint unitPoint6 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint5 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
+			UnitPoint unitPoint6 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
 			{
 				double radius25 = PointHelper.Distance(leadPoint_0.LeadInArcCenterPoint, leadPoint_0.LeadInPoint);
@@ -4159,8 +4159,8 @@ public class LeadValidationHelper
 		if (leadPoint_0 is AutoOrderedCommonCutLeadPoint)
 		{
 			bool isOuterLead = leadPoint_0.IsOuterLead;
-			UnitPoint unitPoint7 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
-			UnitPoint unitPoint8 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint7 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
+			UnitPoint unitPoint8 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (isOuterLead)
 			{
 				if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
@@ -4382,8 +4382,8 @@ public class LeadValidationHelper
 		else if (leadPoint_0 is MicroJointLeadPoint)
 		{
 			bool isOuterShape = (leadPoint_0.OriginalDrawObject as CloseShapeTool).IsOuterShape;
-			UnitPoint unitPoint9 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
-			UnitPoint unitPoint10 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint9 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
+			UnitPoint unitPoint10 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (isOuterShape)
 			{
 				if (isLeadInAsArcSelected && isLeadOutAsArcSelected)

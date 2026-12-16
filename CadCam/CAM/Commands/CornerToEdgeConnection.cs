@@ -361,8 +361,8 @@ public class CornerToEdgeConnection : IConnectionStrategy
 		LineTool lineTool3 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p3, p4)) as LineTool;
 		lineTool2.RotateShape(degree, unitPoint_0);
 		lineTool3.RotateShape(degree, unitPoint_0);
-		IDrawObject drawObject = list_0.First();
-		IDrawObject drawObject2 = list_0.Last();
+		list_0.First();
+		list_0.Last();
 		PossibleConnectionObject possibleConnectionObject = method_2(lineTool2, list_3, unitPoint_1);
 		if (possibleConnectionObject == null)
 		{
@@ -377,11 +377,12 @@ public class CornerToEdgeConnection : IConnectionStrategy
 			{
 				PossibleConnectionObject possibleConnectionObject3 = pointOnShapeV.First();
 				PossibleConnectionObject possibleConnectionObject4 = pointOnShapeV.Last();
+				IDrawObject drawObject2;
 				if (num > num2)
 				{
 					list_1.Add(possibleConnectionObject2.DrawObject);
 					list_1.Add(possibleConnectionObject4.DrawObject);
-					drawObject = possibleConnectionObject3.DrawObject;
+					IDrawObject drawObject = possibleConnectionObject3.DrawObject;
 					list_0[0] = drawObject;
 					List<LineTool> list = CreateConnectionLines(lineTool3, list_1.Last(), drawObject, unitPoint_2, unitPoint_1, double_0);
 					lineTool3 = list[0];
@@ -393,8 +394,7 @@ public class CornerToEdgeConnection : IConnectionStrategy
 					list_1.Add(possibleConnectionObject2.DrawObject);
 					list_1.Add(possibleConnectionObject4.DrawObject);
 					list_0[1] = drawObject2;
-					List<LineTool> list2 = new List<LineTool>();
-					list2 = CreateConnectionLines(lineTool3, list_1.Last(), drawObject2, unitPoint_2, unitPoint_1, double_0);
+					List<LineTool> list2 = CreateConnectionLines(lineTool3, list_1.Last(), drawObject2, unitPoint_2, unitPoint_1, double_0);
 					lineTool3 = list2[0];
 					bool_0 = true;
 				}
@@ -404,8 +404,7 @@ public class CornerToEdgeConnection : IConnectionStrategy
 					list_1.Add(possibleConnectionObject2.DrawObject);
 					list_1.Add(possibleConnectionObject4.DrawObject);
 					list_0[1] = drawObject2;
-					List<LineTool> list3 = new List<LineTool>();
-					list3 = CreateConnectionLines(lineTool3, list_1.First(), drawObject2, unitPoint_2, unitPoint_1, double_0);
+					List<LineTool> list3 = CreateConnectionLines(lineTool3, list_1.First(), drawObject2, unitPoint_2, unitPoint_1, double_0);
 					lineTool3 = list3[0];
 					bool_0 = true;
 				}

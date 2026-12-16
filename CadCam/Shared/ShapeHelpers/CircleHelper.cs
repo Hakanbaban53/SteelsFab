@@ -347,7 +347,7 @@ public partial class CircleHelper
 		if (circleTool_0 != null && !(circleTool_0.CircleParam.Radius <= 0.0) && int_0 != 0)
 		{
 			List<IDrawObject> list = new List<IDrawObject>();
-			CommonEnums.eArc3PDirection eArc3PDirection_ = ((!bool_0) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+			CommonEnums.eArc3PDirection eArc3PDirection_ = (!bool_0) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 			int num = 360 / int_0;
 			if (num <= 0)
 			{
@@ -381,7 +381,7 @@ public partial class CircleHelper
 		if (circleTool_0 != null && !(circleTool_0.CircleParam.Radius <= 0.0) && int_0 != 0)
 		{
 			List<IDrawObject> list = new List<IDrawObject>();
-			CommonEnums.eArc3PDirection eArc3PDirection_ = ((!bool_0) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+			CommonEnums.eArc3PDirection eArc3PDirection_ = (!bool_0) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 			int num = 360 / int_0;
 			if (num <= 0)
 			{
@@ -416,7 +416,7 @@ public partial class CircleHelper
 		if (circleTool_0 != null && !(circleTool_0.CircleParam.Radius <= 0.0) && int_0 != 0)
 		{
 			List<IDrawObject> list = new List<IDrawObject>();
-			CommonEnums.eArc3PDirection eArc3PDirection_ = ((!bool_0) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+			CommonEnums.eArc3PDirection eArc3PDirection_ = (!bool_0) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 			int num = 360 / int_0;
 			if (num <= 0)
 			{
@@ -451,7 +451,7 @@ public partial class CircleHelper
 		if (circleTool_0 != null && !(circleTool_0.CircleParam.Radius <= 0.0) && int_0 != 0)
 		{
 			List<IDrawObject> list = new List<IDrawObject>();
-			CommonEnums.eArc3PDirection eArc3PDirection_ = ((!bool_0) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+			CommonEnums.eArc3PDirection eArc3PDirection_ = (!bool_0) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 			int num = 360 / int_0;
 			if (num <= 0)
 			{

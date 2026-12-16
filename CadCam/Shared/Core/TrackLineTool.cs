@@ -160,8 +160,7 @@ public partial class TrackLineTool : LineTool
 		{
 			return;
 		}
-		UnitPoint empty = UnitPoint.Empty;
-		empty = ((!LineHelper.IsPointInLine(LineParam, cadCanvas.MousePoint, 0.0001)) ? LineHelper.NearestPointOnLine(LineParam.StartPoint, LineParam.EndPoint, cadCanvas.MousePoint, bool_0: true) : cadCanvas.MousePoint);
+		UnitPoint empty = !LineHelper.IsPointInLine(LineParam, cadCanvas.MousePoint, 0.0001) ? LineHelper.NearestPointOnLine(LineParam.StartPoint, LineParam.EndPoint, cadCanvas.MousePoint, bool_0: true) : cadCanvas.MousePoint;
 		if (empty == UnitPoint.Empty)
 		{
 			return;
@@ -320,8 +319,7 @@ public partial class TrackLineTool : LineTool
 		{
 			return;
 		}
-		UnitPoint empty = UnitPoint.Empty;
-		empty = ((!LineHelper.IsPointInLine(LineParam, wpfcadCanvas_0.MousePoint, 0.0001)) ? LineHelper.NearestPointOnLine(LineParam.StartPoint, LineParam.EndPoint, wpfcadCanvas_0.MousePoint, bool_0: false) : wpfcadCanvas_0.MousePoint);
+		UnitPoint empty = !LineHelper.IsPointInLine(LineParam, wpfcadCanvas_0.MousePoint, 0.0001) ? LineHelper.NearestPointOnLine(LineParam.StartPoint, LineParam.EndPoint, wpfcadCanvas_0.MousePoint, bool_0: false) : wpfcadCanvas_0.MousePoint;
 		if (empty == UnitPoint.Empty)
 		{
 			return;

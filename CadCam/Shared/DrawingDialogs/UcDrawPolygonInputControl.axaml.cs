@@ -132,7 +132,6 @@ public partial class UcDrawPolygonInputControl : UcPolygonInputControlBase
 				MoveFocus(txtSides, txtCenterPointX, showNext: true);
 				if (Sides.Status == CommandEnums.InputPropertyStatus.Locked)
 				{
-					commandStatus = CommandEnums.CommandStatusExtended.Step2;
 					UpdateControl(CommandEnums.CommandStatusExtended.Step2);
 				}
 			}

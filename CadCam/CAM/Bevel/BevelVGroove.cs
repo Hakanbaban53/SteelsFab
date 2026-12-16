@@ -34,22 +34,22 @@ public class BevelVGroove : IBevel
 	public double GetKerfOld(BevelCuttingType bevelCuttingType_0, double double_0, double double_1, double double_2, Configuration configuration_0, out double double_3)
 	{
 		double result = 0.0;
-		double num = 0.0;
-		double num2 = 0.0;
-		double num3 = 0.0;
 		double double_4 = 0.0;
-		double num4 = 0.0;
 		double_3 = 0.0;
 		double mMScan = CommonConstants.MMScan;
 		double double_5 = TopHeight + SideHeight + BottomHeight;
+		double num;
+		double num2;
+		double num3;
+		double num4;
 		switch (bevelCuttingType_0)
 		{
 		case BevelCuttingType.Side:
 		{
-			num = (num3 = TopHeight + SideHeight + BottomHeight);
+			num = _ = TopHeight + SideHeight + BottomHeight;
 			if (configuration_0.BevelSetting.BevelCuttingSequence != null && configuration_0.BevelSetting.BevelCuttingSequence.Count > 0 && configuration_0.BevelSetting.BevelCuttingSequence[0] == BevelCuttingType.Bottom && configuration_0.BevelSetting.BevelCuttingSequence[1] == BevelCuttingType.Side && configuration_0.BevelSetting.BevelCuttingSequence[2] == BevelCuttingType.Top && BottomHeight != 0.0)
 			{
-				num = (num3 = TopHeight + SideHeight);
+				num = _ = TopHeight + SideHeight;
 			}
 			double cuttingOffset = BevelOffset.GetCuttingOffset(num, double_4, double_0, configuration_0, mMScan, out double_3);
 			result = cuttingOffset / 2.0;
@@ -57,7 +57,7 @@ public class BevelVGroove : IBevel
 		}
 		case BevelCuttingType.Top:
 		{
-			num = (num3 = TopHeight);
+			num = num3 = TopHeight;
 			double_4 = TopAngle;
 			num4 = ConversionHelper.DegressToRadians(TopAngle);
 			double cuttingOffset = BevelOffset.GetCuttingOffset(num, double_4, double_0, configuration_0, mMScan, out double_3);
@@ -84,38 +84,37 @@ public class BevelVGroove : IBevel
 
 	public override double GetKerf(BevelCuttingType bevelCuttingType, double cuttingOffset, double cuttingAmperage, double workDistance, Configuration config, out double cuttingSpeed)
 	{
-		double calculatedOffset = 0.0;
-		return GetKerf(bevelCuttingType, cuttingOffset, cuttingAmperage, workDistance, config, out cuttingSpeed, out calculatedOffset);
+		return GetKerf(bevelCuttingType, cuttingOffset, cuttingAmperage, workDistance, config, out cuttingSpeed, out _);
 	}
 
 	public override double GetKerf(BevelCuttingType bevelCuttingType, double cuttingOffset, double cuttingAmperage, double workDistance, Configuration config, out double cuttingSpeed, out double calculatedOffset)
 	{
 		double result = 0.0;
 		calculatedOffset = 0.0;
-		double num = 0.0;
-		double num2 = 0.0;
-		double num3 = 0.0;
 		double double_ = 0.0;
-		double num4 = 0.0;
 		cuttingSpeed = 0.0;
 		double mMScan = CommonConstants.MMScan;
 		double num5 = TopHeight + SideHeight + BottomHeight;
+		double num;
+		double num2;
+		double num3;
+		double num4;
 		switch (bevelCuttingType)
 		{
 		case BevelCuttingType.Side:
 		{
-			num = (num3 = TopHeight + SideHeight + BottomHeight);
+			num = _ = TopHeight + SideHeight + BottomHeight;
 			if (config.BevelSetting.BevelCuttingSequence != null && config.BevelSetting.BevelCuttingSequence.Count > 0 && config.BevelSetting.BevelCuttingSequence[0] == BevelCuttingType.Bottom && config.BevelSetting.BevelCuttingSequence[1] == BevelCuttingType.Side && config.BevelSetting.BevelCuttingSequence[2] == BevelCuttingType.Top && BottomHeight != 0.0)
 			{
-				num = (num3 = TopHeight + SideHeight);
+				num = _ = TopHeight + SideHeight;
 			}
 			double cuttingOffset2 = BevelOffset.GetCuttingOffset(num, double_, cuttingOffset, config, mMScan, out cuttingSpeed);
-			result = (calculatedOffset = cuttingOffset2 / 2.0);
+			result = calculatedOffset = cuttingOffset2 / 2.0;
 			break;
 		}
 		case BevelCuttingType.Top:
 		{
-			num = (num3 = num5);
+			num = num3 = num5;
 			double_ = TopAngle;
 			num4 = ConversionHelper.DegressToRadians(TopAngle);
 			double cuttingOffset2 = BevelOffset.GetCuttingOffset(num, double_, cuttingOffset, config, mMScan, out cuttingSpeed);
@@ -178,11 +177,11 @@ public class BevelVGroove : IBevel
 		double num = ConversionHelper.DegressToRadians(double_0);
 		if (double_1 == 200.0 || double_1 == 260.0)
 		{
-			result = ((!(double_0 < 48.0)) ? (Math.Cos(num) * (17.72 * double_2) - Math.Sin(num) * (14.46 * double_2)) : (Math.Cos(num) * (5.5 * double_2) - Math.Sin(num) * (3.5 * double_2)));
+			result = (!(double_0 < 48.0)) ? (Math.Cos(num) * (17.72 * double_2) - Math.Sin(num) * (14.46 * double_2)) : (Math.Cos(num) * (5.5 * double_2) - Math.Sin(num) * (3.5 * double_2));
 		}
 		else if (double_1 == 130.0)
 		{
-			result = ((!(double_0 < 41.5)) ? (Math.Cos(num) * (17.15 * double_2) - Math.Sin(num) * (14.1 * double_2)) : (Math.Cos(num) * (10.0 * double_2) - Math.Sin(num) * (6.0 * double_2)));
+			result = (!(double_0 < 41.5)) ? (Math.Cos(num) * (17.15 * double_2) - Math.Sin(num) * (14.1 * double_2)) : (Math.Cos(num) * (10.0 * double_2) - Math.Sin(num) * (6.0 * double_2));
 		}
 		return result;
 	}

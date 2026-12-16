@@ -109,8 +109,8 @@ public class EllipseInputParameter : BaseInputParameterV2
 			if (item.ObjectType == CommonEnums.eShape.Ellipse)
 			{
 				EllipseParameter ellipseParameter = (EllipseParameter)item.ShapeParam;
-				double double_ = (ParameterHelper.IsValidValue(Xs) ? Xs : ellipseParameter.CenterPoint.XWhole);
-				double double_2 = (ParameterHelper.IsValidValue(Ys) ? Ys : ellipseParameter.CenterPoint.YWhole);
+				double double_ = ParameterHelper.IsValidValue(Xs) ? Xs : ellipseParameter.CenterPoint.XWhole;
+				double double_2 = ParameterHelper.IsValidValue(Ys) ? Ys : ellipseParameter.CenterPoint.YWhole;
 				ellipseParameter.CenterPoint = new UnitPoint(double_, double_2);
 				if (ParameterHelper.IsValidValue(XRadius))
 				{

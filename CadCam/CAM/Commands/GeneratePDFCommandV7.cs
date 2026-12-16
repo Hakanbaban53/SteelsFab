@@ -194,7 +194,7 @@ public class GeneratePDFCommandV7 : BaseCommand
 			return string.Empty;
 		}
 		string exportDirectory = ExportDirectory;
-		CommonEnums.FileExtension fileExtension = ((!ExportToExcel) ? CommonEnums.FileExtension.PDF : CommonEnums.FileExtension.EXCEL);
+		CommonEnums.FileExtension fileExtension = (!ExportToExcel) ? CommonEnums.FileExtension.PDF : CommonEnums.FileExtension.EXCEL;
 		string text = string.Empty;
 		using var cursor = new OverrideCursor(camCanvas, Avalonia.Input.StandardCursorType.Arrow);
 		SaveFileDialogWithPreview saveFileDialogWithPreview = new SaveFileDialogWithPreview(ApplicationMode, fileExtension);

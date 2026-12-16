@@ -29,7 +29,7 @@ public class MarkCenterCrossPointCommand : MarkingCommand
 		double selectedMarkingValue = MarkingCommandArgs.SelectedMarkingValue;
 		List<IDrawObject> shapesToPerformMarking = MarkingCommandArgs.ShapesToPerformMarking;
 		CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-		bool bool_ = false;
+		bool bool_;
 		if (currentOperationType == OperationType.Apply)
 		{
 			if (!method_0(shapesToPerformMarking, selectedMarkingValue, isCAD, out bool_, isOverWrite))
@@ -179,10 +179,10 @@ public class MarkCenterCrossPointCommand : MarkingCommand
 		{
 			return null;
 		}
-		int num = 0;
+
 		foreach (IDrawObject item in list)
 		{
-			num = CurrentCanvas.DataModel.ActiveDrawingObjects.Count;
+			int num = CurrentCanvas.DataModel.ActiveDrawingObjects.Count;
 			CurrentCanvas.DataModel.InsertSilently(num, item);
 			CurrentCanvas.DataModel.RemoveFromSelectedObjectList(item);
 		}

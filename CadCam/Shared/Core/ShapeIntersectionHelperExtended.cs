@@ -173,9 +173,9 @@ public class ShapeIntersectionHelperExtended
 	private static double LineCurveIntersectionRemovalVerticalDistanceExtended(LightLineParameter fixedLine, LightCurveParameter movingCurve, ref UnitPoint c1, ref UnitPoint c2)
 	{
 		List<double> list = new List<double>();
-		double num = ((fixedLine.Y1 < fixedLine.Y2) ? fixedLine.Y1 : fixedLine.Y2);
+		double num = (fixedLine.Y1 < fixedLine.Y2) ? fixedLine.Y1 : fixedLine.Y2;
 		double num2 = movingCurve.CY - movingCurve.Radius;
-		double num3 = ((fixedLine.Y1 > fixedLine.Y2) ? fixedLine.Y1 : fixedLine.Y2);
+		double num3 = (fixedLine.Y1 > fixedLine.Y2) ? fixedLine.Y1 : fixedLine.Y2;
 		double num4 = movingCurve.CY + movingCurve.Radius;
 		double lineUpperY = ((num3 > num4) ? num3 : num4) + 1.0;
 		double lowerPointY = ((num < num2) ? num : num2) - 1.0;
@@ -265,7 +265,7 @@ public class ShapeIntersectionHelperExtended
 		double double_7 = 0.0;
 		double double_8 = 0.0;
 		CircleHelper.CircleLineIntersects(curve.CX, curve.CY, curve.Radius, double_, double_2, double_3, double_4, ref double_5, ref double_6, ref double_7, ref double_8);
-		UnitPoint unitPoint_ = ((double_6 < double_8) ? new UnitPoint(double_5, double_6) : new UnitPoint(double_7, double_8));
+		UnitPoint unitPoint_ = (double_6 < double_8) ? new UnitPoint(double_5, double_6) : new UnitPoint(double_7, double_8);
 		if (ArcHelper.IsPointInCurve(ref curve.CX, ref curve.CY, ref curve.Radius, ref curve.StartAngle, ref curve.EndAngle, ref unitPoint_, 1.0, curve.Direction))
 		{
 			double double_9 = ((line.Y1 > line.Y2) ? line.Y1 : line.Y2) + 1.0;
@@ -347,7 +347,7 @@ public class ShapeIntersectionHelperExtended
 	private static double LineCircleIntersectionRemovalVerticalDistanceExtended(LightLineParameter fixedLine, CircleParameter movingCircle, ref UnitPoint p1, ref UnitPoint p2)
 	{
 		List<double> list = new List<double>();
-		double num = ((fixedLine.Y1 < fixedLine.Y2) ? fixedLine.Y1 : fixedLine.Y2);
+		double num = (fixedLine.Y1 < fixedLine.Y2) ? fixedLine.Y1 : fixedLine.Y2;
 		double num2 = movingCircle.CenterPoint.YWhole - movingCircle.Radius;
 		double lineLowerY = ((num < num2) ? num : num2) - 1.0;
 		double num3 = LineCircleMaxVerticalDistanceDownwardExtended(ref fixedLine.X1, ref fixedLine.Y1, ref fixedLine.X1, ref lineLowerY, movingCircle).RoundToSystemPrecision();
@@ -423,8 +423,8 @@ public class ShapeIntersectionHelperExtended
 		double double_3 = 0.0;
 		double double_4 = 0.0;
 		CircleHelper.CircleLineIntersects(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole, circle.Radius, unitPoint.XWhole, unitPoint.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
-		double num2 = ((double_2 < double_4) ? double_2 : double_4);
-		double num3 = ((double_2 < double_4) ? double_ : double_3);
+		double num2 = (double_2 < double_4) ? double_2 : double_4;
+		double num3 = (double_2 < double_4) ? double_ : double_3;
 		double double_5 = ((line.Y1 > line.Y2) ? line.Y1 : line.Y2) + 1.0;
 		UnitPoint unitPoint3 = LineHelper.LinesIntersectPoint(line.X1, line.Y1, line.X2, line.Y2, num3, num2, num3, double_5);
 		if (!unitPoint3.IsEmpty)
@@ -466,8 +466,8 @@ public class ShapeIntersectionHelperExtended
 		case 2:
 			if (fixedLine.X1.AbsoluteEqualsInPrecision(fixedLine.X2, CommonConstants.IntersectionTestTolerance))
 			{
-				double num2 = ((movingLine.Y1 < movingLine.Y2) ? movingLine.Y1 : movingLine.Y2);
-				double num3 = ((fixedLine.Y1 > fixedLine.Y2) ? fixedLine.Y1 : fixedLine.Y2);
+				double num2 = (movingLine.Y1 < movingLine.Y2) ? movingLine.Y1 : movingLine.Y2;
+				double num3 = (fixedLine.Y1 > fixedLine.Y2) ? fixedLine.Y1 : fixedLine.Y2;
 				double num4 = num3 - num2;
 				collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
 				collisionStatus2.CollisionRemovalDistanceY = num4 + extraDistance;
@@ -489,10 +489,10 @@ public class ShapeIntersectionHelperExtended
 	private static double LineLineIntersectionRemovalVerticalDistanceExtended(LightLineParameter fixedLine, LightLineParameter movingLine)
 	{
 		List<double> list = new List<double>();
-		double num = ((fixedLine.Y1 < fixedLine.Y2) ? fixedLine.Y1 : fixedLine.Y2);
-		double num2 = ((movingLine.Y1 < movingLine.Y2) ? movingLine.Y1 : movingLine.Y2);
-		double num3 = ((fixedLine.Y1 > fixedLine.Y2) ? fixedLine.Y1 : fixedLine.Y2);
-		double num4 = ((movingLine.Y1 > movingLine.Y2) ? movingLine.Y1 : movingLine.Y2);
+		double num = (fixedLine.Y1 < fixedLine.Y2) ? fixedLine.Y1 : fixedLine.Y2;
+		double num2 = (movingLine.Y1 < movingLine.Y2) ? movingLine.Y1 : movingLine.Y2;
+		double num3 = (fixedLine.Y1 > fixedLine.Y2) ? fixedLine.Y1 : fixedLine.Y2;
+		double num4 = (movingLine.Y1 > movingLine.Y2) ? movingLine.Y1 : movingLine.Y2;
 		double lineUpperY = ((num3 > num4) ? num3 : num4) + 1.0;
 		double lineLowerY = ((num < num2) ? num : num2) - 1.0;
 		double num5 = LineLineIntersectionVerticalDistanceUpwardExtended(fixedLine, ref movingLine.X1, ref movingLine.Y1, ref movingLine.X1, ref lineUpperY).RoundToSystemPrecision();
@@ -902,9 +902,9 @@ public class ShapeIntersectionHelperExtended
 		bool fitInside = fixedCurve.FitInside;
 		List<double> list = new List<double>();
 		double num = fixedCurve.CY - fixedCurve.Radius;
-		double num2 = ((movingLine.Y1 > movingLine.Y2) ? movingLine.Y1 : movingLine.Y2);
+		double num2 = (movingLine.Y1 > movingLine.Y2) ? movingLine.Y1 : movingLine.Y2;
 		double num3 = fixedCurve.CY + fixedCurve.Radius;
-		double num4 = ((movingLine.Y1 < movingLine.Y2) ? movingLine.Y1 : movingLine.Y2);
+		double num4 = (movingLine.Y1 < movingLine.Y2) ? movingLine.Y1 : movingLine.Y2;
 		double lineUpperY = ((num3 > num2) ? num3 : num2) + 1.0;
 		double lineLowerY = ((num < num4) ? num : num4) - 1.0;
 		double num5 = CurveLineIntersectionVerticalDistanceUpwardExtended(fixedCurve, ref movingLine.X1, ref movingLine.Y1, ref movingLine.X1, ref lineUpperY, CommonConstants.IntersectionTestTolerance).RoundToSystemPrecision();
@@ -949,8 +949,8 @@ public class ShapeIntersectionHelperExtended
 		double double_3 = 0.0;
 		double double_4 = 0.0;
 		CircleHelper.CircleLineIntersects(curve.CX, curve.CY, curve.Radius, unitPoint.XWhole, unitPoint.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
-		double ty = ((double_2 > double_4) ? double_2 : double_4);
-		double tx = ((double_2 > double_4) ? double_ : double_3);
+		double ty = (double_2 > double_4) ? double_2 : double_4;
+		double tx = (double_2 > double_4) ? double_ : double_3;
 		if (IsPointOnCurveExtended(curve, ref tx, ref ty, CommonConstants.IntersectionTestTolerance))
 		{
 			double double_5 = ((line.Y1 < line.Y2) ? line.Y1 : line.Y2) - 1.0;
@@ -1261,7 +1261,7 @@ public class ShapeIntersectionHelperExtended
 	private static double CircleLineIntersectionRemovalVerticalDistanceExtended(CircleParameter fixedCircle, LightLineParameter movingLine, ref UnitPoint c1, ref UnitPoint c2)
 	{
 		List<double> list = new List<double>();
-		double num = ((movingLine.Y1 > movingLine.Y2) ? movingLine.Y1 : movingLine.Y2);
+		double num = (movingLine.Y1 > movingLine.Y2) ? movingLine.Y1 : movingLine.Y2;
 		double num2 = fixedCircle.CenterPoint.Y + fixedCircle.Radius;
 		double uy = ((num > num2) ? num : num2) + 1.0;
 		double num3 = CircleLineIntersectionVerticalDistanceUpwardExtended(ref movingLine.X1, ref movingLine.Y1, ref movingLine.X1, ref uy, fixedCircle, CommonConstants.IntersectionTestTolerance).RoundToSystemPrecision();
@@ -1397,7 +1397,7 @@ public class ShapeIntersectionHelperExtended
 			return collisionStatus;
 		default:
 		{
-			collisionStatus.Intersection = ((num != -1) ? CollisionStatus.IntersectionStatus.Intersection : CollisionStatus.IntersectionStatus.IsInside);
+			collisionStatus.Intersection = (num != -1) ? CollisionStatus.IntersectionStatus.Intersection : CollisionStatus.IntersectionStatus.IsInside;
 			double num2 = CircleCurveIntersectionRemovalVerticalDistanceExtended(fixedCircle, movingCurve, ref c, ref c2, extraDistance);
 			collisionStatus.CollisionRemovalDistanceY = num2 + extraDistance;
 			return collisionStatus;
@@ -1476,15 +1476,15 @@ public class ShapeIntersectionHelperExtended
 			return 0.0;
 		}
 		double y = movingCurve.CY - movingCurve.Radius - 1.0;
-		double num2 = ((double_2 > double_4) ? double_3 : double_);
-		double num3 = ((double_2 > double_4) ? double_4 : double_2);
+		double num2 = (double_2 > double_4) ? double_3 : double_;
+		double num3 = (double_2 > double_4) ? double_4 : double_2;
 		UnitPoint iP = UnitPoint.Empty;
 		UnitPoint iP2 = UnitPoint.Empty;
 		int num4 = CurveLineIntersectionExtended(movingCurve, new LightLineParameter(num2, num3, num2, y), CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
 		if (num4 == 0)
 		{
-			num2 = ((double_2 < double_4) ? double_3 : double_);
-			num3 = ((double_2 < double_4) ? double_4 : double_2);
+			num2 = (double_2 < double_4) ? double_3 : double_;
+			num3 = (double_2 < double_4) ? double_4 : double_2;
 			num4 = CurveLineIntersectionExtended(movingCurve, new LightLineParameter(num2, num3, num2, y), CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
 			if (num4 == 0)
 			{
@@ -1514,7 +1514,7 @@ public class ShapeIntersectionHelperExtended
 			collisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
 			return collisionStatus;
 		default:
-			collisionStatus.Intersection = ((num != -1) ? CollisionStatus.IntersectionStatus.Intersection : CollisionStatus.IntersectionStatus.IsInside);
+			collisionStatus.Intersection = (num != -1) ? CollisionStatus.IntersectionStatus.Intersection : CollisionStatus.IntersectionStatus.IsInside;
 			return collisionStatus;
 		}
 	}
@@ -1537,7 +1537,7 @@ public class ShapeIntersectionHelperExtended
 			return collisionStatus;
 		default:
 		{
-			collisionStatus.Intersection = ((num != -1) ? CollisionStatus.IntersectionStatus.Intersection : CollisionStatus.IntersectionStatus.IsInside);
+			collisionStatus.Intersection = (num != -1) ? CollisionStatus.IntersectionStatus.Intersection : CollisionStatus.IntersectionStatus.IsInside;
 			double num2 = CircleCurveInsideIntersectionRemovalVerticalDistanceExtended(fixedCircle, movingCurve, ref c, ref c2, extraDistance);
 			collisionStatus.CollisionRemovalDistanceY = num2 + extraDistance;
 			return collisionStatus;
@@ -2197,12 +2197,12 @@ public class ShapeIntersectionHelperExtended
 			UnitPoint ciP4 = UnitPoint.Empty;
 			CircleParameter circle = new CircleParameter(new UnitPoint(first.CX, first.CY), first.Radius);
 			CircleLineIntersectionExtended(circle, line, tolerance, ref iP3, ref iP4, ref ciP3, ref ciP4);
-			UnitPoint unitPoint_ = ((PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4);
+			UnitPoint unitPoint_ = (PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4;
 			CircleParameter circle2 = new CircleParameter(new UnitPoint(second.CX, second.CY), second.Radius);
 			CircleLineIntersectionExtended(circle2, line, tolerance, ref iP3, ref iP4, ref ciP3, ref ciP4);
-			UnitPoint unitPoint_2 = ((PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4);
-			UnitPoint unitPoint_3 = ((PointHelper.Distance(first.X1, first.Y1, iP.XWhole, iP.YWhole) < PointHelper.Distance(first.X2, first.Y2, iP.XWhole, iP.YWhole)) ? new UnitPoint(first.X1, first.Y1) : new UnitPoint(first.X2, first.Y2));
-			UnitPoint unitPoint2 = ((PointHelper.Distance(second.X1, second.Y1, iP.XWhole, iP.YWhole) < PointHelper.Distance(second.X2, second.Y2, iP.XWhole, iP.YWhole)) ? new UnitPoint(second.X1, second.Y1) : new UnitPoint(second.X2, second.Y2));
+			UnitPoint unitPoint_2 = (PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4;
+			UnitPoint unitPoint_3 = (PointHelper.Distance(first.X1, first.Y1, iP.XWhole, iP.YWhole) < PointHelper.Distance(first.X2, first.Y2, iP.XWhole, iP.YWhole)) ? new UnitPoint(first.X1, first.Y1) : new UnitPoint(first.X2, first.Y2);
+			UnitPoint unitPoint2 = (PointHelper.Distance(second.X1, second.Y1, iP.XWhole, iP.YWhole) < PointHelper.Distance(second.X2, second.Y2, iP.XWhole, iP.YWhole)) ? new UnitPoint(second.X1, second.Y1) : new UnitPoint(second.X2, second.Y2);
 			double num4 = PointHelper.Distance(unitPoint_3, unitPoint2);
 			double num5 = PointHelper.Distance(unitPoint_3, iP);
 			double num6 = PointHelper.Distance(unitPoint2, iP);
@@ -2216,15 +2216,15 @@ public class ShapeIntersectionHelperExtended
 				}
 				return false;
 			}
-			double num9 = ((num5 > num6) ? num6 : num5);
-			double num10 = ((num4 > num9) ? num4 : num9);
+			double num9 = (num5 > num6) ? num6 : num5;
+			double num10 = (num4 > num9) ? num4 : num9;
 			if (num2 == 1)
 			{
-				double num11 = ((num10 < num9) ? num10 : num9);
+				double num11 = (num10 < num9) ? num10 : num9;
 				return num11 - tolerance <= tolerance;
 			}
-			UnitPoint unitPoint_4 = ((PointHelper.Distance(first.X1, first.Y1, iP2.XWhole, iP2.YWhole) < PointHelper.Distance(first.X2, first.Y2, iP2.XWhole, iP2.YWhole)) ? new UnitPoint(first.X1, first.Y1) : new UnitPoint(first.X2, first.Y2));
-			UnitPoint unitPoint3 = ((PointHelper.Distance(second.X1, second.Y1, iP2.XWhole, iP2.YWhole) < PointHelper.Distance(second.X2, second.Y2, iP2.XWhole, iP2.YWhole)) ? new UnitPoint(second.X1, second.Y1) : new UnitPoint(second.X2, second.Y2));
+			UnitPoint unitPoint_4 = (PointHelper.Distance(first.X1, first.Y1, iP2.XWhole, iP2.YWhole) < PointHelper.Distance(first.X2, first.Y2, iP2.XWhole, iP2.YWhole)) ? new UnitPoint(first.X1, first.Y1) : new UnitPoint(first.X2, first.Y2);
+			UnitPoint unitPoint3 = (PointHelper.Distance(second.X1, second.Y1, iP2.XWhole, iP2.YWhole) < PointHelper.Distance(second.X2, second.Y2, iP2.XWhole, iP2.YWhole)) ? new UnitPoint(second.X1, second.Y1) : new UnitPoint(second.X2, second.Y2);
 			double num12 = PointHelper.Distance(unitPoint_4, unitPoint3);
 			double num13 = PointHelper.Distance(unitPoint_4, iP2);
 			double num14 = PointHelper.Distance(unitPoint3, iP2);
@@ -2236,8 +2236,8 @@ public class ShapeIntersectionHelperExtended
 				}
 				return false;
 			}
-			num9 = ((num13 > num14) ? num14 : num13);
-			double num15 = ((num12 > num9) ? num12 : num9);
+			num9 = (num13 > num14) ? num14 : num13;
+			double num15 = (num12 > num9) ? num12 : num9;
 			if (num10 <= tolerance)
 			{
 				return num15 <= tolerance;
@@ -2401,9 +2401,9 @@ public class ShapeIntersectionHelperExtended
 	private static double LineCurveIntersectionRemovalVerticalDistance(LineParameter fixedLine, CurveParameter movingCurve, UnitPoint c1, UnitPoint c2)
 	{
 		List<double> list = new List<double>();
-		double num = ((fixedLine.StartPoint.YWhole < fixedLine.EndPoint.YWhole) ? fixedLine.StartPoint.YWhole : fixedLine.EndPoint.YWhole);
+		double num = (fixedLine.StartPoint.YWhole < fixedLine.EndPoint.YWhole) ? fixedLine.StartPoint.YWhole : fixedLine.EndPoint.YWhole;
 		double num2 = movingCurve.CenterPoint.YWhole - movingCurve.Radius;
-		double num3 = ((fixedLine.StartPoint.YWhole > fixedLine.EndPoint.YWhole) ? fixedLine.StartPoint.YWhole : fixedLine.EndPoint.YWhole);
+		double num3 = (fixedLine.StartPoint.YWhole > fixedLine.EndPoint.YWhole) ? fixedLine.StartPoint.YWhole : fixedLine.EndPoint.YWhole;
 		double num4 = movingCurve.CenterPoint.Y + movingCurve.Radius;
 		double double_ = ((num3 > num4) ? num3 : num4) + 1.0;
 		double double_2 = ((num < num2) ? num : num2) - 1.0;
@@ -2493,7 +2493,7 @@ public class ShapeIntersectionHelperExtended
 		double double_3 = 0.0;
 		double double_4 = 0.0;
 		CircleHelper.CircleLineIntersects(curve.CenterPoint.XWhole, curve.CenterPoint.YWhole, curve.Radius, unitPoint.XWhole, unitPoint.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
-		UnitPoint unitPoint3 = ((double_2 < double_4) ? new UnitPoint(double_, double_2) : new UnitPoint(double_3, double_4));
+		UnitPoint unitPoint3 = (double_2 < double_4) ? new UnitPoint(double_, double_2) : new UnitPoint(double_3, double_4);
 		if (ArcHelper.IsPointInCurve(curve.CenterPoint, curve.Radius, curve.StartAngle, curve.EndAngle, unitPoint3, 1.0, curve.Direction))
 		{
 			double double_5 = ((line.StartPoint.YWhole > line.EndPoint.YWhole) ? line.StartPoint.YWhole : line.EndPoint.YWhole) + 1.0;
@@ -2561,7 +2561,7 @@ public class ShapeIntersectionHelperExtended
 	private static double LineCircleIntersectionRemovalVerticalDistance(LineParameter fixedLine, CircleParameter movingCircle, UnitPoint c1, UnitPoint c2)
 	{
 		List<double> list = new List<double>();
-		double num = ((fixedLine.StartPoint.YWhole < fixedLine.EndPoint.YWhole) ? fixedLine.StartPoint.YWhole : fixedLine.EndPoint.YWhole);
+		double num = (fixedLine.StartPoint.YWhole < fixedLine.EndPoint.YWhole) ? fixedLine.StartPoint.YWhole : fixedLine.EndPoint.YWhole;
 		double num2 = movingCircle.CenterPoint.YWhole - movingCircle.Radius;
 		double double_ = ((num < num2) ? num : num2) - 1.0;
 		UnitPoint verticalLineLowerPoint = new UnitPoint(fixedLine.StartPoint.XWhole, double_);
@@ -2638,7 +2638,7 @@ public class ShapeIntersectionHelperExtended
 		double double_3 = 0.0;
 		double double_4 = 0.0;
 		CircleHelper.CircleLineIntersects(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole, circle.Radius, unitPoint.XWhole, unitPoint.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
-		UnitPoint unitPoint_ = ((double_2 < double_4) ? new UnitPoint(double_, double_2) : new UnitPoint(double_3, double_4));
+		UnitPoint unitPoint_ = (double_2 < double_4) ? new UnitPoint(double_, double_2) : new UnitPoint(double_3, double_4);
 		double double_5 = ((line.StartPoint.YWhole > line.EndPoint.YWhole) ? line.StartPoint.YWhole : line.EndPoint.YWhole) + 1.0;
 		UnitPoint unitPoint3 = LineHelper.LinesIntersectPoint(line.StartPoint, line.EndPoint, unitPoint_, new UnitPoint(unitPoint_.XWhole, double_5));
 		if (!unitPoint3.IsEmpty)
@@ -2661,8 +2661,8 @@ public class ShapeIntersectionHelperExtended
 		case 2:
 			if (fixedLine.StartPoint.XWhole.AbsoluteEqualsInPrecision(fixedLine.EndPoint.XWhole, CommonConstants.IntersectionTestTolerance))
 			{
-				double num2 = ((movingLine.StartPoint.YWhole < movingLine.EndPoint.YWhole) ? movingLine.StartPoint.YWhole : movingLine.EndPoint.YWhole);
-				double num3 = ((fixedLine.StartPoint.YWhole > fixedLine.EndPoint.YWhole) ? fixedLine.StartPoint.YWhole : fixedLine.EndPoint.YWhole);
+				double num2 = (movingLine.StartPoint.YWhole < movingLine.EndPoint.YWhole) ? movingLine.StartPoint.YWhole : movingLine.EndPoint.YWhole;
+				double num3 = (fixedLine.StartPoint.YWhole > fixedLine.EndPoint.YWhole) ? fixedLine.StartPoint.YWhole : fixedLine.EndPoint.YWhole;
 				double num4 = num3 - num2;
 				collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
 				collisionStatus2.CollisionRemovalDistanceY = num4 + extraDistance;
@@ -2684,10 +2684,10 @@ public class ShapeIntersectionHelperExtended
 	private static double LineLineIntersectionRemovalVerticalDistance(LineParameter fixedLine, LineParameter movingLine)
 	{
 		List<double> list = new List<double>();
-		double num = ((fixedLine.StartPoint.YWhole < fixedLine.EndPoint.YWhole) ? fixedLine.StartPoint.YWhole : fixedLine.EndPoint.YWhole);
-		double num2 = ((movingLine.StartPoint.YWhole < movingLine.EndPoint.YWhole) ? movingLine.StartPoint.YWhole : movingLine.EndPoint.YWhole);
-		double num3 = ((fixedLine.StartPoint.YWhole > fixedLine.EndPoint.YWhole) ? fixedLine.StartPoint.YWhole : fixedLine.EndPoint.YWhole);
-		double num4 = ((movingLine.StartPoint.YWhole > movingLine.EndPoint.YWhole) ? movingLine.StartPoint.YWhole : movingLine.EndPoint.YWhole);
+		double num = (fixedLine.StartPoint.YWhole < fixedLine.EndPoint.YWhole) ? fixedLine.StartPoint.YWhole : fixedLine.EndPoint.YWhole;
+		double num2 = (movingLine.StartPoint.YWhole < movingLine.EndPoint.YWhole) ? movingLine.StartPoint.YWhole : movingLine.EndPoint.YWhole;
+		double num3 = (fixedLine.StartPoint.YWhole > fixedLine.EndPoint.YWhole) ? fixedLine.StartPoint.YWhole : fixedLine.EndPoint.YWhole;
+		double num4 = (movingLine.StartPoint.YWhole > movingLine.EndPoint.YWhole) ? movingLine.StartPoint.YWhole : movingLine.EndPoint.YWhole;
 		double double_ = ((num3 > num4) ? num3 : num4) + 1.0;
 		double double_2 = ((num < num2) ? num : num2) - 1.0;
 		UnitPoint unitPoint = new UnitPoint(movingLine.StartPoint.XWhole, double_);
@@ -2795,7 +2795,7 @@ public class ShapeIntersectionHelperExtended
 	private static double CircleLineIntersectionRemovalVerticalDistance(CircleParameter fixedCircle, LineParameter movingLine, UnitPoint c1, UnitPoint c2)
 	{
 		List<double> list = new List<double>();
-		double num = ((movingLine.StartPoint.YWhole > movingLine.EndPoint.YWhole) ? movingLine.StartPoint.YWhole : movingLine.EndPoint.YWhole);
+		double num = (movingLine.StartPoint.YWhole > movingLine.EndPoint.YWhole) ? movingLine.StartPoint.YWhole : movingLine.EndPoint.YWhole;
 		double num2 = fixedCircle.CenterPoint.Y + fixedCircle.Radius;
 		double double_ = ((num > num2) ? num : num2) + 1.0;
 		UnitPoint verticalLineUpperPoint = new UnitPoint(movingLine.StartPoint.XWhole, double_);
@@ -2872,7 +2872,7 @@ public class ShapeIntersectionHelperExtended
 		double double_3 = 0.0;
 		double double_4 = 0.0;
 		CircleHelper.CircleLineIntersects(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole, circle.Radius, unitPoint.XWhole, unitPoint.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
-		UnitPoint unitPoint_ = ((double_2 > double_4) ? new UnitPoint(double_, double_2) : new UnitPoint(double_3, double_4));
+		UnitPoint unitPoint_ = (double_2 > double_4) ? new UnitPoint(double_, double_2) : new UnitPoint(double_3, double_4);
 		double double_5 = ((line.StartPoint.YWhole < line.EndPoint.YWhole) ? line.StartPoint.YWhole : line.EndPoint.YWhole) - 1.0;
 		UnitPoint unitPoint3 = LineHelper.LinesIntersectPoint(line.StartPoint, line.EndPoint, unitPoint_, new UnitPoint(unitPoint_.XWhole, double_5));
 		if (!unitPoint3.IsEmpty)
@@ -2991,14 +2991,14 @@ public class ShapeIntersectionHelperExtended
 			return 0.0;
 		}
 		double double_5 = movingCurve.CenterPoint.YWhole - movingCurve.Radius - 1.0;
-		UnitPoint p3 = ((double_2 > double_4) ? new UnitPoint(double_3, double_4) : new UnitPoint(double_, double_2));
+		UnitPoint p3 = (double_2 > double_4) ? new UnitPoint(double_3, double_4) : new UnitPoint(double_, double_2);
 		UnitPoint p4 = new UnitPoint(p3.XWhole, double_5);
 		UnitPoint iP = UnitPoint.Empty;
 		UnitPoint iP2 = UnitPoint.Empty;
 		int num2 = CurveLineIntersection(movingCurve, new LineParameter(p3, p4), CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
 		if (num2 == 0)
 		{
-			p3 = ((double_2 < double_4) ? new UnitPoint(double_3, double_4) : new UnitPoint(double_, double_2));
+			p3 = (double_2 < double_4) ? new UnitPoint(double_3, double_4) : new UnitPoint(double_, double_2);
 			num2 = CurveLineIntersection(movingCurve, new LineParameter(P2: new UnitPoint(p3.XWhole, double_5), P1: p3), CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
 			if (num2 == 0)
 			{
@@ -3453,9 +3453,9 @@ public class ShapeIntersectionHelperExtended
 		bool fitInside = fixedCurve.FitInside;
 		List<double> list = new List<double>();
 		double num = fixedCurve.CenterPoint.YWhole - fixedCurve.Radius;
-		double num2 = ((movingLine.StartPoint.YWhole > movingLine.EndPoint.YWhole) ? movingLine.StartPoint.YWhole : movingLine.EndPoint.YWhole);
+		double num2 = (movingLine.StartPoint.YWhole > movingLine.EndPoint.YWhole) ? movingLine.StartPoint.YWhole : movingLine.EndPoint.YWhole;
 		double num3 = fixedCurve.CenterPoint.YWhole + fixedCurve.Radius;
-		double num4 = ((movingLine.StartPoint.YWhole < movingLine.EndPoint.YWhole) ? movingLine.StartPoint.YWhole : movingLine.EndPoint.YWhole);
+		double num4 = (movingLine.StartPoint.YWhole < movingLine.EndPoint.YWhole) ? movingLine.StartPoint.YWhole : movingLine.EndPoint.YWhole;
 		double double_ = ((num3 > num2) ? num3 : num2) + 1.0;
 		double double_2 = ((num < num4) ? num : num4) - 1.0;
 		UnitPoint unitPoint = new UnitPoint(movingLine.StartPoint.XWhole, double_);
@@ -3504,7 +3504,7 @@ public class ShapeIntersectionHelperExtended
 		double double_3 = 0.0;
 		double double_4 = 0.0;
 		CircleHelper.CircleLineIntersects(curve.CenterPoint.XWhole, curve.CenterPoint.YWhole, curve.Radius, unitPoint.XWhole, unitPoint.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
-		UnitPoint unitPoint3 = ((double_2 > double_4) ? new UnitPoint(double_, double_2) : new UnitPoint(double_3, double_4));
+		UnitPoint unitPoint3 = (double_2 > double_4) ? new UnitPoint(double_, double_2) : new UnitPoint(double_3, double_4);
 		if (IsPointOnCurve(curve, unitPoint3, CommonConstants.IntersectionTestTolerance))
 		{
 			double double_5 = ((line.StartPoint.YWhole < line.EndPoint.YWhole) ? line.StartPoint.YWhole : line.EndPoint.YWhole) - 1.0;
@@ -4189,7 +4189,7 @@ public class ShapeIntersectionHelperExtended
 		double double_3 = 0.0;
 		double double_4 = 0.0;
 		CircleHelper.CircleLineIntersects(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole, circle.Radius, unitPoint.XWhole, unitPoint.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
-		UnitPoint unitPoint_ = ((double_2 > double_4) ? new UnitPoint(double_, double_2) : new UnitPoint(double_3, double_4));
+		UnitPoint unitPoint_ = (double_2 > double_4) ? new UnitPoint(double_, double_2) : new UnitPoint(double_3, double_4);
 		double double_5 = ((line.StartPoint.YWhole < line.EndPoint.YWhole) ? line.StartPoint.YWhole : line.EndPoint.YWhole) - 1.0;
 		UnitPoint testPoint = LineHelper.LinesIntersectPoint(line.StartPoint, line.EndPoint, unitPoint_, new UnitPoint(unitPoint_.XWhole, double_5));
 		if (!testPoint.IsEmpty && LineHelper.IsPointInLine(line, testPoint, 0.0))
@@ -4502,12 +4502,12 @@ public class ShapeIntersectionHelperExtended
 		UnitPoint ciP4 = UnitPoint.Empty;
 		CircleParameter circle = new CircleParameter(first.CenterPoint, first.Radius);
 		CircleLineIntersection(circle, line, tolerance, ref iP3, ref iP4, ref ciP3, ref ciP4);
-		UnitPoint unitPoint_ = ((PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4);
+		UnitPoint unitPoint_ = (PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4;
 		CircleParameter circle2 = new CircleParameter(second.CenterPoint, second.Radius);
 		CircleLineIntersection(circle2, line, tolerance, ref iP3, ref iP4, ref ciP3, ref ciP4);
-		UnitPoint unitPoint_2 = ((PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4);
-		UnitPoint unitPoint_3 = ((PointHelper.Distance(first.StartPoint, iP) < PointHelper.Distance(first.EndPoint, iP)) ? first.StartPoint : first.EndPoint);
-		UnitPoint unitPoint2 = ((PointHelper.Distance(second.StartPoint, iP) < PointHelper.Distance(second.EndPoint, iP)) ? second.StartPoint : second.EndPoint);
+		UnitPoint unitPoint_2 = (PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4;
+		UnitPoint unitPoint_3 = (PointHelper.Distance(first.StartPoint, iP) < PointHelper.Distance(first.EndPoint, iP)) ? first.StartPoint : first.EndPoint;
+		UnitPoint unitPoint2 = (PointHelper.Distance(second.StartPoint, iP) < PointHelper.Distance(second.EndPoint, iP)) ? second.StartPoint : second.EndPoint;
 		double num3 = PointHelper.Distance(unitPoint_3, unitPoint2);
 		double num4 = PointHelper.Distance(unitPoint_3, iP);
 		double num5 = PointHelper.Distance(unitPoint2, iP);
@@ -4521,14 +4521,14 @@ public class ShapeIntersectionHelperExtended
 			}
 			return false;
 		}
-		double num8 = ((num4 > num5) ? num5 : num4);
-		double num9 = ((num3 > num8) ? num3 : num8);
+		double num8 = (num4 > num5) ? num5 : num4;
+		double num9 = (num3 > num8) ? num3 : num8;
 		if (num == 1)
 		{
 			return num9 <= tolerance;
 		}
-		UnitPoint unitPoint_4 = ((PointHelper.Distance(first.StartPoint, iP2) < PointHelper.Distance(first.EndPoint, iP2)) ? first.StartPoint : first.EndPoint);
-		UnitPoint unitPoint3 = ((PointHelper.Distance(second.StartPoint, iP2) < PointHelper.Distance(second.EndPoint, iP2)) ? second.StartPoint : second.EndPoint);
+		UnitPoint unitPoint_4 = (PointHelper.Distance(first.StartPoint, iP2) < PointHelper.Distance(first.EndPoint, iP2)) ? first.StartPoint : first.EndPoint;
+		UnitPoint unitPoint3 = (PointHelper.Distance(second.StartPoint, iP2) < PointHelper.Distance(second.EndPoint, iP2)) ? second.StartPoint : second.EndPoint;
 		double num10 = PointHelper.Distance(unitPoint_4, unitPoint3);
 		double num11 = PointHelper.Distance(unitPoint_4, iP2);
 		double num12 = PointHelper.Distance(unitPoint3, iP2);
@@ -4540,8 +4540,8 @@ public class ShapeIntersectionHelperExtended
 			}
 			return false;
 		}
-		num8 = ((num11 > num12) ? num12 : num11);
-		double num13 = ((num10 > num8) ? num10 : num8);
+		num8 = (num11 > num12) ? num12 : num11;
+		double num13 = (num10 > num8) ? num10 : num8;
 		if (num9 <= tolerance)
 		{
 			return num13 <= tolerance;
@@ -4710,7 +4710,7 @@ public class ShapeIntersectionHelperExtended
 			collisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
 			return collisionStatus;
 		default:
-			collisionStatus.Intersection = ((num != -1) ? CollisionStatus.IntersectionStatus.Intersection : CollisionStatus.IntersectionStatus.IsInside);
+			collisionStatus.Intersection = (num != -1) ? CollisionStatus.IntersectionStatus.Intersection : CollisionStatus.IntersectionStatus.IsInside;
 			return collisionStatus;
 		}
 	}

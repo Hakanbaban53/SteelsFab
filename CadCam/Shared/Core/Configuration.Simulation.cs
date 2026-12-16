@@ -98,7 +98,6 @@ public sealed partial class Configuration
 		}
 		set
 		{
-			value = CommonEnums.SheetPosition.Type1;
 		}
 	}
 

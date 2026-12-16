@@ -723,7 +723,7 @@ public class ToolPath : Collection<LeadPoint>
 		PointF location = boundingRectWOThreshold.Location;
 		if (double_0 == -1.0)
 		{
-			double_0 = ((eFlipType_0 == CommonEnums.eFlipType.XFlip) ? LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + boundingRectWOThreshold.Width, location.Y)).X : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + boundingRectWOThreshold.Height)).Y);
+			double_0 = (eFlipType_0 == CommonEnums.eFlipType.XFlip) ? LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + boundingRectWOThreshold.Width, location.Y)).X : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + boundingRectWOThreshold.Height)).Y;
 		}
 		Tuple<bool, Dictionary<int, LeadPoint>> mirroredLeadPoints = MirrorHelper.GetMirroredLeadPoints(eFlipType_0, camshapeTool_0, wpfcamCanvas_0.GetCamShapes().ToList(), wpfcamCanvas_0, double_0, bool_0);
 		if (mirroredLeadPoints.Item1)
@@ -783,7 +783,7 @@ public class ToolPath : Collection<LeadPoint>
 
 	public LeadPoint FindLeadPointByCloseShapeID(string string_0)
 	{
-		LeadPoint value = null;
+		LeadPoint value;
 		_originalDrawingObjects.TryGetValue(string_0, out value);
 		return value;
 	}
@@ -804,7 +804,7 @@ public class ToolPath : Collection<LeadPoint>
 
 	public LeadPoint FindLeadPointByCloseShapeID(string string_0, BevelCuttingType bevelCuttingType_0)
 	{
-		LeadPoint value = null;
+		LeadPoint value;
 		if (_originalDrawingObjects.TryGetValue(string_0, out value) && value.Type == bevelCuttingType_0)
 		{
 			return value;
@@ -824,14 +824,14 @@ public class ToolPath : Collection<LeadPoint>
 
 	public LeadPoint FindLeadPoint(IDrawObject idrawObject_0)
 	{
-		LeadPoint value = null;
+		LeadPoint value;
 		_originalDrawingObjects.TryGetValue(idrawObject_0.Id, out value);
 		return value;
 	}
 
 	public List<LeadPoint> FindAllLeadPoint(IDrawObject idrawObject_0)
 	{
-		List<LeadPoint> value = null;
+		List<LeadPoint> value;
 		if (_originalDrawingObjectsEx.TryGetValue(idrawObject_0.Id, out value))
 		{
 			return value.ToList();
@@ -1148,8 +1148,7 @@ public class ToolPath : Collection<LeadPoint>
 		string id = leadPoint_0.OriginalDrawObject.Id;
 		if (_originalDrawingObjectsEx.ContainsKey(id))
 		{
-			int num = -1;
-			num = ((leadPoint_1 != null) ? method_2(leadPoint_0) : method_2(leadPoint_0));
+			int num = (leadPoint_1 != null) ? method_2(leadPoint_0) : method_2(leadPoint_0);
 			if (num > -1)
 			{
 				if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam))

@@ -404,7 +404,7 @@ public class AutoOrderedCommonCutCloseShapeLeadPoint : LeadPoint
 				LeadHelper.RemoveLoops(list_2, list_);
 			}
 			LoopDetails loopDetails = null;
-			loopDetails = ((drawObject.OperationMode.Mode != CommonEnums.eOperationMode.Loop) ? LeadHelper.FindLoopBasedOnPoint(unitPoint_0, list_2, CurrentCanvas.CoOrdinateSys.GetHitWidth()) : LeadHelper.FindLoopBasedOnLoopObject(drawObject, list_2));
+			loopDetails = (drawObject.OperationMode.Mode != CommonEnums.eOperationMode.Loop) ? LeadHelper.FindLoopBasedOnPoint(unitPoint_0, list_2, CurrentCanvas.CoOrdinateSys.GetHitWidth()) : LeadHelper.FindLoopBasedOnLoopObject(drawObject, list_2);
 			LeadHelper.AddLoops(list_2, loopDetails, closeShapeTool2.CloseShapeParam.DrawingObjects);
 			LeadHelper.AddLoops(list_2, loopDetails, closeShapeTool.CloseShapeParam.DrawingObjects);
 			LeadHelper.AddLoops(list_2, loopDetails, list_);
@@ -479,7 +479,7 @@ public class AutoOrderedCommonCutCloseShapeLeadPoint : LeadPoint
 				{
 					while (drawObject.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
 					{
-						num2 = ((num2 != DrawObjects.Count - 1) ? (num2 + 1) : 0);
+						num2 = (num2 != DrawObjects.Count - 1) ? (num2 + 1) : 0;
 						drawObject = DrawObjects[num2];
 					}
 				}
@@ -1153,8 +1153,7 @@ public class AutoOrderedCommonCutCloseShapeLeadPoint : LeadPoint
 			IDrawObject drawObject3 = ShapeHelper.smethod_65(drawObject, list, bool_0: false);
 			if (drawObject3 != null)
 			{
-				int num = -1;
-				num = ((drawObject2 != drawObject3) ? list.IndexOf(drawObject3) : list.IndexOf(drawObject));
+				int num = (drawObject2 != drawObject3) ? list.IndexOf(drawObject3) : list.IndexOf(drawObject);
 				if (num != -1)
 				{
 					LoopHelper.CreateLoopsManually(BevelCuttingType.Side, closeShapeTool_0, loopSetting, num, null);
@@ -1549,7 +1548,7 @@ public class AutoOrderedCommonCutCloseShapeLeadPoint : LeadPoint
 		}
 		ToolPath toolPath = camCanvas.ToolPath;
 		int int_ = toolPath.IndexOf(this);
-		AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint = (Clone() as LeadPoint) as AutoOrderedCommonCutCloseShapeLeadPoint;
+		AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint = Clone() as LeadPoint as AutoOrderedCommonCutCloseShapeLeadPoint;
 		AutoOrderedCommonCutLeadPoint leadPoint_ = autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints[childLeadPointIndex];
 		if (deleteLeadIn)
 		{

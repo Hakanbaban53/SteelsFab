@@ -863,7 +863,6 @@ public class RemnantHelper
 
 	internal static CloseShapeTool smethod_18(CamCanvas wpfcamCanvas_0)
 	{
-		CloseShapeTool closeShapeTool = null;
 		Class2260 @class = smethod_26(wpfcamCanvas_0.RemnantShape, wpfcamCanvas_0.CanvasRect);
 		if (@class == null)
 		{
@@ -1117,7 +1116,6 @@ public class RemnantHelper
 
 	internal static CloseShapeTool smethod_25(SteelsCAM.DrawingGeometry.RectangleF rectangleF_0, List<IDrawObject> list_0, RemnantTool remnantTool_0)
 	{
-		CloseShapeTool closeShapeTool = null;
 		Class2260 @class = smethod_26(remnantTool_0, rectangleF_0);
 		if (@class == null)
 		{
@@ -1225,7 +1223,6 @@ public class RemnantHelper
 		Enum19 enum2 = smethod_29(unitPoint_2, rectangleF, rectangleF2, rectangleF3, rectangleF4);
 		if (@enum == enum2)
 		{
-			SteelsCAM.DrawingGeometry.RectangleF rectangleF5 = rectangleF_0;
 			smethod_28(remnantTool_0, @enum switch
 			{
 				(Enum19)0 => rectangleF, 
@@ -2200,8 +2197,7 @@ public class RemnantHelper
 	{
 		if (lineTool_0 != null && list_0 != null)
 		{
-			UnitPoint empty = UnitPoint.Empty;
-			empty = ((!bool_0) ? lineTool_0.LineParam.EndPoint : lineTool_0.LineParam.StartPoint);
+			UnitPoint empty = (!bool_0) ? lineTool_0.LineParam.EndPoint : lineTool_0.LineParam.StartPoint;
 			foreach (IDrawObject item in list_0)
 			{
 				if (item != null && item.ObjectType == CommonEnums.eShape.Line)

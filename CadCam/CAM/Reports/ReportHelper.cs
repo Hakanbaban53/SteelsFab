@@ -36,7 +36,7 @@ public class ReportHelper
 
 		public string method_0(string string_0)
 		{
-			string value = string.Empty;
+			string value;
 			if (dictionary_0.TryGetValue(string_0, out value))
 			{
 				return value;
@@ -723,7 +723,7 @@ public class ReportHelper
 				ExcelReportHelper excelReportHelper = new ExcelReportHelper();
 				string string_7 = string_3;
 				bool bool_1 = wpfcamCanvas_0.MultiSheetFileNames.Count > 1;
-				result = (pdfExportSettings_1.SavePdfSeparately ? excelReportHelper.CreateSheetPlanSheetBySheet(string_7, new NestingReport
+				result = pdfExportSettings_1.SavePdfSeparately ? excelReportHelper.CreateSheetPlanSheetBySheet(string_7, new NestingReport
 				{
 					Headers = list_2,
 					Content = list_1
@@ -731,7 +731,7 @@ public class ReportHelper
 				{
 					Headers = list_2,
 					Content = list_1
-				}, pdfExportSettings_1));
+				}, pdfExportSettings_1);
 			}
 			else if (configuration_0.PdfExportSettings.SavePdfSeparately)
 			{
@@ -874,7 +874,7 @@ public class ReportHelper
 		List<PartInfo> list = new List<PartInfo>();
 		double num3 = SheetHelper.CalculateWeight(wpfcamCanvas_0.Width, wpfcamCanvas_0.Height, materialThickness, materialDensity, configuration_0.MeasurementUnit);
 		List<UsedPortionTool> list2 = new List<UsedPortionTool>();
-		list2 = ((wpfcamCanvas_0.StockSheetId < 0 || !(StockHelper.FindStockSheetInfo(wpfcamCanvas_0.StockSheetId) is StockUsedSheetInfo)) ? wpfcamCanvas_0.DataModel.InformerLayer.Objects.OfType<UsedPortionTool>().ToList() : StockHelper.CreateUsedPortionTools(StockHelper.FindStockSheetInfo(wpfcamCanvas_0.StockSheetId) as StockUsedSheetInfo));
+		list2 = (wpfcamCanvas_0.StockSheetId < 0 || !(StockHelper.FindStockSheetInfo(wpfcamCanvas_0.StockSheetId) is StockUsedSheetInfo)) ? wpfcamCanvas_0.DataModel.InformerLayer.Objects.OfType<UsedPortionTool>().ToList() : StockHelper.CreateUsedPortionTools(StockHelper.FindStockSheetInfo(wpfcamCanvas_0.StockSheetId) as StockUsedSheetInfo);
 		if (!list2.IsNullOrEmpty())
 		{
 			List<CloseShapeTool> source = smethod_16(list2.ToList());
@@ -1064,9 +1064,9 @@ public class ReportHelper
 	private static List<PartInfo> smethod_5(SinglePartInfo singlePartInfo_0, PartInfo partInfo_0, List<CAMShapeTool> list_0, CamCanvas wpfcamCanvas_0, Class2542 class2542_0)
 	{
 		List<PartInfo> list = new List<PartInfo>();
-		Dictionary<string, Dictionary<string, List<IBevel>>> dictionary_ = new Dictionary<string, Dictionary<string, List<IBevel>>>();
 		try
 		{
+			Dictionary<string, Dictionary<string, List<IBevel>>> dictionary_;
 			if (smethod_10(singlePartInfo_0, list_0, out dictionary_) && !dictionary_.IsNullOrEmpty())
 			{
 				foreach (KeyValuePair<string, Dictionary<string, List<IBevel>>> item in dictionary_)
@@ -1770,7 +1770,7 @@ public class ReportHelper
 				foreach (BevelLeadPoint bevelLeadPoint in bevelCloseShapeLeadPoint.BevelLeadPoints)
 				{
 					double sheetThicknessBasedOnCurrentCuttingSequence = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(bevelLeadPoint.DrawObjects.First().ShapeParam.Bevel, leadPoint_0.Type, leadPoint_0.GetCuttingSequence());
-					double num = ((leadPoint_0.Type == BevelCuttingType.Bottom) ? bevelLeadPoint.DrawObjects.First().ShapeParam.Bevel.BottomAngle : bevelLeadPoint.DrawObjects.First().ShapeParam.Bevel.TopAngle);
+					double num = (leadPoint_0.Type == BevelCuttingType.Bottom) ? bevelLeadPoint.DrawObjects.First().ShapeParam.Bevel.BottomAngle : bevelLeadPoint.DrawObjects.First().ShapeParam.Bevel.TopAngle;
 					double bevelCuttingSpeed = BevelOffset.GetBevelCuttingSpeed(num, sheetThicknessBasedOnCurrentCuttingSequence, configuration);
 					double_2 = bevelCuttingSpeed;
 					closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(bevelLeadPoint.DrawObjects);
@@ -1999,10 +1999,10 @@ public class ReportHelper
 			}
 		}
 		int num3 = list2?.Where((LeadPoint leadPoint_0) => !(leadPoint_0 is MarkingShapeLeadPoint) && !(leadPoint_0 is OpenShapeLeadPoint)).Count() ?? (camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Count + 1);
-		double num4 = (configuration_0.DefaultLeadSettings.IsInnerLeadInAsArcSelected ? configuration_0.DefaultLeadSettings.InnerLeadInArcLength : configuration_0.DefaultLeadSettings.InnerLeadInLength);
-		double num5 = (configuration_0.DefaultLeadSettings.IsInnerLeadOutAsArcSelected ? configuration_0.DefaultLeadSettings.InnerLeadOutArcLength : configuration_0.DefaultLeadSettings.InnerLeadOutLength);
-		double num6 = (configuration_0.DefaultLeadSettings.IsOuterLeadInAsArcSelected ? configuration_0.DefaultLeadSettings.OuterLeadInArcLength : configuration_0.DefaultLeadSettings.OuterLeadInLength);
-		double num7 = (configuration_0.DefaultLeadSettings.IsOuterLeadOutAsArcSelected ? configuration_0.DefaultLeadSettings.OuterLeadOutArcLength : configuration_0.DefaultLeadSettings.OuterLeadOutLength);
+		double num4 = configuration_0.DefaultLeadSettings.IsInnerLeadInAsArcSelected ? configuration_0.DefaultLeadSettings.InnerLeadInArcLength : configuration_0.DefaultLeadSettings.InnerLeadInLength;
+		double num5 = configuration_0.DefaultLeadSettings.IsInnerLeadOutAsArcSelected ? configuration_0.DefaultLeadSettings.InnerLeadOutArcLength : configuration_0.DefaultLeadSettings.InnerLeadOutLength;
+		double num6 = configuration_0.DefaultLeadSettings.IsOuterLeadInAsArcSelected ? configuration_0.DefaultLeadSettings.OuterLeadInArcLength : configuration_0.DefaultLeadSettings.OuterLeadInLength;
+		double num7 = configuration_0.DefaultLeadSettings.IsOuterLeadOutAsArcSelected ? configuration_0.DefaultLeadSettings.OuterLeadOutArcLength : configuration_0.DefaultLeadSettings.OuterLeadOutLength;
 		double num8 = num4 + num5 + num6 + num7;
 		TimeSpan ts = TimeSpan.FromSeconds(num * (double)num3 + num8 / cuttingSpeed * 60.0);
 		TimeSpan timeSpan = TimeSpan.FromMinutes(0.0);
@@ -2161,7 +2161,7 @@ public class ReportHelper
 					}
 					num += num3;
 					double sheetThicknessBasedOnCurrentCuttingSequence = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(bevelLeadPoint.DrawObjects.First().ShapeParam.Bevel, item.Type, item.GetCuttingSequence());
-					double num4 = ((bevelLeadPoint.Type == BevelCuttingType.Bottom) ? bevelLeadPoint.DrawObjects.First().ShapeParam.Bevel.BottomAngle : bevelLeadPoint.DrawObjects.First().ShapeParam.Bevel.TopAngle);
+					double num4 = (bevelLeadPoint.Type == BevelCuttingType.Bottom) ? bevelLeadPoint.DrawObjects.First().ShapeParam.Bevel.BottomAngle : bevelLeadPoint.DrawObjects.First().ShapeParam.Bevel.TopAngle;
 					double bevelCuttingSpeed = BevelOffset.GetBevelCuttingSpeed(num4, sheetThicknessBasedOnCurrentCuttingSequence, Configuration.GetConfiguration());
 					double value4 = num3 / bevelCuttingSpeed * 60.0;
 					TimeSpan ts4 = TimeSpan.FromSeconds(value4);

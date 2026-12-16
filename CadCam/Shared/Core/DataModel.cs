@@ -686,7 +686,7 @@ public class DataModel : IModel
 			}
 			if (flag && _undoBuffer.CanCapture)
 			{
-				UndoRedoRemove iundoRedoBase_ = ((lstLeads.Count() > 0) ? new UndoRedoRemove(dictionary, lstLeads.ToList()) : new UndoRedoRemove(dictionary));
+				UndoRedoRemove iundoRedoBase_ = (lstLeads.Count() > 0) ? new UndoRedoRemove(dictionary, lstLeads.ToList()) : new UndoRedoRemove(dictionary);
 				_undoBuffer.AddCommand(iundoRedoBase_);
 			}
 			method_10();
@@ -1062,8 +1062,7 @@ public class DataModel : IModel
 		{
 			return list;
 		}
-		IEnumerable<IDrawObject> enumerable = null;
-		enumerable = ((canvasLayer.Type != CommonEnums.CanvasLayers.ActiveLayer || !(canvas is CadCanvas)) ? canvasLayer.Objects : MouseHoverObjects);
+		IEnumerable<IDrawObject> enumerable = canvasLayer.Type != CommonEnums.CanvasLayers.ActiveLayer || !(canvas is CadCanvas) ? canvasLayer.Objects : MouseHoverObjects;
 		foreach (IDrawObject item in enumerable)
 		{
 			if (item.PointInObject(canvas, point))
@@ -1080,8 +1079,7 @@ public class DataModel : IModel
 		List<IDrawObject> list = new List<IDrawObject>();
 		if (layer.Visible && !layer.Objects.IsNullOrEmpty())
 		{
-			IEnumerable<IDrawObject> enumerable = null;
-			enumerable = ((layer.Type != CommonEnums.CanvasLayers.ActiveLayer || !(canvas is CadCanvas)) ? method_3(point, layer, canvas.CoOrdinateSys.GetHitWidth()) : MouseHoverObjects);
+			IEnumerable<IDrawObject> enumerable = (layer.Type != CommonEnums.CanvasLayers.ActiveLayer || !(canvas is CadCanvas)) ? method_3(point, layer, canvas.CoOrdinateSys.GetHitWidth()) : MouseHoverObjects;
 			{
 				foreach (IDrawObject item in enumerable)
 				{
@@ -1208,7 +1206,7 @@ public class DataModel : IModel
 	{
 		List<IDrawObject> list = new List<IDrawObject>();
 		Envelope envelope_ = new Envelope(rectangleF_0.X, rectangleF_0.Y, rectangleF_0.Right, rectangleF_0.Bottom);
-		IEnumerable<RTreeNode> enumerable = ((selectionRectangleType_0 == CommonEnums.SelectionRectangleType.RightToLeft) ? icanvasLayer_9.RTree.SearchIntersectingOrContaining(envelope_, RTreeExternalSearchMethods.IsDrawObjectIntersectsWithEnvelope, bool_0) : icanvasLayer_9.RTree.SearchContaining(envelope_));
+		IEnumerable<RTreeNode> enumerable = (selectionRectangleType_0 == CommonEnums.SelectionRectangleType.RightToLeft) ? icanvasLayer_9.RTree.SearchIntersectingOrContaining(envelope_, RTreeExternalSearchMethods.IsDrawObjectIntersectsWithEnvelope, bool_0) : icanvasLayer_9.RTree.SearchContaining(envelope_);
 		if (!enumerable.IsNullOrEmpty())
 		{
 			foreach (RTreeNode item in enumerable)

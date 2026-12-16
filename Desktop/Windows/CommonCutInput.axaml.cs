@@ -34,7 +34,7 @@ public partial class CommonCutInput : Window
 
 	private void btnOk_Click(object sender, RoutedEventArgs e)
 	{
-		SelectedCommonCutType = ((rbtnStrategy1.IsChecked == true) ? CommonEnums.CommonCutType.Type1 : CommonEnums.CommonCutType.Type2);
+		SelectedCommonCutType = (rbtnStrategy1.IsChecked == true) ? CommonEnums.CommonCutType.Type1 : CommonEnums.CommonCutType.Type2;
 		Close();
 	}
 

@@ -190,11 +190,11 @@ public partial class Arc3Parameter : IShapeParameter
 		}
 		if (direction == CommonEnums.eArc3PDirection.kCCW)
 		{
-			result = ((!(end >= start)) ? (360.0 - (start - end)) : (end - start));
+			result = (!(end >= start)) ? (360.0 - (start - end)) : (end - start);
 		}
 		if (direction == CommonEnums.eArc3PDirection.kCW)
 		{
-			result = ((!(end >= start)) ? (0.0 - (start - end)) : (0.0 - (360.0 - (end - start))));
+			result = (!(end >= start)) ? (0.0 - (start - end)) : (0.0 - (360.0 - (end - start)));
 		}
 		return result;
 	}
@@ -244,7 +244,7 @@ public partial class Arc3Parameter : IShapeParameter
 
 	public override void ChangeParameterOrder()
 	{
-		Direction = ((Direction != CommonEnums.eArc3PDirection.kCCW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+		Direction = (Direction != CommonEnums.eArc3PDirection.kCCW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 	}
 
 	public override void SetPoint(int pointToChange, UnitPoint point)

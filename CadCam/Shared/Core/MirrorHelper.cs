@@ -510,8 +510,7 @@ public class MirrorHelper
 			}
 			for (int k = 0; k < array.Length; k++)
 			{
-				UnitPoint unitPoint = default;
-				unitPoint = ((eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(array[k].XWhole, double_0) : new UnitPoint(double_0, array[k].YWhole));
+				UnitPoint unitPoint = (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(array[k].XWhole, double_0) : new UnitPoint(double_0, array[k].YWhole);
 				ref UnitPoint reference = ref array2[array.Length - k - 1];
 				reference = PointHelper.GetRotatedPoint(array[k], unitPoint, 180.0);
 			}
@@ -523,8 +522,7 @@ public class MirrorHelper
 			UnitPoint[] array3 = new UnitPoint[points.Length];
 			for (int l = 0; l < points.Length; l++)
 			{
-				UnitPoint unitPoint2 = default;
-				unitPoint2 = ((eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points[l].XWhole, double_0) : new UnitPoint(double_0, points[l].YWhole));
+				UnitPoint unitPoint2 = (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points[l].XWhole, double_0) : new UnitPoint(double_0, points[l].YWhole);
 				ref UnitPoint reference2 = ref array3[l];
 				reference2 = PointHelper.GetRotatedPoint(points[l], unitPoint2, 180.0);
 			}
@@ -538,8 +536,7 @@ public class MirrorHelper
 		UnitPoint[] array = new UnitPoint[list_0.Count];
 		for (int i = 0; i < list_0.Count; i++)
 		{
-			UnitPoint unitPoint_ = default;
-			unitPoint_ = ((eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(list_0[i].XWhole, axisForFlip) : new UnitPoint(axisForFlip, list_0[i].YWhole));
+			UnitPoint unitPoint_ = (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(list_0[i].XWhole, axisForFlip) : new UnitPoint(axisForFlip, list_0[i].YWhole);
 			ref UnitPoint reference = ref array[i];
 			reference = PointHelper.GetRotatedPoint(list_0[i], unitPoint_, 180.0);
 		}
@@ -548,14 +545,12 @@ public class MirrorHelper
 
 	public static UnitPoint MirrorPoint(UnitPoint unitPoint_0, CommonEnums.eFlipType eFlipType_0, double double_0)
 	{
-		UnitPoint unitPoint = default;
 		return PointHelper.GetRotatedPoint(unitPoint_1: (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(unitPoint_0.XWhole, double_0) : new UnitPoint(double_0, unitPoint_0.YWhole), unitPoint_0: unitPoint_0, double_0: 180.0);
 	}
 
 	public static double GetAxisForFlip(CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
 	{
 		PointF location = rectangleF_0.Location;
-		double num = 0.0;
 		if (eFlipType_0 == CommonEnums.eFlipType.XFlip)
 		{
 			return LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + rectangleF_0.Width, location.Y)).X;

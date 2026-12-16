@@ -417,7 +417,7 @@ public class CornerToCornerConnection : IConnectionStrategy
 		UnitPoint unitPoint = HitUtil.LineEndpointFloating(unitPoint_0, 0.0, length, bool_0: false);
 		if (num > num2)
 		{
-			double num3 = ConversionHelper.DegressToRadians(double_2);
+			ConversionHelper.DegressToRadians(double_2);
 			double double_3 = ConversionHelper.DegressToRadians(90.0);
 			p = unitPoint_0;
 			p2 = unitPoint;
@@ -426,7 +426,7 @@ public class CornerToCornerConnection : IConnectionStrategy
 		}
 		else if (num < num2)
 		{
-			double num3 = ConversionHelper.DegressToRadians(double_1);
+			ConversionHelper.DegressToRadians(double_1);
 			double double_3 = ConversionHelper.DegressToRadians(-90.0);
 			p = unitPoint_0;
 			p2 = unitPoint;
@@ -446,10 +446,10 @@ public class CornerToCornerConnection : IConnectionStrategy
 		LineTool lineTool3 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p3, p4)) as LineTool;
 		lineTool2.RotateShape(angle, unitPoint_0);
 		lineTool3.RotateShape(angle, unitPoint_0);
-		IDrawObject drawObject = list_0.First();
-		IDrawObject drawObject2 = list_0.Last();
-		IDrawObject drawObject3 = list_1.First();
-		IDrawObject drawObject4 = list_1.Last();
+		list_0.First();
+		list_0.Last();
+		list_1.First();
+		list_1.Last();
 		List<PossibleConnectionObject> pointOnShapeV = GetPointOnShapeV2(lineTool3.LineParam.EndPoint, lineTool3.LineParam.StartPoint, list_2, list_3);
 		if (pointOnShapeV != null && pointOnShapeV.Any())
 		{
@@ -457,10 +457,12 @@ public class CornerToCornerConnection : IConnectionStrategy
 			{
 				PossibleConnectionObject possibleConnectionObject = pointOnShapeV.First();
 				PossibleConnectionObject possibleConnectionObject2 = pointOnShapeV.Last();
+				IDrawObject drawObject2;
+				IDrawObject drawObject3;
 				if (num > num2)
 				{
-					drawObject4 = possibleConnectionObject2.DrawObject;
-					drawObject = possibleConnectionObject.DrawObject;
+					IDrawObject drawObject4 = possibleConnectionObject2.DrawObject;
+					IDrawObject drawObject = possibleConnectionObject.DrawObject;
 					list_1[1] = drawObject4;
 					list_0[0] = drawObject;
 					List<LineTool> list = CreateConnectionLines(lineTool3, drawObject4, drawObject, unitPoint_1, unitPoint_0, double_0);
@@ -473,8 +475,7 @@ public class CornerToCornerConnection : IConnectionStrategy
 					drawObject3 = possibleConnectionObject2.DrawObject;
 					list_1[0] = drawObject3;
 					list_0[1] = drawObject2;
-					List<LineTool> list2 = new List<LineTool>();
-					list2 = CreateConnectionLines(lineTool3, drawObject3, drawObject2, unitPoint_1, unitPoint_0, double_0);
+					List<LineTool> list2 = CreateConnectionLines(lineTool3, drawObject3, drawObject2, unitPoint_1, unitPoint_0, double_0);
 					lineTool3 = list2[0];
 					bool_0 = true;
 				}
@@ -484,8 +485,7 @@ public class CornerToCornerConnection : IConnectionStrategy
 					drawObject3 = possibleConnectionObject2.DrawObject;
 					list_1[0] = drawObject3;
 					list_0[1] = drawObject2;
-					List<LineTool> list3 = new List<LineTool>();
-					list3 = CreateConnectionLines(lineTool3, drawObject3, drawObject2, unitPoint_1, unitPoint_0, double_0);
+					List<LineTool> list3 = CreateConnectionLines(lineTool3, drawObject3, drawObject2, unitPoint_1, unitPoint_0, double_0);
 					lineTool3 = list3[0];
 					bool_0 = true;
 				}

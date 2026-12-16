@@ -37,7 +37,7 @@ public class DXFImportExportExtended : Interface0
 	{
 		try
 		{
-			string path = ((!string_0.ToUpper().EndsWith(".DXF")) ? (string_0 + ".DXF") : (string_0.Substring(0, string_0.Length - 3) + "DXF"));
+			string path = (!string_0.ToUpper().EndsWith(".DXF")) ? (string_0 + ".DXF") : (string_0.Substring(0, string_0.Length - 3) + "DXF");
 			Document document = Writer.CreateR12Document();
 			foreach (IDrawObject item in list_0)
 			{
@@ -84,7 +84,7 @@ public class DXFImportExportExtended : Interface0
 
 	public bool Save(List<IDrawObject> lstObjects, string FileName)
 	{
-		string string_ = ((!FileName.ToUpper().EndsWith(".DXF")) ? (FileName + ".DXF") : (FileName.Substring(0, FileName.Length - 3) + "DXF"));
+		string string_ = (!FileName.ToUpper().EndsWith(".DXF")) ? (FileName + ".DXF") : (FileName.Substring(0, FileName.Length - 3) + "DXF");
 		if (!method_0(lstObjects))
 		{
 			return SaveInOldFormat(lstObjects, string_);
@@ -322,11 +322,10 @@ public class DXFImportExportExtended : Interface0
 		PolyLineParameter polyLineParameter = null;
 		List<IDrawObject> list = new List<IDrawObject>();
 		int count = list_0.Count;
-		short num = 0;
 		for (int i = 0; i < count; i++)
 		{
 			IDrawObject drawObject = list_0[i];
-			num = drawObject.OperationMode.ToColorCode();
+			short num = drawObject.OperationMode.ToColorCode();
 			switch (drawObject.ObjectType)
 			{
 			case CommonEnums.eShape.Line:
@@ -367,7 +366,6 @@ public class DXFImportExportExtended : Interface0
 				{
 					polyLineParameter.PolylinePoints.Add(lineParameter.EndPoint);
 					list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, polyLineParameter, num));
-					polyLineParameter = null;
 				}
 				return list;
 			}
@@ -633,13 +631,12 @@ public class DXFImportExportExtended : Interface0
 				{
 					if (num3 != 0.0)
 					{
-						UnitPoint unitPoint3 = default;
 						double double_ = 4.0 * Math.Atan(num3);
 						double num4 = Math.Sqrt(Math.Pow(Math.Abs(unitPoint.X - unitPoint2.X), 2.0) + Math.Pow(Math.Abs(unitPoint.Y - unitPoint2.Y), 2.0));
 						double num5 = num4 / 2.0 * num3;
 						double value = (Math.Pow(num4 / 2.0, 2.0) + Math.Pow(num5, 2.0)) / (2.0 * num5);
 						value = Math.Abs(value);
-						unitPoint3 = smethod_5(unitPoint, unitPoint2, num3, value, double_);
+						UnitPoint unitPoint3 = smethod_5(unitPoint, unitPoint2, num3, value, double_);
 						double sAngle;
 						double eAngle;
 						if (num3 > 0.0)

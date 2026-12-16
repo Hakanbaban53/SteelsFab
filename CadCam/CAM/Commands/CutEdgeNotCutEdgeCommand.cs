@@ -86,12 +86,12 @@ public class CutEdgeNotCutEdgeCommand : BaseCommand
 		CommandEnums.CommandStatusExtended currentCommandStatusExtended = CurrentCommandStatusExtended;
 		if (currentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
 		{
-			string_ = ((!IsCutEdgeMode()) ? CurrentCanvas.GetStatusBarMessage("SELECT_AN_EDGE_NOT_TO_CUT") : CurrentCanvas.GetStatusBarMessage("SELECT_AN_EDGE_TO_CUT"));
+			string_ = (!IsCutEdgeMode()) ? CurrentCanvas.GetStatusBarMessage("SELECT_AN_EDGE_NOT_TO_CUT") : CurrentCanvas.GetStatusBarMessage("SELECT_AN_EDGE_TO_CUT");
 			string statusBarMessage = CurrentCanvas.GetStatusBarMessage("SELECTION_MODE");
-			string empty2 = string.Empty;
+			string empty2;
 			if (GetSelectionMode() != CommonEnums.SelectionMode.Part)
 			{
-				empty2 = ((GetSelectionMode() != CommonEnums.SelectionMode.Contour) ? CurrentCanvas.GetStatusBarMessage("SELECTION_MODE_EDGE") : CurrentCanvas.GetStatusBarMessage("SELECTION_MODE_CONTOUR"));
+				empty2 = (GetSelectionMode() != CommonEnums.SelectionMode.Contour) ? CurrentCanvas.GetStatusBarMessage("SELECTION_MODE_EDGE") : CurrentCanvas.GetStatusBarMessage("SELECTION_MODE_CONTOUR");
 			}
 			else
 			{
@@ -310,7 +310,6 @@ public class CutEdgeNotCutEdgeCommand : BaseCommand
 	private bool method_2(CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0)
 	{
 		List<IDrawObject> list = closeShapeTool_0.CloseShapeParam.DrawingObjects.CloneWithSameId(bool_0: true);
-		bool flag = false;
 		if (!((!_IsCutEdgeMode) ? CutEdgeNotCutEdgeHelper.smethod_10(closeShapeTool_0) : CutEdgeNotCutEdgeHelper.smethod_9(closeShapeTool_0)))
 		{
 			closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();

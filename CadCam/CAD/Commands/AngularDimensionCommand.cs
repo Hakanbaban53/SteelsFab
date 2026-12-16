@@ -363,8 +363,8 @@ public class AngularDimensionCommand : DimensionBaseCommand
 	{
 		if (idrawObject_0 != null && idrawObject_1 != null)
 		{
-			IDrawObject drawObject = ((idrawObject_2 == null) ? idrawObject_0 : idrawObject_2);
-			IDrawObject drawObject2 = ((idrawObject_3 == null) ? idrawObject_1 : idrawObject_3);
+			IDrawObject drawObject = (idrawObject_2 == null) ? idrawObject_0 : idrawObject_2;
+			IDrawObject drawObject2 = (idrawObject_3 == null) ? idrawObject_1 : idrawObject_3;
 			if (drawObject.ObjectType != CommonEnums.eShape.Line)
 			{
 				return false;
@@ -391,8 +391,8 @@ public class AngularDimensionCommand : DimensionBaseCommand
 	{
 		if (idrawObject_4 != null && idrawObject_6 != null)
 		{
-			IDrawObject drawObject = ((idrawObject_5 == null) ? idrawObject_4 : idrawObject_5);
-			IDrawObject drawObject2 = ((idrawObject_7 == null) ? idrawObject_6 : idrawObject_7);
+			IDrawObject drawObject = (idrawObject_5 == null) ? idrawObject_4 : idrawObject_5;
+			IDrawObject drawObject2 = (idrawObject_7 == null) ? idrawObject_6 : idrawObject_7;
 			if (drawObject.ObjectType != CommonEnums.eShape.Line)
 			{
 				return false;
@@ -434,7 +434,7 @@ public class AngularDimensionCommand : DimensionBaseCommand
 		{
 			angularDimensionParameter.Step1point = Step1Point;
 			angularDimensionParameter.Step2point = unitPoint_4;
-			UnitPoint step3point = (Step3Point = unitPoint_4);
+			UnitPoint step3point = Step3Point = unitPoint_4;
 			angularDimensionParameter.Step3point = step3point;
 			CurrentCanvas.NewDrawingObject = dimesion;
 			CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step3;

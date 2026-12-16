@@ -31,7 +31,7 @@ public class CommonCutHelper
 		{
 			if (list_0.Count != 0)
 			{
-				IDrawObject drawObject = (bool_0 ? list_0.First() : list_0.Last());
+				IDrawObject drawObject = bool_0 ? list_0.First() : list_0.Last();
 				switch (drawObject.ObjectType)
 				{
 				case CommonEnums.eShape.Curve:
@@ -50,7 +50,7 @@ public class CommonCutHelper
 					if (bool_0)
 					{
 						double startAngle = curveTool.CurveParam.StartAngle;
-						startAngle = ((!(curveTool.CurveParam.SweepAngle < 0.0)) ? (startAngle + num6) : (startAngle - num6));
+						startAngle = (!(curveTool.CurveParam.SweepAngle < 0.0)) ? (startAngle + num6) : (startAngle - num6);
 						if (startAngle < 0.0)
 						{
 							startAngle += 360.0;
@@ -60,7 +60,7 @@ public class CommonCutHelper
 					else
 					{
 						double endAngle = curveTool.CurveParam.EndAngle;
-						endAngle = ((!(curveTool.CurveParam.SweepAngle < 0.0)) ? (endAngle - num6) : (endAngle + num6));
+						endAngle = (!(curveTool.CurveParam.SweepAngle < 0.0)) ? (endAngle - num6) : (endAngle + num6);
 						if (endAngle < 0.0)
 						{
 							endAngle += 360.0;

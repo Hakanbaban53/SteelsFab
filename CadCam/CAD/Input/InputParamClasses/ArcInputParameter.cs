@@ -236,8 +236,8 @@ public class ArcInputParameter : BaseInputParameterV2
 		_Radius = arcParam.Radius;
 		mStartAngle = arcParam.StartAngle;
 		mEndAngle = arcParam.EndAngle;
-		_Xc = (mCenterPoint.XWhole = arcParam.CenterPoint.XWhole);
-		_Yc = (mCenterPoint.YWhole = arcParam.CenterPoint.YWhole);
+		_Xc = mCenterPoint.XWhole = arcParam.CenterPoint.XWhole;
+		_Yc = mCenterPoint.YWhole = arcParam.CenterPoint.YWhole;
 		Xs = arcParam.StartPoint.XWhole;
 		Ys = arcParam.StartPoint.YWhole;
 		Xe = arcParam.EndPoint.XWhole;
@@ -335,7 +335,7 @@ public class ArcInputParameter : BaseInputParameterV2
 	{
 		if (ParameterHelper.IsValidValue(mStartAngle) && ParameterHelper.IsValidValue(mEndAngle))
 		{
-			Direction = ((!(mStartAngle > mEndAngle)) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+			Direction = (!(mStartAngle > mEndAngle)) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 		}
 	}
 
@@ -348,11 +348,11 @@ public class ArcInputParameter : BaseInputParameterV2
 		}
 		if (direction == CommonEnums.eArc3PDirection.kCCW)
 		{
-			result = ((!(end >= start)) ? (360.0 - (start - end)) : (end - start));
+			result = (!(end >= start)) ? (360.0 - (start - end)) : (end - start);
 		}
 		if (direction == CommonEnums.eArc3PDirection.kCW)
 		{
-			result = ((!(end >= start)) ? (0.0 - (start - end)) : (0.0 - (360.0 - (end - start))));
+			result = (!(end >= start)) ? (0.0 - (start - end)) : (0.0 - (360.0 - (end - start)));
 		}
 		return result;
 	}
@@ -385,8 +385,8 @@ public class ArcInputParameter : BaseInputParameterV2
 			{
 				ArcParameter arcParameter = (ArcParameter)item.ShapeParam;
 				UnitPoint centerPoint = arcParameter.CenterPoint;
-				double double_ = (ParameterHelper.IsValidValue(Xc) ? Xc : arcParameter.CenterPoint.XWhole);
-				double double_2 = (ParameterHelper.IsValidValue(Yc) ? Yc : arcParameter.CenterPoint.YWhole);
+				double double_ = ParameterHelper.IsValidValue(Xc) ? Xc : arcParameter.CenterPoint.XWhole;
+				double double_2 = ParameterHelper.IsValidValue(Yc) ? Yc : arcParameter.CenterPoint.YWhole;
 				arcParameter.CenterPoint = new UnitPoint(double_, double_2);
 				UnitPoint newstartPoint = arcParameter.StartPoint;
 				UnitPoint newendPoint = arcParameter.EndPoint;
@@ -410,8 +410,8 @@ public class ArcInputParameter : BaseInputParameterV2
 			else if (item.ShapeParam is Arc3Parameter)
 			{
 				Arc3Parameter arc3Parameter = (Arc3Parameter)item.ShapeParam;
-				double double_3 = (ParameterHelper.IsValidValue(Xc) ? Xc : arc3Parameter.CenterPoint.XWhole);
-				double double_4 = (ParameterHelper.IsValidValue(Yc) ? Yc : arc3Parameter.CenterPoint.YWhole);
+				double double_3 = ParameterHelper.IsValidValue(Xc) ? Xc : arc3Parameter.CenterPoint.XWhole;
+				double double_4 = ParameterHelper.IsValidValue(Yc) ? Yc : arc3Parameter.CenterPoint.YWhole;
 				arc3Parameter.CenterPoint = new UnitPoint(double_3, double_4);
 				if (ParameterHelper.IsValidValue(StartAngle))
 				{

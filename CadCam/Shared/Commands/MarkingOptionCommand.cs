@@ -56,7 +56,7 @@ public class MarkingOptionCommand : BaseCommand
 		{
 			return;
 		}
-		List<IDrawObject> list = ((CurrentCanvas.DataModel.SelectedCount > 0) ? CurrentCanvas.DataModel.SelectedObjects.ToList() : CurrentCanvas.DataModel.ActiveDrawingObjects.ToList());
+		List<IDrawObject> list = (CurrentCanvas.DataModel.SelectedCount > 0) ? CurrentCanvas.DataModel.SelectedObjects.ToList() : CurrentCanvas.DataModel.ActiveDrawingObjects.ToList();
 		if (list.Count == 0)
 		{
 			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);

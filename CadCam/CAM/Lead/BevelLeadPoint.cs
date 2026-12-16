@@ -57,7 +57,7 @@ public class BevelLeadPoint : LeadPoint
 		Type = newLeadPointInput_0.BevelType;
 		isInnerCloseShape = !(newLeadPointInput_0.TargetShape as CloseShapeTool).IsOuterShape;
 		IsOuterLead = !isInnerCloseShape;
-		CuttingDirection = ((!isInnerCloseShape) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
+		CuttingDirection = (!isInnerCloseShape) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
 		LeadCuttingDirection.SetDirection(CuttingDirection);
 		OperationMode = CommonEnums.eOperationMode.Cutting;
 		DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
@@ -108,7 +108,7 @@ public class BevelLeadPoint : LeadPoint
 		Type = updateLeadPointInput_0.BevelType;
 		isInnerCloseShape = !(updateLeadPointInput_0.TargetShape as CloseShapeTool).IsOuterShape;
 		IsOuterLead = !isInnerCloseShape;
-		CuttingDirection = ((!isInnerCloseShape) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
+		CuttingDirection = (!isInnerCloseShape) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
 		OperationMode = CommonEnums.eOperationMode.Cutting;
 		DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
 		CamShape = targetCamShape;
@@ -150,10 +150,10 @@ public class BevelLeadPoint : LeadPoint
 		Type = updateLeadPointInput_0.BevelType;
 		isInnerCloseShape = !(updateLeadPointInput_0.TargetShape as CloseShapeTool).IsOuterShape;
 		IsOuterLead = !isInnerCloseShape;
-		CuttingDirection = ((!isInnerCloseShape) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
+		CuttingDirection = (!isInnerCloseShape) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
 		OperationMode = CommonEnums.eOperationMode.Cutting;
 		bool flag = closeShapeTool.CloseShapeParam.DrawingObjects[0].ObjectType == CommonEnums.eShape.Circle;
-		DrawObjects = ((!bool_1) ? updateLeadPointInput_0.OldLeadPoint.DrawObjects : closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId());
+		DrawObjects = (!bool_1) ? updateLeadPointInput_0.OldLeadPoint.DrawObjects : closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
 		if (flag)
 		{
 			DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
@@ -209,7 +209,7 @@ public class BevelLeadPoint : LeadPoint
 		Type = updateLeadPointInput_0.BevelType;
 		isInnerCloseShape = !(updateLeadPointInput_0.TargetShape as CloseShapeTool).IsOuterShape;
 		IsOuterLead = !isInnerCloseShape;
-		CuttingDirection = ((!isInnerCloseShape) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
+		CuttingDirection = (!isInnerCloseShape) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
 		OperationMode = CommonEnums.eOperationMode.Cutting;
 		DrawObjects = closeShapeTool2.CloseShapeParam.DrawingObjects.CloneWithSameId();
 		CamShape = targetCamShape;
@@ -382,7 +382,7 @@ public class BevelLeadPoint : LeadPoint
 		}
 		bool flag = true;
 		bool bool_2 = !bool_0;
-		flag = ((leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == leadPoint_0.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint_0, leadPoint_0.Type, bool_2, bool_3: false, bool_4: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint_0, leadPoint_0.Type, bool_2, bool_3: false, bool_4: false));
+		flag = (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == leadPoint_0.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint_0, leadPoint_0.Type, bool_2, bool_3: false, bool_4: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint_0, leadPoint_0.Type, bool_2, bool_3: false, bool_4: false);
 		CAxisHelper.SetCAxisStatus(flag);
 		if (LeadHelper.smethod_108(leadPoint_0))
 		{
@@ -518,7 +518,7 @@ public class BevelLeadPoint : LeadPoint
 			if (num3.LessOrEqualsInPrecision4(25.0 * CommonConstants.MMScan) && !leadPoint_0.IsModified)
 			{
 				leadInRadius = num3 / 4.0;
-				leadInLength = (leadPoint_0.LeadInLength = 0.79 * num3);
+				leadInLength = leadPoint_0.LeadInLength = 0.79 * num3;
 			}
 			double double_2 = num + 180.0;
 			leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, leadInLength, double_2, bool_0: true);
@@ -598,7 +598,7 @@ public class BevelLeadPoint : LeadPoint
 			if (num4.LessOrEqualsInPrecision4(25.0 * CommonConstants.MMScan) && !leadPoint_0.IsModified)
 			{
 				leadInRadius = num4 / 4.0;
-				num = (leadPoint_0.LeadInLength = 0.79 * num4);
+				num = leadPoint_0.LeadInLength = 0.79 * num4;
 			}
 			double double_2 = num2 + 180.0;
 			if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW)
@@ -1112,7 +1112,7 @@ public class BevelLeadPoint : LeadPoint
 		else
 		{
 			bool flag3 = false;
-			flag3 = ((!bool_2) ? LeadStrategyHelper.GetBevelOuterCloseShapeLeadPoint(updateLeadPointInput_0.BevelType, list_1, int_, closeShapeTool_2, closeShapeTool_1, list_0, ref leadPoint_0, ref bool_0, ref bool_3, bool_1, bool_4) : LeadStrategyHelper.GetBevelOuterCloseShapeLeadPointOnMove(updateLeadPointInput_0.BevelType, list_1, int_, closeShapeTool_2, closeShapeTool_1, list_0, ref leadPoint_0, ref bool_0, ref bool_3, bool_1, bool_4));
+			flag3 = (!bool_2) ? LeadStrategyHelper.GetBevelOuterCloseShapeLeadPoint(updateLeadPointInput_0.BevelType, list_1, int_, closeShapeTool_2, closeShapeTool_1, list_0, ref leadPoint_0, ref bool_0, ref bool_3, bool_1, bool_4) : LeadStrategyHelper.GetBevelOuterCloseShapeLeadPointOnMove(updateLeadPointInput_0.BevelType, list_1, int_, closeShapeTool_2, closeShapeTool_1, list_0, ref leadPoint_0, ref bool_0, ref bool_3, bool_1, bool_4);
 			if (flag3)
 			{
 				return flag3;

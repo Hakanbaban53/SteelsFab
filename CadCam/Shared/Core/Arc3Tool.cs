@@ -97,7 +97,7 @@ public partial class Arc3Tool : IDrawObject
 		}
 		if (CircleHelper.PointInPoint(Arc3Param.P3, PointToCheck, canvas.CoOrdinateSys.GetHitWidth()))
 		{
-			PointToEdit = (Arc3Param.IsArc2() ? 1 : 2);
+			PointToEdit = Arc3Param.IsArc2() ? 1 : 2;
 			return PointToEdit;
 		}
 		if (PointToEdit == -1)
@@ -145,7 +145,7 @@ public partial class Arc3Tool : IDrawObject
 		}
 		else
 		{
-			double_ = ((arcParameter.StartPoint.XWhole < arcParameter.EndPoint.XWhole) ? arcParameter.StartPoint.XWhole : arcParameter.EndPoint.XWhole);
+			double_ = (arcParameter.StartPoint.XWhole < arcParameter.EndPoint.XWhole) ? arcParameter.StartPoint.XWhole : arcParameter.EndPoint.XWhole;
 		}
 		double double_2;
 		if (arcParameter.IsAngleOnArc(270.0, CommonConstants.IntersectionTestTolerance))
@@ -154,7 +154,7 @@ public partial class Arc3Tool : IDrawObject
 		}
 		else
 		{
-			double_2 = ((arcParameter.StartPoint.YWhole < arcParameter.EndPoint.YWhole) ? arcParameter.StartPoint.YWhole : arcParameter.EndPoint.YWhole);
+			double_2 = (arcParameter.StartPoint.YWhole < arcParameter.EndPoint.YWhole) ? arcParameter.StartPoint.YWhole : arcParameter.EndPoint.YWhole;
 		}
 		return new UnitPoint(double_, double_2);
 	}
@@ -169,7 +169,7 @@ public partial class Arc3Tool : IDrawObject
 		}
 		else
 		{
-			double_ = ((arcParameter.StartPoint.XWhole > arcParameter.EndPoint.XWhole) ? arcParameter.StartPoint.XWhole : arcParameter.EndPoint.XWhole);
+			double_ = (arcParameter.StartPoint.XWhole > arcParameter.EndPoint.XWhole) ? arcParameter.StartPoint.XWhole : arcParameter.EndPoint.XWhole;
 		}
 		double double_2;
 		if (arcParameter.IsAngleOnArc(90.0, CommonConstants.IntersectionTestTolerance))
@@ -178,7 +178,7 @@ public partial class Arc3Tool : IDrawObject
 		}
 		else
 		{
-			double_2 = ((arcParameter.StartPoint.YWhole > arcParameter.EndPoint.YWhole) ? arcParameter.StartPoint.YWhole : arcParameter.EndPoint.YWhole);
+			double_2 = (arcParameter.StartPoint.YWhole > arcParameter.EndPoint.YWhole) ? arcParameter.StartPoint.YWhole : arcParameter.EndPoint.YWhole;
 		}
 		return new UnitPoint(double_, double_2);
 	}
@@ -213,7 +213,7 @@ public partial class Arc3Tool : IDrawObject
 		{
 			num = Arc3Param.SweepAngle;
 		}
-		num2 = ((num2 == 0.0) ? 1.0 : num2);
+		num2 = (num2 == 0.0) ? 1.0 : num2;
 		double num3 = num2 / num;
 		double num4 = startAngle * (Math.PI / 180.0);
 		UnitPoint item = new UnitPoint
@@ -286,7 +286,7 @@ public partial class Arc3Tool : IDrawObject
 		List<UnitPoint> list = new List<UnitPoint>();
 		int num = 2;
 		double num2 = endAngle - startAngle;
-		num2 = ((num2 == 0.0) ? 1.0 : num2);
+		num2 = (num2 == 0.0) ? 1.0 : num2;
 		double num3 = num2 / (double)num;
 		double num4 = startAngle * (Math.PI / 180.0);
 		UnitPoint item = new UnitPoint
@@ -348,7 +348,7 @@ public partial class Arc3Tool : IDrawObject
 		{
 			return null;
 		}
-		Arc3Parameter arc3Parameter = null;
+		Arc3Parameter arc3Parameter;
 		if (Arc3Param.IsArc2())
 		{
 			arc3Parameter = new Arc3Parameter(Arc3Param.Arc3Type, arcParameter.StartPoint, arcParameter.ArcCenter, arcParameter.EndPoint);

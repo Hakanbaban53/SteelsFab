@@ -4291,7 +4291,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		bool isAllowAddPartsToPanel = e.IsAllowAddPartsToPanel;
 		bool_1 = true;
 		UpdateSimulationAvailability();
-		fileName = (isNewSheet ? SheetHelper.GetFileName() : SelectedPanel.Name);
+		fileName = isNewSheet ? SheetHelper.GetFileName() : SelectedPanel.Name;
 		camCanvas.CurrentSheetName = fileName;
 		SheetHelper.SaveSheet(camCanvas);
 		if (isNewSheet)
@@ -5009,7 +5009,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			{
 				bool_1 = true;
 				UpdateSimulationAvailability();
-				text = (flag ? SheetHelper.GetFileName() : SelectedPanel.Name);
+				text = flag ? SheetHelper.GetFileName() : SelectedPanel.Name;
 				camCanvas.CurrentSheetName = text;
 				SheetHelper.SaveSheet(camCanvas);
 				if (flag)
@@ -5317,7 +5317,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 	private string method_178(string string_1, string string_2, string string_3, int int_1)
 	{
 		int num = 0;
-		string text = ((int_1 < 0) ? string_1 : (string_1 + "-" + int_1));
+		string text = (int_1 < 0) ? string_1 : (string_1 + "-" + int_1);
 		string text2 = text;
 		string path = Path.Combine(string_3, text2 + string_2);
 		while (File.Exists(path))
@@ -5690,7 +5690,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		FrmOptionDialog frmOptionDialog_0 = new FrmOptionDialog(list2, list_, autosave: true)
 		{
 			DialogMode = Mode.OptionDialog,
-			CamCanvas = ((CurrentAppMode == CommonEnums.eApplicationMode.CAM || CurrentAppMode == CommonEnums.eApplicationMode.PipeCam) ? camCanvas : null)
+			CamCanvas = (CurrentAppMode == CommonEnums.eApplicationMode.CAM || CurrentAppMode == CommonEnums.eApplicationMode.PipeCam) ? camCanvas : null
 		};
 		CommonEnums.eMeasurementUnit eMeasurementUnit_0 = camCanvas.ConfigurationSettings.MeasurementUnit;
 		frmOptionDialog_0.LanguageChanged += (sender, args) =>
@@ -6772,8 +6772,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			List<UsedPortionTool> list = camCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>().ToList();
 			if (!list.IsNullOrEmpty())
 			{
-				double num = 0.0;
-				num = ((eRotationDirection_0 != CommonEnums.eRotationDirection.CW) ? 90.0 : (-90.0));
+				double num = (eRotationDirection_0 != CommonEnums.eRotationDirection.CW) ? 90.0 : (-90.0);
 				RotationHelper.RotateWholeSheet(num, camCanvas.CanvasRect, list, camCanvas.GetCurrentCamShapes(), camCanvas);
 				CAxisHelper.ShowInvalidCAxisWarningMessage(camCanvas);
 				camCanvas.SetSizeOfCanvas(new SheetDimensions(camCanvas.CanvasRect.Height, camCanvas.CanvasRect.Width));

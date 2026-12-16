@@ -248,7 +248,7 @@ public class ShapeIntersectionRemovalHelper
 
 	public static ShapeIntersectionResult CheckAndRemoveCollisionQuicklyExtended(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, int int_0)
 	{
-		double num = ((Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394);
+		double num = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394;
 		RectangleF currentLocation = closeShapeTool_0.CurrentLocation;
 		RectangleF currentLocation2 = closeShapeTool_1.CurrentLocation;
 		if (!currentLocation.IntersectsWith(currentLocation2))
@@ -1297,7 +1297,7 @@ public class ShapeIntersectionRemovalHelper
 		}
 		else
 		{
-			item = ((!(ishapeParameter_0 is ArcParameter)) ? ShapeFactory.CreateShape(CommonEnums.eShape.Curve, ishapeParameter_0) : ShapeFactory.CreateShape(CommonEnums.eShape.Arc, ishapeParameter_0));
+			item = (!(ishapeParameter_0 is ArcParameter)) ? ShapeFactory.CreateShape(CommonEnums.eShape.Curve, ishapeParameter_0) : ShapeFactory.CreateShape(CommonEnums.eShape.Arc, ishapeParameter_0);
 		}
 		IDrawObject item2;
 		if (ishapeParameter_1 is LineParameter)
@@ -1306,7 +1306,7 @@ public class ShapeIntersectionRemovalHelper
 		}
 		else
 		{
-			item2 = ((!(ishapeParameter_1 is ArcParameter)) ? ShapeFactory.CreateShape(CommonEnums.eShape.Curve, ishapeParameter_1) : ShapeFactory.CreateShape(CommonEnums.eShape.Arc, ishapeParameter_1));
+			item2 = (!(ishapeParameter_1 is ArcParameter)) ? ShapeFactory.CreateShape(CommonEnums.eShape.Curve, ishapeParameter_1) : ShapeFactory.CreateShape(CommonEnums.eShape.Arc, ishapeParameter_1);
 		}
 		List<IDrawObject> list = new List<IDrawObject>();
 		list.Add(item);
@@ -1741,30 +1741,24 @@ public class ShapeIntersectionRemovalHelper
 
 	private static IntersectionDetectionHelper.IntersectionResult smethod_5(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, CloseShapeTool closeShapeTool_2, CloseShapeTool closeShapeTool_3, bool bool_0, bool bool_1, bool bool_2, bool bool_3)
 	{
-		IntersectionDetectionHelper.IntersectionResult intersectionResult = IntersectionDetectionHelper.IntersectionResult.NoIntersection;
-		bool flag = false;
-		bool flag2 = false;
+		IntersectionDetectionHelper.IntersectionResult intersectionResult;
+		bool flag;
+		bool flag2;
 		if (bool_0)
 		{
 			if (bool_2)
 			{
 				flag = true;
-				flag2 = true;
 				intersectionResult = smethod_6(closeShapeTool_1, closeShapeTool_3, bool_0: true, bool_1: true).IntersectionResult;
 				if (intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 				{
-					flag2 = false;
 					intersectionResult = smethod_6(closeShapeTool_1, closeShapeTool_2, flag, bool_1: false).IntersectionResult;
 				}
 				if (intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 				{
-					flag = false;
-					flag2 = true;
 					intersectionResult = smethod_6(closeShapeTool_0, closeShapeTool_3, bool_0: false, bool_1: true).IntersectionResult;
 					if (intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 					{
-						flag = false;
-						flag2 = false;
 						intersectionResult = smethod_6(closeShapeTool_0, closeShapeTool_2, bool_0: false, bool_1: false).IntersectionResult;
 					}
 				}
@@ -1774,21 +1768,17 @@ public class ShapeIntersectionRemovalHelper
 				flag2 = false;
 				if (bool_3)
 				{
-					flag = true;
 					intersectionResult = smethod_6(closeShapeTool_1, closeShapeTool_3, bool_0: true, flag2).IntersectionResult;
 					if (intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 					{
-						flag = false;
 						intersectionResult = smethod_6(closeShapeTool_0, closeShapeTool_3, bool_0: false, flag2).IntersectionResult;
 					}
 				}
 				else
 				{
-					flag = true;
 					IntersectionDetectionHelper.IntersectionResult intersectionResult2 = smethod_6(closeShapeTool_1, closeShapeTool_2, bool_0: true, flag2).IntersectionResult;
-					flag = false;
 					IntersectionDetectionHelper.IntersectionResult intersectionResult3 = smethod_6(closeShapeTool_0, closeShapeTool_2, bool_0: false, flag2).IntersectionResult;
-					intersectionResult = ((intersectionResult2 != IntersectionDetectionHelper.IntersectionResult.NoIntersection || intersectionResult3 != IntersectionDetectionHelper.IntersectionResult.NoIntersection) ? ((intersectionResult2 != IntersectionDetectionHelper.IntersectionResult.IsInside || intersectionResult3 != IntersectionDetectionHelper.IntersectionResult.IsInside) ? IntersectionDetectionHelper.IntersectionResult.Intersection : IntersectionDetectionHelper.IntersectionResult.IsInside) : IntersectionDetectionHelper.IntersectionResult.NoIntersection);
+					intersectionResult = (intersectionResult2 != IntersectionDetectionHelper.IntersectionResult.NoIntersection || intersectionResult3 != IntersectionDetectionHelper.IntersectionResult.NoIntersection) ? ((intersectionResult2 != IntersectionDetectionHelper.IntersectionResult.IsInside || intersectionResult3 != IntersectionDetectionHelper.IntersectionResult.IsInside) ? IntersectionDetectionHelper.IntersectionResult.Intersection : IntersectionDetectionHelper.IntersectionResult.IsInside) : IntersectionDetectionHelper.IntersectionResult.NoIntersection;
 				}
 			}
 		}
@@ -1799,34 +1789,30 @@ public class ShapeIntersectionRemovalHelper
 			{
 				if (bool_2)
 				{
-					flag2 = true;
 					intersectionResult = smethod_6(closeShapeTool_1, closeShapeTool_3, flag, bool_1: true).IntersectionResult;
 					if (intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 					{
-						flag2 = false;
 						intersectionResult = smethod_6(closeShapeTool_1, closeShapeTool_2, flag, bool_1: false).IntersectionResult;
 					}
 				}
 				else
 				{
 					flag2 = false;
-					intersectionResult = ((!bool_3) ? smethod_6(closeShapeTool_1, closeShapeTool_2, flag, flag2).IntersectionResult : smethod_6(closeShapeTool_1, closeShapeTool_3, flag, flag2).IntersectionResult);
+					intersectionResult = (!bool_3) ? smethod_6(closeShapeTool_1, closeShapeTool_2, flag, flag2).IntersectionResult : smethod_6(closeShapeTool_1, closeShapeTool_3, flag, flag2).IntersectionResult;
 				}
 			}
 			else if (bool_2)
 			{
-				flag2 = true;
 				intersectionResult = smethod_6(closeShapeTool_0, closeShapeTool_3, flag, bool_1: true).IntersectionResult;
 				if (intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
 				{
-					flag2 = false;
 					intersectionResult = smethod_6(closeShapeTool_0, closeShapeTool_2, flag, bool_1: false).IntersectionResult;
 				}
 			}
 			else
 			{
 				flag2 = false;
-				intersectionResult = ((!bool_3) ? smethod_6(closeShapeTool_0, closeShapeTool_2, flag, flag2).IntersectionResult : smethod_6(closeShapeTool_0, closeShapeTool_3, flag, flag2).IntersectionResult);
+				intersectionResult = (!bool_3) ? smethod_6(closeShapeTool_0, closeShapeTool_2, flag, flag2).IntersectionResult : smethod_6(closeShapeTool_0, closeShapeTool_3, flag, flag2).IntersectionResult;
 			}
 		}
 		return intersectionResult;

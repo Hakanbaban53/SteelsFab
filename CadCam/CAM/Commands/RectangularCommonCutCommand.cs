@@ -1366,8 +1366,8 @@ public class RectangularCommonCutCommand : BaseCommand
 			list.Add(new MirroredCommonCut
 			{
 				RefLine = lineTool,
-				ModifiedShape = (camshapeTool_2.Clone() as CAMShapeTool),
-				OriginalShape = (camshapeTool_1.Clone() as CAMShapeTool)
+				ModifiedShape = camshapeTool_2.Clone() as CAMShapeTool,
+				OriginalShape = camshapeTool_1.Clone() as CAMShapeTool
 			});
 		}
 		camshapeTool_2 = camshapeTool_1.Clone() as CAMShapeTool;
@@ -1403,8 +1403,8 @@ public class RectangularCommonCutCommand : BaseCommand
 					{
 						RefPoint = camshapeTool_1.CenterOfGravityPoint,
 						Angle = 180.0,
-						ModifiedShape = (camshapeTool_2.Clone() as CAMShapeTool),
-						OriginalShape = (camshapeTool_1.Clone() as CAMShapeTool)
+						ModifiedShape = camshapeTool_2.Clone() as CAMShapeTool,
+						OriginalShape = camshapeTool_1.Clone() as CAMShapeTool
 					});
 				}
 			}
@@ -1427,8 +1427,8 @@ public class RectangularCommonCutCommand : BaseCommand
 				{
 					RefPoint = camshapeTool_1.CenterOfGravityPoint,
 					Angle = 180.0,
-					ModifiedShape = (camshapeTool_2.Clone() as CAMShapeTool),
-					OriginalShape = (camshapeTool_1.Clone() as CAMShapeTool)
+					ModifiedShape = camshapeTool_2.Clone() as CAMShapeTool,
+					OriginalShape = camshapeTool_1.Clone() as CAMShapeTool
 				});
 			}
 		}
@@ -1459,8 +1459,8 @@ public class RectangularCommonCutCommand : BaseCommand
 			list.Add(new MirroredCommonCut
 			{
 				RefLine = lineTool,
-				ModifiedShape = (camshapeTool_2.Clone() as CAMShapeTool),
-				OriginalShape = (camshapeTool_1.Clone() as CAMShapeTool)
+				ModifiedShape = camshapeTool_2.Clone() as CAMShapeTool,
+				OriginalShape = camshapeTool_1.Clone() as CAMShapeTool
 			});
 		}
 		return list;
@@ -1477,8 +1477,8 @@ public class RectangularCommonCutCommand : BaseCommand
 		{
 			list.Add(new NormalCommonCut
 			{
-				ModifiedShape = (camshapeTool_2.Clone() as CAMShapeTool),
-				OriginalShape = (camshapeTool_1.Clone() as CAMShapeTool)
+				ModifiedShape = camshapeTool_2.Clone() as CAMShapeTool,
+				OriginalShape = camshapeTool_1.Clone() as CAMShapeTool
 			});
 		}
 		CAMShapeTool camshapeTool_3 = camshapeTool_1.Clone() as CAMShapeTool;
@@ -1490,8 +1490,8 @@ public class RectangularCommonCutCommand : BaseCommand
 			{
 				list.Insert(0, new NormalCommonCut
 				{
-					ModifiedShape = (item.Clone() as CAMShapeTool),
-					OriginalShape = (camshapeTool_1.Clone() as CAMShapeTool)
+					ModifiedShape = item.Clone() as CAMShapeTool,
+					OriginalShape = camshapeTool_1.Clone() as CAMShapeTool
 				});
 			}
 		}
@@ -2830,12 +2830,12 @@ public class RectangularCommonCutCommand : BaseCommand
 			if (lightLineParameter_1.Points.Any((UnitPoint unitPoint_1) => smethod_27(unitPoint_1, unitPoint_0, 0.001)))
 			{
 				UnitPoint unitPoint = LineHelper.LineMidpoint(lightLineParameter_1.Points[0], lightLineParameter_1.Points[1]);
-				result = ((closeShapeTool_0.IsPointInside(unitPoint) && !closeShapeTool_0.IsPointOn(unitPoint, bool_0: true)) ? IntersectionDetectionHelper.IntersectionResult.Intersection : ((IntersectionDetectionHelper.IntersectionResult)10));
+				result = (closeShapeTool_0.IsPointInside(unitPoint) && !closeShapeTool_0.IsPointOn(unitPoint, bool_0: true)) ? IntersectionDetectionHelper.IntersectionResult.Intersection : ((IntersectionDetectionHelper.IntersectionResult)10);
 			}
 			else if (lightLineParameter_0.Points.Any((UnitPoint unitPoint_1) => smethod_27(unitPoint_1, unitPoint_0, 0.001)))
 			{
 				UnitPoint unitPoint2 = LineHelper.LineMidpoint(lightLineParameter_1.Points.First(), lightLineParameter_1.Points.Last());
-				result = ((closeShapeTool_0.IsPointInside(unitPoint2) && !closeShapeTool_0.IsPointOn(unitPoint2, bool_0: true)) ? IntersectionDetectionHelper.IntersectionResult.Intersection : ((IntersectionDetectionHelper.IntersectionResult)10));
+				result = (closeShapeTool_0.IsPointInside(unitPoint2) && !closeShapeTool_0.IsPointOn(unitPoint2, bool_0: true)) ? IntersectionDetectionHelper.IntersectionResult.Intersection : ((IntersectionDetectionHelper.IntersectionResult)10);
 			}
 			else
 			{
@@ -2851,7 +2851,7 @@ public class RectangularCommonCutCommand : BaseCommand
 		UnitPoint iP2;
 		UnitPoint ciP;
 		UnitPoint ciP2;
-		UnitPoint iP = (iP2 = (ciP = (ciP2 = UnitPoint.Empty)));
+		UnitPoint iP = iP2 = ciP = ciP2 = UnitPoint.Empty;
 		int num = ShapeIntersectionHelperExtended.CurveLineIntersectionExtended(lightCurveParameter_0, lightLineParameter_0, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2, ref ciP, ref ciP2);
 		if (num == 0)
 		{
@@ -2953,7 +2953,6 @@ public class RectangularCommonCutCommand : BaseCommand
 		IntersectionDetectionHelper.IntersectionResult intersectionResult2;
 		if ((smethod_26(unitPoint_1, unitPoint_3) && smethod_26(unitPoint_2, unitPoint_4)) || (smethod_26(unitPoint_1, unitPoint_4) && smethod_26(unitPoint_2, unitPoint_3)))
 		{
-			IntersectionDetectionHelper.IntersectionResult intersectionResult = (IntersectionDetectionHelper.IntersectionResult)9;
 			intersectionResult2 = (IntersectionDetectionHelper.IntersectionResult)9;
 		}
 		else
@@ -3078,8 +3077,7 @@ public class RectangularCommonCutCommand : BaseCommand
 				UnitPoint[] array = new UnitPoint[points.Length];
 				for (int i = 0; i < points.Length; i++)
 				{
-					UnitPoint unitPoint = default;
-					unitPoint = ((eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points[i].X, double_6) : new UnitPoint(double_6, points[i].Y));
+					UnitPoint unitPoint = (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points[i].X, double_6) : new UnitPoint(double_6, points[i].Y);
 					ref UnitPoint reference = ref array[points.Length - i - 1];
 					reference = PointHelper.GetRotatedPoint(points[i], unitPoint, 180.0);
 				}
@@ -3091,8 +3089,7 @@ public class RectangularCommonCutCommand : BaseCommand
 				UnitPoint[] array2 = new UnitPoint[points2.Length];
 				for (int j = 0; j < points2.Length; j++)
 				{
-					UnitPoint unitPoint2 = default;
-					unitPoint2 = ((eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points2[j].X, double_6) : new UnitPoint(double_6, points2[j].Y));
+					UnitPoint unitPoint2 = (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points2[j].X, double_6) : new UnitPoint(double_6, points2[j].Y);
 					ref UnitPoint reference2 = ref array2[j];
 					reference2 = PointHelper.GetRotatedPoint(points2[j], unitPoint2, 180.0);
 				}
@@ -3169,7 +3166,7 @@ public class RectangularCommonCutCommand : BaseCommand
 	private static double smethod_33(Edge edge_0, Edge edge_1)
 	{
 		double num = LineHelper.LineAngle(edge_0.EndPoint, edge_0.StartPoint);
-		double num2 = (edge_0.EndPoint.IsEqual(edge_1.StartPoint) ? LineHelper.LineAngle(edge_1.StartPoint, edge_1.EndPoint) : LineHelper.LineAngle(edge_1.EndPoint, edge_1.StartPoint));
+		double num2 = edge_0.EndPoint.IsEqual(edge_1.StartPoint) ? LineHelper.LineAngle(edge_1.StartPoint, edge_1.EndPoint) : LineHelper.LineAngle(edge_1.EndPoint, edge_1.StartPoint);
 		return (360.0 + (num2 - num)) % 360.0;
 	}
 
@@ -3242,7 +3239,7 @@ public class RectangularCommonCutCommand : BaseCommand
 		unitPoint_ = smethod_42(rectangleF_2, unitPoint_);
 		unitPoint_2 = smethod_42(rectangleF_2, unitPoint_2);
 		unitPoint_3 = smethod_42(rectangleF_2, unitPoint_3);
-		unitPoint_4 = smethod_42(rectangleF_2, unitPoint_4);
+		smethod_42(rectangleF_2, unitPoint_4);
 		rectangleF_3.Location = new PointF(unitPoint_.XWhole, unitPoint_.YWhole);
 		rectangleF_3.Width = unitPoint_3.XWhole - unitPoint_.XWhole;
 		rectangleF_3.Height = unitPoint_2.YWhole - unitPoint_.YWhole;

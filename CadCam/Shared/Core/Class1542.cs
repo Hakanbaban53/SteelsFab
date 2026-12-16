@@ -465,7 +465,7 @@ internal class Class1542
 			smethod_5(ref closeShapeTool_, mirroredCommonCut.RefLine);
 			unitPoint2 = new UnitPoint(closeShapeTool_.GetBoundingRectangle().Location);
 			UnitPoint unitPoint3 = smethod_3(unitPoint_1, mirroredCommonCut.RefLine);
-			UnitPoint unitPoint4 = (dictionary_0[mirroredCommonCut] = unitPoint3 - unitPoint2);
+			UnitPoint unitPoint4 = dictionary_0[mirroredCommonCut] = unitPoint3 - unitPoint2;
 			UnitPoint unitPoint6 = new UnitPoint(commonCutType_0.ModifiedShape.CurrentLocation.Location);
 			return unitPoint6 + unitPoint4;
 		}
@@ -476,7 +476,7 @@ internal class Class1542
 			UnitPoint unitPoint7 = new UnitPoint(closedShapeOuterLayer.GetBoundingRectangle().Location);
 			UnitPoint unitPoint_2 = unitPoint7 + unitPoint_0;
 			UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(unitPoint_2, rotatedCommonCut.RefPoint, rotatedCommonCut.Angle);
-			UnitPoint unitPoint8 = (dictionary_0[rotatedCommonCut] = rotatedPoint - unitPoint7);
+			UnitPoint unitPoint8 = dictionary_0[rotatedCommonCut] = rotatedPoint - unitPoint7;
 			UnitPoint unitPoint10 = new UnitPoint(commonCutType_0.ModifiedShape.CurrentLocation.Location);
 			return unitPoint10 + unitPoint8;
 		}
@@ -554,7 +554,6 @@ internal class Class1542
 
 	private static UnitPoint smethod_4(double double_0, UnitPoint unitPoint_0, CommonEnums.eFlipType eFlipType_0)
 	{
-		UnitPoint unitPoint = default;
 		return PointHelper.GetRotatedPoint(unitPoint_1: (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(unitPoint_0.X, double_0) : new UnitPoint(double_0, unitPoint_0.Y), unitPoint_0: unitPoint_0, double_0: 180.0);
 	}
 
@@ -606,8 +605,7 @@ internal class Class1542
 				UnitPoint[] array = new UnitPoint[points.Length];
 				for (int i = 0; i < points.Length; i++)
 				{
-					UnitPoint unitPoint = default;
-					unitPoint = ((eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points[i].X, double_0) : new UnitPoint(double_0, points[i].Y));
+					UnitPoint unitPoint = (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points[i].X, double_0) : new UnitPoint(double_0, points[i].Y);
 					ref UnitPoint reference = ref array[points.Length - i - 1];
 					reference = PointHelper.GetRotatedPoint(points[i], unitPoint, 180.0);
 				}
@@ -619,8 +617,7 @@ internal class Class1542
 				UnitPoint[] array2 = new UnitPoint[points2.Length];
 				for (int j = 0; j < points2.Length; j++)
 				{
-					UnitPoint unitPoint2 = default;
-					unitPoint2 = ((eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points2[j].X, double_0) : new UnitPoint(double_0, points2[j].Y));
+					UnitPoint unitPoint2 = (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points2[j].X, double_0) : new UnitPoint(double_0, points2[j].Y);
 					ref UnitPoint reference2 = ref array2[j];
 					reference2 = PointHelper.GetRotatedPoint(points2[j], unitPoint2, 180.0);
 				}
@@ -1207,7 +1204,6 @@ internal class Class1542
 
 	private static Class1550 smethod_20(CAMShapeTool camshapeTool_0, CommonCutType commonCutType_0, CAMShapeTool camshapeTool_1, CommonCutType commonCutType_1, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0)
 	{
-		Class1550 @class = null;
 		return smethod_21(camshapeTool_0, closeShapeTool_0, commonCutType_0, unitPoint_0, camshapeTool_1, commonCutType_1);
 	}
 
@@ -1312,8 +1308,6 @@ internal class Class1542
 
 	private static UnitPoint smethod_25(double double_0, UnitPoint unitPoint_0, CommonEnums.eFlipType eFlipType_0)
 	{
-		UnitPoint unitPoint = default;
-		UnitPoint unitPoint2 = default;
 		return PointHelper.GetRotatedPoint(unitPoint_1: (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(unitPoint_0.X, double_0) : new UnitPoint(double_0, unitPoint_0.Y), unitPoint_0: unitPoint_0, double_0: 180.0);
 	}
 

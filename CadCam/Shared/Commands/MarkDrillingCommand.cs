@@ -29,7 +29,7 @@ public class MarkDrillingCommand : MarkingCommand
 		double selectedMarkingValue = MarkingCommandArgs.SelectedMarkingValue;
 		List<IDrawObject> shapesToPerformMarking = MarkingCommandArgs.ShapesToPerformMarking;
 		CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-		bool bool_ = false;
+		bool bool_;
 		if (currentOperationType == OperationType.Apply)
 		{
 			if (!method_0(shapesToPerformMarking, selectedMarkingValue, isCAD, out bool_, isOverWrite))

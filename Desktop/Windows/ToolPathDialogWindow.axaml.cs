@@ -17,7 +17,7 @@ public partial class ToolPathDialogWindow : Window
 
 	private void btnApply_Click(object sender, RoutedEventArgs e)
 	{
-		sheetOperationMode_0 = ((!(rbtnApplyForThisSheetOnly.IsChecked ?? false)) ? CommonEnums.SheetOperationMode.All : CommonEnums.SheetOperationMode.Selected);
+		sheetOperationMode_0 = (!(rbtnApplyForThisSheetOnly.IsChecked ?? false)) ? CommonEnums.SheetOperationMode.All : CommonEnums.SheetOperationMode.Selected;
 		Close();
 	}
 

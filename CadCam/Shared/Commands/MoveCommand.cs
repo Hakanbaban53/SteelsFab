@@ -736,7 +736,7 @@ public class MoveCommand : BaseCommand
 	private void method_5()
 	{
 		UnitPoint mousePoint = CommandParam.MousePoint;
-		double rotationAngle = (double_1 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint_1, mousePoint, 0.0)));
+		double rotationAngle = double_1 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint_1, mousePoint, 0.0));
 		CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle = rotationAngle;
 		CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowRotationReferencePoint = unitPoint_1;
 		CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationReferencePoint = unitPoint_2;

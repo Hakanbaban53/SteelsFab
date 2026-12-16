@@ -32,7 +32,7 @@ public class DXFImportExport : Interface0
 	{
 		try
 		{
-			string path = ((!FileName.ToUpper().EndsWith(".DXF")) ? (FileName + ".DXF") : (FileName.Substring(0, FileName.Length - 3) + "DXF"));
+			string path = (!FileName.ToUpper().EndsWith(".DXF")) ? (FileName + ".DXF") : (FileName.Substring(0, FileName.Length - 3) + "DXF");
 			Document document = Writer.CreateR12Document();
 			foreach (IDrawObject lstObject in lstObjects)
 			{
@@ -180,7 +180,6 @@ public class DXFImportExport : Interface0
 				{
 					polyLineParameter.PolylinePoints.Add(lineParameter.EndPoint);
 					list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, polyLineParameter));
-					polyLineParameter = null;
 				}
 				return list;
 			}
@@ -281,7 +280,7 @@ public class DXFImportExport : Interface0
 		List<IDrawObject> list2 = new List<IDrawObject>();
 		short num = 0;
 		PolyLine polyLine = (PolyLine)entity_0;
-		int num2 = ((polyLine.method_3(polyLine.method_4() - 1).data_0.data.ToString().ToUpper() == "SEQEND") ? (polyLine.method_4() - 2) : (polyLine.method_4() - 1));
+		int num2 = (polyLine.method_3(polyLine.method_4() - 1).data_0.data.ToString().ToUpper() == "SEQEND") ? (polyLine.method_4() - 2) : (polyLine.method_4() - 1);
 		int num3 = 0;
 		IDrawObject drawObject;
 		while (true)
@@ -461,13 +460,12 @@ public class DXFImportExport : Interface0
 				{
 					if (num4 != 0.0)
 					{
-						UnitPoint unitPoint3 = default;
 						double double_ = 4.0 * Math.Atan(num4);
 						double num5 = Math.Sqrt(Math.Pow(Math.Abs(unitPoint.X - unitPoint2.X), 2.0) + Math.Pow(Math.Abs(unitPoint.Y - unitPoint2.Y), 2.0));
 						double num6 = num5 / 2.0 * num4;
 						double value = (Math.Pow(num5 / 2.0, 2.0) + Math.Pow(num6, 2.0)) / (2.0 * num6);
 						value = Math.Abs(value);
-						unitPoint3 = smethod_3(unitPoint, unitPoint2, num4, value, double_);
+						UnitPoint unitPoint3 = smethod_3(unitPoint, unitPoint2, num4, value, double_);
 						double sAngle;
 						double eAngle;
 						if (num4 > 0.0)

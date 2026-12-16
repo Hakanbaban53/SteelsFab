@@ -86,7 +86,6 @@ public class DimensionParameterV7 : IShapeParameter
 					UnitPoint unitPoint = dimensionOwnerDetail.Points[j];
 					if (unitPoint.Point.IsEmpty)
 					{
-						unitPoint += offset;
 					}
 				}
 			}
@@ -164,7 +163,7 @@ public class DimensionParameterV7 : IShapeParameter
 		}
 		else
 		{
-			IDrawObject drawObject = ((targetChildObject == null) ? targetParentObject : targetChildObject);
+			IDrawObject drawObject = (targetChildObject == null) ? targetParentObject : targetChildObject;
 			switch (drawObject.ObjectType)
 			{
 			case CommonEnums.eShape.Line:

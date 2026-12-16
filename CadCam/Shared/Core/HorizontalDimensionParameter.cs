@@ -203,8 +203,9 @@ public sealed class HorizontalDimensionParameter : DimensionParameterV7
 		{
 			return;
 		}
-		UnitPoint empty = UnitPoint.Empty;
-		UnitPoint empty2 = UnitPoint.Empty;
+
+		UnitPoint empty;
+		UnitPoint empty2;
 		if (DimensionOwnerType == CommonEnums.DimensionOwnerType.SingleOwner && DimensionOwnerDetails.Count == 1)
 		{
 			DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
@@ -470,8 +471,9 @@ public sealed class HorizontalDimensionParameter : DimensionParameterV7
 		{
 			return;
 		}
-		UnitPoint empty = UnitPoint.Empty;
-		UnitPoint empty2 = UnitPoint.Empty;
+
+		UnitPoint empty;
+		UnitPoint empty2;
 		if (DimensionOwnerType == CommonEnums.DimensionOwnerType.SingleOwner && DimensionOwnerDetails.Count == 1)
 		{
 			DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();

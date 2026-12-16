@@ -72,7 +72,7 @@ public class Header : Section
 					}
 					else
 					{
-						object_ = ((!(reader_0.CurrentLineString == "AC1021")) ? "Unknown" : "AC1021");
+						object_ = (!(reader_0.CurrentLineString == "AC1021")) ? "Unknown" : "AC1021";
 					}
 					variable = new Variable(string_, int_, object_);
 				}
@@ -136,7 +136,7 @@ public class Header : Section
 					reader_0.IncreaseCurrentLineNumberBy1();
 					int int_ = Convert.ToInt32(reader_0.FileLineNumber);
 					reader_0.IncreaseCurrentLineNumberBy1();
-					object object_ = ((!(reader_0.CurrentLineString == "70")) ? "0" : reader_0.NextLineString);
+					object object_ = (!(reader_0.CurrentLineString == "70")) ? "0" : reader_0.NextLineString;
 					variable = new Variable(string_, int_, object_);
 				}
 				else if (!(reader_0.CurrentLineString == "$EXTMAX") && !(reader_0.CurrentLineString == "$EXTMIN"))

@@ -15,7 +15,7 @@ public class OneBlastingHelper
 		List<IDrawObject> list = closeShapeTool_1.CloseShapeParam.DrawingObjects.CloneWithSameId();
 		ShapeHelper.ConvertArcToCurve(list, bool_0: true);
 		bool isOuterShape;
-		CommonEnums.eArc3PDirection eArc3PDirection_ = ((!(isOuterShape = closeShapeTool_0.IsOuterShape)) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+		CommonEnums.eArc3PDirection eArc3PDirection_ = (!(isOuterShape = closeShapeTool_0.IsOuterShape)) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 		List<IDrawObject> list2 = new List<IDrawObject>();
 		if (LoopHelper.HasLoops(closeShapeTool_0))
 		{
@@ -403,7 +403,7 @@ public class OneBlastingHelper
 				if (drawObject2 != null)
 				{
 					int num4 = -1;
-					num4 = ((!ShapeHelper.IsObjectsConnected(drawObject2, item2, bool_0: true)) ? ShapeHelper.GetNextIndex(num3, list_1.Count) : num3);
+					num4 = (!ShapeHelper.IsObjectsConnected(drawObject2, item2, bool_0: true)) ? ShapeHelper.GetNextIndex(num3, list_1.Count) : num3;
 					if (num4 >= 0)
 					{
 						list_1.Insert(num4, item2);

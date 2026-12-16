@@ -101,7 +101,7 @@ public class CutEdgeNotCutEdgeCloseShapeLeadPoint : LeadPoint
 		CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(newLeadPointInput_0.TargetShape as CloseShapeTool, bool_0: true);
 		bool bool_1 = MicroJointHelper.HasMicroJoint(closeShapeTool);
 		bool flag = CommonCutHelper.HasCommonCut(closeShapeTool);
-		CommonEnums.eArc3PDirection eArc3PDirection_ = (bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+		CommonEnums.eArc3PDirection eArc3PDirection_ = bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 		method_9(closeShapeTool, eArc3PDirection_);
 		DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool_0: true);
 		CloseShapeTool closeShapeTool2 = newLeadPointInput_0.TargetShape as CloseShapeTool;
@@ -134,14 +134,14 @@ public class CutEdgeNotCutEdgeCloseShapeLeadPoint : LeadPoint
 					CloseShapeTool closeShapeTool4 = list2[num];
 					if (closeShapeTool4 != null && method_6(closeShapeTool4, newLeadPointInput_0))
 					{
-						List<CutEdgeNotCutEdgeLeadPoint> list3 = null;
+						List<CutEdgeNotCutEdgeLeadPoint> list3;
 						if (ApplicationInfo.ApplicationMode != CommonEnums.eApplicationMode.PipeCam)
 						{
 							list3 = method_7(BevelCuttingType.Side, closeShapeTool, closeShapeTool4, newLeadPointInput_0, bool_1, flag);
 						}
 						else
 						{
-							list3 = ((!BevelShapeHelper.HasBevelParameters(closeShapeTool4)) ? method_7(BevelCuttingType.Side, closeShapeTool, closeShapeTool4, newLeadPointInput_0, bool_1, flag) : method_7(BevelCuttingType.Top, closeShapeTool, closeShapeTool4, newLeadPointInput_0, bool_1, flag));
+							list3 = (!BevelShapeHelper.HasBevelParameters(closeShapeTool4)) ? method_7(BevelCuttingType.Side, closeShapeTool, closeShapeTool4, newLeadPointInput_0, bool_1, flag) : method_7(BevelCuttingType.Top, closeShapeTool, closeShapeTool4, newLeadPointInput_0, bool_1, flag);
 						}
 						if (list3 == null)
 						{
@@ -180,7 +180,7 @@ public class CutEdgeNotCutEdgeCloseShapeLeadPoint : LeadPoint
 	private List<CutEdgeNotCutEdgeLeadPoint> method_7(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, NewLeadPointInput newLeadPointInput_0, bool bool_0, bool bool_1)
 	{
 		bool isOuterShape = closeShapeTool_1.IsOuterShape;
-		List<CloseShapeTool> list = null;
+		List<CloseShapeTool> list;
 		if (bevelCuttingType_0 != BevelCuttingType.Side && ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.CAM)
 		{
 			list = CAxisHelper.GetSplittedCloseShapesAccordingToCAxis(closeShapeTool_1.CloseShapeParam.DrawingObjects.CloneWithSameId(), OriginalSideCloseShape, bevelCuttingType_0, !isOuterShape, CuttingDirection, bool_3: true);
@@ -486,7 +486,7 @@ public class CutEdgeNotCutEdgeCloseShapeLeadPoint : LeadPoint
 		}
 		ToolPath toolPath = camCanvas.ToolPath;
 		int int_ = toolPath.IndexOf(this);
-		CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint = (Clone() as LeadPoint) as CutEdgeNotCutEdgeCloseShapeLeadPoint;
+		CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint = Clone() as LeadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint;
 		CutEdgeNotCutEdgeLeadPoint leadPoint_ = cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints[childLeadPointIndex];
 		if (deleteLeadIn)
 		{
@@ -529,7 +529,7 @@ public class CutEdgeNotCutEdgeCloseShapeLeadPoint : LeadPoint
 		List<IDrawObject> list = OriginalSideCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
 		if (list != null && list.Count != 0)
 		{
-			CommonEnums.eArc3PDirection eArc3PDirection_ = ((!OriginalSideCloseShape.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+			CommonEnums.eArc3PDirection eArc3PDirection_ = (!OriginalSideCloseShape.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 			list = ShapeHelper.ArrangeShapesInContinuousOrder(list, eArc3PDirection_, bool_0: true);
 			list = CutEdgeNotCutEdgeHelper.smethod_18(list.ToList());
 			Tuple<List<List<IDrawObject>>, List<List<IDrawObject>>> tuple = CutEdgeNotCutEdgeHelper.smethod_19(list, MicroJointHelper.HasMicroJoint(list));

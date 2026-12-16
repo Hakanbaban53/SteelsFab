@@ -193,7 +193,7 @@ public class DeleteBevelCommand : BaseCommand
 		bevelOffsetInput.SideHeight = 0.0;
 		bevelOffsetInput.BottomAngle = 0.0;
 		bevelOffsetInput.BottomHeight = 0.0;
-		bevelOffsetInput.Type = ((int_1 != -1) ? int_1 : 0);
+		bevelOffsetInput.Type = (int_1 != -1) ? int_1 : 0;
 		bevelOffsetInput.Mode = int_0;
 		BevelOffsetInput bevelOffsetInput_ = bevelOffsetInput;
 		FrmDeleteBevelInputDialog frmDeleteBevelInputDialog = new FrmDeleteBevelInputDialog(bevelOffsetInput_, deleteBevel: true);

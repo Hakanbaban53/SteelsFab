@@ -7,7 +7,7 @@ using System.Linq;
 
 namespace SteelsCAM.Pipe;
 
-public class Hesaplamalar
+public class PipeCalculations
 {
 	protected double Circumference;
 
@@ -308,128 +308,6 @@ public class Hesaplamalar
 		objIdentifier3.Add(new DrawingObject(2, ix));
 	}
 
-	public void PipeOnPipeAxis2(double Diameter, double Diameter2, double clength, double dlength, double hlength, double hassasiyet, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2)
-	{
-		double num = Diameter2 / 2.0;
-		double num2 = Diameter / 2.0;
-		double num3 = 0.0;
-		double num4 = 0.0;
-		double num5 = 0.0;
-		double startY = 0.0;
-		double startX = 0.0;
-		double startX2 = 0.0;
-		double startY2 = 0.0;
-		double num6 = 0.0;
-		double num7 = 0.0;
-		double num8 = 0.0;
-		double num9 = 0.0;
-		double num10 = Math.PI * 2.0 * num / 360.0;
-		double num11 = 0.0;
-		double num12 = 0.0;
-		double num13 = 0.0;
-		double num14 = 0.0;
-		double num15 = 360.0 / hassasiyet;
-		double num16 = 0.0;
-		double num17 = 0.0;
-		double num18 = 0.0;
-		int ix;
-		for (num5 = 0.0; num5 <= 360.0; num5 += num15)
-		{
-			num3 = num5 * 0.0174532925;
-			num4 = 90.0 - num5;
-			num6 = num * Math.Cos(num3);
-			num7 = num * Math.Sin(num3);
-			if (num6 >= num2)
-			{
-				num6 = num2 - 0.001;
-			}
-			if (num6 <= 0.0 - num2)
-			{
-				num6 = 0.0 - num2 + 0.001;
-			}
-			num11 = Math.Asin(num6 / num2);
-			num11 = num11 * 180.0 / Math.PI;
-			num12 = Math.PI * 2.0 * num2 / 360.0 * num11;
-			num8 = num2 * Math.Cos(num4 * 0.0174532925);
-			num9 = num2 * Math.Sin(num4 * 0.0174532925);
-			num9 = num2 - Math.Sqrt(Math.Abs(num6 * num6 - num2 * num2));
-			if (num5 == 0.0)
-			{
-				num13 = num12;
-				num14 = num9;
-				num18 = num9;
-				num16 = num7;
-				num17 = num12;
-			}
-			if (num5 != 0.0)
-			{
-				ix = drwList.Add(new Line(startX, startY, num7 - dlength, num12 + num13, 0));
-				objIdentifier.Add(new DrawingObject(2, ix));
-				ix = drwList2.Add(new Line(startX2, startY2, num9 - num14, num5 * num10, 0));
-				objIdentifier2.Add(new DrawingObject(2, ix));
-				if (num18 > num9)
-				{
-					num18 = num9;
-				}
-			}
-			startY = num12 + num13;
-			startX = num7 - dlength;
-			startY2 = num5 * num10;
-			startX2 = num9 - num14;
-		}
-		num5 = 360.0;
-		num3 = num5 * 0.0174532925;
-		num4 = 90.0 - num5;
-		num6 = num * Math.Cos(num3);
-		num7 = num * Math.Sin(num3);
-		if (num6 >= num2)
-		{
-			num6 = num2 - 0.001;
-		}
-		if (num6 <= 0.0 - num2)
-		{
-			num6 = 0.0 - num2 + 0.001;
-		}
-		num11 = Math.Asin(num6 / num2);
-		num11 = num11 * 180.0 / Math.PI;
-		num12 = Math.PI * 2.0 * num2 / 360.0 * num11;
-		num8 = num2 * Math.Cos(num4 * 0.0174532925);
-		num9 = num2 * Math.Sin(num4 * 0.0174532925);
-		num9 = num2 - Math.Sqrt(Math.Abs(num6 * num6 - num2 * num2));
-		if (num5 == 0.0)
-		{
-			num13 = num12;
-			num14 = num9;
-			num16 = num7;
-			num17 = num12;
-		}
-		if (num5 != 0.0)
-		{
-			ix = drwList.Add(new Line(startX, startY, num7 - dlength, num12 + num13, 0));
-			objIdentifier.Add(new DrawingObject(2, ix));
-			ix = drwList2.Add(new Line(startX2, startY2, num9 - num14, num5 * num10, 0));
-			objIdentifier2.Add(new DrawingObject(2, ix));
-		}
-		startY = num12 + num13;
-		startX = num7 - dlength;
-		startY2 = num5 * num10;
-		startX2 = num9 - num14;
-		ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num2, 1));
-		objIdentifier.Add(new DrawingObject(2, ix));
-		ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num2, 0.0 - hlength - dlength, Math.PI * 2.0 * num2, 1));
-		objIdentifier.Add(new DrawingObject(2, ix));
-		ix = drwList.Add(new Line(0.0 - hlength - dlength, Math.PI * 2.0 * num2, 0.0 - hlength - dlength, 0.0, 0));
-		objIdentifier.Add(new DrawingObject(2, ix));
-		ix = drwList.Add(new Line(0.0 - hlength - dlength, 0.0, 0.0, 0.0, 1));
-		objIdentifier.Add(new DrawingObject(2, ix));
-		ix = drwList2.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0 - clength + num18, Math.PI * 2.0 * num, 1));
-		objIdentifier2.Add(new DrawingObject(2, ix));
-		ix = drwList2.Add(new Line(0.0 - clength + num18, Math.PI * 2.0 * num, 0.0 - clength + num18, 0.0, 0));
-		objIdentifier2.Add(new DrawingObject(2, ix));
-		ix = drwList2.Add(new Line(0.0 - clength + num18, 0.0, 0.0, 0.0, 1));
-		objIdentifier2.Add(new DrawingObject(2, ix));
-	}
-
 	public void PipeOnPipeAxis3(double diameterA, double diameterB, double clength, double dlength, double hlength, double hassasiyet, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2)
 	{
 		double num = 0.0;
@@ -455,7 +333,7 @@ public class Hesaplamalar
 		double num18 = Math.PI * num3;
 		double num19 = 0.0;
 		double num20 = num3 * Math.Atan(num4 / num3 / Math.Sqrt(1.0 - num4 / num3 * (num4 / num3)));
-		num19 = ((!(num4 < 100.0)) ? 1.0 : ((num15 + num13) / (hassasiyet / 2.0)));
+		num19 = (!(num4 < 100.0)) ? 1.0 : ((num15 + num13) / (hassasiyet / 2.0));
 		int ix;
 		for (num5 = -1.0 * num15; num5 <= num13; num5 += num19)
 		{
@@ -509,7 +387,7 @@ public class Hesaplamalar
 		double num24 = 0.0;
 		double num25 = 0.0;
 		double num26 = 0.0;
-		num19 = ((!(num4 < 100.0)) ? 1.0 : ((0.0 + Math.PI * num + num21 + Math.PI * num) / hassasiyet));
+		num19 = (!(num4 < 100.0)) ? 1.0 : ((0.0 + Math.PI * num + num21 + Math.PI * num) / hassasiyet);
 		for (num5 = 0.0 + Math.PI * num; num5 <= num21 + Math.PI * num; num5 += num19)
 		{
 			num23 = num4 * Math.Cos((num5 + (num21 + Math.PI * num) / 4.0) / num4) - num;
@@ -518,7 +396,7 @@ public class Hesaplamalar
 			num6 = num16 * Math.Tan(num2 * num7) + 1.0 / Math.Cos(num2 * num7) * num17;
 			if (num5 == 0.0 + Math.PI * num)
 			{
-				num25 = (num24 = num6);
+				num25 = num24 = num6;
 			}
 			else if (num6 < num24)
 			{
@@ -579,7 +457,7 @@ public class Hesaplamalar
 		double num16 = Math.PI * num;
 		double num17 = 0.0;
 		double num18 = num * Math.Atan(num2 / num / Math.Sqrt(1.0 - num2 / num * (num2 / num)));
-		num17 = ((!(num2 < 100.0)) ? 1.0 : ((num13 + num11) / hassasiyet));
+		num17 = (!(num2 < 100.0)) ? 1.0 : ((num13 + num11) / hassasiyet);
 		int ix;
 		for (num3 = -1.0 * num13; num3 <= num11; num3 += num17)
 		{
@@ -633,7 +511,7 @@ public class Hesaplamalar
 		double num22 = 0.0;
 		double num23 = 0.0;
 		double num24 = 0.0;
-		num17 = ((!(num2 < 100.0)) ? 1.0 : ((0.0 + Math.PI * offset + num19 + Math.PI * offset) / hassasiyet));
+		num17 = (!(num2 < 100.0)) ? 1.0 : ((0.0 + Math.PI * offset + num19 + Math.PI * offset) / hassasiyet);
 		for (num3 = 0.0 + Math.PI * offset; num3 <= num19 + Math.PI * offset; num3 += num17)
 		{
 			num21 = num2 * Math.Cos((num3 + (num19 + Math.PI * offset) / 4.0) / num2) - offset;
@@ -642,7 +520,7 @@ public class Hesaplamalar
 			num4 = num14 * Math.Tan(angle * num5) + 1.0 / Math.Cos(angle * num5) * num15;
 			if (num3 == 0.0 + Math.PI * offset)
 			{
-				num23 = (num22 = num4);
+				num23 = num22 = num4;
 			}
 			else if (num4 < num22)
 			{
@@ -703,160 +581,6 @@ public class Hesaplamalar
 		RadialVesselCut.Add(drwList[0], objIdentifier[0], -hlength, 0, 0, 0, 1);
 	}
 
-	public void UcBoruluExpert(double diameterA, double w1, double w2, double w3, double l1, double l2, double l3, double k1, double k2, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
-	{
-		double num = diameterA / 2.0;
-		double num2 = num;
-		double num3 = 90.0 - w1;
-		double num4 = 90.0 - w2;
-		double num5 = w3 - 90.0;
-		double num6 = 0.0;
-		double num7 = 0.0;
-		double num8 = 0.0;
-		double num9 = 0.0;
-		double startX = 0.0;
-		double startY = 0.0;
-		double num10 = 0.0;
-		double num11 = 0.0;
-		double num12 = 0.0174532925;
-		double num13 = 0.0;
-		double num14 = 0.0;
-		double num15 = 0.0;
-		double num16 = num * Math.Atan(num2 / num / Math.Sqrt(1.0 - num2 / num * (num2 / num)));
-		int ix;
-		for (num6 = -1.0 * num16; num6 <= num16; num6++)
-		{
-			num13 = num * Math.Sin(num6 / num);
-			num15 = Math.Sqrt(Math.Abs(num2 * num2 - num13 * num13));
-			num7 = num * Math.Cos(num6 / num) * Math.Tan(num3 * num12) + 1.0 / Math.Cos(num3 * num12) * num15;
-			if (num6 > 0.0 && num6 < 1.0)
-			{
-				PipeLength = num7;
-				Circumference = num7;
-			}
-			if (num6 != -1.0 * num16)
-			{
-				ix = drwList.Add(new Line(startX, startY, num7 - k1, num6 + num16));
-				objIdentifier.Add(new DrawingObject(2, ix));
-			}
-			startX = num7 - k1;
-			startY = num6 + num16;
-			num10 = num8;
-			num11 = num9;
-		}
-		for (num6 = 1.0 * num16; num6 >= -1.0 * num16; num6--)
-		{
-			num13 = num * Math.Sin(num6 / num);
-			num15 = Math.Sqrt(Math.Abs(num2 * num2 - num13 * num13));
-			num7 = num * Math.Cos(num6 / num) * Math.Tan(num5 * num12) - 1.0 / Math.Cos(num5 * num12) * num15;
-			ix = drwList.Add(new Line(startX, startY, num7 - k1, num6 + num16));
-			objIdentifier.Add(new DrawingObject(2, ix));
-			startX = num7 - k1;
-			startY = num6 + num16;
-			num10 = num8;
-			num11 = num9;
-		}
-		num6 = -1.0 * num16;
-		num13 = num * Math.Sin(num6 / num);
-		num15 = Math.Sqrt(Math.Abs(num2 * num2 - num13 * num13));
-		num7 = num * Math.Cos(num6 / num) * Math.Tan(w3 * num12) - 1.0 / Math.Cos(w3 * num12) * num15;
-		ix = drwList.Add(new Line(startX, startY, num7, num6 + num16));
-		objIdentifier.Add(new DrawingObject(2, ix));
-		ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
-		objIdentifier.Add(new DrawingObject(2, ix));
-		ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0 - (k1 + k2), Math.PI * 2.0 * num, 1));
-		objIdentifier.Add(new DrawingObject(2, ix));
-		ix = drwList.Add(new Line(0.0 - (k1 + k2), Math.PI * 2.0 * num, 0.0 - (k1 + k2), 0.0, 0));
-		objIdentifier.Add(new DrawingObject(2, ix));
-		ix = drwList.Add(new Line(0.0 - (k1 + k2), 0.0, 0.0, 0.0, 1));
-		objIdentifier.Add(new DrawingObject(2, ix));
-		startY = 0.0;
-		num10 = 0.0;
-		num11 = 0.0;
-		startX = 0.0;
-		num6 = 0.0;
-		num7 = 0.0;
-		num8 = 0.0;
-		num9 = 0.0;
-		double num17 = 0.0;
-		double num18 = 0.0;
-		double num19 = (int)(Math.PI * 2.0 * num2);
-		int num20 = (int)num19;
-		double num21 = 0.0;
-		for (num6 = 0.0; num6 <= num19 / 2.0; num6++)
-		{
-			num21 = num2 * Math.Cos(num6 / num2);
-			num14 = num2 * Math.Sin(num6 / num2);
-			num15 = Math.Sqrt(num * num - num21 * num21);
-			num7 = num14 * Math.Tan(num3 * num12) + 1.0 / Math.Cos(num3 * num12) * num15;
-			num8 = num14 * Math.Tan((90.0 - (w2 - w1)) * num12) + 1.0 / Math.Cos((90.0 - (w2 - w1)) * num12) * num15;
-			num9 = num14 * Math.Tan((90.0 - (180.0 - w2 - w3)) * num12) + 1.0 / Math.Cos((90.0 - (180.0 - w2 - w3)) * num12) * num15;
-			if (num6 == (double)(num20 / 4 * 3))
-			{
-				Circumference = num7;
-			}
-			if (num6 != 0.0)
-			{
-				ix = drwList2.Add(new Line(startY, startX, 0.0 - num7, num6, 2));
-				objIdentifier2.Add(new DrawingObject(2, ix));
-				ix = drwList3.Add(new Line(num10, startX, 0.0 - num8, num6, 3));
-				objIdentifier3.Add(new DrawingObject(2, ix));
-				ix = drwList4.Add(new Line(num11, startX, 0.0 - num9, num6, 4));
-				objIdentifier4.Add(new DrawingObject(2, ix));
-			}
-			startX = num6;
-			startY = 0.0 - num7;
-			num10 = 0.0 - num8;
-			num11 = 0.0 - num9;
-		}
-		for (num6 = num19 / 2.0; num6 <= num19; num6++)
-		{
-			num21 = num2 * Math.Cos(num6 / num2);
-			num14 = num2 * Math.Sin(num6 / num2);
-			num15 = Math.Sqrt(num * num - num21 * num21);
-			num17 = num2 * Math.Sin((num6 - Math.PI * num2) / num2);
-			num18 = Math.Sqrt(num * num - num2 * Math.Cos((num6 - Math.PI * num2) / num2) * (num2 * Math.Cos((num6 - Math.PI * num2) / num2)));
-			num7 = num17 * Math.Tan((90.0 - (w2 - w1)) * num12) + 1.0 / Math.Cos((90.0 - (w2 - w1)) * num12) * num18;
-			num8 = num17 * Math.Tan((90.0 - (180.0 - w2 - w3)) * num12) + 1.0 / Math.Cos((90.0 - (180.0 - w2 - w3)) * num12) * num18;
-			num9 = num17 * Math.Tan((180.0 - (w3 + w2)) * num12) + 1.0 / Math.Cos((180.0 - (w3 + w2)) * num12) * num18;
-			if (num6 == (double)(num20 / 4 * 3))
-			{
-				Circumference = num7;
-			}
-			if (num6 != 0.0)
-			{
-				ix = drwList2.Add(new Line(startY, startX, 0.0 - num7, num6, 2));
-				objIdentifier2.Add(new DrawingObject(2, ix));
-				ix = drwList3.Add(new Line(num10, startX, 0.0 - num8, num6, 3));
-				objIdentifier3.Add(new DrawingObject(2, ix));
-				ix = drwList4.Add(new Line(num11, startX, 0.0 - num9, num6, 4));
-				objIdentifier4.Add(new DrawingObject(2, ix));
-			}
-			startX = num6;
-			startY = 0.0 - num7;
-			num10 = 0.0 - num8;
-			num11 = 0.0 - num9;
-		}
-		ix = drwList2.Add(new Line(0.0, Math.PI * 2.0 * num2, 0.0 - l1, Math.PI * 2.0 * num2, 1));
-		objIdentifier2.Add(new DrawingObject(2, ix));
-		ix = drwList2.Add(new Line(0.0 - l1, Math.PI * 2.0 * num2, 0.0 - l1, 0.0, 0));
-		objIdentifier2.Add(new DrawingObject(2, ix));
-		ix = drwList2.Add(new Line(0.0 - l1, 0.0, 0.0, 0.0, 1));
-		objIdentifier2.Add(new DrawingObject(2, ix));
-		ix = drwList3.Add(new Line(0.0, Math.PI * 2.0 * num2, 0.0 - l2, Math.PI * 2.0 * num2, 1));
-		objIdentifier3.Add(new DrawingObject(2, ix));
-		ix = drwList3.Add(new Line(0.0 - l2, Math.PI * 2.0 * num2, 0.0 - l2, 0.0, 0));
-		objIdentifier3.Add(new DrawingObject(2, ix));
-		ix = drwList3.Add(new Line(0.0 - l2, 0.0, 0.0, 0.0, 1));
-		objIdentifier3.Add(new DrawingObject(2, ix));
-		ix = drwList4.Add(new Line(0.0, Math.PI * 2.0 * num2, 0.0 - l3, Math.PI * 2.0 * num2, 1));
-		objIdentifier4.Add(new DrawingObject(2, ix));
-		ix = drwList4.Add(new Line(0.0 - l3, Math.PI * 2.0 * num2, 0.0 - l3, 0.0, 0));
-		objIdentifier4.Add(new DrawingObject(2, ix));
-		ix = drwList4.Add(new Line(0.0 - l3, 0.0, 0.0, 0.0, 1));
-		objIdentifier4.Add(new DrawingObject(2, ix));
-	}
-
 	public void UcBoruluExpert2(double diameterA, double diameterB, double thickness, double w1, double w2, double w3, double l1, double l2, double l3, double k1, double k2, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
 	{
 		double num = diameterA / 2.0;
@@ -892,7 +616,7 @@ public class Hesaplamalar
 		double num28 = 0.0;
 		double num29 = 0.0;
 		double num30 = num * Math.Atan(num3 / num / Math.Sqrt(1.0 - num3 / num * (num3 / num)));
-		num19 = ((!(num2 < 100.0)) ? 1.0 : (num30 / 360.0));
+		num19 = (!(num2 < 100.0)) ? 1.0 : (num30 / 360.0);
 		int ix;
 		for (num20 = -1.0 * num30; num20 <= num30; num20 += num19)
 		{
@@ -1010,7 +734,7 @@ public class Hesaplamalar
 		int num41 = (int)num40;
 		double num42 = 0.0;
 		double num43 = 0.0;
-		num19 = ((!(num2 < 100.0)) ? 1.0 : (num40 / 360.0));
+		num19 = (!(num2 < 100.0)) ? 1.0 : (num40 / 360.0);
 		for (num20 = 0.0; num20 <= num40 / 2.0; num20 += num19)
 		{
 			num42 = num2 * Math.Cos(num20 / num2);
@@ -1033,9 +757,9 @@ public class Hesaplamalar
 			}
 			if (num20 == 0.0)
 			{
-				num34 = (num31 = num7);
-				num35 = (num32 = num9);
-				num36 = (num33 = num11);
+				num34 = num31 = num7;
+				num35 = num32 = num9;
+				num36 = num33 = num11;
 				continue;
 			}
 			if (num7 < num31)
@@ -1073,9 +797,9 @@ public class Hesaplamalar
 			}
 			if (num20 == 0.0)
 			{
-				num34 = (num31 = num7);
-				num35 = (num32 = num9);
-				num36 = (num33 = num11);
+				num34 = num31 = num7;
+				num35 = num32 = num9;
+				num36 = num33 = num11;
 				continue;
 			}
 			if (num7 < num31)
@@ -1097,7 +821,7 @@ public class Hesaplamalar
 		double num44 = Math.PI * 2.0 * num3 / num40;
 		double num45 = 0.0;
 		double num46 = Math.PI * 2.0 * num3;
-		num19 = ((!(num2 < 100.0)) ? 1.0 : (num40 / 360.0));
+		num19 = (!(num2 < 100.0)) ? 1.0 : (num40 / 360.0);
 		for (num20 = 0.0; num20 <= num40 / 2.0; num20 += num19)
 		{
 			num42 = num2 * Math.Cos(num20 / num2);
@@ -1492,7 +1216,7 @@ public class Hesaplamalar
 			}
 			if (num30 == 0.0)
 			{
-				num45 = (num42 = num12);
+				num45 = num42 = num12;
 			}
 			else if (num12 < num42)
 			{
@@ -1668,7 +1392,7 @@ public class Hesaplamalar
 			}
 			if (num30 == 0.0)
 			{
-				num45 = (num42 = num12);
+				num45 = num42 = num12;
 			}
 			else if (num12 < num42)
 			{
@@ -1843,7 +1567,7 @@ public class Hesaplamalar
 			}
 			if (num30 == 0.0)
 			{
-				num45 = (num42 = num12);
+				num45 = num42 = num12;
 			}
 			else if (num12 < num42)
 			{
@@ -2046,7 +1770,7 @@ public class Hesaplamalar
 			num16 = num * Math.Sin(num5 / num);
 			num18 = Math.Sqrt(Math.Abs(num2 * num2 - num16 * num16));
 			num6 = num * Math.Cos(num5 / num) * Math.Tan(num3 * num13) - 1.0 / Math.Cos(num3 * num13) * num18;
-			num9 = ((!(num5 + num15 + num14 > Math.PI * 2.0 * num)) ? (num5 + num15 + num14) : (num5 + num15 + num14 - Math.PI * 2.0 * num));
+			num9 = (!(num5 + num15 + num14 > Math.PI * 2.0 * num)) ? (num5 + num15 + num14) : (num5 + num15 + num14 - Math.PI * 2.0 * num);
 			num10 = drwList[0].Add(new Line(startX, startY, num6 - expertPipes.offsetlengthK, num9, 1));
 			objIdentifier[0].Add(new DrawingObject(2, num10));
 			num20 = num * Math.Atan(num21 / num / Math.Sqrt(1.0 - num21 / num * (num21 / num)));
@@ -2125,7 +1849,7 @@ public class Hesaplamalar
 			num16 = num * Math.Sin(num5 / num);
 			num18 = Math.Sqrt(Math.Abs(num21 * num21 - num16 * num16));
 			num6 = num * Math.Cos(num5 / num) * Math.Tan(num4 * num13) - 1.0 / Math.Cos(num4 * num13) * num18;
-			num9 = ((!(num5 + num15 + num14 > Math.PI * 2.0 * num)) ? (num5 + num15 + num14) : (num5 + num15 + num14 - Math.PI * 2.0 * num));
+			num9 = (!(num5 + num15 + num14 > Math.PI * 2.0 * num)) ? (num5 + num15 + num14) : (num5 + num15 + num14 - Math.PI * 2.0 * num);
 			num10 = drwList[0].Add(new Line(startX, startY, num6 - expertPipes.offsetlengthK, num9, 2));
 			objIdentifier[0].Add(new DrawingObject(2, num10));
 			num10 = drwList[0].Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
@@ -2192,10 +1916,6 @@ public class Hesaplamalar
 				startX = num6;
 			}
 		}
-	}
-
-	public void Projeksiyon(double Cap1, double Cap2, double aci, double k, double[] darray)
-	{
 	}
 
 	public void VesselPipes(double A_Diamater, double A_Thick, double A_Length, double k1, double B1_Diameter, double B1_Thick, double B1_Length, double B1_Aci, double B2_Diameter, double B2_Thick, double B2_Length, double B2_Aci, double B3_Diameter, double B3_Thick, double B3_Length, double B3_Aci, double StepDaire, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
@@ -2730,7 +2450,7 @@ public class Hesaplamalar
 			num30 = 0.0;
 			for (num30 = 0.0; num30 < (double)array.Length; num30++)
 			{
-				array[num84] = (array2[num84] = (array3[num84] = 0.0));
+				array[num84] = array2[num84] = array3[num84] = 0.0;
 				num84++;
 			}
 			num41 = num71 * Math.Atan(num72 / num71 / Math.Sqrt(1.0 - num72 / num71 * (num72 / num71)));
@@ -3004,7 +2724,7 @@ public class Hesaplamalar
 		num30 = 0.0;
 		for (num30 = 0.0; num30 < (double)array.Length; num30++)
 		{
-			array[num84] = (array2[num84] = (array3[num84] = 0.0));
+			array[num84] = array2[num84] = array3[num84] = 0.0;
 			num84++;
 		}
 		num41 = num71 * Math.Atan(num72 / num71 / Math.Sqrt(1.0 - num72 / num71 * (num72 / num71)));
@@ -3240,11 +2960,6 @@ public class Hesaplamalar
 		objIdentifier3.Add(new DrawingObject(2, ix));
 		ix = drwList3.Add(new Line(0.0 - B2_Length, 0.0, 0.0 - array4[0], 0.0, 1));
 		objIdentifier3.Add(new DrawingObject(2, ix));
-	}
-
-	public void VesselPipes99(double A_Diamater, double A_Thick, double A_Length, double k1, double B1_Diameter, double B1_Thick, double B1_Length, double B1_Aci, double B2_Diameter, double B2_Thick, double B2_Length, double B2_Aci, double B3_Diameter, double B3_Thick, double B3_Length, double B3_Aci, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
-	{
-		double num = A_Diamater / 2.0;
 	}
 
 	public void expertduz(double A_Diamater, double A_Thick, double A_Length, double k1, double B1_Diameter, double B1_Thick, double B1_Length, double B1_Aci, double B2_Diameter, double B2_Thick, double B2_Length, double B2_Aci, double B3_Diameter, double B3_Thick, double B3_Length, double B3_Aci, double digerCap, double digerAcigelen, double digerlength, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
@@ -3548,7 +3263,7 @@ public class Hesaplamalar
 			}
 			if (num31 == 0.0)
 			{
-				num46 = (num43 = num13);
+				num46 = num43 = num13;
 			}
 			else if (num13 < num43)
 			{
@@ -3745,7 +3460,7 @@ public class Hesaplamalar
 			}
 			if (num31 == 0.0)
 			{
-				num46 = (num43 = num13);
+				num46 = num43 = num13;
 			}
 			else if (num13 < num43)
 			{
@@ -3941,7 +3656,7 @@ public class Hesaplamalar
 			}
 			if (num31 == 0.0)
 			{
-				num46 = (num43 = num13);
+				num46 = num43 = num13;
 			}
 			else if (num13 < num43)
 			{
@@ -4349,7 +4064,7 @@ public class Hesaplamalar
 			}
 			if (num31 == 0.0)
 			{
-				num46 = (num43 = num13);
+				num46 = num43 = num13;
 			}
 			else if (num13 < num43)
 			{
@@ -4547,7 +4262,7 @@ public class Hesaplamalar
 			}
 			if (num31 == 0.0)
 			{
-				num46 = (num43 = num13);
+				num46 = num43 = num13;
 			}
 			else if (num13 < num43)
 			{
@@ -4744,7 +4459,7 @@ public class Hesaplamalar
 			}
 			if (num31 == 0.0)
 			{
-				num46 = (num43 = num13);
+				num46 = num43 = num13;
 			}
 			else if (num13 < num43)
 			{

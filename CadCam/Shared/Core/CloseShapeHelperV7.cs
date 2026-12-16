@@ -213,7 +213,7 @@ public class CloseShapeHelperV7
 				method_3(double_1, quadrant.Value, quadrantMatrix_0, list_, cancellationToken_0);
 			}
 		}
-		quadrantMatrix_0 = null;
+
 		if (!method_5(bool_0, double_1, list_, cancellationToken_0))
 		{
 			dictionary_0 = null;
@@ -251,7 +251,7 @@ public class CloseShapeHelperV7
 		List<IDrawObject> ienumerable_ = list_1.ExcludeDrawingObjects(CommonEnums.eShape.Dimension, CommonEnums.eShape.Insert, CommonEnums.eShape.MText);
 		if (!bool_0)
 		{
-			ienumerable_ = (bool_1 ? list_1.ExcludeDrawingObjects(CommonEnums.eOperationMode.Marking) : list_1.ExcludeDrawingObjects(CommonEnums.eOperationMode.Marking, CommonEnums.eOperationMode.OpenShape));
+			ienumerable_ = bool_1 ? list_1.ExcludeDrawingObjects(CommonEnums.eOperationMode.Marking) : list_1.ExcludeDrawingObjects(CommonEnums.eOperationMode.Marking, CommonEnums.eOperationMode.OpenShape);
 		}
 		else if (!bool_1)
 		{
@@ -298,10 +298,9 @@ public class CloseShapeHelperV7
 				method_2(double_1, quadrant.Value, quadrantMatrix_0, list);
 			}
 		}
-		quadrantMatrix_0 = null;
+
 		bool flag = method_4(double_1, list);
 		closeShapeTestResult.IsPassed = flag && list.IsNullOrEmpty();
-		list = null;
 		if (closeShapeTestResult.IsPassed)
 		{
 			closeShapeTestResult.SelftIntersectingObjects = method_25(double_1, list_0);
@@ -537,7 +536,7 @@ public class CloseShapeHelperV7
 			QuadrantDrawingObject quadrantDrawingObject = list.First();
 			QuadrantDrawingObject quadrantDrawingObject2 = list.Last();
 			bool flag;
-			Enum11 @enum = ((flag = ReferenceEquals(quadrantDrawingObject, quadrantDrawingObject2)) ? method_17(quadrantDrawingObject_0, quadrantDrawingObject_1, quadrantDrawingObject) : method_18(quadrantDrawingObject_0, quadrantDrawingObject_1, quadrantDrawingObject, quadrantDrawingObject2));
+			Enum11 @enum = (flag = ReferenceEquals(quadrantDrawingObject, quadrantDrawingObject2)) ? method_17(quadrantDrawingObject_0, quadrantDrawingObject_1, quadrantDrawingObject) : method_18(quadrantDrawingObject_0, quadrantDrawingObject_1, quadrantDrawingObject, quadrantDrawingObject2);
 			if (@enum != 0)
 			{
 				class1240_0.Index = int_0;
@@ -545,7 +544,7 @@ public class CloseShapeHelperV7
 				class1240_0.List_0 = list;
 				parallelLoopState_0.Stop();
 			}
-			class1240_1[int_0] = (flag ? method_19(int_0, double_1, quadrantDrawingObject_0, quadrantDrawingObject_1, quadrantDrawingObject, list) : method_20(int_0, double_1, quadrantDrawingObject_0, quadrantDrawingObject_1, quadrantDrawingObject, quadrantDrawingObject2, list));
+			class1240_1[int_0] = flag ? method_19(int_0, double_1, quadrantDrawingObject_0, quadrantDrawingObject_1, quadrantDrawingObject, list) : method_20(int_0, double_1, quadrantDrawingObject_0, quadrantDrawingObject_1, quadrantDrawingObject, quadrantDrawingObject2, list);
 		});
 		if (class1240_0.Enum11_0 == 0)
 		{
@@ -753,8 +752,8 @@ public class CloseShapeHelperV7
 		QuadrantDrawingObject quadrantDrawingObject4 = list_1[list_1.Count - 2];
 		bool flag = method_14(double_1, quadrantDrawingObject.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject3.CloseShapeData.StartPointEndPointPair);
 		bool flag2 = method_14(double_1, quadrantDrawingObject2.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject4.CloseShapeData.StartPointEndPointPair);
-		UnitPoint unitPoint = (flag ? endPoint : startPoint);
-		UnitPoint unitPoint_ = (flag2 ? endPoint2 : startPoint2);
+		UnitPoint unitPoint = flag ? endPoint : startPoint;
+		UnitPoint unitPoint_ = flag2 ? endPoint2 : startPoint2;
 		return unitPoint.IsConnected(unitPoint_, double_1);
 	}
 

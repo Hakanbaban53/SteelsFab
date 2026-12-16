@@ -20,13 +20,12 @@ public class RedefineSheetSizeCommand : BaseCommand
 			CurrentCanvas.SetCommand(new NoneCommand());
 			return;
 		}
-		double num = -1.0;
-		double num2 = -1.0;
+
 		double num3 = 0.0;
 		double num4 = 0.0;
 		Configuration configuration = Configuration.GetConfiguration();
-		num = configuration.SheetWidth;
-		num2 = configuration.SheetHeight;
+		double num = configuration.SheetWidth;
+		double num2 = configuration.SheetHeight;
 		if (wPFCamCanvas.GetCamShapes().Count() != 0)
 		{
 			foreach (CAMShapeTool camShape in wPFCamCanvas.GetCamShapes())

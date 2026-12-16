@@ -151,7 +151,7 @@ public class AlignDimensionCommand : DimensionBaseCommand
 			idrawObject_0 = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
 			LocalDimensionInputParameter.Xs = unitPoint_4.XWhole;
 			LocalDimensionInputParameter.Ys = unitPoint_4.YWhole;
-			CurrentCanvas.NewDrawingObject = (newDimensionTool = method_10(unitPoint_3));
+			CurrentCanvas.NewDrawingObject = newDimensionTool = method_10(unitPoint_3);
 			if (ShowPropertyDialog())
 			{
 				propertyDialog.UpdateAllSelectedItems();
@@ -177,7 +177,7 @@ public class AlignDimensionCommand : DimensionBaseCommand
 			idrawObject_1 = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
 			LocalDimensionInputParameter.Xe = unitPoint_4.XWhole;
 			LocalDimensionInputParameter.Ye = unitPoint_4.YWhole;
-			CurrentCanvas.NewDrawingObject = (newDimensionTool = method_10(unitPoint_3));
+			CurrentCanvas.NewDrawingObject = newDimensionTool = method_10(unitPoint_3);
 			if (ShowPropertyDialog())
 			{
 				propertyDialog.UpdateAllSelectedItems();
@@ -237,7 +237,7 @@ public class AlignDimensionCommand : DimensionBaseCommand
 			AlignDimensionParameter alignDimensionParameter = new AlignDimensionParameter(unitPoint_4, unitPoint_1, unitPoint_2, idrawObject_0, idrawObject_1);
 			alignDimensionParameter.Step1point = unitPoint_1;
 			alignDimensionParameter.Step2point = unitPoint_2;
-			alignDimensionParameter.Step3point = (unitPoint_3 = unitPoint_4);
+			alignDimensionParameter.Step3point = unitPoint_3 = unitPoint_4;
 			DimensionToolV7 dimesion = AlignDimensionTool.GetDimesion(alignDimensionParameter);
 			if (dimesion != null)
 			{

@@ -39,11 +39,11 @@ public partial class FrmDeleteBevelInputDialog : Window
 		IsInputTaken = true;
 		if (BevelOffsetInput != null)
 		{
-			BevelOffsetInput.TopAngle = (string.IsNullOrEmpty(txtTopAngle.Text?.Trim()) ? 0.0 : txtTopAngle.Text.ConvertToDoubleSafe());
-			BevelOffsetInput.TopHeight = (string.IsNullOrEmpty(txtTopHeight.Text?.Trim()) ? 0.0 : txtTopHeight.Text.ConvertToDoubleSafe());
-			BevelOffsetInput.SideHeight = (string.IsNullOrEmpty(txtSideHeight.Text?.Trim()) ? 0.0 : txtSideHeight.Text.ConvertToDoubleSafe());
-			BevelOffsetInput.BottomAngle = (string.IsNullOrEmpty(txtBottomAngle.Text?.Trim()) ? 0.0 : txtBottomAngle.Text.ConvertToDoubleSafe());
-			BevelOffsetInput.BottomHeight = (string.IsNullOrEmpty(txtBottomHeight.Text?.Trim()) ? 0.0 : txtBottomHeight.Text.ConvertToDoubleSafe());
+			BevelOffsetInput.TopAngle = string.IsNullOrEmpty(txtTopAngle.Text?.Trim()) ? 0.0 : txtTopAngle.Text.ConvertToDoubleSafe();
+			BevelOffsetInput.TopHeight = string.IsNullOrEmpty(txtTopHeight.Text?.Trim()) ? 0.0 : txtTopHeight.Text.ConvertToDoubleSafe();
+			BevelOffsetInput.SideHeight = string.IsNullOrEmpty(txtSideHeight.Text?.Trim()) ? 0.0 : txtSideHeight.Text.ConvertToDoubleSafe();
+			BevelOffsetInput.BottomAngle = string.IsNullOrEmpty(txtBottomAngle.Text?.Trim()) ? 0.0 : txtBottomAngle.Text.ConvertToDoubleSafe();
+			BevelOffsetInput.BottomHeight = string.IsNullOrEmpty(txtBottomHeight.Text?.Trim()) ? 0.0 : txtBottomHeight.Text.ConvertToDoubleSafe();
 			BevelOffsetInput.Mode = ddlMode.SelectedIndex;
 			BevelOffsetInput.Type = ddlType.SelectedIndex;
 		}
@@ -55,10 +55,9 @@ public partial class FrmDeleteBevelInputDialog : Window
 		bevelVGroove.BottomHeight = BevelOffsetInput.BottomHeight;
 		BevelVGroove bevelVGroove2 = bevelVGroove;
 		Configuration configuration = Configuration.GetConfiguration();
-		double cuttingSpeed = 0.0;
 		if (bevelVGroove2.TopAngle > 0.0 && bevelVGroove2.TopHeight > 0.0)
 		{
-			double kerf = bevelVGroove2.GetKerf(BevelCuttingType.Top, configuration.CuttingOffset, configuration.BevelSetting.CuttingAmperage, configuration.BevelSetting.WorkDistance, configuration, out cuttingSpeed);
+			double kerf = bevelVGroove2.GetKerf(BevelCuttingType.Top, configuration.CuttingOffset, configuration.BevelSetting.CuttingAmperage, configuration.BevelSetting.WorkDistance, configuration, out _);
 			if (kerf < 0.0)
 			{
 				DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"),
@@ -68,7 +67,7 @@ public partial class FrmDeleteBevelInputDialog : Window
 		}
 		if (bevelVGroove2.BottomAngle > 0.0 && bevelVGroove2.BottomHeight > 0.0)
 		{
-			double kerf2 = bevelVGroove2.GetKerf(BevelCuttingType.Bottom, configuration.CuttingOffset, configuration.BevelSetting.CuttingAmperage, configuration.BevelSetting.WorkDistance, configuration, out cuttingSpeed);
+			double kerf2 = bevelVGroove2.GetKerf(BevelCuttingType.Bottom, configuration.CuttingOffset, configuration.BevelSetting.CuttingAmperage, configuration.BevelSetting.WorkDistance, configuration, out _);
 			if (kerf2 < 0.0)
 			{
 				DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"),

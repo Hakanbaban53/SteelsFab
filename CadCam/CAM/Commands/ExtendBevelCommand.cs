@@ -300,12 +300,10 @@ public class ExtendBevelCommand : BaseCommand
 
 	private bool method_6(bool bool_3)
 	{
-		bool flag = false;
-		bool flag2 = false;
-		double double_ = (bool_3 ? CommonConstants.MMScan : (0.0 - CommonConstants.MMScan));
+		double double_ = bool_3 ? CommonConstants.MMScan : (0.0 - CommonConstants.MMScan);
 		CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-		flag = method_7(FirstObject, double_);
-		flag2 = method_7(SecondObject, double_);
+		bool flag = method_7(FirstObject, double_);
+		bool flag2 = method_7(SecondObject, double_);
 		if (flag)
 		{
 		}
@@ -341,7 +339,7 @@ public class ExtendBevelCommand : BaseCommand
 			return false;
 		}
 		double double_1 = LineHelper.LineAngle(extendBevelObjectDetail_2.FixedPoint, extendBevelObjectDetail_2.MovingPoint);
-		UnitPoint unitPoint = (extendBevelObjectDetail_2.MovingPoint = HitUtil.LineEndpointFloating(extendBevelObjectDetail_2.FixedPoint, ConversionHelper.DegressToRadians(double_1), num, bool_0: false));
+		UnitPoint unitPoint = extendBevelObjectDetail_2.MovingPoint = HitUtil.LineEndpointFloating(extendBevelObjectDetail_2.FixedPoint, ConversionHelper.DegressToRadians(double_1), num, bool_0: false);
 		if (extendBevelObjectDetail_2.IsMovingPointStartPoint)
 		{
 			lineTool.LineParam.StartPoint = unitPoint;
@@ -362,10 +360,10 @@ public class ExtendBevelCommand : BaseCommand
 			return false;
 		}
 		double arcSweepAngle = ArcHelper.GetArcSweepAngle(arcTool.ArcParam.Radius, Math.Abs(double_0));
-		double num = 0.0;
+		double num;
 		if (extendBevelObjectDetail_2.IsMovingPointStartPoint)
 		{
-			num = ((!(double_0 > 0.0)) ? (arcTool.ArcParam.StartAngle + arcSweepAngle) : (arcTool.ArcParam.StartAngle - arcSweepAngle));
+			num = (!(double_0 > 0.0)) ? (arcTool.ArcParam.StartAngle + arcSweepAngle) : (arcTool.ArcParam.StartAngle - arcSweepAngle);
 			double sweep = arcTool.ArcParam.GetSweep(num, arcTool.ArcParam.EndAngle, arcTool.ArcParam.Direction);
 			if (sweep >= 359.0)
 			{
@@ -382,7 +380,7 @@ public class ExtendBevelCommand : BaseCommand
 		}
 		else
 		{
-			num = ((!(double_0 > 0.0)) ? (arcTool.ArcParam.EndAngle - arcSweepAngle) : (arcTool.ArcParam.EndAngle + arcSweepAngle));
+			num = (!(double_0 > 0.0)) ? (arcTool.ArcParam.EndAngle - arcSweepAngle) : (arcTool.ArcParam.EndAngle + arcSweepAngle);
 			double sweep2 = arcTool.ArcParam.GetSweep(arcTool.ArcParam.StartAngle, num, arcTool.ArcParam.Direction);
 			if (sweep2 >= 359.0)
 			{
@@ -409,7 +407,6 @@ public class ExtendBevelCommand : BaseCommand
 			return false;
 		}
 		double arcSweepAngle = ArcHelper.GetArcSweepAngle(curveTool.CurveParam.Radius, Math.Abs(double_0));
-		double num = 0.0;
 		if (extendBevelObjectDetail_2.IsMovingPointStartPoint)
 		{
 			UnitPoint startPoint = CircleHelper.PointOnCircle(double_1: ConversionHelper.DegressToRadians((curveTool.CurveParam.Direction == CommonEnums.eArc3PDirection.kCW) ? ((!(double_0 > 0.0)) ? (curveTool.CurveParam.StartAngle - arcSweepAngle) : (curveTool.CurveParam.StartAngle + arcSweepAngle)) : ((!(double_0 > 0.0)) ? (curveTool.CurveParam.StartAngle - arcSweepAngle) : (curveTool.CurveParam.StartAngle + arcSweepAngle))), unitPoint_0: curveTool.CurveParam.CenterPoint, double_0: curveTool.CurveParam.Radius);

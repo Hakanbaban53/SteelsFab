@@ -206,7 +206,7 @@ public class SmartDimensionCommand : DimensionBaseCommand
 
 	private void method_8(UnitPoint unitPoint_4, IDrawObject idrawObject_2, IDrawObject idrawObject_3)
 	{
-		IDrawObject drawObject = ((idrawObject_3 == null) ? idrawObject_2 : idrawObject_3);
+		IDrawObject drawObject = (idrawObject_3 == null) ? idrawObject_2 : idrawObject_3;
 		idrawObject_0 = idrawObject_2;
 		idrawObject_1 = idrawObject_3;
 		switch (drawObject.ObjectType)

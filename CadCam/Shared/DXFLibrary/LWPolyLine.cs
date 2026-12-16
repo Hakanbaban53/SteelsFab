@@ -180,7 +180,6 @@ public class LWPolyLine : Entity
 	{
 		string string_ = string.Empty;
 		LWPolyLine lWPolyLine = null;
-		Vertex vertex = null;
 		bool flag = false;
 		short short_ = 0;
 		while (true)
@@ -228,13 +227,12 @@ public class LWPolyLine : Entity
 				}
 				else
 				{
-					SteelsCAM.DrawingGeometry.PointF empty = SteelsCAM.DrawingGeometry.PointF.Empty;
 					System.Drawing.PointF startXY = reader_0.GetStartXY();
-					empty = new SteelsCAM.DrawingGeometry.PointF(startXY.X, startXY.Y);
+						SteelsCAM.DrawingGeometry.PointF empty = new SteelsCAM.DrawingGeometry.PointF(startXY.X, startXY.Y);
 					if (!empty.IsEmpty)
 					{
 						flag = true;
-						vertex = new Vertex(empty.X, empty.Y, string_);
+							Vertex vertex = new Vertex(empty.X, empty.Y, string_);
 						lWPolyLine.AddVertex(vertex);
 					}
 				}
@@ -255,7 +253,6 @@ public class LWPolyLine : Entity
 	{
 		string string_ = string.Empty;
 		LWPolyLine lWPolyLine = null;
-		Vertex vertex = null;
 		int num = -1;
 		short num2 = 0;
 		double num3 = 0.0;
@@ -291,12 +288,11 @@ public class LWPolyLine : Entity
 			case CommonEnums.eDXFCodes.X_10:
 			{
 				num++;
-				SteelsCAM.DrawingGeometry.PointF empty = SteelsCAM.DrawingGeometry.PointF.Empty;
 				System.Drawing.PointF startXY = reader_0.GetStartXY();
-				empty = new SteelsCAM.DrawingGeometry.PointF(startXY.X, startXY.Y);
+						SteelsCAM.DrawingGeometry.PointF empty = new SteelsCAM.DrawingGeometry.PointF(startXY.X, startXY.Y);
 				if (!empty.IsEmpty)
 				{
-					vertex = new Vertex(empty.X, empty.Y, string_);
+							Vertex vertex = new Vertex(empty.X, empty.Y, string_);
 					lWPolyLine.AddVertex(vertex);
 				}
 				goto IL_02a0;

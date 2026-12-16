@@ -429,7 +429,7 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 		{
 			flag2 = true;
 		}
-		CommonEnums.eArc3PDirection eArc3PDirection_ = (bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+		CommonEnums.eArc3PDirection eArc3PDirection_ = bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 		method_29(BevelCuttingType.Side, closeShapeTool, eArc3PDirection_);
 		method_29(BevelCuttingType.Top, topBevelCloseShape, eArc3PDirection_, flag2);
 		method_29(BevelCuttingType.Bottom, bottomBevelCloseShape, eArc3PDirection_, flag2);
@@ -538,11 +538,11 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 				{
 					break;
 				}
-				CloseShapeTool closeShapeTool12 = ((closeShapeTool2 == null) ? closeShapeTool : closeShapeTool2);
+				CloseShapeTool closeShapeTool12 = (closeShapeTool2 == null) ? closeShapeTool : closeShapeTool2;
 				bool flag6;
 				if (flag6 = LastCutEdgeHelper.HasMultipleLastCutEdges(closeShapeTool12))
 				{
-					list = ((closeShapeTool2 != null) ? method_21(BevelCuttingType.Side, closeShapeTool2) : method_21(BevelCuttingType.Side, closeShapeTool));
+					list = (closeShapeTool2 != null) ? method_21(BevelCuttingType.Side, closeShapeTool2) : method_21(BevelCuttingType.Side, closeShapeTool);
 					if (list == null)
 					{
 						break;
@@ -625,7 +625,7 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 					}
 					break;
 				}
-				list = ((closeShapeTool2 != null) ? method_19(BevelCuttingType.Side, closeShapeTool2) : method_19(BevelCuttingType.Side, closeShapeTool));
+				list = (closeShapeTool2 != null) ? method_19(BevelCuttingType.Side, closeShapeTool2) : method_19(BevelCuttingType.Side, closeShapeTool);
 				if (list == null)
 				{
 					break;
@@ -719,7 +719,7 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 				{
 					if (flag6)
 					{
-						list = ((closeShapeTool3 != null) ? method_21(BevelCuttingType.Top, closeShapeTool3) : method_21(BevelCuttingType.Top, topBevelCloseShape));
+						list = (closeShapeTool3 != null) ? method_21(BevelCuttingType.Top, closeShapeTool3) : method_21(BevelCuttingType.Top, topBevelCloseShape);
 						if ((list == null || list.Count == 0) && !method_15((closeShapeTool3 == null) ? topBevelCloseShape : closeShapeTool3, ref list, bool_0: true))
 						{
 							break;
@@ -750,7 +750,7 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 						}
 						break;
 					}
-					list = ((closeShapeTool3 != null) ? method_20(BevelCuttingType.Top, closeShapeTool3) : method_20(BevelCuttingType.Top, topBevelCloseShape));
+					list = (closeShapeTool3 != null) ? method_20(BevelCuttingType.Top, closeShapeTool3) : method_20(BevelCuttingType.Top, topBevelCloseShape);
 					if ((list == null || list.Count == 0) && !method_15((closeShapeTool3 == null) ? topBevelCloseShape : closeShapeTool3, ref list, bool_0: true))
 					{
 						break;
@@ -786,7 +786,7 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 				}
 				if (flag6)
 				{
-					list = ((closeShapeTool3 != null) ? method_21(BevelCuttingType.Top, closeShapeTool3) : method_21(BevelCuttingType.Top, topBevelCloseShape));
+					list = (closeShapeTool3 != null) ? method_21(BevelCuttingType.Top, closeShapeTool3) : method_21(BevelCuttingType.Top, topBevelCloseShape);
 					if ((list == null || list.Count == 0) && !method_15((closeShapeTool3 == null) ? topBevelCloseShape : closeShapeTool3, ref list, bool_0: true))
 					{
 						break;
@@ -817,7 +817,7 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 					}
 					break;
 				}
-				list = ((closeShapeTool3 != null) ? method_19(BevelCuttingType.Top, closeShapeTool3) : method_19(BevelCuttingType.Top, topBevelCloseShape));
+				list = (closeShapeTool3 != null) ? method_19(BevelCuttingType.Top, closeShapeTool3) : method_19(BevelCuttingType.Top, topBevelCloseShape);
 				if ((list == null || list.Count == 0) && !method_15((closeShapeTool3 == null) ? topBevelCloseShape : closeShapeTool3, ref list, bool_0: true))
 				{
 					break;
@@ -1052,7 +1052,6 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 		{
 			CloseShapeTool item2 = CloseShapeTool.CreateCloseShapeFromShapes(list);
 			list_0.Add(item2);
-			list = new List<IDrawObject>();
 			result = true;
 		}
 		return result;
@@ -1503,7 +1502,7 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 		}
 		bool flag = LastCutEdgeHelper.IsLastCutApplied(closeShapeTool_0);
 		List<IDrawObject> list = new List<IDrawObject>();
-		list = ((!flag) ? closeShapeTool_0.CloseShapeParam.DrawingObjects.ToList() : LastCutEdgeHelper.ArrangeShapesAsPerLastCut(closeShapeTool_0.CloseShapeParam.DrawingObjects, bool_0: false));
+		list = (!flag) ? closeShapeTool_0.CloseShapeParam.DrawingObjects.ToList() : LastCutEdgeHelper.ArrangeShapesAsPerLastCut(closeShapeTool_0.CloseShapeParam.DrawingObjects, bool_0: false);
 		if (list != null && list.Count != 0)
 		{
 			if (flag)
@@ -1859,7 +1858,7 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 									continue;
 								}
 								IDrawObject drawObject = null;
-								drawObject = ((!flag) ? closeShapeTool2.CloseShapeParam.DrawingObjects.FirstOrDefault() : closeShapeTool2.CloseShapeParam.DrawingObjects.LastOrDefault());
+								drawObject = (!flag) ? closeShapeTool2.CloseShapeParam.DrawingObjects.FirstOrDefault() : closeShapeTool2.CloseShapeParam.DrawingObjects.LastOrDefault();
 								if (drawObject == null)
 								{
 									continue;
@@ -2011,12 +2010,11 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 	{
 		if (closeShapeTool_0 != null)
 		{
-			List<IDrawObject> list = new List<IDrawObject>();
 			if (bool_0 && bevelCuttingType_0 != BevelCuttingType.Side)
 			{
 				bool_0 = !BevelShapeHelper.CanBevelEdgesMakeCloseShapeBasedOnObjectsConnection(OriginalSideCloseShape, bevelCuttingType_0);
 			}
-			list = (bool_0 ? ShapeHelper.ArrangeShapesInOrderAsPerReference(OriginalSideCloseShape, closeShapeTool_0.CloseShapeParam.DrawingObjects) : ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, eArc3PDirection_0, bool_0: true));
+			List<IDrawObject> list = bool_0 ? ShapeHelper.ArrangeShapesInOrderAsPerReference(OriginalSideCloseShape, closeShapeTool_0.CloseShapeParam.DrawingObjects) : ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, eArc3PDirection_0, bool_0: true);
 			closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
 			closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(list);
 		}
@@ -2250,7 +2248,7 @@ public class LastCutCloseShapeLeadPoint : LeadPoint
 		}
 		ToolPath toolPath = camCanvas.ToolPath;
 		int int_ = toolPath.IndexOf(this);
-		LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint = (Clone() as LeadPoint) as LastCutCloseShapeLeadPoint;
+		LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint = Clone() as LeadPoint as LastCutCloseShapeLeadPoint;
 		LastCutEdgeLeadPoint leadPoint_ = lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints[childLeadPointIndex];
 		if (deleteLeadIn)
 		{

@@ -325,7 +325,7 @@ public class BevelCommand : BaseCommand
 			int_1 = 0;
 			IDrawObject idrawObject_0 = camCanvas.DataModel.SelectedObjects.Last();
 			CloseShapeTool closeShapeTool = null;
-			closeShapeTool = ((!cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Contains(idrawObject_0)) ? cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault((CloseShapeTool closeShapeTool2) => closeShapeTool2.CloseShapeParam.DrawingObjects.Contains(idrawObject_0)) : cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer);
+			closeShapeTool = (!cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Contains(idrawObject_0)) ? cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault((CloseShapeTool closeShapeTool2) => closeShapeTool2.CloseShapeParam.DrawingObjects.Contains(idrawObject_0)) : cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
 			if (closeShapeTool != null)
 			{
 				closeShapeCuttingSequence = closeShapeTool.CloseShapeCuttingSequence;

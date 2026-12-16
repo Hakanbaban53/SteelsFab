@@ -83,8 +83,8 @@ public class CircleInputParameter : BaseInputParameterV2
 			if (item.ObjectType == CommonEnums.eShape.Circle)
 			{
 				CircleParameter circleParameter = (CircleParameter)item.ShapeParam;
-				double double_ = (ParameterHelper.IsValidValue(Xs) ? Xs : circleParameter.CenterPoint.XWhole);
-				double double_2 = (ParameterHelper.IsValidValue(Ys) ? Ys : circleParameter.CenterPoint.YWhole);
+				double double_ = ParameterHelper.IsValidValue(Xs) ? Xs : circleParameter.CenterPoint.XWhole;
+				double double_2 = ParameterHelper.IsValidValue(Ys) ? Ys : circleParameter.CenterPoint.YWhole;
 				circleParameter.CenterPoint = new UnitPoint(double_, double_2);
 				if (ParameterHelper.IsValidValue(Radius))
 				{

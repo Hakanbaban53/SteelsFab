@@ -190,11 +190,11 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 				{
 					flag3 = false;
 				}
-				if (flag5 && flag3 && bool_5 && !(flag5 = method_2(closeShapeTool_0, leadPoint_4.LeadOutPoint, leadPoint_4.IsOuterLead)))
+				if (flag5 && flag3 && bool_5 && !(_ = method_2(closeShapeTool_0, leadPoint_4.LeadOutPoint, leadPoint_4.IsOuterLead)))
 				{
 					return false;
 				}
-				CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = ((!bool_5) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly);
+				CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = (!bool_5) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly;
 				flag5 = LeadHelper.CheckLeadPointInsideCanvasForModifyLead(leadPoint_4, checkLeadPointValidation_);
 			}
 			return flag5;
@@ -327,10 +327,10 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		{
 			if (selectedLeadPoint_1.LeadObject is ArcTool { ArcParam: var arcParam })
 			{
-				UnitPoint unitPoint = (selectedLeadPoint_1.IsLeadOutSelected ? arcParam.StartPoint : arcParam.EndPoint);
+				UnitPoint unitPoint = selectedLeadPoint_1.IsLeadOutSelected ? arcParam.StartPoint : arcParam.EndPoint;
 				UnitPoint unitPoint2 = unitPoint_2;
 				double double_ = PointHelper.Distance(arcParam.CenterPoint, unitPoint2).RoundToSmallPrecision();
-				double double_2 = (selectedLeadPoint_1.IsLeadOutSelected ? arcParam.StartAngle : arcParam.EndAngle);
+				double double_2 = selectedLeadPoint_1.IsLeadOutSelected ? arcParam.StartAngle : arcParam.EndAngle;
 				double double_3 = ConversionHelper.DegressToRadians(double_2);
 				UnitPoint unitPoint3 = CircleHelper.PointOnCircle(arcParam.CenterPoint, double_, double_3);
 				double num3 = unitPoint.XWhole - unitPoint3.XWhole;
@@ -647,12 +647,11 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 
 	private bool method_14(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_1, bool bool_4)
 	{
-		bool flag = false;
 		ToolPath toolPath = wpfcamCanvas_0.ToolPath;
 		CAMShapeTool camShape = selectedLeadPoint_1.OriginalLeadPoint.CamShape;
 		CloseShapeTool closeShapeTool_ = selectedLeadPoint_1.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool;
 		List<CloseShapeTool> list_ = ShapeHelper.smethod_72(camShape, closeShapeTool_, selectedLeadPoint_1.Type);
-		flag = method_17(wpfcamCanvas_0, toolPath, list_, selectedLeadPoint_1);
+		bool flag = method_17(wpfcamCanvas_0, toolPath, list_, selectedLeadPoint_1);
 		Dictionary<CAMShapeTool, string> dictionary = new Dictionary<CAMShapeTool, string>();
 		foreach (LeadPoint item in toolPath.ToList())
 		{
@@ -888,7 +887,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 
 	private bool method_19(CamCanvas wpfcamCanvas_0, LeadPoint leadPoint_4, LeadPoint leadPoint_5, int int_2, bool bool_4)
 	{
-		CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = ((!bool_4) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly);
+		CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = (!bool_4) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly;
 		if (leadPoint_4 is BevelCloseShapeLeadPoint)
 		{
 			BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = leadPoint_4 as BevelCloseShapeLeadPoint;
@@ -1258,7 +1257,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 
 	private bool method_20(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_1)
 	{
-		CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = ((!selectedLeadPoint_1.IsLeadOutSelected) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly);
+		CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = (!selectedLeadPoint_1.IsLeadOutSelected) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly;
 		if (selectedLeadPoint_1.OriginalLeadPoint is BevelCloseShapeLeadPoint)
 		{
 			BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = selectedLeadPoint_1.OriginalLeadPoint as BevelCloseShapeLeadPoint;
@@ -1816,7 +1815,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 				}
 				else
 				{
-					num = ((selectedLeadPoint_1.ChildLeadPoint == null) ? selectedLeadPoint_1.LeadPoint.PreviousLeadInObjectAngle : selectedLeadPoint_1.ChildLeadPoint.PreviousLeadInObjectAngle);
+					num = (selectedLeadPoint_1.ChildLeadPoint == null) ? selectedLeadPoint_1.LeadPoint.PreviousLeadInObjectAngle : selectedLeadPoint_1.ChildLeadPoint.PreviousLeadInObjectAngle;
 				}
 				if (double_0.EqualsInPrecision4(0.0))
 				{
@@ -1883,14 +1882,14 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		ToolPath toolPath = wpfcamCanvas_0.ToolPath;
 		CAMShapeTool camShape = selectedLeadPoint_1.OriginalLeadPoint.CamShape;
 		CloseShapeTool closeShapeTool_ = selectedLeadPoint_1.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool;
-		List<CloseShapeTool> list = null;
+		List<CloseShapeTool> list;
 		if (selectedLeadPoint_1.OriginalLeadPoint is OpenShapeLeadPoint)
 		{
 			list = ShapeHelper.smethod_74(selectedLeadPoint_1.Type, closeShapeTool_, camShape.CAMShapeParam.OpenShapes);
 		}
 		else
 		{
-			list = ((!(selectedLeadPoint_1.OriginalLeadPoint is MarkingShapeLeadPoint)) ? ShapeHelper.smethod_72(camShape, closeShapeTool_, selectedLeadPoint_1.Type) : ShapeHelper.smethod_74(selectedLeadPoint_1.Type, closeShapeTool_, camShape.CAMShapeParam.MarkingShapes));
+			list = (!(selectedLeadPoint_1.OriginalLeadPoint is MarkingShapeLeadPoint)) ? ShapeHelper.smethod_72(camShape, closeShapeTool_, selectedLeadPoint_1.Type) : ShapeHelper.smethod_74(selectedLeadPoint_1.Type, closeShapeTool_, camShape.CAMShapeParam.MarkingShapes);
 		}
 		method_32(wpfcamCanvas_0, toolPath, list, selectedLeadPoint_1, double_0);
 		foreach (LeadPoint item in toolPath.ToList())
@@ -1902,14 +1901,14 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 				if (selectedLeadPoint != null && !selectedLeadPoint.LeadPointIndex.Equals(-1) && method_27(selectedLeadPoint, double_0))
 				{
 					method_20(wpfcamCanvas_0, selectedLeadPoint);
-					List<CloseShapeTool> list2 = null;
+					List<CloseShapeTool> list2;
 					if (selectedLeadPoint_1.OriginalLeadPoint is OpenShapeLeadPoint)
 					{
 						list2 = ShapeHelper.smethod_77(selectedLeadPoint_1.Type, list, item.CamShape.CAMShapeParam.OpenShapes);
 					}
 					else
 					{
-						list2 = ((!(selectedLeadPoint_1.OriginalLeadPoint is MarkingShapeLeadPoint)) ? ShapeHelper.smethod_75(item.CamShape, list, selectedLeadPoint_1.Type) : ShapeHelper.smethod_77(selectedLeadPoint_1.Type, list, item.CamShape.CAMShapeParam.MarkingShapes));
+						list2 = (!(selectedLeadPoint_1.OriginalLeadPoint is MarkingShapeLeadPoint)) ? ShapeHelper.smethod_75(item.CamShape, list, selectedLeadPoint_1.Type) : ShapeHelper.smethod_77(selectedLeadPoint_1.Type, list, item.CamShape.CAMShapeParam.MarkingShapes);
 					}
 					method_32(wpfcamCanvas_0, toolPath, list2, selectedLeadPoint_1, double_0);
 					ShapeHelper.smethod_79(list2);
@@ -2043,8 +2042,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 
 	private bool method_31(bool bool_4, LeadPoint leadPoint_4, double double_0)
 	{
-		double num = -1.0;
-		IDrawObject drawObject = (bool_4 ? leadPoint_4.LeadOutObject : leadPoint_4.LeadInObject);
+		IDrawObject drawObject = bool_4 ? leadPoint_4.LeadOutObject : leadPoint_4.LeadInObject;
 		if (drawObject is ArcTool)
 		{
 			if (!(drawObject is ArcTool arcTool))
@@ -2082,7 +2080,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 				return false;
 			}
 			LineParameter lineParameter = lineTool.LineParam.CloneParameter() as LineParameter;
-			num = ((!lineParameter.Length.GreaterThanInP4(0.0)) ? (leadPoint_4?.PreviousLeadInObjectAngle ?? leadPoint_4.PreviousLeadInObjectAngle) : LineHelper.LineAngle(lineParameter.StartPoint, lineParameter.EndPoint));
+			double num = (!lineParameter.Length.GreaterThanInP4(0.0)) ? (leadPoint_4?.PreviousLeadInObjectAngle ?? leadPoint_4.PreviousLeadInObjectAngle) : LineHelper.LineAngle(lineParameter.StartPoint, lineParameter.EndPoint);
 			if (double_0.EqualsInPrecision4(0.0))
 			{
 				if (!bool_4)

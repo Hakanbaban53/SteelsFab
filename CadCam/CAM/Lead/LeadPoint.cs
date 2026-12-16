@@ -311,8 +311,8 @@ public abstract class LeadPoint : ICloneable
 		{
 			LeadInAngle = smethod_2(leadSettings_0.InnerLeadInAngle);
 			LeadOutAngle = smethod_2(leadSettings_0.InnerLeadOutAngle);
-			LeadInRadius = (LeadValidationHelper.HasLeadInOutLength(leadSettings_0.InnerLeadInArcRadius) ? leadSettings_0.InnerLeadInArcRadius : 0.0001);
-			LeadOutRadius = (LeadValidationHelper.HasLeadInOutLength(leadSettings_0.InnerLeadOutArcRadius) ? leadSettings_0.InnerLeadOutArcRadius : 0.0001);
+			LeadInRadius = LeadValidationHelper.HasLeadInOutLength(leadSettings_0.InnerLeadInArcRadius) ? leadSettings_0.InnerLeadInArcRadius : 0.0001;
+			LeadOutRadius = LeadValidationHelper.HasLeadInOutLength(leadSettings_0.InnerLeadOutArcRadius) ? leadSettings_0.InnerLeadOutArcRadius : 0.0001;
 			LeadInLength = leadSettings_0.InnerLeadInLength;
 			LeadOutLength = leadSettings_0.InnerLeadOutLength;
 			IsLeadInAsArcSelected = leadSettings_0.IsInnerLeadInAsArcSelected;
@@ -330,8 +330,8 @@ public abstract class LeadPoint : ICloneable
 		{
 			LeadInAngle = smethod_2(leadSettings_0.OuterLeadInAngle);
 			LeadOutAngle = smethod_2(leadSettings_0.OuterLeadOutAngle);
-			LeadInRadius = (LeadValidationHelper.HasLeadInOutLength(leadSettings_0.OuterLeadInArcRadius) ? leadSettings_0.OuterLeadInArcRadius : 0.0001);
-			LeadOutRadius = (LeadValidationHelper.HasLeadInOutLength(leadSettings_0.OuterLeadOutArcRadius) ? leadSettings_0.OuterLeadOutArcRadius : 0.0001);
+			LeadInRadius = LeadValidationHelper.HasLeadInOutLength(leadSettings_0.OuterLeadInArcRadius) ? leadSettings_0.OuterLeadInArcRadius : 0.0001;
+			LeadOutRadius = LeadValidationHelper.HasLeadInOutLength(leadSettings_0.OuterLeadOutArcRadius) ? leadSettings_0.OuterLeadOutArcRadius : 0.0001;
 			LeadInLength = leadSettings_0.OuterLeadInLength;
 			LeadOutLength = leadSettings_0.OuterLeadOutLength;
 			IsLeadInAsArcSelected = leadSettings_0.IsOuterLeadInAsArcSelected;
@@ -386,8 +386,8 @@ public abstract class LeadPoint : ICloneable
 		IsLiloPointOnShapeDifferent = leadPoint_0.IsLiloPointOnShapeDifferent;
 		LeadInAngle = leadPoint_0.LeadInAngle;
 		LeadOutAngle = leadPoint_0.LeadOutAngle;
-		LeadInRadius = (LeadValidationHelper.HasLeadInOutLength(leadPoint_0.LeadInRadius) ? leadPoint_0.LeadInRadius : 0.0001);
-		LeadOutRadius = (LeadValidationHelper.HasLeadInOutLength(leadPoint_0.LeadOutRadius) ? leadPoint_0.LeadOutRadius : 0.0001);
+		LeadInRadius = LeadValidationHelper.HasLeadInOutLength(leadPoint_0.LeadInRadius) ? leadPoint_0.LeadInRadius : 0.0001;
+		LeadOutRadius = LeadValidationHelper.HasLeadInOutLength(leadPoint_0.LeadOutRadius) ? leadPoint_0.LeadOutRadius : 0.0001;
 		LeadInLength = leadPoint_0.LeadInLength;
 		LeadOutLength = leadPoint_0.LeadOutLength;
 		IsLeadInAsArcSelected = leadPoint_0.IsLeadInAsArcSelected;
@@ -437,8 +437,8 @@ public abstract class LeadPoint : ICloneable
 		IsLiloPointOnShapeDifferent = leadPoint_0.IsLiloPointOnShapeDifferent;
 		LeadInAngle = leadPoint_0.LeadInAngle;
 		LeadOutAngle = leadPoint_0.LeadOutAngle;
-		LeadInRadius = (LeadValidationHelper.HasLeadInOutLength(leadPoint_0.LeadInRadius) ? leadPoint_0.LeadInRadius : 0.0001);
-		LeadOutRadius = (LeadValidationHelper.HasLeadInOutLength(leadPoint_0.LeadOutRadius) ? leadPoint_0.LeadOutRadius : 0.0001);
+		LeadInRadius = LeadValidationHelper.HasLeadInOutLength(leadPoint_0.LeadInRadius) ? leadPoint_0.LeadInRadius : 0.0001;
+		LeadOutRadius = LeadValidationHelper.HasLeadInOutLength(leadPoint_0.LeadOutRadius) ? leadPoint_0.LeadOutRadius : 0.0001;
 		LeadInLength = leadPoint_0.LeadInLength;
 		LeadOutLength = leadPoint_0.LeadOutLength;
 		IsLeadInAsArcSelected = leadPoint_0.IsLeadInAsArcSelected;
@@ -612,8 +612,8 @@ public abstract class LeadPoint : ICloneable
 		bool isLeadOutAsArcSelected = IsLeadOutAsArcSelected;
 		bool isLeadInAsArcSelected2 = IsLeadInAsArcSelected;
 		bool isLeadOutAsArcSelected2 = IsLeadOutAsArcSelected;
-		UnitPoint unitPoint = (IsLiloPointOnShapeDifferent ? LiPointOnShape : LiloPointOnShape);
-		UnitPoint unitPoint2 = (IsLiloPointOnShapeDifferent ? LoPointOnShape : LiloPointOnShape);
+		UnitPoint unitPoint = IsLiloPointOnShapeDifferent ? LiPointOnShape : LiloPointOnShape;
+		UnitPoint unitPoint2 = IsLiloPointOnShapeDifferent ? LoPointOnShape : LiloPointOnShape;
 		CommonEnums.eRotationDirection manualCuttingDirection = LeadCuttingDirection.ManualCuttingDirection;
 		if (DrawObjects == null)
 		{
@@ -682,8 +682,8 @@ public abstract class LeadPoint : ICloneable
 			LineTool line2 = LineTool.GetLine(new LineParameter(remnantTool.RemnantParam.Points.Last(), LeadOutPoint));
 			yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(line2, CommonEnums.eDrawingColorType.LeadOutColor);
 		}
-		UnitPoint p = (IsLiloPointOnShapeDifferent ? LiPointOnShape : LiloPointOnShape);
-		UnitPoint p2 = (IsLiloPointOnShapeDifferent ? LoPointOnShape : LiloPointOnShape);
+		UnitPoint p = IsLiloPointOnShapeDifferent ? LiPointOnShape : LiloPointOnShape;
+		UnitPoint p2 = IsLiloPointOnShapeDifferent ? LoPointOnShape : LiloPointOnShape;
 		if (CuttingDirection == CommonEnums.eRotationDirection.CW)
 		{
 			if (IsLeadInAsArcSelected && LeadInObject.ShapeParam is ArcParameter)
@@ -773,8 +773,8 @@ public abstract class LeadPoint : ICloneable
 
 	public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetBevelLeadPointIDrawObjs()
 	{
-		UnitPoint p = (IsLiloPointOnShapeDifferent ? LiPointOnShape : LiloPointOnShape);
-		UnitPoint p2 = (IsLiloPointOnShapeDifferent ? LoPointOnShape : LiloPointOnShape);
+		UnitPoint p = IsLiloPointOnShapeDifferent ? LiPointOnShape : LiloPointOnShape;
+		UnitPoint p2 = IsLiloPointOnShapeDifferent ? LoPointOnShape : LiloPointOnShape;
 		if (CuttingDirection == CommonEnums.eRotationDirection.CW)
 		{
 			if (IsLeadInAsArcSelected && LeadInObject.ShapeParam is ArcParameter)
@@ -834,8 +834,8 @@ public abstract class LeadPoint : ICloneable
 
 	public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLastCutEdgeLeadPointIDrawObjs()
 	{
-		UnitPoint p = (IsLiloPointOnShapeDifferent ? LiPointOnShape : LiloPointOnShape);
-		UnitPoint p2 = (IsLiloPointOnShapeDifferent ? LoPointOnShape : LiloPointOnShape);
+		UnitPoint p = IsLiloPointOnShapeDifferent ? LiPointOnShape : LiloPointOnShape;
+		UnitPoint p2 = IsLiloPointOnShapeDifferent ? LoPointOnShape : LiloPointOnShape;
 		if (CuttingDirection == CommonEnums.eRotationDirection.CW)
 		{
 			if (IsLeadInAsArcSelected && LeadInObject.ShapeParam is ArcParameter)
@@ -895,8 +895,8 @@ public abstract class LeadPoint : ICloneable
 
 	public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetCutEdgeNotCutEdgeLeadPointIDrawObjs()
 	{
-		UnitPoint p = (IsLiloPointOnShapeDifferent ? LiPointOnShape : LiloPointOnShape);
-		UnitPoint p2 = (IsLiloPointOnShapeDifferent ? LoPointOnShape : LiloPointOnShape);
+		UnitPoint p = IsLiloPointOnShapeDifferent ? LiPointOnShape : LiloPointOnShape;
+		UnitPoint p2 = IsLiloPointOnShapeDifferent ? LoPointOnShape : LiloPointOnShape;
 		if (CuttingDirection == CommonEnums.eRotationDirection.CW)
 		{
 			if (IsLeadInAsArcSelected && LeadInObject.ShapeParam is ArcParameter)
@@ -1022,8 +1022,7 @@ public abstract class LeadPoint : ICloneable
 				UnitPoint[] array = new UnitPoint[points.Length];
 				for (int i = 0; i < points.Length; i++)
 				{
-					UnitPoint unitPoint = default;
-					unitPoint = ((eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points[i].X, double_0) : new UnitPoint(double_0, points[i].Y));
+					UnitPoint unitPoint = (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points[i].X, double_0) : new UnitPoint(double_0, points[i].Y);
 					ref UnitPoint reference = ref array[points.Length - i - 1];
 					reference = PointHelper.GetRotatedPoint(points[i], unitPoint, 180.0);
 				}
@@ -1036,8 +1035,7 @@ public abstract class LeadPoint : ICloneable
 				UnitPoint[] array3 = new UnitPoint[array2.Length];
 				for (int j = 0; j < array2.Length; j++)
 				{
-					UnitPoint unitPoint2 = default;
-					unitPoint2 = ((eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(array2[j].X, double_0) : new UnitPoint(double_0, array2[j].Y));
+					UnitPoint unitPoint2 = (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(array2[j].X, double_0) : new UnitPoint(double_0, array2[j].Y);
 					ref UnitPoint reference2 = ref array3[array2.Length - j - 1];
 					reference2 = PointHelper.GetRotatedPoint(array2[j], unitPoint2, 180.0);
 				}
@@ -1051,8 +1049,7 @@ public abstract class LeadPoint : ICloneable
 				UnitPoint[] array4 = new UnitPoint[points2.Length];
 				for (int k = 0; k < points2.Length; k++)
 				{
-					UnitPoint unitPoint3 = default;
-					unitPoint3 = ((eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points2[k].X, double_0) : new UnitPoint(double_0, points2[k].Y));
+					UnitPoint unitPoint3 = (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points2[k].X, double_0) : new UnitPoint(double_0, points2[k].Y);
 					ref UnitPoint reference3 = ref array4[k];
 					reference3 = PointHelper.GetRotatedPoint(points2[k], unitPoint3, 180.0);
 				}

@@ -143,8 +143,8 @@ public class UndoRedoBevelOffsetExtended : IUndoRedoBase
 		{
 			return;
 		}
-		List<IDrawObject> list = new List<IDrawObject>();
-		list = (mleadPoint.OriginalDrawObject as CloseShapeTool).CloseShapeParam.DrawingObjects;
+
+		List<IDrawObject> list = (mleadPoint.OriginalDrawObject as CloseShapeTool).CloseShapeParam.DrawingObjects;
 		if (list.IsNullOrEmpty())
 		{
 			return;

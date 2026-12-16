@@ -105,7 +105,6 @@ public class Vertex : Entity
 
 	public static Vertex DxfVertexReadEx(Reader reader_0)
 	{
-		Vertex vertex = null;
 		double double_ = 0.0;
 		double double_2 = 0.0;
 		double double_3 = 0.0;
@@ -163,7 +162,7 @@ public class Vertex : Entity
 		double double_3 = 0.0;
 		while (true)
 		{
-			CommonEnums.eDXFCodes result = CommonEnums.eDXFCodes.ABSENT_OR_ZERO_67;
+			CommonEnums.eDXFCodes result;
 			if (Enum.TryParse<CommonEnums.eDXFCodes>(reader_0.CurrentLineString, out result))
 			{
 				switch (result)

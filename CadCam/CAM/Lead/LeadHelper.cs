@@ -1482,7 +1482,7 @@ public class LeadHelper
 	private static bool smethod_13(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_1, bool bool_2, LeadPointValidityInput leadPointValidityInput_0, ToolPath toolPath_0 = null)
 	{
 		Configuration configurationSettings = wpfcamCanvas_1.ConfigurationSettings;
-		ToolPath toolPath = ((toolPath_0 == null) ? wpfcamCanvas_1.ToolPath : toolPath_0);
+		ToolPath toolPath = (toolPath_0 == null) ? wpfcamCanvas_1.ToolPath : toolPath_0;
 		double num = wpfcamCanvas_1.CoOrdinateSys.GetHitWidth();
 		if (num > 3.0)
 		{
@@ -1856,9 +1856,9 @@ public class LeadHelper
 			{
 				continue;
 			}
-			num = ((list3.Count > 3) ? (num + 1) : num);
-			IDrawObject firstLoopObject = ((list3.Count > 3) ? list3.First() : null);
-			IDrawObject lastLoopObject = ((list3.Count > 3) ? list3.Last() : null);
+			num = (list3.Count > 3) ? (num + 1) : num;
+			IDrawObject firstLoopObject = (list3.Count > 3) ? list3.First() : null;
+			IDrawObject lastLoopObject = (list3.Count > 3) ? list3.Last() : null;
 			IDrawObject cuttingObject = ShapeHelper.smethod_64(list3.First(), drawingObjects);
 			List<IDrawObject> list4 = smethod_15(list3);
 			UnitPoint meetPoint = UnitPoint.Empty;
@@ -2448,7 +2448,7 @@ public class LeadHelper
 			}
 			else
 			{
-				leadPoint = (HasMicroJoint(closeShapeTool_0) ? ((LeadPoint)smethod_11<MicroJointCloseShapeLeadPoint>(newLeadPointInput_0)) : ((LeadPoint)smethod_11<InnerCloseShapeLeadPoint>(newLeadPointInput_0)));
+				leadPoint = HasMicroJoint(closeShapeTool_0) ? ((LeadPoint)smethod_11<MicroJointCloseShapeLeadPoint>(newLeadPointInput_0)) : ((LeadPoint)smethod_11<InnerCloseShapeLeadPoint>(newLeadPointInput_0));
 			}
 			leadPoint?.SetLeadObject();
 			return leadPoint;
@@ -2821,7 +2821,7 @@ public class LeadHelper
 		{
 		case BevelCuttingType.Side:
 			newLeadPointInput_0.TargetShape = closeShapeTool_0;
-			leadPoint = ((!bool_2) ? ((CloseShapeLeadPoint)smethod_11<OuterCloseShapeLeadPoint>(newLeadPointInput_0)) : ((CloseShapeLeadPoint)smethod_11<InnerCloseShapeLeadPoint>(newLeadPointInput_0)));
+			leadPoint = (!bool_2) ? ((CloseShapeLeadPoint)smethod_11<OuterCloseShapeLeadPoint>(newLeadPointInput_0)) : ((CloseShapeLeadPoint)smethod_11<InnerCloseShapeLeadPoint>(newLeadPointInput_0));
 			break;
 		case BevelCuttingType.Top:
 			if (closeShapeTool_0.TopBevelCloseShape == null)
@@ -3365,7 +3365,7 @@ public class LeadHelper
 				List<CAMShapeTool> list2 = list_0.Where((CAMShapeTool cAMShapeTool) => cAMShapeTool.CAMShapeParam.MarkingShapes.Any()).ToList();
 				if (!list2.IsNullOrEmpty())
 				{
-					list2 = ((!bool_2) ? CuttingOrderHelper.smethod_3(configurationSettings.InnerCuttingStrategy, configurationSettings.InnerXAxisDirection, configurationSettings.InnerYAxisDirection, list2.ToList()) : CuttingOrderHelper.smethod_3(configurationSettings.CuttingStrategy, configurationSettings.XAxisDirection, configurationSettings.YAxisDirection, list2.ToList()));
+					list2 = (!bool_2) ? CuttingOrderHelper.smethod_3(configurationSettings.InnerCuttingStrategy, configurationSettings.InnerXAxisDirection, configurationSettings.InnerYAxisDirection, list2.ToList()) : CuttingOrderHelper.smethod_3(configurationSettings.CuttingStrategy, configurationSettings.XAxisDirection, configurationSettings.YAxisDirection, list2.ToList());
 					if (cuttingPathStragtegyMode_0 == CommonEnums.CuttingPathStragtegyMode.AllSheetsmarkThenCut)
 					{
 						smethod_58(newLeadPointInput_0, bool_2);
@@ -3726,8 +3726,8 @@ public class LeadHelper
 
 	private static LeadStrategyInput smethod_59(CommonEnums.CuttingStrategy cuttingStrategy_0, CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1)
 	{
-		CommonEnums.AxisDirection axisDirection_2 = ((axisDirection_0 == CommonEnums.AxisDirection.Positive) ? CommonEnums.AxisDirection.Negetive : CommonEnums.AxisDirection.Positive);
-		CommonEnums.AxisDirection axisDirection_3 = ((axisDirection_1 == CommonEnums.AxisDirection.Positive) ? CommonEnums.AxisDirection.Negetive : CommonEnums.AxisDirection.Positive);
+		CommonEnums.AxisDirection axisDirection_2 = (axisDirection_0 == CommonEnums.AxisDirection.Positive) ? CommonEnums.AxisDirection.Negetive : CommonEnums.AxisDirection.Positive;
+		CommonEnums.AxisDirection axisDirection_3 = (axisDirection_1 == CommonEnums.AxisDirection.Positive) ? CommonEnums.AxisDirection.Negetive : CommonEnums.AxisDirection.Positive;
 		return new LeadStrategyInput(cuttingStrategy_0, axisDirection_2, axisDirection_3);
 	}
 
@@ -3793,7 +3793,7 @@ public class LeadHelper
 		List<LeadPoint> list = new List<LeadPoint>();
 		foreach (CAMShapeTool item in list_0)
 		{
-			CAMShapeTool camshapeTool_ = (newLeadPointInput_0.TargetCamShape = item);
+			CAMShapeTool camshapeTool_ = newLeadPointInput_0.TargetCamShape = item;
 			List<LeadPoint> list2 = smethod_77(newLeadPointInput_0, camshapeTool_);
 			if (!list2.IsNullOrEmpty())
 			{
@@ -3810,7 +3810,7 @@ public class LeadHelper
 			return null;
 		}
 		Configuration configuration = newLeadPointInput_0.Configuration;
-		list_0 = ((!bool_2) ? CuttingOrderHelper.smethod_3(configuration.InnerCuttingStrategy, configuration.InnerXAxisDirection, configuration.InnerYAxisDirection, list_0.ToList()) : CuttingOrderHelper.smethod_3(configuration.CuttingStrategy, configuration.XAxisDirection, configuration.YAxisDirection, list_0.ToList()));
+		list_0 = (!bool_2) ? CuttingOrderHelper.smethod_3(configuration.InnerCuttingStrategy, configuration.InnerXAxisDirection, configuration.InnerYAxisDirection, list_0.ToList()) : CuttingOrderHelper.smethod_3(configuration.CuttingStrategy, configuration.XAxisDirection, configuration.YAxisDirection, list_0.ToList());
 		List<LeadPoint> list = new List<LeadPoint>();
 		foreach (CAMShapeTool item in list_0)
 		{
@@ -4410,7 +4410,6 @@ public class LeadHelper
 	private static List<LeadPoint> smethod_82(NewLeadPointInput newLeadPointInput_0, CloseShapeTool closeShapeTool_0, List<BevelCuttingType> list_0)
 	{
 		List<LeadPoint> list = new List<LeadPoint>();
-		LeadPoint leadPoint = null;
 		list_0 = CloseShapeCuttingSequence.GetBevelCuttingSequence(closeShapeTool_0.CloseShapeCuttingSequence);
 		bool flag = false;
 		bool flag2 = false;
@@ -4434,7 +4433,7 @@ public class LeadHelper
 		}
 		foreach (BevelCuttingType item in list_0)
 		{
-			leadPoint = null;
+			LeadPoint leadPoint = null;
 			switch (item)
 			{
 			case BevelCuttingType.Side:
@@ -4506,7 +4505,7 @@ public class LeadHelper
 				}
 				else
 				{
-					leadPoint = ((!HasMicroJoint(closeShapeTool_0)) ? smethod_36(newLeadPointInput_0, closeShapeTool_0) : smethod_30(newLeadPointInput_0, closeShapeTool_0));
+					leadPoint = (!HasMicroJoint(closeShapeTool_0)) ? smethod_36(newLeadPointInput_0, closeShapeTool_0) : smethod_30(newLeadPointInput_0, closeShapeTool_0);
 				}
 				break;
 			case BevelCuttingType.Top:
@@ -4828,7 +4827,7 @@ public class LeadHelper
 		{
 			return null;
 		}
-		List<IDrawObject> list = null;
+		List<IDrawObject> list;
 		if (leadPoint_0 is BevelCloseShapeLeadPoint)
 		{
 			BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_ = leadPoint_0 as BevelCloseShapeLeadPoint;
@@ -4892,7 +4891,7 @@ public class LeadHelper
 	private static bool smethod_95(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_1, bool bool_2, LeadPointValidityInput leadPointValidityInput_0, ToolPath toolPath_0 = null)
 	{
 		Configuration configurationSettings = wpfcamCanvas_1.ConfigurationSettings;
-		ToolPath toolPath = ((toolPath_0 == null) ? wpfcamCanvas_1.ToolPath : toolPath_0);
+		ToolPath toolPath = (toolPath_0 == null) ? wpfcamCanvas_1.ToolPath : toolPath_0;
 		double num = wpfcamCanvas_1.CoOrdinateSys.GetHitWidth();
 		if (num > 3.0)
 		{
@@ -5109,7 +5108,7 @@ public class LeadHelper
 		CommonEnums.eRotationDirection manualCuttingDirection = leadPoint_0.LeadCuttingDirection.ManualCuttingDirection;
 		if (bool_2)
 		{
-			UnitPoint unitPoint = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape);
+			UnitPoint unitPoint = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LiPointOnShape : leadPoint_0.LiloPointOnShape;
 			if (leadPoint_0.CuttingDirection == CommonEnums.eRotationDirection.CW)
 			{
 				if (leadPoint_0.IsLeadInAsArcSelected)
@@ -5130,7 +5129,7 @@ public class LeadHelper
 			LineParameter shapeParam4 = new LineParameter(leadPoint_0.LeadInPoint, unitPoint);
 			return ShapeFactory.CreateShape(CommonEnums.eShape.Line, shapeParam4);
 		}
-		UnitPoint unitPoint2 = (leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape);
+		UnitPoint unitPoint2 = leadPoint_0.IsLiloPointOnShapeDifferent ? leadPoint_0.LoPointOnShape : leadPoint_0.LiloPointOnShape;
 		if (leadPoint_0.CuttingDirection == CommonEnums.eRotationDirection.CW)
 		{
 			if (leadPoint_0.IsLeadOutAsArcSelected)
@@ -5644,7 +5643,7 @@ public class LeadHelper
 					}
 					else
 					{
-						leadPoint3 = ((!flag) ? smethod_36(newLeadPointInput_0, closedShapeOuterLayer) : smethod_30(newLeadPointInput_0, closedShapeOuterLayer));
+						leadPoint3 = (!flag) ? smethod_36(newLeadPointInput_0, closedShapeOuterLayer) : smethod_30(newLeadPointInput_0, closedShapeOuterLayer);
 					}
 					break;
 				case BevelCuttingType.Top:
@@ -6007,7 +6006,7 @@ public class LeadHelper
 		{
 			return true;
 		}
-		bool flag3 = false;
+		bool flag3;
 		if (bool_3)
 		{
 			if (flag && !bool_4)
@@ -6031,16 +6030,15 @@ public class LeadHelper
 			bool flag4 = !(leadPoint_0 is BevelCloseShapeLeadPoint) && !(leadPoint_0 is BevelLeadPoint) && leadPoint_0.DrawObjects.First().BevelOperationMode == CommonEnums.BevelOperationMode.Bevel;
 			if (flag && !flag4 && !bool_4)
 			{
-				if (!(flag3 = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadInPoint, bool_2, bool_1: true)))
+				if (!(_ = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadInPoint, bool_2, bool_1: true)))
 				{
 					return false;
 				}
 			}
 			else
 			{
-				flag3 = true;
 			}
-			if (flag2 && bool_4 && !(flag3 = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadOutPoint, bool_2, bool_1: true)))
+			if (flag2 && bool_4 && !(_ = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadOutPoint, bool_2, bool_1: true)))
 			{
 				return false;
 			}

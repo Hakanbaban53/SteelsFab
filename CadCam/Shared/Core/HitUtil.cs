@@ -514,7 +514,6 @@ public partial class HitUtil
 
 	public static ResolveIntersectionStatus IsIntersectsWithLine(LineTool lineTool_0, IDrawObject idrawObject_0, ref UnitPoint unitPoint_0, ref UnitPoint unitPoint_1, double double_0)
 	{
-		int num = 0;
 		if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc)
 		{
 			ArcParameter arcParameter = (ArcParameter)idrawObject_0.ShapeParam;

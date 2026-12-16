@@ -149,9 +149,8 @@ public class OvalTool : IDrawObject
 
 	public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
 	{
-		double num = 0.0;
 		UnitPoint[] points = OvalParam.Points;
-		num = PointHelper.Distance(referencePoint, points[1]);
+		double num = PointHelper.Distance(referencePoint, points[1]);
 		UnitPoint result = points[1];
 		for (int i = 2; i < points.Length; i++)
 		{

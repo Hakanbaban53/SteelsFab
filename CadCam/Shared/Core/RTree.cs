@@ -425,11 +425,11 @@ public class RTree
 			int num3 = (int)Math.Ceiling((double)count / (double)num);
 			for (int i = 0; i < count; i += num2)
 			{
-				int count2 = ((i + num2 >= list_1.Count) ? (list_1.Count - i) : num2);
+				int count2 = (i + num2 >= list_1.Count) ? (list_1.Count - i) : num2;
 				List<RTreeNode> range = list_1.GetRange(i, count2);
 				for (int j = 0; j < range.Count; j += num3)
 				{
-					int count3 = ((j + num3 >= range.Count) ? (range.Count - j) : num3);
+					int count3 = (j + num3 >= range.Count) ? (range.Count - j) : num3;
 					RTreeNode rTreeNode4 = method_0(range.GetRange(j, count3), int_2 + 1, int_3 - 1);
 					rTreeNode4.Parent = rTreeNode2;
 					rTreeNode2.Children.Add(rTreeNode4);
@@ -547,7 +547,7 @@ public class RTree
 				if (num3 < num2)
 				{
 					num2 = num3;
-					num = ((area < num) ? area : num);
+					num = (area < num) ? area : num;
 					rTreeNode = rTreeNode2;
 				}
 				else if (num3 == num2 && area < num)
@@ -623,7 +623,7 @@ public class RTree
 			{
 				num = num3;
 				result = i;
-				num2 = ((num4 < num2) ? num4 : num2);
+				num2 = (num4 < num2) ? num4 : num2;
 			}
 			else if (num3 == num && num4 < num2)
 			{

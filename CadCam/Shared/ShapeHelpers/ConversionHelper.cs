@@ -25,7 +25,7 @@ public class ConversionHelper
 
 	public static double CalculateBulge(bool bool_0, double double_0, double double_1)
 	{
-		double double_2 = (bool_0 ? (double_0 - double_1) : (double_1 - double_0));
+		double double_2 = bool_0 ? (double_0 - double_1) : (double_1 - double_0);
 		double_2 = DegressToRadians(double_2);
 		if (double_2 < 0.0)
 		{

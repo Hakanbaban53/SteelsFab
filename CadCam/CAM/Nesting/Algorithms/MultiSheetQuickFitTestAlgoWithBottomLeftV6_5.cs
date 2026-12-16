@@ -58,7 +58,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 		public void method_1(Class384 class384_0)
 		{
 			list_0.Add(class384_0);
-			RectangleF_0 = ((list_0.Count == 1) ? class384_0.RectangleF_0 : RectangleF.Union(RectangleF_0, class384_0.RectangleF_0));
+			RectangleF_0 = (list_0.Count == 1) ? class384_0.RectangleF_0 : RectangleF.Union(RectangleF_0, class384_0.RectangleF_0);
 		}
 	}
 
@@ -103,7 +103,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 		public void method_1(CAMShapeTool camshapeTool_0)
 		{
 			shapes.Add(camshapeTool_0);
-			RectangleF_0 = ((shapes.Count == 1) ? camshapeTool_0.BoundingBox : RectangleF.Union(RectangleF_0, camshapeTool_0.BoundingBox));
+			RectangleF_0 = (shapes.Count == 1) ? camshapeTool_0.BoundingBox : RectangleF.Union(RectangleF_0, camshapeTool_0.BoundingBox);
 		}
 
 		public Class384 method_2()
@@ -1132,7 +1132,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 						method_5(wpfcamCanvas_1, cAMShapeTool2);
 						method_25(cAMShapeTool2);
 						int_4 -= currentSheetReplicateCount;
-						rectangleF2 = ((!(rectangleF2 == rectangleF)) ? RectangleF.Union(rectangleF2, cAMShapeTool2.CurrentLocation) : cAMShapeTool2.CurrentLocation);
+						rectangleF2 = (!(rectangleF2 == rectangleF)) ? RectangleF.Union(rectangleF2, cAMShapeTool2.CurrentLocation) : cAMShapeTool2.CurrentLocation;
 						list2.Add(cAMShapeTool2);
 						class2.method_1(cAMShapeTool2);
 						if (int_4 < currentSheetReplicateCount)
@@ -1249,7 +1249,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 					{
 						int_4 = 0;
 					}
-					rectangleF2 = ((!(rectangleF2 == rectangleF)) ? RectangleF.Union(rectangleF2, shape.CurrentLocation) : shape.CurrentLocation);
+					rectangleF2 = (!(rectangleF2 == rectangleF)) ? RectangleF.Union(rectangleF2, shape.CurrentLocation) : shape.CurrentLocation;
 					list2.Add(shape);
 					class2.method_1(shape);
 					if (int_4 >= currentSheetReplicateCount)
@@ -1399,7 +1399,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 				}
 			}
 		}
-		nestingShapeGroup_0.PossibleQuantity = ((num != -1) ? num : 0);
+		nestingShapeGroup_0.PossibleQuantity = (num != -1) ? num : 0;
 	}
 
 	private static void smethod_2(IEnumerable<CAMShapeTool> ienumerable_0, NestingShapeGroup nestingShapeGroup_0)
@@ -1424,7 +1424,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 				}
 			}
 		}
-		nestingShapeGroup_0.PossibleQuantity = ((num != -1) ? num : 0);
+		nestingShapeGroup_0.PossibleQuantity = (num != -1) ? num : 0;
 	}
 
 	private int method_17(CamCanvas wpfcamCanvas_1, ref IEnumerable<CAMShapeTool> ienumerable_0)
@@ -1881,7 +1881,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 	private UnitPoint method_19(IList<CAMShapeTool> ilist_0, CAMShapeTool camshapeTool_0)
 	{
 		CAMShapeTool camshapeTool_1 = camshapeTool_0.Clone() as CAMShapeTool;
-		double num = ((Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394);
+		double num = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394;
 		double num2 = double_6 * 2.0;
 		SteelsCAM.DrawingGeometry.RectangleF boundingRectangleCached = RectangleHelper.GetBoundingRectangleCached(ilist_0.ToList());
 		boundingRectangleCached.Inflate(num2 * 2.0, num2 * 2.0);
@@ -2038,7 +2038,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 
 	public List<CAMShapeTool> StartNestingMain(List<NestingShapeGroup> lstNestingShapeGroup, List<CAMShapeTool> lstCloseShapes, ICanvas canvas, NestingTaskContext nestingTaskContext)
 	{
-		CamCanvas wPFCamCanvas = (wpfcamCanvas_0 = canvas as CamCanvas);
+		CamCanvas wPFCamCanvas = wpfcamCanvas_0 = canvas as CamCanvas;
 		bool isAddPart = wPFCamCanvas.IsAddPart;
 		List<string> multiSheetFileNames = wPFCamCanvas.MultiSheetFileNames;
 		int num = 0;
@@ -2770,7 +2770,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 			double_8 = wPFCamCanvas.ConfigurationSettings.HorizontalScanDistance;
 			double_9 = wPFCamCanvas.ConfigurationSettings.VerticalScanDistance;
 			rectangleF_0 = new SteelsCAM.DrawingGeometry.RectangleF(0.0, 0.0, double_1, double_0);
-			int_2 = ((wPFCamCanvas.ConfigurationSettings.ShapesDisplayCount == 0) ? 1 : wPFCamCanvas.ConfigurationSettings.ShapesDisplayCount);
+			int_2 = (wPFCamCanvas.ConfigurationSettings.ShapesDisplayCount == 0) ? 1 : wPFCamCanvas.ConfigurationSettings.ShapesDisplayCount;
 			IDrawObject.BoundingRectCount = 0;
 			CanvasRectangle = wPFCamCanvas.CanvasRect;
 			wPFCamCanvas.DataModel.DeleteAllObject();
@@ -3100,7 +3100,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 			}
 			List<CAMShapeTool> list_2 = new List<CAMShapeTool>();
 			RectangleLight boundingRectangleLightCached2 = RectangleHelper.GetBoundingRectangleLightCached(list_4);
-			double num7 = ((boundingRectangleLightCached2.Left == double_2) ? 0.0 : boundingRectangleLightCached2.Left);
+			double num7 = (boundingRectangleLightCached2.Left == double_2) ? 0.0 : boundingRectangleLightCached2.Left;
 			double num8 = Math.Min(boundingRectangleLightCached2.Right, this.rectangleF_0.Right);
 			num8 = RectangleHelper.GetBoundingRectangle(list_0).Width;
 			ref SteelsCAM.DrawingGeometry.RectangleF reference = ref rectangleF_0;
@@ -3331,7 +3331,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 			}
 			List<CAMShapeTool> list_2 = new List<CAMShapeTool>();
 			RectangleLight boundingRectangleLightCached2 = RectangleHelper.GetBoundingRectangleLightCached(list_4);
-			double num7 = ((boundingRectangleLightCached2.Left == double_2) ? 0.0 : boundingRectangleLightCached2.Left);
+			double num7 = (boundingRectangleLightCached2.Left == double_2) ? 0.0 : boundingRectangleLightCached2.Left;
 			double num8 = Math.Min(boundingRectangleLightCached2.Right, rectangleF_0.Right);
 			ref SteelsCAM.DrawingGeometry.RectangleF reference = ref rectangleF_3;
 			reference = new SteelsCAM.DrawingGeometry.RectangleF(num7, boundingRectangleLightCached2.Bottom + num, num8 + double_6, rectangleF_0.Bottom - boundingRectangleLightCached2.Bottom);
@@ -3468,7 +3468,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 			});
 			NestingShapeGroup nestingShapeGroup2 = new NestingShapeGroup(list_0, double_10);
 			smethod_2(ienumerable_0, nestingShapeGroup2);
-			int num2 = (nestingShapeGroup2.PossibleQuantity = Math.Floor(nestingShapeGroup2.PossibleQuantity.ConvertToSingleSafe() / wpfcamCanvas_1.CurrentSheetReplicateCount.ConvertToSingleSafe()).ConvertToInt32Safe());
+			int num2 = nestingShapeGroup2.PossibleQuantity = Math.Floor(nestingShapeGroup2.PossibleQuantity.ConvertToSingleSafe() / wpfcamCanvas_1.CurrentSheetReplicateCount.ConvertToSingleSafe()).ConvertToInt32Safe();
 			if (num2 == 0)
 			{
 				break;
@@ -3563,8 +3563,8 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5 : INestingAlgorithm, I
 		SteelsCAM.DrawingGeometry.RectangleF boundingRectangleCached = RectangleHelper.GetBoundingRectangleCached(list_10);
 		UnitPoint unitPoint = new UnitPoint(boundingRectangleCached.Width / 2.0, boundingRectangleCached.Height / 2.0);
 		List<CAMShapeTool> list2 = new List<CAMShapeTool>();
-		int num2 = (bool_1 ? 1 : 2);
-		int num3 = (bool_2 ? 1 : 2);
+		int num2 = bool_1 ? 1 : 2;
+		int num3 = bool_2 ? 1 : 2;
 		for (int i = 0; i < num2; i++)
 		{
 			for (int j = 0; j < num3; j++)

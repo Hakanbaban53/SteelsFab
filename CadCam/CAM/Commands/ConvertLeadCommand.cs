@@ -108,7 +108,7 @@ public class ConvertLeadCommand : BaseCommand
 	private void method_2(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0)
 	{
 		bool flag = false;
-		CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = ((!selectedLeadPoint_0.IsLeadOutSelected) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly);
+		CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = (!selectedLeadPoint_0.IsLeadOutSelected) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly;
 		if (selectedLeadPoint_0.OriginalLeadPoint is BevelCloseShapeLeadPoint)
 		{
 			flag = LeadConvertionHelper.ConvertBevelLead(selectedLeadPoint_0.LeadPoint as BevelCloseShapeLeadPoint, selectedLeadPoint_0.ChildLeadPoint as BevelLeadPoint, selectedLeadPoint_0.LeadObject, !selectedLeadPoint_0.IsLeadOutSelected);
@@ -131,7 +131,7 @@ public class ConvertLeadCommand : BaseCommand
 			}
 			if (flag2)
 			{
-				IDrawObject idrawObject_ = (selectedLeadPoint_0.IsLeadOutSelected ? selectedLeadPoint_0.ChildLeadPoint.DrawObjects.Last() : selectedLeadPoint_0.ChildLeadPoint.DrawObjects.First());
+				IDrawObject idrawObject_ = selectedLeadPoint_0.IsLeadOutSelected ? selectedLeadPoint_0.ChildLeadPoint.DrawObjects.Last() : selectedLeadPoint_0.ChildLeadPoint.DrawObjects.First();
 				flag2 = LeadPoint.IsSideAndBevelTransitionApplicable(idrawObject_);
 			}
 			if (isOuterShape && !flag2 && useManualLeadInLeadOutSettings && type == BevelCuttingType.Side)
@@ -157,7 +157,7 @@ public class ConvertLeadCommand : BaseCommand
 			}
 			if (flag3)
 			{
-				IDrawObject idrawObject_2 = (selectedLeadPoint_0.IsLeadOutSelected ? selectedLeadPoint_0.ChildLeadPoint.DrawObjects.Last() : selectedLeadPoint_0.ChildLeadPoint.DrawObjects.First());
+				IDrawObject idrawObject_2 = selectedLeadPoint_0.IsLeadOutSelected ? selectedLeadPoint_0.ChildLeadPoint.DrawObjects.Last() : selectedLeadPoint_0.ChildLeadPoint.DrawObjects.First();
 				flag3 = LeadPoint.IsSideAndBevelTransitionApplicable(idrawObject_2);
 			}
 			if (!flag3 && useManualLeadInLeadOutSettings2)
@@ -199,7 +199,7 @@ public class ConvertLeadCommand : BaseCommand
 			}
 			if (flag4)
 			{
-				IDrawObject idrawObject_3 = (selectedLeadPoint_0.IsLeadOutSelected ? selectedLeadPoint_0.LeadPoint.DrawObjects.Last() : selectedLeadPoint_0.LeadPoint.DrawObjects.First());
+				IDrawObject idrawObject_3 = selectedLeadPoint_0.IsLeadOutSelected ? selectedLeadPoint_0.LeadPoint.DrawObjects.Last() : selectedLeadPoint_0.LeadPoint.DrawObjects.First();
 				flag4 = LeadPoint.IsSideAndBevelTransitionApplicable(idrawObject_3);
 			}
 			if (!flag4 && useManualLeadInLeadOutSettings4)
@@ -249,7 +249,7 @@ public class ConvertLeadCommand : BaseCommand
 			leadPoint = selectedLeadPoint_0.ChildLeadPoint;
 		}
 		bool flag = leadPoint.IsModified;
-		CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = ((!selectedLeadPoint_0.IsLeadOutSelected) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly);
+		CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = (!selectedLeadPoint_0.IsLeadOutSelected) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly;
 		if (!LeadConvertionHelper.ConvertCloseShapeLeadUsingManualSettings(leadPoint, selectedLeadPoint_0.LeadObject, wpfcamCanvas_0.ConfigurationSettings.DefaultLeadSettings, !selectedLeadPoint_0.IsLeadOutSelected, closeShapeTool.IsOuterShape, flag))
 		{
 			return;

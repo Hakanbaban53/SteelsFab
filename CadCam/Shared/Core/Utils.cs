@@ -105,7 +105,7 @@ public class Utils
 	{
 		for (int i = 0; i < list_0.Count; i++)
 		{
-			int num = 0;
+			int num;
 			for (num = 0; num < list_0.Count; num++)
 			{
 				if (i != num && list_0[i].BoundingBox.IntersectsWith(list_0[num].BoundingBox) && list_0[i].IsIntersectWithAndSetParent(list_0[num], bool_0: true))
@@ -294,7 +294,6 @@ public class Utils
 
 	public static CommonEnums.eIntersectionResult IsIntersect(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1)
 	{
-		double num = 0.0;
 		UnitPoint unitPoint = default;
 		UnitPoint unitPoint2 = default;
 		bool flag = false;
@@ -309,7 +308,7 @@ public class Utils
 			if (num2 < points2.Length)
 			{
 				UnitPoint unitPoint3 = points2[num2];
-				num = 0.0;
+				double num = 0.0;
 				for (int i = 0; i < points.Length; i++)
 				{
 					unitPoint.X = points[i].X - unitPoint3.X;
@@ -442,7 +441,7 @@ public class Utils
 		{
 			double x = array[j].X;
 			double y = array[j].Y;
-			int num3 = ((array.Length - 1 != j) ? (j + 1) : 0);
+			int num3 = (array.Length - 1 != j) ? (j + 1) : 0;
 			double x2 = array[num3].X;
 			double y2 = array[num3].Y;
 			num2 = num2 + x * y2 - y * x2;
@@ -533,10 +532,9 @@ public class Utils
 		double[] array = new double[list2.Count];
 		double[] array2 = new double[list2.Count];
 		int num = list2.Count - 1;
-		int num2 = 0;
 		for (int j = 0; j <= num; j++)
 		{
-			num2 = num - j;
+			int num2 = num - j;
 			array[j] = list2[j].X * (double)smethod_0(num) / (double)(smethod_0(j) * smethod_0(num2));
 			array2[j] = list2[j].Y * (double)smethod_0(num) / (double)(smethod_0(j) * smethod_0(num2));
 		}
@@ -546,7 +544,6 @@ public class Utils
 		double num6 = 1.0;
 		_ = list2[0].X;
 		_ = list2[0].Y;
-		double num7 = 0.0;
 		double num8 = 1.1;
 		for (; num5 <= 1.0; num5 += num6)
 		{
@@ -554,7 +551,7 @@ public class Utils
 			double num10 = 0.0;
 			for (int k = 0; k <= num; k++)
 			{
-				num7 = Math.Pow(1.0 - num5, num - k) * Math.Pow(num5, k);
+				double num7 = Math.Pow(1.0 - num5, num - k) * Math.Pow(num5, k);
 				num9 += array[k] * num7;
 				num10 += array2[k] * num7;
 			}
@@ -695,8 +692,8 @@ public class Utils
 				}
 				foreach (CAMShapeTool item2 in list4)
 				{
-					string text = ((camshapeTool_0.Data == null) ? string.Empty : (camshapeTool_0.Data as string));
-					string value = ((item2.Data == null) ? string.Empty : (item2.Data as string));
+					string text = (camshapeTool_0.Data == null) ? string.Empty : (camshapeTool_0.Data as string);
+					string value = (item2.Data == null) ? string.Empty : (item2.Data as string);
 					if (!string.IsNullOrEmpty(text) && !string.IsNullOrEmpty(value) && text.Equals(value, StringComparison.InvariantCultureIgnoreCase))
 					{
 						CloseShapeTool closedShapeOuterLayer = item2.CAMShapeParam.ClosedShapeOuterLayer;
@@ -1249,7 +1246,7 @@ public class Utils
 		while (i < string_0.Length)
 		{
 			int num = string_0.IndexOf(Environment.NewLine, i);
-			int num2 = ((num != -1) ? (num + Environment.NewLine.Length) : (num = string_0.Length));
+			int num2 = (num != -1) ? (num + Environment.NewLine.Length) : (num = string_0.Length);
 			if (num > i)
 			{
 				do

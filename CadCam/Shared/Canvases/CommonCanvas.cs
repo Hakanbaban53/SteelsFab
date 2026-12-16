@@ -711,7 +711,7 @@ public abstract class CommonCanvas : ICanvas
 		{
 			if (OperationStatus != null && string_4 != null)
 			{
-				string_4 = ((string_4 == "IDLE_MODE") ? string.Empty : string_4);
+				string_4 = (string_4 == "IDLE_MODE") ? string.Empty : string_4;
 				OperationStatus(string_4.Trim());
 			}
 		});
@@ -719,7 +719,7 @@ public abstract class CommonCanvas : ICanvas
 
 	public void SetStatusBarMessage(string string_4, string string_5)
 	{
-		string_5 = ((string_5 == "IDLE_MODE") ? string.Empty : string_5);
+		string_5 = (string_5 == "IDLE_MODE") ? string.Empty : string_5;
 		if (this is CamCanvas)
 		{
 			CamCanvas wPFCamCanvas = this as CamCanvas;
@@ -748,7 +748,7 @@ public abstract class CommonCanvas : ICanvas
 			if (OperationStatus != null)
 			{
 				string_4 = string.Empty;
-				string_5 = ((!string.IsNullOrEmpty(string_4)) ? $"{string_4} : {string_5}" : string_5);
+				string_5 = (!string.IsNullOrEmpty(string_4)) ? $"{string_4} : {string_5}" : string_5;
 				if (string_5 == null)
 				{
 					string_5 = string.Empty;
@@ -1576,10 +1576,10 @@ public abstract class CommonCanvas : ICanvas
 			UnitPoint unitPoint2 = new UnitPoint(double_3, double_4);
 			if (!unitPoint.IsEmpty && !unitPoint2.IsEmpty)
 			{
-				UnitPoint unitPoint3 = (objectForCorrectContour_0.ChangeStartPoint ? objectForCorrectContour_0.StartPoint : objectForCorrectContour_0.EndPoint);
+				UnitPoint unitPoint3 = objectForCorrectContour_0.ChangeStartPoint ? objectForCorrectContour_0.StartPoint : objectForCorrectContour_0.EndPoint;
 				double num2 = PointHelper.Distance(unitPoint3, unitPoint);
 				double num3 = PointHelper.Distance(unitPoint3, unitPoint2);
-				unitPoint3 = ((num2 < num3) ? unitPoint : unitPoint2);
+				unitPoint3 = (num2 < num3) ? unitPoint : unitPoint2;
 				if (objectForCorrectContour_0.ChangeStartPoint)
 				{
 					arcParameter.StartPoint = unitPoint3;
@@ -1638,12 +1638,12 @@ public abstract class CommonCanvas : ICanvas
 			break;
 		case 2:
 		{
-			UnitPoint unitPoint_ = (objectForCorrectContour_0.ChangeStartPoint ? objectForCorrectContour_0.StartPoint : objectForCorrectContour_0.EndPoint);
+			UnitPoint unitPoint_ = objectForCorrectContour_0.ChangeStartPoint ? objectForCorrectContour_0.StartPoint : objectForCorrectContour_0.EndPoint;
 			UnitPoint unitPoint = new UnitPoint(double_, double_2);
 			UnitPoint unitPoint2 = new UnitPoint(double_3, double_4);
 			double num = PointHelper.Distance(unitPoint, unitPoint_);
 			double num2 = PointHelper.Distance(unitPoint2, unitPoint_);
-			unitPoint_ = ((num < num2) ? unitPoint : unitPoint2);
+			unitPoint_ = (num < num2) ? unitPoint : unitPoint2;
 			if (objectForCorrectContour_0.ChangeStartPoint)
 			{
 				lineParameter.StartPoint = unitPoint_;
@@ -1672,7 +1672,7 @@ public abstract class CommonCanvas : ICanvas
 		PolyLineParameter polyLineParameter = objectForCorrectContour_0.Shape.ShapeParam as PolyLineParameter;
 		ArcParameter arcParameter = objectForCorrectContour_1.Shape.ShapeParam as ArcParameter;
 		UnitPoint[] points = polyLineParameter.Points;
-		LineParameter lineParameter = (objectForCorrectContour_0.ChangeStartPoint ? new LineParameter(polyLineParameter.Points[1], polyLineParameter.Points[0]) : new LineParameter(polyLineParameter.Points[polyLineParameter.Points.Length - 2], polyLineParameter.Points[polyLineParameter.Points.Length - 1]));
+		LineParameter lineParameter = objectForCorrectContour_0.ChangeStartPoint ? new LineParameter(polyLineParameter.Points[1], polyLineParameter.Points[0]) : new LineParameter(polyLineParameter.Points[polyLineParameter.Points.Length - 2], polyLineParameter.Points[polyLineParameter.Points.Length - 1]);
 		double double_ = 0.0;
 		double double_2 = 0.0;
 		double double_3 = 0.0;
@@ -1705,12 +1705,12 @@ public abstract class CommonCanvas : ICanvas
 			break;
 		case 2:
 		{
-			UnitPoint unitPoint_ = (objectForCorrectContour_0.ChangeStartPoint ? lineParameter.StartPoint : lineParameter.EndPoint);
+			UnitPoint unitPoint_ = objectForCorrectContour_0.ChangeStartPoint ? lineParameter.StartPoint : lineParameter.EndPoint;
 			UnitPoint unitPoint = new UnitPoint(double_, double_2);
 			UnitPoint unitPoint2 = new UnitPoint(double_3, double_4);
 			double num = PointHelper.Distance(unitPoint, unitPoint_);
 			double num2 = PointHelper.Distance(unitPoint2, unitPoint_);
-			unitPoint_ = ((num < num2) ? unitPoint : unitPoint2);
+			unitPoint_ = (num < num2) ? unitPoint : unitPoint2;
 			if (objectForCorrectContour_0.ChangeStartPoint)
 			{
 				points[0] = unitPoint_;
@@ -1739,8 +1739,8 @@ public abstract class CommonCanvas : ICanvas
 	{
 		LineParameter lineParameter = objectForCorrectContour_0.Shape.ShapeParam as LineParameter;
 		LineParameter lineParameter2 = objectForCorrectContour_1.Shape.ShapeParam as LineParameter;
-		LineParameter lineParameter3 = (objectForCorrectContour_0.ChangeStartPoint ? new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint) : new LineParameter(lineParameter.StartPoint, lineParameter.EndPoint));
-		LineParameter lineParameter4 = (objectForCorrectContour_1.ChangeStartPoint ? new LineParameter(lineParameter2.EndPoint, lineParameter2.StartPoint) : new LineParameter(lineParameter2.StartPoint, lineParameter2.EndPoint));
+		LineParameter lineParameter3 = objectForCorrectContour_0.ChangeStartPoint ? new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint) : new LineParameter(lineParameter.StartPoint, lineParameter.EndPoint);
+		LineParameter lineParameter4 = objectForCorrectContour_1.ChangeStartPoint ? new LineParameter(lineParameter2.EndPoint, lineParameter2.StartPoint) : new LineParameter(lineParameter2.StartPoint, lineParameter2.EndPoint);
 		UnitPoint unitPoint = new UnitPoint(lineParameter3.StartPoint);
 		UnitPoint unitPoint_ = new UnitPoint(lineParameter3.EndPoint);
 		UnitPoint unitPoint_2 = new UnitPoint(lineParameter4.StartPoint);
@@ -1783,11 +1783,11 @@ public abstract class CommonCanvas : ICanvas
 	private static bool smethod_8(ObjectForCorrectContour objectForCorrectContour_0, ObjectForCorrectContour objectForCorrectContour_1)
 	{
 		PolyLineParameter polyLineParameter = objectForCorrectContour_0.Shape.ShapeParam as PolyLineParameter;
-		LineParameter lineParameter = (objectForCorrectContour_0.ChangeStartPoint ? new LineParameter(polyLineParameter.Points[0], polyLineParameter.Points[1]) : new LineParameter(polyLineParameter.Points[polyLineParameter.Points.Length - 1], polyLineParameter.Points[polyLineParameter.Points.Length - 2]));
+		LineParameter lineParameter = objectForCorrectContour_0.ChangeStartPoint ? new LineParameter(polyLineParameter.Points[0], polyLineParameter.Points[1]) : new LineParameter(polyLineParameter.Points[polyLineParameter.Points.Length - 1], polyLineParameter.Points[polyLineParameter.Points.Length - 2]);
 		PolyLineParameter polyLineParameter2 = objectForCorrectContour_1.Shape.ShapeParam as PolyLineParameter;
-		LineParameter lineParameter2 = (objectForCorrectContour_1.ChangeStartPoint ? new LineParameter(polyLineParameter2.Points[0], polyLineParameter2.Points[1]) : new LineParameter(polyLineParameter2.Points[polyLineParameter2.Points.Length - 1], polyLineParameter2.Points[polyLineParameter2.Points.Length - 2]));
-		LineParameter lineParameter3 = (objectForCorrectContour_0.ChangeStartPoint ? new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint) : new LineParameter(lineParameter.StartPoint, lineParameter.EndPoint));
-		LineParameter lineParameter4 = (objectForCorrectContour_1.ChangeStartPoint ? new LineParameter(lineParameter2.EndPoint, lineParameter2.StartPoint) : new LineParameter(lineParameter2.StartPoint, lineParameter2.EndPoint));
+		LineParameter lineParameter2 = objectForCorrectContour_1.ChangeStartPoint ? new LineParameter(polyLineParameter2.Points[0], polyLineParameter2.Points[1]) : new LineParameter(polyLineParameter2.Points[polyLineParameter2.Points.Length - 1], polyLineParameter2.Points[polyLineParameter2.Points.Length - 2]);
+		LineParameter lineParameter3 = objectForCorrectContour_0.ChangeStartPoint ? new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint) : new LineParameter(lineParameter.StartPoint, lineParameter.EndPoint);
+		LineParameter lineParameter4 = objectForCorrectContour_1.ChangeStartPoint ? new LineParameter(lineParameter2.EndPoint, lineParameter2.StartPoint) : new LineParameter(lineParameter2.StartPoint, lineParameter2.EndPoint);
 		UnitPoint unitPoint = new UnitPoint(lineParameter3.StartPoint);
 		UnitPoint unitPoint_ = new UnitPoint(lineParameter3.EndPoint);
 		UnitPoint unitPoint_2 = new UnitPoint(lineParameter4.StartPoint);
@@ -1839,9 +1839,9 @@ public abstract class CommonCanvas : ICanvas
 	{
 		LineParameter lineParameter = objectForCorrectContour_0.Shape.ShapeParam as LineParameter;
 		PolyLineParameter polyLineParameter = objectForCorrectContour_1.Shape.ShapeParam as PolyLineParameter;
-		LineParameter lineParameter2 = (objectForCorrectContour_1.ChangeStartPoint ? new LineParameter(polyLineParameter.Points[0], polyLineParameter.Points[1]) : new LineParameter(polyLineParameter.Points[polyLineParameter.Points.Length - 1], polyLineParameter.Points[polyLineParameter.Points.Length - 2]));
-		LineParameter lineParameter3 = (objectForCorrectContour_0.ChangeStartPoint ? new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint) : new LineParameter(lineParameter.StartPoint, lineParameter.EndPoint));
-		LineParameter lineParameter4 = (objectForCorrectContour_1.ChangeStartPoint ? new LineParameter(lineParameter2.EndPoint, lineParameter2.StartPoint) : new LineParameter(lineParameter2.StartPoint, lineParameter2.EndPoint));
+		LineParameter lineParameter2 = objectForCorrectContour_1.ChangeStartPoint ? new LineParameter(polyLineParameter.Points[0], polyLineParameter.Points[1]) : new LineParameter(polyLineParameter.Points[polyLineParameter.Points.Length - 1], polyLineParameter.Points[polyLineParameter.Points.Length - 2]);
+		LineParameter lineParameter3 = objectForCorrectContour_0.ChangeStartPoint ? new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint) : new LineParameter(lineParameter.StartPoint, lineParameter.EndPoint);
+		LineParameter lineParameter4 = objectForCorrectContour_1.ChangeStartPoint ? new LineParameter(lineParameter2.EndPoint, lineParameter2.StartPoint) : new LineParameter(lineParameter2.StartPoint, lineParameter2.EndPoint);
 		UnitPoint unitPoint = new UnitPoint(lineParameter3.StartPoint);
 		UnitPoint unitPoint_ = new UnitPoint(lineParameter3.EndPoint);
 		UnitPoint unitPoint_2 = new UnitPoint(lineParameter4.StartPoint);
@@ -1928,7 +1928,7 @@ public abstract class CommonCanvas : ICanvas
 			MCommandHelper.mCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 			MCommandHelper.mCanvas.DataModel.SetUndoRedoRotatedShapes(MCommandHelper.mCanvas.DataModel.SelectedObjects.Select((IDrawObject idrawObject_0) => (!(idrawObject_0 is CAMShapeTool)) ? idrawObject_0.Id : (idrawObject_0 as CAMShapeTool).UniqueID).ToList(), isReverseRotate ? (0.0 - Common.RotationAngle) : Common.RotationAngle, empty);
 			DimensionUpdateHelper.ReferencePoint = empty;
-			DimensionUpdateHelper.RotationAngle = (isReverseRotate ? (0.0 - Common.RotationAngle) : Common.RotationAngle);
+			DimensionUpdateHelper.RotationAngle = isReverseRotate ? (0.0 - Common.RotationAngle) : Common.RotationAngle;
 			DimensionUpdateHelper.UpdateDimensions(MCommandHelper.mCanvas, MCommandHelper.mCanvas.DataModel.SelectedObjects.ToList(), CommonEnums.eCommandType.Rotate);
 			MCommandHelper.mCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 		}
@@ -2101,7 +2101,7 @@ public abstract class CommonCanvas : ICanvas
 			rectangleF_2 = SelectionRectangle.ScreenRect();
 			SteelsCAM.DrawingGeometry.RectangleF rectangleF = SelectionRectangle.Selection(this);
 			CommonEnums.SelectionRectangleType type = SelectionRectangle.Type;
-			list_0 = ((rectangleF != RectangleF.Empty) ? DataModel.GetHitObjects(rectangleF, type) : dataModel_0.GetHitObjects(this, unitPoint_1));
+			list_0 = (rectangleF != RectangleF.Empty) ? DataModel.GetHitObjects(rectangleF, type) : dataModel_0.GetHitObjects(this, unitPoint_1);
 			if (CommandType != CommonEnums.eCommandType.ZoomWindow && !(icommand_1 is ZoomWindowCommand) && !method_19())
 			{
 				SelectionRectangle = null;
@@ -3142,7 +3142,6 @@ public abstract class CommonCanvas : ICanvas
 		}
 		DataModel.UndoRedoBuffer.CompleteCommandBunch();
 		dictionary.Clear();
-		dictionary = new Dictionary<DimensionToolV7, object>();
 	}
 
 	private void method_34(List<IDrawObject> list_0, UnitPoint unitPoint_1, bool bool_6)
@@ -3267,10 +3266,10 @@ public abstract class CommonCanvas : ICanvas
 		bool flag2 = false;
 		ISnapPoint snapPoint = SnapPoint;
 		double currentSnapHitWidth = CoOrdinateSys.CurrentSnapHitWidth;
-		CommonEnums.eApplicationMode eApplicationMode = ((!(this is CadCanvas)) ? CommonEnums.eApplicationMode.CAM : CommonEnums.eApplicationMode.CAD);
+		CommonEnums.eApplicationMode eApplicationMode = (!(this is CadCanvas)) ? CommonEnums.eApplicationMode.CAM : CommonEnums.eApplicationMode.CAD;
 		ISnapPoint snapPoint2 = null;
 		SuggestedSnapPoint = null;
-		SnapPointData snapPointData = (IsAnySnapPointActive ? GetSnapPoint(unitPoint_1) : null);
+		SnapPointData snapPointData = IsAnySnapPointActive ? GetSnapPoint(unitPoint_1) : null;
 		if (snapPointData != null)
 		{
 			SuggestedSnapPoint = snapPointData.SnapPoint;
@@ -3286,7 +3285,7 @@ public abstract class CommonCanvas : ICanvas
 		}
 		if (snapPoint2 == null)
 		{
-			snapPoint2 = ((!SnapPointHelper.smethod_0(OriginPoint, unitPoint_1, currentSnapHitWidth)) ? ((SnapPointBase)new GridSnapPoint(this, unitPoint_1)) : ((SnapPointBase)new OriginSnapPoint(this, OriginPoint)));
+			snapPoint2 = (!SnapPointHelper.smethod_0(OriginPoint, unitPoint_1, currentSnapHitWidth)) ? ((SnapPointBase)new GridSnapPoint(this, unitPoint_1)) : ((SnapPointBase)new OriginSnapPoint(this, OriginPoint));
 		}
 		if (SnapPoint != null)
 		{

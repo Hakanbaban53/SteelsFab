@@ -76,7 +76,7 @@ public abstract class CommonCutLeadPoint : LeadPoint
 			}
 			else
 			{
-				LeadOutArcCenterPoint = (LeadOutPoint = (LiloPointOnShape.IsNaN ? LoPointOnShape : LiloPointOnShape));
+				LeadOutArcCenterPoint = LeadOutPoint = LiloPointOnShape.IsNaN ? LoPointOnShape : LiloPointOnShape;
 			}
 		}
 		else

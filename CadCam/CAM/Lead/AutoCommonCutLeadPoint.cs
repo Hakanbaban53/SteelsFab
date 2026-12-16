@@ -28,7 +28,6 @@ public class AutoCommonCutLeadPoint : CommonCutLeadPoint
 		closeShapeTool2.Id = targetShape.Id;
 		DrawObjects = new List<IDrawObject> { targetShape.Clone() };
 		OriginalDrawObject = targetShape;
-		bool flag = false;
 		if (!((configuration.CommonCutStrategy != CommonEnums.CommonCutType.Type2) ? smethod_24(this, closeShapeTool) : smethod_26(this, closeShapeTool)))
 		{
 			throw new LeadPointFailedException();
@@ -47,7 +46,7 @@ public class AutoCommonCutLeadPoint : CommonCutLeadPoint
 		List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool_0.CloseShapeParam.DrawingObjects);
 		ShapeHelper.ConnectShapes(ref list_);
 		IEnumerable<UnitPoint> shapePoints = ShapeHelper.GetShapePoints(list_);
-		IEnumerable<UnitPoint> ienumerable_ = (shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints);
+		IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
 		CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(ienumerable_);
 		if (direction == CommonEnums.eArc3PDirection.kCCW)
 		{
@@ -128,8 +127,8 @@ public class AutoCommonCutLeadPoint : CommonCutLeadPoint
 		}
 		if ((num2 == -1 && num3 > -1) || (num2 > -1 && num3 == -1))
 		{
-			num2 = ((num2 != -1 || num3 <= -1) ? num2 : num3);
-			num3 = ((num3 != -1 || num2 <= -1) ? num3 : num2);
+			num2 = (num2 != -1 || num3 <= -1) ? num2 : num3;
+			num3 = (num3 != -1 || num2 <= -1) ? num3 : num2;
 			num = num2;
 		}
 		if (num == -1)
@@ -176,12 +175,10 @@ public class AutoCommonCutLeadPoint : CommonCutLeadPoint
 				list2.Reverse();
 			}
 			UnitPoint unitPoint_ = list2[0].ShapeParam.Points.First();
-			IDrawObject drawObject4 = ((!unitPoint_.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter));
+			IDrawObject drawObject4 = (!unitPoint_.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter);
 			list2.Insert(0, drawObject4);
-			bool flag3 = false;
-			bool flag4 = false;
-			flag3 = smethod_25(drawObject4.ShapeParam.Points[0], list2);
-			flag4 = smethod_25(drawObject4.ShapeParam.Points.Last(), list2);
+			bool flag3 = smethod_25(drawObject4.ShapeParam.Points[0], list2);
+			bool flag4 = smethod_25(drawObject4.ShapeParam.Points.Last(), list2);
 			if (flag3 && !flag4)
 			{
 				leadPoint_0.LiPointOnShape = drawObject4.ShapeParam.Points.Last();
@@ -199,7 +196,7 @@ public class AutoCommonCutLeadPoint : CommonCutLeadPoint
 			{
 				list3.Reverse();
 			}
-			IDrawObject drawObject5 = ((!list2[0].ShapeParam.Points.First().IsEqual(lineParameter.EndPoint)) ? ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter));
+			IDrawObject drawObject5 = (!list2[0].ShapeParam.Points.First().IsEqual(lineParameter.EndPoint)) ? ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter);
 			list2.Add(drawObject5);
 			list2.AddRange(list3);
 			leadPoint_0.LiPointOnShape = drawObject5.ShapeParam.Points.Last();
@@ -240,7 +237,7 @@ public class AutoCommonCutLeadPoint : CommonCutLeadPoint
 		List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool_0.CloseShapeParam.DrawingObjects);
 		ShapeHelper.ConnectShapes(ref list_);
 		IEnumerable<UnitPoint> shapePoints = ShapeHelper.GetShapePoints(list_);
-		IEnumerable<UnitPoint> ienumerable_ = (shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints);
+		IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
 		CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(ienumerable_);
 		if (direction == CommonEnums.eArc3PDirection.kCCW)
 		{
@@ -321,8 +318,8 @@ public class AutoCommonCutLeadPoint : CommonCutLeadPoint
 		}
 		if ((num2 == -1 && num3 > -1) || (num2 > -1 && num3 == -1))
 		{
-			num2 = ((num2 != -1 || num3 <= -1) ? num2 : num3);
-			num3 = ((num3 != -1 || num2 <= -1) ? num3 : num2);
+			num2 = (num2 != -1 || num3 <= -1) ? num2 : num3;
+			num3 = (num3 != -1 || num2 <= -1) ? num3 : num2;
 			num = num2;
 		}
 		if (num == -1)
@@ -355,12 +352,10 @@ public class AutoCommonCutLeadPoint : CommonCutLeadPoint
 				list2.Reverse();
 			}
 			UnitPoint unitPoint_ = list2[0].ShapeParam.Points.First();
-			IDrawObject drawObject4 = ((!unitPoint_.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter));
+			IDrawObject drawObject4 = (!unitPoint_.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter);
 			list2.Insert(0, drawObject4);
-			bool flag3 = false;
-			bool flag4 = false;
-			flag3 = smethod_25(drawObject4.ShapeParam.Points[0], list2);
-			flag4 = smethod_25(drawObject4.ShapeParam.Points.Last(), list2);
+			bool flag3 = smethod_25(drawObject4.ShapeParam.Points[0], list2);
+			bool flag4 = smethod_25(drawObject4.ShapeParam.Points.Last(), list2);
 			if (flag3 && !flag4)
 			{
 				leadPoint_0.LiPointOnShape = drawObject4.ShapeParam.Points.Last();

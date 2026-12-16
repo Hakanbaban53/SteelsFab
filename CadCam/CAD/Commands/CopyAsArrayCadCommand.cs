@@ -276,7 +276,7 @@ public class CopyAsArrayCadCommand : BaseCommand
 		Class1960 dialogInputV = DialogHelper.GetDialogInputV2(gparam_);
 		if (dialogInputV != null)
 		{
-			UnitPoint unitPoint = (MousePoint = new UnitPoint(0.0, 0.0));
+			UnitPoint unitPoint = MousePoint = new UnitPoint(0.0, 0.0);
 			CurrentCanvas.DataModel.BackgroundLayer.DeleteObject(lineTool_1);
 			List<IDrawObject> list = CurrentCanvas.DataModel.BackgroundLayer.Objects.Where((IDrawObject idrawObject_0) => idrawObject_0.IsCopyAsArrayObject).ToList();
 			list.ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);

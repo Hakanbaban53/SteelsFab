@@ -166,12 +166,12 @@ public static class UndoRedoHelper
 					{
 						list.Add(new UndoRedoNodeMove(arc3Tool.Id, 0, arc3Tool.Arc3Param.P1, arc3Tool2.Arc3Param.P1));
 					}
-					int int_ = ((!arc3Tool.Arc3Param.IsArc2()) ? 1 : 2);
+					int int_ = (!arc3Tool.Arc3Param.IsArc2()) ? 1 : 2;
 					if (!arc3Tool.Arc3Param.P2.Equals(arc3Tool2.Arc3Param.P2))
 					{
 						list.Add(new UndoRedoNodeMove(arc3Tool.Id, int_, arc3Tool.Arc3Param.P2, arc3Tool2.Arc3Param.P2));
 					}
-					int int_2 = (arc3Tool.Arc3Param.IsArc2() ? 1 : 2);
+					int int_2 = arc3Tool.Arc3Param.IsArc2() ? 1 : 2;
 					if (!arc3Tool.Arc3Param.P3.Equals(arc3Tool2.Arc3Param.P3))
 					{
 						list.Add(new UndoRedoNodeMove(arc3Tool.Id, int_2, arc3Tool.Arc3Param.P3, arc3Tool2.Arc3Param.P3));

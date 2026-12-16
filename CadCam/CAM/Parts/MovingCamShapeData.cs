@@ -93,7 +93,7 @@ public class MovingCamShapeData
 
 	internal void method_0()
 	{
-		UnitPoint unitPoint = (unitPoint_2 = (unitPoint_1 = (unitPoint_0 = new UnitPoint(0.0, 0.0))));
+		UnitPoint unitPoint = unitPoint_2 = unitPoint_1 = unitPoint_0 = new UnitPoint(0.0, 0.0);
 		double_0 = 0.0;
 		unitPoint_3 = unitPoint;
 		unitPoint_4 = unitPoint;

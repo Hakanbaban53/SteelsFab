@@ -114,7 +114,7 @@ public class BevelOffset
 			smethod_5();
 			SetOffsetFailedProperty(closeShapeTool_0, bool_3: false);
 			double cuttingOffset = CurrentCanvas.ConfigurationSettings.CuttingOffset;
-			bool isInsideOffset = (closeShapeTool_0.IsOuterShape ? true : false);
+			bool isInsideOffset = closeShapeTool_0.IsOuterShape ? true : false;
 			CloseShapeTool closeShapeTool2 = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0);
 			smethod_13(closeShapeTool2);
 			GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(closeShapeTool2);
@@ -235,7 +235,7 @@ public class BevelOffset
 			switch (bevelCuttingType_0)
 			{
 			case BevelCuttingType.Top:
-				bool_4 = (closeShapeTool_0.IsOuterShape ? true : false);
+				bool_4 = closeShapeTool_0.IsOuterShape ? true : false;
 				break;
 			case BevelCuttingType.Bottom:
 				bool_4 = !closeShapeTool_0.IsOuterShape;
@@ -676,7 +676,7 @@ public class BevelOffset
 
 	private static void smethod_13(CloseShapeTool closeShapeTool_0)
 	{
-		CommonEnums.eArc3PDirection eArc3PDirection_ = ((!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+		CommonEnums.eArc3PDirection eArc3PDirection_ = (!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
 		List<IDrawObject> list = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, eArc3PDirection_, bool_0: true);
 		if (list != null)
 		{
@@ -748,7 +748,7 @@ public class BevelOffset
 				});
 				smethod_5();
 				SetOffsetFailedProperty(closeShapeTool_0, bool_3: false);
-				bool isInsideOffset = (closeShapeTool_0.IsOuterShape ? true : false);
+				bool isInsideOffset = closeShapeTool_0.IsOuterShape ? true : false;
 				CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0);
 				CloseShapeTool closeShapeTool2 = null;
 				if (bool_0)
@@ -770,7 +770,7 @@ public class BevelOffset
 				bool bool_4 = false;
 				if (bevelCuttingType_0 == BevelCuttingType.Top)
 				{
-					bool_4 = (closeShapeTool_0.IsOuterShape ? true : false);
+					bool_4 = closeShapeTool_0.IsOuterShape ? true : false;
 				}
 				else if (bevelCuttingType_0 == BevelCuttingType.Bottom)
 				{

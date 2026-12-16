@@ -59,7 +59,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 		OriginalDrawObject = idrawObject_0;
 		OriginalSideCloseShape = newLeadPointInput_0.OriginalSideCloseShape;
 		Type = newLeadPointInput_0.BevelType;
-		CuttingDirection = ((!isInnerCloseShape) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
+		CuttingDirection = (!isInnerCloseShape) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
 		LeadCuttingDirection.SetDirection(CuttingDirection);
 		OperationMode = CommonEnums.eOperationMode.Cutting;
 		targetCloseShape = newLeadPointInput_0.TargetShape as CloseShapeTool;
@@ -86,7 +86,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 		OriginalDrawObject = idrawObject_0;
 		OriginalSideCloseShape = newLeadPointInput_0.OriginalSideCloseShape;
 		Type = newLeadPointInput_0.BevelType;
-		CuttingDirection = ((!isInnerCloseShape) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
+		CuttingDirection = (!isInnerCloseShape) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
 		OperationMode = CommonEnums.eOperationMode.Cutting;
 		targetCloseShape = newLeadPointInput_0.TargetShape as CloseShapeTool;
 		isInnerCloseShape = !targetCloseShape.IsOuterShape;
@@ -410,7 +410,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 		bool bool_2 = !bool_0;
 		if (bevelCuttingType_0 != BevelCuttingType.Side)
 		{
-			result = ((leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == leadPoint_0.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint_0, leadPoint_0.Type, bool_2, bool_3: false, bool_4: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint_0, leadPoint_0.Type, bool_2, bool_3: false, bool_4: false));
+			result = (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == leadPoint_0.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint_0, leadPoint_0.Type, bool_2, bool_3: false, bool_4: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint_0, leadPoint_0.Type, bool_2, bool_3: false, bool_4: false);
 		}
 		method_7(leadPoint_0, configuration_0);
 		return result;
@@ -792,7 +792,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 						num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
 					}
 					UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint_0.LiPointOnShape, (!bool_0) ? ConversionHelper.DegressToRadians(num2) : ConversionHelper.DegressToRadians(num2 + 180.0), leadPoint_0.LeadInRadius, bool_0: false);
-					double double_ = ((!bool_0) ? (num2 - num3 + 180.0) : (num2 - num3));
+					double double_ = (!bool_0) ? (num2 - num3 + 180.0) : (num2 - num3);
 					leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, leadPoint_0.LeadInRadius, double_, bool_0: true);
 					leadPoint_0.LeadInArcCenterPoint = unitPoint;
 				}
@@ -807,7 +807,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 					{
 						num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
 					}
-					double double_2 = ((!bool_0) ? (num2 + 90.0 - leadPoint_0.LeadInAngle) : (num2 - 90.0 - leadPoint_0.LeadInAngle));
+					double double_2 = (!bool_0) ? (num2 + 90.0 - leadPoint_0.LeadInAngle) : (num2 - 90.0 - leadPoint_0.LeadInAngle);
 					leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, leadPoint_0.LeadInLength, double_2, bool_0: true);
 				}
 				return;
@@ -863,7 +863,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 					num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
 				}
 				UnitPoint unitPoint3 = HitUtil.LineEndpoint(leadPoint_0.LiPointOnShape, (!bool_0) ? ConversionHelper.DegressToRadians(num2) : ConversionHelper.DegressToRadians(num2 + 180.0), leadPoint_0.LeadInRadius, bool_0: false);
-				double double_5 = ((!bool_0) ? (num2 - num6 + 180.0) : (num2 - num6));
+				double double_5 = (!bool_0) ? (num2 - num6 + 180.0) : (num2 - num6);
 				leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(unitPoint3, leadPoint_0.LeadInRadius, double_5, bool_0: true);
 				leadPoint_0.LeadInArcCenterPoint = unitPoint3;
 			}
@@ -878,7 +878,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 				{
 					num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
 				}
-				double double_6 = ((!bool_0) ? (num2 + 90.0 - leadPoint_0.LeadInAngle) : (num2 - 90.0 - leadPoint_0.LeadInAngle));
+				double double_6 = (!bool_0) ? (num2 + 90.0 - leadPoint_0.LeadInAngle) : (num2 - 90.0 - leadPoint_0.LeadInAngle);
 				leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, leadPoint_0.LeadInLength, double_6, bool_0: true);
 			}
 			return;
@@ -959,7 +959,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 						num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
 					}
 					UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint_0.LiPointOnShape, (!bool_0) ? ConversionHelper.DegressToRadians(num2) : ConversionHelper.DegressToRadians(num2 + 180.0), leadPoint_0.LeadInRadius, bool_0: false);
-					double double_9 = ((!bool_0) ? (num2 - num3 + 180.0) : (num2 - num3));
+					double double_9 = (!bool_0) ? (num2 - num3 + 180.0) : (num2 - num3);
 					leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, leadPoint_0.LeadInRadius, double_9, bool_0: true);
 					leadPoint_0.LeadInArcCenterPoint = unitPoint;
 				}
@@ -974,7 +974,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 					{
 						num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
 					}
-					double double_10 = ((!bool_0) ? (num2 + 90.0 - leadPoint_0.LeadInAngle) : (num2 - 90.0 - leadPoint_0.LeadInAngle));
+					double double_10 = (!bool_0) ? (num2 + 90.0 - leadPoint_0.LeadInAngle) : (num2 - 90.0 - leadPoint_0.LeadInAngle);
 					leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, leadPoint_0.LeadInLength, double_10, bool_0: true);
 				}
 				return;
@@ -1030,7 +1030,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 					num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
 				}
 				UnitPoint unitPoint3 = HitUtil.LineEndpoint(leadPoint_0.LiPointOnShape, (!bool_0) ? ConversionHelper.DegressToRadians(num2) : ConversionHelper.DegressToRadians(num2 + 180.0), leadPoint_0.LeadInRadius, bool_0: false);
-				double double_13 = ((!bool_0) ? (num2 - num6 + 180.0) : (num2 - num6));
+				double double_13 = (!bool_0) ? (num2 - num6 + 180.0) : (num2 - num6);
 				leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(unitPoint3, leadPoint_0.LeadInRadius, double_13, bool_0: true);
 				leadPoint_0.LeadInArcCenterPoint = unitPoint3;
 			}
@@ -1045,7 +1045,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 				{
 					num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
 				}
-				double double_14 = ((!bool_0) ? (num2 + 90.0 - leadPoint_0.LeadInAngle) : (num2 - 90.0 - leadPoint_0.LeadInAngle));
+				double double_14 = (!bool_0) ? (num2 + 90.0 - leadPoint_0.LeadInAngle) : (num2 - 90.0 - leadPoint_0.LeadInAngle);
 				leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, leadPoint_0.LeadInLength, double_14, bool_0: true);
 			}
 			return;
@@ -1128,7 +1128,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 						num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
 					}
 					UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint_0.LoPointOnShape, (!bool_0) ? ConversionHelper.DegressToRadians(num2) : ConversionHelper.DegressToRadians(num2 + 180.0), leadPoint_0.LeadOutRadius, bool_0: false);
-					double double_4 = ((!bool_0) ? (num2 + num3 + 180.0) : (num2 + num3));
+					double double_4 = (!bool_0) ? (num2 + num3 + 180.0) : (num2 + num3);
 					leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint, leadPoint_0.LeadOutRadius, double_4, bool_0: true);
 					leadPoint_0.LeadOutArcCenterPoint = unitPoint;
 				}
@@ -1143,7 +1143,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 					{
 						num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
 					}
-					double double_5 = ((!bool_0) ? (num2 - 90.0 + leadPoint_0.LeadOutAngle) : (num2 + 90.0 + leadPoint_0.LeadOutAngle));
+					double double_5 = (!bool_0) ? (num2 - 90.0 + leadPoint_0.LeadOutAngle) : (num2 + 90.0 + leadPoint_0.LeadOutAngle);
 					leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LoPointOnShape, leadPoint_0.LeadOutLength, double_5, bool_0: true);
 				}
 				return;
@@ -1203,7 +1203,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 					num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
 				}
 				UnitPoint unitPoint3 = HitUtil.LineEndpoint(leadPoint_0.LoPointOnShape, (!bool_0) ? ConversionHelper.DegressToRadians(num2) : ConversionHelper.DegressToRadians(num2 + 180.0), leadPoint_0.LeadOutRadius, bool_0: false);
-				double double_8 = ((!bool_0) ? (num2 + num5 + 180.0) : (num2 + num5));
+				double double_8 = (!bool_0) ? (num2 + num5 + 180.0) : (num2 + num5);
 				leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint3, leadPoint_0.LeadOutRadius, double_8, bool_0: true);
 				leadPoint_0.LeadOutArcCenterPoint = unitPoint3;
 			}
@@ -1218,7 +1218,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 				{
 					num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
 				}
-				double double_9 = ((!bool_0) ? (num2 - 90.0 + leadPoint_0.LeadOutAngle) : (num2 + 90.0 + leadPoint_0.LeadOutAngle));
+				double double_9 = (!bool_0) ? (num2 - 90.0 + leadPoint_0.LeadOutAngle) : (num2 + 90.0 + leadPoint_0.LeadOutAngle);
 				leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LoPointOnShape, leadPoint_0.LeadOutLength, double_9, bool_0: true);
 			}
 			return;
@@ -1303,7 +1303,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 						num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
 					}
 					UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint_0.LoPointOnShape, (!bool_0) ? ConversionHelper.DegressToRadians(num2) : ConversionHelper.DegressToRadians(num2 + 180.0), leadPoint_0.LeadOutRadius, bool_0: false);
-					double double_9 = ((!bool_0) ? (num2 + num3 + 180.0) : (num2 + num3));
+					double double_9 = (!bool_0) ? (num2 + num3 + 180.0) : (num2 + num3);
 					leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint, leadPoint_0.LeadOutRadius, double_9, bool_0: true);
 					leadPoint_0.LeadOutArcCenterPoint = unitPoint;
 				}
@@ -1318,7 +1318,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 					{
 						num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
 					}
-					double double_10 = ((!bool_0) ? (num2 - 90.0 + leadPoint_0.LeadOutAngle) : (num2 + 90.0 + leadPoint_0.LeadOutAngle));
+					double double_10 = (!bool_0) ? (num2 - 90.0 + leadPoint_0.LeadOutAngle) : (num2 + 90.0 + leadPoint_0.LeadOutAngle);
 					leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LoPointOnShape, leadPoint_0.LeadOutLength, double_10, bool_0: true);
 				}
 				return;
@@ -1378,7 +1378,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 					num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
 				}
 				UnitPoint unitPoint3 = HitUtil.LineEndpoint(leadPoint_0.LoPointOnShape, (!bool_0) ? ConversionHelper.DegressToRadians(num2) : ConversionHelper.DegressToRadians(num2 + 180.0), leadPoint_0.LeadOutRadius, bool_0: false);
-				double double_13 = ((!bool_0) ? (num2 + num5 + 180.0) : (num2 + num5));
+				double double_13 = (!bool_0) ? (num2 + num5 + 180.0) : (num2 + num5);
 				leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint3, leadPoint_0.LeadOutRadius, double_13, bool_0: true);
 				leadPoint_0.LeadOutArcCenterPoint = unitPoint3;
 			}
@@ -1393,7 +1393,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 				{
 					num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
 				}
-				double double_14 = ((!bool_0) ? (num2 - 90.0 + leadPoint_0.LeadOutAngle) : (num2 + 90.0 + leadPoint_0.LeadOutAngle));
+				double double_14 = (!bool_0) ? (num2 - 90.0 + leadPoint_0.LeadOutAngle) : (num2 + 90.0 + leadPoint_0.LeadOutAngle);
 				leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LoPointOnShape, leadPoint_0.LeadOutLength, double_14, bool_0: true);
 			}
 			return;
@@ -1801,7 +1801,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 		}
 		bool flag = true;
 		bool bool_2 = !bool_0;
-		flag = ((leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == leadPoint_0.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint_0, leadPoint_0.Type, bool_2, bool_3: false, bool_4: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint_0, leadPoint_0.Type, bool_2, bool_3: false, bool_4: false));
+		flag = (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == leadPoint_0.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint_0, leadPoint_0.Type, bool_2, bool_3: false, bool_4: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint_0, leadPoint_0.Type, bool_2, bool_3: false, bool_4: false);
 		method_7(leadPoint_0, configuration_0);
 		return flag;
 	}
@@ -1839,11 +1839,11 @@ public class LastCutEdgeLeadPoint : LeadPoint
 		double num3 = 0.0;
 		if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CCW)
 		{
-			num3 = ((num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 90.0) : (lineTool.LineParam.Angle + num2 / 2.0));
+			num3 = (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 90.0) : (lineTool.LineParam.Angle + num2 / 2.0);
 		}
 		else
 		{
-			num3 = ((num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle - num2 / 2.0));
+			num3 = (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle - num2 / 2.0);
 		}
 		leadPoint_0.IsLeadInAsArcSelected = false;
 		leadInLength = 2.0 * num + mExtraOffsetDistance;
@@ -1882,7 +1882,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 		}
 		num2 = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
 		double num3 = 0.0;
-		num3 = ((num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 90.0) : (lineTool.LineParam.Angle + num2 / 2.0));
+		num3 = (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 90.0) : (lineTool.LineParam.Angle + num2 / 2.0);
 		UnitPoint startPoint = curveTool_0.CurveParam.StartPoint;
 		_ = LeadHelper.MaterialThickness;
 		leadPoint_0.LiPointOnShape = startPoint;
@@ -1951,7 +1951,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 		}
 		num = LineHelper.GetAngleBetweenLines(lineTool_, lineTool);
 		double num2 = 0.0;
-		num2 = ((num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 45.0) : (lineTool.LineParam.Angle + num / 2.0));
+		num2 = (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 45.0) : (lineTool.LineParam.Angle + num / 2.0);
 		leadPoint_0.IsLeadOutAsArcSelected = false;
 		leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LoPointOnShape, double_3, num2, bool_0: true);
 		leadPoint_0.LeadOutLength = double_3;
@@ -1988,7 +1988,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 		}
 		num = LineHelper.GetAngleBetweenLines(lineTool, lineTool2);
 		double num2 = 0.0;
-		num2 = ((num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool2.LineParam.Angle + 45.0) : (lineTool2.LineParam.Angle + num / 2.0));
+		num2 = (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool2.LineParam.Angle + 45.0) : (lineTool2.LineParam.Angle + num / 2.0);
 		UnitPoint endPoint = curveTool_0.CurveParam.EndPoint;
 		leadPoint_0.LoPointOnShape = endPoint;
 		if (double_ != 0.0 && double_2 != 0.0)
@@ -2090,7 +2090,7 @@ public class LastCutEdgeLeadPoint : LeadPoint
 		if (num3.LessOrEqualsInPrecision4(25.0 * CommonConstants.MMScan))
 		{
 			leadInRadius = num3 / 4.0;
-			leadInLength = (leadPoint_0.LeadInLength = 0.79 * num3);
+			leadInLength = leadPoint_0.LeadInLength = 0.79 * num3;
 		}
 		double double_2 = num2 + 180.0;
 		leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, leadInLength, double_2, bool_0: true);

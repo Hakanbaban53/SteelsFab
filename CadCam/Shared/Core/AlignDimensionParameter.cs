@@ -191,8 +191,9 @@ public sealed class AlignDimensionParameter : DimensionParameterV7
 		{
 			return;
 		}
-		UnitPoint empty = UnitPoint.Empty;
-		UnitPoint empty2 = UnitPoint.Empty;
+
+		UnitPoint empty;
+		UnitPoint empty2;
 		if (DimensionOwnerType == CommonEnums.DimensionOwnerType.SingleOwner && DimensionOwnerDetails.Count == 1)
 		{
 			DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
@@ -458,8 +459,9 @@ public sealed class AlignDimensionParameter : DimensionParameterV7
 		{
 			return;
 		}
-		UnitPoint empty = UnitPoint.Empty;
-		UnitPoint empty2 = UnitPoint.Empty;
+
+		UnitPoint empty;
+		UnitPoint empty2;
 		if (DimensionOwnerType == CommonEnums.DimensionOwnerType.SingleOwner && DimensionOwnerDetails.Count == 1)
 		{
 			DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
@@ -719,7 +721,7 @@ public sealed class AlignDimensionParameter : DimensionParameterV7
 		OrderPointsAccordingToYValues(ref startPoint, ref endPoint);
 		double num = LineHelper.LineAngle(startPoint, endPoint);
 		double num2 = LineHelper.LineAngle(startPoint, MousePoint);
-		int num3 = (num.GreaterThanInP4(num2) ? (-90) : 90);
+		int num3 = num.GreaterThanInP4(num2) ? (-90) : 90;
 		double double_ = Math.Cos(ConversionHelper.DegressToRadians(90.0 - Math.Abs(num - num2))) * PointHelper.Distance(startPoint, MousePoint);
 		UnitPoint unitPoint = HitUtil.LineEndpointFloating(startPoint, ConversionHelper.DegressToRadians(num + (double)num3), double_, bool_0: false);
 		UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(endPoint, ConversionHelper.DegressToRadians(num + (double)num3), double_, bool_0: false);

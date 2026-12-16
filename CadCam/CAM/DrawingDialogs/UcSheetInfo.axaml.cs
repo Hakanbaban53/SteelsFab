@@ -251,7 +251,8 @@ public partial class UcSheetInfo : UserControl
 			return;
 		}
 		SheetSize = new SteelsCAM.DrawingGeometry.SizeF(num, num2);
-		SheetInfo sheetInfo_ = new SheetInfo();
+		new SheetInfo();
+		SheetInfo sheetInfo_;
 		if (SheetHelper.LoadSheet(Name, out sheetInfo_))
 		{
 			sheetInfo_.SheetSize = new System.Drawing.SizeF((float)SheetSize.Width, (float)SheetSize.Height);

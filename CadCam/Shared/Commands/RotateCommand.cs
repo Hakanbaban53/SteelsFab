@@ -213,7 +213,7 @@ public class RotateCommand : BaseCommand
 			{
 				list2.Add(source.ElementAt(num).CenterOfGravityPoint);
 			}
-			empty = ((ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list2)) is PolyLineTool polyLineTool) ? polyLineTool.Center : source.ElementAt(0).CenterOfGravityPoint);
+			empty = (ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list2)) is PolyLineTool polyLineTool) ? polyLineTool.Center : source.ElementAt(0).CenterOfGravityPoint;
 			unitPoint_3 = empty;
 		}
 		else
@@ -323,7 +323,7 @@ public class RotateCommand : BaseCommand
 			{
 				list.Add(source.ElementAt(i).CenterOfGravityPoint);
 			}
-			empty = (unitPoint_3 = ((ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list)) is PolyLineTool polyLineTool) ? polyLineTool.Center : source.ElementAt(0).CenterOfGravityPoint));
+			empty = unitPoint_3 = (ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list)) is PolyLineTool polyLineTool) ? polyLineTool.Center : source.ElementAt(0).CenterOfGravityPoint;
 		}
 		else
 		{
@@ -335,7 +335,7 @@ public class RotateCommand : BaseCommand
 			CurrentCanvas.Other1 = num;
 		}
 		double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(empty, MousePoint, 0.0)) * Math.PI / 180.0;
-		num2 = ((Convert.ToDouble(CurrentCanvas.Other1) > num) ? (0.0 - num2) : Math.Abs(num2));
+		num2 = (Convert.ToDouble(CurrentCanvas.Other1) > num) ? (0.0 - num2) : Math.Abs(num2);
 		num2 = num;
 		CurrentCanvas.Other1 = num;
 		CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle = num2;

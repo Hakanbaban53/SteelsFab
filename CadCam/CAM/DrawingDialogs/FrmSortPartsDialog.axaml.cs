@@ -606,7 +606,7 @@ public partial class FrmSortPartsDialog : Window
 		_DeletedPartsCollection.Add(Tuple.Create(item, tuple_0.Item3.PartInfo));
 		_DeletedPartsCollection = (from result in _DeletedPartsCollection
 			orderby result.Item1 descending
-			select (result)).ToList();
+			select result).ToList();
 		_PartsCollection.Remove(tuple_0.Item3.PartInfo);
 		grid.Children.Clear();
 		List<IPartInfo> list = new List<IPartInfo>();
@@ -1064,11 +1064,11 @@ public partial class FrmSortPartsDialog : Window
 			return;
 		}
 		List<Control> list = null;
-		list = ((!bool_4) ? (from uielement_0 in gridPartsContainer.Children.OfType<Control>()
+		list = (!bool_4) ? (from uielement_0 in gridPartsContainer.Children.OfType<Control>()
 			where Grid.GetRow(uielement_0) == Grid.GetRow(grid_0)
 			select uielement_0).ToList() : (from uielement_0 in gridPartsContainer.Children.OfType<Control>()
 			where Grid.GetColumn(uielement_0) == Grid.GetColumn(grid_0)
-			select uielement_0).ToList());
+			select uielement_0).ToList();
 		if (list == null || list.Count == 0)
 		{
 			return;
@@ -1509,7 +1509,7 @@ public partial class FrmSortPartsDialog : Window
 		else if (row == row2)
 		{
 			flag = false;
-			flag2 = ((column < column2) ? true : false);
+			flag2 = (column < column2) ? true : false;
 		}
 		int count = gridPartsContainer.ColumnDefinitions.Count;
 		IEnumerable<Control> source = gridPartsContainer.Children.Cast<Control>();
@@ -2106,7 +2106,7 @@ public partial class FrmSortPartsDialog : Window
 		{
 			return false;
 		}
-		string text = (bool_4 ? string_5 : string_8);
+		string text = bool_4 ? string_5 : string_8;
 		if (grid_0.Tag.ToString() != text)
 		{
 			return false;

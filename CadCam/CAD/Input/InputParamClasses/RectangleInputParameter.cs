@@ -407,11 +407,11 @@ public class RectangleInputParameter : BaseInputParameterV2
 			if (item.ObjectType == CommonEnums.eShape.Rectangle)
 			{
 				RectangleParameter rectangleParameter = (RectangleParameter)item.ShapeParam;
-				double double_ = (ParameterHelper.IsValidValue(Xs) ? Xs : rectangleParameter.StartPoint.XWhole);
-				double double_2 = (ParameterHelper.IsValidValue(Ys) ? Ys : rectangleParameter.StartPoint.YWhole);
+				double double_ = ParameterHelper.IsValidValue(Xs) ? Xs : rectangleParameter.StartPoint.XWhole;
+				double double_2 = ParameterHelper.IsValidValue(Ys) ? Ys : rectangleParameter.StartPoint.YWhole;
 				rectangleParameter.StartPoint = new UnitPoint(double_, double_2);
-				double double_3 = (ParameterHelper.IsValidValue(Xe) ? Xe : rectangleParameter.EndPoint.XWhole);
-				double double_4 = (ParameterHelper.IsValidValue(Ye) ? Ye : rectangleParameter.EndPoint.YWhole);
+				double double_3 = ParameterHelper.IsValidValue(Xe) ? Xe : rectangleParameter.EndPoint.XWhole;
+				double double_4 = ParameterHelper.IsValidValue(Ye) ? Ye : rectangleParameter.EndPoint.YWhole;
 				rectangleParameter.EndPoint = new UnitPoint(double_3, double_4);
 				if (ParameterHelper.IsValidValue(BrowsableHeight))
 				{

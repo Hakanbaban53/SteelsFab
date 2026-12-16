@@ -215,7 +215,6 @@ public class RotateCadCommand : BaseCommand
 		if (!dictionary.IsNullOrEmpty())
 		{
 			list_1.AddRange(dictionary.Keys);
-			dictionary = new Dictionary<DimensionToolV7, object>();
 		}
 		CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.TemporaryLayer, list_2);
 		bool_3 = true;

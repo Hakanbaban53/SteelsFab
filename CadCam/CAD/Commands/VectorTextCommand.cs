@@ -94,7 +94,7 @@ public class VectorTextCommand : BaseCommand
 		foreach (char c in array)
 		{
 			double fontHeight = vectorTextParam_1.FontHeight;
-			List<IDrawObject> list2 = (vectorTextParam_1.IsContinuousDrawing ? smethod_0(c, fontHeight) : smethod_1(c, fontHeight));
+			List<IDrawObject> list2 = vectorTextParam_1.IsContinuousDrawing ? smethod_0(c, fontHeight) : smethod_1(c, fontHeight);
 			if (list2.Count != 0 || c == ' ')
 			{
 				list2.ForEach((IDrawObject idrawObject_0) =>
@@ -131,7 +131,7 @@ public class VectorTextCommand : BaseCommand
 				item.PolyLineParam.PolylinePoints = item.PolyLineParam.PolylinePoints.Select((UnitPoint unitPoint2) => PointHelper.GetSkewPoint(unitPoint2, vectorTextParam_1.SkewAngle)).ToList();
 			}
 			RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(list3.Cast<IDrawObject>().ToList());
-			double double_ = ((vectorTextParam_1.TextWidth.RoundToSmallPrecision() > 0.0) ? (vectorTextParam_1.TextWidth / boundingRectangle2.Width) : 1.0);
+			double double_ = (vectorTextParam_1.TextWidth.RoundToSmallPrecision() > 0.0) ? (vectorTextParam_1.TextWidth / boundingRectangle2.Width) : 1.0;
 			double double_2 = vectorTextParam_1.FontHeight / boundingRectangle2.Height;
 			list3 = ScaleCommand.ScaleShapes(list3, new UnitPoint(boundingRectangle2.Location), double_, double_2).Cast<PolyLineTool>().ToList();
 			list = list3.Cast<IDrawObject>().ToList();

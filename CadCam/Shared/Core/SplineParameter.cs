@@ -313,8 +313,8 @@ public class SplineParameter : IShapeParameter
 			}
 			return 0.0;
 		}
-		double num5 = ((num3 == num) ? 0.0 : ((time - (double)num) / (double)(num3 - num) * CoxDeBoorBlending(time, controlPointIndex, degree - 1)));
-		double num6 = ((num4 == num2) ? 0.0 : (((double)num4 - time) / (double)(num4 - num2) * CoxDeBoorBlending(time, controlPointIndex + 1, degree - 1)));
+		double num5 = (num3 == num) ? 0.0 : ((time - (double)num) / (double)(num3 - num) * CoxDeBoorBlending(time, controlPointIndex, degree - 1));
+		double num6 = (num4 == num2) ? 0.0 : (((double)num4 - time) / (double)(num4 - num2) * CoxDeBoorBlending(time, controlPointIndex + 1, degree - 1));
 		return num5 + num6;
 	}
 

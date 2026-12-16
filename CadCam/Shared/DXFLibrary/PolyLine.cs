@@ -158,7 +158,6 @@ public class PolyLine : Entity
 
 	public static PolyLine DxfPolyLineReadOld(Reader reader_0)
 	{
-		string empty = string.Empty;
 		PolyLine polyLine = null;
 		bool flag = false;
 		short short_ = 0;
@@ -192,7 +191,7 @@ public class PolyLine : Entity
 				if (!flag)
 				{
 					reader_0.IncreaseCurrentLineNumberBy1();
-					empty = reader_0.CurrentLineString;
+						string empty = reader_0.CurrentLineString;
 					polyLine = new PolyLine(empty, short_);
 				}
 				goto default;
@@ -213,9 +212,8 @@ public class PolyLine : Entity
 				goto default;
 			default:
 			{
-				SteelsCAM.DrawingGeometry.PointF empty2 = SteelsCAM.DrawingGeometry.PointF.Empty;
 				System.Drawing.PointF lineWidth = reader_0.GetLineWidth();
-				empty2 = new SteelsCAM.DrawingGeometry.PointF(lineWidth.X, lineWidth.Y);
+						SteelsCAM.DrawingGeometry.PointF empty2 = new SteelsCAM.DrawingGeometry.PointF(lineWidth.X, lineWidth.Y);
 				if (!empty2.IsEmpty)
 				{
 					_ = empty2.X;
@@ -235,7 +233,6 @@ public class PolyLine : Entity
 
 	public static PolyLine DxfPolyLineReadEx(Reader reader_0)
 	{
-		string empty = string.Empty;
 		PolyLine polyLine = null;
 		bool flag = false;
 		short num = 0;
@@ -264,7 +261,7 @@ public class PolyLine : Entity
 				if (!flag)
 				{
 					reader_0.IncreaseCurrentLineNumberBy1();
-					empty = reader_0.CurrentLineString;
+						string empty = reader_0.CurrentLineString;
 					polyLine = new PolyLine(empty, num);
 					reader_0.IncreaseCurrentLineNumberBy1();
 				}
@@ -295,9 +292,8 @@ public class PolyLine : Entity
 				goto IL_029e;
 			case CommonEnums.eDXFCodes.RADIUS_40:
 			{
-				SteelsCAM.DrawingGeometry.PointF empty2 = SteelsCAM.DrawingGeometry.PointF.Empty;
 				System.Drawing.PointF lineWidth = reader_0.GetLineWidth();
-				empty2 = new SteelsCAM.DrawingGeometry.PointF(lineWidth.X, lineWidth.Y);
+						SteelsCAM.DrawingGeometry.PointF empty2 = new SteelsCAM.DrawingGeometry.PointF(lineWidth.X, lineWidth.Y);
 				if (!empty2.IsEmpty)
 				{
 					_ = empty2.X;

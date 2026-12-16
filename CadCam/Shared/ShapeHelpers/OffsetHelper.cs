@@ -91,7 +91,7 @@ public class OffsetHelper
 			if (flag && flag2)
 			{
 				unitPoint_3 = HitUtil.LineEndpoint(unitPoint_2, double_1, CommonConstants.InsideTestDistancePointFive, bool_0: false);
-				unitPoint_4 = HitUtil.LineEndpoint(unitPoint_2, double_2, CommonConstants.InsideTestDistancePointFive, bool_0: false);
+				HitUtil.LineEndpoint(unitPoint_2, double_2, CommonConstants.InsideTestDistancePointFive, bool_0: false);
 			}
 			if (!closeShapeTool_0.IsPointInside(unitPoint_3))
 			{
@@ -186,7 +186,7 @@ public class OffsetHelper
 	public static CircleParameter OffsetCircle(CircleParameter circleParam, double offsetBy, bool isInsideOffset)
 	{
 		CircleParameter circleParameter = new CircleParameter(circleParam.CenterPoint, circleParam.Radius);
-		circleParameter.Radius += (isInsideOffset ? (0.0 - offsetBy) : offsetBy);
+		circleParameter.Radius += isInsideOffset ? (0.0 - offsetBy) : offsetBy;
 		return circleParameter;
 	}
 
@@ -201,7 +201,7 @@ public class OffsetHelper
 		UnitPoint unitPoint_4 = LineHelper.LinesIntersectPoint(polygonParam.CenterPoint, unitPoint, unitPoint2, unitPoint_3, bool_0: true, bool_1: true);
 		offsetBy = PointHelper.Distance(unitPoint_4, unitPoint);
 		PolygonParameter polygonParameter = new PolygonParameter(polygonParam.Points, polygonParam.CenterPoint, polygonParam.Radius, polygonParam.Sides, polygonParam.InclinedAngle);
-		polygonParameter.Radius += (isInsideOffset ? (0.0 - offsetBy) : offsetBy);
+		polygonParameter.Radius += isInsideOffset ? (0.0 - offsetBy) : offsetBy;
 		int num2 = 360 / polygonParameter.Sides;
 		UnitPoint[] array = new UnitPoint[polygonParameter.Sides];
 		for (int i = 0; i < polygonParameter.Sides; i++)
@@ -220,8 +220,8 @@ public class OffsetHelper
 	public static EllipseParameter OffsetEllipse(EllipseParameter ellipseParam, double offsetBy, bool isInsideOffset)
 	{
 		EllipseParameter ellipseParameter = new EllipseParameter(ellipseParam.CenterPoint, ellipseParam.XRadius, ellipseParam.YRadius, ellipseParam.Angle);
-		ellipseParameter.XRadius += (isInsideOffset ? (0.0 - offsetBy) : offsetBy);
-		ellipseParameter.YRadius += (isInsideOffset ? (0.0 - offsetBy) : offsetBy);
+		ellipseParameter.XRadius += isInsideOffset ? (0.0 - offsetBy) : offsetBy;
+		ellipseParameter.YRadius += isInsideOffset ? (0.0 - offsetBy) : offsetBy;
 		return ellipseParameter;
 	}
 
@@ -383,10 +383,10 @@ public class OffsetHelper
 			UnitPoint unitPoint2 = new UnitPoint(double_3, double_4);
 			if (!unitPoint.IsEmpty && !unitPoint2.IsEmpty)
 			{
-				UnitPoint unitPoint_ = (bool_0 ? arcParameter.StartPoint : arcParameter.EndPoint);
+				UnitPoint unitPoint_ = bool_0 ? arcParameter.StartPoint : arcParameter.EndPoint;
 				double num2 = PointHelper.Distance(unitPoint_, unitPoint);
 				double num3 = PointHelper.Distance(unitPoint_, unitPoint2);
-				unitPoint_ = ((!(num2 < num3)) ? unitPoint2 : unitPoint);
+				unitPoint_ = (!(num2 < num3)) ? unitPoint2 : unitPoint;
 				if (bool_0)
 				{
 					arcParameter.StartPoint = unitPoint_;
@@ -445,12 +445,12 @@ public class OffsetHelper
 			break;
 		case 2:
 		{
-			UnitPoint unitPoint_ = (bool_0 ? lineParameter.StartPoint : lineParameter.EndPoint);
+			UnitPoint unitPoint_ = bool_0 ? lineParameter.StartPoint : lineParameter.EndPoint;
 			UnitPoint unitPoint = new UnitPoint(double_, double_2);
 			UnitPoint unitPoint2 = new UnitPoint(double_3, double_4);
 			double num = PointHelper.Distance(unitPoint, unitPoint_);
 			double num2 = PointHelper.Distance(unitPoint2, unitPoint_);
-			unitPoint_ = ((!(num < num2)) ? unitPoint2 : unitPoint);
+			unitPoint_ = (!(num < num2)) ? unitPoint2 : unitPoint;
 			if (bool_0)
 			{
 				lineParameter.StartPoint = unitPoint_;
@@ -479,7 +479,7 @@ public class OffsetHelper
 		PolyLineParameter polyLineParameter = idrawObject_0.ShapeParam as PolyLineParameter;
 		ArcParameter arcParameter = idrawObject_1.ShapeParam as ArcParameter;
 		UnitPoint[] points = polyLineParameter.Points;
-		LineParameter lineParameter = ((!bool_0) ? new LineParameter(polyLineParameter.Points[polyLineParameter.Points.Length - 2], polyLineParameter.Points[polyLineParameter.Points.Length - 1]) : new LineParameter(polyLineParameter.Points[0], polyLineParameter.Points[1]));
+		LineParameter lineParameter = (!bool_0) ? new LineParameter(polyLineParameter.Points[polyLineParameter.Points.Length - 2], polyLineParameter.Points[polyLineParameter.Points.Length - 1]) : new LineParameter(polyLineParameter.Points[0], polyLineParameter.Points[1]);
 		double double_ = 0.0;
 		double double_2 = 0.0;
 		double double_3 = 0.0;
@@ -512,12 +512,12 @@ public class OffsetHelper
 			break;
 		case 2:
 		{
-			UnitPoint unitPoint_ = (bool_0 ? lineParameter.StartPoint : lineParameter.EndPoint);
+			UnitPoint unitPoint_ = bool_0 ? lineParameter.StartPoint : lineParameter.EndPoint;
 			UnitPoint unitPoint = new UnitPoint(double_, double_2);
 			UnitPoint unitPoint2 = new UnitPoint(double_3, double_4);
 			double num = PointHelper.Distance(unitPoint, unitPoint_);
 			double num2 = PointHelper.Distance(unitPoint2, unitPoint_);
-			unitPoint_ = ((!(num < num2)) ? unitPoint2 : unitPoint);
+			unitPoint_ = (!(num < num2)) ? unitPoint2 : unitPoint;
 			if (bool_0)
 			{
 				points[0] = unitPoint_;
@@ -587,9 +587,9 @@ public class OffsetHelper
 	private static bool smethod_5(IDrawObject idrawObject_0, IDrawObject idrawObject_1, bool bool_0, bool bool_1)
 	{
 		PolyLineParameter polyLineParameter = idrawObject_0.ShapeParam as PolyLineParameter;
-		LineParameter line = ((!bool_0) ? new LineParameter(polyLineParameter.Points[polyLineParameter.Points.Length - 1], polyLineParameter.Points[polyLineParameter.Points.Length - 2]) : new LineParameter(polyLineParameter.Points[0], polyLineParameter.Points[1]));
+		LineParameter line = (!bool_0) ? new LineParameter(polyLineParameter.Points[polyLineParameter.Points.Length - 1], polyLineParameter.Points[polyLineParameter.Points.Length - 2]) : new LineParameter(polyLineParameter.Points[0], polyLineParameter.Points[1]);
 		PolyLineParameter polyLineParameter2 = idrawObject_1.ShapeParam as PolyLineParameter;
-		LineParameter line2 = ((!bool_1) ? new LineParameter(polyLineParameter2.Points[polyLineParameter2.Points.Length - 1], polyLineParameter2.Points[polyLineParameter2.Points.Length - 2]) : new LineParameter(polyLineParameter2.Points[0], polyLineParameter2.Points[1]));
+		LineParameter line2 = (!bool_1) ? new LineParameter(polyLineParameter2.Points[polyLineParameter2.Points.Length - 1], polyLineParameter2.Points[polyLineParameter2.Points.Length - 2]) : new LineParameter(polyLineParameter2.Points[0], polyLineParameter2.Points[1]);
 		MeetLineToLine(ref line, ref line2, bool_0, bool_1);
 		UnitPoint[] points = polyLineParameter.Points;
 		if (bool_0)
@@ -622,7 +622,7 @@ public class OffsetHelper
 	{
 		LineParameter line = idrawObject_0.ShapeParam as LineParameter;
 		PolyLineParameter polyLineParameter = idrawObject_1.ShapeParam as PolyLineParameter;
-		LineParameter line2 = ((!bool_1) ? new LineParameter(polyLineParameter.Points[polyLineParameter.Points.Length - 1], polyLineParameter.Points[polyLineParameter.Points.Length - 2]) : new LineParameter(polyLineParameter.Points[0], polyLineParameter.Points[1]));
+		LineParameter line2 = (!bool_1) ? new LineParameter(polyLineParameter.Points[polyLineParameter.Points.Length - 1], polyLineParameter.Points[polyLineParameter.Points.Length - 2]) : new LineParameter(polyLineParameter.Points[0], polyLineParameter.Points[1]);
 		MeetLineToLine(ref line, ref line2, bool_0, bool_1);
 		if (bool_0)
 		{

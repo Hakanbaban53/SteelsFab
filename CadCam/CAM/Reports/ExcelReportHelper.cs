@@ -2153,7 +2153,7 @@ public class ExcelReportHelper
 					TimeSpan timeSpan_ = TimeSpan.FromSeconds(value);
 					DisplayTimeDetails displayTimeDetails = new DisplayTimeDetails(content.PiercingTime, content.LeadInLeadOutTime, timeSpan_, content.RapidTraversingTime, content.ExtraTime.LoopsCuttingTime, content.ExtraTime.MicroJointCuttingTime, content.ExtraTime.CommonConsiderLinesCuttingTime, content.MarkingTime);
 					TimeSpan timeSpan2 = TimeSpan.FromSeconds(displayTimeDetails.TotalCuttingTime.TotalSeconds * (double)content.SheetRepeatCount);
-					timeSpan = (timeSpan += timeSpan2);
+					timeSpan = timeSpan += timeSpan2;
 					int int_0;
 					for (int_0 = 0; int_0 < content.Parts.Count; int_0++)
 					{
@@ -2165,7 +2165,7 @@ public class ExcelReportHelper
 							flag = true;
 							partSummary = new PdfHelper.PartSummary();
 						}
-						partSummary.Page += (flag ? (i + 1).ToString() : (", " + (i + 1)));
+						partSummary.Page += flag ? (i + 1).ToString() : (", " + (i + 1));
 						partSummary.Picture = content.ShapesImgFilePaths[int_0];
 						partSummary.PartName = partInfo.Name;
 						string text3 = partInfo.Width.ToString(".###") + "X" + partInfo.Height.ToString(".###");
@@ -2197,9 +2197,9 @@ public class ExcelReportHelper
 				}
 				else
 				{
-					num13 = (pdfExportSettings_0.ShowTotalJobList ? 37 : 45);
+					num13 = pdfExportSettings_0.ShowTotalJobList ? 37 : 45;
 				}
-				int num14 = (pdfExportSettings_0.ShowTotalJobList ? 7 : 11);
+				int num14 = pdfExportSettings_0.ShowTotalJobList ? 7 : 11;
 				for (int num15 = 0; num15 < list.Count; num15++)
 				{
 					PdfHelper.PartSummary partSummary2 = list[num15];
@@ -2284,8 +2284,8 @@ public class ExcelReportHelper
 						nestingReport_0.Content[0].BarcodeImgFilePaths.Add(item);
 						sheetData_0.Append(row26);
 					}
-					num13 = (pdfExportSettings_0.ShowPartBarcodeCode ? (num13 - 4) : (num13 - 1));
-					bool flag2 = ((!pdfExportSettings_0.ShowPartBarcodeCode || pdfExportSettings_0.ShowTotalJobList) ? (num15 == 2) : (num15 == 4));
+					num13 = pdfExportSettings_0.ShowPartBarcodeCode ? (num13 - 4) : (num13 - 1);
+					bool flag2 = (!pdfExportSettings_0.ShowPartBarcodeCode || pdfExportSettings_0.ShowTotalJobList) ? (num15 == 2) : (num15 == 4);
 					if (list.Count >= num14 && (pdfExportSettings_0.ShowPartBarcodeCode ? flag2 : (num15 == num14 - 1)))
 					{
 						if (pdfExportSettings_0.ShowPartBarcodeCode)
@@ -2523,7 +2523,7 @@ public class ExcelReportHelper
 		int int32_ = @class.Int32_2;
 		int int32_2 = @class.Int32_3;
 		IEnumerable<DocumentFormat.OpenXml.Drawing.Spreadsheet.NonVisualDrawingProperties> source = worksheetDrawing.Descendants<DocumentFormat.OpenXml.Drawing.Spreadsheet.NonVisualDrawingProperties>();
-		uint num4 = ((source.Count() <= 0) ? 1u : ((uint)(UInt32Value)worksheetDrawing.Descendants<DocumentFormat.OpenXml.Drawing.Spreadsheet.NonVisualDrawingProperties>().Max((DocumentFormat.OpenXml.Drawing.Spreadsheet.NonVisualDrawingProperties nonVisualDrawingProperties_0) => nonVisualDrawingProperties_0.Id.Value) + 1));
+		uint num4 = (source.Count() <= 0) ? 1u : ((uint)(UInt32Value)worksheetDrawing.Descendants<DocumentFormat.OpenXml.Drawing.Spreadsheet.NonVisualDrawingProperties>().Max((DocumentFormat.OpenXml.Drawing.Spreadsheet.NonVisualDrawingProperties nonVisualDrawingProperties_0) => nonVisualDrawingProperties_0.Id.Value) + 1);
 		OneCellAnchor oneCellAnchor = new OneCellAnchor(new DocumentFormat.OpenXml.Drawing.Spreadsheet.FromMarker
 		{
 			ColumnId = new ColumnId((int_2 - 1).ToString()),

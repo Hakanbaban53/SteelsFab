@@ -109,7 +109,7 @@ public class MarkingShapeLeadPoint : LeadPoint
 		List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects);
 		ShapeHelper.ConnectShapes(ref list_);
 		IEnumerable<UnitPoint> shapePoints = ShapeHelper.GetShapePoints(list_);
-		IEnumerable<UnitPoint> ienumerable_ = (shapePoints.First().EqualsInPrecision4(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints);
+		IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().EqualsInPrecision4(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
 		CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(ienumerable_);
 		if (direction == CommonEnums.eArc3PDirection.kCCW)
 		{
@@ -448,7 +448,7 @@ public class MarkingShapeLeadPoint : LeadPoint
 		List<IDrawObject> list = new List<IDrawObject>();
 		list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
 		list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCW);
-		double num4 = ((ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius);
+		double num4 = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;
 		num4 += CommonConstants.MMScan;
 		IDrawObject ellipsePolyLineAtAngle = EllipseHelper.GetEllipsePolyLineAtAngle(list, num4, ellipseTool.EllipseParam.CenterPoint, num2);
 		if (ellipsePolyLineAtAngle != null)
@@ -457,7 +457,7 @@ public class MarkingShapeLeadPoint : LeadPoint
 			int num5 = list.IndexOf(ellipsePolyLineAtAngle);
 			if (num5 != -1)
 			{
-				num5 = ((num5 == 0) ? (list.Count - 1) : (num5 - 1));
+				num5 = (num5 == 0) ? (list.Count - 1) : (num5 - 1);
 				drawObject = list[num5];
 			}
 			leadPoint_0.LiloPointOnShape = (ellipsePolyLineAtAngle as LineTool).LineParam.StartPoint;

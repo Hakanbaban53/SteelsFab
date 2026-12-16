@@ -204,7 +204,7 @@ public class DimensionTool : IDrawObject
 			{
 				return null;
 			}
-			LineTool lineTool = null;
+			LineTool lineTool;
 			if (DimensionParam.DimensionObjects[0] is LineTool)
 			{
 				lineTool = (LineTool)DimensionParam.DimensionObjects[0];
@@ -217,8 +217,10 @@ public class DimensionTool : IDrawObject
 				}
 				lineTool = (LineTool)DimensionParam.DimensionObjects[1];
 			}
-			UnitPoint unitPoint = new UnitPoint(0.0, 0.0);
-			double num = 0.0;
+
+			new UnitPoint(0.0, 0.0);
+			double num;
+			UnitPoint unitPoint;
 			if (DimensionParam.Object1 is CircleTool)
 			{
 				CircleTool circleTool = (CircleTool)DimensionParam.Object1;
@@ -307,7 +309,7 @@ public class DimensionTool : IDrawObject
 			linearDimension.FirstReferencePoint = new Vector2(DimensionParam.DimensionReferencePoint1.XWhole, DimensionParam.DimensionReferencePoint1.YWhole);
 			linearDimension.SecondReferencePoint = new Vector2(DimensionParam.DimensionReferencePoint2.XWhole, DimensionParam.DimensionReferencePoint2.YWhole);
 			linearDimension.SetDxfDefinitionPoint(new Vector3(DimensionParam.DimensionLocationPoint.XWhole, DimensionParam.DimensionLocationPoint.YWhole, 0.0));
-			linearDimension.Rotation = ((DimensionParam.DimensionType == CommonEnums.DimensionType.Vertical) ? 90 : 0);
+			linearDimension.Rotation = (DimensionParam.DimensionType == CommonEnums.DimensionType.Vertical) ? 90 : 0;
 			linearDimension.Block = block;
 			return linearDimension;
 		}
@@ -337,7 +339,7 @@ public class DimensionTool : IDrawObject
 		case CommonEnums.DimensionType.Diameter:
 			if (DimensionParam.DimensionObjects != null && DimensionParam.DimensionObjects.Count >= 5)
 			{
-				LineTool lineTool = null;
+					LineTool lineTool;
 				if (DimensionParam.DimensionObjects[0] is LineTool)
 				{
 					lineTool = (LineTool)DimensionParam.DimensionObjects[0];
@@ -350,8 +352,10 @@ public class DimensionTool : IDrawObject
 					}
 					lineTool = (LineTool)DimensionParam.DimensionObjects[1];
 				}
-				UnitPoint unitPoint = new UnitPoint(0.0, 0.0);
-				double num = 0.0;
+
+					new UnitPoint(0.0, 0.0);
+					double num;
+					UnitPoint unitPoint;
 				if (DimensionParam.Object1 is CircleTool)
 				{
 					CircleTool circleTool = (CircleTool)DimensionParam.Object1;
@@ -401,7 +405,7 @@ public class DimensionTool : IDrawObject
 			linearDimension.FirstReferencePoint = new Vector2(DimensionParam.DimensionReferencePoint1.XWhole, DimensionParam.DimensionReferencePoint1.YWhole);
 			linearDimension.SecondReferencePoint = new Vector2(DimensionParam.DimensionReferencePoint2.XWhole, DimensionParam.DimensionReferencePoint2.YWhole);
 			linearDimension.SetDxfDefinitionPoint(new Vector3(DimensionParam.DimensionLocationPoint.XWhole, DimensionParam.DimensionLocationPoint.YWhole, 0.0));
-			linearDimension.Rotation = ((DimensionParam.DimensionType == CommonEnums.DimensionType.Vertical) ? 90 : 0);
+			linearDimension.Rotation = (DimensionParam.DimensionType == CommonEnums.DimensionType.Vertical) ? 90 : 0;
 			linearDimension.Block = block;
 			return linearDimension;
 		}
@@ -452,7 +456,7 @@ public class DimensionTool : IDrawObject
 		case CommonEnums.DimensionType.Diameter:
 			if (DimensionParam.DimensionObjects != null && DimensionParam.DimensionObjects.Count >= 5)
 			{
-				LineTool lineTool = null;
+					LineTool lineTool;
 				if (DimensionParam.DimensionObjects[0] is LineTool)
 				{
 					lineTool = (LineTool)DimensionParam.DimensionObjects[0];
@@ -465,8 +469,10 @@ public class DimensionTool : IDrawObject
 					}
 					lineTool = (LineTool)DimensionParam.DimensionObjects[1];
 				}
-				UnitPoint unitPoint = new UnitPoint(0.0, 0.0);
-				double num = 0.0;
+
+					new UnitPoint(0.0, 0.0);
+					double num;
+					UnitPoint unitPoint;
 				if (DimensionParam.Object1 is CircleTool)
 				{
 					CircleTool circleTool = (CircleTool)DimensionParam.Object1;
@@ -515,7 +521,7 @@ public class DimensionTool : IDrawObject
 			LinearDimension linearDimension = new LinearDimension();
 			linearDimension.FirstReferencePoint = new Vector2(DimensionParam.DimensionReferencePoint1.XWhole, DimensionParam.DimensionReferencePoint1.YWhole);
 			linearDimension.SecondReferencePoint = new Vector2(DimensionParam.DimensionReferencePoint2.XWhole, DimensionParam.DimensionReferencePoint2.YWhole);
-			linearDimension.Rotation = ((DimensionParam.DimensionType == CommonEnums.DimensionType.Vertical) ? 90 : 0);
+			linearDimension.Rotation = (DimensionParam.DimensionType == CommonEnums.DimensionType.Vertical) ? 90 : 0;
 			linearDimension.Block = block;
 			return linearDimension;
 		}

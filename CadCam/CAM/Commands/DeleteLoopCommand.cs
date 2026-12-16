@@ -117,8 +117,7 @@ public class DeleteLoopCommand : BaseCommand
 		{
 			return;
 		}
-		CloseShapeTool closeShapeTool = null;
-		closeShapeTool = ((@class.BevelCuttingType_0 != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool_0: true) : ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_, bool_0: true));
+		CloseShapeTool closeShapeTool = @class.BevelCuttingType_0 != BevelCuttingType.Side ? ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool_0: true) : ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_, bool_0: true);
 		List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
 		CloseShapeTool topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
 		CloseShapeTool bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
@@ -170,7 +169,7 @@ public class DeleteLoopCommand : BaseCommand
 		{
 			num = 3.0;
 		}
-		bool flag = false;
+
 		bool flag2 = false;
 		SelectedLeadPoint leadPointBasedOnLeadDrawingObjects = LeadSelectionHelper.GetLeadPointBasedOnLeadDrawingObjects(wPFCamCanvas, MousePoint);
 		if (leadPointBasedOnLeadDrawingObjects == null)
@@ -179,6 +178,7 @@ public class DeleteLoopCommand : BaseCommand
 		}
 		else
 		{
+			bool flag;
 			if (!(flag = LoopHelper.CanDeleteLoopsFromLeadPoint(leadPointBasedOnLeadDrawingObjects)))
 			{
 				return;
@@ -217,7 +217,7 @@ public class DeleteLoopCommand : BaseCommand
 				{
 					return;
 				}
-				if (!(flag2 = method_4(leadPointBasedOnLeadDrawingObjects.LeadPoint)))
+				if (!(_ = method_4(leadPointBasedOnLeadDrawingObjects.LeadPoint)))
 				{
 					wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 					if (flag3)
@@ -230,8 +230,7 @@ public class DeleteLoopCommand : BaseCommand
 					return;
 				}
 				bool flag4 = false;
-				CloseShapeTool closeShapeTool2 = null;
-				closeShapeTool2 = ((@class.BevelCuttingType_0 != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool_0: true) : ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool_0: true));
+				CloseShapeTool closeShapeTool2 = (@class.BevelCuttingType_0 != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool_0: true) : ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool_0: true);
 				List<IDrawObject> drawingObjects = closeShapeTool2.CloseShapeParam.DrawingObjects;
 				CloseShapeTool topBevelCloseShape = closeShapeTool2.TopBevelCloseShape;
 				CloseShapeTool bottomBevelCloseShape = closeShapeTool2.BottomBevelCloseShape;
@@ -244,7 +243,7 @@ public class DeleteLoopCommand : BaseCommand
 					List<IDrawObject> clickedLoop = LoopHelper.GetClickedLoop(wPFCamCanvas, loops, MousePoint);
 					if (clickedLoop != null)
 					{
-						if ((flag4 = ((@class.BevelCuttingType_0 == BevelCuttingType.Bottom) ? LoopHelper.DeleteLoopsManually(@class.BevelCuttingType_0, closeShapeTool, clickedLoop, @class.IDrawObject_1 as CloseShapeTool) : LoopHelper.DeleteLoopsManually(@class.BevelCuttingType_0, closeShapeTool, clickedLoop))) && BevelShapeHelper.HasBevelParameters(closeShapeTool))
+						if ((flag4 = (@class.BevelCuttingType_0 == BevelCuttingType.Bottom) ? LoopHelper.DeleteLoopsManually(@class.BevelCuttingType_0, closeShapeTool, clickedLoop, @class.IDrawObject_1 as CloseShapeTool) : LoopHelper.DeleteLoopsManually(@class.BevelCuttingType_0, closeShapeTool, clickedLoop)) && BevelShapeHelper.HasBevelParameters(closeShapeTool))
 						{
 							GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(closeShapeTool);
 							BevelShapeHelper.smethod_20(closeShapeTool);
@@ -275,8 +274,8 @@ public class DeleteLoopCommand : BaseCommand
 			}
 			else if (flag)
 			{
-				List<IDrawObject> list_ = null;
 				bool flag5;
+				List<IDrawObject> list_;
 				if (!(flag5 = method_3(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint, out list_)))
 				{
 					return;
@@ -308,8 +307,7 @@ public class DeleteLoopCommand : BaseCommand
 
 	private bool method_2(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, UnitPoint unitPoint_1)
 	{
-		List<IDrawObject> list_ = null;
-		return method_3(wpfcamCanvas_0, selectedLeadPoint_0, unitPoint_1, out list_);
+		return method_3(wpfcamCanvas_0, selectedLeadPoint_0, unitPoint_1, out _);
 	}
 
 	private bool method_3(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, UnitPoint unitPoint_1, out List<IDrawObject> list_1)
@@ -375,7 +373,7 @@ public class DeleteLoopCommand : BaseCommand
 					}
 				}
 				bool result;
-				if (result = ((bevelCuttingType == BevelCuttingType.Bottom) ? LoopHelper.DeleteLoopsManually(bevelCuttingType, closeShapeTool, clickedLoop, (selectedLeadPoint_0.OriginalLeadPoint as BevelCloseShapeLeadPoint).OriginalSideCloseShape) : LoopHelper.DeleteLoopsManually(bevelCuttingType, closeShapeTool, clickedLoop)))
+				if (result = (bevelCuttingType == BevelCuttingType.Bottom) ? LoopHelper.DeleteLoopsManually(bevelCuttingType, closeShapeTool, clickedLoop, (selectedLeadPoint_0.OriginalLeadPoint as BevelCloseShapeLeadPoint).OriginalSideCloseShape) : LoopHelper.DeleteLoopsManually(bevelCuttingType, closeShapeTool, clickedLoop))
 				{
 					if (BevelShapeHelper.HasBevelParameters(closeShapeTool))
 					{

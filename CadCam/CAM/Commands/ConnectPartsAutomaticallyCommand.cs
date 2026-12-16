@@ -317,11 +317,10 @@ public class ConnectPartsAutomaticallyCommand : BaseCommand
 		List<CAMShapeTool> list = new List<CAMShapeTool>();
 		list.Add(list_2[0]);
 		list_2.RemoveAt(0);
-		CAMShapeTool cAMShapeTool = null;
 		double lineOffset = LineOffset;
 		while (list_2.Count > 0)
 		{
-			cAMShapeTool = list.Last();
+			CAMShapeTool cAMShapeTool = list.Last();
 			UnitPoint centerOfGravityPoint = cAMShapeTool.CenterOfGravityPoint;
 			CAMShapeTool cAMShapeTool2 = null;
 			for (int i = 0; i < list_2.Count; i++)
@@ -394,7 +393,6 @@ public class ConnectPartsAutomaticallyCommand : BaseCommand
 			{
 				list.Add(cAMShapeTool2);
 				list_2.Remove(cAMShapeTool2);
-				cAMShapeTool2 = null;
 			}
 		}
 		return list;
@@ -617,7 +615,7 @@ public class ConnectPartsAutomaticallyCommand : BaseCommand
 						}
 						method_12(wPFCamCanvas, cAMShapeTool3, dictionary);
 					}
-					camshapeTool_2.CommoncutGroupId = ((cAMShapeTool2.CommoncutGroupId > CommonConstants.DefaultCommonCutGroupId) ? cAMShapeTool2.CommoncutGroupId : cAMShapeTool3.CommoncutGroupId);
+					camshapeTool_2.CommoncutGroupId = (cAMShapeTool2.CommoncutGroupId > CommonConstants.DefaultCommonCutGroupId) ? cAMShapeTool2.CommoncutGroupId : cAMShapeTool3.CommoncutGroupId;
 					if (camshapeTool_2.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && hashSet.Contains(camshapeTool_2.CommoncutGroupId))
 					{
 						Dictionary<string, UndoRedoPartConnectionData> dictionary2 = list9.FirstOrDefault((Dictionary<string, UndoRedoPartConnectionData> dictionary_0) => dictionary_0.Values.Any((UndoRedoPartConnectionData undoRedoPartConnectionData_0) => undoRedoPartConnectionData_0.CommonCutGroupId == camshapeTool_2.CommoncutGroupId));
@@ -1354,7 +1352,6 @@ public class ConnectPartsAutomaticallyCommand : BaseCommand
 			{
 				unitPoint_1 = lineTool_1.LineParam.EndPoint;
 				unitPoint_2 = lineTool_2.LineParam.EndPoint;
-				num = num2;
 			}
 			return true;
 		}
@@ -1372,7 +1369,7 @@ public class ConnectPartsAutomaticallyCommand : BaseCommand
 	{
 		double num = ConversionHelper.DegressToRadians(lineTool_1.LineParam.Angle + 90.0);
 		double double_ = 1.0;
-		UnitPoint p = (bool_3 ? lineTool_1.LineParam.StartPoint : lineTool_1.LineParam.EndPoint);
+		UnitPoint p = bool_3 ? lineTool_1.LineParam.StartPoint : lineTool_1.LineParam.EndPoint;
 		UnitPoint p2 = HitUtil.LineEndpointFloating(p, num, double_, bool_0: false);
 		LineTool line = LineTool.GetLine(new LineParameter(p, p2));
 		return LineHelper.FindApparentIntersectPoint(line, lineTool_2, bool_0: true, bool_1: false);

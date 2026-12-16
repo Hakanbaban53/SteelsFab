@@ -338,8 +338,7 @@ public class ModifyLoopCommand : BaseCommand
 		{
 			num = 3.0;
 		}
-		ShapeFinder.Class2133 @class = null;
-		@class = ((FoundLeadPoint != null) ? LeadSelectionHelper.smethod_0(FoundLeadPoint, MousePoint) : ShapeFinder.smethod_9(wpfcamCanvas_0, MousePoint));
+		ShapeFinder.Class2133 @class = FoundLeadPoint != null ? LeadSelectionHelper.smethod_0(FoundLeadPoint, MousePoint) : ShapeFinder.smethod_9(wpfcamCanvas_0, MousePoint);
 		if (@class == null)
 		{
 			return null;
@@ -362,7 +361,7 @@ public class ModifyLoopCommand : BaseCommand
 			{
 				return null;
 			}
-			CloseShapeTool closeShapeTool2 = null;
+			CloseShapeTool closeShapeTool2;
 			if (@class.BevelCuttingType_0 == BevelCuttingType.Side)
 			{
 				SideCloseShapeId = closeShapeTool.Id;
@@ -395,7 +394,6 @@ public class ModifyLoopCommand : BaseCommand
 		double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
 		if (hitWidth > 3.0)
 		{
-			hitWidth = 3.0;
 		}
 		FoundLeadPoint = LeadSelectionHelper.GetLeadPointBasedOnLeadDrawingObjects(wpfcamCanvas_0, MousePoint);
 		if (FoundLeadPoint == null)

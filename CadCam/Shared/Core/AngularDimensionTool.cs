@@ -103,16 +103,17 @@ public class AngularDimensionTool : DimensionToolV7
 		{
 			return null;
 		}
-		UnitPoint arcCenterPoint = AngularDimensionParameter.GetArcCenterPoint();
-		UnitPoint intersectionPoint = AngularDimensionParameter.GetIntersectionPoint();
+
+		AngularDimensionParameter.GetArcCenterPoint();
+		AngularDimensionParameter.GetIntersectionPoint();
 		AngularDimensionParameter angularDimensionParameter = DimensionParameter as AngularDimensionParameter;
 		if (DimensionParameter.DimensionOwnerType == CommonEnums.DimensionOwnerType.NoOwner)
 		{
 			DimensionOwnerDetail dimensionOwnerDetail = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
 			if (dimensionOwnerDetail != null && !dimensionOwnerDetail.Points.IsNullOrEmpty())
 			{
-				arcCenterPoint = dimensionOwnerDetail.Points.First();
-				intersectionPoint = dimensionOwnerDetail.Points.Last();
+				UnitPoint arcCenterPoint = dimensionOwnerDetail.Points.First();
+				UnitPoint intersectionPoint = dimensionOwnerDetail.Points.Last();
 				Angular2LineDimension angular2LineDimension = new Angular2LineDimension();
 				angular2LineDimension.SetDxfArcDefinitionPoint(new Vector3(arcCenterPoint.XWhole, arcCenterPoint.YWhole, 0.0));
 				angular2LineDimension.SetDxfDefinitionPoint(new Vector3(intersectionPoint.XWhole, intersectionPoint.YWhole, 0.0));

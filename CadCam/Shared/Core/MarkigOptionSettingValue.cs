@@ -30,10 +30,10 @@ public class MarkigOptionSettingValue
 	public MarkigOptionSettingValue GetDefaultSettingValue(ConfigMeasurementUnitConverter configMeasurementUnitConverter_0)
 	{
 		MarkigOptionSettingValue markigOptionSettingValue = new MarkigOptionSettingValue();
-		markigOptionSettingValue.MarkDrillingPoint = ((configMeasurementUnitConverter_0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 30.0 : configMeasurementUnitConverter_0.GetConvertedValue(30.0));
-		markigOptionSettingValue.PierceDrillingPoint = ((configMeasurementUnitConverter_0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter_0.GetConvertedValue(20.0));
-		markigOptionSettingValue.MarkCirclePoint = ((configMeasurementUnitConverter_0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter_0.GetConvertedValue(20.0));
-		markigOptionSettingValue.MarkCenterCross = ((configMeasurementUnitConverter_0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter_0.GetConvertedValue(20.0));
+		markigOptionSettingValue.MarkDrillingPoint = (configMeasurementUnitConverter_0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 30.0 : configMeasurementUnitConverter_0.GetConvertedValue(30.0);
+		markigOptionSettingValue.PierceDrillingPoint = (configMeasurementUnitConverter_0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter_0.GetConvertedValue(20.0);
+		markigOptionSettingValue.MarkCirclePoint = (configMeasurementUnitConverter_0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter_0.GetConvertedValue(20.0);
+		markigOptionSettingValue.MarkCenterCross = (configMeasurementUnitConverter_0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter_0.GetConvertedValue(20.0);
 		return markigOptionSettingValue;
 	}
 }

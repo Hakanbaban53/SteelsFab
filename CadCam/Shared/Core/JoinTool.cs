@@ -607,7 +607,7 @@ public partial class JoinTool : IDrawObject
 		List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects);
 		ShapeHelper.ConnectShapes(ref list_);
 		IEnumerable<UnitPoint> enumerable = ShapeHelper.GetShapePoints(list_);
-		IEnumerable<UnitPoint> ienumerable_ = (enumerable.First().IsEqual(enumerable.Last()) ? enumerable.Take(enumerable.Count() - 1) : enumerable);
+		IEnumerable<UnitPoint> ienumerable_ = enumerable.First().IsEqual(enumerable.Last()) ? enumerable.Take(enumerable.Count() - 1) : enumerable;
 		CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(ienumerable_);
 		if (direction == CommonEnums.eArc3PDirection.kCCW)
 		{
@@ -656,7 +656,7 @@ public partial class JoinTool : IDrawObject
 			num2 += (PolylinePoints[i].Y + PolylinePoints[index].Y) * num3;
 		}
 		double boundingArea = BoundingArea;
-		boundingArea = (mIsCogAreaPositive ? boundingArea : (0.0 - boundingArea));
+		boundingArea = mIsCogAreaPositive ? boundingArea : (0.0 - boundingArea);
 		boundingArea *= 6.0;
 		num3 = 1.0 / boundingArea;
 		num *= num3;

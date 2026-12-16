@@ -369,7 +369,7 @@ public class GenerateESSICommand : BaseCommand
 			{
 				if (leadPoint.IsLeadInAsArcSelected && leadPoint.OperationMode != CommonEnums.eOperationMode.Marking)
 				{
-					UnitPoint unitPoint_2 = (leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LiPointOnShape : leadPoint.LiloPointOnShape);
+					UnitPoint unitPoint_2 = leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LiPointOnShape : leadPoint.LiloPointOnShape;
 					UnitPoint unitPoint_3 = new UnitPoint
 					{
 						X = unitPoint.XWhole,
@@ -384,7 +384,7 @@ public class GenerateESSICommand : BaseCommand
 			}
 			else
 			{
-				UnitPoint unitPoint_4 = (leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LiPointOnShape : leadPoint.LiloPointOnShape);
+				UnitPoint unitPoint_4 = leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LiPointOnShape : leadPoint.LiloPointOnShape;
 				if (leadPoint.IsLeadInAsArcSelected && leadPoint.OperationMode != CommonEnums.eOperationMode.Marking)
 				{
 					UnitPoint unitPoint_5 = new UnitPoint
@@ -428,7 +428,7 @@ public class GenerateESSICommand : BaseCommand
 				case CommonEnums.eShape.Circle:
 				{
 					CircleTool circleTool = (CircleTool)drawObject;
-					UnitPoint unitPoint_7 = (leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LiPointOnShape : leadPoint.LiloPointOnShape);
+					UnitPoint unitPoint_7 = leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LiPointOnShape : leadPoint.LiloPointOnShape;
 					stringBuilder.AppendLine(smethod_0(unitPoint_7, ref unitPoint, ref double_, ref double_2));
 					UnitPoint unitPoint_8 = new UnitPoint
 					{
@@ -477,7 +477,7 @@ public class GenerateESSICommand : BaseCommand
 			{
 				if (leadPoint.IsLeadOutAsArcSelected && leadPoint.OperationMode != CommonEnums.eOperationMode.Marking)
 				{
-					UnitPoint unitPoint_10 = (leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LoPointOnShape : leadPoint.LiloPointOnShape);
+					UnitPoint unitPoint_10 = leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LoPointOnShape : leadPoint.LiloPointOnShape;
 					if (leadPoint.LeadOutRadius > 0.0 && leadPoint.LeadOutLength > 0.0)
 					{
 						if (!smethod_3(unitPoint_10, unitPoint))
@@ -499,7 +499,7 @@ public class GenerateESSICommand : BaseCommand
 			}
 			else if (leadPoint.IsLeadOutAsArcSelected && leadPoint.OperationMode != CommonEnums.eOperationMode.Marking)
 			{
-				UnitPoint unitPoint_12 = (leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LoPointOnShape : leadPoint.LiloPointOnShape);
+				UnitPoint unitPoint_12 = leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LoPointOnShape : leadPoint.LiloPointOnShape;
 				if (leadPoint.LeadOutRadius > 0.0 && leadPoint.LeadOutLength > 0.0)
 				{
 					if (!smethod_3(unitPoint_12, unitPoint))
@@ -819,7 +819,7 @@ public class GenerateESSICommand : BaseCommand
 							smethod_8(ref stringBuilder_2, text2);
 						}
 					}
-					UnitPoint unitPoint_2 = (leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LiPointOnShape : leadPoint2.LiloPointOnShape);
+					UnitPoint unitPoint_2 = leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LiPointOnShape : leadPoint2.LiloPointOnShape;
 					BevelCuttingType bevelCuttingType_ = BevelCuttingType.Side;
 					double double_6 = 0.0;
 					IDrawObject leadInObject = leadPoint2.LeadInObject;
@@ -998,7 +998,7 @@ public class GenerateESSICommand : BaseCommand
 						case CommonEnums.eShape.Circle:
 						{
 							CircleTool circleTool = (CircleTool)drawObject3;
-							UnitPoint unitPoint_6 = (leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LiPointOnShape : leadPoint2.LiloPointOnShape);
+							UnitPoint unitPoint_6 = leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LiPointOnShape : leadPoint2.LiloPointOnShape;
 							if (!smethod_7(unitPoint_6, unitPoint))
 							{
 								empty2 = smethod_14(unitPoint_6, unitPoint, circleTool.ShapeParam.Bevel, ref double_5, bevelCuttingType);
@@ -1072,7 +1072,7 @@ public class GenerateESSICommand : BaseCommand
 							}
 							else
 							{
-								empty2 = ((l <= 0) ? string_0 : smethod_14(polylinePoints2[l], unitPoint, drawObject3.ShapeParam.Bevel, ref double_5, bevelCuttingType));
+								empty2 = (l <= 0) ? string_0 : smethod_14(polylinePoints2[l], unitPoint, drawObject3.ShapeParam.Bevel, ref double_5, bevelCuttingType);
 							}
 							stringBuilder_2.AppendLine(smethod_6(polylinePoints2[l], ref unitPoint, ref double_, ref double_2) + empty2);
 							if (!flag4)
@@ -1107,7 +1107,7 @@ public class GenerateESSICommand : BaseCommand
 						{
 							if (drawObject3.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel)
 							{
-								bevelCuttingType = ((drawObject3.ShapeParam.Bevel.TopHeight > 0.0) ? BevelCuttingType.Top : BevelCuttingType.Bottom);
+								bevelCuttingType = (drawObject3.ShapeParam.Bevel.TopHeight > 0.0) ? BevelCuttingType.Top : BevelCuttingType.Bottom;
 								double_5 = drawObject3.ShapeParam.Bevel.CAxisEndAngle;
 							}
 							empty2 = smethod_14(polylinePoints2[polylinePoints2.Length - 1], unitPoint, drawObject3.ShapeParam.Bevel, ref double_5, bevelCuttingType);
@@ -1122,7 +1122,7 @@ public class GenerateESSICommand : BaseCommand
 					{
 						if (!(leadPoint2 is MarkingShapeLeadPoint) && !(leadPoint2 is OpenShapeLeadPoint))
 						{
-							UnitPoint unitPoint_8 = (leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LoPointOnShape : leadPoint2.LiloPointOnShape);
+							UnitPoint unitPoint_8 = leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LoPointOnShape : leadPoint2.LiloPointOnShape;
 							if (leadPoint2.CuttingDirection == CommonEnums.eRotationDirection.CCW)
 							{
 								if (leadPoint2.IsLeadOutAsArcSelected && leadPoint2.OperationMode != CommonEnums.eOperationMode.Marking)
@@ -1204,13 +1204,13 @@ public class GenerateESSICommand : BaseCommand
 						stringBuilder.AppendLine("78");
 					}
 					stringBuilder_2.AppendLine(smethod_6(leadPoint2.LeadInPoint, ref unitPoint, ref double_, ref double_2));
-					IBevel bevel = ((leadPoint2.LeadInLength == 0.0) ? leadPoint2.DrawObjects[0].ShapeParam.Bevel : leadPoint2.LeadInObject.ShapeParam.Bevel);
+					IBevel bevel = (leadPoint2.LeadInLength == 0.0) ? leadPoint2.DrawObjects[0].ShapeParam.Bevel : leadPoint2.LeadInObject.ShapeParam.Bevel;
 					if (bevel != null && leadPoint2.IsBevelPiercing)
 					{
 						double cAxisStartAngle2 = bevel.CAxisStartAngle;
-						double num2 = ((bevelCuttingType == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle);
-						string text3 = ((cAxisStartAngle2 >= 0.0) ? ("+" + cAxisStartAngle2) : cAxisStartAngle2.ToString());
-						string text4 = ((num2 >= 0.0) ? ("+" + num2) : num2.ToString());
+						double num2 = (bevelCuttingType == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle;
+						string text3 = (cAxisStartAngle2 >= 0.0) ? ("+" + cAxisStartAngle2) : cAxisStartAngle2.ToString();
+						string text4 = (num2 >= 0.0) ? ("+" + num2) : num2.ToString();
 						string value7 = "+0+0#" + text3 + text4.ToString();
 						stringBuilder_2.AppendLine(value7);
 					}
@@ -1229,7 +1229,7 @@ public class GenerateESSICommand : BaseCommand
 						stringBuilder.AppendLine("77");
 					}
 					string empty3 = string.Empty;
-					UnitPoint unitPoint_11 = (leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LiPointOnShape : leadPoint2.LiloPointOnShape);
+					UnitPoint unitPoint_11 = leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LiPointOnShape : leadPoint2.LiloPointOnShape;
 					double num3 = 0.0;
 					double num4 = 0.0;
 					double_5 = leadPoint2.LeadInObject.ShapeParam.Bevel.CAxisStartAngle;
@@ -1462,7 +1462,7 @@ public class GenerateESSICommand : BaseCommand
 						case CommonEnums.eShape.Circle:
 						{
 							CircleTool circleTool2 = (CircleTool)drawObject6;
-							unitPoint_11 = (leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LiPointOnShape : leadPoint2.LiloPointOnShape);
+							unitPoint_11 = leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LiPointOnShape : leadPoint2.LiloPointOnShape;
 							empty3 = smethod_17(circleTool2, double_5, double_9, bevelCuttingType);
 							empty2 = smethod_19(circleTool2.ShapeParam.Bevel, double_5, double_9, bevelCuttingType);
 							smethod_8(ref stringBuilder_2, empty3);
@@ -1702,7 +1702,7 @@ public class GenerateESSICommand : BaseCommand
 					}
 					else
 					{
-						UnitPoint unitPoint_16 = (leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LoPointOnShape : leadPoint2.LiloPointOnShape);
+						UnitPoint unitPoint_16 = leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LoPointOnShape : leadPoint2.LiloPointOnShape;
 						double_5 = leadPoint2.LeadOutObject.ShapeParam.Bevel.CAxisStartAngle;
 						double_9 = leadPoint2.LeadOutObject.ShapeParam.Bevel.CAxisEndAngle;
 						if (leadPoint2.CuttingDirection == CommonEnums.eRotationDirection.CCW)
@@ -1783,13 +1783,13 @@ public class GenerateESSICommand : BaseCommand
 				}
 				empty2 = smethod_14(leadPoint2.LeadInPoint, unitPoint, new BevelVGroove(), ref double_5, bevelCuttingType);
 				stringBuilder_2.AppendLine(smethod_6(leadPoint2.LeadInPoint, ref unitPoint, ref double_, ref double_2) + empty2);
-				IBevel bevel2 = ((leadPoint2.LeadInLength == 0.0) ? leadPoint2.DrawObjects[0].ShapeParam.Bevel : leadPoint2.LeadInObject.ShapeParam.Bevel);
+				IBevel bevel2 = (leadPoint2.LeadInLength == 0.0) ? leadPoint2.DrawObjects[0].ShapeParam.Bevel : leadPoint2.LeadInObject.ShapeParam.Bevel;
 				if (bevel2 != null && leadPoint2.IsBevelPiercing)
 				{
 					double cAxisStartAngle3 = bevel2.CAxisStartAngle;
-					double num5 = ((bevelCuttingType == BevelCuttingType.Top) ? bevel2.TopAngle : bevel2.BottomAngle);
-					string text5 = ((cAxisStartAngle3 >= 0.0) ? ("+" + cAxisStartAngle3) : cAxisStartAngle3.ToString());
-					string text6 = ((num5 >= 0.0) ? ("+" + num5) : num5.ToString());
+					double num5 = (bevelCuttingType == BevelCuttingType.Top) ? bevel2.TopAngle : bevel2.BottomAngle;
+					string text5 = (cAxisStartAngle3 >= 0.0) ? ("+" + cAxisStartAngle3) : cAxisStartAngle3.ToString();
+					string text6 = (num5 >= 0.0) ? ("+" + num5) : num5.ToString();
 					string value9 = "+0+0#" + text5 + text6.ToString();
 					stringBuilder_2.AppendLine(value9);
 				}
@@ -1808,7 +1808,7 @@ public class GenerateESSICommand : BaseCommand
 					stringBuilder.AppendLine("77");
 				}
 				string empty4 = string.Empty;
-				UnitPoint unitPoint_19 = (leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LiPointOnShape : leadPoint2.LiloPointOnShape);
+				UnitPoint unitPoint_19 = leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LiPointOnShape : leadPoint2.LiloPointOnShape;
 				double num6 = 0.0;
 				double num7 = 0.0;
 				double_5 = leadPoint2.LeadInObject.ShapeParam.Bevel.CAxisStartAngle;
@@ -1974,7 +1974,7 @@ public class GenerateESSICommand : BaseCommand
 					case CommonEnums.eShape.Circle:
 					{
 						CircleTool circleTool3 = (CircleTool)drawObject9;
-						unitPoint_19 = (leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LiPointOnShape : leadPoint2.LiloPointOnShape);
+						unitPoint_19 = leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LiPointOnShape : leadPoint2.LiloPointOnShape;
 						empty4 = smethod_12(circleTool3, double_5, double_10, bevelCuttingType);
 						empty2 = smethod_11(circleTool3.ShapeParam.Bevel, double_5, double_10, bevelCuttingType);
 						smethod_8(ref stringBuilder_2, empty4);
@@ -2116,7 +2116,7 @@ public class GenerateESSICommand : BaseCommand
 				}
 				else
 				{
-					UnitPoint unitPoint_24 = (leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LoPointOnShape : leadPoint2.LiloPointOnShape);
+					UnitPoint unitPoint_24 = leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LoPointOnShape : leadPoint2.LiloPointOnShape;
 					double_5 = leadPoint2.LeadOutObject.ShapeParam.Bevel.CAxisStartAngle;
 					double_10 = leadPoint2.LeadOutObject.ShapeParam.Bevel.CAxisEndAngle;
 					if (leadPoint2.CuttingDirection == CommonEnums.eRotationDirection.CCW)
@@ -2300,7 +2300,7 @@ public class GenerateESSICommand : BaseCommand
 			{
 				stringBuilder2.AppendLine("7");
 			}
-			UnitPoint unitPoint_2 = (leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LiPointOnShape : leadPoint.LiloPointOnShape);
+			UnitPoint unitPoint_2 = leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LiPointOnShape : leadPoint.LiloPointOnShape;
 			if (leadPoint.CuttingDirection == CommonEnums.eRotationDirection.CCW)
 			{
 				if (leadPoint.IsLeadInAsArcSelected && leadPoint.OperationMode != CommonEnums.eOperationMode.Marking)
@@ -2373,7 +2373,7 @@ public class GenerateESSICommand : BaseCommand
 				case CommonEnums.eShape.Circle:
 				{
 					CircleTool circleTool = (CircleTool)drawObject;
-					UnitPoint unitPoint_6 = (leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LiPointOnShape : leadPoint.LiloPointOnShape);
+					UnitPoint unitPoint_6 = leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LiPointOnShape : leadPoint.LiloPointOnShape;
 					if (!smethod_7(unitPoint_6, unitPoint))
 					{
 						stringBuilder3.AppendLine(smethod_6(unitPoint_6, ref unitPoint, ref double_, ref double_2) + empty2);
@@ -2424,7 +2424,7 @@ public class GenerateESSICommand : BaseCommand
 			{
 				if (!(leadPoint is MarkingShapeLeadPoint) && !(leadPoint is OpenShapeLeadPoint))
 				{
-					UnitPoint unitPoint_8 = (leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LoPointOnShape : leadPoint.LiloPointOnShape);
+					UnitPoint unitPoint_8 = leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LoPointOnShape : leadPoint.LiloPointOnShape;
 					if (leadPoint.CuttingDirection == CommonEnums.eRotationDirection.CCW)
 					{
 						if (leadPoint.IsLeadOutAsArcSelected && leadPoint.OperationMode != CommonEnums.eOperationMode.Marking)
@@ -2585,7 +2585,7 @@ public class GenerateESSICommand : BaseCommand
 		{
 			string result = string_0;
 			IBevel bevel = idrawObject_0.ShapeParam.Bevel;
-			double num = ((bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle);
+			double num = (bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle;
 			if (bevel != null && num != 0.0)
 			{
 				double num2 = 0.0;
@@ -2599,11 +2599,11 @@ public class GenerateESSICommand : BaseCommand
 				}
 				else
 				{
-					num2 = ((!(idrawObject_0 is CurveTool)) ? double_1 : double_1);
+					num2 = (!(idrawObject_0 is CurveTool)) ? double_1 : double_1;
 				}
 				double num3 = num;
-				string text = ((num2 >= 0.0) ? ("+" + num2) : num2.ToString());
-				string text2 = ((num3 >= 0.0) ? ("+" + num3) : num3.ToString());
+				string text = (num2 >= 0.0) ? ("+" + num2) : num2.ToString();
+				string text2 = (num3 >= 0.0) ? ("+" + num3) : num3.ToString();
 				result = "#" + text + text2.ToString();
 			}
 			return result;
@@ -2615,14 +2615,14 @@ public class GenerateESSICommand : BaseCommand
 	{
 		if (bevelCuttingType_0 != BevelCuttingType.Side && ibevel_0 != null)
 		{
-			double num = ((bevelCuttingType_0 == BevelCuttingType.Top) ? ibevel_0.TopAngle : ibevel_0.BottomAngle);
+			double num = (bevelCuttingType_0 == BevelCuttingType.Top) ? ibevel_0.TopAngle : ibevel_0.BottomAngle;
 			string result = string_0;
 			if (ibevel_0 != null && num != 0.0)
 			{
 				double num2 = double_1;
 				double num3 = num;
-				string text = ((num2 >= 0.0) ? ("+" + num2) : num2.ToString());
-				string text2 = ((num3 >= 0.0) ? ("+" + num3) : num3.ToString());
+				string text = (num2 >= 0.0) ? ("+" + num2) : num2.ToString();
+				string text2 = (num3 >= 0.0) ? ("+" + num3) : num3.ToString();
 				result = "#" + text + text2.ToString();
 			}
 			return result;
@@ -2637,7 +2637,7 @@ public class GenerateESSICommand : BaseCommand
 			string text = "+0+0";
 			string text2 = string_0;
 			IBevel bevel = idrawObject_0.ShapeParam.Bevel;
-			double num = ((bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle);
+			double num = (bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle;
 			if (bevel != null && num != 0.0)
 			{
 				double num2 = 0.0;
@@ -2651,11 +2651,11 @@ public class GenerateESSICommand : BaseCommand
 				}
 				else
 				{
-					num2 = ((!(idrawObject_0 is CurveTool)) ? double_0 : double_0);
+					num2 = (!(idrawObject_0 is CurveTool)) ? double_0 : double_0;
 				}
 				double num3 = num;
-				string text3 = ((num2 >= 0.0) ? ("+" + num2) : num2.ToString());
-				string text4 = ((num3 >= 0.0) ? ("+" + num3) : num3.ToString());
+				string text3 = (num2 >= 0.0) ? ("+" + num2) : num2.ToString();
+				string text4 = (num3 >= 0.0) ? ("+" + num3) : num3.ToString();
 				text2 = "#" + text3 + text4.ToString();
 			}
 			if (!(text2 == string.Empty))
@@ -2673,7 +2673,7 @@ public class GenerateESSICommand : BaseCommand
 		{
 			string result = string_0;
 			IBevel bevel = idrawObject_0.ShapeParam.Bevel;
-			double num = ((bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle);
+			double num = (bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle;
 			if (bevel != null && num != 0.0)
 			{
 				double num2 = 0.0;
@@ -2705,8 +2705,8 @@ public class GenerateESSICommand : BaseCommand
 				}
 				num2 = double_0;
 				double num3 = num;
-				string text = ((num2 >= 0.0) ? ("+" + num2) : num2.ToString());
-				string text2 = ((num3 >= 0.0) ? ("+" + num3) : num3.ToString());
+				string text = (num2 >= 0.0) ? ("+" + num2) : num2.ToString();
+				string text2 = (num3 >= 0.0) ? ("+" + num3) : num3.ToString();
 				result = "#" + text + text2.ToString();
 			}
 			return result;
@@ -2718,14 +2718,14 @@ public class GenerateESSICommand : BaseCommand
 	{
 		if (bevelCuttingType_0 != BevelCuttingType.Side && ibevel_0 != null)
 		{
-			double num = ((bevelCuttingType_0 == BevelCuttingType.Top) ? ibevel_0.TopAngle : ibevel_0.BottomAngle);
+			double num = (bevelCuttingType_0 == BevelCuttingType.Top) ? ibevel_0.TopAngle : ibevel_0.BottomAngle;
 			string result = string_0;
 			if (ibevel_0 != null && num != 0.0)
 			{
 				double num2 = double_0;
 				double num3 = num;
-				string text = ((num2 >= 0.0) ? ("+" + num2) : num2.ToString());
-				string text2 = ((num3 >= 0.0) ? ("+" + num3) : num3.ToString());
+				string text = (num2 >= 0.0) ? ("+" + num2) : num2.ToString();
+				string text2 = (num3 >= 0.0) ? ("+" + num3) : num3.ToString();
 				result = "#" + text + text2.ToString();
 			}
 			return result;
@@ -2752,13 +2752,13 @@ public class GenerateESSICommand : BaseCommand
 			bevelCuttingType_0 = transitType;
 			string result = string_0;
 			IBevel bevel = idrawObject_0.ShapeParam.Bevel;
-			double num2 = ((bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle);
+			double num2 = (bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle;
 			if (bevel != null && num2 != 0.0)
 			{
 				double num3 = double_0;
 				double num4 = num2;
-				string text3 = ((num3 >= 0.0) ? ("+" + num3) : num3.ToString());
-				string text4 = ((num4 >= 0.0) ? ("+" + num4) : num4.ToString());
+				string text3 = (num3 >= 0.0) ? ("+" + num3) : num3.ToString();
+				string text4 = (num4 >= 0.0) ? ("+" + num4) : num4.ToString();
 				result = "#" + text3 + text4.ToString();
 			}
 			return result;
@@ -2785,14 +2785,14 @@ public class GenerateESSICommand : BaseCommand
 			return string_0;
 		}
 		bevelCuttingType_0 = transitType;
-		double num2 = ((bevelCuttingType_0 == BevelCuttingType.Top) ? ibevel_0.TopAngle : ibevel_0.BottomAngle);
+		double num2 = (bevelCuttingType_0 == BevelCuttingType.Top) ? ibevel_0.TopAngle : ibevel_0.BottomAngle;
 		string result = string_0;
 		if (ibevel_0 != null && num2 != 0.0)
 		{
 			double num3 = double_0;
 			double num4 = num2;
-			string text3 = ((num3 >= 0.0) ? ("+" + num3) : num3.ToString());
-			string text4 = ((num4 >= 0.0) ? ("+" + num4) : num4.ToString());
+			string text3 = (num3 >= 0.0) ? ("+" + num3) : num3.ToString();
+			string text4 = (num4 >= 0.0) ? ("+" + num4) : num4.ToString();
 			result = "#" + text3 + text4.ToString();
 		}
 		return result;
@@ -2820,7 +2820,7 @@ public class GenerateESSICommand : BaseCommand
 			bevelCuttingType_0 = transitType;
 			string text5 = string_0;
 			IBevel bevel = idrawObject_0.ShapeParam.Bevel;
-			double num2 = ((bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle);
+			double num2 = (bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle;
 			if (bevel != null && num2 != 0.0)
 			{
 				double num3 = 0.0;
@@ -2834,11 +2834,11 @@ public class GenerateESSICommand : BaseCommand
 				}
 				else
 				{
-					num3 = ((!(idrawObject_0 is CurveTool)) ? double_0 : double_0);
+					num3 = (!(idrawObject_0 is CurveTool)) ? double_0 : double_0;
 				}
 				double num4 = num2;
-				string text6 = ((num3 >= 0.0) ? ("+" + num3) : num3.ToString());
-				string text7 = ((num4 >= 0.0) ? ("+" + num4) : num4.ToString());
+				string text6 = (num3 >= 0.0) ? ("+" + num3) : num3.ToString();
+				string text7 = (num4 >= 0.0) ? ("+" + num4) : num4.ToString();
 				text5 = "#" + text6 + text7.ToString();
 			}
 			if (!(text5 == string.Empty))
@@ -2869,7 +2869,7 @@ public class GenerateESSICommand : BaseCommand
 			bevelCuttingType_0 = transitType;
 			string result = string_0;
 			IBevel bevel = idrawObject_0.ShapeParam.Bevel;
-			double num2 = ((bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle);
+			double num2 = (bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle;
 			if (bevel != null && num2 != 0.0)
 			{
 				double num3 = 0.0;
@@ -2883,11 +2883,11 @@ public class GenerateESSICommand : BaseCommand
 				}
 				else
 				{
-					num3 = ((!(idrawObject_0 is CurveTool)) ? double_1 : double_1);
+					num3 = (!(idrawObject_0 is CurveTool)) ? double_1 : double_1;
 				}
 				double num4 = num2;
-				string text3 = ((num3 >= 0.0) ? ("+" + num3) : num3.ToString());
-				string text4 = ((num4 >= 0.0) ? ("+" + num4) : num4.ToString());
+				string text3 = (num3 >= 0.0) ? ("+" + num3) : num3.ToString();
+				string text4 = (num4 >= 0.0) ? ("+" + num4) : num4.ToString();
 				result = "#" + text3 + text4.ToString();
 			}
 			return result;
@@ -2914,14 +2914,14 @@ public class GenerateESSICommand : BaseCommand
 			return string_0;
 		}
 		bevelCuttingType_0 = transitType;
-		double num2 = ((bevelCuttingType_0 == BevelCuttingType.Top) ? ibevel_0.TopAngle : ibevel_0.BottomAngle);
+		double num2 = (bevelCuttingType_0 == BevelCuttingType.Top) ? ibevel_0.TopAngle : ibevel_0.BottomAngle;
 		string result = string_0;
 		if (ibevel_0 != null && num2 != 0.0)
 		{
 			double num3 = double_1;
 			double num4 = num2;
-			string text3 = ((num3 >= 0.0) ? ("+" + num3) : num3.ToString());
-			string text4 = ((num4 >= 0.0) ? ("+" + num4) : num4.ToString());
+			string text3 = (num3 >= 0.0) ? ("+" + num3) : num3.ToString();
+			string text4 = (num4 >= 0.0) ? ("+" + num4) : num4.ToString();
 			result = "#" + text3 + text4.ToString();
 		}
 		return result;

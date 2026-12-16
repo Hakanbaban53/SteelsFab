@@ -1001,12 +1001,11 @@ public class CommonCutLeadPatternSelectionHelper
 	private static List<Class780> smethod_21(List<IDrawObject> list_6, UnitPoint unitPoint_1, IDrawObject idrawObject_1 = null)
 	{
 		List<Class780> list = new List<Class780>();
-		Class780 @class = null;
 		foreach (IDrawObject item in list_6)
 		{
 			if (idrawObject_1 == null || !(item.Id == idrawObject_1.Id))
 			{
-				@class = smethod_22(unitPoint_1, item);
+				Class780 @class = smethod_22(unitPoint_1, item);
 				if (@class != null)
 				{
 					list.Add(@class);

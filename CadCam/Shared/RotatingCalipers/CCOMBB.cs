@@ -100,8 +100,7 @@ public class CCOMBB
 						num7++;
 						continue;
 					}
-					num6 = -1;
-					int num9 = -1;
+
 					break;
 				}
 				switch (num6)

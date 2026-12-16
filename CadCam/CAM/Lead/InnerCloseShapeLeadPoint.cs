@@ -37,7 +37,7 @@ public class InnerCloseShapeLeadPoint : CloseShapeLeadPoint
 		IsOuterLead = false;
 		bool useManualLeadInLeadOutSettings = newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings;
 		bool flag = false;
-		newLeadPointInput_0.IsValid = ((!useManualLeadInLeadOutSettings) ? LeadStrategyHelper.GetInnerCloseShapeLeadPoint(newLeadPointInput_0.BevelType, this, nestedShapes, newLeadPointInput_0.Configuration, newLeadPointInput_0.WarnIntersectionAction, isAllowedToValidate, newLeadPointInput_0.CanUseAlternativeLeadSettings, bool_) : ManualLeadStrategyHelper.GetInnerCloseShapeLeadPoint(this, nestedShapes, isAllowedToValidate, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction, bool_));
+		newLeadPointInput_0.IsValid = (!useManualLeadInLeadOutSettings) ? LeadStrategyHelper.GetInnerCloseShapeLeadPoint(newLeadPointInput_0.BevelType, this, nestedShapes, newLeadPointInput_0.Configuration, newLeadPointInput_0.WarnIntersectionAction, isAllowedToValidate, newLeadPointInput_0.CanUseAlternativeLeadSettings, bool_) : ManualLeadStrategyHelper.GetInnerCloseShapeLeadPoint(this, nestedShapes, isAllowedToValidate, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction, bool_);
 		newLeadPointInput_0.IsAllowedToValidate = isAllowedToValidate;
 		if ((!newLeadPointInput_0.IsValid) ?? false)
 		{
@@ -59,7 +59,7 @@ public class InnerCloseShapeLeadPoint : CloseShapeLeadPoint
 		bool flag = false;
 		if (!bool_0)
 		{
-			flag = ((!useManualLeadInLeadOutSettings) ? LeadStrategyHelper.GetInnerCloseShapeLeadPoint(updateLeadPointInput_0.BevelType, this, nestedShapes, updateLeadPointInput_0.Configuration, updateLeadPointInput_0.WarnIntersectionAction, isAllowedToValidate, bool_1: false) : ManualLeadStrategyHelper.GetInnerCloseShapeLeadPoint(this, nestedShapes, isAllowedToValidate, bool_1: false, updateLeadPointInput_0.WarnIntersectionAction));
+			flag = (!useManualLeadInLeadOutSettings) ? LeadStrategyHelper.GetInnerCloseShapeLeadPoint(updateLeadPointInput_0.BevelType, this, nestedShapes, updateLeadPointInput_0.Configuration, updateLeadPointInput_0.WarnIntersectionAction, isAllowedToValidate, bool_1: false) : ManualLeadStrategyHelper.GetInnerCloseShapeLeadPoint(this, nestedShapes, isAllowedToValidate, bool_1: false, updateLeadPointInput_0.WarnIntersectionAction);
 		}
 		else
 		{
@@ -240,7 +240,7 @@ public class InnerCloseShapeLeadPoint : CloseShapeLeadPoint
 			return;
 		}
 		int int_ = toolPath.IndexOf(this);
-		InnerCloseShapeLeadPoint innerCloseShapeLeadPoint = (Clone() as LeadPoint) as InnerCloseShapeLeadPoint;
+		InnerCloseShapeLeadPoint innerCloseShapeLeadPoint = Clone() as LeadPoint as InnerCloseShapeLeadPoint;
 		if (DeleteLeadInLeadOutHelper.DeleteLeadOut(innerCloseShapeLeadPoint))
 		{
 			LeadHelper.smethod_91(camCanvas, toolPath, this, innerCloseShapeLeadPoint, int_);

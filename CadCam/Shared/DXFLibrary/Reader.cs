@@ -585,7 +585,7 @@ public partial class Reader
 
 	public void GetPointsFromComment(string string_1, out PointF pointF_0, out PointF pointF_1, out PointF pointF_2)
 	{
-		pointF_0 = (pointF_1 = (pointF_2 = PointF.Empty));
+		pointF_0 = pointF_1 = pointF_2 = PointF.Empty;
 		if (string.IsNullOrEmpty(string_1))
 		{
 			return;

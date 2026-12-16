@@ -133,7 +133,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 		double_8 = wPFCamCanvas.ConfigurationSettings.HorizontalScanDistance;
 		double_9 = wPFCamCanvas.ConfigurationSettings.VerticalScanDistance;
 		rectangleF_0 = new RectangleF(0.0, 0.0, double_1, double_0);
-		int_1 = ((wPFCamCanvas.ConfigurationSettings.ShapesDisplayCount == 0) ? 1 : wPFCamCanvas.ConfigurationSettings.ShapesDisplayCount);
+		int_1 = (wPFCamCanvas.ConfigurationSettings.ShapesDisplayCount == 0) ? 1 : wPFCamCanvas.ConfigurationSettings.ShapesDisplayCount;
 		IDrawObject.BoundingRectCount = 0;
 		CanvasRectangle = wPFCamCanvas.CanvasRect;
 		Dictionary<string, List<CAMShapeTool>> dictionary = new Dictionary<string, List<CAMShapeTool>>();
@@ -662,7 +662,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 		double_8 = wPFCamCanvas.ConfigurationSettings.HorizontalScanDistance;
 		double_9 = wPFCamCanvas.ConfigurationSettings.VerticalScanDistance;
 		rectangleF_0 = new RectangleF(0.0, 0.0, double_1, double_0);
-		int_1 = ((wPFCamCanvas.ConfigurationSettings.ShapesDisplayCount == 0) ? 1 : wPFCamCanvas.ConfigurationSettings.ShapesDisplayCount);
+		int_1 = (wPFCamCanvas.ConfigurationSettings.ShapesDisplayCount == 0) ? 1 : wPFCamCanvas.ConfigurationSettings.ShapesDisplayCount;
 		IDrawObject.BoundingRectCount = 0;
 		CanvasRectangle = wPFCamCanvas.CanvasRect;
 		Dictionary<string, List<CAMShapeTool>> dictionary = new Dictionary<string, List<CAMShapeTool>>();
@@ -1317,8 +1317,8 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 			{
 				return false;
 			}
-			num = ((camshapeTool_1.ShapeIndex != -1) ? camshapeTool_1.ShapeIndex : num);
-			num2 = ((camshapeTool_1.HoleIndex != -1) ? camshapeTool_1.HoleIndex : num2);
+			num = (camshapeTool_1.ShapeIndex != -1) ? camshapeTool_1.ShapeIndex : num;
+			num2 = (camshapeTool_1.HoleIndex != -1) ? camshapeTool_1.HoleIndex : num2;
 		}
 		for (int i = num; i < ilist_0.Count; i++)
 		{
@@ -1430,7 +1430,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 				}
 				while (polygonCollisionResult.IntersectionResult != CommonEnums.eIntersectionResult.IsInSide)
 				{
-					double double_15 = (isCircle ? double_9 : ((double)polygonCollisionResult.MinimumTranslationVector.Y));
+					double double_15 = isCircle ? double_9 : ((double)polygonCollisionResult.MinimumTranslationVector.Y);
 					smethod_3(camshapeTool_0, double_15, double_9);
 					if (!NestingHelper.IsShapeInsideCanvas(ref boundingBox, camshapeTool_0))
 					{
@@ -1495,7 +1495,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 				}
 				while (polygonCollisionResult.IntersectionResult != CommonEnums.eIntersectionResult.IsInSide)
 				{
-					double double_ = (isCircle ? double_9 : ((double)polygonCollisionResult.MinimumTranslationVector.Y));
+					double double_ = isCircle ? double_9 : ((double)polygonCollisionResult.MinimumTranslationVector.Y);
 					smethod_3(camshapeTool_0, double_, double_9);
 					if (!NestingHelper.IsShapeInsideCanvas(ref boundingBox, camshapeTool_0))
 					{
@@ -1560,7 +1560,7 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 				}
 				while (polygonCollisionResult.IntersectionResult != CommonEnums.eIntersectionResult.IsInSide)
 				{
-					double double_ = (isCircle ? double_9 : ((double)polygonCollisionResult.MinimumTranslationVector.Y));
+					double double_ = isCircle ? double_9 : ((double)polygonCollisionResult.MinimumTranslationVector.Y);
 					smethod_3(camshapeTool_0, double_, double_9);
 					if (!NestingHelper.IsShapeInsideSheet(ref currentLocation, camshapeTool_0))
 					{

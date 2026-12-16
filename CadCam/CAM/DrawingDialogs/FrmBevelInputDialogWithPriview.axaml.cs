@@ -242,7 +242,7 @@ public partial class FrmBevelInputDialogWithPriview : Window
 				_ = $"{configurationSettings.SheetHeight} {CommonEnums.eMeasurementUnit.MM}";
 				txtSheetSize.Text = $"{configurationSettings.SheetWidth} {configurationSettings.MeasurementUnit.ToString()} X {configurationSettings.SheetHeight} {configurationSettings.MeasurementUnit.ToString() + Environment.NewLine}({empty} X {empty2})";
 				string empty3 = string.Empty;
-				empty3 = ((configurationSettings.MeasurementUnit != CommonEnums.eMeasurementUnit.MM) ? $"{ConfigMeasurementUnitConverter.InchToMm(num)} {CommonEnums.eMeasurementUnit.MM}" : $"{ConfigMeasurementUnitConverter.MmToInch(num)} {CommonEnums.eMeasurementUnit.INCH}");
+				empty3 = (configurationSettings.MeasurementUnit != CommonEnums.eMeasurementUnit.MM) ? $"{ConfigMeasurementUnitConverter.InchToMm(num)} {CommonEnums.eMeasurementUnit.MM}" : $"{ConfigMeasurementUnitConverter.MmToInch(num)} {CommonEnums.eMeasurementUnit.INCH}";
 				txtSheetThicness.Text = $"{num} {configurationSettings.MeasurementUnit} ({empty3})";
 			}
 			method_10();
@@ -385,8 +385,7 @@ public partial class FrmBevelInputDialogWithPriview : Window
 
 	private bool method_2(string string_0)
 	{
-		double result = -1.0;
-		return double.TryParse(string_0, out result);
+		return double.TryParse(string_0, out _);
 	}
 
 	private void method_3(CommonCanvas wpfcommonCanvas_1, BevelOffsetInput bevelOffsetInput_1, double double_6, BevelCuttingSequence bevelCuttingSequence_0)
@@ -434,11 +433,11 @@ public partial class FrmBevelInputDialogWithPriview : Window
 		IsInputTaken = true;
 		if (BevelOffsetInput != null)
 		{
-			BevelOffsetInput.TopAngle = (string.IsNullOrEmpty(txtTopAngle.Text?.Trim()) ? 0.0 : txtTopAngle.Text.ConvertToDoubleSafe());
-			BevelOffsetInput.TopHeight = (string.IsNullOrEmpty(txtTopHeight.Text?.Trim()) ? 0.0 : txtTopHeight.Text.ConvertToDoubleSafe());
-			BevelOffsetInput.SideHeight = (string.IsNullOrEmpty(txtSideHeight.Text?.Trim()) ? 0.0 : txtSideHeight.Text.ConvertToDoubleSafe());
-			BevelOffsetInput.BottomAngle = (string.IsNullOrEmpty(txtBottomAngle.Text?.Trim()) ? 0.0 : txtBottomAngle.Text.ConvertToDoubleSafe());
-			BevelOffsetInput.BottomHeight = (string.IsNullOrEmpty(txtBottomHeight.Text?.Trim()) ? 0.0 : txtBottomHeight.Text.ConvertToDoubleSafe());
+			BevelOffsetInput.TopAngle = string.IsNullOrEmpty(txtTopAngle.Text?.Trim()) ? 0.0 : txtTopAngle.Text.ConvertToDoubleSafe();
+			BevelOffsetInput.TopHeight = string.IsNullOrEmpty(txtTopHeight.Text?.Trim()) ? 0.0 : txtTopHeight.Text.ConvertToDoubleSafe();
+			BevelOffsetInput.SideHeight = string.IsNullOrEmpty(txtSideHeight.Text?.Trim()) ? 0.0 : txtSideHeight.Text.ConvertToDoubleSafe();
+			BevelOffsetInput.BottomAngle = string.IsNullOrEmpty(txtBottomAngle.Text?.Trim()) ? 0.0 : txtBottomAngle.Text.ConvertToDoubleSafe();
+			BevelOffsetInput.BottomHeight = string.IsNullOrEmpty(txtBottomHeight.Text?.Trim()) ? 0.0 : txtBottomHeight.Text.ConvertToDoubleSafe();
 			BevelOffsetInput.Mode = ddlMode.SelectedIndex;
 		}
 		ucBevelCuttingSequence.SaveBevelCuttingSequesnce();

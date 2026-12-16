@@ -103,9 +103,9 @@ public class HorizontalDimensionTool : DimensionToolV7
 			return null;
 		}
 		HorizontalDimensionParameter horizontalDimensionParameter = DimensionParameter as HorizontalDimensionParameter;
-		UnitPoint empty = UnitPoint.Empty;
-		UnitPoint empty2 = UnitPoint.Empty;
-		UnitPoint empty3 = UnitPoint.Empty;
+		UnitPoint empty;
+		UnitPoint empty2;
+		UnitPoint empty3;
 		if (DimensionParameter.DimensionOwnerType != CommonEnums.DimensionOwnerType.NoOwner && DimensionParameter.DimensionOwnerType != CommonEnums.DimensionOwnerType.SingleOwner)
 		{
 			DimensionOwnerDetail dimensionOwnerDetail = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();

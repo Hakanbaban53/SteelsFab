@@ -511,7 +511,7 @@ public class RoundCornerCommand : BaseCommand
 		if ((startPoint.IsEqual(startPoint2) || startPoint.IsEqual(endPoint2)) && (endPoint.IsEqual(startPoint2) || endPoint.IsEqual(endPoint2)))
 		{
 			UnitPoint firstLinePoint = CommandParam.FirstLinePoint;
-			result = ((!(PointHelper.Distance(startPoint, firstLinePoint) < PointHelper.Distance(endPoint, firstLinePoint))) ? endPoint : startPoint);
+			result = (!(PointHelper.Distance(startPoint, firstLinePoint) < PointHelper.Distance(endPoint, firstLinePoint))) ? endPoint : startPoint;
 		}
 		return result;
 	}
