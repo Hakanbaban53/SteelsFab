@@ -15,6 +15,7 @@ Steel's CAM is a desktop application for CAD drawing, CAM nesting and toolpaths,
 - Remove superseded WPF screens, code, assets, and dependencies after their Avalonia replacements are verified. The completed migration must build and run through Avalonia on Windows, Linux, and macOS.
 - Put user-visible strings in the existing localization resources. Reuse shared colors and icons. Keep inputs and actions reachable at the minimum supported window size.
 - Use a stable package version. If a newer version removes a required API, document the specific API and the compatible version. Test package upgrades against the features and files that use them.
+- In changed C# files, remove unused `using` directives (`IDE0005`) and simplify qualified names (`IDE0002`) when they still resolve to the same symbols. Check affected target frameworks and conditional compilation branches. To apply these fixes in bulk, use `dotnet format style SteelsCAM.sln --diagnostics IDE0002 IDE0005 --severity hidden --include <changed-files>` and inspect the diff.
 - Inspect the diff before handing off. Keep unrelated refactors, formatting changes, generated files, and binaries out of the change.
 
 ## Running the application
