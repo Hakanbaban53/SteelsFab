@@ -53,7 +53,7 @@ public static class ApplicationPaths
     public static string TempSheetStocksDirectory(string name) => CreateProfileDirectory(TempName, name);
     public static string CreateProfileDataDirectory() => Directory.CreateDirectory(ProfileDataDirectory).FullName;
     public static string CreateLogsDirectory() => Directory.CreateDirectory(LogsDirectory).FullName;
-    public static string DefaultOutputDirectory(string name) => Path.Combine(InstallationDirectory, TempName, name);
+    public static string DefaultOutputDirectory(string name) => Path.Combine(ProfileRoot, TempName, name);
 
     private static string InstancesRoot => Path.Combine(ProfileRoot, "BaseRoot");
     public static string MultiSheetDirectory => CreateInstanceDirectory("MultiSheet");

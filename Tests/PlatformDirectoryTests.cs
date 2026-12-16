@@ -6,6 +6,16 @@ namespace SteelsCAM.Tests;
 
 public sealed class PlatformDirectoryTests
 {
+    [Theory]
+    [InlineData("DXF")]
+    [InlineData("GCode")]
+    [InlineData("ESSI")]
+    public void DefaultExportDirectoryUsesTheUserProfile(string format)
+    {
+        Assert.Equal(Path.Combine(ApplicationPaths.ProfileRoot, "Temp", format),
+            ApplicationPaths.DefaultOutputDirectory(format));
+    }
+
     [Fact]
     public void OutputDirectoryCreatesAnExplicitPathAndFallsBackWhenItCannotUseThePath()
     {

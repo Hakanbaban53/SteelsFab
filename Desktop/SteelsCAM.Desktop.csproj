@@ -24,7 +24,6 @@
   </PropertyGroup>
   <ItemGroup>
     <RuntimeAsset Include="$(RuntimeAssetsDir)Images\**" Dest="Images\" />
-    <RuntimeAsset Include="$(RuntimeAssetsDir)Fonts\**" Dest="Fonts\" />
     <RuntimeAsset Include="$(RuntimeAssetsDir)Media\**" Dest="Media\" />
     <RuntimeAsset Include="$(RuntimeAssetsDir)Help\**" Dest="Help\" />
     <RuntimeAsset Include="$(RuntimeAssetsDir)StandardParts\**" Dest="StandardParts\" />
