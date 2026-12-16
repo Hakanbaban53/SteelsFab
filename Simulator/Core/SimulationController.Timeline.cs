@@ -30,6 +30,7 @@ public partial class SimulationController
 		motionSteps = schedule.MotionSteps;
 		jobDuration = schedule.Duration;
 		playbackClock.Duration = jobDuration;
+		audioMixer.SetTimeline(schedule.Steps);
 	}
 
 	private TimelineStep StepAt(TimeSpan time) =>
@@ -52,8 +53,7 @@ public partial class SimulationController
 			if (CurrentProcess != step.Phase)
 			{
 				CurrentProcess = step.Phase;
-				phaseStart = step.Start;
-				UpdateProcessFeedback(time);
+				SynchronizeProcessEffects();
 			}
 		}
 

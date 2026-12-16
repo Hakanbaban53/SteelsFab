@@ -47,18 +47,6 @@ public partial class SimulationController
 
 	private readonly Avalonia.Threading.DispatcherTimer sceneTimer = new() { Interval = TimeSpan.FromSeconds(1.0 / 60) };
 
-	private readonly SimulationAudioTrack audioPlayer_0 = new(
-		configuration_0.IsLaserMachine ? SimulationSoundBank.Voice.Laser : SimulationSoundBank.Voice.Plasma, .39);
-
-	private readonly SimulationAudioTrack audioPlayer_1 = new(
-		configuration_0.IsLaserMachine ? SimulationSoundBank.Voice.LaserPierce : SimulationSoundBank.Voice.PlasmaPierce, .42, loop: false);
-
-	private readonly SimulationAudioTrack traverseAudio = new(SimulationSoundBank.Voice.Traverse, .12);
-	private readonly SimulationAudioTrack gasAudio = new(SimulationSoundBank.Voice.Gas, .31);
-	private readonly SimulationAudioTrack ignitionAudio = configuration_0.IsLaserMachine ? null :
-		new SimulationAudioTrack(SimulationSoundBank.Voice.PlasmaIgnition, .32, loop: false);
-
-	private readonly SimulationAudioTrack[] audioTracks;
 	private readonly SimulationAudioMixer audioMixer;
 
 	private UnitPoint unitPoint_0;
@@ -225,8 +213,7 @@ public partial class SimulationController
 
 	public SimulationController()
 	{
-		audioTracks = new[] { audioPlayer_0, audioPlayer_1, traverseAudio, gasAudio, ignitionAudio };
-		audioMixer = new SimulationAudioMixer(audioTracks);
+		audioMixer = new SimulationAudioMixer(playbackClock);
 		DialogHelper.ApplyLocalizedResources(Window, "standalonesimulation");
 		InitializePlaybackControls();
 		InitializeInspector();
@@ -384,7 +371,7 @@ public partial class SimulationController
 		class59_0.Double_2 = double_13;
 		Configuration configuration = configuration_0;
 		playbackControls.btnMute.IsChecked = preferences.IsMute;
-		method_88();
+		UpdateAudioVolume();
 		if (essiHeaderDetail_0 != null)
 		{
 			simulationHeader.txtMetarialType.Text = string.IsNullOrWhiteSpace(essiHeaderDetail_0.MaterialName) ? "—" : essiHeaderDetail_0.MaterialName;
@@ -592,23 +579,9 @@ public partial class SimulationController
 		inspector.txtCurrentCuttingSpeed.Text = previewCuttingSpeed.ToString();
 	}
 
-	private void UpdatePlaybackSpeed()
-	{
-		playbackClock.SetSpeed(PlaybackSpeed);
-		SynchronizeAudio();
-	}
+	private void UpdatePlaybackSpeed() => playbackClock.SetSpeed(PlaybackSpeed);
 
-	private void method_88()
-	{
-		foreach (var track in audioTracks)
-			if (track != null)
-				track.Volume = method_89();
-	}
-
-	private double method_89()
-	{
-		return inspector.sliderVolume.Value / 100.0;
-	}
+	private void UpdateAudioVolume() => audioMixer.Volume = inspector.sliderVolume.Value / 100.0;
 
 	private void btnChangeTorchRotation_Click()
 	{

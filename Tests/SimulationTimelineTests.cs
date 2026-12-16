@@ -1,5 +1,4 @@
 using System;
-using System.Buffers.Binary;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -70,65 +69,106 @@ public sealed class SimulationTimelineTests
         [ProtoMember(101)] public string UnrelatedSetting { get; set; }
     }
 
-    [Fact]
-    public void SimulationAudioKeepsItsCueRateAndStopsImmediatelyWhenMuted()
-    {
-        var voice = SimulationSoundBank.Voice.PlasmaPierce;
-        var samples = SimulationSoundBank.Create(voice);
-        var track = new SimulationAudioTrack(voice, 0.5, loop: false) { Volume = 0.5 };
-        var mixed = new float[4];
-        var cue = TimeSpan.FromMilliseconds(100);
-        int start = SimulationSoundBank.SampleRate / 10;
-
-        track.SetPlaying(true, position: cue, speed: 2);
-        track.Mix(mixed);
-        Assert.Equal(samples[start] * 0.25f, mixed[0]);
-        Assert.Equal(samples[start + 2] * 0.25f, mixed[1]);
-
-        track.SetPlaying(false, immediate: true);
-        Array.Clear(mixed);
-        track.Mix(mixed);
-        Assert.False(track.IsRequested);
-        Assert.All(mixed, sample => Assert.Equal(0f, sample));
-    }
-
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void PierceAudioBeginsWithTheRecordedImpact(bool laser)
+    public void JobAudioUsesOnlyPierceAndCutForBothMachineTimelines(bool laser)
     {
-        var voice = laser ? SimulationSoundBank.Voice.LaserPierce : SimulationSoundBank.Voice.PlasmaPierce;
-        using var resource = typeof(SimulationSoundBank).Assembly.GetManifestResourceStream("SteelsCAM.Simulator.PierceImpact.pcm");
-        int onsetSamples = SimulationSoundBank.SampleRate / 5;
-        var recording = new byte[onsetSamples * sizeof(short)];
-        resource.ReadExactly(recording);
-        short[] samples = SimulationSoundBank.Create(voice);
-        double recordingEnergy = 0;
-        double sharedEnergy = 0;
-        for (int i = 0; i < onsetSamples; i++)
+        string file = Fixture("standard-reference.mpg");
+        var document = new SimulationDocument(file, File.ReadAllText(file));
+        var parameters = new PlaybackParameters(3000, 15000, 6350, laser, .1, 3, 12,
+            TimeSpan.FromMilliseconds(100), TimeSpan.FromMilliseconds(100));
+        var schedule = document.BuildTimeline(parameters);
+        var cues = SimulationAudioCue.FromTimeline(schedule.Steps);
+
+        Assert.Equal(schedule.Steps.Count(step => step.Phase == PlaybackSound.Piercing),
+            cues.Count(cue => cue.Phase == PlaybackSound.Piercing));
+        Assert.All(cues, cue => Assert.True(cue.Phase is PlaybackSound.Piercing or PlaybackSound.Cutting));
+        foreach (var step in schedule.Steps)
         {
-            double recorded = BinaryPrimitives.ReadInt16LittleEndian(recording.AsSpan(i * sizeof(short)));
-            recordingEnergy += recorded * recorded;
-            sharedEnergy += recorded * samples[i];
+            bool sound = step.Phase is PlaybackSound.Piercing or PlaybackSound.Cutting;
+            Assert.Equal(sound, cues.Any(cue => cue.Start <= step.Start && cue.End >= step.End && cue.Phase == step.Phase));
+            if (!sound)
+                Assert.DoesNotContain(cues, cue => cue.Start < step.End && cue.End > step.Start);
         }
-        Assert.True(recordingEnergy > 0);
-        Assert.True(sharedEnergy / recordingEnergy > .25);
     }
 
     [Fact]
-    public void SimulationLoopFadesOutAndStopsAfterItsRamp()
+    public void PierceStartsPromptlyAtNormalAndFastPlaybackWithoutChangingPitch()
     {
-        var track = new SimulationAudioTrack(SimulationSoundBank.Voice.Gas, 1);
-        var mixed = new float[SimulationSoundBank.SampleRate / 10];
-        track.SetPlaying(true);
-        track.Mix(mixed);
-        Assert.Contains(mixed, sample => sample != 0);
+        var cue = new SimulationAudioCue(PlaybackSound.Piercing, TimeSpan.Zero, TimeSpan.FromMilliseconds(100));
+        var normal = new short[SimulationSoundBank.SampleRate / 50];
+        var fast = new short[normal.Length];
+        new SimulationAudioRenderer().Render(normal, [cue], TimeSpan.Zero, 1, 1);
+        new SimulationAudioRenderer().Render(fast, [cue], TimeSpan.Zero, 4, 1);
 
-        track.SetPlaying(false);
-        Array.Clear(mixed);
-        track.Mix(mixed);
-        Assert.Contains(mixed[..100], sample => sample != 0);
-        Assert.All(mixed[(SimulationSoundBank.SampleRate * 52 / 1000 + 1)..], sample => Assert.Equal(0f, sample));
+        Assert.Equal(normal, fast);
+        Assert.True(normal.Max(sample => Math.Abs((int)sample)) > short.MaxValue / 2);
+    }
+
+    [Fact]
+    public void AudioKeepsAdjacentCutMotionsContinuousAndLeavesGapBeforeNextPierce()
+    {
+        var steps = new[]
+        {
+            Step(PlaybackSound.Cutting, 0, 100),
+            Step(PlaybackSound.Cutting, 100, 200),
+            Step(PlaybackSound.Postflow, 200, 230),
+            Step(PlaybackSound.Traverse, 230, 260),
+            Step(PlaybackSound.Piercing, 260, 310)
+        };
+        var cues = SimulationAudioCue.FromTimeline(steps);
+        Assert.Equal(2, cues.Length);
+        Assert.Equal(steps[1].End, cues[0].End);
+
+        int samplesPerMs = SimulationSoundBank.SampleRate / 1000;
+        var rendered = new short[320 * samplesPerMs];
+        new SimulationAudioRenderer().Render(rendered, cues, TimeSpan.Zero, 1, 1);
+        int join = 100 * samplesPerMs;
+        double gain = 1.12 + .52 * (1 - .2 / .35);
+        Assert.InRange(Math.Abs(rendered[join] - SimulationSoundBank.Cut[join] * gain), 0, 1);
+        Assert.All(rendered[(201 * samplesPerMs)..(260 * samplesPerMs)], sample => Assert.Equal(0, sample));
+        Assert.Contains(rendered[(260 * samplesPerMs)..(280 * samplesPerMs)], sample => Math.Abs((int)sample) > 16000);
+        Assert.All(rendered[(311 * samplesPerMs)..], sample => Assert.Equal(0, sample));
+
+        static TimelineStep Step(PlaybackSound phase, int start, int end) => new()
+        {
+            Phase = phase, Start = TimeSpan.FromMilliseconds(start), End = TimeSpan.FromMilliseconds(end)
+        };
+    }
+
+    [Fact]
+    public void SmallHoleAtFourTimesSpeedHasAnAudibleCutWithoutExtendingTheCue()
+    {
+        var shortCut = new SimulationAudioCue(PlaybackSound.Cutting, TimeSpan.Zero, TimeSpan.FromMilliseconds(314.5));
+        var longCut = shortCut with { End = TimeSpan.FromSeconds(2) };
+        int samplesPerMs = SimulationSoundBank.SampleRate / 1000;
+        var brief = new short[100 * samplesPerMs];
+        var sustained = new short[brief.Length];
+        new SimulationAudioRenderer().Render(brief, [shortCut], TimeSpan.Zero, 4, 1);
+        new SimulationAudioRenderer().Render(sustained, [longCut], TimeSpan.Zero, 4, 1);
+
+        double briefRms = Rms(brief[(8 * samplesPerMs)..(50 * samplesPerMs)]);
+        double sustainedRms = Rms(sustained[(8 * samplesPerMs)..(50 * samplesPerMs)]);
+        Assert.True(briefRms > sustainedRms * 1.25);
+        Assert.Contains(brief[..(6 * samplesPerMs)], sample => Math.Abs((int)sample) > 1000);
+        Assert.All(brief[(79 * samplesPerMs)..], sample => Assert.Equal(0, sample));
+
+        static double Rms(short[] samples) => Math.Sqrt(samples.Average(sample => (double)sample * sample));
+    }
+
+    [Fact]
+    public void ResumingLateInPierceDoesNotRepeatTheStrike()
+    {
+        var cue = new SimulationAudioCue(PlaybackSound.Piercing, TimeSpan.Zero, TimeSpan.FromSeconds(1));
+        var renderer = new SimulationAudioRenderer();
+        var samples = new short[SimulationSoundBank.SampleRate / 100];
+        renderer.Render(samples, [cue], TimeSpan.Zero, 1, 1);
+        Assert.Contains(samples, sample => sample != 0);
+
+        renderer.Reset();
+        renderer.Render(samples, [cue], TimeSpan.FromMilliseconds(500), 1, 1);
+        Assert.All(samples, sample => Assert.Equal(0, sample));
     }
 
     [Fact]

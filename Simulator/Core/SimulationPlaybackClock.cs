@@ -4,34 +4,60 @@ namespace SteelsCAM.Simulator;
 
 internal sealed class SimulationPlaybackClock(TimeProvider timeProvider)
 {
+	private readonly object gate = new();
 	private TimeSpan position;
 	private long? started;
 	private double speed = 1;
-	internal TimeSpan Duration { get; set; } = TimeSpan.MaxValue;
+	private TimeSpan duration = TimeSpan.MaxValue;
 
-	internal TimeSpan Position => PositionAt(timeProvider.GetTimestamp());
+	internal TimeSpan Duration
+	{
+		get { lock (gate) return duration; }
+		set { lock (gate) duration = value; }
+	}
+
+	internal TimeSpan Position => Snapshot().Position;
+
+	internal (TimeSpan Position, double Speed, bool Running) Snapshot()
+	{
+		lock (gate)
+			return (PositionAt(timeProvider.GetTimestamp()), speed, started.HasValue);
+	}
 
 	internal void Pause()
 	{
-		position = Position;
-		started = null;
+		lock (gate)
+		{
+			position = PositionAt(timeProvider.GetTimestamp());
+			started = null;
+		}
 	}
 
-	internal void Resume() => started ??= timeProvider.GetTimestamp();
+	internal void Resume()
+	{
+		lock (gate)
+			started ??= timeProvider.GetTimestamp();
+	}
 
 	internal void Seek(TimeSpan time)
 	{
-		position = time;
-		started = null;
+		lock (gate)
+		{
+			position = time;
+			started = null;
+		}
 	}
 
 	internal void SetSpeed(double multiplier)
 	{
-		long now = timeProvider.GetTimestamp();
-		position = PositionAt(now);
-		if (started.HasValue)
-			started = now;
-		speed = multiplier;
+		lock (gate)
+		{
+			long now = timeProvider.GetTimestamp();
+			position = PositionAt(now);
+			if (started.HasValue)
+				started = now;
+			speed = multiplier;
+		}
 	}
 
 	private TimeSpan PositionAt(long now)
@@ -42,6 +68,6 @@ internal sealed class SimulationPlaybackClock(TimeProvider timeProvider)
 		if (ticks == 0)
 			return position;
 		double elapsedTicks = ticks * speed;
-		return elapsedTicks >= (Duration - position).Ticks ? Duration : position + TimeSpan.FromTicks((long)elapsedTicks);
+		return elapsedTicks >= (duration - position).Ticks ? duration : position + TimeSpan.FromTicks((long)elapsedTicks);
 	}
 }

@@ -18,7 +18,6 @@ public partial class SimulationController
 
 	private int PlaybackLine { get; set; }
 	private PlaybackSound CurrentProcess { get; set; }
-	private TimeSpan phaseStart;
 	private UnitPoint[][][] tracePoints;
 	private StreamGeometry[][] torchPaths;
 	private TraceMesh[][] finishedContours;
@@ -30,26 +29,8 @@ public partial class SimulationController
 
 	private readonly record struct TraceMesh(SceneMesh Mesh, CommonEnums.eOperationMode? Operation);
 
-	private void UpdateProcessFeedback(TimeSpan time)
-	{
-		SynchronizeAudio(time);
-		SynchronizeProcessEffects();
-	}
-
-	private void SynchronizeAudio(TimeSpan? time = null)
-	{
-		bool silent = playbackState != PlaybackState.Playing || playbackControls.btnMute.IsChecked == true;
-		var sound = silent ? PlaybackSound.Silent : CurrentProcess;
-		var position = (time ?? CurrentPlaybackTime) - phaseStart;
-		double speed = PlaybackSpeed;
-		audioPlayer_0.SetPlaying(sound == PlaybackSound.Cutting, silent);
-		audioPlayer_1.SetPlaying(sound == PlaybackSound.Piercing, silent, position, speed);
-		traverseAudio.SetPlaying(sound == PlaybackSound.Traverse, silent);
-		gasAudio.SetPlaying(sound is PlaybackSound.Preflow or PlaybackSound.Ignition or PlaybackSound.Piercing
-			or PlaybackSound.Settling or PlaybackSound.Cutting or PlaybackSound.Postflow, silent);
-		ignitionAudio?.SetPlaying(sound == PlaybackSound.Ignition, silent, position, speed);
-		audioMixer.StartIfNeeded();
-	}
+	private void SynchronizeAudio() =>
+		audioMixer.SetPlaying(playbackState == PlaybackState.Playing && playbackControls.btnMute.IsChecked != true);
 
 	private void SetPlaybackState(PlaybackState state)
 	{
@@ -61,7 +42,8 @@ public partial class SimulationController
 			PlaybackState.Paused => "Resume",
 			_ => "Play"
 		}];
-		UpdateProcessFeedback(CurrentPlaybackTime);
+		SynchronizeAudio();
+		SynchronizeProcessEffects();
 	}
 
 	private void PausePlayback()

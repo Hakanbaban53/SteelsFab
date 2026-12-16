@@ -101,7 +101,7 @@ public partial class SimulationController
 			}
 		};
 		inspector.txtCurrentCuttingSpeed.LostFocus += (_, _) => ApplyPreviewCuttingSpeed();
-		inspector.sliderVolume.ValueChanged += (_, _) => method_88();
+		inspector.sliderVolume.ValueChanged += (_, _) => UpdateAudioVolume();
 		inspector.btnApplyKerf.Click += (_, _) => btnApplyKerf_Click();
 		inspector.btnChangeTorchRotation.Click += (_, _) => btnChangeTorchRotation_Click();
 	}
