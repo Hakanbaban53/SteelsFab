@@ -9,46 +9,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class ShapesMatrixEntry
 {
-	[CompilerGenerated]
-	private sealed class Class1915
-	{
-		public ShapesMatrixEntry shapesMatrixEntry_0;
-
-		public List<string> list_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return !list_0.Contains(idrawObject_0.Id);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1916
-	{
-		public string string_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id.Equals(string_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1917
-	{
-		public string string_0;
-
-		public bool method_0(Edge edge_0)
-		{
-			return edge_0.DrawObject.Id.Equals(string_0);
-		}
-
-		public bool method_1(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id.Equals(string_0);
-		}
-	}
-
 	public List<Edge> AllEdges;
 
 	[CompilerGenerated]
@@ -77,15 +37,6 @@ public class ShapesMatrixEntry
 
 	[CompilerGenerated]
 	private List<IDrawObject> list_2;
-
-	[CompilerGenerated]
-	private static Func<Edge, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<Edge, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, Edge> func_2;
 
 	public string Id
 	{
@@ -277,16 +228,4 @@ public class ShapesMatrixEntry
 			CommonDrawObjs.Add(item);
 		}
 	}
-
-	[CompilerGenerated]
-	private bool method_0(IDrawObject idrawObject_0)
-	{
-		return !ReflectedLineIds.Contains(idrawObject_0.Id);
 	}
-
-	[CompilerGenerated]
-	private bool method_1(IDrawObject idrawObject_0)
-	{
-		return !IntesectedEdgesIds.Contains(idrawObject_0.Id);
-	}
-}

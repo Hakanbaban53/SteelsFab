@@ -9,8 +9,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs;
 
 public partial class UcCirclePropertyInputControl : UcDrawingPropertyInputControlBase
 {
-	private bool bool_0;
-
 	public UcCirclePropertyInputControl() : this(new CircleParameter(new UnitPoint(0, 0), 1))
 	{
 	}

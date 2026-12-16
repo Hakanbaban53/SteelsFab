@@ -17,70 +17,6 @@ public class CorrectContourCommand : BaseCommand
 
 	public delegate void DelAssignContourNodes(int int_0, int int_1);
 
-	[CompilerGenerated]
-	private sealed class Class2042
-	{
-		public IDrawObject idrawObject_0;
-
-		public void method_0(IDrawObject idrawObject_1)
-		{
-			idrawObject_1.OperationMode.Mode = idrawObject_0.OperationMode.Mode;
-			idrawObject_1.IsSelected = false;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2043
-	{
-		public int int_0;
-
-		public CorrectContourCommand correctContourCommand_0;
-
-		public void method_0()
-		{
-			DialogHelper.ShowMessage(correctContourCommand_0.ParentWindow, string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_0, correctContourCommand_0.int_1), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2044
-	{
-		public List<IDrawObject> list_0;
-
-		public float float_0;
-
-		public float float_1;
-
-		public void method_0(List<IDrawObject> list_1)
-		{
-			list_0.AddRange(DouglasPeucker.DouglasPeuckerSimplify(list_1, float_1));
-		}
-
-		public void method_1(List<IDrawObject> list_1)
-		{
-			list_0.AddRange(DouglasPeucker.DouglasPeuckerSimplify(list_1, float_0));
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2045
-	{
-		public double double_0;
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2046
-	{
-		public Class2045 class2045_0;
-
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(UnitPoint unitPoint_0)
-		{
-			return smethod_8(idrawObject_0, unitPoint_0, class2045_0.double_0);
-		}
-	}
-
 	public DelUpdateCount UpdateContourAndNodeCount;
 
 	public DelAssignContourNodes HandleAssignContourNodes;
@@ -100,24 +36,6 @@ public class CorrectContourCommand : BaseCommand
 
 	[CompilerGenerated]
 	private double double_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, IDrawObject> func_1;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<IDrawObject, double>, double> func_2;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<IDrawObject, double>, IDrawObject> func_3;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_4;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_0;
 
 	public NestingTaskContext CorrectContourTaskContext
 	{
@@ -628,17 +546,4 @@ public class CorrectContourCommand : BaseCommand
 		}
 		return num;
 	}
-
-	[CompilerGenerated]
-	private void method_3()
-	{
-		method_1(CurrentCanvas.DataModel.SelectedObjects.ToList());
 	}
-
-	[CompilerGenerated]
-	private void method_4()
-	{
-		method_0();
-	}
-
-}

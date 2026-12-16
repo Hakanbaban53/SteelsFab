@@ -41,17 +41,6 @@ public class UndoRedoTextMark : IUndoRedoBase
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class1488
-	{
-		public string string_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID.Equals(string_0);
-		}
-	}
-
 	[ProtoMember(1)]
 	private Dictionary<string, List<CloseShapeTool>> _camShapeMarkingShapesPair = new Dictionary<string, List<CloseShapeTool>>();
 

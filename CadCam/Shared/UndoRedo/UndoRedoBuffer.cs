@@ -11,42 +11,6 @@ namespace SteelsCAM.CadCam.UndoRedo;
 [ProtoContract]
 public class UndoRedoBuffer : INotifyPropertyChanged
 {
-	[CompilerGenerated]
-	private sealed class Class2206
-	{
-		public bool bool_0;
-
-		public UndoRedoBuffer undoRedoBuffer_0;
-
-		public ICanvas icanvas_0;
-
-		public void method_0()
-		{
-			IUndoRedoBase undoRedoBase = undoRedoBuffer_0._undoBuffer[undoRedoBuffer_0._undoBuffer.Count - 1];
-			bool_0 = undoRedoBase.DoUndo(icanvas_0);
-			undoRedoBuffer_0._undoBuffer.RemoveAt(undoRedoBuffer_0._undoBuffer.Count - 1);
-			undoRedoBuffer_0._redoBuffer.Add(undoRedoBase);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2207
-	{
-		public bool bool_0;
-
-		public UndoRedoBuffer undoRedoBuffer_0;
-
-		public ICanvas icanvas_0;
-
-		public void method_0()
-		{
-			IUndoRedoBase undoRedoBase = undoRedoBuffer_0._redoBuffer[undoRedoBuffer_0._redoBuffer.Count - 1];
-			bool_0 = undoRedoBase.DoRedo(icanvas_0);
-			undoRedoBuffer_0._redoBuffer.RemoveAt(undoRedoBuffer_0._redoBuffer.Count - 1);
-			undoRedoBuffer_0._undoBuffer.Add(undoRedoBase);
-		}
-	}
-
 	[ProtoMember(1)]
 	private bool _canCapture = true;
 

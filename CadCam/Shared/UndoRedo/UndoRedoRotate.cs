@@ -11,36 +11,6 @@ namespace SteelsCAM.CadCam.UndoRedo;
 [ProtoContract(SkipConstructor = true)]
 public class UndoRedoRotate : IUndoRedoBase
 {
-	[CompilerGenerated]
-	private sealed class Class2220
-	{
-		public string string_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			if (!(idrawObject_0 is CAMShapeTool))
-			{
-				return idrawObject_0.Id.Equals(string_0);
-			}
-			return (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.InvariantCultureIgnoreCase);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2221
-	{
-		public string string_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			if (!(idrawObject_0 is CAMShapeTool))
-			{
-				return idrawObject_0.Id.Equals(string_0);
-			}
-			return (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.InvariantCultureIgnoreCase);
-		}
-	}
-
 	[ProtoMember(1)]
 	private readonly double _degree;
 

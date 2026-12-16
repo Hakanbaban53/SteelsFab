@@ -62,44 +62,6 @@ public abstract class CommonCanvas : ICanvas
 	}
 
 	[CompilerGenerated]
-	private sealed class Class2287
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return ((CAMShapeTool)idrawObject_1).GroupId == ((CAMShapeTool)idrawObject_0).GroupId;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2288
-	{
-		public DimensionToolV7 dimensionToolV7_0;
-
-		public bool method_0(DimensionToolV7 dimensionToolV7_1)
-		{
-			return dimensionToolV7_1 == dimensionToolV7_0;
-		}
-
-		public bool method_1(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0 == dimensionToolV7_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2289
-	{
-		public UnitPoint unitPoint_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.Move(unitPoint_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class2290
 	{
 		private sealed class Class2291
@@ -143,28 +105,6 @@ public abstract class CommonCanvas : ICanvas
 		public bool method_2(IDrawObject idrawObject_0)
 		{
 			return list_0.Any((CAMShapeTool camshapeTool_0) => camshapeTool_0 == idrawObject_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2293
-	{
-		public DimensionToolV7 dimensionToolV7_0;
-
-		public bool method_0(DimensionToolV7 dimensionToolV7_1)
-		{
-			return dimensionToolV7_1 == dimensionToolV7_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2295
-	{
-		public DimensionToolV7 dimensionToolV7_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0 == dimensionToolV7_0;
 		}
 	}
 

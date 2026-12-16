@@ -10,23 +10,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class JoinCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class1012
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.Id == idrawObject_0.Id;
-		}
-	}
-
-	[CompilerGenerated]
-	private static Converter<JoinTool, IDrawObject> converter_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
 	public override void Execute()
 	{
 		CurrentCanvas.ClearStatusBarMessage();
@@ -71,45 +54,6 @@ public class JoinCommand : BaseCommand
 		undoRedoBunch.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, list3.OfType<IDrawObject>().ToList()));
 		CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(undoRedoBunch);
 		method_2();
-	}
-
-	private List<IDrawObject> method_1(List<IDrawObject> list_0, List<JoinTool> list_1)
-	{
-		if (list_0 != null && list_0.Count != 0)
-		{
-			if (list_1 != null && list_1.Count != 0)
-			{
-				List<IDrawObject> list = new List<IDrawObject>();
-				for (int i = 0; i < list_1.Count; i++)
-				{
-					JoinTool joinTool = list_1[i];
-					if (joinTool == null)
-					{
-						continue;
-					}
-					List<IDrawObject> drawingObjects = joinTool.JointToolParameter.DrawingObjects;
-					if (drawingObjects == null || drawingObjects.Count == 0)
-					{
-						continue;
-					}
-					for (int j = 0; j < drawingObjects.Count; j++)
-					{
-						IDrawObject idrawObject_0 = drawingObjects[j];
-						if (idrawObject_0 != null)
-						{
-							IDrawObject drawObject = list_0.FirstOrDefault((IDrawObject drawObject2) => drawObject2.Id == idrawObject_0.Id);
-							if (drawObject != null)
-							{
-								list.Add(drawObject);
-							}
-						}
-					}
-				}
-				return list;
-			}
-			return null;
-		}
-		return null;
 	}
 
 	private void method_2()

@@ -107,74 +107,6 @@ public class MoveCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class2079
-	{
-		public MovingCamShapeData movingCamShapeData_0;
-
-		public void method_0(CAMShapeTool camshapeTool_0)
-		{
-			CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, movingCamShapeData_0.Offset);
-			camshapeTool_0.UpdateMeasurementsAndLocation();
-		}
-
-		public void method_1(CAMShapeTool camshapeTool_0)
-		{
-			CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, movingCamShapeData_0.ShadowOffset);
-			camshapeTool_0.UpdateMeasurementsAndLocation();
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2080
-	{
-		public UnitPoint unitPoint_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.Move(unitPoint_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2081
-	{
-		public SheetInfo sheetInfo_0;
-
-		public void method_0(CAMShapeTool camshapeTool_0)
-		{
-			sheetInfo_0.ActiveLayer.AddObject(camshapeTool_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2082
-	{
-		public Class2081 class2081_0;
-
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_1)
-		{
-			return camshapeTool_1.UniqueID == camshapeTool_0.UniqueID;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2083
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(LeadPoint leadPoint_0)
-		{
-			if (leadPoint_0.CamShape != null && leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer.IsSelected)
-			{
-				return leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer.Id == camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.Id;
-			}
-			return false;
-		}
-	}
-
 	private double double_0 = double.NaN;
 
 	private CommonCanvas wpfcommonCanvas_1;
@@ -984,15 +916,6 @@ public class MoveCommand : BaseCommand
 		}
 	}
 
-	private void method_11(UnitPoint unitPoint_8)
-	{
-		if (!backgroundWorker_0.IsBusy)
-		{
-			unitPoint_4 = unitPoint_8;
-			backgroundWorker_0.RunWorkerAsync();
-		}
-	}
-
 	private void method_12()
 	{
 		double num = LineHelper.LineAngleR(unitPoint_3, unitPoint_4, 0.0);
@@ -1003,14 +926,6 @@ public class MoveCommand : BaseCommand
 			unitPoint_3 = unitPoint_;
 			unitPoint_ = HitUtil.LineEndpointFloating(unitPoint_3, num, 1.0, bool_0: false);
 		}
-	}
-
-	private void method_13()
-	{
-		backgroundWorker_0.WorkerSupportsCancellation = true;
-		backgroundWorker_0.WorkerReportsProgress = true;
-		backgroundWorker_0.DoWork += backgroundWorker_0_DoWork;
-		backgroundWorker_0.RunWorkerCompleted += backgroundWorker_0_RunWorkerCompleted;
 	}
 
 	private void backgroundWorker_0_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
@@ -1040,14 +955,4 @@ public class MoveCommand : BaseCommand
 		}
 		return unitPoint_8;
 	}
-
-	private UnitPoint method_16(UnitPoint unitPoint_8, UnitPoint unitPoint_9)
-	{
-		if (CurrentCanvas.CanDrawStraight && !unitPoint_8.IsNullOrEmpty())
-		{
-			unitPoint_9 = CanvasCommandHelper.GetAngleSnapPoints(unitPoint_8, unitPoint_9);
-			CommandParam.MousePoint = unitPoint_9;
 		}
-		return unitPoint_9;
-	}
-}

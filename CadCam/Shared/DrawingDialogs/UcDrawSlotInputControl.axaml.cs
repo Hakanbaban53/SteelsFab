@@ -14,8 +14,6 @@ public partial class UcDrawSlotInputControl : UcDrawingInputControlBase
 
 	private DoubleProperty doubleProperty_1;
 
-	private bool bool_0;
-
 	public UnitPointProperty StartPoint
 	{
 		get
@@ -334,20 +332,6 @@ public partial class UcDrawSlotInputControl : UcDrawingInputControlBase
 		}
 		double double_ = txtWidth.Text.ConvertToDoubleSafe();
 		if ((SlotWidth.Status == CommandEnums.InputPropertyStatus.Unlocked || SlotWidth.Status == CommandEnums.InputPropertyStatus.Locked) && !SlotWidth.Value.EqualsInPrecision4(double_))
-		{
-			return true;
-		}
-		return false;
-	}
-
-	private bool method_6()
-	{
-		if (!IsLostFocusEligible(txtHeight))
-		{
-			return false;
-		}
-		double double_ = txtHeight.Text.ConvertToDoubleSafe();
-		if ((SlotHeight.Status == CommandEnums.InputPropertyStatus.Unlocked || SlotHeight.Status == CommandEnums.InputPropertyStatus.Locked) && !SlotHeight.Value.EqualsInPrecision4(double_))
 		{
 			return true;
 		}

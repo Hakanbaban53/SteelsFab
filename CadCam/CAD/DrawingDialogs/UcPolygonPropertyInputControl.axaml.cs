@@ -9,8 +9,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs;
 
 public partial class UcPolygonPropertyInputControl : UcDrawingPropertyInputControlBase
 {
-	private bool bool_0;
-
 	public UcPolygonPropertyInputControl() : this(new PolygonParameter(new UnitPoint(0, 0), 1, 3))
 	{
 	}

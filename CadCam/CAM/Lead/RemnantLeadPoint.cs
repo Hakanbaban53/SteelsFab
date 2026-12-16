@@ -11,17 +11,6 @@ namespace SteelsCAM.CadCam.CAM.Lead;
 [ProtoContract(SkipConstructor = true)]
 public class RemnantLeadPoint : LeadPoint
 {
-	[CompilerGenerated]
-	private sealed class Class1682
-	{
-		public UnitPoint unitPoint_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.Move(unitPoint_0);
-		}
-	}
-
 	public RemnantLeadPoint(LeadPoint leadPoint_0)
 		: base(leadPoint_0)
 	{

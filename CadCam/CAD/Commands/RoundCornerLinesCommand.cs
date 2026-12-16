@@ -14,19 +14,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class RoundCornerLinesCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class2097
-	{
-		public RoundCornerLinesCommand roundCornerLinesCommand_0;
-
-		public UnitPoint unitPoint_0;
-
-		public bool method_0(LineTool lineTool_0)
-		{
-			return LineHelper.IsPointInLine(lineTool_0.LineParam, unitPoint_0, roundCornerLinesCommand_0.CurrentCanvas.MCoOrdinateSystem.CurrentHitWidth);
-		}
-	}
-
 	private RoundCornerLinesInputValues roundCornerLinesInputValues_0;
 
 	private int int_0;
@@ -36,9 +23,6 @@ public class RoundCornerLinesCommand : BaseCommand
 
 	[CompilerGenerated]
 	private RoundCornerLinesParam roundCornerLinesParam_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
 
 	public List<IDrawObject> HitList
 	{

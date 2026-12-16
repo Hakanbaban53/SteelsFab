@@ -10,8 +10,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs;
 
 public partial class UcEditEllipseInputControl : UcEllipseInputControlBase
 {
-	private bool bool_0;
-
 	[CompilerGenerated]
 	private CommandEnums.CommandStatusExtended commandStatusExtended_0;
 

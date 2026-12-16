@@ -10,8 +10,6 @@ public partial class UcDrawRadiusSlotInputControl : UcDrawingInputControlBase
 {
 	private UnitPointProperty unitPointProperty_0;
 
-	private bool bool_0;
-
 	public UnitPointProperty CenterPoint
 	{
 		get
@@ -131,13 +129,6 @@ public partial class UcDrawRadiusSlotInputControl : UcDrawingInputControlBase
 		}
 	}
 
-	private void method_1(bool visible)
-	{
-		txtCenterPointX.IsVisible = visible;
-		txtCenterPointY.IsVisible = visible;
-		IsVisible = visible;
-	}
-
 	private void method_2(bool bool_1)
 	{
 		txtCenterPointX.IsEnabled = bool_1;
@@ -152,20 +143,6 @@ public partial class UcDrawRadiusSlotInputControl : UcDrawingInputControlBase
 		}
 		double double_ = txtCenterPointX.Text.ConvertToDoubleSafe();
 		if ((CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.X.EqualsInPrecision4(double_))
-		{
-			return true;
-		}
-		return false;
-	}
-
-	private bool method_4()
-	{
-		if (!IsLostFocusEligible(txtCenterPointY))
-		{
-			return false;
-		}
-		double double_ = txtCenterPointY.Text.ConvertToDoubleSafe();
-		if ((CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.Y.EqualsInPrecision4(double_))
 		{
 			return true;
 		}

@@ -6,8 +6,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class SimulationCommand : BaseCommand
 {
-	private const CommonEnums.eOperationMode eOperationMode_0 = CommonEnums.eOperationMode.Loop;
-
 	public string simulationFileName;
 
 	public List<List<IDrawObject>> AllShapes;

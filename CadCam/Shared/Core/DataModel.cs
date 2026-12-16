@@ -11,52 +11,6 @@ namespace SteelsCAM.CadCam;
 
 public class DataModel : IModel
 {
-	[CompilerGenerated]
-	private sealed class Class2470
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(CommonEnums.eShape eShape_0)
-		{
-			return eShape_0 == idrawObject_0.ObjectType;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2471
-	{
-		public ICanvas icanvas_0;
-
-		public UnitPoint unitPoint_0;
-
-		public bool method_0(Class2616<ICanvasLayer, IDrawObject> class2616_0)
-		{
-			return class2616_0.drawobject.PointInObject(icanvas_0, unitPoint_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2472
-	{
-		public ICanvasLayer icanvasLayer_0;
-
-		public bool method_0(ICanvasLayer icanvasLayer_1)
-		{
-			return icanvasLayer_1.Id == icanvasLayer_0.Id;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2473
-	{
-		public ICanvasLayer icanvasLayer_0;
-
-		public bool method_0(ICanvasLayer icanvasLayer_1)
-		{
-			return icanvasLayer_1.Id == icanvasLayer_0.Id;
-		}
-	}
-
 	private Dictionary<IDrawObject, bool> dictionary_0 = new Dictionary<IDrawObject, bool>();
 
 	private List<IDrawObject> list_2;

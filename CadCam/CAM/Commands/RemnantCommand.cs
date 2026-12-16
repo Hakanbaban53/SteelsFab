@@ -199,17 +199,6 @@ public class RemnantCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class1028
-	{
-		public ToolPath toolPath_0;
-
-		public void method_0(LeadPoint leadPoint_0)
-		{
-			toolPath_0.Remove(leadPoint_0);
-		}
-	}
-
 	private CamCanvas camCanvas;
 
 	private Configuration configuration_0;
@@ -229,12 +218,6 @@ public class RemnantCommand : BaseCommand
 
 	[CompilerGenerated]
 	private List<UsedPortionTool> list_0;
-
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<RemnantTool, bool> func_1;
 
 	private CommandEnums.CommandType RemnantType
 	{

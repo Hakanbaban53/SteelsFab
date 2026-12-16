@@ -39,49 +39,7 @@ public class DeleteCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class2050
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(ErrorTool errorTool_0)
-		{
-			return (errorTool_0.ShapeParam as ErrorParameter).ShapesToCheckError.Exists((IDrawObject idrawObject_1) => idrawObject_1 == idrawObject_0);
-		}
-
-		public bool method_1(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1 == idrawObject_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2051
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(ErrorToolV7 errorToolV7_0)
-		{
-			return (errorToolV7_0.ShapeParam as ErrorParameterV7).ErrorDrawingObjects.Exists((IDrawObject idrawObject_1) => idrawObject_1 == idrawObject_0 || idrawObject_1.ShapeParam.OriginalDrawing == idrawObject_0);
-		}
-
-		public bool method_1(IDrawObject idrawObject_1)
-		{
-			if (idrawObject_1 != idrawObject_0)
-			{
-				return idrawObject_1.ShapeParam.OriginalDrawing == idrawObject_0;
-			}
-			return true;
-		}
-	}
-
 	private EventHandler eventHandler_0;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_0;
-
-	[CompilerGenerated]
-	private static Action<ICanvasLayer> action_0;
 
 	public event EventHandler OnManualNestingPartRemoved
 	{

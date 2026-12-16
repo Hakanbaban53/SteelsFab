@@ -13,44 +13,6 @@ namespace SteelsCAM.CadCam.CAM.Lead;
 [ProtoContract]
 public class InnerCloseShapeLeadPoint : CloseShapeLeadPoint
 {
-	[CompilerGenerated]
-	private sealed class Class1648
-	{
-		public List<IDrawObject> list_0;
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1649
-	{
-		public Class1648 class1648_0;
-
-		public int int_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id == class1648_0.list_0[int_0].Id;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1650
-	{
-		public List<IDrawObject> list_0;
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1651
-	{
-		public Class1650 class1650_0;
-
-		public int int_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id == class1650_0.list_0[int_0].Id;
-		}
-	}
-
 	private static LeadPoint mOldLeadPoint { get; set; }
 
 	public InnerCloseShapeLeadPoint()

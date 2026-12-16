@@ -9,30 +9,6 @@ namespace SteelsCAM.CadCam.ShapeHelpers;
 
 public class CommonDimensionHelper
 {
-	[CompilerGenerated]
-	private sealed class Class1267
-	{
-		public DimensionTool dimensionTool_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id == dimensionTool_0.DimensionParam.AssociatedIDrawObjects.FirstOrDefault();
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1268
-	{
-		public Class1267 class1267_0;
-
-		public string string_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id == string_0;
-		}
-	}
-
 	private static double double_0 = 2.5;
 
 	public static double ArrowAngle = 30.0;

@@ -12,32 +12,6 @@ namespace SteelsCAM.CadCam.UndoRedo;
 [ProtoContract(SkipConstructor = true)]
 public class UndoRedoMove : IUndoRedoBase
 {
-	[CompilerGenerated]
-	private sealed class Class2217
-	{
-		public UnitPoint unitPoint_0;
-
-		public CamCanvas camCanvas;
-
-		public void method_0(CAMShapeTool camshapeTool_0)
-		{
-			camCanvas.ToolPath.MoveLeadPoint(camshapeTool_0, unitPoint_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2218
-	{
-		public CamCanvas camCanvas;
-
-		public UndoRedoMove undoRedoMove_0;
-
-		public void method_0(CAMShapeTool camshapeTool_0)
-		{
-			camCanvas.ToolPath.MoveLeadPoint(camshapeTool_0, undoRedoMove_0._offset);
-		}
-	}
-
 	[ProtoMember(1, AsReference = true)]
 	private readonly List<IDrawObject> _drawObjects = new List<IDrawObject>();
 

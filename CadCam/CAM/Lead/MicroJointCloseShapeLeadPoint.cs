@@ -13,31 +13,6 @@ namespace SteelsCAM.CadCam.CAM.Lead;
 [ProtoContract]
 public class MicroJointCloseShapeLeadPoint : LeadPoint
 {
-	[CompilerGenerated]
-	private sealed class Class279
-	{
-		public MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0;
-
-		public void method_0(MicroJointLeadPoint microJointLeadPoint_0)
-		{
-			if (microJointLeadPoint_0 != null)
-			{
-				microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.Add(microJointLeadPoint_0.Clone() as MicroJointLeadPoint);
-			}
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class281
-	{
-		public List<IDrawObject> list_0;
-
-		public void method_0(List<IDrawObject> list_1)
-		{
-			list_0.AddRange(list_1.CloneWithSameId());
-		}
-	}
-
 	[ProtoMember(1, AsReference = true)]
 	public List<MicroJointLeadPoint> MicroJointLeadPoints { get; private set; }
 

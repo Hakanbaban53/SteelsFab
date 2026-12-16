@@ -93,23 +93,6 @@ public class NestingTaskContext
 
 	public delegate void NestingCompletionHandler(NestingCompletedEventArgument nestingCompletedEventArgument_0);
 
-	[CompilerGenerated]
-	private sealed class Class1847
-	{
-		public NestingTaskContext nestingTaskContext_0;
-
-		public double double_0;
-
-		public string string_0;
-
-		public string string_1;
-
-		public void method_0()
-		{
-			nestingTaskContext_0.method_10(double_0, string_0, string_1);
-		}
-	}
-
 	private readonly CancellationTokenSource cancellationTokenSource_0 = new CancellationTokenSource();
 
 	private readonly TaskScheduler taskScheduler_0;

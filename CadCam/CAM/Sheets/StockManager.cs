@@ -9,39 +9,6 @@ namespace SteelsCAM.CadCam;
 
 public class StockManager
 {
-	[CompilerGenerated]
-	private sealed class Class753
-	{
-		public int int_0;
-
-		public bool method_0(StockSheetInfo stockSheetInfo_0)
-		{
-			return stockSheetInfo_0.StockSheetInfoId == int_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class754
-	{
-		public SheetInfo sheetInfo_0;
-
-		public bool method_0(StockSheetInfo stockSheetInfo_0)
-		{
-			return stockSheetInfo_0.StockSheetInfoId == sheetInfo_0.StockSheetId;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class755
-	{
-		public SheetInfo sheetInfo_0;
-
-		public bool method_0(StockSheetInfo stockSheetInfo_0)
-		{
-			return stockSheetInfo_0.StockSheetInfoId == sheetInfo_0.StockSheetId;
-		}
-	}
-
 	[XmlIgnore]
 	private static StockManager stockManager_0;
 

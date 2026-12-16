@@ -11,17 +11,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class ManuallyAutoToolPathForPartCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class2069
-	{
-		public UnitPoint unitPoint_0;
-
-		public double method_0(UnitPoint unitPoint_1)
-		{
-			return PointHelper.Distance(unitPoint_1, unitPoint_0);
-		}
-	}
-
 	public ManuallyAutoToolPathForPartCommand()
 	{
 		CaptureSnapPoint = true;

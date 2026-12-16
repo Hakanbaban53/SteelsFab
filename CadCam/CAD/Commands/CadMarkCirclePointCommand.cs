@@ -11,47 +11,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class CadMarkCirclePointCommand : CadMarkingCommand
 {
-	[CompilerGenerated]
-	private sealed class Class972
-	{
-		public List<LineTool> lines;
-
-		public CadMarkCirclePointCommand cadMarkCirclePointCommand_0;
-
-		public void method_0(LineTool lineTool_0)
-		{
-			lines.Remove(lineTool_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class973
-	{
-		public Class972 class972_0;
-
-		public CircleTool circle;
-
-		public bool method_0(PointTool pointTool_0)
-		{
-			return class972_0.cadMarkCirclePointCommand_0.IsMatching(pointTool_0.PointParam.Point, circle.CircleParam.CenterPoint);
-		}
-	}
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_3;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_4;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_5;
-
 	public CadMarkCirclePointCommand(MarkingCommandArgs markingCommandArgs_0)
 		: base(markingCommandArgs_0)
 	{
@@ -172,17 +131,4 @@ public class CadMarkCirclePointCommand : CadMarkingCommand
 		CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoOperationMode(list.Cast<IDrawObject>().ToList(), list4));
 		CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 	}
-
-	[CompilerGenerated]
-	private bool method_0(CircleTool circleTool_0)
-	{
-		return IsSmallerThan(circleTool_0.CircleParam.Radius * 2.0, MarkingCommandArgs.SelectedMarkingValue);
 	}
-
-	[CompilerGenerated]
-	private bool method_1(CircleTool circleTool_0)
-	{
-		return IsSmallerThan(circleTool_0.CircleParam.Radius * 2.0, MarkingCommandArgs.SelectedMarkingValue);
-	}
-
-}

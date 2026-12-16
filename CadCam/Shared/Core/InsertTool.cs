@@ -14,58 +14,6 @@ namespace SteelsCAM.CadCam;
 
 public class InsertTool : IDrawObject
 {
-	[CompilerGenerated]
-	private sealed class Class2454
-	{
-		public ICanvas icanvas_0;
-
-		public UnitPoint unitPoint_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.GetPointInShape(icanvas_0, unitPoint_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2455
-	{
-		public int int_0;
-
-		public ICanvas icanvas_0;
-
-		public UnitPoint unitPoint_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return (int_0 = idrawObject_0.IsHitPoint(icanvas_0, unitPoint_0)) != -1;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2456
-	{
-		public UnitPoint unitPoint_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.Move(unitPoint_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2457
-	{
-		public double double_0;
-
-		public UnitPoint unitPoint_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.RotateShape(double_0, unitPoint_0);
-		}
-	}
-
 	private static int int_0 = -1;
 
 	[CompilerGenerated]

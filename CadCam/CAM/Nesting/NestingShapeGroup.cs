@@ -8,17 +8,6 @@ namespace SteelsCAM.CadCam.CAM.Nesting;
 
 public class NestingShapeGroup
 {
-	[CompilerGenerated]
-	private sealed class Class1846
-	{
-		public double double_0;
-
-		public void method_0(CAMShapeTool camshapeTool_0)
-		{
-			double_0 += camshapeTool_0.Area();
-		}
-	}
-
 	private double double_0;
 
 	public bool IsPairCreated;

@@ -7,17 +7,6 @@ namespace SteelsCAM.CadCam;
 
 public class RTree
 {
-	[CompilerGenerated]
-	private sealed class Class1190
-	{
-		public RTreeNode rtreeNode_0;
-
-		public void method_0(RTreeNode rtreeNode_1)
-		{
-			rtreeNode_1.Parent = rtreeNode_0;
-		}
-	}
-
 	private readonly int int_0;
 
 	private readonly int int_1;

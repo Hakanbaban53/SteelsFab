@@ -105,52 +105,6 @@ public class TextCommand : BaseCommand
 		CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
 	}
 
-	private void method_1(UnitPoint unitPoint_1, CommandEnums.CommandSenderType commandSenderType_0)
-	{
-		switch (commandSenderType_0)
-		{
-		case CommandEnums.CommandSenderType.MouseDown:
-			if (CurrentCanvas.NewDrawingObject == null)
-			{
-				TextToolInputData textToolInputData = CurrentCanvas.Other1 as TextToolInputData;
-				CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CommonEnums.eShape.Text, new TextParameter(unitPoint_1, textToolInputData.Text.Trim(), 0.0, textToolInputData.SkewAngle, textToolInputData.Font, textToolInputData.FontStyle, textToolInputData.FontSize, textToolInputData.TextWidth, 0.0));
-				CurrentCanvas.NewDrawingObject.OnMouseDown(CurrentCanvas, unitPoint_1);
-				break;
-			}
-			CurrentCanvas.NewDrawingObject.OnMouseDown(CurrentCanvas, unitPoint_1);
-			if (CommandType == TextToolsCommandType.TextToVectorTool)
-			{
-				CurrentCanvas.DataModel.AddObjectToSelectedList(CurrentCanvas.NewDrawingObject);
-				TextToVectorCommand textToVectorCommand = new TextToVectorCommand();
-				CurrentCanvas.SetCommand(textToVectorCommand);
-				textToVectorCommand.Execute();
-			}
-			else
-			{
-				CurrentCanvas.NewDrawingObject.IsSelected = false;
-				CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
-				CurrentCanvas.NewDrawingObject = null;
-				CurrentCanvas.DoInvalidate();
-				CurrentCanvas.SetCommand(new NoneCommand());
-				ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
-			}
-			break;
-		case CommandEnums.CommandSenderType.MouseMove:
-			if (CurrentCanvas.NewDrawingObject != null)
-			{
-				CurrentCanvas.NewDrawingObject.OnMouseMove(CurrentCanvas, unitPoint_1);
-				CurrentCanvas.DoInvalidate();
-			}
-			break;
-		case CommandEnums.CommandSenderType.MouseUp:
-			if (CurrentCanvas.NewDrawingObject != null)
-			{
-				CurrentCanvas.NewDrawingObject.OnMouseUp(CurrentCanvas, unitPoint_1);
-			}
-			break;
-		}
-	}
-
 	private void method_2(UnitPoint unitPoint_1, CommandEnums.CommandSenderType commandSenderType_0)
 	{
 		switch (commandSenderType_0)

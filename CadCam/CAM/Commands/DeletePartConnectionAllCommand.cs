@@ -9,34 +9,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class DeletePartConnectionAllCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class955
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(IPartInfo ipartInfo_0)
-		{
-			return string.Equals(ipartInfo_0.Data.ToUpperInvariant(), camshapeTool_0.Data.ToString().ToUpperInvariant());
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class956
-	{
-		public KeyValuePair<CAMShapeTool, ConnectedPartInfo> keyValuePair_0;
-
-		public bool method_0(KeyValuePair<CAMShapeTool, int> keyValuePair_1)
-		{
-			return keyValuePair_1.Key == keyValuePair_0.Key;
-		}
-	}
-
-	[CompilerGenerated]
-	private static Action<CAMShapeTool> action_0;
-
-	[CompilerGenerated]
-	private static Action<CAMShapeTool> action_1;
-
 	public override void Execute()
 	{
 		method_0();

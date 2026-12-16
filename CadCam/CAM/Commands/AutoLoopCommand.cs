@@ -14,28 +14,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class AutoLoopCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class1858
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_1)
-		{
-			return camshapeTool_1.UniqueID != camshapeTool_0.UniqueID;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1859
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_1)
-		{
-			return camshapeTool_1.UniqueID != camshapeTool_0.UniqueID;
-		}
-	}
-
 	private bool bool_3 = true;
 
 	public override void Execute()

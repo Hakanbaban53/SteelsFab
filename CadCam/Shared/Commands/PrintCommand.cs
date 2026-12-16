@@ -14,25 +14,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class PrintCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class2086
-	{
-		public List<IDrawObject> list_0;
-
-		public void method_0(RemnantTool remnantTool_0)
-		{
-			list_0.Add(remnantTool_0);
-		}
-
-		public void method_1(TextMarkTool textMarkTool_0)
-		{
-			list_0.Add(textMarkTool_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
 	public override void Execute()
 	{
 		if (CanExecute())

@@ -12,35 +12,6 @@ namespace SteelsCAM.CadCam.CAM.Lead;
 [ProtoContract]
 public sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
 {
-	[CompilerGenerated]
-	private sealed class Class1646
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.Id == idrawObject_0.Id;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1647
-	{
-		public IDrawObject idrawObject_0;
-
-		public List<IDrawObject> list_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1 == idrawObject_0;
-		}
-
-		public void method_1(IDrawObject idrawObject_1)
-		{
-			list_0.Remove(idrawObject_1);
-		}
-	}
-
 	[ProtoMember(1)]
 	private bool mIsSliceCut;
 

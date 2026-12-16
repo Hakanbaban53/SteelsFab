@@ -13,110 +13,7 @@ namespace SteelsCAM.CadCam.Command;
 
 public class FlyCutCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class962
-	{
-		public IOrderedEnumerable<LineTool> iorderedEnumerable_0;
-
-		public IOrderedEnumerable<LineTool> iorderedEnumerable_1;
-
-		public bool method_0(LineTool lineTool_0)
-		{
-			if (!iorderedEnumerable_0.Contains(lineTool_0))
-			{
-				return ShapeHelper.smethod_84(lineTool_0.LineParam.Angle, 180.0);
-			}
-			return false;
-		}
-
-		public bool method_1(LineTool lineTool_0)
-		{
-			if (!iorderedEnumerable_1.Contains(lineTool_0))
-			{
-				return ShapeHelper.smethod_84(lineTool_0.LineParam.Angle, 270.0);
-			}
-			return false;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class963
-	{
-		public IOrderedEnumerable<LineTool> iorderedEnumerable_0;
-
-		public IOrderedEnumerable<LineTool> iorderedEnumerable_1;
-
-		public bool method_0(LineTool lineTool_0)
-		{
-			if (!iorderedEnumerable_0.Contains(lineTool_0))
-			{
-				return ShapeHelper.smethod_84(lineTool_0.LineParam.Angle, 270.0);
-			}
-			return false;
-		}
-
-		public bool method_1(LineTool lineTool_0)
-		{
-			if (!iorderedEnumerable_1.Contains(lineTool_0))
-			{
-				return ShapeHelper.smethod_84(lineTool_0.LineParam.Angle, 180.0);
-			}
-			return false;
-		}
-	}
-
 	private CommonEnums.FlyCutAxisOption flyCutAxisOption_0;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<LineTool, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<LineTool, double> func_2;
-
-	[CompilerGenerated]
-	private static Func<LineTool, double> func_3;
-
-	[CompilerGenerated]
-	private static Func<LineTool, bool> func_4;
-
-	[CompilerGenerated]
-	private static Func<LineTool, double> func_5;
-
-	[CompilerGenerated]
-	private static Func<LineTool, double> func_6;
-
-	[CompilerGenerated]
-	private static Func<LineTool, bool> func_7;
-
-	[CompilerGenerated]
-	private static Func<LineTool, double> func_8;
-
-	[CompilerGenerated]
-	private static Func<LineTool, double> func_9;
-
-	[CompilerGenerated]
-	private static Func<LineTool, bool> func_10;
-
-	[CompilerGenerated]
-	private static Func<LineTool, double> func_11;
-
-	[CompilerGenerated]
-	private static Func<LineTool, double> func_12;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_13;
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_0;
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_1;
 
 	public FlyCutCommand(CommonEnums.FlyCutAxisOption flyCutAxisOption_1)
 	{
@@ -313,16 +210,6 @@ public class FlyCutCommand : BaseCommand
 		return result;
 	}
 
-	private bool method_4(List<IDrawObject> list_0)
-	{
-		return true;
-	}
-
-	private List<IDrawObject> method_5(List<IDrawObject> list_0)
-	{
-		return list_0.Where((IDrawObject idrawObject_0) => !idrawObject_0.ShapeParam.IsGeneratedObject() && idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.CutEdge).ToList();
-	}
-
 	private List<CloseShapeTool> method_6(List<IDrawObject> list_0)
 	{
 		List<CloseShapeTool> list = new List<CloseShapeTool>();
@@ -456,26 +343,6 @@ public class FlyCutCommand : BaseCommand
 		wPFCamCanvas.DoInvalidate();
 	}
 
-	private bool method_8(CAMShapeTool camshapeTool_0, ToolPath toolPath_0)
-	{
-		List<CAMShapeTool> list = new List<CAMShapeTool>();
-		list.Add(camshapeTool_0);
-		if (!LoopHelper.IsToolPathExist(list, toolPath_0))
-		{
-			return false;
-		}
-		return true;
-	}
-
-	private bool method_9(BevelCuttingType bevelCuttingType_0)
-	{
-		if (bevelCuttingType_0 == BevelCuttingType.Side)
-		{
-			return false;
-		}
-		return true;
-	}
-
 	private bool method_10(CloseShapeTool closeShapeTool_0)
 	{
 		if (!LeadPoint.smethod_3(closeShapeTool_0))
@@ -553,14 +420,6 @@ public class FlyCutCommand : BaseCommand
 		foreach (IDrawObject item in list)
 		{
 			item.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, cutEdgeNotCutEdgeMode_0);
-		}
-	}
-
-	private static void smethod_1(CloseShapeTool closeShapeTool_0, CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode_0)
-	{
-		foreach (IDrawObject drawingObject in closeShapeTool_0.CloseShapeParam.DrawingObjects)
-		{
-			drawingObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, cutEdgeNotCutEdgeMode_0);
 		}
 	}
 

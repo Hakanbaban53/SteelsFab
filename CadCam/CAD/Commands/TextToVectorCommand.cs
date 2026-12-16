@@ -14,38 +14,10 @@ namespace SteelsCAM.CadCam.Command;
 public class TextToVectorCommand : BaseCommand
 {
 	[CompilerGenerated]
-	private sealed class Class2104
-	{
-		public UnitPoint unitPoint_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.Move(unitPoint_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2105
-	{
-		public double double_0;
-
-		public UnitPoint method_0(UnitPoint unitPoint_0)
-		{
-			return PointHelper.GetSkewPoint(unitPoint_0, double_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private double double_0;
 
 	[CompilerGenerated]
 	private Size? nullable_0;
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_0;
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_1;
 
 	public double SkewAngle
 	{

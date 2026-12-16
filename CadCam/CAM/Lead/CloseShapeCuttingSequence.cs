@@ -10,17 +10,6 @@ namespace SteelsCAM.CadCam;
 [ProtoContract(SkipConstructor = true)]
 public class CloseShapeCuttingSequence
 {
-	[CompilerGenerated]
-	private sealed class Class2521
-	{
-		public IEnumerable<BevelCuttingType> ienumerable_0;
-
-		public void method_0(CloseShapeTool closeShapeTool_0)
-		{
-			SetCloseShapeCuttingSequence(closeShapeTool_0, ienumerable_0);
-		}
-	}
-
 	private static readonly List<BevelCuttingType> defaultCuttingDequence = new List<BevelCuttingType> { BevelCuttingType.Side };
 
 	[ProtoMember(1)]

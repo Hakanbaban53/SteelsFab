@@ -9,8 +9,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs;
 
 public partial class UcEditSplineInputControl : UcSplineInputControlBase
 {
-	private bool bool_0;
-
 	public UcEditSplineInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
 	{
 	}
@@ -175,13 +173,4 @@ public partial class UcEditSplineInputControl : UcSplineInputControlBase
 		txtAngle.IsVisible = visible;
 		IsVisible = visible;
 	}
-
-	private void method_1(bool bool_1)
-	{
-		txtStartPointX.IsEnabled = bool_1;
-		txtStartPointY.IsEnabled = bool_1;
-		txtLength.IsEnabled = bool_1;
-		txtAngle.IsEnabled = bool_1;
 	}
-
-}

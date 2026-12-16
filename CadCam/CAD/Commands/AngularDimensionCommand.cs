@@ -474,24 +474,6 @@ public class AngularDimensionCommand : DimensionBaseCommand
 		}
 	}
 
-	private bool method_16(IDrawObject idrawObject_4)
-	{
-		if (idrawObject_4 == null)
-		{
-			return false;
-		}
-		switch (idrawObject_4.ObjectType)
-		{
-		default:
-			return false;
-		case CommonEnums.eShape.Line:
-		case CommonEnums.eShape.Rectangle:
-		case CommonEnums.eShape.PolyLine:
-		case CommonEnums.eShape.Polygon:
-			return true;
-		}
-	}
-
 	private void method_17()
 	{
 		idrawObject_2 = null;

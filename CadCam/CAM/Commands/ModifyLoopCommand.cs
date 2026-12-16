@@ -10,45 +10,6 @@ namespace SteelsCAM.CadCam.Command;
 public class ModifyLoopCommand : BaseCommand
 {
 	[CompilerGenerated]
-	private sealed class Class1051
-	{
-		public CamCanvas camCanvas;
-
-		public ModifyLoopCommand modifyLoopCommand_0;
-
-		public void method_0()
-		{
-			camCanvas.ToolPath[modifyLoopCommand_0.FoundLeadPoint.LeadPointIndex] = modifyLoopCommand_0.FoundLeadPoint.LeadPoint;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1052
-	{
-		public CamCanvas camCanvas;
-
-		public ModifyLoopCommand modifyLoopCommand_0;
-
-		public void method_0()
-		{
-			camCanvas.ToolPath[modifyLoopCommand_0.FoundLeadPoint.LeadPointIndex] = modifyLoopCommand_0.FoundLeadPoint.LeadPoint;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1053
-	{
-		public CamCanvas camCanvas;
-
-		public ModifyLoopCommand modifyLoopCommand_0;
-
-		public void method_0()
-		{
-			camCanvas.ToolPath[modifyLoopCommand_0.FoundLeadPoint.LeadPointIndex] = modifyLoopCommand_0.FoundLeadPoint.OriginalLeadPoint;
-		}
-	}
-
-	[CompilerGenerated]
 	private List<IDrawObject> list_0;
 
 	[CompilerGenerated]

@@ -9,8 +9,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property;
 
 public partial class UcPointInputControl : UcDrawingPropertyInputControlBase
 {
-	private bool bool_0;
-
 	public UcPointInputControl() : this(new PointInputParameter(new PointParameter()))
 	{
 	}

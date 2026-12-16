@@ -10,22 +10,6 @@ namespace SteelsCAM.CadCam;
 [Serializable]
 public partial class DrawingLayer : ICanvasLayer
 {
-	[CompilerGenerated]
-	private sealed class Class2130
-	{
-		public RTreeNode[] rtreeNode_0;
-
-		public List<IDrawObject> list_0;
-
-		public void method_0(int int_0)
-		{
-			IDrawObject drawObject = list_0[int_0];
-			Envelope envelope = drawObject.GetEnvelope();
-			RTreeNode rTreeNode = new RTreeNode(drawObject, envelope);
-			rtreeNode_0[int_0] = rTreeNode;
-		}
-	}
-
 	[NonSerialized]
 	private RTree _RTree;
 

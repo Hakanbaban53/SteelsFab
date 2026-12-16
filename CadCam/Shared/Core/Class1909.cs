@@ -7,35 +7,6 @@ using SteelsCAM.DrawingGeometry;
 
 internal static class Class1909
 {
-	[CompilerGenerated]
-	private sealed class Class1910
-	{
-		public UnitPoint[] unitPoint_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			if (idrawObject_0.ShapeParam.Points.Length == unitPoint_0.Length)
-			{
-				int num = 0;
-				while (true)
-				{
-					if (num < unitPoint_0.Length)
-					{
-						if (!unitPoint_0[num].IsConnected(idrawObject_0.ShapeParam.Points[num], 0.09))
-						{
-							break;
-						}
-						num++;
-						continue;
-					}
-					return true;
-				}
-				return false;
-			}
-			return false;
-		}
-	}
-
 	public static bool smethod_0(this RectangleF rectangleF_0, RectangleF rectangleF_1)
 	{
 		if (rectangleF_0.ContainsIn4Precision(rectangleF_1.Location) && rectangleF_0.ContainsIn4Precision(rectangleF_1.Right, rectangleF_1.Bottom))

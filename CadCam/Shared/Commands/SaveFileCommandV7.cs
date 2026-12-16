@@ -16,17 +16,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class SaveFileCommandV7 : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class1140
-	{
-		public int int_0;
-
-		public bool method_0(string string_0)
-		{
-			return string_0.Length == int_0;
-		}
-	}
-
 	private string string_0 = "";
 
 	private int int_0;
@@ -39,18 +28,6 @@ public class SaveFileCommandV7 : BaseCommand
 
 	[CompilerGenerated]
 	private CommonEnums.eApplicationMode eApplicationMode_0;
-
-	[CompilerGenerated]
-	private static Func<FileInfo, string> func_0;
-
-	[CompilerGenerated]
-	private static Func<FileInfo, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<FileInfo, string> func_2;
-
-	[CompilerGenerated]
-	private static Func<string, string> func_3;
 
 	public CommonEnums.eApplicationMode ApplicationMode
 	{

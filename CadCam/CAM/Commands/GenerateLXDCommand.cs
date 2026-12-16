@@ -15,33 +15,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class GenerateLXDCommand : GenerateFileBaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class964
-	{
-		public string string_0;
-
-		public GenerateLXDCommand generateLXDCommand_0;
-
-		public void method_0(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0)
-		{
-			if (sheetInfo_0.ReplicationCount != 0 && !sheetInfo_0.ToolPath.IsNullOrEmpty())
-			{
-				string string_ = generateLXDCommand_0.GenerateFileNameToSave(wpfcamCanvas_0, string_0, int_0, bool_0, generateLXDCommand_0.CurrentFileExtension, sheetInfo_0);
-				generateLXDCommand_0.method_3(string_, sheetInfo_0.ToolPath);
-			}
-		}
-
-		public void method_1(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0)
-		{
-			if (sheetInfo_0.ReplicationCount != 0 && !sheetInfo_0.ToolPath.IsNullOrEmpty())
-			{
-				bool bool_ = wpfcamCanvas_0.MultiSheetFileNames.Count > 1;
-				string string_ = generateLXDCommand_0.GenerateFileNameToSave(wpfcamCanvas_0, string_0, int_0, bool_, generateLXDCommand_0.CurrentFileExtension, sheetInfo_0);
-				generateLXDCommand_0.method_3(string_, sheetInfo_0.ToolPath);
-			}
-		}
-	}
-
 	public static string mDefaultBevelString = " C{0} D{1}";
 
 	private static readonly Matrix ExportRotation = Matrix.CreateRotation(Math.PI / 2);
@@ -50,9 +23,6 @@ public class GenerateLXDCommand : GenerateFileBaseCommand
 
 	[CompilerGenerated]
 	private CamCanvas wpfcamCanvas_0;
-
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_1;
 
 	private CamCanvas CamCanvas
 	{

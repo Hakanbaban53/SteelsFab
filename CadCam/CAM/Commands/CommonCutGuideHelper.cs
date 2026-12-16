@@ -82,44 +82,10 @@ public class CommonCutGuideHelper
 	}
 
 	[CompilerGenerated]
-	private sealed class Class778
-	{
-		public Class777 class777_0;
-
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0 != camshapeTool_0;
-		}
-
-		public bool method_1(IDrawObject idrawObject_0)
-		{
-			return (idrawObject_0 as CAMShapeTool).UniqueID == class777_0.String_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class779
-	{
-		public Class778 class778_0;
-
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_1)
-		{
-			return camshapeTool_1 == camshapeTool_0;
-		}
-	}
-
-	[CompilerGenerated]
 	private static CommonCutCombination commonCutCombination_0;
 
 	[CompilerGenerated]
 	private static GuideTool guideTool_0;
-
-	[CompilerGenerated]
-	private static Func<Class777, double> func_0;
 
 	private static CommonCutCombination mCommonCutCombination
 	{
@@ -538,17 +504,6 @@ public class CommonCutGuideHelper
 			return LineHelper.LineAngle(unitPoint_, unitPoint);
 		}
 		return result;
-	}
-
-	private static bool smethod_9(CAMShapeTool camshapeTool_0, LineTool lineTool_0, CAMShapeTool camshapeTool_1, LineTool lineTool_1)
-	{
-		int num = smethod_10(camshapeTool_0, lineTool_0);
-		int num2 = smethod_10(camshapeTool_1, lineTool_1);
-		if (num != -1 && num2 != -1 && Math.Abs(num - num2) == 2)
-		{
-			return true;
-		}
-		return false;
 	}
 
 	private static int smethod_10(CAMShapeTool camshapeTool_0, LineTool lineTool_0)

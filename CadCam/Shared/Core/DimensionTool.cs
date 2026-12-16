@@ -17,34 +17,6 @@ namespace SteelsCAM.CadCam;
 // The original CCA dimension type is still supported alongside DimensionToolV7.
 public class DimensionTool : IDrawObject
 {
-	[CompilerGenerated]
-	private sealed class Class2460
-	{
-		public ICanvas icanvas_0;
-
-		public UnitPoint unitPoint_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.GetPointInShape(icanvas_0, unitPoint_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2461
-	{
-		public int int_0;
-
-		public ICanvas icanvas_0;
-
-		public UnitPoint unitPoint_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return (int_0 = idrawObject_0.IsHitPoint(icanvas_0, unitPoint_0)) != -1;
-		}
-	}
-
 	private static int blockID = -1;
 
 	[ProtoMember(1)]

@@ -14,19 +14,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class RoundCornerCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class1139
-	{
-		public RoundCornerCommand roundCornerCommand_0;
-
-		public UnitPoint unitPoint_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.PointInObject(roundCornerCommand_0.CurrentCanvas, unitPoint_0);
-		}
-	}
-
 	private RoundCornerLinesInputValues roundCornerLinesInputValues_0;
 
 	private int int_0;

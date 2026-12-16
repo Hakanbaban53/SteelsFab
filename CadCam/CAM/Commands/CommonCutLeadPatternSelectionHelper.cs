@@ -194,182 +194,6 @@ public class CommonCutLeadPatternSelectionHelper
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class782
-	{
-		public CommonEnums.eShape eShape_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.ObjectType == eShape_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class783
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(CommonCutLeadDetail commonCutLeadDetail_0)
-		{
-			return commonCutLeadDetail_0.CommonCutGroupId == camshapeTool_0.CommoncutGroupId;
-		}
-
-		public bool method_1(CAMShapeTool camshapeTool_1)
-		{
-			return camshapeTool_1.CommoncutGroupId == camshapeTool_0.CommoncutGroupId;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class784
-	{
-		public int int_0;
-
-		public bool method_0(CommonCutLeadDetail commonCutLeadDetail_0)
-		{
-			return commonCutLeadDetail_0.CommonCutGroupId == int_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class785
-	{
-		public int int_0;
-
-		public bool method_0(CommonCutLeadDetail commonCutLeadDetail_0)
-		{
-			return commonCutLeadDetail_0.CommonCutGroupId == int_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class786
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(CommonCutLeadDetail commonCutLeadDetail_0)
-		{
-			return commonCutLeadDetail_0.CommonCutGroupId == camshapeTool_0.CommoncutGroupId;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class787
-	{
-		public int int_0;
-
-		public bool method_0(CommonCutLeadDetail commonCutLeadDetail_0)
-		{
-			return commonCutLeadDetail_0.CommonCutGroupId == int_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class788
-	{
-		public CommonEnums.eOperationMode eOperationMode_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
-			{
-				return idrawObject_0.OperationMode.Mode == eOperationMode_0;
-			}
-			return false;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class789
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(LeadObjectDetail leadObjectDetail_0)
-		{
-			return leadObjectDetail_0.LeadObject.Id == idrawObject_0.Id;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class790
-	{
-		public Class780 class780_0;
-
-		public bool method_0(Class780 class780_1)
-		{
-			return class780_1.IDrawObject_0.Id == class780_0.IDrawObject_0.Id;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class791
-	{
-		public CommonEnums.eShape eShape_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.ObjectType == eShape_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class792
-	{
-		public Class780 class780_0;
-
-		public bool method_0(Class780 class780_1)
-		{
-			return class780_1.IDrawObject_0.Id == class780_0.IDrawObject_0.Id;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class793
-	{
-		public Class780 class780_0;
-
-		public bool method_0(Class780 class780_1)
-		{
-			return class780_1.IDrawObject_0.Id == class780_0.IDrawObject_0.Id;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class794
-	{
-		public Class780 class780_0;
-
-		public bool method_0(Class780 class780_1)
-		{
-			return class780_1.IDrawObject_0.Id == class780_0.IDrawObject_0.Id;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class795
-	{
-		public List<Class780> list_0;
-
-		public bool method_0(Class780 class780_0)
-		{
-			return class780_0.IDrawObject_0.Id == list_0.First().IDrawObject_0.Id;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class796
-	{
-		public Class795 class795_0;
-
-		public Class780 class780_0;
-
-		public bool method_0(Class780 class780_1)
-		{
-			return class780_1.IDrawObject_0.Id == class780_0.IDrawObject_0.Id;
-		}
-	}
-
 	public static List<CommonCutLeadDetail> CommonCutLeadDetailList = new List<CommonCutLeadDetail>();
 
 	private static List<Class781> list_0 = new List<Class781>();
@@ -405,48 +229,6 @@ public class CommonCutLeadPatternSelectionHelper
 
 	[CompilerGenerated]
 	private static CommonCutLeadDetail commonCutLeadDetail_0;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, int> func_0;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, int> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_2;
-
-	[CompilerGenerated]
-	private static Func<CommonCutLeadDetail, bool> func_3;
-
-	[CompilerGenerated]
-	private static Func<CommonCutLeadDetail, bool> func_4;
-
-	[CompilerGenerated]
-	private static Func<CommonCutLeadDetail, bool> func_5;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_0;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, double> func_6;
-
-	[CompilerGenerated]
-	private static Func<Class781, bool> func_7;
-
-	[CompilerGenerated]
-	private static Func<Class780, bool> func_8;
-
-	[CompilerGenerated]
-	private static Func<Class780, bool> func_9;
-
-	[CompilerGenerated]
-	private static Func<Class781, bool> func_10;
-
-	[CompilerGenerated]
-	private static Func<Class780, bool> func_11;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_12;
 
 	public static List<IDrawObject> HitList
 	{
@@ -855,16 +637,6 @@ public class CommonCutLeadPatternSelectionHelper
 		return false;
 	}
 
-	private static bool smethod_1(List<IDrawObject> list_6)
-	{
-		return IsPatternExist(list_6.OfType<CAMShapeTool>().ToList());
-	}
-
-	private static bool smethod_2(IDrawObject idrawObject_1)
-	{
-		return smethod_0(idrawObject_1 as CAMShapeTool);
-	}
-
 	private static bool smethod_3(List<IDrawObject> list_6)
 	{
 		mCommonCutShape = new List<CAMShapeTool>();
@@ -968,38 +740,6 @@ public class CommonCutLeadPatternSelectionHelper
 		return true;
 	}
 
-	[Obsolete]
-	private static bool smethod_8()
-	{
-		if (mCommonCutShape == null)
-		{
-			return false;
-		}
-		List<IDrawObject> list = new List<IDrawObject>();
-		foreach (CAMShapeTool item in mCommonCutShape)
-		{
-			list.AddRange(item.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
-		}
-		list.RemoveAll((IDrawObject idrawObject_1) => idrawObject_1.ObjectType == CommonEnums.eShape.Line && idrawObject_1.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore);
-		if (list.Count == 0)
-		{
-			return false;
-		}
-		List<CloseShapeTool> list2 = CloseShapeTool.GetClosedShape(list, CommonConstants.ConnectionTolerance, bool_0: false, bool_1: false).ToList();
-		if (list2 != null && list2.Count != 0)
-		{
-			IOrderedEnumerable<CloseShapeTool> source = list2.OrderByDescending((CloseShapeTool closeShapeTool_1) => closeShapeTool_1.BoundingArea);
-			mCommonCutOuterCloseShape = source.FirstOrDefault();
-			if (mCommonCutOuterCloseShape == null)
-			{
-				return false;
-			}
-			mAllDrawingObjects = smethod_10(CommonEnums.eOperationMode.CommoncutIgnore);
-			return true;
-		}
-		return false;
-	}
-
 	private static bool smethod_9()
 	{
 		if (mCommonCutShape == null)
@@ -1082,20 +822,6 @@ public class CommonCutLeadPatternSelectionHelper
 			return mCommonCutLeadDetail.LeadObjects.Any((LeadObjectDetail leadObjectDetail_0) => leadObjectDetail_0.LeadObject.Id == idrawObject_1.Id);
 		}
 		return false;
-	}
-
-	private static bool smethod_14(LineTool lineTool_0)
-	{
-		if (lineTool_0 == null)
-		{
-			return false;
-		}
-		GuideTool.RemoveGuideFromCanvas(mCurrentCanvas, CommonEnums.eShape.CommonCutLeadGuide);
-		GuideTool guide = GuideTool.GetGuide(new GuideParameter(lineTool_0, CommonEnums.GuideType.CommonCutLeadGuide, CommonCutLeadGuideArrowDirections.MidPointToStartPoint));
-		smethod_12(guide);
-		guide = GuideTool.GetGuide(new GuideParameter(lineTool_0, CommonEnums.GuideType.CommonCutLeadGuide, CommonCutLeadGuideArrowDirections.MidPointToEndPoint));
-		smethod_12(guide);
-		return true;
 	}
 
 	private static bool smethod_15(IDrawObject idrawObject_1)

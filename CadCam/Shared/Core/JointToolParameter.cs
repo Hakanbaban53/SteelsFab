@@ -8,17 +8,6 @@ namespace SteelsCAM.CadCam;
 [Serializable]
 public partial class JointToolParameter : IShapeParameter
 {
-	[CompilerGenerated]
-	private sealed class Class1387
-	{
-		public UnitPoint unitPoint_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.ShapeParam.AddOffset(unitPoint_0);
-		}
-	}
-
 	public override UnitPoint[] Points
 	{
 		get

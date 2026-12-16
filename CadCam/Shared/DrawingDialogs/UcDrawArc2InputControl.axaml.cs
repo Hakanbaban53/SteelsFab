@@ -10,8 +10,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs;
 
 public partial class UcDrawArc2InputControl : UcArc2InputControlBase
 {
-	private bool bool_0;
-
 	public UcDrawArc2InputControl() : this(CommandEnums.CommandStatusExtended.Step1)
 	{
 	}

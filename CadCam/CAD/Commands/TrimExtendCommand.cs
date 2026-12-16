@@ -12,21 +12,7 @@ namespace SteelsCAM.CadCam.Command;
 public class TrimExtendCommand : BaseCommand
 {
 	[CompilerGenerated]
-	private sealed class Class2106
-	{
-		public TrimExtendParameter trimOperationArgs;
-
-		public bool method_0(LineTool lineTool_0)
-		{
-			return !trimOperationArgs.Data.OriginalLines.ContainsKey(lineTool_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private List<IDrawObject> list_0;
-
-	[CompilerGenerated]
-	private static Func<LineTool, IDrawObject> func_0;
 
 	public TrimExtendParameter CommandParam { get; set; }
 

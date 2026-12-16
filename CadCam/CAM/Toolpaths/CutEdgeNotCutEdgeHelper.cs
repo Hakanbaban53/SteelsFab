@@ -18,75 +18,6 @@ public class CutEdgeNotCutEdgeHelper
 	}
 
 	[CompilerGenerated]
-	private sealed class Class813
-	{
-		public CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, cutEdgeNotCutEdgeMode_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class814
-	{
-		public List<List<IDrawObject>> list_0;
-
-		public void method_0(List<IDrawObject> list_1)
-		{
-			list_0.Add(list_1);
-		}
-
-		public void method_1(List<IDrawObject> list_1)
-		{
-			list_0.Add(list_1);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class815
-	{
-		public Class814 class814_0;
-
-		public List<List<IDrawObject>> list_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			list_0.Add(new List<IDrawObject> { idrawObject_0 });
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class816
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.Id == idrawObject_0.Id;
-		}
-
-		public bool method_1(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.Id != idrawObject_0.Id;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class817
-	{
-		public Class816 class816_0;
-
-		public CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, cutEdgeNotCutEdgeMode_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class818
 	{
 		private sealed class Class819
@@ -123,19 +54,6 @@ public class CutEdgeNotCutEdgeHelper
 		public bool method_1(IDrawObject idrawObject_0)
 		{
 			return list_0.Any((IDrawObject drawObject) => drawObject.FamilyId == idrawObject_0.FamilyId);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class821
-	{
-		public Class818 class818_0;
-
-		public LeadPoint leadPoint_0;
-
-		public bool method_0(LeadPoint leadPoint_1)
-		{
-			return leadPoint_1 == leadPoint_0;
 		}
 	}
 

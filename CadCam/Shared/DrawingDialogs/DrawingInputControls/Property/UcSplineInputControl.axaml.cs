@@ -12,12 +12,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property;
 
 public partial class UcSplineInputControl : UcDrawingPropertyInputControlBase
 {
-	private const string string_0 = "*VARIES*";
-
 	private bool bool_0;
-
-	private bool bool_1;
-
 	[CompilerGenerated]
 	private int int_0;
 

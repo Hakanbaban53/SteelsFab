@@ -8,8 +8,6 @@ namespace SteelsCAM.Desktop;
 
 public partial class CommonCutInput : Window
 {
-	private bool bool_0;
-
 	[CompilerGenerated]
 	private CommonEnums.CommonCutType commonCutType_0;
 

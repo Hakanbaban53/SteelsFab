@@ -10,43 +10,6 @@ namespace SteelsCAM.CadCam.UndoRedo;
 [ProtoContract]
 public class UndoRedoBunch : IUndoRedoBase
 {
-	[CompilerGenerated]
-	private sealed class Class2208
-	{
-		public bool bool_0;
-
-		public ICanvas icanvas_0;
-
-		public void method_0(IUndoRedoBase iundoRedoBase_0)
-		{
-			bool_0 = ((iundoRedoBase_0.DoUndo(icanvas_0) && bool_0) ? true : false);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2209
-	{
-		public bool bool_0;
-
-		public ICanvas icanvas_0;
-
-		public void method_0(IUndoRedoBase iundoRedoBase_0)
-		{
-			bool_0 = ((iundoRedoBase_0.DoRedo(icanvas_0) && bool_0) ? true : false);
-		}
-	}
-
-
-	[CompilerGenerated]
-	private sealed class Class2210
-	{
-		public Type type_0;
-
-		public bool method_0(IUndoRedoBase iundoRedoBase_0)
-		{
-			return iundoRedoBase_0.GetType() == type_0;
-		}
-	}
 
 	[ProtoMember(1, AsReference = true)]
 	private readonly List<IUndoRedoBase> _lstUndoRedoCommands;

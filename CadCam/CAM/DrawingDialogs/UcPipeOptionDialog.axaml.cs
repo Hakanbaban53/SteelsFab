@@ -83,44 +83,6 @@ public partial class UcPipeOptionDialog : UserControl, INotifyPropertyChanged
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class2375
-	{
-		public Configuration configuration_0;
-
-		public bool method_0(KeyValuePair<int, double> keyValuePair_0)
-		{
-			return keyValuePair_0.Key == configuration_0.MaterialThicknessId;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2376
-	{
-		public SinglePartInfo singlePartInfo_0;
-
-		public bool method_0(Class2374 class2374_0)
-		{
-			return class2374_0.Part == singlePartInfo_0.Part;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2377
-	{
-		public int int_0;
-
-		public bool method_0(CommonEnums.PipeOptionDialogTabs pipeOptionDialogTabs_0)
-		{
-			return pipeOptionDialogTabs_0 == (CommonEnums.PipeOptionDialogTabs)int_0;
-		}
-
-		public bool method_1(CommonEnums.PipeOptionDialogTabs pipeOptionDialogTabs_0)
-		{
-			return pipeOptionDialogTabs_0 == (CommonEnums.PipeOptionDialogTabs)int_0;
-		}
-	}
-
 	private double double_0 = 800.0 * CommonConstants.MMScan;
 
 	private double double_1 = 100.0;
@@ -150,9 +112,6 @@ public partial class UcPipeOptionDialog : UserControl, INotifyPropertyChanged
 	public CloseWindowDelegate CloseWindowHandler;
 
 	private EventHandler eventHandler_0;
-
-	private bool bool_1;
-
 	[CompilerGenerated]
 	private List<CommonEnums.PipeOptionDialogTabs> list_0;
 
@@ -167,18 +126,6 @@ public partial class UcPipeOptionDialog : UserControl, INotifyPropertyChanged
 
 	[CompilerGenerated]
 	private List<Class2374> list_2;
-
-	[CompilerGenerated]
-	private static Func<CommonEnums.PipeOptionDialogTabs, CommonEnums.PipeOptionDialogTabs> func_0;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<int, string>, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<int, string>, int> func_2;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<int, string>, string> func_3;
 
 	public double PipeLength
 	{
@@ -570,35 +517,6 @@ public partial class UcPipeOptionDialog : UserControl, INotifyPropertyChanged
 					class2.ExtraInfo.Note1 = singlePartInfo.ExtraInfo.Note1;
 				}
 				mPartInfosList.Add(class2);
-			}
-		}
-	}
-
-	private void method_1()
-	{
-		if (mPartInfos == null || mPartInfosList == null)
-		{
-			return;
-		}
-		foreach (IPartInfo mPartInfo in mPartInfos)
-		{
-			SinglePartInfo singlePartInfo_0 = mPartInfo as SinglePartInfo;
-			if (singlePartInfo_0 == null)
-			{
-				continue;
-			}
-			Class2374 @class = mPartInfosList.FirstOrDefault((Class2374 class2374_0) => class2374_0.Part == singlePartInfo_0.Part);
-			if (@class != null)
-			{
-				if (singlePartInfo_0.ExtraInfo == null)
-				{
-					singlePartInfo_0.ExtraInfo = new ExtraInfo();
-				}
-				if (@class.ExtraInfo != null)
-				{
-					singlePartInfo_0.ExtraInfo.Note = @class.ExtraInfo.Note;
-					singlePartInfo_0.ExtraInfo.Note1 = @class.ExtraInfo.Note1;
-				}
 			}
 		}
 	}

@@ -13,19 +13,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class ChamferLinesCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class1863
-	{
-		public ChamferLinesCommand chamferLinesCommand_0;
-
-		public UnitPoint unitPoint_0;
-
-		public bool method_0(LineTool lineTool_0)
-		{
-			return LineHelper.IsPointInLine(lineTool_0.LineParam, unitPoint_0, chamferLinesCommand_0.CurrentCanvas.MCoOrdinateSystem.CurrentHitWidth);
-		}
-	}
-
 	private ChamferInputValues chamferInputValues_0;
 
 	private int int_0;

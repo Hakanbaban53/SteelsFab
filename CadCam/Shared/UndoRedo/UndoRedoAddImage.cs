@@ -10,17 +10,6 @@ namespace SteelsCAM.CadCam.UndoRedo;
 [ProtoContract(SkipConstructor = true)]
 public class UndoRedoAddImage : IUndoRedoBase
 {
-	[CompilerGenerated]
-	private sealed class Class1484
-	{
-		public string string_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id.Equals(string_0, StringComparison.InvariantCulture);
-		}
-	}
-
 	[ProtoMember(1, AsReference = true)]
 	private readonly List<string> _ImageToolIds;
 

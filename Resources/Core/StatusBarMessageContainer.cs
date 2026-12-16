@@ -1,9 +1,6 @@
 using System.CodeDom.Compiler;
 using System.ComponentModel;
 using System.Diagnostics;
-#if WINDOWS
-using System.Drawing;
-#endif
 using System.Globalization;
 using System.Resources;
 using System.Runtime.CompilerServices;
@@ -391,17 +388,6 @@ public class StatusBarMessageContainer
 
 	public static string MOUSE_COORDI => ResourceManager.GetString("MOUSE_COORDI", cultureInfo_0);
 
-#if WINDOWS
-	public static Bitmap Move
-	{
-		get
-		{
-			object obj = ResourceManager.GetObject("Move", cultureInfo_0);
-			return (Bitmap)obj;
-		}
-	}
-#endif
-
 	public static string MoveLeadInLeadOut => ResourceManager.GetString("MoveLeadInLeadOut", cultureInfo_0);
 
 	public static string MULTIPLE_LINES_SELECTED => ResourceManager.GetString("MULTIPLE_LINES_SELECTED", cultureInfo_0);
@@ -458,17 +444,6 @@ public class StatusBarMessageContainer
 	public static string PART_CONNECTION_IN_PROGRESS => ResourceManager.GetString("PART_CONNECTION_IN_PROGRESS", cultureInfo_0);
 
 	public static string PART_IS_EXCLUDED => ResourceManager.GetString("PART_IS_EXCLUDED", cultureInfo_0);
-
-#if WINDOWS
-	public static Bitmap Pin
-	{
-		get
-		{
-			object obj = ResourceManager.GetObject("Pin", cultureInfo_0);
-			return (Bitmap)obj;
-		}
-	}
-#endif
 
 	public static string PLEASE_ENTER_VALID_UPDATE_URL => ResourceManager.GetString("PLEASE_ENTER_VALID_UPDATE_URL", cultureInfo_0);
 
@@ -655,17 +630,6 @@ public class StatusBarMessageContainer
 	public static string UNIQUE_MATERIAL_THICKNESS => ResourceManager.GetString("UNIQUE_MATERIAL_THICKNESS", cultureInfo_0);
 
 	public static string UNIQUE_MATERIALTYPE_NAME => ResourceManager.GetString("UNIQUE_MATERIALTYPE_NAME", cultureInfo_0);
-
-#if WINDOWS
-	public static Bitmap UnPin
-	{
-		get
-		{
-			object obj = ResourceManager.GetObject("UnPin", cultureInfo_0);
-			return (Bitmap)obj;
-		}
-	}
-#endif
 
 	public static string UPDATE_SHEET_STOCK => ResourceManager.GetString("UPDATE_SHEET_STOCK", cultureInfo_0);
 

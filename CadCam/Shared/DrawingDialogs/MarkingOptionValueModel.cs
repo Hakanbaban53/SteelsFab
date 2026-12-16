@@ -7,8 +7,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs;
 
 public class MarkingOptionValueModel : INotifyPropertyChanged
 {
-	private const string string_0 = "[^0-9.]";
-
 	private readonly Configuration configuration_0 = Configuration.GetConfiguration();
 
 	private string string_1;

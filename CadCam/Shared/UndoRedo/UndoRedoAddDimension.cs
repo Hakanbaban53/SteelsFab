@@ -10,17 +10,6 @@ namespace SteelsCAM.CadCam.UndoRedo;
 [ProtoContract(SkipConstructor = true)]
 public class UndoRedoAddDimension : IUndoRedoBase
 {
-	[CompilerGenerated]
-	private sealed class Class1485
-	{
-		public string string_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id.Equals(string_0, StringComparison.InvariantCulture);
-		}
-	}
-
 	[ProtoMember(1, AsReference = true)]
 	private List<IDrawObject> _dimensionObjects;
 

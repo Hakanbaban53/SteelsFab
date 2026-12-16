@@ -11,85 +11,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class CadMarkCenterCrossPointCommand : CadMarkingCommand
 {
-	[CompilerGenerated]
-	private sealed class Class968
-	{
-		public List<LineTool> list_0;
-
-		public CadMarkCenterCrossPointCommand cadMarkCenterCrossPointCommand_0;
-
-		public void method_0(LineTool lineTool_0)
-		{
-			list_0.Remove(lineTool_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class969
-	{
-		public List<LineTool> lines;
-
-		public CadMarkCenterCrossPointCommand cadMarkCenterCrossPointCommand_0;
-
-		public void method_0(LineTool lineTool_0)
-		{
-			lines.Remove(lineTool_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class970
-	{
-		public Class969 class969_0;
-
-		public CircleTool circle;
-
-		public bool method_0(PointTool pointTool_0)
-		{
-			return class969_0.cadMarkCenterCrossPointCommand_0.IsMatching(pointTool_0.PointParam.Point, circle.CircleParam.CenterPoint);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class971
-	{
-		public CircleParameter param;
-
-		public CadMarkCenterCrossPointCommand cadMarkCenterCrossPointCommand_0;
-
-		public bool method_0(UnitPoint unitPoint_0)
-		{
-			return cadMarkCenterCrossPointCommand_0.IsMatching(unitPoint_0, param.CenterPoint);
-		}
-	}
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_3;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_4;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_5;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_6;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_7;
-
-	[CompilerGenerated]
-	private static Func<CircleTool, bool> func_8;
-
-	[CompilerGenerated]
-	private static Predicate<CircleTool> predicate_0;
-
 	public CadMarkCenterCrossPointCommand(MarkingCommandArgs markingCommandArgs_0)
 		: base(markingCommandArgs_0)
 	{
@@ -282,11 +203,4 @@ public class CadMarkCenterCrossPointCommand : CadMarkingCommand
 		}
 		return list2;
 	}
-
-	[CompilerGenerated]
-	private bool method_1(CircleTool circleTool_0)
-	{
-		return IsSmallerThan(circleTool_0.CircleParam.Radius * 2.0, MarkingCommandArgs.SelectedMarkingValue);
 	}
-
-}

@@ -39,20 +39,6 @@ public class ExtendBevelCommand : BaseCommand
 		}
 	}
 
-	private CloseShapeTool CloseShape
-	{
-		[CompilerGenerated]
-		get
-		{
-			return closeShapeTool_0;
-		}
-		[CompilerGenerated]
-		set
-		{
-			closeShapeTool_0 = value;
-		}
-	}
-
 	private ExtendBevelObjectDetail FirstObject
 	{
 		[CompilerGenerated]
@@ -534,42 +520,6 @@ public class ExtendBevelCommand : BaseCommand
 		return true;
 	}
 
-	[Obsolete]
-	private bool method_14(ExtendBevelObjectDetail extendBevelObjectDetail_2, ExtendBevelObjectDetail extendBevelObjectDetail_3)
-	{
-		ArcTool arcTool = extendBevelObjectDetail_2.Object as ArcTool;
-		CurveTool curve = CurveTool.GetCurve(arcTool.ArcParam.GetCurveParameter());
-		LineTool lineTool = extendBevelObjectDetail_3.Object as LineTool;
-		LineTool line = LineTool.GetLine(new LineParameter(extendBevelObjectDetail_3.FixedPoint, extendBevelObjectDetail_2.MovingPoint));
-		UnitPoint empty = UnitPoint.Empty;
-		UnitPoint unitPoint_ = UnitPoint.Empty;
-		if (IntersectionHelper.CurveLineIntersection(curve, line, ref empty, ref unitPoint_, bool_0: true) == 0)
-		{
-			return false;
-		}
-		double num = PointHelper.Distance(empty, arcTool.ArcParam.StartPoint);
-		double num2 = PointHelper.Distance(empty, arcTool.ArcParam.EndPoint);
-		if (num < num2)
-		{
-			arcTool.ArcParam.StartPoint = empty;
-		}
-		else
-		{
-			arcTool.ArcParam.EndPoint = empty;
-		}
-		num = PointHelper.Distance(empty, lineTool.LineParam.StartPoint);
-		num2 = PointHelper.Distance(empty, lineTool.LineParam.EndPoint);
-		if (num < num2)
-		{
-			lineTool.LineParam.StartPoint = empty;
-		}
-		else
-		{
-			lineTool.LineParam.EndPoint = empty;
-		}
-		return true;
-	}
-
 	private bool method_15(ExtendBevelObjectDetail extendBevelObjectDetail_2, ExtendBevelObjectDetail extendBevelObjectDetail_3)
 	{
 		ArcTool arcTool = extendBevelObjectDetail_2.Object as ArcTool;
@@ -604,20 +554,4 @@ public class ExtendBevelCommand : BaseCommand
 		}
 		return true;
 	}
-
-	[Obsolete]
-	private void method_16(IDrawObject idrawObject_0, UnitPoint unitPoint_1, bool bool_3)
-	{
-		if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
-		{
-			if (bool_3)
-			{
-				(idrawObject_0 as LineTool).LineParam.StartPoint = unitPoint_1;
 			}
-			else
-			{
-				(idrawObject_0 as LineTool).LineParam.EndPoint = unitPoint_1;
-			}
-		}
-	}
-}

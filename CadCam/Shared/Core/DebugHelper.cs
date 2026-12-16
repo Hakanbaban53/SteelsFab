@@ -12,39 +12,6 @@ namespace SteelsCAM.CadCam;
 public class DebugHelper
 {
 	[CompilerGenerated]
-	private sealed class Class2532
-	{
-		public List<IDrawObject> list_0;
-
-		public void method_0(List<IDrawObject> list_1)
-		{
-			list_0.AddRange(list_1);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2533
-	{
-		public List<IDrawObject> list_0;
-
-		public void method_0(CloseShapeTool closeShapeTool_0)
-		{
-			list_0.AddRange(closeShapeTool_0.CloseShapeParam.DrawingObjects);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2534
-	{
-		public string string_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.FamilyId == string_0;
-		}
-	}
-
-	[CompilerGenerated]
 	private static Func<IDrawObject, bool> func_0;
 
 	public static void WriteToFile(List<IShapeParameter> list_0, string string_0)

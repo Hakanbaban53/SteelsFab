@@ -10,48 +10,6 @@ namespace SteelsCAM.CadCam;
 
 public class CollisionDetection
 {
-	[CompilerGenerated]
-	private sealed class Class2465
-	{
-		public RectangleF rectangleF_0;
-
-		public RectangleF rectangleF_1;
-
-		public bool method_0(Edge edge_0)
-		{
-			return smethod_1(rectangleF_1, edge_0);
-		}
-
-		public bool method_1(Edge edge_0)
-		{
-			return smethod_1(rectangleF_0, edge_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2466
-	{
-		public Class2465 class2465_0;
-
-		public RectangleF rectangleF_0;
-
-		public bool method_0(Edge edge_0)
-		{
-			return smethod_1(rectangleF_0, edge_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2467
-	{
-		public RectangleF rectangleF_0;
-
-		public bool method_0(Edge edge_0)
-		{
-			return smethod_1(rectangleF_0, edge_0);
-		}
-	}
-
 	public const int MaxLines = 20;
 
 	[CompilerGenerated]

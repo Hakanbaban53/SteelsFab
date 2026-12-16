@@ -11,19 +11,6 @@ namespace SteelsCAM.CadCam.Command;
 public class ImportDXFCommand : BaseCommand
 {
 	[CompilerGenerated]
-	private sealed class Class2068
-	{
-		public RectangleF rectangleF_0;
-
-		public ImportDXFCommand importDXFCommand_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.Move(new UnitPoint(0.0 - rectangleF_0.X, 0.0 - rectangleF_0.Y));
-		}
-	}
-
-	[CompilerGenerated]
 	private List<string> list_0;
 
 	[CompilerGenerated]
@@ -166,10 +153,4 @@ public class ImportDXFCommand : BaseCommand
 		CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list.OfType<IDrawObject>().ToList());
 		CurrentCanvas.DoInvalidate();
 	}
-
-	[CompilerGenerated]
-	private void method_3(IDrawObject idrawObject_0)
-	{
-		idrawObject_0.Move(MousePoint);
 	}
-}

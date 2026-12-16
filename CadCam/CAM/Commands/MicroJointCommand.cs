@@ -102,64 +102,7 @@ public class MicroJointCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class2006
-	{
-		public ICanvas icanvas_0;
-
-		public CAMShapeTool camshapeTool_0;
-
-		public UnitPoint unitPoint_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_1)
-		{
-			return camshapeTool_1.CommoncutGroupId == camshapeTool_0.CommoncutGroupId;
-		}
-
-		public bool method_1(CAMShapeTool camshapeTool_1)
-		{
-			return camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => idrawObject_0.PointInObject(icanvas_0, unitPoint_0));
-		}
-
-		public bool method_2(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.PointInObject(icanvas_0, unitPoint_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2007
-	{
-		public UnitPoint[] unitPoint_0;
-
-		public MicroJointCommand microJointCommand_0;
-
-		public bool method_0(UnitPoint unitPoint_1)
-		{
-			if (!microJointCommand_0.method_15(unitPoint_1, unitPoint_0.First(), 0.009))
-			{
-				return microJointCommand_0.method_15(unitPoint_1, unitPoint_0.Last(), 0.009);
-			}
-			return true;
-		}
-	}
-
 	private double double_0 = 0.01;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_3;
-
-	[CompilerGenerated]
-	private static Func<LineTool, double> func_4;
 
 	public MicroJointCommand()
 	{
@@ -257,49 +200,6 @@ public class MicroJointCommand : BaseCommand
 				closeShapeTool.InvalidateContourRegion();
 				@class.CAMShapeTool_0.ShapeParam.SetDirty(isDirty: true);
 				CurrentCanvas.DoInvalidate();
-			}
-		}
-	}
-
-	private void method_1(ICanvas icanvas_0, UnitPoint unitPoint_1)
-	{
-		CamCanvas wpfcamCanvas_ = icanvas_0 as CamCanvas;
-		ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wpfcamCanvas_, unitPoint_1, bool_0: false);
-		if (@class == null)
-		{
-			return;
-		}
-		if (@class.BevelCuttingType_0 == BevelCuttingType.Side && BevelShapeHelper.HasAnyBevelCloseShape(@class.IDrawObject_0 as CloseShapeTool))
-		{
-			DialogHelper.ShowMessage(CurrentCanvas.GetOwnerWindow(), CommonFunction.GetUIMessage("MICROJOINT_CAN_NOT_PERFORM_ON_BEVEL"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
-			return;
-		}
-		double microJointLength = icanvas_0.ConfigurationSettings.MicroJointLength;
-		CAMShapeTool cAMShapeTool_ = @class.CAMShapeTool_0;
-		RectangleF boundingBox = cAMShapeTool_.BoundingBox;
-		double hitWidth = CurrentCanvas.MCoOrdinateSystem.GetHitWidth();
-		boundingBox.Inflate(hitWidth, hitWidth);
-		if (!boundingBox.ContainsIn4Precision(unitPoint_1.X, unitPoint_1.Y))
-		{
-			return;
-		}
-		if (cAMShapeTool_.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.CommonCutConsider || idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore))
-		{
-			DialogHelper.ShowMessage(CurrentCanvas.GetOwnerWindow(), CommonFunction.GetUIMessage("MICROJOINT_CAN_NOT_PERFORM_ON_COMMON_CUT"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
-			return;
-		}
-		if (method_2(icanvas_0, cAMShapeTool_, cAMShapeTool_.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_1, microJointLength))
-		{
-			cAMShapeTool_.InvalidateOverlayGeometry();
-			CurrentCanvas.DoInvalidate();
-			return;
-		}
-		foreach (CloseShapeTool closedShapeInnerObject in cAMShapeTool_.CAMShapeParam.ClosedShapeInnerObjects)
-		{
-			if (method_2(icanvas_0, cAMShapeTool_, closedShapeInnerObject, unitPoint_1, microJointLength))
-			{
-				CurrentCanvas.DoInvalidate();
-				break;
 			}
 		}
 	}

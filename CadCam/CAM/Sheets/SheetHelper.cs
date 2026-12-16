@@ -54,58 +54,6 @@ public class SheetHelper
 	}
 
 	[CompilerGenerated]
-	private sealed class Class2575
-	{
-		public IPartInfo part;
-
-		public bool method_0(Class2574 class2574_0)
-		{
-			return class2574_0.String_0.Equals(part.Part.Id);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2576
-	{
-		public SheetInfo sheetInfo_0;
-
-		public CamCanvas camCanvas;
-
-		public bool bool_0;
-
-		public void method_0()
-		{
-			camCanvas.DataModel.DeleteAllObject();
-			camCanvas.UpdateOriginPoint(sheetInfo_0.OriginPoint);
-			camCanvas.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
-			camCanvas.SetSizeOfCanvas(new SteelsCAM.DrawingGeometry.SizeF(sheetInfo_0.SheetSize));
-			if (bool_0)
-			{
-				camCanvas.UpdateSheetName(camCanvas.CurrentSheetName, sheetInfo_0.FileName);
-			}
-			camCanvas.LoadRemnantFromSheetInfo(sheetInfo_0);
-			camCanvas.ToolPath = sheetInfo_0.ToolPath;
-			if (sheetInfo_0.ActiveLayer != null)
-			{
-				camCanvas.DataModel.ActiveLayer.AddObject(sheetInfo_0.ActiveLayer.Objects.ToList());
-			}
-			if (sheetInfo_0.InformerLayer != null)
-			{
-				camCanvas.DataModel.InformerLayer.AddObject(sheetInfo_0.InformerLayer.Objects.ToList());
-			}
-			if (sheetInfo_0.DimensionLayer != null)
-			{
-				camCanvas.DataModel.DimensionLayer.AddObject(sheetInfo_0.DimensionLayer.Objects.ToList());
-			}
-			camCanvas.StockSheetId = sheetInfo_0.StockSheetId;
-			camCanvas.IsStockSheetQtyUpdated = sheetInfo_0.IsStockSheetQtyUpdated;
-			LoadSheetMarginsToCanvas(camCanvas, sheetInfo_0);
-			LoadPartSpacingToCanvas(camCanvas, sheetInfo_0);
-			LoadUndoRedoBufferToCanvas(camCanvas, sheetInfo_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private static Action<IPartInfo> action_0;
 
 	[CompilerGenerated]

@@ -101,59 +101,6 @@ public class ConnectionHelper
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class1250
-	{
-		public Class1249[] class1249_0;
-
-		public double double_0;
-
-		public StartPointEndPointPair startPointEndPointPair_0;
-
-		public List<StartPointEndPointPair> list_0;
-
-		public List<IDrawObject> list_1;
-
-		public void method_0(int int_0, ParallelLoopState parallelLoopState_0)
-		{
-			IDrawObject idrawObject_ = list_1[int_0];
-			StartPointEndPointPair startPointEndPointPair_ = list_0[int_0];
-			class1249_0[int_0] = smethod_3(int_0, double_0, startPointEndPointPair_0, startPointEndPointPair_, idrawObject_);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1251
-	{
-		public Class1249[] class1249_0;
-
-		public double double_0;
-
-		public StartPointEndPointPair startPointEndPointPair_0;
-
-		public List<StartPointEndPointPair> list_0;
-
-		public List<IDrawObject> list_1;
-
-		public void method_0(int int_0, ParallelLoopState parallelLoopState_0)
-		{
-			IDrawObject idrawObject_ = list_1[int_0];
-			StartPointEndPointPair startPointEndPointPair_ = list_0[int_0];
-			class1249_0[int_0] = smethod_3(int_0, double_0, startPointEndPointPair_0, startPointEndPointPair_, idrawObject_);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1252
-	{
-		public Class1249 class1249_0;
-
-		public bool method_0(UnitPoint unitPoint_0)
-		{
-			return unitPoint_0.EqualsInPrecision4(class1249_0.UnitPoint_0);
-		}
-	}
-
 	public static List<List<IDrawObject>> GetConnectedObjectsCollection(double double_0, List<IDrawObject> list_0)
 	{
 		IDrawObject drawObject = null;

@@ -13,41 +13,9 @@ namespace SteelsCAM.CadCam.Command;
 
 public class MirrorCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class2071
-	{
-		public CamCanvas camCanvas;
-
-		public List<int> list_0;
-
-		public CommonEnums.eFlipType eFlipType_0;
-
-		public void method_0(CAMShapeTool camshapeTool_0)
-		{
-			bool bool_;
-			if ((bool_ = !list_0.Contains(camshapeTool_0.CommoncutGroupId)) && camshapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !CutEdgeNotCutEdgeHelper.smethod_3(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer))
-			{
-				list_0.Add(camshapeTool_0.CommoncutGroupId);
-			}
-			if (!camCanvas.ToolPath.MirrorLeadPoints(camshapeTool_0, eFlipType_0, camCanvas, DimensionUpdateHelper.AxisForFlip, bool_))
-			{
-				camCanvas.ToolPath.DeleteAllLeadsOfCamShape(camshapeTool_0);
-			}
-		}
-	}
-
 	private EventHandler eventHandler_0;
 
 	private CommonEnums.eFlipType eFlipType_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, string> func_1;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, string> func_2;
 
 	public event EventHandler OnManualNestingPartRotated
 	{
@@ -167,26 +135,6 @@ public class MirrorCommand : BaseCommand
 		}
 	}
 
-	private void method_1(CommonEnums.eFlipType eFlipType_1)
-	{
-		switch (CurrentCanvas.CommandType)
-		{
-		case CommonEnums.eCommandType.Copy:
-			method_4(eFlipType_1);
-			break;
-		case CommonEnums.eCommandType.ManualNesting:
-			method_2(eFlipType_1);
-			break;
-		default:
-			method_6(eFlipType_1);
-			break;
-		case CommonEnums.eCommandType.GroupObjects:
-			method_5(eFlipType_1);
-			break;
-		}
-		CurrentCanvas.DoInvalidate();
-	}
-
 	private void method_2(CommonEnums.eFlipType eFlipType_1)
 	{
 		method_3(eFlipType_1);
@@ -301,27 +249,4 @@ public class MirrorCommand : BaseCommand
 		}
 		CurrentCanvas.DataModel.UpdateRTree();
 	}
-
-	private void method_8(IEnumerable<CloseShapeTool> ienumerable_0, CommonEnums.eFlipType eFlipType_1)
-	{
-		List<IDrawObject> list = new List<IDrawObject>();
-		foreach (CloseShapeTool item in ienumerable_0)
-		{
-			list.Add(item);
-			item.UpdateMeasurementsAndLocation();
 		}
-		CurrentCanvas.MCommandHelper.HandleFlipForCAMWithoutIntersection(list, eFlipType_1);
-		for (int i = 0; i < list.Count; i++)
-		{
-			IDrawObject drawObject = list[i];
-			((CloseShapeTool)drawObject).UpdateMeasurementsAndLocation();
-		}
-	}
-
-	[CompilerGenerated]
-	private void method_12(CAMShapeTool camshapeTool_0)
-	{
-		CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
-	}
-
-}

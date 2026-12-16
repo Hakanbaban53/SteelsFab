@@ -12,30 +12,6 @@ namespace SteelsCAM.CadCam.CAM.Lead;
 public class CutEdgeNotCutEdgeLeadPoint : LeadPoint
 {
 	[CompilerGenerated]
-	private sealed class Class235
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.Id == idrawObject_0.Id;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class236
-	{
-		public UnitPoint unitPoint_0;
-
-		public double double_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return ShapeHelper.smethod_105(idrawObject_0, unitPoint_0, double_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class237
 	{
 		private sealed class Class238

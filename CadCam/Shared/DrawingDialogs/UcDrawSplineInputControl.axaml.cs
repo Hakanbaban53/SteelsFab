@@ -10,8 +10,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs;
 
 public partial class UcDrawSplineInputControl : UcSplineInputControlBase
 {
-	private bool bool_0;
-
 	public UcDrawSplineInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
 	{
 	}

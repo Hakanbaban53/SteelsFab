@@ -85,24 +85,6 @@ public class CopyAsArrayCadCommand : BaseCommand
 
 	private LineTool lineTool_1;
 
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, IDrawObject> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_3;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_4;
-
 	public override void Execute()
 	{
 		if (CanExecute())

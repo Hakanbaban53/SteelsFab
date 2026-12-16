@@ -69,94 +69,8 @@ public class RotateCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class2091
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public Class2090 class2090_0;
-
-		public bool method_0(Class2090 class2090_1)
-		{
-			return class2090_1.String_0 == camshapeTool_0.UniqueID;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2092
-	{
-		public Class2091 class2091_0;
-
-		public ToolPath toolPath_0;
-
-		public void method_0()
-		{
-			foreach (KeyValuePair<int, LeadPoint> item in class2091_0.class2090_0.Dictionary_0)
-			{
-				toolPath_0[item.Key] = item.Value;
-			}
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2093
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public Class2090 class2090_0;
-
-		public bool method_0(Class2090 class2090_1)
-		{
-			return class2090_1.String_0 == camshapeTool_0.UniqueID;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2094
-	{
-		public Class2093 class2093_0;
-
-		public ToolPath toolPath_0;
-
-		public void method_0()
-		{
-			foreach (KeyValuePair<int, LeadPoint> item in class2093_0.class2090_0.Dictionary_0)
-			{
-				toolPath_0[item.Key] = item.Value;
-			}
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2095
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(Class2090 class2090_0)
-		{
-			return class2090_0.String_0 == camshapeTool_0.UniqueID;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2096
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(LeadPoint leadPoint_0)
-		{
-			return leadPoint_0.CamShape == camshapeTool_0;
-		}
-	}
-
 	public bool IsRotateWithMouse;
-
-	private double double_0 = double.NaN;
-
 	private UnitPoint unitPoint_1;
-
-	private LineTool lineTool_1;
-
 	private EventHandler eventHandler_0;
 
 	private double double_1;
@@ -170,15 +84,6 @@ public class RotateCommand : BaseCommand
 	private List<Class2090> list_0;
 
 	private List<CAMShapeTool> list_1;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, IDrawObject> func_0;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, string> func_1;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, string> func_2;
 
 	public event EventHandler OnManualNestingPartRotated
 	{
@@ -402,56 +307,6 @@ public class RotateCommand : BaseCommand
 		RotationHelper.RotateParts(CurrentCanvas, list_2, double_2);
 	}
 
-	private void method_7()
-	{
-		if (CurrentCanvas.DataModel.SelectedCount == 0)
-		{
-			return;
-		}
-		List<UnitPoint> list = new List<UnitPoint>();
-		UnitPoint unitPoint;
-		if (unitPoint_3.IsNull)
-		{
-			IEnumerable<CAMShapeTool> source = CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>();
-			list.Add(source.ElementAt(0).CenterOfGravityPoint);
-			for (int i = 1; i < source.Count(); i++)
-			{
-				list.Add(source.ElementAt(i).CenterOfGravityPoint);
-			}
-			unitPoint = (unitPoint_3 = ((ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list)) is PolyLineTool polyLineTool) ? polyLineTool.Center : source.ElementAt(0).CenterOfGravityPoint));
-		}
-		else
-		{
-			unitPoint = unitPoint_3;
-		}
-		double num = LineHelper.LineAngle(unitPoint, MousePoint);
-		if (CurrentCanvas.Other1 == null)
-		{
-			CurrentCanvas.Other1 = num;
-		}
-		double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, MousePoint, 0.0)) * Math.PI / 180.0;
-		num2 = ((Convert.ToDouble(CurrentCanvas.Other1) > num) ? (0.0 - num2) : Math.Abs(num2));
-		CurrentCanvas.Other1 = num;
-		CurrentCanvas.MCommandHelper.HandleRotateForCAM(num2, unitPoint);
-		unitPoint_2 = unitPoint;
-		double_1 += num2;
-		CurrentCanvas.DoInvalidate();
-	}
-
-	private void method_8()
-	{
-		if (CurrentCanvas is CamCanvas && IsRotateWithMouse)
-		{
-			List<CAMShapeTool> source = CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().ToList();
-			CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-			DimensionUpdateHelper.RotationAngle = double_1;
-			DimensionUpdateHelper.ReferencePoint = unitPoint_2;
-			DimensionUpdateHelper.UpdateDimensions(CurrentCanvas, CurrentCanvas.DataModel.SelectedObjects.ToList(), CommonEnums.eCommandType.Rotate);
-			CurrentCanvas.DataModel.SetUndoRedoRotatedShapes(source.Select((CAMShapeTool camshapeTool_0) => camshapeTool_0.UniqueID).ToList(), double_1, unitPoint_2);
-			CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-		}
-	}
-
 	private void method_9()
 	{
 		if (CurrentCanvas.DataModel.SelectedCount == 0)
@@ -495,46 +350,6 @@ public class RotateCommand : BaseCommand
 		CurrentCanvas.DoInvalidate();
 	}
 
-	private void method_10()
-	{
-		if (CurrentCanvas.DataModel.SelectedCount == 0)
-		{
-			return;
-		}
-		List<CAMShapeTool> source = CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().ToList();
-		UnitPoint empty = UnitPoint.Empty;
-		if (unitPoint_3.IsNull)
-		{
-			List<UnitPoint> list = new List<UnitPoint>();
-			list.Add(source.ElementAt(0).CenterOfGravityPoint);
-			for (int i = 1; i < Enumerable.Count(source); i++)
-			{
-				list.Add(source.ElementAt(i).CenterOfGravityPoint);
-			}
-			empty = (unitPoint_3 = ((ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list)) is PolyLineTool polyLineTool) ? polyLineTool.Center : source.ElementAt(0).CenterOfGravityPoint));
-		}
-		else
-		{
-			empty = unitPoint_3;
-		}
-		double num = LineHelper.LineAngle(empty, MousePoint);
-		if (CurrentCanvas.Other1 == null)
-		{
-			CurrentCanvas.Other1 = num;
-		}
-		double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(empty, MousePoint, 0.0)) * Math.PI / 180.0;
-		num2 = ((Convert.ToDouble(CurrentCanvas.Other1) > num) ? (0.0 - num2) : Math.Abs(num2));
-		CurrentCanvas.Other1 = num;
-		RotationHelper.RotateParts(CurrentCanvas as CamCanvas, source, num2, empty, bool_0: false, bool_1: false, bool_2: false);
-		unitPoint_2 = empty;
-		double_1 += num2;
-		if (IsRotateWithMouse)
-		{
-			UpdateGuideLine(bool_3: false, MousePoint);
-		}
-		CurrentCanvas.DoInvalidate();
-	}
-
 	private void method_11()
 	{
 		if (!IsRotateWithMouse)
@@ -550,61 +365,6 @@ public class RotateCommand : BaseCommand
 		DimensionUpdateHelper.RotationAngle = 0.0;
 		DimensionUpdateHelper.ReferencePoint = unitPoint_2;
 		DimensionUpdateHelper.UpdateDimensions(CurrentCanvas, CurrentCanvas.DataModel.SelectedObjects.ToList(), CommonEnums.eCommandType.Rotate, bool_3: false);
-		List<DimensionToolV7> list2 = new List<DimensionToolV7>();
-		for (int i = 0; i < list.Count; i++)
-		{
-			CAMShapeTool camshapeTool_0 = list[i];
-			Class2090 class2090_0 = null;
-			if (!list_0.IsNullOrEmpty())
-			{
-				class2090_0 = list_0.FirstOrDefault((Class2090 @class) => @class.String_0 == camshapeTool_0.UniqueID);
-			}
-			if (class2090_0 != null && !class2090_0.Dictionary_0.IsNullOrEmpty())
-			{
-				ToolPath toolPath_0 = wPFCamCanvas.ToolPath;
-				CurrentCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
-				{
-					foreach (KeyValuePair<int, LeadPoint> item in class2090_0.Dictionary_0)
-					{
-						toolPath_0[item.Key] = item.Value;
-					}
-				});
-			}
-			if (!method_13(wPFCamCanvas, camshapeTool_0))
-			{
-				continue;
-			}
-			List<DimensionToolV7> ienumerable_ = DimensionHelper.FindAssociatedDimensions(camshapeTool_0, list2);
-			if (ienumerable_.IsNullOrEmpty())
-			{
-				ienumerable_ = DimensionHelper.FindAssociatedDimensions(wPFCamCanvas, camshapeTool_0);
-				if (!ienumerable_.IsNullOrEmpty())
-				{
-					for (int num = 0; num < ienumerable_.Count; num++)
-					{
-						DimensionToolV7 dimensionToolV = ienumerable_[num];
-						wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateDimensionSingle(dimensionToolV.Id, double_1, unitPoint_2));
-						list2.Add(dimensionToolV);
-					}
-				}
-			}
-			CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateSingle(camshapeTool_0.UniqueID, double_1, unitPoint_2, false, false));
-		}
-		CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-	}
-
-	private void method_12()
-	{
-		if (!IsRotateWithMouse)
-		{
-			return;
-		}
-		List<CAMShapeTool> list = CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().ToList();
-		CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-		DimensionUpdateHelper.RotationAngle = 0.0;
-		DimensionUpdateHelper.ReferencePoint = unitPoint_2;
-		DimensionUpdateHelper.UpdateDimensions(CurrentCanvas, CurrentCanvas.DataModel.SelectedObjects.ToList(), CommonEnums.eCommandType.Rotate, bool_3: false);
-		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		List<DimensionToolV7> list2 = new List<DimensionToolV7>();
 		for (int i = 0; i < list.Count; i++)
 		{

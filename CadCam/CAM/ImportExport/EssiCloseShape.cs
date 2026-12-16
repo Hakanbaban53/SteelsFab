@@ -10,17 +10,6 @@ namespace SteelsCAM.CadCam;
 public class EssiCloseShape
 {
 	[CompilerGenerated]
-	private sealed class Class2129
-	{
-		public List<UnitPoint> list_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			list_0.AddRange(idrawObject_0.GetPolylinePoints(isAllPoints: false));
-		}
-	}
-
-	[CompilerGenerated]
 	private List<IDrawObject> list_0;
 
 	[CompilerGenerated]

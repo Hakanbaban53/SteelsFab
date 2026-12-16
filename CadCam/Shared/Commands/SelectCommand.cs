@@ -534,22 +534,6 @@ public class SelectCommand : BaseCommand
 		}
 	}
 
-	private void method_11()
-	{
-		if (HitList != null)
-		{
-			if (method_14())
-			{
-				method_13(HitList.Distinct().ToList());
-			}
-			else
-			{
-				method_12(HitList.Distinct().ToList());
-			}
-			HitList = null;
-		}
-	}
-
 	private void method_12(ICollection<IDrawObject> icollection_0)
 	{
 		bool flag = CurrentCanvas.InputModifiers == KeyModifiers.Shift;

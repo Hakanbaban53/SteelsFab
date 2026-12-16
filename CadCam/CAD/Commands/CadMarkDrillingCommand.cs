@@ -11,72 +11,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class CadMarkDrillingCommand : CadMarkingCommand
 {
-	[CompilerGenerated]
-	private sealed class Class977
-	{
-		public CircleTool circle;
-
-		public CadMarkDrillingCommand cadMarkDrillingCommand_0;
-
-		public bool method_0(PointTool pointTool_0)
-		{
-			return cadMarkDrillingCommand_0.IsMatching(pointTool_0.PointParam.Point, circle.CircleParam.CenterPoint);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class978
-	{
-		public List<LineTool> lines;
-
-		public CadMarkDrillingCommand cadMarkDrillingCommand_0;
-
-		public void method_0(LineTool lineTool_0)
-		{
-			lines.Remove(lineTool_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class979
-	{
-		public Class978 class978_0;
-
-		public CircleTool circle;
-
-		public bool method_0(PointTool pointTool_0)
-		{
-			return class978_0.cadMarkDrillingCommand_0.IsMatching(pointTool_0.PointParam.Point, circle.CircleParam.CenterPoint);
-		}
-	}
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_3;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_4;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_5;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_6;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_7;
-
-	[CompilerGenerated]
-	private static Func<CircleTool, bool> func_8;
-
-	[CompilerGenerated]
-	private static Predicate<CircleTool> predicate_0;
-
 	public CadMarkDrillingCommand(MarkingCommandArgs markingCommandArgs_0)
 		: base(markingCommandArgs_0)
 	{
@@ -252,16 +186,4 @@ public class CadMarkDrillingCommand : CadMarkingCommand
 		pointTool.IsMarkingCommandApplied = true;
 		return pointTool;
 	}
-
-	[CompilerGenerated]
-	private bool method_3(CircleTool circleTool_0)
-	{
-		return IsSmallerThan(circleTool_0.CircleParam.Radius * 2.0, MarkingCommandArgs.SelectedMarkingValue);
 	}
-
-	[CompilerGenerated]
-	private IDrawObject method_4(CircleTool circleTool_0)
-	{
-		return method_1(circleTool_0.CircleParam.CenterPoint);
-	}
-}

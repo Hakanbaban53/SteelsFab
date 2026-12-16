@@ -9,8 +9,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs;
 
 public partial class UcEditPolygonInputControl : UcPolygonInputControlBase
 {
-	private bool bool_0;
-
 	public UcEditPolygonInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
 	{
 	}

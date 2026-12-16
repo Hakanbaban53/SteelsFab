@@ -10,28 +10,6 @@ namespace SteelsCAM.CadCam.Command;
 public class ShapesMatrix
 {
 	[CompilerGenerated]
-	private sealed class Class1911
-	{
-		public UnitPoint unitPoint_0;
-
-		public bool method_0(ShapesMatrixEntry shapesMatrixEntry_0)
-		{
-			return shapesMatrixEntry_0.AllotedCenterPoint.EqualsInPrecision(unitPoint_0, 0.09);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1912
-	{
-		public UnitPoint unitPoint_0;
-
-		public bool method_0(UnitPoint unitPoint_1)
-		{
-			return unitPoint_1.EqualsInPrecision(unitPoint_0, 0.09);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class1913
 	{
 		private sealed class Class1914
@@ -75,33 +53,6 @@ public class ShapesMatrix
 
 	[CompilerGenerated]
 	private List<CloseShapeTool> list_3;
-
-	[CompilerGenerated]
-	private static Func<ShapesMatrixEntry, IEnumerable<CloseShapeTool>> func_0;
-
-	[CompilerGenerated]
-	private static Func<ShapesMatrixEntry, IEnumerable<CloseShapeTool>> func_1;
-
-	[CompilerGenerated]
-	private static Func<ShapesMatrixEntry, IEnumerable<CloseShapeTool>> func_2;
-
-	[CompilerGenerated]
-	private static Func<ShapesMatrixEntry, IEnumerable<IDrawObject>> func_3;
-
-	[CompilerGenerated]
-	private static Func<ShapesMatrixEntry, CommonCutType> func_4;
-
-	[CompilerGenerated]
-	private static Func<ShapesMatrixEntry, UnitPoint> func_5;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, UnitPoint> func_6;
-
-	[CompilerGenerated]
-	private static Func<ShapesMatrixEntry, CloseShapeTool> func_7;
-
-	[CompilerGenerated]
-	private static Func<ShapesMatrixEntry, CAMShapeTool> func_8;
 
 	public List<ShapesMatrixEntry> ShapesMatrixEntries
 	{

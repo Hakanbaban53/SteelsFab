@@ -20,9 +20,6 @@ public class DimensionCommand : BaseCommand
 	[CompilerGenerated]
 	private bool bool_3;
 
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
 	private bool IsDimensionCommandCompleted
 	{
 		[CompilerGenerated]
@@ -499,20 +496,4 @@ public class DimensionCommand : BaseCommand
 		dimensionParameter.AssociatedIDrawObjects = dimensionParameter.AssociatedIDrawObjects.Distinct().ToList();
 		return ShapeFactory.CreateShape(CommonEnums.eShape.Dimension, dimensionParameter);
 	}
-
-	private IDrawObject method_5(UnitPoint unitPoint_1)
-	{
-		SteelsCAM.CadCam.DimensionParameter dimensionParameter = new SteelsCAM.CadCam.DimensionParameter(CommandParam.Object1, unitPoint_1, dimensionType_0);
-		if (dimensionParameter.DimensionObjects.IsNullOrEmpty())
-		{
-			return null;
 		}
-		if (!string.IsNullOrEmpty(string_0))
-		{
-			dimensionParameter.AssociatedIDrawObjects.Add(string_0);
-		}
-		dimensionParameter.AssociatedIDrawObjects = dimensionParameter.AssociatedIDrawObjects.Distinct().ToList();
-		return ShapeFactory.CreateShape(CommonEnums.eShape.Dimension, dimensionParameter);
-	}
-
-}

@@ -13,28 +13,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class ManualLoopCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class2008
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_1)
-		{
-			return camshapeTool_1.UniqueID != camshapeTool_0.UniqueID;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2009
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_1)
-		{
-			return camshapeTool_1.UniqueID != camshapeTool_0.UniqueID;
-		}
-	}
-
 	private bool bool_3 = true;
 
 	public ManualLoopCommand()

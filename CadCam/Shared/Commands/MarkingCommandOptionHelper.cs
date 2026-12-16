@@ -15,111 +15,6 @@ namespace SteelsCAM.CadCam.Command.CommandHelper;
 public class MarkingCommandOptionHelper
 {
 	[CompilerGenerated]
-	private sealed class Class823
-	{
-		public string string_0;
-
-		public bool method_0(KeyValuePair<string, List<CloseShapeTool>> keyValuePair_0)
-		{
-			return keyValuePair_0.Key.Equals(string_0);
-		}
-
-		public bool method_1(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID.Equals(string_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class824
-	{
-		public Class823 class823_0;
-
-		public CAMShapeTool camshapeTool_0;
-
-		public void method_0(CloseShapeTool closeShapeTool_0)
-		{
-			camshapeTool_0.CAMShapeParam.MarkingShapes.Remove(closeShapeTool_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class825
-	{
-		public string string_0;
-
-		public bool method_0(KeyValuePair<string, List<CloseShapeTool>> keyValuePair_0)
-		{
-			return keyValuePair_0.Key.Equals(string_0);
-		}
-
-		public bool method_1(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID.Equals(string_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class826
-	{
-		public Class825 class825_0;
-
-		public CAMShapeTool camshapeTool_0;
-
-		public void method_0(CloseShapeTool closeShapeTool_0)
-		{
-			camshapeTool_0.CAMShapeParam.OpenShapes.Remove(closeShapeTool_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class827
-	{
-		public string string_0;
-
-		public bool method_0(KeyValuePair<string, List<CloseShapeTool>> keyValuePair_0)
-		{
-			return keyValuePair_0.Key.Equals(string_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class828
-	{
-		public Class827 class827_0;
-
-		public CloseShapeTool closeShapeTool_0;
-
-		public bool method_0(CloseShapeTool closeShapeTool_1)
-		{
-			return closeShapeTool_1.Id.Equals(closeShapeTool_0.Id);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class829
-	{
-		public string string_0;
-
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_1)
-		{
-			return camshapeTool_1.UniqueID.Equals(string_0);
-		}
-
-		public bool method_1(KeyValuePair<string, List<CloseShapeTool>> keyValuePair_0)
-		{
-			return keyValuePair_0.Key.Equals(string_0);
-		}
-
-		public void method_2(CloseShapeTool closeShapeTool_0)
-		{
-			camshapeTool_0.CAMShapeParam.MarkingShapes.Remove(closeShapeTool_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class830
 	{
 		private sealed class Class831
@@ -158,8 +53,6 @@ public class MarkingCommandOptionHelper
 
 		public CAMShapeTool camshapeTool_0;
 
-		private static Func<CloseShapeTool, bool> func_0;
-
 		public bool method_0(CAMShapeTool camshapeTool_1)
 		{
 			return camshapeTool_1.UniqueID.Equals(string_0);
@@ -179,11 +72,6 @@ public class MarkingCommandOptionHelper
 					CutEdgeNotCutEdgeHelper.RemoveCutEdgeNotCutEdge(CutEdgeNotCutEdgeHelper.RemoveCutEdgeNotCutEdgeMode.NotCutEdge, closeShapeTool_0);
 				}
 			});
-		}
-
-		private static bool smethod_0(CloseShapeTool closeShapeTool_0)
-		{
-			return closeShapeTool_0.CloseShapeParam.MarkingMappingShapes != null;
 		}
 	}
 
@@ -226,8 +114,6 @@ public class MarkingCommandOptionHelper
 
 		public CAMShapeTool camshapeTool_0;
 
-		private static Func<CloseShapeTool, bool> func_0;
-
 		public bool method_0(CAMShapeTool camshapeTool_1)
 		{
 			return camshapeTool_1.UniqueID.Equals(string_0);
@@ -247,51 +133,6 @@ public class MarkingCommandOptionHelper
 					CutEdgeNotCutEdgeHelper.RemoveCutEdgeNotCutEdge(CutEdgeNotCutEdgeHelper.RemoveCutEdgeNotCutEdgeMode.NotCutEdge, closeShapeTool_0);
 				}
 			});
-		}
-
-		private static bool smethod_0(CloseShapeTool closeShapeTool_0)
-		{
-			return closeShapeTool_0.CloseShapeParam.MarkingMappingShapes != null;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class836
-	{
-		public string string_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID.Equals(string_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class837
-	{
-		public Class836 class836_0;
-
-		public MappedData mappedData_0;
-
-		public bool method_0(CloseShapeTool closeShapeTool_0)
-		{
-			return closeShapeTool_0.Id.Equals(mappedData_0.ParentCloseShapeId);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class838
-	{
-		public Class837 class837_0;
-
-		public Class836 class836_0;
-
-		public CloseShapeTool closeShapeTool_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.SetOperationMode(CommonEnums.eOperationMode.Cutting);
-			idrawObject_0.IsMarkingCommandApplied = closeShapeTool_0.IsMarkingCommandApplied;
 		}
 	}
 
@@ -378,65 +219,6 @@ public class MarkingCommandOptionHelper
 	}
 
 	[CompilerGenerated]
-	private sealed class Class843
-	{
-		public string string_0;
-
-		public bool method_0(KeyValuePair<string, List<IDrawObject>> keyValuePair_0)
-		{
-			return keyValuePair_0.Key.Equals(string_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class844
-	{
-		public Class843 class843_0;
-
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.Id.Equals(idrawObject_0.Id);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class845
-	{
-		public string string_0;
-
-		public bool method_0(KeyValuePair<string, List<IDrawObject>> keyValuePair_0)
-		{
-			return keyValuePair_0.Key.Equals(string_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class846
-	{
-		public string string_0;
-
-		public bool method_0(KeyValuePair<string, List<IDrawObject>> keyValuePair_0)
-		{
-			return keyValuePair_0.Key.Equals(string_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class847
-	{
-		public Class846 class846_0;
-
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.Id.Equals(idrawObject_0.Id);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class848
 	{
 		private sealed class Class849
@@ -456,38 +238,6 @@ public class MarkingCommandOptionHelper
 		public List<IDrawObject> method_0(List<string> list_1)
 		{
 			return list_0.FindAll((IDrawObject idrawObject_0) => list_1.Contains(idrawObject_0.Id));
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class850
-	{
-		public Class848 class848_0;
-
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(KeyValuePair<string, List<IDrawObject>> keyValuePair_0)
-		{
-			return keyValuePair_0.Key.Equals(idrawObject_0.Id);
-		}
-
-		public bool method_1(KeyValuePair<string, List<IDrawObject>> keyValuePair_0)
-		{
-			return keyValuePair_0.Key.Equals(idrawObject_0.Id);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class851
-	{
-		public Class848 class848_0;
-
-		public KeyValuePair<UndoRedoAddMarkingOption, List<string>> keyValuePair_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			KeyValuePair<UndoRedoAddMarkingOption, List<string>> keyValuePair = keyValuePair_0;
-			return keyValuePair.Value.Contains(idrawObject_0.Id);
 		}
 	}
 
@@ -539,35 +289,6 @@ public class MarkingCommandOptionHelper
 	}
 
 	[CompilerGenerated]
-	private sealed class Class855
-	{
-		public Class852 class852_0;
-
-		public CloseShapeTool closeShapeTool_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id.Equals(closeShapeTool_0.Id);
-		}
-
-		public bool method_1(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id.Equals(closeShapeTool_0.Id);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class856
-	{
-		public MarkingOptions markingOptions_0;
-
-		public bool method_0(Tuple<string, MarkingOptions, List<CloseShapeTool>> tuple_0)
-		{
-			return tuple_0.Item2 == markingOptions_0;
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class857
 	{
 		public MarkingOptions markingOptions_0;
@@ -585,16 +306,9 @@ public class MarkingCommandOptionHelper
 
 		public List<Tuple<string, List<IDrawObject>>> list_0;
 
-		private static Converter<CloseShapeTool, IDrawObject> converter_0;
-
 		public void method_0(Tuple<string, List<CloseShapeTool>> tuple_0)
 		{
 			list_0.Add(new Tuple<string, List<IDrawObject>>(tuple_0.Item1, tuple_0.Item2.ConvertAll((Converter<CloseShapeTool, IDrawObject>)((CloseShapeTool closeShapeTool_0) => closeShapeTool_0))));
-		}
-
-		private static IDrawObject smethod_0(CloseShapeTool closeShapeTool_0)
-		{
-			return closeShapeTool_0;
 		}
 	}
 
@@ -662,26 +376,6 @@ public class MarkingCommandOptionHelper
 	}
 
 	[CompilerGenerated]
-	private sealed class Class862
-	{
-		public Class857 class857_0;
-
-		public List<string> list_0;
-
-		public List<string> list_1;
-
-		public bool method_0(KeyValuePair<string, List<IDrawObject>> keyValuePair_0)
-		{
-			return list_0.Contains(keyValuePair_0.Key);
-		}
-
-		public bool method_1(IDrawObject idrawObject_0)
-		{
-			return list_1.Contains(idrawObject_0.Id);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class863
 	{
 		private sealed class Class864
@@ -725,164 +419,6 @@ public class MarkingCommandOptionHelper
 			tuple_0.Item2.RemoveAll((IDrawObject drawObject) => drawObject.Equals(idrawObject_0));
 		}
 	}
-
-	[CompilerGenerated]
-	private sealed class Class866
-	{
-		public Class863 class863_0;
-
-		public string string_0;
-
-		public bool method_0(UndoRedoAddMarkingOption undoRedoAddMarkingOption_0)
-		{
-			if (undoRedoAddMarkingOption_0.MarkingOptionType == MarkingOptions.MarkCirclePoint)
-			{
-				return undoRedoAddMarkingOption_0.CamShapeAndMarkedShapesMapping.Any((KeyValuePair<string, List<MappedData>> keyValuePair_0) => keyValuePair_0.Key.Equals(string_0));
-			}
-			return false;
-		}
-
-		public bool method_1(KeyValuePair<string, List<MappedData>> keyValuePair_0)
-		{
-			return keyValuePair_0.Key.Equals(string_0);
-		}
-
-		public bool method_2(KeyValuePair<string, List<MappedData>> keyValuePair_0)
-		{
-			return keyValuePair_0.Key.Equals(string_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class867
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.Id.Equals(idrawObject_0.Id);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class868
-	{
-		public string string_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID.Equals(string_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class869
-	{
-		public string string_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID.Equals(string_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class870
-	{
-		public string string_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID.Equals(string_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class871
-	{
-		public Class870 class870_0;
-
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.Id.Equals(idrawObject_0.Id);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class872
-	{
-		public string string_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID.Equals(string_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_0;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_2;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_3;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_4;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_5;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_6;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_7;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<string, List<IDrawObject>>, string> func_8;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<string, List<IDrawObject>>, string> func_9;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<UndoRedoAddMarkingOption, List<string>>, List<string>> func_10;
-
-	[CompilerGenerated]
-	private static Func<List<IDrawObject>, IEnumerable<IDrawObject>> func_11;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, string> func_12;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<string, List<IDrawObject>>, string> func_13;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_14;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, string> func_15;
-
-	[CompilerGenerated]
-	private static Func<MappedData, string> func_16;
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_1;
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_2;
-
-	[CompilerGenerated]
-	private static Func<Tuple<string, List<IDrawObject>>, bool> func_17;
 
 	public void PerformRevertCamOld(ICanvas icanvas_0, UndoRedoAddMarkingOption undoRedoAddMarkingOption_0, List<CAMShapeTool> list_0, bool bool_0)
 	{

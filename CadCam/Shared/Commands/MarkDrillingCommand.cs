@@ -12,37 +12,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class MarkDrillingCommand : MarkingCommand
 {
-	[CompilerGenerated]
-	private sealed class Class1004
-	{
-		public List<Tuple<string, List<IDrawObject>>> list_0;
-
-		private static Converter<CloseShapeTool, IDrawObject> converter_0;
-
-		public void method_0(Tuple<string, List<CloseShapeTool>> tuple_0)
-		{
-			list_0.Add(new Tuple<string, List<IDrawObject>>(tuple_0.Item1, tuple_0.Item2.ConvertAll((Converter<CloseShapeTool, IDrawObject>)((CloseShapeTool closeShapeTool_0) => closeShapeTool_0))));
-		}
-
-		private static IDrawObject smethod_0(CloseShapeTool closeShapeTool_0)
-		{
-			return closeShapeTool_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1005
-	{
-		public Class1004 class1004_0;
-
-		public string string_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID.Equals(string_0);
-		}
-	}
-
 	public MarkDrillingCommand(MarkingCommandArgs markingCommandArgs_0)
 		: base(markingCommandArgs_0)
 	{

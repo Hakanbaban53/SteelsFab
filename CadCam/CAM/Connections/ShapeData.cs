@@ -11,30 +11,6 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
 [ProtoContract]
 public class ShapeData : IShapeMovement
 {
-	[CompilerGenerated]
-	private sealed class Class1350
-	{
-		public double double_0;
-
-		public UnitPoint unitPoint_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.RotateShape(double_0, unitPoint_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1351
-	{
-		public UnitPoint unitPoint_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.ShapeParam.AddOffset(unitPoint_0);
-		}
-	}
-
 	[ProtoMember(1, AsReference = true)]
 	public List<IDrawObject> ListOfRemovedObjects { get; set; }
 

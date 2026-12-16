@@ -13,55 +13,7 @@ namespace SteelsCAM.CadCam.Command;
 
 public class GenerateDXFCommandV7 : GenerateFileBaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class1008
-	{
-		public string string_0;
-
-		public string string_1;
-
-		public GenerateDXFCommandV7 generateDXFCommandV7_0;
-
-		public void method_0(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0)
-		{
-			string string_ = Path.Combine(string_0, $"{string_1}.dxf");
-			if (bool_0)
-			{
-				SheetHelper.LoadCanvasFromSheetInfo(sheetInfo_0, wpfcamCanvas_0);
-				generateDXFCommandV7_0.camCanvas.RebuildCanvasGeometry();
-				string_ = generateDXFCommandV7_0.GenerateFileNameToSave(wpfcamCanvas_0, string_1, int_0, bool_0, "dxf", sheetInfo_0);
-			}
-			generateDXFCommandV7_0.method_3(wpfcamCanvas_0, string_);
-		}
-
-		public void method_1(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0)
-		{
-			SheetHelper.LoadCanvasFromSheetInfo(sheetInfo_0, wpfcamCanvas_0);
-			generateDXFCommandV7_0.camCanvas.RebuildCanvasGeometry();
-			bool bool_ = wpfcamCanvas_0.MultiSheetFileNames.Count > 1;
-			string string_ = generateDXFCommandV7_0.GenerateFileNameToSave(wpfcamCanvas_0, string_1, int_0, bool_, "dxf", sheetInfo_0);
-			generateDXFCommandV7_0.method_3(wpfcamCanvas_0, string_);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1009
-	{
-		public List<IDrawObject> list_0;
-
-		public void method_0(RemnantTool remnantTool_0)
-		{
-			list_0.Add(remnantTool_0);
-		}
-	}
-
 	private CamCanvas camCanvas;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, IEnumerable<IDrawObject>> func_2;
 
 	public override void Execute()
 	{

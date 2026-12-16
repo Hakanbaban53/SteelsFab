@@ -8,8 +8,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs;
 
 public partial class UcDrawRectangleInputControl : UcRectangleInputControlBase
 {
-	private bool bool_0;
-
 	public UcDrawRectangleInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
 	{
 	}

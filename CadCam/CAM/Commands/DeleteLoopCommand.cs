@@ -13,31 +13,10 @@ namespace SteelsCAM.CadCam.Command;
 
 public class DeleteLoopCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class1130
-	{
-		public IDrawObject idrawObject_0;
-
-		public IDrawObject idrawObject_1;
-
-		public bool method_0(IDrawObject idrawObject_2)
-		{
-			return idrawObject_2.FamilyId == idrawObject_0.FamilyId;
-		}
-
-		public bool method_1(IDrawObject idrawObject_2)
-		{
-			return idrawObject_2.FamilyId == idrawObject_1.FamilyId;
-		}
-	}
-
 	private bool bool_3 = true;
 
 	[CompilerGenerated]
 	private List<IDrawObject> list_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
 
 	private List<IDrawObject> CurrentLoop
 	{
@@ -436,10 +415,4 @@ public class DeleteLoopCommand : BaseCommand
 		closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
 		closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(collection);
 	}
-
-	[CompilerGenerated]
-	private static bool smethod_0(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel;
 	}
-}

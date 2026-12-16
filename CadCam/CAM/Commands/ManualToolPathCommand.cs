@@ -10,34 +10,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class ManualToolPathCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class2070
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_1)
-		{
-			return camshapeTool_1.CommoncutGroupId == camshapeTool_0.CommoncutGroupId;
-		}
-
-		public bool method_1(CAMShapeTool camshapeTool_1)
-		{
-			if (camshapeTool_1.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && camshapeTool_1 != camshapeTool_0)
-			{
-				return !CutEdgeNotCutEdgeHelper.smethod_2(camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer);
-			}
-			return false;
-		}
-
-		public bool method_2(CAMShapeTool camshapeTool_1)
-		{
-			return camshapeTool_1 != camshapeTool_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, CloseShapeTool> func_0;
-
 	public ManualToolPathCommand()
 	{
 		CaptureSnapPoint = true;

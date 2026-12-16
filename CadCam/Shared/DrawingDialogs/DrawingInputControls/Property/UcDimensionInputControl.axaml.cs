@@ -18,25 +18,11 @@ public partial class UcDimensionInputControl : UcDrawingPropertyInputControlBase
 
 	public delegate void OnThirdPointButtonClick(object object_0);
 
-	[CompilerGenerated]
-	private sealed class Class2358
-	{
-		public bool visibility_0;
-
-		public void method_0(Control frameworkElement_0)
-		{
-			frameworkElement_0.IsVisible = visibility_0;
-		}
-	}
-
 	private OnFirstPointButtonClick onFirstPointButtonClick_0;
 
 	private OnSecondPointButtonClick onSecondPointButtonClick_0;
 
 	private OnThirdPointButtonClick onThirdPointButtonClick_0;
-
-	private bool bool_0;
-
 	[CompilerGenerated]
 	private CommonEnums.DimensionType dimensionType_0;
 

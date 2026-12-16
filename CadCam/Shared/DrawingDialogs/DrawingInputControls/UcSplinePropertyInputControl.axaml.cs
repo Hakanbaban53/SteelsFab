@@ -11,8 +11,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
 
 public partial class UcSplinePropertyInputControl : UcDrawingPropertyInputControlBase
 {
-	private bool bool_0;
-
 	public UcSplinePropertyInputControl() : this(new SplineParameter(new UnitPoint(0, 0)))
 	{
 	}

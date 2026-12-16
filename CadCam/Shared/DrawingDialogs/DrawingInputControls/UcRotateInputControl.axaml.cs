@@ -9,8 +9,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
 
 public partial class UcRotateInputControl : UcRotateInputControlBase
 {
-	private bool bool_0;
-
 	public UcRotateInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
 	{
 	}

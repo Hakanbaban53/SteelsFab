@@ -14,44 +14,6 @@ namespace SteelsCAM.CadCam.CAM.Lead;
 public class CutEdgeNotCutEdgeCloseShapeLeadPoint : LeadPoint
 {
 	[CompilerGenerated]
-	private sealed class Class228
-	{
-		public CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint_0;
-
-		public void method_0(CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint_0)
-		{
-			if (cutEdgeNotCutEdgeLeadPoint_0 != null)
-			{
-				cutEdgeNotCutEdgeCloseShapeLeadPoint_0.CutEdgeNotCutEdgeLeadPoints.Add(cutEdgeNotCutEdgeLeadPoint_0.Clone() as CutEdgeNotCutEdgeLeadPoint);
-			}
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class230
-	{
-		public UnitPoint unitPoint_0;
-
-		public double double_0;
-
-		public bool method_0(CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint_0)
-		{
-			return cutEdgeNotCutEdgeLeadPoint_0.IsPointOnLeadPointDrawingObjects(unitPoint_0, double_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class231
-	{
-		public List<IDrawObject> list_0;
-
-		public void method_0(List<IDrawObject> list_1)
-		{
-			list_0.AddRange(list_1);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class232
 	{
 		private sealed class Class233
@@ -71,19 +33,6 @@ public class CutEdgeNotCutEdgeCloseShapeLeadPoint : LeadPoint
 		public bool method_0(IDrawObject idrawObject_0)
 		{
 			return list_0.Any((IDrawObject drawObject) => drawObject.Id == idrawObject_0.Id);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class234
-	{
-		public Class232 class232_0;
-
-		public CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint_0;
-
-		public bool method_0(LeadPoint leadPoint_0)
-		{
-			return leadPoint_0 == cutEdgeNotCutEdgeLeadPoint_0;
 		}
 	}
 

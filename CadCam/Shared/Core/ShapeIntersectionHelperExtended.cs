@@ -17,28 +17,6 @@ public class ShapeIntersectionHelperExtended
 	}
 
 	[CompilerGenerated]
-	private sealed class Class2566
-	{
-		public double double_0;
-
-		public bool method_0(UnitPoint unitPoint_0)
-		{
-			return unitPoint_0.YWhole == double_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2567
-	{
-		public double double_0;
-
-		public bool method_0(UnitPoint unitPoint_0)
-		{
-			return unitPoint_0.YWhole == double_0;
-		}
-	}
-
-	[CompilerGenerated]
 	private static Func<UnitPoint, double> func_0;
 
 	[CompilerGenerated]

@@ -9,30 +9,6 @@ namespace SteelsCAM.CadCam;
 public class FittingHelper
 {
 	[CompilerGenerated]
-	private sealed class Class2536
-	{
-		public double double_0;
-
-		public double double_1;
-
-		public int int_0;
-
-		public bool method_0(SheetShapes sheetShapes_0)
-		{
-			return sheetShapes_0.SheetID == int_0;
-		}
-
-		public bool method_1(RectangleF rectangleF_0)
-		{
-			if (rectangleF_0.Right > double_0)
-			{
-				return rectangleF_0.Bottom > double_1;
-			}
-			return false;
-		}
-	}
-
-	[CompilerGenerated]
 	private static Func<RectangleF, double> func_0;
 
 	[CompilerGenerated]

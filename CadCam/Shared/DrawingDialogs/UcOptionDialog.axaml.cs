@@ -122,75 +122,6 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class2440
-	{
-		public Configuration configuration_0;
-
-		public UcOptionDialog ucOptionDialog_0;
-
-		public bool method_0(KeyValuePair<int, double> keyValuePair_0)
-		{
-			return keyValuePair_0.Key == configuration_0.MaterialThicknessId;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2442
-	{
-		public int int_0;
-
-		public bool method_0(CommonEnums.OptionDialogTabs optionDialogTabs_0)
-		{
-			return optionDialogTabs_0 == (CommonEnums.OptionDialogTabs)int_0;
-		}
-
-		public bool method_1(CommonEnums.OptionDialogTabs optionDialogTabs_0)
-		{
-			return optionDialogTabs_0 == (CommonEnums.OptionDialogTabs)int_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2443
-	{
-		public SinglePartInfo singlePartInfo_0;
-
-		public bool method_0(Class2439 class2439_0)
-		{
-			return class2439_0.Part == singlePartInfo_0.Part;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2444
-	{
-		public Class2443 class2443_0;
-
-		public string string_0;
-
-		public bool method_0(NestingShape nestingShape_0)
-		{
-			return nestingShape_0.ShapeFilePath == string_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2445
-	{
-		public StringBuilder stringBuilder_0;
-
-		public UcOptionDialog ucOptionDialog_0;
-
-		public void method_0(char char_0)
-		{
-			stringBuilder_0.Append(ucOptionDialog_0.method_42(char_0));
-		}
-	}
-
-
-	private const string string_0 = "starwars";
-
 	private AvImaging.Bitmap pendingPdfLogo;
 
 	private double double_0 = 1500.0 * CommonConstants.MMScan;
@@ -230,9 +161,6 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 	public char[] InvalidFileNameChar;
 
 	private PropertyChangedEventHandler propertyChangedEventHandler_0;
-
-	private bool bool_9;
-
 	[CompilerGenerated]
 	private bool bool_10;
 
@@ -268,12 +196,6 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 
 	[CompilerGenerated]
 	private List<Class2439> list_2;
-
-	[CompilerGenerated]
-	private static Func<CommonEnums.OptionDialogTabs, CommonEnums.OptionDialogTabs> func_0;
-
-	[CompilerGenerated]
-	private static Predicate<CommonEnums.OptionDialogTabs> predicate_0;
 
 	public bool IsShowBevelTopChanged
 	{
@@ -1848,11 +1770,6 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		return true;
 	}
 
-	private bool method_18()
-	{
-		return true;
-	}
-
 	public void btnUpdate_Click(object sender, RoutedEventArgs e)
 	{
 		if (!method_17())
@@ -1878,16 +1795,6 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		{
 			tabLeadInLeadOut.IsSelected = true;
 		}
-	}
-
-	private bool method_19(double double_4, double double_5)
-	{
-		return double_5 < double_4;
-	}
-
-	private bool method_20(double double_4)
-	{
-		return double_4 < 1.2;
 	}
 
 	private void btnCancel_Click(object sender, RoutedEventArgs e)
@@ -2299,10 +2206,6 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		dictionary.Add(CommonEnums.eLanguare.Arabic.ToString(), OptionText("Arabic"));
 		dictionary.Add(CommonEnums.eLanguare.German.ToString(), OptionText("German"));
 		cmbLanguage.ItemsSource = dictionary;
-	}
-
-	private void method_27()
-	{
 	}
 
 	private void btnLogo_Click(object sender, Avalonia.Interactivity.RoutedEventArgs e)

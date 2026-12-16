@@ -172,17 +172,6 @@ public class EditNodeCommandV7 : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class998
-	{
-		public List<IDrawObject> list_0;
-
-		public void method_0(Class997 class997_0)
-		{
-			list_0.Remove(class997_0.IDrawObject_0);
-		}
-	}
-
 	private Class997 class997_0;
 
 	private Class996 class996_0;

@@ -5,25 +5,6 @@ namespace SteelsCAM.CadCam.ShapeHelpers;
 
 public class PolylineHelper
 {
-	[CompilerGenerated]
-	private sealed class Class2141
-	{
-		public double double_0;
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2142
-	{
-		public Class2141 class2141_0;
-
-		public UnitPoint unitPoint_0;
-
-		public bool method_0(PointOfShape pointOfShape_0)
-		{
-			return CircleHelper.PointInPoint(pointOfShape_0.PointOfObject, unitPoint_0, class2141_0.double_0);
-		}
-	}
-
 	public static bool IsPolyLineSelfIntersect(PolyLineTool polyLineTool_0, List<PointOfShape> list_0)
 	{
 		return IsPolyLineSelfIntersect(polyLineTool_0, list_0, 0.5);

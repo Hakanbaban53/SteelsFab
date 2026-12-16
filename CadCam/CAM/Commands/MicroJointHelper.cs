@@ -10,28 +10,6 @@ namespace SteelsCAM.CadCam.Command;
 public class MicroJointHelper
 {
 	[CompilerGenerated]
-	private sealed class Class1118
-	{
-		public List<IDrawObject> list_0;
-
-		public void method_0(MicroJointLeadPoint microJointLeadPoint_0)
-		{
-			list_0.AddRange(microJointLeadPoint_0.DrawObjects.CloneWithSameId());
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1119
-	{
-		public List<IDrawObject> list_0;
-
-		public void method_0(List<IDrawObject> list_1)
-		{
-			list_0.AddRange(list_1);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class1120
 	{
 		public List<List<IDrawObject>> list_0;
@@ -67,46 +45,6 @@ public class MicroJointHelper
 		{
 			Class1120 class1120_0 = this.class1120_0;
 			return closeShapeTool_0.CloseShapeParam.DrawingObjects.Any((IDrawObject drawObject) => drawObject.FamilyId == idrawObject_0.FamilyId);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1123
-	{
-		public List<IDrawObject> list_0;
-
-		public void method_0(MicroJointLeadPoint microJointLeadPoint_0)
-		{
-			list_0.AddRange(microJointLeadPoint_0.DrawObjects);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1124
-	{
-		public List<List<IDrawObject>> list_0;
-
-		public void method_0(MicroJointLeadPoint microJointLeadPoint_0)
-		{
-			list_0.Add(microJointLeadPoint_0.DrawObjects);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1125
-	{
-		public Class1124 class1124_0;
-
-		public LeadPoint leadPoint_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.FamilyId == leadPoint_0.DrawObjects.First().FamilyId;
-		}
-
-		public bool method_1(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.FamilyId == leadPoint_0.DrawObjects.Last().FamilyId;
 		}
 	}
 
@@ -150,38 +88,7 @@ public class MicroJointHelper
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class1129
-	{
-		public Class1126 class1126_0;
-
-		public MicroJointLeadPoint microJointLeadPoint_0;
-
-		public bool method_0(LeadPoint leadPoint_0)
-		{
-			return leadPoint_0 == microJointLeadPoint_0;
-		}
-	}
-
 	private static double double_0 = 0.01;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Predicate<List<IDrawObject>> predicate_0;
-
-	[CompilerGenerated]
-	private static Action<List<IDrawObject>> action_0;
-
-	[CompilerGenerated]
-	private static Predicate<List<IDrawObject>> predicate_1;
-
-	[CompilerGenerated]
-	private static Func<List<IDrawObject>, bool> func_2;
 
 	public static bool IsValidObjectToGenerateMicroJoint(IDrawObject idrawObject_0)
 	{

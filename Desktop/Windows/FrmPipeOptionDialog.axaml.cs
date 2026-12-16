@@ -14,8 +14,6 @@ public partial class FrmPipeOptionDialog : Window
 {
 	private List<EventHandler> list_0 = new List<EventHandler>();
 
-	private bool bool_0;
-
 	[CompilerGenerated]
 	private CamCanvas wpfcamCanvas_0;
 

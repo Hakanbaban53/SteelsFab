@@ -19,30 +19,6 @@ namespace SteelsCAM.CadCam.Command;
 public class CopyAsArrayCommand : BaseCommand
 {
 	[CompilerGenerated]
-	private sealed class Class2036
-	{
-		public CamCanvas camCanvas;
-
-		public void method_0(CAMShapeTool camshapeTool_0)
-		{
-			camshapeTool_0.ShapeParam.Layer = camCanvas.DataModel.ActiveLayer;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2037
-	{
-		public Class2036 class2036_0;
-
-		public Tuple<string, UnitPoint> tuple_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID == tuple_0.Item1;
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class2038
 	{
 		private sealed class Class2039
@@ -108,19 +84,6 @@ public class CopyAsArrayCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class2041
-	{
-		public KeyValuePair<string, int> part;
-
-		public bool method_0(IPartInfo ipartInfo_0)
-		{
-			string data = ipartInfo_0.Data;
-			KeyValuePair<string, int> keyValuePair = part;
-			return data.Equals(keyValuePair.Key);
-		}
-	}
-
 	private EventHandler eventHandler_0;
 
 	private UnitPoint unitPoint_1;
@@ -140,54 +103,6 @@ public class CopyAsArrayCommand : BaseCommand
 	private List<CAMShapeTool> list_1 = new List<CAMShapeTool>();
 
 	private ICanvasLayer icanvasLayer_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Action<CAMShapeTool> action_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<IPartInfo, int>, string> func_2;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<IPartInfo, int>, int> func_3;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<string, int>, int> func_4;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_5;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, string> func_6;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<SinglePartInfo, int>, SinglePartInfo> func_7;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<SinglePartInfo, int>, int> func_8;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<IPartInfo, int>, bool> func_9;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<IPartInfo, int>, bool> func_10;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<SinglePartInfo, int>, SinglePartInfo> func_11;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<SinglePartInfo, int>, int> func_12;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<string, int>, string> func_13;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<SinglePartInfo, int>, string> func_14;
 
 	public override CommonCanvas CurrentCanvas
 	{
@@ -702,55 +617,6 @@ public class CopyAsArrayCommand : BaseCommand
 		camCanvas.DataModel.UpdateRTree();
 		camCanvas.DoInvalidate();
 		list_1.Clear();
-	}
-
-	private Dictionary<string, List<int>> method_5(List<CAMShapeTool> list_2, List<Tuple<string, UnitPoint>> list_3)
-	{
-		Dictionary<string, int> dictionary = new Dictionary<string, int>();
-		foreach (CAMShapeTool item3 in list_2)
-		{
-			if (item3.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
-			{
-				dictionary[item3.UniqueID] = item3.CommoncutGroupId;
-			}
-		}
-		List<List<string>> list = new List<List<string>>();
-		string item = list_3[0].Item1;
-		List<string> list2 = new List<string>();
-		list2.Add(item);
-		List<string> list3 = list2;
-		for (int i = 1; i < list_3.Count; i++)
-		{
-			string item2 = list_3[i].Item1;
-			if (item2 == item)
-			{
-				list.Add(list3.ToList());
-				list3 = new List<string>();
-			}
-			list3.Add(item2);
-		}
-		list.Add(list3.ToList());
-		foreach (List<string> item4 in list)
-		{
-			foreach (string item5 in item4)
-			{
-				dictionary.ContainsKey(item5);
-			}
-		}
-		Dictionary<string, List<int>> dictionary2 = new Dictionary<string, List<int>>();
-		foreach (Tuple<string, UnitPoint> item6 in list_3)
-		{
-			if (dictionary.ContainsKey(item6.Item1))
-			{
-				if (dictionary2.ContainsKey(item6.Item1))
-				{
-					dictionary2[item6.Item1].Add(ApplicationExtensions.GetNextBaseIndex());
-					continue;
-				}
-				dictionary2[item6.Item1] = new List<int> { ApplicationExtensions.GetNextBaseIndex() };
-			}
-		}
-		return dictionary2;
 	}
 
 	private ManualNestingCollisionResult method_6(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, CloseShapeTool closeShapeTool_2, CloseShapeTool closeShapeTool_3)

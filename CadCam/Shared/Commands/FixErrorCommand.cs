@@ -65,41 +65,6 @@ public class FixErrorCommand : ErrorBaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class991
-	{
-		public FixErrorCommand fixErrorCommand_0;
-
-		public List<IDrawObject> list_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			fixErrorCommand_0.CurrentCanvas.DataModel.DeleteObject(idrawObject_0);
-			list_0.Remove(idrawObject_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class992
-	{
-		public UnitPoint unitPoint_0;
-
-		public double method_0(UnitPoint unitPoint_1)
-		{
-			return PointHelper.Distance(unitPoint_1, unitPoint_0);
-		}
-
-		public double method_1(UnitPoint unitPoint_1)
-		{
-			return PointHelper.Distance(unitPoint_1, unitPoint_0);
-		}
-
-		public double method_2(UnitPoint unitPoint_1)
-		{
-			return PointHelper.Distance(unitPoint_1, unitPoint_0);
-		}
-	}
-
 	private string string_4 = CommonFunction.GetUIMessage("FIX_ERROR");
 
 	private string string_5 = CommonFunction.GetUIMessage("ResolvingIntersections");

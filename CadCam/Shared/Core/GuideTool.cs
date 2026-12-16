@@ -17,39 +17,6 @@ namespace SteelsCAM.CadCam;
 [ProtoContract(SkipConstructor = true)]
 public class GuideTool : IDrawObject
 {
-	[CompilerGenerated]
-	private sealed class Class1377
-	{
-		public CommonEnums.eShape eShape_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.ObjectType == eShape_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1378
-	{
-		public CommonCanvas wpfcommonCanvas_0;
-
-		public CommonEnums.eShape eShape_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			wpfcommonCanvas_0.DataModel.TemporaryLayer.DeleteGuideObject(idrawObject_0);
-		}
-
-		public bool method_1(IDrawObject idrawObject_0)
-		{
-			if (idrawObject_0.ObjectType != eShape_0)
-			{
-				return idrawObject_0 is GuideLineTool;
-			}
-			return true;
-		}
-	}
-
 	public GuideParameter GuideParam => (GuideParameter)ShapeParam;
 
 	[ProtoMember(2)]

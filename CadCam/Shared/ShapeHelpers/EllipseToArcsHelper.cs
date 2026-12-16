@@ -47,20 +47,6 @@ public class EllipseToArcsHelper
 	}
 
 	[CompilerGenerated]
-	private sealed class Class1266
-	{
-		public UnitPoint unitPoint_0;
-
-		public double double_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.Move(unitPoint_0);
-			idrawObject_0.RotateShape(double_0, unitPoint_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private static Func<LineTool, IDrawObject> func_0;
 
 	[CompilerGenerated]

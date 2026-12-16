@@ -13,19 +13,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class StepLinesCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class2099
-	{
-		public StepLinesCommand stepLinesCommand_0;
-
-		public UnitPoint unitPoint_0;
-
-		public bool method_0(LineTool lineTool_0)
-		{
-			return LineHelper.IsPointInLine(lineTool_0.LineParam, unitPoint_0, stepLinesCommand_0.CurrentCanvas.MCoOrdinateSystem.CurrentHitWidth);
-		}
-	}
-
 	private StepLinesInputValues stepLinesInputValues_0;
 
 	private int int_0;

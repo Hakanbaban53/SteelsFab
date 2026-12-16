@@ -98,198 +98,6 @@ public partial class ShapeHelper
 	}
 
 	[CompilerGenerated]
-	private sealed class Class2143
-	{
-		public List<VertexConnection> list_0;
-
-		private static Func<VertexConnection, double> func_0;
-
-		public bool method_0(VertexConnection vertexConnection_0)
-		{
-			return vertexConnection_0.Distance == list_0.Min((VertexConnection vertexConnection) => vertexConnection.Distance);
-		}
-
-		private static double smethod_0(VertexConnection vertexConnection_0)
-		{
-			return vertexConnection_0.Distance;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2144
-	{
-		public List<VertexConnection> list_0;
-
-		private static Func<VertexConnection, double> func_0;
-
-		public bool method_0(VertexConnection vertexConnection_0)
-		{
-			return vertexConnection_0.Distance == list_0.Min((VertexConnection vertexConnection) => vertexConnection.Distance);
-		}
-
-		private static double smethod_0(VertexConnection vertexConnection_0)
-		{
-			return vertexConnection_0.Distance;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2145
-	{
-		public List<VertexConnection> list_0;
-
-		private static Func<VertexConnection, double> func_0;
-
-		public bool method_0(VertexConnection vertexConnection_0)
-		{
-			return vertexConnection_0.Distance == list_0.Min((VertexConnection vertexConnection) => vertexConnection.Distance);
-		}
-
-		private static double smethod_0(VertexConnection vertexConnection_0)
-		{
-			return vertexConnection_0.Distance;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2146
-	{
-		public List<VertexConnection> list_0;
-
-		private static Func<VertexConnection, double> func_0;
-
-		public bool method_0(VertexConnection vertexConnection_0)
-		{
-			return vertexConnection_0.Distance == list_0.Min((VertexConnection vertexConnection) => vertexConnection.Distance);
-		}
-
-		private static double smethod_0(VertexConnection vertexConnection_0)
-		{
-			return vertexConnection_0.Distance;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2147
-	{
-		public List<IDrawObject> list_0;
-
-		public List<IDrawObject> list_1;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			list_0.Remove(idrawObject_0);
-		}
-
-		public void method_1(IDrawObject idrawObject_0)
-		{
-			list_0.Remove(idrawObject_0);
-		}
-
-		public void method_2(IDrawObject idrawObject_0)
-		{
-			list_0.Remove(idrawObject_0);
-		}
-
-		public void method_3(IDrawObject idrawObject_0)
-		{
-			list_0.Remove(idrawObject_0);
-		}
-
-		public void method_4(List<IDrawObject> list_2)
-		{
-			list_1.AddRange(list_2);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2148
-	{
-		public List<IDrawObject> list_0;
-
-		public CloseShapeTool closeShapeTool_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			list_0.Remove(idrawObject_0);
-		}
-
-		public void method_1(IDrawObject idrawObject_0)
-		{
-			list_0.Remove(idrawObject_0);
-		}
-
-		public void method_2(IDrawObject idrawObject_0)
-		{
-			list_0.Remove(idrawObject_0);
-		}
-
-		public void method_3(IDrawObject idrawObject_0)
-		{
-			list_0.Remove(idrawObject_0);
-		}
-
-		public void method_4(List<IDrawObject> list_1)
-		{
-			closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(list_1);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2149
-	{
-		public IDrawObject idrawObject_0;
-
-		public void method_0(IDrawObject idrawObject_1)
-		{
-			idrawObject_1.ShapeParam.IsGenerated = idrawObject_0.ShapeParam.IsGenerated;
-			idrawObject_1.ShapeParam.IsConvertedToNormal = idrawObject_0.ShapeParam.IsConvertedToNormal;
-			idrawObject_1.ShapeParam.IsLastCut = idrawObject_0.ShapeParam.IsLastCut;
-			idrawObject_1.OperationMode = idrawObject_0.OperationMode;
-			idrawObject_1.ShapeParam.CutEdgeNotCutEdgeInfo = idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
-		}
-
-		public void method_1(IDrawObject idrawObject_1)
-		{
-			idrawObject_1.ShapeParam.IsGenerated = idrawObject_0.ShapeParam.IsGenerated;
-			idrawObject_1.ShapeParam.IsConvertedToNormal = idrawObject_0.ShapeParam.IsConvertedToNormal;
-			idrawObject_1.ShapeParam.IsLastCut = idrawObject_0.ShapeParam.IsLastCut;
-			idrawObject_1.OperationMode = idrawObject_0.OperationMode;
-			idrawObject_1.ShapeParam.CutEdgeNotCutEdgeInfo = idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
-		}
-
-		public void method_2(IDrawObject idrawObject_1)
-		{
-			idrawObject_1.ShapeParam.IsGenerated = idrawObject_0.ShapeParam.IsGenerated;
-			idrawObject_1.ShapeParam.IsConvertedToNormal = idrawObject_0.ShapeParam.IsConvertedToNormal;
-			idrawObject_1.ShapeParam.IsLastCut = idrawObject_0.ShapeParam.IsLastCut;
-			idrawObject_1.OperationMode = idrawObject_0.OperationMode;
-			idrawObject_1.ShapeParam.CutEdgeNotCutEdgeInfo = idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2150
-	{
-		public IDrawObject idrawObject_0;
-
-		public void method_0(IDrawObject idrawObject_1)
-		{
-			idrawObject_1.SetProperties(idrawObject_0);
-		}
-
-		public void method_1(IDrawObject idrawObject_1)
-		{
-			idrawObject_1.SetProperties(idrawObject_0);
-		}
-
-		public void method_2(IDrawObject idrawObject_1)
-		{
-			idrawObject_1.SetProperties(idrawObject_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class2151
 	{
 		private sealed class Class2152
@@ -332,39 +140,6 @@ public partial class ShapeHelper
 		public bool method_0(IDrawObject idrawObject_0)
 		{
 			return list_0.Any((CommonEnums.eOperationMode eOperationMode_0) => idrawObject_0.OperationMode.Mode != eOperationMode_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2155
-	{
-		public bool bool_0;
-
-		public UnitPoint[] method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.GetPolylinePoints(bool_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2160
-	{
-		public List<IDrawObject> list_0;
-
-		public void method_0(List<IDrawObject> list_1)
-		{
-			list_0.AddRange(list_1);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2161
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.FamilyId == idrawObject_0.FamilyId;
 		}
 	}
 
@@ -443,116 +218,6 @@ public partial class ShapeHelper
 	}
 
 	[CompilerGenerated]
-	private sealed class Class2163
-	{
-		public List<IDrawObject> list_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id == list_0.First().Id;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2164
-	{
-		public Class2163 class2163_0;
-
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(KeyValuePair<string, string> keyValuePair_0)
-		{
-			return keyValuePair_0.Value == idrawObject_0.Id;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2165
-	{
-		public Class2164 class2164_0;
-
-		public Class2163 class2163_0;
-
-		public KeyValuePair<string, string> keyValuePair_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id == keyValuePair_0.Key;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2166
-	{
-		public Class2163 class2163_0;
-
-		public IDrawObject idrawObject_0;
-
-		public KeyValuePair<string, string> keyValuePair_0;
-
-		public bool method_0(KeyValuePair<string, string> keyValuePair_1)
-		{
-			return keyValuePair_1.Value == idrawObject_0.Id;
-		}
-
-		public bool method_1(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1 == idrawObject_0;
-		}
-
-		public bool method_2(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.Id == keyValuePair_0.Key;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2167
-	{
-		public List<IDrawObject> list_0;
-
-		public List<IDrawObject> list_1;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			list_0.Remove(idrawObject_0);
-		}
-
-		public void method_1(IDrawObject idrawObject_0)
-		{
-			list_0.Remove(idrawObject_0);
-		}
-
-		public void method_2(IDrawObject idrawObject_0)
-		{
-			list_0.Remove(idrawObject_0);
-		}
-
-		public void method_3(IDrawObject idrawObject_0)
-		{
-			list_0.Remove(idrawObject_0);
-		}
-
-		public void method_4(List<IDrawObject> list_2)
-		{
-			list_1.AddRange(list_2);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2168
-	{
-		public StartPointEndPointPair[] startPointEndPointPair_0;
-
-		public List<IDrawObject> list_0;
-
-		public void method_0(int int_0, ParallelLoopState parallelLoopState_0)
-		{
-			startPointEndPointPair_0[int_0] = GetStartPointEndPointPair(list_0[int_0]);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class2169
 	{
 		public List<PointOfShape> list_0;
@@ -588,26 +253,6 @@ public partial class ShapeHelper
 		public void method_3(PointOfShape pointOfShape_0)
 		{
 			list_0.Remove(pointOfShape_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2170
-	{
-		public Class2169 class2169_0;
-
-		public List<VertexConnection2> points;
-
-		private static Func<VertexConnection2, double> func_0;
-
-		public bool method_0(VertexConnection2 vertexConnection2_0)
-		{
-			return vertexConnection2_0.Distance == points.Min((VertexConnection2 vertexConnection) => vertexConnection.Distance);
-		}
-
-		private static double smethod_0(VertexConnection2 vertexConnection2_0)
-		{
-			return vertexConnection2_0.Distance;
 		}
 	}
 
@@ -689,23 +334,6 @@ public partial class ShapeHelper
 	}
 
 	[CompilerGenerated]
-	private sealed class Class2173
-	{
-		public Class2172 class2172_0;
-
-		public Class2171 class2171_0;
-
-		public Class2169 class2169_0;
-
-		public int int_0;
-
-		public bool method_0(PointOfShape pointOfShape_0)
-		{
-			return pointOfShape_0.DrawObject == class2172_0.list_1[int_0].DrawObject;
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class2174
 	{
 		private sealed class Class2175
@@ -751,50 +379,6 @@ public partial class ShapeHelper
 	}
 
 	[CompilerGenerated]
-	private sealed class Class2176
-	{
-		public Class2172 class2172_0;
-
-		public Class2171 class2171_0;
-
-		public Class2169 class2169_0;
-
-		public PointOfShape pointOfShape_0;
-
-		public bool method_0(UnitPoint unitPoint_0)
-		{
-			return unitPoint_0.IsConnected(pointOfShape_0.PointOfObject, class2169_0.double_0);
-		}
-
-		public bool method_1(PointOfShape pointOfShape_1)
-		{
-			return pointOfShape_1.DrawObject == pointOfShape_0.DrawObject;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2177
-	{
-		public Class2172 class2172_0;
-
-		public Class2171 class2171_0;
-
-		public Class2169 class2169_0;
-
-		public PointOfShape pointOfShape_0;
-
-		public bool method_0(PointOfShape pointOfShape_1)
-		{
-			return pointOfShape_1.DrawObject == pointOfShape_0.DrawObject;
-		}
-
-		public bool method_1(PointOfShape pointOfShape_1)
-		{
-			return pointOfShape_1.DrawObject == pointOfShape_0.DrawObject;
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class2178
 	{
 		public List<PointOfShape> list_0;
@@ -830,26 +414,6 @@ public partial class ShapeHelper
 		public void method_3(PointOfShape pointOfShape_0)
 		{
 			list_0.Remove(pointOfShape_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2179
-	{
-		public Class2178 class2178_0;
-
-		public List<VertexConnection2> points;
-
-		private static Func<VertexConnection2, double> func_0;
-
-		public bool method_0(VertexConnection2 vertexConnection2_0)
-		{
-			return vertexConnection2_0.Distance == points.Min((VertexConnection2 vertexConnection) => vertexConnection.Distance);
-		}
-
-		private static double smethod_0(VertexConnection2 vertexConnection2_0)
-		{
-			return vertexConnection2_0.Distance;
 		}
 	}
 
@@ -931,23 +495,6 @@ public partial class ShapeHelper
 	}
 
 	[CompilerGenerated]
-	private sealed class Class2182
-	{
-		public Class2181 class2181_0;
-
-		public Class2180 class2180_0;
-
-		public Class2178 class2178_0;
-
-		public int int_0;
-
-		public bool method_0(PointOfShape pointOfShape_0)
-		{
-			return pointOfShape_0.DrawObject == class2181_0.list_1[int_0].DrawObject;
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class2183
 	{
 		private sealed class Class2184
@@ -993,61 +540,6 @@ public partial class ShapeHelper
 	}
 
 	[CompilerGenerated]
-	private sealed class Class2185
-	{
-		public Class2181 class2181_0;
-
-		public Class2180 class2180_0;
-
-		public Class2178 class2178_0;
-
-		public PointOfShape pointOfShape_0;
-
-		public bool method_0(UnitPoint unitPoint_0)
-		{
-			return unitPoint_0.IsConnected(pointOfShape_0.PointOfObject, class2178_0.double_0);
-		}
-
-		public bool method_1(PointOfShape pointOfShape_1)
-		{
-			return pointOfShape_1.DrawObject == pointOfShape_0.DrawObject;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2186
-	{
-		public Class2181 class2181_0;
-
-		public Class2180 class2180_0;
-
-		public Class2178 class2178_0;
-
-		public PointOfShape pointOfShape_0;
-
-		public bool method_0(PointOfShape pointOfShape_1)
-		{
-			return pointOfShape_1.DrawObject == pointOfShape_0.DrawObject;
-		}
-
-		public bool method_1(PointOfShape pointOfShape_1)
-		{
-			return pointOfShape_1.DrawObject == pointOfShape_0.DrawObject;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2187
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(string string_0)
-		{
-			return string_0 == idrawObject_0.LoopId;
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class2188
 	{
 		private sealed class Class2189
@@ -1067,78 +559,6 @@ public partial class ShapeHelper
 		public void method_0(IDrawObject idrawObject_0)
 		{
 			list_0.Remove(list_0.FirstOrDefault((IDrawObject drawObject) => drawObject.Id == idrawObject_0.Id));
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2190
-	{
-		public List<IDrawObject> list_0;
-
-		public void method_0(List<IDrawObject> list_1)
-		{
-			list_0.AddRange(list_1);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2191
-	{
-		public Class2190 class2190_0;
-
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.Id == idrawObject_0.Id;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2192
-	{
-		public Class2190 class2190_0;
-
-		public IDrawObject idrawObject_0;
-
-		public IDrawObject idrawObject_1;
-
-		public bool method_0(IDrawObject idrawObject_2)
-		{
-			return idrawObject_2 == idrawObject_0;
-		}
-
-		public bool method_1(IDrawObject idrawObject_2)
-		{
-			return idrawObject_2 == idrawObject_1;
-		}
-
-		public bool method_2(IDrawObject idrawObject_2)
-		{
-			return idrawObject_2 == idrawObject_1;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2193
-	{
-		public CommonEnums.eArc3PDirection eArc3PDirection_0;
-
-		public void method_0(CloseShapeTool closeShapeTool_0)
-		{
-			if (closeShapeTool_0.CloseShapeParam.DrawingObjects.Count == 1)
-			{
-				return;
-			}
-			closeShapeTool_0.CloseShapeParam.DrawingObjects = ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, eArc3PDirection_0);
-			for (int i = 0; i < closeShapeTool_0.CloseShapeParam.DrawingObjects.Count; i++)
-			{
-				IDrawObject drawObject = closeShapeTool_0.CloseShapeParam.DrawingObjects[i];
-				if (drawObject.ObjectType == CommonEnums.eShape.Curve)
-				{
-					closeShapeTool_0.CloseShapeParam.DrawingObjects[i] = ArcHelper.ConvertCurveToArc(drawObject as CurveTool);
-				}
-			}
 		}
 	}
 
@@ -1165,118 +585,6 @@ public partial class ShapeHelper
 			{
 				list_0.Remove(idrawObject_0);
 			});
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2196
-	{
-		public List<IDrawObject> list_0;
-
-		public bool method_0(List<IDrawObject> list_1)
-		{
-			return list_1 != list_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2197
-	{
-		public string string_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id.Contains(string_0);
-		}
-
-		public bool method_1(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id.Contains(string_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2198
-	{
-		public List<List<IDrawObject>> list_0;
-
-		public List<List<IDrawObject>> list_1;
-
-		public void method_0(List<IDrawObject> list_2)
-		{
-			list_0.Add(list_2.ToList());
-		}
-
-		public void method_1(List<IDrawObject> list_2)
-		{
-			list_1.Add(list_2);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2199
-	{
-		public List<IDrawObject> list_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			list_0.Remove(idrawObject_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2200
-	{
-		public List<IDrawObject> list_0;
-
-		public void method_0(AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint_0)
-		{
-			list_0.AddRange(autoOrderedCommonCutLeadPoint_0.DrawObjects.CloneWithSameId());
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2201
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.FamilyId == idrawObject_0.FamilyId;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2202
-	{
-		public IDrawObject[] idrawObject_0;
-
-		public List<IDrawObject> list_0;
-
-		public void method_0(int int_0)
-		{
-			IDrawObject drawObject = list_0[int_0];
-			if (drawObject.ObjectType == CommonEnums.eShape.Spline)
-			{
-				UnitPoint[] polylinePoints = drawObject.GetPolylinePoints(isAllPoints: true);
-				if (polylinePoints[0] == polylinePoints[polylinePoints.Length - 1])
-				{
-					List<UnitPoint> list = polylinePoints.Take(polylinePoints.Length - 1).Distinct().ToList();
-					list.Add(polylinePoints[0]);
-					polylinePoints = list.ToArray();
-				}
-				else
-				{
-					polylinePoints = polylinePoints.Distinct().ToArray();
-				}
-				PolyLineTool polyLine = PolyLineTool.GetPolyLine(polylinePoints);
-				polyLine.SetProperties(drawObject);
-				idrawObject_0[int_0] = polyLine;
-			}
-			else
-			{
-				idrawObject_0[int_0] = drawObject;
-			}
 		}
 	}
 

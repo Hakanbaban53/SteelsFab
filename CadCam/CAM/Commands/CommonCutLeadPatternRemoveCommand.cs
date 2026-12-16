@@ -11,50 +11,6 @@ namespace SteelsCAM.CadCam.Command;
 public class CommonCutLeadPatternRemoveCommand : BaseCommand
 {
 	[CompilerGenerated]
-	private sealed class Class902
-	{
-		public CommonEnums.eOperationMode eOperationMode_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
-			{
-				return idrawObject_0.OperationMode.Mode == eOperationMode_0;
-			}
-			return false;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class903
-	{
-		public Guid guid_0;
-
-		public CommonCutLeadPatternRemoveCommand commonCutLeadPatternRemoveCommand_0;
-
-		public bool method_0(CommonCutLeadPatternSelectionHelper.LeadObjectDetail leadObjectDetail_0)
-		{
-			return leadObjectDetail_0.LeadGroupId == guid_0;
-		}
-
-		public bool method_1(CommonCutLeadPatternSelectionHelper.LeadObjectDetail leadObjectDetail_0)
-		{
-			return leadObjectDetail_0.LeadGroupId == guid_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class904
-	{
-		public int int_0;
-
-		public bool method_0(LeadPoint leadPoint_0)
-		{
-			return leadPoint_0.CamShape.CommoncutGroupId == int_0;
-		}
-	}
-
-	[CompilerGenerated]
 	private List<CAMShapeTool> list_0;
 
 	[CompilerGenerated]
@@ -71,18 +27,6 @@ public class CommonCutLeadPatternRemoveCommand : BaseCommand
 
 	[CompilerGenerated]
 	private bool bool_3;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, int> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_2;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, double> func_3;
 
 	private List<CAMShapeTool> mCommonCutShape
 	{
@@ -284,40 +228,6 @@ public class CommonCutLeadPatternRemoveCommand : BaseCommand
 		return false;
 	}
 
-	[Obsolete]
-	private bool method_4()
-	{
-		if (mCommonCutShape == null)
-		{
-			return false;
-		}
-		List<IDrawObject> list = new List<IDrawObject>();
-		foreach (CAMShapeTool item in mCommonCutShape)
-		{
-			List<IDrawObject> list2 = item.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Where((IDrawObject idrawObject_0) => (idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.CommonCutConsider && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.CommoncutIgnore) || idrawObject_0.ShapeParam.IsGenerated).ToList();
-			if (list2 != null)
-			{
-				list.AddRange(list2);
-			}
-		}
-		if (list.Count == 0)
-		{
-			return false;
-		}
-		List<CloseShapeTool> list3 = CloseShapeTool.GetClosedShape(list, CommonConstants.ConnectionTolerance, bool_0: false, bool_1: false).ToList();
-		if (list3 != null && list3.Count != 0)
-		{
-			IOrderedEnumerable<CloseShapeTool> source = list3.OrderByDescending((CloseShapeTool closeShapeTool_1) => closeShapeTool_1.BoundingArea);
-			mCommonCutOuterCloseShape = source.FirstOrDefault();
-			if (mCommonCutOuterCloseShape == null)
-			{
-				return false;
-			}
-			return true;
-		}
-		return false;
-	}
-
 	private bool method_5()
 	{
 		if (mCommonCutShape == null)
@@ -409,44 +319,4 @@ public class CommonCutLeadPatternRemoveCommand : BaseCommand
 		}
 		return false;
 	}
-
-	[Obsolete]
-	private bool method_8(UnitPoint unitPoint_1, int int_0)
-	{
-		if (CurrentCanvas == null)
-		{
-			return false;
 		}
-		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
-		if (wPFCamCanvas.ToolPath.Count == 0)
-		{
-			return true;
-		}
-		LeadPoint leadPoint = wPFCamCanvas.ToolPath.Where((LeadPoint leadPoint_0) => leadPoint_0.CamShape.CommoncutGroupId == int_0).FirstOrDefault();
-		if (leadPoint == null)
-		{
-			return false;
-		}
-		if (leadPoint is AutoOrderedCommonCutCloseShapeLeadPoint)
-		{
-			foreach (AutoOrderedCommonCutLeadPoint item in (leadPoint as AutoOrderedCommonCutCloseShapeLeadPoint).AutoOrderedCommonCutLeadPoints.ToList())
-			{
-				bool flag = false;
-				foreach (IDrawObject drawObject in item.DrawObjects)
-				{
-					if (drawObject.PointInObject(CurrentCanvas, unitPoint_1))
-					{
-						flag = true;
-						break;
-					}
-				}
-				if (flag)
-				{
-					(leadPoint as AutoOrderedCommonCutCloseShapeLeadPoint).AutoOrderedCommonCutLeadPoints.Remove(item);
-				}
-			}
-		}
-		return true;
-	}
-
-}

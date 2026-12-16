@@ -11,21 +11,6 @@ namespace SteelsCAM.CadCam.CAM.Lead;
 [ProtoContract]
 public class BevelLeadPoint : LeadPoint
 {
-	[CompilerGenerated]
-	private sealed class Class259
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			if (!(idrawObject_1.Id == idrawObject_0.Id))
-			{
-				return idrawObject_1.FamilyId == idrawObject_0.FamilyId;
-			}
-			return true;
-		}
-	}
-
 	[ProtoMember(1, AsReference = true)]
 	public CloseShapeTool OriginalSideCloseShape;
 

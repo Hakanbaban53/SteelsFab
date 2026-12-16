@@ -10,17 +10,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public abstract class DimensionBaseCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class980
-	{
-		public CommonCanvas wpfcommonCanvas_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id == wpfcommonCanvas_0.NewDrawingObject.Id;
-		}
-	}
-
 	protected FrmPropertyDialogV2 propertyDialog;
 
 	protected DimensionToolV7 newDimensionTool;

@@ -56,9 +56,6 @@ public partial class FrmBevelInputDialogWithPriview : Window
 
 
 	private List<SceneMesh> list_1;
-
-	private bool bool_4;
-
 	[CompilerGenerated]
 	private bool bool_5;
 

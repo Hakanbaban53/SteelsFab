@@ -400,17 +400,6 @@ public class ShapeDimensionCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class2098
-	{
-		public List<IDrawObject> list_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id.Equals(list_0.First().Id);
-		}
-	}
-
 	public override void Execute()
 	{
 		if (CanExecute())

@@ -11,32 +11,6 @@ namespace SteelsCAM.CadCam.Command;
 public class ConvertLeadCommand : BaseCommand
 {
 	[CompilerGenerated]
-	private sealed class Class933
-	{
-		public SelectedLeadPoint selectedLeadPoint_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID != selectedLeadPoint_0.LeadPoint.CamShape.UniqueID;
-		}
-
-		public bool method_1(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID != selectedLeadPoint_0.LeadPoint.CamShape.UniqueID;
-		}
-
-		public bool method_2(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID != selectedLeadPoint_0.LeadPoint.CamShape.UniqueID;
-		}
-
-		public bool method_3(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID != selectedLeadPoint_0.LeadPoint.CamShape.UniqueID;
-		}
-	}
-
-	[CompilerGenerated]
 	private CommonEnums.ApplyOperationMode applyOperationMode_0;
 
 	private CommonEnums.ApplyOperationMode mApplyOperationMode

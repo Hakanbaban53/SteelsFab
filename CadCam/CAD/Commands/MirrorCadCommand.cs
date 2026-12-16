@@ -12,17 +12,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class MirrorCadCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class1136
-	{
-		public UnitPoint unitPoint_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.Move(unitPoint_0);
-		}
-	}
-
 	private List<IDrawObject> list_0 = new List<IDrawObject>();
 
 	private List<IDrawObject> list_1 = new List<IDrawObject>();
@@ -34,15 +23,6 @@ public class MirrorCadCommand : BaseCommand
 	private bool bool_4;
 
 	private CommonEnums.eFlipType eFlipType_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, string> func_2;
 
 	public MirrorCadCommand(CommonEnums.eFlipType eFlipType_1)
 	{

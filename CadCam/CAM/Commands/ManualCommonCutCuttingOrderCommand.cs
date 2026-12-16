@@ -10,9 +10,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class ManualCommonCutCuttingOrderCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, IDrawObject, bool> func_0;
-
 	public override void Execute()
 	{
 		if (CanExecute() && CurrentCanvas.DataModel.SelectedCount == 0)

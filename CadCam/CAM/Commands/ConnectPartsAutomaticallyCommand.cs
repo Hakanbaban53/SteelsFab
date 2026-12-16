@@ -15,41 +15,6 @@ namespace SteelsCAM.CadCam.Command;
 public class ConnectPartsAutomaticallyCommand : BaseCommand
 {
 	[CompilerGenerated]
-	private sealed class Class905
-	{
-		public List<CAMShapeTool> list_0;
-
-		public void method_0(CAMShapeTool camshapeTool_0)
-		{
-			list_0.Remove(camshapeTool_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class906
-	{
-		public CloseShapeTool closeShapeTool_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return closeShapeTool_0.IsPointInside(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.PolylinePoints.First());
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class907
-	{
-		public Class906 class906_0;
-
-		public UnitPoint unitPoint_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class908
 	{
 		private sealed class Class909
@@ -150,134 +115,6 @@ public class ConnectPartsAutomaticallyCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class914
-	{
-		public Class910 class910_0;
-
-		public int int_0;
-
-		public void method_0(CAMShapeTool camshapeTool_0)
-		{
-			camshapeTool_0.CommoncutGroupId = class910_0.list_0[int_0].CommoncutGroupId;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class915
-	{
-		public Class914 class914_0;
-
-		public Class910 class910_0;
-
-		public int int_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			if (idrawObject_0 is CAMShapeTool)
-			{
-				return (idrawObject_0 as CAMShapeTool).CommoncutGroupId == int_0;
-			}
-			return false;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class916
-	{
-		public UnitPoint unitPoint_0;
-
-		public UnitPoint unitPoint_1;
-
-		public ConnectPartsAutomaticallyCommand connectPartsAutomaticallyCommand_0;
-
-		public List<IDrawObject> list_0;
-
-		public double method_0(IDrawObject idrawObject_0)
-		{
-			List<IDrawObject> list = connectPartsAutomaticallyCommand_0.method_11(idrawObject_0, list_0);
-			connectPartsAutomaticallyCommand_0.method_17(idrawObject_0, list[0], out unitPoint_0, out unitPoint_1);
-			return PointHelper.Distance(unitPoint_0, unitPoint_1);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class917
-	{
-		public UnitPoint unitPoint_0;
-
-		public UnitPoint unitPoint_1;
-
-		public ConnectPartsAutomaticallyCommand connectPartsAutomaticallyCommand_0;
-
-		public IDrawObject idrawObject_0;
-
-		public double method_0(IDrawObject idrawObject_1)
-		{
-			connectPartsAutomaticallyCommand_0.method_17(idrawObject_0, idrawObject_1, out unitPoint_0, out unitPoint_1);
-			return PointHelper.Distance(unitPoint_0, unitPoint_1);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class918
-	{
-		public CAMShapeTool shape;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.CommoncutGroupId == shape.CommoncutGroupId;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class919
-	{
-		public List<CAMShapeTool> list_0;
-
-		public ConnectPartsAutomaticallyCommand connectPartsAutomaticallyCommand_0;
-
-		public void method_0(CAMShapeTool camshapeTool_0)
-		{
-			connectPartsAutomaticallyCommand_0.method_15(list_0, camshapeTool_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class920
-	{
-		public List<CAMShapeTool> list_0;
-
-		public void method_0(CAMShapeTool camshapeTool_0)
-		{
-			list_0.Remove(camshapeTool_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class921
-	{
-		public CamCanvas camCanvas;
-
-		public ConnectedPartInfo connectedPartInfo_0;
-
-		public void method_0()
-		{
-			camCanvas.PartsCollection.Add(connectedPartInfo_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class922
-	{
-		public UnitPoint unitPoint_0;
-
-		public double method_0(UnitPoint unitPoint_1)
-		{
-			return PointHelper.Distance(unitPoint_1, unitPoint_0);
-		}
-	}
-
 	private readonly PartConnectionEventArgs partConnectionEventArgs_0;
 
 	private List<List<CAMShapeTool>> list_0 = new List<List<CAMShapeTool>>();
@@ -290,69 +127,6 @@ public class ConnectPartsAutomaticallyCommand : BaseCommand
 
 	[CompilerGenerated]
 	private List<CAMShapeTool> list_1;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<int, int> func_1;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, CloseShapeTool> func_2;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, CloseShapeTool> func_3;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, CloseShapeTool> func_4;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, CloseShapeTool> func_5;
-
-	[CompilerGenerated]
-	private static Func<List<LineTool>, double> func_6;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, CloseShapeTool> func_7;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, CloseShapeTool> func_8;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, CloseShapeTool> func_9;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, CloseShapeTool> func_10;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<string, UndoRedoPartConnectionData>, UndoRedoPartConnectionData> func_11;
-
-	[CompilerGenerated]
-	private static Func<UndoRedoPartConnectionData, int> func_12;
-
-	[CompilerGenerated]
-	private static Func<int, bool> func_13;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, int> func_14;
-
-	[CompilerGenerated]
-	private static Func<int, bool> func_15;
-
-	[CompilerGenerated]
-	private static Func<UndoRedoPartConnectionData, bool> func_16;
-
-	[CompilerGenerated]
-	private static Func<UndoRedoPartConnectionData, int> func_17;
-
-	[CompilerGenerated]
-	private static Func<UndoRedoPartConnectionData, bool> func_18;
-
-	[CompilerGenerated]
-	private static Func<UndoRedoPartConnectionData, int> func_19;
-
-	[CompilerGenerated]
-	private static Func<LineTool, double> func_20;
 
 	public NestingTaskContext ConnectPartTaskContext
 	{
@@ -428,28 +202,6 @@ public class ConnectPartsAutomaticallyCommand : BaseCommand
 		{
 			method_1();
 		});
-	}
-
-	private List<CAMShapeTool> method_0(List<CAMShapeTool> list_2)
-	{
-		List<CAMShapeTool> list = new List<CAMShapeTool>();
-		CAMShapeTool item = list_2[0];
-		list.Add(item);
-		RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
-		list_2.RemoveAt(0);
-		for (int i = 0; i < list_2.Count; i++)
-		{
-			CAMShapeTool cAMShapeTool = list_2[i];
-			if (boundingRectangle.IntersectsWith(cAMShapeTool.BoundingBox))
-			{
-				list.Add(cAMShapeTool);
-				boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
-				list_2.RemoveAt(i);
-				i = -1;
-			}
-		}
-		list_2.InsertRange(0, list);
-		return list_2;
 	}
 
 	public override void ShowCommandStatus()
@@ -646,97 +398,6 @@ public class ConnectPartsAutomaticallyCommand : BaseCommand
 			}
 		}
 		return list;
-	}
-
-	[Obsolete]
-	private List<CAMShapeTool> method_6(List<CAMShapeTool> list_2)
-	{
-		List<CAMShapeTool> list = list_2.ToList();
-		List<CAMShapeTool> list2 = new List<CAMShapeTool>();
-		list2.Add(list_2[0]);
-		list_2.RemoveAt(0);
-		CAMShapeTool cAMShapeTool = null;
-		double lineOffset = LineOffset;
-		double distanceBetweenShapes = CurrentCanvas.ConfigurationSettings.DistanceBetweenShapes;
-		double double_ = lineOffset + distanceBetweenShapes * 2.0;
-		while (list_2.Count > 0)
-		{
-			cAMShapeTool = list2.Last();
-			UnitPoint centerOfGravityPoint = cAMShapeTool.CenterOfGravityPoint;
-			CAMShapeTool cAMShapeTool2 = null;
-			for (int i = 0; i < list_2.Count; i++)
-			{
-				CAMShapeTool cAMShapeTool3 = list_2[i];
-				UnitPoint centerOfGravityPoint2 = cAMShapeTool3.CenterOfGravityPoint;
-				IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(centerOfGravityPoint, centerOfGravityPoint2));
-				RectangleF boundingRect = drawObject.GetBoundingRect();
-				if (boundingRect.Width == 0.0)
-				{
-					boundingRect.Width = 0.1;
-				}
-				if (boundingRect.Height == 0.0)
-				{
-					boundingRect.Height = 0.1;
-				}
-				bool flag = false;
-				List<LineTool> connectingLinesFromPoints = ConnectPartsManuallyCommand.GetConnectingLinesFromPoints(centerOfGravityPoint, centerOfGravityPoint2, lineOffset);
-				ConnectPartsManuallyCommand.GetConnectingLinesFromPoints(centerOfGravityPoint, centerOfGravityPoint2, double_);
-				for (int j = 0; j < list.Count; j++)
-				{
-					CAMShapeTool cAMShapeTool4 = list[j];
-					if (cAMShapeTool3 == cAMShapeTool4 || cAMShapeTool == cAMShapeTool4)
-					{
-						continue;
-					}
-					List<IDrawObject> drawingObjects = cAMShapeTool4.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
-					for (int k = 0; k < drawingObjects.Count; k++)
-					{
-						IDrawObject drawObject2 = drawingObjects[k];
-						RectangleF boundingRect2 = drawObject2.GetBoundingRect();
-						if (boundingRect2.Width == 0.0)
-						{
-							boundingRect2.Width = 0.1;
-						}
-						if (boundingRect2.Height == 0.0)
-						{
-							boundingRect2.Height = 0.1;
-						}
-						if (IntersectionHelper.CheckIntersection(drawObject2, connectingLinesFromPoints[0]).Intersection == CollisionStatus.IntersectionStatus.Intersection || IntersectionHelper.CheckIntersection(drawObject2, connectingLinesFromPoints[1]).Intersection == CollisionStatus.IntersectionStatus.Intersection)
-						{
-							flag = true;
-							break;
-						}
-					}
-					if (flag)
-					{
-						break;
-					}
-				}
-				if (!flag)
-				{
-					if (cAMShapeTool2 == null)
-					{
-						cAMShapeTool2 = cAMShapeTool3;
-					}
-					else if (PointHelper.Distance(centerOfGravityPoint, cAMShapeTool2.CenterOfGravityPoint) > PointHelper.Distance(centerOfGravityPoint, centerOfGravityPoint2))
-					{
-						cAMShapeTool2 = cAMShapeTool3;
-					}
-				}
-			}
-			if (cAMShapeTool2 == null)
-			{
-				list2.Add(list_2[0]);
-				list_2.RemoveAt(0);
-			}
-			else
-			{
-				list2.Add(cAMShapeTool2);
-				list_2.Remove(cAMShapeTool2);
-				cAMShapeTool2 = null;
-			}
-		}
-		return list2;
 	}
 
 	private bool method_7(CAMShapeTool camshapeTool_0, List<CloseShapeTool> list_2, List<CloseShapeTool> list_3, List<CloseShapeTool> list_4, List<CloseShapeTool> list_5, bool bool_3)
@@ -1816,36 +1477,6 @@ public class ConnectPartsAutomaticallyCommand : BaseCommand
 		return result;
 	}
 
-	private List<CAMShapeTool> method_21(IEnumerable<CAMShapeTool> ienumerable_0)
-	{
-		List<CAMShapeTool> list = ienumerable_0.ToList();
-		CAMShapeTool cAMShapeTool = list[0];
-		List<CAMShapeTool> list2 = new List<CAMShapeTool>();
-		list2.Add(cAMShapeTool);
-		List<CAMShapeTool> list3 = list2;
-		list.RemoveAt(0);
-		while (list.Count > 0)
-		{
-			int index = 0;
-			CAMShapeTool cAMShapeTool2 = list[0];
-			double num = PointHelper.Distance(cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer.CenterOfGravityPoint, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CenterOfGravityPoint);
-			for (int i = 1; i < list.Count; i++)
-			{
-				CloseShapeTool closedShapeOuterLayer = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
-				CloseShapeTool closedShapeOuterLayer2 = list[i].CAMShapeParam.ClosedShapeOuterLayer;
-				if (PointHelper.Distance(closedShapeOuterLayer2.CenterOfGravityPoint, closedShapeOuterLayer.CenterOfGravityPoint) < num)
-				{
-					index = i;
-				}
-			}
-			cAMShapeTool2 = list[index];
-			cAMShapeTool = cAMShapeTool2;
-			list.RemoveAt(index);
-			list3.Add(cAMShapeTool2);
-		}
-		return list3;
-	}
-
 	private static double smethod_1(double double_1, double double_2, double double_3, double double_4)
 	{
 		return double_1 * double_4 - double_3 * double_2;
@@ -1864,46 +1495,4 @@ public class ConnectPartsAutomaticallyCommand : BaseCommand
 		}
 		return Math.Abs(num) / 2.0;
 	}
-
-	private double method_22(CloseShapeTool closeShapeTool_0)
-	{
-		return smethod_2(closeShapeTool_0.PolylinePoints);
 	}
-
-	private double method_23(CloseShapeTool closeShapeTool_0)
-	{
-		double num = 0.0;
-		foreach (IDrawObject drawingObject in closeShapeTool_0.CloseShapeParam.DrawingObjects)
-		{
-			switch (drawingObject.ObjectType)
-			{
-			case CommonEnums.eShape.Curve:
-			{
-				CurveParameter curveParameter = drawingObject.ShapeParam as CurveParameter;
-				num += Math.PI * 2.0 * curveParameter.Radius * (curveParameter.SweepAngle / 360.0);
-				break;
-			}
-			case CommonEnums.eShape.Line:
-			{
-				LineParameter lineParameter = drawingObject.ShapeParam as LineParameter;
-				num += PointHelper.Distance(lineParameter.StartPoint, lineParameter.EndPoint);
-				break;
-			}
-			case CommonEnums.eShape.Circle:
-			{
-				CircleParameter circleParameter = drawingObject.ShapeParam as CircleParameter;
-				num += Math.PI * 2.0 * circleParameter.Radius;
-				break;
-			}
-			case CommonEnums.eShape.Arc:
-			{
-				ArcParameter arcParameter = drawingObject.ShapeParam as ArcParameter;
-				num += Math.PI * 2.0 * arcParameter.Radius * (arcParameter.SweepAngle / 360.0);
-				break;
-			}
-			}
-		}
-		return num;
-	}
-
-}

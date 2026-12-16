@@ -13,63 +13,7 @@ namespace SteelsCAM.CadCam.Command;
 public class ToggleCuttingDirectionCommand : BaseCommand
 {
 	[CompilerGenerated]
-	private sealed class Class1165
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_1)
-		{
-			return camshapeTool_1.UniqueID != camshapeTool_0.UniqueID;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1166
-	{
-		public UpdateLeadPointInput updateLeadPointInput_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.CommoncutGroupId == updateLeadPointInput_0.TargetCamShape.CommoncutGroupId;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1167
-	{
-		public LeadPoint leadPoint_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID != leadPoint_0.CamShape.UniqueID;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1168
-	{
-		public LeadPoint leadPoint_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID != leadPoint_0.CamShape.UniqueID;
-		}
-	}
-
-	[CompilerGenerated]
 	private CommonEnums.ApplyOperationMode applyOperationMode_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, CloseShapeTool> func_1;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, IEnumerable<IDrawObject>> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_3;
 
 	private CommonEnums.ApplyOperationMode ApplyOperationMode
 	{
@@ -838,28 +782,4 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 		}
 		return LeadPointFactory.smethod_41(updateLeadPointInput_0);
 	}
-
-	[CompilerGenerated]
-	private static bool smethod_1(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.ObjectType == CommonEnums.eShape.Arc;
 	}
-
-	[CompilerGenerated]
-	private static CloseShapeTool smethod_2(CAMShapeTool camshapeTool_0)
-	{
-		return camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
-	}
-
-	[CompilerGenerated]
-	private static IEnumerable<IDrawObject> smethod_3(CloseShapeTool closeShapeTool_0)
-	{
-		return closeShapeTool_0.CloseShapeParam.DrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint).ToList();
-	}
-
-	[CompilerGenerated]
-	private static bool smethod_4(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint;
-	}
-}

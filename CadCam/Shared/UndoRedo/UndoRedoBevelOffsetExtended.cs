@@ -12,57 +12,6 @@ namespace SteelsCAM.CadCam.UndoRedo;
 [ProtoContract(SkipConstructor = true)]
 public class UndoRedoBevelOffsetExtended : IUndoRedoBase
 {
-	[CompilerGenerated]
-	private sealed class Class1493
-	{
-		public string string_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			if (idrawObject_0 is CAMShapeTool)
-			{
-				return (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.InvariantCultureIgnoreCase);
-			}
-			return false;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1494
-	{
-		public string string_0;
-
-		public bool method_0(CloseShapeTool closeShapeTool_0)
-		{
-			return closeShapeTool_0.Id == string_0;
-		}
-
-		public bool method_1(CloseShapeTool closeShapeTool_0)
-		{
-			return closeShapeTool_0.Id == string_0;
-		}
-
-		public bool method_2(CloseShapeTool closeShapeTool_0)
-		{
-			return closeShapeTool_0.Id == string_0;
-		}
-
-		public bool method_3(CloseShapeTool closeShapeTool_0)
-		{
-			return closeShapeTool_0.Id == string_0;
-		}
-
-		public bool method_4(CloseShapeTool closeShapeTool_0)
-		{
-			return closeShapeTool_0.Id == string_0;
-		}
-
-		public bool method_5(CloseShapeTool closeShapeTool_0)
-		{
-			return closeShapeTool_0.Id == string_0;
-		}
-	}
-
 	[ProtoMember(1)]
 	private readonly string _camShapeUniqId;
 

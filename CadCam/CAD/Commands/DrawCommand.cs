@@ -22,15 +22,6 @@ public class DrawCommand : BaseCommand
 
 	private List<IDrawObject> list_0 = new List<IDrawObject>();
 
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_0;
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_1;
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_2;
-
 	public override bool CanCompleteExecution
 	{
 		get

@@ -19,28 +19,6 @@ namespace SteelsCAM.CadCam;
 [ProtoContract(SkipConstructor = true)]
 public class ImageTool : IDrawObject
 {
-	[CompilerGenerated]
-	private sealed class Class1352
-	{
-		public UnitPoint unitPoint_0;
-
-		public bool method_0(ISnapPoint isnapPoint_0)
-		{
-			return isnapPoint_0.SnapPoint.EqualsInPrecision4(unitPoint_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1353
-	{
-		public UnitPoint unitPoint_0;
-
-		public bool method_0(ISnapPoint isnapPoint_0)
-		{
-			return isnapPoint_0.SnapPoint.EqualsInPrecision4(unitPoint_0);
-		}
-	}
-
 	public ImageParameter ImageParameter => (ImageParameter)ShapeParam;
 
 	public override bool IsCloseShape => true;

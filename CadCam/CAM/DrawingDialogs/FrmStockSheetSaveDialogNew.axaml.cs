@@ -111,21 +111,7 @@ public partial class FrmStockSheetSaveDialogNew : Window
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class2420
-	{
-		public CloseShapeTool closeShapeTool_0;
-
-		public bool method_0(CloseShapeTool closeShapeTool_1)
-		{
-			return closeShapeTool_1 != closeShapeTool_0;
-		}
-	}
-
 	public Command.RemnantCommand.SaveSheetStockDelegate SaveSheetStockDelegate;
-
-	private bool bool_0;
-
 	[CompilerGenerated]
 	private StockHelper.DummyUsedSheetInfo dummyUsedSheetInfo_0;
 
@@ -140,9 +126,6 @@ public partial class FrmStockSheetSaveDialogNew : Window
 
 	[CompilerGenerated]
 	private Configuration configuration_0;
-
-	[CompilerGenerated]
-	private static Func<UsedPortionTool, UsedPortionTool> func_0;
 
 	private StockHelper.DummyUsedSheetInfo _DummyUsedSheetInfo
 	{

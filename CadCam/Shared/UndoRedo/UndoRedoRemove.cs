@@ -11,17 +11,6 @@ namespace SteelsCAM.CadCam.UndoRedo;
 [ProtoContract(SkipConstructor = true)]
 public class UndoRedoRemove : IUndoRedoBase
 {
-	[CompilerGenerated]
-	private sealed class Class2219
-	{
-		public CamCanvas camCanvas;
-
-		public void method_0(UndoRedoLeadPoint undoRedoLeadPoint_0)
-		{
-			camCanvas.ToolPath.Remove(undoRedoLeadPoint_0.LeadPoint);
-		}
-	}
-
 	[ProtoMember(1)]
 	private readonly Dictionary<ICanvasLayer, List<IDrawObject>> _drawObjs = new Dictionary<ICanvasLayer, List<IDrawObject>>();
 

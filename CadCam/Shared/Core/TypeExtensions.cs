@@ -77,17 +77,6 @@ public static partial class TypeExtensions
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class2579
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool _003CUpdateParameterAsPerSide_003Eb__15(IDrawObject d)
-		{
-			return d.Id.Equals(idrawObject_0.Id);
-		}
-	}
-
 	private const double double_0 = 0.001;
 
 	[CompilerGenerated]

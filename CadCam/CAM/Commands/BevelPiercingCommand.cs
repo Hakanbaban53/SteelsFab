@@ -7,19 +7,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class BevelPiercingCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class776
-	{
-		public CamCanvas camCanvas;
-
-		public SelectedLeadPoint selectedLeadPoint_0;
-
-		public void method_0()
-		{
-			camCanvas.ToolPath[selectedLeadPoint_0.LeadPointIndex] = selectedLeadPoint_0.OriginalLeadPoint;
-		}
-	}
-
 	public BevelPiercingCommand()
 	{
 		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;

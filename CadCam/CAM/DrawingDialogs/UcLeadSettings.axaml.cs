@@ -30,8 +30,6 @@ public partial class UcLeadSettings : UserControl
 
 	internal DataRow GetLeadRow(bool alternative) => alternative ? materialAlternativeLeadSettingsRow_0 : materialLeadSettingsRow_0;
 
-	private bool bool_1;
-
 	[CompilerGenerated]
 	private LeadSettings leadSettings_0;
 
@@ -447,60 +445,6 @@ public partial class UcLeadSettings : UserControl
 		AlternativeLeadSettings.IsOuterLeadOutAsArcSelected = Convert.ToBoolean(rbtnAlterOuterLeadOutArc.IsChecked);
 	}
 
-	private void method_3()
-	{
-		materialLeadSettingsRow_0.OuterLeadInLineAngle = float.Parse(txtDefaultOuterLeadInLineAngle.Text);
-		materialLeadSettingsRow_0.OuterLeadInLineLength = float.Parse(txtDefaultOuterLeadInLineLength.Text);
-		materialLeadSettingsRow_0.OuterLeadInArcRadius = float.Parse(txtDefaultOuterLeadInArcRadius.Text);
-		materialLeadSettingsRow_0.OuterLeadInArcLength = float.Parse(txtDefaultOuterLeadInArcLength.Text);
-		materialLeadSettingsRow_0.OuterLeadOutLineAngle = float.Parse(txtDefaultOuterLeadOutLineAngle.Text);
-		materialLeadSettingsRow_0.OuterLeadOutLineLength = float.Parse(txtDefaultOuterLeadOutLineLength.Text);
-		materialLeadSettingsRow_0.OuterLeadOutArcRadius = float.Parse(txtDefaultOuterLeadOutArcRadius.Text);
-		materialLeadSettingsRow_0.OuterLeadOutArcLength = float.Parse(txtDefaultOuterLeadOutArcLength.Text);
-		materialLeadSettingsRow_0.InnerLeadInLineAngle = float.Parse(txtDefaultInnerLeadInLineAngle.Text);
-		materialLeadSettingsRow_0.InnerLeadInLineLength = float.Parse(txtDefaultInnerLeadInLineLength.Text);
-		materialLeadSettingsRow_0.InnerLeadInArcRadius = float.Parse(txtDefaultInnerLeadInArcRadius.Text);
-		materialLeadSettingsRow_0.InnerLeadInArcLength = float.Parse(txtDefaultInnerLeadInArcLength.Text);
-		materialLeadSettingsRow_0.InnerLeadOutLineAngle = float.Parse(txtDefaultInnerLeadOutLineAngle.Text);
-		materialLeadSettingsRow_0.InnerLeadOutLineLength = float.Parse(txtDefaultInnerLeadOutLineLength.Text);
-		materialLeadSettingsRow_0.InnerLeadOutArcRadius = float.Parse(txtDefaultInnerLeadOutArcRadius.Text);
-		materialLeadSettingsRow_0.InnerLeadOutArcLength = float.Parse(txtDefaultInnerLeadOutArcLength.Text);
-		if (materialLeadSettingsRow_0.MaterialThicknessId == -1L)
-		{
-			materialLeadSettingsRow_0.MaterialThicknessId = MaterialThicknessId;
-			materialLeadSettingsDataProvider_0.InsertMaterialLeadSettingsRow(materialLeadSettingsRow_0);
-		}
-		else
-		{
-			materialLeadSettingsDataProvider_0.Update();
-		}
-		materialAlternativeLeadSettingsRow_0.OuterLeadInLineAngle = float.Parse(txtAlterOuterLeadInLineAngle.Text);
-		materialAlternativeLeadSettingsRow_0.OuterLeadInLineLength = float.Parse(txtAlterOuterLeadInLineLength.Text);
-		materialAlternativeLeadSettingsRow_0.OuterLeadInArcRadius = float.Parse(txtAlterOuterLeadInArcRadius.Text);
-		materialAlternativeLeadSettingsRow_0.OuterLeadInArcLength = float.Parse(txtAlterOuterLeadInArcLength.Text);
-		materialAlternativeLeadSettingsRow_0.OuterLeadOutLineAngle = float.Parse(txtAlterOuterLeadOutLineAngle.Text);
-		materialAlternativeLeadSettingsRow_0.OuterLeadOutLineLength = float.Parse(txtAlterOuterLeadOutLineLength.Text);
-		materialAlternativeLeadSettingsRow_0.OuterLeadOutArcRadius = float.Parse(txtAlterOuterLeadOutArcRadius.Text);
-		materialAlternativeLeadSettingsRow_0.OuterLeadOutArcLength = float.Parse(txtAlterOuterLeadOutArcLength.Text);
-		materialAlternativeLeadSettingsRow_0.InnerLeadInLineAngle = float.Parse(txtAlterInnerLeadInLineAngle.Text);
-		materialAlternativeLeadSettingsRow_0.InnerLeadInLineLength = float.Parse(txtAlterInnerLeadInLineLength.Text);
-		materialAlternativeLeadSettingsRow_0.InnerLeadInArcRadius = float.Parse(txtAlterInnerLeadInArcRadius.Text);
-		materialAlternativeLeadSettingsRow_0.InnerLeadInArcLength = float.Parse(txtAlterInnerLeadInArcLength.Text);
-		materialAlternativeLeadSettingsRow_0.InnerLeadOutLineAngle = float.Parse(txtAlterInnerLeadOutLineAngle.Text);
-		materialAlternativeLeadSettingsRow_0.InnerLeadOutLineLength = float.Parse(txtAlterInnerLeadOutLineLength.Text);
-		materialAlternativeLeadSettingsRow_0.InnerLeadOutArcRadius = float.Parse(txtAlterInnerLeadOutArcRadius.Text);
-		materialAlternativeLeadSettingsRow_0.InnerLeadOutArcLength = float.Parse(txtAlterInnerLeadOutArcLength.Text);
-		if (materialAlternativeLeadSettingsRow_0.MaterialThicknessId == -1L)
-		{
-			materialAlternativeLeadSettingsRow_0.MaterialThicknessId = MaterialThicknessId;
-			materialAlternativeLeadSettingsDataProvider_0.InsertMaterialAlternativeLeadSettingsRow(materialAlternativeLeadSettingsRow_0);
-		}
-		else
-		{
-			materialAlternativeLeadSettingsDataProvider_0.Update();
-		}
-	}
-
 	private void method_4()
 	{
 		materialLeadSettingsRow_0.OuterLeadInLineAngle = double.Parse(txtDefaultOuterLeadInLineAngle.Text);
@@ -556,105 +500,6 @@ public partial class UcLeadSettings : UserControl
 		else
 		{
 			materialAlternativeLeadSettingsDataProvider_0.Update();
-		}
-	}
-
-	private void method_5()
-	{
-		MaterialThickness materialThickness = new MaterialThickness();
-		double num = materialThickness.GetOffSetValueforSelectedThicknessId(MaterialThicknessId).ConvertToDouble();
-		double double_ = num;
-		double double_2 = num;
-		Configuration configuration = Configuration.GetConfiguration();
-		bool isLaserMachine;
-		if (isLaserMachine = configuration.IsLaserMachine)
-		{
-			double_ = Class208.smethod_2(bool_0: true);
-			double_2 = Class208.smethod_2(bool_0: false);
-		}
-		LeadFormulaOutput leadFormulaOutput = Class208.smethod_3(new Class209(CommonEnums.LeadFormulaType.OnlyLine, double_, 0.0, bool_2: true, configuration.IsLaserMachine));
-		if (leadFormulaOutput == null || leadFormulaOutput.LeadIn == null)
-		{
-			return;
-		}
-		LeadFormulaOutput leadFormulaOutput2 = Class208.smethod_3(new Class209(CommonEnums.LeadFormulaType.OnlyArc, double_, 0.0, bool_2: true, configuration.IsLaserMachine));
-		if (leadFormulaOutput2 == null || leadFormulaOutput2.LeadIn == null)
-		{
-			return;
-		}
-		LeadFormulaOutput leadFormulaOutput3 = Class208.smethod_3(new Class209(CommonEnums.LeadFormulaType.OnlyLine, double_2, 0.0, bool_2: false, configuration.IsLaserMachine));
-		if (leadFormulaOutput3 == null || leadFormulaOutput3.LeadIn == null)
-		{
-			return;
-		}
-		LeadFormulaOutput leadFormulaOutput4 = Class208.smethod_3(new Class209(CommonEnums.LeadFormulaType.OnlyArc, double_2, 0.0, bool_2: false, configuration.IsLaserMachine));
-		if (leadFormulaOutput4 == null || leadFormulaOutput4.LeadIn == null)
-		{
-			return;
-		}
-		LeadFormulaOutput leadFormulaOutput5 = Class208.smethod_4(new Class209(CommonEnums.LeadFormulaType.OnlyLine, double_, 0.0, bool_2: true, configuration.IsLaserMachine));
-		if (leadFormulaOutput5 == null || leadFormulaOutput5.LeadOut == null)
-		{
-			return;
-		}
-		LeadFormulaOutput leadFormulaOutput6 = Class208.smethod_4(new Class209(CommonEnums.LeadFormulaType.OnlyArc, double_, 0.0, bool_2: true, configuration.IsLaserMachine));
-		if (leadFormulaOutput6 == null || leadFormulaOutput6.LeadOut == null)
-		{
-			return;
-		}
-		LeadFormulaOutput leadFormulaOutput7 = Class208.smethod_4(new Class209(CommonEnums.LeadFormulaType.OnlyLine, double_2, 0.0, bool_2: false, configuration.IsLaserMachine));
-		if (leadFormulaOutput7 == null || leadFormulaOutput7.LeadOut == null)
-		{
-			return;
-		}
-		LeadFormulaOutput leadFormulaOutput8 = Class208.smethod_4(new Class209(CommonEnums.LeadFormulaType.OnlyArc, double_2, 0.0, bool_2: false, configuration.IsLaserMachine));
-		if (leadFormulaOutput8 != null && leadFormulaOutput8.LeadOut != null)
-		{
-			string text = "0";
-			int num2 = ((configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 1 : 3);
-			txtDefaultOuterLeadInLineAngle.Text = text;
-			txtDefaultOuterLeadInLineLength.Text = leadFormulaOutput.LeadIn.Length.Round(num2).ToString();
-			txtDefaultOuterLeadInArcRadius.Text = leadFormulaOutput2.LeadIn.Radius.Round(num2).ToString();
-			txtDefaultOuterLeadInArcLength.Text = leadFormulaOutput2.LeadIn.Length.Round(num2).ToString();
-			txtDefaultOuterLeadOutLineAngle.Text = text;
-			txtDefaultOuterLeadOutLineLength.Text = leadFormulaOutput5.LeadOut.Length.Round(num2).ToString();
-			txtDefaultOuterLeadOutArcRadius.Text = leadFormulaOutput6.LeadOut.Radius.Round(num2).ToString();
-			txtDefaultOuterLeadOutArcLength.Text = leadFormulaOutput6.LeadOut.Length.Round(num2).ToString();
-			if (isLaserMachine)
-			{
-				txtDefaultOuterLeadOutLineLength.Text = text;
-				txtDefaultOuterLeadOutArcRadius.Text = text;
-				txtDefaultOuterLeadOutArcLength.Text = text;
-			}
-			txtDefaultInnerLeadInLineAngle.Text = text;
-			txtDefaultInnerLeadInLineLength.Text = leadFormulaOutput3.LeadIn.Length.Round(num2).ToString();
-			txtDefaultInnerLeadInArcRadius.Text = leadFormulaOutput4.LeadIn.Radius.Round(num2).ToString();
-			txtDefaultInnerLeadInArcLength.Text = leadFormulaOutput4.LeadIn.Length.Round(num2).ToString();
-			txtDefaultInnerLeadOutLineAngle.Text = text;
-			txtDefaultInnerLeadOutLineLength.Text = leadFormulaOutput7.LeadOut.Length.Round(num2).ToString();
-			txtDefaultInnerLeadOutArcRadius.Text = leadFormulaOutput8.LeadOut.Radius.Round(num2).ToString();
-			txtDefaultInnerLeadOutArcLength.Text = leadFormulaOutput8.LeadOut.Length.Round(num2).ToString();
-			if (isLaserMachine)
-			{
-				txtDefaultInnerLeadOutArcRadius.Text = text;
-				txtDefaultInnerLeadOutArcLength.Text = text;
-			}
-			txtAlterOuterLeadInLineAngle.Text = txtDefaultOuterLeadInLineAngle.Text;
-			txtAlterOuterLeadInLineLength.Text = txtDefaultOuterLeadInLineLength.Text;
-			txtAlterOuterLeadInArcRadius.Text = txtDefaultOuterLeadInArcRadius.Text;
-			txtAlterOuterLeadInArcLength.Text = txtDefaultOuterLeadInArcLength.Text;
-			txtAlterOuterLeadOutLineAngle.Text = txtDefaultOuterLeadOutLineAngle.Text;
-			txtAlterOuterLeadOutLineLength.Text = txtDefaultOuterLeadOutLineLength.Text;
-			txtAlterOuterLeadOutArcRadius.Text = txtDefaultOuterLeadOutArcRadius.Text;
-			txtAlterOuterLeadOutArcLength.Text = txtDefaultOuterLeadOutArcLength.Text;
-			txtAlterInnerLeadInLineAngle.Text = txtDefaultInnerLeadInLineAngle.Text;
-			txtAlterInnerLeadInLineLength.Text = txtDefaultInnerLeadInLineLength.Text;
-			txtAlterInnerLeadInArcRadius.Text = txtDefaultInnerLeadInArcRadius.Text;
-			txtAlterInnerLeadInArcLength.Text = txtDefaultInnerLeadInArcLength.Text;
-			txtAlterInnerLeadOutLineAngle.Text = txtDefaultInnerLeadOutLineAngle.Text;
-			txtAlterInnerLeadOutLineLength.Text = txtDefaultInnerLeadOutLineLength.Text;
-			txtAlterInnerLeadOutArcRadius.Text = txtDefaultInnerLeadOutArcRadius.Text;
-			txtAlterInnerLeadOutArcLength.Text = txtDefaultInnerLeadOutArcLength.Text;
 		}
 	}
 

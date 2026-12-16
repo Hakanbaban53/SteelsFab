@@ -8,32 +8,6 @@ namespace SteelsCAM.CadCam.ShapeHelpers;
 
 public class EllipseHelper
 {
-	[CompilerGenerated]
-	private sealed class Class2131
-	{
-		public EllipseTool ellipseTool_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.ShapeParam.IsGenerated = ellipseTool_0.ShapeParam.IsGenerated;
-			idrawObject_0.OperationMode = ellipseTool_0.OperationMode;
-			idrawObject_0.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(ellipseTool_0.ShapeParam.Bevel);
-			idrawObject_0.ShapeParam.IsLastCut = ellipseTool_0.ShapeParam.IsLastCut;
-			idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo = ellipseTool_0.ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2132
-	{
-		public EllipseTool ellipse;
-
-		public UnitPoint method_0(UnitPoint unitPoint_0)
-		{
-			return PointHelper.GetRotatedPoint(unitPoint_0, ellipse.EllipseParam.CenterPoint, ellipse.EllipseParam.Angle);
-		}
-	}
-
 	public static double HalfLineWidth = 0.5;
 
 	[CompilerGenerated]

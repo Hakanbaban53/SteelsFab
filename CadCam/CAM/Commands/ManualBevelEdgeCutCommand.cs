@@ -36,65 +36,6 @@ public class ManualBevelEdgeCutCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class1048
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			if (!(idrawObject_1.Id == idrawObject_0.Id))
-			{
-				return idrawObject_1.FamilyId == idrawObject_0.FamilyId;
-			}
-			return true;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1049
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_1)
-		{
-			return camshapeTool_1.UniqueID != camshapeTool_0.UniqueID;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1050
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			if (!(idrawObject_1.Id == idrawObject_0.Id))
-			{
-				return idrawObject_1.FamilyId == idrawObject_0.FamilyId;
-			}
-			return true;
-		}
-
-		public bool method_1(IDrawObject idrawObject_1)
-		{
-			if (idrawObject_1.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel)
-			{
-				return idrawObject_1.FamilyId == idrawObject_0.FamilyId;
-			}
-			return false;
-		}
-
-		public bool method_2(IDrawObject idrawObject_1)
-		{
-			if (idrawObject_1.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel)
-			{
-				return idrawObject_1.FamilyId == idrawObject_0.FamilyId;
-			}
-			return false;
-		}
-	}
-
 	private bool bool_3;
 
 	[CompilerGenerated]
@@ -102,15 +43,6 @@ public class ManualBevelEdgeCutCommand : BaseCommand
 
 	[CompilerGenerated]
 	private ShapeFinder.Class2133 class2133_0;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<int, BevelLeadPoint>, int> func_0;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<int, BevelLeadPoint>, int> func_1;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<int, BevelLeadPoint>, BevelLeadPoint> func_2;
 
 	private CommonEnums.ApplyOperationMode ApplyOperationMode
 	{
@@ -614,11 +546,4 @@ public class ManualBevelEdgeCutCommand : BaseCommand
 		}
 		return true;
 	}
-
-	[CompilerGenerated]
-	private bool method_12(CAMShapeTool camshapeTool_0)
-	{
-		return camshapeTool_0.UniqueID != ReferenceCamShapeDetail.CAMShapeTool_0.UniqueID;
 	}
-
-}

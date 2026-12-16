@@ -17,46 +17,6 @@ namespace SteelsCAM.CadCam;
 public class DXFImportExportExtended : Interface0
 {
 	[CompilerGenerated]
-	private sealed class Class2450
-	{
-		public Entity entity_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			smethod_3(entity_0.Comment, idrawObject_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2451
-	{
-		public Insert insert_0;
-
-		public UnitPoint unitPoint_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.Move(unitPoint_0);
-		}
-
-		public void method_1(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.RotateShape(insert_0.RotationAngle, unitPoint_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2452
-	{
-		public List<UnitPoint> list_0;
-
-		public void method_0(SteelsCAM.DrawingGeometry.PointF pointF_0)
-		{
-			list_0.Add(new UnitPoint(pointF_0.X, pointF_0.Y));
-		}
-	}
-
-	[CompilerGenerated]
 	private CancellationToken cancellationToken_0;
 
 	[CompilerGenerated]

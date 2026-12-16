@@ -9,8 +9,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs;
 
 public partial class UcEllipsePropertyInputControl : UcDrawingPropertyInputControlBase
 {
-	private bool bool_0;
-
 	public UcEllipsePropertyInputControl() : this(new EllipseParameter(new UnitPoint(0, 0), 2, 1, 0))
 	{
 	}

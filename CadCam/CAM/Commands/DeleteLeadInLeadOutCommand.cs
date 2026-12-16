@@ -14,18 +14,6 @@ public class DeleteLeadInLeadOutCommand : BaseCommand
 	[CompilerGenerated]
 	private CommonEnums.ApplyOperationMode applyOperationMode_0;
 
-	[CompilerGenerated]
-	private static Func<AutoOrderedCommonCutCloseShapeLeadPoint, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<AutoOrderedCommonCutCloseShapeLeadPoint, int> func_1;
-
-	[CompilerGenerated]
-	private static Func<IGrouping<int, AutoOrderedCommonCutCloseShapeLeadPoint>, List<AutoOrderedCommonCutCloseShapeLeadPoint>> func_2;
-
-	[CompilerGenerated]
-	private static Func<int, int> func_3;
-
 	private CommonEnums.ApplyOperationMode mApplyOperationMode
 	{
 		[CompilerGenerated]
@@ -172,23 +160,6 @@ public class DeleteLeadInLeadOutCommand : BaseCommand
 			}
 		}
 		ShapeHelper.smethod_79(list_);
-	}
-
-	private bool method_2(object object_0, object object_1)
-	{
-		string path = Convert.ToString(object_0);
-		string path2 = Convert.ToString(object_1);
-		if (File.Exists(path) && File.Exists(path2))
-		{
-			string directoryName = Path.GetDirectoryName(path);
-			string directoryName2 = Path.GetDirectoryName(path2);
-			if (directoryName != null && directoryName2 != null)
-			{
-				return directoryName.Equals(directoryName2, StringComparison.OrdinalIgnoreCase);
-			}
-			return false;
-		}
-		return false;
 	}
 
 	private void method_3(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, bool bool_3)

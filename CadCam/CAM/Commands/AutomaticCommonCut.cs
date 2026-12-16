@@ -11,19 +11,6 @@ namespace SteelsCAM.CadCam.Command;
 public class AutomaticCommonCut : BaseCommand
 {
 	[CompilerGenerated]
-	private sealed class Class1857
-	{
-		public UnitPoint unitPoint_0;
-
-		public int int_0;
-
-		public void method_0(CommonCutType commonCutType_0)
-		{
-			commonCutType_0.Rotate(unitPoint_0, int_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private CommonEnums.CommonCutType commonCutType_0;
 
 	[CompilerGenerated]
@@ -34,12 +21,6 @@ public class AutomaticCommonCut : BaseCommand
 
 	[CompilerGenerated]
 	private List<CommonCutType> list_0;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, double> func_1;
 
 	public CommonEnums.CommonCutType SelectedCommonCutType
 	{

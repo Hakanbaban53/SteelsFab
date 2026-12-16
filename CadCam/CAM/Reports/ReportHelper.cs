@@ -380,134 +380,6 @@ public class ReportHelper
 	}
 
 	[CompilerGenerated]
-	private sealed class Class2547
-	{
-		public Dictionary<string, string> dictionary_0;
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2548
-	{
-		public Class2547 class2547_0;
-
-		public KeyValuePair<SinglePartInfo, int> keyValuePair_0;
-
-		private static Func<KeyValuePair<string, string>, string> func_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return (from keyValuePair_1 in class2547_0.dictionary_0.Where((KeyValuePair<string, string> keyValuePair_1) =>
-				{
-					string value = keyValuePair_1.Value;
-					KeyValuePair<SinglePartInfo, int> keyValuePair = keyValuePair_0;
-					return value == keyValuePair.Key.Part.Id;
-				})
-				select keyValuePair_1.Key).Contains(camshapeTool_0.UniqueID);
-		}
-
-		public bool method_1(KeyValuePair<string, string> keyValuePair_1)
-		{
-			string value = keyValuePair_1.Value;
-			KeyValuePair<SinglePartInfo, int> keyValuePair = keyValuePair_0;
-			return value == keyValuePair.Key.Part.Id;
-		}
-
-		private static string smethod_0(KeyValuePair<string, string> keyValuePair_1)
-		{
-			return keyValuePair_1.Key;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2549
-	{
-		public Class2547 class2547_0;
-
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(LeadPoint leadPoint_0)
-		{
-			if (!(leadPoint_0 is OriginLeadPoint) && leadPoint_0.CamShape != null)
-			{
-				return leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID;
-			}
-			return false;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2550
-	{
-		public SinglePartInfo singlePartInfo_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.Data.Equals(singlePartInfo_0.Data);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2551
-	{
-		public SinglePartInfo singlePartInfo_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.Data.Equals(singlePartInfo_0.Data);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2552
-	{
-		public int int_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.CommoncutGroupId == int_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2553
-	{
-		public List<LeadPoint> list_0;
-
-		public void method_0(LeadPoint leadPoint_0)
-		{
-			list_0.Remove(leadPoint_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2554
-	{
-		public Class2553 class2553_0;
-
-		public AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return autoOrderedCommonCutCloseShapeLeadPoint_0.ParticipatedCamShapesUniqueIds.Contains(camshapeTool_0.UniqueID);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2555
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(LeadPoint leadPoint_0)
-		{
-			if (leadPoint_0.CamShape != null)
-			{
-				return leadPoint_0.CamShape == camshapeTool_0;
-			}
-			return false;
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class2556
 	{
 		public CAMShapeTool camshapeTool_0;
@@ -530,19 +402,6 @@ public class ReportHelper
 		public bool method_1(KeyValuePair<string, int> keyValuePair_0)
 		{
 			return keyValuePair_0.Key == camshapeTool_0.Id;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2557
-	{
-		public Class2556 class2556_0;
-
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(LeadPoint leadPoint_0)
-		{
-			return leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID;
 		}
 	}
 
@@ -607,19 +466,6 @@ public class ReportHelper
 	}
 
 	[CompilerGenerated]
-	private sealed class Class2561
-	{
-		public Class2560 class2560_0;
-
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(LeadPoint leadPoint_0)
-		{
-			return leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID;
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class2562
 	{
 		private sealed class Class2563
@@ -650,17 +496,6 @@ public class ReportHelper
 			list_0.AddRange((from leadPoint_0 in this.class2560_0.toolPath_0.Skip(1).ToList()
 				where leadPoint_0.CamShape != null && leadPoint_0.CamShape.Id == connectedPartInfo_0.Part.Id
 				select leadPoint_0).ToList());
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2565
-	{
-		public UnitPoint unitPoint_0;
-
-		public double method_0(CircleTool circleTool_0)
-		{
-			return PointHelper.Distance(unitPoint_0, circleTool_0.CircleParam.CenterPoint, bool_0: true);
 		}
 	}
 

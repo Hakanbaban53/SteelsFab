@@ -12,54 +12,6 @@ namespace SteelsCAM.CadCam.CAM.Lead;
 [ProtoContract]
 public class BevelCloseShapeLeadPoint : LeadPoint
 {
-	[CompilerGenerated]
-	private sealed class Class255
-	{
-		public BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0;
-
-		public void method_0(BevelLeadPoint bevelLeadPoint_0)
-		{
-			if (bevelLeadPoint_0 != null)
-			{
-				bevelCloseShapeLeadPoint_0.BevelLeadPoints.Add(bevelLeadPoint_0.Clone() as BevelLeadPoint);
-			}
-		}
-
-		public void method_1(List<IDrawObject> list_0)
-		{
-			bevelCloseShapeLeadPoint_0.LeadPointsObjectsCollection.Add(list_0.CloneWithSameId());
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class256
-	{
-		public List<IDrawObject> list_0;
-
-		public void method_0(LeadPoint leadPoint_0)
-		{
-			list_0.AddRange(leadPoint_0.DrawObjects.ToList());
-		}
-
-		public void method_1(LeadPoint leadPoint_0)
-		{
-			list_0.AddRange(leadPoint_0.DrawObjects.ToList());
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class258
-	{
-		public UnitPoint unitPoint_0;
-
-		public double double_0;
-
-		public bool method_0(BevelLeadPoint bevelLeadPoint_0)
-		{
-			return bevelLeadPoint_0.IsPointOnLeadPointDrawingObjects(unitPoint_0, double_0);
-		}
-	}
-
 	[ProtoMember(3, AsReference = true)]
 	private List<NestedList<IDrawObject>> Proto_LeadPointsObjectsCollection;
 

@@ -11,9 +11,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class ExplodeCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
 	public override void Execute()
 	{
 		CurrentCanvas.ClearStatusBarMessage();
@@ -63,25 +60,4 @@ public class ExplodeCommand : BaseCommand
 			item.IsSelected = false;
 		}
 	}
-
-	private static IEnumerable<LineTool> smethod_0(IEnumerable<UnitPoint> ienumerable_0, bool bool_3)
-	{
-		List<LineTool> list = new List<LineTool>();
-		if (ienumerable_0.Count() == 0)
-		{
-			return list;
 		}
-		UnitPoint p = ienumerable_0.First();
-		foreach (UnitPoint item in ienumerable_0.Skip(1))
-		{
-			list.Add(LineTool.GetLine(new LineParameter(p, item)));
-			p = item;
-		}
-		if (bool_3)
-		{
-			list.Add(LineTool.GetLine(new LineParameter(p, ienumerable_0.First())));
-		}
-		return list;
-	}
-
-}

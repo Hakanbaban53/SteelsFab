@@ -9,8 +9,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs;
 
 public partial class UcEditRectangleInputControl : UcRectangleInputControlBase
 {
-	private bool bool_0;
-
 	public UcEditRectangleInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
 	{
 	}
@@ -188,12 +186,4 @@ public partial class UcEditRectangleInputControl : UcRectangleInputControlBase
 		txtHeight.IsVisible = visible;
 		IsVisible = visible;
 	}
-
-	private void method_1(bool bool_1)
-	{
-		txtStartPointX.IsEnabled = bool_1;
-		txtStartPointY.IsEnabled = bool_1;
-		txtWidth.IsEnabled = bool_1;
-		txtHeight.IsEnabled = bool_1;
 	}
-}

@@ -8,21 +8,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class LineToArcCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, List<IDrawObject>> func_2;
-
-	[CompilerGenerated]
-	private static Func<List<IDrawObject>, bool> func_3;
-
 	public override void Execute()
 	{
 		if (CanExecute())

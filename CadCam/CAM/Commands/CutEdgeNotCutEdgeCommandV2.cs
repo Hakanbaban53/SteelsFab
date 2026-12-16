@@ -13,51 +13,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class CutEdgeNotCutEdgeCommandV2 : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class949
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_1)
-		{
-			if (camshapeTool_1.CommoncutGroupId == camshapeTool_0.CommoncutGroupId)
-			{
-				return camshapeTool_1 != camshapeTool_0;
-			}
-			return false;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class950
-	{
-		public ShapeFinder.Class2133 class2133_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			if (camshapeTool_0.CommoncutGroupId == class2133_0.CAMShapeTool_0.CommoncutGroupId)
-			{
-				return camshapeTool_0 != class2133_0.CAMShapeTool_0;
-			}
-			return false;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class951
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_1)
-		{
-			if (camshapeTool_1.CommoncutGroupId == camshapeTool_0.CommoncutGroupId)
-			{
-				return camshapeTool_1 != camshapeTool_0;
-			}
-			return false;
-		}
-	}
-
 	private bool bool_3;
 
 	private bool bool_4;
@@ -70,18 +25,6 @@ public class CutEdgeNotCutEdgeCommandV2 : BaseCommand
 
 	[CompilerGenerated]
 	private List<IDrawObject> list_0;
-
-	[CompilerGenerated]
-	private static Action<CAMShapeTool> action_0;
-
-	[CompilerGenerated]
-	private static Action<CAMShapeTool> action_1;
-
-	[CompilerGenerated]
-	private static Func<LineTool, bool> func_0;
-
-	[CompilerGenerated]
-	private static Action<CAMShapeTool> action_2;
 
 	private bool _IsCutEdgeMode
 	{

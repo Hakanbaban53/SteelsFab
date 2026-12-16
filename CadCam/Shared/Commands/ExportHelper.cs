@@ -201,65 +201,6 @@ public class ExportHelper
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class2064
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(LeadPoint leadPoint_0)
-		{
-			if (leadPoint_0.CamShape != null)
-			{
-				return leadPoint_0.CamShape.UniqueID.Equals(camshapeTool_0.UniqueID, StringComparison.InvariantCultureIgnoreCase);
-			}
-			return false;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2065
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_1)
-		{
-			return camshapeTool_1.CommoncutGroupId == camshapeTool_0.CommoncutGroupId;
-		}
-	}
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, string> func_0;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, string> func_1;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, string> func_2;
-
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_3;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, bool> func_4;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, bool> func_5;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_6;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_7;
-
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_8;
-
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_9;
-
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_10;
-
 	public static bool IsValidToExportOld(CamCanvas wpfcamCanvas_0)
 	{
 		bool flag = false;

@@ -142,40 +142,6 @@ public class PartialBevelEdgeCommand : BaseCommand
 	}
 
 	[CompilerGenerated]
-	private sealed class Class1017
-	{
-		public List<string> list_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			list_0.Add(idrawObject_0.Id);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1018
-	{
-		public Class1017 class1017_0;
-
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.Id == idrawObject_0.Id;
-		}
-
-		public bool method_1(CloseShapeTool closeShapeTool_0)
-		{
-			return closeShapeTool_0.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_1) => idrawObject_1.Id == idrawObject_0.Id);
-		}
-
-		public bool method_2(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.Id == idrawObject_0.Id;
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class1019
 	{
 		private sealed class Class1020
@@ -195,21 +161,6 @@ public class PartialBevelEdgeCommand : BaseCommand
 		public bool method_0(IDrawObject idrawObject_0)
 		{
 			return list_0.Any((IDrawObject idrawObject_1) => ShapeHelper.IsObjectsConnected(idrawObject_1, idrawObject_0));
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1021
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public bool method_0(LeadPoint leadPoint_0)
-		{
-			if (leadPoint_0.CamShape != null)
-			{
-				return leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID;
-			}
-			return false;
 		}
 	}
 
@@ -236,21 +187,6 @@ public class PartialBevelEdgeCommand : BaseCommand
 
 	[CompilerGenerated]
 	private List<IDrawObject> list_0;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<IPartInfo, int>, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_3;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_4;
 
 	private bool mIsCanceled
 	{
@@ -615,15 +551,6 @@ public class PartialBevelEdgeCommand : BaseCommand
 				CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(camshapeTool_0.UniqueID, closedShapeInnerObject.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
 			}
 			bool_3 = false;
-		}
-	}
-
-	private void method_3(CloseShapeTool closeShapeTool_0, IBevel ibevel_0)
-	{
-		Configuration.GetConfiguration();
-		foreach (IDrawObject drawingObject in closeShapeTool_0.CloseShapeParam.DrawingObjects)
-		{
-			SetBevelParameter(drawingObject, ibevel_0);
 		}
 	}
 

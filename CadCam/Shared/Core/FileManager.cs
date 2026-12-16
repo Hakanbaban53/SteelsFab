@@ -13,17 +13,6 @@ namespace SteelsCAM.CadCam;
 public class FileManager
 {
 	[CompilerGenerated]
-	private sealed class Class2535
-	{
-		public string string_0;
-
-		public bool method_0(string string_1)
-		{
-			return string_1.ToLowerInvariant().Trim() == string_0.ToLowerInvariant().Trim();
-		}
-	}
-
-	[CompilerGenerated]
 	private static Func<CommonEnums.FileExtension, CommonEnums.FileExtension> func_0;
 
 	public static void CheckDirectoryExistsOrCreate(string string_0)

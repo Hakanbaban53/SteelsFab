@@ -18,9 +18,6 @@ public class MeetLinesCommand : BaseCommand
 	[CompilerGenerated]
 	private MeetLinesParam meetLinesParam_0;
 
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
 	public List<IDrawObject> HitList
 	{
 		[CompilerGenerated]

@@ -7,19 +7,6 @@ namespace SteelsCAM.CadCam.ShapeHelpers;
 
 public partial class PointHelper
 {
-	[CompilerGenerated]
-	private sealed class Class2140
-	{
-		public List<UnitPoint> list_0;
-
-		public bool bool_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			list_0.AddRange(idrawObject_0.GetPolylinePoints(bool_0));
-		}
-	}
-
 	public static UnitPoint GetRotatedPointOld(UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0)
 	{
 		UnitPoint unitPoint = unitPoint_0;

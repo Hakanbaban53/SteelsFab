@@ -11,28 +11,6 @@ namespace SteelsCAM.CadCam.Canvases;
 public class CadCanvas : CommonCanvas
 {
 	[CompilerGenerated]
-	private sealed class Class2297
-	{
-		public ISnapPoint isnapPoint_0;
-
-		public bool method_0(ISnapPoint isnapPoint_1)
-		{
-			return isnapPoint_1.SnapPoint.EqualsInPrecision4(isnapPoint_0.SnapPoint);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2298
-	{
-		public ISnapPoint isnapPoint_0;
-
-		public bool method_0(ISnapPoint isnapPoint_1)
-		{
-			return isnapPoint_1.SnapPoint.EqualsInPrecision4(isnapPoint_0.SnapPoint);
-		}
-	}
-
-	[CompilerGenerated]
 	private List<TemporaryTrackPointData> list_0;
 
 	[CompilerGenerated]

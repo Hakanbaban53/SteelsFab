@@ -9,8 +9,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs;
 
 public partial class UcEditCircleInputControl : UcCircleInputControlBase
 {
-	private bool bool_0;
-
 	public UcEditCircleInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
 	{
 	}

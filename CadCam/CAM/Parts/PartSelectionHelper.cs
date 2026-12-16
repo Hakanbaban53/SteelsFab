@@ -9,17 +9,6 @@ namespace SteelsCAM.CadCam;
 
 public class PartSelectionHelper
 {
-	[CompilerGenerated]
-	private sealed class Class1307
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.Id == idrawObject_0.Id;
-		}
-	}
-
 	public static bool IsCommandEligible(ICommand icommand_0)
 	{
 		if (icommand_0 is CutEdgeNotCutEdgeCommand)

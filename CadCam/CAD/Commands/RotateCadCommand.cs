@@ -43,18 +43,6 @@ public class RotateCadCommand : BaseCommand
 	[CompilerGenerated]
 	private UnitPoint unitPoint_1;
 
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, IDrawObject> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_2;
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_0;
-
 	private double _ReferenceLineAngle
 	{
 		[CompilerGenerated]
@@ -200,42 +188,6 @@ public class RotateCadCommand : BaseCommand
 		CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
 	}
 
-	private void method_0()
-	{
-		List<IDrawObject> list = CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Dimension).ToList();
-		if (list.IsNullOrEmpty())
-		{
-			return;
-		}
-		for (int i = 0; i < list.Count; i++)
-		{
-			IDrawObject drawObject = list[i];
-			IDrawObject drawObject2 = drawObject.Clone();
-			List<DimensionToolV7> list2 = DimensionHelper.FindAssociatedDimensions(CurrentCanvas, drawObject);
-			if (!list2.IsNullOrEmpty())
-			{
-				for (int j = 0; j < list2.Count; j++)
-				{
-					DimensionToolV7 dimensionToolV = list2[j];
-					int num = list_4.IndexOf(dimensionToolV);
-					if (num < 0)
-					{
-						DimensionToolV7 dimensionToolV2 = dimensionToolV.Clone() as DimensionToolV7;
-						dimensionToolV2.UpdateOwnerObject(drawObject, drawObject2);
-						list_4.Add(dimensionToolV);
-						list_5.Add(dimensionToolV2);
-					}
-					else
-					{
-						list_5.ElementAtOrDefault(num)?.UpdateOwnerObject(drawObject, drawObject2);
-					}
-				}
-			}
-			list_3.Add(drawObject2);
-		}
-		bool_3 = false;
-	}
-
 	private void method_1()
 	{
 		List<IDrawObject> list = CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Dimension).ToList();
@@ -322,113 +274,6 @@ public class RotateCadCommand : BaseCommand
 		{
 			method_14();
 		}
-	}
-
-	private void method_4()
-	{
-		if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step2)
-		{
-			return;
-		}
-		ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-		Rotation rotation = new Rotation();
-		rotation.Degree = Math.Round(double_0, 0);
-		Rotation selectedObject = rotation;
-		FrmInputDialog frmInputDialog = new FrmInputDialog();
-		frmInputDialog.SelectedObject = selectedObject;
-		FrmInputDialog frmInputDialog2 = frmInputDialog;
-		frmInputDialog2.ShowModal();
-		if (frmInputDialog2.IsOkClicked)
-		{
-			selectedObject = (Rotation)frmInputDialog2.SelectedObject;
-			UnitPoint unitPoint = UnitPoint.Empty;
-			if (GuideLine != null)
-			{
-				unitPoint = GuideLine.LineParam.StartPoint;
-			}
-			DeleteGuideLine();
-			CurrentCanvas.DataModel.BackgroundLayer.Objects.Where((IDrawObject idrawObject_0) => idrawObject_0.IsRotateObject).ToList().ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
-			List<IDrawObject> collection = CurrentCanvas.DataModel.SelectedObjects.Select((IDrawObject idrawObject_0) => idrawObject_0.Clone()).ToList();
-			list_3.Clear();
-			list_3.AddRange(collection);
-			if (DimensionUpdateHelper.IsAnyDimensionExistOnCanvas(CurrentCanvas))
-			{
-				bool_4 = true;
-				DimensionUpdateHelper.ApplyNewShapeAssociation = true;
-				DimensionUpdateHelper.ClearOriginalCloneObjectMapping();
-				DimensionUpdateHelper.MapOriginalCloneObject(CurrentCanvas.DataModel.SelectedObjects.ToList(), list_3);
-			}
-			method_11(list_3, selectedObject.Degree, unitPoint, bool_5: true);
-			CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.BackgroundLayer, list_3);
-			DimensionUpdateHelper.ReferencePoint = unitPoint;
-			DimensionUpdateHelper.RotationAngle = selectedObject.Degree;
-			List<IDrawObject> list = CurrentCanvas.DataModel.BackgroundLayer.Objects.Where((IDrawObject idrawObject_0) => idrawObject_0.IsRotateObject).ToList();
-			list.ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
-			CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-			if (bool_4)
-			{
-				DimensionUpdateHelper.UpdateDimensions(CurrentCanvas, CurrentCanvas.DataModel.SelectedObjects.ToList(), CommonEnums.eCommandType.Rotate);
-			}
-			DimensionUpdateHelper.ApplyNewShapeAssociation = false;
-			if (bool_4)
-			{
-				DimensionUpdateHelper.UpdateDimensions(CurrentCanvas, CurrentCanvas.DataModel.SelectedObjects.ToList(), CommonEnums.eCommandType.Delete);
-			}
-			foreach (IDrawObject item in CurrentCanvas.DataModel.SelectedObjects.ToList())
-			{
-				foreach (ICanvasLayer canvasLayer in CurrentCanvas.DataModel.CanvasLayers)
-				{
-					int num = canvasLayer.Objects.ToList().IndexOf(item);
-					if (num != -1)
-					{
-						CurrentCanvas.DataModel.RemoveAt(canvasLayer, num);
-					}
-				}
-			}
-			foreach (IDrawObject item2 in list)
-			{
-				item2.IsRotateObject = false;
-				item2.IsSelected = false;
-				CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, item2);
-			}
-			CurrentCanvas.DataModel.RemoveSelectedObjects();
-			CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-			CurrentCanvas.SetCommand(new NoneCommand());
-			CurrentCanvas.DoInvalidate();
-		}
-		else
-		{
-			ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-		}
-	}
-
-	private void method_5()
-	{
-		if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step2)
-		{
-			return;
-		}
-		ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-		Rotation rotation = new Rotation();
-		rotation.Degree = Math.Round(double_0, 0);
-		Rotation selectedObject = rotation;
-		FrmInputDialog frmInputDialog = new FrmInputDialog();
-		frmInputDialog.SelectedObject = selectedObject;
-		FrmInputDialog frmInputDialog2 = frmInputDialog;
-		frmInputDialog2.ShowModal();
-		if (!frmInputDialog2.IsOkClicked)
-		{
-			ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-			return;
-		}
-		selectedObject = (Rotation)frmInputDialog2.SelectedObject;
-		double degree = selectedObject.Degree - _RotationAngle;
-		_RotationAngle = selectedObject.Degree;
-		for (int i = 0; i < list_3.Count; i++)
-		{
-			list_3[i].RotateShape(degree, _ReferencePoint);
-		}
-		method_13();
 	}
 
 	private void method_6()
@@ -542,26 +387,6 @@ public class RotateCadCommand : BaseCommand
 		CurrentCanvas.DoInvalidate();
 	}
 
-	private void method_9(Key key_0)
-	{
-		if (key_0 == Key.Enter && ucDrawingInputControlBase_0 != null)
-		{
-			ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, null, Key.Enter);
-			if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
-			{
-				method_7();
-				method_2();
-			}
-			else if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1 && ucDrawingInputControlBase_0.CanStartOnKeyDown())
-			{
-				UnitPoint mousePoint = MousePoint;
-				method_2();
-				MousePoint = mousePoint;
-				method_7();
-			}
-		}
-	}
-
 	private void method_10(Key key_0)
 	{
 		if (key_0 == Key.Enter && ucDrawingInputControlBase_0 != null)
@@ -583,16 +408,6 @@ public class RotateCadCommand : BaseCommand
 	}
 
 	private void method_11(List<IDrawObject> list_6, double double_3, UnitPoint unitPoint_2, bool bool_5)
-	{
-		for (int i = 0; i < list_6.Count; i++)
-		{
-			IDrawObject drawObject = list_6[i];
-			drawObject.RotateShape(double_3, unitPoint_2);
-			drawObject.IsRotateObject = bool_5;
-		}
-	}
-
-	private void method_12(List<IDrawObject> list_6, double double_3, UnitPoint unitPoint_2, bool bool_5)
 	{
 		for (int i = 0; i < list_6.Count; i++)
 		{

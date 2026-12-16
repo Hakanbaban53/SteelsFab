@@ -15,8 +15,6 @@ public partial class UcDrawArc3InputControl : UcDrawingInputControlBase
 
 	private DoubleProperty doubleProperty_1;
 
-	private bool bool_0;
-
 	public UnitPointProperty StartPoint
 	{
 		get
@@ -333,20 +331,6 @@ public partial class UcDrawArc3InputControl : UcDrawingInputControlBase
 		}
 		double double_ = txtLength.Text.ConvertToDoubleSafe();
 		if ((Length.Status == CommandEnums.InputPropertyStatus.Unlocked || Length.Status == CommandEnums.InputPropertyStatus.Locked) && !Length.Value.EqualsInPrecision4(double_))
-		{
-			return true;
-		}
-		return false;
-	}
-
-	private bool method_6()
-	{
-		if (!IsLostFocusEligible(txtAngle))
-		{
-			return false;
-		}
-		double double_ = txtAngle.Text.ConvertToDoubleSafe();
-		if ((Angle.Status == CommandEnums.InputPropertyStatus.Unlocked || Angle.Status == CommandEnums.InputPropertyStatus.Locked) && !Angle.Value.EqualsInPrecision4(double_))
 		{
 			return true;
 		}

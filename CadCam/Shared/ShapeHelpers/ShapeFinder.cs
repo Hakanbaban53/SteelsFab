@@ -257,21 +257,6 @@ public class ShapeFinder
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class2135
-	{
-		public string string_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			if (idrawObject_0 is CAMShapeTool)
-			{
-				return (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.InvariantCultureIgnoreCase);
-			}
-			return false;
-		}
-	}
-
 	internal static List<Class2133> smethod_0(UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool> func_0 = null)
 	{
 		Configuration configurationSettings = wpfcamCanvas_0.ConfigurationSettings;

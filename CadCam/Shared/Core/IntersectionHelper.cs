@@ -22,41 +22,6 @@ public class IntersectionHelper
 	}
 
 	[CompilerGenerated]
-	private sealed class Class2537
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1 == idrawObject_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2538
-	{
-		public Class2537 class2537_0;
-
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1 == idrawObject_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2539
-	{
-		public double double_0;
-
-		public double method_0(KeyValuePair<Enum24, double> keyValuePair_0)
-		{
-			return Math.Abs(keyValuePair_0.Value - double_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private static Func<KeyValuePair<Enum24, double>, Enum24> func_0;
 
 	[CompilerGenerated]

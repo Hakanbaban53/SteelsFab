@@ -127,22 +127,6 @@ public class OpenFileCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class2010
-	{
-		public UnitPoint unitPoint_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.Move(unitPoint_0);
-		}
-
-		public void method_1(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.Move(unitPoint_0);
-		}
-	}
-
 	private CommonEnums.FileExtension[] fileExtension_0;
 
 	private EventHandler<EssiImportEventArgs> eventHandler_0;
@@ -162,18 +146,6 @@ public class OpenFileCommand : BaseCommand
 
 	[CompilerGenerated]
 	private int int_0;
-
-	[CompilerGenerated]
-	private static Func<string, string, string> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_3;
 
 	public List<string> ImportFiles
 	{
@@ -345,20 +317,6 @@ public class OpenFileCommand : BaseCommand
 			}
 			CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
 		}
-	}
-
-	private static string smethod_0(eFileType eFileType_1)
-	{
-		List<string> list = new List<string>();
-		if ((eFileType_1 & eFileType.DXF) == eFileType.DXF)
-		{
-			list.Add("DXF Files .DXF|*.DXF");
-		}
-		if ((eFileType_1 & eFileType.ESSI) == eFileType.ESSI)
-		{
-			list.Add("ESSI Files .mpg|*.mpg");
-		}
-		return list.Aggregate((string string_0, string string_1) => string_0 + "|" + string_1);
 	}
 
 	private CommonEnums.FileExtension[] method_0()

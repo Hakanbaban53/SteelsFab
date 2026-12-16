@@ -526,25 +526,6 @@ public class PdfHelper
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class2540
-	{
-		public NestingReportSheet content;
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2541
-	{
-		public Class2540 class2540_0;
-
-		public int int_0;
-
-		public bool method_0(PartSummary partSummary_0)
-		{
-			return Path.GetFileNameWithoutExtension(partSummary_0.Picture).Equals(Path.GetFileNameWithoutExtension(class2540_0.content.ShapesImgFilePaths[int_0]));
-		}
-	}
-
 	private const string string_1 = "0.00";
 
 	private const string string_2 = "0.000";

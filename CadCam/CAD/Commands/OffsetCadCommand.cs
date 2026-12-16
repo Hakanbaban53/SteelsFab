@@ -15,53 +15,10 @@ namespace SteelsCAM.CadCam.Command;
 public class OffsetCadCommand : BaseCommand
 {
 	[CompilerGenerated]
-	private sealed class Class1137
-	{
-		public List<LineTool> list_0;
-
-		public double double_0;
-
-		public double double_1;
-
-		public void method_0(LineTool lineTool_0)
-		{
-			LineParameter lineParam = lineTool_0.LineParam;
-			double num = ConversionHelper.DegressToRadians(lineParam.Angle) + double_0;
-			UnitPoint unitPoint_ = LineHelper.LineMidpoint(lineParam.StartPoint, lineParam.EndPoint);
-			UnitPoint unitPoint_2 = HitUtil.LineEndpoint(unitPoint_, num, double_1);
-			LineTool item = smethod_2(lineTool_0, double_1, unitPoint_2);
-			list_0.Add(item);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1138
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(OffsetCadParameter.OffsetData offsetData_0)
-		{
-			return offsetData_0.DrawingObject == idrawObject_0;
-		}
-	}
-
-	[CompilerGenerated]
 	private List<IDrawObject> list_0;
 
 	[CompilerGenerated]
 	private bool bool_3;
-
-	[CompilerGenerated]
-	private static Func<OffsetCadParameter.OffsetData, Class2615<OffsetCadParameter.OffsetData, IDrawObject>> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<UnitPoint, double> func_2;
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_0;
 
 	public List<IDrawObject> HitList
 	{
@@ -612,11 +569,4 @@ public class OffsetCadCommand : BaseCommand
 		CurrentCanvas.UpdateConfiguration();
 		return offsetShapeCadParam;
 	}
-
-	[CompilerGenerated]
-	private IDrawObject method_3(Class2615<OffsetCadParameter.OffsetData, IDrawObject> class2615_0)
-	{
-		return smethod_0(class2615_0.drawObj, class2615_0.offsetLine.OffsetBy, class2615_0.offsetLine.OffsetSide, CurrentCanvas);
 	}
-
-}

@@ -22,17 +22,6 @@ namespace SteelsCAM.CadCam.Rendering;
 
 public partial class CadCanvasControl : DrawingCanvasControl
 {
-	[CompilerGenerated]
-	private sealed class Class2340
-	{
-		public ISnapPoint isnapPoint_0;
-
-		public bool method_0(ISnapPoint isnapPoint_1)
-		{
-			return isnapPoint_1.SnapPoint.EqualsInPrecision4(isnapPoint_0.SnapPoint);
-		}
-	}
-
 	private Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> dictionary_0 = new Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase>();
 
 	private float float_0 = 1f;

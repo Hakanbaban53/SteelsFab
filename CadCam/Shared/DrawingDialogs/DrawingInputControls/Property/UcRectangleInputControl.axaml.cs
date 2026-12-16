@@ -9,8 +9,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property;
 
 public partial class UcRectangleInputControl : UcDrawingPropertyInputControlBase
 {
-	private bool bool_0;
-
 	public UcRectangleInputControl()
 	{
 	}

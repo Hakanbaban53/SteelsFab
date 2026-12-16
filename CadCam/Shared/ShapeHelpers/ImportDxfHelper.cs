@@ -14,17 +14,6 @@ namespace SteelsCAM.CadCam.ShapeHelpers;
 public class ImportDxfHelper
 {
 	[CompilerGenerated]
-	private sealed class Class1277
-	{
-		public List<CAMShapeTool> list_0;
-
-		public void method_0(CAMShapeTool camshapeTool_0)
-		{
-			list_0.Add(camshapeTool_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private static Predicate<CAMShapeTool> predicate_0;
 
 	[CompilerGenerated]

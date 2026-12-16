@@ -11,106 +11,10 @@ namespace SteelsCAM.CadCam.Command;
 
 public class ScaleCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class2011
-	{
-		public UnitPoint unitPoint_0;
-
-		public double double_0;
-
-		public double double_1;
-
-		public IDrawObject method_0(IDrawObject idrawObject_0)
-		{
-			return smethod_0(idrawObject_0, unitPoint_0, double_0, double_1);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2012
-	{
-		public UnitPoint unitPoint_0;
-
-		public UnitPoint unitPoint_1;
-
-		public double double_0;
-
-		public double double_1;
-
-		public IDrawObject method_0(IDrawObject idrawObject_0)
-		{
-			return smethod_0(idrawObject_0, unitPoint_1, double_0, double_1);
-		}
-
-		public UnitPoint method_1(UnitPoint unitPoint_2)
-		{
-			return smethod_1(unitPoint_0, unitPoint_2, double_0, double_1);
-		}
-
-		public UnitPoint method_2(UnitPoint unitPoint_2)
-		{
-			return smethod_1(unitPoint_0, unitPoint_2, double_0, double_1);
-		}
-
-		public UnitPoint method_3(UnitPoint unitPoint_2)
-		{
-			return smethod_1(unitPoint_0, unitPoint_2, double_0, double_1);
-		}
-
-		public UnitPoint method_4(UnitPoint unitPoint_2)
-		{
-			return smethod_1(unitPoint_0, unitPoint_2, double_0, double_1);
-		}
-
-		public UnitPoint method_5(UnitPoint unitPoint_2)
-		{
-			return smethod_1(unitPoint_0, unitPoint_2, double_0, double_1);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2013
-	{
-		public double double_0;
-
-		public double double_1;
-
-		public UnitPoint method_0(UnitPoint unitPoint_0)
-		{
-			return PointHelper.GetScaledPoint(unitPoint_0, double_0, double_1);
-		}
-
-		public UnitPoint method_1(UnitPoint unitPoint_0)
-		{
-			return PointHelper.GetScaledPoint(unitPoint_0, double_0, double_1);
-		}
-
-		public UnitPoint method_2(UnitPoint unitPoint_0)
-		{
-			return PointHelper.GetScaledPoint(unitPoint_0, double_0, double_1);
-		}
-
-		public UnitPoint method_3(UnitPoint unitPoint_0)
-		{
-			return PointHelper.GetScaledPoint(unitPoint_0, double_0, double_1);
-		}
-
-		public UnitPoint method_4(UnitPoint unitPoint_0)
-		{
-			return PointHelper.GetScaledPoint(unitPoint_0, double_0, double_1);
-		}
-	}
-
 	private ScaleInputParam scaleInputParam_0;
 
 	[CompilerGenerated]
 	private UnitPoint unitPoint_1;
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
 
 	public UnitPoint OriginPoint
 	{

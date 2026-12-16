@@ -9,36 +9,6 @@ namespace SteelsCAM.CadCam.CAM.Lead;
 public class ManualLeadStrategyHelper
 {
 	[CompilerGenerated]
-	private sealed class Class294
-	{
-		public CloseShapeTool closeShapeTool_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			closeShapeTool_0.CloseShapeParam.DrawingObjects.Remove(idrawObject_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class295
-	{
-		public List<IDrawObject> list_0;
-	}
-
-	[CompilerGenerated]
-	private sealed class Class296
-	{
-		public Class295 class295_0;
-
-		public int int_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id == class295_0.list_0[int_0].Id;
-		}
-	}
-
-	[CompilerGenerated]
 	private static LeadPoint leadPoint_0;
 
 	[CompilerGenerated]

@@ -12,12 +12,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class PropertyCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
 	public override CommandEnums.CommandStatus CurrentOperationStatus
 	{
 		get
@@ -142,11 +136,6 @@ public class PropertyCommand : BaseCommand
 		method_2();
 		wpfcadCanvas_0.DoInvalidate();
 		wpfcadCanvas_0.Focus();
-	}
-
-	private static List<IDrawObject> smethod_0(CadCanvas wpfcadCanvas_0)
-	{
-		return wpfcadCanvas_0.DataModel.SelectedObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.eShape.JoinTool && idrawObject_0.ObjectType != CommonEnums.eShape.PolyLine).ToList();
 	}
 
 	private void method_0(CadCanvas wpfcadCanvas_0, IDrawObject idrawObject_0)

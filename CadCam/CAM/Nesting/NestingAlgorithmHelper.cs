@@ -10,17 +10,6 @@ namespace SteelsCAM.CadCam.CAM.Nesting;
 public class NestingAlgorithmHelper
 {
 	[CompilerGenerated]
-	private sealed class Class1840
-	{
-		public string string_0;
-
-		public bool method_0(Type type_0)
-		{
-			return type_0.Name.Equals(string_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private static Func<Assembly, IEnumerable<Type>> func_0;
 
 	public static INestingAlgorithmV6 GetPipeNestingAlgorithmV6()

@@ -21,44 +21,6 @@ namespace SteelsCAM.CadCam;
 
 public class ExcelReportHelper
 {
-	[CompilerGenerated]
-	private sealed class Class2224
-	{
-		public NestingReportSheet content;
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2225
-	{
-		public Class2224 class2224_0;
-
-		public int int_0;
-
-		public bool method_0(PdfHelper.PartSummary partSummary_0)
-		{
-			return System.IO.Path.GetFileNameWithoutExtension(partSummary_0.Picture).Equals(System.IO.Path.GetFileNameWithoutExtension(class2224_0.content.ShapesImgFilePaths[int_0]));
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2226
-	{
-		public NestingReportSheet content;
-	}
-
-	[CompilerGenerated]
-	private sealed class Class2227
-	{
-		public Class2226 class2226_0;
-
-		public int int_0;
-
-		public bool method_0(PdfHelper.PartSummary partSummary_0)
-		{
-			return System.IO.Path.GetFileNameWithoutExtension(partSummary_0.Picture).Equals(System.IO.Path.GetFileNameWithoutExtension(class2226_0.content.ShapesImgFilePaths[int_0]));
-		}
-	}
-
 	private const int int_0 = 80;
 
 	private const int int_1 = 68;

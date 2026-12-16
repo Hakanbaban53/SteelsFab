@@ -9,8 +9,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs;
 
 public partial class UcArcPropertyInputControl : UcDrawingPropertyInputControlBase
 {
-	private bool bool_0;
-
 	public UcArcPropertyInputControl() : this(new ArcParameter(new UnitPoint(0, 0), 1, 0, 90))
 	{
 	}

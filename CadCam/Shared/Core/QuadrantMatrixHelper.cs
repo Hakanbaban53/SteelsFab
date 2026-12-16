@@ -10,26 +10,6 @@ namespace SteelsCAM.CadCam;
 
 public class QuadrantMatrixHelper
 {
-	[CompilerGenerated]
-	private sealed class Class1188
-	{
-		public Quadrant[] quadrant_0;
-
-		public QuadrantDrawingObject quadrantDrawingObject_0;
-
-		public List<Quadrant> list_0;
-
-		public void method_0(int int_0)
-		{
-			Quadrant quadrant = list_0[int_0];
-			RectangleF boundingBox = quadrant.GetBoundingBox();
-			if (smethod_3(boundingBox, quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair.StartPoint) || smethod_3(boundingBox, quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair.EndPoint))
-			{
-				quadrant_0[int_0] = quadrant;
-			}
-		}
-	}
-
 	private const double double_0 = 100.0;
 
 	private const double double_1 = 0.1;

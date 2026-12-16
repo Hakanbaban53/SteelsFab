@@ -8,61 +8,6 @@ using SteelsCAM.CadCam;
 internal class Class1329
 {
 	[CompilerGenerated]
-	private sealed class Class1330
-	{
-		public CloseShapeTool closeShapeTool_0;
-
-		public bool method_0(Class1335 class1335_0)
-		{
-			return class1335_0.CloseShapeTool_0 == closeShapeTool_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1331
-	{
-		public Class1335 class1335_0;
-
-		public void method_0(Class1335 class1335_1)
-		{
-			class1335_0.List_0.Add(class1335_1);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1332
-	{
-		public Class1335 class1335_0;
-
-		public bool method_0(Class1335 class1335_1)
-		{
-			return class1335_1.CloseShapeTool_0 == class1335_0.CloseShapeTool_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1333
-	{
-		public Class1336 class1336_0;
-
-		public void method_0(Class1336 class1336_1)
-		{
-			class1336_0.List_0.Add(class1336_1);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1334
-	{
-		public Class1336 class1336_0;
-
-		public bool method_0(Class1336 class1336_1)
-		{
-			return class1336_1.CAMShapeTool_0 == class1336_0.CAMShapeTool_0;
-		}
-	}
-
-	[CompilerGenerated]
 	private static Func<Class1335, CloseShapeTool> func_0;
 
 	[CompilerGenerated]

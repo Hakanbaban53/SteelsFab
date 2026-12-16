@@ -10,38 +10,6 @@ namespace SteelsCAM.CadCam.UndoRedo;
 [ProtoContract(SkipConstructor = true)]
 public class UndoRedoPropertyEditV2 : IUndoRedoBase
 {
-	[CompilerGenerated]
-	private sealed class Class1481
-	{
-		public ParameterePair pair;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id.Equals(pair.shapeId);
-		}
-
-		public bool method_1(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id.Equals(pair.shapeId);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1482
-	{
-		public ParameterePair pair;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id.Equals(pair.shapeId);
-		}
-
-		public bool method_1(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id.Equals(pair.shapeId);
-		}
-	}
-
 	[ProtoMember(1, AsReference = true)]
 	private readonly List<IShapeParameter> _oldShapeParam;
 

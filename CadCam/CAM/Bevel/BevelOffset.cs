@@ -12,65 +12,6 @@ namespace SteelsCAM.CadCam.ShapeHelpers;
 
 public class BevelOffset
 {
-	[CompilerGenerated]
-	private sealed class Class1192
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.Id == idrawObject_0.Id;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1193
-	{
-		public BevelCuttingType bevelCuttingType_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			if (idrawObject_0.BevelObjects == null)
-			{
-				return;
-			}
-			if (bevelCuttingType_0 == BevelCuttingType.Top)
-			{
-				idrawObject_0.BevelObjects.TopBevelObject = null;
-				idrawObject_0.BevelObjects.TopBevelAttachedObjects = null;
-				if (idrawObject_0.ShapeParam.Bevel != null)
-				{
-					idrawObject_0.ShapeParam.Bevel.OffsetTopBevel = true;
-				}
-			}
-			else if (bevelCuttingType_0 == BevelCuttingType.Bottom)
-			{
-				idrawObject_0.BevelObjects.BottomBevelObject = null;
-				idrawObject_0.BevelObjects.BottomBevelAttachedObjects = null;
-				if (idrawObject_0.ShapeParam.Bevel != null)
-				{
-					idrawObject_0.ShapeParam.Bevel.OffsetBottomBevel = true;
-				}
-			}
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1194
-	{
-		public string string_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id == string_0;
-		}
-
-		public bool method_1(IDrawObject idrawObject_0)
-		{
-			return idrawObject_0.Id == string_0;
-		}
-	}
-
 	public static CommonCanvas CurrentCanvas;
 
 	private static bool bool_0 = false;

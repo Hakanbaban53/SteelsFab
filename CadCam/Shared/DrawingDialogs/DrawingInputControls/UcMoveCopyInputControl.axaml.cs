@@ -9,8 +9,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
 
 public partial class UcMoveCopyInputControl : UcMoveCopyInputControlBase
 {
-	private bool bool_0;
-
 	public UcMoveCopyInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
 	{
 	}

@@ -13,79 +13,6 @@ namespace SteelsCAM.CadCam.UndoRedo;
 public class UndoRedoRemoveMarkingOption : IUndoRedoBase
 {
 	[CompilerGenerated]
-	private sealed class Class1442
-	{
-		public string string_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID.Equals(string_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1443
-	{
-		public string string_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID.Equals(string_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1444
-	{
-		public string string_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID.Equals(string_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1445
-	{
-		public Class1444 class1444_0;
-
-		public MappedData mappedData_0;
-
-		public bool method_0(CloseShapeTool closeShapeTool_0)
-		{
-			return closeShapeTool_0.Id.Equals(mappedData_0.ParentCloseShapeId);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1446
-	{
-		public Class1445 class1445_0;
-
-		public Class1444 class1444_0;
-
-		public CloseShapeTool closeShapeTool_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.SetOperationMode(CommonEnums.eOperationMode.Marking);
-			idrawObject_0.IsMarkingCommandApplied = closeShapeTool_0.IsMarkingCommandApplied;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1447
-	{
-		public string string_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID.Equals(string_0);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class1448
 	{
 		private sealed class Class1449
@@ -142,17 +69,6 @@ public class UndoRedoRemoveMarkingOption : IUndoRedoBase
 	}
 
 	[CompilerGenerated]
-	private sealed class Class1450
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.Id.Equals(idrawObject_0.Id);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class1451
 	{
 		private sealed class Class1452
@@ -205,57 +121,6 @@ public class UndoRedoRemoveMarkingOption : IUndoRedoBase
 		private static bool smethod_0(CloseShapeTool closeShapeTool_0)
 		{
 			return closeShapeTool_0.CloseShapeParam.MarkingMappingShapes != null;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1453
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.Id.Equals(idrawObject_0.Id);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1454
-	{
-		public string string_0;
-
-		public bool method_0(CAMShapeTool camshapeTool_0)
-		{
-			return camshapeTool_0.UniqueID.Equals(string_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1455
-	{
-		public Class1454 class1454_0;
-
-		public MappedData mappedData_0;
-
-		public bool method_0(CloseShapeTool closeShapeTool_0)
-		{
-			return closeShapeTool_0.Id.Equals(mappedData_0.ParentCloseShapeId);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1456
-	{
-		public Class1455 class1455_0;
-
-		public Class1454 class1454_0;
-
-		public CloseShapeTool closeShapeTool_0;
-
-		public void method_0(IDrawObject idrawObject_0)
-		{
-			idrawObject_0.SetOperationMode(CommonEnums.eOperationMode.Cutting);
-			idrawObject_0.IsMarkingCommandApplied = closeShapeTool_0.IsMarkingCommandApplied;
 		}
 	}
 
@@ -327,17 +192,6 @@ public class UndoRedoRemoveMarkingOption : IUndoRedoBase
 		{
 			Class1457 class1457_0 = this.class1457_0;
 			return mappedData_0.CrossMarkedCloseShape.Any((CloseShapeTool closeShapeTool) => closeShapeTool.Id.Equals(closeShapeTool_0.Id));
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1461
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.Id.Equals(idrawObject_0.Id);
 		}
 	}
 

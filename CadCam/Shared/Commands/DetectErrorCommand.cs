@@ -11,77 +11,6 @@ namespace SteelsCAM.CadCam.Command;
 public class DetectErrorCommand : ErrorBaseCommand
 {
 	[CompilerGenerated]
-	private sealed class Class993
-	{
-		public List<IDrawObject> list_0;
-
-		public DetectErrorResult detectErrorResult_0;
-
-		public DetectErrorCommand detectErrorCommand_0;
-
-		public void method_0()
-		{
-			Avalonia.Controls.Window parentWindow = detectErrorCommand_0.GetParentWindow();
-			if (detectErrorResult_0.IsPassed)
-			{
-				detectErrorCommand_0.CurrentCanvas.DataModel.DeselectedAllShapes();
-				DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("SHAPE_IS_CLOSED"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
-				return;
-			}
-			if (!detectErrorResult_0.ErrorTools.HasErrorTools())
-			{
-				if (!detectErrorResult_0.IsCloseShapeTestPassed)
-				{
-					detectErrorCommand_0.CurrentCanvas.DataModel.DeselectedAllShapes();
-					DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("CLOSE_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-				}
-				else if (!detectErrorResult_0.IsCamShapeTestPassed)
-				{
-					detectErrorCommand_0.CurrentCanvas.DataModel.DeselectedAllShapes();
-					DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-				}
-				return;
-			}
-			for (int i = 0; i < list_0.Count; i++)
-			{
-				IDrawObject drawObject = list_0[i];
-				if (drawObject.ObjectType != CommonEnums.eShape.Curve)
-				{
-					continue;
-				}
-				if (drawObject.ShapeParam.OriginalDrawing != null)
-				{
-					list_0[i] = drawObject.ShapeParam.OriginalDrawing;
-					continue;
-				}
-				CurveParameter curveParameter = (CurveParameter)drawObject.ShapeParam;
-				if (curveParameter.Direction == CommonEnums.eArc3PDirection.kCW)
-				{
-					curveParameter.ChangeParameterOrder();
-				}
-				IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(curveParameter.CenterPoint, curveParameter.Radius, curveParameter.StartAngle, curveParameter.EndAngle));
-				drawObject.ShapeParam.OriginalDrawing = drawObject2;
-				list_0[i] = drawObject2;
-			}
-			detectErrorCommand_0.CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-			detectErrorCommand_0.DeleteSelectedObjects();
-			foreach (IDrawObject item in list_0)
-			{
-				item.IsSelected = false;
-			}
-			detectErrorCommand_0.CurrentCanvas.DataModel.AddObjects(detectErrorCommand_0.CurrentCanvas.DataModel.ActiveLayer, list_0);
-			List<IDrawObject> list = new List<IDrawObject>();
-			list.AddRange(detectErrorResult_0.ErrorTools.IntersectionErrorTools.Cast<IDrawObject>());
-			list.AddRange(detectErrorResult_0.ErrorTools.OverlapErrorTools.Cast<IDrawObject>());
-			list.AddRange(detectErrorResult_0.ErrorTools.ConnectionErrorTools.Cast<IDrawObject>());
-			list.AddRange(detectErrorResult_0.ErrorTools.MultipleParentErrorTools.Cast<IDrawObject>());
-			detectErrorCommand_0.AddErrorToolsToCanvas(list);
-			detectErrorCommand_0.CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-			DialogHelper.ShowMessage(parentWindow, detectErrorCommand_0.string_5, detectErrorCommand_0.string_4, MessageBoxButtons.Ok, MessageBoxIcon.Information);
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class994
 	{
 		private sealed class Class995
@@ -107,12 +36,6 @@ public class DetectErrorCommand : ErrorBaseCommand
 	private string string_4 = CommonFunction.GetUIMessage("DETECT_ERROR");
 
 	private string string_5 = CommonFunction.GetUIMessage("ERRORS_ARE_HILIGHTED_PLEASE_CORRECT_ERRORS");
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_4;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_5;
 
 	public DetectErrorCommand(double double_2, IBusyIndicator ibusyIndicator_0)
 	{

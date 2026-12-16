@@ -8,8 +8,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs;
 
 public partial class UcEditPointInputControl : UcPointInputControlBase
 {
-	private bool bool_0;
-
 	public UcEditPointInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
 	{
 	}

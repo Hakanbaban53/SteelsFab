@@ -17,24 +17,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs;
 public partial class UcTextToolsInputShapeDialog : UcPropertyGridControlBase
 {
 	[CompilerGenerated]
-	private sealed class Class2449
-	{
-		public string string_0;
-
-		public bool method_0(string string_1)
-		{
-			return string_1.Equals(string_0);
-		}
-
-		public bool method_1(string string_1)
-		{
-			return string_1.Equals(string_0);
-		}
-	}
-
-	private bool bool_0;
-
-	[CompilerGenerated]
 	private TextToolInputDataParameter textToolInputDataParameter_0;
 
 	[CompilerGenerated]

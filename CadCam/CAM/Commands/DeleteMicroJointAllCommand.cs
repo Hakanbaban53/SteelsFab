@@ -13,39 +13,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public class DeleteMicroJointAllCommand : BaseCommand
 {
-	[CompilerGenerated]
-	private sealed class Class1131
-	{
-		public CloseShapeTool closeShapeTool_0;
-
-		public bool method_0(IDrawObject idrawObject_0)
-		{
-			return MicroJointHelper.IsMicroJointUsedForBevel(idrawObject_0, closeShapeTool_0.IsOuterShape);
-		}
-
-		public bool method_1(IDrawObject idrawObject_0)
-		{
-			return !MicroJointHelper.IsMicroJointUsedForBevel(idrawObject_0, closeShapeTool_0.IsOuterShape);
-		}
-	}
-
-	private double double_0 = 0.01;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_3;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_4;
-
 	public override void Execute()
 	{
 		if (!CanExecute())

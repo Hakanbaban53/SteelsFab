@@ -440,98 +440,6 @@ public class ErrorBaseCommand : BaseCommand
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class Class985
-	{
-		public QuadrantDrawingObject quadrantDrawingObject_0;
-
-		public bool method_0(QuadrantDrawingObject quadrantDrawingObject_1)
-		{
-			return quadrantDrawingObject_1 != quadrantDrawingObject_0;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class986
-	{
-		public IDrawObject idrawObject_0;
-
-		public void method_0(IDrawObject idrawObject_1)
-		{
-			idrawObject_1.SetProperties(idrawObject_0);
-		}
-
-		public void method_1(IDrawObject idrawObject_1)
-		{
-			idrawObject_1.SetProperties(idrawObject_0);
-		}
-
-		public void method_2(IDrawObject idrawObject_1)
-		{
-			idrawObject_1.SetProperties(idrawObject_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class987
-	{
-		public IntersectionData[] intersectionData_0;
-
-		public Class984[] class984_0;
-
-		public ErrorBaseCommand errorBaseCommand_0;
-
-		public HashSet<Class982> hashSet_0;
-
-		public double double_0;
-
-		public double double_1;
-
-		public double double_2;
-
-		public QuadrantDrawingObject quadrantDrawingObject_0;
-
-		public List<QuadrantDrawingObject> list_0;
-
-		public void method_0(int int_0)
-		{
-			QuadrantDrawingObject quadrantDrawingObject = list_0[int_0];
-			IntersectionResultData intersectionResultData = errorBaseCommand_0.method_29(double_2, double_1, double_0, quadrantDrawingObject_0.DrawingObject, quadrantDrawingObject.DrawingObject);
-			if (intersectionResultData != null && intersectionResultData.CollisionStatus.Intersection != CollisionStatus.IntersectionStatus.NoIntersection)
-			{
-				intersectionData_0[int_0] = new IntersectionData(intersectionResultData, quadrantDrawingObject_0, quadrantDrawingObject);
-			}
-			if (!quadrantDrawingObject_0.IsCloseShape && !quadrantDrawingObject.IsCloseShape)
-			{
-				class984_0[int_0] = new Class984(quadrantDrawingObject_0, quadrantDrawingObject, errorBaseCommand_0.method_17(hashSet_0, double_0, quadrantDrawingObject_0, quadrantDrawingObject));
-			}
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class988
-	{
-		public QuadrantDrawingObject quadrantDrawingObject_0;
-
-		public bool method_0(IntersectionErrorToolData intersectionErrorToolData_0)
-		{
-			return intersectionErrorToolData_0.ShapesToCheck.Contains(quadrantDrawingObject_0.DrawingObject);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class989
-	{
-		public double double_0;
-
-		public QuadrantDrawingObject quadrantDrawingObject_0;
-
-		public bool method_0(UnitPoint unitPoint_0)
-		{
-			return ShapeHelper.smethod_105(quadrantDrawingObject_0.DrawingObject, unitPoint_0, double_0);
-		}
-	}
-
 	private string string_0 = CommonFunction.GetUIMessage("FinalizingErrorDetectionProcess");
 
 	private string string_1 = CommonFunction.GetUIMessage("DETECT_ERROR");
@@ -560,18 +468,6 @@ public class ErrorBaseCommand : BaseCommand
 
 	[CompilerGenerated]
 	private NestingTaskContext nestingTaskContext_0;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<string, Dictionary<CommonEnums.DisConnectedPoint, ConnectionErrorToolData>>, int> func_0;
-
-	[CompilerGenerated]
-	private static Func<QuadrantDrawingObject, double> func_1;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, double> func_2;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_3;
 
 	public NestingTaskContext ErrorDisplayTaskContext
 	{
@@ -663,20 +559,6 @@ public class ErrorBaseCommand : BaseCommand
 			}
 		}
 		return detectErrorResult;
-	}
-
-	private void method_0(List<QuadrantDrawingObject> list_0, double double_2)
-	{
-		list_0.Distinct(new Class2468()).ToList();
-		for (int i = 0; i < list_0.Count; i++)
-		{
-			QuadrantDrawingObject quadrantDrawingObject_0 = list_0[i];
-			if (quadrantDrawingObject_0 != null && quadrantDrawingObject_0.DetectErrorData != null)
-			{
-				List<QuadrantDrawingObject> list_1 = list_0.Where((QuadrantDrawingObject quadrantDrawingObject) => quadrantDrawingObject != quadrantDrawingObject_0).ToList();
-				method_1(quadrantDrawingObject_0, list_1, double_2);
-			}
-		}
 	}
 
 	private void method_1(QuadrantDrawingObject quadrantDrawingObject_0, List<QuadrantDrawingObject> list_0, double double_2)
@@ -1287,45 +1169,6 @@ public class ErrorBaseCommand : BaseCommand
 		}
 	}
 
-	private bool method_14(double double_2, double double_3, QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1, List<UnitPoint> list_0)
-	{
-		new List<ErrorTool>();
-		int num = 0;
-		while (true)
-		{
-			if (num < list_0.Count)
-			{
-				if (!ShapeHelper.smethod_105(quadrantDrawingObject_1.DrawingObject, list_0[num], double_3))
-				{
-					break;
-				}
-				num++;
-				continue;
-			}
-			if (method_19(double_2, list_0, quadrantDrawingObject_1))
-			{
-				return true;
-			}
-			UnitPoint unitPoint_ = LineHelper.LineMidpointWhole(list_0.First(), list_0.Last());
-			if (!ShapeHelper.smethod_105(quadrantDrawingObject_1.DrawingObject, unitPoint_, double_3))
-			{
-				return false;
-			}
-			Class1182 @class = method_22(quadrantDrawingObject_0, quadrantDrawingObject_1);
-			if (!method_20(@class.String_0))
-			{
-				return true;
-			}
-			if (@class.Boolean_0 && !method_20(@class.String_1))
-			{
-				return true;
-			}
-			dictionary_0.Add(@class.String_0, new OverlapErrorToolData(bool_1: true, unitPoint_, quadrantDrawingObject_1.DrawingObject, quadrantDrawingObject_0.DrawingObject));
-			return true;
-		}
-		return false;
-	}
-
 	private bool method_15(double double_2, double double_3, QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1, List<UnitPoint> list_0)
 	{
 		new List<ErrorTool>();
@@ -1444,19 +1287,6 @@ public class ErrorBaseCommand : BaseCommand
 			return result;
 		}
 		return 0;
-	}
-
-	private void method_18(int int_0, QuadrantDrawingObject quadrantDrawingObject_0)
-	{
-		switch (int_0)
-		{
-		case 0:
-			quadrantDrawingObject_0.DetectErrorData.ConnectionData.ConnectionStatus.IsFirstPointConnected = true;
-			break;
-		case 1:
-			quadrantDrawingObject_0.DetectErrorData.ConnectionData.ConnectionStatus.IsLastPointConnected = true;
-			break;
-		}
 	}
 
 	private bool method_19(double double_2, List<UnitPoint> list_0, QuadrantDrawingObject quadrantDrawingObject_0)
@@ -1614,16 +1444,6 @@ public class ErrorBaseCommand : BaseCommand
 		}
 		dictionary_2 = null;
 		return list;
-	}
-
-	private double method_27(List<UnitPoint> list_0)
-	{
-		double num = 0.0;
-		for (int i = 0; i < list_0.Count - 1; i++)
-		{
-			num += PointHelper.Distance(list_0[i], list_0[i + 1]);
-		}
-		return num;
 	}
 
 	private void method_28()
@@ -1861,20 +1681,4 @@ public class ErrorBaseCommand : BaseCommand
 	{
 		return new IntersectionResultData(new CollisionStatus(), new List<UnitPoint>());
 	}
-
-	private CloseShapeTestResult method_38(double double_2, List<IDrawObject> list_0)
-	{
-		CloseShapeTestResult closeShapeTestResult = new CloseShapeTestResult();
-		List<IShapeParameter> list_1 = new List<IShapeParameter>();
-		List<CloseShapeTool> closedShapes = CloseShapeTool.GetClosedShapes(list_0, double_2, ref list_1);
-		closeShapeTestResult.CloseShapes = closedShapes;
-		closeShapeTestResult.SelftIntersectingObjectsOld = list_1;
-		if (!closeShapeTestResult.CloseShapes.IsNullOrEmpty() && closeShapeTestResult.SelftIntersectingObjectsOld.IsNullOrEmpty())
-		{
-			closeShapeTestResult.IsPassed = true;
-			return closeShapeTestResult;
 		}
-		return closeShapeTestResult;
-	}
-
-}

@@ -11,39 +11,6 @@ namespace SteelsCAM.CadCam.CAM.Lead;
 [ProtoContract]
 public class LastCutEdgeLeadPoint : LeadPoint
 {
-	[CompilerGenerated]
-	private sealed class Class239
-	{
-		public List<CloseShapeTool> list_0;
-
-		public void method_0(CloseShapeTool closeShapeTool_0)
-		{
-			list_0.Add(ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0, bool_0: true));
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class240
-	{
-		public List<CloseShapeTool> list_0;
-
-		public void method_0(CloseShapeTool closeShapeTool_0)
-		{
-			list_0.Add(ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0, bool_0: true));
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class241
-	{
-		public IDrawObject idrawObject_0;
-
-		public bool method_0(IDrawObject idrawObject_1)
-		{
-			return idrawObject_1.Id == idrawObject_0.Id;
-		}
-	}
-
 	private static bool isInnerCloseShape;
 
 	private static double cuttingOffset = 0.0;

@@ -8,48 +8,6 @@ namespace SteelsCAM.CadCam.Command;
 
 public abstract class CadMarkingCommand : MarkingCommand
 {
-	[CompilerGenerated]
-	private sealed class Class965
-	{
-		public CircleTool circle;
-
-		public CadMarkingCommand cadMarkingCommand_0;
-
-		public bool method_0(UnitPoint unitPoint_0)
-		{
-			return cadMarkingCommand_0.IsMatching(unitPoint_0, circle.CircleParam.CenterPoint);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class966
-	{
-		public CadMarkingCommand cadMarkingCommand_0;
-
-		public CircleTool circle;
-
-		public bool method_0(PointTool pointTool_0)
-		{
-			return cadMarkingCommand_0.IsMatching(pointTool_0.PointParam.Point, circle.CircleParam.CenterPoint);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class967
-	{
-		public CadMarkingCommand cadMarkingCommand_0;
-
-		public CircleTool circle;
-
-		public bool method_0(LineTool lineTool_0)
-		{
-			return cadMarkingCommand_0.IsLineBelongToCircle(lineTool_0, circle);
-		}
-	}
-
-	[CompilerGenerated]
-	private static Func<CircleTool, double> func_0;
-
 	public CadMarkingCommand(MarkingCommandArgs markingCommandArgs_0)
 		: base(markingCommandArgs_0)
 	{

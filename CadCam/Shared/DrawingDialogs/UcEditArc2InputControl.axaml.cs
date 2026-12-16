@@ -11,8 +11,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs;
 
 public partial class UcEditArc2InputControl : UcArc2InputControlBase
 {
-	private bool bool_0;
-
 	[CompilerGenerated]
 	private CommandEnums.CommandStatusExtended commandStatusExtended_0;
 
