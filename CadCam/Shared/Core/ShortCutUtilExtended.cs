@@ -1,9 +1,7 @@
 using System;
 using System.IO;
-using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
-using System.Text;
 using IWshRuntimeLibrary;
 
 namespace SteelsCAM.CadCam;
@@ -11,32 +9,6 @@ namespace SteelsCAM.CadCam;
 [SupportedOSPlatform("windows")]
 internal class ShortCutUtilExtended
 {
-	private class Class2272
-	{
-		public enum Enum21
-		{
-
-		}
-
-		public const int int_0 = 38;
-
-		public const int int_1 = 38;
-
-		public const int int_2 = 1024;
-
-		[DllImport("msi.dll", CharSet = CharSet.Auto)]
-		public static extern uint MsiGetShortcutTarget(string string_0, StringBuilder stringBuilder_0, StringBuilder stringBuilder_1, StringBuilder stringBuilder_2);
-
-		[DllImport("msi.dll", CharSet = CharSet.Auto)]
-		public static extern Enum21 MsiGetComponentPath(string string_0, string string_1, StringBuilder stringBuilder_0, ref int int_3);
-	}
-
-	[CompilerGenerated]
-	private static class Class2273
-	{
-		public static CallSite<Func<CallSite, object, IWshShortcut>> callSite_0;
-	}
-
 	public static string smethod_0(string string_0)
 	{
 		if (!string.Equals(Path.GetExtension(string_0), ".lnk", StringComparison.OrdinalIgnoreCase))

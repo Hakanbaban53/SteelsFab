@@ -1291,56 +1291,6 @@ public class Utils
 		return num + 1;
 	}
 
-	public static bool IsDirectoryExists(string string_0)
-	{
-		if (ValidateAndFormatPath(ref string_0))
-		{
-			return Directory.Exists(string_0);
-		}
-		return false;
-	}
-
-	public static bool IsFileExists(string string_0)
-	{
-		if (ValidateAndFormatPath(ref string_0))
-		{
-			return File.Exists(string_0);
-		}
-		return false;
-	}
-
-	public static bool ValidateAndFormatPath(ref string string_0)
-	{
-		if (string.IsNullOrWhiteSpace(string_0))
-		{
-			return false;
-		}
-		char c = string_0[0];
-		if (c == ':')
-		{
-			return false;
-		}
-		if (string_0.StartsWith("\\\\"))
-		{
-			string_0 = string_0.Replace("\\\\\\\\", "\\\\");
-			string[] array = string_0.Split(new char[1] { '\\' }, StringSplitOptions.RemoveEmptyEntries);
-			if (array.Length < 2)
-			{
-				return false;
-			}
-		}
-		return true;
-	}
-
-	public static bool IsNetworkPath(string string_0)
-	{
-		if (string.IsNullOrEmpty(string_0))
-		{
-			return false;
-		}
-		return string_0[0] == '\\';
-	}
-
 	public static bool IsStringASCII(string string_0)
 	{
 		if (string.IsNullOrEmpty(string_0))
