@@ -5,6 +5,7 @@ using System.Runtime.Serialization;
 using Avalonia.Media;
 using SteelsCAM.CadCam.CAM.Parts;
 using ProtoBuf;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -100,7 +101,7 @@ public class PdfExportSettings
 		{
 			if (!File.Exists(mCustomerLogo))
 			{
-				return ApplicationExtensions.PdfReportLogo();
+				return ApplicationPaths.ReportLogo;
 			}
 			return mCustomerLogo;
 		}

@@ -7,6 +7,7 @@ using System.Text;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
 
@@ -3485,7 +3486,7 @@ public class CAxisHelper
 				}
 			}
 		}
-		string folderPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+		string folderPath = ApplicationPaths.DefaultUserDirectory();
 		if (!string.IsNullOrEmpty(folderPath))
 		{
 			string string_ = Path.Combine(folderPath, "C-Axis CSV.txt");

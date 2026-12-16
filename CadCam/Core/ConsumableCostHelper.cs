@@ -7,6 +7,7 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Data.Model;
+using SteelsCAM.Data.Storage;
 
 namespace SteelsCAM.CadCam;
 
@@ -19,7 +20,7 @@ public class ConsumableCostHelper
 	private static Func<LeadPoint, bool> func_1;
 
 	public static ConsumableCostInfo GetConsumableCostInfo() =>
-		LoadPrices(ApplicationExtensions.ConsumableCostFilePath());
+		LoadPrices(UserSettingsPaths.LegacyConsumableCosts);
 
 	internal static ConsumableCostInfo LoadPrices(string path) =>
 		ConfigurationOverrides.Load(path, () => new ConsumableCostInfo(),
@@ -29,7 +30,7 @@ public class ConsumableCostHelper
 	{
 		try
 		{
-			SavePrices(ApplicationExtensions.ConsumableCostFilePath(), prices);
+			SavePrices(UserSettingsPaths.LegacyConsumableCosts, prices);
 			return true;
 		}
 		catch (Exception error)

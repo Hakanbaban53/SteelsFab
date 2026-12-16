@@ -11,6 +11,7 @@ using System.Text;
 using System.Xml.Linq;
 using Avalonia;
 using SteelsCAM.Localization;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.Printing.Utils;
 
@@ -54,7 +55,7 @@ internal static unsafe partial class WindowsPrinterSettings
 
 	internal static Selection GetSettings(PrintDestination printer, PrintPaper requestedPaper, PageOrientation? requestedOrientation, bool save)
 	{
-		string path = Path.Combine(Constants.Print.SETTINGS_FOLDER, printer.FullName.Replace('\\', '_') + "_printTicket.xml");
+		string path = Path.Combine(ApplicationPaths.PrintSettingsDirectory, printer.FullName.Replace('\\', '_') + "_printTicket.xml");
 		Marshal.ThrowExceptionForHR(PTOpenProvider(printer.FullName, 1, out IntPtr provider));
 		try
 		{

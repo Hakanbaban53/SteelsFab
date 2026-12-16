@@ -10,6 +10,7 @@ using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Rendering;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam;
 
@@ -112,7 +113,7 @@ public class SheetHelper
 
 	public static string GetFileName()
 	{
-		return Path.Combine(ApplicationExtensions.MultiSheetDirectory(), DateTime.Now.Ticks + ".CCM");
+		return Path.Combine(ApplicationPaths.MultiSheetDirectory, DateTime.Now.Ticks + ".CCM");
 	}
 
 	public static SheetInfo GetSheet(CamCanvas wpfcamCanvas_0)
@@ -443,7 +444,7 @@ public class SheetHelper
 	public static void SaveEmptyObjectsToFile(string string_0, SizeF? nullable_0)
 	{
 		Configuration configuration = Configuration.GetConfiguration();
-		FileManager.CheckDirectoryExistsOrCreate(ApplicationExtensions.MultiSheetDirectory());
+		FileManager.CheckDirectoryExistsOrCreate(ApplicationPaths.MultiSheetDirectory);
 		SheetInfo sheetInfo = new SheetInfo();
 		sheetInfo.FileName = string_0;
 		sheetInfo.ActiveLayer = new DrawingLayer(CommonEnums.CanvasLayers.ActiveLayer, bool_0: true);
@@ -458,7 +459,7 @@ public class SheetHelper
 	public static void SaveEmptyObjectsToFile(string string_0, CamCanvas wpfcamCanvas_0)
 	{
 		_ = wpfcamCanvas_0.ConfigurationSettings;
-		FileManager.CheckDirectoryExistsOrCreate(ApplicationExtensions.MultiSheetDirectory());
+		FileManager.CheckDirectoryExistsOrCreate(ApplicationPaths.MultiSheetDirectory);
 		wpfcamCanvas_0.CreateRemnantMarkingTexts();
 		SheetInfo sheetInfo = new SheetInfo();
 		sheetInfo.FileName = string_0;
@@ -582,7 +583,7 @@ public class SheetHelper
 				text = fileNameWithoutExtension + "_" + fileNameWithoutExtension2.Split('_').LastOrDefault();
 			}
 			text += wpfcommonCanvas_0.GetUIMessage("CCM_FILE_EXT");
-			empty = Path.Combine(ApplicationExtensions.MultiSheetDirectory(), text);
+			empty = Path.Combine(ApplicationPaths.MultiSheetDirectory, text);
 			if (File.Exists(empty))
 			{
 				fileNameWithoutExtension = Path.GetFileNameWithoutExtension(GetFileName());

@@ -12,6 +12,7 @@ using SteelsCAM.Localization;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.DrawingDialogs;
 
@@ -188,7 +189,7 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 		catch (Exception error)
 		{
 			ExceptionHelper.LogError(error);
-			var path = ApplicationExtensions.GetPartPreviewNotAvailableFileName();
+			var path = ApplicationPaths.MissingPartPreview;
 			SetPreviewBitmap(File.Exists(path) ? new Bitmap(path) : null);
 		}
 	}
@@ -261,7 +262,7 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 		fileBrowser.CancelRequested += Close;
 		fileBrowserHost.Content = fileBrowser;
 		fileBrowser.SetSelectedFilePath(Directory.Exists(initialDirectory) ? initialDirectory
-			: ApplicationExtensions.DefaultUserFolder());
+			: ApplicationPaths.DefaultUserDirectory());
 		fileBrowser.SelectedItemChanged += RefreshFileList;
 		fileBrowser.OnFileExplorerSelectionChanged += wpfFileExplorer_OnSelectionChanged;
 	}

@@ -12,6 +12,7 @@ using Avalonia;
 using Avalonia.Media;
 using SkiaSharp;
 using SteelsCAM.Printing.Paginators;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.Printing.Utils;
 
@@ -162,7 +163,7 @@ internal sealed partial class PrintUtility
 	private static string GetSettingsPath(PrintDestination printer)
 	{
 		string id = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(printer.FullName)));
-		return Path.Combine(Constants.Print.SETTINGS_FOLDER, id + "_cups.json");
+		return Path.Combine(ApplicationPaths.PrintSettingsDirectory, id + "_cups.json");
 	}
 
 	private static void SaveSettings(string path, CupsSettings settings)

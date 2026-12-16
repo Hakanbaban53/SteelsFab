@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Text;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam;
 
@@ -30,7 +31,7 @@ public class ExceptionHelper
 	{
 		try
 		{
-			string text = ApplicationExtensions.TempLogsDirectory();
+			string text = ApplicationPaths.CreateLogsDirectory();
 			string path = DateTime.Now.ToString("yyyy-MM-dd-hh-mm-ss-tt-fffff");
 			string text2 = Path.Combine(text, path);
 			if (File.Exists(text2))
@@ -53,7 +54,7 @@ public class ExceptionHelper
 	{
 		try
 		{
-			string text = ApplicationExtensions.TempLogsDirectory();
+			string text = ApplicationPaths.CreateLogsDirectory();
 			string text2 = DateTime.Now.ToString("yyyy-MM-dd-hh-mm-ss-tt-fffff");
 			string text3 = Path.Combine(text, string_1 + text2);
 			if (File.Exists(text3))
@@ -100,7 +101,7 @@ public class ExceptionHelper
 
 	public static void LogErrorWithCreateFileByDate(string string_0, bool bool_0 = false)
 	{
-		string text = ApplicationExtensions.TempLogsDirectory();
+		string text = ApplicationPaths.CreateLogsDirectory();
 		try
 		{
 			if (!Directory.Exists(text))

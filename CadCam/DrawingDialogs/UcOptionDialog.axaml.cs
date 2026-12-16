@@ -1331,8 +1331,8 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		configuration.IsCrossHairLinesVisible = chkShowCrossHairLines.IsChecked ?? false;
 		configuration.IsReverseZoom = chkReverseZoom.IsChecked ?? false;
 		configuration.RotationAngle = double.Parse(txtRotationAngle.Text);
-		configuration.ExportDirectoryPath = ApplicationExtensions.NestedJobsDirectory(txtExportDirectoryPath.Text);
-		configuration.SheetStockHoldingDirectoryPath = ApplicationExtensions.NestedJobsDirectory(txtNestFileLocation.Text.Trim());
+		configuration.ExportDirectoryPath = ApplicationPaths.EnsureUserDirectory(txtExportDirectoryPath.Text);
+		configuration.SheetStockHoldingDirectoryPath = ApplicationPaths.EnsureUserDirectory(txtNestFileLocation.Text.Trim());
 		configuration.EssiDistanceTolerance = double.Parse(txtEssiDistanceTolerance.Text);
 		configuration.PointRadius = double.Parse(txtPointRadius.Text);
 		configuration.ZoomFactor = int.Parse(txtZoomFactor.Text);
@@ -2356,7 +2356,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 	}
 
 	private void ShowPdfLogoPreview(PdfExportSettings settings) =>
-		ReplacePdfLogoPreview(ReadPdfLogo(settings.GetCustomerLogoLocalValue()) ?? ReadPdfLogo(ApplicationExtensions.PdfReportLogo()));
+		ReplacePdfLogoPreview(ReadPdfLogo(settings.GetCustomerLogoLocalValue()) ?? ReadPdfLogo(ApplicationPaths.ReportLogo));
 
 	private void ReplacePdfLogoPreview(AvImaging.Bitmap bitmap)
 	{
@@ -2370,7 +2370,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		if (pendingPdfLogo == null)
 			return previous;
 
-		string path = Path.Combine(ApplicationExtensions.PdfReportData(), "custom-report-logo.png");
+		string path = Path.Combine(ApplicationPaths.ReportDataDirectory, "custom-report-logo.png");
         Data.Storage.AtomicUserFile.Update(path, () =>
             Data.Storage.AtomicUserFile.Replace(path, stream => pendingPdfLogo.Save(stream, AvImaging.PngBitmapEncoderOptions.Default)));
 		pendingPdfLogo = null;

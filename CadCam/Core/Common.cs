@@ -1328,10 +1328,6 @@ public static class Common
 	public static string GetHelpFilePath()
 	{
 		CommonEnums.eLanguare currentLanguage = Configuration.GetConfiguration().CurrentLanguage;
-		if (CommonEnums.eLanguare.Turkey == currentLanguage)
-		{
-			return Path.Combine(AppContext.BaseDirectory, "Help", "Guide.tr-TR.html");
-		}
-		return Path.Combine(AppContext.BaseDirectory, "Help", "Guide.html");
+		return ApplicationPaths.HelpFile(currentLanguage == CommonEnums.eLanguare.Turkey);
 	}
 }

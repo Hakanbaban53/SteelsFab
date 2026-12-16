@@ -23,6 +23,7 @@ using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.Canvases;
 
@@ -1309,7 +1310,7 @@ public class CamCanvas : CommonCanvas
 	public void SaveShapesToMultiSheetDirectory()
 	{
 		string name = SelectedPanel.Name;
-		string currentSheetName = Path.Combine(ApplicationExtensions.MultiSheetDirectory(), name);
+		string currentSheetName = Path.Combine(ApplicationPaths.MultiSheetDirectory, name);
 		CurrentSheetName = currentSheetName;
 		SheetHelper.SaveSheet(this);
 	}
@@ -1317,7 +1318,7 @@ public class CamCanvas : CommonCanvas
 	private string method_54(int int_6)
 	{
 		string path = string.Format("{0}_{1}{2}", DateTime.Now.Ticks, int_6, ".CCM");
-		string result = (CurrentSheetName = Path.Combine(ApplicationExtensions.MultiSheetDirectory(), path));
+		string result = (CurrentSheetName = Path.Combine(ApplicationPaths.MultiSheetDirectory, path));
 		SheetHelper.SaveSheet(this, result);
 		return result;
 	}
@@ -1420,7 +1421,7 @@ public class CamCanvas : CommonCanvas
 			UpdateShapesToMultiSheetDirectory();
 		}
 		ClearAll();
-		FileManager.CheckDirectoryExistsOrCreate(ApplicationExtensions.MultiSheetDirectory());
+		FileManager.CheckDirectoryExistsOrCreate(ApplicationPaths.MultiSheetDirectory);
 		List<CAMShapeTool> list = new List<CAMShapeTool>();
 		list = inestingAlgorithm_0.GetNestedShapes(list_3, this, nestingTaskContext_0);
 		if (list_3.Count <= 0)

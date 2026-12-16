@@ -27,6 +27,7 @@ using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.Desktop;
 
@@ -1629,13 +1630,13 @@ public partial class AddPart : Window
 
 	private static void smethod_3(ref List<NestingShape> list_2)
 	{
-		string instanceBaseDirectoryPath = ApplicationExtensions.GetInstanceBaseDirectoryPath();
+		string instanceBaseDirectoryPath = ApplicationPaths.InstanceDirectory;
 		if (string.IsNullOrEmpty(instanceBaseDirectoryPath))
 		{
 			return;
 		}
 		string value = instanceBaseDirectoryPath.Substring(instanceBaseDirectoryPath.LastIndexOf("\\") + 1);
-		string tmpStandardPartDirectory = ApplicationExtensions.GetTmpStandardPartDirectory();
+		string tmpStandardPartDirectory = ApplicationPaths.TempStandardPartsDirectory;
 		List<int> list = new List<int>();
 		foreach (NestingShape item in list_2)
 		{
@@ -2893,7 +2894,7 @@ public partial class AddPart : Window
 
 	public void SaveNestingJob(List<NestingShape> list_2, string string_3)
 	{
-		string path = ApplicationExtensions.NestedJobsDirectory();
+		string path = ApplicationPaths.NestedJobsDirectory;
 		string uIMessage = CommonFunction.GetUIMessage("CCN_FILE_EXT");
 		if (!string_3.ToLowerInvariant().EndsWith(uIMessage.ToLowerInvariant()))
 		{
@@ -2915,7 +2916,7 @@ public partial class AddPart : Window
 	public List<NestingShape> ReadNestingJob(string string_3)
 	{
 		List<NestingShape> result = new List<NestingShape>();
-		string path = ApplicationExtensions.NestedJobsDirectory();
+		string path = ApplicationPaths.NestedJobsDirectory;
 		string uIMessage = CommonFunction.GetUIMessage("CCN_FILE_EXT");
 		if (!string_3.ToLowerInvariant().EndsWith(uIMessage.ToLowerInvariant()))
 		{
@@ -2931,7 +2932,7 @@ public partial class AddPart : Window
 
 	private static string smethod_7()
 	{
-		return FileManager.GetFilesPathSorted(ApplicationExtensions.NestedJobsDirectory(), new string[1] { "LastNestedJob" + CommonFunction.GetUIMessage("CCN_FILE_EXT") }).FirstOrDefault();
+		return FileManager.GetFilesPathSorted(ApplicationPaths.NestedJobsDirectory, new string[1] { "LastNestedJob" + CommonFunction.GetUIMessage("CCN_FILE_EXT") }).FirstOrDefault();
 	}
 
 	private static bool smethod_9(List<NestingShape> list_2)

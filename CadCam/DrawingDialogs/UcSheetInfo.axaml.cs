@@ -8,6 +8,7 @@ using Avalonia.Threading;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Canvases;
 using SizeF = SteelsCAM.DrawingGeometry.SizeF;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.DrawingDialogs;
 
@@ -89,7 +90,7 @@ public partial class UcSheetInfo : UserControl
 		catch (Exception exception)
 		{
 			ExceptionHelper.LogError(exception);
-			var path = ApplicationExtensions.GetPartPreviewNotAvailableFileName();
+			var path = ApplicationPaths.MissingPartPreview;
 			SetPreviewBitmap(System.IO.File.Exists(path) ? new Bitmap(path) : null);
 		}
 	}

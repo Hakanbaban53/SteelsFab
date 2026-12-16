@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.Logging;
 
@@ -26,7 +27,7 @@ public class LogGrabber
 
 	private static string[] smethod_0()
 	{
-		string path = ApplicationExtensions.TempLogsDirectory();
+		string path = ApplicationPaths.CreateLogsDirectory();
 		if (!Directory.Exists(path))
 		{
 			return new string[0];

@@ -13,6 +13,7 @@ using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using SteelsCAM.Data.Storage;
 
 namespace SteelsCAM.CadCam;
 
@@ -266,7 +267,7 @@ public class StockHelper
 
 	public static void SaveStockManager(StockManager stockManager_0)
 	{
-		SerializationHelper.XmlSerialize(stockManager_0, ApplicationExtensions.SheetStockHoldingFilePath());
+		SerializationHelper.XmlSerialize(stockManager_0, UserSettingsPaths.LegacySheetStock);
 		if (!StockManager.IsStable)
 		{
 			StockManager.IsStable = true;
@@ -275,11 +276,11 @@ public class StockHelper
 
 	public static StockManager GetStockManager()
 	{
-		if (!File.Exists(ApplicationExtensions.SheetStockHoldingFilePath()))
+		if (!File.Exists(UserSettingsPaths.LegacySheetStock))
 		{
 			return null;
 		}
-		StockManager stockManager = SerializationHelper.XmlDeserialize<StockManager>(ApplicationExtensions.SheetStockHoldingFilePath());
+		StockManager stockManager = SerializationHelper.XmlDeserialize<StockManager>(UserSettingsPaths.LegacySheetStock);
 		if (stockManager == null)
 		{
 			return null;

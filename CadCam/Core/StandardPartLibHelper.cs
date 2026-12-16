@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using SteelsCAM.CadCam.Command;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam;
 
 public partial class StandardPartLibHelper
 {
-	public static string Stdpartpath = ApplicationExtensions.GetStandardPartDirectory();
+	public static string Stdpartpath = ApplicationPaths.StandardPartsDirectory;
 
 	public static List<IDrawObject> ReadStandradPart(string fileName)
 	{

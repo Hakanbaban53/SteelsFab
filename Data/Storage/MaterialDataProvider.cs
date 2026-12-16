@@ -14,7 +14,7 @@ public class MaterialDataProvider
     private static MaterialDataSet data;
     private static bool useInch;
     private static readonly object catalogLock = new();
-    private static string userCatalogDirectory = UserSettingsPaths.MaterialDirectory;
+    private static string userCatalogDirectory = ApplicationPaths.MaterialDirectory;
     private static readonly ConditionalWeakTable<MaterialDataSet, MaterialCatalogStore> catalogOwners = new();
 
     private static MaterialCatalogStore metric;

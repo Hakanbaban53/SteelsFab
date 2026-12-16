@@ -1318,7 +1318,7 @@ public class ReportHelper
 				}
 			}
 		}
-		string text = Path.Combine(ApplicationExtensions.TempPreviewImagesDirectory(), DateTime.Now.Ticks + ".png");
+		string text = Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, DateTime.Now.Ticks + ".png");
 		smethod_42(wpfcamCanvas_0, text, pdfExportSettings_0);
 		if (flag)
 		{
@@ -2844,7 +2844,7 @@ public class ReportHelper
 		foreach (var part in parts.Select(info => info.Part).Cast<CAMShapeTool>())
 		{
 			string name = filePrefix + indices.method_0(part.Id);
-			string path = Path.Combine(ApplicationExtensions.TempPreviewImagesDirectory(), name + ".png");
+			string path = Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, name + ".png");
 			using var bitmap = StaticCanvas.GetBitmapImageFromCamShapeForPdf(part, new Avalonia.PixelSize(50, 50), fill);
 			bitmap.Save(path, new Avalonia.Media.Imaging.JpegBitmapEncoderOptions { Quality = 90 });
 			paths.Add(path);

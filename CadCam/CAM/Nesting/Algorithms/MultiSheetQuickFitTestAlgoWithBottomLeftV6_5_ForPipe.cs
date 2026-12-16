@@ -11,6 +11,7 @@ using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms;
 
@@ -3502,7 +3503,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_5_ForPipe : INestingAlgo
 	private string method_21(CamCanvas wpfcamCanvas_1)
 	{
 		string path = string.Format("{0}_{1}{2}", DateTime.Now.Ticks, int_3, ".CCM");
-		string text = Path.Combine(ApplicationExtensions.MultiSheetDirectory(), path);
+		string text = Path.Combine(ApplicationPaths.MultiSheetDirectory, path);
 		SheetHelper.SaveSheet(wpfcamCanvas_1, text);
 		return text;
 	}

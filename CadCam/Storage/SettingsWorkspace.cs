@@ -9,6 +9,7 @@ using SteelsCAM.Data.Providers;
 using SteelsCAM.Data.Model;
 using SteelsCAM.Data.Storage;
 using Av = Avalonia.Controls;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.DrawingDialogs;
 
@@ -396,7 +397,7 @@ public partial class UcOptionDialog
                 image.Save(buffer, AvImaging.PngBitmapEncoderOptions.Default);
                 byte[] bytes = buffer.ToArray();
                 string id = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes));
-                path = Path.Combine(ApplicationExtensions.PdfReportData(), "logo-" + id + ".png");
+                path = Path.Combine(ApplicationPaths.ReportDataDirectory, "logo-" + id + ".png");
                 if (!File.Exists(path))
                 {
                     AtomicUserFile.Update(path, () => AtomicUserFile.Replace(path, output => output.Write(bytes, 0, bytes.Length)));

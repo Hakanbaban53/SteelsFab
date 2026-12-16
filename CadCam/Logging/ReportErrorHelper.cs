@@ -8,6 +8,7 @@ using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Compat;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.Logging;
 
@@ -100,7 +101,7 @@ public static class ReportErrorHelper
 
 	private static string smethod_1(string string_0)
 	{
-		string text = Path.GetTempPath() + string_0;
+		string text = Path.Combine(ApplicationPaths.SystemTemporaryDirectory, string_0);
 		if (File.Exists(text))
 		{
 			File.Delete(text);

@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam;
 
@@ -119,7 +120,7 @@ public class DebugHelper
 			}
 		}
 		CCAImportExport cCAImportExport = new CCAImportExport();
-		string fileName = Path.Combine(Directory.CreateDirectory(ApplicationExtensions.MyGalleryDirectory()).FullName, string_0);
+		string fileName = Path.Combine(Directory.CreateDirectory(ApplicationPaths.MyGalleryDirectory).FullName, string_0);
 		cCAImportExport.Save(list, fileName);
 	}
 

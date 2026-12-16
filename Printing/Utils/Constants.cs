@@ -1,8 +1,4 @@
-using System;
-using System.IO;
 using Avalonia;
-
-using SteelsCAM.Branding;
 
 namespace SteelsCAM.Printing.Utils;
 
@@ -40,22 +36,5 @@ public class Constants
 		public static readonly Size A4 = new Size(827.0, 1169.0);
 
 		public static readonly Size A5 = new Size(583.0, 827.0);
-
-		public static string SETTINGS_FOLDER
-		{
-			get
-			{
-				string isolatedProfile = Environment.GetEnvironmentVariable("STEELSCAM_PROFILE_ROOT");
-				string product = ProductBuildMetadata.Get("ApplicationProfileName");
-				string text = string.IsNullOrWhiteSpace(isolatedProfile)
-					? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), product, "SETTINGS")
-					: Path.Combine(Path.GetFullPath(isolatedProfile), "SETTINGS");
-				if (!Directory.Exists(text))
-				{
-					Directory.CreateDirectory(text);
-				}
-				return text;
-			}
-		}
 	}
 }

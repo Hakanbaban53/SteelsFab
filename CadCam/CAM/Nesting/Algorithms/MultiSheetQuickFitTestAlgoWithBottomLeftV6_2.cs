@@ -10,6 +10,7 @@ using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms;
 
@@ -2967,7 +2968,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_2 : INestingAlgorithm, I
 	private string method_15(CamCanvas wpfcamCanvas_0)
 	{
 		string path = string.Format("{0}_{1}{2}", DateTime.Now.Ticks, int_4, ".CCM");
-		string text = Path.Combine(ApplicationExtensions.MultiSheetDirectory(), path);
+		string text = Path.Combine(ApplicationPaths.MultiSheetDirectory, path);
 		SheetHelper.SaveSheet(wpfcamCanvas_0, text);
 		return text;
 	}

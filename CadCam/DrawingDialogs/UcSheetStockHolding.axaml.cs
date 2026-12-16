@@ -19,6 +19,7 @@ using SteelsCAM.Localization;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.DrawingDialogs;
 
@@ -168,7 +169,7 @@ public partial class UcSheetStockHolding : UserControl, IDisposable
 		catch (Exception error)
 		{
 			ExceptionHelper.LogError(error);
-			string path = ApplicationExtensions.GetPartPreviewNotAvailableFileName();
+			string path = ApplicationPaths.MissingPartPreview;
 			SetPreviewBitmap(File.Exists(path) ? new Bitmap(path) : null);
 		}
 	}
@@ -205,7 +206,7 @@ public partial class UcSheetStockHolding : UserControl, IDisposable
 		string archive = dialog.SelectedFiles[0];
 		await RunArchiveOperation(ResourceText("ImportInProgress"), title, ResourceText("SheetStocksImported"), token =>
 		{
-			string staging = ApplicationExtensions.GetTempSheetStocksDirectoryPath(Guid.NewGuid().ToString("N"));
+			string staging = ApplicationPaths.TempSheetStocksDirectory(Guid.NewGuid().ToString("N"));
 			try
 			{
 				using (var zip = new ZipFile(archive))

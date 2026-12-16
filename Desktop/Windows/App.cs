@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -13,12 +14,14 @@ using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.Desktop;
 
 public sealed class App : Application
 {
 	private Mutex instanceMutex;
+	private DesktopArguments startup;
 
 	[STAThread]
 	public static int Main(string[] args)
@@ -26,15 +29,31 @@ public sealed class App : Application
 		AppDomain.CurrentDomain.UnhandledException += (_, e) => ExceptionHelper.LogError(e.ExceptionObject as Exception);
 		TaskScheduler.UnobservedTaskException += (_, e) => ExceptionHelper.LogError(e.Exception);
 
+		DesktopArguments arguments = DesktopArguments.Parse(args);
 		try
 		{
-			return AppBuilder.Configure<App>().UsePlatformDetect()
+			if (OperatingSystem.IsWindows() && arguments.UninstallProduct != null)
+			{
+				using var installer = Process.Start(arguments.CreateUninstallStartInfo());
+				try
+				{
+					string gallery = ApplicationPaths.LegacyUninstallGalleryDirectory;
+					if (Directory.Exists(gallery))
+						Directory.Delete(gallery, recursive: true);
+				}
+				catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+				{
+					ExceptionHelper.LogError(exception);
+				}
+				return 0;
+			}
+			return AppBuilder.Configure(() => new App { startup = arguments }).UsePlatformDetect()
 				.StartWithClassicDesktopLifetime(args, ShutdownMode.OnExplicitShutdown);
 		}
 		catch (Exception exception)
 		{
 			ExceptionHelper.LogError(exception);
-			if (args is ["--verify-startup", _])
+			if (arguments.VerifyStartup)
 				Console.Error.WriteLine(exception);
 			return 1;
 		}
@@ -74,21 +93,16 @@ public sealed class App : Application
 			Configuration.ValidateConfiguration();
 			SetStartupCulture();
 			AppDomain.CurrentDomain.AssemblyResolve += ResolveEmbeddedAssembly;
-			instanceMutex = new Mutex(initiallyOwned: false, ApplicationExtensions.GetInstanceBaseDirectoryNameOnly());
+			instanceMutex = new Mutex(initiallyOwned: false, Path.GetFileName(ApplicationPaths.InstanceDirectory));
 
-			string path = desktop.Args?.FirstOrDefault();
-			bool verifyStartup = desktop.Args is ["--verify-startup", _];
-			if (verifyStartup)
-				path = Path.GetFullPath(desktop.Args[1]);
-			else if (Uri.TryCreate(Environment.GetEnvironmentVariable("ClickOnce_ActivationUri"), UriKind.Absolute, out Uri activationUri))
-				path = activationUri.LocalPath;
+			string path = startup.VerifyStartup ? Path.GetFullPath(startup.DrawingPath) : startup.DrawingPath;
 
 			var window = new MainWindowV5(path);
 			ApplicationExtensions.BaseOwner = window;
 			desktop.MainWindow = window;
 			desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
 			window.Show();
-			if (verifyStartup)
+			if (startup.VerifyStartup)
 			{
 				Dispatcher.UIThread.Post(() => window.RequestAnimationFrame(_ =>
 				{
@@ -102,7 +116,7 @@ public sealed class App : Application
 		catch (Exception exception)
 		{
 			ExceptionHelper.LogError(exception);
-			if (desktop.Args is ["--verify-startup", _])
+			if (startup.VerifyStartup)
 				Console.Error.WriteLine(exception);
 			desktop.Shutdown(1);
 		}

@@ -15,6 +15,7 @@ using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Drawing.Spreadsheet;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam;
 
@@ -1583,7 +1584,7 @@ public class ExcelReportHelper
 				row25.Append(method_26(class2230_0.method_3(), 2));
 				row25.Append(method_26(class2230_0.method_3(), 2));
 				list_1.Add("E" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
-				string item = string.Concat(ApplicationExtensions.TempPreviewImagesDirectory(), "\\", Guid.NewGuid(), ".bmp");
+				string item = string.Concat(ApplicationPaths.TempPreviewImagesDirectory, "\\", Guid.NewGuid(), ".bmp");
 				BarcodeHelper.GenerateBarcode((partInfo.Name.Length > 15) ? partInfo.Name.Substring(0, 15) : partInfo.Name, item);
 				list_1.Add("A" + (class2230_0.Int32_0 - 1) + ":A" + class2230_0.Int32_0);
 				list_1.Add("B" + (class2230_0.Int32_0 - 1) + ":B" + class2230_0.Int32_0);
@@ -2656,7 +2657,7 @@ public class ExcelReportHelper
 						row26.Append(method_26(class2230_0.method_3(), 2));
 						row26.Append(method_26(class2230_0.method_3(), 2));
 						list_1.Add("E" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
-						string item = string.Concat(ApplicationExtensions.TempPreviewImagesDirectory(), "\\", Guid.NewGuid(), ".bmp");
+						string item = string.Concat(ApplicationPaths.TempPreviewImagesDirectory, "\\", Guid.NewGuid(), ".bmp");
 						BarcodeHelper.GenerateBarcode((partSummary2.PartName.Length > 15) ? partSummary2.PartName.Substring(0, 15) : partSummary2.PartName, item);
 						list_1.Add("A" + (class2230_0.Int32_0 - 1) + ":A" + class2230_0.Int32_0);
 						list_1.Add("B" + (class2230_0.Int32_0 - 1) + ":B" + class2230_0.Int32_0);
@@ -2977,7 +2978,7 @@ public class ExcelReportHelper
 				row8.Append(method_26(class2230_0.method_3(), 2));
 				row8.Append(method_26(class2230_0.method_3(), 2));
 				list_1.Add("E" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
-				string item = string.Concat(ApplicationExtensions.TempPreviewImagesDirectory(), "\\", Guid.NewGuid(), ".bmp");
+				string item = string.Concat(ApplicationPaths.TempPreviewImagesDirectory, "\\", Guid.NewGuid(), ".bmp");
 				BarcodeHelper.GenerateBarcode((partSummary2.PartName.Length > 15) ? partSummary2.PartName.Substring(0, 15) : partSummary2.PartName, item);
 				list_1.Add("A" + (class2230_0.Int32_0 - 1) + ":A" + class2230_0.Int32_0);
 				list_1.Add("B" + (class2230_0.Int32_0 - 1) + ":B" + class2230_0.Int32_0);

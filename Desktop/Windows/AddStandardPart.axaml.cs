@@ -17,6 +17,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.Localization;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.Desktop;
 
@@ -42,7 +43,7 @@ public partial class AddStandardPart : Window
 	{
 		string_0 = file;
 		SelectedPart = StandardPartLibHelper.DeserializePart(file);
-		var directory = ApplicationExtensions.GetStandardImageDir();
+		var directory = ApplicationPaths.StandardPartImagesDirectory;
 		if (!Directory.Exists(directory))
 			return;
 		var path = Directory.EnumerateFiles(directory).FirstOrDefault(candidate =>

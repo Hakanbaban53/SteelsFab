@@ -16,6 +16,7 @@ using SteelsCAM.Localization;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.DrawingDialogs;
 
@@ -99,9 +100,7 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 	private void SetDefaultDirectory()
 	{
 		MainTreeView.Items.Clear();
-		var desktopPath = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
-		if (!Directory.Exists(desktopPath))
-			desktopPath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+		string desktopPath = ApplicationPaths.DefaultUserDirectory();
 
 		var desktop = CreateFolderNode(LocalizedText.Get("Common.Desktop"), desktopPath);
 		MainTreeView.Items.Add(desktop);

@@ -8,6 +8,7 @@ using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Localization;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.Desktop;
 
@@ -31,7 +32,7 @@ public partial class MyGallery : Window
 		DialogHelper.ApplyDialogResources(this, "mygallery");
 		lblFileName.Content = LocalizedText.Get("Wpf.sheetstockholding.Name");
 		MyGalleryMode = mode;
-		galleryPath = ApplicationExtensions.MyGalleryDirectory();
+		galleryPath = ApplicationPaths.MyGalleryDirectory;
 		method_1();
 		method_2();
 	}

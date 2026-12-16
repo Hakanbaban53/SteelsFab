@@ -1463,7 +1463,6 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	public MainWindowV5()
 	{
-		method_8();
 		InitializeComponent();
 		SetInterfaceCulture(Configuration.GetConfiguration().CurrentLanguage);
 		DialogHelper.ApplyLocalizedResources(this, "mainwindow");
@@ -1516,7 +1515,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		ucBevelCuttingSequence.OnChangeCuttingSequence += method_4;
 		Dispatcher.UIThread.Post(method_11, DispatcherPriority.ApplicationIdle);
 		Configuration configuration = Configuration.GetConfiguration();
-		string text = ApplicationExtensions.NestedJobsDirectory(camCanvas.ConfigurationSettings.ExportDirectoryPath);
+		string text = ApplicationPaths.EnsureUserDirectory(camCanvas.ConfigurationSettings.ExportDirectoryPath);
 		if (text != camCanvas.ConfigurationSettings.ExportDirectoryPath)
 		{
 			camCanvas.ConfigurationSettings.ExportDirectoryPath = text;
@@ -1620,57 +1619,6 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 	private void UpdateSimulationAvailability()
 	{
 		topTools.btnSimulation.IsEnabled = camCanvas?.ToolPath?.Count > 1;
-	}
-
-	private void method_8()
-	{
-		string[] commandLineArgs = Environment.GetCommandLineArgs();
-		string[] array = commandLineArgs;
-		foreach (string text in array)
-		{
-			if (text.Split("=".ToCharArray())[0].ToLower() != "/u")
-			{
-				continue;
-			}
-			string text2 = text.Split("=".ToCharArray())[1];
-			string folderPath = Environment.GetFolderPath(Environment.SpecialFolder.System);
-			ProcessStartInfo startInfo = new ProcessStartInfo(folderPath + "\\msiexec.exe", "/x " + text2);
-			Process.Start(startInfo);
-			Close();
-			try
-			{
-				if (Directory.Exists("MyGallery"))
-				{
-					Directory.Delete("MyGallery", recursive: true);
-				}
-			}
-			catch
-			{
-			}
-			Environment.Exit(0);
-		}
-	}
-
-	private CommonEnums.eApplicationMode method_9()
-	{
-		string[] commandLineArgs = Environment.GetCommandLineArgs();
-		string[] array = commandLineArgs;
-		int num = 0;
-		while (true)
-		{
-			if (num < array.Length)
-			{
-				string text = array[num];
-				if (!string.IsNullOrEmpty(text) && text.ToString().ToUpperInvariant().Equals(CommonEnums.eApplicationMode.PipeCam.ToString().ToUpperInvariant()))
-				{
-					break;
-				}
-				num++;
-				continue;
-			}
-			return CommonEnums.eApplicationMode.CAD;
-		}
-		return CommonEnums.eApplicationMode.PipeCam;
 	}
 
 	private string startupFilePath;
@@ -3549,9 +3497,9 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 					_ = camCanvas.IsAddPart;
 					if (!camCanvas.IsAddPart)
 					{
-						FileManager.DeleteFiles(ApplicationExtensions.MultiSheetDirectory());
-						FileManager.CheckDirectoryExistsOrCreate(ApplicationExtensions.GroupPartsDirectory());
-						FileManager.DeleteFiles(ApplicationExtensions.GroupPartsDirectory());
+						FileManager.DeleteFiles(ApplicationPaths.MultiSheetDirectory);
+						FileManager.CheckDirectoryExistsOrCreate(ApplicationPaths.GroupPartsDirectory);
+						FileManager.DeleteFiles(ApplicationPaths.GroupPartsDirectory);
 						pnlMultiSheet.Children.Clear();
 						camCanvas.DataModel.Clear();
 						camCanvas.ClearAll();
@@ -3756,7 +3704,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		method_134(bool_6: true);
 		method_161();
 		camCanvas.EnableMouseMove();
-		if (!Directory.Exists(ApplicationExtensions.MultiSheetDirectory()))
+		if (!Directory.Exists(ApplicationPaths.MultiSheetDirectory))
 		{
 			addPart_1.Dispose();
 			return;
@@ -3940,7 +3888,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		method_134(bool_6: true);
 		method_161();
 		camCanvas.EnableMouseMove();
-		if (!Directory.Exists(ApplicationExtensions.MultiSheetDirectory()))
+		if (!Directory.Exists(ApplicationPaths.MultiSheetDirectory))
 		{
 			return;
 		}
@@ -4012,7 +3960,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		method_134(bool_6: true);
 		method_161();
 		camCanvas.EnableMouseMove();
-		if (!Directory.Exists(ApplicationExtensions.MultiSheetDirectory()))
+		if (!Directory.Exists(ApplicationPaths.MultiSheetDirectory))
 		{
 			return;
 		}
@@ -5525,16 +5473,11 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		bool started = false;
 		try
 		{
-			string executable = Path.Combine(AppContext.BaseDirectory, "Simulator", ProductIdentity.SimulatorExecutable);
-			if (!File.Exists(executable) || !File.Exists(path))
+			if (!File.Exists(ApplicationPaths.SimulatorExecutable) || !File.Exists(path))
 				return;
 
-			var startInfo = new ProcessStartInfo(executable);
-			startInfo.ArgumentList.Add("currentculture");
-			startInfo.ArgumentList.Add(CultureInfo.CurrentUICulture.Name);
-			startInfo.ArgumentList.Add(temporaryJob ? "temporaryjob" : "filepath");
-			startInfo.ArgumentList.Add(path);
-			using var process = Process.Start(startInfo);
+			var arguments = new SimulatorArguments(path, CultureInfo.CurrentUICulture.Name, temporaryJob, OpenFilePicker: false);
+			using var process = Process.Start(arguments.CreateStartInfo());
 			started = process != null;
 		}
 		catch (Exception ex)
@@ -7150,12 +7093,12 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			SheetHelper.LoadPartSpacingToCanvas(camCanvas, item);
 			int num = 1;
 			string path = camCanvas.MultiSheetFileNames.Count + 1 + ".CCM";
-			string text = Path.Combine(ApplicationExtensions.MultiSheetDirectory(), path);
+			string text = Path.Combine(ApplicationPaths.MultiSheetDirectory, path);
 			while (File.Exists(text))
 			{
 				num++;
 				path = camCanvas.MultiSheetFileNames.Count + num + ".CCM";
-				text = Path.Combine(ApplicationExtensions.MultiSheetDirectory(), path);
+				text = Path.Combine(ApplicationPaths.MultiSheetDirectory, path);
 			}
 			item.FileName = text;
 			SheetHelper.SaveSheet(item);

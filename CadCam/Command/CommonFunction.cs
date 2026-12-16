@@ -3,25 +3,22 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Resources;
 using System.Threading;
 using Avalonia.Input;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CommonResources;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.Command;
 
 public static class CommonFunction
 {
-	public static readonly string ApplicationPath = Path.GetDirectoryName(Assembly.GetEntryAssembly()?.Location)
-		?? AppDomain.CurrentDomain.BaseDirectory;
+	public static readonly string DefaultDXFOutputDirectory = ApplicationPaths.DefaultOutputDirectory("DXF");
 
-	public static readonly string DefaultDXFOutputDirectory = Path.Combine(ApplicationPath, "Temp", "DXF");
+	public static readonly string DefaultGCodeOutputDirectory = ApplicationPaths.DefaultOutputDirectory("GCode");
 
-	public static readonly string DefaultGCodeOutputDirectory = Path.Combine(ApplicationPath, "Temp", "GCode");
-
-	public static readonly string DefaultESSIOutputDirectory = Path.Combine(ApplicationPath, "Temp", "ESSI");
+	public static readonly string DefaultESSIOutputDirectory = ApplicationPaths.DefaultOutputDirectory("ESSI");
 
 	private static readonly ResourceManager resourceManager_0 = CustomResourceManager.CResourceManager();
 

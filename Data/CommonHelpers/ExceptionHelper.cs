@@ -3,7 +3,7 @@ using System.IO;
 using System.Reflection;
 using System.Text;
 
-using SteelsCAM.Data.Storage;
+using SteelsCAM.Data;
 
 namespace CommonHelpers;
 
@@ -11,13 +11,9 @@ public class ExceptionHelper
 {
 	public static void LogError(Exception exception_0)
 	{
-		string text = smethod_1();
 		try
 		{
-			if (!Directory.Exists(text))
-			{
-				Directory.CreateDirectory(text);
-			}
+			string text = ApplicationPaths.CreateLogsDirectory();
 			string path = DateTime.Now.ToString("yyyy-MM-dd-hh-mm-ss-tt-fffff");
 			string text2 = Path.Combine(text, path);
 			if (File.Exists(text2))
@@ -54,10 +50,5 @@ public class ExceptionHelper
 			stringBuilder.AppendLine(exception_0.ToString());
 		}
 		return stringBuilder.ToString();
-	}
-
-	private static string smethod_1()
-	{
-		return Path.Combine(UserSettingsPaths.ProfileRoot, "Temp", "Logs");
 	}
 }

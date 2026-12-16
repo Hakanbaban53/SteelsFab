@@ -10,6 +10,7 @@ using Avalonia.Threading;
 using ExceptionHelper = CommonHelpers.ExceptionHelper;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.DrawingDialogs;
+using SteelsCAM.Data;
 using SteelsCAM.Localization;
 
 namespace SteelsCAM.Simulator;
@@ -17,17 +18,19 @@ namespace SteelsCAM.Simulator;
 public sealed class App : Application
 {
 	private IClassicDesktopStyleApplicationLifetime desktop;
+	private SimulatorArguments startup;
 
 	[STAThread]
 	public static int Main(string[] args)
 	{
 		try
 		{
+			SimulatorArguments arguments = SimulatorArguments.Parse(args);
 			CultureInfo numericCulture = CultureInfo.GetCultureInfo("en-US");
-			CultureInfo interfaceCulture = CultureInfo.GetCultureInfo(GetArgument(args, "currentculture") ?? "en-US");
+			CultureInfo interfaceCulture = CultureInfo.GetCultureInfo(arguments.InterfaceCulture);
 			CultureInfo.DefaultThreadCurrentCulture = CultureInfo.CurrentCulture = numericCulture;
 			CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.CurrentUICulture = interfaceCulture;
-			return AppBuilder.Configure<App>().UsePlatformDetect()
+			return AppBuilder.Configure(() => new App { startup = arguments }).UsePlatformDetect()
 				.StartWithClassicDesktopLifetime(args, ShutdownMode.OnExplicitShutdown);
 		}
 		catch (Exception exception)
@@ -59,23 +62,22 @@ public sealed class App : Application
 				ExceptionHelper.LogError(e.Exception);
 				Dispatcher.UIThread.Post(() => desktop.Shutdown(1));
 			};
-			Dispatcher.UIThread.Post(() => OpenFromArguments(desktop.Args ?? []));
+			Dispatcher.UIThread.Post(() => OpenJob(startup));
 		}
 		base.OnFrameworkInitializationCompleted();
 	}
 
-	private void OpenFromArguments(string[] arguments)
+	private void OpenJob(SimulatorArguments arguments)
 	{
-		string temporaryJob = GetArgument(arguments, "temporaryjob");
 		try
 		{
-			if (arguments.Length == 0)
+			if (arguments.OpenFilePicker)
 			{
 				ShowFilePicker();
 				return;
 			}
-			string path = arguments.Length == 1 ? arguments[0] : temporaryJob ?? GetArgument(arguments, "filepath");
-			if (!File.Exists(path) || (temporaryJob != null && !ApplicationExtensions.IsTemporarySimulationJob(temporaryJob)))
+			string path = arguments.JobPath;
+			if (!File.Exists(path) || (arguments.IsTemporaryJob && !ApplicationExtensions.IsTemporarySimulationJob(path)))
 			{
 				DialogHelper.ShowMessage(null, LocalizedText.Get("Simulation.InvalidArguments"));
 				desktop.Shutdown(1);
@@ -94,8 +96,8 @@ public sealed class App : Application
 		}
 		finally
 		{
-			if (temporaryJob != null)
-				ApplicationExtensions.DeleteTemporarySimulationJob(temporaryJob);
+			if (arguments.IsTemporaryJob)
+				ApplicationExtensions.DeleteTemporarySimulationJob(arguments.JobPath);
 		}
 	}
 
@@ -114,15 +116,9 @@ public sealed class App : Application
 			if (path == null)
 				desktop.Shutdown();
 			else
-				OpenFromArguments([path]);
+				OpenJob(new SimulatorArguments(path, startup.InterfaceCulture, IsTemporaryJob: false, OpenFilePicker: false));
 		};
 		desktop.MainWindow = picker;
 		picker.Show();
-	}
-
-	private static string GetArgument(string[] arguments, string name)
-	{
-		int index = Array.IndexOf(arguments, name);
-		return index >= 0 && index + 1 < arguments.Length ? arguments[index + 1] : null;
 	}
 }

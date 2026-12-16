@@ -27,7 +27,7 @@ public static partial class AppTheme
 	public static AppThemeMode Mode { get; private set; }
 	public static bool IsDark { get; private set; }
 
-	private static string PreferencePath => Path.Combine(UserSettingsPaths.ProfileRoot, "appearance.mode");
+	private static string PreferencePath => UserSettingsPaths.ThemePreference;
 
 	public static AppThemeMode ReadMode() => OperatingSystem.IsWindows()
 		? ParseMode(WindowsThemeSettings.ReadMode())

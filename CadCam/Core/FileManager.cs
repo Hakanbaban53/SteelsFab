@@ -6,6 +6,7 @@ using System.Runtime.CompilerServices;
 using Avalonia.Controls;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.DrawingDialogs;
+using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam;
 
@@ -106,7 +107,7 @@ public class FileManager
 
 	public static bool MultipleSheetsExist()
 	{
-		return Directory.GetFiles(ApplicationExtensions.MultiSheetDirectory()).Length > 0;
+		return Directory.GetFiles(ApplicationPaths.MultiSheetDirectory).Length > 0;
 	}
 
 	public static Dictionary<CommonEnums.FileExtension, string> GetFilters(params CommonEnums.FileExtension[] fileExtension_0)
