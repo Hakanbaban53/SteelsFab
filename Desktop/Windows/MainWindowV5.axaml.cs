@@ -7587,7 +7587,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		method_205(menu);
 		string selectionKey = camCanvas.IsBevelEdgeSelectionModeOn ? "SelectObject" : "SelectEdge";
 		AddCanvasMenuItem(menu, FindText(selectionKey), btnSelectBevelEdge_Click, !hasToolPath, "mouse-right-click");
-		AddCanvasMenuItem(menu, topTools.btnModifyLead.Header, btnModifyLead_Click, hasToolPath, "modify-lead");
+		AddCanvasMenuItem(menu, FindText("ExtendLead"), btnModifyLead_Click, hasToolPath, "modify-lead");
 		AddCanvasMenuItem(menu, FindText("ConvertToLineArc"), method_235, hasToolPath, "convert-to-line-arc");
 		AddCanvasMenuItem(menu, FindText("DeleteLeadInOut"), btnDeleteLead_Click, hasToolPath, "delete-lead");
 		AddCanvasMenuItem(menu, FindText("LastCutEdge"), method_236, hasToolPath, "last-cut-edge");
@@ -7943,7 +7943,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	private void ShowStartupDrawingTip()
 	{
-		if (startupDrawingTipHandled)
+		if (startupDrawingTipHandled || !IsVisible)
 		{
 			return;
 		}
