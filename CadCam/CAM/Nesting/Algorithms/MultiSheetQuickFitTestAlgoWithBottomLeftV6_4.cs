@@ -3741,7 +3741,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_4 : INestingAlgorithm, I
 				{
 					double num4 = camshapeTool_0.CurrentLocation.Left + num;
 					NestingHelper.MoveShapeToAbosoluteLocation(camshapeTool_0, num4, rectangleF_2.Location.Y);
-					shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, (int)rectangleF_2.Height);
+					ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, (int)rectangleF_2.Height);
 				}
 				if (camshapeTool_0.CurrentLocation.Left <= rectangleF_2.Right)
 				{
@@ -3795,7 +3795,7 @@ public class MultiSheetQuickFitTestAlgoWithBottomLeftV6_4 : INestingAlgorithm, I
 							{
 								double num2 = camshapeTool_0.CurrentLocation.Left + mMScan;
 								NestingHelper.MoveShapeToAbosoluteLocation(camshapeTool_0, num2, rectangleF_2.Location.Y);
-								shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, (int)rectangleF_2.Height);
+								ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, (int)rectangleF_2.Height);
 							}
 							if (camshapeTool_0.CurrentLocation.Left <= rectangleF_2.Right)
 							{

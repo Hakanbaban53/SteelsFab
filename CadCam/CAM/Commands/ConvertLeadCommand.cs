@@ -111,7 +111,7 @@ public class ConvertLeadCommand : BaseCommand
 		CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = (!selectedLeadPoint_0.IsLeadOutSelected) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly;
 		if (selectedLeadPoint_0.OriginalLeadPoint is BevelCloseShapeLeadPoint)
 		{
-			flag = LeadConvertionHelper.ConvertBevelLead(selectedLeadPoint_0.LeadPoint as BevelCloseShapeLeadPoint, selectedLeadPoint_0.ChildLeadPoint as BevelLeadPoint, selectedLeadPoint_0.LeadObject, !selectedLeadPoint_0.IsLeadOutSelected);
+			LeadConvertionHelper.ConvertBevelLead(selectedLeadPoint_0.LeadPoint as BevelCloseShapeLeadPoint, selectedLeadPoint_0.ChildLeadPoint as BevelLeadPoint, selectedLeadPoint_0.LeadObject, !selectedLeadPoint_0.IsLeadOutSelected);
 			flag = LeadStrategyHelper.smethod_69(selectedLeadPoint_0.ChildLeadPoint, selectedLeadPoint_0.IsOuterCloseShapeLead);
 			if (!LeadHelper.smethod_1(selectedLeadPoint_0.ChildLeadPoint, checkLeadPointValidation_))
 			{
@@ -139,7 +139,7 @@ public class ConvertLeadCommand : BaseCommand
 				method_3(wpfcamCanvas_0, selectedLeadPoint_0);
 				return;
 			}
-			flag = LeadConvertionHelper.ConvertLastCutLead(selectedLeadPoint_0.LeadPoint as LastCutCloseShapeLeadPoint, selectedLeadPoint_0.ChildLeadPoint as LastCutEdgeLeadPoint, selectedLeadPoint_0.LeadObject, !selectedLeadPoint_0.IsLeadOutSelected);
+			LeadConvertionHelper.ConvertLastCutLead(selectedLeadPoint_0.LeadPoint as LastCutCloseShapeLeadPoint, selectedLeadPoint_0.ChildLeadPoint as LastCutEdgeLeadPoint, selectedLeadPoint_0.LeadObject, !selectedLeadPoint_0.IsLeadOutSelected);
 			flag = LeadStrategyHelper.smethod_69(selectedLeadPoint_0.ChildLeadPoint, selectedLeadPoint_0.IsOuterCloseShapeLead);
 			if (!LeadHelper.smethod_1(selectedLeadPoint_0.ChildLeadPoint, checkLeadPointValidation_))
 			{
@@ -165,7 +165,7 @@ public class ConvertLeadCommand : BaseCommand
 				method_3(wpfcamCanvas_0, selectedLeadPoint_0);
 				return;
 			}
-			flag = LeadConvertionHelper.ConvertMicroJointLead(selectedLeadPoint_0.LeadPoint as MicroJointCloseShapeLeadPoint, selectedLeadPoint_0.ChildLeadPoint as MicroJointLeadPoint, selectedLeadPoint_0.LeadObject, !selectedLeadPoint_0.IsLeadOutSelected);
+			LeadConvertionHelper.ConvertMicroJointLead(selectedLeadPoint_0.LeadPoint as MicroJointCloseShapeLeadPoint, selectedLeadPoint_0.ChildLeadPoint as MicroJointLeadPoint, selectedLeadPoint_0.LeadObject, !selectedLeadPoint_0.IsLeadOutSelected);
 			flag = LeadStrategyHelper.smethod_69(selectedLeadPoint_0.ChildLeadPoint, selectedLeadPoint_0.IsOuterCloseShapeLead);
 			if (!LeadHelper.smethod_1(selectedLeadPoint_0.ChildLeadPoint, checkLeadPointValidation_))
 			{
@@ -181,7 +181,7 @@ public class ConvertLeadCommand : BaseCommand
 				method_3(wpfcamCanvas_0, selectedLeadPoint_0);
 				return;
 			}
-			flag = LeadConvertionHelper.ConvertCutEdgeNotCutEdgeLead(selectedLeadPoint_0.LeadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint, selectedLeadPoint_0.ChildLeadPoint as CutEdgeNotCutEdgeLeadPoint, selectedLeadPoint_0.LeadObject, !selectedLeadPoint_0.IsLeadOutSelected);
+			LeadConvertionHelper.ConvertCutEdgeNotCutEdgeLead(selectedLeadPoint_0.LeadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint, selectedLeadPoint_0.ChildLeadPoint as CutEdgeNotCutEdgeLeadPoint, selectedLeadPoint_0.LeadObject, !selectedLeadPoint_0.IsLeadOutSelected);
 			flag = LeadStrategyHelper.smethod_69(selectedLeadPoint_0.ChildLeadPoint, selectedLeadPoint_0.IsOuterCloseShapeLead);
 			if (!LeadHelper.smethod_1(selectedLeadPoint_0.ChildLeadPoint, checkLeadPointValidation_))
 			{
@@ -207,7 +207,7 @@ public class ConvertLeadCommand : BaseCommand
 				method_3(wpfcamCanvas_0, selectedLeadPoint_0);
 				return;
 			}
-			flag = LeadConvertionHelper.ConvertLead(selectedLeadPoint_0.LeadPoint, selectedLeadPoint_0.LeadObject, !selectedLeadPoint_0.IsLeadOutSelected);
+			LeadConvertionHelper.ConvertLead(selectedLeadPoint_0.LeadPoint, selectedLeadPoint_0.LeadObject, !selectedLeadPoint_0.IsLeadOutSelected);
 			flag = LeadStrategyHelper.smethod_69(selectedLeadPoint_0.LeadPoint, selectedLeadPoint_0.IsOuterCloseShapeLead);
 			if (!LeadHelper.smethod_1(selectedLeadPoint_0.LeadPoint, checkLeadPointValidation_))
 			{

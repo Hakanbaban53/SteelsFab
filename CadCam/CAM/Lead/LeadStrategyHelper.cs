@@ -4803,7 +4803,7 @@ public class LeadStrategyHelper
 		}
 		IDrawObject idrawObject_ = list_1.First();
 		IDrawObject idrawObject_2 = list_1.Last();
-		flag3 = IsBisectPoint(idrawObject_, idrawObject_2, updateLeadPointInput_0.OldLeadPoint.LiloPointOnShape);
+		IsBisectPoint(idrawObject_, idrawObject_2, updateLeadPointInput_0.OldLeadPoint.LiloPointOnShape);
 		flag3 = false;
 		if (leadPoint_1.LeadCuttingDirection.ManualCuttingDirection != leadPoint_1.CuttingDirection)
 		{
@@ -14016,7 +14016,7 @@ public class LeadStrategyHelper
 				if (mOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Arc)
 				{
 					leadOutRadius = (mOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
-					num3 = ArcHelper.GetArcLenght((mOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
+					ArcHelper.GetArcLenght((mOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
 				}
 				else if (mOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Line)
 				{
