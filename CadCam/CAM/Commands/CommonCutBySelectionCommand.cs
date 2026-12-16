@@ -401,11 +401,6 @@ public class CommonCutBySelectionCommand : BaseCommand
 		CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
 	}
 
-	public void Reset()
-	{
-		method_2();
-	}
-
 	private bool method_0(UnitPoint unitPoint_1)
 	{
 		if (camshapeTool_2 == null)
@@ -1425,76 +1420,6 @@ public class CommonCutBySelectionCommand : BaseCommand
 			DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("SHAPES_ARE_ALREADY_EXPLODED"), CommonFunction.GetUIMessage("Explode"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			wPFCamCanvas.DataModel.RemoveSelectedObjects();
 		}
-	}
-
-	public void GenerateLead()
-	{
-		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
-		List<CAMShapeTool> list = wPFCamCanvas.DataModel.ActiveDrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.IsSelected).Cast<CAMShapeTool>().ToList();
-		if (list.Count == 0)
-		{
-			DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-			return;
-		}
-		list = list.Where((CAMShapeTool camshapeTool_3) => camshapeTool_3.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId).ToList();
-		method_19(list);
-		Func<bool> func = null;
-		for (int num = 0; num < list.Count; num++)
-		{
-			CAMShapeTool cAMShapeTool = list[num];
-			LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
-			Configuration configurationSettings = wPFCamCanvas.ConfigurationSettings;
-			NewLeadPointInput newLeadPointInput = new NewLeadPointInput(null, cAMShapeTool, new List<CAMShapeTool>(), leadPointValidityInput_, func, configurationSettings);
-			List<LeadPoint> list2 = new List<LeadPoint>();
-			CAMShapeParameter cAMShapeParam = cAMShapeTool.CAMShapeParam;
-			if (cAMShapeParam.MarkingShapes != null && cAMShapeParam.MarkingShapes.Count > 0)
-			{
-				foreach (CloseShapeTool markingShape in cAMShapeParam.MarkingShapes)
-				{
-					NewLeadPointInput newLeadPointInput_ = new NewLeadPointInput(markingShape, newLeadPointInput.TargetCamShape, newLeadPointInput.NestedShapes, newLeadPointInput.Validity, newLeadPointInput.WarnIntersectionAction, newLeadPointInput.Configuration);
-					LeadPoint leadPoint = LeadPointFactory.smethod_0(newLeadPointInput_);
-					if (leadPoint != null)
-					{
-						list2.Add(leadPoint);
-					}
-				}
-			}
-			if (cAMShapeParam.ClosedShapeInnerObjects != null && cAMShapeParam.ClosedShapeInnerObjects.Count > 0)
-			{
-				List<CloseShapeTool> innerCloseShapesInCuttingOrder = CuttingOrderHelper.GetInnerCloseShapesInCuttingOrder(cAMShapeParam.ClosedShapeInnerObjects, newLeadPointInput.Configuration);
-				cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects = innerCloseShapesInCuttingOrder;
-				for (int num2 = 0; num2 < innerCloseShapesInCuttingOrder.Count; num2++)
-				{
-					CloseShapeTool targetShape = innerCloseShapesInCuttingOrder[num2];
-					newLeadPointInput.TargetShape = targetShape;
-					LeadPoint leadPoint2 = LeadPointFactory.smethod_6(newLeadPointInput);
-					if (leadPoint2 != null)
-					{
-						list2.Add(leadPoint2);
-					}
-				}
-			}
-			if (cAMShapeParam.OpenShapes != null && cAMShapeParam.OpenShapes.Count > 0)
-			{
-				foreach (CloseShapeTool openShape in cAMShapeParam.OpenShapes)
-				{
-					NewLeadPointInput newLeadPointInput_2 = new NewLeadPointInput(openShape, newLeadPointInput.TargetCamShape, newLeadPointInput.NestedShapes, newLeadPointInput.Validity, newLeadPointInput.WarnIntersectionAction, newLeadPointInput.Configuration);
-					LeadPoint leadPoint3 = LeadPointFactory.smethod_3(newLeadPointInput_2);
-					if (leadPoint3 != null)
-					{
-						list2.Add(leadPoint3);
-					}
-				}
-			}
-			newLeadPointInput.TargetShape = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
-			LeadPoint leadPoint4 = LeadPointFactory.smethod_25(newLeadPointInput);
-			if (leadPoint4 != null)
-			{
-				list2.Add(leadPoint4);
-			}
-			wPFCamCanvas.ToolPath.AddRange(list2);
-		}
-		wPFCamCanvas.DataModel.RemoveSelectedObjects();
 	}
 
 	public static void UpdateCommonCutGroupID(List<CAMShapeTool> list_2)

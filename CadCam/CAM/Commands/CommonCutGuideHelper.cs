@@ -123,25 +123,6 @@ public class CommonCutGuideHelper
 		mGuideArrow = null;
 	}
 
-	public static void Initialize(CommonCanvas wpfcommonCanvas_0, List<IDrawObject> list_0, UnitPoint unitPoint_0)
-	{
-		if (list_0 != null && list_0.Count != 0)
-		{
-			Reset();
-			CAMShapeTool cAMShapeTool = smethod_0(list_0, unitPoint_0);
-			if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint_0))
-			{
-				CommonCutCombination commonCutCombination = new CommonCutCombination();
-				commonCutCombination.SelectedCamShape = cAMShapeTool;
-				mCommonCutCombination = commonCutCombination;
-			}
-			else
-			{
-				GuideTool.RemoveGuideFromCanvas(wpfcommonCanvas_0, CommonEnums.eShape.CommonCutGuide);
-			}
-		}
-	}
-
 	public static void Initialize(CommonCanvas wpfcommonCanvas_0, List<CAMShapeTool> list_0, UnitPoint unitPoint_0)
 	{
 		if (list_0 != null && list_0.Count != 0)
@@ -239,31 +220,6 @@ public class CommonCutGuideHelper
 			return false;
 		}
 		return true;
-	}
-
-	public static CAMShapeTool FindSelectedShape(List<IDrawObject> list_0, UnitPoint unitPoint_0)
-	{
-		return smethod_0(list_0, unitPoint_0);
-	}
-
-	public static CAMShapeTool FindSelectedShape(List<CAMShapeTool> list_0, UnitPoint unitPoint_0)
-	{
-		return smethod_1(list_0, unitPoint_0);
-	}
-
-	private static CAMShapeTool smethod_0(List<IDrawObject> list_0, UnitPoint unitPoint_0)
-	{
-		CAMShapeTool result = null;
-		foreach (IDrawObject item in list_0)
-		{
-			CAMShapeTool cAMShapeTool = item as CAMShapeTool;
-			if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint_0))
-			{
-				result = cAMShapeTool;
-				break;
-			}
-		}
-		return result;
 	}
 
 	private static CAMShapeTool smethod_1(List<CAMShapeTool> list_0, UnitPoint unitPoint_0)

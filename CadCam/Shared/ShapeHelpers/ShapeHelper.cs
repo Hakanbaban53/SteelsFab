@@ -8148,51 +8148,6 @@ public partial class ShapeHelper
 		return list_1;
 	}
 
-	[Obsolete("Common Cut Pattern functionality removed by user")]
-	public static List<IDrawObject> ArrangeShapesInContinuousOrderForPatternSelection(List<IDrawObject> list_0)
-	{
-		List<IDrawObject> list_1 = new List<IDrawObject>();
-		for (int i = 0; i < list_0.Count; i++)
-		{
-			IDrawObject drawObject = list_0[i];
-			switch (drawObject.ObjectType)
-			{
-			case CommonEnums.eShape.Arc:
-			{
-				ArcTool arcTool_ = (ArcTool)drawObject;
-				drawObject = ArcHelper.ConvertArcToCurve(arcTool_);
-				goto default;
-			}
-			default:
-				list_1.Add(drawObject);
-				break;
-			case CommonEnums.eShape.Rectangle:
-			case CommonEnums.eShape.PolyLine:
-			{
-				UnitPoint[] polylinePoints = drawObject.GetPolylinePoints(isAllPoints: true);
-				if (polylinePoints[0] == polylinePoints[polylinePoints.Length - 1])
-				{
-					List<UnitPoint> list = polylinePoints.Take(polylinePoints.Length - 1).Distinct().ToList();
-					list.Add(polylinePoints[0]);
-					polylinePoints = list.ToArray();
-				}
-				else
-				{
-					polylinePoints = polylinePoints.Distinct().ToArray();
-				}
-				list_1.AddRange(PolyLineTool.GetLines(polylinePoints));
-				break;
-			}
-			}
-		}
-		if (list_1 != null && list_1.Count != 0)
-		{
-			ArrangeShapesInStartEndFormat(ref list_1);
-			return list_1;
-		}
-		return list_1;
-	}
-
 	public static List<IDrawObject> ArrangeShapesInContinuousOrder(List<IDrawObject> list_0, CommonEnums.eArc3PDirection eArc3PDirection_0, bool bool_0)
 	{
 		List<IDrawObject> list_1 = new List<IDrawObject>();

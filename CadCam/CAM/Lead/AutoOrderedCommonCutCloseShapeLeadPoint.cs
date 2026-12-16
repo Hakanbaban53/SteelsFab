@@ -114,41 +114,6 @@ public class AutoOrderedCommonCutCloseShapeLeadPoint : LeadPoint
 		}
 	}
 
-	internal AutoOrderedCommonCutCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput_0, bool bool_0, List<CommonCutLeadPatternSelectionHelper.LeadObjectDetail> list_0)
-		: this(newLeadPointInput_0.GetLeadSettings(), bool_0)
-	{
-		CloseShapeTool originalDrawObject = newLeadPointInput_0.TargetShape as CloseShapeTool;
-		CAMShapeTool targetCamShape = newLeadPointInput_0.TargetCamShape;
-		_ = newLeadPointInput_0.NestedShapes;
-		bool isAllowedToValidate = newLeadPointInput_0.IsAllowedToValidate;
-		CamShape = targetCamShape;
-		OriginalDrawObject = originalDrawObject;
-		List<Guid> list = list_0.Select((CommonCutLeadPatternSelectionHelper.LeadObjectDetail leadObjectDetail_0) => leadObjectDetail_0.LeadGroupId).Distinct().ToList();
-		using List<Guid>.Enumerator enumerator = list.GetEnumerator();
-		while (enumerator.MoveNext())
-		{
-			Func<CommonCutLeadPatternSelectionHelper.LeadObjectDetail, bool> func = null;
-			Guid guid_0 = enumerator.Current;
-			func = (CommonCutLeadPatternSelectionHelper.LeadObjectDetail leadObjectDetail_0) => leadObjectDetail_0.LeadGroupId == guid_0;
-			DrawObjects = (from leadObjectDetail_0 in list_0.Where(func)
-				select leadObjectDetail_0.LeadObject.Clone()).ToList();
-			// Keep the original contour ordering when handling legacy common-cut patterns.
-#pragma warning disable CS0618
-			DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrderForPatternSelection(DrawObjects);
-#pragma warning restore CS0618
-			DrawObjects.ForEach((IDrawObject idrawObject_0) =>
-			{
-				idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.CommonCutConsider;
-			});
-			newLeadPointInput_0.IsValid = method_9(this, DrawObjects, newLeadPointInput_0);
-			newLeadPointInput_0.IsAllowedToValidate = isAllowedToValidate;
-			if (!newLeadPointInput_0.IsValid.Value)
-			{
-				throw new LeadPointFailedException();
-			}
-		}
-	}
-
 	internal AutoOrderedCommonCutCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput_0, bool bool_0, UnitPoint unitPoint_0)
 		: this(newLeadPointInput_0.GetLeadSettings(), bool_0)
 	{
@@ -522,37 +487,6 @@ public class AutoOrderedCommonCutCloseShapeLeadPoint : LeadPoint
 			}
 			LeadHelper.AddLoops(list_2, null, DrawObjects);
 			return false;
-		}
-		return false;
-	}
-
-	private bool method_9(AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, List<IDrawObject> list_0, NewLeadPointInput newLeadPointInput_0)
-	{
-		List<CloseShapeTool> list = method_5(DrawObjects);
-		int num = 0;
-		while (true)
-		{
-			if (num < list.Count)
-			{
-				CloseShapeTool closeShapeTool = list[num];
-				List<IDrawObject> list_1 = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: true);
-				list_1 = GetOrderedShapeForCommoncutCutting(list_1);
-				closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list_1, bool_0: true);
-				NewLeadPointInput newLeadPointInput_1 = new NewLeadPointInput(closeShapeTool, newLeadPointInput_0.TargetCamShape, new List<CAMShapeTool>(), newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration);
-				if (!(LeadPointFactory.smethod_24(newLeadPointInput_1, closeShapeTool) is AutoOrderedCommonCutLeadPoint item))
-				{
-					break;
-				}
-				autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.Add(item);
-				num++;
-				continue;
-			}
-			autoOrderedCommonCutCloseShapeLeadPoint_0.LeadInPoint = autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.First().LeadInPoint;
-			autoOrderedCommonCutCloseShapeLeadPoint_0.LiPointOnShape = autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.First().LiPointOnShape;
-			autoOrderedCommonCutCloseShapeLeadPoint_0.LeadOutPoint = autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.Last().LeadOutPoint;
-			autoOrderedCommonCutCloseShapeLeadPoint_0.LoPointOnShape = autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.Last().LoPointOnShape;
-			base.SetLeadObject();
-			return true;
 		}
 		return false;
 	}

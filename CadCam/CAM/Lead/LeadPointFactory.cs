@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 
@@ -603,18 +602,6 @@ public class LeadPointFactory
 		}
 	}
 
-	internal static LeadPoint smethod_24(NewLeadPointInput newLeadPointInput_0, IDrawObject idrawObject_0)
-	{
-		try
-		{
-			return smethod_47((NewLeadPointInput newLeadPointInput_1) => new AutoOrderedCommonCutLeadPoint(newLeadPointInput_1, idrawObject_0), newLeadPointInput_0);
-		}
-		catch (LeadPointFailedException)
-		{
-			return null;
-		}
-	}
-
 	internal static LeadPoint smethod_25(NewLeadPointInput newLeadPointInput_0)
 	{
 		try
@@ -654,24 +641,6 @@ public class LeadPointFactory
 			{
 				throw new LeadPointFailedException(exception_);
 			}
-		}
-	}
-
-	internal static LeadPoint smethod_26(NewLeadPointInput newLeadPointInput_0, List<CommonCutLeadPatternSelectionHelper.LeadObjectDetail> list_0)
-	{
-		try
-		{
-			return smethod_49((NewLeadPointInput newLeadPointInput) =>
-			{
-				bool bool_ = !(newLeadPointInput.TargetShape as CloseShapeTool).IsOuterShape;
-				AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint = new AutoOrderedCommonCutCloseShapeLeadPoint(newLeadPointInput, bool_, list_0);
-				autoOrderedCommonCutCloseShapeLeadPoint.SetLeadObject();
-				return autoOrderedCommonCutCloseShapeLeadPoint;
-			}, newLeadPointInput_0);
-		}
-		catch (LeadPointFailedException)
-		{
-			return null;
 		}
 	}
 

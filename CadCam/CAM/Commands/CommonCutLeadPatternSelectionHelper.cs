@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 
@@ -456,83 +455,6 @@ public class CommonCutLeadPatternSelectionHelper
 	public static void SetNewLeadGroupId()
 	{
 		guid_0 = Guid.NewGuid();
-	}
-
-	public static bool GenerateLead(CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0)
-	{
-		CommonCutLeadDetail commonCutLeadDetail = CommonCutLeadDetailList.Where((CommonCutLeadDetail commonCutLeadDetail_0) => commonCutLeadDetail_0.CommonCutGroupId == camshapeTool_0.CommoncutGroupId).FirstOrDefault();
-		if (commonCutLeadDetail == null)
-		{
-			return false;
-		}
-		List<CAMShapeTool> list = (from cAMShapeTool2 in wpfcamCanvas_0.GetCamShapes()
-			where cAMShapeTool2.CommoncutGroupId == camshapeTool_0.CommoncutGroupId
-			select cAMShapeTool2).ToList();
-		Func<bool> func = null;
-		LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
-		Configuration configurationSettings = wpfcamCanvas_0.ConfigurationSettings;
-		mCurrentCanvas = wpfcamCanvas_0;
-		List<GuideTool> list_ = smethod_35();
-		for (int num = 0; num < list.Count; num++)
-		{
-			CAMShapeTool cAMShapeTool = list[num];
-			if (!smethod_36(cAMShapeTool, list_))
-			{
-				continue;
-			}
-			NewLeadPointInput newLeadPointInput = new NewLeadPointInput(null, cAMShapeTool, new List<CAMShapeTool>(), leadPointValidityInput_, func, configurationSettings);
-			List<LeadPoint> list2 = new List<LeadPoint>();
-			CAMShapeParameter cAMShapeParam = cAMShapeTool.CAMShapeParam;
-			if (cAMShapeParam.MarkingShapes != null && cAMShapeParam.MarkingShapes.Count > 0)
-			{
-				foreach (CloseShapeTool markingShape in cAMShapeParam.MarkingShapes)
-				{
-					NewLeadPointInput newLeadPointInput_ = new NewLeadPointInput(markingShape, newLeadPointInput.TargetCamShape, newLeadPointInput.NestedShapes, newLeadPointInput.Validity, newLeadPointInput.WarnIntersectionAction, newLeadPointInput.Configuration);
-					LeadPoint leadPoint = LeadPointFactory.smethod_0(newLeadPointInput_);
-					if (leadPoint != null)
-					{
-						list2.Add(leadPoint);
-					}
-				}
-			}
-			if (cAMShapeParam.ClosedShapeInnerObjects != null && cAMShapeParam.ClosedShapeInnerObjects.Count > 0)
-			{
-				List<CloseShapeTool> innerCloseShapesInCuttingOrder = CuttingOrderHelper.GetInnerCloseShapesInCuttingOrder(cAMShapeParam.ClosedShapeInnerObjects, newLeadPointInput.Configuration);
-				cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects = innerCloseShapesInCuttingOrder;
-				for (int num2 = 0; num2 < innerCloseShapesInCuttingOrder.Count; num2++)
-				{
-					CloseShapeTool targetShape = innerCloseShapesInCuttingOrder[num2];
-					newLeadPointInput.TargetShape = targetShape;
-					LeadPoint leadPoint2 = LeadPointFactory.smethod_6(newLeadPointInput);
-					if (leadPoint2 != null)
-					{
-						list2.Add(leadPoint2);
-					}
-				}
-			}
-			if (cAMShapeParam.OpenShapes != null && cAMShapeParam.OpenShapes.Count > 0)
-			{
-				foreach (CloseShapeTool openShape in cAMShapeParam.OpenShapes)
-				{
-					NewLeadPointInput newLeadPointInput_2 = new NewLeadPointInput(openShape, newLeadPointInput.TargetCamShape, newLeadPointInput.NestedShapes, newLeadPointInput.Validity, newLeadPointInput.WarnIntersectionAction, newLeadPointInput.Configuration);
-					LeadPoint leadPoint3 = LeadPointFactory.smethod_3(newLeadPointInput_2);
-					if (leadPoint3 != null)
-					{
-						list2.Add(leadPoint3);
-					}
-				}
-			}
-			wpfcamCanvas_0.ToolPath.AddRange(list2);
-		}
-		NewLeadPointInput newLeadPointInput2 = new NewLeadPointInput(null, camshapeTool_0, new List<CAMShapeTool>(), leadPointValidityInput_, func, configurationSettings);
-		newLeadPointInput2.TargetShape = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
-		LeadPoint leadPoint4 = LeadPointFactory.smethod_26(newLeadPointInput2, commonCutLeadDetail.LeadObjects);
-		if (leadPoint4 != null)
-		{
-			wpfcamCanvas_0.ToolPath.Add(leadPoint4);
-		}
-		mCurrentCanvas = null;
-		return true;
 	}
 
 	public static void ClearCommonCutPattern()
@@ -1440,79 +1362,6 @@ public class CommonCutLeadPatternSelectionHelper
 		SetNewLeadGroupId();
 		(mCurrentCanvas.CurrentCommand as CommonCutLeadPatternSelectionCommand).ModifyCommandStatus(CommandEnums.CommandStatusExtended.Step2);
 		GuideTool.RemoveGuideFromCanvas(mCurrentCanvas, CommonEnums.eShape.CommonCutLeadGuide);
-	}
-
-	private static List<GuideTool> smethod_35()
-	{
-		List<GuideTool> list = new List<GuideTool>();
-		foreach (CommonCutLeadDetail commonCutLeadDetail in CommonCutLeadDetailList)
-		{
-			foreach (LeadObjectDetail leadObject in commonCutLeadDetail.LeadObjects)
-			{
-				if (leadObject.LeadDirectionGuideArrow != null)
-				{
-					list.Add(leadObject.LeadDirectionGuideArrow);
-				}
-			}
-		}
-		return list;
-	}
-
-	private static bool smethod_36(CAMShapeTool camshapeTool_0, List<GuideTool> list_6)
-	{
-		bool result = true;
-		foreach (IDrawObject drawingObject in camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects)
-		{
-			if (!drawingObject.ShapeParam.IsGenerated && !smethod_37(drawingObject, list_6))
-			{
-				result = false;
-				break;
-			}
-		}
-		return result;
-	}
-
-	private static bool smethod_37(IDrawObject idrawObject_1, List<GuideTool> list_6)
-	{
-		bool result = false;
-		foreach (GuideTool item in list_6)
-		{
-			if (item != null && smethod_38(idrawObject_1, item))
-			{
-				result = true;
-				break;
-			}
-		}
-		return result;
-	}
-
-	private static bool smethod_38(IDrawObject idrawObject_1, GuideTool guideTool_0)
-	{
-		if (guideTool_0.GuideParam.GuideObjects == null)
-		{
-			return false;
-		}
-		if (!(guideTool_0.GuideParam.GuideObjects.FirstOrDefault() is CAMShapeTool cAMShapeTool))
-		{
-			return false;
-		}
-		UnitPoint[] points = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.Points;
-		int num = 0;
-		while (true)
-		{
-			if (num < points.Length)
-			{
-				UnitPoint point = points[num];
-				if (idrawObject_1.PointInObject(mCurrentCanvas, point))
-				{
-					break;
-				}
-				num++;
-				continue;
-			}
-			return false;
-		}
-		return true;
 	}
 
 }
