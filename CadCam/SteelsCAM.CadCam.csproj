@@ -32,7 +32,6 @@
     <AvaloniaResource Include="../Assets/Icons/Interface/bevel-preview.png" Link="Assets/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Interface/bevelcutprocess/*.png" Link="Assets/BevelCutProcess/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Cursors/crosshair84x84.png;../Assets/Icons/Cursors/selection-arrow.png;../Assets/Icons/Cursors/Rotate32x32.png;../Assets/Icons/Cursors/DefaultArrow32x32.png" Link="Cursors/%(Filename)%(Extension)" />
-    <AvaloniaResource Include="../Assets/Icons/Interface/part-selected.png;../Assets/Icons/Interface/part-sameposition.png;../Assets/Icons/Interface/part-all.png" Link="Assets/%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <AvaloniaResource Include="../Assets/Icons/Vector/pencil-edit.svg;../Assets/Icons/Vector/preview-round-corner.svg;../Assets/Icons/Vector/preview-triangle-corner.svg;../Assets/Icons/Vector/preview-rectangular-array.svg;../Assets/Icons/Vector/preview-polar-array.svg" Link="CommandIcons/%(Filename)%(Extension)" />

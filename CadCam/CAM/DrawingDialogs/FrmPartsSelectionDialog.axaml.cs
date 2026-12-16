@@ -2,9 +2,6 @@ using System;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.Media;
-using Avalonia.Media.Imaging;
-using Avalonia.Platform;
 using ApplyMode = SteelsCAM.CadCam.CommonEnums.ApplyOperationMode;
 
 namespace SteelsCAM.CadCam.DrawingDialogs;
@@ -30,9 +27,9 @@ public partial class FrmPartsSelectionDialog : Window
 		ApplyOperationMode = mode == ApplyMode.Cancel ? ApplyMode.OnlyCurrentPart : mode;
 		if (showDefaultPreviews)
 		{
-			SetPreview(option1, "part-selected.png");
-			SetPreview(option2, "part-sameposition.png");
-			SetPreview(option3, "part-all.png");
+			option1.Child = new PartScopePreview(ApplyMode.OnlyCurrentPart);
+			option2.Child = new PartScopePreview(ApplyMode.SamePositionParts);
+			option3.Child = new PartScopePreview(ApplyMode.AllIdenticalParts);
 		}
 	}
 
@@ -41,18 +38,6 @@ public partial class FrmPartsSelectionDialog : Window
 		option1.Child = new BevelScopePreview(operation, ApplyMode.OnlyCurrentPart);
 		option2.Child = new BevelScopePreview(operation, ApplyMode.SamePositionParts);
 		option3.Child = new BevelScopePreview(operation, ApplyMode.AllIdenticalParts);
-	}
-
-	private void SetPreview(Border option, string file)
-	{
-		using var stream = AssetLoader.Open(new Uri($"avares://SteelsCAM.CadCam/Assets/{file}"));
-		var bitmap = new Bitmap(stream);
-		option.Child = new Image { Source = bitmap, Stretch = Stretch.None };
-		Closed += (_, _) =>
-		{
-			option.Child = null;
-			bitmap.Dispose();
-		};
 	}
 
 	private void WindowBase_Loaded(object sender, EventArgs e)
