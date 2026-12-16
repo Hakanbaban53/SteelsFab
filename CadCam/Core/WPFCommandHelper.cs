@@ -2200,7 +2200,7 @@ public class WPFCommandHelper
 			}
 			CloseShapeTool closeShapeTool = (CloseShapeTool)item;
 			MirrorHelper.MirrorCloseShape(double_, closeShapeTool, eFlipType_0);
-			closeShapeTool.CloseShapeGeometry = null;
+			closeShapeTool.InvalidateContourRegion();
 		}
 	}
 

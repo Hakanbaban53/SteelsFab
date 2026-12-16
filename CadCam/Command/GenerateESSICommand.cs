@@ -5,7 +5,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using System.Windows;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.ShapeHelpers;

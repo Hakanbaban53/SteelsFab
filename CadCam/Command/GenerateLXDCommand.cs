@@ -3,8 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
-using System.Windows.Media;
+using Avalonia;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -45,7 +44,7 @@ public class GenerateLXDCommand : GenerateFileBaseCommand
 
 	public static string mDefaultBevelString = " C{0} D{1}";
 
-	private static readonly RotateTransform rotateTransform_0 = new RotateTransform(90.0, 0.0, 0.0);
+	private static readonly Matrix ExportRotation = Matrix.CreateRotation(Math.PI / 2);
 
 	private int int_1 = 1000;
 
@@ -294,7 +293,7 @@ public class GenerateLXDCommand : GenerateFileBaseCommand
 		}
 		foreach (LXDCordinates item2 in list)
 		{
-			item2.Rotate(rotateTransform_0);
+			item2.Rotate(ExportRotation);
 			streamWriter_0.WriteLine(item2.ToString());
 		}
 		streamWriter_0.WriteLine("</Polyline2D>");

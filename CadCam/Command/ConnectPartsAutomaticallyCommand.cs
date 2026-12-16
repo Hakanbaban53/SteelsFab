@@ -760,7 +760,7 @@ public class ConnectPartsAutomaticallyCommand : BaseCommand
 				list_4.Clear();
 				list_5.Clear();
 			}
-			camshapeTool_0.CloseShapesGeometry = null;
+			camshapeTool_0.InvalidateOverlayGeometry();
 			return true;
 		}
 		return false;

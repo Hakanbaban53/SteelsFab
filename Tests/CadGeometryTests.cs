@@ -14,6 +14,19 @@ namespace SteelsCAM.Tests;
 
 public sealed class CadGeometryTests
 {
+    [Theory]
+    [InlineData(4, 3, -3, 4)]
+    [InlineData(0, 0, 0, 0)]
+    public void LxdCoordinateRotationPreservesTheArcBulge(double x, double y, double expectedX, double expectedY)
+    {
+        var coordinate = new LXDCordinates(new UnitPoint(x, y), -0.5);
+        coordinate.Rotate(Matrix.CreateRotation(Math.PI / 2));
+
+        Assert.Equal(expectedX, coordinate.X, 10);
+        Assert.Equal(expectedY, coordinate.Y, 10);
+        Assert.Equal(-0.5, coordinate.Bulge);
+    }
+
     [Fact]
     public void UnitPointRetainsFullPrecisionAndProtobufFieldNumbers()
     {

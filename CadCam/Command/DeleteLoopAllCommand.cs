@@ -79,7 +79,7 @@ public class DeleteLoopAllCommand : BaseCommand
 		{
 			method_2(flag, flag2, flag3, closedShapeOuterLayer, camshapeTool_0, wpfcamCanvas_0);
 			camshapeTool_0.UpdateMeasurementsAndLocation();
-			camshapeTool_0.CloseShapesGeometry = null;
+			camshapeTool_0.InvalidateOverlayGeometry();
 		}
 	}
 
@@ -390,7 +390,7 @@ public class DeleteLoopAllCommand : BaseCommand
 			method_2(flag2, flag3, flag4, closedShapeOuterLayer, camshapeTool_0, wpfcamCanvas_0);
 		}
 		camshapeTool_0.UpdateMeasurementsAndLocation();
-		camshapeTool_0.CloseShapesGeometry = null;
+		camshapeTool_0.InvalidateOverlayGeometry();
 	}
 
 	private bool method_6(LeadPoint leadPoint_0, ref CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0 = BevelCuttingType.Side, CloseShapeTool closeShapeTool_1 = null)

@@ -330,12 +330,12 @@ public class CutEdgeNotCutEdgeCommandV2 : BaseCommand
 		CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 		if (flag || flag2)
 		{
-			camshapeTool_0.CloseShapesGeometry = null;
+			camshapeTool_0.InvalidateOverlayGeometry();
 			if (list != null && list.Count > 0)
 			{
 				list.ForEach((CAMShapeTool cAMShapeTool2) =>
 				{
-					cAMShapeTool2.CloseShapesGeometry = null;
+					cAMShapeTool2.InvalidateOverlayGeometry();
 				});
 			}
 			wPFCamCanvas.DoInvalidate();
@@ -417,10 +417,10 @@ public class CutEdgeNotCutEdgeCommandV2 : BaseCommand
 					continue;
 				}
 				CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-				class2133_0.CAMShapeTool_0.CloseShapesGeometry = null;
+				class2133_0.CAMShapeTool_0.InvalidateOverlayGeometry();
 				list.ForEach((CAMShapeTool camshapeTool_0) =>
 				{
-					camshapeTool_0.CloseShapesGeometry = null;
+					camshapeTool_0.InvalidateOverlayGeometry();
 				});
 				return;
 			}
@@ -428,7 +428,7 @@ public class CutEdgeNotCutEdgeCommandV2 : BaseCommand
 		}
 		else if (method_2(class2133_0.CAMShapeTool_0, closeShapeTool_))
 		{
-			class2133_0.CAMShapeTool_0.CloseShapesGeometry = null;
+			class2133_0.CAMShapeTool_0.InvalidateOverlayGeometry();
 		}
 	}
 
@@ -440,7 +440,7 @@ public class CutEdgeNotCutEdgeCommandV2 : BaseCommand
 		{
 			closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
 			closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(collection);
-			closeShapeTool_0.CloseShapeGeometry = null;
+			closeShapeTool_0.InvalidateContourRegion();
 			return false;
 		}
 		CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoCutEdgeNotCutEdge(camshapeTool_0.UniqueID, closeShapeTool_0.Id, collection));
@@ -506,7 +506,7 @@ public class CutEdgeNotCutEdgeCommandV2 : BaseCommand
 		{
 			closeShapeTool_.CloseShapeParam.DrawingObjects.Clear();
 			closeShapeTool_.CloseShapeParam.DrawingObjects.AddRange(collection);
-			closeShapeTool_.CloseShapeGeometry = null;
+			closeShapeTool_.InvalidateContourRegion();
 			return;
 		}
 		@class.CAMShapeTool_0.ShapeParam.SetDirty(isDirty: true);
@@ -574,10 +574,10 @@ public class CutEdgeNotCutEdgeCommandV2 : BaseCommand
 					}
 					closeShapeTool_.CloseShapeParam.DrawingObjects.Clear();
 					closeShapeTool_.CloseShapeParam.DrawingObjects.AddRange(collection);
-					closeShapeTool_.CloseShapeGeometry = null;
+					closeShapeTool_.InvalidateContourRegion();
 					closedShapeOuterLayer.CloseShapeParam.DrawingObjects.Clear();
 					closedShapeOuterLayer.CloseShapeParam.DrawingObjects.AddRange(collection2);
-					closedShapeOuterLayer.CloseShapeGeometry = null;
+					closedShapeOuterLayer.InvalidateContourRegion();
 					return;
 				}
 			}
@@ -602,12 +602,12 @@ public class CutEdgeNotCutEdgeCommandV2 : BaseCommand
 				CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 			}
 		}
-		camshapeTool_0.CloseShapesGeometry = null;
+		camshapeTool_0.InvalidateOverlayGeometry();
 		if (list3 != null && list3.Count > 0)
 		{
 			list3.ForEach((CAMShapeTool cAMShapeTool2) =>
 			{
-				cAMShapeTool2.CloseShapesGeometry = null;
+				cAMShapeTool2.InvalidateOverlayGeometry();
 			});
 		}
 		wPFCamCanvas.DoInvalidate();
@@ -687,13 +687,13 @@ public class CutEdgeNotCutEdgeCommandV2 : BaseCommand
 	[CompilerGenerated]
 	private static void smethod_0(CAMShapeTool camshapeTool_0)
 	{
-		camshapeTool_0.CloseShapesGeometry = null;
+		camshapeTool_0.InvalidateOverlayGeometry();
 	}
 
 	[CompilerGenerated]
 	private static void smethod_1(CAMShapeTool camshapeTool_0)
 	{
-		camshapeTool_0.CloseShapesGeometry = null;
+		camshapeTool_0.InvalidateOverlayGeometry();
 	}
 
 	[CompilerGenerated]
@@ -709,6 +709,6 @@ public class CutEdgeNotCutEdgeCommandV2 : BaseCommand
 	[CompilerGenerated]
 	private static void smethod_3(CAMShapeTool camshapeTool_0)
 	{
-		camshapeTool_0.CloseShapesGeometry = null;
+		camshapeTool_0.InvalidateOverlayGeometry();
 	}
 }

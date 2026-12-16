@@ -197,7 +197,7 @@ public class DeleteMicroJointCommand : BaseCommand
 			CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(iundoRedoBase_);
 			CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 		}
-		cAMShapeTool_.CloseShapesGeometry = null;
+		cAMShapeTool_.InvalidateOverlayGeometry();
 		wPFCamCanvas.DoInvalidate();
 	}
 
@@ -302,7 +302,7 @@ public class DeleteMicroJointCommand : BaseCommand
 			list3.Add(new Class1132(item, closeShapeTool_0, list4, list_));
 			if (list5.Any())
 			{
-				item.CloseShapesGeometry = null;
+				item.InvalidateOverlayGeometry();
 				item.SetDirtyFlagOn();
 			}
 		}

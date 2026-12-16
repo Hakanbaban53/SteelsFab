@@ -114,6 +114,7 @@
     <Compile Include="WPFDrawingHelperForms/MachineCode.cs;WPFDrawingHelperForms/SimulationMachineCodePreviewViewModel.cs;WPFDrawingHelperForms/UcSimulationMachineCodePreview.axaml.cs" />
     <Compile Include="Core/CanvasContour.cs;Core/CanvasMarkerGeometry.cs;Core/CanvasViewport.cs" />
     <Compile Include="Core/JpegDensity.cs" />
+    <Compile Include="Core/LXDCordinates.cs" />
     <Compile Include="ShapeHelpers/TextHelper.cs" />
     <Compile Include="CAMHelper/ShapeClippingHelper.cs" />
     <Compile Include="Core/DialogHelper.Localization.cs;Core/DialogHelper.Appearance.cs" />

@@ -161,7 +161,7 @@ public class UndoRedoCutEdgeNotCutEdge : IUndoRedoBase
 			closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
 			closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(list_0.ToList());
 			closeShapeTool_0.ForceUpdate();
-			camshapeTool_0.CloseShapesGeometry = null;
+			camshapeTool_0.InvalidateOverlayGeometry();
 			camshapeTool_0.ShapeParam.SetDirty(isDirty: true);
 		}
 	}

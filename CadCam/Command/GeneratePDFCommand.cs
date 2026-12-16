@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
-using System.Windows;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.WPFCanvas;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;

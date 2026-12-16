@@ -2325,7 +2325,7 @@ public class ConnectPartCommandHelper
 		}
 		camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Clear();
 		camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.AddRange(list_);
-		camshapeTool_0.CloseShapesGeometry = null;
+		camshapeTool_0.InvalidateOverlayGeometry();
 	}
 
 	public static List<CAMShapeTool> DeletePartConnection(CAMShapeTool camshapeTool_0, ConnectedPartInfo connectedPartInfo_0)
@@ -2410,7 +2410,7 @@ public class ConnectPartCommandHelper
 					break;
 				}
 			}
-			cAMShapeTool.CloseShapesGeometry = null;
+			cAMShapeTool.InvalidateOverlayGeometry();
 			cAMShapeTool.UpdateMeasurementsAndLocation();
 		}
 		return list;
@@ -2497,7 +2497,7 @@ public class ConnectPartCommandHelper
 					break;
 				}
 			}
-			cAMShapeTool.CloseShapesGeometry = null;
+			cAMShapeTool.InvalidateOverlayGeometry();
 			cAMShapeTool.UpdateMeasurementsAndLocation();
 		}
 		return list;
@@ -3236,9 +3236,9 @@ public class ConnectPartCommandHelper
 					{
 						return null;
 					}
-					camshapeTool_1.CloseShapesGeometry = null;
+					camshapeTool_1.InvalidateOverlayGeometry();
 					camshapeTool_1.UpdateMeasurementsAndLocation();
-					camshapeTool_2.CloseShapesGeometry = null;
+					camshapeTool_2.InvalidateOverlayGeometry();
 					camshapeTool_2.UpdateMeasurementsAndLocation();
 					smethod_26(camshapeTool_1);
 					smethod_26(camshapeTool_2);

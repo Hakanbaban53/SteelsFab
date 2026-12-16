@@ -124,7 +124,7 @@ public class UndoRedoBevelOffsetExtended : IUndoRedoBase
 			_modifiedShapes = closeShapeTool.CloseShapeParam.DrawingObjects;
 			closeShapeTool.CloseShapeParam.DrawingObjects = _originalShapes;
 			closeShapeTool.ForceUpdate();
-			cAMShapeTool.CloseShapesGeometry = null;
+			cAMShapeTool.InvalidateOverlayGeometry();
 			cAMShapeTool.ShapeParam.SetDirty(isDirty: true);
 		}
 		mModifiedTopBevelCloseShape = closeShapeTool.TopBevelCloseShape;
@@ -147,7 +147,7 @@ public class UndoRedoBevelOffsetExtended : IUndoRedoBase
 			_originalShapes = closeShapeTool.CloseShapeParam.DrawingObjects;
 			closeShapeTool.CloseShapeParam.DrawingObjects = _modifiedShapes;
 			closeShapeTool.ForceUpdate();
-			cAMShapeTool.CloseShapesGeometry = null;
+			cAMShapeTool.InvalidateOverlayGeometry();
 			cAMShapeTool.ShapeParam.SetDirty(isDirty: true);
 		}
 		mOriginalTopBevelCloseShape = closeShapeTool.TopBevelCloseShape;

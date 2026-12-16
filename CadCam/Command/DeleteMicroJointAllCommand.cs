@@ -87,7 +87,7 @@ public class DeleteMicroJointAllCommand : BaseCommand
 			}
 			if (flag)
 			{
-				item.CloseShapesGeometry = null;
+				item.InvalidateOverlayGeometry();
 				item.SetDirtyFlagOn();
 			}
 		}

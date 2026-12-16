@@ -2,8 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
-using System.Windows.Media;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFDrawingHelperForms;
@@ -1969,108 +1967,6 @@ public class VectorTextCommand : BaseCommand
 			CurrentCanvas.SetCommand(new NoneCommand());
 			ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
 		}
-	}
-
-	private static PathGeometry smethod_5(CircleTool circleTool_0)
-	{
-		Point drawingPoint = circleTool_0.CircleParam.CenterPoint.DrawingPoint;
-		double radius = circleTool_0.CircleParam.Radius;
-		EllipseGeometry geometry = new EllipseGeometry(drawingPoint, radius, radius);
-		return PathGeometry.CreateFromGeometry(geometry);
-	}
-
-	private static PathGeometry smethod_6(List<IDrawObject> list_0)
-	{
-		List<IDrawObject> list_1 = ShapeHelper.ConvertShapesToLinesAndCurves(list_0);
-		ShapeHelper.ConnectShapes(ref list_1);
-		if (list_0.Count == 1 && list_0[0] is CircleTool)
-		{
-			return smethod_5(list_0[0] as CircleTool);
-		}
-		PathFigure pathFigure = new PathFigure();
-		pathFigure.IsClosed = false;
-		pathFigure.StartPoint = smethod_7(list_1.FirstOrDefault()).DrawingPoint;
-		PathFigure pathFigure2 = pathFigure;
-		foreach (IDrawObject item in list_1)
-		{
-			if (item is ArcTool)
-			{
-				pathFigure2.Segments.Add(smethod_9(item as ArcTool));
-				continue;
-			}
-			if (item is LineTool)
-			{
-				pathFigure2.Segments.Add(smethod_10(item as LineTool));
-				continue;
-			}
-			if (item is CurveTool)
-			{
-				pathFigure2.Segments.Add(smethod_8(item as CurveTool));
-				continue;
-			}
-			throw new NotImplementedException("Not Implemented type " + item.ToString());
-		}
-		List<PathFigure> list = new List<PathFigure>();
-		list.Add(pathFigure2);
-		return new PathGeometry(list, FillRule.EvenOdd, null);
-	}
-
-	private static UnitPoint smethod_7(IDrawObject idrawObject_0)
-	{
-		if (idrawObject_0 is LineTool)
-		{
-			return (idrawObject_0 as LineTool).LineParam.StartPoint;
-		}
-		if (idrawObject_0 is ArcTool)
-		{
-			return (idrawObject_0 as ArcTool).ArcParam.StartPoint;
-		}
-		if (idrawObject_0 is CurveTool)
-		{
-			return (idrawObject_0 as CurveTool).CurveParam.StartPoint;
-		}
-		return UnitPoint.Empty;
-	}
-
-	private static ArcSegment smethod_8(CurveTool curveTool_0)
-	{
-		CurveParameter curveParam = curveTool_0.CurveParam;
-		CurveParameter curveParameter = curveParam.CloneParameter() as CurveParameter;
-		if (curveParam.Direction == CommonEnums.eArc3PDirection.kCW)
-		{
-			curveParameter.SwapDirection();
-		}
-		SweepDirection sweepDirection = ((curveParam.Direction != CommonEnums.eArc3PDirection.kCCW) ? SweepDirection.Clockwise : SweepDirection.Counterclockwise);
-		bool isLargeArc = Math.Abs(curveParam.SweepAngle) > 180.0;
-		return new ArcSegment(curveParameter.EndPoint.DrawingPoint, new Size(curveParameter.Radius, curveParameter.Radius), 0.0, isLargeArc, sweepDirection, isStroked: true);
-	}
-
-	private static ArcSegment smethod_9(ArcTool arcTool_0)
-	{
-		Point drawingPoint = arcTool_0.ArcParam.StartPoint.DrawingPoint;
-		Point drawingPoint2 = arcTool_0.ArcParam.EndPoint.DrawingPoint;
-		double radius = arcTool_0.ArcParam.Radius;
-		double sweepAngle = arcTool_0.ArcParam.SweepAngle;
-		CommonEnums.eArc3PDirection direction = arcTool_0.ArcParam.Direction;
-		SweepDirection sweepDirection;
-		Point point;
-		if (direction != CommonEnums.eArc3PDirection.kCCW)
-		{
-			sweepDirection = SweepDirection.Counterclockwise;
-			point = drawingPoint2;
-		}
-		else
-		{
-			sweepDirection = SweepDirection.Clockwise;
-			point = drawingPoint;
-		}
-		bool isLargeArc = sweepAngle > 180.0;
-		return new ArcSegment(point, new Size(radius, radius), 0.0, isLargeArc, sweepDirection, isStroked: true);
-	}
-
-	private static LineSegment smethod_10(LineTool lineTool_1)
-	{
-		return new LineSegment(lineTool_1.LineParam.EndPoint.DrawingPoint, isStroked: true);
 	}
 
 	public override void ShowCommandStatus()

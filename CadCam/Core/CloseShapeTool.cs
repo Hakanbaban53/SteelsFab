@@ -4,8 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
-using System.Windows.Media;
-using System.Windows.Threading;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.Command;
@@ -979,9 +977,6 @@ public partial class CloseShapeTool : IDrawObject
 	private double mArea = double.PositiveInfinity;
 
 	[NonSerialized]
-	private Geometry _closeShapeGeometry;
-
-	[NonSerialized]
 	private CanvasContour analysisContour;
 
 	[NonSerialized]
@@ -1311,53 +1306,12 @@ public partial class CloseShapeTool : IDrawObject
 		}
 	}
 
-	public Geometry CloseShapeGeometry
+	internal void InvalidateContourRegion()
 	{
-		get
+		lock (_geomSyncLock)
 		{
-			try
-			{
-				lock (_geomSyncLock)
-				{
-					if (_closeShapeGeometry == null)
-					{
-						_closeShapeGeometry = ShapeHelper.GetCloseShapeGeometry(CloseShapeParam);
-						if (_closeShapeGeometry.CanFreeze)
-						{
-							_closeShapeGeometry.Freeze();
-						}
-					}
-					if (!_geometryOffset.IsZero)
-					{
-						System.Windows.Point drawingPoint = _geometryOffset.DrawingPoint;
-						_closeShapeGeometry = _closeShapeGeometry.CloneCurrentValue();
-						_closeShapeGeometry.Transform = new TranslateTransform(drawingPoint.X, drawingPoint.Y);
-						if (_closeShapeGeometry.CanFreeze)
-						{
-							_closeShapeGeometry.Freeze();
-						}
-					}
-					return _closeShapeGeometry;
-				}
-			}
-			catch (Exception ex)
-			{
-				Exception exception_0 = ex;
-				Dispatcher.CurrentDispatcher.EnsureUIThreadRenderSync(() =>
-				{
-					ExceptionHelper.LogError(exception_0);
-				});
-				return null;
-			}
-		}
-		set
-		{
-			lock (_geomSyncLock)
-			{
-				_closeShapeGeometry = value;
-				analysisContour = null;
-				analysisRegions = null;
-			}
+			analysisContour = null;
+			analysisRegions = null;
 		}
 	}
 
@@ -3900,7 +3854,7 @@ public partial class CloseShapeTool : IDrawObject
 	private void method_5()
 	{
 		CloseShapeParam.AddOffset(_geometryOffset);
-		CloseShapeGeometry = null;
+		InvalidateContourRegion();
 		if (mBoundingBox.IsNull)
 		{
 			SetBoundingBox();
@@ -3928,7 +3882,7 @@ public partial class CloseShapeTool : IDrawObject
 	public void ForceUpdate()
 	{
 		CloseShapeParam.AddOffset(_geometryOffset);
-		CloseShapeGeometry = null;
+		InvalidateContourRegion();
 		SetBoundingBox();
 		mPolylinePoints.Clear();
 		SetArea();
@@ -4404,7 +4358,7 @@ public partial class CloseShapeTool : IDrawObject
 				}
 				closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
 				closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(drawingObjects);
-				closeShapeTool_0.CloseShapeGeometry = null;
+				closeShapeTool_0.InvalidateContourRegion();
 				closeShapeTool_0.ForceUpdate();
 				return true;
 			}

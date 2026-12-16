@@ -1220,13 +1220,13 @@ public class ToolPath : Collection<LeadPoint>
 			(leadPoint_0.OriginalDrawObject as CloseShapeTool).LeadPoint = leadPoint_0;
 			if (leadPoint_0 is OuterCloseShapeLeadPoint && leadPoint_0.CamShape != null)
 			{
-				leadPoint_0.CamShape.CloseShapesGeometry = null;
+				leadPoint_0.CamShape.InvalidateOverlayGeometry();
 			}
 		}
 		if (leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint)
 		{
 			(leadPoint_0.OriginalDrawObject as CloseShapeTool).LeadPoint = leadPoint_0;
-			leadPoint_0.CamShape.CloseShapesGeometry = null;
+			leadPoint_0.CamShape.InvalidateOverlayGeometry();
 		}
 		if (leadPoint_0 is BevelCloseShapeLeadPoint || leadPoint_0 is LastCutCloseShapeLeadPoint || leadPoint_0 is MicroJointCloseShapeLeadPoint || leadPoint_0 is CutEdgeNotCutEdgeCloseShapeLeadPoint || leadPoint_0 is OuterCloseShapeLeadPoint)
 		{
@@ -1242,7 +1242,7 @@ public class ToolPath : Collection<LeadPoint>
 			(leadPoint_0.OriginalDrawObject as CloseShapeTool).LeadPoint = leadPoint_0;
 			if (leadPoint_0.CamShape != null)
 			{
-				leadPoint_0.CamShape.CloseShapesGeometry = null;
+				leadPoint_0.CamShape.InvalidateOverlayGeometry();
 			}
 		}
 	}
@@ -1275,13 +1275,13 @@ public class ToolPath : Collection<LeadPoint>
 			(leadPoint_0.OriginalDrawObject as CloseShapeTool).LeadPoint = null;
 			if (leadPoint_0 is OuterCloseShapeLeadPoint && leadPoint_0.CamShape != null)
 			{
-				leadPoint_0.CamShape.CloseShapesGeometry = null;
+				leadPoint_0.CamShape.InvalidateOverlayGeometry();
 			}
 		}
 		if (leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint)
 		{
 			(leadPoint_0.OriginalDrawObject as CloseShapeTool).LeadPoint = null;
-			leadPoint_0.CamShape.CloseShapesGeometry = null;
+			leadPoint_0.CamShape.InvalidateOverlayGeometry();
 		}
 		if (leadPoint_0 is BevelCloseShapeLeadPoint || leadPoint_0 is LastCutCloseShapeLeadPoint || leadPoint_0 is MicroJointCloseShapeLeadPoint || leadPoint_0 is CutEdgeNotCutEdgeCloseShapeLeadPoint || leadPoint_0 is OuterCloseShapeLeadPoint)
 		{
@@ -1295,7 +1295,7 @@ public class ToolPath : Collection<LeadPoint>
 				LeadHelper.smethod_99(leadPoint_0 as OuterCloseShapeLeadPoint, leadPoint_0.OriginalDrawObject as CloseShapeTool, CommonEnums.eOperationMode.MicroJoint);
 			}
 			(leadPoint_0.OriginalDrawObject as CloseShapeTool).LeadPoint = null;
-			leadPoint_0.CamShape.CloseShapesGeometry = null;
+			leadPoint_0.CamShape.InvalidateOverlayGeometry();
 		}
 	}
 

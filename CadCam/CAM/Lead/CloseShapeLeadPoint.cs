@@ -425,7 +425,7 @@ public abstract class CloseShapeLeadPoint : LeadPoint
 						if (leadPoint3 != null)
 						{
 							LeadHelper.smethod_105(ref leadPoint_0, leadPoint3);
-							leadPoint_0.CamShape.CloseShapesGeometry = null;
+							leadPoint_0.CamShape.InvalidateOverlayGeometry();
 							return true;
 						}
 					}
@@ -435,7 +435,7 @@ public abstract class CloseShapeLeadPoint : LeadPoint
 						if (leadPoint4 != null)
 						{
 							LeadHelper.smethod_105(ref leadPoint_0, leadPoint4);
-							leadPoint_0.CamShape.CloseShapesGeometry = null;
+							leadPoint_0.CamShape.InvalidateOverlayGeometry();
 							return true;
 						}
 					}

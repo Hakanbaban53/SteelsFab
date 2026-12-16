@@ -419,7 +419,7 @@ public class FlyCutCommand : BaseCommand
 			{
 				closeShapeTool_.CloseShapeParam.DrawingObjects.Clear();
 				closeShapeTool_.CloseShapeParam.DrawingObjects.AddRange(list);
-				closeShapeTool_.CloseShapeGeometry = null;
+				closeShapeTool_.InvalidateContourRegion();
 				return;
 			}
 			@class.CAMShapeTool_0.ShapeParam.SetDirty(isDirty: true);
@@ -447,7 +447,7 @@ public class FlyCutCommand : BaseCommand
 					CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 				}
 			}
-			cAMShapeTool_.CloseShapesGeometry = null;
+			cAMShapeTool_.InvalidateOverlayGeometry();
 		}
 		catch (Exception exception_)
 		{

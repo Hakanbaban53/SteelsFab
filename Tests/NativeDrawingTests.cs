@@ -3,8 +3,10 @@ using System.IO;
 using System.Linq;
 using netDxf.Entities;
 using ProtoBuf;
+using ProtoBuf.Meta;
 using SkiaSharp;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.ShapeHelpers;
 using Xunit;
 
@@ -13,6 +15,24 @@ namespace SteelsCAM.Tests;
 public sealed class NativeDrawingTests
 {
 	internal static string Fixture => Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "workspace.CCA");
+
+	[Fact]
+	public void NativePartBackgroundRetainsTheLegacyStringField()
+	{
+		var model = RuntimeTypeModel.Create();
+		NativeDrawingModel.RegisterParts(model);
+		// IPartInfo subtype 201 contains SinglePartInfo subtype 203 and the background string in field 8.
+		using var legacy = new MemoryStream([0xCA, 0x0C, 12, 0xDA, 0x0C, 0, 0x42, 7, (byte)'#', (byte)'1',
+			(byte)'2', (byte)'3', (byte)'4', (byte)'5', (byte)'6']);
+		var part = Assert.IsType<SinglePartInfo>(model.Deserialize(legacy, null, typeof(IPartInfo)));
+		Assert.Equal("#123456", part.BackgroundString);
+
+		using var saved = new MemoryStream();
+		model.Serialize(saved, part);
+		saved.Position = 0;
+		var reopened = Assert.IsType<SinglePartInfo>(model.Deserialize(saved, null, typeof(IPartInfo)));
+		Assert.Equal(part.BackgroundString, reopened.BackgroundString);
+	}
 
 	[Fact]
 	public void FlatteningGlyphOutlineKeepsCurvedHoleAndClosesBothContours()

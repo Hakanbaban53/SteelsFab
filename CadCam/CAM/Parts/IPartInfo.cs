@@ -1,8 +1,5 @@
 using System;
 using System.Collections.Generic;
-#if WINDOWS
-using System.Windows.Media;
-#endif
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Parts;
@@ -28,10 +25,6 @@ public interface IPartInfo
 	string DrawingFillColor { get; set; }
 
 	string Data { get; set; }
-
-#if WINDOWS
-	Brush Background { get; set; }
-#endif
 
 	Dictionary<IPartInfo, int> ParentParts { get; set; }
 

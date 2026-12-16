@@ -1,9 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-#if WINDOWS
-using System.Windows.Media;
-#endif
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Parts;
@@ -44,14 +41,6 @@ public abstract class BasePartInfo : IComparer<IPartInfo>, INotifyPropertyChange
 
 	[ProtoMember(11, AsReference = true)]
 	private HashSet<IPartInfo> _dependentParts;
-
-#if WINDOWS
-	[NonSerialized]
-	private Brush _background;
-
-	[NonSerialized]
-	private BrushConverter _brushConverter = new BrushConverter();
-#endif
 
 	public virtual List<IDrawObject> PreviewParts => null;
 
@@ -156,10 +145,6 @@ public abstract class BasePartInfo : IComparer<IPartInfo>, INotifyPropertyChange
 		set
 		{
 			_backgroundString = value;
-#if WINDOWS
-			_background = _brushConverter.ConvertFromString(value) as Brush;
-			RaisePropertyChanged("Background");
-#endif
 		}
 	}
 
@@ -204,22 +189,6 @@ public abstract class BasePartInfo : IComparer<IPartInfo>, INotifyPropertyChange
 
 	public virtual int RemainingParts => TotalParts - NestedParts;
 
-#if WINDOWS
-	public virtual Brush Background
-	{
-		get
-		{
-			return _background;
-		}
-		set
-		{
-			_background = value;
-			_backgroundString = _brushConverter.ConvertToString(value);
-			RaisePropertyChanged("Background");
-		}
-	}
-#endif
-
 	[field: NonSerialized]
 	public event PropertyChangedEventHandler PropertyChanged;
 
@@ -253,8 +222,8 @@ public abstract class BasePartInfo : IComparer<IPartInfo>, INotifyPropertyChange
 #if WINDOWS
 	public virtual object Clone()
 	{
-		IPartInfo partInfo = (IPartInfo)Activator.CreateInstance(GetType());
-		partInfo.Background = Background;
+		BasePartInfo partInfo = (BasePartInfo)Activator.CreateInstance(GetType());
+		partInfo.BackgroundString = BackgroundString;
 		partInfo.Data = Data;
 		partInfo.DependentParts = DependentParts;
 		partInfo.DrawingFillColor = DrawingFillColor;

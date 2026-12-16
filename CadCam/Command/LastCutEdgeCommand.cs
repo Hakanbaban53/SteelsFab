@@ -704,7 +704,7 @@ public class LastCutEdgeCommand : BaseCommand
 			}
 		}
 		wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(camshapeTool_0.UniqueID, closeShapeTool_.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
-		camshapeTool_0.CloseShapesGeometry = null;
+		camshapeTool_0.InvalidateOverlayGeometry();
 		wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 		CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
 		wPFCamCanvas.DoInvalidate();
@@ -1077,7 +1077,7 @@ public class LastCutEdgeCommand : BaseCommand
 				}
 			}
 			wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(camshapeTool_0.UniqueID, closeShapeTool_.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
-			camshapeTool_0.CloseShapesGeometry = null;
+			camshapeTool_0.InvalidateOverlayGeometry();
 			wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 			CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
 			wPFCamCanvas.DoInvalidate();
@@ -1593,7 +1593,7 @@ public class LastCutEdgeCommand : BaseCommand
 			}
 		}
 		wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(camshapeTool_0.UniqueID, closeShapeTool_.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
-		camshapeTool_0.CloseShapesGeometry = null;
+		camshapeTool_0.InvalidateOverlayGeometry();
 		return true;
 	}
 

@@ -63,7 +63,7 @@ public class UsedPortionTool : CAMShapeTool, IStaticObject
 	private void Update()
 	{
 		base.UpdateMeasurementsAndLocation();
-		CAMShapeParam.ClosedShapeOuterLayer.CloseShapeGeometry = null;
+		CAMShapeParam.ClosedShapeOuterLayer.InvalidateContourRegion();
 	}
 
 	protected override IDrawObject CloneMembers()

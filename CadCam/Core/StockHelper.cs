@@ -328,7 +328,7 @@ public class StockHelper
 		{
 			item3.MoveShape(new PointF(item3.CurrentLocation.X, item3.CurrentLocation.Y - double_0));
 			item3.CAMShapeParam.ClosedShapeOuterLayer.ForceUpdate();
-			item3.CloseShapesGeometry = null;
+			item3.InvalidateOverlayGeometry();
 			item3.UpdateMeasurementsAndLocation();
 		}
 		RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(0.0, 0.0), new UnitPoint(stockUsedSheetInfo_0.Width, double_0)));
@@ -369,7 +369,7 @@ public class StockHelper
 		{
 			item3.MoveShape(new PointF(item3.CurrentLocation.X - double_0, item3.CurrentLocation.Y));
 			item3.CAMShapeParam.ClosedShapeOuterLayer.ForceUpdate();
-			item3.CloseShapesGeometry = null;
+			item3.InvalidateOverlayGeometry();
 			item3.UpdateMeasurementsAndLocation();
 		}
 		RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(0.0, 0.0), new UnitPoint(double_0, stockUsedSheetInfo_0.Height)));

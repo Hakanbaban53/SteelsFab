@@ -103,7 +103,7 @@ public class UndoRedoShapeModify : IUndoRedoBase
 			_modifiedShapes = closeShapeTool.CloseShapeParam.DrawingObjects;
 			closeShapeTool.CloseShapeParam.DrawingObjects = _originalShapes;
 			closeShapeTool.ForceUpdate();
-			cAMShapeTool.CloseShapesGeometry = null;
+			cAMShapeTool.InvalidateOverlayGeometry();
 			cAMShapeTool.CAMShapeParam.SetDirty(isDirty: true);
 			return true;
 		}
@@ -123,7 +123,7 @@ public class UndoRedoShapeModify : IUndoRedoBase
 			_originalShapes = closeShapeTool.CloseShapeParam.DrawingObjects;
 			closeShapeTool.CloseShapeParam.DrawingObjects = _modifiedShapes;
 			closeShapeTool.ForceUpdate();
-			cAMShapeTool.CloseShapesGeometry = null;
+			cAMShapeTool.InvalidateOverlayGeometry();
 			cAMShapeTool.CAMShapeParam.SetDirty(isDirty: true);
 			return true;
 		}

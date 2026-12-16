@@ -166,7 +166,7 @@ public class ManualLoopCommand : BaseCommand
 			{
 				wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(camshapeTool_0.UniqueID, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
 			}
-			camshapeTool_0.CloseShapesGeometry = null;
+			camshapeTool_0.InvalidateOverlayGeometry();
 		}
 		camshapeTool_0.ShapeParam.SetDirty(isDirty: true);
 		wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
@@ -261,7 +261,7 @@ public class ManualLoopCommand : BaseCommand
 					{
 						wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(camshapeTool_0.UniqueID, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
 					}
-					camshapeTool_0.CloseShapesGeometry = null;
+					camshapeTool_0.InvalidateOverlayGeometry();
 				}
 				wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 			}

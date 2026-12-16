@@ -5,7 +5,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
 using System.Threading.Tasks;
-using System.Windows.Media;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Directx2D;
@@ -22,32 +21,6 @@ namespace SteelsCAM.CadCam;
 [Serializable]
 public partial class CAMShapeTool : IDrawObject
 {
-	[CompilerGenerated]
-	private sealed class Class1388
-	{
-		public int int_0;
-
-		public CAMShapeTool camshapeTool_0;
-
-		public void method_0()
-		{
-			int_0 = camshapeTool_0._transformGroup.Children.Count;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1389
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public System.Windows.Media.Geometry geometry_0;
-
-		public void method_0()
-		{
-			camshapeTool_0._closeShapesGeometry = geometry_0;
-		}
-	}
-
 	[CompilerGenerated]
 	private sealed class Class1390
 	{
@@ -145,34 +118,6 @@ public partial class CAMShapeTool : IDrawObject
 		public void method_3(IDrawObject idrawObject_0)
 		{
 			idrawObject_0.RotateShape(double_0, unitPoint_0);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class Class1396
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public CAMShapeTool camshapeTool_1;
-
-		public void method_0()
-		{
-			camshapeTool_0.CloseShapesGeometry = ((camshapeTool_1._closeShapesGeometry == null) ? null : camshapeTool_1._closeShapesGeometry.Clone());
-		}
-
-		public void method_1()
-		{
-			camshapeTool_0.MarkingShapesGeometry = ((camshapeTool_1.MarkingShapesGeometry == null) ? null : camshapeTool_1.MarkingShapesGeometry.Clone());
-		}
-
-		public void method_2()
-		{
-			camshapeTool_0.OpenShapesGeometry = ((camshapeTool_1.OpenShapesGeometry == null) ? null : camshapeTool_1.OpenShapesGeometry.Clone());
-		}
-
-		public void method_3()
-		{
-			camshapeTool_0.CommonCutObjectsGeometry = ((camshapeTool_1.CommonCutObjectsGeometry == null) ? null : camshapeTool_1.CommonCutObjectsGeometry.Clone());
 		}
 	}
 
@@ -311,34 +256,6 @@ public partial class CAMShapeTool : IDrawObject
 	}
 
 	[CompilerGenerated]
-	private sealed class Class1412
-	{
-		public CAMShapeTool camshapeTool_0;
-
-		public CAMShapeTool camshapeTool_1;
-
-		public void method_0()
-		{
-			camshapeTool_0.CloseShapesGeometry = camshapeTool_1.CloseShapesGeometry.Clone();
-		}
-
-		public void method_1()
-		{
-			camshapeTool_0.MarkingShapesGeometry = camshapeTool_1.MarkingShapesGeometry.Clone();
-		}
-
-		public void method_2()
-		{
-			camshapeTool_0.OpenShapesGeometry = camshapeTool_1.OpenShapesGeometry.Clone();
-		}
-
-		public void method_3()
-		{
-			camshapeTool_0.CommonCutObjectsGeometry = camshapeTool_1.CommonCutObjectsGeometry.Clone();
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class Class1413
 	{
 		public List<LXDEntity> list_0;
@@ -352,21 +269,6 @@ public partial class CAMShapeTool : IDrawObject
 	}
 
 	private readonly object _geomSyncLock = new object();
-
-	[NonSerialized]
-	private System.Windows.Media.Geometry _closeShapesGeometry;
-
-	[NonSerialized]
-	private System.Windows.Media.Geometry _markingShapesGeometry;
-
-	[NonSerialized]
-	private System.Windows.Media.Geometry _openShapesGeometry;
-
-	[NonSerialized]
-	private System.Windows.Media.Geometry _commonCutObjsGeometry;
-
-	[NonSerialized]
-	private TransformGroup _transformGroup = new TransformGroup();
 
 	[NonSerialized]
 	private AvMedia.Geometry overlayOutline;
@@ -397,106 +299,6 @@ public partial class CAMShapeTool : IDrawObject
 		set
 		{
 			_DrawingFillColor = value;
-		}
-	}
-
-	public System.Windows.Media.Geometry CloseShapesGeometry
-	{
-		get
-		{
-			lock (_geomSyncLock)
-			{
-				if (_closeShapesGeometry != null && _markingShapesGeometry != null && _openShapesGeometry != null && _commonCutObjsGeometry != null)
-				{
-					int int_0 = 0;
-					_transformGroup.Dispatcher.EnsureUIThread(() =>
-					{
-						int_0 = _transformGroup.Children.Count;
-					});
-					if (_transformGroup == null || int_0 != 2)
-					{
-						_transformGroup = new TransformGroup();
-						_transformGroup.Children.Add(new TranslateTransform());
-						_transformGroup.Children.Add(new ScaleTransform());
-						_closeShapesGeometry.Transform = TransformGroup;
-						_markingShapesGeometry.Transform = TransformGroup;
-						_openShapesGeometry.Transform = TransformGroup;
-						_commonCutObjsGeometry.Transform = TransformGroup;
-					}
-					if (!DrawingOffset.IsZero)
-					{
-						System.Windows.Point drawingPoint = DrawingOffset.DrawingPoint;
-						_transformGroup.Children[0] = new TranslateTransform(drawingPoint.X, drawingPoint.Y);
-					}
-				}
-				else
-				{
-					_closeShapesGeometry = ShapeHelper.GetCAMShapeGeometry(this, out _markingShapesGeometry, out _openShapesGeometry, out _commonCutObjsGeometry);
-					_transformGroup = new TransformGroup();
-					TransformGroup.Children.Add(new TranslateTransform());
-					_transformGroup.Children.Add(new ScaleTransform());
-					if (_closeShapesGeometry != null)
-					{
-						_closeShapesGeometry.Transform = TransformGroup;
-						_markingShapesGeometry.Transform = TransformGroup;
-						_openShapesGeometry.Transform = TransformGroup;
-						_commonCutObjsGeometry.Transform = TransformGroup;
-					}
-				}
-				return _closeShapesGeometry;
-			}
-		}
-		set
-		{
-			Avalonia.Threading.Dispatcher.UIThread.EnsureUIThread(() => _closeShapesGeometry = value);
-		}
-	}
-
-	public System.Windows.Media.Geometry MarkingShapesGeometry
-	{
-		get
-		{
-			return _markingShapesGeometry;
-		}
-		set
-		{
-			_markingShapesGeometry = value;
-		}
-	}
-
-	public System.Windows.Media.Geometry OpenShapesGeometry
-	{
-		get
-		{
-			return _openShapesGeometry;
-		}
-		set
-		{
-			_openShapesGeometry = value;
-		}
-	}
-
-	public System.Windows.Media.Geometry CommonCutObjectsGeometry
-	{
-		get
-		{
-			return _commonCutObjsGeometry;
-		}
-		set
-		{
-			_commonCutObjsGeometry = value;
-		}
-	}
-
-	private TransformGroup TransformGroup
-	{
-		get
-		{
-			return _transformGroup;
-		}
-		set
-		{
-			_transformGroup = value;
 		}
 	}
 
@@ -709,7 +511,6 @@ public partial class CAMShapeTool : IDrawObject
 		lock (_geomSyncLock)
 		{
 			InvalidateOverlayGeometry();
-			CloseShapesGeometry = null;
 			isDirty = true;
 			CAMShapeParam.ClosedShapeOuterLayer.UpdateMeasurementsAndLocation();
 			Parallel.ForEach(CAMShapeParam.ClosedShapeInnerObjects, (CloseShapeTool closeShapeTool_0) =>
@@ -754,7 +555,6 @@ public partial class CAMShapeTool : IDrawObject
 			_drawingOffset.X = 0.0;
 			_drawingOffset.Y = 0.0;
 			InvalidateOverlayGeometry();
-			CloseShapesGeometry = null;
 			isDirty = true;
 		}
 	}
@@ -1138,50 +938,6 @@ public partial class CAMShapeTool : IDrawObject
 	{
 		CAMShapeTool camshapeTool_0 = new CAMShapeTool();
 		camshapeTool_0.ShapeParam = ShapeParam.CloneParameter();
-		if (_closeShapesGeometry == null)
-		{
-			camshapeTool_0.CloseShapesGeometry = null;
-		}
-		else
-		{
-			_closeShapesGeometry.Dispatcher.EnsureUIThread(() =>
-			{
-				camshapeTool_0.CloseShapesGeometry = ((_closeShapesGeometry == null) ? null : _closeShapesGeometry.Clone());
-			});
-		}
-		if (MarkingShapesGeometry == null)
-		{
-			camshapeTool_0.MarkingShapesGeometry = null;
-		}
-		else
-		{
-			MarkingShapesGeometry.Dispatcher.EnsureUIThread(() =>
-			{
-				camshapeTool_0.MarkingShapesGeometry = ((MarkingShapesGeometry == null) ? null : MarkingShapesGeometry.Clone());
-			});
-		}
-		if (OpenShapesGeometry == null)
-		{
-			camshapeTool_0.OpenShapesGeometry = null;
-		}
-		else
-		{
-			OpenShapesGeometry.Dispatcher.EnsureUIThread(() =>
-			{
-				camshapeTool_0.OpenShapesGeometry = ((OpenShapesGeometry == null) ? null : OpenShapesGeometry.Clone());
-			});
-		}
-		if (CommonCutObjectsGeometry == null)
-		{
-			camshapeTool_0.CommonCutObjectsGeometry = null;
-		}
-		else
-		{
-			CommonCutObjectsGeometry.Dispatcher.EnsureUIThread(() =>
-			{
-				camshapeTool_0.CommonCutObjectsGeometry = ((CommonCutObjectsGeometry == null) ? null : CommonCutObjectsGeometry.Clone());
-			});
-		}
 		camshapeTool_0.Id = Id;
 		camshapeTool_0.UniqueID = IDrawObject.GenerateNewID("CAM");
 		camshapeTool_0.GroupId = GroupId;
@@ -1262,13 +1018,16 @@ public partial class CAMShapeTool : IDrawObject
 		return CommonEnums.eDrawObjectMouseDown.Done;
 	}
 
-	private void InvalidateOverlayGeometry()
+	internal void InvalidateOverlayGeometry()
 	{
-		overlayOutline = null;
-		overlayMarking = null;
-		overlayOpen = null;
-		overlayCommonCut = null;
-		CAMShapeParam.SetDirty(isDirty: true);
+		lock (_geomSyncLock)
+		{
+			overlayOutline = null;
+			overlayMarking = null;
+			overlayOpen = null;
+			overlayCommonCut = null;
+			CAMShapeParam.SetDirty(isDirty: true);
+		}
 	}
 
 	public override void DrawShapeDx(RenderTargetD2D target, ICanvas canvas, Avalonia.Media.IBrush lineBrush,
@@ -1283,29 +1042,37 @@ public partial class CAMShapeTool : IDrawObject
 		if (!canvas.ConfigurationSettings.ShowBevelSideObjects)
 			return;
 
-		if (CAMShapeParam.IsDirty || overlayOutline == null)
+		AvMedia.Geometry outline, marking, open, commonCutGeometry;
+		lock (_geomSyncLock)
 		{
-			overlayOutline = CanvasContour.CreateGeometry(this);
-			overlayMarking = CanvasContour.CreateGeometry(CAMShapeParam.MarkingShapes ?? []);
-			overlayOpen = CanvasContour.CreateGeometry(CAMShapeParam.OpenShapes ?? []);
-			overlayCommonCut = CanvasContour.CreateGeometry(CAMShapeParam.CommonCutObjects ?? []);
-			CAMShapeParam.SetDirty(isDirty: false);
+			if (CAMShapeParam.IsDirty || overlayOutline == null)
+			{
+				overlayOutline = CanvasContour.CreateGeometry(this);
+				overlayMarking = CanvasContour.CreateGeometry(CAMShapeParam.MarkingShapes ?? []);
+				overlayOpen = CanvasContour.CreateGeometry(CAMShapeParam.OpenShapes ?? []);
+				overlayCommonCut = CanvasContour.CreateGeometry(CAMShapeParam.CommonCutObjects ?? []);
+				CAMShapeParam.SetDirty(isDirty: false);
+			}
+			outline = overlayOutline;
+			marking = overlayMarking;
+			open = overlayOpen;
+			commonCutGeometry = overlayCommonCut;
 		}
 
 		var colors = target.DisplayBrush.DisplayColor;
 		var drawing = new AvMedia.DrawingGroup();
 		using (var context = drawing.Open())
 		{
-			if (overlayOutline != null)
+			if (outline != null)
 			{
 				if (canvas.ConfigurationSettings.IsFillPartsWithColor)
-					context.DrawGeometry(IsShadowShape ? AvMedia.Brushes.Transparent : CamGeometry.PartBrush(colors.PartFillBrushes, DrawingFillColor), null, overlayOutline);
+					context.DrawGeometry(IsShadowShape ? AvMedia.Brushes.Transparent : CamGeometry.PartBrush(colors.PartFillBrushes, DrawingFillColor), null, outline);
 				else
-					DrawContour(overlayOutline, colors.DrawingColor);
+					DrawContour(outline, colors.DrawingColor);
 			}
-			DrawContour(overlayMarking, colors.MarkingColor);
-			DrawContour(overlayOpen, colors.OpenShapeColor);
-			DrawContour(overlayCommonCut, colors.CommonCutColor);
+			DrawContour(marking, colors.MarkingColor);
+			DrawContour(open, colors.OpenShapeColor);
+			DrawContour(commonCutGeometry, colors.CommonCutColor);
 
 			var gapPen = new AvMedia.Pen(colors.GetBrush(colors.BackgroundColor), strokeWidth);
 			var arrowPen = new AvMedia.Pen(colors.GetBrush(colors.SelectedObjectColor), strokeWidth);
@@ -1432,22 +1199,18 @@ public partial class CAMShapeTool : IDrawObject
 	{
 		lock (_geomSyncLock)
 		{
-			CloseShapesGeometry = null;
-			MarkingShapesGeometry = null;
-			OpenShapesGeometry = null;
-			CommonCutObjectsGeometry = null;
-			CAMShapeParam.ClosedShapeOuterLayer.CloseShapeGeometry = null;
+			CAMShapeParam.ClosedShapeOuterLayer.InvalidateContourRegion();
 			foreach (CloseShapeTool closedShapeInnerObject in CAMShapeParam.ClosedShapeInnerObjects)
 			{
-				closedShapeInnerObject.CloseShapeGeometry = null;
+				closedShapeInnerObject.InvalidateContourRegion();
 			}
 			foreach (CloseShapeTool markingShape in CAMShapeParam.MarkingShapes)
 			{
-				markingShape.CloseShapeGeometry = null;
+				markingShape.InvalidateContourRegion();
 			}
 			foreach (CloseShapeTool openShape in CAMShapeParam.OpenShapes)
 			{
-				openShape.CloseShapeGeometry = null;
+				openShape.InvalidateContourRegion();
 			}
 			isDirty = true;
 			InvalidateOverlayGeometry();
@@ -2135,10 +1898,6 @@ public partial class CAMShapeTool : IDrawObject
 		cAMShapeTool.Rotation = Rotation;
 		cAMShapeTool.RotationAngle = RotationAngle;
 		cAMShapeTool.RotationAngleAdjusted = RotationAngleAdjusted;
-		cAMShapeTool.CloseShapesGeometry = null;
-		cAMShapeTool.MarkingShapesGeometry = null;
-		cAMShapeTool.OpenShapesGeometry = null;
-		cAMShapeTool.CommonCutObjectsGeometry = null;
 		return cAMShapeTool;
 	}
 
@@ -2184,50 +1943,6 @@ public partial class CAMShapeTool : IDrawObject
 		camshapeTool_0.Rotation = Rotation;
 		camshapeTool_0.RotationAngle = RotationAngle;
 		camshapeTool_0.RotationAngleAdjusted = RotationAngleAdjusted;
-		if (_closeShapesGeometry == null)
-		{
-			camshapeTool_0.CloseShapesGeometry = null;
-		}
-		else
-		{
-			_closeShapesGeometry.Dispatcher.EnsureUIThread(() =>
-			{
-				camshapeTool_0.CloseShapesGeometry = CloseShapesGeometry.Clone();
-			});
-		}
-		if (_markingShapesGeometry == null)
-		{
-			camshapeTool_0.MarkingShapesGeometry = null;
-		}
-		else
-		{
-			_markingShapesGeometry.Dispatcher.EnsureUIThread(() =>
-			{
-				camshapeTool_0.MarkingShapesGeometry = MarkingShapesGeometry.Clone();
-			});
-		}
-		if (_openShapesGeometry == null)
-		{
-			camshapeTool_0.OpenShapesGeometry = null;
-		}
-		else
-		{
-			_openShapesGeometry.Dispatcher.EnsureUIThread(() =>
-			{
-				camshapeTool_0.OpenShapesGeometry = OpenShapesGeometry.Clone();
-			});
-		}
-		if (_commonCutObjsGeometry == null)
-		{
-			camshapeTool_0.CommonCutObjectsGeometry = null;
-		}
-		else
-		{
-			_commonCutObjsGeometry.Dispatcher.EnsureUIThread(() =>
-			{
-				camshapeTool_0.CommonCutObjectsGeometry = CommonCutObjectsGeometry.Clone();
-			});
-		}
 		CAMShapeTool cAMShapeTool2 = (CAMShapeTool)camshapeTool_0.Clone();
 		List<CloseShapeTool> list2 = new List<CloseShapeTool>();
 		list2.Add(cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer);
@@ -2386,117 +2101,15 @@ public partial class CAMShapeTool : IDrawObject
 	}
 
 	[CompilerGenerated]
-	private static System.Windows.Point smethod_17(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_18(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_19(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_20(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_21(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_22(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_23(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_24(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_25(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
-	private static double smethod_26(StreamGeometry streamGeometry_0)
-	{
-		return streamGeometry_0.Bounds.Width;
-	}
-
-	[CompilerGenerated]
 	private static bool smethod_27(Preview3DBevelHelper.PointsData pointsData_0)
 	{
 		return pointsData_0.ObjectType == CommonEnums.eShape.Point;
 	}
 
 	[CompilerGenerated]
-	private static System.Windows.Point smethod_28(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_29(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_30(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
 	private static bool smethod_31(Preview3DBevelHelper.PointsData pointsData_0)
 	{
 		return pointsData_0.ObjectType == CommonEnums.eShape.Point;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_32(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_33(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_34(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_35(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
 	}
 
 	[CompilerGenerated]

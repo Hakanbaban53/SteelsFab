@@ -1,6 +1,5 @@
 using System.Runtime.CompilerServices;
-using System.Windows;
-using System.Windows.Media;
+using Avalonia;
 
 namespace SteelsCAM.CadCam;
 
@@ -71,9 +70,9 @@ public class LXDCordinates
 		Bulge = double_3;
 	}
 
-	public void Rotate(RotateTransform rotateTransform_0)
+	public void Rotate(Matrix rotation)
 	{
-		Point point = rotateTransform_0.Transform(new Point(X, Y));
+		Point point = new Point(X, Y).Transform(rotation);
 		X = point.X;
 		Y = point.Y;
 	}

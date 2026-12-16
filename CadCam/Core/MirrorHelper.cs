@@ -548,7 +548,7 @@ public class MirrorHelper
 		{
 			camshapeTool_0.CAMShapeParam.ConnectionDataContainer.Mirror(double_0, eFlipType_0);
 		}
-		camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeGeometry = null;
+		camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.InvalidateContourRegion();
 		camshapeTool_0.UpdateMeasurementsAndLocation();
 	}
 
@@ -636,7 +636,7 @@ public class MirrorHelper
 		{
 			camshapeTool_0.CAMShapeParam.ConnectionDataContainer.Mirror(double_0, eFlipType_0);
 		}
-		camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeGeometry = null;
+		camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.InvalidateContourRegion();
 		camshapeTool_0.UpdateMeasurementsAndLocation();
 	}
 
@@ -715,7 +715,7 @@ public class MirrorHelper
 		{
 			CloseShapeTool closeShapeTool = item;
 			MirrorCloseShape(axisForFlip, closeShapeTool, eFlipType_0);
-			closeShapeTool.CloseShapeGeometry = null;
+			closeShapeTool.InvalidateContourRegion();
 		}
 	}
 

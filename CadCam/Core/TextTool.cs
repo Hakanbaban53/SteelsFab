@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using System.Windows.Media;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Directx2D;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -112,47 +111,6 @@ public class TextTool : IDrawObject
 	{
 		var drawing = CanvasObjectDrawing.Record([this], lineBrush, strokeWidth);
 		target.DrawAvaloniaLayer(drawing, strokeWidth, Avalonia.Media.EdgeMode.Antialias);
-	}
-
-	public System.Windows.Media.Geometry GetTextGeometry()
-	{
-		if (TextParam != null && TextParam.lstShapePolyLines.Count != 0)
-		{
-			List<PathFigure> list = new List<PathFigure>();
-			foreach (IDrawObject lstShapePolyLine in TextParam.lstShapePolyLines)
-			{
-				if (lstShapePolyLine == null)
-				{
-					continue;
-				}
-				System.Windows.Point[] array = lstShapePolyLine.ShapeParam.Points.Select((UnitPoint unitPoint_0) => unitPoint_0.DrawingPoint).ToArray();
-				PolyLineSegment polyLineSegment = new PolyLineSegment(array, isStroked: true);
-				if (polyLineSegment != null)
-				{
-					PathFigure pathFigure = new PathFigure();
-					pathFigure.StartPoint = array.First();
-					PathFigure pathFigure2 = pathFigure;
-					pathFigure2.Segments.Add(polyLineSegment);
-					if (pathFigure2 != null)
-					{
-						list.Add(pathFigure2);
-					}
-				}
-			}
-			if (list != null && list.Count != 0)
-			{
-				System.Windows.Media.PathGeometry pathGeometry = new System.Windows.Media.PathGeometry(list);
-				pathGeometry.FillRule = FillRule.EvenOdd;
-				System.Windows.Media.PathGeometry pathGeometry2 = pathGeometry;
-				if (pathGeometry2.IsEmpty())
-				{
-					return System.Windows.Media.Geometry.Empty;
-				}
-				return pathGeometry2;
-			}
-			return System.Windows.Media.Geometry.Empty;
-		}
-		return System.Windows.Media.Geometry.Empty;
 	}
 
 	public override void RotateShape(double degree, UnitPoint referencePoint)
@@ -298,12 +256,6 @@ public class TextTool : IDrawObject
 		text.Color = new AciColor(OperationMode.ToColorCode());
 		text.Style = style;
 		return text;
-	}
-
-	[CompilerGenerated]
-	private static System.Windows.Point smethod_0(UnitPoint unitPoint_0)
-	{
-		return unitPoint_0.DrawingPoint;
 	}
 
 	[CompilerGenerated]

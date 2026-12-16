@@ -257,16 +257,6 @@ public static partial class TypeExtensions
 		streamWriter_0.WriteLine(string_0);
 	}
 
-	public static System.Windows.Media.Color ToMediaColor(this System.Drawing.Color color_0)
-	{
-		return System.Windows.Media.Color.FromArgb(color_0.A, color_0.R, color_0.G, color_0.B);
-	}
-
-	public static System.Drawing.Color ToDrawingColor(this System.Windows.Media.Color color_0)
-	{
-		return System.Drawing.Color.FromArgb(color_0.A, color_0.R, color_0.G, color_0.B);
-	}
-
 	public static bool IsNullOrEmpty(this StringBuilder stringBuilder_0)
 	{
 		if (stringBuilder_0 == null)

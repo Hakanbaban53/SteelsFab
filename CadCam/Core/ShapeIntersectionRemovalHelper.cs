@@ -1485,7 +1485,7 @@ public class ShapeIntersectionRemovalHelper
 				CloseShapeTool closeShapeTool3 = CloseShapeTool.CreateCloseShapeFromShapes(list);
 				closeShapeTool3.IsOuterShape = closeShapeTool_0.IsOuterShape;
 				closeShapeTool = closeShapeTool3;
-				closeShapeTool.CloseShapeGeometry = null;
+				closeShapeTool.InvalidateContourRegion();
 			}
 		}
 		if (LoopHelper.HasLoops(closeShapeTool_1))
@@ -1497,7 +1497,7 @@ public class ShapeIntersectionRemovalHelper
 				CloseShapeTool closeShapeTool4 = CloseShapeTool.CreateCloseShapeFromShapes(list2);
 				closeShapeTool4.IsOuterShape = closeShapeTool_0.IsOuterShape;
 				closeShapeTool2 = closeShapeTool4;
-				closeShapeTool2.CloseShapeGeometry = null;
+				closeShapeTool2.InvalidateContourRegion();
 			}
 		}
 		if (closeShapeTool_0.IsCircle)
@@ -2205,7 +2205,7 @@ public class ShapeIntersectionRemovalHelper
 				CloseShapeTool closeShapeTool3 = CloseShapeTool.CreateCloseShapeFromShapes(list);
 				closeShapeTool3.IsOuterShape = closeShapeTool_0.IsOuterShape;
 				closeShapeTool = closeShapeTool3;
-				closeShapeTool.CloseShapeGeometry = null;
+				closeShapeTool.InvalidateContourRegion();
 			}
 		}
 		if (LoopHelper.HasLoops(closeShapeTool_1))
@@ -2217,7 +2217,7 @@ public class ShapeIntersectionRemovalHelper
 				CloseShapeTool closeShapeTool4 = CloseShapeTool.CreateCloseShapeFromShapes(list2);
 				closeShapeTool4.IsOuterShape = closeShapeTool_0.IsOuterShape;
 				closeShapeTool2 = closeShapeTool4;
-				closeShapeTool2.CloseShapeGeometry = null;
+				closeShapeTool2.InvalidateContourRegion();
 			}
 		}
 		if (closeShapeTool_0.IsCircle)

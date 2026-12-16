@@ -490,7 +490,7 @@ public class LeadStrategyHelper
 						LeadHelper.RemoveLoop(loopDetails, closeShapeTool.CloseShapeParam.DrawingObjects);
 						LeadHelper.RemoveLoop(loopDetails, list_1);
 					}
-					closeShapeTool.CloseShapeGeometry = null;
+					closeShapeTool.InvalidateContourRegion();
 				}
 				num3 = closeShapeTool2.CloseShapeParam.DrawingObjects.IndexOf(value);
 				if (flag2 && loopDetails != null)
@@ -568,7 +568,7 @@ public class LeadStrategyHelper
 							LeadHelper.RemoveLoop(loopDetails2, closeShapeTool.CloseShapeParam.DrawingObjects);
 							LeadHelper.RemoveLoop(loopDetails2, list_1);
 						}
-						closeShapeTool.CloseShapeGeometry = null;
+						closeShapeTool.InvalidateContourRegion();
 					}
 					int num5 = closeShapeTool2.CloseShapeParam.DrawingObjects.IndexOf(drawObject2);
 					if (flag2 && loopDetails2 != null)
@@ -932,7 +932,7 @@ public class LeadStrategyHelper
 						if (leadPoint2 != null)
 						{
 							LeadHelper.smethod_105(ref leadPoint_1, leadPoint2);
-							leadPoint_1.CamShape.CloseShapesGeometry = null;
+							leadPoint_1.CamShape.InvalidateOverlayGeometry();
 							return true;
 						}
 					}
@@ -942,7 +942,7 @@ public class LeadStrategyHelper
 						if (leadPoint3 != null)
 						{
 							LeadHelper.smethod_105(ref leadPoint_1, leadPoint3);
-							leadPoint_1.CamShape.CloseShapesGeometry = null;
+							leadPoint_1.CamShape.InvalidateOverlayGeometry();
 							return true;
 						}
 					}
@@ -2246,7 +2246,7 @@ public class LeadStrategyHelper
 						if (leadPoint2 != null)
 						{
 							LeadHelper.smethod_105(ref leadPoint_1, leadPoint2);
-							leadPoint_1.CamShape.CloseShapesGeometry = null;
+							leadPoint_1.CamShape.InvalidateOverlayGeometry();
 							return true;
 						}
 					}
@@ -2256,7 +2256,7 @@ public class LeadStrategyHelper
 						if (leadPoint3 != null)
 						{
 							LeadHelper.smethod_105(ref leadPoint_1, leadPoint3);
-							leadPoint_1.CamShape.CloseShapesGeometry = null;
+							leadPoint_1.CamShape.InvalidateOverlayGeometry();
 							return true;
 						}
 					}
@@ -3320,7 +3320,7 @@ public class LeadStrategyHelper
 		LeadHelper.AddLoops(list_0, loopDetails_0, closeShapeTool_0.CloseShapeParam.DrawingObjects);
 		LeadHelper.AddLoops(list_0, loopDetails_0, closeShapeTool_1.CloseShapeParam.DrawingObjects);
 		LeadHelper.AddLoops(list_0, loopDetails_0, list_1);
-		closeShapeTool_1.CloseShapeGeometry = null;
+		closeShapeTool_1.InvalidateContourRegion();
 	}
 
 	public static bool GetOuterCloseShapeLeadPointForCuttingDirection(LeadPoint leadPoint_1, UpdateLeadPointInput updateLeadPointInput_0, ref bool bool_0, CommonEnums.LeadLocationStrategy leadLocationStrategy_0, bool bool_1, bool bool_2, double double_2, bool bool_3 = false)
@@ -4815,7 +4815,7 @@ public class LeadStrategyHelper
 				LeadHelper.AddLoops(list_2, loopDetails, closeShapeTool_1.CloseShapeParam.DrawingObjects);
 				LeadHelper.AddLoops(list_2, loopDetails, closeShapeTool_0.CloseShapeParam.DrawingObjects);
 				LeadHelper.AddLoops(list_2, loopDetails, list_0);
-				closeShapeTool_0.CloseShapeGeometry = null;
+				closeShapeTool_0.InvalidateContourRegion();
 			}
 			if (flag && loopDetails != null && !loopDetails.MeetPoint.EqualsInPrecision4(startPoint))
 			{
@@ -4900,7 +4900,7 @@ public class LeadStrategyHelper
 				LeadHelper.AddLoops(list_4, loopDetails, closeShapeTool_1.CloseShapeParam.DrawingObjects);
 				LeadHelper.AddLoops(list_4, loopDetails, closeShapeTool_0.CloseShapeParam.DrawingObjects);
 				LeadHelper.AddLoops(list_4, loopDetails, list_0);
-				closeShapeTool_0.CloseShapeGeometry = null;
+				closeShapeTool_0.InvalidateContourRegion();
 			}
 			if (flag3 && loopDetails != null && !loopDetails.MeetPoint.EqualsInPrecision4(startPoint))
 			{
@@ -5089,7 +5089,7 @@ public class LeadStrategyHelper
 				LeadHelper.AddLoops(list_2, loopDetails, closeShapeTool_1.CloseShapeParam.DrawingObjects);
 				LeadHelper.AddLoops(list_2, loopDetails, closeShapeTool_0.CloseShapeParam.DrawingObjects);
 				LeadHelper.AddLoops(list_2, loopDetails, list_0);
-				closeShapeTool_0.CloseShapeGeometry = null;
+				closeShapeTool_0.InvalidateContourRegion();
 			}
 			if (flag && loopDetails != null && !loopDetails.MeetPoint.EqualsInPrecision4(startPoint))
 			{
@@ -5160,7 +5160,7 @@ public class LeadStrategyHelper
 			LeadHelper.RemoveLoop(loopDetails2, closeShapeTool2.CloseShapeParam.DrawingObjects);
 			LeadHelper.RemoveLoop(loopDetails2, closeShapeTool.CloseShapeParam.DrawingObjects);
 			LeadHelper.RemoveLoop(loopDetails2, list_1);
-			closeShapeTool.CloseShapeGeometry = null;
+			closeShapeTool.InvalidateContourRegion();
 			unitPoint_0 = loopDetails2.MeetPoint;
 			int_0 = ShapeHelper.smethod_85(list_1, unitPoint_0);
 			if (int_0 == -1)
@@ -5170,7 +5170,7 @@ public class LeadStrategyHelper
 				LeadHelper.AddLoop(loopDetails2, closeShapeTool2.CloseShapeParam.DrawingObjects);
 				LeadHelper.AddLoop(loopDetails2, closeShapeTool.CloseShapeParam.DrawingObjects);
 				LeadHelper.AddLoop(loopDetails2, list_1);
-				closeShapeTool.CloseShapeGeometry = null;
+				closeShapeTool.InvalidateContourRegion();
 				bool_2 = false;
 				if (list_1[int_0].OperationMode.Mode == CommonEnums.eOperationMode.Loop)
 				{

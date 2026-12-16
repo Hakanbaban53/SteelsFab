@@ -532,7 +532,7 @@ public class LoopHelper
 				ShapeHelper.ConvertCurveToArc(closedShapeOuterLayer.BottomBevelCloseShape.CloseShapeParam.DrawingObjects, bool_0: true);
 			}
 			wpfcommonCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(camshapeTool_0.UniqueID, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
-			camshapeTool_0.CloseShapesGeometry = null;
+			camshapeTool_0.InvalidateOverlayGeometry();
 		}
 	}
 

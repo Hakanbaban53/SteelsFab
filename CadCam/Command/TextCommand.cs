@@ -167,7 +167,7 @@ public class TextCommand : BaseCommand
 					CurrentCanvas.DataModel.AddObjectToSelectedList(CurrentCanvas.NewDrawingObject);
 					TextToVectorCommand textToVectorCommand = new TextToVectorCommand();
 					textToVectorCommand.SkewAngle = textToolInputData.SkewAngle;
-					textToVectorCommand.TextSize = new System.Windows.Size(textToolInputData.TextWidth, textToolInputData.FontSize);
+					textToVectorCommand.TextSize = new Avalonia.Size(textToolInputData.TextWidth, textToolInputData.FontSize);
 					CurrentCanvas.SetCommand(textToVectorCommand);
 					textToVectorCommand.Execute();
 					ShowCommandStatus(CommandEnums.CommandStatusExtended.None);

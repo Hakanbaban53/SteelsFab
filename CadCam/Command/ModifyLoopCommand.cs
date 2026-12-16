@@ -365,7 +365,7 @@ public class ModifyLoopCommand : BaseCommand
 		}
 		if (flag && TargetCamShape != null)
 		{
-			TargetCamShape.CloseShapesGeometry = null;
+			TargetCamShape.InvalidateOverlayGeometry();
 			TargetCamShape.SetDirtyFlagOn();
 		}
 	}
@@ -487,8 +487,8 @@ public class ModifyLoopCommand : BaseCommand
 			{
 				wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(TargetCamShape.UniqueID, TargetCamShape.CAMShapeParam.ClosedShapeOuterLayer.Id, OldTopBevelCloseShape, OldBottomBevelCloseShape, OldSideDrawingObjects, (FoundLeadPoint != null) ? FoundLeadPoint.LeadPoint : null));
 			}
-			TargetCamShape.CloseShapesGeometry = null;
-			TargetCamShape.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeGeometry = null;
+			TargetCamShape.InvalidateOverlayGeometry();
+			TargetCamShape.CAMShapeParam.ClosedShapeOuterLayer.InvalidateContourRegion();
 			TargetCamShape.CAMShapeParam.ClosedShapeOuterLayer.ForceUpdate();
 			TargetCamShape.UpdateMeasurementsAndLocation();
 		}
@@ -521,7 +521,7 @@ public class ModifyLoopCommand : BaseCommand
 			{
 				TargetCamShape.CAMShapeParam.ClosedShapeOuterLayer.SetBottomBevelCloseShape(OldBottomBevelCloseShape);
 			}
-			TargetCamShape.CloseShapesGeometry = null;
+			TargetCamShape.InvalidateOverlayGeometry();
 		}
 	}
 

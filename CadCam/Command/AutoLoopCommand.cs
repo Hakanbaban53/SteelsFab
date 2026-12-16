@@ -170,7 +170,7 @@ public class AutoLoopCommand : BaseCommand
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(camshapeTool_0.UniqueID, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
 		}
 		camshapeTool_0.UpdateMeasurementsAndLocation();
-		camshapeTool_0.CloseShapesGeometry = null;
+		camshapeTool_0.InvalidateOverlayGeometry();
 		if (!flag && !flag2 && !flag3)
 		{
 			return false;
@@ -401,7 +401,7 @@ public class AutoLoopCommand : BaseCommand
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(camshapeTool_0.UniqueID, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
 		}
 		camshapeTool_0.UpdateMeasurementsAndLocation();
-		camshapeTool_0.CloseShapesGeometry = null;
+		camshapeTool_0.InvalidateOverlayGeometry();
 		if (!flag5 && !flag6 && !flag7)
 		{
 			return false;

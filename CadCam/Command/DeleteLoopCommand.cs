@@ -171,7 +171,7 @@ public class DeleteLoopCommand : BaseCommand
 				{
 					wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(cAMShapeTool_.UniqueID, cAMShapeTool_.CAMShapeParam.ClosedShapeOuterLayer.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
 				}
-				cAMShapeTool_.CloseShapesGeometry = null;
+				cAMShapeTool_.InvalidateOverlayGeometry();
 			}
 			wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 			wPFCamCanvas.DoInvalidate();
@@ -286,7 +286,7 @@ public class DeleteLoopCommand : BaseCommand
 					{
 						wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(cAMShapeTool_.UniqueID, cAMShapeTool_.CAMShapeParam.ClosedShapeOuterLayer.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects, leadPointBasedOnLeadDrawingObjects.LeadPoint));
 					}
-					cAMShapeTool_.CloseShapesGeometry = null;
+					cAMShapeTool_.InvalidateOverlayGeometry();
 				}
 				if (flag3)
 				{

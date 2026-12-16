@@ -218,7 +218,7 @@ public class BevelOffset
 			}
 			return false;
 		}
-		camshapeTool_0.CloseShapesGeometry = null;
+		camshapeTool_0.InvalidateOverlayGeometry();
 		return true;
 	}
 

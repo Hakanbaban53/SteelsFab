@@ -4,7 +4,6 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows.Media;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;
@@ -598,20 +597,6 @@ public class SheetHelper
 		sheetInfo_.FileName = empty;
 		SaveSheet(sheetInfo_);
 		return empty;
-	}
-
-	public static RotateTransform GetRotateTransformForSheetPosition(CommonEnums.SheetPosition sheetPosition_0)
-	{
-		RotateTransform rotateTransform = new RotateTransform();
-		if (sheetPosition_0 == CommonEnums.SheetPosition.Type2)
-		{
-			rotateTransform.Angle = -90.0;
-		}
-		else
-		{
-			rotateTransform.Angle = 0.0;
-		}
-		return rotateTransform;
 	}
 
 	[CompilerGenerated]

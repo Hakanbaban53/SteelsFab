@@ -254,7 +254,7 @@ public class MicroJointCommand : BaseCommand
 			double microJointLength = icanvas_0.ConfigurationSettings.MicroJointLength;
 			if (method_2(icanvas_0, @class.CAMShapeTool_0, closeShapeTool, unitPoint_1, microJointLength))
 			{
-				closeShapeTool.CloseShapeGeometry = null;
+				closeShapeTool.InvalidateContourRegion();
 				@class.CAMShapeTool_0.ShapeParam.SetDirty(isDirty: true);
 				CurrentCanvas.DoInvalidate();
 			}
@@ -290,7 +290,7 @@ public class MicroJointCommand : BaseCommand
 		}
 		if (method_2(icanvas_0, cAMShapeTool_, cAMShapeTool_.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_1, microJointLength))
 		{
-			cAMShapeTool_.CloseShapesGeometry = null;
+			cAMShapeTool_.InvalidateOverlayGeometry();
 			CurrentCanvas.DoInvalidate();
 			return;
 		}
@@ -364,7 +364,7 @@ public class MicroJointCommand : BaseCommand
 			CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(iundoRedoBase_);
 			item3.CloseShapeTool_0.LineCurvesLight.Clear();
 			item3.CloseShapeTool_0.LineCurves.Clear();
-			item3.CloseShapeTool_0.CloseShapeGeometry = null;
+			item3.CloseShapeTool_0.InvalidateContourRegion();
 		}
 		CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 		return true;

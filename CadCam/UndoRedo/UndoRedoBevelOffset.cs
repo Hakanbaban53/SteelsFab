@@ -105,7 +105,7 @@ public class UndoRedoBevelOffset : IUndoRedoBase
 			closeShapeTool.ForceUpdate();
 			closeShapeTool.IsTopBevelDirty = true;
 			closeShapeTool.IsBottomBevelDirty = true;
-			cAMShapeTool.CloseShapesGeometry = null;
+			cAMShapeTool.InvalidateOverlayGeometry();
 			return true;
 		}
 		return false;
@@ -126,7 +126,7 @@ public class UndoRedoBevelOffset : IUndoRedoBase
 			closeShapeTool.ForceUpdate();
 			closeShapeTool.IsTopBevelDirty = true;
 			closeShapeTool.IsBottomBevelDirty = true;
-			cAMShapeTool.CloseShapesGeometry = null;
+			cAMShapeTool.InvalidateOverlayGeometry();
 			return true;
 		}
 		return false;

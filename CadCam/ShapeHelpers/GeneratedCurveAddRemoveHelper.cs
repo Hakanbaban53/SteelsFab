@@ -176,7 +176,7 @@ public class GeneratedCurveAddRemoveHelper
 	public static void AddGeneratedCurves(CAMShapeTool camshapeTool_0, double double_1)
 	{
 		AddGeneratedCurves(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, double_1);
-		camshapeTool_0.CloseShapesGeometry = null;
+		camshapeTool_0.InvalidateOverlayGeometry();
 	}
 
 	public static void AddGeneratedCurves(CloseShapeTool closeShapeTool_0, double double_1)
@@ -537,14 +537,14 @@ public class GeneratedCurveAddRemoveHelper
 	public static void RemoveGeneratedCurves(CAMShapeTool camshapeTool_0)
 	{
 		RemoveGeneratedCurves(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer);
-		camshapeTool_0.CloseShapesGeometry = null;
+		camshapeTool_0.InvalidateOverlayGeometry();
 	}
 
 	public static void RemoveGeneratedCurves(CloseShapeTool closeShapeTool_0)
 	{
 		if (closeShapeTool_0 != null && smethod_0(closeShapeTool_0.CloseShapeParam.DrawingObjects))
 		{
-			closeShapeTool_0.CloseShapeGeometry = null;
+			closeShapeTool_0.InvalidateContourRegion();
 		}
 	}
 
@@ -575,7 +575,7 @@ public class GeneratedCurveAddRemoveHelper
 				{
 					list_0.Remove(idrawObject_0);
 				});
-				closeShapeTool_0.CloseShapeGeometry = null;
+				closeShapeTool_0.InvalidateContourRegion();
 			}
 		}
 	}
@@ -984,7 +984,7 @@ public class GeneratedCurveAddRemoveHelper
 		}
 		if (smethod_1(closeShapeTool_0.CloseShapeParam.DrawingObjects, func_2))
 		{
-			closeShapeTool_0.CloseShapeGeometry = null;
+			closeShapeTool_0.InvalidateContourRegion();
 		}
 		if (bool_0)
 		{
@@ -1012,7 +1012,7 @@ public class GeneratedCurveAddRemoveHelper
 		}
 		if (smethod_1(closeShapeTool_0.CloseShapeParam.DrawingObjects))
 		{
-			closeShapeTool_0.CloseShapeGeometry = null;
+			closeShapeTool_0.InvalidateContourRegion();
 		}
 		if (bool_0)
 		{
@@ -1047,7 +1047,7 @@ public class GeneratedCurveAddRemoveHelper
 				{
 					list_0.Remove(idrawObject_0);
 				});
-				closeShapeTool_0.CloseShapeGeometry = null;
+				closeShapeTool_0.InvalidateContourRegion();
 			}
 		}
 	}
@@ -1183,7 +1183,7 @@ public class GeneratedCurveAddRemoveHelper
 				{
 					list_0.Remove(idrawObject_0);
 				});
-				closeShapeTool_0.CloseShapeGeometry = null;
+				closeShapeTool_0.InvalidateContourRegion();
 			}
 		}
 	}
