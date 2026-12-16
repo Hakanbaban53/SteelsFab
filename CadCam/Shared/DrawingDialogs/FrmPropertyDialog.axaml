@@ -6,7 +6,7 @@
         WindowStartupLocation="CenterScreen" UseLayoutRounding="True"
         Opened="Window_Loaded" KeyDown="Window_KeyDown" PointerPressed="Window_PointerPressed">
   <Window.Styles>
-    <StyleInclude Source="/DrawingDialogs/DrawingInputControls/styles/DrawingInputControlStyle.axaml" />
+    <StyleInclude Source="/Shared/DrawingDialogs/DrawingInputControls/DrawingInputControlStyle.axaml" />
   </Window.Styles>
   <Grid Name="gridContainer" Margin="0" Background="Transparent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
 </Window>

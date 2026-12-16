@@ -48,7 +48,7 @@
     <AvaloniaResource Include="../Assets/Icons/Interface/radiusslot.png" Link="Assets/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Interface/pipecontainer.png;../Assets/Icons/Interface/pipecuttingdirection.png;../Assets/Icons/Interface/pipemargincontainer.png" Link="Assets/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Interface/flagicons/*.svg" Link="CommandIcons/CurrencyFlags/%(Filename)%(Extension)" />
-    <AvaloniaResource Include="fonts/stencil.ttf" />
+    <AvaloniaResource Include="Shared/Fonts/stencil.ttf" Link="fonts/stencil.ttf" />
     <AvaloniaResource Include="../Assets/Icons/Vector/preview-gap-error.svg;../Assets/Icons/Vector/preview-intersection-error.svg;../Assets/Icons/Vector/preview-overlap-error.svg;../Assets/Icons/Vector/preview-outer-contour-error.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Interface/*applyforthispartonly*.jpg;../Assets/Icons/Interface/*applytosamepositionparts*.jpg;../Assets/Icons/Interface/*applytoallidenticalparts*.jpg" Link="Assets/%(Filename)%(Extension)" />
     <ProjectReference Include="..\Printing\SteelsCAM.Printing.csproj" />

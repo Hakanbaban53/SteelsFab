@@ -4,7 +4,7 @@
                          xmlns:cursor="using:SteelsCAM.CadCam.DrawingDialogs"
                          x:Class="SteelsCAM.CadCam.Rendering.CadCanvasControl">
   <local:DrawingCanvasControl.Styles>
-    <StyleInclude Source="avares://SteelsCAM.CadCam/DrawingDialogs/DrawingInputControls/styles/DrawingInputControlStyle.axaml" />
+    <StyleInclude Source="avares://SteelsCAM.CadCam/Shared/DrawingDialogs/DrawingInputControls/DrawingInputControlStyle.axaml" />
   </local:DrawingCanvasControl.Styles>
   <Grid>
     <Decorator Name="host" />

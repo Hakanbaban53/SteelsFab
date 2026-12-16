@@ -8,7 +8,7 @@
     CanResize="False" CanMinimize="False" SizeToContent="WidthAndHeight" UseLayoutRounding="True"
     ShowInTaskbar="False" WindowStartupLocation="CenterOwner" Icon="/Assets/app.ico">
   <Window.Styles>
-    <StyleInclude Source="/DrawingDialogs/DrawingInputControls/styles/DrawingInputControlStyle.axaml" />
+    <StyleInclude Source="/Shared/DrawingDialogs/DrawingInputControls/DrawingInputControlStyle.axaml" />
   </Window.Styles>
   <Grid Background="{DynamicResource ThemeSurface}">
     <Border Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">

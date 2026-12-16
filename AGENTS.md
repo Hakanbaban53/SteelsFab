@@ -5,6 +5,7 @@
 Steel's CAM is a desktop application for CAD drawing, CAM nesting and toolpaths, pipe developments, and cut simulation. Build the projects in this repository with the SDK in `global.json`.
 
 - `Desktop/` owns the application entry point and main workspace. `CadCam/`, `Pipe/`, `Printing/`, and `Simulator/` own their respective features.
+- Within `CadCam/`, put drawing and editing tools in `CAD/`. Put nesting, toolpaths, and machining tools in `CAM/`. Keep shared geometry, rendering, drawing formats, and undo/redo in `Shared/`.
 - `Data/` owns material data and profile persistence. `Localization/` owns the shared strings. `Assets/` owns shared branding, command icons, and visual resources.
 
 ## Code and UI
