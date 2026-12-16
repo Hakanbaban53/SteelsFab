@@ -5,7 +5,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using AvImaging = Avalonia.Media.Imaging;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Data.Model;
 using SteelsCAM.Data.Storage;
