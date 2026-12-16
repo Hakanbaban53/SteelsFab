@@ -1344,40 +1344,6 @@ public class ConnectPartCommandHelper
 		return true;
 	}
 
-	public static bool IsShapeSelfIntersecting(LineTool lineTool_0, LineTool lineTool_1, List<IDrawObject> list_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, CamCanvas wpfcamCanvas_0)
-	{
-		return false;
-	}
-
-	public static bool IsAnyObjectIntersectingWith(LineTool lineTool_0, LineTool lineTool_1, List<IDrawObject> list_0)
-	{
-		if (!IsLineIntersectingWithShape(lineTool_0, list_0))
-		{
-			return IsLineIntersectingWithShape(lineTool_1, list_0);
-		}
-		return true;
-	}
-
-	public static bool IsAnyObjectIntersectingWith(LineTool lineTool_0, LineTool lineTool_1, IDrawObject idrawObject_0, IDrawObject idrawObject_1)
-	{
-		LightLineParameter linePara = new LightLineParameter(lineTool_0.LineParam);
-		LightLineParameter linePara2 = new LightLineParameter(lineTool_1.LineParam);
-		bool result;
-		if (result = CheckIntersectionForObjectWithLine(linePara, idrawObject_0.ShapeParam))
-		{
-			if (idrawObject_1 != null)
-			{
-				if (CheckIntersectionForObjectWithLine(linePara2, idrawObject_1.ShapeParam))
-				{
-					return true;
-				}
-				return false;
-			}
-			return result;
-		}
-		return false;
-	}
-
 	public static bool CheckIntersectionForObjectWithLine(LightLineParameter linePara, IShapeParameter shapeParam)
 	{
 		CollisionStatus collisionStatus = new CollisionStatus();

@@ -198,26 +198,6 @@ public class ShapesMatrixEntry
 		CommonCutType = commonCutType_1;
 	}
 
-	public IEnumerable<IDrawObject> GetDrawObjs()
-	{
-		if (IntesectedEdgesIds != null)
-		{
-			using (List<string>.Enumerator enumerator = IntesectedEdgesIds.GetEnumerator())
-			{
-				while (enumerator.MoveNext())
-				{
-					Func<IDrawObject, bool> func = null;
-					string string_0 = enumerator.Current;
-					List<IDrawObject> drawingObjects = AssociatedCloseShape.CloseShapeParam.DrawingObjects;
-					func = (IDrawObject idrawObject_0) => idrawObject_0.Id.Equals(string_0);
-					Enumerable.Count(drawingObjects, func);
-				}
-			}
-			return AssociatedCloseShape.CloseShapeParam.DrawingObjects.Where((IDrawObject idrawObject_0) => !IntesectedEdgesIds.Contains(idrawObject_0.Id));
-		}
-		return AssociatedCloseShape.CloseShapeParam.DrawingObjects;
-	}
-
 	public void AddCommonDrawObjId(string string_1)
 	{
 		int num = AllEdges.FindIndex((Edge edge_0) => edge_0.DrawObject.Id.Equals(string_1));

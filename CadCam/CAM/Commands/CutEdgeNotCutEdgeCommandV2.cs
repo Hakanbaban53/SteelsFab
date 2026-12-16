@@ -176,11 +176,6 @@ public class CutEdgeNotCutEdgeCommandV2 : BaseCommand
 		return _IsCutEdgeMode;
 	}
 
-	public void SetSelectionMode(CommonEnums.SelectionMode selectionMode_1)
-	{
-		_SelectionMode = selectionMode_1;
-	}
-
 	public CommonEnums.SelectionMode GetSelectionMode()
 	{
 		return _SelectionMode;
