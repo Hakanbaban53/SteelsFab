@@ -3799,7 +3799,7 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
     <value>MÉGSEM</value>
   </data>
   <data name="Wpf.frminputdialogv2.MouseInput" xml:space="preserve">
-    <value>Adatbevitel Egérrel</value>
+    <value>Számbillentyűzet</value>
   </data>
   <data name="Wpf.frminputdialogv2.Ok" xml:space="preserve">
     <value>Rendben</value>

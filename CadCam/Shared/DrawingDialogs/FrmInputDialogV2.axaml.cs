@@ -10,7 +10,6 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.Layout;
 using SteelsCAM.CadCam.Controls.NumericTextBox;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
 
@@ -20,6 +19,7 @@ public partial class FrmInputDialogV2 : Window
 {
 	private readonly List<Field> fields = new();
 	private readonly List<Expander> groups = new();
+	private TextBox lastEditor;
 
 	public object SelectedObject { get; }
 	internal bool Accepted { get; private set; }
@@ -39,7 +39,7 @@ public partial class FrmInputDialogV2 : Window
 		}
 		if (inputParameter != null)
 			InitializeInputParameters(inputParameter, showSheetHeading);
-		grdRight.MinWidth = showMouseInput || pnlRight.Children.Count != 0 ? 173 : 0;
+		pnlRight.IsVisible = pnlRight.Children.Count != 0;
 	}
 
 	private void InitializeInputParameters(object inputParameter, bool showSheetHeading)
@@ -78,18 +78,18 @@ public partial class FrmInputDialogV2 : Window
 				Header = category.Key,
 				Content = border,
 				IsExpanded = groups.Count == 0,
-				HorizontalAlignment = HorizontalAlignment.Stretch
+				Classes = { "input-group" }
 			};
 			group.Expanded += method_7;
 			groups.Add(group);
-			pnlRight.Children.Add(group);
+			pnlMain.Children.Add(group);
 		}
 	}
 
 	private void AddField(Panel panel, PropertyInfo property)
 	{
 		string label = FrmInputDialogV2Helper.GetMemberLabel(property);
-		panel.Children.Add(new TextBlock { Text = label, Height = 15, Classes = { "input-label" } });
+		panel.Children.Add(new TextBlock { Text = label, Classes = { "input-label" } });
 		TextBox editor = property.PropertyType == typeof(double) || property.PropertyType == typeof(int)
 			? new DrawingNumericTextBox
 			{
@@ -108,7 +108,11 @@ public partial class FrmInputDialogV2 : Window
 		var field = new Field(property, editor);
 		fields.Add(field);
 		RefreshField(field);
-		editor.GotFocus += (_, _) => editor.SelectAll();
+		editor.GotFocus += (_, _) =>
+		{
+			lastEditor = editor;
+			editor.SelectAll();
+		};
 		editor.TextChanged += (_, _) => DialogHelper.ClearInvalidNumber(editor);
 		editor.LostFocus += (_, _) => Commit(field);
 		panel.Children.Add(editor);
@@ -202,6 +206,13 @@ public partial class FrmInputDialogV2 : Window
 				ShowInvalidField(field);
 			return;
 		}
+		if (SelectedObject is ScaleInputParam scale)
+		{
+			var dimensionEditor = fields.Find(field => field.Property.Name == nameof(ScaleInputParam.DesiredScalingFactor))?.Editor;
+			if (groups.Exists(group => group.IsExpanded &&
+				group.Content is Border { Child: StackPanel panel } && panel.Children.Contains(dimensionEditor)))
+				scale.UpdateScaleFromDimensions();
+		}
 		Accept();
 	}
 
@@ -225,14 +236,20 @@ public partial class FrmInputDialogV2 : Window
 	{
 		if (sender is not Button { Content: string key })
 			return;
+		var editor = FocusManager?.GetFocusedElement() as TextBox;
+		editor ??= lastEditor is { IsEffectivelyVisible: true }
+			? lastEditor
+			: fields.Find(field => field.Editor.IsEffectivelyVisible)?.Editor;
+		if (editor == null)
+			return;
+		if (!editor.IsFocused)
+			editor.Focus();
 		if (key == "Tab")
 		{
 			FocusManager?.TryMoveFocus(NavigationDirection.Next);
 			return;
 		}
-		if (FocusManager?.GetFocusedElement() is not TextBox editor)
-			return;
-		if (key is "Del" or "BackSpace")
+		if (key is "Del" or "Backspace")
 		{
 			if (editor.SelectionStart == editor.SelectionEnd)
 			{

@@ -3851,7 +3851,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Anuluj</value>
   </data>
   <data name="Wpf.frminputdialogv2.MouseInput" xml:space="preserve">
-    <value>Wprowadzanie Myszą</value>
+    <value>Klawiatura numeryczna</value>
   </data>
   <data name="Wpf.frminputdialogv2.Ok" xml:space="preserve">
     <value>Zatwierdź</value>

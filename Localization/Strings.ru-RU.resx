@@ -3858,7 +3858,7 @@
     <value>Отмена</value>
   </data>
   <data name="Wpf.frminputdialogv2.MouseInput" xml:space="preserve">
-    <value>Ввод мышью</value>
+    <value>Цифровая клавиатура</value>
   </data>
   <data name="Wpf.frminputdialogv2.Ok" xml:space="preserve">
     <value>ОК</value>

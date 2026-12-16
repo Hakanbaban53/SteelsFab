@@ -3559,7 +3559,7 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
     <value>Cancelar</value>
   </data>
   <data name="Wpf.frminputdialogv2.MouseInput" xml:space="preserve">
-    <value>Input Ratón</value>
+    <value>Teclado numérico</value>
   </data>
   <data name="Wpf.frminputdialogv2.Ok" xml:space="preserve">
     <value>Bueno</value>

@@ -4972,7 +4972,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Cancel</value>
   </data>
   <data name="Wpf.frminputdialogv2.MouseInput" xml:space="preserve">
-    <value>Mouse Input</value>
+    <value>Numeric Keypad</value>
   </data>
   <data name="Wpf.frminputdialogv2.Ok" xml:space="preserve">
     <value>OK</value>

@@ -3803,7 +3803,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>İptal</value>
   </data>
   <data name="Wpf.frminputdialogv2.MouseInput" xml:space="preserve">
-    <value>Fare Giriş</value>
+    <value>Sayısal Tuş Takımı</value>
   </data>
   <data name="Wpf.frminputdialogv2.Ok" xml:space="preserve">
     <value>Tamam</value>

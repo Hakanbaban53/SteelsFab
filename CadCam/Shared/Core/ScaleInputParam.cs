@@ -43,7 +43,7 @@ public class ScaleInputParam
 		set
 		{
 			_currentScalingFactor = value;
-			method_0();
+			UpdateScaleFromDimensions();
 		}
 	}
 
@@ -59,7 +59,7 @@ public class ScaleInputParam
 		set
 		{
 			_desiredScalingFactor = value;
-			method_0();
+			UpdateScaleFromDimensions();
 		}
 	}
 
@@ -70,7 +70,7 @@ public class ScaleInputParam
 		_desiredScalingFactor = 1.0;
 	}
 
-	private void method_0()
+	internal void UpdateScaleFromDimensions()
 	{
 		if (_currentScalingFactor != 0.0 && _desiredScalingFactor != 0.0)
 		{
