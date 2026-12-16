@@ -65,6 +65,16 @@
       <DropShadowEffect Color="#071626" BlurRadius="8" OffsetX="2" OffsetY="4" Opacity=".38" />
     </Setter>
   </Style>
+  <Style Selector="Path.fitted-tube">
+    <Setter Property="Stroke" Value="{DynamicResource DiagramOpeningOutline}" />
+    <Setter Property="StrokeThickness" Value=".85" />
+  </Style>
+  <Style Selector="Path.contact-shadow">
+    <Setter Property="Stroke" Value="{DynamicResource DiagramShadow}" />
+    <Setter Property="StrokeThickness" Value="5" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+    <Setter Property="Opacity" Value=".25" />
+  </Style>
   <Style Selector="Path.plate">
     <Setter Property="Fill" Value="{DynamicResource DiagramPlate}" />
     <Setter Property="Stroke" Value="{DynamicResource DiagramOutline}" />

@@ -1,8 +1,8 @@
 <Viewbox xmlns="https://github.com/avaloniaui" xmlns:pipe="using:SteelsCAM.Pipe" Stretch="Uniform">
   <Canvas Width="380" Height="250">
     <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="0" ShadingStart="156,95" ShadingEnd="224,95" Data="M 156,56 L 224,56 L 224,118 L 190,142 L 156,118 Z" />
-    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="2" ShadingStart="259,150" ShadingEnd="219,201" Data="M 190,142 L 224,118 L 287,179 L 240,225 L 190,175 Z" />
-    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="1" ShadingStart="120,150" ShadingEnd="162,201" Data="M 156,118 L 190,142 L 190,175 L 140,225 L 93,179 Z" />
+    <pipe:PipeDiagramTube Classes="body fitted-tube" MaterialIndex="2" ShadingStart="259,150" ShadingEnd="219,201" Data="M 190,142 L 224,118 L 287,179 L 240,225 L 190,175 Z" />
+    <pipe:PipeDiagramTube Classes="body fitted-tube" MaterialIndex="1" ShadingStart="120,150" ShadingEnd="162,201" Data="M 156,118 L 190,142 L 190,175 L 140,225 L 93,179 Z" />
     <Path Classes="joint" Data="M 157,119 L 190,142 L 223,119 M 190,142 L 190,174" />
     <Path Classes="edge-light" Data="M 160,124 L 187,143 M 193,143 L 220,124 M 192,147 L 192,172" />
     <ContentControl Classes="pipe-opening" Canvas.Left="156" Canvas.Top="48" Width="68" Height="16" />

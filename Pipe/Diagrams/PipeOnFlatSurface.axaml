@@ -5,7 +5,7 @@
     <Path Classes="edge-light" Data="M 68,187 L 117,212 L 320,155" />
     <Path Classes="cutout" Data="M 114,188 C 100,172 230,130 255,149 C 260,169 150,206 114,188 Z" />
     <Path Classes="edge-light" Data="M 115,189 C 147,205 257,170 255,151" />
-    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="1" ShadingStart="117,112" ShadingEnd="252,112" Data="M 117,62 L 252,62 L 252,151 C 252,169 151,203 117,189 Z" />
+    <pipe:PipeDiagramTube Classes="body fitted-tube" MaterialIndex="1" ShadingStart="117,112" ShadingEnd="252,112" Data="M 117,62 L 252,62 L 252,151 C 252,169 151,203 117,189 Z" />
     <Path Classes="joint" Data="M 118,189 C 151,203 250,169 252,152" />
     <ContentControl Classes="pipe-opening" Canvas.Left="117" Canvas.Top="52" Width="135" Height="20" />
     <Path Classes="centerline" Data="M 189,73 L 189,168" />

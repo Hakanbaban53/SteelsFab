@@ -3,11 +3,11 @@
     <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="0" ShadingStart="185,123" ShadingEnd="185,188" Data="M 97,123 L 286,123 Q 299,155 286,188 L 97,188 Q 83,155 97,123 Z" />
     <ContentControl Classes="pipe-opening left" Canvas.Left="91" Canvas.Top="123" Width="15" Height="65" />
     <Path Classes="centerline" Data="M 100,155 L 284,155" />
-    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="1" ShadingStart="145,95" ShadingEnd="197,74" Data="M 123,58 L 172,40 L 209,122 Q 197,149 170,143 Z" />
+    <Path Classes="contact-shadow" Data="M 153,125 C 162,139 177,150 190,147 C 200,145 206,135 210,125" />
+    <pipe:PipeDiagramTube Classes="body fitted-tube" MaterialIndex="1" ShadingStart="145,95" ShadingEnd="197,74" Data="M 123,58 L 172,40 L 210,123 C 206,133 200,143 190,145 C 177,148 162,137 153,123 Z" />
     <ContentControl Classes="pipe-opening" Canvas.Left="121.5" Canvas.Top="40" Width="52" Height="18" RenderTransform="rotate(-20deg)" RenderTransformOrigin="50%,50%" />
-    <Path Classes="joint" Data="M 170,143 Q 197,149 209,122" />
-    <Path Classes="edge-light" Data="M 172,141 Q 196,144 206,122" />
-    <Path Classes="centerline" Data="M 147,49 L 193,133" />
+    <Path Classes="joint" Data="M 153,123 C 162,137 177,148 190,145 C 200,143 206,133 210,123" />
+    <Path Classes="centerline" Data="M 147,49 L 196,155" />
     <Path Classes="centerline" Data="M 190,155 L 190,216" />
     <Path Classes="dimension" Data="M 118,42 L 167,24" />
     <Path Classes="arrow" Data="M 118,42 L 125.6,42.3 L 123.6,36.9 Z" />

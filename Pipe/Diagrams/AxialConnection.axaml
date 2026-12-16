@@ -3,13 +3,13 @@
     <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="0" ShadingStart="187,149" ShadingEnd="187,190" Data="M 52,149 L 325,149 L 325,190 L 52,190 Z" />
     <ContentControl Classes="pipe-opening left" Canvas.Left="44" Canvas.Top="149" Width="16" Height="41" />
     <Path Classes="centerline" Data="M 60,169 L 324,169" />
-    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="1" ShadingStart="235,113" ShadingEnd="250,138" Data="M 189,141.4 L 287.8,84.4 L 302.2,109.6 L 207,165 Q 201,171 189,155 Z" />
-    <Path Classes="joint" Data="M 207,165 Q 201,171 189,155" />
-    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="3" ShadingStart="132,99" ShadingEnd="113,122" Data="M 171,160 L 85,91.4 L 103,68.6 L 191,141 Q 189,157 171,160 Z" />
-    <Path Classes="joint" Data="M 171,160 Q 189,157 191,141" />
-    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="2" ShadingStart="176.5,96" ShadingEnd="205.5,96" Data="M 176.5,154 L 176.5,58 L 205.5,58 L 205.5,154 Q 205.5,164 191,167 Q 176.5,164 176.5,154 Z" />
-    <Path Classes="joint" Data="M 177,155 Q 177,164 191,167 Q 205,164 205,155" />
-    <Path Classes="edge-light" Data="M 180,156 Q 181,162 191,164 Q 201,162 202,156" />
+    <Path Classes="contact-shadow" Data="M 161,151 C 171,161 179,163 186,158 M 197,159 C 206,164 214,160 227,151 M 175.5,151 C 179,162 185,165 191,165 C 197,165 203,162 206.5,151" />
+    <pipe:PipeDiagramTube Classes="body fitted-tube" MaterialIndex="1" ShadingStart="235,113" ShadingEnd="250,138" Data="M 180,146.5 L 287.8,84.4 L 302.2,109.6 L 227,149 C 214,158 206,162 197,157 Z" />
+    <Path Classes="joint" Data="M 197,157 C 206,162 214,158 227,149" />
+    <pipe:PipeDiagramTube Classes="body fitted-tube" MaterialIndex="3" ShadingStart="132,99" ShadingEnd="113,122" Data="M 161,149 L 85,91.4 L 103,68.6 L 199,147 L 186,156 C 179,161 171,159 161,149 Z" />
+    <Path Classes="joint" Data="M 161,149 C 171,159 179,161 186,156" />
+    <pipe:PipeDiagramTube Classes="body fitted-tube" MaterialIndex="2" ShadingStart="176.5,96" ShadingEnd="205.5,96" Data="M 176.5,58 H 205.5 V 149 C 202,160 197,163 191,163 C 185,163 180,160 176.5,149 Z" />
+    <Path Classes="joint" Data="M 176.5,149 C 180,160 185,163 191,163 C 197,163 202,160 205.5,149" />
     <ContentControl Classes="pipe-opening" Canvas.Left="280.5" Canvas.Top="90.5" Width="29" Height="13" RenderTransform="rotate(60deg)" RenderTransformOrigin="50%,50%" />
     <ContentControl Classes="pipe-opening" Canvas.Left="176.5" Canvas.Top="51.5" Width="29" Height="13" />
     <ContentControl Classes="pipe-opening" Canvas.Left="79.5" Canvas.Top="73.5" Width="29" Height="13" RenderTransform="rotate(-50deg)" RenderTransformOrigin="50%,50%" />

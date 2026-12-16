@@ -3,11 +3,11 @@
     <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="0" ShadingStart="180,144" ShadingEnd="180,182" Data="M 47,144 L 315,144 Q 322,163 315,182 L 47,182 Z" />
     <ContentControl Classes="pipe-opening left" Canvas.Left="39" Canvas.Top="144" Width="16" Height="38" />
     <Path Classes="centerline" Data="M 56,164 L 309,164" />
-    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="3" ShadingStart="144,91" ShadingEnd="123,108" Data="M 91,60 L 115,52 L 188,143 Q 184,153 169,155 Z" />
+    <pipe:PipeDiagramTube Classes="body fitted-tube" MaterialIndex="3" ShadingStart="144,91" ShadingEnd="123,108" Data="M 91,60 L 115,52 L 188,143 Q 184,153 169,155 Z" />
     <Path Classes="joint" Data="M 169,155 Q 184,153 188,143" />
-    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="1" ShadingStart="225,92" ShadingEnd="245,106" Data="M 187,146 L 261,43 L 285,37 L 211,155 Q 201,161 187,146 Z" />
+    <pipe:PipeDiagramTube Classes="body fitted-tube" MaterialIndex="1" ShadingStart="225,92" ShadingEnd="245,106" Data="M 187,146 L 261,43 L 285,37 L 211,155 Q 201,161 187,146 Z" />
     <Path Classes="joint" Data="M 187,146 Q 201,161 211,155" />
-    <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="2" ShadingStart="173,106" ShadingEnd="199,106" Data="M 173,51 L 199,46 L 199,154 C 196,170 177,170 173,154 Z" />
+    <pipe:PipeDiagramTube Classes="body fitted-tube" MaterialIndex="2" ShadingStart="173,106" ShadingEnd="199,106" Data="M 173,51 L 199,46 L 199,154 C 196,170 177,170 173,154 Z" />
     <Path Classes="joint" Data="M 173,154 C 177,170 196,170 199,154" />
     <Path Classes="plate-edge" Data="M 48,34 L 96,77 L 326,55 L 326,61 L 96,83 L 48,40 Z" />
     <Path Classes="plate" Data="M 48,34 L 278,12 L 326,55 L 96,77 Z" />
