@@ -6137,65 +6137,6 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		DialogHelper.ShowOwnedAvaloniaDialog(this, frmReportError);
 	}
 
-	private void method_130(object sender, RoutedEventArgs e)
-	{
-		if (camCanvas.DataModel.DrawingObjects.Count == 0)
-		{
-			List<IDrawObject> list = new DXFImportExportExtended().Open("D:\\03May2012\\example2\\camur eleme suzgeci.dxf");
-			CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(list);
-			cAMShapeTool.Move(new UnitPoint(0.0 - cAMShapeTool.CurrentLocation.Left, 0.0 - cAMShapeTool.CurrentLocation.Top));
-			cAMShapeTool.UpdateMeasurements();
-			CAMShapeTool cAMShapeTool2 = cAMShapeTool.Clone() as CAMShapeTool;
-			CAMShapeTool cAMShapeTool3 = cAMShapeTool.Clone() as CAMShapeTool;
-			CAMShapeTool cAMShapeTool4 = cAMShapeTool.Clone() as CAMShapeTool;
-			CAMShapeTool cAMShapeTool5 = cAMShapeTool.Clone() as CAMShapeTool;
-			CAMShapeTool cAMShapeTool6 = cAMShapeTool.Clone() as CAMShapeTool;
-			cAMShapeTool2.Move(new UnitPoint(10.0, 10.0));
-			cAMShapeTool3.Move(new UnitPoint(10.0, 500.0));
-			cAMShapeTool4.Move(new UnitPoint(500.0, 10.0));
-			cAMShapeTool5.Move(new UnitPoint(500.0, 500.0));
-			cAMShapeTool6.Move(new UnitPoint(1000.0, 10.0));
-			cAMShapeTool2.UpdateMeasurementsAndLocation();
-			cAMShapeTool3.UpdateMeasurementsAndLocation();
-			cAMShapeTool4.UpdateMeasurementsAndLocation();
-			cAMShapeTool5.UpdateMeasurementsAndLocation();
-			cAMShapeTool6.UpdateMeasurementsAndLocation();
-			cAMShapeTool.Move(new UnitPoint(10.0, 10.0));
-			cAMShapeTool.UpdateMeasurements();
-			camCanvas.DataModel.AddObject(cAMShapeTool2);
-			camCanvas.DataModel.AddObject(cAMShapeTool3);
-			camCanvas.DataModel.AddObject(cAMShapeTool4);
-			camCanvas.DataModel.AddObject(cAMShapeTool5);
-			camCanvas.DataModel.AddObject(cAMShapeTool6);
-			camCanvas.DoInvalidate();
-		}
-		else
-		{
-			if (camCanvas.DataModel.SelectedCount == 0)
-			{
-				camCanvas.DataModel.AddObjectToSelectedList(camCanvas.DataModel.DrawingObjects.FirstOrDefault());
-			}
-			CAMShapeTool cAMShapeTool7 = camCanvas.DataModel.SelectedObjects.First() as CAMShapeTool;
-			UnitPoint unitPoint_ = new UnitPoint(cAMShapeTool7.CurrentLocation.Left, cAMShapeTool7.CurrentLocation.Top);
-			CommonEnums.eCommandType eCommandType_ = CommonEnums.eCommandType.Move;
-			camCanvas.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended(camCanvas.DataModel.SelectedObjects.ToList(), ref unitPoint_, CommonEnums.eCommandType.Move, camCanvas);
-			double xWhole = unitPoint_.XWhole;
-			double yWhole = unitPoint_.YWhole;
-			for (int i = 1; i < 100; i++)
-			{
-				unitPoint_ = ((i >= 50) ? new UnitPoint(xWhole, yWhole + (double)(10 * i)) : new UnitPoint(xWhole + (double)(10 * i), yWhole));
-				camCanvas.MCommandHelper.HandleMouseMoveCAMShapeForMoveExtended(camCanvas.ConfigurationSettings.DistanceBetweenShapes, ref unitPoint_);
-				Thread.Sleep(100);
-				camCanvas.DoInvalidate();
-			}
-			if (camCanvas.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended(camCanvas.DataModel.SelectedObjects.ToList(), ref unitPoint_, eCommandType_, camCanvas))
-			{
-				camCanvas.DataModel.RemoveSelectedObjects();
-			}
-			camCanvas.DoInvalidate();
-		}
-	}
-
 	private void btnTutoruial_Click(object sender, RoutedEventArgs e)
 	{
 		string helpFilePath = Common.GetHelpFilePath();
@@ -6746,70 +6687,6 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			cadCanvas.DataModel.AddObject(list_0);
 		}
 		cadCanvas.DoInvalidate();
-	}
-
-	private void method_172(object sender, RoutedEventArgs e)
-	{
-		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
-		{
-			List<string> list_0 = new List<string>();
-			List<string> list = Directory.GetFiles("D:\\Shapes", "*.dxf", SearchOption.AllDirectories).ToList();
-			list.ForEach((string string_0) =>
-			{
-				CAMShapeTool cAMShapeTool = smethod_2(string_0);
-				if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer == null)
-				{
-					list_0.Add(string_0);
-				}
-			});
-			StreamWriter streamWriter = File.CreateText("invalidDXFFiles.txt");
-			list_0.ForEach(streamWriter.WriteLine);
-			streamWriter.Close();
-			DialogHelper.ShowMessage(null, string.Format(Localization.LocalizedText.Get("Diagnostics.ProcessedWithFailures"), list_0.Count));
-		}
-		else
-		{
-			(from idrawObject_0 in camCanvas.DataModel.SelectedObjects
-				where idrawObject_0.ObjectType == CommonEnums.eShape.CAMShape
-				select (CAMShapeTool)idrawObject_0).ToList();
-		}
-	}
-
-	private void method_173(object sender, RoutedEventArgs e)
-	{
-		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
-		{
-			return;
-		}
-		if (camCanvas.DataModel.DrawingObjects.Count == 0)
-		{
-			List<IDrawObject> list = new DXFImportExportExtended().Open("D:\\Projects\\V4Errors\\May\\03May2012\\example2\\camur eleme suzgeci.dxf");
-			CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(list);
-			cAMShapeTool.Move(new UnitPoint(0.0 - cAMShapeTool.CurrentLocation.Left, 0.0 - cAMShapeTool.CurrentLocation.Top));
-			cAMShapeTool.DistanceOffset = new UnitPoint(0.0, 0.0);
-			cAMShapeTool.UpdateMeasurements();
-			CAMShapeTool drawObject = cAMShapeTool.Clone() as CAMShapeTool;
-			CAMShapeTool cAMShapeTool2 = cAMShapeTool.Clone() as CAMShapeTool;
-			cAMShapeTool2.Move(new UnitPoint(500.0, 500.0));
-			cAMShapeTool.DistanceOffset = new UnitPoint(0.0, 0.0);
-			cAMShapeTool.UpdateMeasurements();
-			camCanvas.DataModel.AddObject(drawObject);
-			camCanvas.DataModel.AddObject(cAMShapeTool2);
-			camCanvas.DoInvalidate();
-		}
-		else if (camCanvas.DataModel.SelectedCount != 0)
-		{
-			CAMShapeTool cAMShapeTool3 = camCanvas.DataModel.SelectedObjects.First() as CAMShapeTool;
-			UnitPoint unitPoint_ = new UnitPoint(cAMShapeTool3.CurrentLocation.Left, cAMShapeTool3.CurrentLocation.Top);
-			camCanvas.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended(camCanvas.DataModel.SelectedObjects.ToList(), ref unitPoint_, CommonEnums.eCommandType.Move, camCanvas);
-			unitPoint_ = new UnitPoint(unitPoint_.XWhole + 100.0, unitPoint_.YWhole + 100.0);
-			camCanvas.MCommandHelper.HandleMouseMoveCAMShapeForMoveExtended(camCanvas.ConfigurationSettings.DistanceBetweenShapes, ref unitPoint_);
-			if (camCanvas.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended(camCanvas.DataModel.SelectedObjects.ToList(), ref unitPoint_, CommonEnums.eCommandType.Move, camCanvas))
-			{
-				camCanvas.DataModel.RemoveSelectedObjects();
-			}
-			camCanvas.DoInvalidate();
-		}
 	}
 
 	private static bool smethod_3(string string_1)

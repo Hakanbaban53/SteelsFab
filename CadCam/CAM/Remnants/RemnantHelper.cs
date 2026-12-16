@@ -700,28 +700,6 @@ public class RemnantHelper
 		return result;
 	}
 
-	private static List<SteelsCAM.DrawingGeometry.RectangleF> smethod_2()
-	{
-		List<SteelsCAM.DrawingGeometry.RectangleF> list = new List<SteelsCAM.DrawingGeometry.RectangleF>();
-		string[] array = File.ReadAllLines("C:\\Documents and Settings\\gtkshatriya\\Desktop\\BoundingBox.txt");
-		string[] array2 = array;
-		foreach (string string_ in array2)
-		{
-			list.Add(smethod_3(string_));
-		}
-		return list;
-	}
-
-	private static SteelsCAM.DrawingGeometry.RectangleF smethod_3(string string_0)
-	{
-		string[] array = string_0.Split(new char[1] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-		if (array.Length != 4)
-		{
-			throw new ArgumentException("Invalid rectangle");
-		}
-		return new SteelsCAM.DrawingGeometry.RectangleF(double.Parse(array[0]), double.Parse(array[1]), double.Parse(array[2]), double.Parse(array[3]));
-	}
-
 	private static void smethod_4<T>(List<T> list_0, string string_0)
 	{
 		ExceptionHelper.LogError(smethod_5(list_0), string_0);
