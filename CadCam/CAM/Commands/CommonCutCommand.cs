@@ -1680,68 +1680,6 @@ public class CommonCutCommand : BaseCommand
 		return null;
 	}
 
-	public CommonCutShapeDetails GenerateCommonCutShapeDetails(CloseShapeTool closeShapeTool_0)
-	{
-		CommonCutShapeDetails commonCutShapeDetails_0 = new CommonCutShapeDetails();
-		Configuration configuration = Configuration.GetConfiguration();
-		List<IDrawObject> drawingObjects = closeShapeTool_0.CloseShapeParam.DrawingObjects;
-		List<CloseShapeTool> list = new List<CloseShapeTool>();
-		List<IDrawObject> list2 = new List<IDrawObject>();
-		list2.AddRange(drawingObjects.Select((IDrawObject idrawObject_0) =>
-		{
-			IDrawObject drawObject = idrawObject_0.Clone();
-			drawObject.IsSelected = false;
-			drawObject.Id = idrawObject_0.Id;
-			return drawObject;
-		}));
-		if (list2.Count > 0)
-		{
-			CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes(list2);
-			list.Add(item);
-		}
-		List<LineTool> list_0 = drawingObjects.OfType<LineTool>().ToList();
-		for (int num = 0; num < list_0.Count; num++)
-		{
-			LineTool lineTool = list_0[num].Clone() as LineTool;
-			lineTool.Id = list_0[num].Id;
-			List<IDrawObject> list_1 = drawingObjects.Select((IDrawObject idrawObject_0) =>
-			{
-				IDrawObject drawObject = idrawObject_0.Clone();
-				drawObject.IsSelected = false;
-				return drawObject;
-			}).ToList();
-			smethod_26(ref list_1, lineTool);
-			CloseShapeTool closeShapeTool = CloseShapeTool.GetClosedShape(list_1, configuration.ToleranceValue, bool_0: false, bool_1: false).FirstOrDefault();
-			if (closeShapeTool == null)
-			{
-				continue;
-			}
-			HashSet<string> hashSet_ = new HashSet<string>();
-			if (!smethod_18(list, closeShapeTool, ref hashSet_))
-			{
-				continue;
-			}
-			commonCutShapeDetails_0.PositiveEdges.Add(list_0[num].Id);
-			list.Add(closeShapeTool);
-			list_1.Clear();
-			list_1.AddRange(closeShapeTool.CloseShapeParam.DrawingObjects);
-			if (hashSet_.Count <= 2)
-			{
-				continue;
-			}
-			hashSet_.Skip(1).ToList().ForEach((string string_0) =>
-			{
-				int num2 = list_1.FindIndex((IDrawObject idrawObject_0) => idrawObject_0.Id.Equals(string_0));
-				if (num2 != -1)
-				{
-					list_1.RemoveAt(num2);
-					commonCutShapeDetails_0.CollidableEdges.Add(list_0[num2].Id);
-				}
-			});
-		}
-		return commonCutShapeDetails_0;
-	}
-
 	private static bool smethod_17(List<ShapesMatrixEntry> list_0, CloseShapeTool closeShapeTool_0, ref HashSet<string> hashSet_0, ref HashSet<string> hashSet_1, ref List<string> list_1, string string_0, bool bool_6, bool bool_7)
 	{
 		list_1 = new List<string>();
@@ -2536,57 +2474,6 @@ public class CommonCutCommand : BaseCommand
 			return rectangleF_2.Y.LessThanInPrecision(rectangleF_3.Y + rectangleF_3.Height, int_6);
 		}
 		return false;
-	}
-
-	public LineTool GetMaxLenIntersectedLine(LightLineParameter lightLineParameter_0, List<IShapeParameter> list_0)
-	{
-		double tolerance = CommonConstants.LineIntersectionTolerance;
-		List<UnitPoint> list = new List<UnitPoint>();
-		UnitPoint iP = default;
-		UnitPoint iP2 = default;
-		foreach (IShapeParameter item in list_0)
-		{
-			if (item is LightCurveParameter)
-			{
-				LightCurveParameter curve = item as LightCurveParameter;
-				int num = ShapeIntersectionHelperExtended.CurveLineIntersectionExtended(curve, lightLineParameter_0, tolerance, ref iP, ref iP2);
-				if (num != 0 && num != 2 && num == 1)
-				{
-					list.Add(iP);
-				}
-			}
-			else if (item is LightLineParameter)
-			{
-				LightLineParameter lightLineParameter = item as LightLineParameter;
-				switch (ShapeIntersectionHelperExtended.LineLineIntersectionExtended(lightLineParameter, lightLineParameter_0, tolerance, ref iP))
-				{
-				case 1:
-					list.Add(iP);
-					break;
-				default:
-					list.Add((lightLineParameter.Y1 > lightLineParameter.Y2) ? new UnitPoint(lightLineParameter.X1, lightLineParameter.Y1) : new UnitPoint(lightLineParameter.X2, lightLineParameter.Y2));
-					break;
-				case 0:
-					break;
-				}
-			}
-		}
-		List<UnitPoint> list2 = list.Distinct(new UnitPointComparer(1E-05)).ToList();
-		LineTool result = null;
-		double num2 = -1.0;
-		for (int i = 0; i < list2.Count; i++)
-		{
-			for (int j = i + 1; j < list2.Count; j++)
-			{
-				double num3 = PointHelper.Distance(list2[i], list2[j]);
-				if (num3 > num2)
-				{
-					result = LineTool.GetLine(new LineParameter(list2[i], list2[j]));
-					num2 = num3;
-				}
-			}
-		}
-		return result;
 	}
 
 	private static List<LineTool> smethod_34(PolyLineTool polyLineTool_0)

@@ -540,12 +540,6 @@ public class CommonCutLeadPatternSelectionHelper
 		CommonCutLeadDetailList.Clear();
 	}
 
-	public static void ClearCommonCutPattern(CommonCanvas wpfcommonCanvas_1)
-	{
-		CommonCutLeadDetailList.Clear();
-		GuideTool.RemoveGuideFromCanvas(wpfcommonCanvas_1, CommonEnums.eShape.CommonCutLeadDirectionGuide);
-	}
-
 	public static void DeleteCommonCutPattern(CommonCanvas wpfcommonCanvas_1, List<CAMShapeTool> list_6)
 	{
 		if (CommonCutLeadDetailList == null || CommonCutLeadDetailList.Count == 0)

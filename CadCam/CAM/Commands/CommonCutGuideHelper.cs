@@ -161,22 +161,6 @@ public class CommonCutGuideHelper
 		}
 	}
 
-	public static CommonCutCombination GetCommonCutGuide(CommonCanvas wpfcommonCanvas_0, List<IDrawObject> list_0, UnitPoint unitPoint_0)
-	{
-		if (list_0 != null && list_0.Count != 0)
-		{
-			CAMShapeTool cAMShapeTool = smethod_0(list_0, unitPoint_0);
-			if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint_0))
-			{
-				smethod_2(wpfcommonCanvas_0, cAMShapeTool, unitPoint_0);
-				return CommonCutCombination;
-			}
-			GuideTool.RemoveGuideFromCanvas(wpfcommonCanvas_0, CommonEnums.eShape.CommonCutGuide);
-			return CommonCutCombination;
-		}
-		return CommonCutCombination;
-	}
-
 	public static CommonCutCombination GetCommonCutGuide(CommonCanvas wpfcommonCanvas_0, UnitPoint unitPoint_0)
 	{
 		if (mCommonCutCombination != null && mCommonCutCombination.SelectedCamShape != null)
@@ -217,15 +201,6 @@ public class CommonCutGuideHelper
 	{
 		wpfcommonCanvas_0.DirectXCanvas?.SetCursor(CommonEnums.CursorType.Hand);
 		wpfcommonCanvas_0.DoInvalidate();
-	}
-
-	public static bool CheckLinesAreParallel(LineTool lineTool_0, LineTool lineTool_1)
-	{
-		if (!(lineTool_0.LineParam.Angle % 180.0).EqualsInPrecision(lineTool_1.LineParam.Angle % 180.0, CommonConstants.MeetTolerance))
-		{
-			return false;
-		}
-		return true;
 	}
 
 	public static bool CheckLinesAreParallelBasedOnGapDifference(LineTool lineTool_0, LineTool lineTool_1)
