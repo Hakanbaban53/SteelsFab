@@ -7,6 +7,7 @@ using Avalonia.Media;
 using Avalonia.Media.Immutable;
 using Avalonia.Styling;
 using SteelsCAM.Appearance;
+using SteelsCAM.Data;
 using SteelsCAM.Data.Storage;
 
 namespace SteelsCAM.CadCam;
@@ -27,14 +28,13 @@ public static partial class AppTheme
 	public static AppThemeMode Mode { get; private set; }
 	public static bool IsDark { get; private set; }
 
-	private static string PreferencePath => UserSettingsPaths.ThemePreference;
+	public static AppThemeMode ReadMode() => ReadMode(UserSettingsPaths.ThemePreference, ApplicationPaths.HasProfileOverride);
 
-	public static AppThemeMode ReadMode() => OperatingSystem.IsWindows()
-		? ParseMode(WindowsThemeSettings.ReadMode())
-		: ReadMode(PreferencePath);
-
-	internal static AppThemeMode ReadMode(string path)
+	internal static AppThemeMode ReadMode(string path, bool hasProfileOverride)
 	{
+		if (OperatingSystem.IsWindows() && !hasProfileOverride)
+			return ParseMode(WindowsThemeSettings.ReadMode());
+
 		try
 		{
 			using var reader = new StreamReader(AtomicUserFile.OpenRead(path));
@@ -53,8 +53,14 @@ public static partial class AppTheme
 		_ => AppThemeMode.System
 	};
 
-	internal static void SaveMode(string path, AppThemeMode mode)
+	internal static void SaveMode(string path, AppThemeMode mode, bool hasProfileOverride)
 	{
+		if (OperatingSystem.IsWindows() && !hasProfileOverride)
+		{
+			WindowsThemeSettings.SaveMode(mode.ToString());
+			return;
+		}
+
 		AtomicUserFile.Update(path, () => AtomicUserFile.Replace(path, stream =>
 		{
 			using var writer = new StreamWriter(stream, leaveOpen: true);
@@ -87,14 +93,7 @@ public static partial class AppTheme
 		if (Mode == mode)
 			return;
 
-		if (OperatingSystem.IsWindows())
-		{
-			WindowsThemeSettings.SaveMode(mode.ToString());
-		}
-		else
-		{
-			SaveMode(PreferencePath, mode);
-		}
+		SaveMode(UserSettingsPaths.ThemePreference, mode, ApplicationPaths.HasProfileOverride);
 
 		Mode = mode;
 		application.RequestedThemeVariant = GetRequestedVariant(mode);

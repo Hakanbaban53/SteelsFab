@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Security;
 using SteelsCAM.Branding;
@@ -13,24 +12,12 @@ internal static class WindowsThemeSettings
 {
 	private static readonly string PreferenceKey = $@"Software\{ProductBuildMetadata.Get("ApplicationProfileName")}\Appearance";
 
-	internal static object ReadMode(RegistryKey root = null) => ReadRegistry(PreferenceKey, "Mode", root);
-
-	internal static void SaveMode(string mode, RegistryKey root = null)
-	{
-		using RegistryKey key = (root ?? Registry.CurrentUser).CreateSubKey(PreferenceKey);
-		if (key == null)
-		{
-			throw new IOException("The appearance preference could not be opened.");
-		}
-		key.SetValue("Mode", mode, RegistryValueKind.String);
-	}
-
-	private static object ReadRegistry(string path, string name, RegistryKey root = null)
+	internal static object ReadMode()
 	{
 		try
 		{
-			using RegistryKey key = (root ?? Registry.CurrentUser).OpenSubKey(path);
-			return key?.GetValue(name);
+			using RegistryKey key = Registry.CurrentUser.OpenSubKey(PreferenceKey);
+			return key?.GetValue("Mode");
 		}
 		catch (Exception ex) when (ex is SecurityException or UnauthorizedAccessException or IOException)
 		{
@@ -38,22 +25,12 @@ internal static class WindowsThemeSettings
 		}
 	}
 
-	internal static void SetCaption(IntPtr handle, bool isDark, int background, int foreground)
+	internal static void SaveMode(string mode)
 	{
-		if (handle == IntPtr.Zero)
-		{
-			return;
-		}
+		using RegistryKey key = Registry.CurrentUser.CreateSubKey(PreferenceKey);
+		if (key == null)
+			throw new IOException("The appearance preference could not be opened.");
 
-		const int useImmersiveDarkMode = 20;
-		const int captionColor = 35;
-		const int textColor = 36;
-		int dark = isDark ? 1 : 0;
-		DwmSetWindowAttribute(handle, useImmersiveDarkMode, ref dark, sizeof(int));
-		DwmSetWindowAttribute(handle, captionColor, ref background, sizeof(int));
-		DwmSetWindowAttribute(handle, textColor, ref foreground, sizeof(int));
+		key.SetValue("Mode", mode, RegistryValueKind.String);
 	}
-
-	[DllImport("dwmapi.dll")]
-	private static extern int DwmSetWindowAttribute(IntPtr handle, int attribute, ref int value, int size);
 }

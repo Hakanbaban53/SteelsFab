@@ -17,8 +17,9 @@ public static class ApplicationPaths
     private static readonly object instanceLock = new();
     private static string instanceDirectory;
 
-    public static string ProfileRoot { get; } = Path.GetFullPath(string.IsNullOrWhiteSpace(profileOverride)
-        ? Path.Combine(localProductDirectory, "Profile") : profileOverride);
+    public static bool HasProfileOverride { get; } = !string.IsNullOrWhiteSpace(profileOverride);
+    public static string ProfileRoot { get; } = Path.GetFullPath(HasProfileOverride
+        ? profileOverride : Path.Combine(localProductDirectory, "Profile"));
 
     public static string InstallationDirectory => AppContext.BaseDirectory;
     public static string SimulatorExecutable => Path.Combine(InstallationDirectory, "Simulator", ProductIdentity.SimulatorExecutable);
@@ -43,7 +44,7 @@ public static class ApplicationPaths
     public static string LogsDirectory => Path.Combine(ProfileRoot, TempName, "Logs");
     public static string MaterialDirectory => Path.Combine(ProfileRoot, "Materials");
     public static string PrintSettingsDirectory => Directory.CreateDirectory(Path.Combine(
-        string.IsNullOrWhiteSpace(profileOverride) ? localProductDirectory : ProfileRoot, "SETTINGS")).FullName;
+        HasProfileOverride ? ProfileRoot : localProductDirectory, "SETTINGS")).FullName;
     public static string ReportDataDirectory => CreateProfileDirectory("PdfReportData");
     public static string SheetStockDirectory => CreateProfileDirectory("SheetStockHolding");
     public static string UsedStockSheetsDirectory => Directory.CreateDirectory(Path.Combine(ProfileDataDirectory, "UsedStockSheets")).FullName;
