@@ -141,25 +141,6 @@ public class RepeatLeadOnIdenticalPartsCommand : BaseCommand
 		CurrentCanvas.SetStatusBarMessage(empty, string_);
 	}
 
-	public void ManualCuttingRepeatOnIdenticalParts(UnitPoint unitPoint_1)
-	{
-		CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
-		if (wPFCamCanvas.CurrentShape != CommonEnums.eShape.LeadInLeadOut)
-		{
-			wPFCamCanvas.CurrentShape = CommonEnums.eShape.LeadInLeadOut;
-		}
-		ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wPFCamCanvas, unitPoint_1, bool_0: false);
-		if (@class != null)
-		{
-			IDrawObject iDrawObject_ = @class.IDrawObject_0;
-			CAMShapeTool cAMShapeTool_ = @class.CAMShapeTool_0;
-			LeadHelper.SetLeadValidationParameters();
-			wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-			LeadHelper.SetManualCuttingOrderWithIdenticalParts(iDrawObject_, cAMShapeTool_, unitPoint_1, wPFCamCanvas);
-			wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-		}
-	}
-
 	private void method_0(UnitPoint unitPoint_1)
 	{
 		CamCanvas wpfcamCanvas_ = (CamCanvas)CurrentCanvas;

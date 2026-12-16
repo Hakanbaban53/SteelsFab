@@ -444,11 +444,6 @@ public class RemnantCommand : BaseCommand
 		wpfcamCanvas_0.DoInvalidate();
 	}
 
-	public List<RemnantTool> CreateAutoRemnantForPdfExport(List<CAMShapeTool> list_1, RectangleF rectangleF_1)
-	{
-		return method_1(list_1, rectangleF_1);
-	}
-
 	private List<RemnantTool> method_1(List<CAMShapeTool> list_1, RectangleF rectangleF_1)
 	{
 		List<IDrawObject> list_2 = ((IEnumerable<IDrawObject>)camCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()).ToList();

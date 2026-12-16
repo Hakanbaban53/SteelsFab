@@ -36,11 +36,6 @@ public class ManualToolPathCommand : BaseCommand
 		CurrentOperationStatus = CommandEnums.CommandStatus.DeleteLeadsAndAutoGenerate;
 	}
 
-	public void SetManualCuttingOrder()
-	{
-		CurrentOperationStatus = CommandEnums.CommandStatus.ManualCuttingOrder;
-	}
-
 	public void ManualCuttingOrder_MouseDown(UnitPoint unitPoint_1)
 	{
 		CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
