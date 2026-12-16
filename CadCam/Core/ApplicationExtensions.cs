@@ -179,9 +179,33 @@ public static class ApplicationExtensions
 
 	public static string GetSimulationFileName()
 	{
-		string path = SimulationDirectory();
-		string path2 = string.Format("Simulation-{0}{1}", Utils.GetCurrentTimeStamp(), ".CCA");
-		return Path.Combine(path, path2);
+		return Path.Combine(SimulationDirectory(), $"Simulation-{Utils.GetCurrentTimeStamp()}-{Guid.NewGuid():N}.CCA");
+	}
+
+	internal static bool IsTemporarySimulationJob(string path)
+	{
+		if (string.IsNullOrEmpty(path) || !Path.IsPathFullyQualified(path))
+			return false;
+		string name = Path.GetFileNameWithoutExtension(path);
+		if (!name.StartsWith("Simulation-", StringComparison.Ordinal)
+			|| !Guid.TryParseExact(name[(name.LastIndexOf('-') + 1)..], "N", out _)
+			|| !Path.GetExtension(path).Equals(".CCA", StringComparison.OrdinalIgnoreCase))
+			return false;
+		return string.Equals(Path.GetDirectoryName(Path.GetFullPath(path)), SimulationDirectory(),
+			OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
+	}
+
+	internal static void DeleteTemporarySimulationJob(string path)
+	{
+		try
+		{
+			if (IsTemporarySimulationJob(path))
+				File.Delete(path);
+		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+			ExceptionHelper.LogError(ex);
+		}
 	}
 
 	public static string NestedJobsDirectory()
@@ -215,7 +239,7 @@ public static class ApplicationExtensions
 
 	public static string SimulationDirectory()
 	{
-		return CreatePath(Path.Combine("Temp", "Simulation"));
+		return CreatePath(Path.Combine("Temp", "Simulation"), bool_0: false);
 	}
 
 	public static string TempPreviewImagesDirectory()

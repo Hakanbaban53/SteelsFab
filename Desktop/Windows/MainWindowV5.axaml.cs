@@ -5521,37 +5521,33 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		DialogHelper.ShowOwnedAvaloniaDialog(this, frmOptionDialog);
 	}
 
-	private void method_103(string string_1)
+	private void LaunchSimulator(string path, bool temporaryJob = false)
 	{
+		bool started = false;
 		try
 		{
-			string text = Path.Combine(AppContext.BaseDirectory, "Simulator", ProductIdentity.SimulatorExecutable);
-			if (File.Exists(text))
-			{
-				string arguments = method_105(string_1);
-				using var owner = Process.GetCurrentProcess();
-				arguments += FormattableString.Invariant($" ownerpid {owner.Id} ownerstart {owner.StartTime.ToUniversalTime().Ticks}");
-				using var process = Process.Start(text, arguments);
-			}
+			string executable = Path.Combine(AppContext.BaseDirectory, "Simulator", ProductIdentity.SimulatorExecutable);
+			if (!File.Exists(executable) || !File.Exists(path))
+				return;
+
+			var startInfo = new ProcessStartInfo(executable);
+			startInfo.ArgumentList.Add("currentculture");
+			startInfo.ArgumentList.Add(CultureInfo.CurrentUICulture.Name);
+			startInfo.ArgumentList.Add(temporaryJob ? "temporaryjob" : "filepath");
+			startInfo.ArgumentList.Add(path);
+			using var process = Process.Start(startInfo);
+			started = process != null;
 		}
 		catch (Exception ex)
 		{
 			ExceptionHelper.LogError(ex);
 			DialogHelper.ShowMessage(null, ex.Message, ProductIdentity.Name);
 		}
-	}
-
-	private string method_105(string string_1)
-	{
-		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.Append("CurrentCulture".ToLowerInvariant());
-		stringBuilder.Append(" ");
-		stringBuilder.Append(Thread.CurrentThread.CurrentUICulture.Name);
-		stringBuilder.Append(" ");
-		stringBuilder.Append("filepath".ToLowerInvariant());
-		stringBuilder.Append(" ");
-		stringBuilder.Append("\"" + string_1 + "\"");
-		return stringBuilder.ToString();
+		finally
+		{
+			if (temporaryJob && !started)
+				ApplicationExtensions.DeleteTemporarySimulationJob(path);
+		}
 	}
 
 	private void btnSimulation_Click(object sender, RoutedEventArgs e)
@@ -5575,7 +5571,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		SimulationCommand simulationCommand = (SimulationCommand)CurrentCommand;
 		using (new OverrideCursor(camCanvas))
 		{
-			method_103(simulationCommand.simulationFileName);
+			LaunchSimulator(simulationCommand.simulationFileName, temporaryJob: true);
 			method_161();
 		}
 	}
@@ -5590,7 +5586,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 		using (new OverrideCursor(camCanvas))
 		{
-			method_103(file);
+			LaunchSimulator(file);
 			method_161();
 		}
 	}

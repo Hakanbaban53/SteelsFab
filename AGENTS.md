@@ -22,6 +22,8 @@ Steel's CAM is a desktop application for CAD drawing, CAM nesting and toolpaths,
 
 On Windows, Linux, and macOS, build the solution from the repository root and run `dotnet run --project Desktop/SteelsCAM.Desktop.csproj -c Release --no-build`. Before a manual session, set `STEELSCAM_PROFILE_ROOT` to an absolute temporary directory. Printing on Linux and macOS uses the system CUPS service.
 
+Run the standalone simulator with `dotnet run --project Simulator/SteelsCAM.Simulator.csproj -c Release`. It opens an MPG file picker. To load a job directly, append `-- <path-to-job.mpg>`.
+
 ## Tests
 
 - Add or update regression tests for changes in geometry, validation, parsing, serialization, profile storage, or command state. Cover representative valid input and the failure or boundary case affected by the change.

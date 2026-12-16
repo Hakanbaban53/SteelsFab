@@ -1,26 +1,21 @@
 using System;
-using System.Diagnostics;
 using System.Globalization;
+using System.IO;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Layout;
 using Avalonia.Markup.Xaml.Styling;
-using Avalonia.Media;
-using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using ExceptionHelper = CommonHelpers.ExceptionHelper;
 using SteelsCAM.CadCam;
-using SteelsCAM.Data;
-using SteelsCAM.DrawingGeometry;
+using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Localization;
 
 namespace SteelsCAM.Simulator;
 
 public sealed class App : Application
 {
-	private Process ownerProcess;
 	private IClassicDesktopStyleApplicationLifetime desktop;
 
 	[STAThread]
@@ -33,7 +28,7 @@ public sealed class App : Application
 			CultureInfo.DefaultThreadCurrentCulture = CultureInfo.CurrentCulture = numericCulture;
 			CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.CurrentUICulture = interfaceCulture;
 			return AppBuilder.Configure<App>().UsePlatformDetect()
-				.StartWithClassicDesktopLifetime(args, ShutdownMode.OnMainWindowClose);
+				.StartWithClassicDesktopLifetime(args, ShutdownMode.OnExplicitShutdown);
 		}
 		catch (Exception exception)
 		{
@@ -44,7 +39,6 @@ public sealed class App : Application
 
 	public override void Initialize()
 	{
-		RequestedThemeVariant = AppTheme.GetRequestedVariant(AppTheme.ReadMode());
 		Styles.Add(new FluentTheme());
 		Styles.Add(new StyleInclude(new Uri("avares://" + typeof(App).Assembly.GetName().Name + "/"))
 		{
@@ -57,7 +51,8 @@ public sealed class App : Application
 		if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime lifetime)
 		{
 			desktop = lifetime;
-			desktop.Exit += (_, _) => DisposeOwner();
+			AppTheme.Initialize(this);
+			desktop.Exit += (_, _) => AppTheme.Shutdown();
 			Dispatcher.UIThread.UnhandledException += (_, e) =>
 			{
 				e.Handled = true;
@@ -71,27 +66,25 @@ public sealed class App : Application
 
 	private void OpenFromArguments(string[] arguments)
 	{
+		string temporaryJob = GetArgument(arguments, "temporaryjob");
 		try
 		{
-			if (!WatchOwner(arguments))
+			if (arguments.Length == 0)
 			{
-				desktop.Shutdown();
+				ShowFilePicker();
 				return;
 			}
-			string path = GetArgument(arguments, "filepath");
-			if (arguments.Length == 0 && Debugger.IsAttached)
-				path = FileManager.SelectFile(CommonEnums.FileExtension.ESSI);
-			if (string.IsNullOrWhiteSpace(path))
+			string path = arguments.Length == 1 ? arguments[0] : temporaryJob ?? GetArgument(arguments, "filepath");
+			if (!File.Exists(path) || (temporaryJob != null && !ApplicationExtensions.IsTemporarySimulationJob(temporaryJob)))
 			{
-				if (arguments.Length != 0 || !Debugger.IsAttached)
-					ShowInvalidArguments();
-				else
-					desktop.Shutdown();
+				DialogHelper.ShowMessage(null, LocalizedText.Get("Simulation.InvalidArguments"));
+				desktop.Shutdown(1);
 				return;
 			}
 
-			var simulator = new SimulationController(path, RectangleF.Empty);
+			var simulator = new SimulationController(path);
 			desktop.MainWindow = simulator.Window;
+			desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
 			simulator.Window.Show();
 		}
 		catch (Exception exception)
@@ -99,67 +92,32 @@ public sealed class App : Application
 			ExceptionHelper.LogError(exception);
 			desktop.Shutdown(1);
 		}
-	}
-
-	private void ShowInvalidArguments()
-	{
-		var dismiss = new Button
+		finally
 		{
-			Content = LocalizedText.Get("Common.Ok"), IsDefault = true, IsCancel = true,
-			MinWidth = 80, HorizontalAlignment = HorizontalAlignment.Right
-		};
-		var notice = new Window
-		{
-			Title = ProductIdentity.Name, CanResize = false, Width = 420, SizeToContent = SizeToContent.Height,
-			WindowStartupLocation = WindowStartupLocation.CenterScreen,
-			Content = new StackPanel
-			{
-				Margin = new Thickness(16),
-				Spacing = 16,
-				Children =
-				{
-					new TextBlock { Text = LocalizedText.Get("Simulation.InvalidArguments"), TextWrapping = TextWrapping.Wrap },
-					dismiss
-				}
-			}
-		};
-		dismiss.Click += (_, _) => notice.Close();
-		desktop.MainWindow = notice;
-		notice.Show();
-		dismiss.Focus();
-	}
-
-	private bool WatchOwner(string[] arguments)
-	{
-		if (Array.IndexOf(arguments, "ownerpid") < 0)
-			return true;
-		if (!int.TryParse(GetArgument(arguments, "ownerpid"), NumberStyles.None, CultureInfo.InvariantCulture, out int id)
-			|| !long.TryParse(GetArgument(arguments, "ownerstart"), NumberStyles.None, CultureInfo.InvariantCulture, out long started))
-			return false;
-		try
-		{
-			ownerProcess = Process.GetProcessById(id);
-			if (ownerProcess.StartTime.ToUniversalTime().Ticks != started)
-				return false;
-			ownerProcess.Exited += OwnerExited;
-			ownerProcess.EnableRaisingEvents = true;
-			return !ownerProcess.HasExited;
-		}
-		catch (Exception exception) when (exception is ArgumentException or InvalidOperationException)
-		{
-			return false;
+			if (temporaryJob != null)
+				ApplicationExtensions.DeleteTemporarySimulationJob(temporaryJob);
 		}
 	}
 
-	private void OwnerExited(object sender, EventArgs e) => Dispatcher.UIThread.Post(() => desktop.Shutdown(), DispatcherPriority.Send);
-
-	private void DisposeOwner()
+	private void ShowFilePicker()
 	{
-		if (ownerProcess == null)
-			return;
-		ownerProcess.Exited -= OwnerExited;
-		ownerProcess.Dispose();
-		ownerProcess = null;
+		var picker = new OpenFileDialogWithPreview(Configuration.GetConfiguration().OpenFileDialogFolderPath,
+			allowMultiple: false, CommonEnums.FileExtension.ESSI)
+		{
+			ShowInTaskbar = true,
+			WindowStartupLocation = WindowStartupLocation.CenterScreen
+		};
+		picker.Closed += (_, _) =>
+		{
+			string path = picker.SelectedFiles.Count == 0 ? null : picker.SelectedFiles[0];
+			picker.Dispose();
+			if (path == null)
+				desktop.Shutdown();
+			else
+				OpenFromArguments([path]);
+		};
+		desktop.MainWindow = picker;
+		picker.Show();
 	}
 
 	private static string GetArgument(string[] arguments, string name)
