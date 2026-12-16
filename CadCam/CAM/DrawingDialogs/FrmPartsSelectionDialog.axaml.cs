@@ -19,41 +19,38 @@ public partial class FrmPartsSelectionDialog : Window
 	{
 	}
 
-	public FrmPartsSelectionDialog(ApplyMode mode) : this(mode, double.NaN)
+	public FrmPartsSelectionDialog(ApplyMode mode) : this(mode, showDefaultPreviews: true)
 	{
-		SetPreviews("part-selected.png", "part-sameposition.png", "part-all.png");
 	}
 
-	protected FrmPartsSelectionDialog(ApplyMode mode, double previewHeight)
+	protected FrmPartsSelectionDialog(ApplyMode mode, bool showDefaultPreviews)
 	{
 		InitializeComponent();
 		AddHandler(KeyDownEvent, Window_KeyDown, RoutingStrategies.Tunnel);
 		ApplyOperationMode = mode == ApplyMode.Cancel ? ApplyMode.OnlyCurrentPart : mode;
-		if (!double.IsNaN(previewHeight))
+		if (showDefaultPreviews)
 		{
-			foreach (var image in new[] { option1, option2, option3 })
-			{
-				image.Height = previewHeight;
-				image.Stretch = Stretch.Fill;
-			}
+			SetPreview(option1, "part-selected.png");
+			SetPreview(option2, "part-sameposition.png");
+			SetPreview(option3, "part-all.png");
 		}
 	}
 
-	protected void SetPreviews(string current, string samePosition, string identical)
+	private protected void SetPreviews(BevelScopePreview.Operation operation)
 	{
-		SetPreview(option1, current);
-		SetPreview(option2, samePosition);
-		SetPreview(option3, identical);
+		option1.Child = new BevelScopePreview(operation, ApplyMode.OnlyCurrentPart);
+		option2.Child = new BevelScopePreview(operation, ApplyMode.SamePositionParts);
+		option3.Child = new BevelScopePreview(operation, ApplyMode.AllIdenticalParts);
 	}
 
-	private void SetPreview(Image image, string file)
+	private void SetPreview(Border option, string file)
 	{
 		using var stream = AssetLoader.Open(new Uri($"avares://SteelsCAM.CadCam/Assets/{file}"));
 		var bitmap = new Bitmap(stream);
-		image.Source = bitmap;
+		option.Child = new Image { Source = bitmap, Stretch = Stretch.None };
 		Closed += (_, _) =>
 		{
-			image.Source = null;
+			option.Child = null;
 			bitmap.Dispose();
 		};
 	}

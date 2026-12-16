@@ -450,7 +450,7 @@ public class DrawingCanvasSurface : Control
 		{
 			CommonEnums.CursorType.None or CommonEnums.CursorType.Blank => new Cursor(StandardCursorType.None),
 			CommonEnums.CursorType.Crosshair => LoadCursor("crosshair84x84.png", new PixelPoint(42, 42)),
-			CommonEnums.CursorType.ArrowWithSquare => LoadCursor("Arrow-Dx.png", new PixelPoint(4, 4)),
+			CommonEnums.CursorType.ArrowWithSquare => LoadCursor("selection-arrow.png", new PixelPoint(4, 4)),
 			CommonEnums.CursorType.Move => new Cursor(StandardCursorType.SizeAll),
 			CommonEnums.CursorType.Hand => new Cursor(StandardCursorType.Hand),
 			CommonEnums.CursorType.Rotate => LoadCursor("Rotate32x32.png", new PixelPoint(16, 16)),

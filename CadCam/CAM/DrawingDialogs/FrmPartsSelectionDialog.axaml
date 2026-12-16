@@ -12,9 +12,9 @@
                    VerticalAlignment="Center" HorizontalAlignment="Left" GroupName="ApplyOperation" IsCheckedChanged="rbtnApplyForSamePositionParts_Checked" />
       <RadioButton Name="rbtnApplyForAllIdenticalParts" Grid.Row="2" Margin="0,5,0,0" Content="{DynamicResource ApplyForAllIdenticalParts}"
                    VerticalAlignment="Center" HorizontalAlignment="Left" GroupName="ApplyOperation" IsCheckedChanged="rbtnApplyForAllIdenticalParts_Checked" />
-      <Image Name="option1" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="5" Stretch="None" />
-      <Image Name="option2" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Left" Margin="5" Stretch="None" />
-      <Image Name="option3" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Left" Margin="5" Stretch="None" />
+      <Border Name="option1" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="5" />
+      <Border Name="option2" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Left" Margin="5" />
+      <Border Name="option3" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Left" Margin="5" />
       <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal">
         <Button Name="btnApply" Classes="application-dialog" Content="{DynamicResource Apply}" MinWidth="60" Height="30" IsDefault="True" Click="btnApply_Click" />
         <Button Name="btnCancel" Classes="application-dialog" Content="{DynamicResource Cancel}" Margin="10,0,0,0" MinWidth="60" Height="30" IsCancel="True" Click="btnCancel_Click" />

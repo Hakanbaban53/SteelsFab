@@ -15,7 +15,7 @@ public class FrmBevelPartsSelectionDialog : FrmPartsSelectionDialog
 	}
 
 	public FrmBevelPartsSelectionDialog(ICommand command, BevelOffsetInput input, CommonEnums.ApplyOperationMode mode)
-		: base(mode, previewHeight: 150)
+		: base(mode, showDefaultPreviews: false)
 	{
 		CommandType = command;
 		BevelOffsetInputData = input;
@@ -25,22 +25,18 @@ public class FrmBevelPartsSelectionDialog : FrmPartsSelectionDialog
 
 	private void LoadBevelPreviews(object sender, System.EventArgs args)
 	{
-		(string Prefix, string Suffix)? artwork = CommandType switch
+		BevelScopePreview.Operation? operation = CommandType switch
 		{
-			BevelCommand when BevelOffsetInputData?.Mode == 2 => ("", "full"),
-			BevelCommand when BevelOffsetInputData?.Mode == 0 => ("", ""),
-			ManualBevelEdgeCutCommand => ("singlebevel", ""),
-			LastCutEdgeCommand => ("lastcutedge", ""),
-			DeleteBevelCommand when BevelOffsetInputData?.Type == 0 => ("", "deletetop"),
-			DeleteBevelCommand when BevelOffsetInputData?.Type == 2 => ("", "deletebottom"),
-			DeleteBevelCommand when BevelOffsetInputData?.Type == 3 => ("", "deleteall"),
+			BevelCommand when BevelOffsetInputData?.Mode == 2 => BevelScopePreview.Operation.AllEdges,
+			BevelCommand when BevelOffsetInputData?.Mode == 0 => BevelScopePreview.Operation.InnerEdge,
+			ManualBevelEdgeCutCommand => BevelScopePreview.Operation.SingleEdge,
+			LastCutEdgeCommand => BevelScopePreview.Operation.LastCutEdge,
+			DeleteBevelCommand when BevelOffsetInputData?.Type == 0 => BevelScopePreview.Operation.RemoveTop,
+			DeleteBevelCommand when BevelOffsetInputData?.Type == 2 => BevelScopePreview.Operation.RemoveBottom,
+			DeleteBevelCommand when BevelOffsetInputData?.Type == 3 => BevelScopePreview.Operation.RemoveAll,
 			_ => null,
 		};
-		if (artwork is { } image)
-		{
-			SetPreviews($"{image.Prefix}applyforthispartonly{image.Suffix}.jpg",
-				$"{image.Prefix}applytosamepositionparts{image.Suffix}.jpg",
-				$"{image.Prefix}applytoallidenticalparts{image.Suffix}.jpg");
-		}
+		if (operation is { } preview)
+			SetPreviews(preview);
 	}
 }
