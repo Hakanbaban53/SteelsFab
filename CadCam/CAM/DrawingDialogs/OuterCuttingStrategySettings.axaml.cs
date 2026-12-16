@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Styling;
+using Avalonia.Threading;
 
 namespace SteelsCAM.CadCam.DrawingDialogs;
 
@@ -21,8 +22,8 @@ public partial class OuterCuttingStrategySettings : UserControl
 
 	private void StrategyChanged(object sender, RoutedEventArgs e)
 	{
-		if (sender is RadioButton { IsChecked: true })
-			RefreshPreview();
+		if (IsLoaded && sender is RadioButton { IsChecked: true })
+			Dispatcher.UIThread.Post(RefreshPreview);
 	}
 
 	private void RefreshPreview()
