@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
@@ -18,103 +17,8 @@ using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.Canvases;
 
-public class StaticCanvas : ICanvas
+public static class StaticCanvas
 {
-	[CompilerGenerated]
-	private CoOrdinateHelper coOrdinateHelper_0;
-
-	[CompilerGenerated]
-	private RectangleF rectangleF_0;
-
-	[CompilerGenerated]
-	private CancellationToken cancellationToken_0;
-
-	public CommonEnums.CanvasType Type => CommonEnums.CanvasType.Static;
-
-	public CommonEnums.eCommandType CommandType
-	{
-		get
-		{
-			throw new NotImplementedException();
-		}
-	}
-
-	public CoOrdinateHelper CoOrdinateSys
-	{
-		[CompilerGenerated]
-		get
-		{
-			return coOrdinateHelper_0;
-		}
-		[CompilerGenerated]
-		set
-		{
-			coOrdinateHelper_0 = value;
-		}
-	}
-
-	public IModel DataModel
-	{
-		get
-		{
-			throw new NotImplementedException();
-		}
-	}
-
-	public RectangleF CanvasRect
-	{
-		get
-		{
-			throw new NotImplementedException();
-		}
-	}
-
-	public Configuration ConfigurationSettings
-	{
-		get
-		{
-			throw new NotImplementedException();
-		}
-	}
-
-	public RectangleF ViewPort
-	{
-		[CompilerGenerated]
-		get
-		{
-			return rectangleF_0;
-		}
-		[CompilerGenerated]
-		set
-		{
-			rectangleF_0 = value;
-		}
-	}
-
-	public CancellationToken CancellationToken
-	{
-		[CompilerGenerated]
-		get
-		{
-			return cancellationToken_0;
-		}
-		[CompilerGenerated]
-		set
-		{
-			cancellationToken_0 = value;
-		}
-	}
-
-	public int CommandTypeToIgnore()
-	{
-		throw new NotImplementedException();
-	}
-
-	public void UpdateConfiguration()
-	{
-		throw new NotImplementedException();
-	}
-
 	public static List<IDrawObject> OpenFile(string string_0)
 	{
 		return Class2453.smethod_0(string_0).Open(string_0);
@@ -270,7 +174,7 @@ public class StaticCanvas : ICanvas
 
 				var center = part.CenterOfGravityPoint;
 				var bounds = part.BoundingBox;
-				bool centerFits = part.PointInObject(new StaticCanvas(), center);
+				bool centerFits = part.ContainsMaterialPoint(center);
 				if (!centerFits)
 				{
 					center = PdfImageHelper.GetInnerPointToDrawText(part, out double labelWidth, out double labelHeight);

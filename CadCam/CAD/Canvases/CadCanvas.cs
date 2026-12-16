@@ -62,7 +62,7 @@ public class CadCanvas : CommonCanvas
 		}
 	}
 
-	public void DrawSnapPointsDirect2d(Action<ISnapPoint> action_0)
+	public void DrawSnapPoints(Action<ISnapPoint> action_0)
 	{
 		if (SnapPoint != null)
 		{

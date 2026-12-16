@@ -219,7 +219,7 @@ public partial class CadCanvasControl : DrawingCanvasControl
 			}
 			if (CurrentCanvas is CadCanvas cadCanvas)
 			{
-				cadCanvas.DrawSnapPointsDirect2d(point => Display.DrawSnapPoint(renderTarget, point));
+				cadCanvas.DrawSnapPoints(point => Display.DrawSnapPoint(renderTarget, point));
 			}
 			if (!(CurrentCanvas is CadCanvas { TemporaryTrackPointData: not null } wPFCadCanvas))
 			{

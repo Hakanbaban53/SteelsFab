@@ -1588,12 +1588,12 @@ public partial class CAMShapeTool : IDrawObject
 		{
 			return method_37(this, point, canvas);
 		}
-		if (CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(point))
-		{
-			return CAMShapeParam.ClosedShapeInnerObjects.All((CloseShapeTool closeShapeTool_0) => !closeShapeTool_0.IsPointInside(point));
-		}
-		return false;
+		return ContainsMaterialPoint(point);
 	}
+
+	internal bool ContainsMaterialPoint(UnitPoint point) =>
+		CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(point) &&
+		CAMShapeParam.ClosedShapeInnerObjects.All(hole => !hole.IsPointInside(point));
 
 	private bool method_34(CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, ICanvas icanvas_0)
 	{

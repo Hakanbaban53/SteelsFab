@@ -16,6 +16,24 @@ namespace SteelsCAM.Tests;
 public sealed class CadGeometryTests
 {
     [Fact]
+    public void CamReportLabelChecksThePartAndItsHolesWithoutACanvas()
+    {
+        var center = new UnitPoint(0, 0);
+        var part = new CAMShapeTool
+        {
+            ShapeParam = new CAMShapeParameter
+            {
+                ClosedShapeOuterLayer = CloseShapeTool.CreateCloseShapeFromDrawObject(CircleTool.GetCircle(new CircleParameter(center, 20))),
+                ClosedShapeInnerObjects = [CloseShapeTool.CreateCloseShapeFromDrawObject(CircleTool.GetCircle(new CircleParameter(center, 5)))]
+            }
+        };
+
+        Assert.True(part.ContainsMaterialPoint(new UnitPoint(10, 0)));
+        Assert.False(part.ContainsMaterialPoint(center));
+        Assert.False(part.ContainsMaterialPoint(new UnitPoint(25, 0)));
+    }
+
+    [Fact]
     public void LegacyDrawingFontKeepsItsNameSizeAndStyleWithoutGdi()
     {
         // A .NET Framework System.Drawing.Font serialized by the former drawing format.
