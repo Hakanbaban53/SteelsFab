@@ -10,6 +10,8 @@ internal sealed class PartScopePreview : Control
 {
 	private static readonly Geometry Part = StreamGeometry.Parse(
 		"F0 M 3,76 L 43,6 L 83,76 Z M 33,57 A 10,10 0 1 1 53,57 A 10,10 0 1 1 33,57 Z");
+	private static readonly Geometry HoleLead = StreamGeometry.Parse(
+		"M 41,63.5 L 43,67 A 10,10 0 0 0 50,64 L 50,61.5");
 
 	private readonly ApplyMode scope;
 
@@ -26,12 +28,10 @@ internal sealed class PartScopePreview : Control
 	{
 		base.Render(context);
 		bool dark = ActualThemeVariant == ThemeVariant.Dark;
-		var selected = new SolidColorBrush(Color.FromUInt32(dark ? 0xFFC7A855 : 0xFFF0D070));
-		var unselected = new SolidColorBrush(Color.FromUInt32(dark ? 0xFF40576B : 0xFFB9C8D4));
-		var selectedOutline = new Pen(new SolidColorBrush(Color.FromUInt32(dark ? 0xFFFFDF95 : 0xFF755519)), 1.3);
-		var unselectedOutline = new Pen(new SolidColorBrush(Color.FromUInt32(dark ? 0xFF96B0C7 : 0xFF627989)), 1.3);
-		var approach = new Pen(new SolidColorBrush(Color.FromUInt32(dark ? 0xFFB0E9FF : 0xFF166486)), 1.3);
-		var marker = new Pen(new SolidColorBrush(Color.FromUInt32(dark ? 0xFFFFA39C : 0xFFAC3934)), 1.55);
+		var face = new SolidColorBrush(Color.FromUInt32(dark ? 0xFFC7A855 : 0xFFF6DB63));
+		var outline = new Pen(new SolidColorBrush(Color.FromUInt32(dark ? 0xFFFFDF95 : 0xFF755519)), 1.2);
+		var lead = new Pen(new SolidColorBrush(Color.FromUInt32(dark ? 0xFFC1C9FF : 0xFF4D53BC)), 1.25);
+		var marker = new Pen(new SolidColorBrush(Color.FromUInt32(dark ? 0xFFFFA39C : 0xFFAC3934)), 1.2);
 
 		int partCount = scope == ApplyMode.OnlyCurrentPart ? 1 : 4;
 		for (int index = 0; index < partCount; index++)
@@ -42,14 +42,23 @@ internal sealed class PartScopePreview : Control
 			using var placement = context.PushTransform(reversed
 				? new Matrix(-1, 0, 0, -1, left + 86, 89)
 				: Matrix.CreateTranslation(left, 5));
-			context.DrawGeometry(affected ? selected : unselected, affected ? selectedOutline : unselectedOutline, Part);
-			if (affected)
+			context.DrawGeometry(face, outline, Part);
+			using (context.PushTransform(reversed ? new Matrix(-1, 0, 0, -1, 86, 114) : Matrix.Identity))
 			{
-				var corner = new Point(83, 76);
-				context.DrawEllipse(marker.Brush, null, new Point(43, 65), 1.3, 1.3);
-				context.DrawLine(approach, new Point(77, 73), new Point(92, 76));
-				context.DrawEllipse(null, marker, corner, 10, 10);
+				context.DrawGeometry(null, lead, HoleLead);
+				context.DrawEllipse(marker.Brush, null, new Point(41, 63.5), 0.95, 0.95);
 			}
+			if (!affected)
+			{
+				context.DrawLine(lead, new Point(43, 6), new Point(41.1, 2.5));
+				context.DrawEllipse(marker.Brush, null, new Point(41.1, 2.5), 0.8, 0.8);
+				continue;
+			}
+
+			context.DrawLine(lead, new Point(81, 76), new Point(95, 76));
+			context.DrawLine(marker, new Point(78, 67.25), new Point(88.5, 85.625));
+			context.DrawEllipse(marker.Brush, null, new Point(95, 76), 1, 1);
+			context.DrawEllipse(null, marker, new Point(89.5, 76), 12, 12);
 		}
 	}
 }

@@ -14,12 +14,13 @@ internal sealed class BevelScopePreview : Control
 	private const string Hole = "M 33,53 A 16,16 0 1 1 65,53 A 16,16 0 1 1 33,53 Z";
 	private const string Slot = "M 22,98 H 76 V 110 H 22 Z";
 	private static readonly Geometry Part = StreamGeometry.Parse($"F0 {OuterEdge} {Hole} {Slot}");
-	private static readonly Geometry SlotBevel = StreamGeometry.Parse("M 19,95 H 79 V 113 H 19 Z");
+	private const string SlotRim = "M 17,94 H 81 V 114 H 17 Z";
+	private static readonly Geometry SlotBevel = StreamGeometry.Parse($"F0 {SlotRim} {Slot}");
 	private static readonly Geometry TopBevel = StreamGeometry.Parse(
-		"M 3,123 V 55 C 3,29 24,9 49,9 C 74,9 95,29 95,55 V 123 Z " +
-		"M 30,53 A 19,19 0 1 1 68,53 A 19,19 0 1 1 30,53 Z M 19,95 H 79 V 113 H 19 Z");
+		$"F0 {OuterEdge} M 5,121 V 55 A 44,44 0 0 1 93,55 V 121 Z " +
+		$"M 29,53 A 20,20 0 1 1 69,53 A 20,20 0 1 1 29,53 Z {Hole} {SlotRim} {Slot}");
 	private static readonly Geometry BottomEdges = StreamGeometry.Parse(
-		"M 1,56 V 125 H 97 V 56 M 22,110 H 76 M 34,59 A 16,16 0 0 0 64,59");
+		"M 1.5,56 V 124.5 H 96.5 V 56 M 22,109 H 76 M 34,58 A 16,16 0 0 0 64,58");
 	private readonly Operation operation;
 	private readonly ApplyMode scope;
 
@@ -37,68 +38,92 @@ internal sealed class BevelScopePreview : Control
 		base.Render(context);
 		bool dark = ActualThemeVariant == ThemeVariant.Dark;
 		var surface = Brush(dark ? 0xFF192A38 : 0xFFF0F5FA);
-		var face = Metal(dark ? 0xFF5B788E : 0xFFBACEDE, dark ? 0xFF304A60 : 0xFF91AABD);
-		var affectedFace = Metal(dark ? 0xFF467AA0 : 0xFF93BDD9, dark ? 0xFF254F71 : 0xFF5E92B7);
-		var outline = new Pen(Brush(dark ? 0xFF9DB7CA : 0xFF365A74), 1.3);
-		var upper = new Pen(Brush(dark ? 0xFFF0CE85 : 0xFF714600), 1.5);
-		var lower = new Pen(Brush(dark ? 0xFF9ED9F3 : 0xFF0D5D86), 1.7);
-		var edgeBand = Brush(dark ? 0xFF88ABC1 : 0xFFB8D2E2);
-		var approach = new Pen(Brush(dark ? 0xFFC6A575 : 0xFF80623A), 1);
-		var lastCut = new Pen(Brush(dark ? 0xFF86E6AC : 0xFF176D43), 3.4);
-		var endMarker = Brush(dark ? 0xFFFFAAA4 : 0xFF9D292A);
+		var face = Metal(dark ? 0xFF517AD2 : 0xFF526EF1, dark ? 0xFF20346A : 0xFF253FA9);
+		var outline = new Pen(Brush(dark ? 0xFF91AADE : 0xFF273E8E), 1.15);
+		var upper = Metal(dark ? 0xFF92A9E5 : 0xFFA6B8F8, dark ? 0xFF4B65AA : 0xFF576FCF);
+		var lower = new Pen(Brush(dark ? 0xFF5F79AC : 0xFF758ACA), 2);
+		var edgeBand = Brush(dark ? 0xFF6F8BC6 : 0xFF9EB0F2);
+		var seam = new Pen(Brush(dark ? 0xFFB9CDF3 : 0xFFDAE3FF), 1.05);
+		var lastCut = new Pen(Brush(dark ? 0xFF86E6AC : 0xFF176D43), 3);
 		context.DrawRectangle(surface, outline, new Rect(0.75, 0.75, Bounds.Width - 1.5, Bounds.Height - 1.5), 6, 6);
 
 		bool removing = operation is Operation.RemoveTop or Operation.RemoveBottom or Operation.RemoveAll;
 		for (int index = 0; index < 4; index++)
 		{
-			bool reversed = index % 2 != 0;
-			bool affected = scope == ApplyMode.AllIdenticalParts || index == 0 ||
-				(scope == ApplyMode.SamePositionParts && !reversed);
-			double left = 12 + index * 106;
-			using var placement = context.PushTransform(reversed
-				? new Matrix(-1, 0, 0, -1, left + 98, 139)
-				: Matrix.CreateTranslation(left, 7));
-			context.DrawGeometry(affected ? affectedFace : face, outline, Part);
+			bool affected = IncludesPart(index);
+			using var placement = context.PushTransform(PartPlacement(index));
+			context.DrawGeometry(face, outline, Part);
 			bool addBothEdges = operation == Operation.LastCutEdge || affected && operation == Operation.AllEdges;
 			bool keepTopEdge = removing && (!affected || operation == Operation.RemoveBottom);
 			bool keepBottomEdge = removing && (!affected || operation == Operation.RemoveTop);
 			if (addBothEdges || keepTopEdge)
-				context.DrawGeometry(null, upper, TopBevel);
+				context.DrawGeometry(upper, null, TopBevel);
 			if (addBothEdges || keepBottomEdge)
 				context.DrawGeometry(null, lower, BottomEdges);
 			if (operation == Operation.SingleEdge)
-				context.FillRectangle(edgeBand, new Rect(1, 120, 96, 6));
+			{
+				context.FillRectangle(edgeBand, new Rect(0.6, 118, 96.8, 7.4));
+				context.DrawLine(seam, new Point(0.6, 118), new Point(97.4, 118));
+			}
 			if (!affected)
 				continue;
 
-			switch (operation)
-			{
-				case Operation.InnerEdge:
-					context.DrawGeometry(null, upper, SlotBevel);
-					break;
-				case Operation.SingleEdge:
-					context.DrawLine(approach, new Point(2, 135), new Point(111, 124));
-					context.DrawLine(upper, new Point(2, 124), new Point(97, 124));
-					context.DrawEllipse(endMarker, null, new Point(111, 124), 2.6, 2.6);
-					break;
-				case Operation.LastCutEdge:
-					context.DrawLine(lastCut, new Point(3, 124), new Point(95, 124));
-					break;
-			}
+			if (operation == Operation.InnerEdge)
+				context.DrawGeometry(upper, null, SlotBevel);
+			if (operation == Operation.LastCutEdge)
+				context.DrawLine(lastCut, new Point(4, 120), new Point(94, 120));
 		}
-		if (operation == Operation.SingleEdge && scope == ApplyMode.AllIdenticalParts)
-			context.DrawLine(approach, new Point(105, 15), new Point(221, 131));
+		if (operation == Operation.SingleEdge)
+			DrawSingleEdgePaths(context, dark);
+	}
+
+	private void DrawSingleEdgePaths(DrawingContext context, bool dark)
+	{
+		var travel = new Pen(Brush(dark ? 0xFFF3C683 : 0xFFA86B23), 0.95, DashStyle.Dash);
+		var cutting = new Pen(Brush(dark ? 0xFFE1E9FA : 0xFF38476C), 1.15);
+		var pierce = Brush(dark ? 0xFFFF9B92 : 0xFFBA2D29);
+		var piercingPoint = new Point(113, 118);
+		var leadOut = new Point(-7, 118);
+
+		var firstPart = PartPlacement(0);
+		context.DrawLine(travel, new Point(leadOut.X, 134).Transform(firstPart), new Point(97, 125).Transform(firstPart));
+		if (scope == ApplyMode.AllIdenticalParts)
+		{
+			var upperPierce = piercingPoint.Transform(PartPlacement(1));
+			var lowerLeadOut = leadOut.Transform(PartPlacement(2));
+			context.DrawLine(travel, upperPierce, lowerLeadOut);
+		}
+		for (int index = 0; index < 4; index++)
+		{
+			if (!IncludesPart(index))
+				continue;
+
+			using var placement = context.PushTransform(PartPlacement(index));
+			context.DrawLine(cutting, leadOut, piercingPoint);
+			context.DrawEllipse(pierce, null, piercingPoint, 2.55, 2.55);
+		}
+	}
+
+	private bool IncludesPart(int index) => index == 0 || scope == ApplyMode.AllIdenticalParts ||
+		(scope == ApplyMode.SamePositionParts && index % 2 == 0);
+
+	private static Matrix PartPlacement(int index)
+	{
+		double left = 10 + index * 107;
+		return index % 2 == 0
+			? Matrix.CreateTranslation(left, 10)
+			: new Matrix(-1, 0, 0, -1, left + 98, 142);
 	}
 
 	private static SolidColorBrush Brush(uint color) => new(Color.FromUInt32(color));
 
-	private static LinearGradientBrush Metal(uint highlight, uint shade) => new()
+	private static RadialGradientBrush Metal(uint highlight, uint shade) => new()
 	{
-		StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative),
-		EndPoint = new RelativePoint(.65, 1, RelativeUnit.Relative),
+		Center = new RelativePoint(.48, .48, RelativeUnit.Relative),
+		GradientOrigin = new RelativePoint(.39, .42, RelativeUnit.Relative),
 		GradientStops =
 		{
-			new GradientStop(Color.FromUInt32(highlight), 0),
+			new GradientStop(Color.FromUInt32(highlight), .17),
 			new GradientStop(Color.FromUInt32(shade), 1)
 		}
 	};
