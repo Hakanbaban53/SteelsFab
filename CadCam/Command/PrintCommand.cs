@@ -1,9 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using Avalonia.Controls;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.WPFCanvas;
+using SteelsCAM.CadCam.WPFDrawingHelperForms;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Printing.Utils;
 
@@ -102,10 +105,28 @@ public class PrintCommand : BaseCommand
 		}
 		var (drawing, size) = CanvasObjectDrawing.RecordPrint(list_0, (CurrentCanvas as WPFCamCanvas)?.ToolPath,
 			rectangleF, CurrentCanvas.ConfigurationSettings);
-		var preview = PrintControlFactory.Create(drawing, size);
+		var preview = PrintControlFactory.Create(drawing, size, SelectPrintOutput);
 		preview.Icon = ApplicationExtensions.BaseOwner?.Icon;
 		DialogHelper.ApplyDialogResources(preview);
 		DialogHelper.ShowAvaloniaDialog(null, preview);
+	}
+
+	private string SelectPrintOutput(Window owner, string extension)
+	{
+		var format = extension switch
+		{
+			"pdf" => CommonEnums.FileExtension.PDF,
+			"xps" => CommonEnums.FileExtension.XPS,
+			_ => CommonEnums.FileExtension.PRN
+		};
+		string fileName = CurrentCanvas.FileName;
+		using var dialog = new SaveFileDialogWithPreview(CurrentCanvas.CurrentApplicationMode, format)
+		{
+			SelectPathOnly = true,
+			InitialDirectory = Path.GetDirectoryName(fileName),
+			FileName = Path.GetFileNameWithoutExtension(fileName)
+		};
+		return dialog.ShowForSave(owner) ? dialog.GetFilePath() : null;
 	}
 
 	private RectangleF method_2(List<IDrawObject> list_0)

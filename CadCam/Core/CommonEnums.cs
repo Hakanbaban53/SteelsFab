@@ -658,7 +658,9 @@ public class CommonEnums
 		LXD,
 		LegacyCca,
 		Zip,
-		LogoImage
+		LogoImage,
+		XPS,
+		PRN
 	}
 
 	public enum CursorType

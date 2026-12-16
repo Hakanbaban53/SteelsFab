@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Runtime.Versioning;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Media;
@@ -24,16 +25,38 @@ internal sealed record PrintSettings(IReadOnlyList<PrintPaper> Papers, PrintPape
 
 internal sealed partial class PrintUtility
 {
-	internal void Close() => ClosePrinterQueues();
-	partial void ClosePrinterQueues();
+	private WindowsPrinterSettings.Selection windowsSelection;
+	internal string OutputExtension => OperatingSystem.IsWindows() ? windowsSelection?.OutputExtension : null;
 
 	internal Task<IReadOnlyList<PrintDestination>> GetPrintersAsync() =>
-		OperatingSystem.IsWindows() ? Task.FromResult(GetPrinters()) : Task.Run(GetPrinters);
+		Task.Run(() => OperatingSystem.IsWindows() ? WindowsPrinterSettings.GetPrinters() : GetCupsPrinters());
 
 	internal Task<PrintSettings> GetSettingsAsync(PrintDestination printer, PrintPaper paper = null,
-		PageOrientation? orientation = null, bool save = false) =>
-		OperatingSystem.IsWindows() ? Task.FromResult(GetSettings(printer, paper, orientation, save))
-			: Task.Run(() => GetSettings(printer, paper, orientation, save));
+		PageOrientation? orientation = null, bool save = false) => Task.Run(() =>
+	{
+		if (!OperatingSystem.IsWindows())
+			return GetCupsSettings(printer, paper, orientation, save);
+
+		windowsSelection = WindowsPrinterSettings.GetSettings(printer, paper, orientation, save);
+		return windowsSelection.Settings;
+	});
+
+	internal Task SubmitDocumentAsync(PrintDestination printer, PrintPaper paper, PageOrientation orientation,
+		VisualPaginator layout, Drawing drawing, string title, string outputPath)
+	{
+		return OperatingSystem.IsWindows()
+			? SubmitWindowsDocumentAsync(printer, layout, drawing, title, outputPath)
+			: SubmitCupsDocumentAsync(printer, paper, orientation, layout, drawing, title);
+	}
+
+	[SupportedOSPlatform("windows")]
+	private Task SubmitWindowsDocumentAsync(PrintDestination printer, VisualPaginator layout, Drawing drawing,
+		string title, string outputPath)
+	{
+		byte[] ticket = windowsSelection.Ticket;
+		return WriteAndSubmitAsync(layout, drawing, "xps", path => SKDocument.CreateXps(path, 300),
+			path => Task.Run(() => WindowsXpsPrintJob.Submit(printer.FullName, title, ticket, path, outputPath)));
+	}
 
 	private static async Task WriteAndSubmitAsync(VisualPaginator layout, Drawing drawing,
 		string extension, Func<string, SKDocument> createDocument, Func<string, Task> submit)

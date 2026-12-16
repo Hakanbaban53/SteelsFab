@@ -35,6 +35,7 @@ public abstract class APrintControlViewModel : BindableBase
 	protected Thickness PrinterMargins { get; private set; }
 	protected PrintControlView PrintControlView { get; }
 	private readonly PrintUtility _printUtility = new();
+	internal Func<Window, string, string> SelectOutputFile { get; init; }
 
 	public IReadOnlyList<PrintDestination> Printers
 	{
@@ -157,11 +158,7 @@ public abstract class APrintControlViewModel : BindableBase
 		};
 		_previewWindow.Opened += async (_, _) => await UpdatePreviewAsync(InitializePropertiesAsync);
 		_previewWindow.Closing += (_, e) => e.Cancel = IsBusy;
-		_previewWindow.Closed += (_, _) =>
-		{
-			ClearPagePreviews();
-			_printUtility.Close();
-		};
+		_previewWindow.Closed += (_, _) => ClearPagePreviews();
 		return _previewWindow;
 	}
 
@@ -260,7 +257,18 @@ public abstract class APrintControlViewModel : BindableBase
 		try
 		{
 			await Dispatcher.Yield(DispatcherPriority.Background);
-			await _printUtility.SubmitDocumentAsync(printer, CurrentPaper, PageOrientation, layout, _printDrawing, PrintControlView.PreviewLabel);
+			string output = null;
+			if (_printUtility.OutputExtension is { } extension)
+			{
+				output = SelectOutputFile(_previewWindow, extension);
+				if (string.IsNullOrEmpty(output))
+					return;
+			}
+			await _printUtility.SubmitDocumentAsync(printer, CurrentPaper, PageOrientation, layout, _printDrawing,
+				PrintControlView.PreviewLabel, output);
+		}
+		catch (OperationCanceledException)
+		{
 		}
 		catch (Exception)
 		{

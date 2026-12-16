@@ -132,6 +132,12 @@ public class FileManager
 			case CommonEnums.FileExtension.PDF:
 				dictionary.Add(item, string.Format("PDF Files {0} (*{0})", ".PDF"));
 				break;
+			case CommonEnums.FileExtension.XPS:
+				dictionary.Add(item, "XPS (*.xps)");
+				break;
+			case CommonEnums.FileExtension.PRN:
+				dictionary.Add(item, "PRN (*.prn)");
+				break;
 			case CommonEnums.FileExtension.GCODE:
 				dictionary.Add(item, string.Format("CAM Files {0} (*{0})", ".CAM"));
 				break;
@@ -178,6 +184,8 @@ public class FileManager
 			CommonEnums.FileExtension.ESSI => ".MPG", 
 			CommonEnums.FileExtension.ESSI_PDF => ".MPG", 
 			CommonEnums.FileExtension.PDF => ".PDF", 
+			CommonEnums.FileExtension.XPS => ".xps",
+			CommonEnums.FileExtension.PRN => ".prn",
 			CommonEnums.FileExtension.GCODE => ".CAM", 
 			CommonEnums.FileExtension.EXCEL => ".XLSX", 
 			CommonEnums.FileExtension.CCA => ".NEST", 

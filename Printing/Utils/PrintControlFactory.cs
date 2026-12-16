@@ -1,3 +1,4 @@
+using System;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
@@ -8,11 +9,12 @@ namespace SteelsCAM.Printing.Utils;
 
 public static class PrintControlFactory
 {
-	public static Window Create(Drawing drawing, Size size)
+	public static Window Create(Drawing drawing, Size size, Func<Window, string, string> selectOutputFile)
 	{
 		return new PrintControlViewModel(new PrintControlView())
 		{
 			Drawing = drawing,
+			SelectOutputFile = selectOutputFile,
 			DrawingBounds = new Rect(size).Union(drawing.GetBounds())
 		}.CreatePrintPreviewWindow();
 	}

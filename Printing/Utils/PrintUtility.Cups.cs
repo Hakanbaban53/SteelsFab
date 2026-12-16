@@ -17,7 +17,7 @@ namespace SteelsCAM.Printing.Utils;
 
 internal sealed partial class PrintUtility
 {
-	internal IReadOnlyList<PrintDestination> GetPrinters()
+	private static IReadOnlyList<PrintDestination> GetCupsPrinters()
 	{
 		int count = Cups.cupsGetDests(out IntPtr destinations);
 		try
@@ -39,7 +39,7 @@ internal sealed partial class PrintUtility
 		}
 	}
 
-	internal PrintSettings GetSettings(PrintDestination printer, PrintPaper paper = null,
+	private static PrintSettings GetCupsSettings(PrintDestination printer, PrintPaper paper = null,
 		PageOrientation? orientation = null, bool save = false)
 	{
 		string[] address = printer.FullName.Split('/', 2);
@@ -121,7 +121,7 @@ internal sealed partial class PrintUtility
 		Dictionary<string, (PrintPaper Paper, Thickness Margins)> media, string id) =>
 		id != null && media.TryGetValue(id, out var selection) ? selection : null;
 
-	internal Task SubmitDocumentAsync(PrintDestination printer, PrintPaper paper, PageOrientation orientation,
+	private static Task SubmitCupsDocumentAsync(PrintDestination printer, PrintPaper paper, PageOrientation orientation,
 		VisualPaginator layout, Drawing drawing, string title) =>
 		WriteAndSubmitAsync(layout, drawing, "pdf", path => SKDocument.CreatePdf(path),
 			path => Task.Run(() => SendPdf(printer, paper, orientation, path, title)));
