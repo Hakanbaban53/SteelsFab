@@ -2,8 +2,6 @@ namespace SteelsCAM.CadCam.Controls.RulerControl;
 
 public static class DipHelper
 {
-	private const double double_0 = 96.0;
-
 	public static double MmToDip(double double_1)
 	{
 		return CmToDip(double_1 / 10.0);

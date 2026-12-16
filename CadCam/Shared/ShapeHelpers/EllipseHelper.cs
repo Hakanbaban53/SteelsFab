@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
@@ -9,12 +8,6 @@ namespace SteelsCAM.CadCam.ShapeHelpers;
 public class EllipseHelper
 {
 	public static double HalfLineWidth = 0.5;
-
-	[CompilerGenerated]
-	private static Predicate<UnitPoint> predicate_0;
-
-	[CompilerGenerated]
-	private static Predicate<UnitPoint> predicate_1;
 
 	public static List<LineTool> ConvertEllipseToLines(EllipseTool ellipseTool_0)
 	{
@@ -423,43 +416,6 @@ public class EllipseHelper
 			}
 		}
 		return new List<UnitPoint>();
-	}
-
-	private static UnitPoint smethod_3(EllipseTool ellipseTool_0, CircleParameter circleParameter_0, bool bool_0 = true, bool bool_1 = true)
-	{
-		EllipseTool ellipseTool = ellipseTool_0.Clone() as EllipseTool;
-		ellipseTool.RotateShape(0.0 - ellipseTool.EllipseParam.Angle, ellipseTool.EllipseParam.CenterPoint);
-		ellipseTool.GetBoundingRect();
-		CircleTool circleTool = ShapeFactory.CreateShape(CommonEnums.eShape.Circle, circleParameter_0) as CircleTool;
-		circleTool.RotateShape(0.0 - ellipseTool_0.EllipseParam.Angle, ellipseTool_0.EllipseParam.CenterPoint);
-		circleParameter_0 = circleTool.CircleParam;
-		return UnitPoint.Empty;
-	}
-
-	private List<IDrawObject> method_0(EllipseTool ellipseTool_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, out UnitPoint unitPoint_2, out UnitPoint unitPoint_3)
-	{
-		UnitPoint[] polylinePoints = ellipseTool_0.GetPolylinePoints(isAllPoints: false);
-		double num = LineHelper.LineAngle(ellipseTool_0.EllipseParam.CenterPoint, unitPoint_0);
-		double num2 = LineHelper.LineAngle(ellipseTool_0.EllipseParam.CenterPoint, unitPoint_1);
-		List<UnitPoint> list = new List<UnitPoint>();
-		UnitPoint[] array = polylinePoints;
-		foreach (UnitPoint unitPoint in array)
-		{
-			double num3 = LineHelper.LineAngle(ellipseTool_0.EllipseParam.CenterPoint, unitPoint);
-			if ((!(num < num2) || !(num3 > num) || !(num3 < num2)) && (!(num > num2) || !(num3 < num) || !(num3 > num2)))
-			{
-				list.Add(unitPoint);
-			}
-		}
-		List<IDrawObject> list2 = new List<IDrawObject>();
-		for (int j = 0; j < list.Count - 1; j++)
-		{
-			list2.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(list[j], list[j + 1])));
-		}
-		unitPoint_2 = list.First();
-		unitPoint_3 = list.Last();
-		list2.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(list.First(), list.Last())));
-		return list2;
 	}
 
 	private static UnitPoint GetPointOnEllipse(EllipseParameter ellipseParam, double angleR)

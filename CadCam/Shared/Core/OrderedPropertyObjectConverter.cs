@@ -2,15 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
-using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam;
 
 public class OrderedPropertyObjectConverter : ExpandableObjectConverter
 {
-	[CompilerGenerated]
-	private static Func<PropertyDescriptor, int> func_0;
-
 	public override PropertyDescriptorCollection GetProperties(ITypeDescriptorContext context, object value, Attribute[] attributes)
 	{
 		List<PropertyDescriptor> list = new List<PropertyDescriptor>();

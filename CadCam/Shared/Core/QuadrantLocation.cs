@@ -5,8 +5,6 @@ namespace SteelsCAM.CadCam;
 
 public class QuadrantLocation
 {
-	private const string string_0 = "{0}-{1}";
-
 	[CompilerGenerated]
 	private string string_1;
 

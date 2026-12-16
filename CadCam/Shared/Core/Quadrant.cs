@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -41,9 +40,6 @@ public class Quadrant
 
 	[CompilerGenerated]
 	private Dictionary<IDrawObject, QuadrantDrawingObject> dictionary_0;
-
-	[CompilerGenerated]
-	private static Func<Quadrant, int> func_0;
 
 	public string Id
 	{
@@ -375,10 +371,4 @@ public class Quadrant
 		}
 		return new Quadrant(quadrant_1, Level, double_0, RectangleHelper.RectangleCenterPoint(rectangleF_), rectangleF_);
 	}
-
-	private string method_1(CommonEnums.Quadrant quadrant_1, int int_2)
-	{
-		return $"Q-{quadrant_1.ToString()}-L{int_2}";
 	}
-
-}

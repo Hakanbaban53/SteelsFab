@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
@@ -10,10 +9,6 @@ namespace SteelsCAM.CadCam;
 
 public class QuadrantMatrixHelper
 {
-	private const double double_0 = 100.0;
-
-	private const double double_1 = 0.1;
-
 	public static QuadrantMatrix DistributeDrawingObjects(double double_2, List<QuadrantDrawingObject> list_0)
 	{
 		if (list_0.IsNullOrEmpty())

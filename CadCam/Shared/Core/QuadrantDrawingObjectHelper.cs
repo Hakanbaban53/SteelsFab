@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.ShapeHelpers;
 
@@ -129,35 +128,6 @@ public class QuadrantDrawingObjectHelper
 		return quadrantDrawingObject;
 	}
 
-	private static List<QuadrantDrawingObject> smethod_6(List<IDrawObject> list_0)
-	{
-		QuadrantDrawingObject[] quadrantDrawingObject_0 = new QuadrantDrawingObject[list_0.Count];
-		Parallel.For(0, list_0.Count, (int int_0) =>
-		{
-			IDrawObject drawObject = list_0[int_0];
-			if (drawObject != null)
-			{
-				quadrantDrawingObject_0[int_0] = smethod_7(int_0, drawObject as CloseShapeTool);
-			}
-		});
-		return quadrantDrawingObject_0.ToList();
-	}
-
-	private static QuadrantDrawingObject smethod_7(int int_0, CloseShapeTool closeShapeTool_0)
-	{
-		RectangleTool rectangleTool = RectangleHelper.GetRectangleTool(closeShapeTool_0.BoundingBox);
-		List<UnitPoint> polyPoints = rectangleTool.GetPolylinePoints(isAllPoints: false).ToList();
-		QuadrantDrawingObject quadrantDrawingObject = new QuadrantDrawingObject();
-		quadrantDrawingObject.Id = int_0.ToString();
-		quadrantDrawingObject.ObjectType = closeShapeTool_0.ObjectType;
-		quadrantDrawingObject.BoundingBox = closeShapeTool_0.BoundingBox;
-		quadrantDrawingObject.DrawingObject = rectangleTool;
-		quadrantDrawingObject.IsCloseShape = closeShapeTool_0.IsCloseShape;
-		quadrantDrawingObject.PolyPoints = polyPoints;
-		quadrantDrawingObject.CamShapeData = smethod_13(closeShapeTool_0);
-		return quadrantDrawingObject;
-	}
-
 	private static List<QuadrantDrawingObject> smethod_8(List<IDrawObject> list_0)
 	{
 		QuadrantDrawingObject[] quadrantDrawingObject_0 = new QuadrantDrawingObject[list_0.Count];
@@ -211,15 +181,6 @@ public class QuadrantDrawingObjectHelper
 		return closeShapeData;
 	}
 
-	private static CamShapeData smethod_13(CloseShapeTool closeShapeTool_0)
-	{
-		CamShapeData camShapeData = new CamShapeData();
-		camShapeData.IsParentSet = false;
-		camShapeData.Area = closeShapeTool_0.BoundingBox.Area();
-		camShapeData.CloseShape = closeShapeTool_0;
-		return camShapeData;
-	}
-
 	private static double smethod_14(List<UnitPoint> list_0)
 	{
 		double num = 0.0;
@@ -228,32 +189,6 @@ public class QuadrantDrawingObjectHelper
 			num += PointHelper.Distance(list_0[i], list_0[i + 1]);
 		}
 		return num;
-	}
-
-	private static bool smethod_15(IDrawObject idrawObject_0)
-	{
-		switch (idrawObject_0.ObjectType)
-		{
-		default:
-			switch (idrawObject_0.OperationMode.Mode)
-			{
-			default:
-				if (smethod_16(idrawObject_0))
-				{
-					return false;
-				}
-				return true;
-			case CommonEnums.eOperationMode.Marking:
-			case CommonEnums.eOperationMode.OpenShape:
-				return false;
-			}
-		case CommonEnums.eShape.Text:
-		case CommonEnums.eShape.Dimension:
-		case CommonEnums.eShape.Insert:
-		case CommonEnums.eShape.MText:
-		case CommonEnums.eShape.ErrorTool:
-			return false;
-		}
 	}
 
 	private static bool smethod_16(IDrawObject idrawObject_0)

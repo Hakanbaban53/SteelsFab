@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
@@ -9,63 +8,6 @@ namespace SteelsCAM.CadCam.CAM.Lead;
 
 public class LeadPointFactory
 {
-	[CompilerGenerated]
-	private static Func<NewLeadPointInput, LeadPoint> func_0;
-
-	[CompilerGenerated]
-	private static Func<UpdateLeadPointInput, LeadPoint> func_1;
-
-	[CompilerGenerated]
-	private static Func<NewLeadPointInput, LeadPoint> func_2;
-
-	[CompilerGenerated]
-	private static Func<UpdateLeadPointInput, LeadPoint> func_3;
-
-	[CompilerGenerated]
-	private static Func<NewLeadPointInput, LeadPoint> func_4;
-
-	[CompilerGenerated]
-	private static Func<UpdateLeadPointInput, LeadPoint> func_5;
-
-	[CompilerGenerated]
-	private static Func<NewLeadPointInput, LeadPoint> func_6;
-
-	[CompilerGenerated]
-	private static Func<NewLeadPointInput, LeadPoint> func_7;
-
-	[CompilerGenerated]
-	private static Func<NewLeadPointInput, LeadPoint> func_8;
-
-	[CompilerGenerated]
-	private static Func<NewLeadPointInput, LeadPoint> func_9;
-
-	[CompilerGenerated]
-	private static Func<NewLeadPointInput, LeadPoint> func_10;
-
-	[CompilerGenerated]
-	private static Func<NewLeadPointInput, LeadPoint> func_11;
-
-	[CompilerGenerated]
-	private static Func<UpdateLeadPointInput, LeadPoint> func_12;
-
-	[CompilerGenerated]
-	private static Func<NewLeadPointInput, LeadPoint> func_13;
-
-	[CompilerGenerated]
-	private static Func<NewLeadPointInput, LeadPoint> func_14;
-
-	[CompilerGenerated]
-	private static Func<NewLeadPointInput, LeadPoint> func_15;
-
-	[CompilerGenerated]
-	private static Func<UpdateLeadPointInput, LeadPoint> func_16;
-
-	[CompilerGenerated]
-	private static Func<NewLeadPointInput, LeadPoint> func_17;
-
-	[CompilerGenerated]
-	private static Func<UpdateLeadPointInput, LeadPoint> func_18;
-
 	internal static LeadPoint smethod_0(NewLeadPointInput newLeadPointInput_0)
 	{
 		try

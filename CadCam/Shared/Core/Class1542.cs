@@ -112,36 +112,6 @@ internal class Class1542
 
 		private int int_0;
 
-		[CompilerGenerated]
-		private static Func<LeadPoint, Class1544> func_0;
-
-		[CompilerGenerated]
-		private static Func<Class1544, int> func_1;
-
-		[CompilerGenerated]
-		private static Func<IGrouping<int, Class1544>, int> func_2;
-
-		[CompilerGenerated]
-		private static Func<IGrouping<int, Class1544>, List<Class1544>> func_3;
-
-		[CompilerGenerated]
-		private static Func<KeyValuePair<int, List<Class1544>>, IEnumerable<Class1544>> func_4;
-
-		[CompilerGenerated]
-		private static Func<LeadPoint, int> func_5;
-
-		[CompilerGenerated]
-		private static Func<IGrouping<int, LeadPoint>, int> func_6;
-
-		[CompilerGenerated]
-		private static Func<IGrouping<int, LeadPoint>, List<LeadPoint>> func_7;
-
-		[CompilerGenerated]
-		private static Func<LeadPoint, Class1544> func_8;
-
-		[CompilerGenerated]
-		private static Func<KeyValuePair<int, List<Class1544>>, IEnumerable<Class1544>> func_9;
-
 		public Class1543(ToolPath toolPath_1, CAMShapeTool camshapeTool_1)
 		{
 			Func<LeadPoint, bool> func = null;
@@ -238,78 +208,6 @@ internal class Class1542
 					toolPath_0.Insert(int_0, item2.LeadPoint_0);
 				}
 			}
-		}
-
-		[CompilerGenerated]
-		private bool method_2(LeadPoint leadPoint_0)
-		{
-			return leadPoint_0.CamShape == camshapeTool_0;
-		}
-
-		[CompilerGenerated]
-		private static Class1544 smethod_0(LeadPoint leadPoint_0)
-		{
-			return new Class1544(leadPoint_0);
-		}
-
-		[CompilerGenerated]
-		private static int smethod_1(Class1544 class1544_0)
-		{
-			return class1544_0.LeadPoint_0.CommonCutGroupIndex;
-		}
-
-		[CompilerGenerated]
-		private static int smethod_2(IGrouping<int, Class1544> igrouping_0)
-		{
-			return igrouping_0.First().LeadPoint_0.CommonCutGroupIndex;
-		}
-
-		[CompilerGenerated]
-		private static List<Class1544> smethod_3(IGrouping<int, Class1544> igrouping_0)
-		{
-			return igrouping_0.ToList();
-		}
-
-		[CompilerGenerated]
-		private bool method_3(LeadPoint leadPoint_0)
-		{
-			return leadPoint_0.CamShape == camshapeTool_0;
-		}
-
-		[CompilerGenerated]
-		private static IEnumerable<Class1544> smethod_4(KeyValuePair<int, List<Class1544>> keyValuePair_0)
-		{
-			return keyValuePair_0.Value;
-		}
-
-		[CompilerGenerated]
-		private static int smethod_5(LeadPoint leadPoint_0)
-		{
-			return leadPoint_0.CommonCutGroupIndex;
-		}
-
-		[CompilerGenerated]
-		private static int smethod_6(IGrouping<int, LeadPoint> igrouping_0)
-		{
-			return igrouping_0.First().CommonCutGroupIndex;
-		}
-
-		[CompilerGenerated]
-		private static List<LeadPoint> smethod_7(IGrouping<int, LeadPoint> igrouping_0)
-		{
-			return igrouping_0.ToList();
-		}
-
-		[CompilerGenerated]
-		private static Class1544 smethod_8(LeadPoint leadPoint_0)
-		{
-			return new Class1544(leadPoint_0);
-		}
-
-		[CompilerGenerated]
-		private static IEnumerable<Class1544> smethod_9(KeyValuePair<int, List<Class1544>> keyValuePair_0)
-		{
-			return keyValuePair_0.Value;
 		}
 	}
 
@@ -529,39 +427,6 @@ internal class Class1542
 			}
 		}
 	}
-
-	[CompilerGenerated]
-	private static Func<Class1548, int> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, UnitPoint> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, IDrawObject> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, UnitPoint> func_3;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, IDrawObject> func_4;
-
-	[CompilerGenerated]
-	private static Func<CommonCutType, CAMShapeTool> func_5;
-
-	[CompilerGenerated]
-	private static Func<CommonCutType, List<IDrawObject>> func_6;
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_0;
-
-	[CompilerGenerated]
-	private static Action<CloseShapeTool> action_1;
-
-	[CompilerGenerated]
-	private static Func<CommonCutType, CAMShapeTool> func_7;
-
-	[CompilerGenerated]
-	private static Func<CommonCutType, CAMShapeTool> func_8;
 
 	internal static List<UnitPoint> smethod_0(List<CommonCutType> list_0, UnitPoint unitPoint_0, double double_0)
 	{

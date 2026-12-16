@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Compat;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
@@ -14,15 +13,6 @@ namespace SteelsCAM.CadCam.Logging;
 
 public static class ReportErrorHelper
 {
-	[CompilerGenerated]
-	private static Func<NestingShape, string> func_0;
-
-	[CompilerGenerated]
-	private static Func<string, bool> func_1;
-
-	[CompilerGenerated]
-	private static Action<string> action_0;
-
 	public static void ReportError(string string_0)
 	{
 		string suggestedName = $"SteelsCAM_ErrorReport_{DateTime.Now:ddMMyyy_HHmmss}.zip";

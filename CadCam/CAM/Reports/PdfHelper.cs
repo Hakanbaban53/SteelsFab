@@ -526,16 +526,7 @@ public class PdfHelper
 		}
 	}
 
-	private const string string_1 = "0.00";
-
-	private const string string_2 = "0.000";
-
 	private const string string_3 = "dd MMMM yyyy '/' HH:mm";
-
-	private const string string_4 = "206mm";
-
-	private const int int_0 = 13;
-
 	private static readonly float float_0 = 0.3f;
 
 	private static Color color_0 = new Color(217, 217, 217);
@@ -545,24 +536,6 @@ public class PdfHelper
 	private static Color color_2 = new Color(192, 192, 192);
 
 	private static ResourceManager resourceManager_0 = CustomResourceManager.PDFResourceManager();
-
-	[CompilerGenerated]
-	private static Func<NestingReportSheet, string> func_0;
-
-	[CompilerGenerated]
-	private static Action<NestingReportSheet> action_0;
-
-	[CompilerGenerated]
-	private static Func<NestingReportSheet, string> func_1;
-
-	[CompilerGenerated]
-	private static Action<NestingReportSheet> action_1;
-
-	[CompilerGenerated]
-	private static Action<NestingReportSheet> action_2;
-
-	[CompilerGenerated]
-	private static Func<PartInfo, bool> func_2;
 
 	public static bool SavePdfSheetBySheet(string string_5, NestingReport nestingReport_0, PdfExportSettings pdfExportSettings_0, bool bool_0, Func<int, string> func_3)
 	{
@@ -763,24 +736,6 @@ public class PdfHelper
 			return false;
 		}
 		return true;
-	}
-
-	private static void smethod_0(Section section_0, string string_5)
-	{
-		Table table = section_0.AddTable();
-		table.AddColumn("105mm");
-		table.AddColumn("103mm");
-		table.AddRow();
-		Cell cell = table.Rows[0].Cells[0];
-		cell.VerticalAlignment = VerticalAlignment.Center;
-		Paragraph paragraph = cell.AddParagraph();
-		paragraph.Format.Alignment = ParagraphAlignment.Left;
-		Image image = paragraph.AddImage(GetReportLogo(string_5));
-		image.Height = "13mm";
-		Cell cell2 = table.Rows[0].Cells[1];
-		smethod_21(DateTime.Now.ToString(string_3, Thread.CurrentThread.CurrentUICulture), cell2, Colors.White);
-		cell2.Format.Alignment = ParagraphAlignment.Right;
-		cell2.Format.Borders.DistanceFromTop = 1;
 	}
 
 	public static bool CreateSheetPlan(string string_5, NestingReport nestingReport_0, PdfExportSettings pdfExportSettings_0)
@@ -1320,28 +1275,6 @@ public class PdfHelper
 		}
 	}
 
-	private static void smethod_7(Document document_0, Section section_0)
-	{
-		smethod_5(section_0, 39);
-		Table table = document_0.LastSection.AddTable();
-		table.AddColumn("35");
-		table.AddColumn("549");
-		Row row = table.AddRow();
-		row.Height = 39;
-		Cell cell = row.Cells[0];
-		cell.VerticalAlignment = VerticalAlignment.Top;
-		cell.Borders.Color = Colors.White;
-		cell.Borders.Width = float_0;
-		Cell cell2 = row.Cells[1];
-		cell2.VerticalAlignment = VerticalAlignment.Top;
-		cell2.Borders.Color = Colors.White;
-		cell2.Borders.Width = float_0;
-		string string_ = smethod_14("PART_NOTE") + ":";
-		string string_2 = smethod_14("PAGE_NOTE");
-		smethod_22(string_, cell, Colors.White, ParagraphAlignment.Justify, VerticalAlignment.Top, Colors.White, bool_0: true, 10.0);
-		smethod_22(string_2, cell2, Colors.White, ParagraphAlignment.Justify, VerticalAlignment.Top, Colors.White, bool_0: false, 10.0);
-	}
-
 	private static Table smethod_8(Section section_0, Paragraph paragraph_0)
 	{
 		Table table = new Table();
@@ -1878,11 +1811,6 @@ public class PdfHelper
 			section_0.Footers.FirstPage.Add(table);
 			smethod_13(section_0);
 		}
-	}
-
-	private static void smethod_12(Section section_0, bool bool_0)
-	{
-		smethod_11(bool_0, section_0);
 	}
 
 	private static void smethod_13(Section section_0)

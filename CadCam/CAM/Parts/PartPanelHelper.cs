@@ -35,24 +35,6 @@ public class PartPanelHelper
 		}
 	}
 
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, object> func_0;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, string> func_2;
-
-	[CompilerGenerated]
-	private static Func<string, string> func_3;
-
-	[CompilerGenerated]
-	private static Func<IPartInfo, IPartInfo> func_4;
-
-	[CompilerGenerated]
-	private static Func<IPartInfo, bool> func_5;
-
 	public static SinglePartInfo CreateSinglePart(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, int int_0, string string_0, string string_1, string string_2, ExtraInfo extraInfo_0, bool bool_0 = true)
 	{
 		SinglePartInfo singlePartInfo = new SinglePartInfo();

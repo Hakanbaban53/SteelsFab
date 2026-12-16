@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using nkast.Aether.Physics2D.Common;
 using nkast.Aether.Physics2D.Common.PolygonManipulation;
@@ -11,120 +10,6 @@ namespace SteelsCAM.CadCam.CAMHelper;
 
 public class FPSimplifyHelper
 {
-	[CompilerGenerated]
-	private static Converter<UnitPoint, Vector2> converter_0;
-
-	[CompilerGenerated]
-	private static Converter<Vector2, UnitPoint> converter_1;
-
-	[CompilerGenerated]
-	private static Converter<UnitPoint, Vector2> converter_2;
-
-	[CompilerGenerated]
-	private static Converter<Vector2, UnitPoint> converter_3;
-
-	[CompilerGenerated]
-	private static Converter<Vector2, UnitPoint> converter_4;
-
-	[CompilerGenerated]
-	private static Converter<Vector2, UnitPoint> converter_5;
-
-	[CompilerGenerated]
-	private static Converter<UnitPoint, Vector2> converter_6;
-
-	[CompilerGenerated]
-	private static Converter<Vector2, UnitPoint> converter_7;
-
-	[CompilerGenerated]
-	private static Converter<UnitPoint, Vector2> converter_8;
-
-	[CompilerGenerated]
-	private static Converter<Vector2, UnitPoint> converter_9;
-
-	[CompilerGenerated]
-	private static Converter<UnitPoint, Vector2> converter_10;
-
-	[CompilerGenerated]
-	private static Converter<Vector2, UnitPoint> converter_11;
-
-	[CompilerGenerated]
-	private static Converter<UnitPoint, Vector2> converter_12;
-
-	[CompilerGenerated]
-	private static Converter<Vector2, UnitPoint> converter_13;
-
-	[CompilerGenerated]
-	private static Converter<UnitPoint, Vector2> converter_14;
-
-	[CompilerGenerated]
-	private static Converter<Vector2, UnitPoint> converter_15;
-
-	[CompilerGenerated]
-	private static Converter<UnitPoint, Vector2> converter_16;
-
-	[CompilerGenerated]
-	private static Converter<Vector2, UnitPoint> converter_17;
-
-	[CompilerGenerated]
-	private static Converter<UnitPoint, Vector2> converter_18;
-
-	[CompilerGenerated]
-	private static Converter<UnitPoint, Vector2> converter_19;
-
-	[CompilerGenerated]
-	private static Func<Vector2, UnitPoint> func_0;
-
-	[CompilerGenerated]
-	private static Func<Vector2, UnitPoint> func_1;
-
-	[CompilerGenerated]
-	private static Converter<UnitPoint, Vector2> converter_20;
-
-	[CompilerGenerated]
-	private static Converter<Vector2, UnitPoint> converter_21;
-
-	[CompilerGenerated]
-	private static Converter<UnitPoint, Vector2> converter_22;
-
-	[CompilerGenerated]
-	private static Converter<Vector2, UnitPoint> converter_23;
-
-	[CompilerGenerated]
-	private static Converter<Vector2, UnitPoint> converter_24;
-
-	[CompilerGenerated]
-	private static Converter<Vector2, UnitPoint> converter_25;
-
-	[CompilerGenerated]
-	private static Converter<Vector2, UnitPoint> converter_26;
-
-	[CompilerGenerated]
-	private static Converter<Vector2, UnitPoint> converter_27;
-
-	[CompilerGenerated]
-	private static Converter<Vector2, UnitPoint> converter_28;
-
-	[CompilerGenerated]
-	private static Converter<Vector2, UnitPoint> converter_29;
-
-	[CompilerGenerated]
-	private static Converter<Vector2, UnitPoint> converter_30;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_3;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_4;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_5;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_6;
-
 	public static List<PolyLineTool> Simplify(List<PolyLineTool> list_0, float float_0)
 	{
 		List<PolyLineTool> list = new List<PolyLineTool>();

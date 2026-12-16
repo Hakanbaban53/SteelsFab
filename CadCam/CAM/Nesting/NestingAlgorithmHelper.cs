@@ -1,17 +1,12 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Nesting.Algorithms;
 
 namespace SteelsCAM.CadCam.CAM.Nesting;
 
 public class NestingAlgorithmHelper
 {
-	[CompilerGenerated]
-	private static Func<Assembly, IEnumerable<Type>> func_0;
-
 	public static INestingAlgorithmV6 GetPipeNestingAlgorithmV6()
 	{
 		return new MultiSheetQuickFitTestAlgoWithBottomLeftV6_5_ForPipe();

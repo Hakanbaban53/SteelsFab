@@ -11,26 +11,8 @@ namespace SteelsCAM.CadCam.Command;
 
 public class ModifyLeadOnCanvasCommand : BaseCommand
 {
-	private LeadPoint leadPoint_0;
-
-	private LeadPoint leadPoint_1;
-
-	private int int_0 = -1;
-
-	private LeadPoint leadPoint_2;
-
-	private LeadPoint leadPoint_3;
-
-	private int int_1 = -1;
-
-	private bool bool_3 = true;
-
 	[CompilerGenerated]
 	private UnitPoint unitPoint_1;
-
-	[CompilerGenerated]
-	private IDrawObject idrawObject_0;
-
 	[CompilerGenerated]
 	private SelectedLeadPoint selectedLeadPoint_0;
 
@@ -48,20 +30,6 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		set
 		{
 			unitPoint_1 = value;
-		}
-	}
-
-	private IDrawObject SelectedLeadObject
-	{
-		[CompilerGenerated]
-		get
-		{
-			return idrawObject_0;
-		}
-		[CompilerGenerated]
-		set
-		{
-			idrawObject_0 = value;
 		}
 	}
 
@@ -160,11 +128,6 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		CurrentCanvas.SetStatusBarMessage(empty, string_);
 	}
 
-	private void method_0(LeadPoint leadPoint_4)
-	{
-		leadPoint_1 = leadPoint_4.Clone() as LeadPoint;
-	}
-
 	private bool method_1(CloseShapeTool closeShapeTool_0, ref LeadPoint leadPoint_4, bool bool_4, bool bool_5, CamCanvas wpfcamCanvas_0 = null)
 	{
 		if (!(leadPoint_4 is LastCutCloseShapeLeadPoint) && !(leadPoint_4 is LastCutEdgeLeadPoint))
@@ -242,120 +205,6 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 	private bool method_2(CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_2, bool bool_4)
 	{
 		return true;
-	}
-
-	private bool method_4(ToolPath toolPath_0)
-	{
-		if (toolPath_0.Count < 2)
-		{
-			return false;
-		}
-		return true;
-	}
-
-	private bool method_5(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0)
-	{
-		if (!method_4(toolPath_0))
-		{
-			return false;
-		}
-		foreach (LeadPoint item in toolPath_0)
-		{
-			if (item.LeadInObject == null || item.LeadOutObject == null || item is AutoOrderedCommonCutCloseShapeLeadPoint)
-			{
-				continue;
-			}
-			if (item is BevelCloseShapeLeadPoint)
-			{
-				if (method_7(wpfcamCanvas_0, toolPath_0, item as BevelCloseShapeLeadPoint))
-				{
-					return true;
-				}
-			}
-			else if (method_6(wpfcamCanvas_0, toolPath_0, item))
-			{
-				return true;
-			}
-		}
-		return false;
-	}
-
-	private bool method_6(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, LeadPoint leadPoint_4)
-	{
-		if (leadPoint_4.LeadInObject.PointInObject(wpfcamCanvas_0, MousePoint))
-		{
-			leadPoint_0 = leadPoint_4.Clone() as LeadPoint;
-			SelectedLeadObject = leadPoint_0.LeadInObject;
-			bool_3 = false;
-			int_0 = toolPath_0.IndexOf(leadPoint_4);
-			leadPoint_0.IsModified = true;
-			method_0(leadPoint_4);
-			return true;
-		}
-		if (leadPoint_4.LeadOutObject.PointInObject(wpfcamCanvas_0, MousePoint))
-		{
-			_ = leadPoint_4.OriginalDrawObject;
-			leadPoint_0 = leadPoint_4.Clone() as LeadPoint;
-			SelectedLeadObject = leadPoint_0.LeadOutObject;
-			bool_3 = true;
-			int_0 = toolPath_0.IndexOf(leadPoint_4);
-			leadPoint_0.IsModified = true;
-			method_0(leadPoint_4);
-			return true;
-		}
-		return false;
-	}
-
-	private bool method_7(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0)
-	{
-		int num = 0;
-		BevelLeadPoint bevelLeadPoint;
-		while (true)
-		{
-			if (num < bevelCloseShapeLeadPoint_0.BevelLeadPoints.Count)
-			{
-				bool flag = false;
-				bevelLeadPoint = bevelCloseShapeLeadPoint_0.BevelLeadPoints[num];
-				leadPoint_0 = bevelCloseShapeLeadPoint_0.Clone() as LeadPoint;
-				BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = leadPoint_0 as BevelCloseShapeLeadPoint;
-				if (bevelLeadPoint.LeadInObject.PointInObject(wpfcamCanvas_0, MousePoint))
-				{
-					SelectedLeadObject = bevelCloseShapeLeadPoint.BevelLeadPoints[num].LeadInObject;
-					leadPoint_2 = bevelCloseShapeLeadPoint.BevelLeadPoints[num];
-					bool_3 = false;
-					flag = true;
-				}
-				if (bevelLeadPoint.LeadOutObject.PointInObject(wpfcamCanvas_0, MousePoint))
-				{
-					if (bevelLeadPoint.OriginalDrawObject != null && !(bevelLeadPoint.OriginalDrawObject as CloseShapeTool).IsOuterShape)
-					{
-						return false;
-					}
-					SelectedLeadObject = bevelCloseShapeLeadPoint.BevelLeadPoints[num].LeadOutObject;
-					leadPoint_2 = bevelCloseShapeLeadPoint.BevelLeadPoints[num];
-					bool_3 = true;
-					flag = true;
-				}
-				if (flag)
-				{
-					break;
-				}
-				num++;
-				continue;
-			}
-			return false;
-		}
-		int_1 = num;
-		method_8(bevelLeadPoint);
-		int_0 = toolPath_0.IndexOf(bevelCloseShapeLeadPoint_0);
-		leadPoint_0.IsModified = true;
-		method_0(bevelCloseShapeLeadPoint_0);
-		return true;
-	}
-
-	private void method_8(BevelLeadPoint bevelLeadPoint_0)
-	{
-		leadPoint_3 = bevelLeadPoint_0.Clone() as BevelLeadPoint;
 	}
 
 	private void method_9()

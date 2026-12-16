@@ -7,7 +7,6 @@ using System.Numerics;
 using SteelsCAM.CadCam.Scene3D;
 using TriangleNet.Geometry;
 using TriangleNet.Meshing;
-using TriangleNet.Topology;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
 
@@ -85,12 +84,6 @@ public class Surface3DHelper
 			};
 			list_2.ForEach(action);
 			ZValue = double_1;
-		}
-
-		[CompilerGenerated]
-		private void method_0(List<Point> list_1)
-		{
-			InnerSurfaces.Add(Surface.Create(list_1));
 		}
 	}
 

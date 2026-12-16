@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -184,17 +183,9 @@ public class CloseShapeHelperV7
 		}
 	}
 
-	private const double double_0 = 0.001;
-
 	private Dictionary<string, IDrawObject> dictionary_0;
 
 	private List<List<QuadrantDrawingObject>> list_0;
-
-	[CompilerGenerated]
-	private static Func<QuadrantDrawingObject, IDrawObject> func_0;
-
-	[CompilerGenerated]
-	private static Func<QuadrantDrawingObject, IDrawObject> func_1;
 
 	public CloseShapeTestResult IsCloseShape(double double_1, QuadrantMatrix quadrantMatrix_0)
 	{
@@ -1003,24 +994,6 @@ public class CloseShapeHelperV7
 			class2.Enum11_0 = enum11_2;
 		}
 		return class2;
-	}
-
-	private double method_21(double double_1, double double_2, double double_3)
-	{
-		if (double_2.LessOrEqualsInPrecision4(double_1) || double_3.LessOrEqualsInPrecision4(double_1))
-		{
-			double_1 = double_2;
-			if (double_3 < double_1)
-			{
-				double_1 = double_3;
-			}
-			double_1 /= 2.0;
-			if (double_1.LessThanInP4(0.001))
-			{
-				double_1 = 0.001;
-			}
-		}
-		return double_1;
 	}
 
 	private void method_22(QuadrantDrawingObject quadrantDrawingObject_0)

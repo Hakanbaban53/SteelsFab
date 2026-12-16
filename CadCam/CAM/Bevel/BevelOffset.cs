@@ -25,72 +25,6 @@ public class BevelOffset
 	[CompilerGenerated]
 	private static DataTable dataTable_0;
 
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_3;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_4;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_5;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_6;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_7;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_8;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, double> func_9;
-
-	[CompilerGenerated]
-	private static Func<double, bool> func_10;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, double> func_11;
-
-	[CompilerGenerated]
-	private static Func<double, bool> func_12;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_13;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, double> func_14;
-
-	[CompilerGenerated]
-	private static Func<double, bool> func_15;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, double> func_16;
-
-	[CompilerGenerated]
-	private static Func<double, bool> func_17;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_18;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_19;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_20;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_21;
-
 	public static bool IsTopBevelProper
 	{
 		[CompilerGenerated]
@@ -713,63 +647,6 @@ public class BevelOffset
 					drawingObject.BevelObjects.BottomBevelObject = null;
 					drawingObject.BevelObjects.BottomBevelAttachedObjects = null;
 				}
-			}
-		}
-	}
-
-	private static void smethod_11(CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0, bool bool_3)
-	{
-		if (!bool_3)
-		{
-			return;
-		}
-		IDrawObject drawObject = null;
-		List<IDrawObject> source = closeShapeTool_0.CloseShapeParam.DrawingObjects.Where((IDrawObject x) => x.ShapeParam.Bevel != null && !x.ShapeParam.IsGenerated).ToList();
-		switch (bevelCuttingType_0)
-		{
-		case BevelCuttingType.Top:
-			drawObject = source.Where((IDrawObject x) => x.ShapeParam.Bevel.TopHeight > 0.0 && x.ShapeParam.Bevel.TopAngle > 0.0).FirstOrDefault();
-			break;
-		case BevelCuttingType.Bottom:
-			drawObject = source.Where((IDrawObject x) => x.ShapeParam.Bevel.BottomHeight > 0.0 && x.ShapeParam.Bevel.BottomAngle > 0.0).FirstOrDefault();
-			break;
-		}
-		if (drawObject == null)
-		{
-			return;
-		}
-		IBevel bevel = drawObject.ShapeParam.Bevel;
-		foreach (IDrawObject drawingObject in closeShapeTool_0.CloseShapeParam.DrawingObjects)
-		{
-			if (drawingObject.ShapeParam.Bevel != null)
-			{
-				switch (bevelCuttingType_0)
-				{
-				case BevelCuttingType.Top:
-					drawingObject.ShapeParam.Bevel.TopAngle = bevel.TopAngle;
-					drawingObject.ShapeParam.Bevel.TopHeight = bevel.TopHeight;
-					drawingObject.ShapeParam.Bevel.OffsetTopBevel = true;
-					continue;
-				case BevelCuttingType.Bottom:
-					drawingObject.ShapeParam.Bevel.BottomAngle = bevel.BottomAngle;
-					drawingObject.ShapeParam.Bevel.BottomHeight = bevel.BottomHeight;
-					drawingObject.ShapeParam.Bevel.OffsetBottomBevel = true;
-					continue;
-				}
-			}
-			drawingObject.ShapeParam.Bevel = new BevelVGroove();
-			switch (bevelCuttingType_0)
-			{
-			case BevelCuttingType.Top:
-				drawingObject.ShapeParam.Bevel.TopAngle = bevel.TopAngle;
-				drawingObject.ShapeParam.Bevel.TopHeight = bevel.TopHeight;
-				drawingObject.ShapeParam.Bevel.OffsetTopBevel = true;
-				break;
-			case BevelCuttingType.Bottom:
-				drawingObject.ShapeParam.Bevel.BottomAngle = bevel.BottomAngle;
-				drawingObject.ShapeParam.Bevel.BottomHeight = bevel.BottomHeight;
-				drawingObject.ShapeParam.Bevel.OffsetBottomBevel = true;
-				break;
 			}
 		}
 	}

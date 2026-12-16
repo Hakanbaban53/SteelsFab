@@ -650,11 +650,4 @@ public class NestingTaskContext
 			Dispose();
 		}, TaskContinuationOptions.OnlyOnRanToCompletion);
 	}
-
-	[CompilerGenerated]
-	private void method_12(Task task_1)
-	{
-		method_11();
 	}
-
-}

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Canvases;
@@ -16,30 +15,6 @@ public class BevelShapeHelper
 	internal static bool bool_0 = true;
 
 	private static int int_0 = 0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_3;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_4;
-
-	[CompilerGenerated]
-	private static Action<CloseShapeTool> action_0;
-
-	[CompilerGenerated]
-	private static Action<CloseShapeTool> action_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_5;
 
 	public static bool HasBevelParameters(CloseShapeTool closeShapeTool_0)
 	{
@@ -509,28 +484,6 @@ public class BevelShapeHelper
 	{
 	}
 
-	private static void SyncBevelParameters(CommonCanvas currentCanvas, UnitPoint pointToMatch, IDrawObject originalDrawingObject, List<IDrawObject> drawingObjects, List<IDrawObject> syncedObjects)
-	{
-		UnitPoint empty = UnitPoint.Empty;
-		using List<IDrawObject>.Enumerator enumerator = drawingObjects.GetEnumerator();
-		while (enumerator.MoveNext())
-		{
-			Predicate<IDrawObject> predicate = null;
-			IDrawObject idrawObject_0 = enumerator.Current;
-			predicate = (IDrawObject x) => x == idrawObject_0;
-			if (!syncedObjects.Exists(predicate))
-			{
-				empty = smethod_1(idrawObject_0);
-				if (!(empty == UnitPoint.Empty) && (empty.EqualsInPrecision4(pointToMatch) || idrawObject_0.PointInObject(currentCanvas, pointToMatch)))
-				{
-					idrawObject_0.ShapeParam.Bevel = originalDrawingObject.ShapeParam.Bevel;
-					syncedObjects.Add(idrawObject_0);
-					break;
-				}
-			}
-		}
-	}
-
 	public static void SyncBevelParameters(List<IDrawObject> referenceDrawingObjects, List<IDrawObject> targetDrawingObjects)
 	{
 		if (referenceDrawingObjects == null || referenceDrawingObjects.Count == 0 || targetDrawingObjects == null || targetDrawingObjects.Count == 0)
@@ -548,30 +501,6 @@ public class BevelShapeHelper
 				}
 			}
 		}
-	}
-
-	private static UnitPoint smethod_1(IDrawObject idrawObject_0)
-	{
-		UnitPoint result = UnitPoint.Empty;
-		switch (idrawObject_0.ObjectType)
-		{
-		case CommonEnums.eShape.Curve:
-			result = (idrawObject_0.ShapeParam as CurveParameter).ArcCenter;
-			break;
-		case CommonEnums.eShape.Line:
-		{
-			LineParameter lineParameter = idrawObject_0.ShapeParam as LineParameter;
-			result = LineHelper.LineMidpoint(lineParameter.StartPoint, lineParameter.EndPoint);
-			break;
-		}
-		case CommonEnums.eShape.Circle:
-			result = (idrawObject_0.ShapeParam as CircleParameter).CenterPoint;
-			break;
-		case CommonEnums.eShape.Arc:
-			result = (idrawObject_0.ShapeParam as ArcParameter).ArcCenter;
-			break;
-		}
-		return result;
 	}
 
 	public static void SyncCloseShape(CloseShapeTool closeShapeTool_0)
@@ -597,11 +526,6 @@ public class BevelShapeHelper
 		{
 			_ = item;
 		}
-	}
-
-	private static bool smethod_2(IDrawObject idrawObject_0, List<IDrawObject> list_0)
-	{
-		return list_0.Any((IDrawObject drawObject) => drawObject.Id == idrawObject_0.Id);
 	}
 
 	public static int CountBevelObjects(CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0)
@@ -1499,22 +1423,6 @@ public class BevelShapeHelper
 			}
 			BevelOffset.ApplyBevelOffset(camshapeTool_0, bool_3: true, bool_4: true);
 			DisableSideCutting(camshapeTool_0);
-		}
-	}
-
-	private static void smethod_26(List<IDrawObject> list_0)
-	{
-		foreach (IDrawObject item in list_0)
-		{
-			_ = item.ShapeParam.CutEdgeNotCutEdgeInfo.Mode;
-			if (item.ShapeParam.Bevel != null)
-			{
-				_ = item.BevelObjects;
-				if (item.BevelObjects != null)
-				{
-					_ = item.BevelObjects.TopBevelObject;
-				}
-			}
 		}
 	}
 

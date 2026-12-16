@@ -1,7 +1,5 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
@@ -10,9 +8,6 @@ namespace SteelsCAM.CadCam.CAM.Lead;
 
 public class LeadSelectionHelper
 {
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
 	public static SelectedLeadPoint GetLeadPoint(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0)
 	{
 		if (wpfcamCanvas_0 == null)

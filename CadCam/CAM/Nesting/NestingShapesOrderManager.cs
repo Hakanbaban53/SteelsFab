@@ -1,24 +1,10 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.CAM.Nesting;
 
 public class NestingShapesOrderManager
 {
-	[CompilerGenerated]
-	private static Func<NestingShapeGroup, double> func_0;
-
-	[CompilerGenerated]
-	private static Func<NestingShapeGroup, double> func_1;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_2;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_3;
-
 	public static List<NestingShapeGroup> GetOrderedShapesGroup(List<NestingShapeGroup> list_0)
 	{
 		return (from nestingShapeGroup_0 in list_0

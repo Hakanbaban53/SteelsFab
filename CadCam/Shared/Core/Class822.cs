@@ -1,15 +1,10 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.ShapeHelpers;
 
 internal class Class822
 {
-	[CompilerGenerated]
-	private static Predicate<List<IDrawObject>> predicate_0;
-
 	internal static List<JoinTool> Join(List<IDrawObject> list_0)
 	{
 		return smethod_6(smethod_2(list_0));

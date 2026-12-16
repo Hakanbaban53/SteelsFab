@@ -15,10 +15,6 @@ public class ExtendBevelCommand : BaseCommand
 
 	[CompilerGenerated]
 	private CAMShapeTool camshapeTool_0;
-
-	[CompilerGenerated]
-	private CloseShapeTool closeShapeTool_0;
-
 	[CompilerGenerated]
 	private ExtendBevelObjectDetail extendBevelObjectDetail_0;
 

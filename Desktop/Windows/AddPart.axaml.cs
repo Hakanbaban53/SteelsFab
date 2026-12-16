@@ -6,7 +6,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
@@ -629,17 +628,6 @@ public partial class AddPart : Window
 		AddFiles(files);
 	}
 
-	private int method_11(string string_3)
-	{
-		string pattern = "-([0-9])+ADET";
-		Regex regex = new Regex(pattern, RegexOptions.IgnoreCase | RegexOptions.Singleline);
-		Match match = regex.Match(string_3);
-		string s = ((!match.Success) ? "1" : match.Groups[1].Value);
-		int result = 1;
-		int.TryParse(s, out result);
-		return result;
-	}
-
 	private void btnAddStandardShape_Click(object sender, RoutedEventArgs e)
 	{
 		method_32();
@@ -948,142 +936,6 @@ public partial class AddPart : Window
 			list.Sort();
 			ApplicationExtensions.SetBaseIndex(list[list.Count - 1]);
 		}
-	}
-
-	private List<CAMShapeTool> method_20(List<CloseShapeTool> list_2)
-	{
-		List<List<CloseShapeTool>> list = new List<List<CloseShapeTool>>();
-		List<CloseShapeTool> list2 = list_2.OrderByDescending((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.BoundingBox.Area()).ToList();
-		while (list2.Count > 0)
-		{
-			CloseShapeTool closeShapeTool = list2[0];
-			List<CloseShapeTool> list3 = new List<CloseShapeTool>();
-			list3.Add(closeShapeTool);
-			List<CloseShapeTool> list4 = list3;
-			list2.RemoveAt(0);
-			List<CloseShapeTool> list5 = new List<CloseShapeTool>();
-			for (int num = 0; num < list2.Count; num++)
-			{
-				CloseShapeTool closeShapeTool2 = list2[num];
-				if (!closeShapeTool.IsPointInside(closeShapeTool2.CloseShapeParam.Points[0]))
-				{
-					list5.Add(closeShapeTool2);
-					continue;
-				}
-				list4.Add(closeShapeTool2);
-				list2.RemoveAt(num);
-				int num2;
-				for (num2 = 0; num2 < list2.Count; num2++)
-				{
-					CloseShapeTool closeShapeTool3 = list2[num2];
-					if (closeShapeTool2.IsPointInside(closeShapeTool3.CloseShapeParam.Points[0]))
-					{
-						list5.Add(closeShapeTool3);
-					}
-					else
-					{
-						list4.Add(closeShapeTool3);
-					}
-					list2.RemoveAt(num2);
-					num2--;
-				}
-				num--;
-			}
-			list.Add(list4);
-			list2 = list5;
-		}
-		List<CAMShapeTool> list6 = new List<CAMShapeTool>();
-		foreach (List<CloseShapeTool> item in list)
-		{
-			CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(item.Where((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting).SelectMany((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.CloseShapeParam.DrawingObjects).ToList());
-			if (cAMShapeTool != null)
-			{
-				if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
-				{
-					list6.Add(cAMShapeTool);
-				}
-				continue;
-			}
-			return new List<CAMShapeTool>();
-		}
-		return list6;
-	}
-
-	private List<CAMShapeTool> method_21(List<IDrawObject> list_2)
-	{
-		List<CloseShapeTool> closedShape = CloseShapeTool.GetClosedShape(list_2, CurrentConfiguration.ToleranceValue, bool_0: false, bool_1: false);
-		closedShape.RemoveAll((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.CloseShapeParam.DrawingObjects.Sum((IDrawObject idrawObject_0) => Utils.CalculatePerimeter(idrawObject_0)).EqualsInPrecision(0.0, 0.0001));
-		if (closedShape.Count == 0)
-		{
-			return new List<CAMShapeTool>();
-		}
-		List<CloseShapeTool> openShapes = OpenShapeHelper.GetOpenShapes(list_2.Where((IDrawObject idrawObject_0) => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape).ToList());
-		List<CloseShapeTool> markingShapes = MarkingHelper.GetMarkingShapes(list_2.Where((IDrawObject idrawObject_0) => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking).ToList());
-		closedShape.AddRange(openShapes);
-		closedShape.AddRange(markingShapes);
-		List<CAMShapeTool> list = new List<CAMShapeTool>();
-		List<CloseShapeTool> list2 = closedShape.OrderByDescending((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.BoundingArea).ToList();
-		int num;
-		for (num = 0; num < list2.Count; num++)
-		{
-			List<CloseShapeTool> list3 = new List<CloseShapeTool>();
-			CloseShapeTool closeShapeTool = list2[num];
-			if (closeShapeTool.CloseShapeParam.DrawingObjects.Count == 1 && closeShapeTool.CloseShapeParam.DrawingObjects[0].ObjectType != CommonEnums.eShape.Circle && closeShapeTool.CloseShapeParam.DrawingObjects[0].ObjectType != CommonEnums.eShape.PolyLine)
-			{
-				list2.RemoveAt(num);
-				num--;
-			}
-			else
-			{
-				list3.Add(closeShapeTool);
-				for (int num2 = num + 1; num2 < list2.Count; num2++)
-				{
-					CloseShapeTool closeShapeTool2 = list2[num2];
-					if (closeShapeTool.CurrentLocation.IntersectsWith(closeShapeTool2.CurrentLocation) && (closeShapeTool.BoundingBox.Contains(closeShapeTool2.BoundingBox) || closeShapeTool2.BoundingBox.Contains(closeShapeTool.BoundingBox) || closeShapeTool2.OperationMode.Mode != CommonEnums.eOperationMode.Cutting))
-					{
-						list3.Add(closeShapeTool2);
-						list2.RemoveAt(num2);
-						num2--;
-					}
-				}
-				list2.RemoveAt(num);
-				num--;
-				if (list3.Count > 0)
-				{
-					List<CAMShapeTool> list4 = method_20(list3.Where((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting).ToList());
-					if (list4.Count > 0)
-					{
-						foreach (CAMShapeTool item in list4.OrderBy((CAMShapeTool camshapeTool_0) => camshapeTool_0.BoundingArea))
-						{
-							List<CloseShapeTool> list5 = list3.Where((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking).ToList();
-							foreach (CloseShapeTool item2 in list5)
-							{
-								if (item.BoundingBox.Contains(item2.BoundingBox))
-								{
-									list3.Remove(item2);
-									item.CAMShapeParam.MarkingShapes.Add(item2);
-								}
-							}
-							List<CloseShapeTool> list6 = list3.Where((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape).ToList();
-							foreach (CloseShapeTool item3 in list6)
-							{
-								if (item.BoundingBox.Contains(item3.BoundingBox))
-								{
-									list3.Remove(item3);
-									item.CAMShapeParam.OpenShapes.Add(item3);
-								}
-							}
-							list.Add(item);
-						}
-						IEnumerable<CloseShapeTool> collection = list3.Where((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking);
-						IEnumerable<CloseShapeTool> collection2 = list3.Where((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape);
-						list.Last().CAMShapeParam.MarkingShapes.AddRange(collection);
-						list.Last().CAMShapeParam.OpenShapes.AddRange(collection2);
-					}
-				}
-			}
-		}
-		return list;
 	}
 
 	private List<CAMShapeTool> method_22(List<IDrawObject> list_2, out List<IDrawObject> list_3)
@@ -1867,11 +1719,6 @@ public partial class AddPart : Window
 		}
 	}
 
-	private void method_52()
-	{
-		observableCollection_0.Clear();
-	}
-
 	private void method_53()
 	{
 		if (observableCollection_0.Count > 0)
@@ -1879,36 +1726,6 @@ public partial class AddPart : Window
 			dgvShapeDetails.ScrollIntoView(observableCollection_0[^1], null);
 			dgvShapeDetails.UpdateLayout();
 		}
-	}
-
-	private List<CAMShapeTool> method_54(string string_3, List<IDrawObject> list_2)
-	{
-		List<CAMShapeTool> list = method_21(list_2);
-		DXFImportExportExtended dXFImportExportExtended = new DXFImportExportExtended();
-		string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string_3);
-		for (int i = 0; i < list.Count; i++)
-		{
-			CAMShapeTool camshapeTool_ = list[i];
-			string string_4 = ApplicationExtensions.GetUniqueTmpStandardPartFileNameWithPrefix(fileNameWithoutExtension).Replace(CommonFunction.GetUIMessage("CCA_FILE_EXT"), CommonFunction.GetUIMessage("DXF_FILE_EXT"));
-			bool flag = observableCollection_0.Any((AddPartDataGrid addPartDataGrid_0) => string.Equals(Path.GetFileNameWithoutExtension(addPartDataGrid_0.FilePath), Path.GetFileNameWithoutExtension(string_4)));
-			while (flag)
-			{
-				string_4 = ApplicationExtensions.GetUniqueTmpStandardPartFileNameWithPrefix(fileNameWithoutExtension).Replace(CommonFunction.GetUIMessage("CCA_FILE_EXT"), CommonFunction.GetUIMessage("DXF_FILE_EXT"));
-				flag = observableCollection_0.Any((AddPartDataGrid addPartDataGrid_0) => string.Equals(Path.GetFileNameWithoutExtension(addPartDataGrid_0.FilePath), Path.GetFileNameWithoutExtension(string_4)));
-			}
-			if (list.Count == 1)
-			{
-				string fileName = Path.GetFileName(string_3);
-				string_4 = Path.Combine(Path.GetDirectoryName(string_4), fileName);
-			}
-			camshapeTool_ = ReduceNodes(camshapeTool_);
-			List<IDrawObject> list2 = new List<IDrawObject>();
-			list2.AddRange(camshapeTool_.GetDrawingObjects());
-			dXFImportExportExtended.Save(list2, string_4);
-			camshapeTool_.Data = string_4;
-			list[i] = camshapeTool_;
-		}
-		return list;
 	}
 
 	private CAMShapeTool method_55(string string_3, out List<IDrawObject> list_2, bool bool_9 = false)

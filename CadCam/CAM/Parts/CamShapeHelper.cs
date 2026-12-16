@@ -1,8 +1,6 @@
 using SteelsCAM.CadCam.CAMHelper;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam;
 
@@ -17,9 +15,6 @@ public class CamShapeHelper
 	private Dictionary<string, object> dictionary_0;
 
 	private Dictionary<string, CloseShapeTool> dictionary_1;
-
-	[CompilerGenerated]
-	private static Func<QuadrantDrawingObject, double> func_0;
 
 	public static CamShapeHelper Instance
 	{

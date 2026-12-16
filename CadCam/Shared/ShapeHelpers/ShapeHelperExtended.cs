@@ -94,9 +94,6 @@ public class ShapeHelperExtended
 		}
 	}
 
-	[CompilerGenerated]
-	private static Func<IDrawObject, UnitPoint[]> func_0;
-
 	public CAMShapeTool OffsetCamShape(double double_0, CAMShapeTool camshapeTool_0, bool bool_0 = false, bool bool_1 = false)
 	{
 		if (double_0 == 0.0)

@@ -3,17 +3,12 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
 using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam;
 
 public class DebugHelper
 {
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
 	public static void WriteToFile(List<IShapeParameter> list_0, string string_0)
 	{
 		List<IDrawObject> list = new List<IDrawObject>();
@@ -165,10 +160,4 @@ public class DebugHelper
 		stopwatch.Stop();
 		return stopwatch.Elapsed;
 	}
-
-	[CompilerGenerated]
-	private static bool smethod_0(IDrawObject idrawObject_0)
-	{
-		return idrawObject_0 != null;
 	}
-}

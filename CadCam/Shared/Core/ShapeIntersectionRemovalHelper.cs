@@ -78,18 +78,6 @@ public class ShapeIntersectionRemovalHelper
 		}
 	}
 
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_0;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_1;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_2;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_3;
-
 	public static ShapeIntersectionResult CheckAndRemoveCollisionQuickly(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, int int_0)
 	{
 		RectangleF currentLocation = closeShapeTool_0.CurrentLocation;
@@ -1298,72 +1286,6 @@ public class ShapeIntersectionRemovalHelper
 			CollisionStatus.IntersectionStatus.IsInside => new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside), 
 			_ => throw new ArgumentOutOfRangeException(), 
 		};
-	}
-
-	private static bool smethod_3(CloseShapeTool closeShapeTool_0, IShapeParameter ishapeParameter_0)
-	{
-		CollisionStatus collisionStatus = new CollisionStatus();
-		if (ishapeParameter_0 is LineParameter)
-		{
-			LightLineParameter movingLine = new LightLineParameter(ishapeParameter_0 as LineParameter);
-			foreach (IDrawObject drawingObject in closeShapeTool_0.CloseShapeParam.DrawingObjects)
-			{
-				switch (drawingObject.ObjectType)
-				{
-				case CommonEnums.eShape.Curve:
-				{
-					CurveParameter curveParameter = drawingObject.ShapeParam as CurveParameter;
-					LightCurveParameter fixedCurve = new LightCurveParameter(curveParameter.CenterPoint.XWhole, curveParameter.CenterPoint.YWhole, curveParameter.Radius, curveParameter.StartPoint.XWhole, curveParameter.StartPoint.YWhole, curveParameter.EndPoint.XWhole, curveParameter.EndPoint.YWhole, curveParameter.StartAngle, curveParameter.EndAngle, CommonEnums.eArc3PDirection.kCCW);
-					collisionStatus = ShapeIntersectionHelperExtended.CurveLineIntersectionOnly(fixedCurve, movingLine, 0.1);
-					break;
-				}
-				case CommonEnums.eShape.Line:
-					collisionStatus = ShapeIntersectionHelperExtended.LineLineIntersectionOnly(new LightLineParameter(drawingObject.ShapeParam as LineParameter), movingLine, 0.1);
-					break;
-				case CommonEnums.eShape.Circle:
-					collisionStatus = ShapeIntersectionHelperExtended.CircleLineIntersectionOnly(drawingObject.ShapeParam as CircleParameter, movingLine, 0.1);
-					break;
-				case CommonEnums.eShape.Arc:
-				{
-					ArcParameter arcParameter = drawingObject.ShapeParam as ArcParameter;
-					LightCurveParameter lightCurveParameter = arcParameter.GetLightCurveParameter();
-					collisionStatus = ShapeIntersectionHelperExtended.CurveLineIntersectionOnly(lightCurveParameter, movingLine, 0.1);
-					break;
-				}
-				}
-				if (collisionStatus.Intersection == CollisionStatus.IntersectionStatus.Intersection)
-				{
-					return true;
-				}
-			}
-			return false;
-		}
-		CurveParameter curveParameter2 = ishapeParameter_0 as CurveParameter;
-		LightCurveParameter movingCurve = new LightCurveParameter(curveParameter2.CenterPoint.XWhole, curveParameter2.CenterPoint.YWhole, curveParameter2.Radius, curveParameter2.StartPoint.XWhole, curveParameter2.StartPoint.YWhole, curveParameter2.EndPoint.XWhole, curveParameter2.EndPoint.YWhole, curveParameter2.StartAngle, curveParameter2.EndAngle, CommonEnums.eArc3PDirection.kCCW);
-		foreach (IDrawObject drawingObject2 in closeShapeTool_0.CloseShapeParam.DrawingObjects)
-		{
-			switch (drawingObject2.ObjectType)
-			{
-			case CommonEnums.eShape.Curve:
-			{
-				CurveParameter curveParameter3 = drawingObject2.ShapeParam as CurveParameter;
-				LightCurveParameter fixedCurve2 = new LightCurveParameter(curveParameter3.CenterPoint.XWhole, curveParameter3.CenterPoint.YWhole, curveParameter3.Radius, curveParameter3.StartPoint.XWhole, curveParameter3.StartPoint.YWhole, curveParameter3.EndPoint.XWhole, curveParameter3.EndPoint.YWhole, curveParameter3.StartAngle, curveParameter3.EndAngle, CommonEnums.eArc3PDirection.kCCW);
-				collisionStatus = ShapeIntersectionHelperExtended.CurveCurveIntersectionOnly(fixedCurve2, movingCurve, 0.1);
-				break;
-			}
-			case CommonEnums.eShape.Line:
-				collisionStatus = ShapeIntersectionHelperExtended.LineCurveIntersectionOnly(new LightLineParameter(drawingObject2.ShapeParam as LineParameter), movingCurve, 0.1);
-				break;
-			case CommonEnums.eShape.Circle:
-				collisionStatus = ShapeIntersectionHelperExtended.CircleCurveIntersectionOnly(drawingObject2.ShapeParam as CircleParameter, movingCurve, 0.1);
-				break;
-			}
-			if (collisionStatus.Intersection == CollisionStatus.IntersectionStatus.Intersection)
-			{
-				return true;
-			}
-		}
-		return false;
 	}
 
 	public static bool LeadPointCloseShapeIntersectsOnly(CloseShapeTool closeShapeTool_0, IShapeParameter ishapeParameter_0, IShapeParameter ishapeParameter_1)

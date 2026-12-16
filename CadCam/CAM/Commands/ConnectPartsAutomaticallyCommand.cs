@@ -1476,23 +1476,4 @@ public class ConnectPartsAutomaticallyCommand : BaseCommand
 		}
 		return result;
 	}
-
-	private static double smethod_1(double double_1, double double_2, double double_3, double double_4)
-	{
-		return double_1 * double_4 - double_3 * double_2;
-	}
-
-	private static double smethod_2(IList<UnitPoint> ilist_0)
-	{
-		if (ilist_0.Count < 3)
-		{
-			return 0.0;
-		}
-		double num = smethod_1(ilist_0[ilist_0.Count - 1].X, ilist_0[ilist_0.Count - 1].Y, ilist_0[0].X, ilist_0[0].Y);
-		for (int i = 1; i < ilist_0.Count; i++)
-		{
-			num += smethod_1(ilist_0[i - 1].X, ilist_0[i - 1].Y, ilist_0[i].X, ilist_0[i].Y);
-		}
-		return Math.Abs(num) / 2.0;
-	}
 	}

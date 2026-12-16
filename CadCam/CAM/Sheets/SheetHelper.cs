@@ -53,12 +53,6 @@ public class SheetHelper
 		}
 	}
 
-	[CompilerGenerated]
-	private static Action<IPartInfo> action_0;
-
-	[CompilerGenerated]
-	private static Func<IPartInfo, bool> func_0;
-
 	public static string GetFileName()
 	{
 		return Path.Combine(ApplicationPaths.MultiSheetDirectory, DateTime.Now.Ticks + ".CCM");

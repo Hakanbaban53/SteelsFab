@@ -53,9 +53,6 @@ public class OffsetCAD
 		}
 	}
 
-	[CompilerGenerated]
-	private static Func<IDrawObject, UnitPoint[]> func_0;
-
 	public static void ProcessOffset_SharpCorner(CommonCanvas wpfcommonCanvas_0)
 	{
 		OffsetShape shapeOffset = CommonCanvas.GetShapeOffset(5.0);
@@ -716,97 +713,6 @@ public class OffsetCAD
 		return list;
 	}
 
-	private static List<IDrawObject> smethod_10(EllipseTool ellipseTool_0, IDrawObject idrawObject_0, double double_0, bool bool_0, UnitPoint unitPoint_0, CommonEnums.eArc3PDirection eArc3PDirection_0, bool bool_1)
-	{
-		List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(ellipseTool_0, idrawObject_0, bool_0: false, bool_1: false);
-		List<double> source = intersectionPoint.Select((UnitPoint unitPoint_1) => LineHelper.LineAngle(ellipseTool_0.EllipseParam.CenterPoint, unitPoint_1)).ToList();
-		double num = ellipseTool_0.EllipseParam.StartAngleR * (180.0 / Math.PI);
-		double num2 = ellipseTool_0.EllipseParam.EndAngleR * (180.0 / Math.PI);
-		double double_1 = LineHelper.LineAngle(ellipseTool_0.EllipseParam.CenterPoint, unitPoint_0);
-		double num3 = source.OrderBy((double num4) => Math.Abs(double_1 - num4)).First();
-		bool flag = ((Math.Abs(num - num3) < Math.Abs(num2 - num3)) ? true : false);
-		UnitPoint empty = UnitPoint.Empty;
-		if (flag)
-		{
-			ellipseTool_0.EllipseParam.StartAngleR = num3 * (Math.PI / 180.0);
-			empty = ellipseTool_0.EllipseParam.GetRotatedStartPoint();
-		}
-		else
-		{
-			ellipseTool_0.EllipseParam.EndAngleR = num3 * (Math.PI / 180.0);
-			empty = ellipseTool_0.EllipseParam.GetRotatedEndPoint();
-		}
-		UnitPoint startPoint = ShapeHelper.GetStartPoint(idrawObject_0);
-		UnitPoint endPoint = ShapeHelper.GetEndPoint(idrawObject_0);
-		bool bool_2;
-		if (bool_2 = PointHelper.Distance(startPoint, empty) < PointHelper.Distance(endPoint, empty))
-		{
-			ShapeHelper.smethod_71(idrawObject_0, empty, bool_2);
-		}
-		if (bool_1)
-		{
-			List<IDrawObject> list = new List<IDrawObject>();
-			list.Add(ellipseTool_0);
-			list.Add(idrawObject_0);
-			return list;
-		}
-		List<IDrawObject> list2 = new List<IDrawObject>();
-		list2.Add(idrawObject_0);
-		list2.Add(ellipseTool_0);
-		return list2;
-	}
-
-	private static UnitPoint smethod_11(LineTool lineTool_0, CurveTool curveTool_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0)
-	{
-		bool flag = LineHelper.IsPointInLine(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint, unitPoint_0, 0.0);
-		bool flag3;
-		bool flag2 = (flag3 = ArcHelper.IsPointOnCurve(curveTool_0.CurveParam, unitPoint_0, CommonConstants.PointTolerance)) && flag;
-		bool flag4 = LineHelper.IsPointInLine(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint, unitPoint_1, 0.0);
-		bool flag6;
-		bool flag5 = (flag6 = ArcHelper.IsPointOnCurve(curveTool_0.CurveParam, unitPoint_1, CommonConstants.PointTolerance)) && flag4;
-		if (flag2 && flag5)
-		{
-			return (PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0;
-		}
-		if (flag2)
-		{
-			return unitPoint_0;
-		}
-		if (flag5)
-		{
-			return unitPoint_1;
-		}
-		if (flag3 && flag6)
-		{
-			return (PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_0)) ? unitPoint_0 : unitPoint_1;
-		}
-		if (flag3)
-		{
-			return unitPoint_0;
-		}
-		if (flag6)
-		{
-			return unitPoint_1;
-		}
-		if (flag && flag4)
-		{
-			return (PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0;
-		}
-		if (flag)
-		{
-			return unitPoint_0;
-		}
-		if (flag4)
-		{
-			return unitPoint_1;
-		}
-		if (bool_0)
-		{
-			return (PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_0)) ? unitPoint_0 : unitPoint_1;
-		}
-		return (PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) < PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_0)) ? unitPoint_0 : unitPoint_1;
-	}
-
 	private static UnitPoint smethod_12(CurveTool curveTool_0, CurveTool curveTool_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1)
 	{
 		bool flag = ArcHelper.IsPointOnCurve(curveTool_0.CurveParam, unitPoint_0, CommonConstants.PointTolerance);
@@ -879,60 +785,6 @@ public class OffsetCAD
 		UnitPoint[] polylinePoints = curveTool_0.GetPolylinePoints(isAllPoints: false);
 		List<UnitPoint> list = (bool_0 ? polylinePoints.Take(2).ToList() : polylinePoints.Skip(polylinePoints.Count() - 2).ToList());
 		return (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(list[0], list[1]));
-	}
-
-	private static UnitPoint smethod_15(LineTool lineTool_0, CurveTool curveTool_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0)
-	{
-		bool flag = LineHelper.IsPointInLine(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint, unitPoint_0, 0.0);
-		bool flag3;
-		bool flag2 = (flag3 = ArcHelper.IsPointOnCurve(curveTool_0.CurveParam, unitPoint_0, CommonConstants.PointTolerance)) && flag;
-		bool flag4 = LineHelper.IsPointInLine(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint, unitPoint_1, 0.0);
-		bool flag6;
-		bool flag5 = (flag6 = ArcHelper.IsPointOnCurve(curveTool_0.CurveParam, unitPoint_1, CommonConstants.PointTolerance)) && flag4;
-		if (flag2 && flag5)
-		{
-			UnitPoint result = ((!bool_0) ? ((PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0) : ((PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0));
-			return result;
-		}
-		if (flag2)
-		{
-			return unitPoint_0;
-		}
-		if (flag5)
-		{
-			return unitPoint_1;
-		}
-		if (flag3 && flag6)
-		{
-			UnitPoint result2 = ((!bool_0) ? ((PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0) : ((PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0));
-			return result2;
-		}
-		if (flag3)
-		{
-			return unitPoint_0;
-		}
-		if (flag6)
-		{
-			return unitPoint_1;
-		}
-		if (flag && flag4)
-		{
-			UnitPoint result3 = ((!bool_0) ? ((PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0) : ((PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_1)) ? unitPoint_1 : unitPoint_0));
-			return result3;
-		}
-		if (flag)
-		{
-			return unitPoint_0;
-		}
-		if (flag4)
-		{
-			return unitPoint_1;
-		}
-		if (!bool_0)
-		{
-			return (PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) > PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_0)) ? unitPoint_0 : unitPoint_1;
-		}
-		return (PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_0) < PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_0)) ? unitPoint_0 : unitPoint_1;
 	}
 
 	private static UnitPoint smethod_16(LineTool lineTool_0, CurveTool curveTool_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0)
@@ -1220,38 +1072,6 @@ public class OffsetCAD
 		for (int i = 0; i < list_0.Count; i++)
 		{
 			list_0[i].ShapeParam.ChangeParameterOrder();
-		}
-	}
-
-	private static void smethod_23(ref List<IDrawObject> list_0)
-	{
-		for (int i = 0; i < list_0.Count - 1; i++)
-		{
-			IDrawObject drawObject = list_0[i];
-			IDrawObject drawObject2 = list_0[i + 1];
-			if (drawObject.ObjectType == CommonEnums.eShape.Circle || drawObject2.ObjectType == CommonEnums.eShape.Circle)
-			{
-				continue;
-			}
-			if (drawObject.ObjectType == CommonEnums.eShape.Line)
-			{
-				if (drawObject2.ObjectType == CommonEnums.eShape.Line)
-				{
-					smethod_25((LineTool)drawObject, (LineTool)drawObject2);
-				}
-				else
-				{
-					smethod_26((LineTool)drawObject, (CurveTool)drawObject2, bool_0: true);
-				}
-			}
-			else if (drawObject2.ObjectType == CommonEnums.eShape.Line)
-			{
-				smethod_26((LineTool)drawObject2, (CurveTool)drawObject, bool_0: false);
-			}
-			else
-			{
-				smethod_27((CurveTool)drawObject, (CurveTool)drawObject2);
-			}
 		}
 	}
 

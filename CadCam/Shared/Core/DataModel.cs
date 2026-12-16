@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
@@ -14,45 +13,6 @@ public class DataModel : IModel
 	private Dictionary<IDrawObject, bool> dictionary_0 = new Dictionary<IDrawObject, bool>();
 
 	private List<IDrawObject> list_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_1;
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, IDrawObject> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, IDrawObject> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, IDrawObject> func_3;
-
-	[CompilerGenerated]
-	private static Func<ICanvasLayer, bool> func_4;
-
-	[CompilerGenerated]
-	private static Func<ICanvasLayer, IEnumerable<IDrawObject>> func_5;
-
-	[CompilerGenerated]
-	private static Func<ICanvasLayer, IDrawObject, Class2616<ICanvasLayer, IDrawObject>> func_6;
-
-	[CompilerGenerated]
-	private static Func<Class2616<ICanvasLayer, IDrawObject>, IDrawObject> func_7;
-
-	[CompilerGenerated]
-	private static Action<ICanvasLayer> action_3;
-
-	[CompilerGenerated]
-	private static Action<ICanvasLayer> action_4;
-
-	[CompilerGenerated]
-	private static Action<ICanvasLayer> action_5;
 
 	public override IEnumerable<IDrawObject> MouseHoverObjects => list_2;
 
@@ -1391,15 +1351,6 @@ public class DataModel : IModel
 		{
 			_undoBuffer.AddCommand(new UndoRedoPartConnection(shape1, shape2, newConnectedShape, dicShapeWithCommonCutGroupId));
 		}
-	}
-
-	private int method_7(ICanvasLayer icanvasLayer_9)
-	{
-		if (icanvasLayer_9 == null)
-		{
-			return -1;
-		}
-		return CanvasLayers.IndexOf(icanvasLayer_9);
 	}
 
 	private bool method_8(ICanvasLayer icanvasLayer_9)

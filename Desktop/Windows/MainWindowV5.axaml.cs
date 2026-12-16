@@ -3,14 +3,10 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Diagnostics;
-using System.Drawing;
-using System.Runtime.InteropServices;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Runtime.CompilerServices;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam;
@@ -18,19 +14,16 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.Appearance;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.Controls.NumericTextBox;
 using SteelsCAM.CadCam.Controls.RulerControl;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
-using SteelsCAM.CommonResources.Properties;
 using SteelsCAM.Data;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.DrawingGeometry;
@@ -6664,120 +6657,6 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		}
 		DistanceBwShapes = spacing.ToString(CultureInfo.CurrentUICulture);
 		field.SetCurrentValue(Avalonia.Controls.TextBox.TextProperty, DistanceBwShapes);
-	}
-
-	private void method_250(double double_5, Configuration configuration_0 = null)
-	{
-		if (configuration_0 == null)
-		{
-			configuration_0 = Configuration.GetConfiguration();
-		}
-		configuration_0.DistanceBetweenShapes = double_5;
-		Configuration.Save(configuration_0);
-		Configuration.ReadAndUpdateLastJobConfig();
-	}
-
-	private void method_252()
-	{
-		DistanceBwShapes = _ExistingPartSpacing.ToString();
-		_ExistingPartSpacing = -1.0;
-	}
-
-	private void method_253(double double_5)
-	{
-		method_250(double_5);
-		method_252();
-	}
-
-	private void method_255(Dictionary<SinglePartInfo, int> dictionary_1)
-	{
-		ibusyIndicator_1.IsBusy = true;
-		method_161();
-		NestingHelper.ResetClass();
-		camCanvas.SelectedPanel = SelectedPanel;
-		camCanvas.IsAddPart = true;
-		camCanvas.DisableMouseMove();
-		SetInterfaceCulture(cadCanvas.ConfigurationSettings.CurrentLanguage);
-		List<CAMShapeTool> list_0 = new List<CAMShapeTool>();
-		List<NestingShapeGroup> list_1 = new List<NestingShapeGroup>();
-		Configuration configurationSettings = camCanvas.ConfigurationSettings;
-		double num = configurationSettings.SheetHeight - configurationSettings.SheetTopMargin - configurationSettings.SheetBottomMargin - configurationSettings.CuttingOffset;
-		double num2 = configurationSettings.SheetWidth - configurationSettings.SheetLeftMargin - configurationSettings.SheetRightMargin - configurationSettings.CuttingOffset;
-		foreach (KeyValuePair<SinglePartInfo, int> item2 in dictionary_1)
-		{
-			SinglePartInfo key = item2.Key;
-			if (!key.Exclude && key.RemainingParts != 0)
-			{
-				CAMShapeTool cAMShapeTool = key.Part.Clone() as CAMShapeTool;
-				cAMShapeTool.Data = key.Data;
-				cAMShapeTool = NestingHelper.GetBestRotation(cAMShapeTool, num2, num);
-				NestingShapeGroup item = new NestingShapeGroup(cAMShapeTool, item2.Value);
-				list_1.Add(item);
-				for (int i = key.NestedParts; i < item2.Value; i++)
-				{
-					list_0.Add(cAMShapeTool);
-				}
-			}
-		}
-		if (list_0.Count == 0)
-		{
-			ibusyIndicator_1.IsBusy = false;
-			return;
-		}
-		Stopwatch stopwatch = new Stopwatch();
-		TaskScheduler taskScheduler_ = TaskScheduler.FromCurrentSynchronizationContext();
-		method_326();
-		nestingTaskContext_0 = new NestingTaskContext(taskScheduler_);
-		nestingTaskContext_0.NestingProgressChanged += method_56;
-		nestingTaskContext_0.NestingCompleted += method_256;
-		nestingTaskContext_0.NestingErrorOccured += method_257;
-		nestingTaskContext_0.NestingCompletedEventArg = new NestingTaskContext.NestingCompletedEventArgument(list_0, stopwatch);
-		camCanvas.isManualNesting = false;
-		ibusyIndicator_1.OnCancel -= ibusyIndicator_1_OnCancel;
-		ibusyIndicator_1.OnCancel += ibusyIndicator_1_OnCancel;
-		stopwatch.Start();
-		nestingTaskContext_0.StartNestingTask(() =>
-		{
-			NestingAlgorithmHelper.GetQuickNestingAlgorithmV6().StartNestingMain(list_1, list_0, camCanvas, nestingTaskContext_0);
-		});
-	}
-
-	private void method_256(NestingTaskContext.NestingCompletedEventArgument nestingCompletedEventArgument_0)
-	{
-		ibusyIndicator_1.IsBusy = false;
-		if (nestingCompletedEventArgument_0.AddedCamShapes is List<CAMShapeTool> list)
-		{
-			nestingCompletedEventArgument_0.StopWatch.Stop();
-			Dictionary<SinglePartInfo, int> dictionary_0 = PartPanelHelper.GetSinglePartInfosFromCamShapes(list, camCanvas);
-			camCanvas.EnableMouseMove();
-			Dispatcher.UIThread.EnsureUIThread(() =>
-			{
-				method_63(dictionary_0, nestingCompletedEventArgument_0);
-			});
-		}
-	}
-
-	private void method_257(Exception exception_0)
-	{
-		ibusyIndicator_1.IsBusy = false;
-		camCanvas.EnableMouseMove();
-		method_250(_ExistingPartSpacing);
-		method_252();
-		SetNestingFailure(exception_0);
-		if (exception_0 != null)
-		{
-			ExceptionHelper.LogError(exception_0);
-		}
-	}
-
-	private bool method_258()
-	{
-		MessageBoxResult dialogResult = DialogHelper.ShowMessage(this, string.Format("{0} {1}", CommonFunction.GetUIMessage("RENESTING_REQUIRED"), CommonFunction.GetUIMessage("DO_YOU_WANT_TO_CONTINUE")), CommonFunction.GetUIMessage("PART_SPACING"), MessageBoxButtons.YesNo, MessageBoxIcon.Information);
-		if (dialogResult != MessageBoxResult.Yes)
-		{
-			return false;
-		}
-		return true;
 	}
 
 	private void method_279(CommonEnums.eCommandType eCommandType_0, CommandEnums.CommandStatusExtended commandStatusExtended_0 = CommandEnums.CommandStatusExtended.Step1)

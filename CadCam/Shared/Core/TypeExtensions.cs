@@ -22,8 +22,6 @@ public static partial class TypeExtensions
 
 		public Func<T, string> func_0;
 
-		private static Func<Match, int?> func_1;
-
 		public IEnumerable<int?> method_0(T gparam_0)
 		{
 			return regex_0.Matches(func_0(gparam_0)).Cast<Match>().Select((Func<Match, int?>)((Match match_0) => match_0.Value.Length));
@@ -32,11 +30,6 @@ public static partial class TypeExtensions
 		public string method_1(T gparam_0)
 		{
 			return regex_0.Replace(func_0(gparam_0), (Match match_0) => match_0.Value.PadLeft(int_0, '0'));
-		}
-
-		private static int? smethod_0(Match match_0)
-		{
-			return match_0.Value.Length;
 		}
 
 		public string method_2(Match match_0)
@@ -54,8 +47,6 @@ public static partial class TypeExtensions
 
 		public Func<T, string> func_0;
 
-		private static Func<Match, int?> func_1;
-
 		public IEnumerable<int?> method_0(T gparam_0)
 		{
 			return regex_0.Matches(func_0(gparam_0)).Cast<Match>().Select((Func<Match, int?>)((Match match_0) => match_0.Value.Length));
@@ -66,27 +57,11 @@ public static partial class TypeExtensions
 			return regex_0.Replace(func_0(gparam_0), (Match match_0) => match_0.Value.PadLeft(int_0, '0'));
 		}
 
-		private static int? smethod_0(Match match_0)
-		{
-			return match_0.Value.Length;
-		}
-
 		public string method_2(Match match_0)
 		{
 			return match_0.Value.PadLeft(int_0, '0');
 		}
 	}
-
-	private const double double_0 = 0.001;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, IDrawObject> func_2;
 
 	public static List<T> ToListExtended<T>(this T[] gparam_0)
 	{
@@ -194,17 +169,6 @@ public static partial class TypeExtensions
 	public static List<IDrawObject> FilterIdrawObjectsForInsertTool(this List<IDrawObject> list_0)
 	{
 		return smethod_2(list_0);
-	}
-
-	private static List<IDrawObject> smethod_5(List<InsertTool> list_0)
-	{
-		List<IDrawObject> list = new List<IDrawObject>();
-		for (int i = 0; i < list_0.Count; i++)
-		{
-			InsertTool insertTool_ = list_0[i];
-			list.AddRange(smethod_6(insertTool_));
-		}
-		return list.FilterCloseShapeIDrawObjects();
 	}
 
 	private static List<IDrawObject> smethod_6(InsertTool insertTool_0)

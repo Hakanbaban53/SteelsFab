@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
@@ -17,9 +16,6 @@ public class ErrorTool : IDrawObject
 
 	[CompilerGenerated]
 	private ErrorToolType errorToolType_0;
-
-	[CompilerGenerated]
-	private static Action<CloseShapeTool> action_0;
 
 	public ErrorParameter ErrorParam => (ErrorParameter)ShapeParam;
 

@@ -62,12 +62,6 @@ public class AngularDimensionHelper
 		}
 	}
 
-	[CompilerGenerated]
-	private static Func<Class1253, double> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
 	public static List<IDrawObject> GetDimensionObjects(IDrawObject Object1, IDrawObject Object2, UnitPoint MousePoint, CommonEnums.DimensionType DimensionType, DimensionParameter dimensionParameter)
 	{
 		List<IDrawObject> result = new List<IDrawObject>();

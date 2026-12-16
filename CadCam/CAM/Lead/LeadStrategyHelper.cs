@@ -160,102 +160,8 @@ public class LeadStrategyHelper
 
 	[CompilerGenerated]
 	private static LeadPoint leadPoint_0;
-
-	[CompilerGenerated]
-	private static double double_0;
-
 	[CompilerGenerated]
 	private static double double_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<int, IDrawObject>, double> func_1;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<int, IDrawObject>, int> func_2;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<int, IDrawObject>, IDrawObject> func_3;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_4;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_5;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_6;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_7;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_8;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_9;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_10;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_11;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_12;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_13;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_14;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_15;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_16;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_17;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_18;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_19;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_20;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, IDrawObject> func_21;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, IDrawObject> func_22;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, IDrawObject> func_23;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_24;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_25;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_26;
 
 	private static LeadPoint mOldLeadPoint
 	{
@@ -268,20 +174,6 @@ public class LeadStrategyHelper
 		set
 		{
 			leadPoint_0 = value;
-		}
-	}
-
-	private static double mCuttingOffset
-	{
-		[CompilerGenerated]
-		get
-		{
-			return double_0;
-		}
-		[CompilerGenerated]
-		set
-		{
-			double_0 = value;
 		}
 	}
 
@@ -7736,27 +7628,6 @@ public class LeadStrategyHelper
 		return flag;
 	}
 
-	private static bool smethod_18(LeadPoint leadPoint_1)
-	{
-		if (leadPoint_1.LeadOutObject is LineTool)
-		{
-			LineParameter lineParam = (leadPoint_1.LeadOutObject as LineTool).LineParam;
-			if (lineParam.Length.Equals(0.0))
-			{
-				return false;
-			}
-		}
-		if (leadPoint_1.LeadOutObject is ArcTool)
-		{
-			ArcParameter arcParam = (leadPoint_1.LeadOutObject as ArcTool).ArcParam;
-			if (arcParam.Radius.Equals(0.0))
-			{
-				return false;
-			}
-		}
-		return true;
-	}
-
 	public static bool GetInnerCloseShapeLeadPoint(BevelCuttingType bevelCuttingType_0, LeadPoint leadPoint_1, LeadPoint leadPoint_2, List<CAMShapeTool> list_0, int int_0, UnitPoint unitPoint_0, Configuration configuration_0, Func<bool> func_27, bool bool_0, bool bool_1)
 	{
 		mOldLeadPoint = leadPoint_2;
@@ -9493,87 +9364,6 @@ public class LeadStrategyHelper
 	}
 
 	private static bool smethod_25(bool bool_0, UnitPoint unitPoint_0, LineTool lineTool_0, LineTool lineTool_1, CurveTool curveTool_0, UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_1, ref bool bool_2, ref bool bool_3)
-	{
-		double num = 0.0;
-		double double_ = 0.0;
-		leadPoint_1.LeadInRadius = 0.0;
-		leadPoint_1.LeadOutRadius = 0.0;
-		bool flag = false;
-		leadPoint_1.IsLeadInAsArcSelected = false;
-		leadPoint_1.IsLeadOutAsArcSelected = false;
-		if (bool_1)
-		{
-			if (CommonCutGuideHelper.CheckLinesAreParallelBasedOnGapDifference(lineTool_1, lineTool_0))
-			{
-				return false;
-			}
-			unitPoint_1 = LineHelper.FindApparentIntersectPoint(lineTool_1, lineTool_0, bool_0: true, bool_1: true);
-		}
-		if (unitPoint_1 != UnitPoint.Empty)
-		{
-			leadPoint_1.LiloPointOnShape = unitPoint_1;
-			if (smethod_38(leadPoint_1, mOldLeadPoint))
-			{
-				num = ((!bool_0) ? Class208.smethod_0(configuration_0) : PointHelper.Distance(leadPoint_1.LiloPointOnShape, unitPoint_0));
-				if (configuration_0.IsLaserMachine)
-				{
-					smethod_71(ref double_);
-					smethod_70(leadPoint_1);
-				}
-			}
-			else
-			{
-				num = (mOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-			}
-			double num2 = 0.0;
-			if (bool_0)
-			{
-				num2 = LineHelper.LineAngle(leadPoint_1.LiloPointOnShape, unitPoint_0);
-			}
-			else
-			{
-				double angleBetweenLines = LineHelper.GetAngleBetweenLines(lineTool_1, lineTool_0, unitPoint_1);
-				num2 = lineTool_0.LineParam.Angle + angleBetweenLines / 2.0;
-			}
-			double num3 = num2 + 180.0;
-			leadPoint_1.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_1.LiloPointOnShape, num, num2, bool_0: true);
-			leadPoint_1.LeadInLength = num;
-			leadPoint_1.LeadInAngle = LineHelper.LineAngle(leadPoint_1.LeadInPoint, leadPoint_1.LiloPointOnShape);
-			leadPoint_1.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_1.LiloPointOnShape, double_, num3, bool_0: true);
-			leadPoint_1.LeadOutLength = double_;
-			leadPoint_1.LeadOutAngle = LineHelper.LineAngle(leadPoint_1.LiloPointOnShape, leadPoint_1.LeadOutPoint);
-			flag = !bool_3 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_0, ref leadPoint_1, bool_0: true);
-			if (!flag)
-			{
-				flag = false;
-				bool_2 = true;
-			}
-			if (bool_3 && flag)
-			{
-				if (!LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_1, list_0))
-				{
-					flag = true;
-				}
-				else
-				{
-					flag = false;
-					bool_2 = true;
-				}
-			}
-			if (flag && bool_1)
-			{
-				int int_1 = closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(curveTool_0);
-				double curveBisectorAngle = curveTool_0.CurveParam.GetCurveBisectorAngle();
-				if (smethod_41(ref closeShapeTool_1, ref curveTool_0, ref leadPoint_1, int_1, int_0, curveBisectorAngle))
-				{
-					flag = true;
-				}
-			}
-		}
-		return flag;
-	}
-
-	private static bool smethod_26(bool bool_0, UnitPoint unitPoint_0, LineTool lineTool_0, LineTool lineTool_1, CurveTool curveTool_0, UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_1, ref bool bool_2, ref bool bool_3)
 	{
 		double num = 0.0;
 		double double_ = 0.0;
@@ -15348,14 +15138,6 @@ public class LeadStrategyHelper
 				curveParameter.StartPoint = class283_0.StartPoint;
 				curveParameter.EndPoint = class283_0.UnitPoint_0;
 			}
-		}
-	}
-
-	private static void smethod_80(Class284 class284_0, Class283 class283_0, Class283 class283_1, List<IDrawObject> list_0)
-	{
-		if (class284_0 != null)
-		{
-			list_0.Insert(class284_0.Index, class284_0.IDrawObject_0);
 		}
 	}
 

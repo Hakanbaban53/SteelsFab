@@ -573,14 +573,6 @@ public class ExcelStockSheetReportHelper
 		}
 	}
 
-	private Cell method_4(string string_0, int int_0)
-	{
-		Cell cell = new Cell();
-		cell.CellReference = string_0;
-		cell.StyleIndex = Convert.ToUInt32(int_0);
-		return cell;
-	}
-
 	private Cell method_5(string string_0, int int_0, string string_1)
 	{
 		return method_6(string_0, int_0, CellValues.String, string_1);

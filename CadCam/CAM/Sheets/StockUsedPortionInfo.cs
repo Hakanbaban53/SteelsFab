@@ -68,12 +68,6 @@ public class StockUsedPortionInfo : ICloneable
 	[CompilerGenerated]
 	private List<List<UnitPoint>> list_1;
 
-	[CompilerGenerated]
-	private static Func<IDrawObject, IDrawObject> func_0;
-
-	[CompilerGenerated]
-	private static Func<UnitPoint, UnitPoint> func_1;
-
 	[XmlIgnore]
 	private List<IDrawObject> SheetDrawObjs
 	{

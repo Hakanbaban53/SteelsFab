@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.UndoRedo;
 
@@ -36,27 +35,6 @@ public class UndoRedoBatchExecuter
 
 	public void OnStart()
 	{
-	}
-
-	private bool method_0(IUndoRedoBase iundoRedoBase_0)
-	{
-		if (!(iundoRedoBase_0 is UndoRedoLeadAdd) && !(iundoRedoBase_0 is UndoRedoLeadRemove))
-		{
-			return iundoRedoBase_0 is UndoRedoLeadUpdate;
-		}
-		return true;
-	}
-
-	private void method_1()
-	{
-		CamCanvas wPFCamCanvas = icanvas_0 as CamCanvas;
-		_ = wPFCamCanvas.ToolPath;
-	}
-
-	private void method_2()
-	{
-		CamCanvas wPFCamCanvas = icanvas_0 as CamCanvas;
-		_ = wPFCamCanvas.ToolPath;
 	}
 
 	public void OnEnd()

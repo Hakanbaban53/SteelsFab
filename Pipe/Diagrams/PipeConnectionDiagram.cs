@@ -9,7 +9,6 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Styling;
-using Avalonia.VisualTree;
 using Vector = Avalonia.Vector;
 
 namespace SteelsCAM.Pipe;

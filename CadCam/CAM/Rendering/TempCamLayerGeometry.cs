@@ -1,5 +1,4 @@
 using RectangleF = System.Drawing.RectangleF;
-using Vector2 = System.Numerics.Vector2;
 using Matrix3x2 = System.Numerics.Matrix3x2;
 using System;
 using System.Collections.Generic;

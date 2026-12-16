@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
@@ -10,11 +9,6 @@ public class EllipseInputParameter : BaseInputParameterV2
 	protected double mYRadius;
 
 	protected double mAngle;
-
-	private double mStartAngleR;
-
-	private double mEndAngleR = Math.PI * 2.0;
-
 	protected UnitPoint mCenterPoint;
 
 	[LocalizedDisplayName("XRadius")]

@@ -1509,28 +1509,6 @@ public class ConnectPartCommandHelper
 		return list;
 	}
 
-	private static UnitPoint smethod_14(LineTool lineTool_0, LineTool lineTool_1, LineTool lineTool_2, double double_1)
-	{
-		UnitPoint result = UnitPoint.Empty;
-		if (LineHelper.IsFloatingPointInLine(lineTool_0.LineParam, lineTool_1.LineParam.StartPoint, double_1))
-		{
-			result = lineTool_1.LineParam.StartPoint;
-		}
-		else if (LineHelper.IsFloatingPointInLine(lineTool_0.LineParam, lineTool_1.LineParam.EndPoint, double_1))
-		{
-			result = lineTool_1.LineParam.EndPoint;
-		}
-		if (LineHelper.IsFloatingPointInLine(lineTool_0.LineParam, lineTool_2.LineParam.StartPoint, double_1))
-		{
-			result = lineTool_2.LineParam.StartPoint;
-		}
-		else if (LineHelper.IsFloatingPointInLine(lineTool_0.LineParam, lineTool_2.LineParam.EndPoint, double_1))
-		{
-			result = lineTool_2.LineParam.EndPoint;
-		}
-		return result;
-	}
-
 	private static List<IDrawObject> smethod_15(LineTool lineTool_0, LineTool lineTool_1, LineTool lineTool_2, double double_1, out UnitPoint unitPoint_0)
 	{
 		LineTool lineTool = lineTool_0.Clone() as LineTool;

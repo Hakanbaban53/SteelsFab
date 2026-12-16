@@ -63,13 +63,6 @@ public class DXFImportExport : Interface0
 		return true;
 	}
 
-	private void method_0(Document document_0)
-	{
-		Blocks blocks = new Blocks();
-		blocks.addBlock(new Block());
-		document_0.SetBlocks(blocks);
-	}
-
 	public List<IDrawObject> Open(string FileName)
 	{
 		List<IDrawObject> list = new List<IDrawObject>();
@@ -532,24 +525,6 @@ public class DXFImportExport : Interface0
 				result.X = Convert.ToSingle(element_0.method_8(i).data);
 				break;
 			}
-		}
-		return result;
-	}
-
-	private static double smethod_5(double double_0, double double_1, CommonEnums.eArc3PDirection eArc3PDirection_0)
-	{
-		double result = 360.0;
-		if (double_0 == double_1)
-		{
-			return result;
-		}
-		if (eArc3PDirection_0 == CommonEnums.eArc3PDirection.kCCW)
-		{
-			result = ((!(double_1 >= double_0)) ? (360.0 - (double_0 - double_1)) : (double_1 - double_0));
-		}
-		if (eArc3PDirection_0 == CommonEnums.eArc3PDirection.kCW)
-		{
-			result = ((!(double_1 >= double_0)) ? (0.0 - (double_0 - double_1)) : (0.0 - (360.0 - (double_1 - double_0))));
 		}
 		return result;
 	}

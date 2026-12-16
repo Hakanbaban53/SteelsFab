@@ -65,96 +65,6 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 	[CompilerGenerated]
 	private RectangleF rectangleF_1;
 
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_0;
-
-	[CompilerGenerated]
-	private static Predicate<NestingShapeQuantity> predicate_0;
-
-	[CompilerGenerated]
-	private static Action action_0;
-
-	[CompilerGenerated]
-	private static Action<CAMShapeTool> action_1;
-
-	[CompilerGenerated]
-	private static Func<NestingShapeQuantity, int> func_1;
-
-	[CompilerGenerated]
-	private static Func<NestingShapeQuantity, int> func_2;
-
-	[CompilerGenerated]
-	private static Predicate<NestingShapeQuantity> predicate_1;
-
-	[CompilerGenerated]
-	private static Action<CAMShapeTool> action_2;
-
-	[CompilerGenerated]
-	private static Func<NestingShapeQuantity, int> func_3;
-
-	[CompilerGenerated]
-	private static Func<NestingShapeQuantity, int> func_4;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_5;
-
-	[CompilerGenerated]
-	private static Predicate<NestingShapeQuantity> predicate_2;
-
-	[CompilerGenerated]
-	private static Action action_3;
-
-	[CompilerGenerated]
-	private static Action<CAMShapeTool> action_4;
-
-	[CompilerGenerated]
-	private static Func<NestingShapeQuantity, int> func_6;
-
-	[CompilerGenerated]
-	private static Func<NestingShapeQuantity, int> func_7;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_8;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_9;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_10;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_11;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, int> func_12;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, bool> func_13;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, int> func_14;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, int> func_15;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_16;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_17;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, int> func_18;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_19;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_20;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, int> func_21;
-
 	public RectangleF CanvasRectangle
 	{
 		[CompilerGenerated]
@@ -1293,13 +1203,6 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 		return text;
 	}
 
-	private void method_8(CamCanvas wpfcamCanvas_0, bool bool_0)
-	{
-		string name = wpfcamCanvas_0.SelectedPanel.Name;
-		string string_ = Path.Combine(ApplicationPaths.MultiSheetDirectory, name);
-		SheetHelper.SaveSheet(wpfcamCanvas_0, string_);
-	}
-
 	private void method_9(string string_0, CamCanvas wpfcamCanvas_0)
 	{
 		SheetHelper.SaveSheet(wpfcamCanvas_0, string_0);
@@ -1402,61 +1305,6 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 		return true;
 	}
 
-	private bool method_12(IList<CAMShapeTool> ilist_0, CAMShapeTool camshapeTool_0, int int_5)
-	{
-		int num = -1;
-		if (int_5 == -1)
-		{
-			int_5 = 0;
-		}
-		for (int i = int_5; i < ilist_0.Count; i++)
-		{
-			CAMShapeTool cAMShapeTool = ilist_0[i];
-			if (num == i || !cAMShapeTool.CurrentLocation.IntersectsWith(camshapeTool_0.CurrentLocation))
-			{
-				continue;
-			}
-			ShapeIntersectionResult shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, (int)rectangleF_0.Height);
-			if (shapeIntersectionResult.IntersectionResult == CommonEnums.eIntersectionResult.NotIntersect)
-			{
-				continue;
-			}
-			num = i;
-			while (shapeIntersectionResult.IntersectionResult != CommonEnums.eIntersectionResult.NotIntersect)
-			{
-				smethod_3(camshapeTool_0, shapeIntersectionResult.VerticalDistance, double_9);
-				if (!NestingHelper.IsShapeInsideSheet(ref rectangleF_0, camshapeTool_0))
-				{
-					double double_ = camshapeTool_0.CurrentLocation.Left + double_8;
-					smethod_2(camshapeTool_0, double_, rectangleF_0.Location.Y);
-				}
-				if (camshapeTool_0.CurrentLocation.Right <= rectangleF_0.Right)
-				{
-					shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, (int)rectangleF_0.Height);
-					continue;
-				}
-				return false;
-			}
-			i = -1;
-		}
-		return true;
-	}
-
-	private ShapeIntersectionResult method_13(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1)
-	{
-		List<CloseShapeTool> closedShapes = CloseShapeTool.GetClosedShapes(closeShapeTool_0.CloseShapeParam.DrawingObjects);
-		ShapeIntersectionResult shapeIntersectionResult = new ShapeIntersectionResult();
-		foreach (CloseShapeTool item in closedShapes)
-		{
-			shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(item, closeShapeTool_1, (int)rectangleF_0.Height);
-			if (shapeIntersectionResult.IntersectionResult != CommonEnums.eIntersectionResult.NotIntersect)
-			{
-				break;
-			}
-		}
-		return shapeIntersectionResult;
-	}
-
 	private bool method_14(IList<CAMShapeTool> ilist_0, List<CAMShapeTool> list_0, CAMShapeTool camshapeTool_0, double double_14)
 	{
 		int num = 0;
@@ -1492,54 +1340,6 @@ public class MultiSheetBestFittingHelperExtendedV4X1 : INestingAlgorithm
 					smethod_4(ref camshapeTool_0, ref closeShapeTool_);
 				}
 				if (FitInsideShapeHole(camshapeTool_0, closeShapeTool_, list_0, double_14, i, j))
-				{
-					camshapeTool_0.ShapeIndex = i;
-					camshapeTool_0.HoleIndex = j;
-					return true;
-				}
-			}
-			num2 = 0;
-		}
-		camshapeTool_0.ShapeIndex = -1;
-		camshapeTool_0.HoleIndex = -1;
-		return false;
-	}
-
-	private bool method_15(IList<CAMShapeTool> ilist_0, List<CAMShapeTool> list_0, CAMShapeTool camshapeTool_0)
-	{
-		int num = 0;
-		int num2 = 0;
-		CAMShapeTool camshapeTool_1 = list_0.Last();
-		bool flag;
-		if (flag = camshapeTool_1.Id == camshapeTool_0.Id)
-		{
-			if (camshapeTool_1.ShapeIndex == -1)
-			{
-				return false;
-			}
-			num = ((camshapeTool_1.ShapeIndex != -1) ? camshapeTool_1.ShapeIndex : num);
-			num2 = ((camshapeTool_1.HoleIndex != -1) ? camshapeTool_1.HoleIndex : num2);
-		}
-		for (int i = num; i < ilist_0.Count; i++)
-		{
-			CAMShapeTool cAMShapeTool = ilist_0[i];
-			if (cAMShapeTool.Id == camshapeTool_0.Id)
-			{
-				continue;
-			}
-			for (int j = num2; j < cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Count; j++)
-			{
-				CloseShapeTool closeShapeTool_ = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects[j];
-				if (j == num2 && flag)
-				{
-					flag = false;
-					smethod_5(ref camshapeTool_0, ref camshapeTool_1);
-				}
-				else
-				{
-					smethod_4(ref camshapeTool_0, ref closeShapeTool_);
-				}
-				if (FitInsideShapeHole(camshapeTool_0, closeShapeTool_, list_0, i, j))
 				{
 					camshapeTool_0.ShapeIndex = i;
 					camshapeTool_0.HoleIndex = j;

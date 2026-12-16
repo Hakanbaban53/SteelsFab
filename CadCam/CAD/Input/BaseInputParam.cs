@@ -1,8 +1,6 @@
 using System;
 using System.ComponentModel;
 using System.Linq;
-using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Threading;
 
 namespace SteelsCAM.CadCam.DrawingHelperForms;
@@ -12,9 +10,6 @@ public abstract class BaseInputParam<T> : INotifyPropertyChanged
 	protected T shapeParam;
 
 	private PropertyChangedEventHandler propertyChangedEventHandler_0;
-
-	[CompilerGenerated]
-	private static Func<PropertyInfo, string> func_0;
 
 	public event PropertyChangedEventHandler PropertyChanged
 	{

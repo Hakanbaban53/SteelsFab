@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
-using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
 using DXFLibrary;
 using ProtoBuf;

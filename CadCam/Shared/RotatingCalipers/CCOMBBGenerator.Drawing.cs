@@ -1,15 +1,10 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.RotatingCalipers;
 
 public partial class CCOMBBGenerator
 {
-	[CompilerGenerated]
-	private static Func<IDrawObject, UnitPoint[]> func_0;
-
 	public static OBBData CreateOrientedBoundingBox(List<IDrawObject> list_0)
 	{
 		List<UnitPoint> list_1 = smethod_1(list_0);

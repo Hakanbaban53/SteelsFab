@@ -34,9 +34,6 @@ public partial class ESSIImportExport
 		[CompilerGenerated]
 		private UnitPoint unitPoint_0;
 
-		[CompilerGenerated]
-		private static Func<string, bool> func_0;
-
 		public double? SheetWidth
 		{
 			[CompilerGenerated]

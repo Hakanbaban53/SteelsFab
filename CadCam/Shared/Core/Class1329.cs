@@ -1,27 +1,10 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam;
 
 internal class Class1329
 {
-	[CompilerGenerated]
-	private static Func<Class1335, CloseShapeTool> func_0;
-
-	[CompilerGenerated]
-	private static Func<Class1335, double> func_1;
-
-	[CompilerGenerated]
-	private static Func<Class1335, CloseShapeTool> func_2;
-
-	[CompilerGenerated]
-	private static Func<Class1336, double> func_3;
-
-	[CompilerGenerated]
-	private static Func<Class1336, CAMShapeTool> func_4;
-
 	internal static List<Class1335> smethod_0(List<CloseShapeTool> list_0)
 	{
 		if (list_0 != null && list_0.Count != 0)

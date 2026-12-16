@@ -1,7 +1,5 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
@@ -101,70 +99,6 @@ public class DeletePartConnectionCommand : BaseCommand
 					return cAMShapeTool;
 				}
 			}
-		}
-		return null;
-	}
-
-	private IDrawObject method_2(CAMShapeTool camshapeTool_0, UnitPoint unitPoint_1)
-	{
-		CamCanvas canvas = CurrentCanvas as CamCanvas;
-		CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
-		int num = 0;
-		IDrawObject drawObject;
-		while (true)
-		{
-			if (num < closedShapeOuterLayer.CloseShapeParam.DrawingObjects.Count)
-			{
-				drawObject = closedShapeOuterLayer.CloseShapeParam.DrawingObjects[num];
-				if (drawObject.PointInObject(canvas, unitPoint_1))
-				{
-					break;
-				}
-				num++;
-				continue;
-			}
-			return null;
-		}
-		return drawObject;
-	}
-
-	private CAMShapeTool method_5(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, LineTool lineTool_1, LineTool lineTool_2, UnitPoint unitPoint_1, UnitPoint unitPoint_2)
-	{
-		IDrawObject drawObject = method_2(camshapeTool_0, unitPoint_1);
-		IDrawObject drawObject2 = method_2(camshapeTool_1, unitPoint_2);
-		if (drawObject != null && drawObject2 != null)
-		{
-			List<IDrawObject> list_0 = ConnectPartCommandHelper.UpdateShape(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, drawObject, lineTool_1, lineTool_2);
-			camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.ForEach((CloseShapeTool closeShapeTool_0) =>
-			{
-				list_0.AddRange(closeShapeTool_0.CloseShapeParam.DrawingObjects);
-			});
-			List<IDrawObject> list_1 = ConnectPartCommandHelper.UpdateShape(camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer, drawObject2, lineTool_2, lineTool_1);
-			camshapeTool_1.CAMShapeParam.ClosedShapeInnerObjects.ForEach((CloseShapeTool closeShapeTool_0) =>
-			{
-				list_1.AddRange(closeShapeTool_0.CloseShapeParam.DrawingObjects);
-			});
-			list_0.AddRange(list_1);
-			list_0.Add(lineTool_1);
-			list_0.Add(lineTool_2);
-			List<CloseShapeTool> markingShapes = camshapeTool_0.CAMShapeParam.MarkingShapes;
-			markingShapes.AddRange(camshapeTool_1.CAMShapeParam.MarkingShapes);
-			List<CloseShapeTool> openShapes = camshapeTool_0.CAMShapeParam.OpenShapes;
-			openShapes.AddRange(camshapeTool_1.CAMShapeParam.OpenShapes);
-			List<IDrawObject> commonCutObjects = camshapeTool_0.CAMShapeParam.CommonCutObjects;
-			commonCutObjects.AddRange(camshapeTool_1.CAMShapeParam.CommonCutObjects);
-			_ = CurrentCanvas;
-			List<CloseShapeTool> closeShapes = ConnectPartCommandHelper.GetCloseShapes(list_0);
-			CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapes, markingShapes, openShapes, commonCutObjects);
-			if (cAMShapeTool == null)
-			{
-				return null;
-			}
-			cAMShapeTool.UniqueID = IDrawObject.GenerateNewID("UID");
-			cAMShapeTool.DrawingFillColor = camshapeTool_0.DrawingFillColor;
-			string fileName = (string)(cAMShapeTool.Data = ApplicationExtensions.GetUniqueGroupPartFileName());
-			new CCAImportExport().Save(new List<IDrawObject> { cAMShapeTool }, fileName);
-			return cAMShapeTool;
 		}
 		return null;
 	}

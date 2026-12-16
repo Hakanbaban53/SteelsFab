@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 using Vector2 = nkast.Aether.Physics2D.Common.Vector2;
@@ -11,12 +10,6 @@ namespace SteelsCAM.CadCam;
 public class CollisionDetection
 {
 	public const int MaxLines = 20;
-
-	[CompilerGenerated]
-	private static Func<Edge, double> func_0;
-
-	[CompilerGenerated]
-	private static Func<Edge, double> func_1;
 
 	public static PolygonCollisionResult PolygonCollisionAndReturnForXAxis1(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, int int_0, ICanvas icanvas_0)
 	{
@@ -1964,26 +1957,6 @@ public class CollisionDetection
 					return true;
 				}
 			}
-		}
-		return false;
-	}
-
-	private static bool smethod_6(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, double double_0)
-	{
-		RectangleF rectangleF_0 = closeShapeTool_1.BoundingBox;
-		rectangleF_0.Inflate(double_0, double_0);
-		List<Edge> list = closeShapeTool_0.Edges.Where((Edge edge_0) => smethod_1(rectangleF_0, edge_0)).ToList();
-		foreach (Edge item in list)
-		{
-			if (!IsPointInShape(closeShapeTool_1.PolylinePoints, item.StartPoint, double_0))
-			{
-				if (IsPointInShape(closeShapeTool_1.PolylinePoints, item.EndPoint, double_0))
-				{
-					return true;
-				}
-				continue;
-			}
-			return true;
 		}
 		return false;
 	}

@@ -1,7 +1,6 @@
 using System;
 using System.ComponentModel;
 using SteelsCAM.CadCam.ShapeHelpers;
-using ProtoBuf;
 
 namespace SteelsCAM.CadCam;
 

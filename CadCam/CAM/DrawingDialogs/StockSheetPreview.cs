@@ -8,7 +8,6 @@ using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.DrawingDialogs;

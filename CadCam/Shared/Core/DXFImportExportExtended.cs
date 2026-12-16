@@ -19,54 +19,6 @@ public class DXFImportExportExtended : Interface0
 	[CompilerGenerated]
 	private CancellationToken cancellationToken_0;
 
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_0;
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_3;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, double> func_4;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_5;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_6;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_7;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_8;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_9;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_10;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, double> func_11;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_12;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, IEnumerable<IDrawObject>> func_13;
-
 	public CancellationToken CancellationToken_0
 	{
 		[CompilerGenerated]
@@ -363,13 +315,6 @@ public class DXFImportExportExtended : Interface0
 	public List<IDrawObject> Open(string[] FileName)
 	{
 		throw new Exception("The method or operation is not implemented.");
-	}
-
-	private void method_2(Document document_0)
-	{
-		Blocks blocks = new Blocks();
-		blocks.addBlock(new Block());
-		document_0.SetBlocks(blocks);
 	}
 
 	private static List<IDrawObject> smethod_2(List<IDrawObject> list_0)
@@ -736,57 +681,6 @@ public class DXFImportExportExtended : Interface0
 		double double_3 = (0.0 - (unitPoint_1.Y - unitPoint_0.Y) * num + unitPoint_0.X + unitPoint_1.X) / 2.0;
 		double double_4 = ((unitPoint_1.X - unitPoint_0.X) * num + unitPoint_0.Y + unitPoint_1.Y) / 2.0;
 		return new UnitPoint(double_3, double_4);
-	}
-
-	private static UnitPoint smethod_6(Element element_0)
-	{
-		UnitPoint result = default;
-		for (int i = 0; i < element_0.method_11(); i++)
-		{
-			switch ((CommonEnums.eDXFCodes)Enum.Parse(typeof(CommonEnums.eDXFCodes), element_0.method_8(i).code.ToString()))
-			{
-			case CommonEnums.eDXFCodes.Y_20:
-				result.Y = element_0.method_8(i).data.ConvertToDoubleSafe();
-				break;
-			case CommonEnums.eDXFCodes.X_10:
-				result.X = element_0.method_8(i).data.ConvertToDoubleSafe();
-				break;
-			}
-		}
-		return result;
-	}
-
-	private static short smethod_7(Element element_0)
-	{
-		short result = 0;
-		for (int i = 0; i < element_0.method_11(); i++)
-		{
-			CommonEnums.eDXFCodes eDXFCodes = (CommonEnums.eDXFCodes)Enum.Parse(typeof(CommonEnums.eDXFCodes), element_0.method_8(i).code.ToString());
-			CommonEnums.eDXFCodes eDXFCodes2 = eDXFCodes;
-			if (eDXFCodes2 == CommonEnums.eDXFCodes.COLOR_62)
-			{
-				result = element_0.method_8(i).data.ConvertToInt16Safe();
-			}
-		}
-		return result;
-	}
-
-	private static double smethod_8(double double_0, double double_1, CommonEnums.eArc3PDirection eArc3PDirection_0)
-	{
-		double result = 360.0;
-		if (double_0 == double_1)
-		{
-			return result;
-		}
-		if (eArc3PDirection_0 == CommonEnums.eArc3PDirection.kCCW)
-		{
-			result = ((!(double_1 >= double_0)) ? (360.0 - (double_0 - double_1)) : (double_1 - double_0));
-		}
-		if (eArc3PDirection_0 == CommonEnums.eArc3PDirection.kCW)
-		{
-			result = ((!(double_1 >= double_0)) ? (0.0 - (double_0 - double_1)) : (0.0 - (360.0 - (double_1 - double_0))));
-		}
-		return result;
 	}
 
 	public static IDrawObject DrawEllipseDxf(Entity entity_0)

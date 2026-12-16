@@ -506,28 +506,6 @@ public class CommonCutGuideHelper
 		return result;
 	}
 
-	private static int smethod_10(CAMShapeTool camshapeTool_0, LineTool lineTool_0)
-	{
-		double num = LineHelper.LineAngle(camshapeTool_0.BoundingBoxCenter, LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint));
-		if (num > 0.0 && num <= 90.0)
-		{
-			return 1;
-		}
-		if (num > 90.0 && num <= 180.0)
-		{
-			return 2;
-		}
-		if (num > 180.0 && num <= 270.0)
-		{
-			return 3;
-		}
-		if ((num > 270.0 && num <= 360.0) || num == 0.0)
-		{
-			return 4;
-		}
-		return -1;
-	}
-
 	private static int smethod_11(LineTool lineTool_0)
 	{
 		double num = LineHelper.LineAngle(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint);

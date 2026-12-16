@@ -181,23 +181,6 @@ public class ConnectionHelper
 		return smethod_4(class1249_0);
 	}
 
-	private static Class1249 smethod_1(double double_0, StartPointEndPointPair startPointEndPointPair_0, List<StartPointEndPointPair> list_0, List<IDrawObject> list_1)
-	{
-		if (list_1.IsNullOrEmpty())
-		{
-			return null;
-		}
-		int count = list_1.Count;
-		Class1249[] class1249_0 = new Class1249[count];
-		Parallel.For(0, count, (int int_0, ParallelLoopState parallelLoopState_0) =>
-		{
-			IDrawObject idrawObject_ = list_1[int_0];
-			StartPointEndPointPair startPointEndPointPair_1 = list_0[int_0];
-			class1249_0[int_0] = smethod_3(int_0, double_0, startPointEndPointPair_0, startPointEndPointPair_1, idrawObject_);
-		});
-		return smethod_4(class1249_0);
-	}
-
 	private static bool smethod_2(Class1249[] class1249_0, List<UnitPoint> list_0)
 	{
 		if (list_0.IsNullOrEmpty())

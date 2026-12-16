@@ -5,10 +5,6 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 internal class Class208
 {
-	private const double double_0 = 0.3;
-
-	private const double double_1 = 0.1;
-
 	internal const double double_2 = 90.0;
 
 	internal const double double_3 = 45.0;

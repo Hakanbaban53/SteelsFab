@@ -11,18 +11,6 @@ public class ManualLeadStrategyHelper
 	[CompilerGenerated]
 	private static LeadPoint leadPoint_0;
 
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_3;
-
 	private static LeadPoint mOldLeadPoint
 	{
 		[CompilerGenerated]

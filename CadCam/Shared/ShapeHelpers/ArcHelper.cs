@@ -1,15 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
 
 public partial class ArcHelper
 {
-	[CompilerGenerated]
-	private static Func<double, double> func_0;
-
 	public static bool IsPointInArc(UnitPoint unitPoint_0, double double_0, double double_1, double double_2, UnitPoint unitPoint_1, double double_3)
 	{
 		if (CircleHelper.IsPointInCircle(unitPoint_0, double_0, unitPoint_1, double_3))

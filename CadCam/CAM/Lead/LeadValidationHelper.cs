@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
@@ -11,45 +10,6 @@ namespace SteelsCAM.CadCam.CAM.Lead;
 
 public class LeadValidationHelper
 {
-	[CompilerGenerated]
-	private static Func<UsedPortionTool, UsedPortionTool> func_0;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_1;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_2;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_3;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_4;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_5;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_6;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_7;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_8;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_9;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_10;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_11;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_12;
-
 	public static bool IsValidLeadInOutPoints(CloseShapeTool closeShapeTool_0, ref LeadPoint leadPoint_0, bool bool_0)
 	{
 		bool flag = leadPoint_0.LeadOutLength > 0.0;
@@ -205,34 +165,6 @@ public class LeadValidationHelper
 		}
 		}
 		return result;
-	}
-
-	private static bool smethod_1(UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0)
-	{
-		int int_ = 3;
-		bool flag = true;
-		if (unitPoint_0.X.LessThanInPrecision(wpfcamCanvas_0.CanvasRect.Left, 3) || unitPoint_0.Y.LessThanInPrecision(wpfcamCanvas_0.CanvasRect.Top, int_))
-		{
-			flag = false;
-		}
-		if (unitPoint_0.X.GreaterThanInPrecision(wpfcamCanvas_0.CanvasRect.Right, int_) || unitPoint_0.Y.GreaterThanInPrecision(wpfcamCanvas_0.CanvasRect.Bottom, int_))
-		{
-			flag = false;
-		}
-		if (flag)
-		{
-			List<UsedPortionTool> list = (from usedPortionTool_0 in wpfcamCanvas_0.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()
-				select usedPortionTool_0.Clone() as UsedPortionTool).ToList();
-			foreach (UsedPortionTool item in list)
-			{
-				if (item.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint_0))
-				{
-					flag = false;
-					break;
-				}
-			}
-		}
-		return flag;
 	}
 
 	private static bool smethod_2(IDrawObject idrawObject_0, CamCanvas wpfcamCanvas_0)
@@ -4939,52 +4871,6 @@ public class LeadValidationHelper
 			return IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_1);
 		}
 		return false;
-	}
-
-	private static bool smethod_7(CloseShapeTool closeShapeTool_0, IShapeParameter ishapeParameter_0, IShapeParameter ishapeParameter_1, UnitPoint unitPoint_0, RectangleF rectangleF_0)
-	{
-		List<IShapeParameter> list = new List<IShapeParameter>();
-		if (closeShapeTool_0.IsCircle)
-		{
-			list.Add(closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ShapeParam);
-		}
-		else
-		{
-			list = closeShapeTool_0.LineCurvesLight;
-		}
-		if (!IsLeadIntersectWithShape(ishapeParameter_0, list, unitPoint_0))
-		{
-			return IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_0);
-		}
-		return true;
-	}
-
-	private static bool smethod_8(CloseShapeTool closeShapeTool_0, IShapeParameter ishapeParameter_0, IShapeParameter ishapeParameter_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, RectangleF rectangleF_0)
-	{
-		List<IShapeParameter> list = new List<IShapeParameter>();
-		if (closeShapeTool_0.IsCircle)
-		{
-			list.Add(closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ShapeParam);
-		}
-		else
-		{
-			list = closeShapeTool_0.LineCurvesLight;
-		}
-		if (!IsLeadIntersectWithShape(ishapeParameter_0, list, unitPoint_0))
-		{
-			return IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_1);
-		}
-		return true;
-	}
-
-	private static bool smethod_9(CloseShapeTool closeShapeTool_0, List<IDrawObject> list_0)
-	{
-		CollisionStatus collisionStatus = IntersectionHelper.CheckIntersection(closeShapeTool_0.CloseShapeParam.DrawingObjects, list_0);
-		if (collisionStatus.Intersection == CollisionStatus.IntersectionStatus.NoIntersection)
-		{
-			return false;
-		}
-		return true;
 	}
 
 	public static bool IsValidForSharpCornerLeadGeneration(CloseShapeTool closeShapeTool_0, int int_0, int int_1)

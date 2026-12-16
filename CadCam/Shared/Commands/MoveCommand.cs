@@ -6,7 +6,6 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using Key = Avalonia.Input.Key;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;

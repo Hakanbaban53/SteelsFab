@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 
@@ -15,15 +14,6 @@ public class ShapeIntersectionHelperExtended
 		NoIntersection,
 		Parallel
 	}
-
-	[CompilerGenerated]
-	private static Func<UnitPoint, double> func_0;
-
-	[CompilerGenerated]
-	private static Func<IShapeParameter, UnitPoint> func_1;
-
-	[CompilerGenerated]
-	private static Func<UnitPoint, double> func_2;
 
 	public static List<IShapeParameter> RectangleLineCurveIntersectionExtended(ref RectangleF rectangleF_0, List<IShapeParameter> list_0)
 	{

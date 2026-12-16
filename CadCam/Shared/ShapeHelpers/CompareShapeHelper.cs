@@ -1,60 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
 
 public class CompareShapeHelper
 {
-	[CompilerGenerated]
-	private static Func<CompareLineData, double> func_0;
-
-	[CompilerGenerated]
-	private static Func<CompareLineData, double> func_1;
-
-	[CompilerGenerated]
-	private static Func<CompareCurveData, double> func_2;
-
-	[CompilerGenerated]
-	private static Func<CompareCurveData, double> func_3;
-
-	[CompilerGenerated]
-	private static Func<CompareCurveData, double> func_4;
-
-	[CompilerGenerated]
-	private static Func<CompareCircleData, double> func_5;
-
-	[CompilerGenerated]
-	private static Func<CompareEllipseData, double> func_6;
-
-	[CompilerGenerated]
-	private static Func<CompareEllipseData, double> func_7;
-
-	[CompilerGenerated]
-	private static Func<CompareLineData, double> func_8;
-
-	[CompilerGenerated]
-	private static Func<CompareLineData, double> func_9;
-
-	[CompilerGenerated]
-	private static Func<CompareCurveData, double> func_10;
-
-	[CompilerGenerated]
-	private static Func<CompareCurveData, double> func_11;
-
-	[CompilerGenerated]
-	private static Func<CompareCurveData, double> func_12;
-
-	[CompilerGenerated]
-	private static Func<CompareCircleData, double> func_13;
-
-	[CompilerGenerated]
-	private static Func<CompareEllipseData, double> func_14;
-
-	[CompilerGenerated]
-	private static Func<CompareEllipseData, double> func_15;
-
 	internal static List<CloseShapeTool> smethod_0(List<CloseShapeTool> list_0, CloseShapeTool closeShapeTool_0)
 	{
 		if (closeShapeTool_0 != null && !list_0.IsNullOrEmpty())
@@ -339,38 +290,6 @@ public class CompareShapeHelper
 			num = 360.0 + num;
 		}
 		return num % 360.0;
-	}
-
-	private static bool smethod_5(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CompareLineData> list_0, List<CompareLineData> list_1)
-	{
-		int num = 0;
-		double num4;
-		while (true)
-		{
-			if (num < list_0.Count)
-			{
-				CompareLineData compareLineData = list_0[num];
-				CompareLineData compareLineData2 = list_1[num];
-				double num2 = LineHelper.LineAngle(closeShapeTool_0.CenterOfGravityPoint, compareLineData.DrawingObject.ShapeParam.Points[0]);
-				double num3 = LineHelper.LineAngle(closeShapeTool_1.CenterOfGravityPoint, compareLineData2.DrawingObject.ShapeParam.Points[0]);
-				num4 = num2 - num3;
-				if (compareLineData.Next != null && compareLineData2.Next != null)
-				{
-					num2 = LineHelper.LineAngle(closeShapeTool_0.CenterOfGravityPoint, compareLineData.Next.DrawingObject.ShapeParam.Points[0]);
-					num3 = LineHelper.LineAngle(closeShapeTool_1.CenterOfGravityPoint, compareLineData2.Next.DrawingObject.ShapeParam.Points[0]);
-					double double_ = num2 - num3;
-					if (double_.EqualsInPrecision4(num4))
-					{
-						break;
-					}
-				}
-				num++;
-				continue;
-			}
-			return false;
-		}
-		closeShapeTool_1.RotationAngle = num4;
-		return true;
 	}
 
 	private static bool smethod_6(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CompareLineData> list_0, List<CompareLineData> list_1)

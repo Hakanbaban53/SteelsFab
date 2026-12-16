@@ -159,13 +159,6 @@ public class CommonConstants
 	public const double RightAngleReverseRadian = 4.71238898038469;
 
 	public const double RightAngleRadian = Math.PI / 2.0;
-
-	private const double double_0 = 3000.0;
-
-	private const double double_1 = 1500.0;
-
-	private const double double_2 = 25000.0;
-
 	public const double SinglePrecision = 0.1;
 
 	public const double TwoPrecision = 0.01;

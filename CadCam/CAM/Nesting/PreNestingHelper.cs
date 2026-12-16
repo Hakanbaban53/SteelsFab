@@ -1,7 +1,5 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 
@@ -22,12 +20,6 @@ public class PreNestingHelper
 	private double double_3;
 
 	private List<List<CAMShapeTool>> list_0 = new List<List<CAMShapeTool>>();
-
-	[CompilerGenerated]
-	private static Action<CAMShapeTool> action_0;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_0;
 
 	public PreNestingHelper()
 	{

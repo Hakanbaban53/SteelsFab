@@ -1,19 +1,11 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam;
 
 public class FittingHelper
 {
-	[CompilerGenerated]
-	private static Func<RectangleF, double> func_0;
-
-	[CompilerGenerated]
-	private static Func<RectangleF, double> func_1;
-
 	public Location FindFittingLocation(List<SheetShapes> list_0, int int_0, double double_0, double double_1, double double_2, double double_3, double double_4)
 	{
 		Location empty = Location.Empty;

@@ -667,16 +667,6 @@ public class RTree
 		rtreeNode_1.Envelope = smethod_6(rtreeNode_1, 0, rtreeNode_1.Children.Count);
 	}
 
-	private static Envelope smethod_5(RTreeNode rtreeNode_1, int int_2, int int_3)
-	{
-		Envelope envelope = new Envelope();
-		for (int i = int_2; i < int_3; i++)
-		{
-			envelope.Extend(rtreeNode_1.Children[i].Envelope);
-		}
-		return envelope;
-	}
-
 	private static Envelope smethod_6(RTreeNode rtreeNode_1, int int_2, int int_3)
 	{
 		Envelope envelope = new Envelope(rtreeNode_1.Children[int_2].Envelope);

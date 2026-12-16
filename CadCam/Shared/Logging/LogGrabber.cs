@@ -1,25 +1,12 @@
-using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.Logging;
 
 public class LogGrabber
 {
-	private const int int_0 = 20;
-
-	[CompilerGenerated]
-	private static Func<string, FileInfo> func_0;
-
-	[CompilerGenerated]
-	private static Func<FileInfo, DateTime> func_1;
-
-	[CompilerGenerated]
-	private static Func<FileInfo, string> func_2;
-
 	public string[] GetLogFiles()
 	{
 		return smethod_0().ToArray();

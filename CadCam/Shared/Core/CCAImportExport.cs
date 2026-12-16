@@ -11,12 +11,6 @@ public class CCAImportExport : Interface0
 	[CompilerGenerated]
 	private CancellationToken cancellationToken_0;
 
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_0;
-
-	[CompilerGenerated]
-	private static Action<CAMShapeTool> action_1;
-
 	public CancellationToken CancellationToken_0
 	{
 		[CompilerGenerated]

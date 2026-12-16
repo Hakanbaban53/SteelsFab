@@ -1,7 +1,5 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.DrawingGeometry;
 
@@ -34,9 +32,6 @@ public abstract class IModel
 	private IDrawObject idrawObject_0;
 
 	protected UndoRedoBuffer _undoBuffer = new UndoRedoBuffer();
-
-	[CompilerGenerated]
-	private static Action<ICanvasLayer> action_0;
 
 	public IDrawObject ObjectToEdit
 	{

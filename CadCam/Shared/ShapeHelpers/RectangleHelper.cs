@@ -1,40 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
 
 public partial class RectangleHelper
 {
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, RectangleLight> func_0;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, RectangleLight> func_1;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, RectangleLight> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_3;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_4;
-
-	[CompilerGenerated]
-	private static Func<UnitPoint, double> func_5;
-
-	[CompilerGenerated]
-	private static Func<UnitPoint, double> func_6;
-
-	[CompilerGenerated]
-	private static Func<UnitPoint, double> func_7;
-
-	[CompilerGenerated]
-	private static Func<UnitPoint, double> func_8;
-
 	public static RectangleLight GetBoundingRectangleLight(List<IDrawObject> list_0)
 	{
 		if (list_0.Count == 0)

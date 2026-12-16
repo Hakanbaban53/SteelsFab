@@ -12,7 +12,6 @@ namespace DXFLibrary;
 
 public partial class Reader
 {
-	private const string string_0 = "ENDSEC";
 	private static readonly Encoding LegacyEncoding = CodePagesEncodingProvider.Instance.GetEncoding(1252);
 
 	private List<string> list_0 = new List<string>();

@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.Data;
 
@@ -164,13 +163,6 @@ public class ESSIHelper
 		{
 			stringBuilder_0.AppendLine(smethod_10(leadPoint_0.LeadInPoint, ref unitPoint_0, ref double_1, ref double_2));
 		}
-		stringBuilder_0.AppendLine("6");
-	}
-
-	private static void smethod_5(StringBuilder stringBuilder_0, LeadPoint leadPoint_0, ref UnitPoint unitPoint_0, ref double double_1, ref double double_2)
-	{
-		stringBuilder_0.AppendLine("5");
-		smethod_7(stringBuilder_0, leadPoint_0, ref unitPoint_0, ref double_1, ref double_2);
 		stringBuilder_0.AppendLine("6");
 	}
 

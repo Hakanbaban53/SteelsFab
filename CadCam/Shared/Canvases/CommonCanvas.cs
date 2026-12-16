@@ -137,12 +137,6 @@ public abstract class CommonCanvas : ICanvas
 	private string string_2 = "DEFAULT_FILE_NAME";
 
 	private bool bool_2 = true;
-
-	private bool bool_3;
-
-	private ISnapPoint isnapPoint_0;
-
-
 	private ResourceManager resourceManager_0 = Property.ResourceManager;
 
 	private bool bool_4 = true;
@@ -211,42 +205,6 @@ public abstract class CommonCanvas : ICanvas
 
 	[CompilerGenerated]
 	private SteelsCAM.DrawingGeometry.RectangleF rectangleF_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, ObjectForCorrectContour> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, string> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_3;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_0;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_4;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_5;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_6;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_7;
-
-	[CompilerGenerated]
-	private static Func<CommonEnums.CanvasLayers, bool> func_8;
-
-	[CompilerGenerated]
-	private static Func<CommonEnums.CanvasLayers, bool> func_9;
 
 	public abstract CommonEnums.CanvasType Type { get; }
 
@@ -1562,32 +1520,6 @@ public abstract class CommonCanvas : ICanvas
 		Common.ShowMessage(GetUIMessage("CAM_SHAPE_INVALID"), GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 	}
 
-	private void method_12(UnitPoint unitPoint_1)
-	{
-		if (canvasOperationArgs_0 is MeasureDimensionOperationEventArgs e)
-		{
-			if (MNewDrawingObject != null)
-			{
-				DataModel.DeleteObject(MNewDrawingObject);
-			}
-			switch (CommandType)
-			{
-			case CommonEnums.eCommandType.HorizontalDimension:
-				MNewDrawingObject = ShapeFactory.CreateShape(CommonEnums.eShape.Dimension, new DimensionParameter(e.Data.Point1, e.Data.Point2, unitPoint_1, CommonEnums.DimensionType.Horizontal));
-				break;
-			case CommonEnums.eCommandType.VerticalDimension:
-				MNewDrawingObject = ShapeFactory.CreateShape(CommonEnums.eShape.Dimension, new DimensionParameter(e.Data.Point1, e.Data.Point2, unitPoint_1, CommonEnums.DimensionType.Vertical));
-				break;
-			case CommonEnums.eCommandType.DiagonalDimension:
-				MNewDrawingObject = ShapeFactory.CreateShape(CommonEnums.eShape.Dimension, new DimensionParameter(e.Data.Point1, e.Data.Point2, unitPoint_1, CommonEnums.DimensionType.Diagonal));
-				break;
-			}
-			DataModel.AddObject(DataModel.ActiveLayer, MNewDrawingObject);
-			MNewDrawingObject.CompleteDrawingOperation();
-			DoInvalidate();
-		}
-	}
-
 	private bool method_13(ObjectForCorrectContour objectForCorrectContour_0, ObjectForCorrectContour objectForCorrectContour_1)
 	{
 		if (objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Line && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.Line)
@@ -2117,60 +2049,6 @@ public abstract class CommonCanvas : ICanvas
 		return DataModel.SelectedCount > 0;
 	}
 
-	private void method_17(ICollection<IDrawObject> icollection_0)
-	{
-		bool flag = InputModifiers == DrawingKeyModifiers.Shift;
-		bool flag2 = InputModifiers == DrawingKeyModifiers.Control;
-		bool flag3 = false;
-		int num = 0;
-		if (icollection_0 != null)
-		{
-			num = icollection_0.Count;
-		}
-		bool flag4 = dataModel_0.SelectedObjects.Any();
-		if (flag2 && num > 0)
-		{
-			flag3 = true;
-			foreach (IDrawObject item in icollection_0)
-			{
-				if (dataModel_0.IsObjectSelected(item))
-				{
-					dataModel_0.RemoveFromSelectedObjectList(item);
-				}
-				else
-				{
-					dataModel_0.AddObjectToSelectedList(item);
-				}
-			}
-		}
-		if (flag && num > 0)
-		{
-			flag3 = true;
-			foreach (IDrawObject item2 in icollection_0)
-			{
-				dataModel_0.AddObjectToSelectedList(item2);
-			}
-		}
-		if (!flag && !flag2 && num > 0)
-		{
-			flag3 = true;
-			dataModel_0.RemoveSelectedObjects();
-			foreach (IDrawObject item3 in icollection_0)
-			{
-				dataModel_0.AddObjectToSelectedList(item3);
-			}
-		}
-		if (!flag && !flag2 && num == 0 && flag4)
-		{
-			flag3 = true;
-			dataModel_0.RemoveSelectedObjects();
-		}
-		if (flag3)
-		{
-			DoInvalidate();
-		}
-	}
-
 	public void DeleteSelectedObjets()
 	{
 		if (!method_16())
@@ -2320,23 +2198,6 @@ public abstract class CommonCanvas : ICanvas
 		DoInvalidate();
 	}
 
-	private void method_21()
-	{
-		MCoOrdinateSystem.ZoomOut();
-		DoInvalidate();
-	}
-
-	private void method_22()
-	{
-		MCoOrdinateSystem.ZoomIn();
-		DoInvalidate();
-	}
-
-	private void method_23()
-	{
-		DeleteSelectedObjets();
-	}
-
 	protected void SelectMode_MouseMove(UnitPoint unitPoint_1)
 	{
 	}
@@ -2347,27 +2208,6 @@ public abstract class CommonCanvas : ICanvas
 		{
 			DoInvalidate();
 		}
-	}
-
-	private void method_24(UnitPoint unitPoint_1)
-	{
-		MNewDrawingObject.OnMouseMove(this, unitPoint_1);
-		DoInvalidate();
-	}
-
-	private void method_25(UnitPoint unitPoint_1)
-	{
-		if (MNewDrawingObject != null)
-		{
-			MNewDrawingObject.OnMouseMove(this, unitPoint_1);
-			SetStatusBarMessage(MNewDrawingObject.GetInfoAsString());
-			DoInvalidate();
-		}
-	}
-
-	private void method_26(UnitPoint unitPoint_1)
-	{
-		MoveMode_MouseMove(unitPoint_1);
 	}
 
 	public void CheckClosedShape(double double_0)
@@ -3247,55 +3087,6 @@ public abstract class CommonCanvas : ICanvas
 			}
 			DoInvalidate();
 		}
-	}
-
-	private void method_32(List<IDrawObject> list_0, UnitPoint unitPoint_1, bool bool_6)
-	{
-		if (list_0.IsNullOrEmpty())
-		{
-			return;
-		}
-		DataModel.UndoRedoBuffer.StartNewCommandBunch();
-		double num = Common.RotationAngle;
-		if (bool_6)
-		{
-			num = 0.0 - Common.RotationAngle;
-		}
-		List<DimensionToolV7> list = new List<DimensionToolV7>();
-		for (int i = 0; i < list_0.Count; i++)
-		{
-			IDrawObject drawObject = list_0[i];
-			if (drawObject == null)
-			{
-				continue;
-			}
-			RotationHelper.RotateShapeExtended(num, unitPoint_1, drawObject);
-			if (drawObject.ObjectType == CommonEnums.eShape.Image)
-			{
-				DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateImageSingle(drawObject.Id, num, unitPoint_1));
-				drawObject.UpdateInRTree();
-				continue;
-			}
-			List<DimensionToolV7> list2 = DimensionHelper.FindAssociatedDimensions(this, drawObject);
-			if (!list2.IsNullOrEmpty())
-			{
-				for (int j = 0; j < list2.Count; j++)
-				{
-					DimensionToolV7 dimensionToolV7_0 = list2[j];
-					if (dimensionToolV7_0 != null && !list.Exists((DimensionToolV7 dimensionToolV) => dimensionToolV == dimensionToolV7_0))
-					{
-						dimensionToolV7_0.RotateDimension(num, unitPoint_1);
-						list.Add(dimensionToolV7_0);
-						DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateDimensionSingle(dimensionToolV7_0.Id, num, unitPoint_1));
-						dimensionToolV7_0.UpdateInRTree();
-					}
-				}
-			}
-			DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateSingle((drawObject is CAMShapeTool) ? (drawObject as CAMShapeTool).UniqueID : drawObject.Id, num, unitPoint_1, bool_0: false));
-			drawObject.UpdateInRTree();
-		}
-		DataModel.UpdateRTree();
-		DataModel.UndoRedoBuffer.CompleteCommandBunch();
 	}
 
 	private void method_33(List<IDrawObject> list_0, UnitPoint unitPoint_1, bool bool_6)

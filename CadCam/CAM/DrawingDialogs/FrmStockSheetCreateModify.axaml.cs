@@ -3,7 +3,6 @@ using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using SteelsCAM.CadCam.DrawingDialogs.Base;
 using SteelsCAM.Data.Providers;
 
 namespace SteelsCAM.CadCam.DrawingDialogs;

@@ -1,5 +1,4 @@
 using System;
-using System.Drawing;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;

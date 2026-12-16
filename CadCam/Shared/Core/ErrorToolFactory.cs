@@ -8,8 +8,6 @@ namespace SteelsCAM.CadCam;
 
 public class ErrorToolFactory
 {
-	private const string string_0 = "Red";
-
 	public static ErrorTool CreateErrorTool(ErrorToolData errorToolData_0)
 	{
 		if (errorToolData_0 == null)

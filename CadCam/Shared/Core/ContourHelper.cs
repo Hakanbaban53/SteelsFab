@@ -58,21 +58,6 @@ public class ContourHelper
 		}
 	}
 
-	private static CorrectContoursOperationData smethod_0(double double_0)
-	{
-		CorrectContoursOperationData correctContoursOperationData = new CorrectContoursOperationData();
-		correctContoursOperationData.CorrectionTolerance = double_0;
-		CorrectContoursOperationData dialogInput = DialogHelper.GetDialogInput(correctContoursOperationData);
-		CorrectContoursOperationData correctContoursOperationData2 = dialogInput;
-		if (correctContoursOperationData2 == null)
-		{
-			CorrectContoursOperationData correctContoursOperationData3 = new CorrectContoursOperationData();
-			correctContoursOperationData3.CorrectionTolerance = double_0;
-			correctContoursOperationData2 = correctContoursOperationData3;
-		}
-		return correctContoursOperationData2;
-	}
-
 	private static List<ObjectForCorrectContour> smethod_1(List<IDrawObject> list_0, double double_0)
 	{
 		List<ObjectForCorrectContour> list = new List<ObjectForCorrectContour>();

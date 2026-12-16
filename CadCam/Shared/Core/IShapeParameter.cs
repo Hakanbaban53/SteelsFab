@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using SteelsCAM.CadCam.ShapeHelpers;
-using ProtoBuf;
 
 namespace SteelsCAM.CadCam;
 

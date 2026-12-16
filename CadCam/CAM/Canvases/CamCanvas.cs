@@ -74,9 +74,6 @@ public class CamCanvas : CommonCanvas
 	private EventHandler eventHandler_3;
 
 	private EventHandler<UpdateSheetPreviewEventArgs> eventHandler_4;
-
-	private bool bool_7;
-
 	public RemnantTool RemnantShape;
 
 	private readonly double double_1;
@@ -159,69 +156,6 @@ public class CamCanvas : CommonCanvas
 
 	[CompilerGenerated]
 	private string string_4;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_10;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_11;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, CloseShapeTool> func_12;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_13;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_14;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, double> func_15;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_16;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_17;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, int> func_18;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_19;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_20;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, string> func_21;
-
-	[CompilerGenerated]
-	private static Func<string, string> func_22;
-
-	[CompilerGenerated]
-	private static Func<UsedPortionTool, UsedPortionTool> func_23;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, double> func_24;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, double> func_25;
-
-	[CompilerGenerated]
-	private static Func<UsedPortionTool, UsedPortionTool> func_26;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, double> func_27;
-
-	[CompilerGenerated]
-	private static Action<ICanvasLayer> action_0;
-
-	[CompilerGenerated]
-	private static Func<ISnapPoint, bool> func_28;
-
-	[CompilerGenerated]
-	private static Predicate<ISnapPoint> predicate_2;
 
 	public static CamCanvas CurrentInstance
 	{
@@ -724,15 +658,6 @@ public class CamCanvas : CommonCanvas
 		return ShapeClippingHelper.PrepareRegion(sheet);
 	}
 
-	private void method_51()
-	{
-		IEnumerable<IDrawObject> enumerable = DataModel.DrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.ClosedShape);
-		foreach (IDrawObject item in enumerable)
-		{
-			DataModel.DeleteObject(item);
-		}
-	}
-
 	public void SetPanOffSetForCam()
 	{
 		RectangleF canvasViewArea = GetCanvasViewArea();
@@ -1159,14 +1084,6 @@ public class CamCanvas : CommonCanvas
 		string currentSheetName = Path.Combine(ApplicationPaths.MultiSheetDirectory, name);
 		CurrentSheetName = currentSheetName;
 		SheetHelper.SaveSheet(this);
-	}
-
-	private string method_54(int int_6)
-	{
-		string path = string.Format("{0}_{1}{2}", DateTime.Now.Ticks, int_6, ".CCM");
-		string result = (CurrentSheetName = Path.Combine(ApplicationPaths.MultiSheetDirectory, path));
-		SheetHelper.SaveSheet(this, result);
-		return result;
 	}
 
 	public void SetFitToScreen()

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -20,9 +19,6 @@ public class StockManager
 
 	[CompilerGenerated]
 	private List<StockSheetInfo> list_0;
-
-	[CompilerGenerated]
-	private static Action<StockSheetInfo> action_0;
 
 	public List<StockSheetInfo> StockSheetInfos
 	{
@@ -77,19 +73,6 @@ public class StockManager
 		}
 		IsStable = true;
 		return stockManager;
-	}
-
-	private void method_0()
-	{
-		for (int i = 0; i < StockSheetInfos.Count; i++)
-		{
-			StockSheetInfo stockSheetInfo = StockSheetInfos[i];
-			if (stockSheetInfo.Quantity == 0)
-			{
-				StockSheetInfos.RemoveAt(i);
-				i--;
-			}
-		}
 	}
 
 	public void AddStockSheet(StockSheetInfo stockSheetInfo_1)
@@ -204,14 +187,4 @@ public class StockManager
 			Save();
 		}
 	}
-
-	[CompilerGenerated]
-	private void method_1(SheetInfo sheetInfo_0)
-	{
-		StockSheetInfo stockSheetInfo = StockSheetInfos.Find((StockSheetInfo stockSheetInfo_0) => stockSheetInfo_0.StockSheetInfoId == sheetInfo_0.StockSheetId);
-		if (stockSheetInfo != null)
-		{
-			stockSheetInfo.Quantity -= sheetInfo_0.ReplicationCount;
 		}
-	}
-}

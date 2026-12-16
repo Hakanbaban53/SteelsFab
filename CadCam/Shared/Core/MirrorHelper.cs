@@ -105,30 +105,6 @@ public class MirrorHelper
 		}
 	}
 
-	[CompilerGenerated]
-	private static Action<CAMShapeTool> action_0;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, string> func_2;
-
-	[CompilerGenerated]
-	private static Action<CloseShapeTool> action_1;
-
-	[CompilerGenerated]
-	private static Action<CloseShapeTool> action_2;
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_3;
-
-	[CompilerGenerated]
-	private static Action<CutEdgeNotCutEdgeLeadPoint> action_4;
-
 	public static void MirrorWholeSheet(CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0, List<UsedPortionTool> list_0, List<CAMShapeTool> list_1, CamCanvas wpfcamCanvas_0)
 	{
 		double double_0 = GetAxisForFlip(eFlipType_0, rectangleF_0);

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.UndoRedo;
@@ -12,15 +11,6 @@ namespace SteelsCAM.CadCam.ShapeHelpers;
 
 public class RotationHelper
 {
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, string> func_0;
-
-	[CompilerGenerated]
-	private static Func<UnitPoint, double> func_1;
-
-	[CompilerGenerated]
-	private static Func<UnitPoint, double> func_2;
-
 	public static void RotateSelectedOnly(CommonCanvas wpfcommonCanvas_0, double double_0)
 	{
 		wpfcommonCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();

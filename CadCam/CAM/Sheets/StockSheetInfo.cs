@@ -14,8 +14,6 @@ public class StockSheetInfo : ICloneable, IDataErrorInfo, INotifyPropertyChanged
 {
 	public event PropertyChangedEventHandler PropertyChanged;
 
-	private const int int_0 = 2;
-
 	[XmlIgnore]
 	private double? nullable_0;
 
@@ -501,10 +499,4 @@ public class StockSheetInfo : ICloneable, IDataErrorInfo, INotifyPropertyChanged
 	{
 		return GetWeight();
 	}
-
-	[CompilerGenerated]
-	private bool method_4(KeyValuePair<int, string> keyValuePair_0)
-	{
-		return keyValuePair_0.Key == mMachineId;
 	}
-}

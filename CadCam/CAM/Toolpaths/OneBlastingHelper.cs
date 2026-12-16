@@ -1,21 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
 
 public class OneBlastingHelper
 {
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_0;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
 	internal static void smethod_0(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, BevelCuttingType bevelCuttingType_0)
 	{
 		if (closeShapeTool_0 == null || closeShapeTool_1 == null || bevelCuttingType_0 == BevelCuttingType.Side || closeShapeTool_1.CloseShapeParam.DrawingObjects.Count == 0 || closeShapeTool_1.CloseShapeParam.DrawingObjects.Count == 1)
@@ -336,27 +326,6 @@ public class OneBlastingHelper
 			collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
 		}
 		return collisionStatus2;
-	}
-
-	private static List<IDrawObject> smethod_9(List<IDrawObject> list_0, List<IDrawObject> list_1)
-	{
-		List<IDrawObject> list = new List<IDrawObject>();
-		for (int i = 0; i < list_1.Count; i++)
-		{
-			IDrawObject idrawObject_0 = list_1[i];
-			if (idrawObject_0 != null)
-			{
-				IDrawObject drawObject = list_0.FirstOrDefault((IDrawObject drawObject2) => drawObject2.Id == idrawObject_0.Id || drawObject2.FamilyId == idrawObject_0.FamilyId);
-				if (drawObject != null)
-				{
-					list.Add(drawObject);
-					continue;
-				}
-				idrawObject_0.OperationMode = new OperationInfo(CommonEnums.eOperationMode.OpenShape);
-				list.Add(idrawObject_0);
-			}
-		}
-		return list;
 	}
 
 	private static List<IDrawObject> smethod_10(BevelCuttingType bevelCuttingType_0, List<IDrawObject> list_0, List<IDrawObject> list_1)

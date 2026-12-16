@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
@@ -11,21 +10,6 @@ namespace SteelsCAM.CadCam;
 
 public class TemporaryTrackSnapPointHelper
 {
-	[CompilerGenerated]
-	private static Func<TemporaryTrackPointData, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<TemporaryTrackPointData, UnitPoint> func_1;
-
-	[CompilerGenerated]
-	private static Func<TemporaryTrackPointData, UnitPoint> func_2;
-
-	[CompilerGenerated]
-	private static Predicate<UnitPoint> predicate_0;
-
-	[CompilerGenerated]
-	private static Func<ISnapPoint, bool> func_3;
-
 	internal static void smethod_0(CommonCanvas wpfcommonCanvas_0)
 	{
 		if (wpfcommonCanvas_0 is CadCanvas && wpfcommonCanvas_0 is CadCanvas wPFCadCanvas)
@@ -664,17 +648,6 @@ public class TemporaryTrackSnapPointHelper
 		list.Add(empty);
 		list.Add(empty2);
 		return list;
-	}
-
-	private static List<TrackLineTool> smethod_17(IEnumerable<IDrawObject> ienumerable_0, CommonEnums.TrackingTypes trackingTypes_0)
-	{
-		if (ienumerable_0 != null && ienumerable_0.Count() != 0)
-		{
-			return (from TrackLineTool trackLineTool_0 in ienumerable_0
-				where trackLineTool_0.TrackingType == trackingTypes_0
-				select trackLineTool_0).ToList();
-		}
-		return null;
 	}
 
 	private static bool smethod_18(IDrawObject idrawObject_0)

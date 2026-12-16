@@ -1,7 +1,5 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 
@@ -9,18 +7,6 @@ namespace SteelsCAM.CadCam;
 
 public class PdfImageHelper
 {
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, IEnumerable<IShapeParameter>> func_0;
-
-	[CompilerGenerated]
-	private static Func<UnitPoint, double> func_1;
-
-	[CompilerGenerated]
-	private static Func<UnitPoint, double> func_2;
-
-	[CompilerGenerated]
-	private static Func<LineTool, double> func_3;
-
 	public static UnitPoint GetInnerPointToDrawText(CAMShapeTool camshapeTool_0, out double double_0, out double double_1)
 	{
 		double_0 = 0.0;

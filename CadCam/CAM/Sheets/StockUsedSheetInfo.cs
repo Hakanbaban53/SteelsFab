@@ -24,12 +24,6 @@ public class StockUsedSheetInfo : StockSheetInfo, ICloneable
 	[CompilerGenerated]
 	private List<RemnantTextMarkInfo> list_0;
 
-	[CompilerGenerated]
-	private static Func<List<UnitPoint>, PolyLineTool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, double> func_1;
-
 	public StockUsedPortionInfo UsedPortionInfo
 	{
 		[CompilerGenerated]

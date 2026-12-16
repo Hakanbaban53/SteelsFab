@@ -5,7 +5,6 @@ using System.Globalization;
 using System.Linq;
 using Avalonia.Automation;
 using Avalonia.Controls;
-using Avalonia.Input;
 using Avalonia.Interactivity;
 using SteelsCAM.Localization;
 

@@ -1059,76 +1059,6 @@ public class CommonCutBySelectionCommand : BaseCommand
 		return PointHelper.Distance(unitPoint, unitPoint_1).LessThanInPrecision(PointHelper.Distance(unitPoint2, unitPoint_1), 2);
 	}
 
-	private void method_15(List<CAMShapeTool> list_2)
-	{
-		List<LineTool> list_3 = new List<LineTool>();
-		list_2.ForEach((CAMShapeTool camshapeTool_0) =>
-		{
-			List<LineTool> source = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Line).Cast<LineTool>().ToList();
-			list_3.AddRange(source.Where((LineTool lineTool_0) => lineTool_0.OperationMode.Mode == CommonEnums.eOperationMode.CommonCutConsider || lineTool_0.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore).ToList());
-		});
-		for (int num = 0; num < list_3.Count; num++)
-		{
-			LineTool lineTool = list_3[num];
-			List<LineTool> list = new List<LineTool>();
-			List<LineTool> list2 = new List<LineTool>();
-			for (int num2 = 0; num2 < list_3.Count; num2++)
-			{
-				if (num != num2)
-				{
-					LineTool lineTool2 = list_3[num2];
-					switch (LineHelper.IsLinesOverlapping(lineTool.LineParam, lineTool2.LineParam))
-					{
-					case CommonEnums.LineOverLapType.FullOverlap:
-						lineTool.OperationMode.Mode = CommonEnums.eOperationMode.CommonCutConsider;
-						lineTool2.OperationMode.Mode = CommonEnums.eOperationMode.CommoncutIgnore;
-						list.Add(lineTool);
-						list2.Add(lineTool2);
-						break;
-					case CommonEnums.LineOverLapType.Line2FullyInsideLine1:
-						lineTool.OperationMode.Mode = CommonEnums.eOperationMode.CommonCutConsider;
-						lineTool2.OperationMode.Mode = CommonEnums.eOperationMode.CommoncutIgnore;
-						list.Add(lineTool);
-						list2.Add(lineTool2);
-						break;
-					case CommonEnums.LineOverLapType.Line1FullyInsideLine2:
-						lineTool.OperationMode.Mode = CommonEnums.eOperationMode.CommonCutConsider;
-						lineTool2.OperationMode.Mode = CommonEnums.eOperationMode.CommoncutIgnore;
-						list.Add(lineTool2);
-						list2.Add(lineTool);
-						break;
-					}
-				}
-			}
-			if (list.Sum((LineTool lineTool_3) => lineTool_3.LineParam.Length) < list2.Sum((LineTool lineTool_3) => lineTool_3.LineParam.Length))
-			{
-				list.ForEach((LineTool lineTool_3) =>
-				{
-					lineTool_3.OperationMode.Mode = CommonEnums.eOperationMode.CommoncutIgnore;
-				});
-				list2.ForEach((LineTool lineTool_3) =>
-				{
-					lineTool_3.OperationMode.Mode = CommonEnums.eOperationMode.CommonCutConsider;
-				});
-				list_1.AddRange(list);
-				list_0.AddRange(list2);
-			}
-			else
-			{
-				list.ForEach((LineTool lineTool_3) =>
-				{
-					lineTool_3.OperationMode.Mode = CommonEnums.eOperationMode.CommonCutConsider;
-				});
-				list2.ForEach((LineTool lineTool_3) =>
-				{
-					lineTool_3.OperationMode.Mode = CommonEnums.eOperationMode.CommoncutIgnore;
-				});
-				list_1.AddRange(list2);
-				list_0.AddRange(list);
-			}
-		}
-	}
-
 	private bool method_16(List<CAMShapeTool> list_2, LineTool lineTool_3, List<CAMShapeTool> list_3, LineTool lineTool_4, ref UnitPoint unitPoint_1)
 	{
 		List<IDrawObject> list_4 = new List<IDrawObject>();
@@ -1422,26 +1352,6 @@ public class CommonCutBySelectionCommand : BaseCommand
 
 	private void method_21(string string_0, string string_1 = "")
 	{
-	}
-
-	private UnitPoint method_23(LineTool lineTool_3, UnitPoint unitPoint_1, bool bool_3)
-	{
-		UnitPoint unitPoint = unitPoint_1;
-		LineParameter lineParameter = new LineParameter(unitPoint, new UnitPoint(unitPoint.XWhole + 1.0, unitPoint.YWhole));
-		if (lineTool_3.LineParam.Angle.Round() % 180.0 == 0.0)
-		{
-			lineParameter = new LineParameter(unitPoint, new UnitPoint(unitPoint.XWhole, unitPoint.YWhole + 1.0));
-		}
-		UnitPoint unitPoint_2 = UnitPoint.Empty;
-		if (!LineHelper.LinesIntersect(lineParameter.StartPoint, lineParameter.EndPoint, lineTool_3.LineParam.StartPoint, lineTool_3.LineParam.EndPoint, ref unitPoint_2, bool_0: true, bool_1: false))
-		{
-			return UnitPoint.Empty;
-		}
-		if (bool_3)
-		{
-			return unitPoint - unitPoint_2;
-		}
-		return unitPoint_2 - unitPoint;
 	}
 
 	public void PrepeareShapeForToolPathGeneration(List<CAMShapeTool> list_2)

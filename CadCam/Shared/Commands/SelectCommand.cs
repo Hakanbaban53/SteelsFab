@@ -580,58 +580,6 @@ public class SelectCommand : BaseCommand
 		}
 	}
 
-	private void method_13(ICollection<IDrawObject> icollection_0)
-	{
-		bool flag = CurrentCanvas.InputModifiers == KeyModifiers.Shift;
-		bool flag2 = CurrentCanvas.InputModifiers == KeyModifiers.Control;
-		bool flag3 = false;
-		int num = 0;
-		if (icollection_0 != null)
-		{
-			num = icollection_0.Count;
-		}
-		bool flag4 = CurrentCanvas.DataModel.SelectedObjects.Any();
-		if (flag2 && num > 0)
-		{
-			flag3 = true;
-			foreach (IDrawObject item in icollection_0)
-			{
-				if (((DataModel)CurrentCanvas.DataModel).IsObjectSelected(item))
-				{
-					CurrentCanvas.DataModel.RemoveFromSelectedObjectList(item);
-				}
-				else
-				{
-					CurrentCanvas.DataModel.AddObjectToSelectedList(item);
-				}
-			}
-		}
-		if (flag && num > 0)
-		{
-			flag3 = true;
-			foreach (IDrawObject item2 in icollection_0)
-			{
-				CurrentCanvas.DataModel.AddObjectToSelectedList(item2);
-			}
-		}
-		if (!flag && !flag2 && num > 0)
-		{
-			flag3 = true;
-			foreach (IDrawObject item3 in icollection_0)
-			{
-				CurrentCanvas.DataModel.AddObjectToSelectedList(item3);
-			}
-		}
-		if (!flag && !flag2 && num == 0 && flag4)
-		{
-			flag3 = true;
-		}
-		if (flag3)
-		{
-			CurrentCanvas.DoInvalidate();
-		}
-	}
-
 	private bool method_14()
 	{
 		if (!(CurrentCanvas is CamCanvas wPFCamCanvas))

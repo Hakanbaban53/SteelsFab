@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.CAMHelper;
 using Vector2 = System.Numerics.Vector2;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
@@ -44,38 +43,6 @@ public class EllipseToArcsHelper
 				float_0 = value;
 			}
 		}
-	}
-
-	[CompilerGenerated]
-	private static Func<LineTool, IDrawObject> func_0;
-
-	[CompilerGenerated]
-	private static Func<LineTool, IDrawObject> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, IDrawObject> func_2;
-
-	private static List<IDrawObject> smethod_0(EllipseTool ellipseTool_0)
-	{
-		List<LineTool> source = PolylineHelper.DividePolyLineToLines(ellipseTool_0.GetPolyLine());
-		return ((IEnumerable<LineTool>)source).Select((Func<LineTool, IDrawObject>)((LineTool lineTool_0) => lineTool_0)).ToList();
-	}
-
-	private static List<IDrawObject> ConvertToArcs(EllipseTool ellipseTool_0)
-	{
-		double num = 0.1;
-		List<UnitPoint> list_ = ellipseTool_0.GetPolylinePoints(isAllPoints: true).ToList();
-		List<UnitPoint> list = DouglasPeucker.DouglasPeuckerReduction(list_, num);
-		if (num > 0.0)
-		{
-			return Class202.smethod_1(list);
-		}
-		List<IDrawObject> list2 = new List<IDrawObject>();
-		for (int i = 0; i < list.Count - 1; i++)
-		{
-			list2.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(list[i], list[i + 1], isGenerated: false)));
-		}
-		return list2;
 	}
 
 	public static List<IDrawObject> ExplodeToArcs(EllipseTool ellipseTool_0)

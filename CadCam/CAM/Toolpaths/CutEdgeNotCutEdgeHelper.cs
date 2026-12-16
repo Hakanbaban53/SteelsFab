@@ -57,63 +57,6 @@ public class CutEdgeNotCutEdgeHelper
 		}
 	}
 
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_0;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_1;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_2;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_3;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_2;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_4;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_5;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_3;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_4;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_6;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_5;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_6;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_7;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_8;
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_9;
-
-	[CompilerGenerated]
-	private static Predicate<List<IDrawObject>> predicate_7;
-
 	internal static bool smethod_0(IDrawObject idrawObject_0)
 	{
 		if (idrawObject_0 == null)
@@ -764,38 +707,6 @@ public class CutEdgeNotCutEdgeHelper
 				return null;
 			}
 			return null;
-		}
-		return null;
-	}
-
-	private static LeadPoint smethod_28(List<IDrawObject> list_0, List<LeadPoint> list_1, List<LeadPoint> list_2, CommonEnums.CompareObjectsBy compareObjectsBy_0)
-	{
-		using (List<LeadPoint>.Enumerator enumerator = list_1.GetEnumerator())
-		{
-			while (enumerator.MoveNext())
-			{
-				Predicate<LeadPoint> predicate = null;
-				LeadPoint leadPoint_0 = enumerator.Current;
-				predicate = (LeadPoint leadPoint) => leadPoint == leadPoint_0;
-				if (list_2.Exists(predicate) || !(leadPoint_0.OriginalDrawObject is CloseShapeTool closeShapeTool))
-				{
-					continue;
-				}
-				bool flag = false;
-				switch (compareObjectsBy_0)
-				{
-				case CommonEnums.CompareObjectsBy.Id:
-					flag = closeShapeTool.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => list_0.Any((IDrawObject drawObject) => drawObject.Id == idrawObject_0.Id));
-					break;
-				case CommonEnums.CompareObjectsBy.FamilyId:
-					flag = closeShapeTool.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => list_0.Any((IDrawObject drawObject) => drawObject.FamilyId == idrawObject_0.FamilyId));
-					break;
-				}
-				if (flag)
-				{
-					return leadPoint_0;
-				}
-			}
 		}
 		return null;
 	}

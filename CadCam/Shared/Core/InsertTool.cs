@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
@@ -15,18 +14,6 @@ namespace SteelsCAM.CadCam;
 public class InsertTool : IDrawObject
 {
 	private static int int_0 = -1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, double> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, double> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, double> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, double> func_3;
 
 	public InsertParameter InsertParam => (InsertParameter)ShapeParam;
 

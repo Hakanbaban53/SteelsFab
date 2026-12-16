@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -151,57 +150,6 @@ public class LastCutEdgeHelper
 			return idrawObject_0.FamilyId == lastCutEdgeLeadPoint_0.DrawObjects[0].FamilyId;
 		}
 	}
-
-	[CompilerGenerated]
-	private static Func<LastCutEdgeLeadPoint, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<LastCutEdgeLeadPoint, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<LastCutEdgeLeadPoint, bool> func_2;
-
-	[CompilerGenerated]
-	private static Func<LastCutEdgeLeadPoint, bool> func_3;
-
-	[CompilerGenerated]
-	private static Func<LastCutEdgeLeadPoint, bool> func_4;
-
-	[CompilerGenerated]
-	private static Func<LastCutEdgeLeadPoint, bool> func_5;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_6;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_7;
-
-	[CompilerGenerated]
-	private static Predicate<List<IDrawObject>> predicate_0;
-
-	[CompilerGenerated]
-	private static Predicate<List<IDrawObject>> predicate_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_8;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_9;
-
-	[CompilerGenerated]
-	private static Func<LastCutEdgeLeadPoint, bool> func_10;
-
-	[CompilerGenerated]
-	private static Func<LastCutEdgeLeadPoint, bool> func_11;
-
-	[CompilerGenerated]
-	private static Func<LastCutEdgeLeadPoint, bool> func_12;
-
-	[CompilerGenerated]
-	private static Func<LastCutEdgeLeadPoint, bool> func_13;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_14;
 
 	public static bool IsCloseShapeEligible(CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0)
 	{

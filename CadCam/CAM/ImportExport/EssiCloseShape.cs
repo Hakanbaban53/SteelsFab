@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -35,18 +34,6 @@ public class EssiCloseShape
 
 	[CompilerGenerated]
 	private double double_0;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, double> func_0;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, double> func_1;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, double> func_2;
-
-	[CompilerGenerated]
-	private static Action<IDrawObject> action_0;
 
 	public List<IDrawObject> DrawingShapes
 	{

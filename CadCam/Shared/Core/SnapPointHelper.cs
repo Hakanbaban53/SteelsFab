@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
@@ -11,9 +10,6 @@ namespace SteelsCAM.CadCam;
 
 public class SnapPointHelper
 {
-	[CompilerGenerated]
-	private static Predicate<UnitPoint> predicate_0;
-
 	internal static bool smethod_0(UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_2 = 5.0)
 	{
 		UnitPoint browsableStartPoint = new UnitPoint(unitPoint_0.X - double_2 / 2.0, unitPoint_0.Y - double_2 / 2.0);

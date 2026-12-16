@@ -211,10 +211,6 @@ public class CommonCutLeadPatternSelectionHelper
 
 	[CompilerGenerated]
 	private static List<CAMShapeTool> list_2;
-
-	[CompilerGenerated]
-	private static CloseShapeTool closeShapeTool_0;
-
 	[CompilerGenerated]
 	private static List<CloseShapeTool> list_3;
 
@@ -283,20 +279,6 @@ public class CommonCutLeadPatternSelectionHelper
 		set
 		{
 			list_2 = value;
-		}
-	}
-
-	private static CloseShapeTool mCommonCutOuterCloseShape
-	{
-		[CompilerGenerated]
-		get
-		{
-			return closeShapeTool_0;
-		}
-		[CompilerGenerated]
-		set
-		{
-			closeShapeTool_0 = value;
 		}
 	}
 
@@ -614,23 +596,6 @@ public class CommonCutLeadPatternSelectionHelper
 				{
 					return true;
 				}
-			}
-			return false;
-		}
-		return false;
-	}
-
-	private static bool smethod_0(CAMShapeTool camshapeTool_0)
-	{
-		if (CommonCutLeadDetailList != null && CommonCutLeadDetailList.Count != 0)
-		{
-			if (camshapeTool_0.CommoncutGroupId == CommonConstants.DefaultCommonCutGroupId)
-			{
-				return false;
-			}
-			if (CommonCutLeadDetailList.Any((CommonCutLeadDetail commonCutLeadDetail_0) => commonCutLeadDetail_0.CommonCutGroupId == camshapeTool_0.CommoncutGroupId))
-			{
-				return true;
 			}
 			return false;
 		}

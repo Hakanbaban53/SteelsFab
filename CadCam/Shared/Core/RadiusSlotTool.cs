@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
@@ -13,18 +12,6 @@ namespace SteelsCAM.CadCam;
 
 public class RadiusSlotTool : IDrawObject
 {
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, UnitPoint[]> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, Entity> func_3;
-
 	public override bool IsCloseShape => true;
 
 	public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Oval;

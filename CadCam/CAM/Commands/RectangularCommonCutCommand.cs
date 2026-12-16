@@ -1562,49 +1562,6 @@ public class RectangularCommonCutCommand : BaseCommand
 		return cAMShapeTool;
 	}
 
-	private static bool smethod_2(IEnumerable<IDrawObject> ienumerable_0, LineTool lineTool_1)
-	{
-		LineParameter lineParam = lineTool_1.LineParam;
-		List<IDrawObject> list = ienumerable_0.Where((IDrawObject idrawObject_0) => idrawObject_0 is LineTool).ToList();
-		double xWhole = lineParam.Points[0].XWhole;
-		double yWhole = lineParam.Points[0].YWhole;
-		double xWhole2 = lineParam.Points[1].XWhole;
-		double yWhole2 = lineParam.Points[1].YWhole;
-		foreach (LineTool item in list)
-		{
-			List<IDrawObject> list2 = new List<IDrawObject>();
-			if (item == lineTool_1)
-			{
-				continue;
-			}
-			LineParameter lineParam2 = item.LineParam;
-			double xWhole3 = lineParam2.Points[0].XWhole;
-			double yWhole3 = lineParam2.Points[0].YWhole;
-			double xWhole4 = lineParam2.Points[1].XWhole;
-			double yWhole4 = lineParam2.Points[1].YWhole;
-			double double_ = 0.0;
-			double double_2 = 0.0;
-			IntersectionDetectionHelper.IntersectionResult intersectionResult = smethod_25(xWhole, yWhole, xWhole2, yWhole2, xWhole3, yWhole3, xWhole4, yWhole4, ref double_, ref double_2);
-			list2.Add(lineTool_1);
-			list2.Add(item);
-			if (intersectionResult != IntersectionDetectionHelper.IntersectionResult.Parallel)
-			{
-				continue;
-			}
-			double num = ((yWhole2 - yWhole != 0.0) ? ((xWhole2 - xWhole) / (yWhole2 - yWhole)) : double.PositiveInfinity);
-			double num2 = ((yWhole3 - yWhole != 0.0) ? ((xWhole3 - xWhole) / (yWhole3 - yWhole)) : double.PositiveInfinity);
-			if (num2 == num)
-			{
-				double num3 = ((yWhole4 - yWhole != 0.0) ? ((xWhole4 - xWhole) / (yWhole4 - yWhole)) : double.PositiveInfinity);
-				if (num3 == num)
-				{
-					return true;
-				}
-			}
-		}
-		return false;
-	}
-
 	private static List<IDrawObject> smethod_3(List<IDrawObject> list_3)
 	{
 		List<IDrawObject> list = new List<IDrawObject>();
@@ -1621,24 +1578,6 @@ public class RectangularCommonCutCommand : BaseCommand
 			return list;
 		}
 		return list_3;
-	}
-
-	private static IDrawObject smethod_4(List<IDrawObject> list_3, int int_8)
-	{
-		List<IDrawObject> list = new List<IDrawObject>();
-		Dictionary<IDrawObject, RectangleF> source = list_3.ToDictionary((IDrawObject idrawObject_0) => idrawObject_0, (IDrawObject idrawObject_0) => idrawObject_0.GetBoundingRect());
-		IDrawObject key = (from keyValuePair_0 in source
-			where keyValuePair_0.Key is LineTool
-			orderby keyValuePair_0.Value.Location.X, keyValuePair_0.Value.Location.Y, keyValuePair_0.Value.Width
-			select keyValuePair_0).First().Key;
-		int num = list_3.IndexOf(key);
-		if (num != 0)
-		{
-			list.AddRange(list_3.Skip(num));
-			list.AddRange(list_3.Take(num));
-			return list[int_8];
-		}
-		return list_3[int_8];
 	}
 
 	private static CAMShapeTool smethod_5(CAMShapeTool camshapeTool_1, LineTool lineTool_1)
@@ -3227,11 +3166,6 @@ public class RectangularCommonCutCommand : BaseCommand
 		smethod_30(ref list_, lineTool_1.Clone() as LineTool);
 	}
 
-	private static double smethod_32(UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3, UnitPoint unitPoint_4)
-	{
-		return LineHelper.LineAngle(unitPoint_3, unitPoint_4) - LineHelper.LineAngle(unitPoint_2, unitPoint_1);
-	}
-
 	private static double smethod_33(Edge edge_0, Edge edge_1)
 	{
 		double num = LineHelper.LineAngle(edge_0.EndPoint, edge_0.StartPoint);
@@ -3297,38 +3231,6 @@ public class RectangularCommonCutCommand : BaseCommand
 			}
 		}
 		return result;
-	}
-
-	private static List<LineTool> smethod_38(PolyLineTool polyLineTool_0)
-	{
-		List<UnitPoint> polylinePoints = polyLineTool_0.PolyLineParam.PolylinePoints;
-		List<LineTool> list = new List<LineTool>();
-		for (int i = 0; i < polylinePoints.Count - 1; i++)
-		{
-			list.Add(LineTool.GetLine(new LineParameter(polylinePoints[i], polylinePoints[i + 1])));
-		}
-		return list;
-	}
-
-	private static List<IDrawObject> smethod_39(IEnumerable<IDrawObject> ienumerable_0)
-	{
-		List<IDrawObject> list = new List<IDrawObject>();
-		if (ienumerable_0.Count() == 0)
-		{
-			return list;
-		}
-		foreach (IDrawObject item in ienumerable_0)
-		{
-			if (item is PolyLineTool)
-			{
-				list.AddRange(smethod_38(item as PolyLineTool));
-			}
-			else
-			{
-				list.Add(item);
-			}
-		}
-		return list;
 	}
 
 	private static RectangleF smethod_41(RectangleF rectangleF_2, RectangleF rectangleF_3)

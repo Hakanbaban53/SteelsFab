@@ -3046,13 +3046,6 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 		return cAngleData;
 	}
 
-	private List<UnitPoint> method_18(UnitPoint unitPoint_1, UnitPoint unitPoint_2)
-	{
-		List<UnitPoint> list = new List<UnitPoint>();
-		list.Add(unitPoint_2);
-		return list;
-	}
-
 	private void method_20(string string_4)
 	{
 		if (ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam)
@@ -4073,59 +4066,6 @@ public class GenerateEssiCommandV7 : GenerateFileBaseCommand
 			result = "#" + text3 + text4.ToString();
 		}
 		return result;
-	}
-
-	private static string smethod_22(IDrawObject idrawObject_0, double double_0, double double_1, BevelCuttingType bevelCuttingType_0)
-	{
-		if (idrawObject_0 != null && idrawObject_0.ShapeParam.Bevel != null)
-		{
-			string text = "+0+0";
-			string result = text + string_3;
-			if (idrawObject_0.ShapeParam.Bevel.TopAngle == 0.0 && idrawObject_0.ShapeParam.Bevel.TopHeight == 0.0 && idrawObject_0.ShapeParam.Bevel.BottomAngle == 0.0 && idrawObject_0.ShapeParam.Bevel.BottomHeight == 0.0)
-			{
-				double num = 0.0;
-				string text2 = "+" + double_0;
-				string text3 = "+" + num;
-				string text4 = "#" + text2 + text3.ToString();
-				return text + text4;
-			}
-			BevelCuttingType transitType = LeadPoint.GetTransitType(idrawObject_0);
-			if (transitType == BevelCuttingType.Side)
-			{
-				return result;
-			}
-			bevelCuttingType_0 = transitType;
-			string text5 = string_3;
-			IBevel bevel = idrawObject_0.ShapeParam.Bevel;
-			double double_2 = ((bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle);
-			double_2 = smethod_25(double_2);
-			if (bevel != null && double_2 != 0.0)
-			{
-				double num2 = 0.0;
-				if (idrawObject_0 is CircleTool)
-				{
-					num2 = double_0;
-				}
-				else if (idrawObject_0 is ArcTool)
-				{
-					num2 = double_0;
-				}
-				else
-				{
-					num2 = ((!(idrawObject_0 is CurveTool)) ? double_0 : double_0);
-				}
-				double num3 = double_2;
-				string text6 = ((num2 >= 0.0) ? ("+" + num2) : num2.ToString());
-				string text7 = ((num3 >= 0.0) ? ("+" + num3) : num3.ToString());
-				text5 = "#" + text6 + text7.ToString();
-			}
-			if (!(text5 == string.Empty))
-			{
-				return text + text5;
-			}
-			return text5;
-		}
-		return string.Empty;
 	}
 
 	private static string smethod_23(IDrawObject idrawObject_0, double double_0, double double_1, BevelCuttingType bevelCuttingType_0)

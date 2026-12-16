@@ -98,28 +98,6 @@ internal class ShortCutUtilExtended
 		}
 	}
 
-	private static string smethod_2(string string_0)
-	{
-		string result = "";
-		using (TextReader textReader = new StreamReader(string_0))
-		{
-			string text = "";
-			while ((text = textReader.ReadLine()) != null)
-			{
-				if (text.StartsWith("URL="))
-				{
-					string[] array = text.Split('=');
-					if (array.Length > 0)
-					{
-						result = array[1];
-						break;
-					}
-				}
-			}
-		}
-		return result;
-	}
-
 	private static string smethod_3(string string_0)
 	{
 		try
@@ -137,20 +115,4 @@ internal class ShortCutUtilExtended
 			return null;
 		}
 	}
-
-	private static string smethod_4(string string_0)
-	{
-		StringBuilder stringBuilder = new StringBuilder(39);
-		StringBuilder stringBuilder_ = new StringBuilder(39);
-		StringBuilder stringBuilder2 = new StringBuilder(39);
-		Class2272.MsiGetShortcutTarget(string_0, stringBuilder, stringBuilder_, stringBuilder2);
-		int int_ = 1024;
-		StringBuilder stringBuilder3 = new StringBuilder(1024);
-		Class2272.Enum21 @enum = Class2272.MsiGetComponentPath(stringBuilder.ToString(), stringBuilder2.ToString(), stringBuilder3, ref int_);
-		if (@enum == (Class2272.Enum21)3)
-		{
-			return stringBuilder3.ToString();
 		}
-		return null;
-	}
-}

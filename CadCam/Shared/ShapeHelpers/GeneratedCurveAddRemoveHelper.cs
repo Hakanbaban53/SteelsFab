@@ -1,27 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
 
 public class GeneratedCurveAddRemoveHelper
 {
-	private const double double_0 = 45.0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_0;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_1;
-
 	public static void AddGeneratedCurves(CAMShapeTool camshapeTool_0, double double_1)
 	{
 		AddGeneratedCurves(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, double_1);
@@ -2504,42 +2489,6 @@ public class GeneratedCurveAddRemoveHelper
 			}
 		}
 		return result;
-	}
-
-	private static Dictionary<int, List<IDrawObject>> smethod_17(Dictionary<int, List<IDrawObject>> dictionary_0)
-	{
-		List<int> list = dictionary_0.Keys.ToList();
-		for (int i = 0; i < list.Count; i++)
-		{
-			int key = list[i];
-			int nextIndex = ShapeHelper.GetNextIndex(i, list.Count);
-			int key2 = list[nextIndex];
-			List<IDrawObject> list2 = dictionary_0[key];
-			if (list2 == null || list2.Count == 0)
-			{
-				continue;
-			}
-			List<IDrawObject> list3 = dictionary_0[key2];
-			if (list3 == null || list3.Count == 0)
-			{
-				continue;
-			}
-			foreach (IDrawObject item in list2)
-			{
-				if (item == null)
-				{
-					continue;
-				}
-				foreach (IDrawObject item2 in list3)
-				{
-					if (item2 != null)
-					{
-						smethod_19(item, item2);
-					}
-				}
-			}
-		}
-		return dictionary_0;
 	}
 
 	private static List<List<IDrawObject>> smethod_18(List<List<IDrawObject>> list_0)

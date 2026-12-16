@@ -20,51 +20,6 @@ public class NestingHelper
 	[CompilerGenerated]
 	private static RectangleF rectangleF_0;
 
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_0;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_1;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_2;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_3;
-
-	[CompilerGenerated]
-	private static Action<CAMShapeTool> action_0;
-
-	[CompilerGenerated]
-	private static Predicate<List<CAMShapeTool>> predicate_0;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, bool> func_4;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, int> func_5;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, int> func_6;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_7;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_8;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, int> func_9;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_10;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_11;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, int> func_12;
-
 	private static double _verticalScanDistance => 1.0 * CommonConstants.MMScan;
 
 	private static double _horizontalScanDistance => 1.0 * CommonConstants.MMScan;
@@ -625,23 +580,6 @@ public class NestingHelper
 		return new List<CAMShapeTool>();
 	}
 
-	private static bool smethod_0(RectangleF rectangleF_1, RectangleF rectangleF_2)
-	{
-		if ((rectangleF_2.Width > rectangleF_1.Height && rectangleF_2.Height > rectangleF_1.Height) || (rectangleF_2.Width > rectangleF_1.Width && !(rectangleF_2.Height <= rectangleF_1.Width)))
-		{
-			return false;
-		}
-		if (rectangleF_2.Width > rectangleF_1.Height && !(rectangleF_2.Width <= rectangleF_1.Width))
-		{
-			return false;
-		}
-		if (rectangleF_2.Height > rectangleF_1.Height)
-		{
-			return !(rectangleF_2.Height > rectangleF_1.Width);
-		}
-		return true;
-	}
-
 	public static List<CAMShapeTool> CreatePairWith180Angle(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, double double_1)
 	{
 		UnitPoint distanceOffset = new UnitPoint(0.0, 0.0);
@@ -1105,109 +1043,6 @@ public class NestingHelper
 		camshapeTool_0.RotationAngle = 0.0;
 		camshapeTool_0.RotationAngleAdjusted = 0.0;
 		return camshapeTool_0;
-	}
-
-	private static CAMShapeTool smethod_8(CAMShapeTool camshapeTool_0, double double_1, double double_2)
-	{
-		int num = 0;
-		int num2 = 2;
-		UnitPoint boundingBoxCenter = camshapeTool_0.BoundingBoxCenter;
-		CAMShapeTool cAMShapeTool = camshapeTool_0.Clone() as CAMShapeTool;
-		RectangleF boundingBox = cAMShapeTool.BoundingBox;
-		RectangleHelper.GetRectangleTool(boundingBox);
-		UnitPoint centerOfGravityPoint = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CenterOfGravityPoint;
-		CloseShapeTool closeShapeTool = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.Clone() as CloseShapeTool;
-		double num3 = closeShapeTool.Area();
-		double num4 = boundingBox.Area() - closeShapeTool.Area();
-		double num5 = 0.0;
-		int int_ = 2;
-		int num6 = 2;
-		while (num6 < 181)
-		{
-			closeShapeTool.RotateShape(num2, boundingBoxCenter);
-			RectangleF currentLocation = closeShapeTool.CurrentLocation;
-			double num7 = currentLocation.Area() - num3;
-			if (!(currentLocation.Height > double_2) && !(currentLocation.Width > double_1) && !(num7 > num4) && (!num4.EqualsInPrecision4(num7) || boundingBox.Width >= currentLocation.Width))
-			{
-				if (boundingBox.Width.Round(3) == currentLocation.Width.Round(3))
-				{
-					UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(centerOfGravityPoint, boundingBoxCenter, num6);
-					if (centerOfGravityPoint.X.Round(3) <= rotatedPoint.X.Round(3))
-					{
-						num6 += num2;
-						num++;
-						continue;
-					}
-				}
-				boundingBox = closeShapeTool.BoundingBox;
-				centerOfGravityPoint = closeShapeTool.CenterOfGravityPoint;
-				num5 = num6;
-				num4 = boundingBox.Area() - closeShapeTool.Area();
-				int_ = num;
-				num6 += num2;
-				num++;
-			}
-			else
-			{
-				num6 += num2;
-				num++;
-			}
-		}
-		if (num5 > 0.0)
-		{
-			cAMShapeTool = CAMShapeTool.NewRotation(camshapeTool_0, num5, boundingBoxCenter, int_);
-			cAMShapeTool.Rotation = 1;
-			cAMShapeTool.RotationAngle = 0.0;
-			cAMShapeTool.RotationAngleAdjusted = num5;
-			cAMShapeTool.UpdateMeasurements();
-		}
-		return cAMShapeTool;
-	}
-
-	private static CAMShapeTool smethod_9(CAMShapeTool camshapeTool_0, double double_1, double double_2)
-	{
-		int num = 0;
-		int num2 = 2;
-		UnitPoint boundingBoxCenter = camshapeTool_0.BoundingBoxCenter;
-		CAMShapeTool cAMShapeTool = camshapeTool_0.Clone() as CAMShapeTool;
-		RectangleF boundingBox = cAMShapeTool.BoundingBox;
-		RectangleTool rectangleTool = RectangleHelper.GetRectangleTool(boundingBox);
-		UnitPoint centerOfGravityPoint = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CenterOfGravityPoint;
-		int num3 = 2;
-		while (num3 < 181)
-		{
-			IDrawObject drawObject = rectangleTool.Clone();
-			drawObject.RotateShape(num3, boundingBoxCenter);
-			RectangleF boundingRect = drawObject.GetBoundingRect();
-			if (!(boundingRect.Height > double_2) && !(boundingRect.Width > double_1) && !(boundingBox.Width.Round(3) < boundingRect.Width.Round(3)) && boundingRect.Area() <= boundingBox.Area())
-			{
-				if (boundingBox.Width.Round(3) == boundingRect.Width.Round(3))
-				{
-					UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(centerOfGravityPoint, boundingBoxCenter, num3);
-					if (centerOfGravityPoint.X.Round(3) <= rotatedPoint.X.Round(3))
-					{
-						num3 += num2;
-						num++;
-						continue;
-					}
-				}
-				cAMShapeTool = CAMShapeTool.NewRotation(camshapeTool_0, num3, boundingBoxCenter, num);
-				cAMShapeTool.Rotation = 1;
-				cAMShapeTool.RotationAngle = 0.0;
-				cAMShapeTool.RotationAngleAdjusted = num3;
-				cAMShapeTool.UpdateMeasurements();
-				boundingBox = cAMShapeTool.BoundingBox;
-				centerOfGravityPoint = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CenterOfGravityPoint;
-				num3 += num2;
-				num++;
-			}
-			else
-			{
-				num3 += num2;
-				num++;
-			}
-		}
-		return cAMShapeTool;
 	}
 
 	public static int GetNumberOfRotationsAllowed()

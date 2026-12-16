@@ -499,150 +499,7 @@ public class ReportHelper
 		}
 	}
 
-	private const string string_0 = "Bevel_";
-
-	private const string string_1 = "Ø";
-
-	private const double double_0 = 3.0;
-
-	private const double double_1 = 0.5;
-
 	private static ResourceManager resourceManager_0 = CustomResourceManager.PDFResourceManager();
-
-	[CompilerGenerated]
-	private static Action<CamCanvas, SheetInfo, int> action_0;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, double> func_0;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, IBevel> func_3;
-
-	[CompilerGenerated]
-	private static Func<IBevel, bool> func_4;
-
-	[CompilerGenerated]
-	private static Func<IBevel, Class2617<double, double>> func_5;
-
-	[CompilerGenerated]
-	private static Func<IGrouping<Class2617<double, double>, IBevel>, Class2618<double, double, List<IBevel>>> func_6;
-
-	[CompilerGenerated]
-	private static Func<IBevel, bool> func_7;
-
-	[CompilerGenerated]
-	private static Func<IBevel, Class2619<double, double>> func_8;
-
-	[CompilerGenerated]
-	private static Func<IGrouping<Class2619<double, double>, IBevel>, Class2620<double, double, List<IBevel>>> func_9;
-
-	[CompilerGenerated]
-	private static Func<IBevel, bool> func_10;
-
-	[CompilerGenerated]
-	private static Func<IBevel, Class2621<double, double, double, double>> func_11;
-
-	[CompilerGenerated]
-	private static Func<IGrouping<Class2621<double, double, double, double>, IBevel>, Class2622<double, double, double, double, List<IBevel>>> func_12;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_13;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, IBevel> func_14;
-
-	[CompilerGenerated]
-	private static Func<IBevel, bool> func_15;
-
-	[CompilerGenerated]
-	private static Func<IBevel, Class2617<double, double>> func_16;
-
-	[CompilerGenerated]
-	private static Func<IGrouping<Class2617<double, double>, IBevel>, Class2618<double, double, List<IBevel>>> func_17;
-
-	[CompilerGenerated]
-	private static Func<IBevel, bool> func_18;
-
-	[CompilerGenerated]
-	private static Func<IBevel, Class2619<double, double>> func_19;
-
-	[CompilerGenerated]
-	private static Func<IGrouping<Class2619<double, double>, IBevel>, Class2620<double, double, List<IBevel>>> func_20;
-
-	[CompilerGenerated]
-	private static Func<IBevel, bool> func_21;
-
-	[CompilerGenerated]
-	private static Func<IBevel, Class2621<double, double, double, double>> func_22;
-
-	[CompilerGenerated]
-	private static Func<IGrouping<Class2621<double, double, double, double>, IBevel>, Class2622<double, double, double, double, List<IBevel>>> func_23;
-
-	[CompilerGenerated]
-	private static Func<Class2618<double, double, List<IBevel>>, Class2618<double, double, List<IBevel>>> func_24;
-
-	[CompilerGenerated]
-	private static Func<UsedPortionTool, CloseShapeTool> func_25;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_26;
-
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_27;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<IPartInfo, int>, CAMShapeTool> func_28;
-
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_29;
-
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_30;
-
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_31;
-
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_32;
-
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_33;
-
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_34;
-
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_35;
-
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_36;
-
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_37;
-
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_38;
-
-	[CompilerGenerated]
-	private static Func<IPartInfo, IDrawObject> func_39;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, IEnumerable<IDrawObject>> func_40;
-
-	[CompilerGenerated]
-	private static Func<CircleTool, double> func_41;
-
-	[CompilerGenerated]
-	private static Func<double, string> func_42;
-
-	[CompilerGenerated]
-	private static Func<string, string, string> func_43;
 
 	private static double smethod_0(string string_2)
 	{
@@ -1559,16 +1416,6 @@ public class ReportHelper
 		dictionary_0[string_2] = value;
 	}
 
-	private static List<IBevel> smethod_15(List<IBevel> list_0, List<IBevel> list_1)
-	{
-		return list_0.Except(list_1).ToList();
-	}
-
-	private bool method_0(IBevel ibevel_0, IBevel ibevel_1)
-	{
-		return true;
-	}
-
 	private static List<CloseShapeTool> smethod_16(List<UsedPortionTool> list_0)
 	{
 		List<CloseShapeTool> list = list_0.Select((UsedPortionTool usedPortionTool_0) => usedPortionTool_0.CAMShapeParam.ClosedShapeOuterLayer).ToList();
@@ -1945,17 +1792,6 @@ public class ReportHelper
 		return smethod_27(eOperationMode_0, double_2, closeShapeTool_);
 	}
 
-	private static CloseShapeTool smethod_26(LeadPoint leadPoint_0, CAMShapeTool camshapeTool_0)
-	{
-		CloseShapeTool closeShapeTool = null;
-		closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects);
-		if (closeShapeTool == null)
-		{
-			closeShapeTool = smethod_28(leadPoint_0.OriginalDrawObject as CloseShapeTool, camshapeTool_0);
-		}
-		return closeShapeTool;
-	}
-
 	private static TimeSpan smethod_27(CommonEnums.eOperationMode eOperationMode_0, double double_2, CloseShapeTool closeShapeTool_0)
 	{
 		if (closeShapeTool_0 == null)
@@ -2128,103 +1964,6 @@ public class ReportHelper
 		return num2;
 	}
 
-	private static TimeSpan smethod_35(CamCanvas wpfcamCanvas_0, SinglePartInfo singlePartInfo_0, Configuration configuration_0, ToolPath toolPath_0, Class2543 class2543_0, out Utils.PerimeterDetail perimeterDetail_0)
-	{
-		double num = class2543_0.Double_0;
-		double cuttingSpeed = class2543_0.CuttingSpeed;
-		double num2 = class2543_0.Double_1;
-		double double_ = class2543_0.Double_2;
-		CAMShapeTool camshapeTool_0 = singlePartInfo_0.Part as CAMShapeTool;
-		List<LeadPoint> list = toolPath_0.Skip(1).ToList().FindAll((LeadPoint leadPoint_0) => leadPoint_0.CamShape != null && (leadPoint_0.CamShape.Id == camshapeTool_0.Id || leadPoint_0.CamShape.Data.ToString() == camshapeTool_0.Data.ToString()));
-		List<LeadPoint> list2 = null;
-		if (list.Count > 0)
-		{
-			CAMShapeTool camshapeTool_1 = list.First().CamShape;
-			List<LeadPoint> list3 = list.FindAll((LeadPoint leadPoint_0) => leadPoint_0.CamShape.UniqueID == camshapeTool_1.UniqueID);
-			list2 = new List<LeadPoint>();
-			foreach (LeadPoint item in list3)
-			{
-				if (item is MicroJointCloseShapeLeadPoint)
-				{
-					list2.AddRange((item as MicroJointCloseShapeLeadPoint).MicroJointLeadPoints);
-				}
-				else if (item is AutoOrderedCommonCutCloseShapeLeadPoint)
-				{
-					list2.AddRange((item as AutoOrderedCommonCutCloseShapeLeadPoint).AutoOrderedCommonCutLeadPoints);
-				}
-				else if (item is CutEdgeNotCutEdgeCloseShapeLeadPoint)
-				{
-					list2.AddRange((item as CutEdgeNotCutEdgeCloseShapeLeadPoint).CutEdgeNotCutEdgeLeadPoints);
-				}
-				else
-				{
-					list2.Add(item);
-				}
-			}
-		}
-		int num3 = list2?.Where((LeadPoint leadPoint_0) => !(leadPoint_0 is MarkingShapeLeadPoint) && !(leadPoint_0 is OpenShapeLeadPoint)).Count() ?? (camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Count + 1);
-		double num4 = (configuration_0.DefaultLeadSettings.IsInnerLeadInAsArcSelected ? configuration_0.DefaultLeadSettings.InnerLeadInArcLength : configuration_0.DefaultLeadSettings.InnerLeadInLength);
-		double num5 = (configuration_0.DefaultLeadSettings.IsInnerLeadOutAsArcSelected ? configuration_0.DefaultLeadSettings.InnerLeadOutArcLength : configuration_0.DefaultLeadSettings.InnerLeadOutLength);
-		double num6 = (configuration_0.DefaultLeadSettings.IsOuterLeadInAsArcSelected ? configuration_0.DefaultLeadSettings.OuterLeadInArcLength : configuration_0.DefaultLeadSettings.OuterLeadInLength);
-		double num7 = (configuration_0.DefaultLeadSettings.IsOuterLeadOutAsArcSelected ? configuration_0.DefaultLeadSettings.OuterLeadOutArcLength : configuration_0.DefaultLeadSettings.OuterLeadOutLength);
-		double num8 = num4 + num5 + num6 + num7;
-		TimeSpan ts = TimeSpan.FromSeconds(num * (double)num3 + num8 / cuttingSpeed * 60.0);
-		TimeSpan timeSpan = TimeSpan.FromMinutes(0.0);
-		if (list2 == null || list2.Count == 0)
-		{
-			List<ConnectedPartInfo> connectedPartInfoFromSinglePart = PartPanelHelper.GetConnectedPartInfoFromSinglePart(wpfcamCanvas_0, singlePartInfo_0);
-			List<LeadPoint> list_0 = new List<LeadPoint>();
-			connectedPartInfoFromSinglePart.ForEach((ConnectedPartInfo connectedPartInfo_0) =>
-			{
-				list_0.AddRange((from leadPoint_0 in toolPath_0.Skip(1).ToList()
-					where leadPoint_0.CamShape != null && leadPoint_0.CamShape.Id == connectedPartInfo_0.Part.Id
-					select leadPoint_0).ToList());
-			});
-			if (list_0.Count == 0)
-			{
-				List<LeadPoint> list4 = toolPath_0.Where((LeadPoint leadPoint_0) => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint && (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut).ToList();
-				if (list4 == null || list4.Count == 0)
-				{
-					perimeterDetail_0 = new Utils.PerimeterDetail();
-					return default;
-				}
-				bool flag = false;
-				foreach (LeadPoint item2 in list4)
-				{
-					if (item2 is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint && (autoOrderedCommonCutCloseShapeLeadPoint.PartQtyDetails == null || autoOrderedCommonCutCloseShapeLeadPoint.PartQtyDetails.Any((KeyValuePair<string, int> keyValuePair_0) => keyValuePair_0.Key == camshapeTool_0.Id)))
-					{
-						flag = true;
-						if (list2 == null)
-						{
-							list2 = new List<LeadPoint>();
-						}
-						list2.AddRange(autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints);
-					}
-				}
-				if (!flag)
-				{
-					perimeterDetail_0 = new Utils.PerimeterDetail();
-					return default;
-				}
-			}
-			else
-			{
-				list2 = list_0;
-			}
-		}
-		perimeterDetail_0 = Utils.GetCamShapePerimeter(singlePartInfo_0.RealPart as CAMShapeTool);
-		LeadPoint leadPoint = list2.First();
-		UnitPoint leadInPoint = leadPoint.LeadInPoint;
-		timeSpan = TimeSpan.FromMinutes(smethod_41(leadInPoint, list2) / double_);
-		double markingPerimeter = perimeterDetail_0.MarkingPerimeter;
-		TimeSpan ts2 = TimeSpan.FromMinutes(markingPerimeter / num2);
-		double openPerimeter = perimeterDetail_0.OpenPerimeter;
-		TimeSpan ts3 = TimeSpan.FromMinutes(openPerimeter / cuttingSpeed);
-		return TimeSpan.FromMinutes(perimeterDetail_0.CuttingPerimeter / cuttingSpeed).Add(ts).Add(timeSpan)
-			.Add(ts2)
-			.Add(ts3);
-	}
-
 	private static TimeSpan smethod_36(CamCanvas wpfcamCanvas_0, SinglePartInfo singlePartInfo_0, Configuration configuration_0, ToolPath toolPath_0, Class2543 class2543_0, out Utils.PerimeterDetail perimeterDetail_0)
 	{
 		double num = class2543_0.Double_0;
@@ -2320,85 +2059,6 @@ public class ReportHelper
 		return TimeSpan.FromMinutes(perimeterDetail_0.CuttingPerimeter / cuttingSpeed).Add(ts).Add(timeSpan)
 			.Add(ts2)
 			.Add(ts3);
-	}
-
-	private static double smethod_37(ToolPath toolPath_0, out int int_0)
-	{
-		double num = 0.0;
-		int_0 = 0;
-		List<LeadPoint> list = (from leadPoint_0 in toolPath_0.Skip(1)
-			where leadPoint_0.GetType() != typeof(MarkingShapeLeadPoint)
-			select leadPoint_0).ToList();
-		foreach (LeadPoint item in list)
-		{
-			if (item is MicroJointCloseShapeLeadPoint)
-			{
-				foreach (MicroJointLeadPoint microJointLeadPoint in (item as MicroJointCloseShapeLeadPoint).MicroJointLeadPoints)
-				{
-					if (microJointLeadPoint.LeadInObject != null)
-					{
-						num += Utils.CalculatePerimeter(microJointLeadPoint.LeadInObject);
-					}
-					if (microJointLeadPoint.LeadOutObject != null)
-					{
-						num += Utils.CalculatePerimeter(microJointLeadPoint.LeadOutObject);
-					}
-					int_0++;
-				}
-			}
-			else if (item is CutEdgeNotCutEdgeCloseShapeLeadPoint)
-			{
-				foreach (CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint in (item as CutEdgeNotCutEdgeCloseShapeLeadPoint).CutEdgeNotCutEdgeLeadPoints)
-				{
-					if (cutEdgeNotCutEdgeLeadPoint.LeadInObject != null)
-					{
-						num += Utils.CalculatePerimeter(cutEdgeNotCutEdgeLeadPoint.LeadInObject);
-					}
-					if (cutEdgeNotCutEdgeLeadPoint.LeadOutObject != null)
-					{
-						num += Utils.CalculatePerimeter(cutEdgeNotCutEdgeLeadPoint.LeadOutObject);
-					}
-					int_0++;
-				}
-			}
-			else if (item is AutoOrderedCommonCutCloseShapeLeadPoint)
-			{
-				foreach (AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint in (item as AutoOrderedCommonCutCloseShapeLeadPoint).AutoOrderedCommonCutLeadPoints)
-				{
-					if (autoOrderedCommonCutLeadPoint.LeadInObject != null)
-					{
-						num += Utils.CalculatePerimeter(autoOrderedCommonCutLeadPoint.LeadInObject);
-					}
-					if (autoOrderedCommonCutLeadPoint.LeadOutObject != null)
-					{
-						num += Utils.CalculatePerimeter(autoOrderedCommonCutLeadPoint.LeadOutObject);
-					}
-					int_0++;
-				}
-			}
-			else
-			{
-				if (item is BevelCloseShapeLeadPoint)
-				{
-					continue;
-				}
-				if (item.GetType() == typeof(OpenShapeLeadPoint))
-				{
-					int_0++;
-					continue;
-				}
-				if (item.LeadInObject != null)
-				{
-					num += Utils.CalculatePerimeter(item.LeadInObject);
-				}
-				if (item.LeadOutObject != null)
-				{
-					num += Utils.CalculatePerimeter(item.LeadOutObject);
-				}
-				int_0++;
-			}
-		}
-		return num;
 	}
 
 	private static TimeSpan smethod_38(ToolPath toolPath_0, double double_2, out int int_0)
@@ -2542,48 +2202,6 @@ public class ReportHelper
 			num2++;
 		}
 		int_0 = num2;
-		return result;
-	}
-
-	private static TimeSpan smethod_39(ToolPath toolPath_0, out int int_0)
-	{
-		double num = 0.0;
-		int_0 = 0;
-		TimeSpan result = TimeSpan.Zero;
-		List<LeadPoint> list = (from leadPoint_0 in toolPath_0.Skip(1)
-			where leadPoint_0.GetType() == typeof(BevelCloseShapeLeadPoint)
-			select leadPoint_0).ToList();
-		if (list == null)
-		{
-			return result;
-		}
-		foreach (LeadPoint item in list)
-		{
-			if (!(item is BevelCloseShapeLeadPoint))
-			{
-				continue;
-			}
-			foreach (BevelLeadPoint bevelLeadPoint in (item as BevelCloseShapeLeadPoint).BevelLeadPoints)
-			{
-				double num2 = 0.0;
-				if (bevelLeadPoint.LeadInObject != null)
-				{
-					num2 = Utils.CalculatePerimeter(bevelLeadPoint.LeadInObject);
-				}
-				if (bevelLeadPoint.LeadOutObject != null)
-				{
-					num2 += Utils.CalculatePerimeter(bevelLeadPoint.LeadOutObject);
-				}
-				num += num2;
-				double sheetThicknessBasedOnCurrentCuttingSequence = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(bevelLeadPoint.DrawObjects.First().ShapeParam.Bevel, item.Type, item.GetCuttingSequence());
-				double num3 = ((bevelLeadPoint.Type == BevelCuttingType.Bottom) ? bevelLeadPoint.DrawObjects.First().ShapeParam.Bevel.BottomAngle : bevelLeadPoint.DrawObjects.First().ShapeParam.Bevel.TopAngle);
-				double bevelCuttingSpeed = BevelOffset.GetBevelCuttingSpeed(num3, sheetThicknessBasedOnCurrentCuttingSequence, Configuration.GetConfiguration());
-				double value = num2 / bevelCuttingSpeed * 60.0;
-				TimeSpan ts = TimeSpan.FromSeconds(value);
-				result = result.Add(ts);
-				int_0++;
-			}
-		}
 		return result;
 	}
 

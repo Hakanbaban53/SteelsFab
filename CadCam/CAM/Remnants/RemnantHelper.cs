@@ -1,9 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Text;
 using SkiaSharp;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAMHelper;
@@ -80,90 +78,6 @@ public class RemnantHelper
 	}
 
 	private static double double_0 = 10.0 * CommonConstants.MMScan;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, LightLineParameter> func_0;
-
-	[CompilerGenerated]
-	private static Func<SteelsCAM.DrawingGeometry.RectangleF, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<SteelsCAM.DrawingGeometry.RectangleF, double> func_2;
-
-	[CompilerGenerated]
-	private static Func<SteelsCAM.DrawingGeometry.RectangleF, double> func_3;
-
-	[CompilerGenerated]
-	private static Func<SteelsCAM.DrawingGeometry.RectangleF, double> func_4;
-
-	[CompilerGenerated]
-	private static Func<SteelsCAM.DrawingGeometry.RectangleF, double> func_5;
-
-	[CompilerGenerated]
-	private static Func<SteelsCAM.DrawingGeometry.RectangleF, double> func_6;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_8;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, double> func_9;
-
-	[CompilerGenerated]
-	private static Func<UnitPoint, double> func_10;
-
-	[CompilerGenerated]
-	private static Func<RemnantTool, RemnantTool> func_11;
-
-	[CompilerGenerated]
-	private static Action<RemnantTool> action_0;
-
-	[CompilerGenerated]
-	private static Action<RemnantTool> action_1;
-
-	[CompilerGenerated]
-	private static Predicate<LineTool> predicate_0;
-
-	[CompilerGenerated]
-	private static Predicate<List<LineTool>> predicate_1;
-
-	[CompilerGenerated]
-	private static Predicate<List<LineTool>> predicate_2;
-
-	[CompilerGenerated]
-	private static Predicate<List<LineTool>> predicate_3;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<UnitPoint, double>, double> func_12;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<UnitPoint, double>, UnitPoint> func_13;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<UnitPoint, double>, double> func_14;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<UnitPoint, double>, UnitPoint> func_15;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<UnitPoint, double>, double> func_16;
-
-	[CompilerGenerated]
-	private static Func<RemnantTool, bool> func_17;
-
-	[CompilerGenerated]
-	private static Func<RemnantTool, bool> func_18;
-
-	[CompilerGenerated]
-	private static Func<RemnantTool, bool> func_19;
-
-	[CompilerGenerated]
-	private static Func<RemnantTool, bool> func_20;
-
-	[CompilerGenerated]
-	private static Func<RemnantTool, bool> func_21;
-
-	[CompilerGenerated]
-	private static Func<RemnantTool, bool> func_22;
 
 	public static List<UnitPoint> MegerPolyLineWithCloseShape(List<UnitPoint> list_0, CloseShapeTool closeShapeTool_0, Configuration configuration_0)
 	{
@@ -537,24 +451,6 @@ public class RemnantHelper
 			result = list.Last().StartPoint;
 		}
 		return result;
-	}
-
-	private static void smethod_4<T>(List<T> list_0, string string_0)
-	{
-		ExceptionHelper.LogError(smethod_5(list_0), string_0);
-	}
-
-	private static string smethod_5<T>(List<T> list_0)
-	{
-		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.Append("Total Items: ");
-		stringBuilder.AppendLine(list_0.Count.ToString());
-		stringBuilder.AppendLine("---------------------------------");
-		foreach (T item in list_0)
-		{
-			stringBuilder.AppendLine(item.ToString());
-		}
-		return stringBuilder.ToString();
 	}
 
 	private static void smethod_6(double double_1, ref List<SteelsCAM.DrawingGeometry.RectangleF> list_0)

@@ -1,4 +1,3 @@
-using Avalonia.Controls;
 using Avalonia.Interactivity;
 using SteelsCAM.CadCam.DrawingDialogs.Base;
 

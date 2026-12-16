@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
@@ -13,48 +12,6 @@ namespace SteelsCAM.CadCam.ShapeHelpers;
 
 public class ImportDxfHelper
 {
-	[CompilerGenerated]
-	private static Predicate<CAMShapeTool> predicate_0;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, double> func_2;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_3;
-
-	[CompilerGenerated]
-	private static Func<CAMShapeTool, double> func_4;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_5;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_6;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_7;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_8;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, double> func_9;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, bool> func_10;
-
-	[CompilerGenerated]
-	private static Func<CloseShapeTool, IEnumerable<IDrawObject>> func_11;
-
 	public static List<CAMShapeTool> RetriveCamShapesFromFilePath(string string_0)
 	{
 		List<CAMShapeTool> list_0 = new List<CAMShapeTool>();

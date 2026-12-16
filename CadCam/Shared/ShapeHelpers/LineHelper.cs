@@ -567,11 +567,6 @@ public partial class LineHelper
 		return NearestPointOnLine(unitPoint_0.XWhole, unitPoint_0.YWhole, unitPoint_1.XWhole, unitPoint_1.YWhole, unitPoint_2.XWhole, unitPoint_2.YWhole, bool_0);
 	}
 
-	private static UnitPoint smethod_2(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, double double_0)
-	{
-		return smethod_3(unitPoint_0.XWhole, unitPoint_0.YWhole, unitPoint_1.XWhole, unitPoint_1.YWhole, unitPoint_2.XWhole, unitPoint_2.YWhole, double_0);
-	}
-
 	private static UnitPoint smethod_3(double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6)
 	{
 		if (double_0 == double_4)

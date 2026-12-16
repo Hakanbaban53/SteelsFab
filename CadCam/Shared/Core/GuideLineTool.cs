@@ -1,5 +1,4 @@
 using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam;
 
@@ -12,11 +11,6 @@ public class GuideLineTool : LineTool
 	private GuideLineTool(LineParameter lineParameter_0)
 	{
 		ShapeParam = new LineParameter(lineParameter_0);
-	}
-
-	private GuideLineTool(UnitPoint unitPoint_0)
-	{
-		ShapeParam = new LineParameter(unitPoint_0, UnitPoint.Empty);
 	}
 
 	public static GuideLineTool GetGuideLine(LineParameter lineParameter_0)

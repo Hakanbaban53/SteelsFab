@@ -1,17 +1,9 @@
-using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.UndoRedo;
 
 public static class UndoRedoHelper
 {
-	[CompilerGenerated]
-	private static Predicate<IUndoRedoBase> predicate_0;
-
-	[CompilerGenerated]
-	private static Action<IUndoRedoBase> action_0;
-
 	public static UnitPoint GetPointToEdit(IShapeParameter shapeParameter, int pointToEdit)
 	{
 		if (pointToEdit >= 0)

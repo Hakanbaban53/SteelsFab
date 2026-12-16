@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Controls.RulerControl;
 
@@ -18,12 +17,6 @@ public class CommonDimensionHelper
 	private static double double_2 = 10.0;
 
 	private static double double_3 = 5.0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
 
 	public static bool GetMousePointDirection(LineTool lineTool_0, UnitPoint unitPoint_0)
 	{

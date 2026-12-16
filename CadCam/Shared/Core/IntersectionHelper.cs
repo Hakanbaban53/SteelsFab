@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using Vector = Avalonia.Vector;
 
@@ -20,12 +19,6 @@ public class IntersectionHelper
 	{
 
 	}
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<Enum24, double>, Enum24> func_0;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<Enum24, double>, double> func_1;
 
 	public static CollisionStatus CheckIntersection(List<IDrawObject> list_0, List<IDrawObject> list_1)
 	{
@@ -117,59 +110,6 @@ public class IntersectionHelper
 			}
 		}
 		return new CollisionStatus();
-	}
-
-	private bool method_0(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
-	{
-		IDrawObject drawObject = null;
-		drawObject = ((!(idrawObject_0 is ArcTool)) ? idrawObject_0 : ArcHelper.ConvertArcToCurve(idrawObject_0 as ArcTool));
-		IDrawObject drawObject2 = null;
-		drawObject2 = ((!(idrawObject_1 is ArcTool)) ? idrawObject_1 : ArcHelper.ConvertArcToCurve(idrawObject_1 as ArcTool));
-		if (drawObject is LineTool && drawObject2 is LineTool)
-		{
-			LineParameter lineParameter = drawObject.ShapeParam as LineParameter;
-			LineParameter lineParameter2 = drawObject2.ShapeParam as LineParameter;
-			if ((lineParameter.StartPoint.IsConnected(lineParameter2.StartPoint) && lineParameter.EndPoint.IsConnected(lineParameter2.EndPoint)) || (lineParameter.StartPoint.IsConnected(lineParameter2.EndPoint) && lineParameter.EndPoint.IsConnected(lineParameter2.StartPoint)))
-			{
-				return false;
-			}
-			if (lineParameter.StartPoint.IsConnected(lineParameter2.StartPoint) != lineParameter.EndPoint.IsConnected(lineParameter2.EndPoint))
-			{
-				return lineParameter.StartPoint.IsConnected(lineParameter2.EndPoint) == lineParameter.EndPoint.IsConnected(lineParameter2.StartPoint);
-			}
-			return true;
-		}
-		if (drawObject is LineTool && drawObject2 is CurveTool)
-		{
-			LineParameter lineParameter3 = drawObject.ShapeParam as LineParameter;
-			CurveParameter curveParameter = drawObject2.ShapeParam as CurveParameter;
-			if (lineParameter3.StartPoint.IsConnected(curveParameter.StartPoint) != lineParameter3.EndPoint.IsConnected(curveParameter.EndPoint))
-			{
-				return lineParameter3.StartPoint.IsConnected(curveParameter.EndPoint) == lineParameter3.EndPoint.IsConnected(curveParameter.StartPoint);
-			}
-			return true;
-		}
-		if (drawObject is CurveTool && drawObject2 is LineTool)
-		{
-			CurveParameter curveParameter2 = drawObject.ShapeParam as CurveParameter;
-			LineParameter lineParameter4 = drawObject2.ShapeParam as LineParameter;
-			if (lineParameter4.StartPoint.IsConnected(curveParameter2.StartPoint) != lineParameter4.EndPoint.IsConnected(curveParameter2.EndPoint))
-			{
-				return lineParameter4.StartPoint.IsConnected(curveParameter2.EndPoint) == lineParameter4.EndPoint.IsConnected(curveParameter2.StartPoint);
-			}
-			return true;
-		}
-		if (drawObject is CurveTool && drawObject2 is CurveTool)
-		{
-			CurveParameter curveParameter3 = drawObject.ShapeParam as CurveParameter;
-			CurveParameter curveParameter4 = drawObject2.ShapeParam as CurveParameter;
-			if (curveParameter3.StartPoint.IsConnected(curveParameter4.StartPoint) != curveParameter3.EndPoint.IsConnected(curveParameter4.EndPoint))
-			{
-				return curveParameter3.StartPoint.IsConnected(curveParameter4.EndPoint) == curveParameter3.EndPoint.IsConnected(curveParameter4.StartPoint);
-			}
-			return true;
-		}
-		return false;
 	}
 
 	public static CollisionStatus CheckIntersection(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
@@ -3666,92 +3606,6 @@ public class IntersectionHelper
 			return unitPoint_1;
 		}
 		return unitPoint_0;
-	}
-
-	private static Dictionary<Enum24, double> smethod_7(double double_0, double double_1, double double_2, double double_3, bool bool_0)
-	{
-		if (double_0 > double_1)
-		{
-			double_1 += 360.0;
-		}
-		if (double_0 > double_2)
-		{
-			double_2 += 360.0;
-		}
-		if (double_0 > double_3)
-		{
-			double_3 += 360.0;
-		}
-		Dictionary<Enum24, double> dictionary = new Dictionary<Enum24, double>();
-		if (bool_0)
-		{
-			dictionary.Add((Enum24)0, double_1);
-			dictionary.Add((Enum24)1, double_0);
-		}
-		else
-		{
-			dictionary.Add((Enum24)0, double_0);
-			dictionary.Add((Enum24)1, double_1);
-		}
-		dictionary.Add((Enum24)2, double_2);
-		dictionary.Add((Enum24)3, double_3);
-		return dictionary.OrderBy((KeyValuePair<Enum24, double> keyValuePair_0) => Math.Abs(keyValuePair_0.Value - double_0)).ToDictionary((KeyValuePair<Enum24, double> keyValuePair_0) => keyValuePair_0.Key, (KeyValuePair<Enum24, double> keyValuePair_0) => keyValuePair_0.Value);
-	}
-
-	private static UnitPoint smethod_8(Dictionary<Enum24, double> dictionary_0, Dictionary<Enum24, double> dictionary_1, CurveTool curveTool_0, CurveTool curveTool_1)
-	{
-		bool flag = false;
-		int num = 0;
-		UnitPoint unitPoint;
-		while (true)
-		{
-			if (num < dictionary_0.Count)
-			{
-				Enum24 @enum = dictionary_0.Keys.ElementAt(num);
-				if (@enum != 0 && @enum != (Enum24)1)
-				{
-					double double_ = dictionary_0[@enum];
-					unitPoint = CircleHelper.PointOnCircle(curveTool_0.CurveParam.CenterPoint, curveTool_0.CurveParam.Radius, double_, bool_0: true);
-					if (flag)
-					{
-						return unitPoint;
-					}
-					double double_2 = LineHelper.LineAngle(curveTool_1.CurveParam.CenterPoint, unitPoint);
-					int num2 = -1;
-					for (int i = 0; i < dictionary_1.Count; i++)
-					{
-						Enum24 enum2 = dictionary_1.Keys.ElementAt(i);
-						if (enum2 != 0 && ShapeHelper.smethod_84(dictionary_1[enum2], double_2))
-						{
-							num2 = i;
-							break;
-						}
-					}
-					if (num2 != -1)
-					{
-						Enum24 enum3 = dictionary_1.Keys.ElementAt(num2);
-						while (enum3 != (Enum24)1)
-						{
-							num2 = ShapeHelper.GetNextIndex(num2, dictionary_1.Count);
-							enum3 = dictionary_1.Keys.ElementAt(num2);
-							if (enum3 == (Enum24)2 || enum3 == (Enum24)3)
-							{
-								flag = true;
-								break;
-							}
-						}
-						if (!flag)
-						{
-							break;
-						}
-					}
-				}
-				num++;
-				continue;
-			}
-			return UnitPoint.Empty;
-		}
-		return unitPoint;
 	}
 
 	internal static bool smethod_9(IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_0, double double_0 = 0.0)

@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
@@ -25,8 +24,6 @@ public partial class CadCanvasControl : DrawingCanvasControl
 	private Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> dictionary_0 = new Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase>();
 
 	private float float_0 = 1f;
-
-	private bool bool_2;
 
 	public UcImageOpacity ImageOpacityControl => ucImageOpacity;
 	internal UcDrawingInputControlBase DrawingInputControl => drawingInputHost.Content as UcDrawingInputControlBase;

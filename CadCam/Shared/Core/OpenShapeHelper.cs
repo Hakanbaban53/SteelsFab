@@ -1,22 +1,11 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam;
 
 public class OpenShapeHelper
 {
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Action<CloseShapeTool> action_0;
-
-	[CompilerGenerated]
-	private static Action<CloseShapeTool> action_1;
-
 	public static List<CloseShapeTool> GetOpenShapes(List<IDrawObject> list_0)
 	{
 		list_0 = list_0.Where((IDrawObject idrawObject_0) => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape).ToList();

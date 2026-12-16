@@ -29,9 +29,6 @@ public class RotateCadCommand : BaseCommand
 	private double double_0 = double.NaN;
 
 	private bool bool_3;
-
-	private bool bool_4;
-
 	private UcDrawingInputControlBase ucDrawingInputControlBase_0;
 
 	[CompilerGenerated]
@@ -224,32 +221,6 @@ public class RotateCadCommand : BaseCommand
 		bool_3 = true;
 	}
 
-	private void method_2()
-	{
-		if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
-		{
-			if (ucDrawingInputControlBase_0 != null)
-			{
-				MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, null);
-			}
-			CreateGuideLine(MousePoint, MousePoint);
-			if (GuideLine != null)
-			{
-				_ReferencePoint = GuideLine.LineParam.StartPoint;
-				double_0 = LineHelper.LineAngle(GuideLine.LineParam.StartPoint, GuideLine.LineParam.EndPoint);
-			}
-			ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-			if (ucDrawingInputControlBase_0 != null)
-			{
-				ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, null);
-			}
-		}
-		else if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
-		{
-			method_13();
-		}
-	}
-
 	private void method_3()
 	{
 		if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
@@ -299,49 +270,6 @@ public class RotateCadCommand : BaseCommand
 			_RotationAngle = selectedObject.Degree;
 			method_14();
 		}
-	}
-
-	private void method_7()
-	{
-		if (CurrentCanvas.DataModel.SelectedObjects.Count() == 0)
-		{
-			return;
-		}
-		if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step2)
-		{
-			if (ucDrawingInputControlBase_0 != null)
-			{
-				MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, null);
-			}
-			CurrentCanvas.DoInvalidate();
-			return;
-		}
-		if (!bool_3 && GuideLine.LineParam.Length > 0.0)
-		{
-			bool_3 = true;
-			CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.BackgroundLayer, list_3);
-		}
-		if (CurrentCanvas.CanDrawStraight)
-		{
-			MousePoint = CanvasCommandHelper.GetAngleSnapPoints(GuideLine.LineParam.StartPoint, MousePoint);
-		}
-		if (CurrentCanvas.CanRotateWithInterval)
-		{
-			MousePoint = CanvasCommandHelper.GetAngleSnapPointsAtInterval(GuideLine.LineParam.StartPoint, MousePoint, 5.0);
-		}
-		if (ucDrawingInputControlBase_0 != null)
-		{
-			MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, null);
-		}
-		UpdateGuideLine(bool_3: false, MousePoint);
-		double num = LineHelper.LineAngle(GuideLine.LineParam.StartPoint, GuideLine.LineParam.EndPoint);
-		double num2 = num - double_0;
-		double_0 = num;
-		method_11(list_3, num2, GuideLine.LineParam.StartPoint, bool_5: true);
-		_ReferenceLineAngle = Math.Round(num, 0);
-		_RotationAngle += num2;
-		ShowCommandStatus(CurrentCommandStatusExtended);
-		CurrentCanvas.DoInvalidate();
 	}
 
 	private void method_8()
@@ -405,77 +333,6 @@ public class RotateCadCommand : BaseCommand
 				method_8();
 			}
 		}
-	}
-
-	private void method_11(List<IDrawObject> list_6, double double_3, UnitPoint unitPoint_2, bool bool_5)
-	{
-		for (int i = 0; i < list_6.Count; i++)
-		{
-			IDrawObject drawObject = list_6[i];
-			drawObject.RotateShape(double_3, unitPoint_2);
-			drawObject.IsRotateObject = bool_5;
-		}
-	}
-
-	private void method_13()
-	{
-		ucDrawingInputControlBase_0 = null;
-		DeleteGuideLine();
-		list_3.ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
-		CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-		List<IDrawObject> list = CurrentCanvas.DataModel.SelectedObjects.ToList();
-		for (int i = 0; i < list.Count; i++)
-		{
-			IDrawObject drawObject = list[i];
-			if (drawObject.ObjectType == CommonEnums.eShape.Image)
-			{
-				int index = CurrentCanvas.DataModel.ImageLayer.Objects.ToList().IndexOf(drawObject);
-				CurrentCanvas.DataModel.RemoveAt(CurrentCanvas.DataModel.ImageLayer, index);
-				continue;
-			}
-			foreach (ICanvasLayer canvasLayer in CurrentCanvas.DataModel.CanvasLayers)
-			{
-				int num = canvasLayer.Objects.ToList().IndexOf(drawObject);
-				if (num != -1)
-				{
-					CurrentCanvas.DataModel.RemoveAt(canvasLayer, num);
-				}
-			}
-		}
-		if (!list_4.IsNullOrEmpty())
-		{
-			for (int j = 0; j < list_4.Count; j++)
-			{
-				CurrentCanvas.DataModel.DeleteObject(CurrentCanvas.DataModel.DimensionLayer, list_4[j]);
-			}
-		}
-		if (!list_5.IsNullOrEmpty())
-		{
-			for (int k = 0; k < list_5.Count; k++)
-			{
-				DimensionToolV7 dimensionToolV = list_5[k];
-				dimensionToolV.RotateDimension(_RotationAngle, _ReferencePoint);
-				CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.DimensionLayer, dimensionToolV);
-			}
-		}
-		for (int l = 0; l < list_3.Count; l++)
-		{
-			IDrawObject drawObject2 = list_3[l];
-			drawObject2.IsRotateObject = false;
-			drawObject2.IsSelected = false;
-			if (drawObject2.ObjectType == CommonEnums.eShape.Image)
-			{
-				CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ImageLayer, drawObject2);
-			}
-			else
-			{
-				CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, drawObject2);
-			}
-		}
-		CurrentCanvas.DataModel.RemoveSelectedObjects();
-		CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-		CurrentCanvas.SetCommand(new NoneCommand());
-		CurrentCanvas.DoInvalidate();
 	}
 
 	private void method_14()

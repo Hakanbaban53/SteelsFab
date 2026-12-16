@@ -1,7 +1,5 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
@@ -10,17 +8,7 @@ namespace SteelsCAM.CadCam;
 
 public class QuadrantHelper
 {
-	private const double double_0 = 50.0;
-
-	private const double double_1 = 0.1;
-
 	private static double double_2;
-
-	[CompilerGenerated]
-	private static Func<KeyValuePair<CommonEnums.Quadrant, List<QuadrantDrawingObject>>, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<bool, bool> func_1;
 
 	public static Quadrant DistributeDrawingObjectsAccordingToQuadrants(double double_3, List<QuadrantDrawingObject> list_0)
 	{
@@ -194,59 +182,6 @@ public class QuadrantHelper
 			list3.AddRange(list2);
 		}
 		return list3.Distinct().ToList();
-	}
-
-	private static List<CommonEnums.Quadrant> smethod_5(UnitPoint unitPoint_0, UnitPoint unitPoint_1, RectangleF rectangleF_0, List<RectangleF> list_0, ref bool bool_0)
-	{
-		List<CommonEnums.Quadrant> list = new List<CommonEnums.Quadrant>();
-		if (rectangleF_0.IsEmpty)
-		{
-			return list;
-		}
-		for (int i = 0; i < list_0.Count; i++)
-		{
-			RectangleF rectangleF_1 = list_0[i];
-			if (!rectangleF_1.FullyContains(rectangleF_0) || !RectangleHelper.IsPointInsideRectangle(rectangleF_1, unitPoint_0) || !RectangleHelper.IsPointInsideRectangle(rectangleF_1, unitPoint_1))
-			{
-				if (rectangleF_1.ContainsIn4Precision(rectangleF_0) && RectangleHelper.IsPointInsideRectangle(rectangleF_1, unitPoint_0) && RectangleHelper.IsPointInsideRectangle(rectangleF_1, unitPoint_1))
-				{
-					bool_0 = true;
-					switch (i)
-					{
-					case 0:
-						list.Add(CommonEnums.Quadrant.First);
-						break;
-					case 1:
-						list.Add(CommonEnums.Quadrant.Second);
-						break;
-					case 2:
-						list.Add(CommonEnums.Quadrant.Third);
-						break;
-					case 3:
-						list.Add(CommonEnums.Quadrant.Fourth);
-						break;
-					}
-				}
-				continue;
-			}
-			switch (i)
-			{
-			case 0:
-				list.Add(CommonEnums.Quadrant.First);
-				break;
-			case 1:
-				list.Add(CommonEnums.Quadrant.Second);
-				break;
-			case 2:
-				list.Add(CommonEnums.Quadrant.Third);
-				break;
-			case 3:
-				list.Add(CommonEnums.Quadrant.Fourth);
-				break;
-			}
-			break;
-		}
-		return list;
 	}
 
 	private static List<CommonEnums.Quadrant> smethod_6(UnitPoint unitPoint_0, UnitPoint unitPoint_1, RectangleF rectangleF_0, List<RectangleF> list_0, ref bool bool_0)

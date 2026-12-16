@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media.Imaging;
-using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.DrawingDialogs;
 

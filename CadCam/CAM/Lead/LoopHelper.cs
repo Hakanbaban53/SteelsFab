@@ -179,41 +179,9 @@ public class LoopHelper
 		}
 	}
 
-	private const double double_0 = 160.0;
-
 	private static double double_1 = CommonConstants.MMScan;
 
 	private static double double_2 = CommonConstants.MMScan;
-
-	[CompilerGenerated]
-	private static Predicate<IDrawObject> predicate_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_1;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_2;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_3;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_4;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_5;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_6;
-
-	[CompilerGenerated]
-	private static Func<LineTool, bool> func_7;
-
-	[CompilerGenerated]
-	private static Func<IDrawObject, bool> func_8;
 
 	public static bool CreateLoopsAutomatic(CloseShapeTool closeShapeTool_0, LoopSetting loopSetting_0, List<CAMShapeTool> list_0)
 	{
@@ -965,22 +933,6 @@ public class LoopHelper
 		return list;
 	}
 
-	private static void smethod_8(UnitPoint unitPoint_0, LineTool lineTool_0, ArcTool arcTool_0, LineTool lineTool_1)
-	{
-		if (!lineTool_0.LineParam.StartPoint.IsConnected(unitPoint_0, CommonConstants.CamCorrectCountourTolerance))
-		{
-			lineTool_0.LineParam.ChangeParameterOrder();
-		}
-		if (!lineTool_0.LineParam.EndPoint.IsConnected(arcTool_0.ArcParam.StartPoint, CommonConstants.CamCorrectCountourTolerance))
-		{
-			arcTool_0.ArcParam.ChangeParameterOrder();
-		}
-		if (!lineTool_1.LineParam.StartPoint.IsConnected(arcTool_0.ArcParam.EndPoint, CommonConstants.CamCorrectCountourTolerance))
-		{
-			lineTool_1.LineParam.ChangeParameterOrder();
-		}
-	}
-
 	private static ArcTool smethod_9(LineTool lineTool_0, LineTool lineTool_1, LoopSetting loopSetting_0)
 	{
 		double radius = loopSetting_0.Radius;
@@ -1226,43 +1178,6 @@ public class LoopHelper
 		offsetShape.KeepOriginalShape = true;
 		offsetShape.OffsetBy = ((bevelCuttingType_0 == BevelCuttingType.Bottom) ? idrawObject_0.ShapeParam.Bevel.BottomOffsetValue : idrawObject_0.ShapeParam.Bevel.TopOffsetValue);
 		offsetShape.OffsetInside = bevelCuttingType_0 != BevelCuttingType.Bottom;
-		OffsetShape offsetShape_ = offsetShape;
-		if (!endPoint.IsConnected(startPoint, CommonConstants.MeetTolerance))
-		{
-			drawObject = smethod_16(bevelCuttingType_0, idrawObject_0, idrawObject_1, offsetShape_, direction, closeShapeTool_1, list_0);
-			if (drawObject == null)
-			{
-				return false;
-			}
-			if (!drawObject.ShapeParam.Points.First().IsEqual(drawObject.ShapeParam.Points.Last()))
-			{
-				IDrawObject drawObject2 = list_0.First();
-				drawObject.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(drawObject2.ShapeParam.Bevel);
-				closeShapeTool_0.CloseShapeParam.DrawingObjects.Insert(int_0, drawObject);
-				drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, drawObject2.ShapeParam.CutEdgeNotCutEdgeInfo.Mode);
-			}
-		}
-		return true;
-	}
-
-	private static bool smethod_13(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0, List<IDrawObject> list_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, int int_0, CloseShapeTool closeShapeTool_1)
-	{
-		list_0.ForEach((IDrawObject item) =>
-		{
-			closeShapeTool_0.CloseShapeParam.DrawingObjects.Remove(item);
-		});
-		UnitPoint endPoint = ShapeHelper.GetEndPoint(idrawObject_0);
-		UnitPoint startPoint = ShapeHelper.GetStartPoint(idrawObject_1);
-		CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(closeShapeTool_0.CloseShapeParam.DrawingObjects);
-		IDrawObject drawObject = null;
-		OffsetShape offsetShape = new OffsetShape();
-		offsetShape.OffsetBy = bevelCuttingType_0 switch
-		{
-			BevelCuttingType.Bottom => idrawObject_0.ShapeParam.Bevel.BottomOffsetValue, 
-			BevelCuttingType.Side => Configuration.GetConfiguration().CuttingOffset, 
-			_ => idrawObject_0.ShapeParam.Bevel.TopOffsetValue, 
-		};
-		offsetShape.OffsetInside = bevelCuttingType_0 != BevelCuttingType.Bottom && bevelCuttingType_0 != BevelCuttingType.Side;
 		OffsetShape offsetShape_ = offsetShape;
 		if (!endPoint.IsConnected(startPoint, CommonConstants.MeetTolerance))
 		{
@@ -1652,48 +1567,6 @@ public class LoopHelper
 		return false;
 	}
 
-	private static bool smethod_23(Dictionary<CloseShapeTool, bool> dictionary_0, CloseShapeTool closeShapeTool_0)
-	{
-		ManualNestingCollisionResult manualNestingCollisionResult = new ManualNestingCollisionResult();
-		manualNestingCollisionResult.IntersectionResult = IntersectionDetectionHelper.IntersectionResult.NoIntersection;
-		ManualNestingCollisionResult manualNestingCollisionResult2 = manualNestingCollisionResult;
-		foreach (KeyValuePair<CloseShapeTool, bool> item in dictionary_0)
-		{
-			manualNestingCollisionResult2 = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(item.Key, closeShapeTool_0, item.Value, bool_1: false);
-			if (manualNestingCollisionResult2.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
-			{
-				break;
-			}
-		}
-		if (manualNestingCollisionResult2.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
-		{
-			return true;
-		}
-		List<IDrawObject> list = closeShapeTool_0.CloseShapeParam.DrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Line).ToList();
-		foreach (KeyValuePair<CloseShapeTool, bool> item2 in dictionary_0)
-		{
-			foreach (IDrawObject drawingObject in item2.Key.CloseShapeParam.DrawingObjects)
-			{
-				if (drawingObject.ObjectType != CommonEnums.eShape.Line)
-				{
-					continue;
-				}
-				foreach (IDrawObject item3 in list)
-				{
-					if (!((item3 as LineTool).LineParam.Length < 0.001))
-					{
-						CommonEnums.LineOverLapType lineOverLapType = LineHelper.IsLinesOverlapping((drawingObject as LineTool).LineParam, (item3 as LineTool).LineParam);
-						if (lineOverLapType != CommonEnums.LineOverLapType.NoOverlap)
-						{
-							return true;
-						}
-					}
-				}
-			}
-		}
-		return false;
-	}
-
 	private static bool smethod_24(List<Class1527> list_0, CloseShapeTool closeShapeTool_0)
 	{
 		ManualNestingCollisionResult manualNestingCollisionResult = new ManualNestingCollisionResult();
@@ -2026,57 +1899,6 @@ public class LoopHelper
 			return null;
 		}
 		return null;
-	}
-
-	private static Dictionary<CloseShapeTool, bool> smethod_33(List<CAMShapeTool> list_0)
-	{
-		Dictionary<CloseShapeTool, bool> dictionary = new Dictionary<CloseShapeTool, bool>();
-		new List<Class1527>();
-		if (list_0 == null)
-		{
-			return dictionary;
-		}
-		foreach (CAMShapeTool item in list_0)
-		{
-			Class1527 @class = new Class1527();
-			if (BevelShapeHelper.HasBevelCloseShape(item.CAMShapeParam.ClosedShapeOuterLayer, BevelCuttingType.Bottom))
-			{
-				if (BevelShapeHelper.IsBevelAppliedOnEdges(item.CAMShapeParam.ClosedShapeOuterLayer))
-				{
-					dictionary.Add(item.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape, value: true);
-					dictionary.Add(item.CAMShapeParam.ClosedShapeOuterLayer, value: false);
-					@class.List_0.Add(new Class1526
-					{
-						CloseShapeTool_0 = item.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape,
-						Boolean_0 = true
-					});
-					@class.List_0.Add(new Class1526
-					{
-						CloseShapeTool_0 = item.CAMShapeParam.ClosedShapeOuterLayer,
-						Boolean_0 = false
-					});
-				}
-				else
-				{
-					dictionary.Add(item.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape, value: false);
-					@class.List_0.Add(new Class1526
-					{
-						CloseShapeTool_0 = item.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape,
-						Boolean_0 = false
-					});
-				}
-			}
-			else
-			{
-				dictionary.Add(item.CAMShapeParam.ClosedShapeOuterLayer, value: false);
-				@class.List_0.Add(new Class1526
-				{
-					CloseShapeTool_0 = item.CAMShapeParam.ClosedShapeOuterLayer,
-					Boolean_0 = false
-				});
-			}
-		}
-		return dictionary;
 	}
 
 	private static List<Class1527> smethod_34(List<CAMShapeTool> list_0)
@@ -2721,22 +2543,6 @@ public class LoopHelper
 		}
 	}
 
-	private static void smethod_47(List<LeadPoint> list_0, Dictionary<CloseShapeTool, bool> dictionary_0)
-	{
-		foreach (LeadPoint item in list_0)
-		{
-			List<LeadPoint> list = smethod_52(item);
-			if (list == null)
-			{
-				continue;
-			}
-			foreach (LeadPoint item2 in list)
-			{
-				smethod_49(item2, dictionary_0);
-			}
-		}
-	}
-
 	private static void smethod_48(List<LeadPoint> list_0, List<Class1527> list_1)
 	{
 		foreach (LeadPoint item in list_0)
@@ -2749,43 +2555,6 @@ public class LoopHelper
 			foreach (LeadPoint item2 in list)
 			{
 				smethod_50(item2, list_1);
-			}
-		}
-	}
-
-	private static void smethod_49(LeadPoint leadPoint_0, Dictionary<CloseShapeTool, bool> dictionary_0)
-	{
-		if (leadPoint_0 == null || dictionary_0 == null)
-		{
-			return;
-		}
-		CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects.CloneWithSameId());
-		if (closeShapeTool == null || !HasLoops(closeShapeTool))
-		{
-			return;
-		}
-		List<List<IDrawObject>> loops = GetLoops(closeShapeTool);
-		foreach (List<IDrawObject> item3 in loops)
-		{
-			if (item3.Count < 3)
-			{
-				continue;
-			}
-			CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(item3.CloneWithSameId());
-			if (item3.Count > 3)
-			{
-				IDrawObject item = closeShapeTool2.CloseShapeParam.DrawingObjects.First();
-				IDrawObject item2 = closeShapeTool2.CloseShapeParam.DrawingObjects.Last();
-				closeShapeTool2.CloseShapeParam.DrawingObjects.Remove(item);
-				closeShapeTool2.CloseShapeParam.DrawingObjects.Remove(item2);
-			}
-			if (smethod_23(dictionary_0, closeShapeTool2) && DeleteLoopsManually(leadPoint_0.Type, closeShapeTool, item3))
-			{
-				if (BevelShapeHelper.HasBevelParameters(closeShapeTool))
-				{
-					GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(closeShapeTool);
-				}
-				smethod_39(leadPoint_0, closeShapeTool, leadPoint_0.Type);
 			}
 		}
 	}

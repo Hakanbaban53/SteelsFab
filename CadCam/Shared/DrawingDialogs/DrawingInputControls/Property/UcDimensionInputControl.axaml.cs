@@ -5,7 +5,6 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
-using SteelsCAM.CadCam.Controls.NumericTextBox;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
 namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property;

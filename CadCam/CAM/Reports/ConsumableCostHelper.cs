@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.Data.Providers;
@@ -13,12 +12,6 @@ namespace SteelsCAM.CadCam;
 
 public class ConsumableCostHelper
 {
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_0;
-
-	[CompilerGenerated]
-	private static Func<LeadPoint, bool> func_1;
-
 	public static ConsumableCostInfo GetConsumableCostInfo() =>
 		LoadPrices(UserSettingsPaths.LegacyConsumableCosts);
 

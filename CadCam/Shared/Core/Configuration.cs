@@ -35,38 +35,6 @@ public sealed partial class Configuration
 
 	public const int MaxSelectedCountToShowSnapPoint = 100;
 
-	private const double DefaultEssiDistanceTolerance = 0.1;
-
-	private const double DefaultPipeDiameter = 100.0;
-
-	private const double DefaultPipeLength = 800.0;
-
-	private const double DefaultChunkMargin = 50.0;
-
-	private const double DefaultEdgeMargin = 5.0;
-
-	private const double DefaultPipePartSpacing = 5.0;
-
-	private const double DefaultPipeCAxis = 90.0;
-
-	private const double DefaultMaxPipeDAxis = 45.0;
-
-	private const double DefaultMinPipeDAxis = -45.0;
-
-	private const double DefaultRightMargin = 5.0;
-
-	private const double DefaultLeftMargin = 5.0;
-
-	private const double DefaultPartSpacing = 5.0;
-
-	private const double DefaultDAIB = 0.2;
-
-	private const double DefaultMinCAxisInterPolationAngle = 1.2;
-
-	private const double DefaultMaxCAxisInterPolationAngle = 20.0;
-
-	private const double DefaultEssiCodeXYTolerance = 0.0001;
-
 	private static Configuration objConfiguration;
 
 	private static Configuration objCadConfiguration;

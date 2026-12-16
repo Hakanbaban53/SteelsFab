@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using Avalonia.Controls;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.DrawingDialogs;
@@ -12,9 +11,6 @@ namespace SteelsCAM.CadCam;
 
 public class FileManager
 {
-	[CompilerGenerated]
-	private static Func<CommonEnums.FileExtension, CommonEnums.FileExtension> func_0;
-
 	public static void CheckDirectoryExistsOrCreate(string string_0)
 	{
 		if (!Directory.Exists(string_0))

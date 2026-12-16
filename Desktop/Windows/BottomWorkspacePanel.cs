@@ -1,12 +1,10 @@
 using System;
 using System.Globalization;
 using Avalonia.Interactivity;
-using Avalonia;
 using Avalonia.Input;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.Rendering;
 using AvaloniaDragDrop = Avalonia.Input.DragDrop;
 
 namespace SteelsCAM.Desktop;

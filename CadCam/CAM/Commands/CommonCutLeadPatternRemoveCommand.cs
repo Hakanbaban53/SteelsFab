@@ -2,9 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -21,10 +19,6 @@ public class CommonCutLeadPatternRemoveCommand : BaseCommand
 
 	[CompilerGenerated]
 	private CommonCutLeadPatternSelectionHelper.CommonCutLeadDetail commonCutLeadDetail_0;
-
-	[CompilerGenerated]
-	private CloseShapeTool closeShapeTool_0;
-
 	[CompilerGenerated]
 	private bool bool_3;
 
@@ -81,20 +75,6 @@ public class CommonCutLeadPatternRemoveCommand : BaseCommand
 		set
 		{
 			commonCutLeadDetail_0 = value;
-		}
-	}
-
-	private CloseShapeTool mCommonCutOuterCloseShape
-	{
-		[CompilerGenerated]
-		get
-		{
-			return closeShapeTool_0;
-		}
-		[CompilerGenerated]
-		set
-		{
-			closeShapeTool_0 = value;
 		}
 	}
 
