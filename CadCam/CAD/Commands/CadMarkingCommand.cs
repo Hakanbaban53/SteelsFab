@@ -75,10 +75,4 @@ public abstract class CadMarkingCommand : MarkingCommand
 	{
 		return unitPoint_1.IsConnected(unitPoint_2, 0.001);
 	}
-
-	public override List<IDrawObject> AddMark(IDrawObject drawObject)
-	{
-		throw new NotImplementedException();
-	}
-
 }

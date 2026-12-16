@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-
 namespace SteelsCAM.CadCam.Command;
 
 public abstract class MarkingCommand : BaseCommand
@@ -52,6 +50,4 @@ public abstract class MarkingCommand : BaseCommand
 		}
 		return result;
 	}
-
-	public abstract List<IDrawObject> AddMark(IDrawObject drawObject);
 }

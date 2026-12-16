@@ -180,7 +180,7 @@ public class MarkDrillingCommand : MarkingCommand
 		return true;
 	}
 
-	public override List<IDrawObject> AddMark(IDrawObject drawObject)
+	private List<IDrawObject> AddMark(IDrawObject drawObject)
 	{
 		IDrawObject drawObject2 = MarkingCommandOptionHelper.CreateShapeWithOperationType(drawObject, CommonEnums.eOperationMode.Marking, MarkingCommandArgs.IsCAD);
 		if (drawObject2 == null)

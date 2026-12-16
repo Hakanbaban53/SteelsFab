@@ -167,7 +167,7 @@ public class MarkCirclePointCommand : MarkingCommand
 		return true;
 	}
 
-	public override List<IDrawObject> AddMark(IDrawObject drawObject)
+	private List<IDrawObject> AddMark(IDrawObject drawObject)
 	{
 		if (drawObject == null)
 		{

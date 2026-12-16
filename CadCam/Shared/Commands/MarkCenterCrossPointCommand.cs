@@ -169,7 +169,7 @@ public class MarkCenterCrossPointCommand : MarkingCommand
 		return true;
 	}
 
-	public override List<IDrawObject> AddMark(IDrawObject drawObject)
+	private List<IDrawObject> AddMark(IDrawObject drawObject)
 	{
 		CircleParameter circleParameter = drawObject.ShapeParam as CircleParameter;
 		UnitPoint centerPoint = circleParameter.CenterPoint;
