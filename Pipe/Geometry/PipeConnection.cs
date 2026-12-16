@@ -45,6 +45,9 @@ internal static class PipeConnection
     internal static PipePreviewPart[] BuildDefaultModel(Template template) =>
         BuildModel(template, Array.ConvertAll(DefaultDimensions(template), value => (double)value));
 
+    internal static PipePreviewPart[] BuildDiagramModel(Template template) =>
+        BuildModel(template, Array.ConvertAll(DefaultDimensions(template), value => (double)value), seatBranches: true);
+
     internal static string PartName(Template template, int key) => key switch
     {
         0 => PipeText("AMainPipe"),
@@ -153,7 +156,7 @@ internal static class PipeConnection
 
     private static Vector3 MainAxis(Template template) => template == Template.Radial ? -Vector3.UnitZ : Vector3.UnitX;
 
-    private static PipePreviewPart[] BuildModel(Template template, double[] values)
+    private static PipePreviewPart[] BuildModel(Template template, double[] values, bool seatBranches = false)
     {
         var direction = MainAxis(template);
         var branches = new List<PipePreviewBranch>();
@@ -162,6 +165,7 @@ internal static class PipeConnection
         AddBranch(17, 18, 20, 19, 3);
 
         PipePreviewPart secondary = null;
+        Func<PipePreviewBranch, Vector3, float> branchEnd = null;
         if (HasSecondary(template))
         {
             var axis = PipeTemplateModel.Direction(values[21]);
@@ -170,12 +174,37 @@ internal static class PipeConnection
             var start = origin - axis * (float)reference;
             var end = origin + axis * (float)(values[16] - reference);
             float radius = (float)values[6] * .5f;
-            secondary = template == Template.Plane
-                ? PipePreviewPart.OpenPlate(start, end, radius, 4, branches)
-                : PipeTemplateModel.CutTube(start, end, radius, (float)values[11], 4, branches, crossing: true);
+            var planeNormal = Vector3.Cross(Vector3.UnitZ, axis);
+            if (template == Template.Plane)
+            {
+                secondary = PipePreviewPart.OpenPlate(start, end, radius, 4, branches);
+                if (seatBranches)
+                    branchEnd = (branch, point) => Math.Clamp(PlaneStation(branch, point), 0, branch.Length);
+            }
+            else
+            {
+                // The assembly view seats one end against the lower wall of B.
+                // Passing the branches to the middle of B cuts only the receiving side.
+                var openings = seatBranches
+                    ? branches.Select(branch => new PipePreviewBranch(branch.Origin, branch.Axis,
+                        Math.Clamp(PlaneStation(branch, branch.Origin), 0, branch.Length), branch.Radius,
+                        branch.Wall, branch.Material, branch.Key)).ToList()
+                    : branches;
+                secondary = PipeTemplateModel.CutTube(start, end, radius, (float)values[11], 4, openings, crossing: true);
+                if (seatBranches)
+                    branchEnd = (branch, point) =>
+                    {
+                        var approach = branch.Axis - Vector3.Dot(branch.Axis, axis) * axis;
+                        float contact = PipeTemplateModel.ContactDistance(point, origin, axis, approach, radius, near: true);
+                        return Math.Clamp(contact, 0, branch.Length);
+                    };
+            }
+
+            float PlaneStation(PipePreviewBranch branch, Vector3 point) =>
+                Vector3.Dot(origin - point, planeNormal) / Vector3.Dot(branch.Axis, planeNormal);
         }
         return PipeTemplateModel.Assemble(direction * (float)-values[5], direction * (float)(values[3] - values[5]),
-            (float)values[1] * .5f, (float)values[2], branches, secondary);
+            (float)values[1] * .5f, (float)values[2], branches, secondary, branchEnd);
 
         void AddBranch(int angle, int length, int diameter, int wall, int color)
         {

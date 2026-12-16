@@ -35,28 +35,17 @@ internal static class PipeCatalogArt
 
     internal readonly record struct PreviewLines(Color Outline, Color Edge, Color Guide, Color Reference, Color ReferenceOutline, float Dpi);
 
-    internal static int[] Draw(Raster renderer, IReadOnlyList<PipePreviewPart> model, bool dark,
-        (Vector3 Right, Vector3 Up, Vector3 Eye) camera, float zoom = 1, float panX = 0, float panY = 0,
-        int selected = -1, bool wireframe = false, bool guides = false,
-        (Vector3 Center, float Radius)? assembly = null, PreviewLines? preview = null)
+    internal static Matrix4x4 FitProjection(IReadOnlyList<PipePreviewPart> model,
+        (Vector3 Right, Vector3 Up, Vector3 Eye) camera, int width, int height, float zoom = 1,
+        float panX = 0, float panY = 0, (Vector3 Center, float Radius)? assembly = null,
+        float horizontalMargin = 86, float verticalMargin = 34)
     {
-        renderer.Clear();
-        int width = renderer.Width;
-        int height = renderer.Height;
         var (right, up, eye) = camera;
-        var light = Vector3.Normalize(preview.HasValue ? -.45f * right + .75f * up + eye : new Vector3(-.45f, .8f, .75f));
-        var half = Vector3.Normalize(light + eye);
-        if (model.Count == 0)
-            return renderer.Pixels;
-
         float scale;
-        float centerX;
-        float centerY;
+        Vector2 center;
         if (assembly is { } frame)
         {
-            var center = ToView(frame.Center);
-            centerX = center.X;
-            centerY = center.Y;
+            center = ToView(frame.Center);
             int size = Math.Min(width, height);
             scale = Math.Max(1, size - 2 * Math.Min(22, size / 8)) / (2 * frame.Radius) * zoom;
         }
@@ -67,11 +56,33 @@ internal static class PipeCatalogArt
             float maxX = points.Max(point => point.X);
             float minY = points.Min(point => point.Y);
             float maxY = points.Max(point => point.Y);
-            scale = Math.Min(Math.Max(1, width - 86f) / Math.Max(1e-7f, maxX - minX),
-                Math.Max(1, height - 34f) / Math.Max(1e-7f, maxY - minY)) * zoom;
-            centerX = (maxX + minX) / 2;
-            centerY = (maxY + minY) / 2;
+            scale = Math.Min(Math.Max(1, width - horizontalMargin) / Math.Max(1e-7f, maxX - minX),
+                Math.Max(1, height - verticalMargin) / Math.Max(1e-7f, maxY - minY)) * zoom;
+            center = new Vector2((maxX + minX) / 2, (maxY + minY) / 2);
         }
+
+        return new Matrix4x4(
+            right.X * scale, -up.X * scale, eye.X * scale, 0,
+            right.Y * scale, -up.Y * scale, eye.Y * scale, 0,
+            right.Z * scale, -up.Z * scale, eye.Z * scale, 0,
+            width * .5f + panX - center.X * scale, height * .5f + panY + center.Y * scale, 0, 1);
+
+        Vector2 ToView(Vector3 point) => new(Vector3.Dot(right, point), Vector3.Dot(up, point));
+    }
+
+    internal static int[] Draw(Raster renderer, IReadOnlyList<PipePreviewPart> model, bool dark,
+        (Vector3 Right, Vector3 Up, Vector3 Eye) camera, float zoom = 1, float panX = 0, float panY = 0,
+        int selected = -1, bool wireframe = false, bool guides = false,
+        (Vector3 Center, float Radius)? assembly = null, PreviewLines? preview = null, Matrix4x4? projection = null)
+    {
+        renderer.Clear();
+        var (right, up, eye) = camera;
+        var light = Vector3.Normalize(preview.HasValue ? -.45f * right + .75f * up + eye : new Vector3(-.45f, .8f, .75f));
+        var half = Vector3.Normalize(light + eye);
+        if (model.Count == 0)
+            return renderer.Pixels;
+
+        var transform = projection ?? FitProjection(model, camera, renderer.Width, renderer.Height, zoom, panX, panY, assembly);
 
         // Resolve which surface is in front at each pixel. The order of the
         // parts is immaterial, including at saddles and overlapping cutouts.
@@ -140,14 +151,7 @@ internal static class PipeCatalogArt
         }
         return renderer.Pixels;
 
-        Vector3 ToView(Vector3 point) => new(Vector3.Dot(right, point), Vector3.Dot(up, point), Vector3.Dot(eye, point));
-
-        Vector3 Project(Vector3 point)
-        {
-            var projected = ToView(point);
-            return new Vector3(width * .5f + panX + (projected.X - centerX) * scale,
-                height * .5f + panY - (projected.Y - centerY) * scale, projected.Z * scale);
-        }
+        Vector3 Project(Vector3 point) => Vector3.Transform(point, transform);
 
         Vector3 Shade(Vector3 material, Vector3 normal, float brightness)
         {

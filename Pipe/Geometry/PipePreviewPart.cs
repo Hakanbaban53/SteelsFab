@@ -27,7 +27,7 @@ internal sealed class PipePreviewPart
     internal PipePreviewPart(Vector3 start, Vector3 end, float startRadius, float endRadius,
         float thickness, int color, bool plate = false, Vector3? startPlane = null, Vector3? endPlane = null,
         Func<Vector3, Vector3> attach = null, int selectionKey = -1, PipeCylinderShell shell = null,
-        bool sharedJoint = false)
+        bool sharedJoint = false, Func<Vector3, Vector3> adjustEnd = null)
     {
         this.color = color;
         cutSurface = shell?.SurfaceQuads;
@@ -47,13 +47,13 @@ internal sealed class PipePreviewPart
         }
 
         this.start = Ring(start, startRadius, startPlane, attach);
-        this.end = Ring(end, endRadius, endPlane, null);
+        this.end = Ring(end, endRadius, endPlane, adjustEnd);
         startNormal = Outward(startPlane, -axis);
         endNormal = Outward(endPlane, axis);
         if (thickness > 0)
         {
             innerStart = Ring(start, Math.Max(0, startRadius - thickness), startPlane, attach);
-            innerEnd = Ring(end, Math.Max(0, endRadius - thickness), endPlane, null);
+            innerEnd = Ring(end, Math.Max(0, endRadius - thickness), endPlane, adjustEnd);
         }
         surfaceGuides = shell?.SurfaceGuides ?? CreateSurfaceGuides(this.start, this.end);
         var slope = (startRadius - endRadius) / (end - start).Length();

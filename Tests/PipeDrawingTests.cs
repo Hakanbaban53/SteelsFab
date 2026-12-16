@@ -47,6 +47,47 @@ public sealed class PipeDrawingTests
     }
 
     [Fact]
+    public void PlaneDiagramSeatsEveryBranchOnThePlate()
+    {
+        var template = PipeConnection.Template.Plane;
+        var height = PipeConnection.DefaultDimensions(template)[22];
+        var model = PipeConnection.BuildDiagramModel(template);
+        var branches = model.Where(part => part.SelectionKey is >= 1 and <= 3).ToArray();
+
+        Assert.Equal(3, branches.Length);
+        Assert.All(branches, branch =>
+        {
+            var rim = branch.RimLoops(includeInnerRims: false).Last();
+            Assert.All(rim, point => Assert.InRange(point.Y, height - .001f, height + .001f));
+        });
+    }
+
+    [Fact]
+    public void ExpertDiagramSeatsBranchesOnTheLowerCylinderWall()
+    {
+        var template = PipeConnection.Template.Expert;
+        int[] dimensions = PipeConnection.DefaultDimensions(template);
+        float height = dimensions[22];
+        float radius = dimensions[6] * .5f;
+        var model = PipeConnection.BuildDiagramModel(template);
+        var branches = model.Where(part => part.SelectionKey is >= 1 and <= 3).ToArray();
+        var receiver = Assert.Single(model, part => part.SelectionKey == 4);
+
+        Assert.Equal(3, branches.Length);
+        Assert.All(branches, branch =>
+        {
+            var rim = branch.RimLoops(includeInnerRims: false).Last();
+            Assert.All(rim, point =>
+            {
+                Assert.True(point.Y < height);
+                Assert.InRange(new Vector2(point.Y - height, point.Z).Length(), radius - .001f, radius + .001f);
+            });
+        });
+        Assert.NotEmpty(receiver.OpeningEdges);
+        Assert.All(receiver.OpeningEdges.SelectMany(edge => edge), point => Assert.True(point.Y < height));
+    }
+
+    [Fact]
     public void CylinderDevelopmentExportsBothCutEdgesAndOmitsSeamGuides()
     {
         double[] dimensions = [0, 100.5, 250.25];

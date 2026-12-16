@@ -141,7 +141,8 @@ internal static class PipeTemplateModel
     }
 
     internal static PipePreviewPart[] Assemble(Vector3 start, Vector3 end, float radius, float wall,
-        IReadOnlyList<PipePreviewBranch> branches, PipePreviewPart secondary = null)
+        IReadOnlyList<PipePreviewBranch> branches, PipePreviewPart secondary = null,
+        Func<PipePreviewBranch, Vector3, float> endStation = null)
     {
         var axis = Vector3.Normalize(end - start);
         var model = new List<PipePreviewPart> { CutTube(start, end, radius, wall, 0, branches) };
@@ -150,8 +151,9 @@ internal static class PipeTemplateModel
         foreach (var branch in branches)
         {
             var neighbours = branches.Where(other => other.Key != branch.Key && MayIntersect(branch, other)).ToArray();
+            Func<Vector3, float> branchEnd = endStation == null ? null : point => endStation(branch, point);
             model.Add(Saddle(start, axis, radius, branch.Origin, branch.Axis, branch.Length,
-                branch.Radius, branch.Material, branch.Wall, branch.Key, neighbours));
+                branch.Radius, branch.Material, branch.Wall, branch.Key, neighbours, branchEnd));
         }
         return model.ToArray();
     }
@@ -173,7 +175,7 @@ internal static class PipeTemplateModel
 
     internal static PipePreviewPart Saddle(Vector3 mainOrigin, Vector3 mainAxis, float mainRadius,
         Vector3 branchOrigin, Vector3 branchAxis, float length, float branchRadius, int color, float wall = 0,
-        int selectionKey = -1, IReadOnlyList<PipePreviewBranch> neighbours = null)
+        int selectionKey = -1, IReadOnlyList<PipePreviewBranch> neighbours = null, Func<Vector3, float> endStation = null)
     {
         branchAxis = Vector3.Normalize(branchAxis);
         var direction = branchAxis - Vector3.Dot(branchAxis, mainAxis) * mainAxis;
@@ -184,10 +186,17 @@ internal static class PipeTemplateModel
         bool sharedJoint = neighbours?.Count > 0;
         var shell = sharedJoint
             ? new PipeCylinderShell(branchOrigin, end, branchRadius, wall, neighbours, crossing: true,
-                firstStation: point => Math.Max(0, Contact(point)))
+                firstStation: point => Math.Max(0, Contact(point)), lastStation: endStation)
             : null;
+        var branchOffset = branchAxis * length;
+        Func<Vector3, Vector3> adjustEnd = endStation == null ? null : point =>
+        {
+            var radialPoint = point - branchOffset;
+            return radialPoint + branchAxis * endStation(radialPoint);
+        };
         return new PipePreviewPart(branchOrigin, end, branchRadius, branchRadius, wall, color,
-            attach: point => point + branchAxis * Contact(point), selectionKey: selectionKey, shell: shell, sharedJoint: sharedJoint);
+            attach: point => point + branchAxis * Contact(point), selectionKey: selectionKey, shell: shell, sharedJoint: sharedJoint,
+            adjustEnd: adjustEnd);
 
         float Contact(Vector3 point) =>
             Math.Min(ContactDistance(point, mainOrigin, mainAxis, direction, mainRadius), length);
@@ -213,14 +222,16 @@ internal static class PipeTemplateModel
         return maximum;
     }
 
-    private static float ContactDistance(Vector3 point, Vector3 origin, Vector3 axis, Vector3 direction, float radius)
+    internal static float ContactDistance(Vector3 point, Vector3 origin, Vector3 axis, Vector3 direction, float radius,
+        bool near = false)
     {
         var delta = point - origin;
         delta -= Vector3.Dot(delta, axis) * axis;
         double a = direction.LengthSquared();
         double b = Vector3.Dot(delta, direction);
         double discriminant = b * b + a * (radius * radius - delta.LengthSquared());
-        return (float)((Math.Sqrt(Math.Max(0, discriminant)) - b) / a);
+        double root = Math.Sqrt(Math.Max(0, discriminant));
+        return (float)(((near ? -root : root) - b) / a);
     }
 
     private static PipePreviewPart Tube(Vector3 start, Vector3 end, float radius, int color, Vector3? startPlane = null,

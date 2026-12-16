@@ -28,7 +28,8 @@ internal sealed class PipeCylinderShell
     internal IReadOnlyList<Vector3[]> WireLines => wireLines;
 
     internal PipeCylinderShell(Vector3 start, Vector3 end, float radius, float wall,
-        IReadOnlyList<PipePreviewBranch> branches, bool crossing, Func<Vector3, float> firstStation = null)
+        IReadOnlyList<PipePreviewBranch> branches, bool crossing, Func<Vector3, float> firstStation = null,
+        Func<Vector3, float> lastStation = null)
     {
         var axis = Vector3.Normalize(end - start);
         float length = (end - start).Length();
@@ -79,6 +80,8 @@ internal sealed class PipeCylinderShell
                 var radialAfter = across * (float)Math.Cos(after) + around * (float)Math.Sin(after);
                 double previousBefore = firstStation?.Invoke(start + radialBefore * (float)layerRadius) ?? 0;
                 double previousAfter = firstStation?.Invoke(start + radialAfter * (float)layerRadius) ?? 0;
+                double limitBefore = lastStation?.Invoke(start + radialBefore * (float)layerRadius) ?? length;
+                double limitAfter = lastStation?.Invoke(start + radialAfter * (float)layerRadius) ?? length;
                 foreach (var (cut, _) in active)
                 {
                     var left = cut.SpanAt(before, length);
@@ -87,18 +90,18 @@ internal sealed class PipeCylinderShell
                     previousBefore = Math.Max(previousBefore, left.End);
                     previousAfter = Math.Max(previousAfter, right.End);
                 }
-                AddStrip(length, length);
+                AddStrip(limitBefore, limitAfter);
 
                 void AddStrip(double nextBefore, double nextAfter)
                 {
-                    double endBefore = Math.Max(previousBefore, nextBefore);
-                    double endAfter = Math.Max(previousAfter, nextAfter);
+                    double endBefore = Math.Min(limitBefore, Math.Max(previousBefore, nextBefore));
+                    double endAfter = Math.Min(limitAfter, Math.Max(previousAfter, nextAfter));
                     if (endBefore <= previousBefore && endAfter <= previousAfter)
                         return;
 
                     Vector3 a = Point(endBefore, radialBefore);
-                    Vector3 b = Point(previousBefore, radialBefore);
-                    Vector3 c = Point(previousAfter, radialAfter);
+                    Vector3 b = Point(Math.Min(previousBefore, limitBefore), radialBefore);
+                    Vector3 c = Point(Math.Min(previousAfter, limitAfter), radialAfter);
                     Vector3 d = Point(endAfter, radialAfter);
                     if (interior)
                         surfaces.Add(new PipeSurfaceQuad(b, a, d, c, -radialBefore, -radialAfter, interior: true));
@@ -112,7 +115,7 @@ internal sealed class PipeCylinderShell
                     }
                     if (previousBefore > 0 || previousAfter > 0)
                         openingEdges.Add(new[] { b, c });
-                    if (endBefore < length || endAfter < length)
+                    if (endBefore < limitBefore || endAfter < limitAfter)
                         openingEdges.Add(new[] { a, d });
                 }
             }
