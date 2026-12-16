@@ -15,6 +15,7 @@ using Avalonia.Threading;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.Data;
+using SteelsCAM.Data.Storage;
 
 namespace SteelsCAM.Desktop;
 
@@ -47,8 +48,15 @@ public sealed class App : Application
 				}
 				return 0;
 			}
-			return AppBuilder.Configure(() => new App { startup = arguments }).UsePlatformDetect()
-				.StartWithClassicDesktopLifetime(args, ShutdownMode.OnExplicitShutdown);
+			var builder = AppBuilder.Configure(() => new App { startup = arguments }).UsePlatformDetect();
+			if (OperatingSystem.IsMacOS() && SceneRenderingPreference.Read() != SceneRenderingMode.Cpu)
+			{
+				builder.With(new AvaloniaNativePlatformOptions
+				{
+					RenderingMode = [AvaloniaNativeRenderingMode.OpenGl, AvaloniaNativeRenderingMode.Metal, AvaloniaNativeRenderingMode.Software]
+				});
+			}
+			return builder.StartWithClassicDesktopLifetime(args, ShutdownMode.OnExplicitShutdown);
 		}
 		catch (Exception exception)
 		{

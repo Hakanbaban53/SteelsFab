@@ -173,12 +173,17 @@ public class CanvasRenderTarget
 		DrawAvaloniaLayer(drawing.GetBounds().Inflate(margin), drawing.Draw, edgeMode);
 	}
 
+	internal bool IntersectsViewport(Rect bounds, Matrix view)
+	{
+		var visible = bounds.TransformToAABB(view).Intersect(new Rect(Size.ToSize(1)));
+		return visible.Width > 0 && visible.Height > 0;
+	}
+
 	internal void DrawAvaloniaLayer(Avalonia.Rect bounds, Action<Avalonia.Media.DrawingContext> draw,
 		Avalonia.Media.EdgeMode edgeMode = EdgeMode.Aliased, Avalonia.Matrix? viewTransform = null, float opacity = 1f)
 	{
 		var view = viewTransform ?? ViewTransform;
-		var visible = bounds.TransformToAABB(view).Intersect(new Rect(Size.ToSize(1)));
-		if (visible.Width <= 0 || visible.Height <= 0)
+		if (!IntersectsViewport(bounds, view))
 			return;
 
 		using var renderOptions = frame.PushRenderOptions(new RenderOptions { EdgeMode = edgeMode });

@@ -4,9 +4,11 @@ using System.Numerics;
 
 namespace SteelsCAM.CadCam.Scene3D;
 
-internal sealed record SceneMesh(Vector3[] Vertices, Vector3[] Normals, int[] Triangles);
+internal sealed record SceneMesh(Vector3[] Vertices, Vector3[] Normals, int[] Triangles,
+	Vector3[] QuadFacingNormals = null);
 
-internal readonly record struct SceneMaterial(Vector3 Diffuse, Vector3 Emission, Vector3 Specular, float Shininess)
+internal readonly record struct SceneMaterial(Vector3 Diffuse, Vector3 Emission, Vector3 Specular, float Shininess,
+	float PipeBrightness = 0)
 {
 	internal static SceneMaterial Emissive(Avalonia.Media.Color color) =>
 		new(default, LinearRgb(color), default, 0);
@@ -24,7 +26,8 @@ internal readonly record struct SceneMaterial(Vector3 Diffuse, Vector3 Emission,
 }
 
 internal readonly record struct SceneMeshInstance(SceneMesh Mesh, Matrix4x4 Transform,
-	SceneMaterial? Front, SceneMaterial? Back, bool IncludeInFit = true);
+	SceneMaterial? Front, SceneMaterial? Back, bool IncludeInFit = true, bool RetainBuffer = false,
+	object DynamicBufferOwner = null);
 
 internal readonly record struct SceneLight(Vector3 Direction, Vector3 Color);
 
@@ -33,6 +36,12 @@ internal sealed class SceneRasterizer
 	private const int SamplesPerPixel = 4;
 	private float[] depthBuffer = [];
 	private uint[] colorBuffer = [];
+
+	internal void ReleaseBuffers()
+	{
+		depthBuffer = [];
+		colorBuffer = [];
+	}
 
 	internal void Draw(int width, int height, int stride, Span<uint> pixels, ViewportProjection projection,
 		IReadOnlyList<SceneMeshInstance> meshes, IReadOnlyList<SceneLight> lights, Vector3 ambient)

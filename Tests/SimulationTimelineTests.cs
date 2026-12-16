@@ -493,22 +493,38 @@ public sealed class SimulationTimelineTests
             Points = [new(-1, 0, 0), new(1, 0, 0)],
             Thickness = 2
         };
-        var meshes = new System.Collections.Generic.List<SceneMeshInstance>();
-        line.AddMesh(projection, meshes);
-        var stroke = Assert.Single(meshes);
+        var strokes = new System.Collections.Generic.List<SceneStroke>();
+        line.AddStroke(strokes);
+        var stroke = SceneSurface.BuildCpuStroke(projection, Assert.Single(strokes)).GetValueOrDefault();
         Assert.False(stroke.IncludeInFit);
         Assert.True(projection.TryProject(stroke.Mesh.Vertices[0], out var firstEdge));
         Assert.True(projection.TryProject(stroke.Mesh.Vertices[1], out var secondEdge));
         Assert.Equal(2, Math.Abs(firstEdge.Y - secondEdge.Y), 3);
 
         var pixels = new uint[40 * 40];
-        new SceneRasterizer().Draw(40, 40, 40, pixels, projection, meshes, [], default);
+        new SceneRasterizer().Draw(40, 40, 40, pixels, projection, [stroke], [], default);
         Assert.Equal(0xff8bbfe3u, pixels[20 * 40 + 20]);
 
-        meshes.Clear();
+        strokes.Clear();
         line.Offset = new Vector3(0, 0, 6);
-        line.AddMesh(projection, meshes);
-        Assert.Empty(meshes);
+        line.AddStroke(strokes);
+        Assert.Null(SceneSurface.BuildCpuStroke(projection, Assert.Single(strokes)));
+    }
+
+    [Fact]
+    public void GuideLineSnapshotsKeepTheirEndpointsWhenTheCallerReusesAnArray()
+    {
+        var points = new[] { Vector3.Zero, Vector3.UnitX };
+        var line = new LinesVisual3DEx { Points = points };
+        var strokes = new System.Collections.Generic.List<SceneStroke>();
+        line.AddStroke(strokes);
+
+        points[1] = Vector3.UnitY;
+        line.Points = points;
+        line.AddStroke(strokes);
+
+        Assert.Equal(Vector3.UnitX, strokes[0].Segments.Endpoints[1]);
+        Assert.Equal(Vector3.UnitY, strokes[1].Segments.Endpoints[1]);
     }
 
     [Fact]

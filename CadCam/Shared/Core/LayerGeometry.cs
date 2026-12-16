@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Avalonia;
 using Avalonia.Media;
 using SteelsCAM.CadCam.Rendering;
 using OperationMode = SteelsCAM.CadCam.CommonEnums.eOperationMode;
@@ -22,7 +21,7 @@ public class LayerGeometry : LayerGeometryBase
 	{
 		var target = renderTarget;
 		float strokeWidth = renderTarget.StrokeWidth;
-		DrawLayer(target, strokeWidth, includePointFills: true);
+		DrawScreenLayer(target, strokeWidth);
 		layerToDraw.IsSelectionDirty = false;
 		DrawSelection(target, strokeWidth);
 	}
@@ -32,7 +31,8 @@ public class LayerGeometry : LayerGeometryBase
 		if (layerToDraw.IsDirty)
 			UpdatePaths();
 		using var options = context.PushRenderOptions(new RenderOptions { EdgeMode = EdgeMode.Antialias });
-		DrawPaths(context, colors, strokeWidth, includePointFills: false);
+		paths.Draw(context, strokeWidth, colors.GetBrush(colors.DrawingColor),
+			colors.GetBrush(colors.MarkingColor), colors.GetBrush(colors.OpenShapeColor));
 	}
 
 	public override void DeleteDrawObject(IDrawObject objectToDelete, bool createOrUpdateGeometry = true)
@@ -89,41 +89,27 @@ public class LayerGeometry : LayerGeometryBase
 		layerToDraw.IsDirty = false;
 	}
 
-	private void DrawLayer(CanvasRenderTarget target, float strokeWidth, bool includePointFills)
+	private void DrawScreenLayer(CanvasRenderTarget target, float strokeWidth)
 	{
 		if (layerToDraw.IsDirty)
 			UpdatePaths();
 
-		Rect? bounds = paths.GetBounds(strokeWidth);
-		if (includePointFills)
-		{
-			foreach (var (_, point) in filledPoints)
-				bounds = CanvasOperationPaths.IncludeStrokeBounds(bounds, point, strokeWidth);
-		}
-		if (bounds is not Rect layerBounds)
-			return;
-
 		var colors = target.DisplayBrush.DisplayColor;
-		target.DrawAvaloniaLayer(layerBounds, context => DrawPaths(context, colors, strokeWidth, includePointFills), EdgeMode.Antialias);
-	}
-
-	private void DrawPaths(DrawingContext context, DisplayColors colors, float strokeWidth, bool includePointFills)
-	{
-		paths.Draw(context, strokeWidth,
-			colors.GetBrush(colors.DrawingColor),
-			colors.GetBrush(colors.MarkingColor),
-			colors.GetBrush(colors.OpenShapeColor));
-		if (!includePointFills)
-			return;
+		paths.DrawScreen(target, strokeWidth, colors);
+		var view = target.ViewTransform;
 		foreach (var (mode, point) in filledPoints)
 		{
+			var bounds = CanvasOperationPaths.IncludeStrokeBounds(null, point, strokeWidth);
+			if (!target.IntersectsViewport(bounds, view))
+				continue;
 			var color = mode switch
 			{
 				OperationMode.Marking => colors.MarkingColor,
 				OperationMode.OpenShape => colors.OpenShapeColor,
 				_ => colors.DrawingColor
 			};
-			context.DrawGeometry(colors.GetBrush(color), null, point);
+			target.DrawAvaloniaLayer(bounds, context => context.DrawGeometry(colors.GetBrush(color), null, point),
+				EdgeMode.Antialias);
 		}
 	}
 

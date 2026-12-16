@@ -33,6 +33,9 @@ internal static class PipeCatalogArt
             new Vector3(-sinA * cosE, sinE, cosA * cosE));
     }
 
+    internal static Vector3 PreviewLight((Vector3 Right, Vector3 Up, Vector3 Eye) camera) =>
+        Vector3.Normalize(-.45f * camera.Right + .75f * camera.Up + camera.Eye);
+
     internal readonly record struct PreviewLines(Color Outline, Color Edge, Color Guide, Color Reference, Color ReferenceOutline, float Dpi);
 
     internal static Matrix4x4 FitProjection(IReadOnlyList<PipePreviewPart> model,
@@ -76,8 +79,8 @@ internal static class PipeCatalogArt
         (Vector3 Center, float Radius)? assembly = null, PreviewLines? preview = null, Matrix4x4? projection = null)
     {
         renderer.Clear();
-        var (right, up, eye) = camera;
-        var light = Vector3.Normalize(preview.HasValue ? -.45f * right + .75f * up + eye : new Vector3(-.45f, .8f, .75f));
+        var eye = camera.Eye;
+        var light = preview.HasValue ? PreviewLight(camera) : Vector3.Normalize(new Vector3(-.45f, .8f, .75f));
         var half = Vector3.Normalize(light + eye);
         if (model.Count == 0)
             return renderer.Pixels;

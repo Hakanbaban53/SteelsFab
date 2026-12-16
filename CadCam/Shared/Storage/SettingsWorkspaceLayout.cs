@@ -31,6 +31,8 @@ public partial class UcOptionDialog
             check.Margin = default;
             viewOptions.Children.Add(check);
         }
+        MoveWorkspaceControl(displaySettings.rendering3dSettings);
+        viewOptions.Children.Add(displaySettings.rendering3dSettings);
         page.Children.Add(WorkspaceCard(AvaloniaWorkspaceLabel("DisplaySettings"), viewOptions));
 
         workspaceColors = new Av.Primitives.UniformGrid { Columns = 2 };

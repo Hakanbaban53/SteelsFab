@@ -1,6 +1,7 @@
 using System;
-using Vector3 = System.Numerics.Vector3;
+using System.Numerics;
 using Avalonia;
+using Vector = Avalonia.Vector;
 
 namespace SteelsCAM.CadCam.Scene3D;
 
@@ -35,6 +36,26 @@ internal readonly record struct ViewportProjection
 	internal float NearPlane => (float)nearPlane;
 	internal float FarPlane => (float)farPlane;
 	internal bool Perspective => perspective;
+	internal SceneProjection ToSceneProjection()
+	{
+		var view = new Matrix4x4(
+			right.X, up.X, forward.X, 0,
+			right.Y, up.Y, forward.Y, 0,
+			right.Z, up.Z, forward.Z, 0,
+			-Vector3.Dot(position, right), -Vector3.Dot(position, up), -Vector3.Dot(position, forward), 1);
+		float x = (float)(1 / (center.X * unitsPerPixel));
+		float y = (float)(1 / (center.Y * unitsPerPixel));
+		double range = farPlane - nearPlane;
+		var clip = perspective
+			? new Matrix4x4(x, 0, 0, 0, 0, y, 0, 0, 0, 0,
+				double.IsPositiveInfinity(farPlane) ? 1 : (float)((farPlane + nearPlane) / range), 1,
+				0, 0, double.IsPositiveInfinity(farPlane) ? (float)(-2 * nearPlane) : (float)(-2 * farPlane * nearPlane / range), 0)
+			: new Matrix4x4(x, 0, 0, 0, 0, y, 0, 0, 0, 0, (float)(2 / range), 0,
+				0, 0, (float)(-(farPlane + nearPlane) / range), 1);
+		float depthScale = (float)(double.IsPositiveInfinity(farPlane) ? nearPlane : nearPlane * farPlane / range);
+		return new SceneProjection(view * clip, perspective ? position : -forward, perspective, depthScale);
+	}
+
 	internal Vector3 DirectionToCamera(Vector3 point) => perspective ? position - point : -forward;
 
 	internal Vector3 ViewPoint(Vector3 point)

@@ -1,4 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="SteelsCAM.Tests" />
+  </ItemGroup>
   <PropertyGroup>
     <AssemblyName>SteelsCAM.Data</AssemblyName>
     <TargetFramework>net11.0</TargetFramework>

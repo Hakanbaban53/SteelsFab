@@ -11,6 +11,7 @@ using ExceptionHelper = CommonHelpers.ExceptionHelper;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Data;
+using SteelsCAM.Data.Storage;
 using SteelsCAM.Localization;
 
 namespace SteelsCAM.Simulator;
@@ -30,8 +31,15 @@ public sealed class App : Application
 			CultureInfo interfaceCulture = CultureInfo.GetCultureInfo(arguments.InterfaceCulture);
 			CultureInfo.DefaultThreadCurrentCulture = CultureInfo.CurrentCulture = numericCulture;
 			CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.CurrentUICulture = interfaceCulture;
-			return AppBuilder.Configure(() => new App { startup = arguments }).UsePlatformDetect()
-				.StartWithClassicDesktopLifetime(args, ShutdownMode.OnExplicitShutdown);
+			var builder = AppBuilder.Configure(() => new App { startup = arguments }).UsePlatformDetect();
+			if (OperatingSystem.IsMacOS() && SceneRenderingPreference.Read() != SceneRenderingMode.Cpu)
+			{
+				builder.With(new AvaloniaNativePlatformOptions
+				{
+					RenderingMode = [AvaloniaNativeRenderingMode.OpenGl, AvaloniaNativeRenderingMode.Metal, AvaloniaNativeRenderingMode.Software]
+				});
+			}
+			return builder.StartWithClassicDesktopLifetime(args, ShutdownMode.OnExplicitShutdown);
 		}
 		catch (Exception exception)
 		{

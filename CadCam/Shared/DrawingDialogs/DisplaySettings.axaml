@@ -269,6 +269,16 @@
             </StackPanel>
           </Grid>
         </HeaderedContentControl>
+        <StackPanel Name="rendering3dSettings" Grid.Row="5" Margin="0,4" Spacing="4">
+          <TextBlock Name="rendering3dLabel" />
+          <ComboBox Name="cmbRendering3d" MinWidth="114" HorizontalAlignment="Left"
+                    AutomationProperties.Name="{Binding #rendering3dLabel.Text}">
+            <ComboBoxItem />
+            <ComboBoxItem />
+            <ComboBoxItem />
+          </ComboBox>
+          <TextBlock Name="rendering3dRestart" TextWrapping="Wrap" />
+        </StackPanel>
         <HeaderedContentControl Classes="application-dialog" Grid.Row="7" Header="{DynamicResource NestFileLocation}" FontWeight="Bold">
           <Grid>
             <Grid.ColumnDefinitions>

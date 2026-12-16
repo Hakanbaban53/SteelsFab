@@ -22,6 +22,7 @@ using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CommonResources;
 using SteelsCAM.Data;
 using SteelsCAM.Data.Providers;
+using SteelsCAM.Data.Storage;
 using SteelsCAM.DrawingGeometry;
 using Av = Avalonia.Controls;
 using SheetComboBox = Avalonia.Controls.ComboBox;
@@ -744,6 +745,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 	{
 		DialogHelper.ApplyLocalizedResources(this, "ucoptiondialog");
 		leadSettings.RefreshLanguage();
+		displaySettings.RefreshRenderingText();
 		simulationSettings.Resources["MergeSameDAngle"] = LocalizedText.Get("Cam.MergeSameDAngle");
 		fileNamingSettings.Resources["InvalidText"] = LocalizedText.Get("Common.InvalidText");
 		if (cmbSimulationKurf.Items.FirstOrDefault() is Av.ComboBoxItem actualKerf)
@@ -945,6 +947,8 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 				Configuration.CommitApplicationSettings(draft);
 				Configuration.ReadAndUpdateLastJobConfig();
 				Configuration.UnitConversionForAllByCurrentUnit(draft.MeasurementUnit);
+				if (tabDisplay.IsVisible && displaySettings.RenderingMode != SceneRenderingPreference.Read())
+					SceneRenderingPreference.Save(displaySettings.RenderingMode);
 			}
 		}))
 		{
@@ -2272,8 +2276,8 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 			return previous;
 
 		string path = Path.Combine(ApplicationPaths.ReportDataDirectory, "custom-report-logo.png");
-        Data.Storage.AtomicUserFile.Update(path, () =>
-            Data.Storage.AtomicUserFile.Replace(path, stream => pendingPdfLogo.Save(stream, AvImaging.PngBitmapEncoderOptions.Default)));
+        AtomicUserFile.Update(path, () =>
+            AtomicUserFile.Replace(path, stream => pendingPdfLogo.Save(stream, AvImaging.PngBitmapEncoderOptions.Default)));
 		pendingPdfLogo = null;
 		return path;
 	}

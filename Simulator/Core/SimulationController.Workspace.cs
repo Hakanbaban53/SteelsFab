@@ -24,10 +24,8 @@ public partial class SimulationController
 	private int displayedLine = -1;
 	private SimulationContour activeContour;
 	private static readonly Vector3[] emptyTrace = [];
-	private IReadOnlyList<Vector3> plannedTracePoints = emptyTrace;
-	private IReadOnlyList<Vector3> plannedTravelPoints = emptyTrace;
-	private readonly LinesVisual3DEx PlannedTravel = new() { Thickness = 1.25, DepthOffset = .001 };
-	private readonly LinesVisual3DEx PlannedTrace = new() { Thickness = 1.85, DepthOffset = .001 };
+	private readonly LinesVisual3DEx PlannedTravel = new() { Thickness = 1.25, DepthOffset = .001, RetainBuffer = true, IsVisible = false };
+	private readonly LinesVisual3DEx PlannedTrace = new() { Thickness = 1.85, DepthOffset = .001, RetainBuffer = true, IsVisible = false };
 	private readonly LinesVisual3DEx sheetOutline = new() { Thickness = 1.5, DepthOffset = .0001 };
 	private string playbackStatusKey;
 	private bool workspaceCompleted;
@@ -73,7 +71,11 @@ public partial class SimulationController
 	private void InitializeSimulationViewport()
 	{
 		simulationViewport.SetSceneSurface(viewPort);
-		workspace.LayoutModeChanged += compact => viewPort.ShowViewCube = !compact && !viewPort.Orthographic;
+		workspace.LayoutModeChanged += compact =>
+		{
+			viewPort.ShowViewCube = !compact && !viewPort.Orthographic;
+			RequestSceneFrame();
+		};
 		simulationViewport.TopView.IsCheckedChanged += (_, _) =>
 		{
 			if (simulationViewport.TopView.IsChecked == true)
@@ -133,8 +135,6 @@ public partial class SimulationController
 	{
 		var trace = new List<Vector3>();
 		var travel = new List<Vector3>();
-		plannedTracePoints = trace;
-		plannedTravelPoints = travel;
 		var sheet = SheetTopBounds;
 		var origin = SheetOrigin;
 		float surfaceZ = (float)SheetTopZ;
@@ -169,6 +169,10 @@ public partial class SimulationController
 			}
 			previous = ToSurface(document.PreviewExit(contour));
 		}
+		PlannedTrace.Points = trace;
+		PlannedTravel.Points = travel;
+		RequestSceneFrame();
+
 		Point ToSurface(UnitPoint point) => new Point(point.X, point.Y) + origin;
 
 		void AddTravel(Point start, Point end)
@@ -331,12 +335,12 @@ public partial class SimulationController
 			playbackStatusKey = status;
 			playbackControls.PlaybackStatus.Text = (string)playbackControls.Resources[status];
 		}
-		bool showPlan = current == 0 && !changingProgressWithPointer && playbackState == PlaybackState.Ready && plannedTracePoints is { Count: > 0 };
-		var trace = showPlan ? plannedTracePoints : emptyTrace;
-		if (PlannedTrace.Points != trace)
+		bool showPlan = current == 0 && !changingProgressWithPointer && playbackState == PlaybackState.Ready
+			&& PlannedTrace.Points.Count > 0;
+		if (PlannedTrace.IsVisible != showPlan)
 		{
-			PlannedTrace.Points = trace;
-			PlannedTravel.Points = showPlan ? plannedTravelPoints : emptyTrace;
+			PlannedTrace.IsVisible = PlannedTravel.IsVisible = showPlan;
+			RequestSceneFrame();
 		}
 		simulationViewport.PlannedTraceLegend.IsVisible = showPlan;
 

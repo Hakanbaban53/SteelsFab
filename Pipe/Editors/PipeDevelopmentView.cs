@@ -20,6 +20,12 @@ internal sealed class PipeDevelopmentView : Control
     private Point dragFrom;
     private IPointer dragPointer;
     private StreamGeometry[] paths = [];
+    private Pen[] strokes = [];
+    private double strokeScale;
+    private bool strokeDark;
+    private Size gridSize;
+    private StreamGeometry verticalGrid;
+    private StreamGeometry horizontalGrid;
 
     public PipeDevelopmentView()
     {
@@ -75,11 +81,16 @@ internal sealed class PipeDevelopmentView : Control
 
         var gridColor = PipeCatalogCard.ColorFromRgb(colors.Grid);
         var grid = new Pen(new SolidColorBrush(gridColor, (dark ? 102 : 120) / 255.0));
-        const int step = 24;
-        for (double x = bounds.Width / 2 % step; x < bounds.Width; x += step)
-            context.DrawLine(grid, new Point(x, 0), new Point(x, bounds.Height));
-        for (double y = bounds.Height / 2 % step; y < bounds.Height; y += step)
-            context.DrawLine(grid, new Point(0, y), new Point(bounds.Width, y));
+        if (gridSize != bounds.Size)
+        {
+            gridSize = bounds.Size;
+            verticalGrid = BuildGrid(gridSize.Width, gridSize.Height, vertical: true);
+            horizontalGrid = BuildGrid(gridSize.Height, gridSize.Width, vertical: false);
+        }
+        if (verticalGrid != null)
+            context.DrawGeometry(null, grid, verticalGrid);
+        if (horizontalGrid != null)
+            context.DrawGeometry(null, grid, horizontalGrid);
 
         double scale = DrawingScale(bounds.Size);
         Point translation = bounds.Center + pan;
@@ -93,22 +104,44 @@ internal sealed class PipeDevelopmentView : Control
 
         using var transform = context.PushTransform(Matrix.CreateScale(scale, scale) *
             Matrix.CreateTranslation(translation.X, translation.Y));
+        if (strokes.Length != paths.Length || strokeScale != scale || strokeDark != dark)
+        {
+            strokeScale = scale;
+            strokeDark = dark;
+            strokes = new Pen[paths.Length];
+            for (int color = 0; color < paths.Length; color++)
+            {
+                uint rgb = color switch
+                {
+                    1 => colors.Muted,
+                    2 => colors.Accent,
+                    3 => colors.Success,
+                    4 => colors.Warning,
+                    _ => colors.Text
+                };
+                strokes[color] = new Pen(new SolidColorBrush(PipeCatalogCard.ColorFromRgb(rgb)), 1.3 / scale,
+                    color == 1 ? DashStyle.Dash : null);
+            }
+        }
         for (int color = 0; color < paths.Length; color++)
         {
-            if (paths[color] is not { } path)
-                continue;
-            uint rgb = color switch
-            {
-                1 => colors.Muted,
-                2 => colors.Accent,
-                3 => colors.Success,
-                4 => colors.Warning,
-                _ => colors.Text
-            };
-            var stroke = new Pen(new SolidColorBrush(PipeCatalogCard.ColorFromRgb(rgb)), 1.3 / scale,
-                color == 1 ? DashStyle.Dash : null);
-            context.DrawGeometry(null, stroke, path);
+            if (paths[color] is { } path)
+                context.DrawGeometry(null, strokes[color], path);
         }
+    }
+
+    private static StreamGeometry BuildGrid(double span, double length, bool vertical)
+    {
+        const int step = 24;
+        var grid = new StreamGeometry();
+        using var lines = grid.Open();
+        for (double position = span / 2 % step; position < span; position += step)
+        {
+            lines.BeginFigure(vertical ? new Point(position, 0) : new Point(0, position), isFilled: false);
+            lines.LineTo(vertical ? new Point(position, length) : new Point(length, position));
+            lines.EndFigure(isClosed: false);
+        }
+        return grid;
     }
 
     private void CachePaths()
@@ -119,22 +152,27 @@ internal sealed class PipeDevelopmentView : Control
 
         double centerX = drawing.MinX + drawing.Width * 0.5;
         double centerY = drawing.MinY + drawing.Height * 0.5;
-        for (int color = 0; color < paths.Length; color++)
+        var figures = new StreamGeometryContext[paths.Length];
+        try
         {
-            var path = new StreamGeometry();
-            using (var geometry = path.Open())
+            foreach (var line in drawing.Lines)
             {
-                foreach (var line in drawing.Lines)
+                int color = line.GetRenk is >= 1 and <= 4 ? line.GetRenk : 0;
+                if (figures[color] == null)
                 {
-                    int lineColor = line.GetRenk is >= 1 and <= 4 ? line.GetRenk : 0;
-                    if (lineColor != color)
-                        continue;
-                    geometry.BeginFigure(new Point(line.GetStartPointX - centerX, centerY - line.GetStartPointY), isFilled: false);
-                    geometry.LineTo(new Point(line.GetEndPointX - centerX, centerY - line.GetEndPointY));
-                    geometry.EndFigure(isClosed: false);
+                    paths[color] = new StreamGeometry();
+                    figures[color] = paths[color].Open();
                 }
+                var geometry = figures[color];
+                geometry.BeginFigure(new Point(line.GetStartPointX - centerX, centerY - line.GetStartPointY), isFilled: false);
+                geometry.LineTo(new Point(line.GetEndPointX - centerX, centerY - line.GetEndPointY));
+                geometry.EndFigure(isClosed: false);
             }
-            paths[color] = path;
+        }
+        finally
+        {
+            foreach (var figure in figures)
+                figure?.Dispose();
         }
     }
 

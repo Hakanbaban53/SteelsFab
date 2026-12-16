@@ -98,8 +98,8 @@ public class CamLayerGeometry : CamLayerGeometryBase
 		if (hashSet_0.Count != 0)
 			renderTargetD2D_0.DrawAvaloniaLayer(CanvasObjectDrawing.Record(hashSet_0, colors.GetBrush(colors.DrawingColor), float_0), float_0);
 
-		if (CreateToolPathDrawing(canvas, colors, float_0) is { } toolPath)
-			renderTargetD2D_0.DrawAvaloniaLayer(toolPath, float_0);
+		canvas.ToolPath.GetToolPathGeometryDrawingObjects()?.DrawScreen(renderTargetD2D_0, colors, float_0,
+			Configuration.GetConfiguration().LeadInOutThickness);
 
 		var annotations = new DrawingGroup();
 		using (var context = annotations.Open())

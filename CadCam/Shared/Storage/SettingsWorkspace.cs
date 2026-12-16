@@ -319,6 +319,12 @@ public partial class UcOptionDialog
 
     private void ConnectDisplaySettings()
     {
+        Choice(displaySettings.cmbRendering3d, () => displaySettings.RenderingMode, value => displaySettings.RenderingMode = value,
+            _ => SceneRenderingPreference.Read(), null, () => SceneRenderingMode.Automatic, mode =>
+            {
+                SceneRenderingPreference.Save(mode);
+                return true;
+            });
         Check(chkShowRuler, s => s.IsRulerVisible, (s, v) => s.IsRulerVisible = v);
         Check(chkShowCrossHairLines, s => s.IsCrossHairLinesVisible, (s, v) => s.IsCrossHairLinesVisible = v);
         Check(chkIsFillPartsDisplay, s => s.IsFillPartsWithColor, (s, v) => s.IsFillPartsWithColor = v);

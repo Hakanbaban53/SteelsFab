@@ -8847,4 +8847,37 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="FileDialog.ZipArchive" xml:space="preserve">
     <value>ZIP archive (*.zip)</value>
   </data>
+  <data name="Rendering3D.Mode" xml:space="preserve">
+    <value>3D rendering mode</value>
+  </data>
+  <data name="Rendering3D.Restart" xml:space="preserve">
+    <value>Restart Steel’s CAM and the simulator to apply this setting to every 3D view.</value>
+  </data>
+  <data name="Rendering3D.Automatic" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="Rendering3D.Gpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="Rendering3D.Cpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Rendering3D.Fallback" xml:space="preserve">
+    <value>3D rendering switched to CPU.</value>
+  </data>
+  <data name="Rendering3D.ContextUnavailable" xml:space="preserve">
+    <value>The graphics backend could not provide an OpenGL context.</value>
+  </data>
+  <data name="Rendering3D.UnsupportedProfile" xml:space="preserve">
+    <value>The OpenGL profile is unsupported.</value>
+  </data>
+  <data name="Rendering3D.SoftwareContext" xml:space="preserve">
+    <value>The OpenGL provider uses software rendering.</value>
+  </data>
+  <data name="Rendering3D.InitializationFailed" xml:space="preserve">
+    <value>OpenGL initialization failed. See the rendering log for details.</value>
+  </data>
+  <data name="Rendering3D.FrameFailed" xml:space="preserve">
+    <value>OpenGL could not draw the scene. See the rendering log for details.</value>
+  </data>
 </root>

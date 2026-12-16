@@ -4,6 +4,8 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Threading;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.DrawingDialogs;
@@ -45,8 +47,10 @@ public partial class SimulationController
 
 	private double double_19;
 
-	private readonly Avalonia.Threading.DispatcherTimer sceneTimer = new() { Interval = TimeSpan.FromSeconds(1.0 / 60) };
+	private readonly DispatcherTimer sceneTimer = new() { Interval = TimeSpan.FromSeconds(1.0 / 60) };
 
+	private bool sceneQueued;
+	private bool sceneClosed;
 	private readonly SimulationAudioMixer audioMixer;
 
 	private UnitPoint unitPoint_0;
@@ -113,6 +117,7 @@ public partial class SimulationController
 	private void viewPort_CameraChanged(object sender, EventArgs e)
 	{
 		class59_0?.method_9(viewPort.Pose);
+		RequestSceneFrame();
 	}
 
 	private void method_4()
@@ -190,14 +195,20 @@ public partial class SimulationController
 		return bounds ?? default;
 	}
 
-	private void RenderSimulationScene(object sender, EventArgs e)
+	private void RequestSceneFrame()
 	{
-		AdvancePlayback();
-		var projection = viewPort.Pose.Projection(viewPort.ViewSize);
-		if (!projection.IsValid)
+		if (sceneQueued || sceneClosed || !Window.IsVisible || Window.WindowState == WindowState.Minimized)
 			return;
+		sceneQueued = true;
+		Dispatcher.UIThread.Post(DrawSimulationScene, DispatcherPriority.Render);
+	}
 
-		UpdateSceneMeshes(projection);
+	private void DrawSimulationScene()
+	{
+		sceneQueued = false;
+		if (sceneClosed || !Window.IsVisible || Window.WindowState == WindowState.Minimized)
+			return;
+		UpdateSceneMeshes();
 		viewPort.UpdateFrame();
 	}
 
@@ -219,13 +230,18 @@ public partial class SimulationController
 		InitializeInspector();
 		InitializeSimulationViewport();
 		RefreshScenePalette(this, EventArgs.Empty);
-		sceneTimer.Tick += RenderSimulationScene;
+		sceneTimer.Tick += (_, _) => AdvancePlayback();
 		Window.Opened += (sender, args) =>
 		{
 			Window.ActualThemeVariantChanged += RefreshScenePalette;
 			RefreshScenePalette(sender, args);
 			Window_Loaded();
-			sceneTimer.Start();
+			RequestSceneFrame();
+		};
+		Window.PropertyChanged += (_, args) =>
+		{
+			if (args.Property == Avalonia.Controls.Window.WindowStateProperty || args.Property == Visual.IsVisibleProperty)
+				RequestSceneFrame();
 		};
 		Window.Closed += Window_Closed;
 		Window.KeyDown += Window_KeyDown;
@@ -243,6 +259,7 @@ public partial class SimulationController
 		UpdateWorkspacePalette(dark);
 		scenePalette.Update(dark);
 		sheetOutline.Color = SimulationPalette.OutlineFor(dark);
+		RequestSceneFrame();
 	}
 
 	public SimulationController(string string_1, RectangleF rectangleF_2)
@@ -334,6 +351,7 @@ public partial class SimulationController
 
 	private void Window_Closed(object sender, EventArgs e)
 	{
+		sceneClosed = true;
 		sceneTimer.Stop();
 		workspaceTimer.Stop();
 		Window.ActualThemeVariantChanged -= RefreshScenePalette;
@@ -357,7 +375,7 @@ public partial class SimulationController
 		method_80();
 		class59_0.method_0(() =>
 		{
-			UpdateSceneMeshes(viewPort.Pose.Projection(viewPort.ViewSize));
+			UpdateSceneMeshes();
 			viewPort.ZoomExtents();
 		});
 		viewPort.RememberInitialPose();
@@ -381,13 +399,13 @@ public partial class SimulationController
 				double width = essiHeaderDetail_0.SheetWidth.Value;
 				double height = essiHeaderDetail_0.SheetHeight.Value;
 				simulationHeader.txtSheetSize.Text = $"{width:0.##} × {height:0.##} {configuration.SimulationMeasurementUnit}";
-				Avalonia.Controls.ToolTip.SetTip(simulationHeader.txtSheetSize, $"{FormatAlternateUnit(width)} × {FormatAlternateUnit(height, includeUnit: true)}");
+                ToolTip.SetTip(simulationHeader.txtSheetSize, $"{FormatAlternateUnit(width)} × {FormatAlternateUnit(height, includeUnit: true)}");
 			}
 			double num = essiHeaderDetail_0.MaterialThickness.GetValueOrDefault();
 			if (essiHeaderDetail_0.MaterialThickness.HasValue)
 			{
 				simulationHeader.txtSheetThicness.Text = $"{num:0.###} {configuration.SimulationMeasurementUnit}";
-				Avalonia.Controls.ToolTip.SetTip(simulationHeader.txtSheetThicness, FormatAlternateUnit(num, includeUnit: true));
+                ToolTip.SetTip(simulationHeader.txtSheetThicness, FormatAlternateUnit(num, includeUnit: true));
 			}
 			unitPoint_0 = essiHeaderDetail_0.OriginPoint;
 		}
@@ -399,7 +417,11 @@ public partial class SimulationController
 		simulationHeader.MaterialMetadata.IsVisible = !string.IsNullOrWhiteSpace(essiHeaderDetail_0?.MaterialName);
 		simulationHeader.CurrentMetadata.IsVisible = !string.IsNullOrWhiteSpace(essiHeaderDetail_0?.MaterialType);
 		simulationHeader.HeaderMetadata.IsVisible = simulationHeader.HeaderMetadata.Children.Any(item => item.IsVisible);
-		viewPort.SizeChanged += (_, _) => method_75();
+		viewPort.SizeChanged += (_, _) =>
+		{
+			method_75();
+			RequestSceneFrame();
+		};
 		method_72(configuration);
 		method_63();
 		class59_0.method_6(class59_0.method_7());
@@ -471,8 +493,8 @@ public partial class SimulationController
 	private void Window_KeyDown(object sender, Avalonia.Input.KeyEventArgs e)
 	{
 		if (!e.Handled && e.Key == Avalonia.Input.Key.Space && e.Source is not (
-			Avalonia.Controls.Button or Avalonia.Controls.Primitives.SelectingItemsControl or Avalonia.Controls.ListBoxItem or
-			Avalonia.Controls.DataGrid or Avalonia.Controls.DataGridCell or Avalonia.Controls.DataGridRow or Avalonia.Controls.TextBox or Avalonia.Controls.Slider))
+            Button or Avalonia.Controls.Primitives.SelectingItemsControl or ListBoxItem or
+            DataGrid or DataGridCell or DataGridRow or TextBox or Slider))
 		{
 			btnPlayPause_Click();
 			e.Handled = true;

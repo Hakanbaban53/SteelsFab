@@ -15,6 +15,7 @@ public enum SettingsProfile
 public static class UserSettingsPaths
 {
     public static string ThemePreference => Path.Combine(ApplicationPaths.ProfileRoot, "appearance.mode");
+    public static string SceneRenderingPreference => Path.Combine(ApplicationPaths.ProfileRoot, "rendering3d.mode");
     public static string LegacyConsumableCosts => Path.Combine(ApplicationPaths.ProfileDataDirectory, "ConsumableCosts.xml");
     public static string LegacySheetStock => Path.Combine(ApplicationPaths.CreateProfileDataDirectory(), "StockManagment.xml");
 

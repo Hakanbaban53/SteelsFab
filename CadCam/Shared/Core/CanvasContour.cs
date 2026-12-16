@@ -6,6 +6,7 @@ using Avalonia.Media;
 using Avalonia.Skia;
 using SkiaSharp;
 using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.CadCam.Rendering;
 
 namespace SteelsCAM.CadCam;
 
@@ -365,6 +366,22 @@ internal sealed class CanvasOperationPaths
 		{
 			if (group.Children.Count != 0)
 				context.DrawGeometry(null, new Pen(brush, strokeWidth), group);
+		}
+	}
+
+	internal void DrawScreen(CanvasRenderTarget target, float strokeWidth, DisplayColors colors)
+	{
+		DrawStroke(cutting, colors.DrawingColor);
+		DrawStroke(marking, colors.MarkingColor);
+		DrawStroke(open, colors.OpenShapeColor);
+
+		void DrawStroke(GeometryGroup group, Color color)
+		{
+			if (group.Children.Count == 0)
+				return;
+			var bounds = IncludeStrokeBounds(null, group, strokeWidth);
+			target.DrawAvaloniaLayer(bounds,
+				context => context.DrawGeometry(null, new Pen(colors.GetBrush(color), strokeWidth), group), EdgeMode.Antialias);
 		}
 	}
 

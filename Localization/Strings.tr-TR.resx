@@ -7675,4 +7675,37 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="FileDialog.ZipArchive" xml:space="preserve">
     <value>ZIP arşivi (*.zip)</value>
   </data>
+  <data name="Rendering3D.Mode" xml:space="preserve">
+    <value>3B çizim modu</value>
+  </data>
+  <data name="Rendering3D.Restart" xml:space="preserve">
+    <value>Ayarı tüm 3B görünümlere uygulamak için Steel’s CAM’i ve simülatörü yeniden başlatın.</value>
+  </data>
+  <data name="Rendering3D.Automatic" xml:space="preserve">
+    <value>Otomatik</value>
+  </data>
+  <data name="Rendering3D.Gpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="Rendering3D.Cpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Rendering3D.Fallback" xml:space="preserve">
+    <value>3B çizim CPU’ya geçti.</value>
+  </data>
+  <data name="Rendering3D.ContextUnavailable" xml:space="preserve">
+    <value>Grafik altyapısı bir OpenGL bağlamı sağlayamadı.</value>
+  </data>
+  <data name="Rendering3D.UnsupportedProfile" xml:space="preserve">
+    <value>OpenGL profili desteklenmiyor.</value>
+  </data>
+  <data name="Rendering3D.SoftwareContext" xml:space="preserve">
+    <value>OpenGL sağlayıcısı yazılım çizimi kullanıyor.</value>
+  </data>
+  <data name="Rendering3D.InitializationFailed" xml:space="preserve">
+    <value>OpenGL başlatılamadı. Ayrıntılar için çizim günlüğüne bakın.</value>
+  </data>
+  <data name="Rendering3D.FrameFailed" xml:space="preserve">
+    <value>OpenGL sahneyi çizemedi. Ayrıntılar için çizim günlüğüne bakın.</value>
+  </data>
 </root>

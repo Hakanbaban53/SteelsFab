@@ -9,7 +9,7 @@ namespace SteelsCAM.Simulator;
 
 public partial class SimulationController
 {
-	private readonly LinesVisual3DEx processSparks = new() { Color = SceneColor.FromRgb(255, 153, 45), Thickness = 1, DepthOffset = .002 };
+	private readonly LinesVisual3DEx processSparks = new() { Color = SceneColor.FromRgb(255, 153, 45), Thickness = 1, DepthOffset = .002, IsDynamic = true };
 	private readonly LinesVisual3DEx processCore = new() { Color = SceneColor.FromRgb(255, 243, 221), Thickness = 1.6, DepthOffset = .002 };
 	private Vector3[] contactGlow;
 	private double torchBeamLength;

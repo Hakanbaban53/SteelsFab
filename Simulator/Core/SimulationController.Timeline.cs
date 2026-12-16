@@ -76,6 +76,7 @@ public partial class SimulationController
 		activeTrace = activeTraceOperation != null && fraction > 0
 			? BuildTraceMesh([tracePoints[step.Contour][step.Segment]], fraction)
 			: null;
+		RequestSceneFrame();
 	}
 
 	private void RenderScrubPreview(TimeSpan time)
@@ -105,5 +106,6 @@ public partial class SimulationController
 		TorchZAxisRotationAngle = 0;
 		SetTorchPosition(HomePosition);
 		SetTorchDepth(class59_0.Double_1);
+		RequestSceneFrame();
 	}
 }

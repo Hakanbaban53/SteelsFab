@@ -12,11 +12,12 @@ using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using SteelsCAM.Appearance;
+using SteelsCAM.CadCam.Scene3D;
 using RasterColor = System.Drawing.Color;
 
 namespace SteelsCAM.Pipe;
 
-internal sealed class PipePreviewControl : Control
+internal sealed class PipePreviewControl : SceneView
 {
     private static readonly Cursor OrbitCursor = new(StandardCursorType.Hand);
     private static readonly Cursor PanCursor = new(StandardCursorType.SizeAll);
@@ -36,6 +37,12 @@ internal sealed class PipePreviewControl : Control
     private bool showOrientation = true;
     private WriteableBitmap frame;
     private PipeCatalogArt.Raster raster;
+    private PipeGpuPreview gpuModel;
+    private PreviewState? submitted;
+    private PreviewState? rasterized;
+
+    private readonly record struct PreviewState(PixelSize Size, PixelSize GpuSize, float Dpi, float Pitch, float Yaw, float Zoom,
+        Vector2 Pan, int Selected, bool Wireframe, bool Guides, bool Dark);
     internal int HighlightedPart { get; private set; } = -1;
     internal event Action OrbitChanged;
     internal event Action ViewChanged;
@@ -51,18 +58,24 @@ internal sealed class PipePreviewControl : Control
         AutomationProperties.SetName(this, PipeEditorText.PipeText("3DAssemblyView"));
         ClipToBounds = true;
         Focusable = true;
-        ActualThemeVariantChanged += (_, _) => InvalidateVisual();
+        ActualThemeVariantChanged += (_, _) => InvalidatePreview();
+        SizeChanged += (_, _) => InvalidateSceneOverlay();
     }
 
     internal void SetModel(params PipePreviewPart[] model)
     {
         bool firstModel = Model.Count == 0;
         Model = model;
+        gpuModel = null;
+        submitted = null;
+        rasterized = null;
+        if (model.Length == 0)
+            SubmitGpuFrame(new SceneFrame(default, [], [], default, [], 0));
         (center, radius) = PipeTemplateModel.GetFrame(model);
         if (firstModel)
             Fit();
         else
-            InvalidateVisual();
+            InvalidatePreview();
     }
 
     internal void SetView(float elevation, float azimuth)
@@ -74,7 +87,7 @@ internal sealed class PipePreviewControl : Control
         pitch = nextPitch;
         yaw = nextYaw;
         ViewChanged?.Invoke();
-        InvalidateVisual();
+        InvalidatePreview();
     }
 
     internal void SetOrientation(bool value)
@@ -82,13 +95,13 @@ internal sealed class PipePreviewControl : Control
         if (showOrientation == value)
             return;
         showOrientation = value;
-        InvalidateVisual();
+        InvalidatePreview();
     }
 
     internal void SetWireframe(bool value)
     {
         wireframe = value;
-        InvalidateVisual();
+        InvalidatePreview();
     }
 
     internal void Highlight(int part)
@@ -96,14 +109,14 @@ internal sealed class PipePreviewControl : Control
         if (HighlightedPart == part)
             return;
         HighlightedPart = part;
-        InvalidateVisual();
+        InvalidatePreview();
     }
 
     internal void Fit()
     {
         zoom = 1;
         pan = Vector2.Zero;
-        InvalidateVisual();
+        InvalidatePreview();
     }
 
     public override void Render(DrawingContext context)
@@ -129,37 +142,87 @@ internal sealed class PipePreviewControl : Control
 
         float dpi = (float)(TopLevel.GetTopLevel(this)?.RenderScaling ?? 1);
         var size = PixelSize.FromSize(bounds.Size, dpi);
-        if (frame?.PixelSize != size)
-        {
-            frame?.Dispose();
-            frame = new WriteableBitmap(size, new Avalonia.Vector(96 * dpi, 96 * dpi), PixelFormat.Bgra8888, AlphaFormat.Premul);
-            raster = new PipeCatalogArt.Raster(size.Width, size.Height);
-        }
-
+        if (size.Width <= 0 || size.Height <= 0)
+            return;
         var camera = PipeCatalogArt.Camera(pitch, yaw);
         var lines = new PipeCatalogArt.PreviewLines(
             RasterColor.FromArgb(unchecked((int)(0xFF000000u | colors.Text))),
             RasterColor.FromArgb(unchecked((int)(0xFF000000u | colors.Muted))),
             dark ? RasterColor.FromArgb(80, 110, 135) : RasterColor.FromArgb(201, 219, 232),
             RasterColor.FromArgb(255, 202, 119), RasterColor.FromArgb(62, 39, 18), dpi);
-        var pixels = PipeCatalogArt.Draw(raster, Model, dark, camera, zoom, pan.X * dpi, pan.Y * dpi,
-            HighlightedPart, wireframe, showOrientation, (center, radius), lines);
-        using (var buffer = frame.Lock())
+        var gpuSize = GlSceneControl.FramebufferSize(bounds.Size, dpi);
+        var state = new PreviewState(size, gpuSize, dpi, pitch, yaw, zoom, pan, HighlightedPart, wireframe, showOrientation, dark);
+        if (CanSubmitGpuFrame && submitted != state)
         {
-            for (int y = 0; y < size.Height; y++)
-                Marshal.Copy(pixels, y * size.Width, buffer.Address + y * buffer.RowBytes, size.Width);
+            var transform = PipeCatalogArt.FitProjection(Model, camera, gpuSize.Width, gpuSize.Height,
+                zoom, pan.X * dpi, pan.Y * dpi, (center, radius));
+            float depthScale = new Vector3(transform.M13, transform.M23, transform.M33).Length();
+            float depthExtent = Math.Max(1, (center.Length() + radius) * depthScale + 1);
+            var projection = SceneProjection.FromScreen(transform, gpuSize, camera.Eye, depthExtent);
+            var light = PipeCatalogArt.PreviewLight(camera);
+            gpuModel ??= new PipeGpuPreview(Model);
+            SubmitGpuFrame(gpuModel.Frame(projection, .35f / depthExtent, light, dark,
+                wireframe, showOrientation, HighlightedPart, lines));
+            submitted = state;
         }
-        context.DrawImage(frame, bounds);
-        if (showOrientation)
-            DrawOrientationAxes(context, camera.Right, camera.Up, colors);
+
+        if (!IsGpuActive)
+        {
+            if (frame?.PixelSize != size)
+            {
+                ReleaseBitmap();
+                frame = new WriteableBitmap(size, new Avalonia.Vector(96 * dpi, 96 * dpi), PixelFormat.Bgra8888, AlphaFormat.Premul);
+                raster = new PipeCatalogArt.Raster(size.Width, size.Height);
+            }
+            if (rasterized != state)
+            {
+                var pixels = PipeCatalogArt.Draw(raster, Model, dark, camera, zoom, pan.X * dpi, pan.Y * dpi,
+                    HighlightedPart, wireframe, showOrientation, (center, radius), lines);
+                using var buffer = frame.Lock();
+                for (int y = 0; y < size.Height; y++)
+                    Marshal.Copy(pixels, y * size.Width, buffer.Address + y * buffer.RowBytes, size.Width);
+                rasterized = state;
+            }
+            context.DrawImage(frame, bounds);
+        }
+    }
+
+    protected override void RenderSceneOverlay(DrawingContext context)
+    {
+        if (showOrientation && Model.Count > 0)
+        {
+            var camera = PipeCatalogArt.Camera(pitch, yaw);
+            DrawOrientationAxes(context, camera.Right, camera.Up, new ThemeColors(ActualThemeVariant == ThemeVariant.Dark));
+        }
+    }
+
+    protected override void OnRenderingChanged()
+    {
+        if (IsGpuActive)
+            ReleaseBitmap();
+        InvalidatePreview();
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnDetachedFromVisualTree(e);
+        ReleaseBitmap();
+        gpuModel = null;
+        submitted = null;
+    }
+
+    private void InvalidatePreview()
+    {
+        InvalidateVisual();
+        InvalidateSceneOverlay();
+    }
+
+    private void ReleaseBitmap()
+    {
         frame?.Dispose();
         frame = null;
         raster = null;
+        rasterized = null;
     }
 
     private void DrawOrientationAxes(DrawingContext context, Vector3 right, Vector3 up, ThemeColors colors)
@@ -263,7 +326,7 @@ internal sealed class PipePreviewControl : Control
             pan += new Vector2(dx, dy);
         }
         dragFrom = position;
-        InvalidateVisual();
+        InvalidatePreview();
         e.Handled = true;
     }
 
@@ -303,7 +366,7 @@ internal sealed class PipePreviewControl : Control
         var cursor = new Vector2((float)offset.X, (float)offset.Y);
         pan = cursor - (cursor - pan) * (next / zoom);
         zoom = next;
-        InvalidateVisual();
+        InvalidatePreview();
     }
 
     internal void ZoomBy(float factor) => ZoomAt(new Rect(Bounds.Size).Center, factor);

@@ -20,7 +20,7 @@
     <AssemblyMetadata Include="ApplicationExecutableName" Value="$(ApplicationExecutableName)" />
     <AssemblyMetadata Include="ApplicationRepositoryUrl" Value="$(ApplicationRepositoryUrl)" />
   </ItemGroup>
-  <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsCAM.Data' Or $(MSBuildProjectName.StartsWith('SteelsCAM.CadCam')) Or $(MSBuildProjectName.StartsWith('SteelsCAM.Printing')) Or '$(MSBuildProjectName)' == 'SteelsCAM.Pipe'">
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsCAM.Data' Or $(MSBuildProjectName.StartsWith('SteelsCAM.CadCam')) Or $(MSBuildProjectName.StartsWith('SteelsCAM.Printing'))">
     <Compile Include="$(MSBuildThisFileDirectory)Assets\Branding\ProductBuildMetadata.cs" Link="Branding\ProductBuildMetadata.cs" />
   </ItemGroup>
   <PropertyGroup>

@@ -41,7 +41,6 @@ public partial class Uc3DPartPreview : UserControl, IDisposable
 			viewPort.UpdateFrame();
 		};
 		AttachedToVisualTree += (_, _) => viewPort.UpdateFrame();
-		DetachedFromVisualTree += (_, _) => viewPort.Dispose();
 	}
 
 	public async void LoadPart(CommonCanvas canvas, BevelOffsetInput input, CAMShapeTool part,
