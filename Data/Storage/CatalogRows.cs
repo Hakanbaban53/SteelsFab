@@ -24,13 +24,6 @@ internal static class CatalogRows
         return result;
     }
 
-    public static DataTable SelectTable(DataTable source, string filter)
-    {
-        // The DataSet component can be disposed without disposing or detaching its tables.
-        using var snapshot = Select(source, filter);
-        return snapshot.Tables[0];
-    }
-
     public static DataRow Find(DataTable source, long id)
     {
         var row = source.Rows.Find(id);

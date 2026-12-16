@@ -1,29 +1,12 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.Data.Model;
 
 namespace SteelsCAM.Data.Providers;
 
 public class MaterialThicknessDataProvider
 {
-	[CompilerGenerated]
-	private sealed class Class182
-	{
-		public int int_0;
-
-		public bool method_0(MaterialDataSet.MaterialThicknessRow materialThicknessRow_0)
-		{
-			return materialThicknessRow_0.MaterialThicknessId == int_0;
-		}
-
-		public bool method_1(MaterialDataSet.MaterialThicknessRow materialThicknessRow_0)
-		{
-			return materialThicknessRow_0.MaterialThicknessId == int_0;
-		}
-	}
-
 	private int int_0 = -1;
 
 	private int int_1 = -1;
@@ -62,19 +45,6 @@ public class MaterialThicknessDataProvider
 		}
 	}
 
-	private void method_1(object object_0, MaterialDataSet.MaterialThicknessRowChangeEvent materialThicknessRowChangeEvent_0)
-	{
-		MaterialDataProvider.Save(MaterialDataProvider.MaterialDataSet.MaterialThickness);
-	}
-
-	public static void Update()
-	{
-		if (materialThicknessDataProvider_0 != null)
-		{
-			MaterialDataProvider.Save(MaterialDataProvider.MaterialDataSet.MaterialThickness);
-		}
-	}
-
 	public static void Flush()
 	{
 		materialThicknessDataProvider_0 = null;
@@ -87,11 +57,6 @@ public class MaterialThicknessDataProvider
 		DataView defaultView = MaterialDataProvider.MaterialDataSet.MaterialThickness.DefaultView;
 		defaultView.RowFilter = $"MaterialId={int_2} AND MaterialTypeId={int_3} ";
 		return defaultView;
-	}
-
-	public static void ResetDataView()
-	{
-		MaterialDataProvider.MaterialDataSet.MaterialThickness.DefaultView.RowFilter = string.Empty;
 	}
 
 	public DataView GetMaterialThicknesses(int int_2)
@@ -119,35 +84,6 @@ public class MaterialThicknessDataProvider
 		DataView defaultView = MaterialDataProvider.MaterialDataSet.MaterialThickness.DefaultView;
 		defaultView.RowFilter = $"MaterialThicknessId={int_2}";
 		return defaultView;
-	}
-
-	public MaterialDataSet.MaterialThicknessRow GetMaterialThicknessesRow(int int_2, int int_3)
-	{
-		if (int_2 >= 0 && int_3 >= 0)
-		{
-			string filterExpression = $"MaterialId={int_2} AND MaterialTypeId={int_3} ";
-			DataRow[] array = MaterialDataProvider.MaterialDataSet.MaterialThickness.Select(filterExpression);
-			if (array.Length > 0)
-			{
-				return array[0] as MaterialDataSet.MaterialThicknessRow;
-			}
-			MaterialDataSet.MaterialThicknessRow materialThicknessRow = MaterialDataProvider.MaterialDataSet.MaterialThickness.NewMaterialThicknessRow();
-			materialThicknessRow.Thickness = 0.0;
-			materialThicknessRow.MaterialId = -1L;
-			materialThicknessRow.MaterialThicknessId = -1L;
-			materialThicknessRow.MaterialTypeId = -1L;
-			materialThicknessRow.Offset = 0.0;
-			materialThicknessRow.TorchCuttingHeight = 0.0;
-			materialThicknessRow.TorchPiercingHeight = 0.0;
-			materialThicknessRow.MicrojointThickness = 0.0;
-			return materialThicknessRow;
-		}
-		return null;
-	}
-
-	public DataView GetMaterialThicknessesAll()
-	{
-		return MaterialDataProvider.MaterialDataSet.MaterialThickness.DefaultView;
 	}
 
 	public Dictionary<int, double> GetMaterialThicknessValues(int int_2, int int_3)
@@ -252,49 +188,5 @@ public class MaterialThicknessDataProvider
 			return null;
 		}
 		return MaterialDataProvider.MaterialDataSet.MaterialThickness.Single((MaterialDataSet.MaterialThicknessRow materialThicknessRow_0) => materialThicknessRow_0.MaterialThicknessId == int_2);
-	}
-
-	public static int UpdateData()
-	{
-		if (materialThicknessDataProvider_0 != null)
-		{
-			return MaterialDataProvider.Save(MaterialDataProvider.MaterialDataSet.MaterialThickness);
-		}
-		return 0;
-	}
-
-	public static DataView GetNewRows()
-	{
-		if (!smethod_1())
-		{
-			return null;
-		}
-		return new DataView(MaterialDataProvider.MaterialDataSet.MaterialThickness, "MaterialThicknessId < 0", null, DataViewRowState.CurrentRows);
-	}
-
-	public static int GetLastMaterialThicknessId()
-	{
-		return new MaterialThickness().GetLastMaterialThicknessId();
-	}
-
-	public static void Refersh()
-	{
-		MaterialDataProvider.ResetDataSet();
-		GetMaterialThicknessDataProvider();
-	}
-
-	private static DataTable smethod_0()
-	{
-		return MaterialDataProvider.MaterialDataSet.MaterialThickness.GetChanges();
-	}
-
-	private static bool smethod_1()
-	{
-		DataTable dataTable = smethod_0();
-		if (dataTable != null && dataTable.Rows.Count > 0)
-		{
-			return true;
-		}
-		return false;
 	}
 }

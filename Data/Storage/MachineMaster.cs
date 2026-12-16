@@ -17,8 +17,6 @@ public class MachineMaster
 
     public DataSet FetchByMachineID(int id) => CatalogRows.Select(Table, $"MachineId = {id}");
     public DataSet LoadAllRecords() => CatalogRows.Select(Table, sort: SortBy);
-    public DataTable GetUpdateMachines(long afterId) => CatalogRows.SelectTable(Table, $"MachineId > {afterId}");
-    public long GetLastMachineId() => MaterialCatalogStore.LastId(Table);
 
     private DataTable Table => CatalogRows.Table(TableName);
 }

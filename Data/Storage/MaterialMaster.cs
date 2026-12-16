@@ -29,8 +29,6 @@ public class MaterialMaster
     public bool CanMaterialBeDeleted(int id) =>
         CatalogRows.Table("MaterialType").Select($"MaterialId = {id}").Length == 0 &&
         CatalogRows.Table("MaterialThickness").Select($"MaterialId = {id}").Length == 0;
-    public long GetLastMaterialId() => MaterialCatalogStore.LastId(Table);
-    public DataTable GetUpdateMaterials(long afterId) => CatalogRows.SelectTable(Table, $"MaterialId > {afterId}");
 
     private void SetMaterial(DataRow row)
     {

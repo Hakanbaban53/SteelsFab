@@ -59,7 +59,6 @@ public class MaterialThickness
         (float)(CatalogRows.Find(Table, id)?.Field<double?>("Offset") ?? 0);
     public float GetOffSetValueByThicknessIdAndTypeId(int typeId, int id) => RelatedValue(typeId, id, "Offset");
     public float GetMicroJointThicknessValueByThicknessIdAndTypeId(int typeId, int id) => RelatedValue(typeId, id, "MicrojointThickness");
-    public int GetLastMaterialThicknessId() => checked((int)MaterialCatalogStore.LastId(Table));
 
     public DataSet GetMachineDetailsByMaterialThicknessId(int id)
     {

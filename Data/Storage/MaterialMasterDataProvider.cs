@@ -1,10 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using SteelsCAM.Data.Model;
-using CommonHelpers;
 
 namespace SteelsCAM.Data.Providers;
 
@@ -38,28 +36,6 @@ public class MaterialMasterDataProvider
 		}
 	}
 
-	private void method_1(object object_0, MaterialDataSet.MaterialMasterRowChangeEvent materialMasterRowChangeEvent_0)
-	{
-		MaterialDataProvider.Save(MaterialDataProvider.MaterialDataSet.MaterialMaster);
-	}
-
-	public static void Update()
-	{
-		if (materialMasterDataProvider_0 != null)
-		{
-			MaterialDataProvider.Save(MaterialDataProvider.MaterialDataSet.MaterialMaster);
-		}
-	}
-
-	public static int UpdateData()
-	{
-		if (materialMasterDataProvider_0 != null)
-		{
-			return MaterialDataProvider.Save(MaterialDataProvider.MaterialDataSet.MaterialMaster);
-		}
-		return 0;
-	}
-
 	public static void Flush()
 	{
 		materialMasterDataProvider_0 = null;
@@ -74,11 +50,6 @@ public class MaterialMasterDataProvider
 		return defaultView;
 	}
 
-	public static void ResetDataView()
-	{
-		MaterialDataProvider.MaterialDataSet.MaterialMaster.DefaultView.RowFilter = string.Empty;
-	}
-
 	public double GetMaterialDensityMm(int int_1)
 	{
 		return MaterialDataProvider.ReadMaterialDensity(false, int_1);
@@ -87,16 +58,6 @@ public class MaterialMasterDataProvider
 	public double GetMaterialDensityInch(int int_1)
 	{
 		return MaterialDataProvider.ReadMaterialDensity(true, int_1);
-	}
-
-	public double GetMaterialDensity(int int_1)
-	{
-		DataRow[] array = MaterialDataProvider.MaterialDataSet.MaterialMaster.Select("MaterialId =" + int_1);
-		if (array.Count() == 0)
-		{
-			return 0.0;
-		}
-		return (array[0] as MaterialDataSet.MaterialMasterRow).MaterialDensity;
 	}
 
 	public string GetMaterialName(int int_1)
@@ -158,84 +119,5 @@ public class MaterialMasterDataProvider
 	{
 		string materialName = GetMaterialName(int_1);
 		return materialName.StartsWith("laser", StringComparison.InvariantCultureIgnoreCase);
-	}
-
-	public static DataView GetNewMaterials(long long_0 = 0L)
-	{
-		DataView defaultView = MaterialDataProvider.MaterialDataSet.MaterialMaster.DefaultView;
-		if (long_0 == 0L)
-		{
-			defaultView.RowFilter = $"MaterialId<={-1}";
-			defaultView.AllowNew = true;
-			defaultView.AllowEdit = true;
-		}
-		else
-		{
-			defaultView.RowFilter = $"MaterialId<={-1} and MachineId = {long_0}";
-			defaultView.AllowNew = true;
-			defaultView.AllowEdit = true;
-		}
-		return defaultView;
-	}
-
-	private static DataTable smethod_0()
-	{
-		return MaterialDataProvider.MaterialDataSet.MaterialMaster.GetChanges();
-	}
-
-	private static bool smethod_1()
-	{
-		DataTable dataTable = smethod_0();
-		if (dataTable != null && dataTable.Rows.Count > 0)
-		{
-			return true;
-		}
-		return false;
-	}
-
-	public static DataView GetNewRows()
-	{
-		if (!smethod_1())
-		{
-			return null;
-		}
-		return new DataView(MaterialDataProvider.MaterialDataSet.MaterialMaster, "MaterialId < 0", null, DataViewRowState.CurrentRows);
-	}
-
-	public static void Refersh()
-	{
-		MaterialDataProvider.ResetDataSet();
-		GetMaterialMasterDataProvider();
-	}
-
-	public static long GetLastMaterialId()
-	{
-		return new MaterialMaster().GetLastMaterialId();
-	}
-
-	[SuppressMessage("Design", "CA1031:Do not catch general exception types",
-		Justification = "The legacy update API logs failures and signals them to its caller by returning null.")]
-	public static DataRowCollection GetUpdatedMaterials(long long_0, ref List<PairItem> list_0)
-	{
-		try
-		{
-			DataTable updateMaterials = new MaterialMaster().GetUpdateMaterials(long_0);
-			if (updateMaterials.Rows.Count > 0)
-			{
-				for (int i = 0; i < updateMaterials.Rows.Count; i++)
-				{
-					PairItem pairItem = list_0[i];
-					DataRow dataRow = updateMaterials.Rows[i];
-					long newValue = Convert.ToInt64(dataRow["MaterialId"]);
-					pairItem.NewValue = newValue;
-				}
-			}
-			return updateMaterials.Rows;
-		}
-		catch (Exception exception_)
-		{
-			ExceptionHelper.LogError(exception_);
-		}
-		return null;
 	}
 }

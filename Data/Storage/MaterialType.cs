@@ -31,8 +31,6 @@ public class MaterialType
         Convert.ToString(CatalogRows.Find(Table, id)?["MaterialTypeName"]);
     public bool CanMaterialTypeBeDeleted(int id) =>
         CatalogRows.Table("MaterialThickness").Select($"MaterialTypeId = {id}").Length == 0;
-    public long GetLastMaterialTypeId() => MaterialCatalogStore.LastId(Table);
-    public DataTable GetUpdateMaterialTypes(long afterId) => CatalogRows.SelectTable(Table, $"MaterialTypeId > {afterId}");
 
     private void SetType(DataRow row)
     {
