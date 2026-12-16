@@ -92,15 +92,4 @@ public class MaterialLeadSettingsDataProvider
 		}
 	}
 
-	public bool HasMaterialLeadSetting(int int_1)
-	{
-		if (int_1 < 0)
-		{
-			return false;
-		}
-		int_0 = int_1;
-		string filterExpression = $"MaterialThicknessId={int_1}";
-		DataRow[] array = MaterialDataProvider.MaterialDataSet.MaterialLeadSettings.Select(filterExpression);
-		return array.Length > 0;
-	}
 }

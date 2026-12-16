@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Linq;
 using SteelsCAM.Data.Model;
 using SteelsCAM.Data.Storage;
 
@@ -20,16 +19,6 @@ public sealed class MaterialCatalog : IDisposable
     }
 
     public IEnumerable<MaterialDataSet.MachineMasterRow> Machines => data.MachineMaster;
-
-    public IEnumerable<MaterialDataSet.MaterialMasterRow> Materials(long machineId) =>
-        data.MaterialMaster.Where(row => row.Field<long?>("MachineId") == machineId);
-
-    public IEnumerable<MaterialDataSet.MaterialTypeRow> Types(long materialId) =>
-        data.MaterialType.Where(row => row.Field<long?>("MaterialId") == materialId);
-
-    public IEnumerable<MaterialDataSet.MaterialThicknessRow> Thicknesses(long materialId, long typeId) =>
-        data.MaterialThickness.Where(row => row.Field<long?>("MaterialId") == materialId &&
-            row.Field<long?>("MaterialTypeId") == typeId);
 
     public MaterialDataSet.MaterialThicknessRow GetThickness(long id) => data.MaterialThickness.FindByMaterialThicknessId(id);
 

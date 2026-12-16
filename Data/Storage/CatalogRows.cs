@@ -1,4 +1,3 @@
-using System;
 using System.Data;
 using SteelsCAM.Data.Providers;
 
@@ -27,47 +26,5 @@ internal static class CatalogRows
     {
         var row = source.Rows.Find(id);
         return row?.RowState == DataRowState.Deleted ? null : row;
-    }
-
-    public static string Put(DataTable table, int? id, Action<DataRow> apply)
-    {
-        DataRow row = id.HasValue ? Find(table, id.Value) : table.NewRow();
-        if (row == null) return "FAILURE";
-        if (id < 0) return "FAILURE";
-        apply(row);
-        if (!id.HasValue)
-        {
-            table.Rows.Add(row);
-        }
-        try
-        {
-            MaterialDataProvider.Save(row);
-            return "SUCCESS";
-        }
-        catch
-        {
-            row.RejectChanges();
-            throw;
-        }
-    }
-
-    public static string Delete(DataTable table, int id)
-    {
-        var row = Find(table, id);
-        if (row == null) return "FAILURE";
-        row.Delete();
-        if (id >= 0)
-        {
-            try
-            {
-                MaterialDataProvider.Save(row);
-            }
-            catch
-            {
-                row.RejectChanges();
-                throw;
-            }
-        }
-        return "SUCCESS";
     }
 }

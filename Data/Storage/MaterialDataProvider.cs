@@ -63,8 +63,6 @@ public class MaterialDataProvider
         return changed.Length;
     }
 
-    internal static void Save(DataRow row) => StoreFor(row.Table.DataSet).Save(new[] { row });
-
     public static IReadOnlyDictionary<string, double> ReadPackagedLeadSettings(DataRow row, long thicknessId)
     {
         using var catalog = StoreFor(row.Table.DataSet).ReadPackagedCatalog();

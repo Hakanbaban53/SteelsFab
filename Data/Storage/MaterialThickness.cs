@@ -1,6 +1,5 @@
 using System;
 using System.Data;
-using System.Linq;
 using SteelsCAM.Data.Storage;
 
 namespace SteelsCAM.Data;
@@ -20,39 +19,8 @@ public class MaterialThickness
     public float Offset { get; set; }
     public int CuttingSpeed { get; set; }
 
-    public bool IsThicknessUnique(float thickness, int materialId, int typeId) =>
-        !Table.Select($"MaterialId = {materialId} AND MaterialTypeId = {typeId}")
-            .Any(row => row.Field<double?>("Thickness") == (double)thickness);
-
-    public string Add() => CatalogRows.Put(Table, null, row =>
-    {
-        row["MaterialId"] = MaterialId;
-        row["MaterialTypeId"] = MaterialTypeId;
-        SetCutParameters(row);
-    });
-
-    public string Update(int id) => CatalogRows.Put(Table, id, SetCutParameters);
-    public string Delete(int id) => CatalogRows.Delete(Table, id);
     public DataSet FetchByMaterialThicknessID(int id) => CatalogRows.Select(Table, $"MaterialThicknessId = {id}");
-    public DataSet FetchByMaterialID(int id) => CatalogRows.Select(Table, $"MaterialId = {id}", SortBy);
     public DataSet FetchByMaterialTypeID(int id) => CatalogRows.Select(Table, $"MaterialTypeId = {id}", SortBy);
-    public DataSet LoadAllRecords() => CatalogRows.Select(Table, sort: SortBy);
-
-    public DataSet FetchAppendedThicknessOffsetByMaterialId(int id)
-    {
-        using var source = FetchByMaterialID(id);
-        var table = new DataTable("Table");
-        table.Columns.Add("MaterialThicknessId", typeof(long));
-        table.Columns.Add("ThicknessOffset", typeof(string));
-        foreach (DataRow row in source.Tables[0].Rows)
-        {
-            table.Rows.Add(row["MaterialThicknessId"], $"{row["Thickness"]},{row["Offset"]}");
-        }
-        var output = new DataSet();
-        output.Tables.Add(table);
-        return output;
-    }
-
     public string FetchThicknessByMaterialThicknessID(int id) =>
         Convert.ToString(CatalogRows.Find(Table, id)?["Thickness"]);
     public float GetOffSetValueforSelectedThicknessId(int id) =>
@@ -78,13 +46,6 @@ public class MaterialThickness
     {
         var row = CatalogRows.Find(Table, id);
         return row?.Field<long?>("MaterialTypeId") == typeId ? (float)(row.Field<double?>(column) ?? 0) : 0;
-    }
-
-    private void SetCutParameters(DataRow row)
-    {
-        row["Thickness"] = Thickness;
-        row["Offset"] = Offset;
-        row["CuttingSpeed"] = CuttingSpeed;
     }
 
     private DataTable Table => CatalogRows.Table(TableName);

@@ -14,7 +14,5 @@ public class MachineMaster
     public bool IsEnable { get; set; }
 
     public DataSet FetchByMachineID(int id) => CatalogRows.Select(Table, $"MachineId = {id}");
-    public DataSet LoadAllRecords() => CatalogRows.Select(Table, sort: SortBy);
-
     private DataTable Table => CatalogRows.Table(TableName);
 }
