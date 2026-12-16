@@ -40,4 +40,4 @@ git diff --check
 
 ## Cross-platform CI
 
-The GitHub Actions workflow uses the SDK from `global.json`. The Windows, Linux, and macOS runners build the full solution and run the existing test suite. Run source builds unless the task explicitly requests release packaging.
+The GitHub Actions workflow uses the SDK from `global.json`. The Windows, Linux, and macOS runners build the full solution, run the existing test suite, and verify that Avalonia opens a DXF with an isolated profile. The Linux startup check uses Xvfb. Run source builds unless the task explicitly requests release packaging.

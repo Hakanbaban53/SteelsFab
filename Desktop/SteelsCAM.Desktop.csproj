@@ -31,8 +31,8 @@
     <ProjectReference Include="..\Simulator\SteelsCAM.Simulator.csproj" ReferenceOutputAssembly="false" Private="false" OutputItemType="SimulatorExe" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
     <AvaloniaResource Include="../Assets/Branding/startup-splash.jpg" Link="Assets/startup-splash.jpg" />
     <AvaloniaResource Include="../Assets/Appearance/Controls.axaml" Link="Appearance/Controls.axaml" />
     <AvaloniaResource Include="../Assets/Icons/Product/app.ico;../Assets/Icons/Product/logo-128.png;../Assets/Icons/Interface/commoncut-strategy1.jpg;../Assets/Icons/Interface/commoncut-strategy2.jpg" Link="Assets/%(Filename)%(Extension)" />

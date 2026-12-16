@@ -1682,6 +1682,9 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		startupFilePath = string_1;
 	}
 
+	internal bool HasOpenedDrawing(string path) => IsVisible && cadCanvas.FileName == path
+		&& cadCanvas.DataModel.ActiveDrawingObjects.Count > 0;
+
 	private void MainWindow1_Loaded(object sender, Avalonia.Interactivity.RoutedEventArgs e)
 	{
 		Configuration configuration = Configuration.GetConfiguration();
@@ -7931,13 +7934,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	private void method_231(object sender, RoutedEventArgs e)
 	{
-		try
-		{
-			Process process = new Process();
-			process.StartInfo.FileName = "Calc.exe";
-			process.Start();
-		}
-		catch
+		if (!TryOpenCalculator())
 		{
 			DialogHelper.ShowMessage(null, CommonFunction.GetUIMessage("CALCULATOR_NOT_FOUND"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
@@ -7945,6 +7942,32 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		{
 			cadCanvas.EnableMouseMove();
 		}
+	}
+
+	private static bool TryOpenCalculator()
+	{
+		string[] commands = OperatingSystem.IsWindows() ? ["calc.exe"]
+			: OperatingSystem.IsMacOS() ? ["/usr/bin/open"] : ["gnome-calculator", "kcalc", "galculator", "mate-calc", "xcalc"];
+		foreach (string command in commands)
+		{
+			var startInfo = new ProcessStartInfo(command);
+			if (OperatingSystem.IsMacOS())
+			{
+				startInfo.ArgumentList.Add("-a");
+				startInfo.ArgumentList.Add("Calculator");
+			}
+			try
+			{
+				using var process = Process.Start(startInfo);
+				if (process != null)
+					return true;
+			}
+			catch (Win32Exception)
+			{
+				// Try the next installed calculator.
+			}
+		}
+		return false;
 	}
 
 	private void method_232(object sender, RoutedEventArgs e)

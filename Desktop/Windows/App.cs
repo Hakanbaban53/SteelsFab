@@ -75,7 +75,10 @@ public sealed class App : Application
 			instanceMutex = new Mutex(initiallyOwned: false, ApplicationExtensions.GetInstanceBaseDirectoryNameOnly());
 
 			string path = desktop.Args?.FirstOrDefault();
-			if (Uri.TryCreate(Environment.GetEnvironmentVariable("ClickOnce_ActivationUri"), UriKind.Absolute, out Uri activationUri))
+			bool verifyStartup = desktop.Args is ["--verify-startup", _];
+			if (verifyStartup)
+				path = Path.GetFullPath(desktop.Args[1]);
+			else if (Uri.TryCreate(Environment.GetEnvironmentVariable("ClickOnce_ActivationUri"), UriKind.Absolute, out Uri activationUri))
 				path = activationUri.LocalPath;
 
 			var window = new MainWindowV5(path);
@@ -83,6 +86,16 @@ public sealed class App : Application
 			desktop.MainWindow = window;
 			desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
 			window.Show();
+			if (verifyStartup)
+			{
+				Dispatcher.UIThread.Post(() => window.RequestAnimationFrame(_ =>
+				{
+					bool opened = window.HasOpenedDrawing(path);
+					if (!opened)
+						Console.Error.WriteLine($"The desktop did not load the startup drawing '{path}'.");
+					desktop.Shutdown(opened ? 0 : 1);
+				}), DispatcherPriority.ApplicationIdle);
+			}
 		}
 		catch (Exception exception)
 		{

@@ -17,11 +17,11 @@ public static class CommonFunction
 	public static readonly string ApplicationPath = Path.GetDirectoryName(Assembly.GetEntryAssembly()?.Location)
 		?? AppDomain.CurrentDomain.BaseDirectory;
 
-	public static readonly string DefaultDXFOutputDirectory = Path.Combine(ApplicationPath, "Temp\\DXF");
+	public static readonly string DefaultDXFOutputDirectory = Path.Combine(ApplicationPath, "Temp", "DXF");
 
-	public static readonly string DefaultGCodeOutputDirectory = Path.Combine(ApplicationPath, "Temp\\GCode");
+	public static readonly string DefaultGCodeOutputDirectory = Path.Combine(ApplicationPath, "Temp", "GCode");
 
-	public static readonly string DefaultESSIOutputDirectory = Path.Combine(ApplicationPath, "Temp\\ESSI");
+	public static readonly string DefaultESSIOutputDirectory = Path.Combine(ApplicationPath, "Temp", "ESSI");
 
 	private static readonly ResourceManager resourceManager_0 = CustomResourceManager.CResourceManager();
 

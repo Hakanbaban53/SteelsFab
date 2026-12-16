@@ -6,7 +6,6 @@ using System.IO;
 using System.Linq;
 using System.Resources;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using System.Threading;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Directx2D;
@@ -2036,10 +2035,6 @@ public abstract class WPFCommonCanvas : ICanvas
 		polyLineParameter.Points = points;
 		return true;
 	}
-
-	[DllImport("user32.dll")]
-	[return: MarshalAs(UnmanagedType.Bool)]
-	private static extern bool SetCursorPos(int int_0, int int_1);
 
 	private void method_14()
 	{

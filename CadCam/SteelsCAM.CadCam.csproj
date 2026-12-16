@@ -12,9 +12,9 @@
     <RootNamespace />
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="12.2.1" />
-    <PackageReference Include="Avalonia.Skia" Version="12.2.1" />
-    <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.2.1" />
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Skia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.2.2" />
     <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
     <AvaloniaResource Include="../Assets/Icons/Vector/detecterror.svg;../Assets/Icons/Vector/help.svg;../Assets/Icons/Vector/about.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Vector/new.svg;../Assets/Icons/Vector/new-job.svg;../Assets/Icons/Vector/save.svg;../Assets/Icons/Vector/saveas.svg;../Assets/Icons/Vector/printer.svg;../Assets/Icons/Vector/select-shape.svg;../Assets/Icons/Vector/copy-as-array.svg;../Assets/Icons/Vector/dimensions.svg;../Assets/Icons/Vector/linear-dimension.svg;../Assets/Icons/Vector/h-dimension.svg" Link="CommandIcons/%(Filename)%(Extension)" />
