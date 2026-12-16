@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using System.Security;
 using Microsoft.Win32;
 
@@ -9,6 +10,9 @@ public class DotnetVersionHelper
 {
 	public static List<string> GetVersion()
 	{
+		if (!OperatingSystem.IsWindows())
+			return [RuntimeInformation.FrameworkDescription];
+
 		List<string> list = new List<string>();
 		try
 		{

@@ -1,9 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <AssemblyName>SteelsCAM.Printing</AssemblyName>
-    <UseWPF>True</UseWPF>
-    <TargetFramework>net11.0-windows</TargetFramework>
+    <TargetFrameworks>net11.0</TargetFrameworks>
+    <TargetFrameworks Condition="'$(BuildWindowsDesktopTargets)' == 'true'">net11.0-windows;net11.0</TargetFrameworks>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
+    <UseWPF>True</UseWPF>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
+    <Compile Remove="Utils/PrintUtility.Cups.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <Compile Remove="Utils/PrintUtility.Windows.cs" />
+  </ItemGroup>
   <PropertyGroup>
     <LangVersion>12.0</LangVersion>
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>

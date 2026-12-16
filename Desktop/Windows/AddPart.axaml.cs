@@ -1517,7 +1517,6 @@ public partial class AddPart : Window
 			List<CAMShapeTool> list = new List<CAMShapeTool>();
 			Dictionary<string, int> dictionary = new Dictionary<string, int>();
 			List<NestingShape> list2 = new List<NestingShape>();
-			RegistryUtil.GetPathRegistry();
 			List<NestingShape> lastNestingShapes = CurrentConfiguration.LastNestingShapes;
 			if (lastNestingShapes != null && lastNestingShapes.Count > 0)
 			{

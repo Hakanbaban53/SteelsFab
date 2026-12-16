@@ -1,3 +1,4 @@
+using System;
 using System.Reflection;
 using SteelsCAM.Branding;
 
@@ -21,7 +22,7 @@ public static class ProductIdentity
 
     public static string ProfileName { get; } = ProductBuildMetadata.Get("ApplicationProfileName");
 
-    public static string SimulatorExecutable => ExecutableName + "Simulator.exe";
+    public static string SimulatorExecutable => ExecutableName + (OperatingSystem.IsWindows() ? "Simulator.exe" : "Simulator");
 
 
     public static string DisplayVersion => $"{Name} {Version}";

@@ -59,7 +59,7 @@ public abstract class IBevel
 
 	public abstract BevelType Type { get; }
 
-#if WINDOWS
+#if FULL_CADCAM
 	public abstract double GetKerf(BevelCuttingType bevelCuttingType, double cuttingOffset, double cuttingAmperage, double workDistance, Configuration config, out double cuttingSpeed);
 
 	public abstract double GetKerf(BevelCuttingType bevelCuttingType, double cuttingOffset, double cuttingAmperage, double workDistance, Configuration config, out double cuttingSpeed, out double calculatedOffset);

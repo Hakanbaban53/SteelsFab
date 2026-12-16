@@ -14,7 +14,7 @@ public class RotatedCommonCut : CommonCutType
 	[ProtoMember(2)]
 	public UnitPoint RefPoint { get; set; }
 
-#if WINDOWS
+#if FULL_CADCAM
 	public override void Move(UnitPoint movementOffset)
 	{
 		RefPoint += movementOffset;

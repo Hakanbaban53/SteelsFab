@@ -4,7 +4,7 @@ using System.Runtime.Serialization.Formatters.Binary;
 using System.Xml.Serialization;
 using ProtoBuf;
 
-// Preserve the legacy import fallback while the Windows application changes runtime.
+// Keep the binary fallback for drawings saved before the protobuf format was introduced.
 #pragma warning disable SYSLIB0011
 
 namespace SteelsCAM.CadCam;
@@ -31,7 +31,7 @@ public static class SerializationHelper
 	{
 		try
 		{
-			BinaryFormatter binaryFormatter = new BinaryFormatter();
+			var binaryFormatter = new BinaryFormatter { Binder = LegacyDrawingBinder.Instance };
 			using FileStream fileStream = File.OpenRead(string_0);
 			fileStream.Seek(0L, SeekOrigin.Begin);
 			return (T)binaryFormatter.Deserialize(fileStream);
@@ -79,13 +79,13 @@ public static class SerializationHelper
 				catch (Exception)
 				{
 					fileStream.Seek(0L, SeekOrigin.Begin);
-					result = (T)new BinaryFormatter().Deserialize(fileStream);
+					result = (T)new BinaryFormatter { Binder = LegacyDrawingBinder.Instance }.Deserialize(fileStream);
 				}
 			}
 			else
 			{
 				fileStream.Seek(0L, SeekOrigin.Begin);
-				result = (T)new BinaryFormatter().Deserialize(fileStream);
+				result = (T)new BinaryFormatter { Binder = LegacyDrawingBinder.Instance }.Deserialize(fileStream);
 			}
 			fileStream.Close();
 			return result;

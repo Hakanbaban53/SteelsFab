@@ -1,13 +1,12 @@
 using System;
-using System.Drawing.Printing;
 using System.Globalization;
-using System.Printing;
 using System.Windows.Input;
 using Avalonia;
 using Avalonia.Media;
 using Prism.Commands;
 using SteelsCAM.Printing.Paginators;
 using SteelsCAM.Printing.Views;
+using SteelsCAM.Printing.Utils;
 
 namespace SteelsCAM.Printing.ViewModels;
 
@@ -50,7 +49,7 @@ public sealed class PrintControlViewModel : APrintControlViewModel
 		}
 
 		Size printSize = GetPrintSize(CurrentPaper, PageOrientation);
-		Thickness margin = GetPrinterMargins(printSize);
+		Thickness margin = PrinterMargins;
 		var bounds = DrawingBounds;
 		double scale = _scale;
 		if (_fitToPaper)
@@ -75,37 +74,10 @@ public sealed class PrintControlViewModel : APrintControlViewModel
 		}
 	}
 
-	private Thickness GetPrinterMargins(Size paper)
-	{
-		try
-		{
-			PageImageableArea area = CurrentPrinter?.GetPrintCapabilities(CurrentPrinter.UserPrintTicket).PageImageableArea;
-			if (area != null)
-			{
-				double left = Math.Max(0.0, area.OriginWidth);
-				double top = Math.Max(0.0, area.OriginHeight);
-				double right = Math.Max(0.0, paper.Width - left - area.ExtentWidth);
-				double bottom = Math.Max(0.0, paper.Height - top - area.ExtentHeight);
-				if (left + right < paper.Width && top + bottom < paper.Height)
-				{
-					return new Thickness(left, top, right, bottom);
-				}
-			}
-		}
-		catch (PrintSystemException)
-		{
-		}
-		return default;
-	}
-
-	public static Size GetPrintSize(PaperSize paper, PageOrientation orientation)
-	{
-		const double dipsPerHundredthOfInch = 96.0 / 100.0;
-		double width = paper.Width * dipsPerHundredthOfInch;
-		double height = paper.Height * dipsPerHundredthOfInch;
-		return orientation is PageOrientation.Landscape or PageOrientation.ReverseLandscape
-			? new Size(height, width) : new Size(width, height);
-	}
+	public static Size GetPrintSize(PrintPaper paper, PageOrientation orientation) =>
+		orientation == PageOrientation.Landscape
+			? new Size(paper.PortraitSize.Height, paper.PortraitSize.Width)
+			: paper.PortraitSize;
 
 	private async void ExecuteFitToScaleRatio()
 	{

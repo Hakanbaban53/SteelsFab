@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing.Printing;
 using System.Linq;
-using System.Printing;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using Avalonia;
@@ -21,10 +19,10 @@ namespace SteelsCAM.Printing.ViewModels;
 public abstract class APrintControlViewModel : BindableBase
 {
 	private Window _previewWindow;
-	private IReadOnlyList<PrintQueue> _printers;
-	private PrintQueue _currentPrinter;
-	private IList<PaperSize> _paperSizes;
-	private PaperSize _currentPaper;
+	private IReadOnlyList<PrintDestination> _printers;
+	private PrintDestination _currentPrinter;
+	private IReadOnlyList<PrintPaper> _paperSizes;
+	private PrintPaper _currentPaper;
 	private PageOrientation _pageOrientation = PageOrientation.Portrait;
 	private bool _isMarkPageNumbers = true;
 	private bool _hasPrinterError;
@@ -34,16 +32,17 @@ public abstract class APrintControlViewModel : BindableBase
 	private int _pageCount;
 	private VisualPaginator _printLayout;
 	private Drawing _printDrawing;
+	protected Thickness PrinterMargins { get; private set; }
 	protected PrintControlView PrintControlView { get; }
 	private readonly PrintUtility _printUtility = new();
 
-	public IReadOnlyList<PrintQueue> Printers
+	public IReadOnlyList<PrintDestination> Printers
 	{
 		get => _printers;
 		private set => SetProperty(ref _printers, value);
 	}
 
-	public PrintQueue CurrentPrinter
+	public PrintDestination CurrentPrinter
 	{
 		get => _currentPrinter;
 		private set
@@ -53,13 +52,13 @@ public abstract class APrintControlViewModel : BindableBase
 		}
 	}
 
-	public IList<PaperSize> PaperSizes
+	public IReadOnlyList<PrintPaper> PaperSizes
 	{
 		get => _paperSizes;
 		private set => SetProperty(ref _paperSizes, value);
 	}
 
-	public PaperSize CurrentPaper
+	public PrintPaper CurrentPaper
 	{
 		get => _currentPaper;
 		private set => SetProperty(ref _currentPaper, value);
@@ -156,16 +155,26 @@ public abstract class APrintControlViewModel : BindableBase
 			WindowStartupLocation = WindowStartupLocation.CenterOwner,
 			ShowInTaskbar = false
 		};
-		_previewWindow.Opened += async (_, _) => await UpdatePreviewAsync(InitializeProperties);
+		_previewWindow.Opened += async (_, _) => await UpdatePreviewAsync(InitializePropertiesAsync);
 		_previewWindow.Closing += (_, e) => e.Cancel = IsBusy;
-		_previewWindow.Closed += (_, _) => ClearPagePreviews();
+		_previewWindow.Closed += (_, _) =>
+		{
+			ClearPagePreviews();
+			_printUtility.Close();
+		};
 		return _previewWindow;
 	}
 
 	protected abstract void ResetScale();
 	protected abstract void ReloadPreview();
 
-	protected async Task UpdatePreviewAsync(Action update = null)
+	protected Task UpdatePreviewAsync(Action update = null) => UpdatePreviewAsync(() =>
+	{
+		update?.Invoke();
+		return Task.CompletedTask;
+	});
+
+	private async Task UpdatePreviewAsync(Func<Task> update)
 	{
 		if (IsBusy)
 			return;
@@ -174,7 +183,7 @@ public abstract class APrintControlViewModel : BindableBase
 		try
 		{
 			await Dispatcher.Yield(DispatcherPriority.Background);
-			update?.Invoke();
+			await update();
 			ReloadPreview();
 		}
 		finally
@@ -183,38 +192,31 @@ public abstract class APrintControlViewModel : BindableBase
 		}
 	}
 
-	private void InitializeProperties()
+	private async Task InitializePropertiesAsync()
 	{
 		ResetScale();
 		try
 		{
-			var printers = _printUtility.GetPrinters().ToList();
-			PrintQueue defaultPrinter = _printUtility.GetDefaultPrintQueue(string.Empty);
-			if (defaultPrinter != null && printers.All(printer => printer.FullName != defaultPrinter.FullName))
-				printers.Add(defaultPrinter);
-
-			Printers = printers;
-			PrintQueue printer = printers.FirstOrDefault(queue => queue.FullName == defaultPrinter?.FullName)
-				?? printers.FirstOrDefault();
+			Printers = await _printUtility.GetPrintersAsync();
+			var printer = Printers.FirstOrDefault(item => item.IsDefault) ?? Printers.FirstOrDefault();
 			if (printer != null)
 			{
-				var ticket = _printUtility.GetUserPrintTicket(printer.FullName) ?? printer.UserPrintTicket;
-				SetPrinterProperties(printer, ticket);
+				SetPrinterProperties(printer, await _printUtility.GetSettingsAsync(printer));
 				HasPrinterError = false;
 				return;
 			}
 		}
 		catch (Exception)
 		{
-			// The preview is still available when a printer or its saved settings cannot be opened.
+			// Show the preview even when a system printer is unavailable.
 		}
 
 		HasPrinterError = true;
-		CurrentPaper ??= new PaperSize("A4", 827, 1169);
+		CurrentPaper ??= new PrintPaper(string.Empty, "A4", new Size(827 * .96, 1169 * .96));
 		PaperSizes ??= new[] { CurrentPaper };
 	}
 
-	internal async Task ApplyPrinterOptions(PrintQueue printer, PaperSize paper = null, PageOrientation? orientation = null)
+	internal async Task ApplyPrinterOptions(PrintDestination printer, PrintPaper paper = null, PageOrientation? orientation = null)
 	{
 		if (IsBusy || printer == null)
 			return;
@@ -223,29 +225,10 @@ public abstract class APrintControlViewModel : BindableBase
 		try
 		{
 			await Dispatcher.Yield(DispatcherPriority.Background);
-			bool printerChanged = printer.FullName != CurrentPrinter?.FullName;
-			var ticket = printerChanged
-				? _printUtility.GetUserPrintTicket(printer.FullName) ?? printer.UserPrintTicket
-				: printer.UserPrintTicket;
-			if (paper != null || orientation.HasValue)
-			{
-				var changes = new PrintTicket { PageOrientation = orientation };
-				if (paper != null)
-				{
-					var size = PrintControlViewModel.GetPrintSize(paper, PageOrientation.Portrait);
-					changes.PageMediaSize = printer.GetPrintCapabilities(ticket).PageMediaSizeCapability
-						.FirstOrDefault(media => media.Width.HasValue && media.Height.HasValue
-							&& Math.Abs(media.Width.Value - size.Width) < 1
-							&& Math.Abs(media.Height.Value - size.Height) < 1)
-						?? new PageMediaSize(size.Width, size.Height);
-				}
-				ticket = printer.MergeAndValidatePrintTicket(ticket, changes).ValidatedPrintTicket;
-			}
-
-			SetPrinterProperties(printer, ticket);
+			var settings = await _printUtility.GetSettingsAsync(printer, paper, orientation, save: true);
+			SetPrinterProperties(printer, settings);
 			HasPrinterError = false;
 			ReloadPreview();
-			_printUtility.SaveUserPrintTicket(printer);
 		}
 		catch (Exception)
 		{
@@ -257,35 +240,13 @@ public abstract class APrintControlViewModel : BindableBase
 		}
 	}
 
-	private void SetPrinterProperties(PrintQueue printer, PrintTicket ticket)
+	private void SetPrinterProperties(PrintDestination printer, PrintSettings settings)
 	{
-		var papers = _printUtility.GetPaperSizes(printer.FullName);
-		printer.UserPrintTicket = ticket;
+		PrinterMargins = settings.Margins;
 		CurrentPrinter = printer;
-		PaperSizes = papers;
-		SetCurrentPaper(ticket.PageMediaSize);
-		PageOrientation = ticket.PageOrientation is PageOrientation.Landscape or PageOrientation.ReverseLandscape
-			? PageOrientation.Landscape : PageOrientation.Portrait;
-	}
-
-	private void SetCurrentPaper(PageMediaSize media)
-	{
-		if (media?.Width is double width && media.Height is double height && width > 0 && height > 0)
-		{
-			int paperWidth = (int)Math.Round(width * 100.0 / 96.0);
-			int paperHeight = (int)Math.Round(height * 100.0 / 96.0);
-			PaperSize paper = PaperSizes.FirstOrDefault(p => p.Width == paperWidth && p.Height == paperHeight);
-			if (paper == null)
-			{
-				paper = new PaperSize(media.PageMediaSizeName?.ToString() ?? PrintControlView.PaperSizeLabel, paperWidth, paperHeight);
-				PaperSizes = PaperSizes.Concat(new[] { paper }).ToList();
-			}
-			CurrentPaper = paper;
-		}
-		else
-		{
-			CurrentPaper = PaperSizes.FirstOrDefault() ?? new PaperSize("A4", 827, 1169);
-		}
+		PaperSizes = settings.Papers;
+		CurrentPaper = settings.Paper;
+		PageOrientation = settings.Orientation;
 	}
 
 	private async void ExecutePrint()
@@ -293,17 +254,13 @@ public abstract class APrintControlViewModel : BindableBase
 		if (!CanPrint || _printLayout is not { PageCount: > 0 } layout)
 			return;
 
-		PrintQueue printer = CurrentPrinter;
+		PrintDestination printer = CurrentPrinter;
 		IsPrinting = true;
 		HasPrinterError = false;
 		try
 		{
 			await Dispatcher.Yield(DispatcherPriority.Background);
-			await PrintUtility.SubmitDocumentAsync(printer, layout, _printDrawing, PrintControlView.PreviewLabel);
-		}
-		catch (System.Printing.PrintingCanceledException)
-		{
-			// The driver can cancel the job when its file dialog is dismissed.
+			await _printUtility.SubmitDocumentAsync(printer, CurrentPaper, PageOrientation, layout, _printDrawing, PrintControlView.PreviewLabel);
 		}
 		catch (Exception)
 		{

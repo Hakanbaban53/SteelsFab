@@ -10,7 +10,7 @@ public class MirroredCommonCut : CommonCutType
 	[ProtoMember(1, AsReference = true)]
 	public LineTool RefLine { get; set; }
 
-#if WINDOWS
+#if FULL_CADCAM
 	public override void Move(UnitPoint movementOffset)
 	{
 		RefLine.Move(movementOffset);

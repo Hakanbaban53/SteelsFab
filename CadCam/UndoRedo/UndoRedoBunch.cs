@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam.UndoRedo;
 [ProtoContract]
 public class UndoRedoBunch : IUndoRedoBase
 {
-#if WINDOWS
+#if FULL_CADCAM
 	[CompilerGenerated]
 	private sealed class Class2208
 	{
@@ -85,7 +85,7 @@ public class UndoRedoBunch : IUndoRedoBase
 		}
 	}
 
-#if WINDOWS
+#if FULL_CADCAM
 	public bool DoUndo(ICanvas canvas)
 	{
 		_lstUndoRedoCommands.Reverse();
@@ -133,7 +133,7 @@ public class UndoRedoBunch : IUndoRedoBase
 		return _lstUndoRedoCommands.Where((IUndoRedoBase iundoRedoBase_0) => iundoRedoBase_0.GetType() == type_0).ToList();
 	}
 
-#if WINDOWS
+#if FULL_CADCAM
 	public List<IUndoRedoBase> GetMarkingCommands()
 	{
 		return _lstUndoRedoCommands.Where((IUndoRedoBase iundoRedoBase_0) => iundoRedoBase_0.GetType() == typeof(UndoRedoAddMarkingOption) || iundoRedoBase_0.GetType() == typeof(UndoRedoRemoveMarkingOption)).ToList();

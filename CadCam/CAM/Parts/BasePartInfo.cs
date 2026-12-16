@@ -219,7 +219,7 @@ public abstract class BasePartInfo : IComparer<IPartInfo>, INotifyPropertyChange
 		return x.Data.CompareTo(y.Data);
 	}
 
-#if WINDOWS
+#if FULL_CADCAM
 	public virtual object Clone()
 	{
 		BasePartInfo partInfo = (BasePartInfo)Activator.CreateInstance(GetType());

@@ -21,6 +21,8 @@ Steel's CAM is a desktop application for CAD drawing, CAM nesting and toolpaths,
 
 From the repository root on Windows, build the solution and run `dotnet run --project Desktop/SteelsCAM.Desktop.csproj -c Release --no-build`. Before a manual session, set `STEELSCAM_PROFILE_ROOT` to an absolute temporary directory.
 
+On Linux and macOS, build the desktop app with `dotnet build Desktop/SteelsCAM.Desktop.csproj -c Release -warnaserror -p:BuildFullPortableDesktop=true` and run it with `dotnet run --project Desktop/SteelsCAM.Desktop.csproj -c Release -p:BuildFullPortableDesktop=true --no-build`. Printing uses the system CUPS service on these platforms.
+
 ## Tests
 
 - Add or update regression tests for changes in geometry, validation, parsing, serialization, profile storage, or command state. Cover representative valid input and the failure or boundary case affected by the change.
@@ -39,4 +41,4 @@ git diff --check
 
 ## Cross-platform CI
 
-The GitHub Actions workflow uses the SDK from `global.json`. During migration, the Windows runner builds the full solution and all three runners build or consume the portable projects and run the existing test suite. Switch Linux and macOS to the full solution once the Avalonia application builds on both runners. Run source builds unless the task explicitly requests release packaging.
+The GitHub Actions workflow uses the SDK from `global.json`. The Windows runner builds the solution. The Linux and macOS runners build the full Avalonia desktop project and the test project. All three run the existing test suite. Run source builds unless the task explicitly requests release packaging.

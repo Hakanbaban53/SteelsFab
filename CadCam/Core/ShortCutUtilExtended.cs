@@ -2,11 +2,13 @@ using System;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 using System.Text;
 using IWshRuntimeLibrary;
 
 namespace SteelsCAM.CadCam;
 
+[SupportedOSPlatform("windows")]
 internal class ShortCutUtilExtended
 {
 	private class Class2272

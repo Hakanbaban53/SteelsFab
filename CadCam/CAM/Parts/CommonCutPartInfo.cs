@@ -41,7 +41,7 @@ public class CommonCutPartInfo : BasePartInfo
 		{
 			parentPart.Key.UpdateNestedPartQuantity(quantity * parentPart.Value, sheetRepeatCount);
 		}
-#if WINDOWS
+#if FULL_CADCAM
 		PartPanelHelper.UpdateDependentPartsQuantities(this);
 #endif
 	}
@@ -59,7 +59,7 @@ public class CommonCutPartInfo : BasePartInfo
 			}
 		}
 		base.TotalParts = num;
-#if WINDOWS
+#if FULL_CADCAM
 		PartPanelHelper.UpdateDependentPartsQuantities(this);
 #endif
 	}
@@ -73,7 +73,7 @@ public class CommonCutPartInfo : BasePartInfo
 		}
 	}
 
-#if WINDOWS
+#if FULL_CADCAM
 	public override object Clone()
 	{
 		CommonCutPartInfo commonCutPartInfo = base.Clone() as CommonCutPartInfo;

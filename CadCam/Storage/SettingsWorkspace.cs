@@ -4,7 +4,6 @@ using System.Data;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Windows.Input;
 using AvImaging = Avalonia.Media.Imaging;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.Data.Providers;
@@ -222,11 +221,11 @@ public partial class UcOptionDialog
         var menu = editor.ContextMenu ?? new Av.ContextMenu { Placement = Av.PlacementMode.Pointer };
         if (editor is Av.TextBox box && menu.Items.Count == 0)
         {
-            AddTextCommand(ApplicationCommands.Undo, box.Undo, () => box.CanUndo);
-            AddTextCommand(ApplicationCommands.Cut, box.Cut, () => box.CanCut);
-            AddTextCommand(ApplicationCommands.Copy, box.Copy, () => box.CanCopy);
-            AddTextCommand(ApplicationCommands.Paste, box.Paste, () => box.CanPaste);
-            AddTextCommand(ApplicationCommands.SelectAll, box.SelectAll, () => !string.IsNullOrEmpty(box.Text));
+            AddTextCommand("Wpf.mainwindow.Undo", box.Undo, () => box.CanUndo);
+            AddTextCommand("Print.CutToolTip", box.Cut, () => box.CanCut);
+            AddTextCommand("Print.CopyToolTip", box.Copy, () => box.CanCopy);
+            AddTextCommand("Print.PasteToolTip", box.Paste, () => box.CanPaste);
+            AddTextCommand("Print.SelectAllToolTip", box.SelectAll, () => !string.IsNullOrEmpty(box.Text));
         }
         if (menu.Items.Count > 0)
             menu.Items.Add(new Av.Separator());
@@ -236,9 +235,9 @@ public partial class UcOptionDialog
         editor.ContextMenu = menu;
         return enabled => reset.IsEnabled = enabled;
 
-        void AddTextCommand(RoutedUICommand command, Action invoke, Func<bool> canInvoke)
+        void AddTextCommand(string label, Action invoke, Func<bool> canInvoke)
         {
-            var item = new Av.MenuItem { Header = command.Text };
+            var item = new Av.MenuItem { Header = SettingsText(label) };
             menu.Opened += (_, _) => item.IsEnabled = canInvoke();
             item.Click += (_, _) => invoke();
             menu.Items.Add(item);

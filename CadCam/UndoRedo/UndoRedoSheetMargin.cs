@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-#if WINDOWS
+#if FULL_CADCAM
 using SteelsCAM.CadCam.WPFCanvas;
 #endif
 using ProtoBuf;
@@ -35,7 +35,7 @@ public class UndoRedoSheetMargin : IUndoRedoBase
 		yield return new UndoRedoSheetMargin(CommonEnums.MarginType.Bottom, previous.Bottom, next.Bottom);
 	}
 
-#if !WINDOWS
+#if !FULL_CADCAM
 	internal void Apply(SheetMargins margins, bool undo)
 	{
 		double value = undo ? _oldMarginValue : _newMarginValue;

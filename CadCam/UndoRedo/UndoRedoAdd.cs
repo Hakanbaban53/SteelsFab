@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-#if WINDOWS
+#if FULL_CADCAM
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.UndoRedo;
 [ProtoContract(SkipConstructor = true)]
 public class UndoRedoAdd : IUndoRedoBase
 {
-#if WINDOWS
+#if FULL_CADCAM
 	[CompilerGenerated]
 	private sealed class Class2204
 	{
@@ -61,7 +61,7 @@ public class UndoRedoAdd : IUndoRedoBase
 	[ProtoMember(1, AsReference = true)]
 	private List<IDrawObject> _drawObjects;
 
-#if WINDOWS
+#if FULL_CADCAM
 	[ProtoMember(2, AsReference = true)]
 	private List<UndoRedoLeadPoint> _leadObjs;
 #endif
@@ -87,7 +87,7 @@ public class UndoRedoAdd : IUndoRedoBase
 		_drawObjects.AddRange(list_0);
 	}
 
-#if WINDOWS
+#if FULL_CADCAM
 	public void ClearLeadDetails()
 	{
 		if (_leadObjs != null)

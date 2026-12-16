@@ -430,10 +430,10 @@ public class TextParameter : IShapeParameter
 
 	// These fields are read only by the old binary drawing importer.
 	[OptionalField]
-	private System.Drawing.Font mFont;
+	private LegacyDrawingFont mFont;
 
 	[OptionalField]
-	private System.Drawing.FontStyle mFontStyle;
+	private CadFontStyle mFontStyle;
 
 	[ProtoAfterDeserialization]
 	[OnDeserialized]
@@ -441,8 +441,8 @@ public class TextParameter : IShapeParameter
 	{
 		if (mFont is { } legacyFont)
 		{
-			cadFont = new CadFont(legacyFont.Name, legacyFont.Size, (CadFontStyle)legacyFont.Style);
-			cadFontStyle = (CadFontStyle)mFontStyle;
+			cadFont = legacyFont.Font;
+			cadFontStyle = mFontStyle;
 			mFont = null;
 		}
 		cadFont ??= new CadFont(CadFont.DefaultFamily, (float)mFontSize, cadFontStyle);

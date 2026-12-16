@@ -5,7 +5,7 @@ using Avalonia;
 using Avalonia.Media;
 using Avalonia.Skia;
 using SkiaSharp;
-#if WINDOWS
+#if FULL_CADCAM
 using SteelsCAM.CadCam.ShapeHelpers;
 #endif
 
@@ -100,7 +100,7 @@ internal sealed class CanvasContour(Point start, IReadOnlyList<CanvasContour.Seg
 		path.AddPath(contour);
 	}
 
-#if WINDOWS
+#if FULL_CADCAM
 	internal static Geometry CreateGeometry(IDrawObject item, bool retainFigures = false) =>
 		CreateGeometry(DescribeCadContours(item), retainFigures);
 

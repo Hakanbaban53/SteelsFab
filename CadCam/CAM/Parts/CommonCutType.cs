@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam.CAM.Parts;
 [Serializable]
 [ProtoContract]
 public abstract class CommonCutType
-#if WINDOWS
+#if FULL_CADCAM
 	: ICloneable
 #endif
 {
@@ -19,7 +19,7 @@ public abstract class CommonCutType
 	[ProtoMember(3, AsReference = true)]
 	public CommonCutType Parent { get; set; }
 
-#if WINDOWS
+#if FULL_CADCAM
 	public virtual void Move(UnitPoint movementOffset)
 	{
 		ModifiedShape.Move(movementOffset);

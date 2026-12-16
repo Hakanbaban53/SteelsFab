@@ -49,7 +49,7 @@ public class ConnectedPartInfo : CommonCutPartInfo
 		_lines = list_1;
 	}
 
-#if WINDOWS
+#if FULL_CADCAM
 	public override object Clone()
 	{
 		ConnectedPartInfo connectedPartInfo = base.Clone() as ConnectedPartInfo;

@@ -4,10 +4,11 @@
     <AssemblyName>$(ApplicationExecutableName)</AssemblyName>
     <AssemblyTitle>$(ApplicationName)</AssemblyTitle>
     <TargetFramework>net11.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(BuildFullPortableDesktop)' == 'true'">net11.0</TargetFramework>
     <OutputType>WinExe</OutputType>
     <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
+  <PropertyGroup>
     <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
   </PropertyGroup>
   <PropertyGroup>
@@ -18,17 +19,17 @@
   <PropertyGroup>
     <ApplicationIcon>..\Assets\Icons\Product\app.ico</ApplicationIcon>
   </PropertyGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
+  <ItemGroup>
     <ProjectReference Include="..\CadCam\SteelsCAM.CadCam.csproj" />
     <ProjectReference Include="..\Resources\SteelsCAM.CommonResources.csproj" />
     <ProjectReference Include="..\Data\SteelsCAM.Data.csproj" />
   </ItemGroup>
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
+  <PropertyGroup>
     <StartupObject>SteelsCAM.Desktop.App</StartupObject>
     <ApplicationIcon>..\Assets\Icons\Product\app.ico</ApplicationIcon>
     <RuntimeAssetsDir>$(MSBuildThisFileDirectory)..\RuntimeAssets\</RuntimeAssetsDir>
   </PropertyGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
+  <ItemGroup>
     <RuntimeAsset Include="$(RuntimeAssetsDir)Images\**" Dest="Images\" />
     <RuntimeAsset Include="$(RuntimeAssetsDir)Fonts\**" Dest="Fonts\" />
     <RuntimeAsset Include="$(RuntimeAssetsDir)Media\**" Dest="Media\" />
@@ -37,7 +38,6 @@
     <ProjectReference Include="..\Simulator\SteelsCAM.Simulator.csproj" ReferenceOutputAssembly="false" OutputItemType="SimulatorExe" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="System.Runtime.Serialization.Formatters" Version="9.0.0" />
     <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
     <AvaloniaResource Include="../Assets/Branding/startup-splash.jpg" Link="Assets/startup-splash.jpg" />
@@ -48,14 +48,14 @@
     <ProjectReference Include="../Localization/SteelsCAM.Localization.csproj" />
     <ProjectReference Include="../Pipe/SteelsCAM.Pipe.csproj" />
   </ItemGroup>
-  <Target Name="CopyRuntimeAssets" AfterTargets="Build" Condition="'$(TargetFramework)' == 'net11.0-windows'">
+  <Target Name="CopyRuntimeAssets" AfterTargets="Build">
     <PropertyGroup>
       <SimulatorOutputDirectory>@(SimulatorExe->'%(RootDir)%(Directory)')</SimulatorOutputDirectory>
     </PropertyGroup>
     <Copy SourceFiles="@(RuntimeAsset)" DestinationFiles="@(RuntimeAsset->'$(OutDir)%(Dest)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
     <ItemGroup>
       <SimulatorRuntime Include="$(SimulatorOutputDirectory)**\*" Condition="'$(SimulatorOutputDirectory)' != ''"
-                        Exclude="$(SimulatorOutputDirectory)runtimes\linux*\**;$(SimulatorOutputDirectory)runtimes\osx*\**;$(SimulatorOutputDirectory)runtimes\unix\**;$(SimulatorOutputDirectory)runtimes\**\*.pdb" />
+                        Exclude="$(SimulatorOutputDirectory)runtimes\**\*.pdb" />
     </ItemGroup>
     <Copy SourceFiles="@(SimulatorRuntime)" DestinationFiles="@(SimulatorRuntime->'$(OutDir)Simulator\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
   </Target>

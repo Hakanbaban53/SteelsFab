@@ -1,4 +1,4 @@
-#if !WINDOWS
+#if !FULL_CADCAM
 using System.Collections.Generic;
 using System.IO;
 #endif
@@ -9,7 +9,7 @@ public abstract partial class IDrawObject
 {
 	public virtual void Move(UnitPoint offSet)
 	{
-#if WINDOWS
+#if FULL_CADCAM
 		ShapeParam.AddOffset(offSet);
 #else
 		ShapeParam.Translate(offSet);
@@ -47,7 +47,7 @@ public partial class CloseShapeTool
 
 	internal void MoveBevelContours(UnitPoint offset)
 	{
-#if WINDOWS
+#if FULL_CADCAM
 		TopBevelCloseShape?.Move(offset);
 		BottomBevelCloseShape?.Move(offset);
 #else
@@ -56,7 +56,7 @@ public partial class CloseShapeTool
 #endif
 	}
 
-#if !WINDOWS
+#if !FULL_CADCAM
 	internal IEnumerable<CloseShapeTool> StoredBevelContours()
 	{
 		if (mTopBevelCloseShape != null)
@@ -71,7 +71,7 @@ public partial class JoinTool
 {
 	public override void Move(UnitPoint offset)
 	{
-#if WINDOWS
+#if FULL_CADCAM
 		JointToolParameter.AddOffset(offset);
 #else
 		ShapeParam.Translate(offset);
@@ -79,7 +79,7 @@ public partial class JoinTool
 	}
 }
 
-#if !WINDOWS
+#if !FULL_CADCAM
 public abstract partial class IShapeParameter
 {
 	internal virtual void Translate(UnitPoint offset) =>

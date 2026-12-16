@@ -4,11 +4,12 @@
     <TargetFrameworks>net11.0</TargetFrameworks>
     <TargetFrameworks Condition="'$(BuildWindowsDesktopTargets)' == 'true'">net11.0-windows;net11.0</TargetFrameworks>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0'">
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0' And '$(BuildFullPortableDesktop)' != 'true'">
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
   <PropertyGroup>
     <LangVersion>12.0</LangVersion>
+    <DefineConstants Condition="'$(TargetFramework)' == 'net11.0-windows' Or '$(BuildFullPortableDesktop)' == 'true'">$(DefineConstants);FULL_CADCAM</DefineConstants>
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
     <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
   </PropertyGroup>
@@ -38,7 +39,7 @@
     <AvaloniaResource Include="../Assets/Icons/Cursors/crosshair84x84.png;../Assets/Icons/Cursors/Direct2D/Arrow-Dx.png;../Assets/Icons/Cursors/Direct2D/Rotate32x32.png;../Assets/Icons/Cursors/Direct2D/DefaultArrow32x32.png" Link="Cursors/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Interface/part-selected.png;../Assets/Icons/Interface/part-sameposition.png;../Assets/Icons/Interface/part-all.png" Link="Assets/%(Filename)%(Extension)" />
   </ItemGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows' Or '$(BuildFullPortableDesktop)' == 'true'">
     <AvaloniaResource Include="../Assets/Icons/Vector/pencil-edit.svg;../Assets/Icons/Vector/preview-round-corner.svg;../Assets/Icons/Vector/preview-triangle-corner.svg;../Assets/Icons/Vector/preview-rectangular-array.svg;../Assets/Icons/Vector/preview-polar-array.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Vector/mark-preview-dot.svg;../Assets/Icons/Vector/pierce-preview-dot.svg;../Assets/Icons/Vector/mark-preview-circle.svg;../Assets/Icons/Vector/mark-preview-center.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Vector/line.svg;../Assets/Icons/Vector/rectangle.svg;../Assets/Icons/Vector/circle.svg;../Assets/Icons/Vector/arc.svg;../Assets/Icons/Vector/arc-2-points.svg;../Assets/Icons/Vector/arc-3-points.svg;../Assets/Icons/Vector/polygon.svg;../Assets/Icons/Vector/spline.svg;../Assets/Icons/Vector/point.svg;../Assets/Icons/Vector/ellipse.svg;../Assets/Icons/Vector/capsule.svg;../Assets/Icons/Vector/radius-slot.svg;../Assets/Icons/Vector/trim.svg;../Assets/Icons/Vector/extend.svg;../Assets/Icons/Vector/offset-shape.svg" Link="CommandIcons/%(Filename)%(Extension)" />
@@ -60,7 +61,7 @@
     <Compile Remove="DXFLibrary/Reader.Portable.cs" />
     <ProjectReference Include="..\Printing\SteelsCAM.Printing.csproj" />
   </ItemGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0' And '$(BuildFullPortableDesktop)' != 'true'">
     <AvaloniaXaml Remove="WPFDrawingHelperForms/FolderSelectionDialog.axaml;WPFDrawingHelperForms/UcDesktopFolderBrowser.axaml;WPFDrawingHelperForms/SaveFileDialogWithPreview.axaml;WPFDrawingHelperForms/OpenFileDialogWithPreview.axaml;WPFDrawingHelperForms/UcSheetStockHolding.axaml;WPFDrawingHelperForms/UcStandardPartInfo.axaml" />
     <Compile Include="WPFDrawingHelperForms/UcFileExplorer.axaml.cs" />
     <AvaloniaXaml Remove="Directx2D/WPFCadCanvasDirect2D.axaml;Directx2D/WPFCamCanvasDirect2D.axaml" />
@@ -133,6 +134,7 @@
     <Compile Include="ImportExport/ESSIImportExport.Format.cs;ImportExport/EssiSimulationJob.cs;ImportExport/DxfGeometry.cs;ImportExport/CadDrawing.cs;ImportExport/ProtobufDrawingFile.cs" />
     <Compile Include="ImportExport/StandardPartLibHelper.*.cs" />
     <Compile Include="ImportExport/NativeDrawing*.cs" />
+    <Compile Include="ImportExport/LegacyDrawingBinder.cs" />
     <Compile Include="Core/IBevel.cs;Core/BevelObjects.cs;Core/BevelVGroove.cs;Core/BevelType.cs;Core/CutEdgeNotCutEdgeInfo.cs;Core/LocCategoryAttribute.cs;Core/RuntimeTypeModelExt.cs" />
     <Compile Include="Core/ICanvasLayer.cs;Core/SheetMargins.cs;Core/SizeSurrogate.cs;CAM/Sheets/SheetInfo.Storage.cs" />
     <Compile Include="Core/CloseShapeCuttingSequence.cs;Core/BevelCuttingType.cs" />
@@ -143,7 +145,7 @@
     <Compile Include="UndoRedo/UndoRedoSheetMargin.cs" />
     <EmbeddedResource Remove="**/*.resx" />
   </ItemGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows' Or '$(BuildFullPortableDesktop)' == 'true'">
     <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
       <_Parameter1>$(ApplicationExecutableName)</_Parameter1>
     </AssemblyAttribute>

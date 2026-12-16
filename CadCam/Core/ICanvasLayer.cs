@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-#if WINDOWS
+#if FULL_CADCAM
 using SteelsCAM.CadCam.UndoRedo;
 #endif
 
@@ -21,7 +21,7 @@ public interface ICanvasLayer
 
 	bool Visible { get; }
 
-#if WINDOWS
+#if FULL_CADCAM
 	bool IsSelectionDirty { get; set; }
 
 	LayerGeometryBase LayerGeometry { get; set; }

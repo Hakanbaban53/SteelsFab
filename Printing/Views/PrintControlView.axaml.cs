@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing.Printing;
-using System.Printing;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using SteelsCAM.Localization;
 using SteelsCAM.Printing.ViewModels;
+using SteelsCAM.Printing.Utils;
 
 namespace SteelsCAM.Printing.Views;
 
@@ -51,7 +50,7 @@ public partial class PrintControlView : UserControl
 	private async void PrinterChoice_SelectionChanged(object sender, SelectionChangedEventArgs e)
 	{
 		if (!_changingSelection && _viewModel is { IsBusy: false }
-			&& PrinterChoice.SelectedItem is PrintQueue printer && printer.FullName != _viewModel.CurrentPrinter?.FullName)
+			&& PrinterChoice.SelectedItem is PrintDestination printer && printer.FullName != _viewModel.CurrentPrinter?.FullName)
 		{
 			await _viewModel.ApplyPrinterOptions(printer);
 			RestorePrinterSelection();
@@ -61,7 +60,7 @@ public partial class PrintControlView : UserControl
 	private async void PaperChoice_SelectionChanged(object sender, SelectionChangedEventArgs e)
 	{
 		if (!_changingSelection && _viewModel is { IsBusy: false }
-			&& PaperChoice.SelectedItem is PaperSize paper && paper != _viewModel.CurrentPaper)
+			&& PaperChoice.SelectedItem is PrintPaper paper && paper != _viewModel.CurrentPaper)
 		{
 			await _viewModel.ApplyPrinterOptions(_viewModel.CurrentPrinter, paper: paper);
 			RestorePrinterSelection();
