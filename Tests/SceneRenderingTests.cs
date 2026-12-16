@@ -12,6 +12,36 @@ namespace SteelsCAM.Tests;
 
 public sealed class SceneRenderingTests
 {
+    [Fact]
+    public void OverlappingSolidSurfacesPreserveOcclusionPerSample()
+    {
+        const int size = 16;
+        var projection = new ViewportProjection(new Vector3(0, 0, 5), -Vector3.UnitZ, Vector3.UnitY,
+            new Size(size, size), 45, size, .5, 20);
+        var red = SceneMaterial.Emissive(Avalonia.Media.Colors.Red);
+        var blue = SceneMaterial.Emissive(Avalonia.Media.Colors.Blue);
+        var background = Quad(0, 0, red);
+        var foreground = Quad(-.55f, .45f, blue);
+        var renderer = new SceneRasterizer();
+        uint[] pixels = new uint[size * size];
+
+        renderer.Draw(size, size, size, pixels, projection, [background, foreground], [], default);
+        Assert.Equal(0xffff0000u, pixels[5 * size + 7]);
+        Assert.Equal(0xff800080u, pixels[5 * size + 8]);
+        Assert.Equal(0xff0000ffu, pixels[5 * size + 9]);
+
+        uint[] reversed = new uint[pixels.Length];
+        renderer.Draw(size, size, size, reversed, projection, [foreground, background], [], default);
+        Assert.Equal(pixels, reversed);
+
+        static SceneMeshInstance Quad(float left, float right, SceneMaterial material)
+        {
+            var mesh = new SceneMesh([new(-5, -5, left), new(5, -5, right),
+                new(5, 5, right), new(-5, 5, left)], [], [0, 1, 2, 0, 2, 3]);
+            return new SceneMeshInstance(mesh, Matrix4x4.Identity, material, null);
+        }
+    }
+
     [Theory]
     [InlineData(0, 1)]
     [InlineData(0, 1.5)]

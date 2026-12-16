@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
+using System.Runtime.InteropServices;
+using System.Runtime.Intrinsics;
 
 namespace SteelsCAM.CadCam.Scene3D;
 
@@ -245,6 +247,12 @@ internal sealed class SceneRasterizer
 		double maxA = Maximum(bc);
 		double maxB = Maximum(ca);
 		double maxC = Maximum(ab);
+		bool vectorizeSolidPixels = Vector128.IsHardwareAccelerated && solidColor != 0;
+		var solidSamples = Vector128.Create(solidColor);
+		var depthOffsetsLow = Vector128.Create(samples[0].Depth, samples[1].Depth);
+		var depthOffsetsHigh = Vector128.Create(samples[2].Depth, samples[3].Depth);
+		ref uint firstColor = ref MemoryMarshal.GetReference(colors);
+		ref float firstDepth = ref MemoryMarshal.GetReference(depths);
 
 		for (int y = top; y <= bottom; y++)
 		{
@@ -259,6 +267,22 @@ internal sealed class SceneRasterizer
 
 				bool full = wa + minA > 0 && wb + minB > 0 && wc + minC > 0;
 				double depthAtCorner = (wa * a.Depth + wb * b.Depth + wc * c.Depth) * invArea;
+				if (vectorizeSolidPixels && full)
+				{
+					var corner = Vector128.Create(depthAtCorner);
+					var candidate = Vector128.Narrow(corner + depthOffsetsLow, corner + depthOffsetsHigh);
+					nuint offset = (nuint)destination;
+					var oldDepth = Vector128.LoadUnsafe(ref firstDepth, offset);
+					var pass = ~Vector128.LessThanOrEqual(candidate, oldDepth);
+					if (pass.AsUInt32() != Vector128<uint>.Zero)
+					{
+						var oldColor = Vector128.LoadUnsafe(ref firstColor, offset);
+						Vector128.ConditionalSelect(pass, candidate, oldDepth).StoreUnsafe(ref firstDepth, offset);
+						Vector128.ConditionalSelect(pass.AsUInt32(), solidSamples, oldColor).StoreUnsafe(ref firstColor, offset);
+					}
+					continue;
+				}
+
 				uint pixel = solidColor;
 				for (int i = 0; i < SamplesPerPixel; i++)
 				{
