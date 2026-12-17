@@ -197,7 +197,7 @@ public partial class SimulationController
 
 	private void RequestSceneFrame()
 	{
-		if (sceneQueued || sceneClosed || !Window.IsVisible || Window.WindowState == WindowState.Minimized)
+		if (sceneQueued || !IsSceneVisible)
 			return;
 		sceneQueued = true;
 		Dispatcher.UIThread.Post(DrawSimulationScene, DispatcherPriority.Render);
@@ -206,11 +206,13 @@ public partial class SimulationController
 	private void DrawSimulationScene()
 	{
 		sceneQueued = false;
-		if (sceneClosed || !Window.IsVisible || Window.WindowState == WindowState.Minimized)
+		if (!IsSceneVisible)
 			return;
 		UpdateSceneMeshes();
 		viewPort.UpdateFrame();
 	}
+
+	private bool IsSceneVisible => !sceneClosed && Window.IsVisible && Window.WindowState != WindowState.Minimized;
 
 	private void method_6(double double_31, double double_32, ESSIImportExport.EssiHeaderDetail essiHeaderDetail_1)
 	{
@@ -231,26 +233,29 @@ public partial class SimulationController
 		InitializeSimulationViewport();
 		RefreshScenePalette(this, EventArgs.Empty);
 		sceneTimer.Tick += (_, _) => AdvancePlayback();
-		Window.Opened += (sender, args) =>
-		{
-			Window.ActualThemeVariantChanged += RefreshScenePalette;
-			RefreshScenePalette(sender, args);
-			Window_Loaded();
-			RequestSceneFrame();
-		};
+		Window.Opened += InitializeOpenedWindow;
 		Window.PropertyChanged += (_, args) =>
 		{
-			if (args.Property == Avalonia.Controls.Window.WindowStateProperty || args.Property == Visual.IsVisibleProperty)
+			if ((args.Property == Avalonia.Controls.Window.WindowStateProperty || args.Property == Visual.IsVisibleProperty)
+				&& IsSceneVisible)
+			{
+				AdvancePlayback();
 				RequestSceneFrame();
+			}
 		};
 		Window.Closed += Window_Closed;
 		Window.KeyDown += Window_KeyDown;
-		if (configuration_0.SimulationMeasurementUnit == CommonEnums.eMeasurementUnit.INCH)
-		{
-			TorchScale *= UnitScale;
-		}
 		method_76(configuration_0);
 		viewPort.CameraChanged += viewPort_CameraChanged;
+	}
+
+	private void InitializeOpenedWindow(object sender, EventArgs args)
+	{
+		Window.Opened -= InitializeOpenedWindow;
+		Window.ActualThemeVariantChanged += RefreshScenePalette;
+		RefreshScenePalette(sender, args);
+		Window_Loaded();
+		RequestSceneFrame();
 	}
 
 	private void RefreshScenePalette(object sender, EventArgs args)
@@ -258,6 +263,7 @@ public partial class SimulationController
 		bool dark = Application.Current.ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark;
 		UpdateWorkspacePalette(dark);
 		scenePalette.Update(dark);
+		InvalidateTraceMaterials();
 		sheetOutline.Color = SimulationPalette.OutlineFor(dark);
 		RequestSceneFrame();
 	}
@@ -278,6 +284,9 @@ public partial class SimulationController
 	private Rect SheetTopBounds => new(-rectangleF_0.Width / 2, -rectangleF_0.Height / 2, rectangleF_0.Width, rectangleF_0.Height);
 
 	private double SheetTopZ => double_12 / 2;
+	// A small lift separates coplanar strokes from the sheet in model space.
+	// A fixed clip-space bias can put the outline in front of the torch.
+	private float SheetStrokeZ => (float)(SheetTopZ + .01 * UnitScale);
 
 	private Vector SheetOrigin => new(-rectangleF_0.Width / 2, rectangleF_0.Height / 2);
 
@@ -335,7 +344,7 @@ public partial class SimulationController
 
 	private void btnStop_Click()
 	{
-		if (finishedContours != null)
+		if (tracePoints != null)
 			ResetPlayback();
 	}
 
@@ -380,7 +389,7 @@ public partial class SimulationController
 		});
 		viewPort.RememberInitialPose();
 		var bounds = SheetTopBounds;
-		var lowerLeft = new Vector3((float)bounds.Left, (float)bounds.Top, (float)SheetTopZ);
+		var lowerLeft = new Vector3((float)bounds.Left, (float)bounds.Top, SheetStrokeZ);
 		var lowerRight = new Vector3((float)bounds.Right, lowerLeft.Y, lowerLeft.Z);
 		var upperRight = new Vector3(lowerRight.X, (float)bounds.Bottom, lowerLeft.Z);
 		var upperLeft = new Vector3(lowerLeft.X, upperRight.Y, lowerLeft.Z);
@@ -409,9 +418,7 @@ public partial class SimulationController
 			}
 			unitPoint_0 = essiHeaderDetail_0.OriginPoint;
 		}
-		double beamLength = (configuration.BevelSetting.WorkDistance + (essiHeaderDetail_0?.MaterialThickness ?? 0)
-			+ 20.0 * UnitScale) / TorchScale;
-		InitializeProcessEffects(beamLength);
+		InitializeProcessEffects();
 		simulationHeader.SheetMetadata.IsVisible = essiHeaderDetail_0?.SheetWidth.HasValue == true && essiHeaderDetail_0.SheetHeight.HasValue;
 		simulationHeader.ThicknessMetadata.IsVisible = essiHeaderDetail_0?.MaterialThickness.HasValue == true;
 		simulationHeader.MaterialMetadata.IsVisible = !string.IsNullOrWhiteSpace(essiHeaderDetail_0?.MaterialName);
@@ -611,26 +618,8 @@ public partial class SimulationController
 		string zRotation = inspector.txtZRotation.Text;
 		torchTilt = double.Parse(string.IsNullOrWhiteSpace(xRotation) ? "0" : xRotation);
 		torchAzimuth = double.Parse(string.IsNullOrWhiteSpace(zRotation) ? "0" : zRotation);
-		if (torchTilt < 90.0)
-		{
-			double x = Math.Tan(ConversionHelper.DegressToRadians(torchTilt)) * 3.0;
-			var offset = Vector3.Transform(new Vector3((float)x, 0, 0), SimulationTorch.AzimuthRotation(torchAzimuth + 90));
-			var position = class59_0.TorchOffset;
-			class59_0.TorchOffset = (position.X + offset.X, position.Y + offset.Y, position.Z + offset.Z);
-		}
-	}
-
-	private Vector method_91(double tilt, double azimuth)
-	{
-		if (tilt == 0.0)
-			return default;
-
-		double distance = (double_14 - 0.1 * UnitScale) / TorchScale;
-		var straight = new Vector3(0, (float)-distance, 0);
-		var angled = Vector3.Transform(straight, SimulationTorch.HeadRotation(tilt));
-		double offset = (straight.X - angled.X) * (tilt / 10.0) * TorchScale;
-		double radians = ConversionHelper.DegressToRadians(azimuth + 90);
-		return new Vector(offset * Math.Cos(radians), -offset * Math.Sin(radians));
+		DrawProcessEffects(new UnitPoint(torchPosition.X, torchPosition.Y), CurrentPlaybackTime);
+		RequestSceneFrame();
 	}
 
 	private void btnApplyKerf_Click()

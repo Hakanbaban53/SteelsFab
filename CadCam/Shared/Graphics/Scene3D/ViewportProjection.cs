@@ -112,7 +112,7 @@ internal readonly record struct ViewportProjection
 		double half = thickness / 2;
 		double length = direction.Length;
 		Vector normal;
-		if (length == 0)
+		if (length <= .0001)
 		{
 			normal = new Vector(0, half);
 			a -= new Vector(half, 0);
@@ -123,8 +123,8 @@ internal readonly record struct ViewportProjection
 			normal = new Vector(-direction.Y, direction.X) * (half / length);
 		}
 
-		startDepth = ApplyDepthOffset(startDepth, depthOffset);
-		endDepth = ApplyDepthOffset(endDepth, depthOffset);
+		startDepth = Math.Max(nearPlane, ApplyDepthOffset(startDepth, depthOffset));
+		endDepth = Math.Max(nearPlane, ApplyDepthOffset(endDepth, depthOffset));
 		vertices[0] = Unproject(a + normal, startDepth);
 		vertices[1] = Unproject(a - normal, startDepth);
 		vertices[2] = Unproject(b + normal, endDepth);

@@ -97,17 +97,17 @@
     <value>Рабочий стол</value>
   </data>
   <data name="Common.DrawingHardwareFailure" xml:space="preserve">
-    <value>??????????? ???????????? ?? ?????? ?????????? ???.
+    <value>Графическое оборудование не смогло отрисовать вид.
 
-???????? ??????????? ??????? ??? ????????? ????????????.
+Обновите драйвер графики или проверьте оборудование.
 
-??? Windows 7 ????????? Service Pack 1 ? ?????????? ?????????.</value>
+Для Windows 7 требуются Service Pack 1 и обновление платформы.</value>
   </data>
   <data name="Common.InvalidText" xml:space="preserve">
     <value>Недопустимый текст</value>
   </data>
   <data name="Common.MixedValues" xml:space="preserve">
-    <value>*?????? ????????*</value>
+    <value>*РАЗНЫЕ ЗНАЧЕНИЯ*</value>
   </data>
   <data name="Common.NotAvailable" xml:space="preserve">
     <value>Недоступно</value>
@@ -188,7 +188,7 @@
     <value>Тест</value>
   </data>
   <data name="FileDialog.SupportedFiles" xml:space="preserve">
-    <value>?????????????? ?????</value>
+    <value>Поддерживаемые файлы</value>
   </data>
   <data name="MainWindow.TutorialsUnavailable" xml:space="preserve">
     <value>Учебные материалы сейчас недоступны.</value>
@@ -3834,13 +3834,13 @@
     <value>Редактировать детали Количество</value>
   </data>
   <data name="Wpf.frminputdialog.Categorized" xml:space="preserve">
-    <value>?????????</value>
+    <value>Категории</value>
   </data>
   <data name="Wpf.frminputdialog.Alphabetical" xml:space="preserve">
-    <value>?? ????????</value>
+    <value>По алфавиту</value>
   </data>
   <data name="Wpf.frminputdialog.None" xml:space="preserve">
-    <value>(???)</value>
+    <value>(нет)</value>
   </data>
   <data name="Wpf.frminputdialog.Apply" xml:space="preserve">
     <value>Подтвердить</value>
@@ -5958,85 +5958,85 @@
     <value>3D</value>
   </data>
   <data name="Wpf.standalonesimulation.SimCommands" xml:space="preserve">
-    <value>??????? ??????</value>
+    <value>Команды станка</value>
   </data>
   <data name="Wpf.standalonesimulation.SimComplete" xml:space="preserve">
-    <value>?????????</value>
+    <value>Симуляция завершена</value>
   </data>
   <data name="Wpf.standalonesimulation.SimContours" xml:space="preserve">
-    <value>???????</value>
+    <value>Контуры</value>
   </data>
   <data name="Wpf.standalonesimulation.SimCurrent" xml:space="preserve">
-    <value>???????</value>
+    <value>Ток</value>
   </data>
   <data name="Wpf.standalonesimulation.SimCut" xml:space="preserve">
-    <value>?????</value>
+    <value>Резка</value>
   </data>
   <data name="Wpf.standalonesimulation.SimFit" xml:space="preserve">
-    <value>???????</value>
+    <value>Вписать</value>
   </data>
   <data name="Wpf.standalonesimulation.SimHideInspector" xml:space="preserve">
-    <value>?????? ??????</value>
+    <value>Скрыть панель</value>
   </data>
   <data name="Wpf.standalonesimulation.SimInchesPerMinute" xml:space="preserve">
-    <value>????/???</value>
+    <value>дюйм/мин</value>
   </data>
   <data name="Wpf.standalonesimulation.SimInspector" xml:space="preserve">
-    <value>???????????</value>
+    <value>Инструменты</value>
   </data>
   <data name="Wpf.standalonesimulation.SimLineCount" xml:space="preserve">
-    <value>?????: {0}</value>
+    <value>Строк: {0}</value>
   </data>
   <data name="Wpf.standalonesimulation.SimLines" xml:space="preserve">
-    <value>??????</value>
+    <value>Строки</value>
   </data>
   <data name="Wpf.standalonesimulation.SimMarking" xml:space="preserve">
-    <value>??????????</value>
+    <value>Маркировка</value>
   </data>
   <data name="Wpf.standalonesimulation.SimMaterial" xml:space="preserve">
-    <value>????????</value>
+    <value>Материал</value>
   </data>
   <data name="Wpf.standalonesimulation.SimMillimetresPerMinute" xml:space="preserve">
-    <value>??/???</value>
+    <value>мм/мин</value>
   </data>
   <data name="Wpf.standalonesimulation.SimOpenCut" xml:space="preserve">
-    <value>???????? ???</value>
+    <value>Открытый рез</value>
   </data>
   <data name="Wpf.standalonesimulation.SimOrbitView" xml:space="preserve">
-    <value>??? 3D</value>
+    <value>Вид 3D</value>
   </data>
   <data name="Wpf.standalonesimulation.SimPaused" xml:space="preserve">
-    <value>??????????????</value>
+    <value>Приостановлено</value>
   </data>
   <data name="Wpf.standalonesimulation.SimPlaying" xml:space="preserve">
-    <value>???????????????</value>
+    <value>Воспроизведение</value>
   </data>
   <data name="Wpf.standalonesimulation.SimProgress" xml:space="preserve">
-    <value>????????? ????? ?????????</value>
+    <value>Прошедшее время симуляции</value>
   </data>
   <data name="Wpf.standalonesimulation.SimRate" xml:space="preserve">
-    <value>????????</value>
+    <value>Скорость</value>
   </data>
   <data name="Wpf.standalonesimulation.SimReady" xml:space="preserve">
-    <value>??????</value>
+    <value>Готово</value>
   </data>
   <data name="Wpf.standalonesimulation.SimSettings" xml:space="preserve">
-    <value>?????????</value>
+    <value>Настройки</value>
   </data>
   <data name="Wpf.standalonesimulation.SimSheet" xml:space="preserve">
-    <value>????</value>
+    <value>Лист</value>
   </data>
   <data name="Wpf.standalonesimulation.SimThickness" xml:space="preserve">
-    <value>???????</value>
+    <value>Толщина</value>
   </data>
   <data name="Wpf.standalonesimulation.SimToolpath" xml:space="preserve">
-    <value>?????????? ???????????</value>
+    <value>Траектория инструмента</value>
   </data>
   <data name="Wpf.standalonesimulation.SimTopView" xml:space="preserve">
-    <value>??? ??????</value>
+    <value>Вид сверху</value>
   </data>
   <data name="Wpf.standalonesimulation.SimTravel" xml:space="preserve">
-    <value>???????????</value>
+    <value>Холостой ход</value>
   </data>
   <data name="Wpf.standalonesimulation.Simulation" xml:space="preserve">
     <value>Моделирование</value>
@@ -6249,7 +6249,7 @@
     <value>Количество суммарных векторов</value>
   </data>
   <data name="Wpf.ucdesktopfolderbrowser.Computer" xml:space="preserve">
-    <value>???? ?????????</value>
+    <value>Этот компьютер</value>
   </data>
   <data name="Wpf.ucdesktopfolderbrowser.DeleteFolder" xml:space="preserve">
     <value>Удалить папку</value>
@@ -7582,5 +7582,44 @@
   </data>
   <data name="FileDialog.ZipArchive" xml:space="preserve">
     <value>Архив ZIP (*.zip)</value>
+  </data>
+  <data name="Rendering3D.Mode" xml:space="preserve">
+    <value>Режим 3D-отрисовки</value>
+  </data>
+  <data name="Rendering3D.Restart" xml:space="preserve">
+    <value>Перезапустите Steel’s CAM и симулятор, чтобы применить эту настройку ко всем 3D-видам.</value>
+  </data>
+  <data name="Rendering3D.Automatic" xml:space="preserve">
+    <value>Автоматически</value>
+  </data>
+  <data name="Rendering3D.Gpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="Rendering3D.Cpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Rendering3D.Fallback" xml:space="preserve">
+    <value>3D-отрисовка переключилась на CPU.</value>
+  </data>
+  <data name="Rendering3D.ContextUnavailable" xml:space="preserve">
+    <value>Графической подсистеме не удалось предоставить контекст OpenGL.</value>
+  </data>
+  <data name="Rendering3D.UnsupportedProfile" xml:space="preserve">
+    <value>Профиль OpenGL не поддерживается.</value>
+  </data>
+  <data name="Rendering3D.SoftwareContext" xml:space="preserve">
+    <value>Поставщик OpenGL использует программную отрисовку.</value>
+  </data>
+  <data name="Rendering3D.InitializationFailed" xml:space="preserve">
+    <value>Не удалось инициализировать OpenGL. Подробности приведены в журнале отрисовки.</value>
+  </data>
+  <data name="Rendering3D.FrameFailed" xml:space="preserve">
+    <value>OpenGL не удалось отрисовать сцену. Подробности приведены в журнале отрисовки.</value>
+  </data>
+  <data name="Rendering3D.DrawCounterShortcut" xml:space="preserve">
+    <value>Нажмите F12 в 3D-виде, чтобы показать или скрыть счётчик отрисовки.</value>
+  </data>
+  <data name="Rendering3D.DrawRate" xml:space="preserve">
+    <value>{0:0.#} отрисовок 3D/с</value>
   </data>
 </root>

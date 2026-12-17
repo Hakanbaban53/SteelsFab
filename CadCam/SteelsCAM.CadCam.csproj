@@ -17,6 +17,7 @@
     <PackageReference Include="Silk.NET.OpenGLES" Version="2.23.0" />
     <EmbeddedResource Include="Shared/Graphics/Scene3D/Shaders/*.glsl" LogicalName="Scene3D.%(Filename)%(Extension)" />
     <InternalsVisibleTo Include="SteelsCAM.Pipe" />
+    <InternalsVisibleTo Include="SteelsCAM.AndroidGraphics" />
     <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.2.2" />
     <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
     <AvaloniaResource Include="../Assets/Icons/Vector/detecterror.svg;../Assets/Icons/Vector/help.svg;../Assets/Icons/Vector/about.svg" Link="CommandIcons/%(Filename)%(Extension)" />

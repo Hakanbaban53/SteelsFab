@@ -4122,7 +4122,7 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>Connect Teil</value>
   </data>
   <data name="Wpf.frmpropertygriddialog.ConvertToArcs" xml:space="preserve">
-    <value>Umstellung Auf B�gen</value>
+    <value>In Bögen umwandeln</value>
   </data>
   <data name="Wpf.frmpropertygriddialog.LeadLength" xml:space="preserve">
     <value>Länge,</value>
@@ -7531,5 +7531,44 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   </data>
   <data name="FileDialog.ZipArchive" xml:space="preserve">
     <value>ZIP-Archiv (*.zip)</value>
+  </data>
+  <data name="Rendering3D.Mode" xml:space="preserve">
+    <value>3D-Rendermodus</value>
+  </data>
+  <data name="Rendering3D.Restart" xml:space="preserve">
+    <value>Starten Sie Steel’s CAM und den Simulator neu, um diese Einstellung auf alle 3D-Ansichten anzuwenden.</value>
+  </data>
+  <data name="Rendering3D.Automatic" xml:space="preserve">
+    <value>Automatisch</value>
+  </data>
+  <data name="Rendering3D.Gpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="Rendering3D.Cpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Rendering3D.Fallback" xml:space="preserve">
+    <value>Die 3D-Darstellung wurde auf die CPU umgestellt.</value>
+  </data>
+  <data name="Rendering3D.ContextUnavailable" xml:space="preserve">
+    <value>Das Grafik-Backend konnte keinen OpenGL-Kontext bereitstellen.</value>
+  </data>
+  <data name="Rendering3D.UnsupportedProfile" xml:space="preserve">
+    <value>Das OpenGL-Profil wird nicht unterstützt.</value>
+  </data>
+  <data name="Rendering3D.SoftwareContext" xml:space="preserve">
+    <value>Der OpenGL-Anbieter rendert per Software.</value>
+  </data>
+  <data name="Rendering3D.InitializationFailed" xml:space="preserve">
+    <value>OpenGL konnte nicht initialisiert werden. Details stehen im Renderprotokoll.</value>
+  </data>
+  <data name="Rendering3D.FrameFailed" xml:space="preserve">
+    <value>OpenGL konnte die Szene nicht zeichnen. Details stehen im Renderprotokoll.</value>
+  </data>
+  <data name="Rendering3D.DrawCounterShortcut" xml:space="preserve">
+    <value>Drücken Sie F12 in der 3D-Ansicht, um den Renderzähler ein- oder auszublenden.</value>
+  </data>
+  <data name="Rendering3D.DrawRate" xml:space="preserve">
+    <value>{0:0.#} 3D-Renderings/s</value>
   </data>
 </root>

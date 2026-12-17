@@ -7582,4 +7582,43 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="FileDialog.ZipArchive" xml:space="preserve">
     <value>Archiwum ZIP (*.zip)</value>
   </data>
+  <data name="Rendering3D.Mode" xml:space="preserve">
+    <value>Tryb renderowania 3D</value>
+  </data>
+  <data name="Rendering3D.Restart" xml:space="preserve">
+    <value>Uruchom ponownie Steel’s CAM i symulator, aby zastosować to ustawienie we wszystkich widokach 3D.</value>
+  </data>
+  <data name="Rendering3D.Automatic" xml:space="preserve">
+    <value>Automatyczny</value>
+  </data>
+  <data name="Rendering3D.Gpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="Rendering3D.Cpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Rendering3D.Fallback" xml:space="preserve">
+    <value>Renderowanie 3D zostało przełączone na CPU.</value>
+  </data>
+  <data name="Rendering3D.ContextUnavailable" xml:space="preserve">
+    <value>System graficzny nie mógł udostępnić kontekstu OpenGL.</value>
+  </data>
+  <data name="Rendering3D.UnsupportedProfile" xml:space="preserve">
+    <value>Profil OpenGL nie jest obsługiwany.</value>
+  </data>
+  <data name="Rendering3D.SoftwareContext" xml:space="preserve">
+    <value>Dostawca OpenGL używa renderowania programowego.</value>
+  </data>
+  <data name="Rendering3D.InitializationFailed" xml:space="preserve">
+    <value>Nie udało się zainicjować OpenGL. Szczegóły znajdują się w dzienniku renderowania.</value>
+  </data>
+  <data name="Rendering3D.FrameFailed" xml:space="preserve">
+    <value>OpenGL nie zdołał narysować sceny. Szczegóły znajdują się w dzienniku renderowania.</value>
+  </data>
+  <data name="Rendering3D.DrawCounterShortcut" xml:space="preserve">
+    <value>Naciśnij F12 w widoku 3D, aby włączyć lub wyłączyć licznik renderowania.</value>
+  </data>
+  <data name="Rendering3D.DrawRate" xml:space="preserve">
+    <value>{0:0.#} renderowań 3D/s</value>
+  </data>
 </root>

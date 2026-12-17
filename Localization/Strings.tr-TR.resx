@@ -7708,4 +7708,10 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Rendering3D.FrameFailed" xml:space="preserve">
     <value>OpenGL sahneyi çizemedi. Ayrıntılar için çizim günlüğüne bakın.</value>
   </data>
+  <data name="Rendering3D.DrawCounterShortcut" xml:space="preserve">
+    <value>3B çizim sayacını açıp kapatmak için görünümde F12’ye basın.</value>
+  </data>
+  <data name="Rendering3D.DrawRate" xml:space="preserve">
+    <value>{0:0.#} 3B çizim/sn</value>
+  </data>
 </root>

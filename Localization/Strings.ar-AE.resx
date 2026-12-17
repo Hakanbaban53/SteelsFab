@@ -97,17 +97,17 @@
     <value>سطح المكتب</value>
   </data>
   <data name="Common.DrawingHardwareFailure" xml:space="preserve">
-    <value>????? ??? ????? ???????? ??? ?????.
+    <value>تعذّر على عتاد الرسوميات رسم العرض.
 
-???? ?????? ????? ???????? ?? ????? ?? ????? ????????.
+حدّث برنامج تشغيل الرسوميات أو تحقّق من العتاد.
 
-????? Windows 7 ???? ?????? 1 ?????? ?????? ???????.</value>
+يتطلّب Windows 7 حزمة الخدمة Service Pack 1 وتحديث النظام الأساسي.</value>
   </data>
   <data name="Common.InvalidText" xml:space="preserve">
     <value>نص الإدخال غير صالح</value>
   </data>
   <data name="Common.MixedValues" xml:space="preserve">
-    <value>*??? ??????*</value>
+    <value>*قيم مختلفة*</value>
   </data>
   <data name="Common.NotAvailable" xml:space="preserve">
     <value>غير متاح</value>
@@ -188,7 +188,7 @@
     <value>اختبار</value>
   </data>
   <data name="FileDialog.SupportedFiles" xml:space="preserve">
-    <value>??????? ????????</value>
+    <value>الملفات المدعومة</value>
   </data>
   <data name="MainWindow.TutorialsUnavailable" xml:space="preserve">
     <value>الدروس غير متاحة حاليًا.</value>
@@ -3514,13 +3514,13 @@ English to Arabic translation
     <value>تحرير الجزء الكمية</value>
   </data>
   <data name="Wpf.frminputdialog.Categorized" xml:space="preserve">
-    <value>??????</value>
+    <value>الفئات</value>
   </data>
   <data name="Wpf.frminputdialog.Alphabetical" xml:space="preserve">
-    <value>???????</value>
+    <value>ترتيب أبجدي</value>
   </data>
   <data name="Wpf.frminputdialog.None" xml:space="preserve">
-    <value>(???)</value>
+    <value>(بلا)</value>
   </data>
   <data name="Wpf.frminputdialog.Apply" xml:space="preserve">
     <value>تطبيق</value>
@@ -5638,91 +5638,91 @@ English to Arabic translation
     <value>سماكة ورقة</value>
   </data>
   <data name="Wpf.standalonesimulation.Sim2D" xml:space="preserve">
-    <value>????? ???????</value>
+    <value>ثنائي الأبعاد</value>
   </data>
   <data name="Wpf.standalonesimulation.Sim3D" xml:space="preserve">
-    <value>????? ???????</value>
+    <value>ثلاثي الأبعاد</value>
   </data>
   <data name="Wpf.standalonesimulation.SimCommands" xml:space="preserve">
-    <value>????? ????????</value>
+    <value>أوامر الماكينة</value>
   </data>
   <data name="Wpf.standalonesimulation.SimComplete" xml:space="preserve">
-    <value>?????? ????????</value>
+    <value>اكتملت المحاكاة</value>
   </data>
   <data name="Wpf.standalonesimulation.SimContours" xml:space="preserve">
-    <value>????????</value>
+    <value>المحيطات</value>
   </data>
   <data name="Wpf.standalonesimulation.SimCurrent" xml:space="preserve">
-    <value>??????</value>
+    <value>التيار</value>
   </data>
   <data name="Wpf.standalonesimulation.SimCut" xml:space="preserve">
-    <value>???</value>
+    <value>قطع</value>
   </data>
   <data name="Wpf.standalonesimulation.SimFit" xml:space="preserve">
-    <value>??????</value>
+    <value>ملاءمة العرض</value>
   </data>
   <data name="Wpf.standalonesimulation.SimHideInspector" xml:space="preserve">
-    <value>????? ??????</value>
+    <value>إخفاء اللوحة</value>
   </data>
   <data name="Wpf.standalonesimulation.SimInchesPerMinute" xml:space="preserve">
-    <value>????/?????</value>
+    <value>بوصة/دقيقة</value>
   </data>
   <data name="Wpf.standalonesimulation.SimInspector" xml:space="preserve">
-    <value>???????</value>
+    <value>الأدوات</value>
   </data>
   <data name="Wpf.standalonesimulation.SimLineCount" xml:space="preserve">
-    <value>??????: {0}</value>
+    <value>{0} سطر</value>
   </data>
   <data name="Wpf.standalonesimulation.SimLines" xml:space="preserve">
-    <value>??????</value>
+    <value>الأسطر</value>
   </data>
   <data name="Wpf.standalonesimulation.SimMarking" xml:space="preserve">
-    <value>???</value>
+    <value>وسم</value>
   </data>
   <data name="Wpf.standalonesimulation.SimMaterial" xml:space="preserve">
-    <value>??????</value>
+    <value>المادة</value>
   </data>
   <data name="Wpf.standalonesimulation.SimMillimetresPerMinute" xml:space="preserve">
-    <value>??/?????</value>
+    <value>مم/دقيقة</value>
   </data>
   <data name="Wpf.standalonesimulation.SimOpenCut" xml:space="preserve">
-    <value>??? ?????</value>
+    <value>قطع مفتوح</value>
   </data>
   <data name="Wpf.standalonesimulation.SimOrbitView" xml:space="preserve">
-    <value>??? ????? ???????</value>
+    <value>عرض ثلاثي الأبعاد</value>
   </data>
   <data name="Wpf.standalonesimulation.SimPaused" xml:space="preserve">
-    <value>?????? ??????</value>
+    <value>متوقّف مؤقتًا</value>
   </data>
   <data name="Wpf.standalonesimulation.SimPlaying" xml:space="preserve">
-    <value>??? ???????</value>
+    <value>قيد التشغيل</value>
   </data>
   <data name="Wpf.standalonesimulation.SimProgress" xml:space="preserve">
-    <value>????? ??????? ????????</value>
+    <value>وقت المحاكاة المنقضي</value>
   </data>
   <data name="Wpf.standalonesimulation.SimRate" xml:space="preserve">
-    <value>??????</value>
+    <value>السرعة</value>
   </data>
   <data name="Wpf.standalonesimulation.SimReady" xml:space="preserve">
-    <value>?????</value>
+    <value>جاهز</value>
   </data>
   <data name="Wpf.standalonesimulation.SimSettings" xml:space="preserve">
-    <value>?????????</value>
+    <value>الإعدادات</value>
   </data>
   <data name="Wpf.standalonesimulation.SimSheet" xml:space="preserve">
-    <value>???????</value>
+    <value>الصفيحة</value>
   </data>
   <data name="Wpf.standalonesimulation.SimThickness" xml:space="preserve">
-    <value>???????</value>
+    <value>السماكة</value>
   </data>
   <data name="Wpf.standalonesimulation.SimToolpath" xml:space="preserve">
-    <value>???? ??????</value>
+    <value>مسار الأداة</value>
   </data>
   <data name="Wpf.standalonesimulation.SimTopView" xml:space="preserve">
-    <value>??? ????</value>
+    <value>عرض علوي</value>
   </data>
   <data name="Wpf.standalonesimulation.SimTravel" xml:space="preserve">
-    <value>???? ????????</value>
+    <value>حركة انتقال</value>
   </data>
   <data name="Wpf.standalonesimulation.Simulation" xml:space="preserve">
     <value>النمذجة</value>
@@ -5959,7 +5959,7 @@ English to Arabic translation
     <value>عدد المتجهات الكلية</value>
   </data>
   <data name="Wpf.ucdesktopfolderbrowser.Computer" xml:space="preserve">
-    <value>??? ?????????</value>
+    <value>هذا الكمبيوتر</value>
   </data>
   <data name="Wpf.ucdesktopfolderbrowser.DeleteFolder" xml:space="preserve">
     <value>احذف المجلد</value>
@@ -7292,5 +7292,44 @@ English to Arabic translation
   </data>
   <data name="FileDialog.ZipArchive" xml:space="preserve">
     <value>أرشيف ZIP (*.zip)</value>
+  </data>
+  <data name="Rendering3D.Mode" xml:space="preserve">
+    <value>وضع الرسم ثلاثي الأبعاد</value>
+  </data>
+  <data name="Rendering3D.Restart" xml:space="preserve">
+    <value>أعد تشغيل Steel’s CAM والمحاكي لتطبيق هذا الإعداد على جميع العروض ثلاثية الأبعاد.</value>
+  </data>
+  <data name="Rendering3D.Automatic" xml:space="preserve">
+    <value>تلقائي</value>
+  </data>
+  <data name="Rendering3D.Gpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="Rendering3D.Cpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Rendering3D.Fallback" xml:space="preserve">
+    <value>تم تحويل الرسم ثلاثي الأبعاد إلى وحدة المعالجة المركزية.</value>
+  </data>
+  <data name="Rendering3D.ContextUnavailable" xml:space="preserve">
+    <value>تعذّر على نظام الرسوميات توفير سياق OpenGL.</value>
+  </data>
+  <data name="Rendering3D.UnsupportedProfile" xml:space="preserve">
+    <value>ملف تعريف OpenGL غير مدعوم.</value>
+  </data>
+  <data name="Rendering3D.SoftwareContext" xml:space="preserve">
+    <value>يستخدم موفّر OpenGL الرسم البرمجي.</value>
+  </data>
+  <data name="Rendering3D.InitializationFailed" xml:space="preserve">
+    <value>تعذّرت تهيئة OpenGL. راجع سجل الرسم للاطّلاع على التفاصيل.</value>
+  </data>
+  <data name="Rendering3D.FrameFailed" xml:space="preserve">
+    <value>تعذّر على OpenGL رسم المشهد. راجع سجل الرسم للاطّلاع على التفاصيل.</value>
+  </data>
+  <data name="Rendering3D.DrawCounterShortcut" xml:space="preserve">
+    <value>اضغط على F12 في العرض ثلاثي الأبعاد لإظهار عدّاد الرسم أو إخفائه.</value>
+  </data>
+  <data name="Rendering3D.DrawRate" xml:space="preserve">
+    <value>{0:0.#} عملية رسم ثلاثي الأبعاد/ث</value>
   </data>
 </root>

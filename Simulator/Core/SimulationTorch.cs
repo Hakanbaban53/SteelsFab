@@ -6,6 +6,7 @@ using System.Numerics;
 using System.Xml.Linq;
 using Avalonia.Media;
 using SteelsCAM.CadCam.Scene3D;
+using Vector = Avalonia.Vector;
 
 namespace SteelsCAM.Simulator;
 
@@ -57,11 +58,30 @@ internal sealed class SimulationTorch
 
 	internal static Matrix4x4 AzimuthRotation(double angle) => Matrix4x4.CreateRotationZ(Radians(angle));
 
-	internal void AddToScene(List<SceneMeshInstance> meshes, List<SceneLight> lights,
-		Vector3 position, double scale, double azimuth, double tilt, bool beamVisible, double beamLength, double beamDiameter)
+	private static Matrix4x4 BodyOrientation(double scale, double azimuth) =>
+		DefaultRotation * AzimuthRotation(azimuth) * Matrix4x4.CreateScale((float)scale);
+
+	internal static Vector3 CutDirection(double azimuth, double tilt) =>
+		Vector3.TransformNormal(-Vector3.UnitY, HeadRotation(tilt) * BodyOrientation(1, azimuth));
+
+	internal static Vector BodyOffsetAtContact(double height, double scale, double azimuth, double tilt)
 	{
-		var bodyTransform = DefaultRotation * AzimuthRotation(azimuth) * Matrix4x4.CreateScale((float)scale)
-			* Matrix4x4.CreateTranslation(position);
+		if (tilt == 0)
+			return default;
+		var head = HeadRotation(tilt) * BodyOrientation(scale, azimuth);
+		var nozzle = head.Translation;
+		var axis = Vector3.TransformNormal(-Vector3.UnitY, head);
+		if (axis.Z >= -.0001 * scale)
+			return default;
+		// Translate the mount so the transformed nozzle axis intersects the programmed entry.
+		double travel = -(height + nozzle.Z) / axis.Z;
+		return new Vector(-nozzle.X - axis.X * travel, -nozzle.Y - axis.Y * travel);
+	}
+
+	internal void AddToScene(List<SceneMeshInstance> meshes, List<SceneLight> lights,
+		Vector3 position, double scale, double azimuth, double tilt, bool beamVisible, double sheetTopZ, double beamDiameter)
+	{
+		var bodyTransform = BodyOrientation(scale, azimuth) * Matrix4x4.CreateTranslation(position);
 		var headTransform = HeadRotation(tilt) * bodyTransform;
 		foreach (var part in mount)
 			meshes.Add(part with { Transform = part.Transform * bodyTransform });
@@ -69,8 +89,16 @@ internal sealed class SimulationTorch
 			meshes.Add(part with { Transform = headTransform });
 		if (beamVisible)
 		{
-			var beamTransform = Matrix4x4.CreateScale((float)beamDiameter, (float)beamLength, (float)beamDiameter) * headTransform;
-			meshes.Add(new SceneMeshInstance(beam, beamTransform, BeamFront, BeamBack));
+			float nozzleZ = headTransform.Translation.Z;
+			float directionZ = -headTransform.M23;
+			// The lowest point of the tilted rim must stop at the top face.
+			double rimDepth = beamDiameter / 2 * Math.Sqrt(headTransform.M13 * headTransform.M13 + headTransform.M33 * headTransform.M33);
+			if (nozzleZ > sheetTopZ + rimDepth && directionZ < -.0001 * scale)
+			{
+				float length = (float)((sheetTopZ + rimDepth - nozzleZ) / directionZ);
+				var beamTransform = Matrix4x4.CreateScale((float)beamDiameter, length, (float)beamDiameter) * headTransform;
+				meshes.Add(new SceneMeshInstance(beam, beamTransform, BeamFront, BeamBack));
+			}
 		}
 
 		lights.AddRange(worldLights);

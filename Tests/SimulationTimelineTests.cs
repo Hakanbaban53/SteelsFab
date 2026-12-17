@@ -72,7 +72,7 @@ public sealed class SimulationTimelineTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void JobAudioUsesOnlyPierceAndCutForBothMachineTimelines(bool laser)
+    public void JobAudioSustainsTheArcThroughPlasmaSettling(bool laser)
     {
         string file = Fixture("standard-reference.mpg");
         var document = new SimulationDocument(file, File.ReadAllText(file));
@@ -84,13 +84,52 @@ public sealed class SimulationTimelineTests
         Assert.Equal(schedule.Steps.Count(step => step.Phase == PlaybackSound.Piercing),
             cues.Count(cue => cue.Phase == PlaybackSound.Piercing));
         Assert.All(cues, cue => Assert.True(cue.Phase is PlaybackSound.Piercing or PlaybackSound.Cutting));
+        Assert.All(cues.Where(cue => cue.Phase == PlaybackSound.Piercing), cue => Assert.Equal(!laser, cue.SustainArc));
         foreach (var step in schedule.Steps)
         {
-            bool sound = step.Phase is PlaybackSound.Piercing or PlaybackSound.Cutting;
-            Assert.Equal(sound, cues.Any(cue => cue.Start <= step.Start && cue.End >= step.End && cue.Phase == step.Phase));
+            var phase = !laser && step.Phase == PlaybackSound.Settling ? PlaybackSound.Cutting : step.Phase;
+            bool sound = phase is PlaybackSound.Piercing or PlaybackSound.Cutting;
+            Assert.Equal(sound, cues.Any(cue => cue.Start <= step.Start && cue.End >= step.End && cue.Phase == phase));
             if (!sound)
                 Assert.DoesNotContain(cues, cue => cue.Start < step.End && cue.End > step.Start);
         }
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(4)]
+    public void PlasmaArcRemainsAudibleAfterTheStrikeAndThroughSettling(int speed)
+    {
+        var steps = new[]
+        {
+            Step(PlaybackSound.Ignition, 0, 130),
+            Step(PlaybackSound.Piercing, 130, 1730),
+            Step(PlaybackSound.Settling, 1730, 1885),
+            Step(PlaybackSound.Cutting, 1885, 2500),
+            Step(PlaybackSound.Postflow, 2500, 2700)
+        };
+        var cues = SimulationAudioCue.FromTimeline(steps);
+        int samplesPerMs = SimulationSoundBank.SampleRate / 1000;
+        int sampleCount = 2700 * samplesPerMs / speed;
+        int blockSize = 10 * samplesPerMs;
+        var rendered = new short[sampleCount];
+        var renderer = new SimulationAudioRenderer();
+        for (int start = 0; start < rendered.Length; start += blockSize)
+            renderer.Render(rendered.AsSpan(start, Math.Min(blockSize, rendered.Length - start)), cues,
+                TimeSpan.FromSeconds((double)start * speed / SimulationSoundBank.SampleRate), speed, 1);
+
+        // The strike sample has ended at either playback rate by this point.
+        int latePierce = 1650 * samplesPerMs / speed;
+        int afterSettling = 1920 * samplesPerMs / speed;
+        for (int start = latePierce; start + blockSize <= afterSettling; start += blockSize)
+            Assert.Contains(rendered[start..(start + blockSize)], sample => Math.Abs((int)sample) > 150);
+        Assert.All(rendered[..(130 * samplesPerMs / speed)], sample => Assert.Equal(0, sample));
+        Assert.All(rendered[(2501 * samplesPerMs / speed)..], sample => Assert.Equal(0, sample));
+
+        static TimelineStep Step(PlaybackSound phase, int start, int end) => new()
+        {
+            Phase = phase, Start = TimeSpan.FromMilliseconds(start), End = TimeSpan.FromMilliseconds(end)
+        };
     }
 
     [Fact]
@@ -336,6 +375,27 @@ public sealed class SimulationTimelineTests
         Assert.Equal(0xff0000ffu, first[80 * size + 80]);
     }
 
+    [Theory]
+    [InlineData(31.5)]
+    [InlineData(32)]
+    [InlineData(33.25)]
+    [InlineData(97.25)]
+    public void ActiveMotionSlicesPreserveFlatTriangleOrderAndJoinAcrossBlocks(double limit)
+    {
+        const int segments = 128;
+        var path = Enumerable.Range(0, segments + 1)
+            .Select(i => new UnitPoint(Math.Cos(i * .02) * 18, Math.Sin(i * .02) * 18)).ToArray();
+        path[32] = path[31];
+        var offset = new Avalonia.Vector(-11, 13);
+        var expected = SimulationTrace.BuildMesh([path], offset, .1, 1.5, limit / segments);
+        var actual = Enumerable.Range(0, (int)Math.Ceiling(limit / 32))
+            .Select(block => SimulationTrace.BuildPathSlice(path, offset, .1, 1.5,
+                block * 32, Math.Min((block + 1) * 32, limit)));
+
+        Assert.Equal(expected.Triangles.Select(index => expected.Vertices[index]),
+            actual.SelectMany(mesh => mesh.Triangles.Select(index => mesh.Vertices[index])));
+    }
+
     [Fact]
     public void CuttingTraceSkipsZeroLengthSegmentsAndKeepsDisconnectedPathsSeparate()
     {
@@ -480,6 +540,137 @@ public sealed class SimulationTimelineTests
         Assert.Equal(72, meshes[^1].Mesh.Vertices.Length);
         Assert.Equal(Vector3.Transform(Vector3.Zero, meshes[18].Transform),
             Vector3.Transform(Vector3.Zero, meshes[^1].Transform));
+    }
+
+    [Theory]
+    [InlineData(1.5, 0, 45, 10, 1, 30)]
+    [InlineData(1.5, 22, 45, 10, 1, 30)]
+    [InlineData(1.5, 45, 45, 10, 1, 30)]
+    [InlineData(3, 22, 45, 10, 1, 30)]
+    [InlineData(3, 45, 45, 10, 1, 30)]
+    [InlineData(3, -45, 45, 10, 1, 30)]
+    [InlineData(3, -22, 170, .5, 1, 30)]
+    [InlineData(3, 45, -125, 35, 1, 30)]
+    [InlineData(3, -22, -60, 10, 1.0 / 25.4, 30)]
+    [InlineData(3, 22, 80, 10, 1, 16000)]
+    public void PitchedTorchBeamRunsThroughProgrammedEntryAndCalculatedExit(
+        double heightMm, double tilt, double azimuth, double thicknessMm, double unitScale, double xMm)
+    {
+        double thickness = thicknessMm * unitScale;
+        double top = thickness / 2;
+        double height = heightMm * unitScale;
+        double scale = 210.09 * unitScale;
+        var entry = new Avalonia.Point(xMm * unitScale, -20 * unitScale);
+        var bodyOffset = SimulationTorch.BodyOffsetAtContact(height, scale, azimuth, tilt);
+        var body = entry + bodyOffset;
+        var meshes = new System.Collections.Generic.List<SceneMeshInstance>();
+        var lights = new System.Collections.Generic.List<SceneLight>();
+        SimulationTorch.Model.AddToScene(meshes, lights, new Vector3((float)body.X, (float)body.Y, (float)(top + height)),
+            scale, azimuth, tilt, true, top, .0045 * unitScale);
+        var beam = meshes[^1];
+        Assert.Equal(72, beam.Mesh.Vertices.Length);
+
+        var nozzle = Vector3.Transform(Vector3.Zero, beam.Transform);
+        var axis = Vector3.TransformNormal(-Vector3.UnitY, beam.Transform);
+        Avalonia.Point AtPlane(double z)
+        {
+            double travel = (z - nozzle.Z) / axis.Z;
+            return new Avalonia.Point(nozzle.X + axis.X * travel, nozzle.Y + axis.Y * travel);
+        }
+
+        var sheet = new Avalonia.Rect((xMm - 100) * unitScale, -100 * unitScale, 200 * unitScale, 200 * unitScale);
+        var exit = SimulationController.CutExitPoint(PlaybackSound.Cutting, entry, sheet, thickness,
+            SimulationTorch.CutDirection(azimuth, tilt));
+        Assert.NotNull(exit);
+        double DistanceMm(Avalonia.Point a, Avalonia.Point b) => new Avalonia.Vector(a.X - b.X, a.Y - b.Y).Length / unitScale;
+        Assert.InRange(DistanceMm(AtPlane(top), entry), 0, .001);
+        Assert.InRange(DistanceMm(AtPlane(-top), exit.Value), 0, .001);
+        Assert.InRange((beam.Mesh.Vertices.Min(vertex => Vector3.Transform(vertex, beam.Transform).Z) - top) / unitScale,
+            -.00001, .003);
+    }
+
+    [Fact]
+    public void CutExitRejectsIncompleteAndOutOfSheetCuts()
+    {
+        var face = new Avalonia.Rect(-20, -20, 40, 40);
+        var entry = new Avalonia.Point(19, 0);
+        var tilt = new Vector3(.5f, 0, -1);
+        Assert.Null(SimulationController.CutExitPoint(PlaybackSound.Piercing, default, face, 10, tilt));
+        Assert.Null(SimulationController.CutExitPoint(PlaybackSound.Postflow, default, face, 10, tilt));
+        Assert.Null(SimulationController.CutExitPoint(PlaybackSound.Cutting, entry, face, 10, tilt));
+        Assert.Null(SimulationController.CutExitPoint(PlaybackSound.Cutting, new Avalonia.Point(21, 0), face, 10, -tilt));
+        Assert.Null(SimulationController.CutExitPoint(PlaybackSound.Cutting, default, face, double.NaN, tilt));
+        Assert.Null(SimulationController.CutExitPoint(PlaybackSound.Cutting, default, face, 1, Vector3.UnitX));
+        Assert.Equal(new Avalonia.Point(5, 0), SimulationController.CutExitPoint(PlaybackSound.Settling, default, face, 10, tilt));
+    }
+
+    [Theory]
+    [InlineData(0, 6, 1, true)]
+    [InlineData(0, 4, -1, false)]
+    [InlineData(0, 5, -1, false)]
+    [InlineData(80, -10, -1, true)]
+    [InlineData(80, 10, 1, false)]
+    [InlineData(80, 10, 0, false)]
+    public void SheetDrawingIsVisibleOnlyFromAbove(double orthographicWidth, float cameraZ, float lookZ, bool expected)
+    {
+        var camera = new ViewportCamera(new(0, -30, cameraZ), new(0, 30, lookZ), Vector3.UnitZ,
+            OrthographicWidth: orthographicWidth);
+
+        Assert.Equal(expected, SimulationController.ShowsSheetDrawing(camera, 5));
+    }
+
+    [Theory]
+    [InlineData("+45+22", 45, 22)]
+    [InlineData("+225-22", -135, -22)]
+    public void EssiBevelKeepsItsSignedTiltAndEquivalentAzimuth(string bevel, double azimuth, double tilt)
+    {
+        string file = Fixture("feed-bevel.mpg");
+        string codes = File.ReadAllText(file).Replace("#+45+22", "#" + bevel, StringComparison.Ordinal);
+        var timeline = new SimulationDocument(file, codes).BuildTimeline(1600);
+        var motion = Assert.Single(timeline.Steps, step => step.TiltFrom != 0 && step.Segment >= 0);
+        Assert.Equal(azimuth, motion.AzimuthFrom);
+        Assert.Equal(tilt, motion.TiltFrom);
+    }
+
+    [Fact]
+    public void ActiveContourPrefixesMatchJoinsAndKeepPreviouslyPublishedFramesIntact()
+    {
+        var prefix = new SimulationContourMeshPrefix();
+        var material = SceneMaterial.Emissive(Avalonia.Media.Colors.Gold);
+        SceneMeshInstance Trace(int id) => new(new SceneMesh([new(id, 0, 0)], [], []), Matrix4x4.Identity, material, material);
+        var ring = Trace(-1);
+        var blocks = new[] { new[] { Trace(1), Trace(2) }, [], new[] { Trace(3) }, new[] { Trace(4) } };
+
+        ReadOnlyMemory<SceneMeshInstance> AtSegment(SimulationContourMeshPrefix cache, int segment)
+        {
+            if (cache.Contour != 0)
+                cache.Start(0, ring);
+            int count = segment / 32;
+            for (int i = cache.BlockCount; i < count; i++)
+            {
+                foreach (var mesh in blocks[i])
+                    cache.Append(mesh);
+                cache.EndBlock();
+            }
+            return cache.Prefix(count);
+        }
+
+        var published = AtSegment(prefix, 33);
+        var savedFrame = new SceneFrame(default, [], [], default, [], 0, ContourMeshes: published);
+        foreach (int segment in new[] { 31, 32, 33, 63, 64, 65, 97, 127, 128, 65, 32, 31, 97 })
+        {
+            var expected = new[] { ring }.Concat(blocks.Take(segment / 32).SelectMany(block => block));
+            Assert.Equal(expected, AtSegment(prefix, segment).ToArray());
+            Assert.Equal(expected, AtSegment(new SimulationContourMeshPrefix(), segment).ToArray());
+        }
+
+        var grownPrefix = AtSegment(prefix, 33);
+        AtSegment(prefix, 31);
+        Assert.Equal(blocks.Length, prefix.BlockCount);
+        Assert.True(grownPrefix.Equals(AtSegment(prefix, 33)));
+        prefix.Start(1, null);
+        Assert.Empty(prefix.Prefix(0).ToArray());
+        Assert.Equal(new[] { ring, blocks[0][0], blocks[0][1] }, savedFrame.ContourMeshes.ToArray());
     }
 
     [Fact]

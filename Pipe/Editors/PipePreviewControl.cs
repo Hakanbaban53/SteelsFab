@@ -41,7 +41,7 @@ internal sealed class PipePreviewControl : SceneView
     private PreviewState? submitted;
     private PreviewState? rasterized;
 
-    private readonly record struct PreviewState(PixelSize Size, PixelSize GpuSize, float Dpi, float Pitch, float Yaw, float Zoom,
+    private readonly record struct PreviewState(PixelSize Size, float Dpi, float Pitch, float Yaw, float Zoom,
         Vector2 Pan, int Selected, bool Wireframe, bool Guides, bool Dark);
     internal int HighlightedPart { get; private set; } = -1;
     internal event Action OrbitChanged;
@@ -140,25 +140,23 @@ internal sealed class PipePreviewControl : SceneView
         if (Model.Count == 0)
             return;
 
-        float dpi = (float)(TopLevel.GetTopLevel(this)?.RenderScaling ?? 1);
-        var size = PixelSize.FromSize(bounds.Size, dpi);
-        if (size.Width <= 0 || size.Height <= 0)
-            return;
+        double scaling = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
+        float dpi = (float)scaling;
+        var size = GlSceneControl.FramebufferSize(bounds.Size, scaling);
         var camera = PipeCatalogArt.Camera(pitch, yaw);
         var lines = new PipeCatalogArt.PreviewLines(
             RasterColor.FromArgb(unchecked((int)(0xFF000000u | colors.Text))),
             RasterColor.FromArgb(unchecked((int)(0xFF000000u | colors.Muted))),
             dark ? RasterColor.FromArgb(80, 110, 135) : RasterColor.FromArgb(201, 219, 232),
             RasterColor.FromArgb(255, 202, 119), RasterColor.FromArgb(62, 39, 18), dpi);
-        var gpuSize = GlSceneControl.FramebufferSize(bounds.Size, dpi);
-        var state = new PreviewState(size, gpuSize, dpi, pitch, yaw, zoom, pan, HighlightedPart, wireframe, showOrientation, dark);
+        var state = new PreviewState(size, dpi, pitch, yaw, zoom, pan, HighlightedPart, wireframe, showOrientation, dark);
         if (CanSubmitGpuFrame && submitted != state)
         {
-            var transform = PipeCatalogArt.FitProjection(Model, camera, gpuSize.Width, gpuSize.Height,
+            var transform = PipeCatalogArt.FitProjection(Model, camera, size.Width, size.Height,
                 zoom, pan.X * dpi, pan.Y * dpi, (center, radius));
             float depthScale = new Vector3(transform.M13, transform.M23, transform.M33).Length();
             float depthExtent = Math.Max(1, (center.Length() + radius) * depthScale + 1);
-            var projection = SceneProjection.FromScreen(transform, gpuSize, camera.Eye, depthExtent);
+            var projection = SceneProjection.FromScreen(transform, size, camera.Eye, depthExtent);
             var light = PipeCatalogArt.PreviewLight(camera);
             gpuModel ??= new PipeGpuPreview(Model);
             SubmitGpuFrame(gpuModel.Frame(projection, .35f / depthExtent, light, dark,
@@ -182,6 +180,7 @@ internal sealed class PipePreviewControl : SceneView
                 for (int y = 0; y < size.Height; y++)
                     Marshal.Copy(pixels, y * size.Width, buffer.Address + y * buffer.RowBytes, size.Width);
                 rasterized = state;
+                RecordCpuDraw();
             }
             context.DrawImage(frame, bounds);
         }
@@ -374,7 +373,7 @@ internal sealed class PipePreviewControl : SceneView
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);
-        if (e.KeyModifiers != KeyModifiers.None)
+        if (e.Handled || e.KeyModifiers != KeyModifiers.None)
             return;
         switch (e.Key)
         {

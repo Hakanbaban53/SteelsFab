@@ -7530,4 +7530,43 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="FileDialog.ZipArchive" xml:space="preserve">
     <value>ZIP-archívum (*.zip)</value>
   </data>
+  <data name="Rendering3D.Mode" xml:space="preserve">
+    <value>3D renderelési mód</value>
+  </data>
+  <data name="Rendering3D.Restart" xml:space="preserve">
+    <value>Indítsa újra a Steel’s CAM alkalmazást és a szimulátort, hogy a beállítás minden 3D nézetre érvényesüljön.</value>
+  </data>
+  <data name="Rendering3D.Automatic" xml:space="preserve">
+    <value>Automatikus</value>
+  </data>
+  <data name="Rendering3D.Gpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="Rendering3D.Cpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Rendering3D.Fallback" xml:space="preserve">
+    <value>A 3D renderelés átváltott a CPU-ra.</value>
+  </data>
+  <data name="Rendering3D.ContextUnavailable" xml:space="preserve">
+    <value>A grafikus rendszer nem tudott OpenGL-kontextust biztosítani.</value>
+  </data>
+  <data name="Rendering3D.UnsupportedProfile" xml:space="preserve">
+    <value>Az OpenGL-profil nem támogatott.</value>
+  </data>
+  <data name="Rendering3D.SoftwareContext" xml:space="preserve">
+    <value>Az OpenGL-szolgáltató szoftveres renderelést használ.</value>
+  </data>
+  <data name="Rendering3D.InitializationFailed" xml:space="preserve">
+    <value>Az OpenGL inicializálása sikertelen. A részletek a renderelési naplóban találhatók.</value>
+  </data>
+  <data name="Rendering3D.FrameFailed" xml:space="preserve">
+    <value>Az OpenGL nem tudta kirajzolni a jelenetet. A részletek a renderelési naplóban találhatók.</value>
+  </data>
+  <data name="Rendering3D.DrawCounterShortcut" xml:space="preserve">
+    <value>A renderelési számláló be- és kikapcsolásához nyomja meg az F12 billentyűt a 3D nézetben.</value>
+  </data>
+  <data name="Rendering3D.DrawRate" xml:space="preserve">
+    <value>{0:0.#} 3D renderelés/mp</value>
+  </data>
 </root>

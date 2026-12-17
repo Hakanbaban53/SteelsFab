@@ -29,6 +29,7 @@ internal sealed class GlSceneRenderer(GL gl) : IDisposable
 	private (SceneMaterial? Front, SceneMaterial? Back)? materials;
 	private SceneLight[] uploadedLights;
 	private Vector3? uploadedAmbient;
+	internal int SampleCount => samples;
 
 	private sealed class Buffers(uint vao, uint vertices, uint indices, int vectors)
 	{
@@ -231,6 +232,10 @@ internal sealed class GlSceneRenderer(GL gl) : IDisposable
 					DrawStroke(stroke, frame.StrokeScale);
 				gl.Uniform1(uniforms.Thickness, 0f);
 				gl.DepthMask(true);
+				foreach (ref readonly var mesh in frame.CompletedMeshes.Span)
+					DrawMesh(mesh);
+				foreach (ref readonly var mesh in frame.ContourMeshes.Span)
+					DrawMesh(mesh);
 			}
 			if (i < frame.Meshes.Length)
 				DrawMesh(frame.Meshes[i]);
@@ -309,7 +314,7 @@ internal sealed class GlSceneRenderer(GL gl) : IDisposable
 		throw new InvalidOperationException($"OpenGL error {error} while {operation}.");
 	}
 
-	private unsafe void DrawMesh(SceneMeshInstance instance)
+	private unsafe void DrawMesh(in SceneMeshInstance instance)
 	{
 		if (instance.Mesh.Triangles.Length == 0 || (instance.Front == null && instance.Back == null))
 			return;

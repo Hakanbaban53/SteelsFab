@@ -36,7 +36,11 @@ internal static class PipeCatalogArt
     internal static Vector3 PreviewLight((Vector3 Right, Vector3 Up, Vector3 Eye) camera) =>
         Vector3.Normalize(-.45f * camera.Right + .75f * camera.Up + camera.Eye);
 
-    internal readonly record struct PreviewLines(Color Outline, Color Edge, Color Guide, Color Reference, Color ReferenceOutline, float Dpi);
+    internal readonly record struct PreviewLines(Color Outline, Color Edge, Color Guide, Color Reference, Color ReferenceOutline, float Dpi)
+    {
+        internal float GuideWidth => Dpi;
+        internal float EdgeWidth(bool highlighted) => (highlighted ? 2.5f : 1.35f) * Dpi;
+    }
 
     internal static Matrix4x4 FitProjection(IReadOnlyList<PipePreviewPart> model,
         (Vector3 Right, Vector3 Up, Vector3 Eye) camera, int width, int height, float zoom = 1,
@@ -117,7 +121,7 @@ internal static class PipeCatalogArt
             int rim = preview is { } palette
                 ? (highlighted ? palette.Outline : wireframe ? metal : palette.Edge).ToArgb()
                 : Pack(new Vector3(metal.R, metal.G, metal.B) * (dark ? .88f : .66f));
-            float thickness = highlighted ? 2.5f : 1.35f;
+            float thickness = preview?.EdgeWidth(highlighted) ?? (highlighted ? 2.5f : 1.35f);
             foreach (var loop in part.RimLoops(!preview.HasValue || wireframe || highlighted))
             {
                 var previous = Project(loop[loop.Length - 1]);
@@ -136,7 +140,7 @@ internal static class PipeCatalogArt
         }
         if (guides && !wireframe && preview is { } guidePalette)
         {
-            float dpi = Math.Max(1, guidePalette.Dpi);
+            float dpi = guidePalette.GuideWidth;
             foreach (var guide in model.SelectMany(part => part.SurfaceGuides))
             {
                 var start = Project(guide.Start);

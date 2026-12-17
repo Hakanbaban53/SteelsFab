@@ -8,6 +8,7 @@ using Avalonia.Controls;
 using Avalonia.OpenGL;
 using Avalonia.OpenGL.Controls;
 using Avalonia.Threading;
+using Silk.NET.OpenGLES;
 using SteelsCAM.Data;
 using SteelsCAM.Data.Storage;
 
@@ -21,7 +22,10 @@ internal sealed class GlSceneControl(SceneRenderingMode mode, string viewName) :
 	private bool active;
 	private bool failed;
 	private string context = "Avalonia compositor";
+	internal string RendererName { get; private set; }
+	internal int SampleCount => renderer?.SampleCount ?? 0;
 	internal event Action<bool, string> RenderingChanged;
+	internal event Action FrameDrawn;
 
 	internal void Submit(SceneFrame next)
 	{
@@ -67,12 +71,17 @@ internal sealed class GlSceneControl(SceneRenderingMode mode, string viewName) :
 		{
 			var version = GlVersion;
 			bool embedded = version.Type == GlProfileType.OpenGLES;
-			context = $"Avalonia {version.Type}, GL {gl.Version}, GL_VENDOR={gl.Vendor}, GL_RENDERER={gl.Renderer}";
+			RendererName = gl.Renderer;
+			context = $"Avalonia {version.Type}, GL {gl.Version}, GL_VENDOR={gl.Vendor}, GL_RENDERER={RendererName}";
 			var api = GlSceneRenderer.Bind(gl);
 			renderer = new GlSceneRenderer(api);
-			string shadingLanguage = api.GetStringS(Silk.NET.OpenGLES.StringName.ShadingLanguageVersion);
+			string shadingLanguage = api.GetStringS(StringName.ShadingLanguageVersion);
 			context += $", GLSL {shadingLanguage}";
-			string reason = Rejection(mode, embedded, version.Major, version.Minor, shadingLanguage, gl.Renderer);
+			// Avalonia's profile can describe the requested context. Drivers may
+			// return a newer compatible context, such as GL 3.3 for a 3.2 request.
+			int major = api.GetInteger(GLEnum.MajorVersion);
+			int minor = api.GetInteger(GLEnum.MinorVersion);
+			string reason = Rejection(mode, embedded, major, minor, shadingLanguage, RendererName);
 			if (reason != null)
 			{
 				renderer.Dispose();
@@ -140,6 +149,7 @@ internal sealed class GlSceneControl(SceneRenderingMode mode, string viewName) :
 		try
 		{
 			renderer.Draw((uint)framebuffer, size, frame);
+			FrameDrawn?.Invoke();
 			if (active)
 				return;
 			active = true;

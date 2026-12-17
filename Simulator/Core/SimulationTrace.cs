@@ -22,8 +22,17 @@ internal static class SimulationTrace
 	}
 
 	internal static SceneMesh BuildMesh(IEnumerable<UnitPoint[]> paths, Vector offset, double height, double width, double fraction = 1)
+		=> ToMesh(BuildGeometry(paths, offset, width, fraction), height);
+
+	// Slices of one motion share the same corner as the complete motion, even
+	// when the preceding nonzero segment is outside the slice.
+	internal static SceneMesh BuildPathSlice(UnitPoint[] path, Vector offset, double height, double width,
+		int firstSegment, double limit) =>
+		ToMesh(BuildGeometry([path], offset, width, 0, firstSegment, limit), height);
+
+	private static SceneMesh ToMesh((List<Point> Positions, List<int> Triangles) geometry, double height)
 	{
-		var (positions, triangles) = BuildGeometry(paths, offset, width, fraction);
+		var (positions, triangles) = geometry;
 		var vertices = new Vector3[positions.Count];
 		for (int i = 0; i < vertices.Length; i++)
 			vertices[i] = new Vector3((float)positions[i].X, (float)positions[i].Y, (float)height);
@@ -31,7 +40,11 @@ internal static class SimulationTrace
 	}
 
 	internal static (List<Point> Positions, List<int> Triangles) BuildGeometry(
-		IEnumerable<UnitPoint[]> paths, Vector offset, double width, double fraction)
+		IEnumerable<UnitPoint[]> paths, Vector offset, double width, double fraction) =>
+		BuildGeometry(paths, offset, width, fraction, 0, null);
+
+	private static (List<Point> Positions, List<int> Triangles) BuildGeometry(
+		IEnumerable<UnitPoint[]> paths, Vector offset, double width, double fraction, int firstSegment, double? sliceLimit)
 	{
 		var positions = new List<Point>();
 		var triangles = new List<int>();
@@ -43,9 +56,25 @@ internal static class SimulationTrace
 			if (path.Length < 2)
 				continue;
 
+			double limit = sliceLimit ?? (path.Length - 1) * fraction;
+			if (firstSegment > 0 && firstSegment < limit)
+			{
+				for (int index = firstSegment - 1; index >= 0; index--)
+				{
+					var end = Project(path[index + 1]);
+					Vector direction = end - Project(path[index]);
+					if (direction.SquaredLength < 1e-16)
+						continue;
+					var normal = Normal(direction);
+					lastPair = positions.Count;
+					previousEnd = end;
+					positions.Add(end + normal);
+					positions.Add(end - normal);
+					break;
+				}
+			}
 			int firstPair = positions.Count;
-			double limit = (path.Length - 1) * fraction;
-			for (int segment = 0; segment < limit; segment++)
+			for (int segment = firstSegment; segment < limit; segment++)
 			{
 				var start = Project(path[segment]);
 				var end = Project(path[segment + 1]);
@@ -56,7 +85,7 @@ internal static class SimulationTrace
 				if (segment + 1 > limit)
 					end = start + direction * (limit - segment);
 
-				var normal = new Vector(-direction.Y, direction.X) * (width * 0.5 / direction.Length);
+				var normal = Normal(direction);
 				int index = positions.Count;
 				positions.Add(start + normal);
 				positions.Add(start - normal);
@@ -76,6 +105,8 @@ internal static class SimulationTrace
 		return (positions, triangles);
 
 		Point Project(UnitPoint point) => new Point(point.X, point.Y) + offset;
+
+		Vector Normal(Vector direction) => new Vector(-direction.Y, direction.X) * (width * 0.5 / direction.Length);
 
 		void AddQuad(int a, int b, int c, int d)
 		{

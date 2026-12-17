@@ -7281,4 +7281,43 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="FileDialog.ZipArchive" xml:space="preserve">
     <value>Archivo ZIP (*.zip)</value>
   </data>
+  <data name="Rendering3D.Mode" xml:space="preserve">
+    <value>Modo de renderizado 3D</value>
+  </data>
+  <data name="Rendering3D.Restart" xml:space="preserve">
+    <value>Reinicia Steel’s CAM y el simulador para aplicar este ajuste a todas las vistas 3D.</value>
+  </data>
+  <data name="Rendering3D.Automatic" xml:space="preserve">
+    <value>Automático</value>
+  </data>
+  <data name="Rendering3D.Gpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="Rendering3D.Cpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Rendering3D.Fallback" xml:space="preserve">
+    <value>El renderizado 3D ha pasado a la CPU.</value>
+  </data>
+  <data name="Rendering3D.ContextUnavailable" xml:space="preserve">
+    <value>El sistema gráfico no ha podido proporcionar un contexto OpenGL.</value>
+  </data>
+  <data name="Rendering3D.UnsupportedProfile" xml:space="preserve">
+    <value>El perfil OpenGL no es compatible.</value>
+  </data>
+  <data name="Rendering3D.SoftwareContext" xml:space="preserve">
+    <value>El proveedor de OpenGL usa renderizado por software.</value>
+  </data>
+  <data name="Rendering3D.InitializationFailed" xml:space="preserve">
+    <value>No se ha podido inicializar OpenGL. Consulta el registro de renderizado para más detalles.</value>
+  </data>
+  <data name="Rendering3D.FrameFailed" xml:space="preserve">
+    <value>OpenGL no ha podido dibujar la escena. Consulta el registro de renderizado para más detalles.</value>
+  </data>
+  <data name="Rendering3D.DrawCounterShortcut" xml:space="preserve">
+    <value>Pulsa F12 en la vista 3D para mostrar u ocultar el contador de renderizado.</value>
+  </data>
+  <data name="Rendering3D.DrawRate" xml:space="preserve">
+    <value>{0:0.#} renderizados 3D/s</value>
+  </data>
 </root>

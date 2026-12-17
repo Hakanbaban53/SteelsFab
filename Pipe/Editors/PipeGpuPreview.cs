@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Numerics;
 using SteelsCAM.CadCam.Scene3D;
@@ -55,14 +54,14 @@ internal sealed class PipeGpuPreview
 				}
 				bool highlighted = selected >= 0 && part.SelectionKey == selected;
 				var rim = highlighted ? palette.Outline : wireframe ? metal : palette.Edge;
-				float width = highlighted ? 2.5f : 1.35f;
+				float width = palette.EdgeWidth(highlighted);
 				AddStroke(wireframe || highlighted ? part.AllRims : part.Rims, rim, width);
 				if (wireframe)
 					AddStroke(part.Wire, rim, width);
 			}
 			if (guides && !wireframe)
 			{
-				float dpi = Math.Max(1, palette.Dpi);
+				float dpi = palette.GuideWidth;
 				foreach (var part in parts)
 				{
 					AddStroke(part.References, palette.ReferenceOutline, 2 * dpi, dpi);

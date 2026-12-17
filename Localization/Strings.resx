@@ -8880,4 +8880,10 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Rendering3D.FrameFailed" xml:space="preserve">
     <value>OpenGL could not draw the scene. See the rendering log for details.</value>
   </data>
+  <data name="Rendering3D.DrawCounterShortcut" xml:space="preserve">
+    <value>Press F12 in the 3D view to toggle the draw counter.</value>
+  </data>
+  <data name="Rendering3D.DrawRate" xml:space="preserve">
+    <value>{0:0.#} 3D draws/s</value>
+  </data>
 </root>

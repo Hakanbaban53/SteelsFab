@@ -49,7 +49,7 @@ public partial class SimulationController
 			renderedStep = step;
 			PlaybackLine = step.Line;
 			finishedContourCount = step.Contour + (step.Phase == PlaybackSound.Postflow ? 1 : 0);
-			UpdateTraceModels(previous, step);
+			UpdateTraceModels(step);
 			if (CurrentProcess != step.Phase)
 			{
 				CurrentProcess = step.Phase;
@@ -63,19 +63,13 @@ public partial class SimulationController
 		var cutPoint = point;
 		double azimuth = step.AzimuthFrom + (step.AzimuthTo - step.AzimuthFrom) * fraction;
 		double tilt = step.TiltFrom + (step.TiltTo - step.TiltFrom) * fraction;
-		if (tilt != 0)
-		{
-			var offset = method_91(tilt, azimuth);
-			point += new UnitPoint(offset.X, offset.Y);
-		}
-		Torch1RotationAngle = Math.Abs(tilt);
+		double height = step.FromDepth + (step.ToDepth - step.FromDepth) * fraction;
+		Torch1RotationAngle = tilt;
 		TorchZAxisRotationAngle = azimuth;
 		SetTorchPosition(point);
-		SetTorchDepth(step.FromDepth + (step.ToDepth - step.FromDepth) * fraction);
+		SetTorchDepth(height);
 		DrawProcessEffects(cutPoint, time);
-		activeTrace = activeTraceOperation != null && fraction > 0
-			? BuildTraceMesh([tracePoints[step.Contour][step.Segment]], fraction)
-			: null;
+		UpdateActiveTrace(step, fraction);
 		RequestSceneFrame();
 	}
 
@@ -95,9 +89,13 @@ public partial class SimulationController
 	{
 		renderedStep = null;
 		activeTrace = null;
+		activeMotionBlocks.Clear();
+		activeMotionBlockCount = 0;
 		activeTraceOperation = null;
 		activePath = null;
-		contourTrace.Clear();
+		contourStep = null;
+		contourTail = [];
+		contourMeshesChanged = true;
 		finishedContourCount = complete ? document.Motions.Length : 0;
 		PlaybackLine = complete ? workspaceCommands.Count : 0;
 		CurrentProcess = PlaybackSound.Silent;

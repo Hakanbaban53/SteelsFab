@@ -24,9 +24,9 @@ public partial class SimulationController
 	private int displayedLine = -1;
 	private SimulationContour activeContour;
 	private static readonly Vector3[] emptyTrace = [];
-	private readonly LinesVisual3DEx PlannedTravel = new() { Thickness = 1.25, DepthOffset = .001, RetainBuffer = true, IsVisible = false };
-	private readonly LinesVisual3DEx PlannedTrace = new() { Thickness = 1.85, DepthOffset = .001, RetainBuffer = true, IsVisible = false };
-	private readonly LinesVisual3DEx sheetOutline = new() { Thickness = 1.5, DepthOffset = .0001 };
+	private readonly LinesVisual3DEx PlannedTravel = new() { Thickness = 1.25, RetainBuffer = true, IsVisible = false };
+	private readonly LinesVisual3DEx PlannedTrace = new() { Thickness = 1.85, RetainBuffer = true, IsVisible = false };
+	private readonly LinesVisual3DEx sheetOutline = new() { Thickness = 1.5 };
 	private string playbackStatusKey;
 	private bool workspaceCompleted;
 	private bool updatingPlaybackProgress;
@@ -137,7 +137,7 @@ public partial class SimulationController
 		var travel = new List<Vector3>();
 		var sheet = SheetTopBounds;
 		var origin = SheetOrigin;
-		float surfaceZ = (float)SheetTopZ;
+		float surfaceZ = SheetStrokeZ;
 		Point previous = new(sheet.Left + unitPoint_0.X, sheet.Top + unitPoint_0.Y);
 		for (int contour = 0; contour < document.Motions.Length; contour++)
 		{
@@ -342,8 +342,6 @@ public partial class SimulationController
 			PlannedTrace.IsVisible = PlannedTravel.IsVisible = showPlan;
 			RequestSceneFrame();
 		}
-		simulationViewport.PlannedTraceLegend.IsVisible = showPlan;
-
 		int contourIndex = renderedStep?.Contour ?? (current == 0 ? 0 : -1);
 		if (contoursByIndex != null && contourIndex >= 0 && contourIndex < contoursByIndex.Length)
 			SetActiveContour(contoursByIndex[contourIndex]);

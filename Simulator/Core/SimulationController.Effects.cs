@@ -9,10 +9,12 @@ namespace SteelsCAM.Simulator;
 
 public partial class SimulationController
 {
-	private readonly LinesVisual3DEx processSparks = new() { Color = SceneColor.FromRgb(255, 153, 45), Thickness = 1, DepthOffset = .002, IsDynamic = true };
-	private readonly LinesVisual3DEx processCore = new() { Color = SceneColor.FromRgb(255, 243, 221), Thickness = 1.6, DepthOffset = .002 };
+	private readonly LinesVisual3DEx processSparks = new() { Color = SceneColor.FromRgb(255, 153, 45), Thickness = 1, IsDynamic = true };
+	private readonly LinesVisual3DEx processCore = new() { Color = SceneColor.FromRgb(255, 243, 221), Thickness = 1.6 };
+	private readonly LinesVisual3DEx cutExitCore = new() { Color = SceneColor.FromRgb(255, 205, 114), Thickness = 2.1, IsVisible = false };
+	private readonly LinesVisual3DEx cutExitSparks = new() { Color = SceneColor.FromRgb(237, 111, 36), Thickness = 1.1, IsDynamic = true, IsVisible = false };
 	private Vector3[] contactGlow;
-	private double torchBeamLength;
+	private Vector3 cutExitDirection;
 	private long lastSparkFrame = -1;
 	private Point? previousSparkPosition;
 
@@ -21,9 +23,8 @@ public partial class SimulationController
 	private bool ShowSparks => playbackState == PlaybackState.Playing
 		&& (HasCuttingArc || CurrentProcess == PlaybackSound.Ignition);
 
-	private void InitializeProcessEffects(double beamLength)
+	private void InitializeProcessEffects()
 	{
-		torchBeamLength = beamLength;
 		float size = (float)((configuration_0.IsLaserMachine ? .8 : 1.5) * UnitScale);
 		contactGlow = [new(-size, 0, 0), new(size, 0, 0), new(0, -size, 0), new(0, size, 0)];
 	}
@@ -31,9 +32,12 @@ public partial class SimulationController
 	private void SynchronizeProcessEffects()
 	{
 		processCore.Points = HasVisibleBeam ? contactGlow : emptyTrace;
+		if (!HasVisibleBeam || !HasCutExit(CurrentProcess))
+			cutExitCore.IsVisible = cutExitSparks.IsVisible = false;
 		if (!ShowSparks)
 		{
 			processSparks.Points = emptyTrace;
+			cutExitSparks.IsVisible = false;
 			previousSparkPosition = null;
 			lastSparkFrame = -1;
 		}
@@ -49,6 +53,7 @@ public partial class SimulationController
 		var surfaceContact = new Vector3((float)contact.X, (float)contact.Y, (float)(SheetTopZ + .35 * UnitScale));
 		processCore.Offset = surfaceContact;
 		processSparks.Offset = surfaceContact;
+		UpdateCutExit(contact, sparksOn);
 
 		long frame = time.Ticks / (33 * TimeSpan.TicksPerMillisecond);
 		if (!sparksOn || frame == lastSparkFrame)
@@ -82,5 +87,58 @@ public partial class SimulationController
 			sparks[i * 2 + 1] = new Vector3((float)end.X, (float)end.Y, (float)(velocityZ * (distance + .25)));
 		}
 		processSparks.Points = sparks;
+		if (cutExitSparks.IsVisible)
+			cutExitSparks.Points = CreateCutExitSparks(frame, laser, trail);
+	}
+
+	private static bool HasCutExit(PlaybackSound phase) => phase is PlaybackSound.Settling or PlaybackSound.Cutting;
+
+	internal static Point? CutExitPoint(PlaybackSound phase, Point entry, Rect sheet, double thickness, Vector3 direction)
+	{
+		if (!HasCutExit(phase) || !double.IsFinite(thickness) || thickness <= 0 || !(direction.Z < -.0001f) || !sheet.Contains(entry))
+			return null;
+		var exit = entry + new Vector(direction.X, direction.Y) * (-thickness / direction.Z);
+		return sheet.Contains(exit) ? exit : null;
+	}
+
+	private void UpdateCutExit(Point entry, bool sparksOn)
+	{
+		var direction = HasCutExit(CurrentProcess)
+			? SimulationTorch.CutDirection(TorchZAxisRotationAngle, Torch1RotationAngle) : default;
+		var exit = CutExitPoint(CurrentProcess, entry, SheetTopBounds, double_12, direction);
+		cutExitCore.IsVisible = HasVisibleBeam && exit.HasValue;
+		bool showSparks = cutExitCore.IsVisible && sparksOn;
+		if (showSparks && !cutExitSparks.IsVisible)
+			lastSparkFrame = -1;
+		cutExitSparks.IsVisible = showSparks;
+		if (!cutExitCore.IsVisible)
+			return;
+
+		var contact = new Vector3((float)exit.Value.X, (float)exit.Value.Y, (float)-SheetTopZ);
+		cutExitCore.Offset = cutExitSparks.Offset = contact + direction * (float)(.25 * UnitScale);
+		if (direction != cutExitDirection)
+		{
+			cutExitDirection = direction;
+			float length = (float)((configuration_0.IsLaserMachine ? 1.8 : 3.6) * UnitScale);
+			cutExitCore.Points = [Vector3.Zero, direction * length];
+		}
+	}
+
+	private Vector3[] CreateCutExitSparks(long frame, bool laser, Vector trail)
+	{
+		int count = laser ? 4 : 7;
+		float reach = (float)((laser ? 4 : 9) * UnitScale);
+		float spread = reach * .32f;
+		var sparks = new Vector3[count * 2];
+		for (int i = 0; i < count; i++)
+		{
+			double angle = i * 2.399963 + frame * .545;
+			var velocity = cutExitDirection * reach + new Vector3(
+				(float)(Math.Cos(angle) + trail.X) * spread, (float)(Math.Sin(angle) + trail.Y) * spread, 0);
+			float distance = .16f + .64f * ((i * 13 + frame * 3) % 19) / 18;
+			sparks[i * 2] = velocity * distance;
+			sparks[i * 2 + 1] = velocity * (distance + .18f);
+		}
+		return sparks;
 	}
 }

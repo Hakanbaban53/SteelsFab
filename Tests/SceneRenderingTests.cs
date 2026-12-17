@@ -7,6 +7,7 @@ using SteelsCAM.CadCam.Scene3D;
 using SteelsCAM.Data.Storage;
 using SteelsCAM.Pipe;
 using Xunit;
+using Vector = Avalonia.Vector;
 
 namespace SteelsCAM.Tests;
 
@@ -44,9 +45,15 @@ public sealed class SceneRenderingTests
 
     [Theory]
     [InlineData(0, 1)]
+    [InlineData(0, 1.25)]
     [InlineData(0, 1.5)]
+    [InlineData(0, 1.75)]
+    [InlineData(0, 2)]
     [InlineData(700, 1)]
+    [InlineData(700, 1.25)]
     [InlineData(700, 1.5)]
+    [InlineData(700, 1.75)]
+    [InlineData(700, 2)]
     public void GpuProjectionMatchesTheExistingCamera(double orthographicWidth, double scale)
     {
         var camera = new ViewportCamera(new(80, 140, 850), new(-55, -125, -800), Vector3.UnitY,
@@ -69,6 +76,60 @@ public sealed class SceneRenderingTests
         Assert.InRange(far.Z / far.W, .9999f, 1.0001f);
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(200)]
+    public void StrokeDepthBiasKeepsTheEndpointOnTheNearPlane(double orthographicWidth)
+    {
+        var projection = new ViewportProjection(Vector3.Zero, Vector3.UnitZ, Vector3.UnitY,
+            new Size(801, 603), 45, orthographicWidth, 1, 100);
+        var corners = new Vector3[4];
+
+        Assert.True(projection.TryStroke(new Vector3(0, 0, .5f), new Vector3(1, 0, 2), 1.5, .001, corners));
+        Assert.Equal(1f, projection.ViewPoint(corners[0]).Z);
+        Assert.Equal(1f, projection.ViewPoint(corners[1]).Z);
+        Assert.True(projection.ViewPoint(corners[2]).Z > 1f);
+        Assert.False(projection.TryStroke(new Vector3(0, 0, .5f), new Vector3(1, 0, .5f), 1.5, .001, corners));
+    }
+
+    [Theory]
+    [InlineData(1, 801, 603)]
+    [InlineData(1.25, 1001, 754)]
+    [InlineData(1.5, 1202, 904)]
+    [InlineData(1.75, 1402, 1055)]
+    [InlineData(2, 1603, 1206)]
+    public void FractionalScaleUsesTheFramebufferAndScalesPipeStrokesOnce(double scale, int width, int height)
+    {
+        var size = GlSceneControl.FramebufferSize(new Size(801.5, 603.25), scale);
+        Assert.Equal(new PixelSize(width, height), size);
+        var style = new PipeCatalogArt.PreviewLines(default, default, default, default, default, (float)scale);
+        Assert.Equal(1.35f * (float)scale, style.EdgeWidth(false));
+        Assert.Equal(2.5f * (float)scale, style.EdgeWidth(true));
+        Assert.Equal((float)scale, style.GuideWidth);
+
+        var camera = new ViewportCamera(new(0, 0, 10), -Vector3.UnitZ, Vector3.UnitY, OrthographicWidth: 40);
+        var projection = camera.Projection(size.ToSize(1));
+        var stroke = new SceneStroke(new SceneSegments([Vector3.Zero, Vector3.UnitX]), default, Vector3.One, 1.35f, 0);
+        var strokeMesh = SceneSurface.BuildCpuStroke(projection, stroke, (float)scale);
+        Assert.NotNull(strokeMesh);
+        Assert.True(projection.TryProject(strokeMesh.Value.Mesh.Vertices[0], out var top));
+        Assert.True(projection.TryProject(strokeMesh.Value.Mesh.Vertices[1], out var bottom));
+        Vector pixelWidth = bottom - top;
+        Assert.InRange(Math.Abs(pixelWidth.Length - style.EdgeWidth(false)), 0, .001);
+    }
+
+    [Fact]
+    public void CachedMeshesFollowStrokesAndPrecedeTheMovingTrace()
+    {
+        var layers = Enumerable.Range(1, 5)
+            .Select(i => new SceneMeshInstance(null, Matrix4x4.CreateTranslation(i, 0, 0), null, null)).ToArray();
+        var meshOrder = new SceneMeshSequence([layers[0], layers[1], layers[4]], 2,
+            layers.AsMemory(2, 1), layers.AsMemory(3, 1));
+
+        Assert.Equal(layers, meshOrder);
+        Assert.Equal(layers[^1], meshOrder[^1]);
+    }
+
     [Fact]
     public void PerspectiveDepthRetainsTheCutTraceSeparationAtLongRange()
     {
@@ -79,6 +140,35 @@ public sealed class SceneRenderingTests
 
         Assert.Equal(sheet.Z / sheet.W, trace.Z / trace.W);
         Assert.True(projection.PerspectiveDepthScale / trace.W > projection.PerspectiveDepthScale / sheet.W);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(800)]
+    public void LiftedSheetStrokeStaysVisibleAndIsOccludedByTheTorch(double orthographicWidth)
+    {
+        const int size = 40;
+        var projection = new ViewportCamera(new(0, 0, 1000), -Vector3.UnitZ, Vector3.UnitY,
+            OrthographicWidth: orthographicWidth).Projection(new Size(size, size));
+        var sheet = Quad(350, 0, SceneMaterial.Emissive(Avalonia.Media.Colors.Blue));
+        var torch = Quad(40, .5f, SceneMaterial.Emissive(Avalonia.Media.Colors.Red));
+        var outline = new SceneStroke(new SceneSegments([new(-300, 0, .01f), new(300, 0, .01f)]),
+            default, Vector3.One, 2, 0);
+        var renderer = new SceneRasterizer();
+        var pixels = new uint[size * size];
+
+        var stroke = SceneSurface.BuildCpuStroke(projection, outline).Value;
+        renderer.Draw(size, size, size, pixels, projection, [torch, sheet, stroke], [], default);
+        Assert.Equal(0xffff0000u, pixels[20 * size + 20]);
+        Assert.Equal(0xffffffffu, pixels[20 * size + 10]);
+
+        var biasedStroke = SceneSurface.BuildCpuStroke(projection, outline with { DepthOffset = .0001f }).Value;
+        renderer.Draw(size, size, size, pixels, projection, [torch, sheet, biasedStroke], [], default);
+        Assert.Equal(0xffffffffu, pixels[20 * size + 20]);
+
+        static SceneMeshInstance Quad(float half, float z, SceneMaterial material) =>
+            new(new SceneMesh([new(-half, -half, z), new(half, -half, z), new(half, half, z), new(-half, half, z)],
+                [], [0, 1, 2, 0, 2, 3]), Matrix4x4.Identity, material, material);
     }
 
     [Fact]

@@ -5,17 +5,25 @@ using CommonHelpers;
 
 namespace SteelsCAM.Simulator;
 
-internal readonly record struct SimulationAudioCue(PlaybackSound Phase, TimeSpan Start, TimeSpan End)
+internal readonly record struct SimulationAudioCue(PlaybackSound Phase, TimeSpan Start, TimeSpan End,
+	bool SustainArc = false, TimeSpan? CutStart = null)
 {
 	internal static SimulationAudioCue[] FromTimeline(IReadOnlyList<TimelineStep> steps)
 	{
 		var cues = new List<SimulationAudioCue>();
+		PlaybackSound previous = PlaybackSound.Silent;
 		foreach (var step in steps)
 		{
-			if (step.Phase is not (PlaybackSound.Cutting or PlaybackSound.Piercing))
+			var phase = step.Phase;
+			bool sustainArc = phase == PlaybackSound.Piercing && previous == PlaybackSound.Ignition;
+			previous = phase;
+			bool settling = phase == PlaybackSound.Settling && cues.Count > 0 && cues[^1].SustainArc && cues[^1].End == step.Start;
+			if (settling)
+				phase = PlaybackSound.Cutting;
+			if (phase is not (PlaybackSound.Cutting or PlaybackSound.Piercing))
 				continue;
 
-			var cue = new SimulationAudioCue(step.Phase, step.Start, step.End);
+			var cue = new SimulationAudioCue(phase, step.Start, step.End, sustainArc, settling ? step.End : null);
 			if (cue.Phase == PlaybackSound.Cutting && cues.Count > 0
 				&& cues[^1].Phase == cue.Phase && cues[^1].End == cue.Start)
 				cues[^1] = cues[^1] with { End = cue.End };
@@ -32,8 +40,11 @@ internal sealed class SimulationAudioRenderer
 	private const int PierceRelease = SimulationSoundBank.SampleRate / 200;
 	private const int CutAttack = SimulationSoundBank.SampleRate * 3 / 1000;
 	private const int CutRelease = SimulationSoundBank.SampleRate * 6 / 1000;
+	private const double PiercingArcLevel = .34;
 	private SimulationAudioCue? activeCue;
-	private int sampleIndex;
+	private int pierceSampleIndex;
+	private int cutSampleIndex;
+	private bool continuesArc;
 	private double attack;
 	private double attackRemaining;
 	private double release;
@@ -74,32 +85,52 @@ internal sealed class SimulationAudioRenderer
 			}
 
 			bool piercing = cue.Phase == PlaybackSound.Piercing;
-			var samples = piercing ? SimulationSoundBank.Pierce : SimulationSoundBank.Cut;
 			if (cue != activeCue)
 			{
+				continuesArc = !piercing && activeCue is { SustainArc: true } prev && prev.End == cue.Start;
+				if (!continuesArc)
+					cutSampleIndex = 0;
 				activeCue = cue;
 				double offset = (ticks - cue.Start.Ticks) / ticksPerSample;
 				double length = (cue.End.Ticks - cue.Start.Ticks) / ticksPerSample;
-				sampleIndex = piercing ? (int)Math.Min(offset, samples.Length) : 0;
+				pierceSampleIndex = piercing ? (int)Math.Min(offset, SimulationSoundBank.Pierce.Length) : 0;
 				attack = Math.Clamp(length * .15, 1, piercing ? PierceAttack : CutAttack);
 				release = Math.Clamp(length * .2, 1, piercing ? PierceRelease : CutRelease);
 				// Give short contours enough level to read independently of the pierce transient.
-				level = piercing ? 1 : 1.12 + .52 * (1 - Math.Clamp(length / (SimulationSoundBank.SampleRate * .35), 0, 1));
+				double cutLength = (cue.End.Ticks - (cue.CutStart ?? cue.Start).Ticks) / ticksPerSample;
+				level = 1.12 + .52 * (1 - Math.Clamp(cutLength / (SimulationSoundBank.SampleRate * .35), 0, 1));
 				attackRemaining = attack;
 			}
-			if (sampleIndex >= samples.Length)
-				continue;
-
 			double remaining = (cue.End.Ticks - ticks) / ticksPerSample;
-			double fadeIn = 1 - attackRemaining / (double)attack;
+			double fadeIn = 1 - attackRemaining / attack;
 			double fadeOut = Math.Min(1, remaining / release);
-			buffer[frame] = (short)(samples[sampleIndex++] * fadeIn * fadeOut * volume * level);
+			double sample;
+			if (piercing)
+			{
+				var strike = SimulationSoundBank.Pierce;
+				sample = pierceSampleIndex < strike.Length ? strike[pierceSampleIndex++] * fadeIn * fadeOut : 0;
+				if (cue.SustainArc)
+					sample += NextCutSample() * PiercingArcLevel * fadeIn;
+			}
+			else
+			{
+				double initialLevel = continuesArc ? PiercingArcLevel : 0;
+				sample = NextCutSample() * (initialLevel + (level - initialLevel) * fadeIn) * fadeOut;
+			}
+			buffer[frame] = (short)Math.Clamp(sample * volume, short.MinValue, short.MaxValue);
 			attackRemaining = Math.Max(0, attackRemaining - 1);
-			if (!piercing && sampleIndex == samples.Length)
-				sampleIndex = 0;
 		}
 		if (cueIndex == cues.Length)
 			Reset();
+	}
+
+	private short NextCutSample()
+	{
+		var samples = SimulationSoundBank.Cut;
+		short sample = samples[cutSampleIndex++];
+		if (cutSampleIndex == samples.Length)
+			cutSampleIndex = 0;
+		return sample;
 	}
 }
 

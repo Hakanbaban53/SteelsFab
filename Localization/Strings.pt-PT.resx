@@ -7284,4 +7284,43 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="FileDialog.ZipArchive" xml:space="preserve">
     <value>Arquivo ZIP (*.zip)</value>
   </data>
+  <data name="Rendering3D.Mode" xml:space="preserve">
+    <value>Modo de renderização 3D</value>
+  </data>
+  <data name="Rendering3D.Restart" xml:space="preserve">
+    <value>Reinicie o Steel’s CAM e o simulador para aplicar esta definição a todas as vistas 3D.</value>
+  </data>
+  <data name="Rendering3D.Automatic" xml:space="preserve">
+    <value>Automático</value>
+  </data>
+  <data name="Rendering3D.Gpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="Rendering3D.Cpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Rendering3D.Fallback" xml:space="preserve">
+    <value>A renderização 3D passou a ser feita na CPU.</value>
+  </data>
+  <data name="Rendering3D.ContextUnavailable" xml:space="preserve">
+    <value>O sistema gráfico não conseguiu fornecer um contexto OpenGL.</value>
+  </data>
+  <data name="Rendering3D.UnsupportedProfile" xml:space="preserve">
+    <value>O perfil OpenGL não é suportado.</value>
+  </data>
+  <data name="Rendering3D.SoftwareContext" xml:space="preserve">
+    <value>O fornecedor de OpenGL usa renderização por software.</value>
+  </data>
+  <data name="Rendering3D.InitializationFailed" xml:space="preserve">
+    <value>A inicialização de OpenGL falhou. Consulte o registo de renderização para obter mais detalhes.</value>
+  </data>
+  <data name="Rendering3D.FrameFailed" xml:space="preserve">
+    <value>O OpenGL não conseguiu desenhar a cena. Consulte o registo de renderização para obter mais detalhes.</value>
+  </data>
+  <data name="Rendering3D.DrawCounterShortcut" xml:space="preserve">
+    <value>Prima F12 na vista 3D para mostrar ou ocultar o contador de renderização.</value>
+  </data>
+  <data name="Rendering3D.DrawRate" xml:space="preserve">
+    <value>{0:0.#} renderizações 3D/s</value>
+  </data>
 </root>

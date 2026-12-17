@@ -1,6 +1,11 @@
+using System;
+using System.Diagnostics;
+using System.Globalization;
+using System.Threading;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Threading;
 using SteelsCAM.Data.Storage;
@@ -16,6 +21,12 @@ public abstract class SceneView : Control
 	private SceneRenderingMode mode;
 	private string fallbackReason;
 	private bool viewportVisible;
+	private bool showDrawCounter;
+	private DispatcherTimer drawCounterTimer;
+	private long drawSampleStart;
+	private int gpuDraws;
+	private int cpuDraws;
+	private string drawCounterText;
 
 	protected SceneView()
 	{
@@ -27,6 +38,7 @@ public abstract class SceneView : Control
 			if (visible && !viewportVisible)
 				Dispatcher.UIThread.Post(RefreshAfterVisibilityChange, DispatcherPriority.Loaded);
 			viewportVisible = visible;
+			UpdateDrawCounterTimer();
 		};
 	}
 
@@ -40,6 +52,89 @@ public abstract class SceneView : Control
 	protected abstract void RenderSceneOverlay(DrawingContext context);
 
 	protected abstract void OnRenderingChanged();
+
+	protected override void OnKeyDown(KeyEventArgs e)
+	{
+		base.OnKeyDown(e);
+		if (e.Key == Key.F12 && e.KeyModifiers == KeyModifiers.None)
+			e.Handled = true;
+	}
+
+	protected override void OnKeyUp(KeyEventArgs e)
+	{
+		base.OnKeyUp(e);
+		if (e.Handled || e.Key != Key.F12 || e.KeyModifiers != KeyModifiers.None)
+			return;
+		showDrawCounter = !showDrawCounter;
+		UpdateDrawCounterTimer();
+		e.Handled = true;
+	}
+
+	protected void RecordCpuDraw()
+	{
+		if (drawCounterTimer?.IsEnabled == true)
+			cpuDraws++;
+	}
+
+	private void RecordGpuDraw() => Interlocked.Increment(ref gpuDraws);
+
+	private void UpdateDrawCounterTimer()
+	{
+		bool run = showDrawCounter && viewportVisible && topLevel != null &&
+			topLevel is not Window { WindowState: WindowState.Minimized };
+		if (run == (drawCounterTimer?.IsEnabled == true))
+			return;
+		if (run)
+		{
+			drawCounterTimer ??= new DispatcherTimer(TimeSpan.FromSeconds(1), DispatcherPriority.Background, SampleDrawCounter);
+			Interlocked.Exchange(ref gpuDraws, 0);
+			cpuDraws = 0;
+			drawSampleStart = Stopwatch.GetTimestamp();
+			if (gpu != null)
+				gpu.FrameDrawn += RecordGpuDraw;
+			drawCounterTimer.Start();
+			SetDrawCounterText(0);
+		}
+		else
+		{
+			drawCounterTimer.Stop();
+			if (gpu != null)
+				gpu.FrameDrawn -= RecordGpuDraw;
+			drawCounterText = null;
+			overlay.InvalidateVisual();
+		}
+	}
+
+	private void SampleDrawCounter(object sender, EventArgs e)
+	{
+		long now = Stopwatch.GetTimestamp();
+		double seconds = Stopwatch.GetElapsedTime(drawSampleStart, now).TotalSeconds;
+		int hardwareDraws = Interlocked.Exchange(ref gpuDraws, 0);
+		int draws = IsGpuActive ? hardwareDraws : cpuDraws;
+		cpuDraws = 0;
+		drawSampleStart = now;
+		SetDrawCounterText(draws / seconds);
+	}
+
+	private void SetDrawCounterText(double rate)
+	{
+		var culture = CultureInfo.CurrentUICulture;
+		var size = GlSceneControl.FramebufferSize(Bounds.Size, topLevel.RenderScaling);
+		string backend = LocalizedText.Get(IsGpuActive ? "Rendering3D.Gpu" : "Rendering3D.Cpu", culture);
+		string text = $"{backend} · {size.Width} × {size.Height}";
+		if (IsGpuActive && gpu != null)
+		{
+			if (gpu.SampleCount > 0)
+				text += $" · {gpu.SampleCount}× MSAA";
+			if (!string.IsNullOrWhiteSpace(gpu.RendererName))
+				text += $"\n{gpu.RendererName}";
+		}
+		text += "\n" + string.Format(culture, LocalizedText.Get("Rendering3D.DrawRate", culture), rate);
+		if (drawCounterText == text)
+			return;
+		drawCounterText = text;
+		overlay.InvalidateVisual();
+	}
 
 	protected override Size MeasureOverride(Size availableSize)
 	{
@@ -59,6 +154,9 @@ public abstract class SceneView : Control
 	protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
 	{
 		base.OnAttachedToVisualTree(e);
+		string shortcut = LocalizedText.Get("Rendering3D.DrawCounterShortcut");
+		ToolTip.SetTip(this, shortcut);
+		AutomationProperties.SetHelpText(this, shortcut);
 		topLevel = TopLevel.GetTopLevel(this);
 		if (topLevel != null)
 			topLevel.ScalingChanged += OnScalingChanged;
@@ -90,6 +188,7 @@ public abstract class SceneView : Control
 			window.PropertyChanged -= OnWindowStateChanged;
 		topLevel = null;
 		viewportVisible = false;
+		UpdateDrawCounterTimer();
 		ReleaseGpu();
 		base.OnDetachedFromVisualTree(e);
 	}
@@ -98,17 +197,21 @@ public abstract class SceneView : Control
 	{
 		if (gpu == null)
 			return;
+		gpu.FrameDrawn -= RecordGpuDraw;
 		gpu.RenderingChanged -= RenderingChanged;
 		VisualChildren.Remove(gpu);
 		gpu = null;
 		IsGpuActive = false;
 	}
 
-	private void OnScalingChanged(object sender, System.EventArgs e) => OnRenderingChanged();
+	private void OnScalingChanged(object sender, EventArgs e) => OnRenderingChanged();
 
 	private void OnWindowStateChanged(object sender, AvaloniaPropertyChangedEventArgs e)
 	{
-		if (e.Property == Window.WindowStateProperty && sender is Window { WindowState: not WindowState.Minimized })
+		if (e.Property != Window.WindowStateProperty)
+			return;
+		UpdateDrawCounterTimer();
+		if (sender is Window { WindowState: not WindowState.Minimized })
 			RefreshAfterVisibilityChange();
 	}
 
@@ -139,19 +242,29 @@ public abstract class SceneView : Control
 		public override void Render(DrawingContext context)
 		{
 			owner.RenderSceneOverlay(context);
+			if (owner.drawCounterText is { } counter)
+				DrawLabel(context, counter, right: true);
 			if (owner.fallbackReason is not { } reason)
 				return;
 
 			string message = LocalizedText.Get("Rendering3D.Fallback") + " " + LocalizedText.Get("Rendering3D." + reason);
+			DrawLabel(context, message, right: false);
+		}
+
+		private void DrawLabel(DrawingContext context, string label, bool right)
+		{
 			owner.TryFindResource("ThemeText", out var foreground);
 			owner.TryFindResource("ThemeSurface", out var background);
-			var text = new FormattedText(message, System.Globalization.CultureInfo.CurrentUICulture,
-				FlowDirection.LeftToRight, Typeface.Default, 12, foreground as IBrush ?? Brushes.Black)
+			var culture = CultureInfo.CurrentUICulture;
+			var text = new FormattedText(label, culture,
+				culture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight,
+				Typeface.Default, 12, foreground as IBrush ?? Brushes.Black)
 			{
-				MaxTextWidth = System.Math.Max(1, Bounds.Width - 16)
+				MaxTextWidth = Math.Max(1, Bounds.Width - 16)
 			};
-			context.FillRectangle(background as IBrush ?? Brushes.White, new Rect(4, 4, text.Width + 8, text.Height + 8));
-			context.DrawText(text, new Point(8, 8));
+			double x = right ? Bounds.Width - text.Width - 12 : 4;
+			context.FillRectangle(background as IBrush ?? Brushes.White, new Rect(x, 4, text.Width + 8, text.Height + 8));
+			context.DrawText(text, new Point(x + 4, 8));
 		}
 	}
 }

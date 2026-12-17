@@ -13,7 +13,6 @@ internal sealed class LinesVisual3DEx
 
 	internal Color Color { get; set; } = Colors.Black;
 	internal double Thickness { get; init; } = 1;
-	internal double DepthOffset { get; init; }
 	internal bool RetainBuffer { get; init; }
 	internal bool IsDynamic { get; init; }
 	internal bool IsVisible { get; set; } = true;
@@ -39,7 +38,7 @@ internal sealed class LinesVisual3DEx
 		if (!IsVisible || segments.Endpoints.Length < 2 || Thickness <= 0)
 			return;
 		var color = new Vector3(Color.R, Color.G, Color.B) / 255;
-		scene.Add(new SceneStroke(segments, Offset, color, (float)Thickness, (float)DepthOffset, RetainBuffer: RetainBuffer,
+		scene.Add(new SceneStroke(segments, Offset, color, (float)Thickness, DepthOffset: 0, RetainBuffer: RetainBuffer,
 			DynamicBufferOwner: IsDynamic ? this : null));
 	}
 }
