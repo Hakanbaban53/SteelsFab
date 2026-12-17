@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Avalonia.Controls;
@@ -133,7 +134,17 @@ public class NewSheetInputParam
 
 	internal bool TryImportDxf(string path)
 	{
-		List<CAMShapeTool> shapes = ImportDxfHelper.RetriveCamShapesFromFilePath(path);
+		List<CAMShapeTool> shapes;
+		try
+		{
+			shapes = ImportDxfHelper.RetriveCamShapesFromFilePath(path, reportInvalidFormat: false);
+		}
+		catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidDataException
+			or FormatException or ArgumentException or OverflowException)
+		{
+			ExceptionHelper.LogError(error);
+			return false;
+		}
 		if (shapes?.Count != 1 || shapes[0].CAMShapeParam.ClosedShapeOuterLayer == null)
 			return false;
 

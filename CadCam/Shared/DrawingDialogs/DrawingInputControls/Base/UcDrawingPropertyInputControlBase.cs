@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Threading;
@@ -19,11 +20,14 @@ public class UcDrawingPropertyInputControlBase : UserControl, INotifyPropertyCha
 	}
 
 	public event PropertyChangedEventHandler PropertyChanged;
+	internal event Action<bool> CompletionRequested;
 
 	public void SetButtonEvents(UcButtonsControl buttons)
 	{
-		buttons.OnOkButtonClcik += method_0;
-		buttons.OnCancelButtonClcik += method_1;
+		buttons.OnOkButtonClcik -= Accept;
+		buttons.OnCancelButtonClcik -= Cancel;
+		buttons.OnOkButtonClcik += Accept;
+		buttons.OnCancelButtonClcik += Cancel;
 	}
 
 	public IShapeParameter GetUpdatedShapeParameter() => InputParameter?.GetUpdatedParameter();
@@ -36,11 +40,7 @@ public class UcDrawingPropertyInputControlBase : UserControl, INotifyPropertyCha
 	protected static void FocusControl(Control control, DispatcherPriority priority) =>
 		Dispatcher.UIThread.Post(() => control.Focus(), priority);
 
-	private void method_0()
-	{
-		if (TopLevel.GetTopLevel(this) is FrmPropertyDialog window)
-			window.Accept();
-	}
+	private void Accept() => CompletionRequested?.Invoke(true);
 
-	private void method_1() => (TopLevel.GetTopLevel(this) as FrmPropertyDialog)?.Close();
+	private void Cancel() => CompletionRequested?.Invoke(false);
 }

@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using SteelsCAM.CadCam.Command.CommandHelper;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -71,13 +71,13 @@ public class RoundCornerCommand : BaseCommand
 		}
 	}
 
-	public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
+	public override async void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
 	{
 		if (CanExecute())
 		{
 			MousePoint = mousePoint;
 			HitList = hitList;
-			method_0(HitList, MousePoint);
+			await method_0(HitList, MousePoint);
 			CurrentCanvas.DoInvalidate();
 			ShowCommandStatus(CurrentCommandStatusExtended);
 		}
@@ -105,7 +105,7 @@ public class RoundCornerCommand : BaseCommand
 		CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
 	}
 
-	private void method_0(List<IDrawObject> list_3, UnitPoint unitPoint_1)
+	private async Task method_0(List<IDrawObject> list_3, UnitPoint unitPoint_1)
 	{
 		if (list_3 != null && list_3.Count != 0)
 		{
@@ -129,7 +129,7 @@ public class RoundCornerCommand : BaseCommand
 			}
 			else
 			{
-				method_2(list2[0], unitPoint_1);
+				await method_2(list2[0], unitPoint_1);
 			}
 		}
 	}
@@ -143,7 +143,7 @@ public class RoundCornerCommand : BaseCommand
 		return true;
 	}
 
-	private void method_2(IDrawObject idrawObject_0, UnitPoint unitPoint_1)
+	private async Task method_2(IDrawObject idrawObject_0, UnitPoint unitPoint_1)
 	{
 		method_4(idrawObject_0, unitPoint_1);
 		if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step3)
@@ -155,7 +155,7 @@ public class RoundCornerCommand : BaseCommand
 		list.Add(item);
 		IDrawObject item2 = CommandParam.SecondObject.CloneDrawingObjectWithSameId();
 		list.Add(item2);
-		if (((CommandParam.FirstObject.ObjectType != CommonEnums.eShape.Line || CommandParam.SecondObject.ObjectType != CommonEnums.eShape.Line) ? method_8() : method_7()) && CommandParam.RoundCornerArc != null)
+		if (((CommandParam.FirstObject.ObjectType != CommonEnums.eShape.Line || CommandParam.SecondObject.ObjectType != CommonEnums.eShape.Line) ? await method_8() : await method_7()) && CommandParam.RoundCornerArc != null)
 		{
 			CurrentCanvas.DataModel.AddObject(CommandParam.RoundCornerArc);
 			List<IDrawObject> list2 = new List<IDrawObject>();
@@ -212,27 +212,22 @@ public class RoundCornerCommand : BaseCommand
 		CurrentCanvas.DataModel.RemoveSelectedObjects();
 	}
 
-	private RoundCornerLinesInputValues method_6()
+	private async Task<RoundCornerLinesInputValues> ReadRadius()
 	{
 		RoundCornerLinesInputValues roundCorner = CurrentCanvas.ConfigurationSettings.RoundCorner;
 		DistanceInputParam distanceInputParam = new DistanceInputParam();
 		distanceInputParam.Distance1 = roundCorner.Radius;
-		DistanceInputParam object_ = distanceInputParam;
-		FrmPropertyGridDialog frmPropertyGridDialog = new FrmPropertyGridDialog(CommonEnums.PropertyGridUserControlType.RoundCorner, object_);
-		if (!frmPropertyGridDialog.ShowModal())
-		{
+		if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.RoundCorner, distanceInputParam))
 			return null;
-		}
-		object_ = (DistanceInputParam)frmPropertyGridDialog.GetModifiedData();
 		RoundCornerLinesInputValues roundCornerLinesInputValues = RoundCornerLinesInputValues.DefaultSetting();
-		roundCornerLinesInputValues.Radius = object_.Distance1;
+		roundCornerLinesInputValues.Radius = distanceInputParam.Distance1;
 		CurrentCanvas.ConfigurationSettings.RoundCorner = roundCornerLinesInputValues;
 		Configuration.Save(CurrentCanvas.ConfigurationSettings);
 		CurrentCanvas.UpdateConfiguration();
 		return roundCornerLinesInputValues;
 	}
 
-	private bool method_7()
+	private async Task<bool> method_7()
 	{
 		LineParameter lineParameter = CommandParam.FirstObject.ShapeParam as LineParameter;
 		LineParameter lineParameter2 = CommandParam.SecondObject.ShapeParam as LineParameter;
@@ -276,7 +271,7 @@ public class RoundCornerCommand : BaseCommand
 		bool flag2 = PointHelper.Distance(unitPoint3, unitPoint4) > PointHelper.Distance(unitPoint_, unitPoint4);
 		if (roundCornerLinesInputValues_0 == null)
 		{
-			roundCornerLinesInputValues_0 = method_6();
+			roundCornerLinesInputValues_0 = await ReadRadius();
 		}
 		if (roundCornerLinesInputValues_0 == null)
 		{
@@ -366,18 +361,18 @@ public class RoundCornerCommand : BaseCommand
 			{
 				lineParameter2.EndPoint = HitUtil.LineEndpointFloating(lineParameter2.StartPoint, ConversionHelper.DegressToRadians(double_4), num2, bool_0: false);
 			}
-			Common.ShowMessage(CommonFunction.GetUIMessage("RADIUS_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("RADIUS_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error);
 			return false;
 		}
-		Common.ShowMessage(CommonFunction.GetUIMessage("RADIUS_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+		await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("RADIUS_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error);
 		return false;
 	}
 
-	private bool method_8()
+	private async Task<bool> method_8()
 	{
 		if (roundCornerLinesInputValues_0 == null)
 		{
-			roundCornerLinesInputValues_0 = method_6();
+			roundCornerLinesInputValues_0 = await ReadRadius();
 		}
 		if (roundCornerLinesInputValues_0 == null)
 		{

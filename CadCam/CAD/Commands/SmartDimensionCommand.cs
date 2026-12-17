@@ -27,11 +27,11 @@ public class SmartDimensionCommand : DimensionBaseCommand
 		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 	}
 
-	public SmartDimensionCommand(bool bool_5, DimensionToolV7 dimensionToolV7_1, FrmPropertyDialogV2 frmPropertyDialogV2_0)
+	internal SmartDimensionCommand(bool bool_5, DimensionToolV7 dimensionToolV7_1, DrawingProperties form)
 	{
 		IsEditMode = bool_5;
 		ExistingObject = dimensionToolV7_1;
-		propertyDialog = frmPropertyDialogV2_0;
+		propertyDialog = form;
 		CaptureSnapPoint = true;
 		bool_4 = false;
 	}
@@ -507,7 +507,7 @@ public class SmartDimensionCommand : DimensionBaseCommand
 		bool value;
 		if (!(value = propertyDialog.ShowModal()))
 		{
-			if (!propertyDialog.IsHidden)
+			if (!propertyDialog.IsHidden && propertyDialog.ResumeEmbedded == null)
 			{
 				ResetCommandAndData();
 			}

@@ -16,6 +16,7 @@ using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs;
+using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.Data.Storage;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
@@ -440,6 +441,393 @@ public sealed class DialogInteractionTests
 	}
 
 	[Theory]
+	[InlineData(true, 160)]
+	[InlineData(false, 100)]
+	public async Task HostedRectanglePropertiesOnlyUpdateGeometryOnConfirmation(bool accept, double expectedLength)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var canvas = new CadCanvas();
+			canvas.Initialize();
+			canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+			var rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(10, 60), 100, 50));
+			canvas.DataModel.AddObject(rectangle);
+			var window = new Window { Width = 360, Height = 640 };
+			window.Show();
+			try
+			{
+				canvas.PresentProperties = form =>
+				{
+					window.Content = form;
+					form.Init();
+					window.UpdateLayout();
+					var length = form.CurrentControl.FindControl<TextBox>("txtWidth");
+					Assert.True(length.Focus());
+					length.SetCurrentValue(TextBox.TextProperty, "160");
+
+					window.Width = 640;
+					window.Height = 360;
+					window.UpdateLayout();
+					Assert.Equal("160", length.Text);
+					var buttons = form.FindControl<Control>("ucButtonsControl");
+					var action = buttons.FindControl<Button>(accept ? "btnOk" : "btnCancel");
+					action.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+					return Task.CompletedTask;
+				};
+
+				await new PropertyCommand(canvas).UpdateProperties(canvas, [rectangle]);
+				Assert.Equal(expectedLength, rectangle.RectangleParam.Width);
+				Assert.Equal(50, rectangle.RectangleParam.Height);
+				Assert.True(window.IsVisible);
+			}
+			finally
+			{
+				window.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Theory]
+	[InlineData(false, false, true, CommonEnums.SheetOperationMode.All)]
+	[InlineData(true, false, true, CommonEnums.SheetOperationMode.Selected)]
+	[InlineData(false, true, true, CommonEnums.SheetOperationMode.Selected)]
+	[InlineData(false, true, false, CommonEnums.SheetOperationMode.Cancel)]
+	public async Task ToolPathScopeRetainsTheChoiceAcrossResizeAndLeavesItsHostOpen(
+		bool marking, bool selectFirst, bool apply, CommonEnums.SheetOperationMode expected)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(() =>
+		{
+			var scope = new ToolPathScope(marking);
+			var host = new Window { Width = 360, Height = 640, Content = scope };
+			int completions = 0;
+			scope.Finished += () => completions++;
+			host.Show();
+
+			try
+			{
+				var firstChoice = scope.FindControl<RadioButton>("rbtnApplyForThisSheetOnly");
+				if (selectFirst)
+					firstChoice.IsChecked = true;
+
+				host.Width = 640;
+				host.Height = 360;
+				host.UpdateLayout();
+				Assert.Equal(marking || selectFirst, firstChoice.IsChecked);
+				Assert.Equal(CommonEnums.SheetOperationMode.Cancel, scope.Selection);
+
+				var action = scope.FindControl<Button>(apply ? "btnApply" : "btnCancel");
+				action.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				Assert.Equal(expected, scope.Selection);
+				Assert.Equal(1, completions);
+				Assert.True(host.IsVisible);
+			}
+			finally
+			{
+				host.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Theory]
+	[InlineData(CommonEnums.ApplyOperationMode.OnlyCurrentPart, true, CommonEnums.ApplyOperationMode.OnlyCurrentPart)]
+	[InlineData(CommonEnums.ApplyOperationMode.SamePositionParts, true, CommonEnums.ApplyOperationMode.SamePositionParts)]
+	[InlineData(CommonEnums.ApplyOperationMode.AllIdenticalParts, true, CommonEnums.ApplyOperationMode.AllIdenticalParts)]
+	[InlineData(CommonEnums.ApplyOperationMode.AllIdenticalParts, false, CommonEnums.ApplyOperationMode.Cancel)]
+	public async Task PartScopeReturnsOnlyTheConfirmedChoiceAfterResize(CommonEnums.ApplyOperationMode choice, bool apply,
+		CommonEnums.ApplyOperationMode expected)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(() =>
+		{
+			var scope = new PartScopeSelection(CommonEnums.ApplyOperationMode.Cancel);
+			scope.UseTouchLayout();
+			var host = new Window { Width = 360, Height = 640, Content = scope };
+			int completions = 0;
+			scope.Finished += () => completions++;
+			host.Show();
+			try
+			{
+				Assert.Equal(CommonEnums.ApplyOperationMode.OnlyCurrentPart, scope.Selection);
+				scope.Selection = choice;
+				host.Width = 640;
+				host.Height = 360;
+				host.UpdateLayout();
+				Assert.Equal(choice, scope.Selection);
+				Assert.Equal(CommonEnums.ApplyOperationMode.Cancel, scope.Result);
+
+				var action = scope.FindControl<Button>(apply ? "btnApply" : "btnCancel");
+				action.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				scope.FindControl<Button>("btnApply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				Assert.Equal(expected, scope.Result);
+				Assert.Equal(1, completions);
+				Assert.True(host.IsVisible);
+			}
+			finally
+			{
+				host.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Theory]
+	[InlineData(true)]
+	[InlineData(false)]
+	public async Task CamContourWarningReturnsTheEditChoiceWithoutClosingItsHost(bool edit)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(() =>
+		{
+			var warning = new CamShapeError();
+			warning.Classes.Add("touch");
+			var host = new Window { Width = 360, Height = 640, Content = warning };
+			int completions = 0;
+			warning.Finished += () => completions++;
+			host.Show();
+
+			try
+			{
+				host.Width = 640;
+				host.Height = 360;
+				host.UpdateLayout();
+				Assert.False(warning.EditInCad);
+				var action = warning.FindControl<Button>(edit ? "btnYes" : "btnNo");
+				action.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				Assert.Equal(edit, warning.EditInCad);
+				Assert.Equal(1, completions);
+				Assert.True(host.IsVisible);
+			}
+			finally
+			{
+				host.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task SheetSizeFormValidatesAfterResizeAndReturnsOnlyAnAcceptedEdit()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var draft = new NewSheetSize { Width = 500, Height = 300, UsedWidth = 100, UsedHeight = 65 };
+			var form = new PropertyGridForm(CommonEnums.PropertyGridUserControlType.SheetSize, draft, useApplyButton: false);
+			form.UseTouchLayout();
+			var host = new Window { Width = 360, Height = 640, Content = form };
+			int completions = 0;
+			form.Finished += () => completions++;
+			host.Show();
+			try
+			{
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				var sheet = form.GetVisualDescendants().OfType<UcSheetSizeInputDialog>().Single();
+				var length = sheet.FindControl<TextBox>("txtActualHeight");
+				var ok = form.FindControl<Button>("btnOk");
+				length.Text = "0";
+				host.Width = 640;
+				host.Height = 360;
+				host.UpdateLayout();
+				ok.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				Assert.False(form.Accepted);
+				Assert.Equal(0, completions);
+				Assert.Equal(500, draft.Width);
+
+				length.Text = "675";
+				ok.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				ok.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				Assert.True(form.Accepted);
+				Assert.Equal(1, completions);
+				Assert.Equal(675, draft.Width);
+				Assert.Equal(100, draft.UsedWidth);
+				Assert.True(host.IsVisible);
+
+				var cancelled = new PropertyGridForm(CommonEnums.PropertyGridUserControlType.SheetSize,
+					new NewSheetSize { Width = 675, Height = 300 }, useApplyButton: false);
+				cancelled.UseTouchLayout();
+				int cancellations = 0;
+				cancelled.Finished += () => cancellations++;
+				host.Content = cancelled;
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				cancelled.FindControl<Button>("btnNo").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				Assert.False(cancelled.Accepted);
+				Assert.Equal(1, cancellations);
+				Assert.True(host.IsVisible);
+			}
+			finally
+			{
+				host.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task NewCamJobReturnsDraftDimensionsWithoutChangingTheActiveJob()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var active = Configuration.GetConfiguration();
+			double previousWidth = active.SheetWidth;
+			double previousHeight = active.SheetHeight;
+			var options = new UcOptionDialog { IsJobPreparation = true, IsContinuous = false };
+			options.LoadTabs([CommonEnums.OptionDialogTabs.SheetSize, CommonEnums.OptionDialogTabs.SheetMargins]);
+			options.UseTouchLayout();
+			var sheet = options.FindControl<SheetSizeSettings>("sheetSizeSettings");
+			sheet.FindControl<Control>("uc3DPartPreview").IsVisible = false;
+			var host = new Window { Width = 360, Height = 640, Content = options };
+			host.Show();
+			try
+			{
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				sheet.FindControl<TextBox>("txtSheetWidth").Text = "875";
+				sheet.FindControl<TextBox>("txtSheetHeight").Text = "425";
+				host.Width = 768;
+				host.Height = 1024;
+				host.UpdateLayout();
+				Assert.Null(options.PreparedJob);
+				Assert.True(options.TrySaveAllConfig());
+				Assert.Equal(875, options.PreparedJob.SheetWidth);
+				Assert.Equal(425, options.PreparedJob.SheetHeight);
+				Assert.Equal(previousWidth, active.SheetWidth);
+				Assert.Equal(previousHeight, active.SheetHeight);
+			}
+			finally
+			{
+				host.Close();
+				options.Dispose();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task DetectErrorKeepsInvalidToleranceOpenAndReturnsTheValidFix()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(() =>
+		{
+			var data = new DetectErrorInputParam { Tolerance = 1 };
+			var input = new DetectErrorInput(data);
+			input.UseTouchLayout();
+			var host = new Window { Width = 360, Height = 640, Content = input };
+			int completions = 0;
+			input.Finished += () => completions++;
+			host.Show();
+			try
+			{
+				var tolerance = input.FindControl<TextBox>("txtTolerance");
+				var fix = input.FindControl<Button>("btnFixError");
+				tolerance.Text = "0";
+				fix.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				Assert.True(input.FindControl<TextBlock>("validationMessage").IsVisible);
+				Assert.False(input.IsOkClicked);
+				Assert.Equal(1, data.Tolerance);
+				Assert.Equal(0, completions);
+
+				tolerance.Text = "2";
+				fix.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				Assert.Equal(2, data.Tolerance);
+				Assert.Equal(CommandEnums.ErrorDisplayCommandType.Fix, input.CommandType);
+				Assert.True(input.IsOkClicked);
+				Assert.Equal(1, completions);
+				Assert.True(host.IsVisible);
+			}
+			finally
+			{
+				host.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public void InvalidSheetDxfLeavesTheDimensionsAndStockSelectionUntouched()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-sheet-dxf-");
+		try
+		{
+			string file = Path.Combine(directory.FullName, "broken.dxf");
+			var sheet = new NewSheetInputParam { Width = 2350, Height = 1500 };
+			foreach (var content in new[] { "Not a DXF", "0\nSECTION\n2\nENTITIES\n0\nLINE\n" })
+			{
+				File.WriteAllText(file, content);
+
+				Assert.False(sheet.TryImportDxf(file));
+				Assert.Equal(2350, sheet.Width);
+				Assert.Equal(1500, sheet.Height);
+				Assert.False(sheet.IsDXFSheet);
+				Assert.False(sheet.HasSheetStock);
+				Assert.Null(sheet.SelectedStockSheetInfo);
+			}
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+	}
+
+	[Fact]
+	public async Task StockCancellationInHostedSheetFormKeepsTheDraftAndASelectionCompletesIt()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(() =>
+		{
+			var sheet = new NewSheetInputParam { Width = 3000, Height = 1500 };
+			var form = new DrawingInputForm(sheet, showMouseInput: false, inlineActions: true);
+			DialogHelper.ApplyLocalizedResources(form, "frminputdialogv2");
+			var window = new Window { Content = form, Width = 360, Height = 640 };
+			int completed = 0;
+			form.Finished += () => completed++;
+			var stock = new StockSheetInfo { Width = 1200, Height = 600 };
+
+			window.Show();
+			try
+			{
+				var length = form.GetVisualDescendants().OfType<TextBox>().First();
+				var stockButton = form.GetVisualDescendants().OfType<Button>().Single(button =>
+					Avalonia.Automation.AutomationProperties.GetAutomationId(button) == "method_0");
+				length.Focus();
+				length.Text = "2350";
+				stockButton.Focus();
+				form.SelectStock = () => Task.CompletedTask;
+				stockButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				window.Width = 640;
+				window.Height = 360;
+				window.UpdateLayout();
+
+				Assert.False(form.Accepted);
+				Assert.Equal(0, completed);
+				Assert.Equal("2350", length.Text);
+				Assert.Same(stockButton, window.FocusManager?.GetFocusedElement());
+
+				form.SelectStock = () =>
+				{
+					sheet.SelectStock(stock);
+					form.Accept();
+					return Task.CompletedTask;
+				};
+				stockButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				stockButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				Assert.Equal(1, completed);
+				Assert.True(form.Accepted);
+				Assert.Same(stock, sheet.SelectedStockSheetInfo);
+				Assert.True(window.IsVisible);
+			}
+			finally
+			{
+				window.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Theory]
 	[InlineData(CommonEnums.MessageBoxButtons.YesNoCancel, false, false, CommonEnums.MessageBoxResult.Cancel)]
 	[InlineData(CommonEnums.MessageBoxButtons.YesNoCancel, false, true, CommonEnums.MessageBoxResult.Cancel)]
 	[InlineData(CommonEnums.MessageBoxButtons.YesNo, true, true, CommonEnums.MessageBoxResult.No)]
@@ -507,7 +895,7 @@ public sealed class DialogInteractionTests
 				var completion = dialog.ShowDialog(owner);
 				dialog.IsHidden = true;
 				dialog.Hide();
-				var command = new LinearDimensionCommand(true, null, dialog)
+				var command = new LinearDimensionCommand(true, null, dialog.Form)
 				{
 					CurrentCommandStatusExtended = placementStep
 				};
@@ -651,6 +1039,47 @@ public sealed class DialogInteractionTests
 			}
 			return true;
 		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task NestingDocumentShowsASheetPreviewBeforeOpening()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-nesting-preview-");
+		try
+		{
+			string path = Path.Combine(directory.FullName, "sheet.NEST");
+			ProtoBufInitializer.Init();
+			CamSheetDocument.Create("Sheet", 500, 300).Save(path);
+			await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+			await session.Dispatch(async () =>
+			{
+				using var selection = new OpenFileSelection(null, fileSystemOnly: true,
+					CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.ESSI);
+				var host = new Window { Width = 360, Height = 640, Content = selection };
+				host.Show();
+				try
+				{
+					selection.PreviewDocument(path);
+					var browser = (UcDesktopFolderBrowser)selection.FindControl<Border>("fileExplorerHost").Child;
+					await browser.PreviewCompletion;
+					host.UpdateLayout();
+					Assert.True(browser.IsEffectivelyVisible);
+					Assert.True(browser.PreviewHasDrawing);
+					Assert.Empty(selection.SelectedFiles);
+					selection.FindControl<Button>("btnOpen").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+					Assert.Equal(path, Assert.Single(selection.SelectedFiles));
+				}
+				finally
+				{
+					host.Close();
+				}
+				return true;
+			}, CancellationToken.None);
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
 	}
 
 	[Fact]

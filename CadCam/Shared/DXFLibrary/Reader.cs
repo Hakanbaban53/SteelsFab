@@ -173,10 +173,14 @@ public partial class Reader
 		ReadDXF(default);
 	}
 
-	public void ReadDXF(CancellationToken cancellationToken)
+	public void ReadDXF(CancellationToken cancellationToken) => ReadDXF(cancellationToken, reportInvalidFormat: true);
+
+	internal bool ReadDXF(CancellationToken cancellationToken, bool reportInvalidFormat)
 	{
-		if (!ReadDrawing(cancellationToken) && !cancellationToken.IsCancellationRequested)
+		bool readable = ReadDrawing(cancellationToken);
+		if (!readable && reportInvalidFormat && !cancellationToken.IsCancellationRequested)
 			ReportInvalidFormat();
+		return readable;
 	}
 
 	private bool ReadDrawing(CancellationToken cancellationToken)

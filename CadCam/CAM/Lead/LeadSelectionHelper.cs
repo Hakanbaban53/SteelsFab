@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.CadCam.CAM.Lead;
 
@@ -195,18 +194,6 @@ public class LeadSelectionHelper
 		}
 		bool bool_ = !(selectedLeadPoint_0.LeadPoint.OriginalDrawObject as CloseShapeTool).IsOuterShape;
 		return new ShapeFinder.Class2133(drawObject, unitPoint_0, camShape, double_, bool_, bevelCuttingType_, idrawObject_);
-	}
-
-	public static CommonEnums.ApplyOperationMode ShowSelectOperationDialog(CommonEnums.ApplyOperationMode applyOperationMode_0)
-	{
-		FrmPartsSelectionDialog frmPartsSelectionDialog = new FrmPartsSelectionDialog(applyOperationMode_0);
-		DialogHelper.ApplyDialogResources(frmPartsSelectionDialog, "frmpartsselectiondialog");
-		DialogHelper.ShowAvaloniaDialog(null, frmPartsSelectionDialog);
-		if (!frmPartsSelectionDialog.Applied)
-		{
-			return CommonEnums.ApplyOperationMode.Cancel;
-		}
-		return frmPartsSelectionDialog.ApplyOperationMode;
 	}
 
 	public static SelectedLeadPoint ConvertLeadPointToSelectedLeadPointOld(SelectedLeadPoint selectedLeadPoint_0, LeadPoint leadPoint_0, ToolPath toolPath_0)

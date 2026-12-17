@@ -1,44 +1,5 @@
 <Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmCAMShapeErrorDialog"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:icons="using:SteelsCAM.Appearance"
-        KeyDown="Window_KeyDown" WindowStartupLocation="CenterScreen" CanResize="False"
-        Title="{DynamicResource Title}" Height="450" Width="450" ShowInTaskbar="False"
-        Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
-  <Grid>
-    <Grid.RowDefinitions>
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-    </Grid.RowDefinitions>
-    <TextBlock Grid.Row="0" Margin="10" TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Top" Text="{DynamicResource DialogBoxMessage}" />
-    <StackPanel Orientation="Horizontal" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="15,0,0,0">
-      <icons:AvaloniaCommandIcon IconName="preview-gap-error" Width="100" Height="65" Foreground="{DynamicResource ThemeText}" />
-      <TextBlock HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10" Text="{DynamicResource GapErrorMessage}" />
-    </StackPanel>
-    <StackPanel Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="15,0,0,0">
-      <icons:AvaloniaCommandIcon IconName="preview-intersection-error" Width="100" Height="65" Foreground="{DynamicResource ThemeText}" />
-      <TextBlock HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10" Text="{DynamicResource IntersectionErrorMessage}" />
-    </StackPanel>
-    <StackPanel Orientation="Horizontal" Grid.Row="3" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="15,0,0,0">
-      <icons:AvaloniaCommandIcon IconName="preview-overlap-error" Width="100" Height="65" Foreground="{DynamicResource ThemeText}" />
-      <TextBlock HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10" Text="{DynamicResource OverlappingErrorMessage}" />
-    </StackPanel>
-    <StackPanel Orientation="Horizontal" Grid.Row="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="15,0,0,0">
-      <icons:AvaloniaCommandIcon IconName="preview-outer-contour-error" Width="100" Height="65" Foreground="{DynamicResource ThemeText}" />
-      <TextBlock HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10" Text="{DynamicResource OuterContourErrorMessage}" />
-    </StackPanel>
-    <StackPanel Orientation="Horizontal" Grid.Row="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="15,0,0,0">
-      <TextBlock Name="txtMessage2" Grid.Row="3" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="62" Text="{DynamicResource TextSample}" FontFamily="avares://SteelsCAM.CadCam/fonts#Stencil" />
-      <TextBlock HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20" Text="{DynamicResource TextErrorMessage}" />
-    </StackPanel>
-    <StackPanel Orientation="Horizontal" Grid.Row="6" HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="10">
-      <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5" TextWrapping="Wrap" Text="{DynamicResource ConfirmMessage}" />
-      <Button Classes="application-dialog" Name="btnYes" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5" Width="70" Content="{DynamicResource Yes}" IsDefault="True" Click="btnYes_Click" />
-      <Button Classes="application-dialog" Name="btnNo" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5" Width="70" Content="{DynamicResource No}" Click="btnNo_Click" />
-    </StackPanel>
-  </Grid>
-</Window>
+        WindowStartupLocation="CenterOwner" CanResize="False"
+        Height="450" Width="450" ShowInTaskbar="False"
+        Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" />

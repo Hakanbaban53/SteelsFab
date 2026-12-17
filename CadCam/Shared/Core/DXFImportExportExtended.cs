@@ -198,7 +198,9 @@ public class DXFImportExportExtended : Interface0
 		}
 	}
 
-	public List<IDrawObject> Open(string FileName)
+	public List<IDrawObject> Open(string FileName) => Open(FileName, reportInvalidFormat: true);
+
+	internal List<IDrawObject> Open(string FileName, bool reportInvalidFormat)
 	{
 		List<IDrawObject> list = new List<IDrawObject>();
 		bool bool_ = false;
@@ -206,8 +208,8 @@ public class DXFImportExportExtended : Interface0
 		try
 		{
 			reader.Initialize(FileName);
-			reader.ReadDXF(CancellationToken_0);
-			if (CancellationToken_0.IsCancelled())
+			bool readable = reader.ReadDXF(CancellationToken_0, reportInvalidFormat);
+			if (CancellationToken_0.IsCancelled() || (!readable && !reportInvalidFormat))
 			{
 				return new List<IDrawObject>();
 			}

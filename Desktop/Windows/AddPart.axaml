@@ -1,20 +1,23 @@
-<Window xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:parts="using:SteelsCAM.CadCam.DrawingDialogs"
         xmlns:input="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
-        x:Class="SteelsCAM.Desktop.AddPart" Title="{DynamicResource AddCAMShapes}"
-        Width="840" Height="630" MinWidth="344" MinHeight="300" Classes="fit-work-area"
-        Icon="avares://SteelsCAM/Assets/app.ico" WindowStartupLocation="CenterOwner"
-        CanMinimize="False" ShowInTaskbar="False" Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
-        Opened="WindowBase_ContentRendered" Closing="method_3" SizeChanged="PartWindow_SizeChanged">
-  <Window.Styles>
+        xmlns:local="using:SteelsCAM.Desktop"
+        x:Class="SteelsCAM.Desktop.AddPart"
+        Loaded="AddPart_Loaded" SizeChanged="PartWindow_SizeChanged">
+  <UserControl.Styles>
     <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
     <Style Selector="Button.add-part-action">
       <Setter Property="Margin" Value="4" />
       <Setter Property="MinHeight" Value="29" />
     </Style>
-  </Window.Styles>
-  <Grid Name="grdMain">
+    <Style Selector=":is(UserControl).touch Button.add-part-action">
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+  <Grid Name="grdMain" KeyboardNavigation.TabNavigation="Cycle">
       <Grid Name="partWorkspace">
         <Grid.RowDefinitions>
           <RowDefinition Height="*" />
@@ -33,7 +36,7 @@
             <Button Classes="application-dialog add-part-action" Name="btnAddShapesFromGallery" IsVisible="False" HorizontalAlignment="Left" Content="{DynamicResource AddShapeFromMyGallery}" Width="135" Click="btnAddShapesFromGallery_Click" />
             <Button Classes="application-dialog add-part-action" Name="btnAddStandardShape" HorizontalAlignment="Left" Content="{DynamicResource AddStandardShape}" MinWidth="135" Click="btnAddStandardShape_Click" />
             <Button Classes="application-dialog add-part-action" Name="btnAddShapes" HorizontalAlignment="Left" Content="{DynamicResource AddShape}" MinWidth="135" Click="btnAddShapes_Click" />
-            <Button Classes="application-dialog add-part-action" Name="btnOpenNestFile" Width="100" HorizontalAlignment="Left" Content="{DynamicResource OpenNestFile}" Click="btnOpenNestFile_Click" />
+            <Button Classes="application-dialog add-part-action" Name="btnOpenNestFile" MinWidth="100" HorizontalAlignment="Left" Content="{DynamicResource OpenNestFile}" Click="btnOpenNestFile_Click" />
             <TextBlock Text="{DynamicResource PartTolerance}" Margin="5" IsVisible="False" HorizontalAlignment="Left" VerticalAlignment="Center" />
             <input:DrawingNumericTextBox Name="txtPartTolerance" IsVisible="False" Margin="0,5" TextBoxType="Double"
                                          MinWidth="60" TextAlignment="Left" IsInputNonZeroPositiveOnly="True" />
@@ -42,10 +45,10 @@
         <Border Name="nestingShapesPanel" Grid.Row="2" Margin="5" BorderBrush="{DynamicResource ThemeBorder}"
                 BorderThickness="1" CornerRadius="5" Background="{DynamicResource ThemeSurface}">
           <DockPanel>
-            <TextBlock DockPanel.Dock="Top" Margin="8,5" Text="{DynamicResource NestingShapes}" FontWeight="SemiBold" />
+              <TextBlock DockPanel.Dock="Top" Margin="8,5" Text="{DynamicResource NestingShapes}" FontWeight="SemiBold" />
             <DataGrid Name="dgvShapeDetails" AutoGenerateColumns="False" SelectionMode="Extended"
                       HeadersVisibility="All" GridLinesVisibility="All" RowHeight="52" HorizontalScrollBarVisibility="Auto"
-                      LoadingRow="method_12" KeyDown="dgvShapeDetails_KeyDown">
+                      LoadingRow="method_12" KeyDown="dgvShapeDetails_KeyDown" PreparingCellForEdit="dgvShapeDetails_PreparingCellForEdit">
               <DataGrid.ContextMenu>
                 <ContextMenu>
                   <MenuItem Name="cmiSetQtySelParts" Header="{DynamicResource SetThisQuantityToAllSelectedParts}" Click="cmiSetQtySelParts_Click" />
@@ -68,7 +71,7 @@
                     <DataTemplate><TextBox Text="{ReflectionBinding ShapeName, Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" /></DataTemplate>
                   </DataGridTemplateColumn.CellEditingTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTextColumn Width="Auto" MinWidth="82" Binding="{ReflectionBinding Quantity, Mode=TwoWay}" />
+                <local:PartQuantityColumn Width="Auto" MinWidth="82" Binding="{ReflectionBinding Quantity, Mode=TwoWay}" />
                 <DataGridTextColumn Width="Auto" MinWidth="78" IsReadOnly="True" Binding="{ReflectionBinding Width}" />
                 <DataGridTextColumn Width="Auto" MinWidth="78" IsReadOnly="True" Binding="{ReflectionBinding Height}" />
                 <DataGridTemplateColumn Width="48*" SortMemberPath="Notes.Note">
@@ -105,4 +108,4 @@
         </StackPanel>
       </Grid>
   </Grid>
-</Window>
+</UserControl>

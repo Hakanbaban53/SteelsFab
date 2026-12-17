@@ -13,6 +13,8 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.LogicalTree;
+using Avalonia.Platform.Storage;
+using Avalonia.VisualTree;
 using SteelsCAM.Localization;
 using AvImaging = Avalonia.Media.Imaging;
 using SteelsCAM.CadCam.CAM.Parts;
@@ -818,8 +820,11 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		btnUpdate.IsDefault = !btnNext.IsEnabled;
 	}
 
-	private void SettingsSizeChanged(object sender, SizeChangedEventArgs e) =>
+	private void SettingsSizeChanged(object sender, SizeChangedEventArgs e)
+	{
 		tabControl.Classes.Set("narrow", e.NewSize.Width < 700);
+		tabControl.Classes.Set("wide-short", e.NewSize.Width >= 500 && e.NewSize.Height < 360);
+	}
 
 	private bool IsTabAvailable(int index) => tabControl.Items[index] is TabItem { IsVisible: true, IsEnabled: true };
 
@@ -933,32 +938,34 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 	}
 
 	public bool IsJobPreparation { get; set; }
+	internal Configuration PreparedJob { get; private set; }
+	internal StockSheetInfo PreparedStock => (bool_0 || bool_1) ? stockSheetInfo_0 : null;
+	internal Func<Task<StockSheetInfo>> SelectJobStock { get; set; }
+	internal Func<Func<string, bool>, Task> ImportJobSheet { get; set; }
 
 	public bool TrySaveAllConfig()
 	{
 		if (!ValidateSheetMargins())
 			return false;
 
+		Configuration draft = Configuration.Clone();
+		if (IsJobPreparation)
+		{
+			CaptureSettings(draft);
+			PreparedJob = draft;
+			return true;
+		}
+
 		if (!Configuration.TryCommitSettings(() =>
 		{
-			Configuration draft = Configuration.Clone();
 			CaptureSettings(draft);
-			if (IsJobPreparation)
-			{
-				Configuration.CommitJobSettings(CommonEnums.eApplicationMode.CAM, draft);
-			}
-			else
-			{
-				Configuration.CommitApplicationSettings(draft);
-				Configuration.ReadAndUpdateLastJobConfig();
-				Configuration.UnitConversionForAllByCurrentUnit(draft.MeasurementUnit);
-				if (tabDisplay.IsVisible && displaySettings.RenderingMode != SceneRenderingPreference.Read())
-					SceneRenderingPreference.Save(displaySettings.RenderingMode);
-			}
+			Configuration.CommitApplicationSettings(draft);
+			Configuration.ReadAndUpdateLastJobConfig();
+			Configuration.UnitConversionForAllByCurrentUnit(draft.MeasurementUnit);
+			if (tabDisplay.IsVisible && displaySettings.RenderingMode != SceneRenderingPreference.Read())
+				SceneRenderingPreference.Save(displaySettings.RenderingMode);
 		}))
-		{
 			return false;
-		}
 		if (!bool_0 && !bool_1)
 		{
 			StockManager.RemoveSelection();
@@ -1651,36 +1658,38 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		}
 	}
 
-	private bool method_10()
+	internal Func<string, string, MessageBoxButtons, MessageBoxIcon, Task<MessageBoxResult>> PresentOptionMessage { get; set; }
+	internal Func<Task<bool>> ConfirmLeadSpacing { get; set; }
+	private bool applying;
+
+	private Task<bool> ValidateLeadSpacing()
 	{
-		if (!tabLeadInLeadOut.IsVisible)
-		{
-			return true;
-		}
-		if (chkManualLeadInput.IsChecked == false)
-		{
-			return true;
-		}
-		if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam) && !chkManualLeadInput.IsEnabled)
-		{
-			return true;
-		}
-		double num = txtDistanceBetweenShapes.Text.Trim().ConvertToDoubleSafe();
-		bool result = true;
-		if (leadSettings.CheckLeadInLeadOutLength(num))
-		{
-			FrmLeadInLeadOutValidationErrorDialog frmLeadInLeadOutValidationErrorDialog = new FrmLeadInLeadOutValidationErrorDialog();
-			DialogHelper.ShowOwnedAvaloniaDialog((Av.Window)TopLevel.GetTopLevel(this), frmLeadInLeadOutValidationErrorDialog);
-			result = frmLeadInLeadOutValidationErrorDialog.IsOkClicked;
-		}
-		else if (txtSheetLeftMargin.Text.Trim().ConvertToDoubleSafe() > num || txtSheetRightMargin.Text.Trim().ConvertToDoubleSafe() > num || txtSheetTopMargin.Text.Trim().ConvertToDoubleSafe() > num || txtSheetBottomMargin.Text.Trim().ConvertToDoubleSafe() > num)
-		{
-			FrmLeadInLeadOutValidationErrorDialog frmLeadInLeadOutValidationErrorDialog3 = new FrmLeadInLeadOutValidationErrorDialog();
-			DialogHelper.ShowOwnedAvaloniaDialog((Av.Window)TopLevel.GetTopLevel(this), frmLeadInLeadOutValidationErrorDialog3);
-			result = frmLeadInLeadOutValidationErrorDialog3.IsOkClicked;
-		}
-		return result;
+		if (!tabLeadInLeadOut.IsVisible || chkManualLeadInput.IsChecked == false
+			|| (ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam && !chkManualLeadInput.IsEnabled))
+			return Task.FromResult(true);
+
+		double spacing = txtDistanceBetweenShapes.Text.Trim().ConvertToDoubleSafe();
+		if (!leadSettings.CheckLeadInLeadOutLength(spacing)
+			&& txtSheetLeftMargin.Text.Trim().ConvertToDoubleSafe() <= spacing
+			&& txtSheetRightMargin.Text.Trim().ConvertToDoubleSafe() <= spacing
+			&& txtSheetTopMargin.Text.Trim().ConvertToDoubleSafe() <= spacing
+			&& txtSheetBottomMargin.Text.Trim().ConvertToDoubleSafe() <= spacing)
+			return Task.FromResult(true);
+
+		if (ConfirmLeadSpacing != null)
+			return this.IsAttachedToVisualTree() ? ConfirmLeadSpacing() : Task.FromResult(false);
+
+		if (TopLevel.GetTopLevel(this) is not Av.Window owner)
+			return Task.FromResult(false);
+
+		var dialog = new FrmLeadInLeadOutValidationErrorDialog();
+		DialogHelper.ShowOwnedAvaloniaDialog(owner, dialog);
+		return Task.FromResult(dialog.IsOkClicked);
 	}
+
+	private Task<MessageBoxResult> ShowOptionMessage(string message, string title, MessageBoxIcon icon) =>
+		PresentOptionMessage?.Invoke(message, title, MessageBoxButtons.Ok, icon) ??
+			Task.FromResult(Common.ShowMessage(message, title, MessageBoxButtons.Ok, icon));
 
 	private void tabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
 	{
@@ -1691,75 +1700,61 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		method_2();
 	}
 
-	private void btnNext_Click(object sender, RoutedEventArgs e)
-	{
-		method_15(tabControl.SelectedIndex, forward: true);
-	}
+	private async void btnNext_Click(object sender, RoutedEventArgs e) => await NavigateOptions(forward: true);
 
-	private void btnBack_Click(object sender, RoutedEventArgs e)
-	{
-		method_15(tabControl.SelectedIndex, forward: false);
-	}
+	private async void btnBack_Click(object sender, RoutedEventArgs e) => await NavigateOptions(forward: false);
 
-	private void method_15(int selected, bool forward)
+	private async Task NavigateOptions(bool forward)
 	{
-		if (OptionDialogTabs == null || !method_16(selected))
+		if (applying || OptionDialogTabs == null)
 			return;
-
-		int step = forward ? 1 : -1;
-		for (int index = selected + step; index >= 0 && index < tabControl.Items.Count; index += step)
+		applying = true;
+		try
 		{
-			if (!IsTabAvailable(index))
-				continue;
-			tabControl.SelectedIndex = index;
-			return;
+			int selected = tabControl.SelectedIndex;
+			if (selected >= 0 && (tabControl.Items[selected] == tabSheetSize && !await ValidateJobSheet()
+				|| tabControl.Items[selected] == tabSheetMargins && !ValidateSheetMargins()))
+				return;
+			int step = forward ? 1 : -1;
+			for (int index = selected + step; index >= 0 && index < tabControl.Items.Count; index += step)
+			{
+				if (!IsTabAvailable(index))
+					continue;
+				tabControl.SelectedIndex = index;
+				return;
+			}
+		}
+		finally
+		{
+			applying = false;
 		}
 	}
 
-	private bool method_16(int int_0)
-	{
-		if (int_0 < 0)
-		{
-			return true;
-		}
-		object obj = tabControl.Items[int_0];
-		if (obj == tabSheetSize)
-			return method_17();
-		return obj != tabSheetMargins || ValidateSheetMargins();
-	}
-
-	private bool method_17()
+	private async Task<bool> ValidateJobSheet()
 	{
 		if (!tabSheetSize.IsVisible)
-		{
-			return true;
-		}
-		if (cmbMachine.SelectedIndex < 0)
-		{
-			Common.ShowMessage(string.Format("{0} {1}", OptionText("Machine").ToString(), OptionText("Required").ToString()), CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-			return false;
-		}
-		if (cmbMateril.SelectedIndex < 0)
-		{
-			Common.ShowMessage(string.Format("{0} {1}", OptionText("Material").ToString(), OptionText("Required").ToString()), CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-			return false;
-		}
-		if (cmbMaterilType.SelectedIndex < 0)
-		{
-			Common.ShowMessage(string.Format("{0} {1}", OptionText("MaterialType").ToString(), OptionText("Required").ToString()), CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-			return false;
-		}
-		if (cmbThickness.SelectedIndex < 0)
-		{
-			Common.ShowMessage(string.Format("{0} {1}", OptionText("Thickness").ToString(), OptionText("Required").ToString()), CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-			return false;
-		}
-		if (ReadSheetDimension(txtSheetWidth).Valid && ReadSheetDimension(txtSheetHeight).Valid)
 			return true;
 
-		Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_PROPERTY_VALUE_MESSAGE"),
-			CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
-		return false;
+		foreach (var (picker, key) in new[] { (cmbMachine, "Machine"), (cmbMateril, "Material"),
+			(cmbMaterilType, "MaterialType"), (cmbThickness, "Thickness") })
+		{
+			if (picker.SelectedIndex >= 0)
+				continue;
+			tabSheetSize.IsSelected = true;
+			await ShowOptionMessage($"{OptionText(key)} {OptionText("Required")}", CommonFunction.GetUIMessage("Warning"), MessageBoxIcon.Error);
+			picker.Focus();
+			return false;
+		}
+		foreach (var field in new[] { txtSheetWidth, txtSheetHeight })
+		{
+			if (ReadSheetDimension(field).Valid)
+				continue;
+			tabSheetSize.IsSelected = true;
+			await ShowOptionMessage(CommonFunction.GetUIMessage("INVALID_PROPERTY_VALUE_MESSAGE"), CommonFunction.GetUIMessage("Warning"), MessageBoxIcon.Warning);
+			DialogHelper.ReportInvalidNumber(field);
+			return false;
+		}
+		return true;
 	}
 
 	private bool ValidateSheetMargins()
@@ -1778,30 +1773,30 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		return true;
 	}
 
-	public void btnUpdate_Click(object sender, RoutedEventArgs e)
+	public async void btnUpdate_Click(object sender, RoutedEventArgs e)
 	{
-		if (!method_17())
+		if (applying)
+			return;
+
+		applying = true;
+		try
 		{
-			tabSheetSize.Focus();
-		}
-		else if (!tabLeadInLeadOut.IsVisible || method_10())
-		{
-			if (!IsContinuous && !TrySaveAllConfig())
+			if (!await ValidateJobSheet())
+				return;
+			if (!await ValidateLeadSpacing())
 			{
+				tabLeadInLeadOut.IsSelected = true;
 				return;
 			}
-			if (CloseWindowHandler != null)
-			{
-				CloseWindowHandler();
-			}
-			if (eventHandler_0 != null)
-			{
-				eventHandler_0(sender, e);
-			}
+			if (!IsContinuous && !TrySaveAllConfig())
+				return;
+
+			CloseWindowHandler?.Invoke();
+			eventHandler_0?.Invoke(sender, e);
 		}
-		else
+		finally
 		{
-			tabLeadInLeadOut.IsSelected = true;
+			applying = false;
 		}
 	}
 
@@ -1829,10 +1824,30 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 
 	private async Task BrowseSettingsDirectoryAsync(Av.TextBox field, string titleKey, Action save)
 	{
-		if (TopLevel.GetTopLevel(this) is not Av.Window owner)
-			return;
+		string title = OptionText(titleKey);
+		string path;
+		if (TopLevel.GetTopLevel(this) is Av.Window owner)
+		{
+			path = await DialogHelper.SelectDirectoryAsync(owner, title, field.Text);
+		}
+		else
+		{
+			var storage = TopLevel.GetTopLevel(this)?.StorageProvider;
+			if (storage?.CanPickFolder != true)
+				return;
 
-		var path = await DialogHelper.SelectDirectoryAsync(owner, OptionText(titleKey).ToString(), field.Text);
+			var folders = await storage.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = title });
+			if (folders.Count == 0 || !this.IsAttachedToVisualTree())
+				return;
+
+			using var folder = folders[0];
+			path = folder.TryGetLocalPath();
+			if (path == null || !Directory.Exists(path))
+			{
+				SetSettingsStatus(SettingsText("Settings.DirectoryNotLocal"), error: true);
+				return;
+			}
+		}
 		if (Directory.Exists(path))
 		{
 			field.Text = path;
@@ -1959,7 +1974,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		}
 	}
 
-	private void chkUseOffsetFromDatabase_Unchecked(object sender, Avalonia.Interactivity.RoutedEventArgs e)
+	private async void chkUseOffsetFromDatabase_Unchecked(object sender, Avalonia.Interactivity.RoutedEventArgs e)
 	{
 		if (cmbThickness.SelectedValue == null)
 		{
@@ -1970,7 +1985,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 			if (bool_6)
 			{
 				object obj = OptionText("ThisWillCancelTheAutomaticKerfValueComingFromTheDatabase");
-				MessageBoxResult dialogResult = Common.ShowMessage(obj.ToString(), CustomResourceManager.GetUIMessage("Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
+				MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString(), CustomResourceManager.GetUIMessage("Warning"), MessageBoxIcon.Warning);
 				if (dialogResult == MessageBoxResult.Cancel)
 				{
 					chkUseOffsetFromDatabase.IsCheckedChanged -= chkUseOffsetFromDatabase_Unchecked;
@@ -2009,13 +2024,25 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 
 	private async void btnSheetStock_Click(object sender, RoutedEventArgs e)
 	{
-		FrmStockSheetSelection frmStockSheetSelection = new FrmStockSheetSelection();
-		await frmStockSheetSelection.ShowDialog((Av.Window)TopLevel.GetTopLevel(this));
-		if (frmStockSheetSelection.Accepted)
+		StockSheetInfo selected;
+		if (SelectJobStock != null)
+			selected = await SelectJobStock();
+		else if (TopLevel.GetTopLevel(this) is Av.Window owner)
+		{
+			var dialog = new FrmStockSheetSelection();
+			DialogHelper.FitToWorkingArea(owner, dialog);
+			await dialog.ShowDialog(owner);
+			selected = dialog.Accepted ? dialog.SelectedStockSheetInfo : null;
+		}
+		else
+			return;
+
+		if (selected != null)
 		{
 			_CanGenerate3DSheet = false;
 			bool_0 = true;
-			stockSheetInfo_0 = frmStockSheetSelection.SelectedStockSheetInfo;
+			bool_1 = false;
+			stockSheetInfo_0 = selected;
 			txtSheetHeight.Text = stockSheetInfo_0.Height.ToString();
 			txtSheetHeight.IsEnabled = false;
 			txtSheetWidth.Text = stockSheetInfo_0.Width.ToString();
@@ -2085,30 +2112,29 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		return result;
 	}
 
-	private void btnImportDxf_Click(object sender, RoutedEventArgs e)
+	private async void btnImportDxf_Click(object sender, RoutedEventArgs e)
 	{
-		CAMShapeTool cAMShapeTool = null;
-		CommonEnums.FileExtension[] fileExtension_ = new CommonEnums.FileExtension[1];
-		using (OpenFileDialogWithPreview openFileDialogWithPreview = new OpenFileDialogWithPreview(fileExtension_))
+		if (ImportJobSheet != null)
 		{
-			if (!openFileDialogWithPreview.OpenForSelection(TopLevel.GetTopLevel(this) as Av.Window))
-			{
-				return;
-			}
-			string text = openFileDialogWithPreview.SelectedFiles.First();
-			List<CAMShapeTool> list = ImportDxfHelper.RetriveCamShapesFromFilePath(text);
-			if (list == null || list.Count != 1)
-			{
-				method_23();
-				return;
-			}
-			cAMShapeTool = list.First();
-			if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer == null)
-			{
-				method_23();
-				return;
-			}
+			await ImportJobSheet(TryImportJobSheet);
+			return;
 		}
+		if (TopLevel.GetTopLevel(this) is not Av.Window owner)
+			return;
+
+		using var dialog = new OpenFileDialogWithPreview(CommonEnums.FileExtension.DXF);
+		DialogHelper.FitToWorkingArea(owner, dialog);
+		await dialog.ShowDialog(owner);
+		if (dialog.SelectedFiles.Count > 0 && !TryImportJobSheet(dialog.SelectedFiles[0]))
+			await ShowOptionMessage(OptionText("FailedToAddDXFSheet"), OptionText("ImportDxf"), MessageBoxIcon.Warning);
+	}
+
+	private bool TryImportJobSheet(string path)
+	{
+		var shapes = ImportDxfHelper.RetriveCamShapesFromFilePath(path);
+		if (shapes is not { Count: 1 } || shapes[0].CAMShapeParam.ClosedShapeOuterLayer == null)
+			return false;
+		var cAMShapeTool = shapes[0];
 		cAMShapeTool.CAMShapeParam.CommonCutObjects.Clear();
 		cAMShapeTool.CAMShapeParam.MarkingShapes.Clear();
 		cAMShapeTool.CAMShapeParam.OpenShapes.Clear();
@@ -2120,7 +2146,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromDrawObject(rectangle);
 		if (closeShapeTool == null)
 		{
-			return;
+			return false;
 		}
 		List<CloseShapeTool> usedOuterCloseShapes = ImportDxfHelper.GetUsedOuterCloseShapes(closeShapeTool, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer);
 		List<UsedPortionTool> list2 = new List<UsedPortionTool>();
@@ -2157,15 +2183,12 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		txtSheetHeight.IsEnabled = false;
 		txtSheetWidth.Text = stockSheetInfo_0.Width.ToString();
 		txtSheetWidth.IsEnabled = false;
+		bool_0 = false;
 		bool_1 = true;
 		_SheetCamShape = cAMShapeTool;
 		_CanGenerate3DSheet = true;
 		method_40(cAMShapeTool);
-	}
-
-	private void method_23()
-	{
-		Common.ShowMessage(OptionText("FailedToAddDXFSheet").ToString(), OptionText("ImportDxf").ToString(), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
+		return true;
 	}
 
 	private void method_24()
@@ -2215,18 +2238,41 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		cmbLanguage.ItemsSource = dictionary;
 	}
 
-	private void btnLogo_Click(object sender, Avalonia.Interactivity.RoutedEventArgs e)
+	private async void btnLogo_Click(object sender, RoutedEventArgs e)
 	{
 		try
 		{
-			using var dialog = new OpenFileDialogWithPreview(Configuration.GetConfiguration().OpenFileDialogFolderPath,
-				allowMultiple: false, CommonEnums.FileExtension.LogoImage)
+			AvImaging.Bitmap image;
+			if (TopLevel.GetTopLevel(this) is Av.Window owner)
 			{
-				Title = OptionText("Logo").ToString()
-			};
-			if (!dialog.OpenForSelection(TopLevel.GetTopLevel(pdfReportSettings) as Av.Window))
-				return;
-			var image = ReadPdfLogo(dialog.SelectedFiles[0]);
+				using var dialog = new OpenFileDialogWithPreview(Configuration.GetConfiguration().OpenFileDialogFolderPath,
+					allowMultiple: false, CommonEnums.FileExtension.LogoImage)
+				{
+					Title = OptionText("Logo")
+				};
+				if (!dialog.OpenForSelection(owner))
+					return;
+
+				image = ReadPdfLogo(dialog.SelectedFiles[0]);
+			}
+			else
+			{
+				var storage = TopLevel.GetTopLevel(this)?.StorageProvider;
+				if (storage?.CanOpen != true)
+					return;
+
+				var files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
+				{
+					Title = OptionText("Logo"),
+					FileTypeFilter = [FilePickerFileTypes.ImageAll]
+				});
+				if (files.Count == 0 || !this.IsAttachedToVisualTree())
+					return;
+
+				using var item = files[0];
+				await using var stream = await item.OpenReadAsync();
+				image = ReadPdfLogo(stream);
+			}
 			if (autosaveWorkspace)
 			{
 				if (image == null)
@@ -2256,7 +2302,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		try
 		{
 			using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
-			return new AvImaging.Bitmap(stream);
+			return ReadPdfLogo(stream);
 		}
 		catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException
 			or FormatException or NotSupportedException or InvalidOperationException or System.Security.SecurityException)
@@ -2264,6 +2310,20 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 			return null;
 		}
 	}
+
+	private static AvImaging.Bitmap ReadPdfLogo(Stream stream)
+	{
+		try
+		{
+			return new AvImaging.Bitmap(stream);
+		}
+		catch (Exception error) when (error is IOException or ArgumentException or FormatException
+			or NotSupportedException or InvalidOperationException)
+		{
+			return null;
+		}
+	}
+
 
 	private void ShowPdfLogoPreview(PdfExportSettings settings) =>
 		ReplacePdfLogoPreview(ReadPdfLogo(settings.GetCustomerLogoLocalValue()) ?? ReadPdfLogo(ApplicationPaths.ReportLogo));
@@ -2325,7 +2385,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		method_37(!flag);
 	}
 
-	private void chkManualLeadInput_Checked(object sender, Avalonia.Interactivity.RoutedEventArgs e)
+	private async void chkManualLeadInput_Checked(object sender, Avalonia.Interactivity.RoutedEventArgs e)
 	{
 		if (chkManualLeadInput.IsChecked != true)
 		{
@@ -2337,7 +2397,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		if (bool_6)
 		{
 			object obj = OptionText("ThisWillCancelAutomaticLeadInLeadOut");
-			MessageBoxResult dialogResult = Common.ShowMessage(obj.ToString(), CustomResourceManager.GetUIMessage("Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
+			MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString(), CustomResourceManager.GetUIMessage("Warning"), MessageBoxIcon.Warning);
 			if (dialogResult == MessageBoxResult.Cancel)
 			{
 				chkManualLeadInput.IsCheckedChanged -= chkManualLeadInput_Checked;
@@ -2430,7 +2490,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		}
 	}
 
-	private void btnAddAngle_Click(object sender, Avalonia.Interactivity.RoutedEventArgs e)
+	private async void btnAddAngle_Click(object sender, Avalonia.Interactivity.RoutedEventArgs e)
 	{
 		if (string.IsNullOrEmpty(txtIncrementAngle.Text))
 			return;
@@ -2449,7 +2509,7 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		var angles = lbIncrementTrackAngles.Items;
 		if (angles.Contains(normalized))
 		{
-			Common.ShowMessage(OptionText("AngleAlreadyPresent").ToString(), CommonFunction.GetUIMessage("INVALID"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
+			await ShowOptionMessage(OptionText("AngleAlreadyPresent"), CommonFunction.GetUIMessage("INVALID"), MessageBoxIcon.Warning);
 		}
 		else
 		{

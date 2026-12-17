@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.DrawingGeometry;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
@@ -56,7 +55,7 @@ public class OffsetCadCommand : BaseCommand
 		CommandParam = new OffsetCadParameter();
 	}
 
-	public override void Execute()
+	public override async void Execute()
 	{
 		if (!CanExecute())
 		{
@@ -72,14 +71,14 @@ public class OffsetCadCommand : BaseCommand
 			IsCloseShapeOffset = true;
 			ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
 			HitList = list;
-			method_1(UnitPoint.Empty);
+			await method_1(UnitPoint.Empty);
 		}
 		else if (CurrentCanvas.DataModel.SelectedCount == 1 && list.First().IsCloseShape)
 		{
 			IsCloseShapeOffset = true;
 			ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
 			HitList = list;
-			method_1(UnitPoint.Empty);
+			await method_1(UnitPoint.Empty);
 		}
 		else if (CurrentCanvas.DataModel.SelectedCount == 1)
 		{
@@ -88,14 +87,14 @@ public class OffsetCadCommand : BaseCommand
 				IsCloseShapeOffset = true;
 				ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
 				HitList = list;
-				method_1(UnitPoint.Empty);
+				await method_1(UnitPoint.Empty);
 			}
 			else
 			{
 				IsCloseShapeOffset = false;
 				ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
 				HitList = list;
-				method_0(UnitPoint.Empty);
+				await method_0(UnitPoint.Empty);
 			}
 		}
 		else
@@ -106,19 +105,19 @@ public class OffsetCadCommand : BaseCommand
 		}
 	}
 
-	public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
+	public override async void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
 	{
 		if (CanExecute())
 		{
 			MousePoint = mousePoint;
 			if (IsCloseShapeOffset)
 			{
-				method_1(MousePoint);
+				await method_1(MousePoint);
 			}
 			else
 			{
 				HitList = hitList;
-				method_0(MousePoint);
+				await method_0(MousePoint);
 			}
 			ShowCommandStatus(CurrentCommandStatusExtended);
 		}
@@ -414,7 +413,7 @@ public class OffsetCadCommand : BaseCommand
 		return closeShapeTool.IsPointInside(unitPoint_1);
 	}
 
-	private void method_0(UnitPoint unitPoint_1)
+	private async Task method_0(UnitPoint unitPoint_1)
 	{
 		switch (CurrentCommandStatusExtended)
 		{
@@ -426,7 +425,8 @@ public class OffsetCadCommand : BaseCommand
 			}
 			if (HitList.Count > 1)
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("MULTIPLE_LINES_SELECTED"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+				await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("MULTIPLE_LINES_SELECTED"),
+					CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
 				break;
 			}
 			IDrawObject idrawObject_0 = HitList.FirstOrDefault();
@@ -434,7 +434,7 @@ public class OffsetCadCommand : BaseCommand
 			{
 				break;
 			}
-			OffsetShapeCadParam offsetShapeCadParam = method_2();
+			OffsetShapeCadParam offsetShapeCadParam = await EditOffsetSettings();
 			if (offsetShapeCadParam == null)
 			{
 				CurrentCanvas.SetCommand(new NoneCommand());
@@ -496,7 +496,7 @@ public class OffsetCadCommand : BaseCommand
 		}
 	}
 
-	private void method_1(UnitPoint unitPoint_1)
+	private async Task method_1(UnitPoint unitPoint_1)
 	{
 		switch (CurrentCommandStatusExtended)
 		{
@@ -506,7 +506,7 @@ public class OffsetCadCommand : BaseCommand
 			{
 				break;
 			}
-			OffsetShapeCadParam offsetShapeCadParam = method_2();
+			OffsetShapeCadParam offsetShapeCadParam = await EditOffsetSettings();
 			if (offsetShapeCadParam == null)
 			{
 				CurrentCanvas.SetCommand(new NoneCommand());
@@ -528,7 +528,8 @@ public class OffsetCadCommand : BaseCommand
 			CAMShapeTool cAMShapeTool = CurrentCanvas.CreateCAMShape(list);
 			if (cAMShapeTool == null)
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+				await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"),
+					CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxIcon.Error);
 				CurrentCanvas.SetCommand(new NoneCommand());
 				ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
 				break;
@@ -551,18 +552,13 @@ public class OffsetCadCommand : BaseCommand
 		}
 	}
 
-	private OffsetShapeCadParam method_2()
+	private async Task<OffsetShapeCadParam> EditOffsetSettings()
 	{
-		FrmPropertyGridDialog frmPropertyGridDialog = new FrmPropertyGridDialog(CommonEnums.PropertyGridUserControlType.OffsetCAD, CurrentCanvas.ConfigurationSettings.OffsetInputCadParam);
-		if (!frmPropertyGridDialog.ShowModal())
-		{
+		var settings = CurrentCanvas.ConfigurationSettings.OffsetInputCadParam;
+		var offsetShapeCadParam = new OffsetShapeCadParam { OffsetBy = settings.OffsetBy, KeepOriginalShape = settings.KeepOriginalShape };
+		if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.OffsetCAD, offsetShapeCadParam))
 			return null;
-		}
-		OffsetShapeCadParam offsetShapeCadParam = (OffsetShapeCadParam)frmPropertyGridDialog.GetModifiedData();
-		if (offsetShapeCadParam == null)
-		{
-			return null;
-		}
+
 		CurrentCanvas.ConfigurationSettings.OffsetInputCadParam = offsetShapeCadParam;
 		Configuration.Save(CurrentCanvas.ConfigurationSettings);
 		Configuration.ReadAndUpdateLastJobConfig();

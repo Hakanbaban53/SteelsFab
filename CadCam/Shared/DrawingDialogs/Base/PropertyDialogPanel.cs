@@ -38,12 +38,16 @@ public class PropertyDialogPanel : UserControl
 	public virtual void SetPropertyNameAndDescription(string controlName) => SetDescription(null, null);
 
 	protected void SetDescription(string name, string description) =>
-		(TopLevel.GetTopLevel(this) as FrmPropertyGridDialog)?.SetDescription(name, description);
+		this.FindAncestorOfType<PropertyGridForm>()?.SetDescription(name, description);
+
+	protected bool AcceptDialog() => this.FindAncestorOfType<PropertyGridForm>()?.Accept() == true;
 
 	protected static void FocusControl(Control control)
 	{
 		Dispatcher.UIThread.Post(() =>
 		{
+			if (control.FindAncestorOfType<PropertyGridForm>()?.Classes.Contains("touch") == true)
+				return;
 			if (control.Focus() && control is TextBox textBox)
 				textBox.SelectAll();
 		}, DispatcherPriority.Input);

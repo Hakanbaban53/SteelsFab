@@ -3213,8 +3213,9 @@ public class LeadHelper
 		}
 		catch (Exception exception_)
 		{
-			Common.ShowMessage(Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"));
 			ExceptionHelper.LogError(exception_);
+			_ = wpfcamCanvas_1.ShowCommandMessage(Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"),
+				ProductIdentity.Name, MessageBoxIcon.None);
 			return null;
 		}
 	}
@@ -3295,8 +3296,9 @@ public class LeadHelper
 		}
 		catch (Exception exception_)
 		{
-			Common.ShowMessage(Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"));
 			ExceptionHelper.LogError(exception_);
+			_ = wpfcamCanvas_1.ShowCommandMessage(Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"),
+				ProductIdentity.Name, MessageBoxIcon.None);
 			return null;
 		}
 	}

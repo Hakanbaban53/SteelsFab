@@ -2762,11 +2762,17 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Settings.ReportLayout" xml:space="preserve">
     <value>Berichtslayout</value>
   </data>
+  <data name="Settings.Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
   <data name="Settings.ResetHint" xml:space="preserve">
     <value>Klicken Sie mit der rechten Maustaste auf eine Einstellung, um sie zurückzusetzen</value>
   </data>
   <data name="Settings.ResetToDefault" xml:space="preserve">
     <value>Auf Standard zurücksetzen</value>
+  </data>
+  <data name="Settings.DirectoryNotLocal" xml:space="preserve">
+    <value>Dieser Ordner ist nicht über einen lokalen Pfad verfügbar.</value>
   </data>
   <data name="Settings.SaveFailed" xml:space="preserve">
     <value>Speichern fehlgeschlagen. Der vorherige Wert wurde beibehalten.</value>
@@ -3094,6 +3100,9 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   </data>
   <data name="StatusBar.SELECT_APPLICATION_ON_THE_WINDOW" xml:space="preserve">
     <value>Wählen Sie die Anwendung auf dem Fenster</value>
+  </data>
+  <data name="StatusBar.EDIT_LEAD_TOUCH" xml:space="preserve">
+    <value>Tippen Sie auf den Einstichpunkt, um die Anfahrlänge zu ändern, oder auf die Kontur, um den Anfahrpunkt zu verschieben.</value>
   </data>
   <data name="StatusBar.SELECT_A_NEW_LEADIN_LEADOUT_POSITION_ON_THE_CONTOUR_OR_CONTINUOUSLY_LEFT_CLICK_THE_MOUSE_TO_MODIFY_LEAD" xml:space="preserve">
     <value>Drücken Sie STRG für Mehrfachauswahl (STRG + Objekt anklicken oder STRG + Auswahlrechteck zeichnen) | Klicken Sie mit der rechten Maustaste, um den Objektauswahlmodus aufzurufen</value>
@@ -3791,9 +3800,6 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Wpf.frminputdialogv2.MouseInput" xml:space="preserve">
     <value>Ziffernblock</value>
   </data>
-  <data name="Wpf.frminputdialogv2.Ok" xml:space="preserve">
-    <value>OK</value>
-  </data>
   <data name="Wpf.frminputdialogv2.Title" xml:space="preserve">
     <value>EİNGABE WERTE</value>
   </data>
@@ -4416,7 +4422,7 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>Speichern Blatt</value>
   </data>
   <data name="Wpf.frmstocksheetselection.SelectStockSheet" xml:space="preserve">
-    <value>Auswahl treffen</value>
+    <value>Lagerblech auswählen</value>
   </data>
   <data name="Wpf.frmstocksheetselection.SelectStockToPreview" xml:space="preserve">
     <value>Wählen Sie ein Blech für die Vorschau aus.</value>

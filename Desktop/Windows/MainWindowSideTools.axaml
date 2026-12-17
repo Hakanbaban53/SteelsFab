@@ -99,6 +99,9 @@
                   <local:CommandToolButton Classes="side-command" Name="qabtnMoveShape" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" IsMomentary="True" HeaderResourceKey="LPB_MoveShape" Header="{DynamicResource LPB_MoveShape}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource MoveShape}" IconName="move"  />
                   <local:CommandToolButton Classes="side-command" Name="qabtnCopyShape" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" HeaderResourceKey="LPB_CopyShape" Header="{DynamicResource LPB_CopyShape}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource CopyShape}" IconName="copy-shape"  />
                   <local:CommandToolButton Classes="side-command" Name="qabtnDeleteShape" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" HeaderResourceKey="LPB_DeleteShape" Header="{DynamicResource LPB_DeleteShape}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource DeleteShape}" IconName="deletered"  />
+                  <local:CommandToolButton Classes="side-command" Name="TouchShapeProperties" IsVisible="False" IsEnabled="False"
+                                           Classes.compact="{Binding #LeftToolsCompact.IsChecked}" IsMomentary="True" Header="{DynamicResource Properties}"
+                                           AutomationProperties.Name="{DynamicResource Properties}" ToolTip.Tip="{DynamicResource Properties}" IconName="shape-properties" />
                 </StackPanel>
               </Border>
               <Border Classes="tool-group">

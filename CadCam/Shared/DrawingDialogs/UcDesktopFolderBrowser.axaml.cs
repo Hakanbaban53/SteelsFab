@@ -12,6 +12,7 @@ using Avalonia.Layout;
 using Avalonia.Media.Imaging;
 using Avalonia.Styling;
 using SteelsCAM.Appearance;
+using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.Localization;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
@@ -34,6 +35,7 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 	private CancellationTokenSource previewCancellation;
 	private List<IDrawObject> drawingObjects;
 	private List<IDrawObject> previewShapes;
+	private SheetInfo previewSheet;
 	private string previewFile;
 	private string selectedDocument;
 	private bool mIsZoomIn;
@@ -51,7 +53,7 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 	public bool AllowFolderOperations { get; set; }
 	public bool AllowFolderDeletion { get; set; } = true;
 	internal Task PreviewCompletion { get; private set; } = Task.CompletedTask;
-	internal bool PreviewHasDrawing => drawingObjects?.Count > 0;
+	internal bool PreviewHasDrawing => previewSheet != null || drawingObjects?.Count > 0;
 
 	public UcDesktopFolderBrowser()
 	{
@@ -82,6 +84,19 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 
 	private void ApplyBrowserLayout(Size size)
 	{
+		if (selectedDocument != null)
+		{
+			gridContainer.ColumnDefinitions[0].Width = new GridLength(0);
+			gridContainer.ColumnDefinitions[1].Width = new GridLength(0);
+			gridContainer.ColumnDefinitions[2].Width = GridLength.Star;
+			gridContainer.RowDefinitions[1].Height = new GridLength(0);
+			Grid.SetRow(previewPane, 0);
+			Grid.SetColumn(previewPane, 0);
+			Grid.SetColumnSpan(previewPane, 3);
+			gridSplitter.IsVisible = false;
+			return;
+		}
+
 		const double stackedPreviewWidth = 600;
 		const double minimumSideBySideWidth = 360;
 		const double shortBrowserHeight = 220;
@@ -97,15 +112,6 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 		Grid.SetColumn(previewPane, stackPreview ? 0 : 2);
 		Grid.SetColumnSpan(previewPane, stackPreview ? 3 : 1);
 		gridSplitter.IsVisible = ShowFileExplorer || (ShowPreview && !stackPreview);
-		if (selectedDocument != null)
-		{
-			gridContainer.ColumnDefinitions[0].Width = new GridLength(0);
-			gridContainer.RowDefinitions[1].Height = new GridLength(0);
-			Grid.SetRow(previewPane, 0);
-			Grid.SetColumn(previewPane, 0);
-			Grid.SetColumnSpan(previewPane, 3);
-			gridSplitter.IsVisible = false;
-		}
 	}
 
 	private void RefreshTheme(object sender, EventArgs args)
@@ -445,6 +451,7 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 		CancelTask();
 		drawingObjects = null;
 		previewShapes = null;
+		previewSheet = null;
 		previewFile = null;
 		UpdateBitmap(null);
 		if (!File.Exists(filePath))
@@ -452,7 +459,9 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 
 		string extension = Path.GetExtension(filePath);
 		bool isImage = Class1276.smethod_0(extension);
-		if (!isImage && extension.ToLowerInvariant() is not (".dxf" or ".mpg" or ".nc" or ".cca")
+		bool isNesting = CamSheetDocument.IsSheetPath(filePath);
+		btnEnlarge.IsVisible = !isNesting;
+		if (!isImage && !isNesting && extension.ToLowerInvariant() is not (".dxf" or ".mpg" or ".nc" or ".cca")
 			&& !string.Equals(extension, CommonResources.Properties.Resources.PIPE_FILE_EXT, StringComparison.OrdinalIgnoreCase))
 			return;
 
@@ -468,13 +477,27 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 			{
 				UpdateBitmap(new Bitmap(filePath));
 			}
+			else if (isNesting)
+			{
+				var sheet = await Task.Run(() => SheetHelper.LoadSheet(filePath), token);
+				if (token.IsCancellationRequested)
+					return;
+				previewSheet = sheet;
+			}
 			else
 			{
+				bool previewingDocument = selectedDocument != null;
 				var shapes = await Task.Run(() =>
 				{
 					var culture = new CultureManager();
 					culture.SetCultureToEnUS();
-					try { return Class2453.smethod_1(filePath, token).Open(filePath); }
+					try
+					{
+						var reader = Class2453.smethod_1(filePath, token);
+						return previewingDocument && reader is DXFImportExportExtended dxf
+							? dxf.Open(filePath, reportInvalidFormat: false)
+							: reader.Open(filePath);
+					}
 					finally { culture.ResetCulture(); }
 				}, token);
 				if (token.IsCancellationRequested)
@@ -509,8 +532,16 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 
 	private void RenderDrawingPreview()
 	{
-		if (previewShapes?.Count > 0 && previewViewport.Bounds is { Width: >= 1, Height: >= 1 } bounds)
-			UpdateBitmap(CanvasObjectDrawing.RenderPreview(previewShapes, (int)bounds.Width, (int)bounds.Height, default, screen: true));
+		if (previewViewport.Bounds is not { Width: >= 1, Height: >= 1 } bounds)
+			return;
+		if (previewSheet != null)
+		{
+			UpdateBitmap(CanvasObjectDrawing.RenderSheetPreview(previewSheet, bounds.Size,
+				new Vector(96, 96), Configuration.GetConfiguration()));
+		}
+		else if (previewShapes?.Count > 0)
+			UpdateBitmap(CanvasObjectDrawing.RenderPreview(previewShapes, (int)bounds.Width, (int)bounds.Height, screen: true,
+				padding: selectedDocument == null ? 0 : 8));
 	}
 
 	private void PreviewSizeChanged(object sender, SizeChangedEventArgs e) => RenderDrawingPreview();

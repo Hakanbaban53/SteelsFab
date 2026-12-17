@@ -2520,11 +2520,17 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Settings.ReportLayout" xml:space="preserve">
     <value>Diseño del informe</value>
   </data>
+  <data name="Settings.Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
   <data name="Settings.ResetHint" xml:space="preserve">
     <value>Haga clic con el botón derecho en un ajuste para restablecerlo</value>
   </data>
   <data name="Settings.ResetToDefault" xml:space="preserve">
     <value>Restablecer valor predeterminado</value>
+  </data>
+  <data name="Settings.DirectoryNotLocal" xml:space="preserve">
+    <value>Esta carpeta no está disponible mediante una ruta local.</value>
   </data>
   <data name="Settings.SaveFailed" xml:space="preserve">
     <value>No se pudo guardar. Se mantuvo el valor anterior.</value>
@@ -2852,6 +2858,9 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="StatusBar.SELECT_APPLICATION_ON_THE_WINDOW" xml:space="preserve">
     <value>Seleccione la aplicación en la ventana</value>
+  </data>
+  <data name="StatusBar.EDIT_LEAD_TOUCH" xml:space="preserve">
+    <value>Toca el punto de perforación para editar la longitud de entrada o toca el contorno para mover la entrada.</value>
   </data>
   <data name="StatusBar.SELECT_A_NEW_LEADIN_LEADOUT_POSITION_ON_THE_CONTOUR_OR_CONTINUOUSLY_LEFT_CLICK_THE_MOUSE_TO_MODIFY_LEAD" xml:space="preserve">
     <value>Presione CTRL para selección múltiple (CTRL + clic en objeto o CTRL + dibujar rectángulo de selección) | Haga clic derecho con el mouse para el modo de selección de objetos</value>
@@ -3549,9 +3558,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.frminputdialogv2.MouseInput" xml:space="preserve">
     <value>Teclado numérico</value>
   </data>
-  <data name="Wpf.frminputdialogv2.Ok" xml:space="preserve">
-    <value>Bueno</value>
-  </data>
   <data name="Wpf.frminputdialogv2.Title" xml:space="preserve">
     <value>Los valores de entrada</value>
   </data>
@@ -4168,7 +4174,7 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
     <value>Guardar Hoja</value>
   </data>
   <data name="Wpf.frmstocksheetselection.SelectStockSheet" xml:space="preserve">
-    <value>Seleccione Hoja Stock</value>
+    <value>Seleccionar chapa del inventario</value>
   </data>
   <data name="Wpf.frmstocksheetselection.SelectStockToPreview" xml:space="preserve">
     <value>Seleccione una chapa para ver su vista previa.</value>

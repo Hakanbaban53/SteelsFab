@@ -2,9 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Data;
 using SteelsCAM.DrawingGeometry;
 
@@ -1560,14 +1558,6 @@ public class BevelShapeHelper
 			return result;
 		}
 		return true;
-	}
-
-	public static FrmBevelPartsSelectionDialog ShowSelectOperationDialog(ICommand icommand_0, BevelOffsetInput bevelOffsetInput_0,
-		CommonEnums.ApplyOperationMode applyOperationMode_0, Avalonia.Controls.Window owner = null)
-	{
-		FrmBevelPartsSelectionDialog frmBevelPartsSelectionDialog = new FrmBevelPartsSelectionDialog(icommand_0, bevelOffsetInput_0, applyOperationMode_0);
-		DialogHelper.ShowAvaloniaDialog(owner, frmBevelPartsSelectionDialog);
-		return frmBevelPartsSelectionDialog;
 	}
 
 }

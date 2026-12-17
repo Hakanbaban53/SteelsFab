@@ -1,0 +1,328 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Threading.Tasks;
+using Avalonia.Controls;
+using Avalonia.Platform.Storage;
+using Avalonia.VisualTree;
+using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.DrawingDialogs;
+using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.Localization;
+using SteelsCAM.Data;
+using Buttons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using IconKind = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+
+namespace SteelsCAM.Desktop;
+
+public partial class MainWorkspace
+{
+	private async Task StartNewCamJob()
+	{
+		if (IsCamBusy)
+			return;
+
+		var options = FrmOptionDialog.CreateOptions([
+			CommonEnums.OptionDialogTabs.SheetSize, CommonEnums.OptionDialogTabs.SheetMargins,
+			CommonEnums.OptionDialogTabs.OuterCuttingPathStrategy, CommonEnums.OptionDialogTabs.InnerCuttingPathStrategy]);
+		options.CamCanvas = camCanvas;
+		options.IsContinuous = false;
+		options.IsJobPreparation = true;
+		await OpenOptions(options, "NewJob");
+		if (options.PreparedJob is not { } draft)
+			return;
+
+		var parts = new AddPart(camCanvas, camCanvas.PartsCollection.ToList())
+		{
+			JobSettings = draft,
+			JobStock = options.PreparedStock
+		};
+		await ShowAddPart(parts);
+		await CompleteNewCamJob(parts);
+	}
+
+	private async Task CompleteNewCamJob(AddPart parts)
+	{
+		if (parts.IsEditShape)
+		{
+			method_115(parts);
+			return;
+		}
+		if (parts.NestingType == CommonEnums.NestingAlgorithm.OpenNestFile)
+		{
+			if (OwnerWindow != null)
+				method_106([CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.ESSI]);
+			else
+				await OpenCamNestingDocument();
+			return;
+		}
+		if (parts.LstCAMShapes is not { Count: > 0 })
+			return;
+		if (!await ConfirmNewCamJob())
+		{
+			parts.Dispose();
+			return;
+		}
+
+		try
+		{
+			Configuration.CommitJobSettings(CommonEnums.eApplicationMode.CAM, parts.JobSettings);
+		}
+		catch (Exception error) when (Configuration.IsSettingsStorageException(error) || error is ArgumentException)
+		{
+			ExceptionHelper.LogError(error);
+			parts.Dispose();
+			await ShowCamJobMessage(LocalizedText.Get("Settings.SaveFailed"), CommonFunction.GetUIMessage("ERROR"), IconKind.Error);
+			return;
+		}
+
+		addPart_0 = null;
+		BevelOffset.ClearMaterialThicknessDetails();
+		CommonCutLeadPatternSelectionHelper.ClearCommonCutPattern();
+		camCanvas.IsAddPart = false;
+		camCanvas.ResetJobDrawing();
+		camCanvas.ObjConfiguration = Configuration.GetConfigurationByApplicationMode(CommonEnums.eApplicationMode.CAM);
+		StockManager.SelectedSheetInfo = parts.JobStock;
+		method_100();
+		FileManager.DeleteFiles(ApplicationPaths.MultiSheetDirectory);
+		FileManager.CheckDirectoryExistsOrCreate(ApplicationPaths.GroupPartsDirectory);
+		FileManager.DeleteFiles(ApplicationPaths.GroupPartsDirectory);
+		pnlMultiSheet.Children.Clear();
+		camCanvas.DataModel.Clear();
+		camCanvas.ClearAll();
+		pnlMultiSheet.IsVisible = false;
+		camCanvas.DoInvalidate();
+		method_54(parts);
+		method_11();
+		UpdateDocumentTitle();
+		topTools.txtMicroJointLenght.Text = Math.Round(camCanvas.ConfigurationSettings.MicroJointLength,
+			camCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.MM ? 2 : 3).ToString();
+	}
+
+	private async Task<bool> ConfirmNewCamJob()
+	{
+		if (!camWorkspaceChanged && !camCanvas.DataModel.UndoRedoBuffer.Dirty && !camCanvas.IsDirty)
+			return true;
+		string text = CommonFunction.GetUIMessage("DO_YOU_WANT_TO_SAVE_FILE");
+		string title = CommonFunction.GetUIMessage("SAVE_FILE");
+		var answer = OwnerWindow is { } owner
+			? DialogHelper.ShowMessage(owner, text, title, Buttons.YesNoCancel, IconKind.Question)
+			: await ShowWorkspaceMessage(text, title, Buttons.YesNoCancel, IconKind.Question);
+		if (answer == CommonEnums.MessageBoxResult.No)
+			return true;
+		if (answer != CommonEnums.MessageBoxResult.Yes)
+			return false;
+		if (OwnerWindow != null)
+			return SaveCamWorkspace(CommonEnums.eApplicationMode.CAM, closing: true);
+
+		string name = Path.GetFileNameWithoutExtension(camCanvas.FileName);
+		try
+		{
+			if (pnlMultiSheet.Children.Count > 0 && method_177(camCanvas, name))
+				return true;
+		}
+		catch (Exception error) when (Configuration.IsSettingsStorageException(error))
+		{
+			ExceptionHelper.LogError(error);
+		}
+		await ShowCamJobMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), title, IconKind.Error);
+		return false;
+	}
+
+	private async Task ShowCamJobMessage(string text, string title, IconKind icon)
+	{
+		if (OwnerWindow is { } owner)
+			DialogHelper.ShowMessage(owner, text, title, Buttons.Ok, icon);
+		else
+			await ShowWorkspaceMessage(text, title, Buttons.Ok, icon);
+	}
+
+	private async Task OpenCamNestingDocument()
+	{
+		var storage = TopLevel.GetTopLevel(this)?.StorageProvider;
+		if (storage?.CanOpen != true)
+			return;
+		var files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
+		{
+			Title = CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION"),
+			FileTypeFilter = [FilePickerFileTypes.All]
+		});
+		if (files.Count == 0)
+			return;
+		using var file = files[0];
+		try
+		{
+			if (!FileManager.HasSupportedExtension(file.Name, [CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.ESSI]))
+			{
+				await ShowCamJobMessage(CommonFunction.GetUIMessage("INVALID_OPERATION"), CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION"), IconKind.Warning);
+				return;
+			}
+			if (await PreviewCamPart(this, file, Path.GetFileName(file.Name),
+				[CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.ESSI]) is not { } path)
+				return;
+			if (Path.GetExtension(path).Equals(".MPG", StringComparison.OrdinalIgnoreCase))
+			{
+				var command = new OpenFileCommand([CommonEnums.FileExtension.ESSI]);
+				command.EssiImported += method_107;
+				method_1(command);
+				command.OpenCamEssi(path);
+				method_17();
+				return;
+			}
+			if (SheetHelper.LoadSheet(path) is { ActiveLayer: not null, InformerLayer: not null } sheet &&
+				sheet.SheetSize.Width > 0 && sheet.SheetSize.Height > 0)
+			{
+				await OpenNestingSheets([sheet], camCanvas.ConfigurationSettings.MaterialThicknessId, []);
+				method_17();
+				UpdateDocumentTitle();
+				return;
+			}
+		}
+		catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+		{
+			ExceptionHelper.LogError(error);
+		}
+		await ShowCamJobMessage(CommonFunction.GetUIMessage("INVALID_OPERATION"), CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION"), IconKind.Warning);
+	}
+
+	private async Task ShowAddPart(AddPart form)
+	{
+		if (OwnerWindow is { } owner)
+		{
+			await form.ShowInWindow(owner);
+			return;
+		}
+
+		form.UseTouchLayout();
+		form.StartPresentation();
+		form.PickPartFiles = () => PickCamParts(form);
+		form.PresentGallery = ShowStandardParts;
+		form.PresentMessage = ShowWorkspaceMessage;
+		form.PresentShapeError = error =>
+		{
+			error.Classes.Add("touch");
+			return ShowWorkspaceDialog(error, error.Title, handler => error.Finished += handler,
+				error.FocusCancel, width: 450, compact: true);
+		};
+		Action finish = null;
+		try
+		{
+			await ShowWorkspaceDialog(form, form.Title, handler =>
+			{
+				finish = handler;
+				form.Finished += handler;
+			}, null, width: 840, canDismiss: () => form.CanDismiss);
+		}
+		finally
+		{
+			form.Finished -= finish;
+			await form.EndPresentation();
+		}
+	}
+
+	private Task ShowStandardParts(StandardPartGallery gallery)
+	{
+		gallery.Classes.Add("touch");
+		gallery.PresentMessage = ShowWorkspaceMessage;
+		gallery.PresentEditor = editor =>
+		{
+			editor.Classes.Add("touch");
+			return ShowWorkspaceDialog(editor, editor.Title, handler => editor.Finished += handler, null, width: 700);
+		};
+		return ShowWorkspaceDialog(gallery, gallery.Title, handler => gallery.Finished += handler, null, width: 720);
+	}
+
+	private async Task<List<string>> PickCamParts(AddPart form)
+	{
+		List<string> paths = [];
+		var storage = TopLevel.GetTopLevel(this)?.StorageProvider;
+		if (storage?.CanOpen != true)
+			return paths;
+
+		var files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
+		{
+			Title = form.Title,
+			AllowMultiple = true,
+			FileTypeFilter = [FilePickerFileTypes.All]
+		});
+		try
+		{
+			foreach (var file in files)
+			{
+				if (!form.IsAttachedToVisualTree())
+					break;
+				try
+				{
+					string name = Path.GetFileName(file.Name);
+					if (!FileManager.HasSupportedExtension(name, AddPart.SupportedPartFileTypes()))
+					{
+						await ShowWorkspaceMessage(CommonFunction.GetUIMessage("INVALID_OPERATION"), form.Title, Buttons.Ok, IconKind.Warning);
+						continue;
+					}
+					if (await PreviewCamPart(form, file, name, AddPart.SupportedPartFileTypes()) is { } path)
+						paths.Add(path);
+				}
+				catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+				{
+					ExceptionHelper.LogError(error);
+					if (form.IsAttachedToVisualTree())
+						await ShowWorkspaceMessage(CommonFunction.GetUIMessage("FILE_NOT_FOUND"), form.Title, Buttons.Ok, IconKind.Error);
+				}
+			}
+		}
+		finally
+		{
+			foreach (var file in files)
+				file.Dispose();
+		}
+		return paths;
+	}
+
+	private async Task<string> PreviewCamPart(Control form, IStorageFile file, string name, CommonEnums.FileExtension[] extensions)
+	{
+		var folder = Directory.CreateTempSubdirectory();
+		try
+		{
+			string preview = Path.Combine(folder.FullName, name);
+			await using (var input = await file.OpenReadAsync())
+			await using (var output = File.Create(preview))
+				await input.CopyToAsync(output);
+			if (!form.IsAttachedToVisualTree())
+				return null;
+
+			using var selection = new OpenFileSelection(null, fileSystemOnly: true, extensions);
+			selection.PreviewDocument(preview);
+			await ShowWorkspaceDialog(selection, name, handler => selection.Finished += handler, selection.FocusCancel, width: 750);
+			if (selection.SelectedFiles.Count == 0 || !form.IsAttachedToVisualTree())
+				return null;
+
+			byte[] hash;
+			await using (var input = File.OpenRead(preview))
+				hash = await SHA256.HashDataAsync(input);
+			string destination = Path.Combine(ApplicationPaths.ProfileRoot, "ImportedParts", Convert.ToHexString(hash));
+			Directory.CreateDirectory(destination);
+			string path = Path.Combine(destination, name);
+			if (!File.Exists(path))
+			{
+				string staged = Path.Combine(destination, Path.GetRandomFileName());
+				try
+				{
+					File.Copy(preview, staged);
+					File.Move(staged, path, overwrite: true);
+				}
+				finally
+				{
+					File.Delete(staged);
+				}
+			}
+			return path;
+		}
+		finally
+		{
+			folder.Delete(recursive: true);
+		}
+	}
+}

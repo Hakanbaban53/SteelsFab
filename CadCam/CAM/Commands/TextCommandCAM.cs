@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -443,7 +443,7 @@ public class TextCommandCAM : BaseCommand
 		return true;
 	}
 
-	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
+	public override async void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
 	{
 		if (commandSenderType != CommandEnums.CommandSenderType.MouseDown)
 		{
@@ -469,7 +469,7 @@ public class TextCommandCAM : BaseCommand
 			textToolInputData.YLocation = num2;
 			textToolInputData.IsPickLocationPoint = false;
 			InputParam = textToolInputData;
-			if (!method_13(InputParam))
+			if (!await EditTextSettings(InputParam))
 			{
 				return;
 			}
@@ -477,7 +477,7 @@ public class TextCommandCAM : BaseCommand
 			{
 				if (TextMarkCommandType == TextMarkType.OnPart)
 				{
-					method_0();
+					await MarkPart();
 				}
 				else
 				{
@@ -496,7 +496,7 @@ public class TextCommandCAM : BaseCommand
 		CurrentCanvas.SetCommand(new SelectCommand());
 	}
 
-	public override void Execute()
+	public override async void Execute()
 	{
 		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		if (!wPFCamCanvas.RemnantShapes.IsNullOrEmpty())
@@ -513,7 +513,7 @@ public class TextCommandCAM : BaseCommand
 		}
 		ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
 		method_16();
-		if (!method_13(InputParam))
+		if (!await EditTextSettings(InputParam))
 		{
 			return;
 		}
@@ -521,7 +521,7 @@ public class TextCommandCAM : BaseCommand
 		{
 			if (!(InputParam as TextToolInputData).IsPickLocationPoint)
 			{
-				method_0();
+				await MarkPart();
 				CurrentCanvas.SetCommand(new SelectCommand());
 			}
 		}
@@ -531,7 +531,7 @@ public class TextCommandCAM : BaseCommand
 		}
 	}
 
-	private void method_0()
+	private async Task MarkPart()
 	{
 		if (CommandType != TextCommand.TextToolsCommandType.VectorTextTool && (InputParam as TextToolInputData).IsVector)
 		{
@@ -552,12 +552,13 @@ public class TextCommandCAM : BaseCommand
 		{
 			return;
 		}
+		var mode = await ((CamCanvas)CurrentCanvas).SelectPartScope(ApplyOperationMode);
+		if (mode == CommonEnums.ApplyOperationMode.Cancel)
+			return;
+		ApplyOperationMode = mode;
 		CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-		ApplyOperationMode = LeadSelectionHelper.ShowSelectOperationDialog(ApplyOperationMode);
 		switch (ApplyOperationMode)
 		{
-		default:
-			return;
 		case CommonEnums.ApplyOperationMode.OnlyCurrentPart:
 			method_7(camshapeTool_0, vectorTextParam, unitPoint_, out markingFailtype_, out list_);
 			break;
@@ -933,19 +934,17 @@ public class TextCommandCAM : BaseCommand
 		return list;
 	}
 
-	private bool method_13(object object_1)
+	private async Task<bool> EditTextSettings(object input)
 	{
-		FrmPropertyGridDialog frmPropertyGridDialog = new FrmPropertyGridDialog(CommonEnums.PropertyGridUserControlType.TextSettings, object_1);
-		bool value;
-		if (!(value = frmPropertyGridDialog.ShowModal()))
+		if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.TextSettings, input))
 		{
 			CurrentCanvas.SetCommand(new SelectCommand());
 			ShowCommandStatus(CommandEnums.CommandStatusExtended.Select);
-			return value;
+			return false;
 		}
-		InputParam = frmPropertyGridDialog.GetModifiedData();
+		InputParam = input;
 		method_14(InputParam);
-		return value;
+		return true;
 	}
 
 	private void method_14(object object_1)

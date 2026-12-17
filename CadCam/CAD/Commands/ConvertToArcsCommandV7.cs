@@ -8,8 +8,6 @@ using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
@@ -78,16 +76,16 @@ public class ConvertToArcsCommandV7 : BaseCommand
 		return false;
 	}
 
-	public override void Execute()
+	public override async void Execute()
 	{
 		if (!CanExecute())
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
 			CurrentCanvas.SetCommand(new NoneCommand());
 		}
 		else
 		{
-			method_5();
+			await StartConversion();
 		}
 	}
 
@@ -131,9 +129,9 @@ public class ConvertToArcsCommandV7 : BaseCommand
 		case CommandEnums.CommandStatusExtended.Step2:
 			method_18();
 			CurrentCanvas.EnableMouseMove();
-			CurrentCanvas.Dispatcher.EnsureUIThread(() =>
+			CurrentCanvas.Dispatcher.Post(() =>
 			{
-				DialogHelper.ShowMessage(GetParentWindow(), string.Concat(string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_1, int_2), Environment.NewLine + Environment.NewLine, string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_ARCS"), int_4), Environment.NewLine, string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_LINES"), int_3)), string_0, MessageBoxButtons.Ok, MessageBoxIcon.Information);
+				_ = CurrentCanvas.ShowCommandMessage(string.Concat(string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_1, int_2), Environment.NewLine + Environment.NewLine, string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_ARCS"), int_4), Environment.NewLine, string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_LINES"), int_3)), string_0, MessageBoxIcon.Information);
 			});
 			break;
 		}
@@ -160,12 +158,12 @@ public class ConvertToArcsCommandV7 : BaseCommand
 		}
 	}
 
-	private void method_5()
+	private async Task StartConversion()
 	{
 		List<IDrawObject> list = method_15(CurrentCanvas.DataModel.SelectedObjects);
 		if (list.IsNullOrEmpty())
 		{
-			Common.ShowMessage(string_3, string_0, MessageBoxButtons.Ok, MessageBoxIcon.Information);
+			await CurrentCanvas.ShowCommandMessage(string_3, string_0, MessageBoxIcon.Information);
 			CurrentCanvas.SetCommand(new NoneCommand());
 		}
 		else
@@ -178,66 +176,42 @@ public class ConvertToArcsCommandV7 : BaseCommand
 	{
 		ibusyIndicator_0.IsBusy = true;
 		nestingTaskContext_0.ReportProgress(0.0, string_1, string_0);
-		nestingTaskContext_0.StartNestingTask(() =>
+		nestingTaskContext_0.StartNestingTaskAsync(async () =>
 		{
 			method_22(list_1);
 			int_1 = method_8(list_1);
 			int_0 = method_9(list_1);
-			method_7();
+			await ConfirmConversion();
 		});
 	}
 
-	private void method_7()
+	private async Task ConfirmConversion()
 	{
 		method_18();
 		CurrentCanvas.EnableMouseMove();
-		bool bool_0 = false;
-		ConvertToArcsInputParam convertToArcsInputParam_0 = new ConvertToArcsInputParam
+		var input = new ConvertToArcsInputParam { NodesCount = int_1, ContoursCount = int_0, Tolerance = double_0 };
+		method_23(input);
+		IsCancellationRequested(nestingTaskContext_0);
+		bool apply = await CurrentCanvas.Dispatcher.InvokeAsync(async () =>
 		{
-			NodesCount = int_1,
-			ContoursCount = int_0,
-			Tolerance = double_0
-		};
-		method_23(convertToArcsInputParam_0);
-		if (nestingTaskContext_0.NestingTask.Status == TaskStatus.Canceled)
-		{
-			return;
-		}
-		CurrentCanvas.Dispatcher.EnsureUIThreadRenderSync(() =>
-		{
-			IsCancellationRequested(nestingTaskContext_0);
-			FrmPropertyGridDialog frmPropertyGridDialog = new FrmPropertyGridDialog(CommonEnums.PropertyGridUserControlType.ConvertToArcs, convertToArcsInputParam_0, useApplyButton: true);
-			if (!frmPropertyGridDialog.ShowModal())
+			if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.ConvertToArcs, input, useApplyButton: true))
 			{
 				method_17();
 				CurrentCanvas.SetCommand(new NoneCommand());
+				return false;
 			}
-			else
-			{
-				ConvertToArcsInputParam convertToArcsInputParam = (ConvertToArcsInputParam)frmPropertyGridDialog.GetModifiedData();
-				if (convertToArcsInputParam == null)
-				{
-					method_17();
-					CurrentCanvas.SetCommand(new NoneCommand());
-				}
-				else
-				{
-					bool_0 = true;
-					CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-					double_0 = convertToArcsInputParam.Tolerance;
-					CurrentCanvas.ConfigurationSettings.ConvertToArcsTolerance = convertToArcsInputParam.Tolerance;
-					Configuration.Save(CurrentCanvas.ConfigurationSettings);
-					Configuration.ReadAndUpdateLastJobConfig();
-				}
-			}
-		});
-		if (bool_0)
-		{
+			IsCancellationRequested(nestingTaskContext_0);
+			CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
+			double_0 = input.Tolerance;
+			CurrentCanvas.ConfigurationSettings.ConvertToArcsTolerance = input.Tolerance;
+			Configuration.Save(CurrentCanvas.ConfigurationSettings);
+			Configuration.ReadAndUpdateLastJobConfig();
 			CurrentCanvas.DisableMouseMove();
-			CurrentCanvas.Dispatcher.EnsureUIThreadRenderSync(() =>
-			{
-				ibusyIndicator_0.IsBusy = true;
-			});
+			ibusyIndicator_0.IsBusy = true;
+			return true;
+		});
+		if (apply)
+		{
 			nestingTaskContext_0.ReportProgress(0.0, string_1, string_0);
 			method_19();
 			ConvertToArcs();

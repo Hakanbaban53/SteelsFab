@@ -453,9 +453,13 @@ public class NestingTaskContext
 		taskScheduler_0 = taskScheduler_1;
 	}
 
-	public void StartNestingTask(Action action_5)
+	public void StartNestingTask(Action action_5) => Start(Task.Factory.StartNew(action_5, CancellationToken));
+
+	internal void StartNestingTaskAsync(Func<Task> action) => Start(Task.Factory.StartNew(action, CancellationToken).Unwrap());
+
+	private void Start(Task task)
 	{
-		NestingTask = Task.Factory.StartNew(action_5, CancellationToken);
+		NestingTask = task;
 		NestingTask.ContinueWith((Task task_1) =>
 		{
 			method_11();

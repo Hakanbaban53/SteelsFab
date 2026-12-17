@@ -20,14 +20,23 @@ public partial class FrmPropertyDialog : Window
 	public FrmPropertyDialog(UcDrawingPropertyInputControlBase input) : this()
 	{
 		this.input = input;
+		if (input != null)
+			input.CompletionRequested += Complete;
 	}
 
 	internal bool Accepted { get; private set; }
 
-	internal void Accept()
+	private void Complete(bool accepted)
 	{
-		Accepted = true;
+		Accepted = accepted;
 		Close();
+	}
+
+	protected override void OnClosed(EventArgs e)
+	{
+		if (input != null)
+			input.CompletionRequested -= Complete;
+		base.OnClosed(e);
 	}
 
 	private void Window_Loaded(object sender, EventArgs e)
@@ -38,6 +47,9 @@ public partial class FrmPropertyDialog : Window
 	private void Window_KeyDown(object sender, KeyEventArgs e)
 	{
 		if (e.Key == Key.Escape)
+		{
+			e.Handled = true;
 			Close();
+		}
 	}
 }

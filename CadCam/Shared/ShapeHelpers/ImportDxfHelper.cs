@@ -1,21 +1,26 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Localization;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam.ShapeHelpers;
 
 public class ImportDxfHelper
 {
-	public static List<CAMShapeTool> RetriveCamShapesFromFilePath(string string_0)
+	public static List<CAMShapeTool> RetriveCamShapesFromFilePath(string string_0) =>
+		RetriveCamShapesFromFilePath(string_0, reportInvalidFormat: true);
+
+	internal static List<CAMShapeTool> RetriveCamShapesFromFilePath(string string_0, bool reportInvalidFormat)
 	{
 		List<CAMShapeTool> list_0 = new List<CAMShapeTool>();
-		CAMShapeTool cAMShapeTool = RetriveCamShapeFromFilePath(string_0, out var list_1, bool_0: true);
+		CAMShapeTool cAMShapeTool = RetriveCamShapeFromFilePath(string_0, out var list_1, bool_0: true, reportInvalidFormat);
 		if (cAMShapeTool == null)
 		{
 			return list_0;
@@ -44,10 +49,15 @@ public class ImportDxfHelper
 		return list_0;
 	}
 
-	public static CAMShapeTool RetriveCamShapeFromFilePath(string string_0, out List<IDrawObject> list_0, bool bool_0 = false)
+	public static CAMShapeTool RetriveCamShapeFromFilePath(string string_0, out List<IDrawObject> list_0, bool bool_0 = false) =>
+		RetriveCamShapeFromFilePath(string_0, out list_0, bool_0, reportInvalidFormat: true);
+
+	private static CAMShapeTool RetriveCamShapeFromFilePath(string string_0, out List<IDrawObject> list_0, bool bool_0,
+		bool reportInvalidFormat)
 	{
-		List<IDrawObject> list = null;
-		list = StaticCanvas.OpenFile(string_0);
+		List<IDrawObject> list = reportInvalidFormat
+			? StaticCanvas.OpenFile(string_0)
+			: new DXFImportExportExtended().Open(string_0, reportInvalidFormat: false);
 		list = list.FilterIdrawObjectsForInsertTool();
 		list.RemoveAll((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.MText || idrawObject_0.ObjectType == CommonEnums.eShape.Text || idrawObject_0.ObjectType == CommonEnums.eShape.Insert || idrawObject_0.ObjectType == CommonEnums.eShape.Dimension);
 		CAMShapeTool cAMShapeTool = new CAMShapeTool(list_0 = CorrectContourCommand.CorrectShapesForCam(list), bool_0);
@@ -227,9 +237,9 @@ public class ImportDxfHelper
 		return list6;
 	}
 
-	internal static void ShowFailedToLoadDXFSheet(Avalonia.Controls.Window owner)
+	internal static Task<MessageBoxResult> ShowFailedToLoadDXFSheetAsync(Avalonia.Controls.Window owner)
 	{
-		DialogHelper.ShowMessage(owner, LocalizedText.Get("Wpf.ucoptiondialog.FailedToAddDXFSheet"),
+		return DialogHelper.ShowOwnedMessageAsync(owner, LocalizedText.Get("Wpf.ucoptiondialog.FailedToAddDXFSheet"),
 			LocalizedText.Get("Wpf.ucoptiondialog.ImportDxf"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 	}
 

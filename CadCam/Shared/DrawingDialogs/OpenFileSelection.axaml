@@ -6,11 +6,11 @@
       <Setter Property="MinWidth" Value="74" />
       <Setter Property="MinHeight" Value="34" />
     </Style>
-    <Style Selector="UserControl.touch Button.application-dialog">
+    <Style Selector=":is(UserControl).touch Button.application-dialog">
       <Setter Property="MinHeight" Value="44" />
       <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
-    <Style Selector="UserControl.touch Button.open-footer">
+    <Style Selector=":is(UserControl).touch Button.open-footer">
       <Setter Property="Margin" Value="5,3" />
     </Style>
   </UserControl.Styles>

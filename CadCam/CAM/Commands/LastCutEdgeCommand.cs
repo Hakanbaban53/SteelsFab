@@ -8,7 +8,6 @@ using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CommonResources;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
@@ -69,7 +68,6 @@ public class LastCutEdgeCommand : BaseCommand
 		}
 	}
 
-	private Avalonia.Controls.Window window_0;
 
 	[CompilerGenerated]
 	private CommonEnums.ApplyOperationMode applyOperationMode_0;
@@ -139,19 +137,6 @@ public class LastCutEdgeCommand : BaseCommand
 		}
 	}
 
-	private Avalonia.Controls.Window ParentWindow
-	{
-		get
-		{
-			if (window_0 != null)
-			{
-				return window_0;
-			}
-			window_0 = GetParentWindow();
-			return window_0;
-		}
-	}
-
 	public LastCutEdgeCommand()
 	{
 		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
@@ -166,48 +151,50 @@ public class LastCutEdgeCommand : BaseCommand
 		ShowCommandStatus(CurrentCommandStatusExtended);
 	}
 
-	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
+	public override async void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
 	{
 		if (!CanExecute())
 		{
 			return;
 		}
-		MousePoint = mousePoint;
 		if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
 		{
 			CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
-			if (!method_7(wPFCamCanvas))
+			if (!method_7(wPFCamCanvas, mousePoint))
 			{
 				return;
 			}
-			ShowOptionsForSelection();
+			ApplyOperationMode = await wPFCamCanvas.SelectPartScope(CommonEnums.ApplyOperationMode.Cancel, BevelScopePreview.Operation.LastCutEdge);
+			if (ApplyOperationMode == CommonEnums.ApplyOperationMode.Cancel)
+				return;
+
 			Class1029 class1029_0 = null;
 			wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 			switch (ApplyOperationMode)
 			{
 			case CommonEnums.ApplyOperationMode.OnlyCurrentPart:
-				method_8(wPFCamCanvas, bool_3: true, MousePoint, out class1029_0);
+				method_8(wPFCamCanvas, bool_3: true, mousePoint, out class1029_0);
 				break;
 			case CommonEnums.ApplyOperationMode.SamePositionParts:
-				if (method_8(wPFCamCanvas, bool_3: true, MousePoint, out class1029_0) && class1029_0 != null)
+				if (method_8(wPFCamCanvas, bool_3: true, mousePoint, out class1029_0) && class1029_0 != null)
 				{
 					CAMShapeTool camshapeTool_2 = CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>().FirstOrDefault((CAMShapeTool cAMShapeTool) => cAMShapeTool.UniqueID == class1029_0.String_0);
 					method_10(wPFCamCanvas, camshapeTool_2, class1029_0.CloseShapeTool_0, class1029_0.Int32_0);
 					List<CAMShapeTool> list_2 = (from cAMShapeTool in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
 						where cAMShapeTool.UniqueID != class1029_0.String_0
 						select cAMShapeTool).ToList();
-					method_9(list_2, camshapeTool_2, MousePoint, class1029_0, bool_3: true);
+					method_9(list_2, camshapeTool_2, mousePoint, class1029_0, bool_3: true);
 				}
 				break;
 			case CommonEnums.ApplyOperationMode.AllIdenticalParts:
-				if (method_8(wPFCamCanvas, bool_3: true, MousePoint, out class1029_0) && class1029_0 != null)
+				if (method_8(wPFCamCanvas, bool_3: true, mousePoint, out class1029_0) && class1029_0 != null)
 				{
 					CAMShapeTool camshapeTool_ = CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>().FirstOrDefault((CAMShapeTool cAMShapeTool) => cAMShapeTool.UniqueID == class1029_0.String_0);
 					method_10(wPFCamCanvas, camshapeTool_, class1029_0.CloseShapeTool_0, class1029_0.Int32_0);
 					List<CAMShapeTool> list_ = (from cAMShapeTool in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
 						where cAMShapeTool.UniqueID != class1029_0.String_0
 						select cAMShapeTool).ToList();
-					method_9(list_, camshapeTool_, MousePoint, class1029_0, bool_3: false);
+					method_9(list_, camshapeTool_, mousePoint, class1029_0, bool_3: false);
 				}
 				break;
 			}
@@ -262,7 +249,7 @@ public class LastCutEdgeCommand : BaseCommand
 		}
 		else
 		{
-			DialogHelper.ShowMessage(ParentWindow, CustomResourceManager.GetUIMessage("LEAD_CAN_NOT_BE_GENERATE_DUE_TO_INTERSECTION"), CustomResourceManager.GetUIMessage("Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
+			_ = CurrentCanvas.ShowCommandMessage(CustomResourceManager.GetUIMessage("LEAD_CAN_NOT_BE_GENERATE_DUE_TO_INTERSECTION"), CustomResourceManager.GetUIMessage("Warning"), MessageBoxIcon.Warning);
 		}
 	}
 
@@ -272,7 +259,7 @@ public class LastCutEdgeCommand : BaseCommand
 		list.Add(camshapeTool_0);
 		if (!LoopHelper.IsToolPathExist(list, toolPath_0))
 		{
-			DialogHelper.ShowMessage(ParentWindow, CurrentCanvas.GetUIMessage("LEAD_IS_REQUIRED_ON_A_SHAPE_TO_PERFORM_THIS_OPERATION"), CurrentCanvas.GetUIMessage("Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			_ = CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("LEAD_IS_REQUIRED_ON_A_SHAPE_TO_PERFORM_THIS_OPERATION"), CurrentCanvas.GetUIMessage("Warning"), MessageBoxIcon.Error);
 			return false;
 		}
 		return true;
@@ -285,21 +272,21 @@ public class LastCutEdgeCommand : BaseCommand
 			CloseShapeTool closeShapeTool_ = class2133_0.IDrawObject_0 as CloseShapeTool;
 			if (!method_3(closeShapeTool_))
 			{
-				DialogHelper.ShowMessage(ParentWindow, CurrentCanvas.GetUIMessage("LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_MICROJOIN_SHAPE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+				_ = CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_MICROJOIN_SHAPE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxIcon.Information);
 				return true;
 			}
 		}
 		else if (class2133_0.BevelCuttingType_0 != BevelCuttingType.Side && class2133_0.IDrawObject_1 is CloseShapeTool closeShapeTool_2 && MicroJointHelper.HasMicroJoint(closeShapeTool_2) && !method_3(closeShapeTool_2))
 		{
-			DialogHelper.ShowMessage(ParentWindow, CurrentCanvas.GetUIMessage("LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_MICROJOIN_SHAPE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+			_ = CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_MICROJOIN_SHAPE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxIcon.Information);
 			return true;
 		}
 		return false;
 	}
 
-	private bool method_7(CamCanvas wpfcamCanvas_0)
+	private bool method_7(CamCanvas wpfcamCanvas_0, UnitPoint mousePoint)
 	{
-		ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wpfcamCanvas_0, MousePoint);
+		ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wpfcamCanvas_0, mousePoint);
 		if (@class == null)
 		{
 			return false;
@@ -319,7 +306,7 @@ public class LastCutEdgeCommand : BaseCommand
 		{
 			num = 3.0;
 		}
-		ShapeFinder.Class2134 class2 = ShapeFinder.smethod_7(@class, MousePoint, wpfcamCanvas_0, null, num);
+		ShapeFinder.Class2134 class2 = ShapeFinder.smethod_7(@class, mousePoint, wpfcamCanvas_0, null, num);
 		if (class2 == null)
 		{
 			return false;
@@ -364,13 +351,13 @@ public class LastCutEdgeCommand : BaseCommand
 		}
 		if (CutEdgeNotCutEdgeHelper.smethod_2(closeShapeTool_))
 		{
-			DialogHelper.ShowMessage(ParentWindow, CurrentCanvas.GetUIMessage("LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_CUT_EDGE_NOT_CUT_EDGE_SHAPE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+			_ = CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_CUT_EDGE_NOT_CUT_EDGE_SHAPE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxIcon.Information);
 			wpfcamCanvas_0.DoInvalidate();
 			return false;
 		}
 		if (!BevelShapeHelper.HasAnyBevelCloseShape(closeShapeTool_))
 		{
-			DialogHelper.ShowMessage(ParentWindow, CurrentCanvas.GetUIMessage("BEVEL_IS_REQUIRE_TO_PERFORM_LAST_CUT_EDGE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+			_ = CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("BEVEL_IS_REQUIRE_TO_PERFORM_LAST_CUT_EDGE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxIcon.Information);
 			wpfcamCanvas_0.DoInvalidate();
 			return false;
 		}
@@ -381,7 +368,7 @@ public class LastCutEdgeCommand : BaseCommand
 	{
 		class1029_0 = null;
 		bool flag = false;
-		if (bool_3 && !method_7(wpfcamCanvas_0))
+		if (bool_3 && !method_7(wpfcamCanvas_0, unitPoint_1))
 		{
 			return false;
 		}
@@ -769,19 +756,6 @@ public class LastCutEdgeCommand : BaseCommand
 			{
 				ExceptionHelper.LogError(exception_);
 			}
-		}
-	}
-
-	public void ShowOptionsForSelection()
-	{
-		FrmBevelPartsSelectionDialog frmBevelPartsSelectionDialog = BevelShapeHelper.ShowSelectOperationDialog(this, null, CommonEnums.ApplyOperationMode.Cancel);
-		if (!frmBevelPartsSelectionDialog.Applied)
-		{
-			ApplyOperationMode = CommonEnums.ApplyOperationMode.Cancel;
-		}
-		else
-		{
-			ApplyOperationMode = frmBevelPartsSelectionDialog.ApplyOperationMode;
 		}
 	}
 

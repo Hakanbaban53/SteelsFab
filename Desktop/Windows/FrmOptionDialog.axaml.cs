@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using SteelsCAM.CadCam;
@@ -15,6 +16,7 @@ public partial class FrmOptionDialog : Window
 	private List<EventHandler> list_0 = new List<EventHandler>();
 
 	private Mode mode_0;
+	internal UcOptionDialog ucOptionDialog { get; }
 
 	public CamCanvas CamCanvas
 	{
@@ -59,28 +61,43 @@ public partial class FrmOptionDialog : Window
 	{
 	}
 
-	public FrmOptionDialog(List<CommonEnums.OptionDialogTabs> list_1, List<IPartInfo> list_2 = null, bool autosave = false)
+	public FrmOptionDialog(List<CommonEnums.OptionDialogTabs> tabs, List<IPartInfo> parts = null, bool autosave = false)
+		: this(CreateOptions(tabs, parts, autosave), autosave)
+	{
+	}
+
+	internal FrmOptionDialog(UcOptionDialog options, bool autosave, string titleKey = "Settings")
 	{
 		InitializeComponent();
 		DialogHelper.ApplyDialogResources(this, "mainwindow");
-		this.ucOptionDialog.LoadTabs(list_1);
+		ucOptionDialog = options;
+		options.Margin = new Thickness(7);
+		Content = options;
+		if (titleKey != "Settings")
+			Title = LocalizedText.Get("Wpf.mainwindow." + titleKey);
 		if (autosave)
 		{
 			Width = 1120;
 			Height = 720;
-			this.ucOptionDialog.EnableAutosaveWorkspace();
-			this.ucOptionDialog.WorkspaceLanguageChanged += (sender, args) =>
+			options.WorkspaceLanguageChanged += (sender, args) =>
 			{
 				DialogHelper.ApplyLocalizedResources(this, "mainwindow");
 				LanguageChanged?.Invoke(this, args);
 			};
 		}
-		if (list_2 != null)
-		{
-			this.ucOptionDialog.LoadPartInfo(list_2);
-		}
-		UcOptionDialog ucOptionDialog = this.ucOptionDialog;
-		ucOptionDialog.CloseWindowHandler = (UcOptionDialog.CloseWindowDelegate)Delegate.Combine(ucOptionDialog.CloseWindowHandler, new UcOptionDialog.CloseWindowDelegate(Close));
+		options.CloseWindowHandler += Close;
+	}
+
+	internal static UcOptionDialog CreateOptions(List<CommonEnums.OptionDialogTabs> tabs,
+		List<IPartInfo> parts = null, bool autosave = false)
+	{
+		var options = new UcOptionDialog();
+		options.LoadTabs(tabs);
+		if (autosave)
+			options.EnableAutosaveWorkspace();
+		if (parts != null)
+			options.LoadPartInfo(parts);
+		return options;
 	}
 
 	private void Window_KeyDown(object sender, KeyEventArgs e)

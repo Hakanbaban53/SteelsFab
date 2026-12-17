@@ -1,0 +1,52 @@
+<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.PartScopeSelection"
+             xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" FontSize="13">
+  <UserControl.Styles>
+    <Style Selector="RadioButton">
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.application-dialog">
+      <Setter Property="MinWidth" Value="60" />
+      <Setter Property="MinHeight" Value="32" />
+    </Style>
+    <Style Selector=":is(UserControl).touch Button.application-dialog">
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="MinWidth" Value="80" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+  <DockPanel Margin="12" KeyboardNavigation.TabNavigation="Cycle">
+    <WrapPanel DockPanel.Dock="Bottom" Margin="0,10,0,0" HorizontalAlignment="Center">
+      <Button Name="btnApply" Classes="application-dialog" Content="{DynamicResource Apply}" IsDefault="True" Click="Apply" />
+      <Button Name="btnCancel" Classes="application-dialog" Content="{DynamicResource Cancel}" Margin="8,0,0,0" IsCancel="True" Click="Cancel" />
+    </WrapPanel>
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="5">
+        <Grid ColumnDefinitions="156,*" ColumnSpacing="6">
+          <RadioButton Name="rbtnApplyForThisPartOnly" GroupName="ApplyOperation" VerticalAlignment="Center"
+                       AutomationProperties.Name="{DynamicResource ApplyForThisPartOnly}">
+            <TextBlock Text="{DynamicResource ApplyForThisPartOnly}" TextWrapping="Wrap" VerticalAlignment="Center" />
+          </RadioButton>
+          <Viewbox Name="option1" Grid.Column="1" StretchDirection="DownOnly" IsHitTestVisible="False" FlowDirection="LeftToRight" />
+        </Grid>
+        <Grid ColumnDefinitions="156,*" ColumnSpacing="6">
+          <RadioButton Name="rbtnApplyForSamePositionParts" GroupName="ApplyOperation" VerticalAlignment="Center"
+                       AutomationProperties.Name="{DynamicResource ApplyForSamePositionParts}">
+            <TextBlock Text="{DynamicResource ApplyForSamePositionParts}" TextWrapping="Wrap" VerticalAlignment="Center" />
+          </RadioButton>
+          <Viewbox Name="option2" Grid.Column="1" StretchDirection="DownOnly" IsHitTestVisible="False" FlowDirection="LeftToRight" />
+        </Grid>
+        <Grid ColumnDefinitions="156,*" ColumnSpacing="6">
+          <RadioButton Name="rbtnApplyForAllIdenticalParts" GroupName="ApplyOperation" VerticalAlignment="Center"
+                       AutomationProperties.Name="{DynamicResource ApplyForAllIdenticalParts}">
+            <TextBlock Text="{DynamicResource ApplyForAllIdenticalParts}" TextWrapping="Wrap" VerticalAlignment="Center" />
+          </RadioButton>
+          <Viewbox Name="option3" Grid.Column="1" StretchDirection="DownOnly" IsHitTestVisible="False" FlowDirection="LeftToRight" />
+        </Grid>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

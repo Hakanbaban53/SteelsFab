@@ -1,4 +1,3 @@
-using System.Threading.Tasks;
 using Avalonia.Controls;
 
 namespace SteelsCAM.CadCam.DrawingDialogs;
@@ -19,7 +18,7 @@ public partial class FrmStockSheetSelection : Window
 		FlowDirection = selection.FlowDirection;
 		selection.Finished += Close;
 		selection.ShowMessage = (message, title, buttons, icon) =>
-			Task.FromResult(DialogHelper.ShowMessage(this, message, title, buttons, icon));
+			DialogHelper.ShowOwnedMessageAsync(this, message, title, buttons, icon);
 		selection.EditSheet = async (sheet, creating) =>
 		{
 			var editor = new FrmStockSheetCreateModify(sheet, creating);

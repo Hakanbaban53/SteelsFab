@@ -8,7 +8,6 @@ using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.Command;
@@ -110,21 +109,15 @@ public class ConnectPartCommandHelper
 		}
 	}
 
-	public static double GetLineOffset(CommonCanvas wpfcommonCanvas_0, NestingTaskContext nestingTaskContext_0 = null)
+	internal static async Task<double> GetLineOffset(CommonCanvas canvas)
 	{
-		FrmPropertyGridDialog frmPropertyGridDialog = new FrmPropertyGridDialog(CommonEnums.PropertyGridUserControlType.ConnectPartManually, new ConnectPartCommandHelper());
-		if (!frmPropertyGridDialog.ShowModal())
-		{
+		var settings = new ConnectPartCommandHelper();
+		if (!await canvas.EditProperties(CommonEnums.PropertyGridUserControlType.ConnectPartManually, settings))
 			return -1.0;
-		}
-		ConnectPartCommandHelper connectPartCommandHelper = (ConnectPartCommandHelper)frmPropertyGridDialog.GetModifiedData();
-		if (connectPartCommandHelper == null)
-		{
-			return -1.0;
-		}
-		double connectWidth = connectPartCommandHelper.ConnectWidth;
-		wpfcommonCanvas_0.ConfigurationSettings.ConnectPartOffset = connectWidth;
-		Configuration.Save(wpfcommonCanvas_0.ConfigurationSettings);
+
+		double connectWidth = settings.ConnectWidth;
+		canvas.ConfigurationSettings.ConnectPartOffset = connectWidth;
+		Configuration.Save(canvas.ConfigurationSettings);
 		Configuration.ReadAndUpdateLastJobConfig();
 		return connectWidth;
 	}

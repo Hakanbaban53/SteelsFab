@@ -11,8 +11,6 @@ public partial class UcTextToolsInputDialog : PropertyDialogPanel
 {
 	private readonly TextToolInputData input;
 
-	public event Action OnLocationPickEvent;
-
 	public UcTextToolsInputDialog()
 	{
 		InitializeComponent();
@@ -41,6 +39,7 @@ public partial class UcTextToolsInputDialog : PropertyDialogPanel
 	private void btnPickLocation_Click(object sender, RoutedEventArgs e)
 	{
 		input.IsPickLocationPoint = true;
-		OnLocationPickEvent?.Invoke();
+		if (!AcceptDialog())
+			input.IsPickLocationPoint = false;
 	}
 }

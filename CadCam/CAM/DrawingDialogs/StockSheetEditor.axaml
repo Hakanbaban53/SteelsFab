@@ -23,15 +23,15 @@
     <Style Selector="ComboBox, CalendarDatePicker">
       <Setter Property="HorizontalAlignment" Value="Stretch" />
     </Style>
-    <Style Selector="UserControl.touch Button.application-dialog">
+    <Style Selector=":is(UserControl).touch Button.application-dialog">
       <Setter Property="MinHeight" Value="44" />
       <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
-    <Style Selector="UserControl.touch TextBox.application-dialog">
+    <Style Selector=":is(UserControl).touch :is(TextBox).application-dialog">
       <Setter Property="MinHeight" Value="44" />
       <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
-    <Style Selector="UserControl.touch ComboBox, UserControl.touch CalendarDatePicker">
+    <Style Selector=":is(UserControl).touch ComboBox, :is(UserControl).touch CalendarDatePicker">
       <Setter Property="MinHeight" Value="44" />
     </Style>
   </UserControl.Styles>

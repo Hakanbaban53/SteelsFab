@@ -2754,11 +2754,17 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Settings.ReportLayout" xml:space="preserve">
     <value>Układ raportu</value>
   </data>
+  <data name="Settings.Close" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
   <data name="Settings.ResetHint" xml:space="preserve">
     <value>Kliknij ustawienie prawym przyciskiem myszy, aby przywrócić wartość domyślną</value>
   </data>
   <data name="Settings.ResetToDefault" xml:space="preserve">
     <value>Przywróć wartość domyślną</value>
+  </data>
+  <data name="Settings.DirectoryNotLocal" xml:space="preserve">
+    <value>Ten folder jest niedostępny przez ścieżkę lokalną.</value>
   </data>
   <data name="Settings.SaveFailed" xml:space="preserve">
     <value>Nie udało się zapisać. Zachowano poprzednią wartość.</value>
@@ -3124,6 +3130,9 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="StatusBar.SELECT_APPLICATION_ON_THE_WINDOW" xml:space="preserve">
     <value>Wybierz jedną z opcji</value>
+  </data>
+  <data name="StatusBar.EDIT_LEAD_TOUCH" xml:space="preserve">
+    <value>Dotknij punktu przebicia, aby zmienić długość najazdu, lub konturu, aby przesunąć najazd.</value>
   </data>
   <data name="StatusBar.SELECT_A_NEW_LEADIN_LEADOUT_POSITION_ON_THE_CONTOUR_OR_CONTINUOUSLY_LEFT_CLICK_THE_MOUSE_TO_MODIFY_LEAD" xml:space="preserve">
     <value>Wybierz nowe miejsce dla wejścia na konturze, przytrzymaj aby wydłużyć</value>
@@ -3841,9 +3850,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.frminputdialogv2.MouseInput" xml:space="preserve">
     <value>Klawiatura numeryczna</value>
   </data>
-  <data name="Wpf.frminputdialogv2.Ok" xml:space="preserve">
-    <value>Zatwierdź</value>
-  </data>
   <data name="Wpf.frminputdialogv2.Title" xml:space="preserve">
     <value>Wprowadzanie Wartości</value>
   </data>
@@ -4124,7 +4130,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Wielobok</value>
   </data>
   <data name="Wpf.frmpropertydialogv2.Properties" xml:space="preserve">
-    <value>Nieruchomości</value>
+    <value>Właściwości</value>
   </data>
   <data name="Wpf.frmpropertydialogv2.Radius" xml:space="preserve">
     <value>Promień</value>
@@ -5423,7 +5429,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Drukuj</value>
   </data>
   <data name="Wpf.mainwindow.Properties" xml:space="preserve">
-    <value>Nieruchomości</value>
+    <value>Właściwości</value>
   </data>
   <data name="Wpf.mainwindow.QuadrantSnapPoint" xml:space="preserve">
     <value>Charakterystyczny łuku</value>

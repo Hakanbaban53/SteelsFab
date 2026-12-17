@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Rendering;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
@@ -79,23 +78,22 @@ public class DetectErrorCommand : ErrorBaseCommand
 		DetectErrorResult detectErrorResult_0 = GetErrorTools(_OverlappingTolerance, list_0);
 		CurrentCanvas.Dispatcher.EnsureUIThread(() =>
 		{
-			Avalonia.Controls.Window parentWindow = GetParentWindow();
 			if (detectErrorResult_0.IsPassed)
 			{
 				CurrentCanvas.DataModel.DeselectedAllShapes();
-				DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("SHAPE_IS_CLOSED"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+				ShowResult(CommonFunction.GetUIMessage("SHAPE_IS_CLOSED"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxIcon.Information);
 			}
 			else if (!detectErrorResult_0.ErrorTools.HasErrorTools())
 			{
 				if (!detectErrorResult_0.IsCloseShapeTestPassed)
 				{
 					CurrentCanvas.DataModel.DeselectedAllShapes();
-					DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("CLOSE_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+					ShowResult(CommonFunction.GetUIMessage("CLOSE_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxIcon.Error);
 				}
 				else if (!detectErrorResult_0.IsCamShapeTestPassed)
 				{
 					CurrentCanvas.DataModel.DeselectedAllShapes();
-					DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+					ShowResult(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxIcon.Error);
 				}
 			}
 			else
@@ -136,7 +134,7 @@ public class DetectErrorCommand : ErrorBaseCommand
 				list3.AddRange(detectErrorResult_0.ErrorTools.MultipleParentErrorTools.Cast<IDrawObject>());
 				AddErrorToolsToCanvas(list3);
 				CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-				DialogHelper.ShowMessage(parentWindow, string_5, string_4, MessageBoxButtons.Ok, MessageBoxIcon.Information);
+				ShowResult(string_5, string_4, MessageBoxIcon.Information);
 			}
 		});
 	}

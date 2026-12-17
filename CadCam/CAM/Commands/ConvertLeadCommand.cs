@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
@@ -32,23 +33,23 @@ public class ConvertLeadCommand : BaseCommand
 		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 	}
 
-	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
+	public override async void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
 	{
 		ShowCommandStatus();
-		method_0(mousePoint, commandSenderType);
+		await HandlePointer(mousePoint, commandSenderType);
 	}
 
-	public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
+	public override async void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
 	{
-		method_0(mousePoint, commandSenderType);
+		await HandlePointer(mousePoint, commandSenderType);
 	}
 
-	private void method_0(UnitPoint unitPoint_1, CommandEnums.CommandSenderType commandSenderType_0)
+	private async Task HandlePointer(UnitPoint unitPoint_1, CommandEnums.CommandSenderType commandSenderType_0)
 	{
 		if (commandSenderType_0 == CommandEnums.CommandSenderType.MouseDown && CanExecute())
 		{
 			MousePoint = unitPoint_1;
-			method_1();
+			await ConvertAtPointer();
 			LeadHelper.smethod_5();
 			CurrentCanvas.DoInvalidate();
 		}
@@ -70,7 +71,7 @@ public class ConvertLeadCommand : BaseCommand
 		CurrentCanvas.SetStatusBarMessage(empty, string_);
 	}
 
-	private void method_1()
+	private async Task ConvertAtPointer()
 	{
 		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		SelectedLeadPoint leadPoint = LeadSelectionHelper.GetLeadPoint(wPFCamCanvas, MousePoint);
@@ -79,12 +80,13 @@ public class ConvertLeadCommand : BaseCommand
 			return;
 		}
 		ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-		mApplyOperationMode = LeadSelectionHelper.ShowSelectOperationDialog(mApplyOperationMode);
-		if (mApplyOperationMode == CommonEnums.ApplyOperationMode.Cancel)
+		var mode = await wPFCamCanvas.SelectPartScope(mApplyOperationMode);
+		if (mode == CommonEnums.ApplyOperationMode.Cancel)
 		{
 			ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
 			return;
 		}
+		mApplyOperationMode = mode;
 		ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
 		LeadHelper.InitializeLeadValidationParameters(wPFCamCanvas);
 		LeadHelper.SetLeadValidationParameters();

@@ -6,7 +6,6 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
@@ -77,7 +76,7 @@ public class ManualBevelEdgeCutCommand : BaseCommand
 		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 	}
 
-	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
+	public override async void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
 	{
 		if (!CanExecute())
 		{
@@ -93,13 +92,14 @@ public class ManualBevelEdgeCutCommand : BaseCommand
 		{
 			return;
 		}
-		ShowOptionsForSelection();
+		ApplyOperationMode = await wPFCamCanvas.SelectPartScope(CommonEnums.ApplyOperationMode.Cancel, BevelScopePreview.Operation.SingleEdge);
+		if (ApplyOperationMode == CommonEnums.ApplyOperationMode.Cancel)
+			return;
+
 		wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 		bool_3 = true;
 		switch (ApplyOperationMode)
 		{
-		case CommonEnums.ApplyOperationMode.Cancel:
-			return;
 		case CommonEnums.ApplyOperationMode.OnlyCurrentPart:
 			method_0(mousePoint);
 			bool_3 = false;
@@ -398,7 +398,7 @@ public class ManualBevelEdgeCutCommand : BaseCommand
 
 	private void method_6()
 	{
-		Common.ShowMessage(CurrentCanvas.GetUIMessage("LEAD_IS_ALREADY_EXIST_FOR_SELECTED_EDGE"), CurrentCanvas.GetUIMessage("ONLY_EDGE_BEVEL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+		_ = CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("LEAD_IS_ALREADY_EXIST_FOR_SELECTED_EDGE"), CurrentCanvas.GetUIMessage("ONLY_EDGE_BEVEL"), MessageBoxIcon.Information);
 	}
 
 	private List<BevelLeadPoint> method_7(BevelLeadPoint bevelLeadPoint_0, List<BevelLeadPoint> list_0)
@@ -513,19 +513,6 @@ public class ManualBevelEdgeCutCommand : BaseCommand
 			ShapeHelper.smethod_79(list_);
 		}
 		return true;
-	}
-
-	public void ShowOptionsForSelection()
-	{
-		FrmBevelPartsSelectionDialog frmBevelPartsSelectionDialog = BevelShapeHelper.ShowSelectOperationDialog(this, null, CommonEnums.ApplyOperationMode.Cancel);
-		if (!frmBevelPartsSelectionDialog.Applied)
-		{
-			ApplyOperationMode = CommonEnums.ApplyOperationMode.Cancel;
-		}
-		else
-		{
-			ApplyOperationMode = frmBevelPartsSelectionDialog.ApplyOperationMode;
-		}
 	}
 
 	private bool method_11(UnitPoint unitPoint_1)

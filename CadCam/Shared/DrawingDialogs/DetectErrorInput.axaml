@@ -1,0 +1,38 @@
+<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.DetectErrorInput"
+             xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             UseLayoutRounding="True">
+  <UserControl.Styles>
+    <Style Selector="Button.application-dialog, TextBox.application-dialog">
+      <Setter Property="MinHeight" Value="28" />
+    </Style>
+    <Style Selector=":is(UserControl).touch Button.application-dialog, :is(UserControl).touch TextBox.application-dialog">
+      <Setter Property="MinHeight" Value="44" />
+    </Style>
+    <Style Selector=":is(UserControl).touch Button.application-dialog">
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+  <StackPanel Margin="14" KeyboardNavigation.TabNavigation="Cycle">
+    <Grid ColumnDefinitions="Auto,*,Auto">
+      <Label Target="{Binding #txtTolerance}" Content="{DynamicResource Tolerance}" FontWeight="SemiBold"
+             VerticalAlignment="Center" Padding="0" Margin="0,0,12,0" Foreground="{DynamicResource ThemeText}" />
+      <TextBox x:Name="txtTolerance" Grid.Column="1" MinWidth="84"
+               Classes="application-dialog" Padding="6,2" VerticalContentAlignment="Center"
+               TextAlignment="Left" TextChanged="Tolerance_TextChanged" LostFocus="Tolerance_LostFocus" />
+      <TextBlock x:Name="tbMeasurementUnit" Grid.Column="2" VerticalAlignment="Center" Margin="8,0,0,0"
+                 Foreground="{DynamicResource ThemeMuted}" />
+    </Grid>
+    <TextBlock x:Name="txtToleranceHint" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{DynamicResource ThemeMuted}" />
+    <TextBlock Name="validationMessage" IsVisible="False" Margin="0,6,0,0" TextWrapping="Wrap" Foreground="{DynamicResource ThemeDanger}" />
+    <WrapPanel HorizontalAlignment="Right" Margin="0,16,0,0">
+      <Button x:Name="btnStartDetecting" Classes="application-dialog" MinWidth="70"
+              Content="{DynamicResource StartDetecting}" IsDefault="True" Click="btnStartDetecting_Click" />
+      <Button x:Name="btnFixError" Classes="application-dialog" MinWidth="70"
+              Margin="8,0,0,0" Content="{DynamicResource FixError}" Click="btnFixError_Click" />
+      <Button x:Name="btnNo" Classes="application-dialog" MinWidth="70"
+              Margin="8,0,0,0" Content="{DynamicResource Cancel}" IsCancel="True" Click="btnNo_Click" />
+    </WrapPanel>
+  </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -2520,11 +2520,17 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Settings.ReportLayout" xml:space="preserve">
     <value>Disposição do relatório</value>
   </data>
+  <data name="Settings.Close" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
   <data name="Settings.ResetHint" xml:space="preserve">
     <value>Clique com o botão direito numa definição para repor o valor predefinido</value>
   </data>
   <data name="Settings.ResetToDefault" xml:space="preserve">
     <value>Repor valor predefinido</value>
+  </data>
+  <data name="Settings.DirectoryNotLocal" xml:space="preserve">
+    <value>Esta pasta não está disponível através de um caminho local.</value>
   </data>
   <data name="Settings.SaveFailed" xml:space="preserve">
     <value>Não foi possível guardar. Foi mantido o valor anterior.</value>
@@ -2852,6 +2858,9 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   </data>
   <data name="StatusBar.SELECT_APPLICATION_ON_THE_WINDOW" xml:space="preserve">
     <value>Selecionar a aplicação na janela</value>
+  </data>
+  <data name="StatusBar.EDIT_LEAD_TOUCH" xml:space="preserve">
+    <value>Toque no ponto de perfuração para editar o comprimento da entrada, ou no contorno para mover a entrada.</value>
   </data>
   <data name="StatusBar.SELECT_A_NEW_LEADIN_LEADOUT_POSITION_ON_THE_CONTOUR_OR_CONTINUOUSLY_LEFT_CLICK_THE_MOUSE_TO_MODIFY_LEAD" xml:space="preserve">
     <value>Selecione uma nova posição de liderança / leadout no contorno ou continuamente à esquerda clique com o mouse para modificar chumbo</value>
@@ -3549,9 +3558,6 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Wpf.frminputdialogv2.MouseInput" xml:space="preserve">
     <value>Teclado numérico</value>
   </data>
-  <data name="Wpf.frminputdialogv2.Ok" xml:space="preserve">
-    <value>OK</value>
-  </data>
   <data name="Wpf.frminputdialogv2.Title" xml:space="preserve">
     <value>Valores de Entrada</value>
   </data>
@@ -4171,7 +4177,7 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>Guardar Folha</value>
   </data>
   <data name="Wpf.frmstocksheetselection.SelectStockSheet" xml:space="preserve">
-    <value>Selecione chapa do estoque</value>
+    <value>Selecionar chapa do estoque</value>
   </data>
   <data name="Wpf.frmstocksheetselection.SelectStockToPreview" xml:space="preserve">
     <value>Selecione uma chapa para ver a sua pré-visualização.</value>

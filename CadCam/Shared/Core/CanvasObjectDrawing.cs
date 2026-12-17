@@ -293,16 +293,17 @@ internal static class CanvasObjectDrawing
 	}
 
 	internal static RenderTargetBitmap RenderPreview(List<IDrawObject> objects, int width, int height,
-		CancellationToken cancellationToken = default, bool screen = false, bool operationColors = false, bool fillCamParts = true)
+		CancellationToken cancellationToken = default, bool screen = false, bool operationColors = false,
+		bool fillCamParts = true, int padding = 0)
 	{
-		if (width <= 0 || height <= 0 || cancellationToken.IsCancellationRequested)
+		if (width <= 2 * padding || height <= 2 * padding || cancellationToken.IsCancellationRequested)
 			return null;
 
 		RenderTargetBitmap bitmap = null;
 		try
 		{
 			var bounds = RectangleHelper.GetFullBoundingRectangle(objects);
-			double scale = Math.Min(width / bounds.Width, height / bounds.Height);
+			double scale = Math.Min((width - 2 * padding) / bounds.Width, (height - 2 * padding) / bounds.Height);
 			if (double.IsPositiveInfinity(scale))
 				scale = 1;
 			if (!double.IsFinite(scale) || scale <= 0)

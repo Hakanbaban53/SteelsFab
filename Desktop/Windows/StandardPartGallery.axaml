@@ -1,19 +1,32 @@
-<Window xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="SteelsCAM.Desktop.StandardPartGallery"
-        Title="{DynamicResource StandardPartsGallery}" Width="840" Height="630" MinWidth="344" MinHeight="280" Classes="fit-work-area"
-        Icon="avares://SteelsCAM/Assets/app.ico" WindowStartupLocation="CenterOwner"
-        CanMinimize="False" ShowInTaskbar="False"
-        Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
-  <Grid RowDefinitions="*,30">
+        xmlns:parts="using:SteelsCAM.CadCam.DrawingDialogs"
+        x:Class="SteelsCAM.Desktop.StandardPartGallery">
+  <UserControl.Styles>
+    <Style Selector="parts|UcStandardPartInfo:focus-visible">
+      <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+    </Style>
+    <Style Selector=":is(UserControl).touch WrapPanel#mainPanel">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button#btnCancel">
+      <Setter Property="MinHeight" Value="24" />
+    </Style>
+    <Style Selector=":is(UserControl).touch Button#btnCancel">
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="*,Auto" KeyboardNavigation.TabNavigation="Cycle">
     <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" CornerRadius="2" Margin="2">
       <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
         <WrapPanel Name="mainPanel" Orientation="Horizontal" />
       </ScrollViewer>
     </Border>
     <Border Grid.Row="1" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" CornerRadius="2" Margin="2">
-      <Button Name="btnCancel" Classes="application-dialog" IsCancel="True" HorizontalAlignment="Right" Width="100"
+      <Button Name="btnCancel" Classes="application-dialog" IsCancel="True" HorizontalAlignment="Right" MinWidth="100"
               Margin="1" Content="{DynamicResource Cancel}" Click="btnCancel_Click" />
     </Border>
   </Grid>
-</Window>
+</UserControl>

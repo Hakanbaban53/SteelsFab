@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
@@ -11,11 +12,11 @@ public class MoveLeadCommand : BaseCommand
 {
 	private CommonEnums.ApplyOperationMode applyOperationMode_0 = CommonEnums.ApplyOperationMode.OnlyCurrentPart;
 
-	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
+	public override async void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
 	{
 		if (CanExecute() && commandSenderType == CommandEnums.CommandSenderType.MouseDown && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
 		{
-			method_1(mousePoint);
+			await MoveAt(mousePoint);
 		}
 	}
 
@@ -45,7 +46,7 @@ public class MoveLeadCommand : BaseCommand
 		applyOperationMode_0 = applyOperationMode_1;
 	}
 
-	private void method_1(UnitPoint unitPoint_1)
+	internal async Task MoveAt(UnitPoint unitPoint_1)
 	{
 		bool bool_ = true;
 		CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
@@ -79,17 +80,13 @@ public class MoveLeadCommand : BaseCommand
 			return;
 		}
 		ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-		applyOperationMode_0 = LeadSelectionHelper.ShowSelectOperationDialog(applyOperationMode_0);
-		if (CurrentCanvas.CurrentCommand is ModifyLeadParentCommand)
-		{
-			(CurrentCanvas.CurrentCommand as ModifyLeadParentCommand).SetOperationMode(applyOperationMode_0);
-		}
-		if (applyOperationMode_0 == CommonEnums.ApplyOperationMode.Cancel)
-		{
-			ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-			return;
-		}
+		var mode = await wPFCamCanvas.SelectPartScope(applyOperationMode_0);
 		ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
+		if (mode == CommonEnums.ApplyOperationMode.Cancel)
+			return;
+		applyOperationMode_0 = mode;
+		if (CurrentCanvas.CurrentCommand is ModifyLeadParentCommand parent)
+			parent.SetOperationMode(mode);
 		LeadHelper.SetLeadValidationParameters();
 		wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 		switch (applyOperationMode_0)

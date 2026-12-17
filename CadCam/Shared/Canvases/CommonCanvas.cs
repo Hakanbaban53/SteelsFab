@@ -7,6 +7,7 @@ using System.Linq;
 using System.Resources;
 using System.Runtime.CompilerServices;
 using System.Threading;
+using System.Threading.Tasks;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ExceptionHandling;
@@ -625,11 +626,40 @@ public abstract class CommonCanvas : ICanvas
 		}
 	}
 
+	internal Func<string, string, MessageBoxIcon, Task> PresentCommandMessage { get; set; }
+	internal Func<PropertyGridForm, Task> PresentPropertyGrid { get; set; }
+
+	internal async Task<bool> EditProperties(CommonEnums.PropertyGridUserControlType type, object input, bool useApplyButton = false)
+	{
+		var form = new PropertyGridForm(type, input, useApplyButton);
+		if (PresentPropertyGrid == null)
+			return new FrmPropertyGridDialog(form).ShowModal();
+
+		await PresentPropertyGrid(form);
+		return form.Accepted;
+	}
+
+	internal async Task ShowCommandMessage(string message, string title, MessageBoxIcon icon)
+	{
+		if (PresentCommandMessage is not { } present)
+		{
+			Common.ShowMessage(message, title, MessageBoxButtons.Ok, icon);
+			return;
+		}
+		if (AvaloniaDispatcher.UIThread.CheckAccess())
+			await present(message, title, icon);
+		else
+			await AvaloniaDispatcher.UIThread.InvokeAsync(() => present(message, title, icon));
+	}
+
+	private void ShowMissingSelection() => _ = ShowCommandMessage(GetUIMessage("SELECTION_ERROR_SELECTSHAPE"),
+		GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
+
 	private bool method_0(SteelsCAM.CadCam.Command.ICommand icommand_2)
 	{
 		if ((icommand_2 is MoveCommand || icommand_2 is DeleteCommand || icommand_2 is CopyAsArrayByOptionCadCommand || icommand_2 is CopyAsArrayCadCommand || icommand_2 is CopyAsArrayCommand || icommand_2 is MirrorCadCommand || icommand_2 is MirrorCommand || icommand_2 is RotateCadCommand || icommand_2 is RotateCommand || icommand_2 is OffsetCadCommand || icommand_2 is ScaleCommand || icommand_2 is ExplodeCommand || icommand_2 is MarkCommand || icommand_2 is OpenShapeCommand || icommand_2 is CorrectContourCommand || icommand_2 is ConnectPartsAutomaticallyCommand || icommand_2 is DeletePartConnectionAllCommand || icommand_2 is CommonCutCommand || icommand_2 is AutoCommonCutPartCuttingCommand || icommand_2 is AutoLoopCommand || icommand_2 is DeleteLoopAllCommand || icommand_2 is DeleteMicroJointAllCommand || icommand_2 is MakePartGroupCommand || icommand_2 is CommonCutLeadPatternRemoveCommand) && DataModel.SelectedCount == 0)
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			ShowMissingSelection();
 			CurrentCommand.Cancel();
 			SetCommand(new NoneCommand());
 			return false;
@@ -826,7 +856,7 @@ public abstract class CommonCanvas : ICanvas
 		}
 		if (eCommandType_0 != CommonEnums.eCommandType.Draw && eCommandType_0 != CommonEnums.eCommandType.Select && eCommandType_0 != CommonEnums.eCommandType.HorizontalDimension && eCommandType_0 != CommonEnums.eCommandType.VerticalDimension && eCommandType_0 != CommonEnums.eCommandType.DiagonalDimension && eCommandType_0 != CommonEnums.eCommandType.EditNode && eCommandType_0 != CommonEnums.eCommandType.AngularDimension && eCommandType_0 != CommonEnums.eCommandType.DiameterDimension && eCommandType_0 != CommonEnums.eCommandType.Trim && eCommandType_0 != CommonEnums.eCommandType.Offset && eCommandType_0 != CommonEnums.eCommandType.MeetLines && eCommandType_0 != CommonEnums.eCommandType.LineToArc && eCommandType_0 != CommonEnums.eCommandType.ZoomWindow && eCommandType_0 != CommonEnums.eCommandType.Edit && eCommandType_0 != CommonEnums.eCommandType.CorrectContours && eCommandType_0 != CommonEnums.eCommandType.DrawRemnant && eCommandType_0 != CommonEnums.eCommandType.DeleteLeadAndAutoGenerate && eCommandType_0 != CommonEnums.eCommandType.ManualCuttingOrder && eCommandType_0 != CommonEnums.eCommandType.ManualNesting && eCommandType_0 != CommonEnums.eCommandType.GroupObjects && eCommandType_0 != CommonEnums.eCommandType.ManualCuttingRepeatOnIdenticalParts && !method_16())
 		{
-			Common.ShowMessage(GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			ShowMissingSelection();
 			SetCommand(CommonEnums.eCommandType.Select);
 			method_4();
 			return;
@@ -2053,7 +2083,7 @@ public abstract class CommonCanvas : ICanvas
 	{
 		if (!method_16())
 		{
-			Common.ShowMessage(GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			ShowMissingSelection();
 			SetCommand(CommonEnums.eCommandType.Select);
 			return;
 		}
@@ -2219,7 +2249,7 @@ public abstract class CommonCanvas : ICanvas
 	{
 		if (!method_16())
 		{
-			Common.ShowMessage(GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			ShowMissingSelection();
 			return false;
 		}
 		List<CloseShapeTool> closedShapes = CloseShapeTool.GetClosedShapes(new List<IDrawObject>(DataModel.SelectedObjects), double_0, ref list_0);
@@ -2256,7 +2286,7 @@ public abstract class CommonCanvas : ICanvas
 	{
 		if (!method_16())
 		{
-			Common.ShowMessage(GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			ShowMissingSelection();
 			return;
 		}
 		List<CloseShapeTool> closedShapes = CloseShapeTool.GetClosedShapes(new List<IDrawObject>(DataModel.SelectedObjects), double_0);

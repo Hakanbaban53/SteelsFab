@@ -11,6 +11,16 @@ namespace SteelsCAM.CadCam.Command;
 
 public class ErrorBaseCommand : BaseCommand
 {
+	internal Action<string, string, CommonEnums.MessageBoxIcon> PresentResult { get; set; }
+
+	protected void ShowResult(string text, string title, CommonEnums.MessageBoxIcon icon)
+	{
+		if (PresentResult != null)
+			PresentResult(text, title, icon);
+		else
+			DialogHelper.ShowMessage(GetParentWindow(), text, title, CommonEnums.MessageBoxButtons.Ok, icon);
+	}
+
 	protected class IntersectionData
 	{
 		[CompilerGenerated]

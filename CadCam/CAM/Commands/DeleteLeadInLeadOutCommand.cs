@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
@@ -31,7 +32,7 @@ public class DeleteLeadInLeadOutCommand : BaseCommand
 		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 	}
 
-	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
+	public override async void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
 	{
 		ShowCommandStatus();
 		if (CanExecute() && commandSenderType == CommandEnums.CommandSenderType.MouseDown)
@@ -39,7 +40,7 @@ public class DeleteLeadInLeadOutCommand : BaseCommand
 			MousePoint = mousePoint;
 			if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
 			{
-				method_0(mousePoint);
+				await DeleteAt(mousePoint);
 			}
 		}
 	}
@@ -60,7 +61,7 @@ public class DeleteLeadInLeadOutCommand : BaseCommand
 		CurrentCanvas.SetStatusBarMessage(empty, string_);
 	}
 
-	private void method_0(UnitPoint unitPoint_1)
+	private async Task DeleteAt(UnitPoint unitPoint_1)
 	{
 		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		SelectedLeadPoint leadPoint = LeadSelectionHelper.GetLeadPoint(wPFCamCanvas, unitPoint_1);
@@ -69,7 +70,7 @@ public class DeleteLeadInLeadOutCommand : BaseCommand
 			return;
 		}
 		ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-		CommonEnums.ApplyOperationMode applyOperationMode = LeadSelectionHelper.ShowSelectOperationDialog(mApplyOperationMode);
+		CommonEnums.ApplyOperationMode applyOperationMode = await wPFCamCanvas.SelectPartScope(mApplyOperationMode);
 		if (applyOperationMode == CommonEnums.ApplyOperationMode.Cancel)
 		{
 			ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);

@@ -7,6 +7,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
+using System.Threading.Tasks;
 using Avalonia.Threading;
 using NetTopologySuite.Geometries.Prepared;
 using SteelsCAM.CadCam.CAMHelper;
@@ -43,6 +44,27 @@ public class CamCanvas : CommonCanvas
 	private bool applyingPartSort;
 	private DispatcherOperation pendingPartSort;
 	private readonly HashSet<INotifyPropertyChanged> observedParts = new HashSet<INotifyPropertyChanged>();
+	internal Func<PartScopeSelection, Task> PresentPartScope { get; set; }
+
+	internal async Task<CommonEnums.ApplyOperationMode> SelectPartScope(CommonEnums.ApplyOperationMode initialMode,
+		BevelScopePreview.Operation? bevelPreview = null)
+	{
+		var form = new PartScopeSelection(initialMode, showLeadPreviews: bevelPreview == null);
+		if (bevelPreview is { } operation)
+			form.SetBevelPreviews(operation);
+
+		if (PresentPartScope != null)
+			await PresentPartScope(form);
+		else if (GetOwnerWindow() is { IsVisible: true } owner)
+		{
+			var dialog = new FrmPartsSelectionDialog(form);
+			DialogHelper.FitToWorkingArea(owner, dialog);
+			await dialog.ShowDialog(owner);
+		}
+		else
+			DialogHelper.ShowAvaloniaDialog(null, new FrmPartsSelectionDialog(form));
+		return form.Result;
+	}
 
 	[CompilerGenerated]
 	private sealed class Class2305
@@ -597,22 +619,14 @@ public class CamCanvas : CommonCanvas
 		return 60;
 	}
 
-	internal override void OnMouseLeftButtonDownDoubleClick(PointF position)
+	internal override async void OnMouseLeftButtonDownDoubleClick(PointF position)
 	{
-		if (CurrentCommand is ModifyLeadParentCommand)
+		if (CurrentCommand is ModifyLeadParentCommand command)
 		{
-			if (CurrentCommand is ModifyLeadParentCommand modifyLeadParentCommand)
-			{
-				MMouseDownPoint = position;
-				UnitPoint unitPoint = MCoOrdinateSystem.ToUnit(MMouseDownPoint);
-				SelectedLeadPoint leadPointBasedOnPiercingHole = LeadSelectionHelper.GetLeadPointBasedOnPiercingHole(this, unitPoint);
-				if (leadPointBasedOnPiercingHole != null)
-				{
-					modifyLeadParentCommand.ModifyLeadViaInputDialog(leadPointBasedOnPiercingHole);
-					CommonEnums.ApplyOperationMode operationMode = modifyLeadParentCommand.GetOperationMode();
-					SetCommand(new ModifyLeadParentCommand(operationMode));
-				}
-			}
+			MMouseDownPoint = position;
+			UnitPoint point = MCoOrdinateSystem.ToUnit(position);
+			if (await command.ModifyLeadViaInputDialog(point) && CurrentCommand == command)
+				SetCommand(new ModifyLeadParentCommand(command.GetOperationMode()));
 		}
 		else
 		{
@@ -903,6 +917,11 @@ public class CamCanvas : CommonCanvas
 				break;
 			}
 		}
+		ResetJobDrawing();
+	}
+
+	internal void ResetJobDrawing()
+	{
 		DataModel.DeleteAllObject();
 		DataModel.UndoRedoBuffer.Clear();
 		DataModel.ClearAllRTree();

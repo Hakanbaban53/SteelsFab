@@ -1,5 +1,4 @@
 using System;
-using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -27,28 +26,29 @@ public partial class FrmInputDialogV2 : Window
 
 		if (inputParameter is NewSheetInputParam sheet)
 		{
-			form.SelectStock = () =>
+			form.SelectStock = async () =>
 			{
 				var dialog = new FrmStockSheetSelection();
-				DialogHelper.ShowOwnedAvaloniaDialog(this, dialog);
+				DialogHelper.FitToWorkingArea(this, dialog);
+				await dialog.ShowDialog(this);
 				if (dialog.Accepted)
 				{
 					sheet.SelectStock(dialog.SelectedStockSheetInfo);
 					form.Accept();
 				}
-				return Task.CompletedTask;
 			};
-			form.ImportSheet = () =>
+			form.ImportSheet = async () =>
 			{
 				using var selector = new OpenFileDialogWithPreview(CommonEnums.FileExtension.DXF);
-				if (selector.OpenForSelection(this))
-				{
-					if (sheet.TryImportDxf(selector.SelectedFiles[0]))
-						form.Accept();
-					else
-						ImportDxfHelper.ShowFailedToLoadDXFSheet(this);
-				}
-				return Task.CompletedTask;
+				DialogHelper.FitToWorkingArea(this, selector);
+				await selector.ShowDialog(this);
+				if (selector.SelectedFiles.Count == 0)
+					return;
+
+				if (sheet.TryImportDxf(selector.SelectedFiles[0]))
+					form.Accept();
+				else
+					await ImportDxfHelper.ShowFailedToLoadDXFSheetAsync(this);
 			};
 		}
 	}

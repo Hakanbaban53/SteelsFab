@@ -1,13 +1,7 @@
 using System;
 using System.IO;
 using System.Threading.Tasks;
-using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Input;
-using Avalonia.Interactivity;
-using Avalonia.Layout;
-using Avalonia.Markup.Xaml.MarkupExtensions;
-using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam;
@@ -15,13 +9,28 @@ using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Localization;
 using Buttons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using IconKind = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
-using Result = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.Desktop;
 
 public partial class MainWorkspace
 {
-	private Action dismissSheetDialog;
+	private async Task<CommonEnums.SheetOperationMode> SelectToolPathScope(bool marking = false)
+	{
+		var scope = new ToolPathScope(marking);
+		if (OwnerWindow is { } owner)
+		{
+			var dialog = new ToolPathDialogWindow(scope);
+			DialogHelper.FitToWorkingArea(owner, dialog);
+			await dialog.ShowDialog(owner);
+		}
+		else
+		{
+			scope.Classes.Add("touch");
+			await ShowWorkspaceDialog(scope, scope.Title, handler => scope.Finished += handler,
+				scope.FocusSelectedChoice, width: 512, compact: true);
+		}
+		return scope.Selection;
+	}
 
 	private async Task<bool> EditNewCamSheet(NewSheetInputParam sheet)
 	{
@@ -38,11 +47,11 @@ public partial class MainWorkspace
 		};
 		form.ImportSheet = async () =>
 		{
-			if (await ImportCamSheet(sheet, form))
+			if (await ImportCamSheet(form, sheet.TryImportDxf))
 				form.Accept();
 		};
 
-		await ShowCamSheetView(form, FindText("AddSheet"), handler => form.Finished += handler,
+		await ShowWorkspaceDialog(form, FindText("AddSheet"), handler => form.Finished += handler,
 			form.FocusConfirmation, width: 450, compact: true);
 		return form.Accepted;
 	}
@@ -51,16 +60,16 @@ public partial class MainWorkspace
 	{
 		var selection = new StockSheetSelection();
 		selection.Classes.Add("touch");
-		selection.ShowMessage = ShowCamSheetMessage;
+		selection.ShowMessage = ShowWorkspaceMessage;
 		selection.EditSheet = async (sheet, creating) =>
 		{
 			var editor = new StockSheetEditor(sheet, creating);
 			editor.UseTouchLayout();
-			await ShowCamSheetView(editor, editor.Title, handler => editor.Finished += handler, null, width: 700);
+			await ShowWorkspaceDialog(editor, editor.Title, handler => editor.Finished += handler, null, width: 700);
 			return editor.Accepted;
 		};
 		selection.ExportStock = (name, write) => ExportStockSheet(name, (string)selection.Resources["ExportExcel"], write);
-		await ShowCamSheetView(selection, selection.Title, handler => selection.Finished += handler,
+		await ShowWorkspaceDialog(selection, selection.Title, handler => selection.Finished += handler,
 			selection.FocusSelection, width: 1000);
 		return selection.Accepted ? selection.SelectedStockSheetInfo : null;
 	}
@@ -105,7 +114,7 @@ public partial class MainWorkspace
 		}
 	}
 
-	private async Task<bool> ImportCamSheet(NewSheetInputParam sheet, DrawingInputForm form)
+	private async Task<bool> ImportCamSheet(Control form, Func<string, bool> import)
 	{
 		var storage = TopLevel.GetTopLevel(this)?.StorageProvider;
 		if (storage?.CanOpen != true || !form.IsEnabled)
@@ -119,11 +128,8 @@ public partial class MainWorkspace
 			var documents = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
 			{
 				Title = title,
-				FileTypeFilter = [new FilePickerFileType("DXF")
-				{
-					Patterns = ["*.dxf", "*.DXF"],
-					MimeTypes = ["application/dxf", "image/vnd.dxf", "application/octet-stream", "text/plain"]
-				}]
+				// Android providers may publish DXF files with bytestream MIME types.
+				FileTypeFilter = [FilePickerFileTypes.All]
 			});
 			if (documents.Count == 0)
 				return false;
@@ -144,12 +150,12 @@ public partial class MainWorkspace
 
 					using var selection = new OpenFileSelection(null, fileSystemOnly: false, CommonEnums.FileExtension.DXF);
 					selection.PreviewDocument(path);
-					await ShowCamSheetView(selection, $"{title} · {document.Name}", handler => selection.Finished += handler,
+					await ShowWorkspaceDialog(selection, $"{title} · {document.Name}", handler => selection.Finished += handler,
 						selection.FocusCancel, width: 750);
 					if (selection.SelectedFiles.Count == 0)
 						return false;
 
-					if (sheet.TryImportDxf(path))
+					if (import(path))
 						return true;
 				}
 				finally
@@ -168,118 +174,7 @@ public partial class MainWorkspace
 			previousFocus?.Focus();
 		}
 
-		await ShowCamSheetMessage(LocalizedText.Get("Wpf.ucoptiondialog.FailedToAddDXFSheet"), title, Buttons.Ok, IconKind.Warning);
+		await ShowWorkspaceMessage(LocalizedText.Get("Wpf.ucoptiondialog.FailedToAddDXFSheet"), title, Buttons.Ok, IconKind.Warning);
 		return false;
-	}
-
-	private async Task<Result> ShowCamSheetMessage(string text, string title, Buttons buttons, IconKind icon)
-	{
-		var message = new DialogMessage(text, buttons, icon, noIsCancel: true);
-		message.Classes.Add("touch");
-		await ShowCamSheetView(message, title, handler => message.Finished += handler,
-			message.FocusPrimaryAction, width: 450, compact: true);
-		return message.Outcome == Result.None ? message.CloseResult : message.Outcome;
-	}
-
-	private async Task ShowCamSheetView(Control view, string title, Action<Action> subscribeToFinish,
-		Action focus, double width, bool compact = false)
-	{
-		if (Content is not Grid surface || TopLevel.GetTopLevel(this) is not { } topLevel)
-			return;
-
-		var previousFocus = topLevel.FocusManager?.GetFocusedElement();
-		var previousDismiss = dismissSheetDialog;
-		var previousView = surface.Children[^1];
-		bool startsTask = previousDismiss == null;
-		var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-		void Finish() => completion.TrySetResult();
-		subscribeToFinish(Finish);
-
-		var header = new TextBlock
-		{
-			Text = title, TextWrapping = TextWrapping.Wrap, FontWeight = FontWeight.SemiBold,
-			Margin = new Thickness(14, 9, 14, 6),
-			[!TextBlock.ForegroundProperty] = new DynamicResourceExtension("ThemeText")
-		};
-		DockPanel.SetDock(header, Dock.Top);
-		var panel = new DockPanel { Children = { header, view } };
-		var card = new Border
-		{
-			Child = panel,
-			MaxWidth = width,
-			MaxHeight = compact ? double.PositiveInfinity : 760,
-			VerticalAlignment = compact ? VerticalAlignment.Center : VerticalAlignment.Stretch,
-			[!Border.BackgroundProperty] = new DynamicResourceExtension("ThemeWindow"),
-			[!Border.BorderBrushProperty] = new DynamicResourceExtension("ThemeBorder")
-		};
-		var layer = new Grid
-		{
-			Children = { card },
-			Background = new SolidColorBrush(Color.FromArgb(110, 0, 0, 0)),
-			Focusable = true,
-			FlowDirection = view.FlowDirection
-		};
-		KeyboardNavigation.SetTabNavigation(layer, KeyboardNavigationMode.Cycle);
-		void SetCardBounds()
-		{
-			bool framed = Bounds.Width >= width + 48 && Bounds.Height >= 340;
-			card.Margin = framed ? new Thickness(24) : compact ? new Thickness(8) : default;
-			card.BorderThickness = framed || compact ? new Thickness(1) : default;
-			card.CornerRadius = framed || compact ? new CornerRadius(6) : default;
-		}
-		SetCardBounds();
-		layer.SizeChanged += (_, _) => SetCardBounds();
-		layer.Loaded += (_, _) =>
-		{
-			layer.Focus();
-			focus?.Invoke();
-		};
-		layer.KeyDown += (_, args) =>
-		{
-			if (args.Key == Key.Escape)
-			{
-				args.Handled = true;
-				Finish();
-			}
-		};
-		void BackRequested(object sender, RoutedEventArgs args)
-		{
-			args.Handled = true;
-			dismissSheetDialog?.Invoke();
-		}
-		void OnDetached(object sender, VisualTreeAttachmentEventArgs args) => dismissSheetDialog?.Invoke();
-		if (startsTask)
-		{
-			topLevel.BackRequested += BackRequested;
-			DetachedFromVisualTree += OnDetached;
-		}
-		dismissSheetDialog = Finish;
-		if (startsTask)
-			previousView.IsEnabled = false;
-		else
-			previousView.IsVisible = false;
-		surface.Children.Add(layer);
-		try
-		{
-			await completion.Task;
-		}
-		finally
-		{
-			dismissSheetDialog = previousDismiss;
-			if (startsTask)
-			{
-				topLevel.BackRequested -= BackRequested;
-				DetachedFromVisualTree -= OnDetached;
-			}
-			surface.Children.Remove(layer);
-			if (startsTask)
-				previousView.IsEnabled = true;
-			else
-				previousView.IsVisible = true;
-			if (!this.IsAttachedToVisualTree())
-				previousDismiss?.Invoke();
-			else if (previousFocus?.Focus() != true)
-				previousView.Focus();
-		}
 	}
 }

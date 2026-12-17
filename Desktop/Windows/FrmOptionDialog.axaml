@@ -1,11 +1,9 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:forms="using:SteelsCAM.CadCam.DrawingDialogs"
         x:Class="SteelsCAM.Desktop.FrmOptionDialog"
         Title="{DynamicResource Settings}" Height="600" Width="950" MinWidth="344" MinHeight="280" Classes="fit-work-area"
         Icon="avares://SteelsCAM.CadCam/Assets/app.ico"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
         Closing="method_1" Closed="Window_Closed" KeyDown="Window_KeyDown">
-  <forms:UcOptionDialog Name="ucOptionDialog" Margin="7" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
 </Window>

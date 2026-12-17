@@ -2499,11 +2499,17 @@ English to Arabic translation
   <data name="Settings.ReportLayout" xml:space="preserve">
     <value>تخطيط التقرير</value>
   </data>
+  <data name="Settings.Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
   <data name="Settings.ResetHint" xml:space="preserve">
     <value>انقر بزر الفأرة الأيمن على الإعداد لاستعادة قيمته الافتراضية</value>
   </data>
   <data name="Settings.ResetToDefault" xml:space="preserve">
     <value>استعادة القيمة الافتراضية</value>
+  </data>
+  <data name="Settings.DirectoryNotLocal" xml:space="preserve">
+    <value>هذا المجلد غير متاح عبر مسار محلي.</value>
   </data>
   <data name="Settings.SaveFailed" xml:space="preserve">
     <value>تعذّر الحفظ. تم الاحتفاظ بالقيمة السابقة.</value>
@@ -2831,6 +2837,9 @@ English to Arabic translation
   </data>
   <data name="StatusBar.SELECT_APPLICATION_ON_THE_WINDOW" xml:space="preserve">
     <value>حدد تطبيق على النافذة</value>
+  </data>
+  <data name="StatusBar.EDIT_LEAD_TOUCH" xml:space="preserve">
+    <value>اضغط على نقطة الثقب لتعديل طول الدخول، أو اضغط على المحيط لنقل نقطة الدخول.</value>
   </data>
   <data name="StatusBar.SELECT_A_NEW_LEADIN_LEADOUT_POSITION_ON_THE_CONTOUR_OR_CONTINUOUSLY_LEFT_CLICK_THE_MOUSE_TO_MODIFY_LEAD" xml:space="preserve">
     <value>اضغط CTRL لتحديد متعدد (CTRL + النقر فوق كائن أو CTRL + رسم مستطيل التحديد) | انقر بزر الماوس الأيمن على وضع اختيار الكائن</value>
@@ -3528,9 +3537,6 @@ English to Arabic translation
   <data name="Wpf.frminputdialogv2.MouseInput" xml:space="preserve">
     <value>لوحة الأرقام</value>
   </data>
-  <data name="Wpf.frminputdialogv2.Ok" xml:space="preserve">
-    <value>فمن المعروف جيدا</value>
-  </data>
   <data name="Wpf.frminputdialogv2.Title" xml:space="preserve">
     <value>إدخال القيم</value>
   </data>
@@ -4153,7 +4159,7 @@ English to Arabic translation
     <value>حفظ ورقة</value>
   </data>
   <data name="Wpf.frmstocksheetselection.SelectStockSheet" xml:space="preserve">
-    <value>حدد ورقة الأوراق المالية</value>
+    <value>اختيار لوح من المخزون</value>
   </data>
   <data name="Wpf.frmstocksheetselection.SelectStockToPreview" xml:space="preserve">
     <value>حدد لوحًا لعرض معاينته.</value>

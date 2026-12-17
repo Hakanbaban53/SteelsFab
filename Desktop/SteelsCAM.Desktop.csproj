@@ -33,6 +33,9 @@
     <AvaloniaResource Include="../Assets/Branding/startup-splash.jpg" Link="Assets/startup-splash.jpg" />
     <AvaloniaResource Include="../Assets/Appearance/Controls.axaml" Link="Appearance/Controls.axaml" />
     <AvaloniaResource Include="../Assets/Icons/Product/app.ico;../Assets/Icons/Product/logo-128.png;../Assets/Icons/Interface/commoncut-strategy1.jpg;../Assets/Icons/Interface/commoncut-strategy2.jpg" Link="Assets/%(Filename)%(Extension)" />
+    <AvaloniaResource Include="$(RuntimeAssetsDir)StandardParts/**/*"
+                      Link="StandardParts/%(RecursiveDir)%(Filename)%(Extension)"
+                      Condition="$(RuntimeIdentifier.StartsWith('android-'))" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Localization/SteelsCAM.Localization.csproj" />

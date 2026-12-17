@@ -1,12 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using SteelsCAM.CadCam.Command.CommandHelper;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.DrawingDialogs;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
@@ -70,13 +69,13 @@ public class ChamferLinesCommand : BaseCommand
 		}
 	}
 
-	public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
+	public override async void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
 	{
 		if (CanExecute())
 		{
 			MousePoint = mousePoint;
 			HitList = hitList;
-			method_0(HitList, MousePoint);
+			await method_0(HitList, MousePoint);
 			CurrentCanvas.DoInvalidate();
 			ShowCommandStatus(CurrentCommandStatusExtended);
 		}
@@ -104,7 +103,7 @@ public class ChamferLinesCommand : BaseCommand
 		CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
 	}
 
-	private void method_0(List<IDrawObject> list_3, UnitPoint unitPoint_1)
+	private async Task method_0(List<IDrawObject> list_3, UnitPoint unitPoint_1)
 	{
 		if (list_3 != null && list_3.Count != 0)
 		{
@@ -123,16 +122,16 @@ public class ChamferLinesCommand : BaseCommand
 			}
 			else if (list2.Count > 1)
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("MULTIPLE_LINES_SELECTED"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+				await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("MULTIPLE_LINES_SELECTED"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
 			}
 			else
 			{
-				method_1(list2[0], unitPoint_1);
+				await method_1(list2[0], unitPoint_1);
 			}
 		}
 	}
 
-	private void method_1(LineTool lineTool_1, UnitPoint unitPoint_1)
+	private async Task method_1(LineTool lineTool_1, UnitPoint unitPoint_1)
 	{
 		if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
 		{
@@ -160,7 +159,7 @@ public class ChamferLinesCommand : BaseCommand
 		drawObject2.Id = CommandLinesParam.SecondLine.Id;
 		list.Add(drawObject2);
 		ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-		method_3();
+		await method_3();
 		if (CommandLinesParam.NewLine != null)
 		{
 			CurrentCanvas.DataModel.AddObject(CommandLinesParam.NewLine);
@@ -189,7 +188,7 @@ public class ChamferLinesCommand : BaseCommand
 		CurrentCanvas.DataModel.RemoveSelectedObjects();
 	}
 
-	private bool method_3()
+	private async Task<bool> method_3()
 	{
 		LineParameter lineParameter = CommandLinesParam.FirstLine.ShapeParam as LineParameter;
 		LineParameter lineParameter2 = CommandLinesParam.SecondLine.ShapeParam as LineParameter;
@@ -220,16 +219,11 @@ public class ChamferLinesCommand : BaseCommand
 			DistanceInputParam distanceInputParam = new DistanceInputParam();
 			distanceInputParam.Distance1 = chamfer.XDim;
 			distanceInputParam.Distance2 = chamfer.YDim;
-			DistanceInputParam object_ = distanceInputParam;
-			FrmPropertyGridDialog frmPropertyGridDialog = new FrmPropertyGridDialog(CommonEnums.PropertyGridUserControlType.Chamfer, object_);
-			if (!frmPropertyGridDialog.ShowModal())
-			{
+			if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.Chamfer, distanceInputParam))
 				return false;
-			}
-			object_ = (DistanceInputParam)frmPropertyGridDialog.GetModifiedData();
 			ChamferInputValues chamferInputValues = ChamferInputValues.DefaultSetting();
-			chamferInputValues.XDim = object_.Distance1;
-			chamferInputValues.YDim = object_.Distance2;
+			chamferInputValues.XDim = distanceInputParam.Distance1;
+			chamferInputValues.YDim = distanceInputParam.Distance2;
 			chamferInputValues_0 = chamferInputValues;
 			CurrentCanvas.ConfigurationSettings.Chamfer = chamferInputValues_0;
 			Configuration.Save(CurrentCanvas.ConfigurationSettings);
@@ -259,7 +253,7 @@ public class ChamferLinesCommand : BaseCommand
 			CommandLinesParam.NewLine = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter((!flag) ? lineParameter.EndPoint : lineParameter.StartPoint, (!flag2) ? lineParameter2.StartPoint : lineParameter2.EndPoint)) as LineTool;
 			return true;
 		}
-		Common.ShowMessage(CommonFunction.GetUIMessage("DISTANCE_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+		await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("DISTANCE_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error);
 		return false;
 	}
 }

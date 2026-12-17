@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -65,9 +65,9 @@ public class TextCommand : BaseCommand
 		textTool_0 = textTool_1;
 	}
 
-	public override void Execute()
+	public override async void Execute()
 	{
-		method_4();
+		await StartText();
 	}
 
 	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
@@ -157,11 +157,11 @@ public class TextCommand : BaseCommand
 		}
 	}
 
-	private void method_4()
+	private async Task StartText()
 	{
 		if (CurrentCanvas.DataModel.SelectedObjects.Count() == 1 && CurrentCanvas.DataModel.SelectedObjects.First() is TextTool)
 		{
-			method_7();
+			await EditSelectedText();
 			CurrentCanvas.SetCommand(new SelectCommand());
 			return;
 		}
@@ -169,7 +169,7 @@ public class TextCommand : BaseCommand
 		_ = CommandType;
 		ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
 		method_5();
-		if (!method_6(InputParam))
+		if (!await EditTextSettings(InputParam))
 		{
 			return;
 		}
@@ -219,22 +219,20 @@ public class TextCommand : BaseCommand
 		}
 	}
 
-	private bool method_6(object object_1)
+	private async Task<bool> EditTextSettings(object input)
 	{
-		FrmPropertyGridDialog frmPropertyGridDialog = new FrmPropertyGridDialog(CommonEnums.PropertyGridUserControlType.TextSettings, object_1);
-		bool value;
-		if (!(value = frmPropertyGridDialog.ShowModal()))
+		if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.TextSettings, input))
 		{
 			CurrentCanvas.SetCommand(new SelectCommand());
 			ShowCommandStatus(CommandEnums.CommandStatusExtended.Select);
-			return value;
+			return false;
 		}
-		InputParam = frmPropertyGridDialog.GetModifiedData();
+		InputParam = input;
 		method_9(InputParam);
-		return value;
+		return true;
 	}
 
-	private void method_7()
+	private async Task EditSelectedText()
 	{
 		TextTool textTool = CurrentCanvas.DataModel.SelectedObjects.First() as TextTool;
 		IShapeParameter oldShapeParam = textTool.TextParam.CloneParameter();
@@ -247,7 +245,7 @@ public class TextCommand : BaseCommand
 		textToolInputData.Text = textTool.TextParam.Text;
 		textToolInputData.SkewAngle = textTool.TextParam.ObliqueAngle;
 		ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-		if (!method_6(textToolInputData))
+		if (!await EditTextSettings(textToolInputData))
 		{
 			return;
 		}

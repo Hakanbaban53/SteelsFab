@@ -1,13 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Collections.Specialized;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
@@ -32,10 +30,8 @@ using SteelsCAM.Data;
 
 namespace SteelsCAM.Desktop;
 
-public partial class AddPart : Window
+public partial class AddPart : UserControl
 {
-	private bool bool_0 = true;
-
 	private bool bool_1;
 
 	private int int_0;
@@ -44,21 +40,25 @@ public partial class AddPart : Window
 
 	private List<NestingShapeGroup> list_0 = new List<NestingShapeGroup>();
 
-	private Stopwatch stopwatch_0 = new Stopwatch();
-
 	private AddPartDataGrid contextPart;
 
 	private bool viewDisposed;
+	private bool finishRequested;
+	private TaskCompletionSource operation;
+	private string correctedFile;
 
-	private bool bool_2 = true;
+	internal event Action Finished;
+	internal string Title => (string)Resources["AddCAMShapes"];
+	internal bool CanDismiss => operation == null;
+	internal Func<Task<List<string>>> PickPartFiles { get; set; }
+	internal Func<StandardPartGallery, Task> PresentGallery { get; set; }
+	internal Func<CamShapeError, Task> PresentShapeError { get; set; }
+	internal Func<string, string, MessageBoxButtons, MessageBoxIcon, Task<MessageBoxResult>> PresentMessage { get; set; }
+	private Window OwnerWindow => TopLevel.GetTopLevel(this) as Window;
+
+	private bool keepResults;
 
 	private readonly string string_2;
-	private bool bool_3;
-
-	private bool bool_4;
-
-	private bool bool_5;
-
 	public bool IsEditShape;
 
 	public List<CAMShapeTool> LstCAMShapes = new List<CAMShapeTool>();
@@ -81,8 +81,8 @@ public partial class AddPart : Window
 	[CompilerGenerated]
 	private bool bool_8;
 
-	[CompilerGenerated]
-	private UcOptionDialog ucOptionDialog_0;
+	internal Configuration JobSettings { get; init; }
+	internal StockSheetInfo JobStock { get; init; }
 
 	public List<NestingShapeGroup> lstNestingShapeGroup => list_0;
 
@@ -105,7 +105,7 @@ public partial class AddPart : Window
 		[CompilerGenerated]
 		get
 		{
-			return configuration_0;
+			return JobSettings ?? configuration_0;
 		}
 		[CompilerGenerated]
 		set
@@ -142,25 +142,11 @@ public partial class AddPart : Window
 
 	public List<AddPartDataGrid> SelectedShapes => observableCollection_0.OrderByDescending((AddPartDataGrid addPartDataGrid_0) => addPartDataGrid_0.Width * addPartDataGrid_0.Height).ToList();
 
-	public UcOptionDialog OptionDialog
-	{
-		[CompilerGenerated]
-		get
-		{
-			return ucOptionDialog_0;
-		}
-		[CompilerGenerated]
-		set
-		{
-			ucOptionDialog_0 = value;
-		}
-	}
-
 	public AddPart()
 	{
 		InitializeComponent();
 		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-		DialogHelper.ApplyDialogResources(this, "addpart");
+		DialogHelper.ApplyLocalizedResources(this, "addpart");
 		dgvShapeDetails.ItemsSource = observableCollection_0;
 		var headers = new[] { "ShapeName", "Quantity", "Length", "Width", "Note", "Note1" };
 		for (int i = 0; i < headers.Length; i++)
@@ -169,7 +155,8 @@ public partial class AddPart : Window
 		AddHandler(KeyDownEvent, OnPartWindowKeyDown, RoutingStrategies.Tunnel);
 		dgvShapeDetails.AddHandler(KeyDownEvent, dgvShapeDetails_PreviewKeyDown, RoutingStrategies.Tunnel);
 		dgvShapeDetails.AddHandler(PointerPressedEvent, dgvShapeDetails_PreviewMouseRightButtonDown, RoutingStrategies.Tunnel);
-		wPFExplorerTree1.CancelRequested += Close;
+		dgvShapeDetails.AddHandler(TappedEvent, EditTouchQuantity, handledEventsToo: true);
+		wPFExplorerTree1.CancelRequested += Cancel;
 		wPFExplorerTree1.SelectedItemChanged += method_4;
 		wPFExplorerTree1.FileExplorer.OnFileDoubleClick += method_5;
 		wPFExplorerTree1.FileExplorer.OnMultipleFilesSelected += method_6;
@@ -204,10 +191,122 @@ public partial class AddPart : Window
 		}
 	}
 
-	public void AddCorrectedDxfFile(string string_3)
+	public void AddCorrectedDxfFile(string path)
 	{
 		IsEditShape = false;
-		method_27(string_3);
+		correctedFile = path;
+	}
+
+	internal async Task ShowInWindow(Window owner)
+	{
+		StartPresentation();
+		var window = new AddPartWindow(this);
+		Finished += window.Close;
+		try
+		{
+			DialogHelper.FitToWorkingArea(owner, window);
+			await window.ShowDialog(owner);
+		}
+		finally
+		{
+			Finished -= window.Close;
+			window.Content = null;
+			await EndPresentation();
+		}
+	}
+
+	internal void StartPresentation()
+	{
+		FormClosed = false;
+		finishRequested = false;
+		NestingType = CommonEnums.NestingAlgorithm.Cancel;
+		if (JobSettings != null)
+			txtPartTolerance.Text = JobSettings.ToleranceValue.ToString();
+	}
+
+	internal async Task EndPresentation()
+	{
+		FormClosed = true;
+		if (operation != null)
+			await operation.Task;
+		if (IsEditShape)
+			return;
+		if (keepResults)
+			method_62();
+		else
+			DisposeOnUIThread();
+	}
+
+	internal void UseTouchLayout()
+	{
+		Classes.Set("touch", true);
+		wPFExplorerTree1.IsVisible = false;
+		btnAddShapes.IsVisible = false;
+		partWorkspace.RowDefinitions[0].Height = new GridLength(0);
+	}
+
+	private void Finish()
+	{
+		if (finishRequested || FormClosed)
+			return;
+		finishRequested = true;
+		if (CanDismiss)
+			Finished?.Invoke();
+	}
+
+	private void Cancel()
+	{
+		if (!CanDismiss)
+			return;
+		NestingType = CommonEnums.NestingAlgorithm.Cancel;
+		Finish();
+	}
+
+	private async Task RunOperation(Func<Task> action)
+	{
+		if (!CanDismiss || FormClosed)
+			return;
+		var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		var focus = TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement();
+		operation = completion;
+		method_14();
+		try
+		{
+			await action();
+		}
+		catch (Exception error)
+		{
+			ExceptionHelper.LogError(error);
+			if (!FormClosed)
+				await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), Title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
+		}
+		finally
+		{
+			operation = null;
+			if (!FormClosed)
+			{
+				SetBusy(false);
+				if (finishRequested)
+					Finished?.Invoke();
+				else
+					focus?.Focus();
+			}
+			completion.SetResult();
+		}
+	}
+
+	private async Task<MessageBoxResult> ShowMessage(string message, string title, MessageBoxButtons buttons, MessageBoxIcon icon)
+	{
+		if (FormClosed)
+			return MessageBoxResult.Cancel;
+		if (PresentMessage != null)
+			return await PresentMessage(message, title, buttons, icon);
+		if (OwnerWindow is not { } owner)
+			return MessageBoxResult.Cancel;
+		var dialog = new FrmMessageBoxExtended(message, title, buttons, icon);
+		DialogHelper.FitToWorkingArea(owner, dialog);
+		await dialog.ShowDialog(owner);
+		return dialog.Outcome;
 	}
 
 	public void ChangeSelectedDirectory(string string_3)
@@ -230,191 +329,75 @@ public partial class AddPart : Window
 		}
 	}
 
-	private void method_1(object sender, NotifyCollectionChangedEventArgs e)
+	private Task<bool> PrepareNesting(bool automatic)
 	{
-		AddPartDataGrid addPartDataGrid_0 = null;
-		double double_0 = (OptionDialog == null) ? CurrentConfiguration.DistanceBetweenShapes : OptionDialog.DistanceBwShapes;
-		double num = (OptionDialog == null) ? CurrentConfiguration.CuttingOffset : OptionDialog.CuttingOffset;
-		double num2 = (OptionDialog == null) ? CurrentConfiguration.SheetTopMargin : OptionDialog.SheetTopMargin;
-		double num3 = (OptionDialog == null) ? CurrentConfiguration.SheetBottomMargin : OptionDialog.SheetBottomMargin;
-		double num4 = (OptionDialog == null) ? CurrentConfiguration.SheetLeftMargin : OptionDialog.SheetLeftMargin;
-		double num5 = (OptionDialog == null) ? CurrentConfiguration.SheetRightMargin : OptionDialog.SheetRightMargin;
-		double double_1 = (OptionDialog == null) ? (CurrentConfiguration.SheetHeight - num2 - num3 - num) : (OptionDialog.SheetHeight - num2 - num3 - num);
-		double double_2 = (OptionDialog == null) ? (CurrentConfiguration.SheetWidth - num4 - num5 - num) : (OptionDialog.SheetWidth - num4 - num5 - num);
-		Task.Factory.StartNew(() =>
+		var settings = CurrentConfiguration;
+		double double_0 = settings.DistanceBetweenShapes;
+		double double_1 = settings.CuttingOffset;
+		double double_2 = settings.SheetHeight - settings.SheetTopMargin - settings.SheetBottomMargin - double_1;
+		double double_3 = settings.SheetWidth - settings.SheetLeftMargin - settings.SheetRightMargin - double_1;
+		var parts = observableCollection_0.ToArray();
+		return Task.Run(() =>
 		{
-			new DateTimeOffset(DateTime.Now);
-			lock (stopwatch_0)
+			list_0.Clear();
+			foreach (AddPartDataGrid item3 in parts)
 			{
-				switch (e.Action)
+				if (item3 == null)
 				{
-				case NotifyCollectionChangedAction.Add:
+					return false;
+				}
+				CAMShapeTool cAMShapeTool = item3.DrawingShapes.First() as CAMShapeTool;
+				if (cAMShapeTool.BoundingBox.Width <= CommonConstants.MMScan || !(cAMShapeTool.BoundingBox.Height > CommonConstants.MMScan))
 				{
-					addPartDataGrid_0 = e.NewItems[0] as AddPartDataGrid;
-					CAMShapeTool camshapeTool_2 = addPartDataGrid_0.DrawingShapes.First() as CAMShapeTool;
-					camshapeTool_2 = NestingHelper.GetBestRotation(camshapeTool_2, double_2, double_1);
-					camshapeTool_2.Data = addPartDataGrid_0.FilePath;
-					camshapeTool_2.Rotation = 1;
-					if (!(camshapeTool_2.BoundingBox.Width <= CommonConstants.MMScan) && !(camshapeTool_2.BoundingBox.Height <= CommonConstants.MMScan))
+					return false;
+				}
+				cAMShapeTool = NestingHelper.GetBestRotation(cAMShapeTool, double_3, double_2);
+				cAMShapeTool.Data = item3.FilePath;
+				cAMShapeTool.Rotation = 1;
+				if (item3.OffsetDrawingShapes.IsNullOrEmpty())
+				{
+					CAMShapeTool cAMShapeTool2 = new ShapeHelperExtended().OffsetCamShape(double_1 / 2.0, cAMShapeTool.Clone() as CAMShapeTool);
+					if (cAMShapeTool2 != null)
 					{
-						if (addPartDataGrid_0.OffsetDrawingShapes != null && addPartDataGrid_0.OffsetDrawingShapes.Count != 0)
-						{
-							CAMShapeTool cAMShapeTool = addPartDataGrid_0.OffsetDrawingShapes.First() as CAMShapeTool;
-							cAMShapeTool.RotateShape(camshapeTool_2.RotationAngleAdjusted, cAMShapeTool.BoundingBoxCenter);
-							cAMShapeTool.Rotation = 1;
-							cAMShapeTool.RotationAngle = 0.0;
-							cAMShapeTool.RotationAngleAdjusted = camshapeTool_2.RotationAngleAdjusted;
-							cAMShapeTool.UpdateMeasurements();
-							camshapeTool_2 = cAMShapeTool;
-						}
-						else
-						{
-							addPartDataGrid_0.OffsetDrawingShapes.Add(camshapeTool_2);
-						}
-						NestingHelper.AddRotationsToRealShapes(camshapeTool_2);
-						if (addPartDataGrid_0 != null)
-						{
-							NestingShapeGroup item = new NestingShapeGroup(camshapeTool_2, addPartDataGrid_0.Quantity, double_0, new RectangleF(0.0, 0.0, double_2, double_1));
-							list_0.Add(item);
-						}
-						else
-						{
-							NestingShapeGroup item2 = new NestingShapeGroup(camshapeTool_2, addPartDataGrid_0.Quantity);
-							list_0.Add(item2);
-						}
-					}
-					break;
-				}
-				case NotifyCollectionChangedAction.Remove:
-				{
-					addPartDataGrid_0 = e.OldItems[0] as AddPartDataGrid;
-					CAMShapeTool camshapeTool_ = addPartDataGrid_0.DrawingShapes.First() as CAMShapeTool;
-					NestingHelper.RemoveRotationsFromRealShapes(camshapeTool_);
-					list_0.RemoveAll((NestingShapeGroup nestingShapeGroup_0) => string.Equals(nestingShapeGroup_0.Shapes[0].Data.ToString(), addPartDataGrid_0.FilePath, StringComparison.InvariantCulture));
-					break;
-				}
-				}
-			}
-			Dispatcher.UIThread.Invoke(() =>
-			{
-				if (bool_3)
-				{
-					bool_3 = false;
-					btnQuickNesting_Click(btnQuickNesting, new RoutedEventArgs());
-				}
-				else if (bool_4)
-				{
-					bool_4 = false;
-					btnManualNesting_Click(btnManualNesting, new RoutedEventArgs());
-				}
-				else if (bool_5)
-				{
-					bool_5 = false;
-					btnCancel_Click(btnCancel, new RoutedEventArgs());
-				}
-			});
-		});
-		method_53();
-	}
-
-	private void method_2(bool bool_9)
-	{
-		double double_0 = (OptionDialog == null) ? CurrentConfiguration.DistanceBetweenShapes : OptionDialog.DistanceBwShapes;
-		double double_1 = (OptionDialog == null) ? CurrentConfiguration.CuttingOffset : OptionDialog.CuttingOffset;
-		double num = (OptionDialog == null) ? CurrentConfiguration.SheetTopMargin : OptionDialog.SheetTopMargin;
-		double num2 = (OptionDialog == null) ? CurrentConfiguration.SheetBottomMargin : OptionDialog.SheetBottomMargin;
-		double num3 = (OptionDialog == null) ? CurrentConfiguration.SheetLeftMargin : OptionDialog.SheetLeftMargin;
-		double num4 = (OptionDialog == null) ? CurrentConfiguration.SheetRightMargin : OptionDialog.SheetRightMargin;
-		double double_2 = (OptionDialog == null) ? (CurrentConfiguration.SheetHeight - num - num2 - double_1) : (OptionDialog.SheetHeight - num - num2 - double_1);
-		double double_3 = (OptionDialog == null) ? (CurrentConfiguration.SheetWidth - num3 - num4 - double_1) : (OptionDialog.SheetWidth - num3 - num4 - double_1);
-		Task.Factory.StartNew(() =>
-		{
-			lock (stopwatch_0)
-			{
-				foreach (AddPartDataGrid item3 in observableCollection_0)
-				{
-					if (item3 == null)
-					{
-						return;
-					}
-					CAMShapeTool cAMShapeTool = item3.DrawingShapes.First() as CAMShapeTool;
-					if (cAMShapeTool.BoundingBox.Width <= CommonConstants.MMScan || !(cAMShapeTool.BoundingBox.Height > CommonConstants.MMScan))
-					{
-						return;
-					}
-					cAMShapeTool = NestingHelper.GetBestRotation(cAMShapeTool, double_3, double_2);
-					cAMShapeTool.Data = item3.FilePath;
-					cAMShapeTool.Rotation = 1;
-					if (item3.OffsetDrawingShapes.IsNullOrEmpty())
-					{
-						CAMShapeTool cAMShapeTool2 = new ShapeHelperExtended().OffsetCamShape(double_1 / 2.0, cAMShapeTool.Clone() as CAMShapeTool);
-						if (cAMShapeTool2 != null)
-						{
-							item3.OffsetDrawingShapes.Add(cAMShapeTool2);
-						}
-						else
-						{
-							item3.OffsetDrawingShapes.Add(cAMShapeTool.Clone() as CAMShapeTool);
-						}
+						item3.OffsetDrawingShapes.Add(cAMShapeTool2);
 					}
 					else
 					{
-						CAMShapeTool cAMShapeTool3 = item3.OffsetDrawingShapes.First() as CAMShapeTool;
-						cAMShapeTool3.RotateShape(cAMShapeTool.RotationAngleAdjusted, cAMShapeTool3.BoundingBoxCenter);
-						cAMShapeTool3.Rotation = 1;
-						cAMShapeTool3.RotationAngle = 0.0;
-						cAMShapeTool3.RotationAngleAdjusted = cAMShapeTool.RotationAngleAdjusted;
-						cAMShapeTool3.UpdateMeasurements();
-						cAMShapeTool = cAMShapeTool3;
+						item3.OffsetDrawingShapes.Add(cAMShapeTool.Clone() as CAMShapeTool);
 					}
-					BevelShapeHelper.ApplyBevelForPipeMode(cAMShapeTool, _Canvas as CamCanvas);
-					NestingHelper.AddRotationsToRealShapes(cAMShapeTool);
-					if (bool_9)
-					{
-						NestingShapeGroup item = new NestingShapeGroup(cAMShapeTool, item3.Quantity, double_0, new RectangleF(0.0, 0.0, double_3, double_2));
-						list_0.Add(item);
-					}
-					else
-					{
-						NestingShapeGroup item2 = new NestingShapeGroup(new List<CAMShapeTool> { cAMShapeTool }, item3.Quantity);
-						list_0.Add(item2);
-					}
+				}
+				else
+				{
+					CAMShapeTool cAMShapeTool3 = item3.OffsetDrawingShapes.First() as CAMShapeTool;
+					cAMShapeTool3.RotateShape(cAMShapeTool.RotationAngleAdjusted, cAMShapeTool3.BoundingBoxCenter);
+					cAMShapeTool3.Rotation = 1;
+					cAMShapeTool3.RotationAngle = 0.0;
+					cAMShapeTool3.RotationAngleAdjusted = cAMShapeTool.RotationAngleAdjusted;
+					cAMShapeTool3.UpdateMeasurements();
+					cAMShapeTool = cAMShapeTool3;
+				}
+				BevelShapeHelper.ApplyBevelForPipeMode(cAMShapeTool, _Canvas as CamCanvas);
+				NestingHelper.AddRotationsToRealShapes(cAMShapeTool);
+				if (automatic)
+				{
+					NestingShapeGroup item = new NestingShapeGroup(cAMShapeTool, item3.Quantity, double_0, new RectangleF(0.0, 0.0, double_3, double_2));
+					list_0.Add(item);
+				}
+				else
+				{
+					NestingShapeGroup item2 = new NestingShapeGroup(new List<CAMShapeTool> { cAMShapeTool }, item3.Quantity);
+					list_0.Add(item2);
 				}
 			}
-			Dispatcher.UIThread.Invoke(() =>
-			{
-				if (bool_3)
-				{
-					btnQuickNesting_Click(btnQuickNesting, new RoutedEventArgs());
-				}
-				else if (bool_4)
-				{
-					btnManualNesting_Click(btnManualNesting, new RoutedEventArgs());
-				}
-				else if (bool_5)
-				{
-					bool_5 = false;
-					btnCancel_Click(btnCancel, new RoutedEventArgs());
-				}
-			});
+			return parts.Length > 0;
 		});
-	}
-
-	private void method_3(object sender, WindowClosingEventArgs e)
-	{
-		FormClosed = true;
-		if (bool_2)
-		{
-			Dispose();
-		}
-		else
-		{
-			method_62();
-		}
 	}
 
 	private void PartWindow_SizeChanged(object sender, SizeChangedEventArgs e)
 	{
+		if (Classes.Contains("touch"))
+			return;
+
 		const double splitWidth = 600;
 		const double splitHeight = 430;
 		bool narrow = e.NewSize.Width < splitWidth;
@@ -429,7 +412,7 @@ public partial class AddPart : Window
 		Grid.SetRowSpan(nestingShapesPanel, sideBySide ? 2 : 1);
 	}
 
-	private void WindowBase_ContentRendered(object sender, EventArgs e)
+	private async void AddPart_Loaded(object sender, RoutedEventArgs e)
 	{
 		try
 		{
@@ -438,7 +421,13 @@ public partial class AddPart : Window
 			{
 				wPFExplorerTree1.SetSelectionMode(SelectionMode.Multiple);
 			}
-			method_19();
+			if (correctedFile is { } path)
+			{
+				correctedFile = null;
+				await AddFiles([path]);
+			}
+			else
+				await LoadPreviousParts();
 			if (ApplicationInfo.IsPipeCAM() && IsAddPart)
 			{
 				btnQuickNesting.IsVisible = false;
@@ -459,7 +448,7 @@ public partial class AddPart : Window
 		switch (e.Key)
 		{
 		case Key.Escape:
-			Close();
+			Cancel();
 			e.Handled = true;
 			break;
 		default:
@@ -470,8 +459,11 @@ public partial class AddPart : Window
 			{
 				e.Handled = true;
 				CurrentConfiguration.ToleranceValue = txtPartTolerance.Text.ConvertToDoubleSafe();
-				Configuration.Save(CurrentConfiguration);
-				Configuration.ReadAndUpdateLastJobConfig();
+				if (JobSettings == null)
+				{
+					Configuration.Save(CurrentConfiguration);
+					Configuration.ReadAndUpdateLastJobConfig();
+				}
 				btnOpenNestFile.Focus();
 			}
 			int_0++;
@@ -492,118 +484,56 @@ public partial class AddPart : Window
 		}
 	}
 
-	private static CommonEnums.FileExtension[] SupportedPartFileTypes() =>
+	internal static CommonEnums.FileExtension[] SupportedPartFileTypes() =>
 		ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam
 			? new[] { CommonEnums.FileExtension.DXF, CommonEnums.FileExtension.PIPE }
 			: new[] { CommonEnums.FileExtension.DXF };
 
-	private void method_5()
-	{
-		if (!FormClosed)
-		{
-			method_24();
-		}
-	}
+	private async void method_5() => await AddFiles(wPFExplorerTree1.FileExplorer.SelectedFilePaths);
 
-	private void method_6()
-	{
-		if (!FormClosed)
-		{
-			method_25(wPFExplorerTree1.FileExplorer.SelectedFilePaths);
-		}
-	}
+	private async void method_6() => await AddFiles(wPFExplorerTree1.FileExplorer.SelectedFilePaths);
 
-	private void btnManualNesting_Click(object sender, RoutedEventArgs e)
+	private async void btnManualNesting_Click(object sender, RoutedEventArgs e) => await SubmitNesting(automatic: false);
+
+	private async void btnQuickNesting_Click(object sender, RoutedEventArgs e) => await SubmitNesting(automatic: true);
+
+	private void btnCancel_Click(object sender, RoutedEventArgs e) => Cancel();
+
+	private async Task SubmitNesting(bool automatic)
 	{
-		if (observableCollection_0.IsNullOrEmpty())
+		if (FormClosed || !CanDismiss || !dgvShapeDetails.CommitEdit())
+			return;
+		if (observableCollection_0.Count == 0)
 		{
-			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("ADD_FILE"), CommonFunction.GetUIMessage("ADD_FILE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+			var message = CommonFunction.GetUIMessage("ADD_FILE");
+			await ShowMessage(message, message, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			return;
 		}
-		if (!bool_4)
+
+		await RunOperation(async () =>
 		{
-			method_2(bool_9: false);
-		}
-		if (bool_4 && smethod_10(stopwatch_0, null))
-		{
-			NestingType = CommonEnums.NestingAlgorithm.ManualNesting;
-			if (!IsAddPart)
-			{
-				method_15();
-			}
-			else
-			{
-				method_17();
-			}
-			bool_2 = false;
-			Close();
-		}
-		else
-		{
-			bool_4 = true;
-			Dispatcher.UIThread.Invoke(() =>
-			{
-				method_14();
-			});
-		}
+			if (!await PrepareNesting(automatic) || FormClosed)
+				return;
+			bool added = await (automatic || !IsAddPart ? PrepareAutomaticParts() : PrepareManualParts());
+			if (!added || FormClosed)
+				return;
+			NestingType = automatic ? CommonEnums.NestingAlgorithm.QuickFitAutoNesting : CommonEnums.NestingAlgorithm.ManualNesting;
+			keepResults = true;
+			Finish();
+		});
 	}
 
-	private void btnCancel_Click(object sender, RoutedEventArgs e)
-	{
-		bool_3 = false;
-		bool_4 = false;
-		bool_5 = true;
-		NestingType = CommonEnums.NestingAlgorithm.Cancel;
-		Close();
-	}
-
-	private void btnQuickNesting_Click(object sender, RoutedEventArgs e)
-	{
-		if (!bool_3)
-		{
-			method_2(bool_9: true);
-		}
-		if (bool_3 && smethod_10(stopwatch_0, null))
-		{
-			if (observableCollection_0.Count != 0)
-			{
-				NestingType = CommonEnums.NestingAlgorithm.QuickFitAutoNesting;
-				method_15();
-				bool_2 = false;
-				Close();
-			}
-			else
-			{
-				Dispatcher.UIThread.Invoke(() =>
-				{
-					SetBusy(false);
-				});
-				DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("ADD_FILE"), CommonFunction.GetUIMessage("ADD_FILE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
-				bool_3 = false;
-			}
-			return;
-		}
-		bool_3 = true;
-		if (observableCollection_0.Count != 0)
-		{
-			Dispatcher.UIThread.Invoke(() =>
-			{
-				method_14();
-			});
-		}
-	}
-
-	private void btnAddShapesFromGallery_Click(object sender, RoutedEventArgs e)
+	private async void btnAddShapesFromGallery_Click(object sender, RoutedEventArgs e)
 	{
 		MyGallery myGallery = new MyGallery(CommonEnums.eMyGalleryMode.OpenFromCAM);
-		DialogHelper.ShowOwnedAvaloniaDialog(this, myGallery);
+		await myGallery.ShowDialog(OwnerWindow);
 		if (!myGallery.IsPerformOperation)
 		{
 			return;
 		}
 		foreach (string item in myGallery.SelectedShapesFileNames)
 		{
-			method_27(PathOfFileToEdit = item, bool_9: true);
+			await ImportFile(PathOfFileToEdit = item, multiple: true);
 			if (IsEditShape)
 			{
 				break;
@@ -611,46 +541,55 @@ public partial class AddPart : Window
 		}
 	}
 
-	private void method_9(object sender, RoutedEventArgs e)
+	private async void btnAddShapes_Click(object sender, RoutedEventArgs e) =>
+		await AddFiles(wPFExplorerTree1.FileExplorer.SelectedFilePaths);
+
+	private async void btnBrowseFiles_Click(object sender, RoutedEventArgs e)
 	{
-		if (!wPFExplorerTree1.FileExplorer.SelectedFilePaths.IsNullOrEmpty())
+		if (PickPartFiles != null)
 		{
-			method_25(wPFExplorerTree1.FileExplorer.SelectedFilePaths);
+			await RunOperation(async () => await ImportFiles(await PickPartFiles()));
+			return;
 		}
-	}
 
-	private void btnAddShapes_Click(object sender, RoutedEventArgs e)
-	{
-		method_24();
-	}
-
-	private void btnBrowseFiles_Click(object sender, RoutedEventArgs e)
-	{
 		string initialDirectory = string.IsNullOrWhiteSpace(wPFExplorerTree1.SelectedImagePath)
 			? CurrentConfiguration.OpenFileDialogFolderPath
 			: wPFExplorerTree1.SelectedImagePath;
 		var types = SupportedPartFileTypes();
 		using var dialog = new OpenFileDialogWithPreview(initialDirectory, allowMultiple: true, types);
-		if (!dialog.OpenForSelection(this) || FormClosed)
-			return;
-
+		DialogHelper.FitToWorkingArea(OwnerWindow, dialog);
+		await dialog.ShowDialog(OwnerWindow);
 		var files = dialog.SelectedFiles;
+		if (files.Count == 0 || FormClosed)
+			return;
 		if (files.Any(path => !File.Exists(path) || !FileManager.HasSupportedExtension(path, types)))
 		{
-			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("INVALID_OPERATION"), Title,
+			await ShowMessage(CommonFunction.GetUIMessage("INVALID_OPERATION"), Title,
 				MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 			return;
 		}
 		string directory = Path.GetDirectoryName(files[0]);
 		CurrentConfiguration.OpenFileDialogFolderPath = directory;
 		wPFExplorerTree1.SetSelectedFilePath(directory);
-		AddFiles(files);
+		await AddFiles(files);
 	}
 
-	private void btnAddStandardShape_Click(object sender, RoutedEventArgs e)
+	private void dgvShapeDetails_PreparingCellForEdit(object sender, DataGridPreparingCellForEditEventArgs e)
 	{
-		method_32();
+		if (Classes.Contains("touch") && e.Column == dgvShapeDetails.Columns[2] && e.EditingElement is TextBox field)
+			Dispatcher.UIThread.Post(() => field.Focus(), DispatcherPriority.Input);
 	}
+
+	private void EditTouchQuantity(object sender, TappedEventArgs e)
+	{
+		if (Classes.Contains("touch") && e.Source is Visual source &&
+			source.FindAncestorOfType<DataGridCell>(includeSelf: true) != null &&
+			source.FindAncestorOfType<TextBox>(includeSelf: true) == null &&
+			dgvShapeDetails.CurrentColumn == dgvShapeDetails.Columns[2] && dgvShapeDetails.SelectedItem != null)
+			e.Handled = dgvShapeDetails.BeginEdit();
+	}
+
+	private async void btnAddStandardShape_Click(object sender, RoutedEventArgs e) => await AddStandardShape();
 
 	private void cmiSetQtyAllParts_Click(object sender, RoutedEventArgs e)
 	{
@@ -746,7 +685,7 @@ public partial class AddPart : Window
 		busyTitle.Text = string_2;
 	}
 
-	private void method_15()
+	private async Task<bool> PrepareAutomaticParts()
 	{
 		try
 		{
@@ -786,8 +725,8 @@ public partial class AddPart : Window
 						int_0++;
 						continue;
 					}
-					DialogHelper.ShowMessage(this, "FILE_NOT_FOUND", "SELECT_SHAPE", MessageBoxButtons.Ok, MessageBoxIcon.Error);
-					return;
+					await ShowMessage(CommonFunction.GetUIMessage("FILE_NOT_FOUND"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+					return false;
 				}
 				IOrderedEnumerable<CAMShapeTool> orderedEnumerable = list.OrderByDescending((CAMShapeTool camshapeTool_0) => camshapeTool_0.BoundingArea);
 				LstCAMShapes.Clear();
@@ -802,24 +741,27 @@ public partial class AddPart : Window
 						LstCAMShapes.Add(cAMShapeTool3);
 					}
 				}
-				CurrentConfiguration.LastNestingShapes = list2;
+				var settings = CurrentConfiguration;
+				settings.LastNestingShapes = list2;
 				if (!string.IsNullOrEmpty(wPFExplorerTree1.FileExplorer.SelectedFilePath))
+					settings.OpenFileDialogFolderPath = Path.GetDirectoryName(wPFExplorerTree1.FileExplorer.SelectedFilePath);
+				if (JobSettings == null)
 				{
-					CurrentConfiguration.OpenFileDialogFolderPath = Path.GetDirectoryName(wPFExplorerTree1.FileExplorer.SelectedFilePath);
+					Configuration.Save(settings);
+					Configuration.ReadAndUpdateLastJobConfig();
 				}
-				Configuration.Save(CurrentConfiguration);
-				Configuration.ReadAndUpdateLastJobConfig();
-				return;
+				return true;
 			}
-			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 		catch (Exception)
 		{
-			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
+		return false;
 	}
 
-	private void method_17()
+	private async Task<bool> PrepareManualParts()
 	{
 		try
 		{
@@ -869,8 +811,8 @@ public partial class AddPart : Window
 						num++;
 						continue;
 					}
-					DialogHelper.ShowMessage(this, "FILE_NOT_FOUND", "SELECT_SHAPE", MessageBoxButtons.Ok, MessageBoxIcon.Error);
-					return;
+					await ShowMessage(CommonFunction.GetUIMessage("FILE_NOT_FOUND"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+					return false;
 				}
 				IOrderedEnumerable<CAMShapeTool> orderedEnumerable = list.OrderByDescending((CAMShapeTool camshapeTool_0) => camshapeTool_0.CurrentLocation, new RectangleAreaComparer());
 				LstCAMShapes.Clear();
@@ -884,44 +826,47 @@ public partial class AddPart : Window
 						LstCAMShapes.Add(cAMShapeTool2);
 					}
 				}
-				CurrentConfiguration.LastNestingShapes = list2;
+				var settings = CurrentConfiguration;
+				settings.LastNestingShapes = list2;
 				if (!string.IsNullOrEmpty(wPFExplorerTree1.FileExplorer.SelectedFilePath))
+					settings.OpenFileDialogFolderPath = Path.GetDirectoryName(wPFExplorerTree1.FileExplorer.SelectedFilePath);
+				if (JobSettings == null)
 				{
-					CurrentConfiguration.OpenFileDialogFolderPath = Path.GetDirectoryName(wPFExplorerTree1.FileExplorer.SelectedFilePath);
+					Configuration.Save(settings);
+					Configuration.ReadAndUpdateLastJobConfig();
 				}
-				Configuration.Save(CurrentConfiguration);
-				Configuration.ReadAndUpdateLastJobConfig();
-				return;
+				return true;
 			}
-			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 		catch (Exception)
 		{
-			DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
+		return false;
 	}
 
-	private void method_19()
+	private async Task LoadPreviousParts()
 	{
-		List<NestingShape> list_ = CurrentConfiguration.LastNestingShapes;
+		List<NestingShape> list_ = CurrentConfiguration.LastNestingShapes?.ToList();
 		btnOpenNestFile.IsVisible = false;
-		wPFExplorerTree1.SetSelectedFilePath(Configuration.GetConfiguration().OpenFileDialogFolderPath);
+		wPFExplorerTree1.SetSelectedFilePath(CurrentConfiguration.OpenFileDialogFolderPath);
 		if (IsAddPart)
 		{
 			return;
 		}
 		btnOpenNestFile.IsVisible = true;
-		if (smethod_9(list_) && !bool_5)
+		if (smethod_9(list_))
 		{
 			method_51(list_);
-			if (DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("LoadPrevioiusNestingShapes"), CommonFunction.GetUIMessage("Loading"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == MessageBoxResult.Yes)
+			if (await ShowMessage(CommonFunction.GetUIMessage("LoadPrevioiusNestingShapes"), CommonFunction.GetUIMessage("Loading"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == MessageBoxResult.Yes)
 			{
 				smethod_3(ref list_);
-				method_33(list_);
+				await RunOperation(() => RestoreParts(list_));
 			}
 			else
 			{
-				wPFExplorerTree1.SetSelectedFilePath(Configuration.GetConfiguration().OpenFileDialogFolderPath);
+				wPFExplorerTree1.SetSelectedFilePath(CurrentConfiguration.OpenFileDialogFolderPath);
 			}
 		}
 	}
@@ -1138,172 +1083,56 @@ public partial class AddPart : Window
 		return camshapeTool_0;
 	}
 
-	private void method_24() => AddFiles(wPFExplorerTree1.FileExplorer.SelectedFilePaths);
+	private Task AddFiles(List<string> paths) => paths.IsNullOrEmpty() ? Task.CompletedTask : RunOperation(() => ImportFiles(paths));
 
-	private void AddFiles(List<string> selectedFilePaths)
+	private async Task ImportFiles(List<string> paths)
 	{
-		if (selectedFilePaths.IsNullOrEmpty())
+		bool multiple = paths.Count > 1;
+		foreach (var path in paths)
 		{
+			await ImportFile(path, multiple);
+			if (IsEditShape || FormClosed)
+				break;
+		}
+		if (!FormClosed)
+			method_53();
+	}
+
+	private async Task ImportFile(string path, bool multiple = false)
+	{
+		if (FormClosed)
+			return;
+		if (observableCollection_0.Any(part => part.FilePath.Equals(path, StringComparison.InvariantCultureIgnoreCase)))
+		{
+			if (!multiple)
+				await ShowMessage(CommonFunction.GetUIMessage("File_Already_Added"), Title, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			return;
 		}
-		if (selectedFilePaths.Count > 1)
+
+		var preview = !multiple ? wPFExplorerTree1.GetDrawingObjects(path) : null;
+		(CAMShapeTool Shape, List<IDrawObject> Objects) Read()
 		{
-			method_25(selectedFilePaths);
-			return;
-		}
-		string string_0 = selectedFilePaths[0];
-		bool flag = method_35(string_0);
-		List<IDrawObject> list_0 = wPFExplorerTree1.GetDrawingObjects(string_0);
-		if (list_0.IsNullOrEmpty())
-		{
-			if (flag)
+			if (preview.IsNullOrEmpty())
 			{
-				Dispatcher.UIThread.Invoke(() =>
-				{
-					method_14();
-				});
-				Task.Factory.StartNew(() =>
-				{
-					method_27(string_0);
-					if (!FormClosed)
-					{
-						Dispatcher.UIThread.Invoke(() =>
-						{
-							if (busyIndicator.IsVisible)
-							{
-								SetBusy(false);
-							}
-						});
-					}
-				});
+				var shape = method_55(path, out var objects, bool_9: true);
+				return (shape, objects);
 			}
-			else
-			{
-				method_27(string_0);
-				if (!IsEditShape)
-				{
-				}
-			}
+			var options = new CAMShapeToolOptions();
+			var fromPreview = method_57(path, preview, out var processed, bool_9: true, options);
+			return (options.IsSelfIntersectionFound ? null : fromPreview, processed);
 		}
-		else if (flag)
-		{
-			Dispatcher.UIThread.Invoke(() =>
-			{
-				method_14();
-			});
-			Task.Factory.StartNew(() =>
-			{
-				method_28(string_0, list_0);
-				if (!FormClosed)
-				{
-					Dispatcher.UIThread.Invoke(() =>
-					{
-						if (!FormClosed && busyIndicator.IsVisible)
-						{
-							SetBusy(false);
-						}
-					});
-				}
-			}).ContinueWith((Task task_0) =>
-			{
-				Dispatcher.UIThread.Invoke(() =>
-				{
-					method_53();
-				});
-			});
-		}
-		else
-		{
-			method_28(string_0, list_0);
-		}
+		var (shape, objects) = method_35(path) ? await Task.Run(Read) : Read();
+		if (!FormClosed)
+			await ValidatePart(path, objects, shape);
 	}
 
-	private void method_25(List<string> list_2)
-	{
-		bool_0 = true;
-		bool flag = false;
-		foreach (string item in list_2)
-		{
-			if (method_35(item))
-			{
-				flag = true;
-				break;
-			}
-		}
-		if (flag)
-		{
-			Dispatcher.UIThread.Invoke(() =>
-			{
-				method_14();
-			});
-			Task.Factory.StartNew(() =>
-			{
-				method_26(list_2, bool_9: true);
-				if (!FormClosed)
-				{
-					Dispatcher.UIThread.Invoke(() =>
-					{
-						if (busyIndicator.IsVisible)
-						{
-							SetBusy(false);
-						}
-					});
-				}
-			});
-		}
-		else
-		{
-			method_26(list_2, bool_9: true);
-		}
-	}
-
-	private void method_26(List<string> list_2, bool bool_9)
-	{
-		foreach (string item in list_2)
-		{
-			method_27(item, bool_9);
-			if (IsEditShape)
-			{
-				break;
-			}
-		}
-	}
-
-	private void method_27(string string_3, bool bool_9 = false)
-	{
-		if (!FormClosed && !method_36(string_3, bool_9))
-		{
-			CAMShapeTool camshapeTool_ = method_55(string_3, out var list_, bool_9: true);
-			if (!FormClosed)
-			{
-				method_29(string_3, list_, camshapeTool_);
-			}
-		}
-	}
-
-	private void method_28(string string_3, List<IDrawObject> list_2, bool bool_9 = false)
-	{
-		if (!FormClosed && !method_36(string_3, bool_9))
-		{
-			CAMShapeToolOptions cAMShapeToolOptions = new CAMShapeToolOptions();
-			CAMShapeTool camshapeTool_ = method_57(string_3, list_2, out var list_3, bool_9: true, cAMShapeToolOptions);
-			if (cAMShapeToolOptions.IsSelfIntersectionFound)
-			{
-				camshapeTool_ = null;
-			}
-			if (!FormClosed)
-			{
-				method_29(string_3, list_3, camshapeTool_);
-			}
-		}
-	}
-
-	private void method_29(string string_3, List<IDrawObject> list_2, CAMShapeTool camshapeTool_0)
+	private async Task ValidatePart(string string_3, List<IDrawObject> list_2, CAMShapeTool camshapeTool_0)
 	{
 		try
 		{
 			if (list_2.IsNullOrEmpty())
 			{
+				await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), Title, MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 				return;
 			}
 			PathOfFileToEdit = string_3;
@@ -1311,17 +1140,13 @@ public partial class AddPart : Window
 			{
 				if (!(camshapeTool_0.BoundingBox.Width < CommonConstants.MMScan) && camshapeTool_0.BoundingBox.Height >= CommonConstants.MMScan)
 				{
-					if (method_41(camshapeTool_0) || method_49(camshapeTool_0.Data.ToString()))
+					if (method_41(camshapeTool_0) || await ConfirmShortGeometry(camshapeTool_0.Data.ToString()))
 					{
-						method_30(camshapeTool_0);
+						await AddShape(camshapeTool_0);
 					}
 					return;
 				}
-				method_50();
-				if (IsEditShape)
-				{
-					DxfToEditInCad = string_3;
-				}
+				await AskToEditShortGeometry(string_3);
 				return;
 			}
 			if (camshapeTool_0 != null)
@@ -1340,21 +1165,17 @@ public partial class AddPart : Window
 					}
 					if (list2.IsNullOrEmpty())
 					{
-						method_50();
-						if (IsEditShape)
-						{
-							DxfToEditInCad = string_3;
-						}
+						await AskToEditShortGeometry(string_3);
 					}
-					else if (list2.Any(method_41) || method_49(list.First().Data.ToString()))
+					else if (list2.Any(method_41) || await ConfirmShortGeometry(list.First().Data.ToString()))
 					{
-						list.ForEach(method_30);
+						foreach (var shape in list)
+							await AddShape(shape);
 					}
 					return;
 				}
 			}
-			method_61();
-			DxfToEditInCad = string_3;
+			await ShowShapeError(string_3);
 		}
 		catch (Exception)
 		{
@@ -1365,100 +1186,58 @@ public partial class AddPart : Window
 		}
 	}
 
-	private void method_30(CAMShapeTool camshapeTool_0)
+	private async Task AddShape(CAMShapeTool shape)
 	{
-		if (!FormClosed && method_37(camshapeTool_0, out var camshapeTool_1))
-		{
-			method_38(camshapeTool_0, camshapeTool_1, 1, null);
-		}
+		if (FormClosed)
+			return;
+		var offset = await OffsetPart(shape);
+		if (offset != null && !FormClosed)
+			method_38(shape, offset, 1, null);
 	}
 
-	private void method_32()
+	private async Task AddStandardShape()
 	{
+		StandardPartGallery gallery = null;
 		try
 		{
-			StandardPartGallery standardPartGallery = new StandardPartGallery(StandardPartWindowMode.CAM);
-			standardPartGallery.CurrentCanvas = _Canvas;
-			DialogHelper.ShowOwnedAvaloniaDialog(this, standardPartGallery);
-			Activate();
-			standardPartGallery._lstAddedShapes.ToList().ForEach(observableCollection_0.Add);
-			standardPartGallery.DisposeResources();
+			gallery = new StandardPartGallery(StandardPartWindowMode.CAM) { CurrentCanvas = _Canvas };
+			if (PresentGallery != null)
+				await PresentGallery(gallery);
+			else
+				await gallery.ShowInWindow(OwnerWindow);
+			if (FormClosed)
+				return;
+
+			OwnerWindow?.Activate();
+			foreach (var part in gallery.AddedParts)
+				observableCollection_0.Add(part);
 			method_53();
 		}
 		catch (Exception exception_)
 		{
 			ExceptionHelper.LogError(exception_);
 		}
-	}
-
-	private void method_33(List<NestingShape> list_2)
-	{
-		bool flag = false;
-		for (int i = 0; i < list_2.Count; i++)
+		finally
 		{
-			string shapeFilePath = list_2[i].ShapeFilePath;
-			if (!File.Exists(shapeFilePath))
-			{
-				list_2.RemoveAt(i);
-				i--;
-			}
-			else if (flag = method_35(shapeFilePath))
-			{
-				break;
-			}
-		}
-		if (flag)
-		{
-			Dispatcher.UIThread.Invoke(() =>
-			{
-				method_14();
-			});
-			Task.Factory.StartNew(() =>
-			{
-				foreach (NestingShape item in list_2)
-				{
-					method_34(item.ShapeFilePath, item.Quantity, item.Notes);
-				}
-				if (!FormClosed)
-				{
-					Dispatcher.UIThread.Invoke(() =>
-					{
-						if (busyIndicator.IsVisible)
-						{
-							SetBusy(false);
-						}
-					});
-				}
-			});
-			return;
-		}
-		foreach (NestingShape item2 in list_2)
-		{
-			method_34(item2.ShapeFilePath, item2.Quantity, item2.Notes);
+			gallery?.DisposeResources();
 		}
 	}
 
-	private void method_34(string string_3, int int_3, ExtraInfo extraInfo_0)
+	private async Task RestoreParts(List<NestingShape> parts)
 	{
-		if (FormClosed)
+		foreach (var part in parts.ToArray())
 		{
-			return;
-		}
-		try
-		{
-			CAMShapeTool cAMShapeTool = method_56(string_3, out var _);
-			if (!FormClosed && cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
+			if (FormClosed)
+				return;
+			if (!File.Exists(part.ShapeFilePath))
 			{
-				CAMShapeTool camshapeTool_ = null;
-				if (method_37(cAMShapeTool, out camshapeTool_))
-				{
-					method_38(cAMShapeTool, camshapeTool_, int_3, extraInfo_0);
-				}
+				parts.Remove(part);
+				continue;
 			}
-		}
-		catch (Exception exception_)
-		{
-			ExceptionHelper.LogError(exception_);
+			CAMShapeTool Read() => method_56(part.ShapeFilePath, out _);
+			var shape = method_35(part.ShapeFilePath) ? await Task.Run(Read) : Read();
+			if (!FormClosed && shape?.CAMShapeParam.ClosedShapeOuterLayer != null && await OffsetPart(shape) is { } offset && !FormClosed)
+				method_38(shape, offset, part.Quantity, part.Notes);
 		}
 	}
 
@@ -1468,47 +1247,12 @@ public partial class AddPart : Window
 		return fileInfo.Length > 203776L;
 	}
 
-	private bool method_36(string string_3, bool bool_9)
+	private async Task<CAMShapeTool> OffsetPart(CAMShapeTool shape)
 	{
-		try
-		{
-			if (observableCollection_0.ToList().Any((AddPartDataGrid addPartDataGrid_0) => addPartDataGrid_0.FilePath.Equals(string_3, StringComparison.InvariantCultureIgnoreCase)))
-			{
-				if (!bool_9)
-				{
-					Dispatcher.UIThread.Invoke(() =>
-					{
-						DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("File_Already_Added"), "", MessageBoxButtons.Ok, MessageBoxIcon.Information);
-					});
-				}
-				return true;
-			}
-			return false;
-		}
-		catch (Exception exception_)
-		{
-			ExceptionHelper.LogError(exception_);
-			return false;
-		}
-	}
-
-	private bool method_37(CAMShapeTool camshapeTool_0, out CAMShapeTool camshapeTool_1)
-	{
-		double double_0 = 0.0;
-		Dispatcher.UIThread.Invoke(() =>
-		{
-			double_0 = method_39();
-		});
-		camshapeTool_1 = new ShapeHelperExtended().OffsetCamShape(double_0, camshapeTool_0.Clone() as CAMShapeTool);
-		if (camshapeTool_1 == null)
-		{
-			RunOnUIThread(() =>
-			{
-				DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("Offset_Failure_Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-			});
-			return false;
-		}
-		return true;
+		var offset = new ShapeHelperExtended().OffsetCamShape(method_39(), (CAMShapeTool)shape.Clone());
+		if (offset == null)
+			await ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("Offset_Failure_Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+		return offset;
 	}
 
 	private void method_38(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, int int_3, ExtraInfo extraInfo_0)
@@ -1542,20 +1286,14 @@ public partial class AddPart : Window
 			camshapeTool_0.DrawingFillColor = addPartDataGrid_0.DrawingFillColor;
 			camshapeTool_1.DrawingFillColor = addPartDataGrid_0.DrawingFillColor;
 			method_13(addPartDataGrid_0);
-			RunOnUIThread(() =>
-			{
-				observableCollection_0.Add(addPartDataGrid_0);
-			});
-			RunOnUIThread(() =>
-			{
-				method_53();
-			});
+			observableCollection_0.Add(addPartDataGrid_0);
+			method_53();
 		}
 	}
 
 	private double method_39()
 	{
-		return ((OptionDialog == null) ? CurrentConfiguration.CuttingOffset : OptionDialog.CuttingOffset) / 2.0;
+		return CurrentConfiguration.CuttingOffset / 2.0;
 	}
 
 	private string method_40(string string_3)
@@ -1677,47 +1415,36 @@ public partial class AddPart : Window
 		return false;
 	}
 
-	private bool method_49(string string_3)
+	private async Task<bool> ConfirmShortGeometry(string path)
 	{
-		bool bool_0 = false;
-		Dispatcher.UIThread.Invoke(() =>
-		{
-			switch (DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning))
-			{
-			default:
-				bool_0 = false;
-				break;
-			case MessageBoxResult.Yes:
-				DxfToEditInCad = string_3;
-				IsEditShape = true;
-				Hide();
-				break;
-			case MessageBoxResult.No:
-				bool_0 = true;
-				break;
-			}
-		});
-		return bool_0;
+		var answer = await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE"),
+			CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+		if (answer == MessageBoxResult.Yes)
+			EditPartInCad(path);
+		return answer == MessageBoxResult.No;
 	}
 
-	private void method_50()
+	private async Task AskToEditShortGeometry(string path)
 	{
-		try
+		if (await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"),
+			MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == MessageBoxResult.Yes)
+			EditPartInCad(path);
+	}
+
+	private void EditPartInCad(string path)
+	{
+		if (PickPartFiles != null)
 		{
-			RunOnUIThread(() =>
-			{
-				MessageBoxResult dialogResult = DialogHelper.ShowMessage(this, CommonFunction.GetUIMessage("CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-				if (dialogResult == MessageBoxResult.Yes)
-				{
-					IsEditShape = true;
-					Hide();
-				}
-			});
+			string directory = Path.Combine(ApplicationPaths.ProfileRoot, "ImportedParts", "Corrections", Guid.NewGuid().ToString("N"));
+			Directory.CreateDirectory(directory);
+			string copy = Path.Combine(directory, Path.GetFileName(path));
+			File.Copy(path, copy);
+			PathOfFileToEdit = path = copy;
 		}
-		catch (Exception exception_)
-		{
-			ExceptionHelper.LogError(exception_);
-		}
+		DxfToEditInCad = path;
+		IsEditShape = true;
+		NestingType = CommonEnums.NestingAlgorithm.IsEditShape;
+		Finish();
 	}
 
 	private void method_51(List<NestingShape> list_2)
@@ -1931,41 +1658,24 @@ public partial class AddPart : Window
 		return list_2;
 	}
 
-	private void method_61()
+	private async Task ShowShapeError(string path)
 	{
-		RunOnUIThread(() =>
+		if (FormClosed)
+			return;
+		var content = new CamShapeError();
+		if (PresentShapeError != null)
+			await PresentShapeError(content);
+		else if (OwnerWindow is { } owner)
 		{
-			if (FormClosed)
-			{
-				return;
-			}
-			try
-			{
-				FrmCAMShapeErrorDialog frmCAMShapeErrorDialog = new FrmCAMShapeErrorDialog();
-				DialogHelper.ShowOwnedAvaloniaDialog(this, frmCAMShapeErrorDialog);
-				if (frmCAMShapeErrorDialog.IsOkClicked)
-				{
-					IsEditShape = true;
-					NestingType = CommonEnums.NestingAlgorithm.IsEditShape;
-					Hide();
-				}
-			}
-			catch (Exception exception_)
-			{
-				ExceptionHelper.LogError(exception_);
-			}
-		});
+			var dialog = new FrmCAMShapeErrorDialog(content);
+			DialogHelper.FitToWorkingArea(owner, dialog);
+			await dialog.ShowDialog(owner);
+		}
+		if (content.EditInCad)
+			EditPartInCad(path);
 	}
 
 	private static void smethod_6(Control control) => control?.Focus();
-
-	private static void RunOnUIThread(Action action)
-	{
-		if (Dispatcher.UIThread.CheckAccess())
-			action();
-		else
-			Dispatcher.UIThread.Post(action);
-	}
 
 	private void SetBusy(bool busy)
 	{
@@ -1982,17 +1692,6 @@ public partial class AddPart : Window
 		return false;
 	}
 
-	private static bool smethod_10(object object_0, Action action_0)
-	{
-		if (Monitor.TryEnter(object_0))
-		{
-			action_0?.Invoke();
-			Monitor.Exit(object_0);
-			return true;
-		}
-		return false;
-	}
-
 	private void method_62()
 	{
 		if (IsEditShape || viewDisposed)
@@ -2000,8 +1699,7 @@ public partial class AddPart : Window
 
 		viewDisposed = true;
 		_Canvas = null;
-		OptionDialog = null;
-		wPFExplorerTree1.CancelRequested -= Close;
+		wPFExplorerTree1.CancelRequested -= Cancel;
 		wPFExplorerTree1.FileExplorer.OnFileDoubleClick -= method_5;
 		wPFExplorerTree1.FileExplorer.OnMultipleFilesSelected -= method_6;
 		wPFExplorerTree1.SelectedItemChanged -= method_4;
@@ -2037,10 +1735,7 @@ public partial class AddPart : Window
 
 	private void btnOpenNestFile_Click(object sender, RoutedEventArgs e)
 	{
-		bool_3 = false;
-		bool_4 = false;
-		bool_5 = false;
 		NestingType = CommonEnums.NestingAlgorithm.OpenNestFile;
-		Close();
+		Finish();
 	}
 }

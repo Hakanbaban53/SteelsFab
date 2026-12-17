@@ -1,0 +1,32 @@
+<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.LeadSpacingWarning"
+             xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <UserControl.Styles>
+    <Style Selector="Canvas#sheetMarginCanvas > TextBlock">
+      <Setter Property="Foreground" Value="Black" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="*,Auto" Margin="10" KeyboardNavigation.TabNavigation="Cycle">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="10">
+        <TextBlock Text="{DynamicResource DialogBoxMessage}" TextWrapping="Wrap" />
+        <Viewbox StretchDirection="DownOnly" FlowDirection="LeftToRight">
+          <Canvas Name="sheetMarginCanvas" Width="403" Height="200" Background="White">
+            <Image Source="/Assets/sheetmargin.jpg" Width="403" Height="200" />
+            <TextBlock Text="{DynamicResource TopMargin}" Canvas.Left="40" Canvas.Top="26" MaxWidth="140" />
+            <TextBlock Text="{DynamicResource LeftMargin}" Canvas.Left="5" Canvas.Top="105" MaxWidth="95" />
+            <TextBlock Text="{DynamicResource RightMargin}" Canvas.Left="201" Canvas.Top="18" MaxWidth="190" />
+            <TextBlock Text="{DynamicResource PartSpacing}" Canvas.Left="94" Canvas.Top="172" MaxWidth="160" />
+            <TextBlock Text="{DynamicResource BottomMargin}" Canvas.Left="261" Canvas.Top="67" MaxWidth="142" />
+          </Canvas>
+        </Viewbox>
+      </StackPanel>
+    </ScrollViewer>
+    <WrapPanel Grid.Row="1" HorizontalAlignment="Right" Margin="0,6,0,0">
+      <Button Classes="application-dialog" Name="btnYes" Margin="5,0,0,0" MinWidth="70" MinHeight="44"
+              Content="{DynamicResource Yes}" IsDefault="True" Click="btnYes_Click" />
+      <Button Classes="application-dialog" Name="btnNo" Margin="5,0,0,0" MinWidth="70" MinHeight="44"
+              Content="{DynamicResource No}" Click="btnNo_Click" />
+    </WrapPanel>
+  </Grid>
+</UserControl>

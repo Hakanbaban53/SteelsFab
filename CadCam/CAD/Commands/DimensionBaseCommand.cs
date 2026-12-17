@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam.Command;
 
 public abstract class DimensionBaseCommand : BaseCommand
 {
-	protected FrmPropertyDialogV2 propertyDialog;
+	protected DrawingProperties propertyDialog;
 
 	protected DimensionToolV7 newDimensionTool;
 

@@ -2721,11 +2721,17 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Settings.ReportLayout" xml:space="preserve">
     <value>Jelentés elrendezése</value>
   </data>
+  <data name="Settings.Close" xml:space="preserve">
+    <value>Bezárás</value>
+  </data>
   <data name="Settings.ResetHint" xml:space="preserve">
     <value>Kattintson jobb gombbal egy beállításra az alapérték visszaállításához</value>
   </data>
   <data name="Settings.ResetToDefault" xml:space="preserve">
     <value>Alapérték visszaállítása</value>
+  </data>
+  <data name="Settings.DirectoryNotLocal" xml:space="preserve">
+    <value>Ez a mappa helyi elérési úton nem érhető el.</value>
   </data>
   <data name="Settings.SaveFailed" xml:space="preserve">
     <value>A mentés sikertelen. Az előző érték megmaradt.</value>
@@ -3081,6 +3087,9 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="StatusBar.SELECT_APPLICATION_ON_THE_WINDOW" xml:space="preserve">
     <value>Válasszon alkalmazást az ablakban</value>
+  </data>
+  <data name="StatusBar.EDIT_LEAD_TOUCH" xml:space="preserve">
+    <value>A bevezetés hosszának módosításához koppintson a beszúrási pontra, az áthelyezéséhez pedig a kontúrra.</value>
   </data>
   <data name="StatusBar.SELECT_A_NEW_LEADIN_LEADOUT_POSITION_ON_THE_CONTOUR_OR_CONTINUOUSLY_LEFT_CLICK_THE_MOUSE_TO_MODIFY_LEAD" xml:space="preserve">
     <value>A többszörös kiválasztáshoz nyomja meg a CTRL billentyűt (CTRL + kattintási objektum vagy CTRL + rajzolási választó téglalap) | Kattintson a jobb egérgombbal az objektumválasztási módhoz</value>
@@ -3789,9 +3798,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.frminputdialogv2.MouseInput" xml:space="preserve">
     <value>Számbillentyűzet</value>
   </data>
-  <data name="Wpf.frminputdialogv2.Ok" xml:space="preserve">
-    <value>Rendben</value>
-  </data>
   <data name="Wpf.frminputdialogv2.Title" xml:space="preserve">
     <value>Érték beadása</value>
   </data>
@@ -4414,7 +4420,7 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
     <value>LEMEZ MENTÉS</value>
   </data>
   <data name="Wpf.frmstocksheetselection.SelectStockSheet" xml:space="preserve">
-    <value>LEMEZ KIVÁLASZTÁSA</value>
+    <value>Raktári lemez kiválasztása</value>
   </data>
   <data name="Wpf.frmstocksheetselection.SelectStockToPreview" xml:space="preserve">
     <value>Válasszon egy lemezt az előnézethez.</value>

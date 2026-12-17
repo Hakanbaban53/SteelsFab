@@ -14,6 +14,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using SteelsCAM.CadCam.Controls.NumericTextBox;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
+using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam.DrawingDialogs;
 
@@ -43,6 +44,7 @@ internal partial class DrawingInputForm : UserControl
 	public DrawingInputForm()
 	{
 		InitializeComponent();
+		btnOk.Content = LocalizedText.Get("Common.Ok");
 		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 	}
 
@@ -247,6 +249,9 @@ internal partial class DrawingInputForm : UserControl
 
 	internal void Accept()
 	{
+		if (Accepted)
+			return;
+
 		Accepted = true;
 		Finished?.Invoke();
 	}

@@ -81,8 +81,6 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	private List<string> list_1;
 
-	private UcOptionDialog ucOptionDialog;
-
 	private UcPipeOptionDialog ucPipeOptionDialog_0;
 
 	private UcDrawingInputControlBase ucDrawingInputControlBase_0;
@@ -379,8 +377,16 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			SetInterfaceCulture(Configuration.GetConfiguration().CurrentLanguage);
 		DialogHelper.ApplyLocalizedResources(this, "mainwindow");
 		cadCanvas.Initialize();
+		if (singleSurface)
+		{
+			cadCanvas.PresentProperties = ShowCadProperties;
+			cadCanvas.PresentCommandMessage = camCanvas.PresentCommandMessage = ShowWorkspaceCommandMessage;
+			cadCanvas.PresentPropertyGrid = camCanvas.PresentPropertyGrid = ShowPropertyGrid;
+			camCanvas.PresentPartScope = ShowPartScope;
+		}
 		camCanvas.Initialize();
 		sideTools = new MainWindowSideTools();
+		sideTools.TouchShapeProperties.IsVisible = singleSurface;
 		topTools = new MainWindowTopTools();
 		cadCanvasDx = new CadCanvasControl { CurrentCanvas = cadCanvas };
 		camCanvasDx = new CamCanvasControl { CurrentCanvas = camCanvas };
@@ -524,6 +530,8 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	private void cadCanvas_OnCanvasInvalidated(object sender, EventArgs e)
 	{
+		if (cadCanvas.PresentProperties != null && Dispatcher.UIThread.CheckAccess())
+			sideTools.TouchShapeProperties.IsEnabled = cadCanvas.DataModel.SelectedCount > 0;
 		cadCanvasDx.DoInvalidate();
 	}
 
@@ -563,7 +571,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		Dispatcher.UIThread.Post(OpenInitialDrawing, DispatcherPriority.Loaded);
 	}
 
-	private void OpenStartupFile(string path)
+	private async Task OpenStartupFile(string path)
 	{
 		if (!File.Exists(path))
 		{
@@ -583,7 +591,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 				break;
 			}
 			method_316(CommonEnums.eApplicationMode.CAM);
-			OpenNestingSheets(new List<SheetInfo> { sheet }, camCanvas.ConfigurationSettings.MaterialThicknessId, new List<SheetStockDetails>());
+			await OpenNestingSheets(new List<SheetInfo> { sheet }, camCanvas.ConfigurationSettings.MaterialThicknessId, new List<SheetStockDetails>());
 			UpdateDocumentTitle();
 			method_17();
 			break;
@@ -701,7 +709,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	private void HandleWorkspaceKeyDown(object sender, Avalonia.Input.KeyEventArgs e)
 	{
-		if (dismissSheetDialog != null)
+		if (!workspace.IsEnabled)
 			return;
 
 		bool drawingHasFocus = DrawingHasFocus(e.Source);
@@ -854,7 +862,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	private void HandleWorkspaceKeyUp(object sender, Avalonia.Input.KeyEventArgs e)
 	{
-		if (dismissSheetDialog != null)
+		if (!workspace.IsEnabled)
 			return;
 
 		if (DrawingHasFocus(e.Source))
@@ -1182,22 +1190,27 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnOffsetShape.HeaderResourceKey);
 	}
 
-	private void btnCheckShape_Click(object sender, RoutedEventArgs e)
+	private async void btnCheckShape_Click(object sender, RoutedEventArgs e)
 	{
 		method_311(topTools.btnCheckShape);
 		if (cadCanvas.DataModel.SelectedCount == 0)
 		{
-			DialogHelper.ShowMessage(OwnerWindow, CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			string message = CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE");
+			string title = CommonFunction.GetUIMessage("SELECT_SHAPE");
+			if (OwnerWindow is { } owner)
+				DialogHelper.ShowMessage(owner, message, title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			else
+				await ShowWorkspaceMessage(message, title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			method_161();
 		}
 		else
 		{
-			method_38();
+			await ExamineContours();
 			cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnCheckShape.HeaderResourceKey);
 		}
 	}
 
-	private void btnCorrectContour_Click(object sender, RoutedEventArgs e)
+	private async void btnCorrectContour_Click(object sender, RoutedEventArgs e)
 	{
 		method_311(topTools.btnCorrectContour);
 		CorrectContourCommand correctContourCommand = new CorrectContourCommand(ibusyIndicator_0);
@@ -1251,25 +1264,16 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		reduceNodesInputParam.NodesCount = correctContourCommand2.NodesCount;
 		reduceNodesInputParam.ContoursCount = correctContourCommand2.ContourCount;
 		reduceNodesInputParam.Tolerance = correctContourCommand2.Tolerance;
-		ReduceNodesInputParam object_ = reduceNodesInputParam;
-		FrmPropertyGridDialog frmPropertyGridDialog = new FrmPropertyGridDialog(CommonEnums.PropertyGridUserControlType.ReduceNodes, object_, useApplyButton: true);
-		if (!frmPropertyGridDialog.ShowModal())
+		if (!await cadCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.ReduceNodes, reduceNodesInputParam, useApplyButton: true))
 		{
-			CurrentCommand.CurrentCanvas.SetCommand(new SelectCommand());
+			cadCanvas.SetCommand(new SelectCommand());
 			correctContourCommand2.ShowCommandStatus(CommandEnums.CommandStatusExtended.Select);
 			return;
 		}
-		ReduceNodesInputParam reduceNodesInputParam2 = (ReduceNodesInputParam)frmPropertyGridDialog.GetModifiedData();
-		if (reduceNodesInputParam2 == null)
-		{
-			CurrentCommand.CurrentCanvas.SetCommand(new SelectCommand());
-			correctContourCommand2.ShowCommandStatus(CommandEnums.CommandStatusExtended.Select);
-			return;
-		}
-		cadCanvas.ConfigurationSettings.ReduceNodesTolerance = reduceNodesInputParam2.Tolerance;
+		cadCanvas.ConfigurationSettings.ReduceNodesTolerance = reduceNodesInputParam.Tolerance;
 		Configuration.Save(cadCanvas.ConfigurationSettings);
 		Configuration.ReadAndUpdateLastJobConfig();
-		correctContourCommand2.Tolerance = reduceNodesInputParam2.Tolerance;
+		correctContourCommand2.Tolerance = reduceNodesInputParam.Tolerance;
 		correctContourCommand2.ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
 		ibusyIndicator_0.OnCancel -= ibusyIndicator_0_OnCancel;
 		ibusyIndicator_0.OnCancel += ibusyIndicator_0_OnCancel;
@@ -1293,25 +1297,29 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		}
 	}
 
-	private void method_38()
+	private async Task ExamineContours()
 	{
-		string statusBarMessage = cadCanvas.GetStatusBarMessage("DETECT_ERROR_FIX_ERROR");
-		cadCanvas.SetStatusBarMessage(statusBarMessage);
-		DetectErrorInputParam detectErrorInputParam = new DetectErrorInputParam();
-		detectErrorInputParam.Tolerance = camCanvas.ConfigurationSettings.ToleranceValue;
-		DetectErrorInputParam detectErrorInputParam_ = detectErrorInputParam;
-		FrmDetectErrorDialog frmDetectErrorDialog = new FrmDetectErrorDialog(detectErrorInputParam_);
-		DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, frmDetectErrorDialog);
-		if (!frmDetectErrorDialog.IsOkClicked)
+		cadCanvas.SetStatusBarMessage(cadCanvas.GetStatusBarMessage("DETECT_ERROR_FIX_ERROR"));
+		var modifiedData = new DetectErrorInputParam { Tolerance = camCanvas.ConfigurationSettings.ToleranceValue };
+		var input = new DetectErrorInput(modifiedData);
+		Action<string, string, MessageBoxIcon> presentResult = null;
+		if (OwnerWindow is { } owner)
 		{
-			return;
+			var dialog = new FrmDetectErrorDialog(input, modifiedData);
+			DialogHelper.FitToWorkingArea(owner, dialog);
+			await dialog.ShowDialog(owner);
 		}
-		CommandEnums.ErrorDisplayCommandType commandType = frmDetectErrorDialog.GetCommandType();
-		DetectErrorInputParam modifiedData = frmDetectErrorDialog.GetModifiedData();
-		if (modifiedData == null)
+		else
 		{
-			return;
+			input.UseTouchLayout();
+			await ShowWorkspaceDialog(input, input.Title, handler => input.Finished += handler,
+				input.FocusTolerance, width: 450, compact: true);
+			presentResult = PresentWorkspaceCommandMessage;
 		}
+		if (!input.IsOkClicked)
+			return;
+
+		var commandType = input.CommandType;
 		camCanvas.ConfigurationSettings.ToleranceValue = modifiedData.Tolerance;
 		Configuration.Save(cadCanvas.ConfigurationSettings);
 		Configuration.ReadAndUpdateLastJobConfig();
@@ -1361,6 +1369,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			ibusyIndicator_0.OnCancel += ibusyIndicator_0_OnCancel;
 			DetectErrorCommand detectErrorCommand = new DetectErrorCommand(modifiedData.Tolerance, ibusyIndicator_0);
 			detectErrorCommand.ErrorDisplayTaskContext = nestingTaskContext_0;
+			detectErrorCommand.PresentResult = presentResult;
 			DetectErrorCommand icommand_2 = detectErrorCommand;
 			method_1(icommand_2);
 			CurrentCommand.Execute();
@@ -1410,6 +1419,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			ibusyIndicator_0.OnCancel += ibusyIndicator_0_OnCancel;
 			FixErrorCommand fixErrorCommand = new FixErrorCommand(modifiedData.Tolerance, ibusyIndicator_0);
 			fixErrorCommand.ErrorDisplayTaskContext = nestingTaskContext_0;
+			fixErrorCommand.PresentResult = presentResult;
 			FixErrorCommand icommand_ = fixErrorCommand;
 			method_1(icommand_);
 			CurrentCommand.Execute();
@@ -1686,6 +1696,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		CloseCommandDrawers();
 		bool pipeCam = ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam;
 		sideTools.SetMode(isCam, pipeCam);
+		sideTools.TouchShapeProperties.IsVisible = !isCam && cadCanvas.PresentProperties != null;
 		topTools.SetMode(isCam);
 		UpdateSimulationAvailability();
 	}
@@ -1721,6 +1732,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		BindCommand(sideTools.qabtnMoveShape, qabtnMoveShape_Click);
 		BindCommand(sideTools.qabtnCopyShape, qabtnCopyShape_Click);
 		BindCommand(sideTools.qabtnDeleteShape, qabtnDeleteShape_Click);
+		BindCommand(sideTools.TouchShapeProperties, btnShapeProperty_Click);
 		BindCommand(sideTools.qabtnRotateWithAngleCAD, qabtnRotateWithAngleCAD_Click);
 		BindCommand(sideTools.qabtnRotateWithAngleCAM, qabtnRotateWithAngleCAM_Click, closeMenus: false);
 		BindCommand(sideTools.qabtnVMirrorCad, qabtnVMirrorCad_Click);
@@ -2213,48 +2225,11 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		}
 	}
 
-	private void btnNewJob_Click(object sender, RoutedEventArgs e)
+	private async void btnNewJob_Click(object sender, RoutedEventArgs e)
 	{
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAM)
 		{
-			if (addPart_0 != null)
-			{
-				addPart_0 = null;
-			}
-			BevelOffset.ClearMaterialThicknessDetails();
-			CommonCutLeadPatternSelectionHelper.ClearCommonCutPattern();
-			ucOptionDialog = null;
-			List<CommonEnums.OptionDialogTabs> list = new List<CommonEnums.OptionDialogTabs>();
-			list.Add(CommonEnums.OptionDialogTabs.SheetSize);
-			list.Add(CommonEnums.OptionDialogTabs.SheetMargins);
-			list.Add(CommonEnums.OptionDialogTabs.OuterCuttingPathStrategy);
-			list.Add(CommonEnums.OptionDialogTabs.InnerCuttingPathStrategy);
-			List<CommonEnums.OptionDialogTabs> list2 = list;
-			FrmOptionDialog frmOptionDialog_0 = new FrmOptionDialog(list2)
-			{
-				CamCanvas = camCanvas,
-				DialogMode = Mode.NewJobDialog
-			};
-			Configuration configuration_0 = Configuration.Clone();
-			frmOptionDialog_0.SettingsChanged += (object obj, EventArgs e2) =>
-			{
-				ucOptionDialog = frmOptionDialog_0.ucOptionDialog;
-				method_100();
-				frmOptionDialog_0.RemoveEventHandlers();
-				if (configuration_0.MeasurementUnit != Configuration.GetConfiguration().MeasurementUnit)
-				{
-					method_189(configuration_0.MeasurementUnit);
-				}
-				camCanvas.IsAddPart = false;
-				if (!camCanvas.FileName.Equals(camCanvas.GetUIMessage("DEFAULT_FILE_NAME")))
-				{
-					camCanvas.NewFile();
-				}
-				method_53(configuration_0);
-				method_11();
-			};
-			DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, frmOptionDialog_0);
-			topTools.txtMicroJointLenght.Text = Math.Round(camCanvas.ConfigurationSettings.MicroJointLength, (camCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 2 : 3).ToString();
+			await StartNewCamJob();
 		}
 		else
 		{
@@ -2281,7 +2256,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 				DialogMode = Mode.NewPipeJobDialog
 			};
 			Configuration configuration_1 = Configuration.Clone();
-			frmPipeOptionDialog_0.SettingsChanged += (object obj, EventArgs e2) =>
+			frmPipeOptionDialog_0.SettingsChanged += async (object obj, EventArgs e2) =>
 			{
 				ucPipeOptionDialog_0 = frmPipeOptionDialog_0.ucPipesOptionDialog;
 				method_100();
@@ -2295,14 +2270,14 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 				{
 					camCanvas.NewFile();
 				}
-				method_53(configuration_1);
+				await method_53(configuration_1);
 				method_11();
 			};
 			DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, frmPipeOptionDialog_0);
 		}
 	}
 
-	private void btnAddPart_Click(object sender, RoutedEventArgs e)
+	private async void btnAddPart_Click(object sender, RoutedEventArgs e)
 	{
 		if (SelectedPanel == null || IsCamBusy)
 		{
@@ -2317,7 +2292,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		addPart.IsAddPart = true;
 		camCanvas.IsAddPart = true;
 		list_1 = new List<string>();
-		DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, addPart);
+		await ShowAddPart(addPart);
 		camCanvas.SelectedPanel = SelectedPanel;
 		if (addPart.IsEditShape)
 		{
@@ -2357,7 +2332,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		UpdateDocumentTitle();
 	}
 
-	private void method_53(Configuration configuration_0)
+	private async Task method_53(Configuration configuration_0)
 	{
 		try
 		{
@@ -2367,16 +2342,11 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 				return;
 			}
 			AddPart addPart = new AddPart(camCanvas, camCanvas.PartsCollection.ToList());
-			if (ucOptionDialog != null)
-			{
-				addPart.OptionDialog = ucOptionDialog;
-			}
-			DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, addPart);
+			await ShowAddPart(addPart);
 			switch (addPart.NestingType)
 			{
 			default:
 				Configuration.TryCommitJobSettings(CurrentAppMode, configuration_0);
-				ucOptionDialog = null;
 				ucPipeOptionDialog_0 = null;
 				method_100();
 				break;
@@ -2385,14 +2355,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			case CommonEnums.NestingAlgorithm.QuickFitAutoNesting:
 				if (addPart.LstCAMShapes != null && addPart.LstCAMShapes.Count > 0)
 				{
-					if (ucOptionDialog != null && ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.CAM)
-					{
-						ucOptionDialog = null;
-						addPart.OptionDialog = null;
-						camCanvas.ObjConfiguration = Configuration.GetConfigurationByApplicationMode(CommonEnums.eApplicationMode.CAM);
-						method_100();
-					}
-					else if (ucPipeOptionDialog_0 != null && ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam)
+					if (ucPipeOptionDialog_0 != null && ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam)
 					{
 						ucPipeOptionDialog_0 = null;
 						camCanvas.ObjConfiguration = Configuration.GetConfigurationByApplicationMode(CommonEnums.eApplicationMode.PipeCam);
@@ -2418,8 +2381,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 				else
 				{
 					Configuration.TryCommitJobSettings(CurrentAppMode, configuration_0);
-					ucOptionDialog = null;
-					ucPipeOptionDialog_0 = null;
+						ucPipeOptionDialog_0 = null;
 					method_100();
 				}
 				break;
@@ -2931,12 +2893,22 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 		Configuration configuration = Configuration.GetConfiguration();
 		var sheet = new NewSheetInputParam { Height = configuration.SheetHeight, Width = configuration.SheetWidth };
+		bool accepted;
 		if (OwnerWindow is { } owner)
-			sheet = DialogHelper.GetDialogInputV2(sheet, bool_0: false, FindText("AddSheet"), owner);
-		else if (!await EditNewCamSheet(sheet))
-			return;
+		{
+			var dialog = new FrmInputDialogV2(sheet, showMouseInput: false, inlineActions: true);
+			DialogHelper.ApplyDialogResources(dialog, "frminputdialogv2");
+			dialog.Title = FindText("AddSheet");
+			DialogHelper.FitToWorkingArea(owner, dialog);
+			await dialog.ShowDialog(owner);
+			accepted = dialog.Accepted;
+		}
+		else
+		{
+			accepted = await EditNewCamSheet(sheet);
+		}
 
-		if (sheet != null)
+		if (accepted)
 			method_68(sheet.SelectedStockSheetInfo, sheet.Width, sheet.Height);
 	}
 
@@ -2946,7 +2918,8 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		if (OwnerWindow is { } owner)
 		{
 			var dialog = new FrmStockSheetSelection();
-			DialogHelper.ShowOwnedAvaloniaDialog(owner, dialog);
+			DialogHelper.FitToWorkingArea(owner, dialog);
+			await dialog.ShowDialog(owner);
 			selected = dialog.Accepted ? dialog.SelectedStockSheetInfo : null;
 		}
 		else
@@ -3490,13 +3463,13 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		}
 	}
 
-	private void btnAutoToolPah_Click(object sender, RoutedEventArgs e)
+	private async void btnAutoToolPah_Click(object sender, RoutedEventArgs e)
 	{
 		if (!method_317())
 		{
 			return;
 		}
-		CommonEnums.SheetOperationMode selectedSheetOperationMode = ToolPathDialogWindow.GetSelectedSheetOperationMode(OwnerWindow);
+		CommonEnums.SheetOperationMode selectedSheetOperationMode = await SelectToolPathScope();
 		if (selectedSheetOperationMode == CommonEnums.SheetOperationMode.Cancel)
 		{
 			return;
@@ -3585,13 +3558,13 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		CurrentCommand.Execute();
 	}
 
-	private void btnCleanToolPath_Click(object sender, RoutedEventArgs e)
+	private async void btnCleanToolPath_Click(object sender, RoutedEventArgs e)
 	{
 		if (!camCanvas.ToolPath.Any())
 		{
 			return;
 		}
-		CommonEnums.SheetOperationMode selectedSheetOperationMode = ToolPathDialogWindow.GetSelectedSheetOperationMode(OwnerWindow);
+		CommonEnums.SheetOperationMode selectedSheetOperationMode = await SelectToolPathScope();
 		if (selectedSheetOperationMode == CommonEnums.SheetOperationMode.Cancel)
 		{
 			return;
@@ -3606,20 +3579,23 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		}
 	}
 
-	private void btnToolPathCuttingStrategy_Click(object sender, RoutedEventArgs e)
+	private async void btnToolPathCuttingStrategy_Click(object sender, RoutedEventArgs e)
 	{
 		if (!method_317())
 		{
 			return;
 		}
-		CommonEnums.CuttingPathStragtegyMode selectedStrategyOperationMode = ToolPathCuttingPathStrategyWindow.GetSelectedStrategyOperationMode(OwnerWindow);
-		if (selectedStrategyOperationMode == CommonEnums.CuttingPathStragtegyMode.Cancel)
+		var scope = await SelectToolPathScope(marking: true);
+		if (scope == CommonEnums.SheetOperationMode.Cancel)
 		{
 			return;
 		}
 		using (new OverrideCursor(camCanvas))
 		{
-			method_1(new CuttingPathStrategyCommand(selectedStrategyOperationMode));
+			var markingOrder = scope == CommonEnums.SheetOperationMode.Selected
+				? CommonEnums.CuttingPathStragtegyMode.AllShapeMarkThenCut
+				: CommonEnums.CuttingPathStragtegyMode.AllSheetsmarkThenCut;
+			method_1(new CuttingPathStrategyCommand(markingOrder));
 			CurrentCommand.Execute();
 			bool_1 = true;
 			method_134(bool_6: true);
@@ -3832,23 +3808,21 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		method_1(new NoneCommand());
 	}
 
-	private void btnCommonCutBySelectionToolPath_Click(object sender, RoutedEventArgs e)
+	private async void btnCommonCutBySelectionToolPath_Click(object sender, RoutedEventArgs e)
 	{
 		List<CommonEnums.OptionDialogTabs> list = new List<CommonEnums.OptionDialogTabs>();
 		list.Add(CommonEnums.OptionDialogTabs.CuttingPathStrategyWithCommonCut);
 		List<CommonEnums.OptionDialogTabs> list2 = list;
-		FrmOptionDialog frmOptionDialog = new FrmOptionDialog(list2);
-		DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, frmOptionDialog);
+		await OpenOptions(FrmOptionDialog.CreateOptions(list2), "Settings");
 	}
 
-	private void method_91(object sender, RoutedEventArgs e)
+	private async void method_91(object sender, RoutedEventArgs e)
 	{
 		List<CommonEnums.OptionDialogTabs> list = new List<CommonEnums.OptionDialogTabs>();
 		list.Add(CommonEnums.OptionDialogTabs.OuterCuttingPathStrategy);
 		list.Add(CommonEnums.OptionDialogTabs.InnerCuttingPathStrategy);
 		List<CommonEnums.OptionDialogTabs> list2 = list;
-		FrmOptionDialog frmOptionDialog = new FrmOptionDialog(list2);
-		DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, frmOptionDialog);
+		await OpenOptions(FrmOptionDialog.CreateOptions(list2), "CuttingStrategy");
 	}
 
 	private void btnCommonCutBySelection_Click(object sender, RoutedEventArgs e)
@@ -4191,7 +4165,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		}
 	}
 
-	private void btnLeadSettings_Click(object sender, RoutedEventArgs e)
+	private async void btnLeadSettings_Click(object sender, RoutedEventArgs e)
 	{
 		List<CommonEnums.OptionDialogTabs> list = new List<CommonEnums.OptionDialogTabs>();
 		list.Add(CommonEnums.OptionDialogTabs.LeadInLeadOut);
@@ -4199,8 +4173,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		list.Add(CommonEnums.OptionDialogTabs.InnerCuttingPathStrategy);
 		list.Add(CommonEnums.OptionDialogTabs.BevelCut);
 		List<CommonEnums.OptionDialogTabs> list2 = list;
-		FrmOptionDialog frmOptionDialog = new FrmOptionDialog(list2);
-		DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, frmOptionDialog);
+		await OpenOptions(FrmOptionDialog.CreateOptions(list2), "Settings");
 	}
 
 	private void LaunchSimulator(string path, bool temporaryJob = false)
@@ -4387,7 +4360,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		MemoryManager.Clean();
 	}
 
-	private void method_115(AddPart addPart_1)
+	private async void method_115(AddPart addPart_1)
 	{
 		addPart_0 = addPart_1;
 		CurrentAppMode = CommonEnums.eApplicationMode.CAD;
@@ -4402,10 +4375,10 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		cadCanvas.DataModel.DrawingObjects.ForEach(cadCanvas.DataModel.AddObjectToSelectedList);
 		method_17();
 		cadCanvas.DoInvalidate();
-		method_38();
+		await ExamineContours();
 	}
 
-	private void method_116(string string_1)
+	private async Task ResumeAddPart(string string_1)
 	{
 		if (addPart_0 == null)
 		{
@@ -4424,8 +4397,13 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		AddPart addPart = addPart_0;
 		addPart.AddCorrectedDxfFile(string_1);
 		addPart.ChangeSelectedDirectory(string_1);
-		DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, addPart);
+		await ShowAddPart(addPart);
 		addPart_0 = null;
+		if (addPart.JobSettings != null)
+		{
+			await CompleteNewCamJob(addPart);
+			return;
+		}
 		if (addPart.IsEditShape)
 		{
 			method_115(addPart);
@@ -4464,7 +4442,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		UpdateDocumentTitle();
 	}
 
-	private void method_117()
+	private async void method_117()
 	{
 		try
 		{
@@ -4490,8 +4468,12 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 				if (flag)
 				{
 					cadCanvas.IsDirty = false;
-					DialogHelper.ShowMessage(OwnerWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
-					method_116(cadCanvas.FileName);
+					string message = CommonFunction.GetUIMessage("FILES_SAVED");
+					if (OwnerWindow is { } owner)
+						DialogHelper.ShowMessage(owner, message, string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
+					else
+						await ShowWorkspaceMessage(message, FindText("LPB_Save"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+					await ResumeAddPart(cadCanvas.FileName);
 				}
 				break;
 			}
@@ -4563,7 +4545,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 					}
 					DialogHelper.ShowMessage(OwnerWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 					cadCanvas.IsDirty = false;
-					method_116(string_);
+					_ = ResumeAddPart(string_);
 				}
 				break;
 			}
@@ -5387,20 +5369,24 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 	{
 	}
 
-	private void method_181(object sender, OpenFileCommand.OpenNestingEventArgs e)
+	private async void method_181(object sender, OpenFileCommand.OpenNestingEventArgs e)
 	{
-		var sheets = e.SelectedFiles.Select(SheetHelper.LoadSheet).ToList();
-		OpenNestingSheets(sheets, e.MaterialThicknessId, e.SelectedSSHFiles);
+		var sheets = e.SelectedFiles.Select(SheetHelper.LoadSheet).Where(sheet => sheet != null).ToList();
+		await OpenNestingSheets(sheets, e.MaterialThicknessId, e.SelectedSSHFiles);
 	}
 
-	private void OpenNestingSheets(List<SheetInfo> sheets, int materialThicknessId, List<SheetStockDetails> selectedStock)
+	private async Task OpenNestingSheets(List<SheetInfo> sheets, int materialThicknessId, List<SheetStockDetails> selectedStock)
 	{
 		bool hasToolPathOrRemnants = sheets.Any(sheet =>
 			sheet.ToolPath?.Count > 1 || sheet.RemnantTool != null || !sheet.RemnantTools.IsNullOrEmpty());
 		bool flag2 = false;
 		if (hasToolPathOrRemnants)
 		{
-			MessageBoxResult dialogResult = DialogHelper.ShowMessage(OwnerWindow, CommonFunction.GetUIMessage("DO_YOU_WANT_TO_LOAD_REMANT_TOOLPATH"), CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+			string message = CommonFunction.GetUIMessage("DO_YOU_WANT_TO_LOAD_REMANT_TOOLPATH");
+			string title = CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION");
+			var dialogResult = OwnerWindow is { } owner
+				? DialogHelper.ShowMessage(owner, message, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+				: await ShowWorkspaceMessage(message, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 			if (dialogResult == MessageBoxResult.Yes)
 			{
 				flag2 = true;
@@ -5669,7 +5655,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, new FrmConsumableCostManagment());
 	}
 
-	private void method_188(object sender, RoutedEventArgs e)
+	private async void method_188(object sender, RoutedEventArgs e)
 	{
 		CommonEnums.eMeasurementUnit measurementUnit = camCanvas.ConfigurationSettings.MeasurementUnit;
 		bool isFillPartsWithColor = camCanvas.ConfigurationSettings.IsFillPartsWithColor;
@@ -5688,21 +5674,19 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		}
 		list2.Add(CommonEnums.OptionDialogTabs.Tolerances);
 		List<IPartInfo> list_ = camCanvas.ActivePartsCollection.ToList();
-		FrmOptionDialog frmOptionDialog_0 = new FrmOptionDialog(list2, list_, autosave: true)
-		{
-			DialogMode = Mode.OptionDialog,
-			CamCanvas = (CurrentAppMode == CommonEnums.eApplicationMode.CAM || CurrentAppMode == CommonEnums.eApplicationMode.PipeCam) ? camCanvas : null
-		};
+		var options = FrmOptionDialog.CreateOptions(list2, list_, autosave: true);
+		options.MakeSheetOptionsDisable();
+		options.CamCanvas = CurrentAppMode is CommonEnums.eApplicationMode.CAM or CommonEnums.eApplicationMode.PipeCam
+			? camCanvas : null;
 		CommonEnums.eMeasurementUnit eMeasurementUnit_0 = camCanvas.ConfigurationSettings.MeasurementUnit;
-		frmOptionDialog_0.LanguageChanged += (sender, args) =>
+		void OnLanguageChanged(object sender, EventArgs args)
 		{
 			RefreshInterfaceLanguage();
 			ucDrawingInputControlBase_0?.SetLanguangeDictionary();
-		};
-		frmOptionDialog_0.SettingsChanged += (object obj, EventArgs e2) =>
+		}
+		void OnSettingsChanged(object sender, EventArgs args)
 		{
 			method_100();
-			frmOptionDialog_0.RemoveEventHandlers();
 			if (eMeasurementUnit_0 != Configuration.GetConfiguration().MeasurementUnit)
 			{
 				method_189(eMeasurementUnit_0);
@@ -5724,13 +5708,23 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 				ucDrawingInputControlBase_0.SetLanguangeDictionary();
 			}
 			method_25();
-			if (frmOptionDialog_0.ucOptionDialog.IsShowBevelSideChanged || frmOptionDialog_0.ucOptionDialog.IsShowBevelTopChanged || frmOptionDialog_0.ucOptionDialog.IsShowBevelBottomChanged)
+			if (options.IsShowBevelSideChanged || options.IsShowBevelTopChanged || options.IsShowBevelBottomChanged)
 			{
 				camCanvas.ToolPath.UpdateToolPathDrawing();
 				camCanvas.DataModel.ActiveLayer.IsDirty = true;
 			}
-		};
-		DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, frmOptionDialog_0);
+		}
+		options.WorkspaceLanguageChanged += OnLanguageChanged;
+		options.SettingsChanged += OnSettingsChanged;
+		try
+		{
+			await OpenOptions(options, "Settings", autosave: true);
+		}
+		finally
+		{
+			options.WorkspaceLanguageChanged -= OnLanguageChanged;
+			options.SettingsChanged -= OnSettingsChanged;
+		}
 		if ((CurrentAppMode != CommonEnums.eApplicationMode.CAM && CurrentAppMode != CommonEnums.eApplicationMode.PipeCam) || camCanvas == null)
 		{
 			return;
@@ -5793,28 +5787,33 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		}
 	}
 
-	private void btnStandardShapeLib_Click(object sender, RoutedEventArgs e)
+	private async void btnStandardShapeLib_Click(object sender, RoutedEventArgs e)
 	{
 		method_311(topTools.btnStandardShapeLib);
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
 			cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnStandardShapeLib.HeaderResourceKey);
-			method_195();
+			await InsertStandardPart();
 		}
 	}
 
-	private void method_195()
+	private async Task InsertStandardPart()
 	{
+		StandardPartGallery gallery = null;
 		try
 		{
 			camCanvas.SetStatusBarMessage(cadCanvas.GetStatusBarMessage("SHAPELIBRARY"), cadCanvas.GetStatusBarMessage("SELECT_SHAPE"));
-			StandardPartGallery standardPartGallery = new StandardPartGallery(StandardPartWindowMode.CAD);
-			standardPartGallery.CurrentCanvas = cadCanvas;
-			StandardPartGallery standardPartGallery2 = standardPartGallery;
-			DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, standardPartGallery2);
-			OwnerWindow?.Activate();
-			List<List<IDrawObject>> list = standardPartGallery2._lstAddedShapes.Select((AddPartDataGrid addPartDataGrid_0) => addPartDataGrid_0.DrawingShapes).ToList();
-			standardPartGallery2.DisposeResources();
+			gallery = new StandardPartGallery(StandardPartWindowMode.CAD) { CurrentCanvas = cadCanvas };
+			if (OwnerWindow is { } owner)
+			{
+				await gallery.ShowInWindow(owner);
+				owner.Activate();
+			}
+			else
+			{
+				await ShowStandardParts(gallery);
+			}
+			List<List<IDrawObject>> list = gallery.AddedParts.Select(part => part.DrawingShapes).ToList();
 			if (list.IsNullOrEmpty())
 			{
 				return;
@@ -5843,11 +5842,15 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			});
 			cadCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 			method_17();
-			cadCanvas.SetStatusBarMessage(cadCanvas.GetStatusBarMessage("IDLE_MODE"));
 		}
 		catch (Exception exception_)
 		{
 			ExceptionHelper.LogError(exception_);
+		}
+		finally
+		{
+			gallery?.DisposeResources();
+			cadCanvas.SetStatusBarMessage(cadCanvas.GetStatusBarMessage("IDLE_MODE"));
 		}
 	}
 
@@ -5883,17 +5886,8 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		}
 	}
 
-	private void CamSheetMargins_Click(object sender, RoutedEventArgs e)
-	{
-		if (IsPipeCamPanel)
-		{
-			method_323(sender, e);
-		}
-		else
-		{
-			method_242(sender, e);
-		}
-	}
+	private async void CamSheetMargins_Click(object sender, RoutedEventArgs e) =>
+		await EditCamSheetMargins(IsPipeCamPanel);
 
 	private void CamCuttingStrategy_Click(object sender, RoutedEventArgs e)
 	{
@@ -6349,11 +6343,11 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		}
 	}
 
-	private void OpenInitialDrawing()
+	private async void OpenInitialDrawing()
 	{
 		string path = StartupFilePath;
 		StartupFilePath = null;
-		OpenStartupFile(path);
+		await OpenStartupFile(path);
 		ShowStartupDrawingTip();
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
@@ -6387,101 +6381,38 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		owner.Focus();
 	}
 
-	private void method_242(object sender, RoutedEventArgs e)
-	{
-		method_243();
-	}
-
-	private void method_243()
+	private async Task EditCamSheetMargins(bool pipe)
 	{
 		Configuration configuration = Configuration.GetConfiguration();
-		SheetMargins sheetMargins = new SheetMargins();
-		sheetMargins.Left = configuration.SheetLeftMargin;
-		sheetMargins.Top = configuration.SheetTopMargin;
-		sheetMargins.Right = configuration.SheetRightMargin;
-		sheetMargins.Bottom = configuration.SheetBottomMargin;
-		SheetMargins sheetMargins_ = sheetMargins;
-		SheetMargins sheetMargins2 = new SheetMargins();
-		sheetMargins2.Left = configuration.SheetLeftMargin;
-		sheetMargins2.Top = configuration.SheetTopMargin;
-		sheetMargins2.Right = configuration.SheetRightMargin;
-		sheetMargins2.Bottom = configuration.SheetBottomMargin;
-		SheetMargins object_ = sheetMargins2;
-		FrmPropertyGridDialog frmPropertyGridDialog = new FrmPropertyGridDialog(CommonEnums.PropertyGridUserControlType.SheetMargins, object_);
-		if (!frmPropertyGridDialog.ShowModal())
+		var original = new SheetMargins
 		{
+			Left = configuration.SheetLeftMargin,
+			Right = configuration.SheetRightMargin,
+			Top = pipe ? 0 : configuration.SheetTopMargin,
+			Bottom = pipe ? 0 : configuration.SheetBottomMargin
+		};
+		var draft = new SheetMargins { Left = original.Left, Right = original.Right, Top = original.Top, Bottom = original.Bottom };
+		var type = pipe ? CommonEnums.PropertyGridUserControlType.PipeSheetMargins : CommonEnums.PropertyGridUserControlType.SheetMargins;
+		if (!await camCanvas.EditProperties(type, draft) || method_246(original, draft))
 			return;
-		}
-		SheetMargins sheetMargins3 = (SheetMargins)frmPropertyGridDialog.GetModifiedData();
-		if (sheetMargins3 == null)
-		{
-			return;
-		}
-		SheetMargins sheetMargins4 = new SheetMargins();
-		sheetMargins4.Left = sheetMargins3.Left;
-		sheetMargins4.Top = sheetMargins3.Top;
-		sheetMargins4.Right = sheetMargins3.Right;
-		sheetMargins4.Bottom = sheetMargins3.Bottom;
-		SheetMargins sheetMargins5 = sheetMargins4;
-		if (!method_246(sheetMargins_, sheetMargins5))
-		{
-			camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-			bool flag = method_245(camCanvas, sheetMargins_, sheetMargins5, bool_6: true);
-			camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-			if (flag)
-			{
-				configuration.SheetLeftMargin = sheetMargins5.Left;
-				configuration.SheetTopMargin = sheetMargins5.Top;
-				configuration.SheetRightMargin = sheetMargins5.Right;
-				configuration.SheetBottomMargin = sheetMargins5.Bottom;
-				Configuration.Save(configuration);
-				Configuration.ReadAndUpdateLastJobConfig();
-				ManualNesting.SetSheetRectange(camCanvas);
-				camCanvas.DoInvalidate();
-			}
-		}
-	}
 
-	private void method_244()
-	{
-		Configuration configuration = Configuration.GetConfiguration();
-		SheetMargins sheetMargins = new SheetMargins();
-		sheetMargins.Left = configuration.SheetLeftMargin;
-		sheetMargins.Right = configuration.SheetRightMargin;
-		SheetMargins sheetMargins_ = sheetMargins;
-		SheetMargins sheetMargins2 = new SheetMargins();
-		sheetMargins2.Left = configuration.SheetLeftMargin;
-		sheetMargins2.Right = configuration.SheetRightMargin;
-		SheetMargins object_ = sheetMargins2;
-		FrmPropertyGridDialog frmPropertyGridDialog = new FrmPropertyGridDialog(CommonEnums.PropertyGridUserControlType.PipeSheetMargins, object_);
-		if (!frmPropertyGridDialog.ShowModal())
-		{
+		camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+		bool applied = method_245(camCanvas, original, draft, bool_6: true);
+		camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+		if (!applied)
 			return;
-		}
-		SheetMargins sheetMargins3 = (SheetMargins)frmPropertyGridDialog.GetModifiedData();
-		if (sheetMargins3 == null)
+
+		configuration.SheetLeftMargin = draft.Left;
+		configuration.SheetRightMargin = draft.Right;
+		if (!pipe)
 		{
-			return;
+			configuration.SheetTopMargin = draft.Top;
+			configuration.SheetBottomMargin = draft.Bottom;
 		}
-		SheetMargins sheetMargins4 = new SheetMargins();
-		sheetMargins4.Left = sheetMargins3.Left;
-		sheetMargins4.Right = sheetMargins3.Right;
-		SheetMargins sheetMargins5 = sheetMargins4;
-		if (!method_246(sheetMargins_, sheetMargins5))
-		{
-			camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-			bool flag = method_245(camCanvas, sheetMargins_, sheetMargins5, bool_6: true);
-			camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-			if (flag)
-			{
-				configuration.SheetLeftMargin = sheetMargins5.Left;
-				configuration.SheetRightMargin = sheetMargins5.Right;
-				Configuration.Save(configuration);
-				Configuration.ReadAndUpdateLastJobConfig();
-				ManualNesting.SetSheetRectange(camCanvas);
-				camCanvas.DoInvalidate();
-			}
-		}
+		Configuration.Save(configuration);
+		Configuration.ReadAndUpdateLastJobConfig();
+		ManualNesting.SetSheetRectange(camCanvas);
+		camCanvas.DoInvalidate();
 	}
 
 	private bool method_245(CamCanvas wpfcamCanvas_0, SheetMargins sheetMargins_0, SheetMargins sheetMargins_1, bool bool_6)
@@ -6963,11 +6894,6 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 	{
 		method_1(new PipeSheetSizeCommand());
 		CurrentCommand.Execute();
-	}
-
-	private void method_323(object sender, RoutedEventArgs e)
-	{
-		method_244();
 	}
 
 	private void method_325(object sender, RoutedEventArgs e)

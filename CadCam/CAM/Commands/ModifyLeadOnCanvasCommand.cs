@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -71,40 +71,28 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		mApplyOperationMode = applyOperationMode_1;
 	}
 
-	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
-	{
-		if (CanExecute())
-		{
-			MousePoint = mousePoint;
-			switch (commandSenderType)
-			{
-			case CommandEnums.CommandSenderType.MouseDown:
-				method_9();
-				break;
-			case CommandEnums.CommandSenderType.MouseMove:
-				method_10();
-				break;
-			}
-			CurrentCanvas.DoInvalidate();
-		}
-	}
+	public override async void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType) =>
+		await HandlePointer(mousePoint, commandSenderType);
 
-	public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
+	public override async void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType) =>
+		await HandlePointer(mousePoint, commandSenderType);
+
+	internal async Task HandlePointer(UnitPoint point, CommandEnums.CommandSenderType sender)
 	{
-		if (CanExecute())
+		if (!CanExecute())
+			return;
+
+		MousePoint = point;
+		switch (sender)
 		{
-			MousePoint = mousePoint;
-			switch (commandSenderType)
-			{
 			case CommandEnums.CommandSenderType.MouseDown:
-				method_9();
+				await EditAtPointer();
 				break;
 			case CommandEnums.CommandSenderType.MouseMove:
 				method_10();
 				break;
-			}
-			CurrentCanvas.DoInvalidate();
 		}
+		CurrentCanvas.DoInvalidate();
 	}
 
 	public override void Cancel()
@@ -207,7 +195,7 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		return true;
 	}
 
-	private void method_9()
+	private async Task EditAtPointer()
 	{
 		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		switch (CurrentOperationStatus)
@@ -221,16 +209,14 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 			break;
 		case CommandEnums.CommandStatus.ModifyLeadCommandStartEdit:
 			ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-			mApplyOperationMode = LeadSelectionHelper.ShowSelectOperationDialog(mApplyOperationMode);
-			if (CurrentCanvas.CurrentCommand is ModifyLeadParentCommand)
-			{
-				(CurrentCanvas.CurrentCommand as ModifyLeadParentCommand).SetOperationMode(mApplyOperationMode);
-			}
-			if (mApplyOperationMode == CommonEnums.ApplyOperationMode.Cancel)
+			var mode = await wPFCamCanvas.SelectPartScope(mApplyOperationMode);
+			if (mode == CommonEnums.ApplyOperationMode.Cancel)
 			{
 				method_21(wPFCamCanvas, mSelectedLeadPoint, bool_4: true);
+				CurrentOperationStatus = CommandEnums.CommandStatus.ModifyLeadCommandStartSelection;
 				break;
 			}
+			SetApplyScope(mode);
 			LeadHelper.SetLeadValidationParameters();
 			wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 			switch (mApplyOperationMode)
@@ -1669,25 +1655,31 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 		return true;
 	}
 
-	public void ModifyLeadViaInputDialog(SelectedLeadPoint selectedLeadPoint_1)
+	internal async Task ModifyLeadViaInputDialog(SelectedLeadPoint lead)
 	{
-		if (selectedLeadPoint_1 == null || !method_24(selectedLeadPoint_1.OriginalLeadPoint))
-		{
+		if (CurrentCanvas is not CamCanvas canvas || !method_24(lead.OriginalLeadPoint))
 			return;
-		}
-		double num = method_25(selectedLeadPoint_1);
-		if (!(num < 0.0))
+
+		var input = new LeadLengthInputParam
 		{
-			mApplyOperationMode = LeadSelectionHelper.ShowSelectOperationDialog(mApplyOperationMode);
-			if (CurrentCanvas.CurrentCommand is ModifyLeadParentCommand)
-			{
-				(CurrentCanvas.CurrentCommand as ModifyLeadParentCommand).SetOperationMode(mApplyOperationMode);
-			}
-			if (mApplyOperationMode != CommonEnums.ApplyOperationMode.Cancel)
-			{
-				method_26(selectedLeadPoint_1, num);
-			}
-		}
+			LeadInLength = ShapeHelper.smethod_86((lead.OriginalChildLeadPoint ?? lead.OriginalLeadPoint).LeadInObject).Round(2)
+		};
+		if (!await canvas.EditProperties(CommonEnums.PropertyGridUserControlType.LeadLength, input, useApplyButton: true))
+			return;
+
+		var mode = await canvas.SelectPartScope(mApplyOperationMode);
+		if (mode == CommonEnums.ApplyOperationMode.Cancel)
+			return;
+		SetApplyScope(mode);
+		method_26(lead, input.LeadInLength);
+		canvas.DoInvalidate();
+	}
+
+	private void SetApplyScope(CommonEnums.ApplyOperationMode mode)
+	{
+		mApplyOperationMode = mode;
+		if (CurrentCanvas.CurrentCommand is ModifyLeadParentCommand parent)
+			parent.SetOperationMode(mode);
 	}
 
 	private bool method_24(LeadPoint leadPoint_4)
@@ -1697,19 +1689,6 @@ public class ModifyLeadOnCanvasCommand : BaseCommand
 			return false;
 		}
 		return true;
-	}
-
-	private double method_25(SelectedLeadPoint selectedLeadPoint_1)
-	{
-		LeadLengthInputParam leadLengthInputParam = new LeadLengthInputParam();
-		leadLengthInputParam.LeadInLength = ShapeHelper.smethod_86((selectedLeadPoint_1.OriginalChildLeadPoint == null) ? selectedLeadPoint_1.OriginalLeadPoint.LeadInObject : selectedLeadPoint_1.OriginalChildLeadPoint.LeadInObject).Round(2);
-		LeadLengthInputParam object_ = leadLengthInputParam;
-		FrmPropertyGridDialog frmPropertyGridDialog = new FrmPropertyGridDialog(CommonEnums.PropertyGridUserControlType.LeadLength, object_, useApplyButton: true);
-		if (!frmPropertyGridDialog.ShowModal())
-		{
-			return -1.0;
-		}
-		return ((LeadLengthInputParam)frmPropertyGridDialog.GetModifiedData())?.LeadInLength ?? (-1.0);
 	}
 
 	private void method_26(SelectedLeadPoint selectedLeadPoint_1, double double_0)

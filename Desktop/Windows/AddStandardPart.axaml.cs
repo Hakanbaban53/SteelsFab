@@ -1,11 +1,14 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Input.TextInput;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -19,10 +22,12 @@ using SteelsCAM.Data;
 
 namespace SteelsCAM.Desktop;
 
-public partial class AddStandardPart : Window
+public partial class AddStandardPart : UserControl
 {
-	public delegate void DelAddStandardPart(CAMShapeTool camshapeTool_0);
-	public DelAddStandardPart AddStandradPartToList;
+	internal string Title => (string)Resources["AddStandardPart"];
+	internal string AddedPartPath { get; private set; }
+	internal event Action Finished;
+	internal Func<string, string, MessageBoxButtons, MessageBoxIcon, Task> ShowMessage { get; set; }
 
 	private readonly string string_0;
 	private StandardPartLibHelper.PartLibShape SelectedPart { get; }
@@ -33,8 +38,10 @@ public partial class AddStandardPart : Window
 	public AddStandardPart()
 	{
 		InitializeComponent();
-		DialogHelper.ApplyDialogResources(this, "addstandardpart");
+		DialogHelper.ApplyLocalizedResources(this, "addstandardpart");
+		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 		Resources["NoDataFound"] = LocalizedText.Get("Wpf.ucdesktopfolderbrowser.NoDataFound");
+		ActualThemeVariantChanged += (_, _) => RefreshPreview();
 	}
 
 	public AddStandardPart(string file) : this()
@@ -56,6 +63,8 @@ public partial class AddStandardPart : Window
 		{
 			var input = SelectedPart.Inputs[i];
 			var field = new TextBox { Text = input.InputValue, Tag = input };
+			if (Classes.Contains("touch"))
+				TextInputOptions.SetContentType(field, TextInputContentType.Number);
 			field.Classes.Add("application-dialog");
 			field.Classes.Add("dimension-field");
 			field.TextChanged += method_6;
@@ -120,7 +129,6 @@ public partial class AddStandardPart : Window
 			previewShapes = shapes;
 		else
 		{
-			part.DrawingFillColor = ((ISolidColorBrush)Resources["ThemeAccentFill"]).Color.ToString();
 			previewShapes = [part];
 		}
 		RefreshPreview();
@@ -128,12 +136,15 @@ public partial class AddStandardPart : Window
 
 	private void StandardPartSizeChanged(object sender, SizeChangedEventArgs e)
 	{
-		bool compact = e.NewSize.Width < 650;
+		bool touch = Classes.Contains("touch");
+		bool shortTouch = touch && e.NewSize.Height < 400;
+		bool compact = e.NewSize.Width < (shortTouch ? 470 : 650);
+		Classes.Set("short", shortTouch);
 		Classes.Set("compact", compact);
 		PartLayout.ColumnDefinitions[1].Width = new GridLength(compact ? 0 : 16);
-		PartLayout.ColumnDefinitions[2].Width = new GridLength(compact ? 0 : 292);
+		PartLayout.ColumnDefinitions[2].Width = new GridLength(compact ? 0 : touch ? 250 : 292);
 		PartLayout.RowDefinitions[0].Height = compact
-			? new GridLength(Math.Clamp(e.NewSize.Height * 0.28, 92, 190))
+			? new GridLength(Math.Clamp(e.NewSize.Height * 0.28, shortTouch ? 62 : 92, 190))
 			: GridLength.Star;
 		PartLayout.RowDefinitions[1].Height = compact ? GridLength.Star : new GridLength(0);
 		Grid.SetRow(DimensionsCard, compact ? 1 : 0);
@@ -148,68 +159,72 @@ public partial class AddStandardPart : Window
 		if (previewShapes == null || PreviewViewport.Bounds.Width < 1 || PreviewViewport.Bounds.Height < 1)
 			return;
 
-		var image = CanvasObjectDrawing.RenderPreview(previewShapes, (int)(PreviewViewport.Bounds.Width * RenderScaling),
-			(int)(PreviewViewport.Bounds.Height * RenderScaling), screen: true);
+		if (previewShapes.Count == 1 && previewShapes[0] is CAMShapeTool part &&
+			this.TryFindResource("ThemeAccentFill", out var fill) && fill is ISolidColorBrush brush)
+			part.DrawingFillColor = brush.Color.ToString();
+
+		var scaling = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
+		var image = CanvasObjectDrawing.RenderPreview(previewShapes, (int)(PreviewViewport.Bounds.Width * scaling),
+			(int)(PreviewViewport.Bounds.Height * scaling), screen: true);
 		imgPart.Source = image;
 		preview?.Dispose();
 		preview = image;
 		NoDataMessage.IsVisible = image == null;
 	}
 
-	private void ShowMessage(string message, string title, MessageBoxButtons buttons, MessageBoxIcon icon) =>
-		DialogHelper.ShowMessage(this, message, title, buttons, icon);
-
-	protected override void OnClosed(EventArgs e)
+	internal void DisposeResources()
 	{
 		imgPart.Source = null;
 		imgShape.Source = null;
 		preview?.Dispose();
 		diagram?.Dispose();
-		base.OnClosed(e);
+		preview = null;
+		diagram = null;
 	}
 
-	private void btnAdd_Click(object sender, RoutedEventArgs e)
+	private async void btnAdd_Click(object sender, RoutedEventArgs e)
 	{
-		if (AddStandradPartToList != null)
+		if (SelectedPart == null || AddedPartPath != null)
+			return;
+
+		List<IDrawObject> shapes = StandardPartLibHelper.GetCamShapeOfPartLibShape(SelectedPart);
+		if (CAMShapeTool.CreateCAMShape(shapes) == null)
 		{
-			List<IDrawObject> camShapeOfPartLibShape = StandardPartLibHelper.GetCamShapeOfPartLibShape(SelectedPart);
-			CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(camShapeOfPartLibShape);
-			if (cAMShapeTool == null)
-			{
-				ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("INVALID_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-				return;
-			}
-			string uniqueTmpStandardPartFileName = ApplicationExtensions.GetUniqueTmpStandardPartFileName();
-			new CCAImportExport().Save(camShapeOfPartLibShape, uniqueTmpStandardPartFileName);
-			cAMShapeTool.Data = uniqueTmpStandardPartFileName;
-			Close();
-			AddStandradPartToList(cAMShapeTool);
+			await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("INVALID_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			return;
 		}
+
+		string path = ApplicationExtensions.GetUniqueTmpStandardPartFileName();
+		new CCAImportExport().Save(shapes, path);
+		AddedPartPath = path;
+		Finished?.Invoke();
 	}
 
-	private void btnSetAsDefault_Click(object sender, RoutedEventArgs e)
+	private async void btnSetAsDefault_Click(object sender, RoutedEventArgs e)
 	{
+		if (SelectedPart == null)
+			return;
+
 		if (StandardPartLibHelper.SerializePart(SelectedPart, string_0))
 		{
-			ShowMessage(CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS_SAVED"), CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+			await ShowMessage(CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS_SAVED"), CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		}
 		else
 		{
-			ShowMessage(CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS_SAVING_FAILED"), CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			await ShowMessage(CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS_SAVING_FAILED"), CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 	}
 
 	private void btnCancel_Click(object sender, RoutedEventArgs e)
 	{
-		Close();
+		Finished?.Invoke();
 	}
 
-	private void Window_Loaded(object sender, RoutedEventArgs e)
+	private void Editor_Loaded(object sender, RoutedEventArgs e)
 	{
-		if (SelectedPart == null)
-		{
+		if (SelectedPart == null || pnlProperty.Children.Count != 0)
 			return;
-		}
+
 		CreateDimensionFields();
 		method_7(StandardPartLibHelper.GetCamShapeOfPartLibShape(SelectedPart));
 	}

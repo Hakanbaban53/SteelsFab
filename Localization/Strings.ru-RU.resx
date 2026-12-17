@@ -2760,11 +2760,17 @@
   <data name="Settings.ReportLayout" xml:space="preserve">
     <value>Макет отчёта</value>
   </data>
+  <data name="Settings.Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
   <data name="Settings.ResetHint" xml:space="preserve">
     <value>Щёлкните правой кнопкой мыши по настройке, чтобы сбросить её</value>
   </data>
   <data name="Settings.ResetToDefault" xml:space="preserve">
     <value>Восстановить значение по умолчанию</value>
+  </data>
+  <data name="Settings.DirectoryNotLocal" xml:space="preserve">
+    <value>Эта папка недоступна по локальному пути.</value>
   </data>
   <data name="Settings.SaveFailed" xml:space="preserve">
     <value>Не удалось сохранить. Сохранено предыдущее значение.</value>
@@ -3130,6 +3136,9 @@
   </data>
   <data name="StatusBar.SELECT_APPLICATION_ON_THE_WINDOW" xml:space="preserve">
     <value>Выберите приложение в окне</value>
+  </data>
+  <data name="StatusBar.EDIT_LEAD_TOUCH" xml:space="preserve">
+    <value>Коснитесь точки прокола, чтобы изменить длину захода, или контура, чтобы переместить заход.</value>
   </data>
   <data name="StatusBar.SELECT_A_NEW_LEADIN_LEADOUT_POSITION_ON_THE_CONTOUR_OR_CONTINUOUSLY_LEFT_CLICK_THE_MOUSE_TO_MODIFY_LEAD" xml:space="preserve">
     <value>Выберите новую точку захода/выхода на контуре или отредактируйте длину и положение захода/выхода левым щелчком мыши&#9;&#9;&#9;
@@ -3848,9 +3857,6 @@
   <data name="Wpf.frminputdialogv2.MouseInput" xml:space="preserve">
     <value>Цифровая клавиатура</value>
   </data>
-  <data name="Wpf.frminputdialogv2.Ok" xml:space="preserve">
-    <value>ОК</value>
-  </data>
   <data name="Wpf.frminputdialogv2.Title" xml:space="preserve">
     <value>Ввод значения</value>
   </data>
@@ -4131,7 +4137,7 @@
     <value>Многоугольник</value>
   </data>
   <data name="Wpf.frmpropertydialogv2.Properties" xml:space="preserve">
-    <value>свойства</value>
+    <value>Свойства</value>
   </data>
   <data name="Wpf.frmpropertydialogv2.Radius" xml:space="preserve">
     <value>Радиус</value>
@@ -4473,7 +4479,7 @@
     <value>Сохранить лист</value>
   </data>
   <data name="Wpf.frmstocksheetselection.SelectStockSheet" xml:space="preserve">
-    <value>Выбор делового остатка</value>
+    <value>Выбрать лист со склада</value>
   </data>
   <data name="Wpf.frmstocksheetselection.SelectStockToPreview" xml:space="preserve">
     <value>Выберите лист для предпросмотра.</value>
@@ -5427,7 +5433,7 @@
     <value>Печать</value>
   </data>
   <data name="Wpf.mainwindow.Properties" xml:space="preserve">
-    <value>свойства</value>
+    <value>Свойства</value>
   </data>
   <data name="Wpf.mainwindow.QuadrantSnapPoint" xml:space="preserve">
     <value>Квадрант</value>

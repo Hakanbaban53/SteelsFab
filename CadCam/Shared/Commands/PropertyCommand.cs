@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
@@ -27,7 +28,7 @@ public class PropertyCommand : BaseCommand
 		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.EditProperty;
 	}
 
-	public override void Execute()
+	public override async void Execute()
 	{
 		if (!CanExecute())
 		{
@@ -35,7 +36,7 @@ public class PropertyCommand : BaseCommand
 		}
 		if (CurrentCanvas is CadCanvas wPFCadCanvas && wPFCadCanvas.DataModel.SelectedCount > 0)
 		{
-			UpdateProperty(wPFCadCanvas, wPFCadCanvas.DataModel.SelectedObjects);
+			await UpdateProperties(wPFCadCanvas, wPFCadCanvas.DataModel.SelectedObjects);
 			if (!(CurrentCanvas.CurrentCommand is DimensionBaseCommand))
 			{
 				method_2();
@@ -106,7 +107,10 @@ public class PropertyCommand : BaseCommand
 		}
 	}
 
-	public void UpdateProperty(CadCanvas wpfcadCanvas_0, IEnumerable<IDrawObject> ienumerable_0)
+	public async void UpdateProperty(CadCanvas canvas, IEnumerable<IDrawObject> objects) =>
+		await UpdateProperties(canvas, objects);
+
+	internal async Task UpdateProperties(CadCanvas wpfcadCanvas_0, IEnumerable<IDrawObject> ienumerable_0)
 	{
 		IEnumerable<IDrawObject> enumerable = ienumerable_0;
 		if (!enumerable.Any())
@@ -123,13 +127,23 @@ public class PropertyCommand : BaseCommand
 			{
 				enumerable = enumerable.Except(list);
 			}
-			FrmPropertyDialogV2 frmPropertyDialogV = new FrmPropertyDialogV2(CurrentCanvas as CadCanvas, enumerable);
-			FrmPropertyDialogV2 frmPropertyDialogV2 = frmPropertyDialogV;
-			if (!ShowPropertyDialog(frmPropertyDialogV2))
+			if (wpfcadCanvas_0.PresentProperties is { } present)
 			{
-				return;
+				var form = new DrawingProperties(wpfcadCanvas_0, enumerable.ToList());
+				await present(form);
+				if (form.Accepted)
+					form.UpdateAllSelectedItems();
+				if (wpfcadCanvas_0.CurrentCommand is DimensionBaseCommand)
+					wpfcadCanvas_0.NewDrawingObject = null;
 			}
-			frmPropertyDialogV2.UpdateAllSelectedItems();
+			else
+			{
+				var dialog = new FrmPropertyDialogV2(wpfcadCanvas_0, enumerable);
+				if (!ShowPropertyDialog(dialog))
+					return;
+
+				dialog.UpdateAllSelectedItems();
+			}
 		}
 		method_2();
 		wpfcadCanvas_0.DoInvalidate();

@@ -1,8 +1,10 @@
 using System;
+using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 
@@ -80,7 +82,9 @@ public class CadCanvas : CommonCanvas
 		}
 	}
 
-	internal override void OnMouseLeftButtonDownDoubleClick(PointF position)
+	internal Func<DrawingProperties, Task> PresentProperties { get; set; }
+
+	internal override async void OnMouseLeftButtonDownDoubleClick(PointF position)
 	{
 		if (!(CurrentCommand is NoneCommand) && !(CurrentCommand is SelectCommand))
 		{
@@ -94,7 +98,7 @@ public class CadCanvas : CommonCanvas
 		{
 			PropertyCommand propertyCommand = new PropertyCommand(this);
 			SetCommand(propertyCommand);
-			propertyCommand.UpdateProperty(this, hitObjects);
+			await propertyCommand.UpdateProperties(this, hitObjects);
 			if (!(CurrentCommand is DimensionBaseCommand))
 			{
 				SetCommand(new SelectCommand());

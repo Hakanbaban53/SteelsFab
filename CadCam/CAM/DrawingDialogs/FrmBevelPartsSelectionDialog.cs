@@ -19,7 +19,6 @@ public class FrmBevelPartsSelectionDialog : FrmPartsSelectionDialog
 	{
 		CommandType = command;
 		BevelOffsetInputData = input;
-		DialogHelper.ApplyDialogResources(this, "frmpartsselectiondialog");
 		Opened += LoadBevelPreviews;
 	}
 
@@ -29,8 +28,6 @@ public class FrmBevelPartsSelectionDialog : FrmPartsSelectionDialog
 		{
 			BevelCommand when BevelOffsetInputData?.Mode == 2 => BevelScopePreview.Operation.AllEdges,
 			BevelCommand when BevelOffsetInputData?.Mode == 0 => BevelScopePreview.Operation.InnerEdge,
-			ManualBevelEdgeCutCommand => BevelScopePreview.Operation.SingleEdge,
-			LastCutEdgeCommand => BevelScopePreview.Operation.LastCutEdge,
 			DeleteBevelCommand when BevelOffsetInputData?.Type == 0 => BevelScopePreview.Operation.RemoveTop,
 			DeleteBevelCommand when BevelOffsetInputData?.Type == 2 => BevelScopePreview.Operation.RemoveBottom,
 			DeleteBevelCommand when BevelOffsetInputData?.Type == 3 => BevelScopePreview.Operation.RemoveAll,

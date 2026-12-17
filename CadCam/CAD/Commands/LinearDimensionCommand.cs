@@ -82,11 +82,11 @@ public class LinearDimensionCommand : DimensionBaseCommand
 		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 	}
 
-	public LinearDimensionCommand(bool bool_5, DimensionToolV7 dimensionToolV7_1, FrmPropertyDialogV2 frmPropertyDialogV2_0)
+	internal LinearDimensionCommand(bool bool_5, DimensionToolV7 dimensionToolV7_1, DrawingProperties form)
 	{
 		IsEditMode = bool_5;
 		ExistingObject = dimensionToolV7_1;
-		propertyDialog = frmPropertyDialogV2_0;
+		propertyDialog = form;
 		CaptureSnapPoint = true;
 		bool_4 = true;
 	}
@@ -525,7 +525,7 @@ public class LinearDimensionCommand : DimensionBaseCommand
 		bool value;
 		if (!(value = propertyDialog.ShowModal()))
 		{
-			if (!propertyDialog.IsHidden)
+			if (!propertyDialog.IsHidden && propertyDialog.ResumeEmbedded == null)
 			{
 				ResetCommandAndData();
 			}

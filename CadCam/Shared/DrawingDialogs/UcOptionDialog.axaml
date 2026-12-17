@@ -39,6 +39,20 @@
         </ItemsPanelTemplate>
       </Setter>
     </Style>
+    <Style Selector="TabControl.settings-workspace.job-setup.narrow">
+      <Setter Property="ItemsPanel">
+        <ItemsPanelTemplate>
+          <UniformGrid Columns="2" />
+        </ItemsPanelTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="TabControl.settings-workspace.job-setup.narrow.wide-short">
+      <Setter Property="ItemsPanel">
+        <ItemsPanelTemplate>
+          <UniformGrid Columns="4" />
+        </ItemsPanelTemplate>
+      </Setter>
+    </Style>
     <Style Selector="TabControl.settings-workspace /template/ Border#SettingsCategories">
       <Setter Property="DockPanel.Dock" Value="Left" />
       <Setter Property="Width" Value="178" />
@@ -58,6 +72,19 @@
     <Style Selector="TabControl.settings-workspace.narrow /template/ ScrollViewer#CategoryScroll">
       <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
       <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
+    </Style>
+    <Style Selector="TabControl.settings-workspace.job-setup.narrow /template/ ScrollViewer#CategoryScroll">
+      <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
+    </Style>
+    <Style Selector="TabControl.settings-workspace.job-setup TabItem.settings-category">
+      <Setter Property="Padding" Value="9,5" />
+    </Style>
+    <Style Selector="TabControl.settings-workspace.job-setup.narrow TabItem.settings-category">
+      <Setter Property="HeaderTemplate">
+        <DataTemplate>
+          <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+        </DataTemplate>
+      </Setter>
     </Style>
     <Style Selector="TabControl.settings-workspace /template/ DockPanel#SettingsContent">
       <Setter Property="Margin" Value="20,16,20,12" />
@@ -81,6 +108,7 @@
             <Border Name="CategoryIndicator" Width="3" Height="17" CornerRadius="1.5" HorizontalAlignment="Left"
                     Margin="3,0,0,0" Background="{DynamicResource ThemeAccent}" IsVisible="False" />
             <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Header}" VerticalAlignment="Center"
+                              ContentTemplate="{TemplateBinding HeaderTemplate}"
                               FontSize="{TemplateBinding FontSize}" FontWeight="{TemplateBinding FontWeight}"
                               RecognizesAccessKey="True"
                               Margin="{TemplateBinding Padding}" />
@@ -109,6 +137,13 @@
     <Style Selector="TextBlock#settingsSaveStatus.save-error">
       <Setter Property="Foreground" Value="{DynamicResource ThemeDanger}" />
     </Style>
+    <Style Selector=":is(UserControl).touch TabItem.settings-category, :is(UserControl).touch WrapPanel#workflowActions Button">
+      <Setter Property="MinHeight" Value="44" />
+    </Style>
+    <Style Selector=":is(UserControl).touch WrapPanel#workflowActions Button, Button#btnCloseSettings">
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
   </UserControl.Styles>
   <DockPanel LastChildFill="True">
     <WrapPanel Name="workflowActions" DockPanel.Dock="Bottom" HorizontalAlignment="Right">
@@ -123,6 +158,8 @@
         <TextBlock Name="settingsResetHint" Margin="0,0,12,0" TextWrapping="Wrap"
                    Foreground="{DynamicResource ThemeMuted}" VerticalAlignment="Center" />
         <TextBlock Name="settingsSaveStatus" VerticalAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        <Button Name="btnCloseSettings" Classes="application-dialog" IsVisible="False" MinHeight="44" MinWidth="80"
+                Margin="8,0,0,0" Content="{DynamicResource CloseSettings}" Click="btnCancel_Click" />
       </WrapPanel>
     </Border>
     <TabControl Name="tabControl" SelectionChanged="tabControl_SelectionChanged">

@@ -1,7 +1,6 @@
 using System;
 using System.Linq;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.Command;
@@ -18,7 +17,7 @@ public class PipeSheetSizeCommand : BaseCommand
 		return base.CanExecute();
 	}
 
-	public override void Execute()
+	public override async void Execute()
 	{
 		if (!CanExecute())
 		{
@@ -57,24 +56,16 @@ public class PipeSheetSizeCommand : BaseCommand
 		newSheetSize.UsedHeight = (num3 / Math.PI).RoundToThreePrecision();
 		newSheetSize.Width = num;
 		newSheetSize.UsedWidth = num2;
-		NewSheetSize object_ = newSheetSize;
-		FrmPropertyGridDialog frmPropertyGridDialog = new FrmPropertyGridDialog(CommonEnums.PropertyGridUserControlType.PipeSheetSize, object_);
-		if (!frmPropertyGridDialog.ShowModal())
+		if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.PipeSheetSize, newSheetSize))
 		{
 			CurrentCanvas.SetCommand(new NoneCommand());
 			return;
 		}
-		NewSheetSize newSheetSize2 = (NewSheetSize)frmPropertyGridDialog.GetModifiedData();
-		if (newSheetSize2 == null)
+		if (wPFCamCanvas.MCanvasSize.Height != newSheetSize.Height || wPFCamCanvas.MCanvasSize.Width != newSheetSize.Width)
 		{
-			CurrentCanvas.SetCommand(new NoneCommand());
-			return;
-		}
-		if (wPFCamCanvas.MCanvasSize.Height != newSheetSize2.Height || wPFCamCanvas.MCanvasSize.Width != newSheetSize2.Width)
-		{
-			configuration.SheetHeight = newSheetSize2.Height * Math.PI;
-			configuration.SheetWidth = newSheetSize2.Width;
-			configuration.PipeDiameter = newSheetSize2.Height;
+			configuration.SheetHeight = newSheetSize.Height * Math.PI;
+			configuration.SheetWidth = newSheetSize.Width;
+			configuration.PipeDiameter = newSheetSize.Height;
 			Configuration.Save(configuration);
 			Configuration.ReadAndUpdateLastJobConfig();
 			wPFCamCanvas.UpdateConfiguration();

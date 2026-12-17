@@ -1,0 +1,53 @@
+<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.DrawingProperties"
+    xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:drawingInputControls="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
+    x:CompileBindings="False">
+  <UserControl.Styles>
+    <StyleInclude Source="/Shared/DrawingDialogs/DrawingInputControls/DrawingInputControlStyle.axaml" />
+    <Style Selector=":is(UserControl).touch TextBox.drawing-input-number">
+      <Setter Property="TextInputOptions.ContentType" Value="Number" />
+      <Setter Property="FlowDirection" Value="LeftToRight" />
+      <Setter Property="MinHeight" Value="44" />
+    </Style>
+    <Style Selector="ComboBox#cmbSelectedObjects">
+      <Setter Property="MinHeight" Value="25" />
+    </Style>
+    <Style Selector="Button#BtnReset">
+      <Setter Property="MinHeight" Value="24" />
+    </Style>
+    <Style Selector=":is(UserControl).touch Button.application-dialog, :is(UserControl).touch ComboBox">
+      <Setter Property="MinHeight" Value="44" />
+    </Style>
+  </UserControl.Styles>
+  <Grid Background="{DynamicResource ThemeSurface}">
+    <Border Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+      <Grid Background="#00FFFFFF">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid Name="gridObjectDropDown" Row="0" VerticalAlignment="Center">
+          <ComboBox Name="cmbSelectedObjects" Margin="5" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalAlignment="Top" ItemsSource="{Binding UpdateDrawingItems}" SelectionChanged="cmbSelectedObjects_SelectionChanged">
+            <ComboBox.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding Path=Value.ShapeTypeAsPerCulture}" TextWrapping="Wrap" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+        </Grid>
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+          <Grid Name="gridContainer" Margin="5" />
+        </ScrollViewer>
+        <Grid Row="2" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <drawingInputControls:UcButtonsControl x:Name="ucButtonsControl" Grid.Column="0" Margin="0 5 0 0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ButtonOkIsEnable="True" />
+          <Button Name="BtnReset" Grid.Column="1" VerticalAlignment="Center" Padding="5" Classes="application-dialog" Margin="3" Content="{DynamicResource Reset}" Click="BtnReset_Click" />
+        </Grid>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

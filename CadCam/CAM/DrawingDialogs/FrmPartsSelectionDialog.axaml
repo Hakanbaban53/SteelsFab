@@ -1,43 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
 <Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmPartsSelectionDialog"
-    xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="{DynamicResource Title}" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
-    CanResize="False" Classes="fit-work-area" SizeToContent="WidthAndHeight" Opened="WindowBase_Loaded" FontSize="13"
-    Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" Icon="/Assets/app.ico">
-  <Window.Styles>
-    <Style Selector="RadioButton">
-      <Setter Property="MinHeight" Value="44" />
-      <Setter Property="Width" Value="156" />
-      <Setter Property="ContentTemplate">
-        <DataTemplate>
-          <TextBlock Text="{Binding}" TextWrapping="Wrap" />
-        </DataTemplate>
-      </Setter>
-    </Style>
-  </Window.Styles>
-  <DockPanel Margin="12">
-    <WrapPanel DockPanel.Dock="Bottom" Margin="0,10,0,0" HorizontalAlignment="Center">
-      <Button Name="btnApply" Classes="application-dialog" Content="{DynamicResource Apply}" MinWidth="60" MinHeight="32" IsDefault="True" Click="btnApply_Click" />
-      <Button Name="btnCancel" Classes="application-dialog" Content="{DynamicResource Cancel}" Margin="8,0,0,0" MinWidth="60" MinHeight="32" IsCancel="True" Click="btnCancel_Click" />
-    </WrapPanel>
-    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-      <StackPanel Spacing="5">
-        <WrapPanel>
-          <RadioButton Name="rbtnApplyForThisPartOnly" Content="{DynamicResource ApplyForThisPartOnly}"
-                       VerticalAlignment="Center" GroupName="ApplyOperation" IsCheckedChanged="rbtnApplyForThisPartOnly_Checked" />
-          <Viewbox Name="option1" StretchDirection="DownOnly" IsHitTestVisible="False" />
-        </WrapPanel>
-        <WrapPanel>
-          <RadioButton Name="rbtnApplyForSamePositionParts" Content="{DynamicResource ApplyForSamePositionParts}"
-                       VerticalAlignment="Center" GroupName="ApplyOperation" IsCheckedChanged="rbtnApplyForSamePositionParts_Checked" />
-          <Viewbox Name="option2" StretchDirection="DownOnly" IsHitTestVisible="False" />
-        </WrapPanel>
-        <WrapPanel>
-          <RadioButton Name="rbtnApplyForAllIdenticalParts" Content="{DynamicResource ApplyForAllIdenticalParts}"
-                       VerticalAlignment="Center" GroupName="ApplyOperation" IsCheckedChanged="rbtnApplyForAllIdenticalParts_Checked" />
-          <Viewbox Name="option3" StretchDirection="DownOnly" IsHitTestVisible="False" />
-        </WrapPanel>
-      </StackPanel>
-    </ScrollViewer>
-  </DockPanel>
-</Window>
+        xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" CanResize="False"
+        Classes="fit-work-area" SizeToContent="WidthAndHeight" Icon="/Assets/app.ico"
+        Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" />

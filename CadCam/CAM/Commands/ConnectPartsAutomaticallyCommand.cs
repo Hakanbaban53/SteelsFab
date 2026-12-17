@@ -178,14 +178,14 @@ public class ConnectPartsAutomaticallyCommand : BaseCommand
 		};
 	}
 
-	public override void Execute()
+	public override async void Execute()
 	{
 		if (!CanExecute())
 		{
 			return;
 		}
 		ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-		LineOffset = ConnectPartCommandHelper.GetLineOffset(CurrentCanvas, ConnectPartTaskContext);
+		LineOffset = await ConnectPartCommandHelper.GetLineOffset(CurrentCanvas);
 		if (LineOffset == -1.0)
 		{
 			ConnectPartTaskContext.StartNestingTask(() =>

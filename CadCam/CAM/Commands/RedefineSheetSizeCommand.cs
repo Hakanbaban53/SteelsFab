@@ -1,14 +1,13 @@
 using System;
 using System.Linq;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.Command;
 
 public class RedefineSheetSizeCommand : BaseCommand
 {
-	public override void Execute()
+	public override async void Execute()
 	{
 		if (!CanExecute())
 		{
@@ -47,23 +46,15 @@ public class RedefineSheetSizeCommand : BaseCommand
 		newSheetSize.UsedHeight = num4;
 		newSheetSize.Width = num;
 		newSheetSize.UsedWidth = num3;
-		NewSheetSize object_ = newSheetSize;
-		FrmPropertyGridDialog frmPropertyGridDialog = new FrmPropertyGridDialog(CommonEnums.PropertyGridUserControlType.SheetSize, object_);
-		if (!frmPropertyGridDialog.ShowModal())
+		if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.SheetSize, newSheetSize))
 		{
 			CurrentCanvas.SetCommand(new NoneCommand());
 			return;
 		}
-		NewSheetSize newSheetSize2 = (NewSheetSize)frmPropertyGridDialog.GetModifiedData();
-		if (newSheetSize2 == null)
+		if (wPFCamCanvas.MCanvasSize.Height != newSheetSize.Height || wPFCamCanvas.MCanvasSize.Width != newSheetSize.Width)
 		{
-			CurrentCanvas.SetCommand(new NoneCommand());
-			return;
-		}
-		if (wPFCamCanvas.MCanvasSize.Height != newSheetSize2.Height || wPFCamCanvas.MCanvasSize.Width != newSheetSize2.Width)
-		{
-			configuration.SheetHeight = newSheetSize2.Height;
-			configuration.SheetWidth = newSheetSize2.Width;
+			configuration.SheetHeight = newSheetSize.Height;
+			configuration.SheetWidth = newSheetSize.Width;
 			Configuration.Save(configuration);
 			Configuration.ReadAndUpdateLastJobConfig();
 			wPFCamCanvas.UpdateConfiguration();

@@ -4,6 +4,7 @@ using System.Data;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using Avalonia.Input.TextInput;
 using AvImaging = Avalonia.Media.Imaging;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Data.Model;
@@ -112,7 +113,28 @@ public partial class UcOptionDialog
         dgvExShapeDetails.CellEditEnded += PartNotesEdited;
     }
 
-    private void UpdateWorkspaceResetHint() => settingsResetHint.Text = SettingsText("Settings.ResetHint");
+    internal void UseTouchLayout()
+    {
+        Classes.Add("touch");
+        if (IsJobPreparation)
+        {
+            sheetSizeSettings.UseTouchLayout();
+            tabControl.Classes.Add("settings-workspace");
+            tabControl.Classes.Add("job-setup");
+        }
+        if (autosaveWorkspace)
+        {
+            btnCloseSettings.IsVisible = true;
+            settingsResetHint.IsVisible = false;
+        }
+        Resources["CloseSettings"] = SettingsText("Settings.Close");
+    }
+
+    private void UpdateWorkspaceResetHint()
+    {
+        settingsResetHint.Text = SettingsText("Settings.ResetHint");
+        Resources["CloseSettings"] = SettingsText("Settings.Close");
+    }
 
     private void PartNotesEdited(object sender, Av.DataGridCellEditEndedEventArgs e)
     {
@@ -284,8 +306,12 @@ public partial class UcOptionDialog
         double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value);
 
     private void Number(Av.TextBox editor, Func<Configuration, double> read, Action<Configuration, double> write,
-        double minimum = 0, double maximum = double.MaxValue, Configuration.PreferenceSession scope = null) =>
+        double minimum = 0, double maximum = double.MaxValue, Configuration.PreferenceSession scope = null)
+    {
+        if (Classes.Contains("touch"))
+            TextInputOptions.SetContentType(editor, TextInputContentType.Number);
         Text(editor, text => ReadNumber(text, minimum, maximum), read, write, scope: scope);
+    }
 
     private void Choice<T>(Av.ComboBox editor, Func<T> readEditor, Action<T> writeEditor, Func<Configuration, T> read,
         Action<Configuration, T> write, Func<T> defaultValue = null, Func<T, bool> commit = null,
@@ -330,6 +356,8 @@ public partial class UcOptionDialog
         Check(chkIsFillPartsDisplay, s => s.IsFillPartsWithColor, (s, v) => s.IsFillPartsWithColor = v);
         Check(chkReverseZoom, s => s.IsReverseZoom, (s, v) => s.IsReverseZoom = v);
         Number(txtPointRadius, s => s.PointRadius, (s, v) => s.PointRadius = v);
+        if (Classes.Contains("touch"))
+            TextInputOptions.SetContentType(txtZoomFactor, TextInputContentType.Number);
         Text(txtZoomFactor, ReadPositiveInteger, s => s.ZoomFactor, (s, v) => s.ZoomFactor = v);
         Choice(cmbRulerStyle, () => cmbRulerStyle.SelectedIndex == 0 ? CommonEnums.RulerStyle.Thin : CommonEnums.RulerStyle.Thick,
             value => cmbRulerStyle.SelectedIndex = value == CommonEnums.RulerStyle.Thin ? 0 : 1,
@@ -527,7 +555,7 @@ public partial class UcOptionDialog
             Action<bool> setResetEnabled = null;
             bool saving = false;
 
-            void Save(bool restoreDefault)
+            async void Save(bool restoreDefault)
             {
                 if (synchronizingSettings || saving)
                 {
@@ -545,7 +573,7 @@ public partial class UcOptionDialog
                     else if (!saved.Equals(value))
                     {
                         box.Text = value.ToString(CultureInfo.CurrentCulture);
-                        if (method_10() && TrySaveSetting(() =>
+                        if (await ValidateLeadSpacing() && TrySaveSetting(() =>
                             MaterialDataProvider.SaveLeadSetting(row, thicknessId, field.Key, value, defaults)))
                         {
                             saved = value;
@@ -589,7 +617,7 @@ public partial class UcOptionDialog
         .ToDictionary(column => column.ColumnName,
             column => Av.ControlExtensions.FindControl<Av.TextBox>(leadSettings, (alternative ? "txtAlter" : "txtDefault") + column.ColumnName));
 
-    private void RestoreWorkspaceLeadFormulas()
+    private async void RestoreWorkspaceLeadFormulas()
     {
         var standard = (MaterialDataSet.MaterialLeadSettingsRow)leadSettings.GetLeadRow(false);
         var alternative = (MaterialDataSet.MaterialAlternativeLeadSettingsRow)leadSettings.GetLeadRow(true);
@@ -611,7 +639,7 @@ public partial class UcOptionDialog
                 ShowInvalidSetting();
                 return;
             }
-            saved = method_10() && TrySaveSetting(() => MaterialDataProvider.SaveCalculatedLeadValues(
+            saved = await ValidateLeadSpacing() && TrySaveSetting(() => MaterialDataProvider.SaveCalculatedLeadValues(
                 standard, alternative, leadSettings.MaterialThicknessId, standardValues, alternativeValues));
             if (saved)
             {

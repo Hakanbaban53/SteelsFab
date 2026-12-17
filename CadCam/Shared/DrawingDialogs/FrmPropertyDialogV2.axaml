@@ -1,44 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmPropertyDialogV2"
     xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:drawingInputControls="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
-    x:CompileBindings="False" Opened="Window_Loaded" KeyDown="Window_KeyDown"
+    x:CompileBindings="False" KeyDown="Window_KeyDown"
     Title="{DynamicResource Properties}"
     Background="{DynamicResource ThemeSurface}" Foreground="{DynamicResource ThemeText}"
     Classes="fit-work-area" CanResize="False" CanMinimize="False" SizeToContent="WidthAndHeight" UseLayoutRounding="True"
     ShowInTaskbar="False" WindowStartupLocation="CenterOwner" Icon="/Assets/app.ico">
-  <Window.Styles>
-    <StyleInclude Source="/Shared/DrawingDialogs/DrawingInputControls/DrawingInputControlStyle.axaml" />
-  </Window.Styles>
-  <Grid Background="{DynamicResource ThemeSurface}">
-    <Border Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
-      <Grid Background="#00FFFFFF">
-        <Grid.RowDefinitions>
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="*" />
-          <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
-        <Grid Name="gridObjectDropDown" Row="0" VerticalAlignment="Center">
-          <ComboBox Name="cmbSelectedObjects" MinHeight="25" Margin="5" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalAlignment="Top" ItemsSource="{Binding UpdateDrawingItems}" SelectionChanged="cmbSelectedObjects_SelectionChanged">
-            <ComboBox.ItemTemplate>
-              <DataTemplate>
-                <TextBlock Text="{Binding Path=Value.ShapeTypeAsPerCulture}" TextWrapping="Wrap" />
-              </DataTemplate>
-            </ComboBox.ItemTemplate>
-          </ComboBox>
-        </Grid>
-        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-          <Grid Name="gridContainer" Margin="5" />
-        </ScrollViewer>
-        <Grid Row="2" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10">
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="*" />
-          </Grid.ColumnDefinitions>
-          <drawingInputControls:UcButtonsControl x:Name="ucButtonsControl" Grid.Column="0" Margin="0 5 0 0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ButtonOkIsEnable="True" />
-          <Button Name="BtnReset" Grid.Column="1" VerticalAlignment="Center" Padding="5" MinHeight="24" Classes="application-dialog" Margin="3" Content="{DynamicResource Reset}" Click="BtnReset_Click" />
-        </Grid>
-      </Grid>
-    </Border>
-  </Grid>
 </Window>

@@ -2757,11 +2757,17 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Settings.ReportLayout" xml:space="preserve">
     <value>Rapor görünümü</value>
   </data>
+  <data name="Settings.Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
   <data name="Settings.ResetHint" xml:space="preserve">
     <value>Sıfırlamak için ayara sağ tıklayın</value>
   </data>
   <data name="Settings.ResetToDefault" xml:space="preserve">
     <value>Varsayılana dön</value>
+  </data>
+  <data name="Settings.DirectoryNotLocal" xml:space="preserve">
+    <value>Bu klasöre yerel dosya yoluyla erişilemiyor.</value>
   </data>
   <data name="Settings.SaveFailed" xml:space="preserve">
     <value>Kaydedilemedi. Önceki değer korundu.</value>
@@ -3089,6 +3095,9 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="StatusBar.SELECT_APPLICATION_ON_THE_WINDOW" xml:space="preserve">
     <value>Pencerede uygulama seçimi yapın</value>
+  </data>
+  <data name="StatusBar.EDIT_LEAD_TOUCH" xml:space="preserve">
+    <value>Giriş uzunluğunu değiştirmek için delme noktasına, girişi taşımak için kontura dokunun.</value>
   </data>
   <data name="StatusBar.SELECT_A_NEW_LEADIN_LEADOUT_POSITION_ON_THE_CONTOUR_OR_CONTINUOUSLY_LEFT_CLICK_THE_MOUSE_TO_MODIFY_LEAD" xml:space="preserve">
     <value>Yeni giriş/çıkış yerini kontur üzerinde belirleyiniz yada mouse ile giriş/çıkış üzerine gelin uzatma/kısaltma işlemini yapın&#9;&#9;&#9;
@@ -3793,9 +3802,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.frminputdialogv2.MouseInput" xml:space="preserve">
     <value>Sayısal Tuş Takımı</value>
   </data>
-  <data name="Wpf.frminputdialogv2.Ok" xml:space="preserve">
-    <value>Tamam</value>
-  </data>
   <data name="Wpf.frminputdialogv2.Title" xml:space="preserve">
     <value>Ölçülendirme Penceresi</value>
   </data>
@@ -4076,7 +4082,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Çokgen</value>
   </data>
   <data name="Wpf.frmpropertydialogv2.Properties" xml:space="preserve">
-    <value>Özellikleri</value>
+    <value>Özellikler</value>
   </data>
   <data name="Wpf.frmpropertydialogv2.Radius" xml:space="preserve">
     <value>yarıçap</value>
@@ -4418,7 +4424,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Değişiklikleri Kaydet</value>
   </data>
   <data name="Wpf.frmstocksheetselection.SelectStockSheet" xml:space="preserve">
-    <value>Levha Stok Takip Ekranı</value>
+    <value>Stoktan Sac Seç</value>
   </data>
   <data name="Wpf.frmstocksheetselection.SelectStockToPreview" xml:space="preserve">
     <value>Önizlemek için bir levha seçin.</value>
@@ -5324,7 +5330,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Yazdır</value>
   </data>
   <data name="Wpf.mainwindow.Properties" xml:space="preserve">
-    <value>Özellikleri</value>
+    <value>Özellikler</value>
   </data>
   <data name="Wpf.mainwindow.QuadrantSnapPoint" xml:space="preserve">
     <value>Düzlem Yakalama Ceyrek Yakalama</value>

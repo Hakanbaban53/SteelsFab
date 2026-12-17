@@ -1,0 +1,51 @@
+<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.CamShapeError"
+             xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:icons="using:SteelsCAM.Appearance">
+  <UserControl.Styles>
+    <Style Selector="Grid.error-example TextBlock">
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector=":is(UserControl).touch Button.application-dialog">
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+  <DockPanel Margin="10" KeyboardNavigation.TabNavigation="Cycle">
+    <StackPanel DockPanel.Dock="Bottom" Spacing="6" Margin="0,8,0,0">
+      <TextBlock TextWrapping="Wrap" Text="{DynamicResource ConfirmMessage}" />
+      <WrapPanel HorizontalAlignment="Right">
+        <Button Classes="application-dialog" Name="btnYes" MinWidth="70" Margin="0,0,8,0"
+                Content="{DynamicResource Yes}" IsDefault="True" Click="btnYes_Click" />
+        <Button Classes="application-dialog" Name="btnNo" MinWidth="70" Content="{DynamicResource No}"
+                IsCancel="True" Click="btnNo_Click" />
+      </WrapPanel>
+    </StackPanel>
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+        <TextBlock TextWrapping="Wrap" Text="{DynamicResource DialogBoxMessage}" />
+        <Grid Classes="error-example" ColumnDefinitions="100,*" ColumnSpacing="10">
+          <icons:AvaloniaCommandIcon IconName="preview-gap-error" Width="100" Height="65" Foreground="{DynamicResource ThemeText}" />
+          <TextBlock Grid.Column="1" Text="{DynamicResource GapErrorMessage}" />
+        </Grid>
+        <Grid Classes="error-example" ColumnDefinitions="100,*" ColumnSpacing="10">
+          <icons:AvaloniaCommandIcon IconName="preview-intersection-error" Width="100" Height="65" Foreground="{DynamicResource ThemeText}" />
+          <TextBlock Grid.Column="1" Text="{DynamicResource IntersectionErrorMessage}" />
+        </Grid>
+        <Grid Classes="error-example" ColumnDefinitions="100,*" ColumnSpacing="10">
+          <icons:AvaloniaCommandIcon IconName="preview-overlap-error" Width="100" Height="65" Foreground="{DynamicResource ThemeText}" />
+          <TextBlock Grid.Column="1" Text="{DynamicResource OverlappingErrorMessage}" />
+        </Grid>
+        <Grid Classes="error-example" ColumnDefinitions="100,*" ColumnSpacing="10">
+          <icons:AvaloniaCommandIcon IconName="preview-outer-contour-error" Width="100" Height="65" Foreground="{DynamicResource ThemeText}" />
+          <TextBlock Grid.Column="1" Text="{DynamicResource OuterContourErrorMessage}" />
+        </Grid>
+        <Grid Classes="error-example" ColumnDefinitions="100,*" ColumnSpacing="10">
+          <TextBlock FontSize="62" Text="{DynamicResource TextSample}" FontFamily="avares://SteelsCAM.CadCam/fonts#Stencil" />
+          <TextBlock Grid.Column="1" Text="{DynamicResource TextErrorMessage}" />
+        </Grid>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

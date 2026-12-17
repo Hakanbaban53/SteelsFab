@@ -23,7 +23,8 @@ public static class ApplicationPaths
 
     public static string InstallationDirectory => AppContext.BaseDirectory;
     public static string SimulatorExecutable => Path.Combine(InstallationDirectory, "Simulator", ProductIdentity.SimulatorExecutable);
-    public static string StandardPartsDirectory => Path.Combine(InstallationDirectory, "StandardParts");
+    public static string StandardPartsDirectory => Path.Combine(
+        OperatingSystem.IsAndroid() ? ProfileRoot : InstallationDirectory, "StandardParts");
     public static string StandardPartImagesDirectory => Path.Combine(StandardPartsDirectory, "ImageStandardPart");
     public static string ReportLogo => Path.Combine(InstallationDirectory, "Images", "logo-128.png");
     public static string WindowsInstallerExecutable => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "msiexec.exe");

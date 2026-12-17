@@ -291,11 +291,11 @@ public class ConnectPartsManuallyCommand : BaseCommand
 		ConnectionData = new List<ConnectionData>();
 	}
 
-	private void method_0()
+	private async Task ReadConnectionWidth()
 	{
 		if (LineOffset == -1.0)
 		{
-			LineOffset = ConnectPartCommandHelper.GetLineOffset(CurrentCanvas);
+			LineOffset = await ConnectPartCommandHelper.GetLineOffset(CurrentCanvas);
 		}
 	}
 
@@ -304,7 +304,7 @@ public class ConnectPartsManuallyCommand : BaseCommand
 		ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
 	}
 
-	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
+	public override async void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
 	{
 		if (!CanExecute())
 		{
@@ -331,7 +331,7 @@ public class ConnectPartsManuallyCommand : BaseCommand
 		else
 		{
 			MousePoint = mousePoint;
-			if (commandSenderType == CommandEnums.CommandSenderType.MouseDown && !method_21(MousePoint))
+			if (commandSenderType == CommandEnums.CommandSenderType.MouseDown && !await method_21(MousePoint))
 			{
 				CurrentCanvas.SetCommand(new NoneCommand());
 			}
@@ -1301,7 +1301,7 @@ public class ConnectPartsManuallyCommand : BaseCommand
 		return true;
 	}
 
-	private bool method_21(UnitPoint unitPoint_5)
+	private async Task<bool> method_21(UnitPoint unitPoint_5)
 	{
 		if (!(CurrentCanvas is CamCanvas wPFCamCanvas))
 		{
@@ -1329,7 +1329,7 @@ public class ConnectPartsManuallyCommand : BaseCommand
 			{
 				CamShapeTool1 = cAMShapeTool;
 				ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-				method_0();
+				await ReadConnectionWidth();
 				if (LineOffset == -1.0)
 				{
 					method_6();

@@ -498,6 +498,12 @@ public class OpenFileCommand : BaseCommand
 		CurrentCanvas.DoInvalidate();
 	}
 
+	internal void OpenCamEssi(string path)
+	{
+		ImportFiles = [path];
+		method_9();
+	}
+
 	private void method_9()
 	{
 		string text = ImportFiles.First();

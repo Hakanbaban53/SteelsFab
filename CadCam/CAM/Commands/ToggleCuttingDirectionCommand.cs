@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
@@ -48,30 +48,30 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 		return CurrentCanvas is CamCanvas;
 	}
 
-	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
+	public override async void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
 	{
-		method_0(mousePoint, commandSenderType);
+		await HandlePointer(mousePoint, commandSenderType);
 	}
 
-	public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
+	public override async void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
 	{
-		method_0(mousePoint, commandSenderType);
+		await HandlePointer(mousePoint, commandSenderType);
 	}
 
-	private void method_0(UnitPoint unitPoint_1, CommandEnums.CommandSenderType commandSenderType_0)
+	private async Task HandlePointer(UnitPoint unitPoint_1, CommandEnums.CommandSenderType commandSenderType_0)
 	{
 		if (CanExecute())
 		{
 			if (commandSenderType_0 == CommandEnums.CommandSenderType.MouseUp)
 			{
-				method_1(CurrentCanvas, unitPoint_1);
+				await ToggleAt(CurrentCanvas, unitPoint_1);
 			}
 			ShowCommandStatus();
 			CurrentCanvas.DoInvalidate();
 		}
 	}
 
-	private void method_1(ICanvas icanvas_0, UnitPoint unitPoint_1)
+	private async Task ToggleAt(ICanvas icanvas_0, UnitPoint unitPoint_1)
 	{
 		CamCanvas wPFCamCanvas = icanvas_0 as CamCanvas;
 		try
@@ -98,21 +98,21 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 				}
 				if (selectedLeadPoint == null || selectedLeadPoint.OriginalLeadPoint == null)
 				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("SHAPE_HAS_NO_LEAD"), CommonFunction.GetUIMessage("GENERATE_TOOLPATH"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+					await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("SHAPE_HAS_NO_LEAD"), CommonFunction.GetUIMessage("GENERATE_TOOLPATH"), MessageBoxIcon.Error);
 					CurrentCanvas.SetCommand(new NoneCommand());
 					return;
 				}
 				LeadHelper.smethod_112(bool_2: false);
 				LeadHelper.smethod_4(bool_2: false, bool_3: true);
 				LeadHelper.InitializeLeadValidationParameters(wPFCamCanvas);
-				ChangeCuttingDirection(selectedLeadPoint, iDrawObject_, cAMShapeTool_, wPFCamCanvas, boolean_, unitPoint_1, @class.BevelCuttingType_0);
+				await ChangeCuttingDirection(selectedLeadPoint, iDrawObject_, cAMShapeTool_, wPFCamCanvas, boolean_, unitPoint_1, @class.BevelCuttingType_0);
 			}
 			else if (remnantTool != null)
 			{
 				SelectedLeadPoint leadPointBasedOnLeadDrawingObjects = LeadSelectionHelper.GetLeadPointBasedOnLeadDrawingObjects(wPFCamCanvas, unitPoint_1);
 				if (leadPointBasedOnLeadDrawingObjects == null)
 				{
-					Common.ShowMessage(CommonFunction.GetUIMessage("SHAPE_HAS_NO_LEAD"), CommonFunction.GetUIMessage("GENERATE_TOOLPATH"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+					await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("SHAPE_HAS_NO_LEAD"), CommonFunction.GetUIMessage("GENERATE_TOOLPATH"), MessageBoxIcon.Error);
 					CurrentCanvas.SetCommand(new NoneCommand());
 					return;
 				}
@@ -188,7 +188,7 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 		CurrentCanvas.SetStatusBarMessage(empty, string_);
 	}
 
-	public void ChangeCuttingDirection(SelectedLeadPoint selectedLeadPoint_0, IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, bool bool_3, UnitPoint unitPoint_1, BevelCuttingType bevelCuttingType_0, ToolPath toolPath_0 = null)
+	internal async Task ChangeCuttingDirection(SelectedLeadPoint selectedLeadPoint_0, IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, bool bool_3, UnitPoint unitPoint_1, BevelCuttingType bevelCuttingType_0, ToolPath toolPath_0 = null)
 	{
 		try
 		{
@@ -266,19 +266,16 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 			{
 				return;
 			}
-			wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-			ApplyOperationMode = LeadSelectionHelper.ShowSelectOperationDialog(ApplyOperationMode);
-			if (ApplyOperationMode == CommonEnums.ApplyOperationMode.Cancel)
-			{
+			var mode = await wpfcamCanvas_0.SelectPartScope(ApplyOperationMode);
+			if (mode == CommonEnums.ApplyOperationMode.Cancel)
 				return;
-			}
+			ApplyOperationMode = mode;
+			if (mode == CommonEnums.ApplyOperationMode.OnlyCurrentPart && !LeadHelper.smethod_1(leadPoint))
+				return;
+			wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 			switch (ApplyOperationMode)
 			{
 			case CommonEnums.ApplyOperationMode.OnlyCurrentPart:
-				if (!LeadHelper.smethod_1(leadPoint))
-				{
-					return;
-				}
 				toolPath[index] = leadPoint;
 				break;
 			case CommonEnums.ApplyOperationMode.SamePositionParts:
@@ -294,7 +291,7 @@ public class ToggleCuttingDirectionCommand : BaseCommand
 		}
 		catch (Exception exception_)
 		{
-			Common.ShowMessage(Localization.LocalizedText.Get("Cam.CuttingDirectionChangeFailed"), Localization.LocalizedText.Get("Common.OperationFailed"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			await CurrentCanvas.ShowCommandMessage(Localization.LocalizedText.Get("Cam.CuttingDirectionChangeFailed"), Localization.LocalizedText.Get("Common.OperationFailed"), MessageBoxIcon.Error);
 			ExceptionHelper.LogError(exception_);
 		}
 	}

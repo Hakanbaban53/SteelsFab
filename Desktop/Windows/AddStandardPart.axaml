@@ -1,10 +1,7 @@
-<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="SteelsCAM.Desktop.AddStandardPart"
-        Title="{DynamicResource AddStandardPart}" Width="808" Height="596" MinWidth="344" MinHeight="280" Classes="fit-work-area"
-        WindowStartupLocation="CenterOwner" CanResize="False" ShowInTaskbar="False"
-        Background="{DynamicResource ThemeWindow}" UseLayoutRounding="True"
-        Icon="avares://SteelsCAM/Assets/app.ico" Loaded="Window_Loaded" SizeChanged="StandardPartSizeChanged">
-  <Window.Styles>
+        UseLayoutRounding="True" Loaded="Editor_Loaded" SizeChanged="StandardPartSizeChanged">
+  <UserControl.Styles>
     <Style Selector="Border.section-card">
       <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
       <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
@@ -12,7 +9,7 @@
       <Setter Property="CornerRadius" Value="8" />
       <Setter Property="Padding" Value="16" />
     </Style>
-    <Style Selector="Window.compact Border.section-card">
+    <Style Selector=":is(UserControl).compact Border.section-card">
       <Setter Property="Padding" Value="9" />
     </Style>
     <Style Selector="TextBlock.section-heading">
@@ -32,8 +29,31 @@
       <Setter Property="MinHeight" Value="32" />
       <Setter Property="Padding" Value="14,4" />
     </Style>
-  </Window.Styles>
-  <Grid>
+    <Style Selector=":is(UserControl).touch Button.dialog-action">
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector=":is(UserControl).touch TextBox.dimension-field">
+      <Setter Property="MinHeight" Value="44" />
+    </Style>
+    <Style Selector="Border#PreviewFrame">
+      <Setter Property="Padding" Value="10" />
+    </Style>
+    <Style Selector="Image#imgShape">
+      <Setter Property="MaxHeight" Value="178" />
+    </Style>
+    <Style Selector=":is(UserControl).touch.short TextBlock.section-heading">
+      <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
+    <Style Selector=":is(UserControl).touch.short Border#PreviewCard, :is(UserControl).touch.short Border#PreviewFrame">
+      <Setter Property="Padding" Value="5" />
+    </Style>
+    <Style Selector=":is(UserControl).touch.short Image#imgShape">
+      <Setter Property="MaxHeight" Value="104" />
+    </Style>
+  </UserControl.Styles>
+  <Grid KeyboardNavigation.TabNavigation="Cycle">
     <Grid.RowDefinitions>
       <RowDefinition Height="*" />
       <RowDefinition Height="Auto" />
@@ -44,11 +64,11 @@
         <ColumnDefinition Width="16" />
         <ColumnDefinition Width="292" />
       </Grid.ColumnDefinitions>
-      <Border Classes="section-card">
+      <Border Name="PreviewCard" Classes="section-card">
         <DockPanel>
           <TextBlock DockPanel.Dock="Top" Classes="section-heading" Text="{DynamicResource Preview}" />
-          <Border Background="{DynamicResource ThemeCanvas}" BorderBrush="{DynamicResource ThemeBorder}"
-                  BorderThickness="1" CornerRadius="6" Padding="10">
+          <Border Name="PreviewFrame" Background="{DynamicResource ThemeCanvas}" BorderBrush="{DynamicResource ThemeBorder}"
+                  BorderThickness="1" CornerRadius="6">
             <Grid x:Name="PreviewViewport" SizeChanged="PreviewViewport_SizeChanged">
               <Image x:Name="imgPart" Stretch="Uniform" AutomationProperties.Name="{DynamicResource Preview}" />
               <TextBlock x:Name="NoDataMessage" Text="{DynamicResource NoDataFound}" IsVisible="False"
@@ -65,7 +85,7 @@
             <StackPanel>
               <Border x:Name="DiagramFrame" IsVisible="False" Background="{DynamicResource ThemeCanvas}" BorderBrush="{DynamicResource ThemeBorder}"
                       BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,14">
-                <Image x:Name="imgShape" MaxHeight="178" Stretch="Uniform" AutomationProperties.Name="{DynamicResource Dimensions}" />
+                <Image x:Name="imgShape" Stretch="Uniform" AutomationProperties.Name="{DynamicResource Dimensions}" />
               </Border>
               <Grid x:Name="pnlProperty" ColumnDefinitions="*,12,100" />
             </StackPanel>
@@ -85,4 +105,4 @@
       </WrapPanel>
     </Border>
   </Grid>
-</Window>
+</UserControl>

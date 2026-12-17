@@ -23,11 +23,11 @@ public class AlignDimensionCommand : DimensionBaseCommand
 		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 	}
 
-	public AlignDimensionCommand(bool bool_4, DimensionToolV7 dimensionToolV7_1, FrmPropertyDialogV2 frmPropertyDialogV2_0)
+	internal AlignDimensionCommand(bool bool_4, DimensionToolV7 dimensionToolV7_1, DrawingProperties form)
 	{
 		IsEditMode = bool_4;
 		ExistingObject = dimensionToolV7_1;
-		propertyDialog = frmPropertyDialogV2_0;
+		propertyDialog = form;
 		CaptureSnapPoint = true;
 	}
 
@@ -312,7 +312,7 @@ public class AlignDimensionCommand : DimensionBaseCommand
 		bool value;
 		if (!(value = propertyDialog.ShowModal()))
 		{
-			if (!propertyDialog.IsHidden)
+			if (!propertyDialog.IsHidden && propertyDialog.ResumeEmbedded == null)
 			{
 				ResetCommandAndData();
 			}

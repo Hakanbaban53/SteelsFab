@@ -3924,11 +3924,17 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Settings.ReportLayout" xml:space="preserve">
     <value>Report layout</value>
   </data>
+  <data name="Settings.Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
   <data name="Settings.ResetHint" xml:space="preserve">
     <value>Right-click a setting to reset it</value>
   </data>
   <data name="Settings.ResetToDefault" xml:space="preserve">
     <value>Reset to default</value>
+  </data>
+  <data name="Settings.DirectoryNotLocal" xml:space="preserve">
+    <value>This folder is unavailable as a local path.</value>
   </data>
   <data name="Settings.SaveFailed" xml:space="preserve">
     <value>Couldn’t save. The previous value was kept.</value>
@@ -4256,6 +4262,9 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="StatusBar.SELECT_APPLICATION_ON_THE_WINDOW" xml:space="preserve">
     <value>Select application on the window</value>
+  </data>
+  <data name="StatusBar.EDIT_LEAD_TOUCH" xml:space="preserve">
+    <value>Tap the pierce point to edit lead length, or tap the contour to move the lead.</value>
   </data>
   <data name="StatusBar.SELECT_A_NEW_LEADIN_LEADOUT_POSITION_ON_THE_CONTOUR_OR_CONTINUOUSLY_LEFT_CLICK_THE_MOUSE_TO_MODIFY_LEAD" xml:space="preserve">
     <value>Select a new leadin/leadout position on the contour or Continuously left  click the mouse to modify lead</value>
@@ -4961,9 +4970,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.frminputdialogv2.MouseInput" xml:space="preserve">
     <value>Numeric Keypad</value>
-  </data>
-  <data name="Wpf.frminputdialogv2.Ok" xml:space="preserve">
-    <value>OK</value>
   </data>
   <data name="Wpf.frminputdialogv2.Title" xml:space="preserve">
     <value>Input Values</value>

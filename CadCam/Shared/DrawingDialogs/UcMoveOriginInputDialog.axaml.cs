@@ -48,7 +48,8 @@ public partial class UcMoveOriginInputDialog : PropertyDialogPanel
 	private void btnPickOiriginPoint_Click(object sender, RoutedEventArgs e)
 	{
 		originDetails_0.PickOriginPoint = true;
-		(TopLevel.GetTopLevel(this) as FrmPropertyGridDialog)?.Accept();
+		if (!AcceptDialog())
+			originDetails_0.PickOriginPoint = false;
 	}
 
 	public override void SetPropertyNameAndDescription(string controlName)

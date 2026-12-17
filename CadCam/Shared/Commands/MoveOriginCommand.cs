@@ -1,10 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.DrawingGeometry;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
@@ -37,16 +36,16 @@ public class MoveOriginCommand : BaseCommand
 		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 	}
 
-	public override void Execute()
+	public override async void Execute()
 	{
 		if (CanExecute())
 		{
 			ShowCommandStatus();
-			method_0();
+			await EditOrigin();
 		}
 	}
 
-	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
+	public override async void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
 	{
 		if (CanExecute())
 		{
@@ -56,7 +55,7 @@ public class MoveOriginCommand : BaseCommand
 				_OriginDetails.NewOriginPoint = mousePoint;
 				CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 				ShowCommandStatus();
-				method_0();
+				await EditOrigin();
 			}
 			ShowCommandStatus();
 			CurrentCanvas.DoInvalidate();
@@ -94,42 +93,32 @@ public class MoveOriginCommand : BaseCommand
 		CurrentCanvas.SetStatusBarMessage(empty, string_);
 	}
 
-	private void method_0()
+	private async Task EditOrigin()
 	{
 		if (_OriginDetails == null)
 		{
 			_OriginDetails = new OriginDetails(CurrentCanvas.OriginPoint);
 		}
-		FrmPropertyGridDialog frmPropertyGridDialog = new FrmPropertyGridDialog(CommonEnums.PropertyGridUserControlType.MoveOrigin, _OriginDetails);
-		if (!frmPropertyGridDialog.ShowModal())
+		while (await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.MoveOrigin, _OriginDetails))
 		{
-			method_3();
-			CurrentCanvas.SetCommand(new NoneCommand());
-			return;
+			if (_OriginDetails.PickOriginPoint)
+			{
+				CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
+				list_0 = method_1();
+				ShowCommandStatus();
+				return;
+			}
+			if (method_2())
+			{
+				CurrentCanvas.UpdateOriginPoint(_OriginDetails.NewOriginPoint);
+				CurrentCanvas.DoInvalidate();
+				break;
+			}
+			await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("INVALID_ORIGIN_POINT"),
+				CommonFunction.GetUIMessage("ORIGIN_POINT"), MessageBoxIcon.Warning);
 		}
-		_OriginDetails = (OriginDetails)frmPropertyGridDialog.GetModifiedData();
-		if (_OriginDetails == null)
-		{
-			method_3();
-			CurrentCanvas.SetCommand(new NoneCommand());
-		}
-		else if (_OriginDetails.PickOriginPoint)
-		{
-			CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-			list_0 = method_1();
-		}
-		else if (method_2())
-		{
-			CurrentCanvas.UpdateOriginPoint(_OriginDetails.NewOriginPoint);
-			method_3();
-			CurrentCanvas.SetCommand(new NoneCommand());
-			CurrentCanvas.DoInvalidate();
-		}
-		else
-		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_ORIGIN_POINT"), CommonFunction.GetUIMessage("ORIGIN_POINT"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
-			method_0();
-		}
+		method_3();
+		CurrentCanvas.SetCommand(new NoneCommand());
 	}
 
 	private List<CloseShapeTool> method_1()

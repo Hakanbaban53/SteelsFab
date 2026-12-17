@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -36,10 +37,26 @@ public partial class DialogHelper
 		if (!Dispatcher.UIThread.CheckAccess())
 			return Dispatcher.UIThread.Invoke(() => ShowMessage(owner, text, title, buttons, icon, noIsCancel));
 
-		var dialog = new FrmMessageBoxExtended(text, title ?? ProductIdentity.Name, buttons, icon, noIsCancel: noIsCancel);
-		ApplyDialogResources(dialog);
+		var dialog = CreateMessage(text, title, buttons, icon, noIsCancel);
 		ShowAvaloniaDialog(owner, dialog);
 		return dialog.Outcome;
+	}
+
+	internal static async Task<CommonEnums.MessageBoxResult> ShowOwnedMessageAsync(Window owner,
+		string text, string title, CommonEnums.MessageBoxButtons buttons, CommonEnums.MessageBoxIcon icon)
+	{
+		var dialog = CreateMessage(text, title, buttons, icon, noIsCancel: false);
+		FitToWorkingArea(owner, dialog);
+		await dialog.ShowDialog(owner);
+		return dialog.Outcome;
+	}
+
+	private static FrmMessageBoxExtended CreateMessage(string text, string title, CommonEnums.MessageBoxButtons buttons,
+		CommonEnums.MessageBoxIcon icon, bool noIsCancel)
+	{
+		var dialog = new FrmMessageBoxExtended(text, title ?? ProductIdentity.Name, buttons, icon, noIsCancel: noIsCancel);
+		ApplyDialogResources(dialog);
+		return dialog;
 	}
 
 	public static void ShowAvaloniaDialog(Window owner, Window dialog)
