@@ -1,0 +1,36 @@
+<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.DialogMessage"
+        xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:icons="using:SteelsCAM.Appearance">
+  <UserControl.Styles>
+    <Style Selector="UserControl.touch Button.application-dialog">
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="*,Auto,Auto" ColumnDefinitions="Auto,*">
+    <icons:AvaloniaCommandIcon Name="imgMessageBoxIcon" Grid.Row="0" Grid.Column="0" Margin="10"
+                               HorizontalAlignment="Center" VerticalAlignment="Top" Height="32" Width="32"
+                               IconName="detecterror" Foreground="{DynamicResource ThemeWarning}" />
+    <ScrollViewer Grid.Row="0" Grid.Column="1" MaxHeight="300" Margin="10"
+                  HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <TextBlock Name="tbMessage" TextWrapping="Wrap" VerticalAlignment="Center" />
+    </ScrollViewer>
+    <CheckBox Name="cbMessage" Grid.Row="1" Grid.Column="1" Margin="10,5,5,0"
+              HorizontalAlignment="Left" VerticalAlignment="Bottom" Classes="application-dialog" IsVisible="False">
+      <CheckBox.ContentTemplate>
+        <DataTemplate>
+          <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+        </DataTemplate>
+      </CheckBox.ContentTemplate>
+    </CheckBox>
+    <WrapPanel Grid.Row="2" Grid.ColumnSpan="2"
+                HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="5">
+      <Button Name="btnYes" Classes="application-dialog" Margin="5" MinWidth="70"
+              IsDefault="True" Click="ChooseResult_Click" />
+      <Button Name="btnNo" Classes="application-dialog" Margin="5" MinWidth="70"
+              IsVisible="False" Click="ChooseResult_Click" />
+      <Button Name="btnCancel" Classes="application-dialog" Margin="5" MinWidth="70"
+              IsVisible="False" Click="ChooseResult_Click" />
+    </WrapPanel>
+  </Grid>
+</UserControl>

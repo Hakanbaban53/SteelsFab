@@ -134,7 +134,7 @@ public class ExcelReportHelper
 				string fileNameWithoutExtension = System.IO.Path.GetFileNameWithoutExtension(nestingReportHeader.FileName);
 				string empty = string.Empty;
 				string text = $"{PdfHelper.GenerateFileNameOnly(pdfExportSettings_1, fileNameWithoutExtension, i, bool_1)}.xlsx";
-				empty = $"{directoryName}\\{text}";
+				empty = System.IO.Path.Combine(directoryName, text);
 				nestingReportHeader.FileName = text;
 				spreadsheetDocument = SpreadsheetDocument.Create(empty, SpreadsheetDocumentType.Workbook);
 				WorkbookPart workbookPart = spreadsheetDocument.AddWorkbookPart();

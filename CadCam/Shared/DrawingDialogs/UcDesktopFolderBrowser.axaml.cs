@@ -35,6 +35,7 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 	private List<IDrawObject> drawingObjects;
 	private List<IDrawObject> previewShapes;
 	private string previewFile;
+	private string selectedDocument;
 	private bool mIsZoomIn;
 	private bool selectingFolder;
 
@@ -96,6 +97,15 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 		Grid.SetColumn(previewPane, stackPreview ? 0 : 2);
 		Grid.SetColumnSpan(previewPane, stackPreview ? 3 : 1);
 		gridSplitter.IsVisible = ShowFileExplorer || (ShowPreview && !stackPreview);
+		if (selectedDocument != null)
+		{
+			gridContainer.ColumnDefinitions[0].Width = new GridLength(0);
+			gridContainer.RowDefinitions[1].Height = new GridLength(0);
+			Grid.SetRow(previewPane, 0);
+			Grid.SetColumn(previewPane, 0);
+			Grid.SetColumnSpan(previewPane, 3);
+			gridSplitter.IsVisible = false;
+		}
 	}
 
 	private void RefreshTheme(object sender, EventArgs args)
@@ -108,6 +118,16 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 	public void SetSelectionMode(SelectionMode mode) => wpfFileExplorer.SetSelectionMode(mode);
 
 	internal void FocusPath() => txtPathInfo.Focus();
+
+	internal void PreviewDocument(string path)
+	{
+		selectedDocument = path;
+		pnlPathInfo.IsVisible = false;
+		MainTreeView.IsVisible = false;
+		ShowFileExplorer = false;
+		ApplyBrowserLayout(Bounds.Size);
+		PreviewCompletion = SetImagePreview(path, zoomIn: false);
+	}
 
 	private static string FolderText(string key) => LocalizedText.Get("Wpf.ucdesktopfolderbrowser." + key);
 
@@ -416,7 +436,7 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 	private void wpfFileExplorer_OnSelectionChanged()
 	{
 		if (ShowPreview)
-			PreviewCompletion = SetImagePreview(wpfFileExplorer.SelectedFilePath, mIsZoomIn);
+			PreviewCompletion = SetImagePreview(selectedDocument ?? wpfFileExplorer.SelectedFilePath, mIsZoomIn);
 		OnFileExplorerSelectionChanged?.Invoke();
 	}
 
@@ -506,7 +526,7 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 	private void btnEnlarge_Click(object sender, RoutedEventArgs e)
 	{
 		mIsZoomIn = !mIsZoomIn;
-		PreviewCompletion = SetImagePreview(wpfFileExplorer.SelectedFilePath, mIsZoomIn);
+		PreviewCompletion = SetImagePreview(selectedDocument ?? wpfFileExplorer.SelectedFilePath, mIsZoomIn);
 	}
 
 	public List<IDrawObject> GetDrawingObjects(string selectedFile) =>

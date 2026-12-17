@@ -122,7 +122,7 @@ public partial class CamWorkspacePanel : UserControl
 
 	private void OpenPartSortMenu(Control anchor, PlacementMode placement)
 	{
-		if (DataContext is not MainWindowV5 { CamPartsCount: > 0, IsCamBusy: false })
+		if (DataContext is not MainWorkspace { CamPartsCount: > 0, IsCamBusy: false })
 			return;
 		partSortMenu.Placement = placement;
 		partSortMenu.Open(anchor);

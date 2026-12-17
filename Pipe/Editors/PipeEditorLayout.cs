@@ -4,6 +4,7 @@ using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Input.TextInput;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Markup.Xaml;
@@ -75,6 +76,7 @@ internal static class PipeEditorLayout
     internal static Button Button(string text, EventHandler<RoutedEventArgs> click, bool primary = false)
     {
         var button = new Button { Content = text, MinHeight = 36, Padding = new Thickness(10, 2),
+            HorizontalContentAlignment = HorizontalAlignment.Center, VerticalContentAlignment = VerticalAlignment.Center,
             Margin = new Thickness(0, 3, 4, 3), CornerRadius = new CornerRadius(6) };
         if (primary)
             button.Classes.Add("accent");
@@ -86,7 +88,9 @@ internal static class PipeEditorLayout
     {
         var input = new TextBox { Name = name, Text = value, TextAlignment = TextAlignment.Right,
             MaxLength = 16, MinHeight = 36, Padding = new Thickness(4, 3), Margin = new Thickness(2, 3, 4, 3),
+            FlowDirection = FlowDirection.LeftToRight, VerticalContentAlignment = VerticalAlignment.Center,
             CornerRadius = new CornerRadius(5) };
+        TextInputOptions.SetContentType(input, TextInputContentType.Number);
         AutomationProperties.SetName(input, caption);
         AutomationProperties.SetAutomationId(input, name);
         input.GotFocus += (_, _) => input.SelectAll();
@@ -97,23 +101,9 @@ internal static class PipeEditorLayout
     {
         var title = PipeText("DimensionDiagram");
         var assets = new Uri("avares://SteelsCAM.Pipe/Diagrams/");
-        var dialog = new Window
-        {
-            Title = title,
-            Width = Math.Clamp(owner.Bounds.Width, 350, diagrams.Length == 1 ? 520 : 1120),
-            Height = Math.Clamp(owner.Bounds.Height, 300, diagrams.Length == 1 ? 365 : 625),
-            MinWidth = 320, MinHeight = 245, WindowStartupLocation = WindowStartupLocation.CenterOwner, ShowInTaskbar = false
-        };
-        dialog.Styles.Add(new StyleInclude(assets) { Source = new Uri(assets, "DiagramStyles.axaml") });
-        dialog.Resources["PipeDiagramOffset"] = PipeText("Offset");
-        dialog.KeyDown += (_, e) =>
-        {
-            if (e.Key != Key.Escape)
-                return;
-
-            e.Handled = true;
-            dialog.Close();
-        };
+        var scroll = new ScrollViewer { Focusable = true };
+        scroll.Styles.Add(new StyleInclude(assets) { Source = new Uri(assets, "DiagramStyles.axaml") });
+        scroll.Resources["PipeDiagramOffset"] = PipeText("Offset");
         var layout = new Grid { Margin = new Thickness(9) };
         for (int i = 0; i < diagrams.Length; i++)
         {
@@ -146,9 +136,30 @@ internal static class PipeEditorLayout
             }
         }
 
-        var scroll = new ScrollViewer { Content = layout, Focusable = true };
+        scroll.Content = layout;
         scroll.SizeChanged += (_, e) => Arrange(e.NewSize.Width);
-        dialog.Content = scroll;
+        if (TopLevel.GetTopLevel(owner) is not Window && owner is ContentControl { Content: PipeEditorPanels editor })
+        {
+            Arrange(owner.Bounds.Width);
+            editor.ShowDiagram(title, scroll);
+            return;
+        }
+
+        var dialog = new Window
+        {
+            Title = title, Content = scroll,
+            Width = Math.Clamp(owner.Bounds.Width, 350, diagrams.Length == 1 ? 520 : 1120),
+            Height = Math.Clamp(owner.Bounds.Height, 300, diagrams.Length == 1 ? 365 : 625),
+            MinWidth = 320, MinHeight = 245, WindowStartupLocation = WindowStartupLocation.CenterOwner, ShowInTaskbar = false
+        };
+        dialog.KeyDown += (_, e) =>
+        {
+            if (e.Key != Key.Escape)
+                return;
+
+            e.Handled = true;
+            dialog.Close();
+        };
         dialog.Opened += (_, _) => scroll.Focus();
         Arrange(dialog.Width);
         await showDialog(dialog);

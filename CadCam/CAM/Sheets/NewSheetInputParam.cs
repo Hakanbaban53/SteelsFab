@@ -4,6 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.VisualTree;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.DrawingDialogs;
@@ -110,36 +111,32 @@ public class NewSheetInputParam
 
 	[LocalizedDisplayName("STOCK_MANAGEMENT")]
 	[LocCategory("STOCK_MANAGEMENT")]
-	private void method_0(object sender, RoutedEventArgs e)
+	private async void method_0(object sender, RoutedEventArgs e)
 	{
-		if (TopLevel.GetTopLevel((Control)sender) is not FrmInputDialogV2 owner)
-			return;
-		var frmStockSheetSelection = new FrmStockSheetSelection();
-		DialogHelper.ShowOwnedAvaloniaDialog(owner, frmStockSheetSelection);
-		if (frmStockSheetSelection.Accepted)
-		{
-			HasSheetStock = true;
-			SelectedStockSheetInfo = frmStockSheetSelection.SelectedStockSheetInfo;
-			owner.Accept();
-		}
+		if (((Control)sender).FindAncestorOfType<DrawingInputForm>()?.SelectStock is { } select)
+			await select();
 	}
 
 	[LocalizedDisplayName("ImportDxf")]
 	[LocCategory("ImportDxf")]
-	private void method_1(object sender, RoutedEventArgs e)
+	private async void method_1(object sender, RoutedEventArgs e)
 	{
-		if (TopLevel.GetTopLevel((Control)sender) is not FrmInputDialogV2 owner)
-			return;
-		using var selector = new OpenFileDialogWithPreview(CommonEnums.FileExtension.DXF);
-		if (!selector.OpenForSelection(owner))
-			return;
-		string path = selector.SelectedFiles[0];
+		if (((Control)sender).FindAncestorOfType<DrawingInputForm>()?.ImportSheet is { } import)
+			await import();
+	}
+
+	internal void SelectStock(StockSheetInfo sheet)
+	{
+		HasSheetStock = true;
+		SelectedStockSheetInfo = sheet;
+	}
+
+	internal bool TryImportDxf(string path)
+	{
 		List<CAMShapeTool> shapes = ImportDxfHelper.RetriveCamShapesFromFilePath(path);
 		if (shapes?.Count != 1 || shapes[0].CAMShapeParam.ClosedShapeOuterLayer == null)
-		{
-			ImportDxfHelper.ShowFailedToLoadDXFSheet(owner);
-			return;
-		}
+			return false;
+
 		CAMShapeTool cAMShapeTool = shapes[0];
 		cAMShapeTool.CAMShapeParam.CommonCutObjects.Clear();
 		cAMShapeTool.CAMShapeParam.MarkingShapes.Clear();
@@ -152,7 +149,7 @@ public class NewSheetInputParam
 		CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromDrawObject(rectangle);
 		if (closeShapeTool == null)
 		{
-			return;
+			return false;
 		}
 		List<CloseShapeTool> usedOuterCloseShapes = ImportDxfHelper.GetUsedOuterCloseShapes(closeShapeTool, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer);
 		List<UsedPortionTool> list2 = new List<UsedPortionTool>();
@@ -184,6 +181,6 @@ public class NewSheetInputParam
 		};
 		IsDXFSheet = true;
 		HasSheetStock = true;
-		owner.Accept();
+		return true;
 	}
 }

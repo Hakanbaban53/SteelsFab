@@ -1791,6 +1791,9 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Pipe.DiameterMustBeAtLeast0" xml:space="preserve">
     <value>Az átmérő legalább 0,001 mm legyen.</value>
   </data>
+  <data name="Pipe.CloseDiagram" xml:space="preserve">
+    <value>Ábra bezárása</value>
+  </data>
   <data name="Pipe.DimensionDiagram" xml:space="preserve">
     <value>Méretezett vázlat</value>
   </data>
@@ -2747,6 +2750,9 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Simulation.ChangeRotation" xml:space="preserve">
     <value>Forgatás módosítása</value>
+  </data>
+  <data name="Simulation.CannotOpenJob" xml:space="preserve">
+    <value>A szimulációs feladatot nem sikerült megnyitni.</value>
   </data>
   <data name="Simulation.Inactive" xml:space="preserve">
     <value>Inaktív</value>
@@ -5319,6 +5325,15 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.PipeCuttingDirection" xml:space="preserve">
     <value>Vágási irány</value>
   </data>
+  <data name="Wpf.mainwindow.PipeCatalogTitle" xml:space="preserve">
+    <value>Sablonok</value>
+  </data>
+  <data name="Wpf.mainwindow.PipeCloseEditor" xml:space="preserve">
+    <value>Rajz bezárása</value>
+  </data>
+  <data name="Wpf.mainwindow.PipeDraftPending" xml:space="preserve">
+    <value>A méretek megváltoztak</value>
+  </data>
   <data name="Wpf.mainwindow.PipeModule" xml:space="preserve">
     <value>Cső</value>
   </data>
@@ -6283,13 +6298,13 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
     <value>ALAKZAT MUTATÁSA</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.FirstPoint" xml:space="preserve">
-    <value>1. lépés</value>
+    <value>Első pont</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.LocationPoint" xml:space="preserve">
-    <value>3. lépés</value>
+    <value>Elhelyezés</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.SecondPoint" xml:space="preserve">
-    <value>2. lépés</value>
+    <value>Második pont</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.SelectObject" xml:space="preserve">
     <value>Válassza az Object lehetőséget</value>

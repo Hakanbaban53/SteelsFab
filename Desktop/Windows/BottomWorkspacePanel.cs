@@ -9,7 +9,7 @@ using AvaloniaDragDrop = Avalonia.Input.DragDrop;
 
 namespace SteelsCAM.Desktop;
 
-public partial class MainWindowV5
+public partial class MainWorkspace
 {
 	public bool IsCompactBottomPanel { get; private set; }
 	public bool IsNarrowBottomPanel { get; private set; }
@@ -55,7 +55,7 @@ public partial class MainWindowV5
 
 		camPartStrip.PartSelected += method_49;
 		camPartStrip.PartDeleted += method_50;
-		camPartStrip.EditPartRequested += dialog => DialogHelper.ShowOwnedAvaloniaDialog(this, dialog);
+		camPartStrip.EditPartRequested += dialog => DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, dialog);
 		pnlMultiSheet.Children.CollectionChanged += (_, _) => method_0(nameof(CamSheetsCount));
 	}
 

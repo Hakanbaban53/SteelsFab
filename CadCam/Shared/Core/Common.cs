@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-using SteelsCAM.Data;
-
 namespace SteelsCAM.CadCam;
 
 public static class Common

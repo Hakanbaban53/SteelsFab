@@ -1,8 +1,12 @@
 using System;
+using System.Globalization;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
 using SteelsCAM.Appearance;
@@ -22,6 +26,7 @@ internal sealed class PipeEditorPanels : Grid
     private readonly ToggleButton dimensionsButton;
     private readonly ToggleButton modelButton;
     private readonly ToggleButton developmentButton;
+    private DockPanel diagramPage;
     private bool showDimensions = true;
     private bool showModel = true;
 
@@ -61,6 +66,7 @@ internal sealed class PipeEditorPanels : Grid
     private ToggleButton ModeButton(string name, string title, Action select)
     {
         var button = new ToggleButton { Name = name, Content = title, MinHeight = 32, Padding = new Thickness(8, 3),
+            HorizontalContentAlignment = HorizontalAlignment.Center, VerticalContentAlignment = VerticalAlignment.Center,
             Margin = new Thickness(0, 3, 4, 3), CornerRadius = new CornerRadius(6) };
         AutomationProperties.SetAutomationId(button, name);
         button.Click += (_, _) =>
@@ -72,6 +78,73 @@ internal sealed class PipeEditorPanels : Grid
     }
 
     internal bool IsOutdated => development.IsOutdated;
+
+    internal void ShowDiagram(string title, ScrollViewer diagram)
+    {
+        if (diagramPage != null || TopLevel.GetTopLevel(this) is not { } topLevel)
+            return;
+
+        var previousFocus = topLevel.FocusManager?.GetFocusedElement();
+        var close = PipeEditorLayout.Button(PipeText("CloseDiagram"), (_, _) => CloseDiagram(restoreFocus: true));
+        close.MinHeight = 44;
+        AutomationProperties.SetAutomationId(close, "ClosePipeDiagram");
+        var heading = new TextBlock
+        {
+            Text = title, FontSize = 16, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap,
+            VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 6)
+        };
+        var header = new DockPanel();
+        DockPanel.SetDock(close, Dock.Right);
+        header.Children.Add(close);
+        header.Children.Add(heading);
+
+        diagramPage = new DockPanel
+        {
+            FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight
+        };
+        diagram.FlowDirection = FlowDirection.LeftToRight;
+        DockPanel.SetDock(header, Dock.Top);
+        diagramPage.Children.Add(header);
+        diagramPage.Children.Add(diagram);
+        KeyboardNavigation.SetTabNavigation(diagramPage, KeyboardNavigationMode.Cycle);
+        diagramPage.KeyDown += (_, e) =>
+        {
+            if (e.Key != Key.Escape)
+                return;
+
+            e.Handled = true;
+            CloseDiagram(restoreFocus: true);
+        };
+        SetColumnSpan(diagramPage, ColumnDefinitions.Count);
+        SetRowSpan(diagramPage, RowDefinitions.Count);
+        topLevel.BackRequested += OnBack;
+        DetachedFromVisualTree += OnDetached;
+        Children.Add(diagramPage);
+        Reflow();
+        close.Focus();
+
+        void OnBack(object sender, RoutedEventArgs e)
+        {
+            if (!IsEffectivelyVisible)
+                return;
+
+            e.Handled = true;
+            CloseDiagram(restoreFocus: true);
+        }
+
+        void OnDetached(object sender, VisualTreeAttachmentEventArgs e) => CloseDiagram(restoreFocus: false);
+
+        void CloseDiagram(bool restoreFocus)
+        {
+            topLevel.BackRequested -= OnBack;
+            DetachedFromVisualTree -= OnDetached;
+            Children.Remove(diagramPage);
+            diagramPage = null;
+            Reflow();
+            if (restoreFocus)
+                previousFocus?.Focus();
+        }
+    }
 
     internal event Action<bool> DraftStateChanged
     {
@@ -99,10 +172,12 @@ internal sealed class PipeEditorPanels : Grid
         SetRow(dimensions, narrow ? 1 : 0);
         SetRowSpan(dimensions, narrow ? 1 : 2);
         dimensions.Margin = narrow ? default : new Thickness(0, 0, gutter, 0);
-        navigation.IsVisible = !wide;
+        bool showingDiagram = diagramPage != null;
+        navigation.IsVisible = !showingDiagram && !wide;
+        previews.IsVisible = !showingDiagram;
         dimensionsButton.MinHeight = modelButton.MinHeight = developmentButton.MinHeight = narrow ? 44 : 32;
         dimensionsButton.IsVisible = narrow;
-        dimensions.IsVisible = !narrow || showDimensions;
+        dimensions.IsVisible = !showingDiagram && (!narrow || showDimensions);
         model.IsVisible = wide || ((!narrow || !showDimensions) && showModel);
         development.IsVisible = wide || ((!narrow || !showDimensions) && !showModel);
         SetColumn(development, wide ? 1 : 0);

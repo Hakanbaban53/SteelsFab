@@ -151,8 +151,9 @@ public abstract class APrintControlViewModel : BindableBase
 			Content = PrintControlView,
 			Width = 1160,
 			Height = 740,
-			MinWidth = 700,
-			MinHeight = 480,
+			MinWidth = 344,
+			MinHeight = 280,
+			Classes = { "fit-work-area" },
 			WindowStartupLocation = WindowStartupLocation.CenterOwner,
 			ShowInTaskbar = false
 		};

@@ -20,8 +20,12 @@
     <AvaloniaResource Include="../Assets/Appearance/Controls.axaml" Link="Appearance/Controls.axaml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Remove="Android/**" />
     <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
       <_Parameter1>SteelsCAM.Tests</_Parameter1>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>SteelsCAM.Simulator.Android</_Parameter1>
     </AssemblyAttribute>
   </ItemGroup>
   <ItemGroup>

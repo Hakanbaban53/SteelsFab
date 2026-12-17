@@ -36,7 +36,6 @@ public partial class SimulationController
 	private double positionBeforeScrubbing;
 	private Vector3 orbitDirection;
 	private Vector3 orbitUp;
-	private SimulationWorkspace workspace => Window.Workspace;
 	private SimulationPlaybackControls playbackControls => workspace.PlaybackControls;
 	private SimulationInspector inspector => workspace.Inspector;
 	private SimulationViewport simulationViewport => workspace.Viewport;
@@ -110,8 +109,8 @@ public partial class SimulationController
 
 	private void InitializeWorkspace()
 	{
-		simulationHeader.JobFileName.Text = Path.GetFileName(SimulationFileName);
-		Avalonia.Controls.ToolTip.SetTip(simulationHeader.JobFileName, SimulationFileName);
+		simulationHeader.JobFileName.Text = Path.GetFileName(document.Name);
+		Avalonia.Controls.ToolTip.SetTip(simulationHeader.JobFileName, document.Name);
 		orbitDirection = viewPort.Pose.Look;
 		orbitUp = viewPort.Pose.Up;
 		workspaceCommands = ((SimulationMachineCodePreviewViewModel)MachineCodePreview.DataContext).MachineCodes;
@@ -233,7 +232,7 @@ public partial class SimulationController
 			var contour = new SimulationContour
 			{
 				Number = (index + 1).ToString("00"),
-				Title = (string)Window.Resources[document.Operations[index] switch
+				Title = (string)workspace.Resources[document.Operations[index] switch
 				{
 					CommonEnums.eOperationMode.Marking => "SimMarking",
 					CommonEnums.eOperationMode.OpenShape => "SimOpenCut",
@@ -250,7 +249,7 @@ public partial class SimulationController
 		seekableLines.AddRange(movementByLine.Keys.OrderBy(line => line));
 		playbackControls.PlaybackProgress.Maximum = Math.Max(1, jobDuration.TotalSeconds);
 		playbackControls.PlaybackProgress.IsEnabled = jobDuration > TimeSpan.Zero;
-		inspector.CommandCount.Text = string.Format((string)Window.Resources["SimLineCount"], workspaceCommands.Count);
+		inspector.CommandCount.Text = string.Format((string)workspace.Resources["SimLineCount"], workspaceCommands.Count);
 	}
 
 	private void UpdateWorkspacePalette(bool dark)
@@ -276,7 +275,7 @@ public partial class SimulationController
 
 		void SetBrush(string key, int rgb)
 		{
-			Window.Resources[key] = new SceneBrush(ToColor(rgb));
+			workspace.Resources[key] = new SceneBrush(ToColor(rgb));
 		}
 
 		static SceneColor ToColor(int rgb) => SceneColor.FromRgb((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb);

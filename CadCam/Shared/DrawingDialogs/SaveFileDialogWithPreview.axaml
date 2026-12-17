@@ -25,43 +25,45 @@
       <RowDefinition Height="*" />
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
-    <Grid Name="previewLayout" Margin="14,12" RowDefinitions="*,0">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="*" />
-        <ColumnDefinition Width="0" />
-      </Grid.ColumnDefinitions>
-      <ContentControl x:Name="fileBrowserHost" IsVisible="False" Focusable="False"
-                      HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
-      <Border x:Name="nestingPanel" IsVisible="False" Background="{DynamicResource ThemeSurface}"
-              BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" CornerRadius="5" Padding="20">
-        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-          <StackPanel>
-            <TextBlock x:Name="nestingDescription" Text="{DynamicResource NestingSaveDescription}"
-                       Margin="0,0,0,12" TextWrapping="Wrap" Foreground="{DynamicResource ThemeMuted}" />
-            <TextBlock x:Name="nestingDestinationLabel" Text="{DynamicResource NestingDestination}"
-                       Margin="0,0,0,6" FontWeight="SemiBold" />
-            <TextBox x:Name="nestingDestination" IsReadOnly="True" Padding="8,6" TextWrapping="Wrap" FlowDirection="LeftToRight"
-                     AutomationProperties.LabeledBy="{Binding #nestingDestinationLabel}" />
-          </StackPanel>
-        </ScrollViewer>
-      </Border>
-      <Border x:Name="outputPreviewPanel" Grid.Column="1" IsVisible="False" Margin="10,0,0,0" Padding="10"
-              Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}"
-              BorderThickness="1" CornerRadius="5" ClipToBounds="True">
-        <DockPanel>
-          <TextBlock DockPanel.Dock="Top" Margin="0,0,0,8" FontWeight="SemiBold"
-                     Text="{DynamicResource SavePreviewHeading}" />
-          <TextBlock x:Name="outputPreviewSize" DockPanel.Dock="Bottom" IsVisible="False"
-                     Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource ThemeMuted}" FlowDirection="LeftToRight" />
-          <Grid Name="outputPreviewViewport" Background="{DynamicResource ThemeCanvas}" SizeChanged="OutputPreview_SizeChanged">
-            <Image Name="outputPreview" Stretch="Uniform" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" FlowDirection="LeftToRight" />
-            <TextBlock Name="outputNoData" Text="{DynamicResource NoDataFound}" IsVisible="False"
-                       Foreground="{DynamicResource ThemeDanger}" FontSize="15"
-                       HorizontalAlignment="Center" VerticalAlignment="Center" />
-          </Grid>
-        </DockPanel>
-      </Border>
-    </Grid>
+    <ScrollViewer Name="previewScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled">
+      <Grid Name="previewLayout" Margin="14,12" RowDefinitions="*,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="0" />
+        </Grid.ColumnDefinitions>
+        <ContentControl x:Name="fileBrowserHost" IsVisible="False" Focusable="False"
+                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+        <Border x:Name="nestingPanel" IsVisible="False" Background="{DynamicResource ThemeSurface}"
+                BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" CornerRadius="5" Padding="20">
+          <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+              <TextBlock x:Name="nestingDescription" Text="{DynamicResource NestingSaveDescription}"
+                         Margin="0,0,0,12" TextWrapping="Wrap" Foreground="{DynamicResource ThemeMuted}" />
+              <TextBlock x:Name="nestingDestinationLabel" Text="{DynamicResource NestingDestination}"
+                         Margin="0,0,0,6" FontWeight="SemiBold" />
+              <TextBox x:Name="nestingDestination" IsReadOnly="True" Padding="8,6" TextWrapping="Wrap" FlowDirection="LeftToRight"
+                       AutomationProperties.LabeledBy="{Binding #nestingDestinationLabel}" />
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+        <Border x:Name="outputPreviewPanel" Grid.Column="1" IsVisible="False" Margin="10,0,0,0" Padding="10"
+                Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}"
+                BorderThickness="1" CornerRadius="5" ClipToBounds="True">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Top" Margin="0,0,0,8" FontWeight="SemiBold"
+                       Text="{DynamicResource SavePreviewHeading}" />
+            <TextBlock x:Name="outputPreviewSize" DockPanel.Dock="Bottom" IsVisible="False"
+                       Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource ThemeMuted}" FlowDirection="LeftToRight" />
+            <Grid Name="outputPreviewViewport" Background="{DynamicResource ThemeCanvas}" SizeChanged="OutputPreview_SizeChanged">
+              <Image Name="outputPreview" Stretch="Uniform" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" FlowDirection="LeftToRight" />
+              <TextBlock Name="outputNoData" Text="{DynamicResource NoDataFound}" IsVisible="False"
+                         Foreground="{DynamicResource ThemeDanger}" FontSize="15"
+                         HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Grid>
+          </DockPanel>
+        </Border>
+      </Grid>
+    </ScrollViewer>
     <Border Grid.Row="1" Background="{DynamicResource ThemeSurface}"
         BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0" Padding="14,12">
       <Grid RowDefinitions="Auto,Auto,Auto">

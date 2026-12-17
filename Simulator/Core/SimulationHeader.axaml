@@ -10,29 +10,34 @@
     </Style>
   </UserControl.Styles>
   <Border Name="HeaderFrame" Background="{DynamicResource ThemeSurface}" Padding="15,10" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,0,0,1">
-    <DockPanel Name="HeaderGrid">
-      <WrapPanel Name="HeaderMetadata" DockPanel.Dock="Right" VerticalAlignment="Center">
-        <StackPanel Name="SheetMetadata" Orientation="Horizontal" Margin="0,3,14,3">
-          <TextBlock Classes="simulation-caption" Text="{DynamicResource SimSheet}" Margin="0,0,6,0" />
-          <TextBlock Name="txtSheetSize" Classes="simulation-meta" AutomationProperties.AutomationId="txtSheetSize" />
+    <DockPanel>
+      <TextBlock Name="JobError" DockPanel.Dock="Bottom" Foreground="{DynamicResource ThemeDanger}" TextWrapping="Wrap"
+                 IsVisible="False" Margin="0,6,0,0" AutomationProperties.LiveSetting="Polite" />
+      <DockPanel Name="HeaderGrid">
+        <Button Name="OpenJob" DockPanel.Dock="Right" Classes="simulation-action" IsVisible="False" MinHeight="44" Margin="10,0,0,0" />
+        <WrapPanel Name="HeaderMetadata" DockPanel.Dock="Right" VerticalAlignment="Center">
+          <StackPanel Name="SheetMetadata" Orientation="Horizontal" Margin="0,3,14,3">
+            <TextBlock Classes="simulation-caption" Text="{DynamicResource SimSheet}" Margin="0,0,6,0" />
+            <TextBlock Name="txtSheetSize" Classes="simulation-meta" FlowDirection="LeftToRight" AutomationProperties.AutomationId="txtSheetSize" />
+          </StackPanel>
+          <StackPanel Name="MaterialMetadata" Orientation="Horizontal" Margin="0,3,14,3">
+            <TextBlock Classes="simulation-caption" Text="{DynamicResource SimMaterial}" Margin="0,0,6,0" />
+            <TextBlock Name="txtMetarialType" Classes="simulation-meta" AutomationProperties.AutomationId="txtMetarialType" />
+          </StackPanel>
+          <StackPanel Name="ThicknessMetadata" Orientation="Horizontal" Margin="0,3,14,3">
+            <TextBlock Classes="simulation-caption" Text="{DynamicResource SimThickness}" Margin="0,0,6,0" />
+            <TextBlock Name="txtSheetThicness" Classes="simulation-meta" FlowDirection="LeftToRight" AutomationProperties.AutomationId="txtSheetThicness" />
+          </StackPanel>
+          <StackPanel Name="CurrentMetadata" Orientation="Horizontal" Margin="0,3,0,3">
+            <TextBlock Classes="simulation-caption" Text="{DynamicResource SimCurrent}" Margin="0,0,6,0" />
+            <TextBlock Name="txtAmperage" Classes="simulation-meta" FlowDirection="LeftToRight" AutomationProperties.AutomationId="txtAmperage" />
+          </StackPanel>
+        </WrapPanel>
+        <StackPanel Name="JobCaption" Margin="0,0,16,0" VerticalAlignment="Center">
+          <TextBlock Name="JobFileName" Text="{DynamicResource Simulation}" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                     AutomationProperties.AutomationId="JobFileName" />
         </StackPanel>
-        <StackPanel Name="MaterialMetadata" Orientation="Horizontal" Margin="0,3,14,3">
-          <TextBlock Classes="simulation-caption" Text="{DynamicResource SimMaterial}" Margin="0,0,6,0" />
-          <TextBlock Name="txtMetarialType" Classes="simulation-meta" AutomationProperties.AutomationId="txtMetarialType" />
-        </StackPanel>
-        <StackPanel Name="ThicknessMetadata" Orientation="Horizontal" Margin="0,3,14,3">
-          <TextBlock Classes="simulation-caption" Text="{DynamicResource SimThickness}" Margin="0,0,6,0" />
-          <TextBlock Name="txtSheetThicness" Classes="simulation-meta" AutomationProperties.AutomationId="txtSheetThicness" />
-        </StackPanel>
-        <StackPanel Name="CurrentMetadata" Orientation="Horizontal" Margin="0,3,0,3">
-          <TextBlock Classes="simulation-caption" Text="{DynamicResource SimCurrent}" Margin="0,0,6,0" />
-          <TextBlock Name="txtAmperage" Classes="simulation-meta" AutomationProperties.AutomationId="txtAmperage" />
-        </StackPanel>
-      </WrapPanel>
-      <StackPanel Name="JobCaption" Margin="0,0,16,0" VerticalAlignment="Center">
-        <TextBlock Name="JobFileName" Text="{DynamicResource Simulation}" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
-                   AutomationProperties.AutomationId="JobFileName" />
-      </StackPanel>
+      </DockPanel>
     </DockPanel>
   </Border>
 </UserControl>

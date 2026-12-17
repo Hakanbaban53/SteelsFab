@@ -118,6 +118,7 @@
             <DockPanel Margin="0,4,0,13">
               <Label Name="lblUnit" DockPanel.Dock="Right" VerticalAlignment="Center" />
               <TextBox Name="txtCurrentCuttingSpeed" Classes="application-dialog" MinHeight="35" Padding="6,2"
+                       TextInputOptions.ContentType="Number" FlowDirection="LeftToRight"
                        VerticalContentAlignment="Center" TextAlignment="Right" AutomationProperties.AutomationId="txtCurrentCuttingSpeed"
                        AutomationProperties.Name="{DynamicResource CuttingSpeed}" />
             </DockPanel>
@@ -134,8 +135,8 @@
                     SmallChange="1" LargeChange="10" Value="50" AutomationProperties.AutomationId="sliderVolume"
                     AutomationProperties.Name="{DynamicResource Sound}" />
             <StackPanel IsVisible="False">
-              <TextBox Name="txtXRotation" />
-              <TextBox Name="txtZRotation" />
+              <TextBox Name="txtXRotation" TextInputOptions.ContentType="Number" FlowDirection="LeftToRight" />
+              <TextBox Name="txtZRotation" TextInputOptions.ContentType="Number" FlowDirection="LeftToRight" />
               <Button Name="btnChangeTorchRotation" />
             </StackPanel>
           </StackPanel>

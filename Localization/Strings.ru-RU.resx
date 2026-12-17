@@ -1803,6 +1803,9 @@
   <data name="Pipe.DiameterMustBeAtLeast0" xml:space="preserve">
     <value>Диаметр должен быть не менее 0,001 мм.</value>
   </data>
+  <data name="Pipe.CloseDiagram" xml:space="preserve">
+    <value>Закрыть схему</value>
+  </data>
   <data name="Pipe.DimensionDiagram" xml:space="preserve">
     <value>Схема размеров</value>
   </data>
@@ -2786,6 +2789,9 @@
   </data>
   <data name="Simulation.ChangeRotation" xml:space="preserve">
     <value>Изменить вращение</value>
+  </data>
+  <data name="Simulation.CannotOpenJob" xml:space="preserve">
+    <value>Не удалось открыть задание симуляции.</value>
   </data>
   <data name="Simulation.Inactive" xml:space="preserve">
     <value>Неактивно</value>
@@ -5375,6 +5381,15 @@
   <data name="Wpf.mainwindow.PipeCuttingDirection" xml:space="preserve">
     <value>Направление резки</value>
   </data>
+  <data name="Wpf.mainwindow.PipeCatalogTitle" xml:space="preserve">
+    <value>Шаблоны</value>
+  </data>
+  <data name="Wpf.mainwindow.PipeCloseEditor" xml:space="preserve">
+    <value>Закрыть чертёж</value>
+  </data>
+  <data name="Wpf.mainwindow.PipeDraftPending" xml:space="preserve">
+    <value>Размеры изменены</value>
+  </data>
   <data name="Wpf.mainwindow.PipeModule" xml:space="preserve">
     <value>Трубы</value>
   </data>
@@ -6336,13 +6351,13 @@
     <value>Показать описание</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.FirstPoint" xml:space="preserve">
-    <value>Step1 Point</value>
+    <value>Первая точка</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.LocationPoint" xml:space="preserve">
-    <value>Step3 Point</value>
+    <value>Положение</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.SecondPoint" xml:space="preserve">
-    <value>Step2 Point</value>
+    <value>Вторая точка</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.SelectObject" xml:space="preserve">
     <value>Выберите объект</value>

@@ -9,6 +9,7 @@ internal abstract unsafe class SimulationAudioOutput : IDisposable
 {
 	internal const int BlockSize = SimulationSoundBank.SampleRate / 100;
 	private const int BlockBytes = BlockSize * sizeof(short);
+	internal static Func<SimulationAudioOutput> AndroidOutputFactory { private get; set; }
 
 	internal static SimulationAudioOutput Open()
 	{
@@ -16,6 +17,8 @@ internal abstract unsafe class SimulationAudioOutput : IDisposable
 			return new WindowsOutput();
 		if (OperatingSystem.IsMacOS())
 			return new MacOutput();
+		if (OperatingSystem.IsAndroid() && AndroidOutputFactory is { } open)
+			return open();
 		if (OperatingSystem.IsLinux())
 			return new PulseOutput();
 		throw new InvalidOperationException("Simulation audio is unavailable on this platform.");

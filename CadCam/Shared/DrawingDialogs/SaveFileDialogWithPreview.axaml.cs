@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
@@ -86,6 +87,8 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 		return mFilePath;
 	}
 
+	internal void SetConfirmedFilePath(string path) => mFilePath = path;
+
 	internal bool ShowForSave(Window owner = null)
 	{
 		DialogHelper.ShowAvaloniaDialog(owner, this);
@@ -108,7 +111,7 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 		previewConfiguration = settings;
 		previewRotated = rotated;
 		outputPreviewPanel.IsVisible = true;
-		UpdateLayout(ClientSize.Width);
+		UpdateLayout(ClientSize);
 		outputPreviewSize.Text = sheetSize;
 		outputPreviewSize.IsVisible = !string.IsNullOrEmpty(sheetSize);
 	}
@@ -174,16 +177,15 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 		txtFileName.SelectAll();
 	}
 
-	private void SaveDialog_SizeChanged(object sender, SizeChangedEventArgs e)
-	{
-		if (e.WidthChanged)
-			UpdateLayout(e.NewSize.Width);
-	}
+	private void SaveDialog_SizeChanged(object sender, SizeChangedEventArgs e) => UpdateLayout(e.NewSize);
 
-	private void UpdateLayout(double width)
+	private void UpdateLayout(Size size)
 	{
-		bool compact = width < 660;
+		bool compact = size.Width < 660;
 		bool hasPreview = outputPreviewPanel.IsVisible;
+		bool scrollPreview = hasPreview && compact && size.Height < 440;
+		previewScroll.VerticalScrollBarVisibility = scrollPreview ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled;
+		previewLayout.Height = scrollPreview ? 320 : double.NaN;
 		var previewSize = new GridLength(0.55, GridUnitType.Star);
 		previewLayout.ColumnDefinitions[1].Width = hasPreview && !compact ? previewSize : new GridLength(0);
 		previewLayout.RowDefinitions[1].Height = hasPreview && compact ? previewSize : new GridLength(0);
@@ -374,7 +376,9 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 				return false;
 			}
 			string fileName = Path.GetFileName(mFilePath);
-			MessageBoxResult dialogResult = DialogHelper.ShowMessage(this, string.Format("{0} {1}", fileName, ResourceText("FileAlreadyExists")) + Environment.NewLine + ResourceText("DoYouWantToReplaceIt"), ResourceText("ConfirmSave"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+			string message = $"{fileName} {ResourceText("FileAlreadyExists")}{Environment.NewLine}{ResourceText("DoYouWantToReplaceIt")}";
+			MessageBoxResult dialogResult = DialogHelper.ShowMessage(this, message, ResourceText("ConfirmSave"),
+				MessageBoxButtons.YesNo, MessageBoxIcon.Warning, noIsCancel: true);
 			if (dialogResult == MessageBoxResult.Yes && (SelectPathOnly || method_4(mFilePath)))
 			{
 				return true;

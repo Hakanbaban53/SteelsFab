@@ -54,7 +54,7 @@
     <StackPanel>
       <DockPanel Margin="0,0,0,5">
         <TextBlock Name="PlaybackPosition" DockPanel.Dock="Right" Classes="simulation-caption" FontFamily="Consolas,monospace"
-                   MinWidth="86" Margin="8,0,0,0" TextAlignment="Right" />
+                   MinWidth="86" Margin="8,0,0,0" TextAlignment="Right" FlowDirection="LeftToRight" />
         <Slider Name="PlaybackProgress" Classes="simulation-slider" Minimum="0" Maximum="1" MinHeight="24" SmallChange="0.25" LargeChange="5" IsEnabled="False"
                 AutomationProperties.AutomationId="PlaybackProgress" AutomationProperties.Name="{DynamicResource SimProgress}" ToolTip.Tip="{DynamicResource SimProgress}" />
       </DockPanel>
@@ -69,10 +69,10 @@
             <TextBlock Classes="simulation-caption" Text="{DynamicResource SimRate}" Margin="0,0,5,0" />
             <ComboBox Name="PlaybackRate" Width="67" SelectedIndex="1" AutomationProperties.AutomationId="PlaybackRate"
                       AutomationProperties.Name="{DynamicResource SimRate}">
-              <ComboBoxItem Content="0.5×" />
-              <ComboBoxItem Content="1×" />
-              <ComboBoxItem Content="2×" />
-              <ComboBoxItem Content="4×" />
+              <ComboBoxItem Content="&#x200E;0.5×" />
+              <ComboBoxItem Content="&#x200E;1×" />
+              <ComboBoxItem Content="&#x200E;2×" />
+              <ComboBoxItem Content="&#x200E;4×" />
             </ComboBox>
           </StackPanel>
           <CheckBox Name="btnMute" Content="{DynamicResource Mute}" Padding="5,0,6,0" Margin="0,2,6,3"

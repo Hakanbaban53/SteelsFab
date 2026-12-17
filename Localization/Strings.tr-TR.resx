@@ -1800,6 +1800,9 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Pipe.DiameterMustBeAtLeast0" xml:space="preserve">
     <value>Çap en az 0,001 mm olmalı.</value>
   </data>
+  <data name="Pipe.CloseDiagram" xml:space="preserve">
+    <value>Şemayı kapat</value>
+  </data>
   <data name="Pipe.DimensionDiagram" xml:space="preserve">
     <value>Ölçü şeması</value>
   </data>
@@ -2783,6 +2786,9 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Simulation.ChangeRotation" xml:space="preserve">
     <value>Dönüşü değiştir</value>
+  </data>
+  <data name="Simulation.CannotOpenJob" xml:space="preserve">
+    <value>Simülasyon işi açılamadı.</value>
   </data>
   <data name="Simulation.Inactive" xml:space="preserve">
     <value>Etkin değil</value>
@@ -6326,13 +6332,13 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Açıklama Göster</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.FirstPoint" xml:space="preserve">
-    <value>Adım1 Nokta</value>
+    <value>İlk nokta</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.LocationPoint" xml:space="preserve">
-    <value>Adım3 Nokta</value>
+    <value>Konum</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.SecondPoint" xml:space="preserve">
-    <value>Adım2 Nokta</value>
+    <value>İkinci nokta</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.SelectObject" xml:space="preserve">
     <value>Nesne Seç</value>

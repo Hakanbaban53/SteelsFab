@@ -7,6 +7,8 @@ using System.Runtime.CompilerServices;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
@@ -107,11 +109,13 @@ public partial class FrmPropertyDialogV2 : Window
 	private bool initialized;
 	private bool populating;
 	private bool accepted;
+	private Control pointSelectionButton;
 
 	public FrmPropertyDialogV2()
 	{
 		InitializeComponent();
 		DialogHelper.ApplyDialogResources(this, "frmpropertydialogv2");
+		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 		DataContext = this;
 		KeyboardNavigation.SetTabNavigation(this, KeyboardNavigationMode.Cycle);
 		Closed += FrmPropertyDialogV2_Closed;
@@ -140,6 +144,7 @@ public partial class FrmPropertyDialogV2 : Window
 	private void FrmPropertyDialogV2_Closed(object sender, EventArgs e)
 	{
 		IsHidden = false;
+		pointSelectionButton = null;
 		if (CurrentControl is UcDimensionInputControl ucDimensionInputControl)
 		{
 			ucDimensionInputControl.OnFirstPointButton -= method_9;
@@ -151,7 +156,11 @@ public partial class FrmPropertyDialogV2 : Window
 	private void Window_Loaded(object sender, EventArgs e)
 	{
 		if (initialized)
+		{
+			ActivateAfterOpening(pointSelectionButton);
+			pointSelectionButton = null;
 			return;
+		}
 		initialized = true;
 		SetButtonEvents(ucButtonsControl);
 		populating = true;
@@ -166,6 +175,20 @@ public partial class FrmPropertyDialogV2 : Window
 			populating = false;
 		}
 		cmbSelectedObjects_SelectionChanged(cmbSelectedObjects, null);
+		ActivateAfterOpening();
+	}
+
+	private void ActivateAfterOpening(Control focusTarget = null)
+	{
+		Dispatcher.UIThread.Post(() =>
+		{
+			if (!IsVisible)
+				return;
+
+			Activate();
+			if (focusTarget != null && GetTopLevel(focusTarget) == this)
+				focusTarget.Focus(NavigationMethod.Tab);
+		}, DispatcherPriority.Input);
 	}
 
 	private void Window_KeyDown(object sender, KeyEventArgs e)
@@ -480,7 +503,7 @@ public partial class FrmPropertyDialogV2 : Window
 		{
 			CurrentCanvas.CurrentCommand.CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 			(CurrentCanvas.CurrentCommand as DimensionBaseCommand).UpdateRuntimeDimensionTool();
-			method_12();
+			HideForPointSelection(((UcDimensionInputControl)object_0).BtnFirstPoint);
 		}
 	}
 
@@ -490,7 +513,7 @@ public partial class FrmPropertyDialogV2 : Window
 		{
 			CurrentCanvas.CurrentCommand.CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
 			(CurrentCanvas.CurrentCommand as DimensionBaseCommand).UpdateRuntimeDimensionTool();
-			method_12();
+			HideForPointSelection(((UcDimensionInputControl)object_0).BtnSecondPoint);
 		}
 	}
 
@@ -507,12 +530,13 @@ public partial class FrmPropertyDialogV2 : Window
 				CurrentCanvas.CurrentCommand.CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step3;
 			}
 			(CurrentCanvas.CurrentCommand as DimensionBaseCommand).UpdateRuntimeDimensionTool();
-			method_12();
+			HideForPointSelection(((UcDimensionInputControl)object_0).BtnThirdPoint);
 		}
 	}
 
-	private void method_12()
+	private void HideForPointSelection(Control button)
 	{
+		pointSelectionButton = button;
 		IsHidden = true;
 		Hide();
 	}

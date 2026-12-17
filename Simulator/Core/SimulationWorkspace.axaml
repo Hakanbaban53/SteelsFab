@@ -1,6 +1,6 @@
 <UserControl x:Class="SteelsCAM.Simulator.SimulationWorkspace"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:sim="using:SteelsCAM.Simulator" UseLayoutRounding="True">
+             xmlns:sim="using:SteelsCAM.Simulator" FontSize="13" UseLayoutRounding="True">
   <Grid Name="mainGrid" Background="{DynamicResource ThemeSurface}">
     <Grid.ColumnDefinitions>
       <ColumnDefinition Width="*" />
@@ -13,7 +13,7 @@
       <RowDefinition Height="0" />
     </Grid.RowDefinitions>
     <sim:SimulationHeader Name="Header" Grid.ColumnSpan="2" />
-    <sim:SimulationViewport Name="Viewport" Grid.Row="1" />
+    <sim:SimulationViewport Name="Viewport" Grid.Row="1" FlowDirection="LeftToRight" />
     <sim:SimulationInspector Name="Inspector" Grid.Row="1" Grid.Column="1" />
     <sim:SimulationPlaybackControls Name="PlaybackControls" Grid.Row="2" Grid.ColumnSpan="2" />
   </Grid>

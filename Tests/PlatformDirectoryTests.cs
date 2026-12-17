@@ -56,6 +56,40 @@ public sealed class PlatformDirectoryTests
     }
 
     [Theory]
+    [InlineData(false, ".PDF", "nesting-1.PDF", 2, 2)]
+    [InlineData(true, ".pdf", "nesting-1-2.pdf", 2, 2)]
+    [InlineData(true, ".xlsx", "nesting-1-2.xlsx", 2, 2)]
+    [InlineData(true, ".pdf", "nesting-1-3.pdf", 2, 1)]
+    [InlineData(true, ".xlsx", "nesting-1-1.xlsx", 1, 2)]
+    public void NumberedReportChecksOnlyNamesItWillWrite(bool separate, string extension, string existingName,
+        int reportSheetCount, int expectedNumber)
+    {
+        var directory = Directory.CreateTempSubdirectory("steelscam-numbered-report-");
+        try
+        {
+            var settings = PdfExportSettings.GetDefaultPdfExportSettings();
+            settings.FileCounterV7 = 1;
+            settings.SymbolBetweenFileNameAndNumber = "-";
+            settings.SavePdfSeparately = separate;
+            string requestedPath = Path.Combine(directory.FullName, "nesting" + extension);
+            File.WriteAllText(requestedPath, "original report");
+            string occupiedPath = Path.Combine(directory.FullName, existingName);
+            File.WriteAllText(occupiedPath, "existing numbered report");
+
+            string nextPath = SaveFileCommandV7.FindNumberedReportPath(requestedPath, settings, settings,
+                reportSheetCount, multipleSheets: true);
+
+            Assert.Equal(Path.Combine(directory.FullName, $"nesting-{expectedNumber}{extension}"), nextPath);
+            Assert.Equal("original report", File.ReadAllText(requestedPath));
+            Assert.Equal("existing numbered report", File.ReadAllText(occupiedPath));
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
+    [Theory]
     [InlineData("DXF")]
     [InlineData("GCode")]
     [InlineData("ESSI")]

@@ -81,6 +81,22 @@ public sealed class App : Application
 	public override void OnFrameworkInitializationCompleted()
 	{
 		base.OnFrameworkInitializationCompleted();
+		if (ApplicationLifetime is IActivityApplicationLifetime activity)
+		{
+			CultureInfo.DefaultThreadCurrentCulture = CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
+			AppTheme.Initialize(this);
+			InitializeWorkspaceRuntime();
+			AppDomain.CurrentDomain.AssemblyResolve += ResolveEmbeddedAssembly;
+			activity.MainViewFactory = () =>
+			{
+				var workspace = new MainWorkspace();
+				workspace.ConnectInput(workspace);
+				workspace.Unloaded += (_, _) => workspace.Dispose();
+				return workspace;
+			};
+			return;
+		}
+
 		if (ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop)
 			return;
 
@@ -96,9 +112,7 @@ public sealed class App : Application
 	{
 		try
 		{
-			ProtoBufInitializer.Init();
-			CommonConstants.Initialize();
-			Configuration.ValidateConfiguration();
+			InitializeWorkspaceRuntime();
 			SetStartupCulture();
 			AppDomain.CurrentDomain.AssemblyResolve += ResolveEmbeddedAssembly;
 			instanceMutex = new Mutex(initiallyOwned: false, Path.GetFileName(ApplicationPaths.InstanceDirectory));
@@ -133,6 +147,13 @@ public sealed class App : Application
 			if (splash.IsVisible)
 				splash.Close();
 		}
+	}
+
+	private static void InitializeWorkspaceRuntime()
+	{
+		ProtoBufInitializer.Init();
+		CommonConstants.Initialize();
+		Configuration.ValidateConfiguration();
 	}
 
 	private void OnExit(object sender, ControlledApplicationLifetimeExitEventArgs e)

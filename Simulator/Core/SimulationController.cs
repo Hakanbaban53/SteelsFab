@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.IO;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
@@ -57,12 +56,10 @@ public partial class SimulationController
 
 	private double double_20;
 
-	private SimulationDocument document;
+	private readonly SimulationDocument document;
 	private ESSIImportExport.EssiHeaderDetail essiHeaderDetail_0;
 
 	private RectangleF rectangleF_0;
-
-	private RectangleF rectangleF_1;
 
 	private static readonly Configuration configuration_0 = Configuration.LoadSimulationProfile();
 	private readonly SimulationPlaybackPreferences preferences = SimulationPlaybackPreferences.Load(configuration_0.IsMute);
@@ -78,14 +75,6 @@ public partial class SimulationController
 	public double TorchBeamDiameter { get; set; } = .0045 * configuration_0.SimulationUnitScale;
 
 	public double UnitScale => configuration_0.SimulationUnitScale;
-
-	public string SimulationFileName { get; set; }
-
-	public RectangleF CanvasDimension
-	{
-		get => rectangleF_1;
-		set => rectangleF_1 = value;
-	}
 
 	private double torchAzimuth;
 	private double torchTilt;
@@ -212,7 +201,8 @@ public partial class SimulationController
 		viewPort.UpdateFrame();
 	}
 
-	private bool IsSceneVisible => !sceneClosed && Window.IsVisible && Window.WindowState != WindowState.Minimized;
+	private bool IsSceneVisible => !sceneClosed && workspace.IsEffectivelyVisible
+		&& TopLevel.GetTopLevel(workspace) is { } topLevel && topLevel is not Window { WindowState: WindowState.Minimized };
 
 	private void method_6(double double_31, double double_32, ESSIImportExport.EssiHeaderDetail essiHeaderDetail_1)
 	{
@@ -222,45 +212,41 @@ public partial class SimulationController
 
 	private readonly SceneSurface viewPort = new();
 	private readonly SimulationPalette scenePalette = new();
-	internal SimulationWindow Window { get; } = new();
+	private readonly SimulationWorkspace workspace;
 
-	public SimulationController()
+	internal SimulationController(SimulationWorkspace workspace, SimulationDocument document)
 	{
+		this.workspace = workspace;
+		this.document = document;
 		audioMixer = new SimulationAudioMixer(playbackClock);
-		DialogHelper.ApplyLocalizedResources(Window, "standalonesimulation");
 		InitializePlaybackControls();
 		InitializeInspector();
 		InitializeSimulationViewport();
-		RefreshScenePalette(this, EventArgs.Empty);
 		sceneTimer.Tick += (_, _) => AdvancePlayback();
-		Window.Opened += InitializeOpenedWindow;
-		Window.PropertyChanged += (_, args) =>
-		{
-			if ((args.Property == Avalonia.Controls.Window.WindowStateProperty || args.Property == Visual.IsVisibleProperty)
-				&& IsSceneVisible)
-			{
-				AdvancePlayback();
-				RequestSceneFrame();
-			}
-		};
-		Window.Closed += Window_Closed;
-		Window.KeyDown += Window_KeyDown;
-		method_76(configuration_0);
 		viewPort.CameraChanged += viewPort_CameraChanged;
+		InitializeDocument();
 	}
 
-	private void InitializeOpenedWindow(object sender, EventArgs args)
+	internal void Start()
 	{
-		Window.Opened -= InitializeOpenedWindow;
-		Window.ActualThemeVariantChanged += RefreshScenePalette;
-		RefreshScenePalette(sender, args);
-		Window_Loaded();
+		workspace.ActualThemeVariantChanged += RefreshScenePalette;
+		RefreshScenePalette(workspace, EventArgs.Empty);
+		InitializeScene();
+		RequestSceneFrame();
+	}
+
+	internal void RefreshVisibleScene()
+	{
+		if (!IsSceneVisible)
+			return;
+
+		AdvancePlayback();
 		RequestSceneFrame();
 	}
 
 	private void RefreshScenePalette(object sender, EventArgs args)
 	{
-		bool dark = Application.Current.ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark;
+		bool dark = workspace.ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark;
 		UpdateWorkspacePalette(dark);
 		scenePalette.Update(dark);
 		InvalidateTraceMaterials();
@@ -268,18 +254,8 @@ public partial class SimulationController
 		RequestSceneFrame();
 	}
 
-	public SimulationController(string string_1, RectangleF rectangleF_2)
-		: this()
-	{
-		SimulationFileName = string_1;
-		CanvasDimension = rectangleF_2;
-		method_52();
-	}
-
-	public SimulationController(string string_1)
-		: this(string_1, RectangleF.Empty)
-	{
-	}
+	internal static SimulationDocument ReadDocument(string name, string contents) =>
+		new(name, contents, fallbackSheet: configuration_0.SimulationSheet);
 
 	private Rect SheetTopBounds => new(-rectangleF_0.Width / 2, -rectangleF_0.Height / 2, rectangleF_0.Width, rectangleF_0.Height);
 
@@ -290,10 +266,8 @@ public partial class SimulationController
 
 	private Vector SheetOrigin => new(-rectangleF_0.Width / 2, rectangleF_0.Height / 2);
 
-	private void method_52()
+	private void InitializeDocument()
 	{
-		var fallbackSheet = configuration_0.SimulationSheet;
-		document = new SimulationDocument(SimulationFileName, File.ReadAllText(SimulationFileName), CanvasDimension, fallbackSheet);
 		essiHeaderDetail_0 = document.Job.Header;
 		rectangleF_0 = document.Sheet;
 		unitPoint_0 = essiHeaderDetail_0?.OriginPoint ?? default;
@@ -358,12 +332,12 @@ public partial class SimulationController
 		UpdatePlaybackPosition();
 	}
 
-	private void Window_Closed(object sender, EventArgs e)
+	internal void Stop()
 	{
 		sceneClosed = true;
 		sceneTimer.Stop();
 		workspaceTimer.Stop();
-		Window.ActualThemeVariantChanged -= RefreshScenePalette;
+		workspace.ActualThemeVariantChanged -= RefreshScenePalette;
 		SetPlaybackState(PlaybackState.Ready);
 		RemovePlaybackClock();
 		audioMixer.Dispose();
@@ -375,7 +349,13 @@ public partial class SimulationController
 		method_75();
 	}
 
-	private void Window_Loaded()
+	internal void PauseInBackground()
+	{
+		if (playbackState == PlaybackState.Playing)
+			PausePlayback();
+	}
+
+	private void InitializeScene()
 	{
 		if (class59_0 == null)
 		{
@@ -437,7 +417,7 @@ public partial class SimulationController
 
 	private void method_72(Configuration configuration_1)
 	{
-		var options = new List<string> { Window.Resources["Real"].ToString() };
+		var options = new List<string> { workspace.Resources["Real"].ToString() };
 		CommonEnums.eMeasurementUnit measurementUnit = configuration_1.SimulationMeasurementUnit;
 		for (int i = 1; i < 6; i++)
 		{
@@ -497,7 +477,7 @@ public partial class SimulationController
 		}
 	}
 
-	private void Window_KeyDown(object sender, Avalonia.Input.KeyEventArgs e)
+	internal void HandleKeyDown(object sender, Avalonia.Input.KeyEventArgs e)
 	{
 		if (!e.Handled && e.Key == Avalonia.Input.Key.Space && e.Source is not (
             Button or Avalonia.Controls.Primitives.SelectingItemsControl or ListBoxItem or
@@ -585,7 +565,7 @@ public partial class SimulationController
 	{
 		previewCuttingSpeed = double_16;
 		inspector.txtCurrentCuttingSpeed.Text = previewCuttingSpeed.ToString();
-		inspector.lblUnit.Content = Window.Resources[configuration_0.SimulationMeasurementUnit == CommonEnums.eMeasurementUnit.MM
+		inspector.lblUnit.Content = workspace.Resources[configuration_0.SimulationMeasurementUnit == CommonEnums.eMeasurementUnit.MM
 			? "SimMillimetresPerMinute" : "SimInchesPerMinute"];
 	}
 

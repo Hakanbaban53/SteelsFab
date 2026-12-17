@@ -14,6 +14,7 @@ using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using SteelsCAM.Appearance;
+using SteelsCAM.CadCam;
 using SteelsCAM.Localization;
 using static SteelsCAM.Pipe.PipeEditorText;
 
@@ -34,6 +35,7 @@ internal sealed partial class PipesFrm : Window
     internal PipesFrm(IEnumerable<VesselRadialPipes> branches)
     {
         InitializeComponent();
+        FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         Title = PipeText("ConnectionBranches");
         hint.Text = PipeText("L1RunsFromTheVesselSurface");
         commands.Children.Add(PipeEditorLayout.Button(PipeText("AddBranch"), (_, _) => FocusNewRow()));
@@ -51,10 +53,13 @@ internal sealed partial class PipesFrm : Window
         AutomationProperties.SetName(BranchDimensions, PipeText("BranchDimensions"));
         for (int index = 0; index < Captions.Length; index++)
         {
-            var header = new TextBlock { Text = PipeText(Captions[index]), TextWrapping = TextWrapping.Wrap };
+            var header = new TextBlock
+            {
+                Text = PipeText(Captions[index]), TextWrapping = TextWrapping.Wrap, FlowDirection = FlowDirection
+            };
             BranchDimensions.Columns.Add(new DataGridTextColumn
             {
-                Header = header, MinWidth = 74, Width = new DataGridLength(1, DataGridLengthUnitType.Star),
+                Header = header, MinWidth = 62, Width = new DataGridLength(1, DataGridLengthUnitType.Star),
                 Binding = new Binding($"[{index}]") { Mode = BindingMode.TwoWay }
             });
         }
@@ -79,6 +84,7 @@ internal sealed partial class PipesFrm : Window
 
     private void ApplyPalette()
     {
+        AppTheme.ApplyResources(this);
         var colors = new ThemeColors(ActualThemeVariant == ThemeVariant.Dark);
         status.Foreground = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Danger));
         hint.Foreground = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Muted));
@@ -92,6 +98,14 @@ internal sealed partial class PipesFrm : Window
         {
             status.Text = PipeText("EnterAValidNumber");
             e.Cancel = true;
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (IsActive && input.IsVisible && GetTopLevel(input) == this)
+                {
+                    input.Focus();
+                    input.SelectAll();
+                }
+            }, DispatcherPriority.Input);
         }
         else
             status.Text = string.Empty;
@@ -168,6 +182,20 @@ internal sealed partial class PipesFrm : Window
 
     private async void BranchGrid_KeyDown(object sender, KeyEventArgs e)
     {
+        if (e.Key == Key.Escape)
+        {
+            e.Handled = true;
+            if (e.Source is TextBox)
+            {
+                BranchDimensions.CancelEdit();
+                status.Text = string.Empty;
+                BranchDimensions.Focus();
+            }
+            else
+                Close();
+            return;
+        }
+
         bool shortcut = e.KeyModifiers == KeyModifiers.Control || e.KeyModifiers == KeyModifiers.Meta;
         if (!shortcut || e.Source is TextBox || e.Key is not (Key.C or Key.X or Key.V))
             return;

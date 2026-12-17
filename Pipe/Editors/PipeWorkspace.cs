@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Threading.Tasks;
 using Avalonia.Controls;
+using SteelsCAM.CadCam;
 
 namespace SteelsCAM.Pipe;
 
@@ -129,7 +130,10 @@ public sealed class PipeWorkspace : ContentControl, INotifyPropertyChanged, IDis
     private Task ShowDialog(Window dialog)
     {
         if (TopLevel.GetTopLevel(this) is Window owner)
+        {
+            DialogHelper.FitToWorkingArea(owner, dialog);
             return dialog.ShowDialog(owner);
+        }
         showHostedDialog?.Invoke(dialog);
         return Task.CompletedTask;
     }

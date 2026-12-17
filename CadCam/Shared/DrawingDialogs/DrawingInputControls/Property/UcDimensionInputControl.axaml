@@ -9,6 +9,11 @@
   <UserControl.Resources>
     <converters:DoubleToStringConverter x:Key="doubleTostringOrDefaultConverter" />
   </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector="input|DrawingNumericTextBox">
+      <Setter Property="FlowDirection" Value="LeftToRight" />
+    </Style>
+  </UserControl.Styles>
   <Grid>
     <Border Classes="drawing-input-border">
       <Grid Margin="3">

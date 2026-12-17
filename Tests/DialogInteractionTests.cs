@@ -13,11 +13,15 @@ using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Data.Storage;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
+using SteelsCAM.Pipe;
+using SteelsCAM.Printing.Views;
+using SteelsCAM.Simulator;
 using Xunit;
 
 namespace SteelsCAM.Tests;
@@ -38,6 +42,248 @@ public sealed class DialogInteractionTestCollection;
 [Collection(nameof(DialogInteractionTests))]
 public sealed class DialogInteractionTests
 {
+	[Fact]
+	public async Task PipeDiagramBackRestoresTheDraftAndReturnsFocus()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var diameter = new TextBox { Text = "135" };
+			var editor = new PipeEditorPanels(diameter, new PipeModelPane(new PipePreviewControl()), new PipeDevelopmentPane());
+			var window = new Window { Width = 360, Height = 640, Content = editor };
+			window.Show();
+			try
+			{
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				diameter.Focus();
+				editor.ShowDiagram("Dimension diagram", new ScrollViewer());
+				Assert.False(diameter.IsEffectivelyVisible);
+				var close = editor.GetVisualDescendants().OfType<Button>()
+					.Single(button => Avalonia.Automation.AutomationProperties.GetAutomationId(button) == "ClosePipeDiagram");
+				Assert.False(string.IsNullOrWhiteSpace(close.Content as string));
+
+				window.Width = 640;
+				window.Height = 360;
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				var back = new RoutedEventArgs(TopLevel.BackRequestedEvent);
+				window.RaiseEvent(back);
+
+				Assert.True(back.Handled);
+				Assert.True(window.IsVisible);
+				Assert.True(diameter.IsEffectivelyVisible);
+				Assert.Equal("135", diameter.Text);
+				Assert.Same(diameter, window.FocusManager?.GetFocusedElement());
+			}
+			finally
+			{
+				window.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task SimulationInspectorClosesAfterRotationAndReturnsFocusToTools()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var workspace = new SimulationWorkspace();
+			var window = new Window { Width = 360, Height = 640, Content = workspace };
+			window.Show();
+			try
+			{
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				var tools = workspace.PlaybackControls.PanelToggle;
+				Assert.False(workspace.Inspector.IsVisible);
+				tools.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				Assert.True(workspace.Inspector.IsVisible);
+				Assert.Equal(3, Grid.GetRow(workspace.Inspector));
+
+				window.Width = 640;
+				window.Height = 360;
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				Assert.True(workspace.Inspector.IsVisible);
+				Assert.Equal(1, Grid.GetColumn(workspace.Inspector));
+				Assert.True(workspace.TryCloseInspector());
+				Assert.False(workspace.Inspector.IsVisible);
+				Assert.Same(tools, window.FocusManager?.GetFocusedElement());
+				Assert.False(workspace.TryCloseInspector());
+			}
+			finally
+			{
+				window.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task PrintPreviewRetainsScaleDraftAndZoomWhenSettingsMoveBelowThePage()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var view = new PrintControlView();
+			var window = new Window { Width = 820, Height = 600, Content = view };
+			window.Show();
+			try
+			{
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				var settings = view.FindControl<Border>("PrintSettingsPanel");
+				var scale = view.FindControl<TextBox>("txtScaleRatio");
+				var actual = view.FindControl<Button>("ActualPreviewButton");
+				Assert.Equal(1, Grid.GetColumn(settings));
+				scale.Text = "1:2";
+				actual.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+
+				window.Width = 344;
+				window.Height = 312;
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				Assert.Equal(1, Grid.GetRow(settings));
+				Assert.Equal(0, Grid.GetColumn(settings));
+				Assert.Equal("1:2", scale.Text);
+				Assert.Contains("selected", actual.Classes);
+				Assert.True(view.FindControl<Button>("PrintButton").Bounds.Width > 0);
+
+				window.Width = 820;
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				Assert.Equal(0, Grid.GetRow(settings));
+				Assert.Equal(1, Grid.GetColumn(settings));
+				Assert.Equal("1:2", scale.Text);
+			}
+			finally
+			{
+				window.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task InvalidPipeBranchCellKeepsKeyboardFocusUntilTheValueCanBeApplied()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var branch = new VesselRadialPipes(65, 85, 105, 0, 90);
+			var dialog = new PipesFrm([branch]) { Width = 344, Height = 312 };
+			var owner = new Window();
+			owner.Show();
+			try
+			{
+				var completion = dialog.ShowDialog(owner);
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				var grid = dialog.FindControl<DataGrid>("BranchDimensions");
+				Assert.NotNull(grid);
+				Assert.True(grid.BeginEdit());
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				var editor = Assert.Single(grid.GetVisualDescendants().OfType<TextBox>(), box => box.IsVisible);
+				editor.Text = "invalid";
+				dialog.KeyPressQwerty(PhysicalKey.Tab, RawInputModifiers.None);
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				Assert.Same(editor, dialog.FocusManager?.GetFocusedElement());
+				Assert.Equal(editor.Text.Length, Math.Abs(editor.SelectionEnd - editor.SelectionStart));
+				Assert.Null(dialog.Branches);
+
+				editor.Text = "70";
+				var apply = Assert.Single(dialog.GetVisualDescendants().OfType<Button>(), button => button.IsDefault);
+				apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				await completion.WaitAsync(TimeSpan.FromSeconds(5));
+				Assert.Equal(70, Assert.Single(dialog.Branches).B);
+				Assert.Equal(65, branch.B);
+			}
+			finally
+			{
+				if (dialog.IsVisible)
+					dialog.Close();
+				owner.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task PipeBranchEscapeCancelsCellEditingThenClosesTheDraft()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var dialog = new PipesFrm([new VesselRadialPipes(65, 85, 105, 0, 90)]);
+			var owner = new Window();
+			owner.Show();
+			try
+			{
+				var completion = dialog.ShowDialog(owner);
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				var grid = dialog.FindControl<DataGrid>("BranchDimensions");
+				Assert.NotNull(grid);
+				Assert.True(grid.BeginEdit());
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				var editor = Assert.Single(grid.GetVisualDescendants().OfType<TextBox>(), box => box.IsVisible);
+				editor.Text = "70";
+				dialog.KeyPressQwerty(PhysicalKey.Escape, RawInputModifiers.None);
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				Assert.True(dialog.IsVisible);
+				Assert.Same(grid, dialog.FocusManager?.GetFocusedElement());
+
+				dialog.KeyPressQwerty(PhysicalKey.Escape, RawInputModifiers.None);
+				await completion.WaitAsync(TimeSpan.FromSeconds(5));
+				Assert.Null(dialog.Branches);
+				Assert.True(owner.IsVisible);
+			}
+			finally
+			{
+				if (dialog.IsVisible)
+					dialog.Close();
+				owner.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task DimensionPropertiesRestoreThePointButtonFocusAfterReturningFromTheCanvas()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var canvas = new CadCanvas();
+			canvas.Initialize();
+			var dimension = new HorizontalDimensionTool(new HorizontalDimensionParameter(
+				new UnitPoint(0, 20), new UnitPoint(0, 0), new UnitPoint(100, 0), null, null));
+			var dialog = new FrmPropertyDialogV2(canvas, [dimension]);
+			var owner = new Window();
+			owner.Show();
+			try
+			{
+				var original = dialog.ShowDialog(owner);
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				Assert.True(dialog.IsActive);
+				var pickLocation = dialog.CurrentControl.FindControl<Button>("BtnThirdPoint");
+				Assert.NotNull(pickLocation);
+				pickLocation.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				Assert.True(dialog.IsHidden);
+				Assert.False(dialog.IsVisible);
+
+				var returned = dialog.ShowDialog(owner);
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				Assert.Same(pickLocation, dialog.FocusManager?.GetFocusedElement());
+				dialog.KeyPressQwerty(PhysicalKey.Escape, RawInputModifiers.None);
+				await Task.WhenAll(original, returned).WaitAsync(TimeSpan.FromSeconds(5));
+				Assert.False(dialog.IsVisible);
+				Assert.True(owner.IsVisible);
+			}
+			finally
+			{
+				if (dialog.IsVisible || dialog.IsHidden)
+					dialog.Close();
+				owner.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
 	[Theory]
 	[InlineData(PhysicalKey.Enter, true)]
 	[InlineData(PhysicalKey.Escape, false)]
@@ -163,7 +409,7 @@ public sealed class DialogInteractionTests
 			{
 				var completion = dialog.ShowDialog(owner);
 				var length = dialog.GetVisualDescendants().OfType<TextBox>().First();
-				var ok = dialog.FindControl<Button>("btnOk");
+				var ok = ((DrawingInputForm)dialog.Content).FindControl<Button>("btnOk");
 				length.Text = "0";
 				ok.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 				Assert.True(dialog.IsVisible);
@@ -193,8 +439,12 @@ public sealed class DialogInteractionTests
 		}, CancellationToken.None);
 	}
 
-	[Fact]
-	public async Task ClosingConfirmationLeavesParentDraftOpenAndReturnsCancel()
+	[Theory]
+	[InlineData(CommonEnums.MessageBoxButtons.YesNoCancel, false, false, CommonEnums.MessageBoxResult.Cancel)]
+	[InlineData(CommonEnums.MessageBoxButtons.YesNoCancel, false, true, CommonEnums.MessageBoxResult.Cancel)]
+	[InlineData(CommonEnums.MessageBoxButtons.YesNo, true, true, CommonEnums.MessageBoxResult.No)]
+	public async Task DismissingConfirmationLeavesParentDraftOpen(CommonEnums.MessageBoxButtons buttons,
+		bool noIsCancel, bool dismissWithEscape, CommonEnums.MessageBoxResult expected)
 	{
 		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
 		await session.Dispatch(async () =>
@@ -210,12 +460,15 @@ public sealed class DialogInteractionTests
 				var length = parent.GetVisualDescendants().OfType<TextBox>().First();
 				length.Text = "2000";
 				var confirmation = new FrmMessageBoxExtended(new string('a', 1400), "Confirm",
-					CommonEnums.MessageBoxButtons.YesNoCancel, CommonEnums.MessageBoxIcon.Warning);
+					buttons, CommonEnums.MessageBoxIcon.Warning, noIsCancel: noIsCancel);
 				var confirmationCompletion = confirmation.ShowDialog(parent);
-				confirmation.Close();
+				if (dismissWithEscape)
+					confirmation.KeyPressQwerty(PhysicalKey.Escape, RawInputModifiers.None);
+				else
+					confirmation.Close();
 				await confirmationCompletion.WaitAsync(TimeSpan.FromSeconds(5));
 
-				Assert.Equal(CommonEnums.MessageBoxResult.Cancel, confirmation.Outcome);
+				Assert.Equal(expected, confirmation.Outcome);
 				Assert.True(parent.IsVisible);
 				Assert.False(parentCompletion.IsCompleted);
 				Assert.Equal("2000", length.Text);

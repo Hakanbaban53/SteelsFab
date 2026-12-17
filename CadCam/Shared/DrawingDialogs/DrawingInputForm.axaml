@@ -1,0 +1,99 @@
+<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.DrawingInputForm"
+        xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.input-label">
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Margin" Value="5,0" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="Expander.input-group">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="HeaderTemplate">
+        <DataTemplate>
+          <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+        </DataTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="TextBox.parameter-input, Button.parameter-input">
+      <Setter Property="Margin" Value="5,3" />
+    </Style>
+    <Style Selector="TextBox.parameter-input">
+      <Setter Property="MinHeight" Value="24" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Padding" Value="4,1" />
+    </Style>
+    <Style Selector="Button.parameter-input">
+      <Setter Property="MinHeight" Value="30" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.parameter-input">
+      <Setter Property="ContentTemplate">
+        <DataTemplate>
+          <TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center" />
+        </DataTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Button.mouse-input">
+      <Setter Property="Margin" Value="1" />
+      <Setter Property="Padding" Value="2" />
+      <Setter Property="MinWidth" Value="36" />
+      <Setter Property="Height" Value="30" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button#btnOk">
+      <Setter Property="MinHeight" Value="32" />
+    </Style>
+    <Style Selector="Button#btnCancel">
+      <Setter Property="MinHeight" Value="32" />
+    </Style>
+    <Style Selector="UserControl.touch Button.application-dialog">
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="UserControl.touch TextBox.application-dialog">
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="*,Auto" Margin="12,10">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="6">
+        <StackPanel Name="pnlMain" Spacing="6" />
+        <Expander Name="epdMouseInput" Classes="input-group" Header="{DynamicResource MouseInput}" Focusable="False">
+          <StackPanel Margin="4" Spacing="4" HorizontalAlignment="Center">
+            <UniformGrid Columns="3" Width="156">
+              <Button Classes="application-dialog mouse-input" Click="method_8">1</Button>
+              <Button Classes="application-dialog mouse-input" Click="method_8">2</Button>
+              <Button Classes="application-dialog mouse-input" Click="method_8">3</Button>
+              <Button Classes="application-dialog mouse-input" Click="method_8">4</Button>
+              <Button Classes="application-dialog mouse-input" Click="method_8">5</Button>
+              <Button Classes="application-dialog mouse-input" Click="method_8">6</Button>
+              <Button Classes="application-dialog mouse-input" Click="method_8">7</Button>
+              <Button Classes="application-dialog mouse-input" Click="method_8">8</Button>
+              <Button Classes="application-dialog mouse-input" Click="method_8">9</Button>
+              <Button Classes="application-dialog mouse-input" Click="method_8">-</Button>
+              <Button Classes="application-dialog mouse-input" Click="method_8">0</Button>
+              <Button Classes="application-dialog mouse-input" Click="method_8">.</Button>
+            </UniformGrid>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+              <Button Classes="application-dialog mouse-input" Click="method_8">Tab</Button>
+              <Button Classes="application-dialog mouse-input" Click="method_8">Del</Button>
+              <Button Classes="application-dialog mouse-input" Click="method_8" Width="82">Backspace</Button>
+            </StackPanel>
+          </StackPanel>
+        </Expander>
+      </StackPanel>
+    </ScrollViewer>
+    <WrapPanel Grid.Row="1" HorizontalAlignment="Center" Margin="5">
+      <Button Name="btnOk" Classes="application-dialog" Content="{DynamicResource Ok}" MinWidth="60"
+              Margin="4" IsDefault="True" Click="btnOk_Click" />
+      <Button Name="btnCancel" Classes="application-dialog" Content="{DynamicResource Cancel}" MinWidth="60"
+              Margin="4" Click="btnCancel_Click" />
+    </WrapPanel>
+  </Grid>
+</UserControl>

@@ -1542,6 +1542,9 @@ English to Arabic translation
   <data name="Pipe.DiameterMustBeAtLeast0" xml:space="preserve">
     <value>يجب ألا يقل القطر عن 0.001 مم.</value>
   </data>
+  <data name="Pipe.CloseDiagram" xml:space="preserve">
+    <value>إغلاق المخطط</value>
+  </data>
   <data name="Pipe.DimensionDiagram" xml:space="preserve">
     <value>مخطط الأبعاد</value>
   </data>
@@ -2525,6 +2528,9 @@ English to Arabic translation
   </data>
   <data name="Simulation.ChangeRotation" xml:space="preserve">
     <value>تغيير الدوران</value>
+  </data>
+  <data name="Simulation.CannotOpenJob" xml:space="preserve">
+    <value>تعذر فتح مهمة المحاكاة.</value>
   </data>
   <data name="Simulation.Inactive" xml:space="preserve">
     <value>غير نشط</value>
@@ -5058,6 +5064,15 @@ English to Arabic translation
   <data name="Wpf.mainwindow.PipeCuttingDirection" xml:space="preserve">
     <value>اتجاه القطع</value>
   </data>
+  <data name="Wpf.mainwindow.PipeCatalogTitle" xml:space="preserve">
+    <value>القوالب</value>
+  </data>
+  <data name="Wpf.mainwindow.PipeCloseEditor" xml:space="preserve">
+    <value>إغلاق الرسم</value>
+  </data>
+  <data name="Wpf.mainwindow.PipeDraftPending" xml:space="preserve">
+    <value>تغيّرت الأبعاد</value>
+  </data>
   <data name="Wpf.mainwindow.PipeModule" xml:space="preserve">
     <value>الأنابيب</value>
   </data>
@@ -6046,13 +6061,13 @@ English to Arabic translation
     <value>عرض التعليقات</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.FirstPoint" xml:space="preserve">
-    <value>نقطة Step1</value>
+    <value>النقطة الأولى</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.LocationPoint" xml:space="preserve">
-    <value>نقطة Step3</value>
+    <value>موضع البعد</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.SecondPoint" xml:space="preserve">
-    <value>نقطة Step2</value>
+    <value>النقطة الثانية</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.SelectObject" xml:space="preserve">
     <value>حدد كائن</value>

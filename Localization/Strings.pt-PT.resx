@@ -1563,6 +1563,9 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Pipe.DiameterMustBeAtLeast0" xml:space="preserve">
     <value>O diâmetro tem de ser de, pelo menos, 0,001 mm.</value>
   </data>
+  <data name="Pipe.CloseDiagram" xml:space="preserve">
+    <value>Fechar diagrama</value>
+  </data>
   <data name="Pipe.DimensionDiagram" xml:space="preserve">
     <value>Esquema de cotas</value>
   </data>
@@ -2546,6 +2549,9 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   </data>
   <data name="Simulation.ChangeRotation" xml:space="preserve">
     <value>Alterar rotação</value>
+  </data>
+  <data name="Simulation.CannotOpenJob" xml:space="preserve">
+    <value>Não foi possível abrir o trabalho de simulação.</value>
   </data>
   <data name="Simulation.Inactive" xml:space="preserve">
     <value>Inativo</value>
@@ -5076,6 +5082,15 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Wpf.mainwindow.PipeCuttingDirection" xml:space="preserve">
     <value>Direção de corte</value>
   </data>
+  <data name="Wpf.mainwindow.PipeCatalogTitle" xml:space="preserve">
+    <value>Modelos</value>
+  </data>
+  <data name="Wpf.mainwindow.PipeCloseEditor" xml:space="preserve">
+    <value>Fechar desenho</value>
+  </data>
+  <data name="Wpf.mainwindow.PipeDraftPending" xml:space="preserve">
+    <value>Dimensões alteradas</value>
+  </data>
   <data name="Wpf.mainwindow.PipeModule" xml:space="preserve">
     <value>Tubos</value>
   </data>
@@ -6037,13 +6052,13 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>Mostrar descrição</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.FirstPoint" xml:space="preserve">
-    <value>Passo 1 Ponto</value>
+    <value>Primeiro ponto</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.LocationPoint" xml:space="preserve">
-    <value>Passo 3 Ponto</value>
+    <value>Posição</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.SecondPoint" xml:space="preserve">
-    <value>Passo 2 Ponto</value>
+    <value>Segundo ponto</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.SelectObject" xml:space="preserve">
     <value>Selecionar Objeto</value>

@@ -1,8 +1,33 @@
+using System;
 using Avalonia.Controls;
+using SteelsCAM.Localization;
 
 namespace SteelsCAM.Simulator;
 
 public partial class SimulationWindow : Window
 {
-	public SimulationWindow() => InitializeComponent();
+	public SimulationWindow()
+	{
+		InitializeComponent();
+		Title = LocalizedText.Get("Wpf.standalonesimulation.Simulation");
+	}
+
+	internal SimulationWindow(SimulationDocument document) : this()
+	{
+		var simulation = new SimulationController(Workspace, document);
+		Opened += StartSimulation;
+		Closed += (_, _) => simulation.Stop();
+		KeyDown += simulation.HandleKeyDown;
+		PropertyChanged += (_, args) =>
+		{
+			if (args.Property == WindowStateProperty || args.Property == IsVisibleProperty)
+				simulation.RefreshVisibleScene();
+		};
+
+		void StartSimulation(object sender, EventArgs e)
+		{
+			Opened -= StartSimulation;
+			simulation.Start();
+		}
+	}
 }

@@ -45,7 +45,7 @@ public partial class SimulationController
 	{
 		playbackState = state;
 		playbackControls.btnPlayPause.Classes.Set("playing", state == PlaybackState.Playing);
-		playbackControls.btnPlayPause.Content = Window.Resources[state switch
+		playbackControls.btnPlayPause.Content = workspace.Resources[state switch
 		{
 			PlaybackState.Playing => "Pause",
 			PlaybackState.Paused => "Resume",

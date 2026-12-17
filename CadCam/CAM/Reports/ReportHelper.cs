@@ -568,6 +568,8 @@ public class ReportHelper
 		return 0.0;
 	}
 
+	internal static bool CanReportSheet(int copies, int toolPathPointCount) => copies != 0 && toolPathPointCount >= 2;
+
 	public static bool CreateSheetReport(string string_2, string string_3, CamCanvas wpfcamCanvas_0, List<string> list_0, PdfExportSettings pdfExportSettings_0, PdfExportSettings pdfExportSettings_1, bool bool_0 = false, Func<int, string> func_44 = null)
 	{
 		bool result = false;
@@ -590,7 +592,7 @@ public class ReportHelper
 			SheetHelper.SaveSheet(wpfcamCanvas_0, wpfcamCanvas_0.SelectedPanel.Name);
 			SheetHelper.ExecuteOnSheetsInSquence(wpfcamCanvas_0, (CamCanvas wPFCamCanvas, SheetInfo sheetInfo_0, int int_0, bool flag) =>
 			{
-				if (sheetInfo_0.ReplicationCount != 0 && sheetInfo_0.ToolPath.Count >= 2)
+				if (CanReportSheet(sheetInfo_0.ReplicationCount, sheetInfo_0.ToolPath.Count))
 				{
 					if (flag)
 					{

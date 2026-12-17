@@ -16,7 +16,7 @@ using SteelsCAM.Localization;
 
 namespace SteelsCAM.Simulator;
 
-public sealed class App : Application
+public sealed partial class App : Application
 {
 	private IClassicDesktopStyleApplicationLifetime desktop;
 	private SimulatorArguments startup;
@@ -72,6 +72,12 @@ public sealed class App : Application
 			};
 			Dispatcher.UIThread.Post(() => OpenJob(startup));
 		}
+		else if (ApplicationLifetime is IActivityApplicationLifetime activity)
+		{
+			CultureInfo.DefaultThreadCurrentCulture = CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
+			AppTheme.Initialize(this);
+			activity.MainViewFactory = CreateActivityView;
+		}
 		base.OnFrameworkInitializationCompleted();
 	}
 
@@ -92,10 +98,10 @@ public sealed class App : Application
 				return;
 			}
 
-			var simulator = new SimulationController(path);
-			desktop.MainWindow = simulator.Window;
+			var window = new SimulationWindow(SimulationController.ReadDocument(path, File.ReadAllText(path)));
+			desktop.MainWindow = window;
 			desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
-			simulator.Window.Show();
+			window.Show();
 		}
 		catch (Exception exception)
 		{

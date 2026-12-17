@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Text;
 using System.Text.RegularExpressions;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Canvases;
@@ -224,9 +224,107 @@ public class SaveFileCommandV7 : BaseCommand
 
 	private bool method_1(SaveFileDialogWithPreview saveFileDialogWithPreview_0)
 	{
+		int_0 = 0;
 		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		string filePath = saveFileDialogWithPreview_0.GetFilePath();
+		string extension = Path.GetExtension(filePath).ToUpperInvariant();
+		if (extension is ".PDF" or ".XLSX")
+			return ConfirmReportSave(saveFileDialogWithPreview_0, wPFCamCanvas, filePath, extension == ".XLSX");
 		return method_2(saveFileDialogWithPreview_0, wPFCamCanvas.MultiSheetFileNames.Count, filePath, wPFCamCanvas.ConfigurationSettings.PdfExportSettings.SymbolBetweenFileNameAndNumber);
+	}
+
+	private static bool ConfirmReportSave(SaveFileDialogWithPreview dialog, CamCanvas canvas, string path, bool excel)
+	{
+		var settings = canvas.ConfigurationSettings;
+		var naming = settings.PdfExportSettings;
+		var report = excel ? settings.ExcelExportSettings : naming;
+		string extension = excel ? ".xlsx" : report.SavePdfSeparately ? ".pdf" : ".PDF";
+		path = Path.ChangeExtension(path, extension);
+		bool multipleSheets = canvas.MultiSheetFileNames.Count > 1;
+		int reportSheetCount = report.SavePdfSeparately ? CountReportSheets(canvas, multipleSheets) : 0;
+		string conflict = FindReportConflict(path, naming, report, reportSheetCount, multipleSheets);
+		if (conflict != null)
+		{
+			switch (AskToReplace(dialog, conflict))
+			{
+				case MessageBoxResult.Yes:
+					break;
+				case MessageBoxResult.No:
+					if (!AskForNumberedName(dialog))
+						return false;
+					path = FindNumberedReportPath(path, naming, report, reportSheetCount, multipleSheets);
+					break;
+				default:
+					return false;
+			}
+		}
+		dialog.SetConfirmedFilePath(path);
+		return true;
+	}
+
+	private static int CountReportSheets(CamCanvas canvas, bool multipleSheets)
+	{
+		bool activeSheetIsReportable = ReportHelper.CanReportSheet(canvas.CurrentSheetReplicateCount, canvas.ToolPath.Count);
+		if (!multipleSheets)
+			return activeSheetIsReportable ? 1 : 0;
+
+		int count = 0;
+		foreach (string file in canvas.MultiSheetFileNames)
+		{
+			if (string.Equals(file, canvas.SelectedPanel.Name, StringComparison.InvariantCultureIgnoreCase))
+			{
+				if (activeSheetIsReportable)
+					count++;
+			}
+			else if (SheetHelper.LoadSheet(file, out var sheet) && ReportHelper.CanReportSheet(sheet.ReplicationCount, sheet.ToolPath.Count))
+			{
+				count++;
+			}
+		}
+		return count;
+	}
+
+	internal static string FindNumberedReportPath(string path, PdfExportSettings naming, PdfExportSettings report,
+		int reportSheetCount, bool multipleSheets)
+	{
+		string directory = Path.GetDirectoryName(path);
+		string stem = Path.GetFileNameWithoutExtension(path);
+		string extension = Path.GetExtension(path);
+		for (long number = Math.Max(1, naming.FileCounterV7); ; number++)
+		{
+			string suffix = number.ToString(CultureInfo.InvariantCulture);
+			string candidate = Path.Combine(directory, stem + naming.SymbolBetweenFileNameAndNumber + suffix + extension);
+			if (FindReportConflict(candidate, naming, report, reportSheetCount, multipleSheets) == null)
+				return candidate;
+		}
+	}
+
+	private static string FindReportConflict(string path, PdfExportSettings naming, PdfExportSettings report,
+		int reportSheetCount, bool multipleSheets)
+	{
+		if (!report.SavePdfSeparately)
+			return File.Exists(path) ? path : null;
+		if (reportSheetCount == 0)
+			return null;
+
+		string directory = Path.GetDirectoryName(path);
+		string stem = Path.GetFileNameWithoutExtension(path);
+		string extension = Path.GetExtension(path);
+		for (int index = 0; index < reportSheetCount; index++)
+		{
+			string sheetStem = PdfHelper.GenerateFileNameOnly(naming, stem, index, multipleSheets);
+			string sheetPath = Path.Combine(directory, sheetStem + extension);
+			if (File.Exists(sheetPath))
+				return sheetPath;
+		}
+
+		string summaryStem = stem + naming.SymbolBetweenFileNameAndNumber;
+		string jobSummary = Path.Combine(directory, summaryStem + "JobSummary" + extension);
+		if ((report.ShowTotalCutList || report.ShowTotalJobList) && File.Exists(jobSummary))
+			return jobSummary;
+
+		string bevelSummary = Path.Combine(directory, summaryStem + "BevelSummary" + extension);
+		return File.Exists(bevelSummary) ? bevelSummary : null;
 	}
 
 	private bool method_2(SaveFileDialogWithPreview saveFileDialogWithPreview_0, int int_1, string string_1, string string_2)
@@ -263,23 +361,34 @@ public class SaveFileCommandV7 : BaseCommand
 		{
 			return true;
 		}
-		string fileName = Path.GetFileName(path);
-		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.AppendLine(fileName + " " + saveFileDialogWithPreview_0.ResourceText("FileAlreadyExists"));
-		stringBuilder.AppendLine(saveFileDialogWithPreview_0.ResourceText("DoYouWantToReplaceIt"));
-		MessageBoxResult dialogResult = DialogHelper.ShowMessage(saveFileDialogWithPreview_0, stringBuilder.ToString(), saveFileDialogWithPreview_0.ResourceText("ConfirmSave"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+		MessageBoxResult dialogResult = AskToReplace(saveFileDialogWithPreview_0, path);
 		if (dialogResult == MessageBoxResult.Yes)
 		{
 			return true;
 		}
-		dialogResult = DialogHelper.ShowMessage(saveFileDialogWithPreview_0, saveFileDialogWithPreview_0.ResourceText("AddNumberCounterForFileName"), saveFileDialogWithPreview_0.ResourceText("ConfirmSave"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-		if (dialogResult == MessageBoxResult.No)
+		if (dialogResult != MessageBoxResult.No)
+			return false;
+
+		if (!AskForNumberedName(saveFileDialogWithPreview_0))
 		{
 			return false;
 		}
 		int_0 = method_3(string_1, string_2);
 		return true;
 	}
+
+	private static MessageBoxResult AskToReplace(SaveFileDialogWithPreview dialog, string path)
+	{
+		string name = Path.GetFileName(path);
+		string message = $"{name} {dialog.ResourceText("FileAlreadyExists")}{Environment.NewLine}{dialog.ResourceText("DoYouWantToReplaceIt")}";
+		return DialogHelper.ShowMessage(dialog, message, dialog.ResourceText("ConfirmSave"),
+			MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+	}
+
+	private static bool AskForNumberedName(SaveFileDialogWithPreview dialog)
+		=> DialogHelper.ShowMessage(dialog, dialog.ResourceText("AddNumberCounterForFileName"),
+			dialog.ResourceText("ConfirmSave"), MessageBoxButtons.YesNo, MessageBoxIcon.Question, noIsCancel: true)
+			== MessageBoxResult.Yes;
 
 	private int method_3(string string_1, string string_2)
 	{

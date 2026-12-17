@@ -1805,6 +1805,9 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Pipe.DiameterMustBeAtLeast0" xml:space="preserve">
     <value>Der Durchmesser muss mindestens 0,001 mm betragen.</value>
   </data>
+  <data name="Pipe.CloseDiagram" xml:space="preserve">
+    <value>Skizze schließen</value>
+  </data>
   <data name="Pipe.DimensionDiagram" xml:space="preserve">
     <value>Maßskizze</value>
   </data>
@@ -2788,6 +2791,9 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   </data>
   <data name="Simulation.ChangeRotation" xml:space="preserve">
     <value>Drehung ändern</value>
+  </data>
+  <data name="Simulation.CannotOpenJob" xml:space="preserve">
+    <value>Der Simulationsauftrag konnte nicht geöffnet werden.</value>
   </data>
   <data name="Simulation.Inactive" xml:space="preserve">
     <value>Inaktiv</value>
@@ -5321,6 +5327,15 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Wpf.mainwindow.PipeCuttingDirection" xml:space="preserve">
     <value>Schneidrichtung</value>
   </data>
+  <data name="Wpf.mainwindow.PipeCatalogTitle" xml:space="preserve">
+    <value>Vorlagen</value>
+  </data>
+  <data name="Wpf.mainwindow.PipeCloseEditor" xml:space="preserve">
+    <value>Zeichnung schließen</value>
+  </data>
+  <data name="Wpf.mainwindow.PipeDraftPending" xml:space="preserve">
+    <value>Abmessungen geändert</value>
+  </data>
   <data name="Wpf.mainwindow.PipeModule" xml:space="preserve">
     <value>Rohr</value>
   </data>
@@ -6282,13 +6297,13 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>BESCHREİBUNG ANZEİGEN</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.FirstPoint" xml:space="preserve">
-    <value>Schritt 1 Punkt</value>
+    <value>Erster Punkt</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.LocationPoint" xml:space="preserve">
-    <value>Schritt 3 Punkt</value>
+    <value>Position</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.SecondPoint" xml:space="preserve">
-    <value>Schritt 2 Punkt</value>
+    <value>Zweiter Punkt</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.SelectObject" xml:space="preserve">
     <value>Wählen Sie Objekt</value>

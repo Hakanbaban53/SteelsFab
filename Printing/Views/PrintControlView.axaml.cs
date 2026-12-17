@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -15,6 +16,7 @@ public partial class PrintControlView : UserControl
 	private APrintControlViewModel _viewModel;
 	private bool _fitPreview = true;
 	private bool _changingSelection;
+	private bool _settingsBelowPreview;
 
 	internal APrintControlViewModel ViewModel
 	{
@@ -45,7 +47,27 @@ public partial class PrintControlView : UserControl
 		new(PageOrientation.Landscape, LocalizedText.Get("PrintPreview.Landscape"))
 	];
 
-	public PrintControlView() => InitializeComponent();
+	public PrintControlView()
+	{
+		InitializeComponent();
+		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+	}
+
+	private void PrintControl_SizeChanged(object sender, SizeChangedEventArgs e)
+	{
+		bool compact = e.NewSize.Width < 660;
+		Classes.Set("compact", compact);
+		bool stackSettings = compact && (e.NewSize.Width < 560 || e.NewSize.Height >= 400);
+		if (_settingsBelowPreview == stackSettings)
+			return;
+
+		_settingsBelowPreview = stackSettings;
+		Classes.Set("stacked", stackSettings);
+		PreviewBody.ColumnDefinitions[1].Width = new GridLength(stackSettings ? 0 : 280);
+		PreviewBody.RowDefinitions[1].Height = stackSettings ? new GridLength(1.2, GridUnitType.Star) : new GridLength(0);
+		Grid.SetColumn(PrintSettingsPanel, stackSettings ? 0 : 1);
+		Grid.SetRow(PrintSettingsPanel, stackSettings ? 1 : 0);
+	}
 
 	private async void PrinterChoice_SelectionChanged(object sender, SelectionChangedEventArgs e)
 	{

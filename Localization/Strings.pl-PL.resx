@@ -1797,6 +1797,9 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Pipe.DiameterMustBeAtLeast0" xml:space="preserve">
     <value>Średnica musi wynosić co najmniej 0,001 mm.</value>
   </data>
+  <data name="Pipe.CloseDiagram" xml:space="preserve">
+    <value>Zamknij schemat</value>
+  </data>
   <data name="Pipe.DimensionDiagram" xml:space="preserve">
     <value>Schemat wymiarów</value>
   </data>
@@ -2780,6 +2783,9 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Simulation.ChangeRotation" xml:space="preserve">
     <value>Zmie? obr?t</value>
+  </data>
+  <data name="Simulation.CannotOpenJob" xml:space="preserve">
+    <value>Nie można otworzyć zadania symulacji.</value>
   </data>
   <data name="Simulation.Inactive" xml:space="preserve">
     <value>Nieaktywne</value>
@@ -5371,6 +5377,15 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.mainwindow.PipeCuttingDirection" xml:space="preserve">
     <value>Kierunek cięcia</value>
   </data>
+  <data name="Wpf.mainwindow.PipeCatalogTitle" xml:space="preserve">
+    <value>Szablony</value>
+  </data>
+  <data name="Wpf.mainwindow.PipeCloseEditor" xml:space="preserve">
+    <value>Zamknij rysunek</value>
+  </data>
+  <data name="Wpf.mainwindow.PipeDraftPending" xml:space="preserve">
+    <value>Wymiary zostały zmienione</value>
+  </data>
   <data name="Wpf.mainwindow.PipeModule" xml:space="preserve">
     <value>Rury</value>
   </data>
@@ -6335,13 +6350,13 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Pokaż Komentarz</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.FirstPoint" xml:space="preserve">
-    <value>Krok 1 Punkt</value>
+    <value>Pierwszy punkt</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.LocationPoint" xml:space="preserve">
-    <value>Krok 3 Punkt</value>
+    <value>Położenie</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.SecondPoint" xml:space="preserve">
-    <value>Krok 2 Punkt</value>
+    <value>Drugi punkt</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.SelectObject" xml:space="preserve">
     <value>Wybierz obiekt</value>

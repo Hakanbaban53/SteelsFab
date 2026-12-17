@@ -31,12 +31,12 @@ public partial class DialogHelper
 
 	internal static CommonEnums.MessageBoxResult ShowMessage(Window owner, string text, string title = null,
 		CommonEnums.MessageBoxButtons buttons = CommonEnums.MessageBoxButtons.Ok,
-		CommonEnums.MessageBoxIcon icon = CommonEnums.MessageBoxIcon.None)
+		CommonEnums.MessageBoxIcon icon = CommonEnums.MessageBoxIcon.None, bool noIsCancel = false)
 	{
 		if (!Dispatcher.UIThread.CheckAccess())
-			return Dispatcher.UIThread.Invoke(() => ShowMessage(owner, text, title, buttons, icon));
+			return Dispatcher.UIThread.Invoke(() => ShowMessage(owner, text, title, buttons, icon, noIsCancel));
 
-		var dialog = new FrmMessageBoxExtended(text, title ?? ProductIdentity.Name, buttons, icon);
+		var dialog = new FrmMessageBoxExtended(text, title ?? ProductIdentity.Name, buttons, icon, noIsCancel: noIsCancel);
 		ApplyDialogResources(dialog);
 		ShowAvaloniaDialog(owner, dialog);
 		return dialog.Outcome;

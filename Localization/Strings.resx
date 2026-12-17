@@ -2118,6 +2118,9 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Pipe.DiameterMustBeAtLeast0" xml:space="preserve">
     <value>Diameter must be at least 0.001 mm.</value>
   </data>
+  <data name="Pipe.CloseDiagram" xml:space="preserve">
+    <value>Close diagram</value>
+  </data>
   <data name="Pipe.DimensionDiagram" xml:space="preserve">
     <value>Dimension diagram</value>
   </data>
@@ -3950,6 +3953,9 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Simulation.ChangeRotation" xml:space="preserve">
     <value>Change rotation</value>
+  </data>
+  <data name="Simulation.CannotOpenJob" xml:space="preserve">
+    <value>Unable to open the simulation job.</value>
   </data>
   <data name="Simulation.Inactive" xml:space="preserve">
     <value>Inactive</value>
@@ -7495,13 +7501,13 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Show Description</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.FirstPoint" xml:space="preserve">
-    <value>Step1 Point</value>
+    <value>First point</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.LocationPoint" xml:space="preserve">
-    <value>Step3 Point</value>
+    <value>Position</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.SecondPoint" xml:space="preserve">
-    <value>Step2 Point</value>
+    <value>Second point</value>
   </data>
   <data name="Wpf.ucdimensioninputcontrol.SelectObject" xml:space="preserve">
     <value>Select Object</value>

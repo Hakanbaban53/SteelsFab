@@ -1,6 +1,10 @@
 using System;
+using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Media;
+using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.Scene3D;
 
 namespace SteelsCAM.Simulator;
 
@@ -13,12 +17,42 @@ public partial class SimulationWorkspace : UserControl
 	public SimulationWorkspace()
 	{
 		InitializeComponent();
+		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+		DialogHelper.ApplyLocalizedResources(this, "standalonesimulation");
 		SizeChanged += (_, _) => UpdateLayoutForSize();
 		PlaybackControls.PanelToggle.Click += (_, _) => ToggleInspector();
 	}
 
 	internal bool IsCompact => compactWorkspace;
+	internal SimulationController Controller { get; private set; }
 	internal event Action<bool> LayoutModeChanged;
+
+	internal void LoadActivityDocument(SimulationDocument document)
+	{
+		Viewport.Opacity = 0;
+		var simulation = new SimulationController(this, document);
+		Controller = simulation;
+		Loaded += StartSimulation;
+		Unloaded += (_, _) => simulation.Stop();
+		KeyDown += simulation.HandleKeyDown;
+
+		void StartSimulation(object sender, Avalonia.Interactivity.RoutedEventArgs e)
+		{
+			Loaded -= StartSimulation;
+			simulation.Start();
+			Viewport.Opacity = 1;
+		}
+	}
+
+	internal bool TryCloseInspector()
+	{
+		if (!Inspector.IsVisible)
+			return false;
+
+		ToggleInspector();
+		PlaybackControls.PanelToggle.Focus();
+		return true;
+	}
 
 	private void UpdateLayoutForSize()
 	{
@@ -26,7 +60,7 @@ public partial class SimulationWorkspace : UserControl
 		double height = Bounds.Height;
 		bool wasCompact = compactWorkspace;
 		compactWorkspace = width < 660;
-		bool isOpen = compactWorkspace ? compactInspectorOpen : wideInspectorOpen;
+		bool isOpen = PlaybackControls.IsVisible && (compactWorkspace ? compactInspectorOpen : wideInspectorOpen);
 		bool belowViewport = compactWorkspace && !(height < 480 && width >= 600);
 		Inspector.IsVisible = isOpen;
 		mainGrid.ColumnDefinitions[1].Width = new GridLength(!belowViewport && isOpen ? (compactWorkspace ? 236 : width < 920 ? 260 : 310) : 0);
@@ -37,7 +71,7 @@ public partial class SimulationWorkspace : UserControl
 		Inspector.InspectorFrame.BorderThickness = belowViewport ? new Thickness(0, 1, 0, 0) : new Thickness(1, 0, 0, 0);
 		PlaybackControls.Classes.Set("compact", compactWorkspace);
 		PlaybackControls.PlaybackStatus.IsVisible = !compactWorkspace;
-		Viewport.PlannedTraceLegend.Margin = new Thickness(0, 0, compactWorkspace ? 12 : 76, 13);
+		Viewport.PlannedTraceLegend.Margin = new Thickness(0, 0, compactWorkspace ? 12 : ViewportGizmos.CubeSize, 13);
 		Header.SetCompact(width < 700);
 		PlaybackControls.PanelToggle.Content = this.FindResource(isOpen ? "SimHideInspector" : "SimInspector");
 		if (wasCompact != compactWorkspace)
