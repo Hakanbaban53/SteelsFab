@@ -3,7 +3,8 @@
              xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
              xmlns:input="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
              x:Class="SteelsCAM.CadCam.DrawingDialogs.UcLeadSettings"
-             Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" x:CompileBindings="False">
+             Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" x:CompileBindings="False"
+             SizeChanged="LeadSettingsSizeChanged">
   <UserControl.Styles>
     <Style Selector="TabItem">
       <Setter Property="MinHeight" Value="26" />
@@ -59,17 +60,28 @@
         </ControlTemplate>
       </Setter>
     </Style>
+    <Style Selector="Grid.lead-profiles > HeaderedContentControl.lead-alternative">
+      <Setter Property="Grid.Column" Value="1" />
+    </Style>
+    <Style Selector="local|UcLeadSettings.narrow Grid.lead-profiles">
+      <Setter Property="RowSpacing" Value="8" />
+    </Style>
+    <Style Selector="local|UcLeadSettings.narrow TextBox.application-dialog">
+      <Setter Property="MinHeight" Value="30" />
+    </Style>
+    <Style Selector="local|UcLeadSettings.narrow Grid.lead-profiles > HeaderedContentControl">
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+    <Style Selector="local|UcLeadSettings.narrow Grid.lead-profiles > HeaderedContentControl.lead-alternative">
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.Row" Value="1" />
+    </Style>
   </UserControl.Styles>
   <StackPanel Orientation="Vertical">
     <TabControl HorizontalContentAlignment="Stretch">
       <TabItem Name="outerShapeLeadTab" Header="{DynamicResource OuterShape}">
-        <Grid Margin="6">
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="8" />
-            <ColumnDefinition Width="*" />
-          </Grid.ColumnDefinitions>
-          <HeaderedContentControl Classes="application-dialog" Name="grpDefaultLeadOuterShape" Header="{DynamicResource Default}" Grid.Column="0">
+        <Grid Classes="lead-profiles" Margin="6" ColumnDefinitions="*,*" ColumnSpacing="8" RowDefinitions="Auto,Auto">
+          <HeaderedContentControl Classes="application-dialog" Name="grpDefaultLeadOuterShape" Header="{DynamicResource Default}">
             <StackPanel>
               <TextBlock Text="{DynamicResource LeadIn}" FontWeight="SemiBold" Margin="0,0,0,4" />
               <Grid>
@@ -124,7 +136,7 @@
               </Grid>
             </StackPanel>
           </HeaderedContentControl>
-          <HeaderedContentControl Classes="application-dialog" Name="grpAlterLeadOuterShape" Header="{DynamicResource Alternative}" Grid.Column="2">
+          <HeaderedContentControl Classes="application-dialog lead-alternative" Name="grpAlterLeadOuterShape" Header="{DynamicResource Alternative}">
             <StackPanel>
               <TextBlock Text="{DynamicResource LeadIn}" FontWeight="SemiBold" Margin="0,0,0,4" />
               <Grid>
@@ -182,13 +194,8 @@
         </Grid>
       </TabItem>
       <TabItem Name="innerShapeLeadTab" Header="{DynamicResource InnerShape}">
-        <Grid Margin="6">
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="8" />
-            <ColumnDefinition Width="*" />
-          </Grid.ColumnDefinitions>
-          <HeaderedContentControl Classes="application-dialog" Name="grpDefaultLeadInnerShape" Header="{DynamicResource Default}" Grid.Column="0">
+        <Grid Classes="lead-profiles" Margin="6" ColumnDefinitions="*,*" ColumnSpacing="8" RowDefinitions="Auto,Auto">
+          <HeaderedContentControl Classes="application-dialog" Name="grpDefaultLeadInnerShape" Header="{DynamicResource Default}">
             <StackPanel>
               <TextBlock Text="{DynamicResource LeadIn}" FontWeight="SemiBold" Margin="0,0,0,4" />
               <Grid>
@@ -243,7 +250,7 @@
               </Grid>
             </StackPanel>
           </HeaderedContentControl>
-          <HeaderedContentControl Classes="application-dialog" Name="grpAlterLeadInnerShape" Header="{DynamicResource Alternative}" Grid.Column="2">
+          <HeaderedContentControl Classes="application-dialog lead-alternative" Name="grpAlterLeadInnerShape" Header="{DynamicResource Alternative}">
             <StackPanel>
               <TextBlock Text="{DynamicResource LeadIn}" FontWeight="SemiBold" Margin="0,0,0,4" />
               <Grid>

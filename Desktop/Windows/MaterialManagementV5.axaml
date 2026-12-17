@@ -4,10 +4,10 @@
         xmlns:forms="using:SteelsCAM.CadCam.DrawingDialogs"
         x:Class="SteelsCAM.Desktop.MaterialManagementV5"
         x:CompileBindings="False"
-        Title="{DynamicResource MaterialManagement}" Height="740" Width="1200" MinHeight="560" MinWidth="880"
+        Title="{DynamicResource MaterialManagement}" Height="740" Width="1200" MinHeight="300" MinWidth="344" Classes="fit-work-area"
         Icon="avares://SteelsCAM.CadCam/Assets/app.ico" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
-        Loaded="Window_Loaded" Closing="method_31" KeyDown="Window_KeyDown">
+        Loaded="Window_Loaded" SizeChanged="MaterialSizeChanged" Closing="method_31" KeyDown="Window_KeyDown">
   <Window.Styles>
     <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
     <Style Selector="DataGrid.material">
@@ -17,6 +17,7 @@
       <Setter Property="FontSize" Value="12" />
       <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
       <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+      <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
       <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource ThemeBorder}" />
     </Style>
     <Style Selector="DataGrid.material DataGridColumnHeader">
@@ -35,94 +36,96 @@
       <RowDefinition Height="*" />
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
-    <Grid Margin="12">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="272" />
-        <ColumnDefinition Width="12" />
-        <ColumnDefinition Width="*" />
-      </Grid.ColumnDefinitions>
-      <Grid>
-        <Grid.RowDefinitions>
-          <RowDefinition Height="*" />
-          <RowDefinition Height="1.2*" />
-          <RowDefinition Height="1.2*" />
-        </Grid.RowDefinitions>
-        <HeaderedContentControl Classes="application-dialog" Header="{DynamicResource Machine}" Margin="0,0,0,8">
-          <DataGrid Name="dgvMachines" Classes="material" AutoGenerateColumns="False" CanUserSortColumns="False" CanUserReorderColumns="False" SelectionMode="Single" CellEditEnding="MarkEditedCell" SelectionChanged="dgvMachines_SelectionChanged">
-            <DataGrid.Columns>
-              <DataGridTemplateColumn Width="32" IsReadOnly="True">
-                <DataGridTemplateColumn.CellTemplate>
-                  <DataTemplate>
-                    <Border BorderBrush="{Binding #machineEnabled.BorderBrush}" BorderThickness="1"
-                            CornerRadius="4" Padding="2" HorizontalAlignment="Center" VerticalAlignment="Center">
-                      <CheckBox x:Name="machineEnabled" Classes="material-enable" Padding="0" MinWidth="0" MinHeight="0" AutomationProperties.Name="{DynamicResource IsEnable}"
-                                IsChecked="{Binding [IsEnable], Mode=OneWay}" Click="method_46" />
-                    </Border>
-                  </DataTemplate>
-                </DataGridTemplateColumn.CellTemplate>
-              </DataGridTemplateColumn>
-              <local:MaterialGridColumn TitleKey="Type" Field="MachineType" Width="*" MinWidth="195" />
-            </DataGrid.Columns>
-          </DataGrid>
-        </HeaderedContentControl>
-        <HeaderedContentControl Classes="application-dialog" Header="{DynamicResource MaterialMaster}" Grid.Row="1" Margin="0,0,0,8">
-          <DataGrid Name="dgvMaterials" Classes="material" AutoGenerateColumns="False" CanUserSortColumns="False" CanUserReorderColumns="False" SelectionMode="Single" CellEditEnding="MarkEditedCell" SelectionChanged="dgvMaterials_SelectionChanged">
-            <DataGrid.Columns>
-              <local:MaterialGridColumn TitleKey="Material" Field="MaterialName" Width="2*" MinWidth="140" />
-              <local:MaterialGridColumn TitleKey="Density" Field="MaterialDensity" Width="*" MinWidth="96" />
-            </DataGrid.Columns>
-          </DataGrid>
-        </HeaderedContentControl>
-        <HeaderedContentControl Classes="application-dialog" Header="{DynamicResource MaterialType}" Grid.Row="2">
-          <DataGrid Name="dgvMaterialType" Classes="material" AutoGenerateColumns="False" SelectionMode="Single" CanUserSortColumns="False" CanUserReorderColumns="False" CellEditEnding="MarkEditedCell" SelectionChanged="dgvMaterialType_SelectionChanged">
-            <DataGrid.Columns>
-              <local:MaterialGridColumn TitleKey="MaterialTypeName" Field="MaterialTypeName" Width="*" MinWidth="115" />
-              <local:MaterialGridColumn TitleKey="CuttingType" Field="CuttingType" Width="*" MinWidth="105" />
-            </DataGrid.Columns>
-          </DataGrid>
-        </HeaderedContentControl>
+    <ScrollViewer Name="MaterialScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled">
+      <Grid Name="MaterialWorkspace" Margin="12" RowDefinitions="Auto,*">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="272" />
+          <ColumnDefinition Width="12" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid Name="MaterialSelection" Grid.RowSpan="2">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="1.2*" />
+            <RowDefinition Height="1.2*" />
+          </Grid.RowDefinitions>
+          <HeaderedContentControl Classes="application-dialog" Header="{DynamicResource Machine}" Margin="0,0,0,8">
+            <DataGrid Name="dgvMachines" Classes="material" AutoGenerateColumns="False" CanUserSortColumns="False" CanUserReorderColumns="False" SelectionMode="Single" CellEditEnding="MarkEditedCell" SelectionChanged="dgvMachines_SelectionChanged">
+              <DataGrid.Columns>
+                <DataGridTemplateColumn Width="32" IsReadOnly="True">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <Border BorderBrush="{Binding #machineEnabled.BorderBrush}" BorderThickness="1"
+                              CornerRadius="4" Padding="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <CheckBox x:Name="machineEnabled" Classes="material-enable" Padding="0" MinWidth="0" MinHeight="0" AutomationProperties.Name="{DynamicResource IsEnable}"
+                                  IsChecked="{Binding [IsEnable], Mode=OneWay}" Click="method_46" />
+                      </Border>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <local:MaterialGridColumn TitleKey="Type" Field="MachineType" Width="*" MinWidth="195" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </HeaderedContentControl>
+          <HeaderedContentControl Classes="application-dialog" Header="{DynamicResource MaterialMaster}" Grid.Row="1" Margin="0,0,0,8">
+            <DataGrid Name="dgvMaterials" Classes="material" AutoGenerateColumns="False" CanUserSortColumns="False" CanUserReorderColumns="False" SelectionMode="Single" CellEditEnding="MarkEditedCell" SelectionChanged="dgvMaterials_SelectionChanged">
+              <DataGrid.Columns>
+                <local:MaterialGridColumn TitleKey="Material" Field="MaterialName" Width="2*" MinWidth="140" />
+                <local:MaterialGridColumn TitleKey="Density" Field="MaterialDensity" Width="*" MinWidth="96" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </HeaderedContentControl>
+          <HeaderedContentControl Classes="application-dialog" Header="{DynamicResource MaterialType}" Grid.Row="2">
+            <DataGrid Name="dgvMaterialType" Classes="material" AutoGenerateColumns="False" SelectionMode="Single" CanUserSortColumns="False" CanUserReorderColumns="False" CellEditEnding="MarkEditedCell" SelectionChanged="dgvMaterialType_SelectionChanged">
+              <DataGrid.Columns>
+                <local:MaterialGridColumn TitleKey="MaterialTypeName" Field="MaterialTypeName" Width="*" MinWidth="115" />
+                <local:MaterialGridColumn TitleKey="CuttingType" Field="CuttingType" Width="*" MinWidth="105" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </HeaderedContentControl>
+        </Grid>
+        <Grid Name="MaterialParameters" Grid.Column="2" Grid.RowSpan="2">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="4*" MinHeight="160" />
+            <RowDefinition Height="10" />
+            <RowDefinition Height="5*" MinHeight="195" />
+          </Grid.RowDefinitions>
+          <HeaderedContentControl Classes="application-dialog" Header="{DynamicResource MaterialThickness}">
+            <DataGrid Name="dgvMaterialThickness" Classes="material" SelectionMode="Single" AutoGenerateColumns="False" CanUserSortColumns="False" CanUserReorderColumns="False" CellEditEnding="MarkEditedCell" SelectionChanged="dgvMaterialThickness_SelectionChanged">
+              <DataGrid.Columns>
+                <local:MaterialGridColumn TitleKey="Thickness" Field="Thickness" Width="2*" MinWidth="112" />
+                <local:MaterialGridColumn TitleKey="Offset" Field="Offset" Width="1.5*" MinWidth="92" />
+                <local:MaterialGridColumn TitleKey="CuttingSpeed" Field="CuttingSpeed" Width="3*" MinWidth="105" />
+                <local:MaterialGridColumn TitleKey="GasFlow" Field="GasFlow" Width="2*" MinWidth="90" IsVisible="False" />
+                <local:MaterialGridColumn TitleKey="ArcVoltage" Field="ArcVoltage" Width="3*" MinWidth="95" IsVisible="False" />
+                <local:MaterialGridColumn TitleKey="PeircingTime" Field="PeircingTime" Width="3*" MinWidth="105" />
+                <local:MaterialGridColumn TitleKey="Oxygen" Field="Oxygen" Width="3*" MinWidth="83" />
+                <local:MaterialGridColumn TitleKey="Propane" Field="Propane" Width="3*" MinWidth="83" />
+                <local:MaterialGridColumn TitleKey="TorchPiercingHeight" Field="TorchPiercingHeight" Width="3*" MinWidth="112" />
+                <local:MaterialGridColumn TitleKey="TorchCuttingHeight" Field="TorchCuttingHeight" Width="3*" MinWidth="112" />
+                <local:MaterialGridColumn TitleKey="MicrojointThickness" Field="MicrojointThickness" Width="3*" MinWidth="110" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </HeaderedContentControl>
+          <HeaderedContentControl Classes="application-dialog" Grid.Row="2" Header="{DynamicResource LeadInLeadOut}">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+              <forms:UcLeadSettings Name="leadSettings" MinWidth="540" IsLineArcSelectionVisible="False" />
+            </ScrollViewer>
+          </HeaderedContentControl>
+        </Grid>
       </Grid>
-      <Grid Grid.Column="2">
-        <Grid.RowDefinitions>
-          <RowDefinition Height="4*" MinHeight="160" />
-          <RowDefinition Height="10" />
-          <RowDefinition Height="5*" MinHeight="195" />
-        </Grid.RowDefinitions>
-        <HeaderedContentControl Classes="application-dialog" Header="{DynamicResource MaterialThickness}">
-          <DataGrid Name="dgvMaterialThickness" Classes="material" SelectionMode="Single" AutoGenerateColumns="False" CanUserSortColumns="False" CanUserReorderColumns="False" CellEditEnding="MarkEditedCell" SelectionChanged="dgvMaterialThickness_SelectionChanged">
-            <DataGrid.Columns>
-              <local:MaterialGridColumn TitleKey="Thickness" Field="Thickness" Width="2*" MinWidth="112" />
-              <local:MaterialGridColumn TitleKey="Offset" Field="Offset" Width="1.5*" MinWidth="92" />
-              <local:MaterialGridColumn TitleKey="CuttingSpeed" Field="CuttingSpeed" Width="3*" MinWidth="105" />
-              <local:MaterialGridColumn TitleKey="GasFlow" Field="GasFlow" Width="2*" MinWidth="90" IsVisible="False" />
-              <local:MaterialGridColumn TitleKey="ArcVoltage" Field="ArcVoltage" Width="3*" MinWidth="95" IsVisible="False" />
-              <local:MaterialGridColumn TitleKey="PeircingTime" Field="PeircingTime" Width="3*" MinWidth="105" />
-              <local:MaterialGridColumn TitleKey="Oxygen" Field="Oxygen" Width="3*" MinWidth="83" />
-              <local:MaterialGridColumn TitleKey="Propane" Field="Propane" Width="3*" MinWidth="83" />
-              <local:MaterialGridColumn TitleKey="TorchPiercingHeight" Field="TorchPiercingHeight" Width="3*" MinWidth="112" />
-              <local:MaterialGridColumn TitleKey="TorchCuttingHeight" Field="TorchCuttingHeight" Width="3*" MinWidth="112" />
-              <local:MaterialGridColumn TitleKey="MicrojointThickness" Field="MicrojointThickness" Width="3*" MinWidth="110" />
-            </DataGrid.Columns>
-          </DataGrid>
-        </HeaderedContentControl>
-        <HeaderedContentControl Classes="application-dialog" Grid.Row="2" Header="{DynamicResource LeadInLeadOut}">
-          <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-            <forms:UcLeadSettings Name="leadSettings" MinWidth="540" IsLineArcSelectionVisible="False" />
-          </ScrollViewer>
-        </HeaderedContentControl>
-      </Grid>
-    </Grid>
+    </ScrollViewer>
     <Border Grid.Row="1" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}"
             BorderThickness="0,1,0,0" Padding="12,9">
       <DockPanel LastChildFill="False">
-        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+        <WrapPanel Name="MaterialPrimaryActions" DockPanel.Dock="Right" HorizontalAlignment="Right">
           <Button Name="btnSaveLeadSettings" Classes="application-dialog" MinWidth="92" MinHeight="32" Margin="0,0,8,0"
                   Background="{DynamicResource ThemeSelected}" FontWeight="SemiBold"
                   Content="{DynamicResource Save}" Click="btnSaveLeadSettings_Click" />
           <Button Name="btnClose" Classes="application-dialog" MinWidth="92" MinHeight="32"
                   Content="{DynamicResource Close}" Click="btnClose_Click" />
-        </StackPanel>
-        <WrapPanel Orientation="Horizontal">
+        </WrapPanel>
+        <WrapPanel>
           <Button Name="btnConsumableCosts" Classes="application-dialog" MinHeight="32" Margin="0,0,8,0"
                   Content="{DynamicResource ConsumableCost}" Click="btnConsumableCosts_Click" />
           <Button Name="btnResetLeadSettings" Classes="application-dialog" MinHeight="32"

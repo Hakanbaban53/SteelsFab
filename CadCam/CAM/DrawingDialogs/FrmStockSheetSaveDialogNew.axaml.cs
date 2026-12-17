@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Avalonia;
@@ -205,6 +206,7 @@ public partial class FrmStockSheetSaveDialogNew : Window
 	{
 		_DummyUsedSheetInfo = dummyUsedSheetInfo_1;
 		InitializeComponent();
+		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? AvMedia.FlowDirection.RightToLeft : AvMedia.FlowDirection.LeftToRight;
 		DialogHelper.ApplyDialogResources(this, "frmstocksheetsavedialognew");
 	}
 
@@ -216,7 +218,7 @@ public partial class FrmStockSheetSaveDialogNew : Window
 			{
 				method_8();
 				_SelectedStockSheetDetail.CAMShapeTool_0.DrawingFillColor = AvMedia.Colors.LightYellow.ToString("X", null);
-				method_2(_DummyUsedSheetInfo.SheetRectangle);
+				RefreshPreview();
 			}
 		}
 	}
@@ -230,13 +232,19 @@ public partial class FrmStockSheetSaveDialogNew : Window
 	{
 		_ConfigurationSettings = Configuration.GetConfiguration();
 		method_1(_DummyUsedSheetInfo);
-		method_2(_DummyUsedSheetInfo.SheetRectangle);
+		RefreshPreview();
+		AppTheme.Changed += ThemeChanged;
 	}
 
 	private void btnClose_Click(object sender, RoutedEventArgs e) => Close();
 
+	private void PreviewSizeChanged(object sender, SizeChangedEventArgs e) => RefreshPreview();
+
+	private void ThemeChanged(object sender, EventArgs e) => RefreshPreview();
+
 	protected override void OnClosed(EventArgs e)
 	{
+		AppTheme.Changed -= ThemeChanged;
 		foreach (var detail in _StockSheetDetails ?? [])
 			detail.Geometry_0.Dispose();
 		base.OnClosed(e);
@@ -254,13 +262,13 @@ public partial class FrmStockSheetSaveDialogNew : Window
 			Close();
 	}
 
-	private void previewCamCanvas_MouseDown(object sender, PointerPressedEventArgs e)
+	private void PreviewPointerPressed(object sender, PointerPressedEventArgs e)
 	{
-		if (!previewReady || !e.GetCurrentPoint(previewCamCanvas).Properties.IsLeftButtonPressed ||
+		if (!previewReady || (e.Pointer.Type != PointerType.Touch && !e.GetCurrentPoint(previewViewport).Properties.IsLeftButtonPressed) ||
 			!previewTransform.TryInvert(out var inverse))
 			return;
 
-		Point point = e.GetPosition(previewCamCanvas).Transform(inverse);
+		Point point = e.GetPosition(previewViewport).Transform(inverse);
 		var mousePoint = new UnitPoint(point.X, -point.Y);
 		Class2419 @class = method_6(mousePoint);
 		if (@class != null)
@@ -415,15 +423,22 @@ public partial class FrmStockSheetSaveDialogNew : Window
 		}
 	}
 
-	private void method_2(RectangleF rectangleF_0)
+	private void RefreshPreview()
 	{
-		var viewport = new Size(previewCamCanvas.Width, previewCamCanvas.Height);
-		var sheet = new Rect(rectangleF_0.Left, -rectangleF_0.Bottom, rectangleF_0.Width, rectangleF_0.Height);
+		if (_StockSheetDetails == null)
+			return;
+
+		var viewport = previewViewport.Bounds.Size;
+		var sheetBounds = _DummyUsedSheetInfo.SheetRectangle;
+		var sheet = new Rect(sheetBounds.Left, -sheetBounds.Bottom, sheetBounds.Width, sheetBounds.Height);
 		bool rotated = _ConfigurationSettings.SheetPosition == CommonEnums.SheetPosition.Type2;
 		previewTransform = StockSheetPreview.CreateTransform(sheet, viewport, rotated, out var scale);
-		previewReady = double.IsFinite(scale) && scale > 0 && _StockSheetDetails != null;
+		previewReady = double.IsFinite(scale) && scale > 0;
 		if (!previewReady)
+		{
+			previewCamCanvas.Source = null;
 			return;
+		}
 
 		var colors = new DisplayColors(_ConfigurationSettings, screen: true);
 		var outline = new AvMedia.Pen(colors.GetBrush(colors.DrawingColor), 1 / scale);
@@ -568,5 +583,6 @@ public partial class FrmStockSheetSaveDialogNew : Window
 		pnlSaveDialog.IsVisible = false;
 		pnlPreviewCanvas.IsVisible = true;
 		ucStockSheetSaveDialog = null;
+		btnClose.Focus();
 	}
 }

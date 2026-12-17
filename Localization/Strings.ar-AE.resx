@@ -190,9 +190,6 @@
   <data name="FileDialog.SupportedFiles" xml:space="preserve">
     <value>الملفات المدعومة</value>
   </data>
-  <data name="MainWindow.TutorialsUnavailable" xml:space="preserve">
-    <value>الدروس غير متاحة حاليًا.</value>
-  </data>
   <data name="Messages.ACCESS_DENIED" xml:space="preserve">
     <value>تم الرفض</value>
   </data>
@@ -563,15 +560,6 @@
   </data>
   <data name="Messages.ERROR_IN_SHAPE" xml:space="preserve">
     <value>خطأ في الشكل</value>
-  </data>
-  <data name="Messages.ERROR_REPORT" xml:space="preserve">
-    <value>تقرير خطأ</value>
-  </data>
-  <data name="Messages.ERROR_REPORT_GENERATED" xml:space="preserve">
-    <value>ولدت التقرير عن الخطأ.</value>
-  </data>
-  <data name="Messages.ERROR_REPORT_GENERATION_FAILED" xml:space="preserve">
-    <value>فشل الجيل التقرير عن الخطأ .</value>
   </data>
   <data name="Messages.ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE" xml:space="preserve">
     <value>حجم الخطأ أكبر من التسامح معين.</value>
@@ -3135,9 +3123,6 @@ English to Arabic translation
   <data name="Wpf.addstandardpart.Sides" xml:space="preserve">
     <value>الجانبين</value>
   </data>
-  <data name="Wpf.addstandardpart.StandardParts" xml:space="preserve">
-    <value>ستاندرد قطع غيار</value>
-  </data>
   <data name="Wpf.addstandardpart.StandardPartsGallery" xml:space="preserve">
     <value>ستاندرد قطع غيار معرض</value>
   </data>
@@ -3315,9 +3300,6 @@ English to Arabic translation
   <data name="Wpf.frmconsumablecostmanagment.ConsumableCost" xml:space="preserve">
     <value>التكلفة الاستهلاكية</value>
   </data>
-  <data name="Wpf.frmconsumablecostmanagment.Consumables" xml:space="preserve">
-    <value>المواد الاستهلاكية</value>
-  </data>
   <data name="Wpf.frmconsumablecostmanagment.Currency" xml:space="preserve">
     <value>عملة</value>
   </data>
@@ -3361,7 +3343,7 @@ English to Arabic translation
     <value>روبل روسي</value>
   </data>
   <data name="Wpf.frmconsumablecostmanagment.Reset" xml:space="preserve">
-    <value>إعادة تعيين</value>
+    <value>استعادة القيم</value>
   </data>
   <data name="Wpf.frmconsumablecostmanagment.ShieldCapPrice" xml:space="preserve">
     <value>درع كاب السعر</value>
@@ -3385,10 +3367,10 @@ English to Arabic translation
     <value>إلغاء</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.CenterPointX" xml:space="preserve">
-    <value>سنتر بوينت X:</value>
+    <value>إحداثي المركز X</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.CenterPointY" xml:space="preserve">
-    <value>سنتر بوينت Y:</value>
+    <value>إحداثي المركز Y</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.ColumnQty" xml:space="preserve">
     <value>كمية المحور X:</value>
@@ -3406,7 +3388,7 @@ English to Arabic translation
     <value>جزء الكمية:</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.PickCenterPoint" xml:space="preserve">
-    <value>اختيار سنتر بوينت</value>
+    <value>اختر نقطة المركز</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.PolarArray" xml:space="preserve">
     <value>صفيف القطبي</value>
@@ -3568,7 +3550,7 @@ English to Arabic translation
     <value>الهامش السفلي</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.DialogBoxMessage" xml:space="preserve">
-    <value>تؤدي في / خارج الرصاص يجب أن يكون طول أقل من الهوامش والتباعد لوحة جزء.</value>
+    <value>ينبغي أن يكون طول الدخول والخروج أقصر من هوامش الصفيحة والمسافة بين القطع.</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.LeftMargin" xml:space="preserve">
     <value>الهامش الأيسر</value>
@@ -3577,13 +3559,13 @@ English to Arabic translation
     <value>تحرير</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.PartSpacing" xml:space="preserve">
-    <value>جزء تباعد</value>
+    <value>المسافة بين القطع</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.RightMargin" xml:space="preserve">
-    <value>الحق الهامش</value>
+    <value>الهامش الأيمن</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.Title" xml:space="preserve">
-    <value>يؤدي الرصاص في خارج التحقق من صحة</value>
+    <value>التحقق من طول الدخول والخروج</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.TopMargin" xml:space="preserve">
     <value>الهامش الأعلى</value>
@@ -3598,7 +3580,7 @@ English to Arabic translation
     <value>طول</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.LoopCutSettingDialog" xml:space="preserve">
-    <value>حلقة قص إعداد حوار</value>
+    <value>إعدادات حلقات القطع</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.Ok" xml:space="preserve">
     <value>حسنا</value>
@@ -3607,7 +3589,7 @@ English to Arabic translation
     <value>دائرة نصف قطرها</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.RoundCorner" xml:space="preserve">
-    <value>ركن الجولة</value>
+    <value>ركن مستدير</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.RoundCornerCutSettingDialog" xml:space="preserve">
     <value>RoundCorner قص إعداد حوار</value>
@@ -3619,7 +3601,7 @@ English to Arabic translation
     <value>اختر الجولة استراتيجية قطع الزاوية</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.TriangluarCorner" xml:space="preserve">
-    <value>Triangluar ركن</value>
+    <value>ركن مثلث</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.Cancel" xml:space="preserve">
     <value>إلغاء</value>
@@ -3919,7 +3901,7 @@ English to Arabic translation
     <value>نهاية زاوية</value>
   </data>
   <data name="Wpf.frmradiusslotinputdialog.InnerRadius" xml:space="preserve">
-    <value>الشعاع الداخلية</value>
+    <value>نصف القطر الداخلي</value>
   </data>
   <data name="Wpf.frmradiusslotinputdialog.InnerRadiusIsMore" xml:space="preserve">
     <value>وينبغي أن يكون نصف قطرها الخارجي أكبر من نصف قطر الداخلي.</value>
@@ -3931,7 +3913,7 @@ English to Arabic translation
     <value>طيب</value>
   </data>
   <data name="Wpf.frmradiusslotinputdialog.OuterRadius" xml:space="preserve">
-    <value>دائرة نصف قطرها الخارجي</value>
+    <value>نصف القطر الخارجي</value>
   </data>
   <data name="Wpf.frmradiusslotinputdialog.OuterRadiusIsZero" xml:space="preserve">
     <value>دائرة نصف قطرها الخارجي هو 0.</value>
@@ -3941,18 +3923,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.frmradiusslotinputdialog.Title" xml:space="preserve">
     <value>فتحة قطرها</value>
-  </data>
-  <data name="Wpf.frmreporterror.Cancel" xml:space="preserve">
-    <value>إلغاء</value>
-  </data>
-  <data name="Wpf.frmreporterror.ErrorDescription" xml:space="preserve">
-    <value>وصف الخطأ</value>
-  </data>
-  <data name="Wpf.frmreporterror.Next" xml:space="preserve">
-    <value>التالي</value>
-  </data>
-  <data name="Wpf.frmreporterror.ReportError" xml:space="preserve">
-    <value>تقرير خطأ</value>
   </data>
   <data name="Wpf.frmsortpartsdialog.Apply" xml:space="preserve">
     <value>تطبيق</value>
@@ -4093,7 +4063,7 @@ English to Arabic translation
     <value>إلغاء</value>
   </data>
   <data name="Wpf.frmstocksheetsavedialognew.Close" xml:space="preserve">
-    <value>قريب</value>
+    <value>إغلاق</value>
   </data>
   <data name="Wpf.frmstocksheetsavedialognew.OK" xml:space="preserve">
     <value>حسنا</value>
@@ -4236,6 +4206,108 @@ English to Arabic translation
   <data name="Wpf.frmvectortextdialog.Title" xml:space="preserve">
     <value>جعل النص المتجهات</value>
   </data>
+  <data name="Wpf.mainwindow.CamSortShort" xml:space="preserve">
+    <value>فرز</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsAngle" xml:space="preserve">
+    <value>الزاوية (°)</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsAngleError" xml:space="preserve">
+    <value>أدخل زاوية صالحة بالدرجات.</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsCaption" xml:space="preserve">
+    <value>الأدوات</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsCollapse" xml:space="preserve">
+    <value>طي الأدوات</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsCutting" xml:space="preserve">
+    <value>القطع والوسم</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsDirection" xml:space="preserve">
+    <value>اتجاه القطع</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsEdge" xml:space="preserve">
+    <value>خيارات قطع الحافة</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsEdit" xml:space="preserve">
+    <value>تحرير</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsExpand" xml:space="preserve">
+    <value>توسيع الأدوات</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsFile" xml:space="preserve">
+    <value>ملف</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsMore" xml:space="preserve">
+    <value>إجراءات الملف</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsNesting" xml:space="preserve">
+    <value>ترتيب القطع</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsTextMark" xml:space="preserve">
+    <value>وسم نصي</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsTransform" xml:space="preserve">
+    <value>تحويل وقياس</value>
+  </data>
+  <data name="Wpf.mainwindow.TopAllTools" xml:space="preserve">
+    <value>كل الأدوات</value>
+  </data>
+  <data name="Wpf.mainwindow.TopBevel" xml:space="preserve">
+    <value>قطع مائل</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCommon" xml:space="preserve">
+    <value>قطع مشترك</value>
+  </data>
+  <data name="Wpf.mainwindow.TopConnect" xml:space="preserve">
+    <value>وصل القطع</value>
+  </data>
+  <data name="Wpf.mainwindow.TopContourCheck" xml:space="preserve">
+    <value>فحص</value>
+  </data>
+  <data name="Wpf.mainwindow.TopControlGroup" xml:space="preserve">
+    <value>التحقق</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCutDetails" xml:space="preserve">
+    <value>تفاصيل القطع</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCutPathGroup" xml:space="preserve">
+    <value>مسار القطع</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCutPathOptions" xml:space="preserve">
+    <value>الترتيب والاستراتيجية</value>
+  </data>
+  <data name="Wpf.mainwindow.TopLeads" xml:space="preserve">
+    <value>مداخل ومخارج القطع</value>
+  </data>
+  <data name="Wpf.mainwindow.TopLoops" xml:space="preserve">
+    <value>حلقات</value>
+  </data>
+  <data name="Wpf.mainwindow.TopManagement" xml:space="preserve">
+    <value>الإدارة</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMicro" xml:space="preserve">
+    <value>وصلة دقيقة</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMoreCut" xml:space="preserve">
+    <value>التفاصيل</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
+    <value>MPG / ESSI</value>
+  </data>
+  <data name="Wpf.mainwindow.TopOtherEdit" xml:space="preserve">
+    <value>تحريرات أخرى</value>
+  </data>
+  <data name="Wpf.mainwindow.TopOtherShapes" xml:space="preserve">
+    <value>أشكال أخرى</value>
+  </data>
+  <data name="Wpf.mainwindow.TopRemnant" xml:space="preserve">
+    <value>بقايا الصفيحة</value>
+  </data>
+  <data name="Wpf.mainwindow.TopStockGroup" xml:space="preserve">
+    <value>الصفيحة والقطع</value>
+  </data>
   <data name="Wpf.mainwindow.About" xml:space="preserve">
     <value>عن</value>
   </data>
@@ -4325,6 +4397,9 @@ English to Arabic translation
   </data>
   <data name="Wpf.mainwindow.CAD" xml:space="preserve">
     <value>CAD</value>
+  </data>
+  <data name="Wpf.mainwindow.CamEmptyParts" xml:space="preserve">
+    <value>لا توجد قطع في هذه المهمة.</value>
   </data>
   <data name="Wpf.mainwindow.CAMShapeTools" xml:space="preserve">
     <value>شكل أدوات</value>
@@ -5259,9 +5334,6 @@ English to Arabic translation
   <data name="Wpf.mainwindow.Turkey" xml:space="preserve">
     <value>Tükçe</value>
   </data>
-  <data name="Wpf.mainwindow.Tutorial" xml:space="preserve">
-    <value>دروس تعليمية</value>
-  </data>
   <data name="Wpf.mainwindow.Undo" xml:space="preserve">
     <value>السابق</value>
   </data>
@@ -5462,24 +5534,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.mygallery.Select" xml:space="preserve">
     <value>حدد</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.Help" xml:space="preserve">
-    <value>مساعدة</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.New_Features_And_Improvements" xml:space="preserve">
-    <value>الميزات الجديدة والتحسينات</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.OK" xml:space="preserve">
-    <value>حسنا</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.Tutorial" xml:space="preserve">
-    <value>البرنامج التعليمي</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.WelComeTitle" xml:space="preserve">
-    <value>مرحبا بكم في %PRODUCT%</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.WhatsNew" xml:space="preserve">
-    <value>ما هو جديد</value>
   </data>
   <data name="Wpf.openfiledialogwithpreview.Cancel" xml:space="preserve">
     <value>إلغاء</value>
@@ -5779,7 +5833,7 @@ English to Arabic translation
     <value>إلغاء</value>
   </data>
   <data name="Wpf.toolpathcuttingpathstrategywindow.Title" xml:space="preserve">
-    <value>Toolpath</value>
+    <value>ترتيب الوسم والقطع</value>
   </data>
   <data name="Wpf.toolpathdialogwindow.Apply" xml:space="preserve">
     <value>تطبيق</value>
@@ -5977,7 +6031,7 @@ English to Arabic translation
     <value>تحميل الملف</value>
   </data>
   <data name="Wpf.ucdesktopfolderbrowser.NewFolder" xml:space="preserve">
-    <value>ملف جديد</value>
+    <value>مجلد جديد</value>
   </data>
   <data name="Wpf.ucdesktopfolderbrowser.NoDataFound" xml:space="preserve">
     <value>لاتوجد بيانات</value>
@@ -6187,7 +6241,7 @@ English to Arabic translation
     <value>زاوية</value>
   </data>
   <data name="Wpf.ucoptiondialog.AngleAlreadyPresent" xml:space="preserve">
-    <value>هذا الملاك موجود بالفعل في القائمة</value>
+    <value>هذه الزاوية موجودة بالفعل في القائمة.</value>
   </data>
   <data name="Wpf.ucoptiondialog.Apply" xml:space="preserve">
     <value>تطبيق</value>
@@ -6244,7 +6298,7 @@ English to Arabic translation
     <value>عن بعد CAM</value>
   </data>
   <data name="Wpf.ucoptiondialog.CalculationSettings" xml:space="preserve">
-    <value>إعدادات العرض</value>
+    <value>إعدادات الحساب</value>
   </data>
   <data name="Wpf.ucoptiondialog.Cancel" xml:space="preserve">
     <value>إلغاء</value>
@@ -6415,10 +6469,10 @@ English to Arabic translation
     <value>قطع الأوفست قيادة</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeadIn" xml:space="preserve">
-    <value>الشجرية</value>
+    <value>الدخول</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeadInLeadOut" xml:space="preserve">
-    <value>الشجرية من الرصاص</value>
+    <value>الدخول والخروج</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeadInLineThickness" xml:space="preserve">
     <value>سطر الخط الرائدة</value>
@@ -6427,7 +6481,7 @@ English to Arabic translation
     <value>تؤدي في / قيادة خارج تقطيع الوقت</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeadOut" xml:space="preserve">
-    <value>يؤدي إلى</value>
+    <value>الخروج</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeftMargin" xml:space="preserve">
     <value>الهامش الأيسر</value>
@@ -6484,7 +6538,7 @@ English to Arabic translation
     <value>الأقرب</value>
   </data>
   <data name="Wpf.ucoptiondialog.NestFileLocation" xml:space="preserve">
-    <value>Nest File Directory</value>
+    <value>مجلد ملفات التعشيق</value>
   </data>
   <data name="Wpf.ucoptiondialog.NewTorchType" xml:space="preserve">
     <value>نوع جديد من الشعلة</value>

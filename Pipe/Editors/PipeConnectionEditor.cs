@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
@@ -13,11 +14,15 @@ namespace SteelsCAM.Pipe;
 
 internal sealed class PipeConnectionEditor : UserControl
 {
+    private const int MeasurementTableWidth = 420;
     private readonly ConnectionTemplate template;
     private readonly TextBox[] inputs = new TextBox[23];
     private readonly int[] defaults;
     private readonly Grid measurements = new() { ColumnDefinitions = new ColumnDefinitions("101,*,*,*,*") };
+    private readonly List<TextBlock> tableHeadings = new();
+    private readonly List<MeasurementRow> measurementRows = new();
     private readonly string[] headings = new string[5];
+    private bool compactMeasurements;
     private readonly PipeDevelopmentPane development;
     private readonly PipePreviewControl preview;
     private readonly PipeModelPane modelPane;
@@ -47,6 +52,11 @@ internal sealed class PipeConnectionEditor : UserControl
         AddRow(branchRow, 1, 10, 9, 8, 7);
         AddRow(branchRow + 1, 2, 15, 14, 13, 12);
         AddRow(branchRow + 2, 3, 20, 19, 18, 17);
+        measurements.SizeChanged += (_, e) =>
+        {
+            if (e.WidthChanged)
+                ArrangeMeasurements(e.NewSize.Width < MeasurementTableWidth);
+        };
         sidebar.Children.Add(measurements);
 
         var options = new Grid { ColumnDefinitions = new ColumnDefinitions("*,82"), Margin = new Thickness(0, 7, 0, 3) };
@@ -90,6 +100,7 @@ internal sealed class PipeConnectionEditor : UserControl
             TextAlignment = column == 0 ? TextAlignment.Left : TextAlignment.Center, TextWrapping = TextWrapping.Wrap
         };
         AutomationProperties.SetName(label, headings[column]);
+        tableHeadings.Add(label);
         PipeEditorLayout.Add(measurements, label, column, 0);
     }
 
@@ -106,6 +117,8 @@ internal sealed class PipeConnectionEditor : UserControl
         AutomationProperties.SetName(marker, name);
         AutomationProperties.SetAutomationId(marker, marker.Name);
         PipeEditorLayout.Add(measurements, marker, 0, row);
+        var editors = new Control[fields.Length];
+        var labels = new TextBlock[fields.Length];
         for (int column = 0; column < fields.Length; column++)
         {
             int field = fields[column];
@@ -126,9 +139,55 @@ internal sealed class PipeConnectionEditor : UserControl
                 fieldInput.GotFocus += (_, _) => ShowPart(key);
                 input = fieldInput;
             }
+            editors[column] = input;
+            var label = new TextBlock
+            {
+                Text = caption, TextWrapping = TextWrapping.Wrap, IsVisible = false,
+                Margin = new Thickness(3, 4, 4, 1)
+            };
+            labels[column] = label;
+            measurements.Children.Add(label);
             PipeEditorLayout.Add(measurements, input, column + 1, row);
         }
+        measurementRows.Add(new MeasurementRow(row, marker, editors, labels));
     }
+
+    private void ArrangeMeasurements(bool compact)
+    {
+        if (compactMeasurements == compact)
+            return;
+
+        compactMeasurements = compact;
+        measurements.ColumnDefinitions = new ColumnDefinitions(compact ? "*,*" : "101,*,*,*,*");
+        measurements.RowDefinitions.Clear();
+        const int rowsPerPart = 5;
+        int rowCount = compact ? measurementRows.Count * rowsPerPart : measurementRows[^1].TableRow + 1;
+        for (int row = 0; row < rowCount; row++)
+            measurements.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+        foreach (var heading in tableHeadings)
+            heading.IsVisible = !compact;
+
+        for (int partIndex = 0; partIndex < measurementRows.Count; partIndex++)
+        {
+            var part = measurementRows[partIndex];
+            int partRow = compact ? partIndex * rowsPerPart : part.TableRow;
+            Grid.SetRow(part.Marker, partRow);
+            Grid.SetColumnSpan(part.Marker, compact ? 2 : 1);
+            for (int field = 0; field < part.Editors.Length; field++)
+            {
+                int column = compact ? field % 2 : field + 1;
+                int editorRow = compact ? partRow + 2 + field / 2 * 2 : partRow;
+                var label = part.Labels[field];
+                label.IsVisible = compact;
+                Grid.SetColumn(label, column);
+                Grid.SetRow(label, compact ? editorRow - 1 : 0);
+                Grid.SetColumn(part.Editors[field], column);
+                Grid.SetRow(part.Editors[field], editorRow);
+            }
+        }
+    }
+
+    private sealed record MeasurementRow(int TableRow, Button Marker, Control[] Editors, TextBlock[] Labels);
 
     private void ShowPart(int key)
     {

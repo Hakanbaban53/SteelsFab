@@ -45,7 +45,13 @@
       <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
     </Style>
     <Style Selector="local|CommandToolButton.tall">
-      <Setter Property="Height" Value="44" />
+      <Setter Property="Height" Value="NaN" />
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="local|CommandToolButton.tall /template/ TextBlock#caption">
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="TextTrimming" Value="None" />
     </Style>
     <Style Selector="local|CommandToolButton.menu /template/ PathIcon#arrow">
       <Setter Property="IsVisible" Value="True" />

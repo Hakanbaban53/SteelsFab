@@ -38,7 +38,7 @@ public class AutoLoopCommand : BaseCommand
 		Configuration configuration = Configuration.GetConfiguration();
 		LoopSetting loopSetting = configuration.LoopSetting;
 		FrmLoopSettingDialog frmLoopSettingDialog = new FrmLoopSettingDialog(loopSetting);
-		DialogHelper.ShowAvaloniaDialog(null, frmLoopSettingDialog);
+		DialogHelper.ShowAvaloniaDialog(CurrentCanvas.GetOwnerWindow(), frmLoopSettingDialog);
 		if (frmLoopSettingDialog.IsOkClicked)
 		{
 			Configuration.Save(configuration);

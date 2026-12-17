@@ -190,9 +190,6 @@ Windows 7 i?in Service Pack 1 ve Platform G?ncellemesi gerekir.</value>
   <data name="FileDialog.SupportedFiles" xml:space="preserve">
     <value>Desteklenen dosyalar</value>
   </data>
-  <data name="MainWindow.TutorialsUnavailable" xml:space="preserve">
-    <value>Eğitimler şu anda kullanılamıyor.</value>
-  </data>
   <data name="Messages.ACCESS_DENIED" xml:space="preserve">
     <value>Erişim reddedildi</value>
   </data>
@@ -568,15 +565,6 @@ Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE
   </data>
   <data name="Messages.ERROR_IN_SHAPE" xml:space="preserve">
     <value>ŞEKIL HATASI</value>
-  </data>
-  <data name="Messages.ERROR_REPORT" xml:space="preserve">
-    <value>Hata Raporu</value>
-  </data>
-  <data name="Messages.ERROR_REPORT_GENERATED" xml:space="preserve">
-    <value>Hata raporu oluşturulur.</value>
-  </data>
-  <data name="Messages.ERROR_REPORT_GENERATION_FAILED" xml:space="preserve">
-    <value>Hata raporu oluşturma başarısız oldu.</value>
   </data>
   <data name="Messages.ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE" xml:space="preserve">
     <value>Hata büyüklüğü göz önüne alındığında tolerans daha büyüktür.</value>
@@ -3394,9 +3382,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.addstandardpart.Sides" xml:space="preserve">
     <value>Yanlar</value>
   </data>
-  <data name="Wpf.addstandardpart.StandardParts" xml:space="preserve">
-    <value>Hazır Şekiller</value>
-  </data>
   <data name="Wpf.addstandardpart.StandardPartsGallery" xml:space="preserve">
     <value>Standart Şekil Kütüphanesi</value>
   </data>
@@ -3580,9 +3565,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.frmconsumablecostmanagment.ConsumableCost" xml:space="preserve">
     <value>Sarf Maliyet</value>
   </data>
-  <data name="Wpf.frmconsumablecostmanagment.Consumables" xml:space="preserve">
-    <value>Sarf</value>
-  </data>
   <data name="Wpf.frmconsumablecostmanagment.Currency" xml:space="preserve">
     <value>Ülke Para Birimi</value>
   </data>
@@ -3626,7 +3608,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Rus rublesi</value>
   </data>
   <data name="Wpf.frmconsumablecostmanagment.Reset" xml:space="preserve">
-    <value>Reset</value>
+    <value>Değerleri geri yükle</value>
   </data>
   <data name="Wpf.frmconsumablecostmanagment.ShieldCapPrice" xml:space="preserve">
     <value>Shieldcap Fiyatı</value>
@@ -3650,10 +3632,10 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>İptal</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.CenterPointX" xml:space="preserve">
-    <value>Center Point X:</value>
+    <value>Merkez X</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.CenterPointY" xml:space="preserve">
-    <value>Center Point Y:</value>
+    <value>Merkez Y</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.ColumnQty" xml:space="preserve">
     <value>X Ekseni Adet:</value>
@@ -3671,7 +3653,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Parça Adet:</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.PickCenterPoint" xml:space="preserve">
-    <value>Merkez Noktasını Seçin</value>
+    <value>Merkez noktası seç</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.PolarArray" xml:space="preserve">
     <value>Dairesel</value>
@@ -3833,7 +3815,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Alt Kenar Boşluğu</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.DialogBoxMessage" xml:space="preserve">
-    <value>Giriş/Çıkış Uzunluğu sac kenar mesafesi ve parçalar arası mesafeden kisa olmalıdır</value>
+    <value>Giriş ve çıkış uzunluğu, sacın kenar boşluklarından ve parçalar arasındaki mesafeden kısa olmalıdır.</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.LeftMargin" xml:space="preserve">
     <value>Sol Kenar Boşluğu</value>
@@ -3848,7 +3830,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Sağ Kenar Boşluğu</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.Title" xml:space="preserve">
-    <value>GİRİŞ/ÇIKIŞ AYARLARI KONTROL</value>
+    <value>Giriş ve çıkış uzunluğu</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.TopMargin" xml:space="preserve">
     <value>Üst Kenar Boşluğu</value>
@@ -3863,7 +3845,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Uzunluk</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.LoopCutSettingDialog" xml:space="preserve">
-    <value>Dönüş Seçenekleri</value>
+    <value>Kesim döngüsü ayarları</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.Ok" xml:space="preserve">
     <value>Uygula</value>
@@ -3872,7 +3854,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Radüs</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.RoundCorner" xml:space="preserve">
-    <value>Dairesel</value>
+    <value>Dairesel köşe</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.RoundCornerCutSettingDialog" xml:space="preserve">
     <value>Köşe Soğutma Ayarlari</value>
@@ -3884,7 +3866,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Uygulamak İstediğiniz Geçisi Seçiniz</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.TriangluarCorner" xml:space="preserve">
-    <value>Doğrusal</value>
+    <value>Üçgen köşe</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.Cancel" xml:space="preserve">
     <value>Kapat</value>
@@ -4184,7 +4166,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Bitiş Açısı</value>
   </data>
   <data name="Wpf.frmradiusslotinputdialog.InnerRadius" xml:space="preserve">
-    <value>İç Çap</value>
+    <value>İç Yarıçap</value>
   </data>
   <data name="Wpf.frmradiusslotinputdialog.InnerRadiusIsMore" xml:space="preserve">
     <value>Dış yarıçap, iç yarıçaptan daha büyük olmalıdır.</value>
@@ -4196,7 +4178,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Uygula</value>
   </data>
   <data name="Wpf.frmradiusslotinputdialog.OuterRadius" xml:space="preserve">
-    <value>Dış Çap</value>
+    <value>Dış Yarıçap</value>
   </data>
   <data name="Wpf.frmradiusslotinputdialog.OuterRadiusIsZero" xml:space="preserve">
     <value>Dış yarıçapı 0'dır.</value>
@@ -4206,18 +4188,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.frmradiusslotinputdialog.Title" xml:space="preserve">
     <value>Radius Slot</value>
-  </data>
-  <data name="Wpf.frmreporterror.Cancel" xml:space="preserve">
-    <value>İptal</value>
-  </data>
-  <data name="Wpf.frmreporterror.ErrorDescription" xml:space="preserve">
-    <value>Hata Açıklaması</value>
-  </data>
-  <data name="Wpf.frmreporterror.Next" xml:space="preserve">
-    <value>İleri</value>
-  </data>
-  <data name="Wpf.frmreporterror.ReportError" xml:space="preserve">
-    <value>Hata Bildir</value>
   </data>
   <data name="Wpf.frmsortpartsdialog.Apply" xml:space="preserve">
     <value>Uygula</value>
@@ -4607,7 +4577,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Sac {0}</value>
   </data>
   <data name="Wpf.mainwindow.CamEmptyParts" xml:space="preserve">
-    <value>Bu işte henüz parça yok.</value>
+    <value>Bu işte parça yok.</value>
   </data>
   <data name="Wpf.mainwindow.CamPanelHide" xml:space="preserve">
     <value>Paneli gizle</value>
@@ -5620,6 +5590,9 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.mainwindow.TopMoreCut" xml:space="preserve">
     <value>Ayrıntılar</value>
   </data>
+  <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
+    <value>MPG / ESSI</value>
+  </data>
   <data name="Wpf.mainwindow.TopOtherEdit" xml:space="preserve">
     <value>Diğer düzenleme</value>
   </data>
@@ -5640,9 +5613,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.mainwindow.Turkey" xml:space="preserve">
     <value>Tükçe</value>
-  </data>
-  <data name="Wpf.mainwindow.Tutorial" xml:space="preserve">
-    <value>Eğitim Notları</value>
   </data>
   <data name="Wpf.mainwindow.Undo" xml:space="preserve">
     <value>Geri</value>
@@ -5844,24 +5814,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.mygallery.Select" xml:space="preserve">
     <value>Seçin</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.Help" xml:space="preserve">
-    <value>Yardım</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.New_Features_And_Improvements" xml:space="preserve">
-    <value>Yenilik ve İyileştirmeler</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.OK" xml:space="preserve">
-    <value>Tamam</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.Tutorial" xml:space="preserve">
-    <value>Eğitimi</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.WelComeTitle" xml:space="preserve">
-    <value>%PRODUCT% Programına Hoşgeldiniz</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.WhatsNew" xml:space="preserve">
-    <value>Güncelleme ile Eklenenler</value>
   </data>
   <data name="Wpf.openfiledialogwithpreview.Cancel" xml:space="preserve">
     <value>Kapat</value>
@@ -6161,7 +6113,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Iptal</value>
   </data>
   <data name="Wpf.toolpathcuttingpathstrategywindow.Title" xml:space="preserve">
-    <value>Toolpath</value>
+    <value>İşaretleme ve kesim sırası</value>
   </data>
   <data name="Wpf.toolpathdialogwindow.Apply" xml:space="preserve">
     <value>Uygula</value>
@@ -6569,7 +6521,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Açı</value>
   </data>
   <data name="Wpf.ucoptiondialog.AngleAlreadyPresent" xml:space="preserve">
-    <value>Bu melek listede zaten mevcut</value>
+    <value>Bu açı zaten listede var.</value>
   </data>
   <data name="Wpf.ucoptiondialog.Apply" xml:space="preserve">
     <value>Uygula</value>
@@ -6626,7 +6578,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Sac ayarı</value>
   </data>
   <data name="Wpf.ucoptiondialog.CalculationSettings" xml:space="preserve">
-    <value>Görüntü ayarları</value>
+    <value>Hesaplama ayarları</value>
   </data>
   <data name="Wpf.ucoptiondialog.Cancel" xml:space="preserve">
     <value>Iptal</value>
@@ -6866,7 +6818,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>En Yakın</value>
   </data>
   <data name="Wpf.ucoptiondialog.NestFileLocation" xml:space="preserve">
-    <value>Nest Dosya Dizini</value>
+    <value>Yerleşim dosyaları klasörü</value>
   </data>
   <data name="Wpf.ucoptiondialog.NewTorchType" xml:space="preserve">
     <value>Yeni Tip Torch</value>

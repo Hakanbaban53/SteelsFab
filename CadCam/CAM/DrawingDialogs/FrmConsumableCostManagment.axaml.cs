@@ -1,8 +1,8 @@
-using System;
 using System.Globalization;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam.DrawingDialogs.Base;
 
@@ -24,9 +24,9 @@ public partial class FrmConsumableCostManagment : Window
 	public FrmConsumableCostManagment()
 	{
 		InitializeComponent();
+		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 		DialogHelper.ApplyDialogResources(this, "frmconsumablecostmanagment");
 		consumableCostInfo = ConsumableCostHelper.GetConsumableCostInfo();
-		DataContext = consumableCostInfo.Clone();
 	}
 
 	private void WindowBase_Loaded(object sender, RoutedEventArgs e)
@@ -43,8 +43,7 @@ public partial class FrmConsumableCostManagment : Window
 			CreateCurrency("BRL", "pt-BR"),
 		};
 		cbCurrency.ItemsSource = currencies;
-		cbCurrency.SelectedIndex = Math.Max(0,
-			Array.FindIndex(currencies, option => option.Culture == consumableCostInfo.Currency));
+		RestoreSavedValues();
 	}
 
 	private void btnSave_Click(object sender, RoutedEventArgs e)
@@ -68,9 +67,13 @@ public partial class FrmConsumableCostManagment : Window
 
 	private void btnCancel_Click(object sender, RoutedEventArgs e) => Close();
 
-	private void btnReset_Click(object sender, RoutedEventArgs e)
+	private void btnReset_Click(object sender, RoutedEventArgs e) => RestoreSavedValues();
+
+	private void RestoreSavedValues()
 	{
 		DataContext = consumableCostInfo.Clone();
+		cbCurrency.SelectedItem = cbCurrency.Items.OfType<CurrencyOption>()
+			.FirstOrDefault(option => option.Culture == consumableCostInfo.Currency) ?? cbCurrency.Items[0];
 	}
 
 	private CurrencyOption CreateCurrency(string code, string culture) =>

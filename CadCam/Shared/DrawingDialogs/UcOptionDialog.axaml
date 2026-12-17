@@ -2,7 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
              x:Class="SteelsCAM.CadCam.DrawingDialogs.UcOptionDialog"
-             Loaded="Window_Loaded" x:CompileBindings="False"
+             Loaded="Window_Loaded" SizeChanged="SettingsSizeChanged" x:CompileBindings="False"
              Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
   <UserControl.Styles>
     <Style Selector="TabControl.settings-workspace">
@@ -14,23 +14,59 @@
       </Setter>
       <Setter Property="Template">
         <ControlTemplate>
-          <Grid ColumnDefinitions="178,*" Background="{DynamicResource ThemeSurface}">
-            <Border Background="{DynamicResource ThemeRaised}" BorderBrush="{DynamicResource ThemeBorder}"
-                    BorderThickness="0,0,1,0" Padding="9,13">
-              <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <DockPanel Background="{DynamicResource ThemeSurface}">
+            <Border Name="SettingsCategories" Background="{DynamicResource ThemeRaised}" BorderBrush="{DynamicResource ThemeBorder}">
+              <ScrollViewer Name="CategoryScroll">
                 <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
               </ScrollViewer>
             </Border>
-            <DockPanel Grid.Column="1" Margin="20,16,20,12">
-              <TextBlock DockPanel.Dock="Top" Margin="4,0,4,12"
+            <DockPanel Name="SettingsContent">
+              <TextBlock Name="CategoryHeading" DockPanel.Dock="Top" Margin="4,0,4,12" TextWrapping="Wrap"
                          Text="{Binding SelectedItem.Header, RelativeSource={RelativeSource TemplatedParent}}"
                          FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource ThemeText}" />
               <ContentPresenter Name="PART_SelectedContentHost" Content="{TemplateBinding SelectedContent}"
                                 ContentTemplate="{TemplateBinding SelectedContentTemplate}" />
             </DockPanel>
-          </Grid>
+          </DockPanel>
         </ControlTemplate>
       </Setter>
+    </Style>
+    <Style Selector="TabControl.settings-workspace.narrow">
+      <Setter Property="TabStripPlacement" Value="Top" />
+      <Setter Property="ItemsPanel">
+        <ItemsPanelTemplate>
+          <StackPanel Orientation="Horizontal" />
+        </ItemsPanelTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="TabControl.settings-workspace /template/ Border#SettingsCategories">
+      <Setter Property="DockPanel.Dock" Value="Left" />
+      <Setter Property="Width" Value="178" />
+      <Setter Property="Padding" Value="9,13" />
+      <Setter Property="BorderThickness" Value="0,0,1,0" />
+    </Style>
+    <Style Selector="TabControl.settings-workspace.narrow /template/ Border#SettingsCategories">
+      <Setter Property="DockPanel.Dock" Value="Top" />
+      <Setter Property="Width" Value="NaN" />
+      <Setter Property="Padding" Value="4" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+    </Style>
+    <Style Selector="TabControl.settings-workspace /template/ ScrollViewer#CategoryScroll">
+      <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
+      <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+    </Style>
+    <Style Selector="TabControl.settings-workspace.narrow /template/ ScrollViewer#CategoryScroll">
+      <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+      <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
+    </Style>
+    <Style Selector="TabControl.settings-workspace /template/ DockPanel#SettingsContent">
+      <Setter Property="Margin" Value="20,16,20,12" />
+    </Style>
+    <Style Selector="TabControl.settings-workspace.narrow /template/ DockPanel#SettingsContent">
+      <Setter Property="Margin" Value="8" />
+    </Style>
+    <Style Selector="TabControl.settings-workspace.narrow /template/ TextBlock#CategoryHeading">
+      <Setter Property="IsVisible" Value="False" />
     </Style>
     <Style Selector="TabControl.settings-workspace TabItem.settings-category">
       <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
@@ -75,27 +111,19 @@
     </Style>
   </UserControl.Styles>
   <DockPanel LastChildFill="True">
-    <Grid Name="workflowActions" DockPanel.Dock="Bottom" HorizontalAlignment="Right">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="*" />
-        <ColumnDefinition Width="auto" MinWidth="80" />
-        <ColumnDefinition Width="auto" MinWidth="80" />
-        <ColumnDefinition Width="auto" MinWidth="80" />
-        <ColumnDefinition Width="auto" MinWidth="80" />
-        <ColumnDefinition />
-      </Grid.ColumnDefinitions>
-      <Button Classes="application-dialog" Name="btnBack" Grid.Column="1" Margin="10,5,0,0" Content="{DynamicResource Back}" Click="btnBack_Click" />
-      <Button Classes="application-dialog" Name="btnNext" Grid.Column="2" Margin="10,5,0,0" IsDefault="True" Content="{DynamicResource Next}" Click="btnNext_Click" />
-      <Button Classes="application-dialog" Name="btnUpdate" Grid.Column="3" Margin="10,5,0,0" IsDefault="True" Content="{DynamicResource Apply}" Click="btnUpdate_Click" />
-      <Button Classes="application-dialog" Name="btnCancel" Grid.Column="4" Margin="10,5,0,0" Content="{DynamicResource Cancel}" Click="btnCancel_Click" />
-    </Grid>
+    <WrapPanel Name="workflowActions" DockPanel.Dock="Bottom" HorizontalAlignment="Right">
+      <Button Classes="application-dialog" Name="btnBack" MinWidth="80" Margin="4,5,0,0" Content="{DynamicResource Back}" Click="btnBack_Click" />
+      <Button Classes="application-dialog" Name="btnNext" MinWidth="80" Margin="4,5,0,0" IsDefault="True" Content="{DynamicResource Next}" Click="btnNext_Click" />
+      <Button Classes="application-dialog" Name="btnUpdate" MinWidth="80" Margin="4,5,0,0" IsDefault="True" Content="{DynamicResource Apply}" Click="btnUpdate_Click" />
+      <Button Classes="application-dialog" Name="btnCancel" MinWidth="80" Margin="4,5,0,0" Content="{DynamicResource Cancel}" Click="btnCancel_Click" />
+    </WrapPanel>
     <Border Name="settingsActions" DockPanel.Dock="Bottom" IsVisible="False" Padding="14,7"
             Background="{DynamicResource ThemeRaised}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0">
-      <DockPanel LastChildFill="True">
-        <TextBlock Name="settingsResetHint" DockPanel.Dock="Right" Margin="14,0,0,0"
+      <WrapPanel HorizontalAlignment="Right">
+        <TextBlock Name="settingsResetHint" Margin="0,0,12,0" TextWrapping="Wrap"
                    Foreground="{DynamicResource ThemeMuted}" VerticalAlignment="Center" />
         <TextBlock Name="settingsSaveStatus" VerticalAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
-      </DockPanel>
+      </WrapPanel>
     </Border>
     <TabControl Name="tabControl" SelectionChanged="tabControl_SelectionChanged">
       <TabItem Classes="settings-category" Name="tabDisplay" Header="{DynamicResource Display}">

@@ -42,5 +42,5 @@ public class UcDrawingPropertyInputControlBase : UserControl, INotifyPropertyCha
 			window.Accept();
 	}
 
-	private void method_1() => (TopLevel.GetTopLevel(this) as Window)?.Close();
+	private void method_1() => (TopLevel.GetTopLevel(this) as FrmPropertyDialog)?.Close();
 }

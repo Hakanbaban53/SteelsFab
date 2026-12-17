@@ -190,9 +190,6 @@ No Windows 7, s?o necess?rios o Service Pack 1 e a atualiza??o da plataforma.</v
   <data name="FileDialog.SupportedFiles" xml:space="preserve">
     <value>Ficheiros suportados</value>
   </data>
-  <data name="MainWindow.TutorialsUnavailable" xml:space="preserve">
-    <value>Os tutoriais estão indisponíveis neste momento.</value>
-  </data>
   <data name="Messages.ACCESS_DENIED" xml:space="preserve">
     <value>Acesso negado</value>
   </data>
@@ -578,15 +575,6 @@ Tem certeza de que deseja continuar?</value>
   </data>
   <data name="Messages.ERROR_IN_SHAPE" xml:space="preserve">
     <value>Erro na forma</value>
-  </data>
-  <data name="Messages.ERROR_REPORT" xml:space="preserve">
-    <value>Relatório de erros</value>
-  </data>
-  <data name="Messages.ERROR_REPORT_GENERATED" xml:space="preserve">
-    <value>Relatório de erro gerado.</value>
-  </data>
-  <data name="Messages.ERROR_REPORT_GENERATION_FAILED" xml:space="preserve">
-    <value>Geração de relatório de erro falhou .</value>
   </data>
   <data name="Messages.ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE" xml:space="preserve">
     <value>O tamanho de erro é maior do que a tolerância dada.</value>
@@ -3156,9 +3144,6 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Wpf.addstandardpart.Sides" xml:space="preserve">
     <value>Lados</value>
   </data>
-  <data name="Wpf.addstandardpart.StandardParts" xml:space="preserve">
-    <value>Peças padrão</value>
-  </data>
   <data name="Wpf.addstandardpart.StandardPartsGallery" xml:space="preserve">
     <value>Galeria de peças padrão</value>
   </data>
@@ -3336,9 +3321,6 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Wpf.frmconsumablecostmanagment.ConsumableCost" xml:space="preserve">
     <value>Preço de consumíveis</value>
   </data>
-  <data name="Wpf.frmconsumablecostmanagment.Consumables" xml:space="preserve">
-    <value>Consumíveis</value>
-  </data>
   <data name="Wpf.frmconsumablecostmanagment.Currency" xml:space="preserve">
     <value>Moeda</value>
   </data>
@@ -3382,7 +3364,7 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>Rublo russo</value>
   </data>
   <data name="Wpf.frmconsumablecostmanagment.Reset" xml:space="preserve">
-    <value>Reiniciar</value>
+    <value>Repor valores</value>
   </data>
   <data name="Wpf.frmconsumablecostmanagment.ShieldCapPrice" xml:space="preserve">
     <value>Preço da capa de proteção</value>
@@ -3406,10 +3388,10 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>cancelar</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.CenterPointX" xml:space="preserve">
-    <value>Ponto central X:</value>
+    <value>Centro X</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.CenterPointY" xml:space="preserve">
-    <value>Ponto central Y:</value>
+    <value>Centro Y</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.ColumnQty" xml:space="preserve">
     <value>Quantidade do eixo X:</value>
@@ -3427,7 +3409,7 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>Quantidade de peças:</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.PickCenterPoint" xml:space="preserve">
-    <value>Escolher ponto central</value>
+    <value>Escolher o centro</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.PolarArray" xml:space="preserve">
     <value>matriz Polar</value>
@@ -3589,28 +3571,28 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>Margem inferior</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.DialogBoxMessage" xml:space="preserve">
-    <value>Chumbo In / Lead Out comprimento deve ser menor do que as margens de placas e espaçamento parte.</value>
+    <value>Os comprimentos de entrada e saída devem ser inferiores às margens da chapa e ao espaçamento entre peças.</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.LeftMargin" xml:space="preserve">
-    <value>Margem Esquerda</value>
+    <value>Margem esquerda</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.No" xml:space="preserve">
-    <value>editar</value>
+    <value>Editar</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.PartSpacing" xml:space="preserve">
-    <value>Espaçamento parte</value>
+    <value>Espaço entre peças</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.RightMargin" xml:space="preserve">
-    <value>Margem Direita</value>
+    <value>Margem direita</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.Title" xml:space="preserve">
-    <value>Chumbo em Out Validação</value>
+    <value>Validação da entrada e da saída</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.TopMargin" xml:space="preserve">
-    <value>Top Margin</value>
+    <value>Margem superior</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.Yes" xml:space="preserve">
-    <value>continuar</value>
+    <value>Continuar</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.Cancel" xml:space="preserve">
     <value>Cancelar</value>
@@ -3619,7 +3601,7 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>Comprimento</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.LoopCutSettingDialog" xml:space="preserve">
-    <value>Configurar diálogo do circuíto de corte</value>
+    <value>Definições do laço de corte</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.Ok" xml:space="preserve">
     <value>Ok</value>
@@ -3628,7 +3610,7 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>Raio</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.RoundCorner" xml:space="preserve">
-    <value>Canto redondo</value>
+    <value>Canto arredondado</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.RoundCornerCutSettingDialog" xml:space="preserve">
     <value>Setting Cut RoundCorner Dialog</value>
@@ -3960,18 +3942,6 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Wpf.frmradiusslotinputdialog.StartAngle" xml:space="preserve">
     <value>Ângulo inicial</value>
   </data>
-  <data name="Wpf.frmreporterror.Cancel" xml:space="preserve">
-    <value>Cancelar</value>
-  </data>
-  <data name="Wpf.frmreporterror.ErrorDescription" xml:space="preserve">
-    <value>Descrição do erro</value>
-  </data>
-  <data name="Wpf.frmreporterror.Next" xml:space="preserve">
-    <value>Próximo</value>
-  </data>
-  <data name="Wpf.frmreporterror.ReportError" xml:space="preserve">
-    <value>Relatório de erros</value>
-  </data>
   <data name="Wpf.frmsortpartsdialog.Apply" xml:space="preserve">
     <value>Aplicar</value>
   </data>
@@ -4254,6 +4224,108 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Wpf.frmvectortextdialog.Title" xml:space="preserve">
     <value>Fazer um Vector Texto</value>
   </data>
+  <data name="Wpf.mainwindow.CamSortShort" xml:space="preserve">
+    <value>Ordenar</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsAngle" xml:space="preserve">
+    <value>Ângulo (°)</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsAngleError" xml:space="preserve">
+    <value>Introduza um ângulo válido em graus.</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsCaption" xml:space="preserve">
+    <value>Ferramentas</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsCollapse" xml:space="preserve">
+    <value>Recolher ferramentas</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsCutting" xml:space="preserve">
+    <value>Corte e marcação</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsDirection" xml:space="preserve">
+    <value>Direção de corte</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsEdge" xml:space="preserve">
+    <value>Opções de corte da aresta</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsEdit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsExpand" xml:space="preserve">
+    <value>Expandir ferramentas</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsFile" xml:space="preserve">
+    <value>Ficheiro</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsMore" xml:space="preserve">
+    <value>Ações do ficheiro</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsNesting" xml:space="preserve">
+    <value>Encaixe</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsTextMark" xml:space="preserve">
+    <value>Marcação de texto</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsTransform" xml:space="preserve">
+    <value>Transformar e medir</value>
+  </data>
+  <data name="Wpf.mainwindow.TopAllTools" xml:space="preserve">
+    <value>Todas as ferramentas</value>
+  </data>
+  <data name="Wpf.mainwindow.TopBevel" xml:space="preserve">
+    <value>Bisel</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCommon" xml:space="preserve">
+    <value>Corte comum</value>
+  </data>
+  <data name="Wpf.mainwindow.TopConnect" xml:space="preserve">
+    <value>Unir peças</value>
+  </data>
+  <data name="Wpf.mainwindow.TopContourCheck" xml:space="preserve">
+    <value>Verificar</value>
+  </data>
+  <data name="Wpf.mainwindow.TopControlGroup" xml:space="preserve">
+    <value>Verificação</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCutDetails" xml:space="preserve">
+    <value>Detalhes de corte</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCutPathGroup" xml:space="preserve">
+    <value>Percurso da ferramenta</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCutPathOptions" xml:space="preserve">
+    <value>Ordem e estratégia</value>
+  </data>
+  <data name="Wpf.mainwindow.TopLeads" xml:space="preserve">
+    <value>Entradas e saídas</value>
+  </data>
+  <data name="Wpf.mainwindow.TopLoops" xml:space="preserve">
+    <value>Laços</value>
+  </data>
+  <data name="Wpf.mainwindow.TopManagement" xml:space="preserve">
+    <value>Gestão</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMicro" xml:space="preserve">
+    <value>Microligação</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMoreCut" xml:space="preserve">
+    <value>Detalhes</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
+    <value>MPG / ESSI</value>
+  </data>
+  <data name="Wpf.mainwindow.TopOtherEdit" xml:space="preserve">
+    <value>Outras edições</value>
+  </data>
+  <data name="Wpf.mainwindow.TopOtherShapes" xml:space="preserve">
+    <value>Outras formas</value>
+  </data>
+  <data name="Wpf.mainwindow.TopRemnant" xml:space="preserve">
+    <value>Sobra de chapa</value>
+  </data>
+  <data name="Wpf.mainwindow.TopStockGroup" xml:space="preserve">
+    <value>Chapa e peças</value>
+  </data>
   <data name="Wpf.mainwindow.About" xml:space="preserve">
     <value>Sobre</value>
   </data>
@@ -4343,6 +4415,9 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   </data>
   <data name="Wpf.mainwindow.CAD" xml:space="preserve">
     <value>CAD</value>
+  </data>
+  <data name="Wpf.mainwindow.CamEmptyParts" xml:space="preserve">
+    <value>Este trabalho não contém peças.</value>
   </data>
   <data name="Wpf.mainwindow.CAMShapeTools" xml:space="preserve">
     <value>Ferramentas de forma</value>
@@ -5274,9 +5349,6 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Wpf.mainwindow.Turkey" xml:space="preserve">
     <value>Tükçe</value>
   </data>
-  <data name="Wpf.mainwindow.Tutorial" xml:space="preserve">
-    <value>Tutorial</value>
-  </data>
   <data name="Wpf.mainwindow.Undo" xml:space="preserve">
     <value>Desfazer</value>
   </data>
@@ -5477,24 +5549,6 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   </data>
   <data name="Wpf.mygallery.Select" xml:space="preserve">
     <value>Selecionar</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.Help" xml:space="preserve">
-    <value>Ajudar</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.New_Features_And_Improvements" xml:space="preserve">
-    <value>Novos recursos e melhorias</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.OK" xml:space="preserve">
-    <value>OK</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.Tutorial" xml:space="preserve">
-    <value>Tutorial</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.WelComeTitle" xml:space="preserve">
-    <value>Welcome To %PRODUCT%</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.WhatsNew" xml:space="preserve">
-    <value>O que é novo</value>
   </data>
   <data name="Wpf.openfiledialogwithpreview.Cancel" xml:space="preserve">
     <value>Cancelar</value>
@@ -5770,7 +5824,7 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>Cancelar</value>
   </data>
   <data name="Wpf.toolpathcuttingpathstrategywindow.Title" xml:space="preserve">
-    <value>Toolpath</value>
+    <value>Ordem de marcação e corte</value>
   </data>
   <data name="Wpf.toolpathdialogwindow.Apply" xml:space="preserve">
     <value>Aplicar</value>
@@ -6178,7 +6232,7 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>Ângulo</value>
   </data>
   <data name="Wpf.ucoptiondialog.AngleAlreadyPresent" xml:space="preserve">
-    <value>Este anjo já está presente na lista</value>
+    <value>Este ângulo já está na lista.</value>
   </data>
   <data name="Wpf.ucoptiondialog.Apply" xml:space="preserve">
     <value>Aplicar</value>
@@ -6235,7 +6289,7 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>CAM Distância</value>
   </data>
   <data name="Wpf.ucoptiondialog.CalculationSettings" xml:space="preserve">
-    <value>Configurações de exibição</value>
+    <value>Definições de cálculo</value>
   </data>
   <data name="Wpf.ucoptiondialog.Cancel" xml:space="preserve">
     <value>Cancelar</value>
@@ -6406,10 +6460,10 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>Liderar Compensar corte</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeadIn" xml:space="preserve">
-    <value>Linha/entrada</value>
+    <value>Entrada</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeadInLeadOut" xml:space="preserve">
-    <value>Entrada/saida de linha</value>
+    <value>Entrada e saída</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeadInLineThickness" xml:space="preserve">
     <value>Espessura da linha principal</value>
@@ -6418,7 +6472,7 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>Levar In / Out levar o tempo de corte</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeadOut" xml:space="preserve">
-    <value>Linha/saida</value>
+    <value>Saída</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeftMargin" xml:space="preserve">
     <value>Margem Esquerda</value>
@@ -6475,7 +6529,7 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>o mais próximo</value>
   </data>
   <data name="Wpf.ucoptiondialog.NestFileLocation" xml:space="preserve">
-    <value>Nest File Directory</value>
+    <value>Pasta dos ficheiros de encaixe</value>
   </data>
   <data name="Wpf.ucoptiondialog.NewTorchType" xml:space="preserve">
     <value>Novo tipo de tocha</value>

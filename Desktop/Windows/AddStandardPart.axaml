@@ -1,9 +1,9 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="SteelsCAM.Desktop.AddStandardPart"
-        Title="{DynamicResource AddStandardPart}" Width="808" Height="596"
+        Title="{DynamicResource AddStandardPart}" Width="808" Height="596" MinWidth="344" MinHeight="280" Classes="fit-work-area"
         WindowStartupLocation="CenterOwner" CanResize="False" ShowInTaskbar="False"
         Background="{DynamicResource ThemeWindow}" UseLayoutRounding="True"
-        Icon="avares://SteelsCAM/Assets/app.ico" Loaded="Window_Loaded">
+        Icon="avares://SteelsCAM/Assets/app.ico" Loaded="Window_Loaded" SizeChanged="StandardPartSizeChanged">
   <Window.Styles>
     <Style Selector="Border.section-card">
       <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
@@ -11,6 +11,9 @@
       <Setter Property="BorderThickness" Value="1" />
       <Setter Property="CornerRadius" Value="8" />
       <Setter Property="Padding" Value="16" />
+    </Style>
+    <Style Selector="Window.compact Border.section-card">
+      <Setter Property="Padding" Value="9" />
     </Style>
     <Style Selector="TextBlock.section-heading">
       <Setter Property="FontSize" Value="15" />
@@ -35,7 +38,7 @@
       <RowDefinition Height="*" />
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
-    <Grid Margin="16">
+    <Grid Name="PartLayout" Margin="12" RowDefinitions="*,0">
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="*" />
         <ColumnDefinition Width="16" />
@@ -45,48 +48,41 @@
         <DockPanel>
           <TextBlock DockPanel.Dock="Top" Classes="section-heading" Text="{DynamicResource Preview}" />
           <Border Background="{DynamicResource ThemeCanvas}" BorderBrush="{DynamicResource ThemeBorder}"
-                  BorderThickness="1" CornerRadius="6" Padding="22">
+                  BorderThickness="1" CornerRadius="6" Padding="10">
             <Grid x:Name="PreviewViewport" SizeChanged="PreviewViewport_SizeChanged">
               <Image x:Name="imgPart" Stretch="Uniform" AutomationProperties.Name="{DynamicResource Preview}" />
               <TextBlock x:Name="NoDataMessage" Text="{DynamicResource NoDataFound}" IsVisible="False"
                          Foreground="{DynamicResource ThemeDanger}" FontSize="15"
-                         HorizontalAlignment="Center" VerticalAlignment="Center" />
+                         HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" />
             </Grid>
           </Border>
         </DockPanel>
       </Border>
-      <Border Grid.Column="2" Classes="section-card">
+      <Border Name="DimensionsCard" Grid.Column="2" Classes="section-card">
         <DockPanel>
           <TextBlock DockPanel.Dock="Top" Classes="section-heading" Text="{DynamicResource Dimensions}" />
-          <Border x:Name="DiagramFrame" DockPanel.Dock="Top" IsVisible="False" Background="{DynamicResource ThemeCanvas}" BorderBrush="{DynamicResource ThemeBorder}"
-                  BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,14">
-            <Image x:Name="imgShape" MaxHeight="178" Stretch="Uniform"
-                   AutomationProperties.Name="{DynamicResource Dimensions}" />
-          </Border>
           <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
-            <Grid x:Name="pnlProperty">
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="12" />
-                <ColumnDefinition Width="100" />
-              </Grid.ColumnDefinitions>
-            </Grid>
+            <StackPanel>
+              <Border x:Name="DiagramFrame" IsVisible="False" Background="{DynamicResource ThemeCanvas}" BorderBrush="{DynamicResource ThemeBorder}"
+                      BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,14">
+                <Image x:Name="imgShape" MaxHeight="178" Stretch="Uniform" AutomationProperties.Name="{DynamicResource Dimensions}" />
+              </Border>
+              <Grid x:Name="pnlProperty" ColumnDefinitions="*,12,100" />
+            </StackPanel>
           </ScrollViewer>
         </DockPanel>
       </Border>
     </Grid>
     <Border Grid.Row="1" Classes="notice-footer" Padding="16,10">
-      <DockPanel LastChildFill="False">
-        <Button x:Name="btnSetAsDefault" Classes="application-dialog dialog-action"
+      <WrapPanel HorizontalAlignment="Right">
+        <Button x:Name="btnSetAsDefault" Classes="application-dialog dialog-action" Margin="0,0,8,4"
                 Content="{DynamicResource SetasDefault}" Click="btnSetAsDefault_Click" />
-        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-          <Button x:Name="btnCancel" Classes="application-dialog dialog-action"
-                  Content="{DynamicResource Cancel}" IsCancel="True" Click="btnCancel_Click" />
-          <Button x:Name="btnAdd" Classes="application-dialog dialog-action" Margin="8,0,0,0"
-                  Background="{DynamicResource ThemeSelected}" BorderBrush="{DynamicResource ThemeAccent}"
-                  FontWeight="SemiBold" Content="{DynamicResource Add}" IsDefault="True" Click="btnAdd_Click" />
-        </StackPanel>
-      </DockPanel>
+        <Button x:Name="btnCancel" Classes="application-dialog dialog-action"
+                Content="{DynamicResource Cancel}" IsCancel="True" Click="btnCancel_Click" />
+        <Button x:Name="btnAdd" Classes="application-dialog dialog-action" Margin="8,0,0,0"
+                Background="{DynamicResource ThemeSelected}" BorderBrush="{DynamicResource ThemeAccent}"
+                FontWeight="SemiBold" Content="{DynamicResource Add}" IsDefault="True" Click="btnAdd_Click" />
+      </WrapPanel>
     </Border>
   </Grid>
 </Window>

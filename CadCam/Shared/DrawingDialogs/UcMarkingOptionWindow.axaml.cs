@@ -1,6 +1,8 @@
 using System;
+using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using SteelsCAM.CadCam.Controls.NumericTextBox;
 
 namespace SteelsCAM.CadCam.DrawingDialogs;
@@ -14,27 +16,21 @@ public partial class UcMarkingOptionWindow : Window
 	public bool IsOverWrite { get; set; }
 	public string CurrentUnitType { get; }
 	public OperationType CurrentOperationType { get; private set; }
-	public bool EnglishViewVisibility => !TurkishViewVisibility;
-	public bool TurkishViewVisibility { get; }
+	public bool IsTurkishLayout { get; }
 
 	public UcMarkingOptionWindow()
 	{
 		var configuration = Configuration.GetConfiguration();
-		TurkishViewVisibility = configuration.CurrentLanguage == CommonEnums.eLanguare.Turkey;
+		IsTurkishLayout = configuration.CurrentLanguage == CommonEnums.eLanguare.Turkey;
 		CurrentUnitType = configuration.MeasurementUnit.ToString();
 		MarkingOptionsValue = new MarkingOptionValueModel(configuration.MarkigOptionValueSetting);
 		InitializeComponent();
+		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 		DataContext = this;
 		DialogHelper.ApplyDialogResources(this, "ucmarkingoptionwindow");
 	}
 
-	private void UcMarkingOptionWindow_OnLoaded(object sender, RoutedEventArgs e)
-	{
-		if (TurkishViewVisibility)
-			RbtMarkDrillingTurkish.IsChecked = true;
-		else
-			RbtMarkDrilling.IsChecked = true;
-	}
+	private void UcMarkingOptionWindow_OnLoaded(object sender, RoutedEventArgs e) => RbtMarkDrilling.IsChecked = true;
 
 	private void MarkingOption_Checked(object sender, RoutedEventArgs e)
 	{
@@ -42,9 +38,9 @@ public partial class UcMarkingOptionWindow : Window
 			SelectedMarkingOption = option;
 	}
 
-	private void ApplyTurkish_Click(object sender, RoutedEventArgs e) => Complete(OperationType.Apply);
+	private void Apply_Click(object sender, RoutedEventArgs e) => Complete(OperationType.Apply);
 
-	private void RevertTr_Click(object sender, RoutedEventArgs e) => Complete(OperationType.Revert);
+	private void Revert_Click(object sender, RoutedEventArgs e) => Complete(OperationType.Revert);
 
 	private void btnCancel_Click(object sender, RoutedEventArgs e) => Close();
 
@@ -80,10 +76,7 @@ public partial class UcMarkingOptionWindow : Window
 
 	private bool TryReadValues()
 	{
-		MarkingCustomTextBox[] inputs = TurkishViewVisibility
-			? [TbMarkDrillingTr, TbPierceDrillingTr, TbMarkCircleTr, TbMarkCenterCrossTr]
-			: [TbMarkDrillingEn, TbPierceDrillingBoxEn, TbMarkCircleEn, TbMarkCenterCrossEn];
-		foreach (var input in inputs)
+		foreach (var input in new[] { TbMarkDrilling, TbPierceDrilling, TbMarkCircle, TbMarkCenterCross })
 		{
 			if (!MarkingCustomTextBox.IsValidValue(input.Text, input.UnitType))
 			{
@@ -92,10 +85,10 @@ public partial class UcMarkingOptionWindow : Window
 			}
 		}
 
-		MarkingOptionsValue.MarkDrillingPoint = inputs[0].Text;
-		MarkingOptionsValue.PierceDrillingPoint = inputs[1].Text;
-		MarkingOptionsValue.MarkCirclePoint = inputs[2].Text;
-		MarkingOptionsValue.MarkCenterCross = inputs[3].Text;
+		MarkingOptionsValue.MarkDrillingPoint = TbMarkDrilling.Text;
+		MarkingOptionsValue.PierceDrillingPoint = TbPierceDrilling.Text;
+		MarkingOptionsValue.MarkCirclePoint = TbMarkCircle.Text;
+		MarkingOptionsValue.MarkCenterCross = TbMarkCenterCross.Text;
 		return true;
 	}
 }

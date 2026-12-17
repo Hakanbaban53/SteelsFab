@@ -111,12 +111,7 @@ public class AngularDimensionCommand : DimensionBaseCommand
 
 	public override void Cancel()
 	{
-		if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step3)
-		{
-			ResetCommandAndData();
-			return;
-		}
-		CancelDimensionCommand(CurrentCanvas);
+		CancelDimensionCommand(CommandEnums.CommandStatusExtended.Step3);
 		ResetCommandAndData();
 	}
 

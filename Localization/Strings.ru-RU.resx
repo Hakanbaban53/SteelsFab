@@ -190,9 +190,6 @@
   <data name="FileDialog.SupportedFiles" xml:space="preserve">
     <value>Поддерживаемые файлы</value>
   </data>
-  <data name="MainWindow.TutorialsUnavailable" xml:space="preserve">
-    <value>Учебные материалы сейчас недоступны.</value>
-  </data>
   <data name="Messages.ACCESS_DENIED" xml:space="preserve">
     <value>Доступ закрыт</value>
   </data>
@@ -569,15 +566,6 @@
   </data>
   <data name="Messages.ERROR_IN_SHAPE" xml:space="preserve">
     <value>Ошибка в форме</value>
-  </data>
-  <data name="Messages.ERROR_REPORT" xml:space="preserve">
-    <value>Отчет об ошибках</value>
-  </data>
-  <data name="Messages.ERROR_REPORT_GENERATED" xml:space="preserve">
-    <value>Отчет об ошибках генерируется.</value>
-  </data>
-  <data name="Messages.ERROR_REPORT_GENERATION_FAILED" xml:space="preserve">
-    <value>Генерация отчетов Ошибка не удалось .</value>
   </data>
   <data name="Messages.ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE" xml:space="preserve">
     <value>Размер ошибки больше, чем допустимое отклонение заданной.</value>
@@ -3455,9 +3443,6 @@
   <data name="Wpf.addstandardpart.Sides" xml:space="preserve">
     <value>Количество сторон</value>
   </data>
-  <data name="Wpf.addstandardpart.StandardParts" xml:space="preserve">
-    <value>стандартный контур</value>
-  </data>
   <data name="Wpf.addstandardpart.StandardPartsGallery" xml:space="preserve">
     <value>Библиотека стандартных деталей</value>
   </data>
@@ -3635,9 +3620,6 @@
   <data name="Wpf.frmconsumablecostmanagment.ConsumableCost" xml:space="preserve">
     <value>стоимость резки</value>
   </data>
-  <data name="Wpf.frmconsumablecostmanagment.Consumables" xml:space="preserve">
-    <value>расходные материалы</value>
-  </data>
   <data name="Wpf.frmconsumablecostmanagment.Currency" xml:space="preserve">
     <value>валюта</value>
   </data>
@@ -3681,7 +3663,7 @@
     <value>Русский рубль</value>
   </data>
   <data name="Wpf.frmconsumablecostmanagment.Reset" xml:space="preserve">
-    <value>сброс</value>
+    <value>Восстановить значения</value>
   </data>
   <data name="Wpf.frmconsumablecostmanagment.ShieldCapPrice" xml:space="preserve">
     <value>стоимость колпака</value>
@@ -3705,10 +3687,10 @@
     <value>Отмена</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.CenterPointX" xml:space="preserve">
-    <value>Центр точки по оси X :</value>
+    <value>Координата центра X</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.CenterPointY" xml:space="preserve">
-    <value>Центр точки по оси Y :</value>
+    <value>Координата центра Y</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.ColumnQty" xml:space="preserve">
     <value>Количество оси X:</value>
@@ -3726,7 +3708,7 @@
     <value>Количество объектов:</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.PickCenterPoint" xml:space="preserve">
-    <value>Выбрать точку центра</value>
+    <value>Выбрать центр</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.PolarArray" xml:space="preserve">
     <value>Массив по окружности</value>
@@ -3888,13 +3870,13 @@
     <value>Нижний отступ</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.DialogBoxMessage" xml:space="preserve">
-    <value>Свинец В / вывести длина должна быть не менее пластинчатых маржи и часть расстояния.</value>
+    <value>Длина заходов и выходов должна быть меньше отступов от краёв листа и расстояния между деталями.</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.LeftMargin" xml:space="preserve">
     <value>Левый отступ</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.No" xml:space="preserve">
-    <value>Нет</value>
+    <value>Изменить</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.PartSpacing" xml:space="preserve">
     <value>Расстояние между деталями</value>
@@ -3903,13 +3885,13 @@
     <value>Правый отступ</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.Title" xml:space="preserve">
-    <value>Свинец валидации</value>
+    <value>Проверка заходов и выходов</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.TopMargin" xml:space="preserve">
     <value>Верхний отступ</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.Yes" xml:space="preserve">
-    <value>Да</value>
+    <value>Продолжить</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.Cancel" xml:space="preserve">
     <value>Отмена</value>
@@ -3918,7 +3900,7 @@
     <value>Длина</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.LoopCutSettingDialog" xml:space="preserve">
-    <value>Параметры петли</value>
+    <value>Параметры петли реза</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.Ok" xml:space="preserve">
     <value>хорошо</value>
@@ -3927,7 +3909,7 @@
     <value>Радиус скругления</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.RoundCorner" xml:space="preserve">
-    <value>Петля по радиусу</value>
+    <value>Скруглённый угол</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.RoundCornerCutSettingDialog" xml:space="preserve">
     <value>RoundCorner Cut диалогового окна настройки</value>
@@ -3939,7 +3921,7 @@
     <value>Круглый Выберите стратегию режущий угол</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.TriangluarCorner" xml:space="preserve">
-    <value>Треугольная петля</value>
+    <value>Треугольный угол</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.Cancel" xml:space="preserve">
     <value>Отмена</value>
@@ -4262,18 +4244,6 @@
   <data name="Wpf.frmradiusslotinputdialog.Title" xml:space="preserve">
     <value>Радиус Слот</value>
   </data>
-  <data name="Wpf.frmreporterror.Cancel" xml:space="preserve">
-    <value>Отмена</value>
-  </data>
-  <data name="Wpf.frmreporterror.ErrorDescription" xml:space="preserve">
-    <value>Описание ошибки</value>
-  </data>
-  <data name="Wpf.frmreporterror.Next" xml:space="preserve">
-    <value>Далее</value>
-  </data>
-  <data name="Wpf.frmreporterror.ReportError" xml:space="preserve">
-    <value>Сообщить об ошибке</value>
-  </data>
   <data name="Wpf.frmsortpartsdialog.Apply" xml:space="preserve">
     <value>Подтвердить</value>
   </data>
@@ -4556,6 +4526,108 @@
   <data name="Wpf.frmvectortextdialog.Title" xml:space="preserve">
     <value>Сделать векторного текста</value>
   </data>
+  <data name="Wpf.mainwindow.CamSortShort" xml:space="preserve">
+    <value>Сортировка</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsAngle" xml:space="preserve">
+    <value>Угол (°)</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsAngleError" xml:space="preserve">
+    <value>Введите допустимый угол в градусах.</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsCaption" xml:space="preserve">
+    <value>Инструменты</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsCollapse" xml:space="preserve">
+    <value>Свернуть инструменты</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsCutting" xml:space="preserve">
+    <value>Резка и маркировка</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsDirection" xml:space="preserve">
+    <value>Направление резки</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsEdge" xml:space="preserve">
+    <value>Параметры резки кромки</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsEdit" xml:space="preserve">
+    <value>Редактирование</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsExpand" xml:space="preserve">
+    <value>Развернуть инструменты</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsFile" xml:space="preserve">
+    <value>Файл</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsMore" xml:space="preserve">
+    <value>Действия с файлами</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsNesting" xml:space="preserve">
+    <value>Раскрой</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsTextMark" xml:space="preserve">
+    <value>Маркировка текста</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsTransform" xml:space="preserve">
+    <value>Преобразование и измерение</value>
+  </data>
+  <data name="Wpf.mainwindow.TopAllTools" xml:space="preserve">
+    <value>Все инструменты</value>
+  </data>
+  <data name="Wpf.mainwindow.TopBevel" xml:space="preserve">
+    <value>Снятие фаски</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCommon" xml:space="preserve">
+    <value>Общий рез</value>
+  </data>
+  <data name="Wpf.mainwindow.TopConnect" xml:space="preserve">
+    <value>Соединить детали</value>
+  </data>
+  <data name="Wpf.mainwindow.TopContourCheck" xml:space="preserve">
+    <value>Проверить</value>
+  </data>
+  <data name="Wpf.mainwindow.TopControlGroup" xml:space="preserve">
+    <value>Проверка</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCutDetails" xml:space="preserve">
+    <value>Параметры резки</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCutPathGroup" xml:space="preserve">
+    <value>Траектория инструмента</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCutPathOptions" xml:space="preserve">
+    <value>Порядок и стратегия</value>
+  </data>
+  <data name="Wpf.mainwindow.TopLeads" xml:space="preserve">
+    <value>Подводы и отводы</value>
+  </data>
+  <data name="Wpf.mainwindow.TopLoops" xml:space="preserve">
+    <value>Петли</value>
+  </data>
+  <data name="Wpf.mainwindow.TopManagement" xml:space="preserve">
+    <value>Управление</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMicro" xml:space="preserve">
+    <value>Микроперемычка</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMoreCut" xml:space="preserve">
+    <value>Подробности</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
+    <value>MPG / ESSI</value>
+  </data>
+  <data name="Wpf.mainwindow.TopOtherEdit" xml:space="preserve">
+    <value>Другие операции</value>
+  </data>
+  <data name="Wpf.mainwindow.TopOtherShapes" xml:space="preserve">
+    <value>Другие фигуры</value>
+  </data>
+  <data name="Wpf.mainwindow.TopRemnant" xml:space="preserve">
+    <value>Остаток листа</value>
+  </data>
+  <data name="Wpf.mainwindow.TopStockGroup" xml:space="preserve">
+    <value>Лист и детали</value>
+  </data>
   <data name="Wpf.mainwindow.About" xml:space="preserve">
     <value>О программе</value>
   </data>
@@ -4645,6 +4717,9 @@
   </data>
   <data name="Wpf.mainwindow.CAD" xml:space="preserve">
     <value>CAD</value>
+  </data>
+  <data name="Wpf.mainwindow.CamEmptyParts" xml:space="preserve">
+    <value>В этом задании нет деталей.</value>
   </data>
   <data name="Wpf.mainwindow.CAMShapeTools" xml:space="preserve">
     <value>Форма Инструменты</value>
@@ -5573,9 +5648,6 @@
   <data name="Wpf.mainwindow.Turkey" xml:space="preserve">
     <value>Tükçe</value>
   </data>
-  <data name="Wpf.mainwindow.Tutorial" xml:space="preserve">
-    <value>Обучение</value>
-  </data>
   <data name="Wpf.mainwindow.Undo" xml:space="preserve">
     <value>Отменить</value>
   </data>
@@ -5776,24 +5848,6 @@
   </data>
   <data name="Wpf.mygallery.Select" xml:space="preserve">
     <value>Выберите</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.Help" xml:space="preserve">
-    <value>Помогите</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.New_Features_And_Improvements" xml:space="preserve">
-    <value>Новые функции и улучшения</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.OK" xml:space="preserve">
-    <value>хорошо</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.Tutorial" xml:space="preserve">
-    <value>учебник</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.WelComeTitle" xml:space="preserve">
-    <value>Добро пожаловать в %PRODUCT%</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.WhatsNew" xml:space="preserve">
-    <value>Что нового</value>
   </data>
   <data name="Wpf.openfiledialogwithpreview.Cancel" xml:space="preserve">
     <value>Отмена</value>
@@ -6069,7 +6123,7 @@
     <value>Отмена</value>
   </data>
   <data name="Wpf.toolpathcuttingpathstrategywindow.Title" xml:space="preserve">
-    <value>Toolpath</value>
+    <value>Порядок маркировки и резки</value>
   </data>
   <data name="Wpf.toolpathdialogwindow.Apply" xml:space="preserve">
     <value>Подтвердить</value>
@@ -6477,7 +6531,7 @@
     <value>угол</value>
   </data>
   <data name="Wpf.ucoptiondialog.AngleAlreadyPresent" xml:space="preserve">
-    <value>Этот ангел уже присутствует в списке</value>
+    <value>Этот угол уже есть в списке.</value>
   </data>
   <data name="Wpf.ucoptiondialog.Apply" xml:space="preserve">
     <value>Подтвердить</value>
@@ -6534,7 +6588,7 @@
     <value>CAM Расстояние</value>
   </data>
   <data name="Wpf.ucoptiondialog.CalculationSettings" xml:space="preserve">
-    <value>Расчетные данные</value>
+    <value>Настройки расчёта</value>
   </data>
   <data name="Wpf.ucoptiondialog.Cancel" xml:space="preserve">
     <value>Отмена</value>
@@ -6774,7 +6828,7 @@
     <value>ближайшая точка</value>
   </data>
   <data name="Wpf.ucoptiondialog.NestFileLocation" xml:space="preserve">
-    <value>Nest File Directory</value>
+    <value>Папка файлов раскроя</value>
   </data>
   <data name="Wpf.ucoptiondialog.NewTorchType" xml:space="preserve">
     <value>Новый тип горелки</value>

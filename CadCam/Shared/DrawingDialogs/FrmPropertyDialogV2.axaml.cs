@@ -4,7 +4,6 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -167,28 +166,17 @@ public partial class FrmPropertyDialogV2 : Window
 			populating = false;
 		}
 		cmbSelectedObjects_SelectionChanged(cmbSelectedObjects, null);
-		if (Owner is Window owner)
-		{
-			var scale = owner.RenderScaling;
-			Position = new PixelPoint(
-				owner.Position.X + (int)((owner.Bounds.Width - Bounds.Width) * scale / 2),
-				owner.Position.Y + (int)(200 * scale));
-			WindowStartupLocation = WindowStartupLocation.Manual;
-		}
 	}
 
 	private void Window_KeyDown(object sender, KeyEventArgs e)
 	{
 		if (e.Key == Key.Escape)
+		{
+			e.Handled = true;
 			method_4();
+		}
 	}
 
-	private void FrmPropertyDialogV2_OnMouseLeftButtonDown(object sender, PointerPressedEventArgs e)
-	{
-		if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed && e.Source is Visual visual &&
-			!visual.GetSelfAndVisualAncestors().Any(control => control is ComboBox or TextBox or Button))
-			BeginMoveDrag(e);
-	}
 	private void BtnReset_Click(object sender, RoutedEventArgs e)
 	{
 		if (cmbSelectedObjects.SelectedItem == null)

@@ -3,32 +3,50 @@
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
              xmlns:cad="using:SteelsCAM.CadCam" xmlns:icons="using:SteelsCAM.Appearance"
-             x:DataType="cad:StockUsedSheetInfo" x:Name="frmMain" Loaded="frmMain_Loaded" UseLayoutRounding="True">
+             x:DataType="cad:StockUsedSheetInfo" x:Name="frmMain" Loaded="frmMain_Loaded" SizeChanged="EditorSizeChanged"
+             UseLayoutRounding="True">
   <UserControl.Styles>
     <Style Selector="Button.remnant-transform">
       <Setter Property="Width" Value="40" />
       <Setter Property="Height" Value="40" />
       <Setter Property="Margin" Value="0,0,3,0" />
     </Style>
+    <Style Selector="Grid#editorActions > WrapPanel#saveActions">
+      <Setter Property="Grid.Column" Value="1" />
+    </Style>
+    <Style Selector="Grid#editorActions.compact">
+      <Setter Property="RowSpacing" Value="4" />
+    </Style>
+    <Style Selector="Grid#editorActions.compact > WrapPanel#transformActions">
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+    <Style Selector="Grid#editorActions.compact > WrapPanel#saveActions">
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
   </UserControl.Styles>
-  <DockPanel LastChildFill="True">
-    <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource ThemeBorder}" Background="{DynamicResource ThemeSurface}"
+  <Grid RowDefinitions="Auto,*">
+    <Border BorderBrush="{DynamicResource ThemeBorder}" Background="{DynamicResource ThemeSurface}"
             BorderThickness="1" CornerRadius="5" Padding="5">
-      <Grid HorizontalAlignment="Center" RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,200">
-        <Label Content="{DynamicResource SheetCode}" Target="{Binding #txtSheetCode}" VerticalAlignment="Center" />
-        <Label Grid.Row="1" Content="{DynamicResource UserData}" Target="{Binding #txtUserData}" VerticalAlignment="Center" />
-        <TextBox Name="txtSheetCode" Grid.Column="1" Height="25" VerticalContentAlignment="Center" Classes="application-dialog"
+      <Grid MaxWidth="360" RowDefinitions="Auto,Auto" ColumnDefinitions="2*,3*">
+        <Label Target="{Binding #txtSheetCode}" VerticalAlignment="Center" HorizontalContentAlignment="Stretch">
+          <TextBlock Text="{DynamicResource SheetCode}" TextWrapping="Wrap" />
+        </Label>
+        <Label Grid.Row="1" Target="{Binding #txtUserData}" VerticalAlignment="Center" HorizontalContentAlignment="Stretch">
+          <TextBlock Text="{DynamicResource UserData}" TextWrapping="Wrap" />
+        </Label>
+        <TextBox Name="txtSheetCode" Grid.Column="1" MinHeight="32" VerticalContentAlignment="Center" Classes="application-dialog"
                  Text="{Binding Code, Mode=TwoWay}" TextChanged="txtSheetCode_TextChanged" />
-        <TextBox Name="txtUserData" Grid.Row="1" Grid.Column="1" Margin="0,3" Height="25" VerticalContentAlignment="Center"
+        <TextBox Name="txtUserData" Grid.Row="1" Grid.Column="1" Margin="0,3" MinHeight="32" VerticalContentAlignment="Center"
                  Classes="application-dialog" Text="{Binding UserData, Mode=TwoWay}" />
       </Grid>
     </Border>
-    <Grid Margin="5" Background="{DynamicResource ThemeCanvas}">
+    <Grid Grid.Row="1" Margin="5" RowDefinitions="*,Auto" Background="{DynamicResource ThemeCanvas}">
       <local:UcStockSheetImage x:Name="imgPrev" ShowSheetSize="True" SetSheetPosition="True"
-                               HorizontalAlignment="Center" VerticalAlignment="Center" Height="375" Width="600"
-                               Background="Transparent" />
-      <DockPanel Margin="3,0,0,3" VerticalAlignment="Bottom" LastChildFill="False">
-        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                               MaxHeight="375" MaxWidth="600" FlowDirection="LeftToRight" Background="Transparent" />
+      <Grid Grid.Row="1" Name="editorActions" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" Margin="3">
+        <WrapPanel Name="transformActions" Orientation="Horizontal">
           <Button Name="btnMirrorH" Classes="application-dialog remnant-transform" Click="btnMirrorH_Click"
                   ToolTip.Tip="{DynamicResource HorizontalMirror}" AutomationProperties.Name="{DynamicResource HorizontalMirror}">
             <icons:AvaloniaCommandIcon IconName="mirror-h" Width="24" Height="24" Foreground="{DynamicResource ThemeText}" />
@@ -45,14 +63,15 @@
                   ToolTip.Tip="{DynamicResource RotateCounterClockWise}" AutomationProperties.Name="{DynamicResource RotateCounterClockWise}">
             <icons:AvaloniaCommandIcon IconName="rotate-anticlockwise" Width="24" Height="24" Foreground="{DynamicResource ThemeText}" />
           </Button>
-        </StackPanel>
-        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom" Spacing="3">
-          <Button Name="btnOK" Classes="application-dialog" MinWidth="75" IsDefault="True" IsEnabled="False"
+        </WrapPanel>
+        <WrapPanel Name="saveActions" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+          <Button Name="btnOK" Classes="application-dialog" Margin="3,0,0,0" MinWidth="75" MinHeight="40"
+                  IsDefault="True" IsEnabled="False"
                   Content="{DynamicResource Save}" Click="btnOK_Click" />
-          <Button Name="btnCancel" Classes="application-dialog" MinWidth="75"
+          <Button Name="btnCancel" Classes="application-dialog" Margin="3,0,0,0" MinWidth="75" MinHeight="40"
                   Content="{DynamicResource Cancel}" Click="btnCancel_Click" />
-        </StackPanel>
-      </DockPanel>
+        </WrapPanel>
+      </Grid>
     </Grid>
-  </DockPanel>
+  </Grid>
 </UserControl>

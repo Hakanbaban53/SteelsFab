@@ -317,12 +317,6 @@ public class MessageContainer
 
 	public static string ERROR_IN_SHAPE => ResourceManager.GetString("ERROR_IN_SHAPE", cultureInfo_0);
 
-	public static string ERROR_REPORT => ResourceManager.GetString("ERROR_REPORT", cultureInfo_0);
-
-	public static string ERROR_REPORT_GENERATED => ResourceManager.GetString("ERROR_REPORT_GENERATED", cultureInfo_0);
-
-	public static string ERROR_REPORT_GENERATION_FAILED => ResourceManager.GetString("ERROR_REPORT_GENERATION_FAILED", cultureInfo_0);
-
 	public static string ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE => ResourceManager.GetString("ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE", cultureInfo_0);
 
 	public static string ERRORS_ARE_HILIGHTED_PLEASE_CORRECT_ERRORS => ResourceManager.GetString("ERRORS_ARE_HILIGHTED_PLEASE_CORRECT_ERRORS", cultureInfo_0);

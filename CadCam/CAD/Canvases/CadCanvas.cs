@@ -109,6 +109,9 @@ public class CadCanvas : CommonCanvas
 
 	protected override void SetPreviousCommand(SteelsCAM.CadCam.Command.ICommand newCurrentCommand)
 	{
+		if (CurrentCommand is DimensionBaseCommand dimension && dimension != newCurrentCommand)
+			dimension.CloseHiddenPropertyDialog();
+
 		if (CurrentCommand is DrawCommand)
 		{
 			if (newCurrentCommand is DrawCommand)

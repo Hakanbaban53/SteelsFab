@@ -3,7 +3,7 @@
              xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
              xmlns:icons="using:SteelsCAM.Appearance"
              x:Class="SteelsCAM.CadCam.DrawingDialogs.UcDesktopFolderBrowser"
-             Loaded="UserControlBase_Loaded"
+             Loaded="UserControlBase_Loaded" SizeChanged="BrowserSizeChanged"
              Foreground="{DynamicResource ThemeText}">
   <ThemeVariantScope Name="themeScope">
     <Border BorderThickness="1" CornerRadius="5" BorderBrush="{DynamicResource ThemeBorder}"
@@ -19,7 +19,7 @@
           <DockPanel LastChildFill="True">
             <icons:AvaloniaCommandIcon Name="imgSelectedFile" IconName="folder" Margin="8,0,4,0" Width="16" Height="16" Foreground="{DynamicResource ThemeMuted}" />
             <AutoCompleteBox Name="txtPathInfo" FilterMode="None" IsTextCompletionEnabled="False"
-                AutomationProperties.Name="{DynamicResource FolderLocation}" MinHeight="30" BorderThickness="0"
+                AutomationProperties.Name="{DynamicResource FolderLocation}" MinHeight="30" BorderThickness="0" FlowDirection="LeftToRight"
                 Populating="FolderPath_Populating" KeyUp="txtPathInfo_KeyUp"
                 Background="{DynamicResource ThemeInput}" Foreground="{DynamicResource ThemeText}" />
           </DockPanel>
@@ -39,7 +39,7 @@
             </StackPanel>
           </Button>
         </StackPanel>
-        <Grid Name="gridContainer" Grid.Row="2">
+        <Grid Name="gridContainer" Grid.Row="2" RowDefinitions="*,0">
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="0.9*" />
             <ColumnDefinition Width="1.1*" />
@@ -67,11 +67,14 @@
               <TextBlock DockPanel.Dock="Top" Margin="10,7" FontWeight="SemiBold" Text="{DynamicResource PreviewHeading}" />
               <Grid Margin="8,0,8,8" ClipToBounds="True">
                 <DockPanel Name="previewContent">
-                  <Button Name="btnEnlarge" Classes="application-dialog" MinWidth="135" DockPanel.Dock="Bottom"
-                          Content="{DynamicResource ZoomIn}" Click="btnEnlarge_Click" />
+                  <Button Name="btnEnlarge" Classes="application-dialog" DockPanel.Dock="Bottom"
+                          AutomationProperties.Name="{Binding #previewDetailLabel.Text}" Click="btnEnlarge_Click">
+                    <TextBlock Name="previewDetailLabel" Text="{DynamicResource ZoomIn}" TextWrapping="Wrap" />
+                  </Button>
                   <Grid Name="previewViewport" Background="{DynamicResource ThemeCanvas}" SizeChanged="PreviewSizeChanged">
-                    <Image Name="imgPreview" Stretch="Uniform" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                    <Image Name="imgPreview" Stretch="Uniform" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" FlowDirection="LeftToRight" />
                     <TextBlock Name="tbNoDataMessage" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               TextAlignment="Center" TextWrapping="Wrap"
                                Foreground="{DynamicResource ThemeDanger}" FontSize="15" Text="{DynamicResource NoDataFound}" />
                   </Grid>
                 </DockPanel>

@@ -164,6 +164,9 @@ public partial class UcLeadSettings : UserControl
 
 	internal void RefreshLanguage() => DialogHelper.ApplyLocalizedResources(this, "ucoptiondialog");
 
+	private void LeadSettingsSizeChanged(object sender, SizeChangedEventArgs e) =>
+		Classes.Set("narrow", e.NewSize.Width < 600);
+
 	private void btnRestoreFormulaValues_Click(object sender, RoutedEventArgs e)
 	{
 		if (RestoreWorkspaceFormulas != null)

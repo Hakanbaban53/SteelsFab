@@ -50,9 +50,11 @@ public partial class CamWorkspacePanel : UserControl
 		IsExpanded = true;
 	}
 
-	internal void SetCompact(bool compact)
+	internal void SetLayout(bool compact, bool narrow, double bodyMaxHeight)
 	{
 		Classes.Set("compact", compact);
+		Classes.Set("narrow", narrow);
+		CamPanelBody.MaxHeight = bodyMaxHeight;
 	}
 
 	internal void SetPartsEmpty(bool empty)

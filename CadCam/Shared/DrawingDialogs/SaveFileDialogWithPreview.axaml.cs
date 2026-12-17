@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Canvases;
@@ -60,6 +62,7 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 	public SaveFileDialogWithPreview(CommonEnums.eApplicationMode eApplicationMode_1, params CommonEnums.FileExtension[] fileExtension_1)
 	{
 		InitializeComponent();
+		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 		DialogHelper.ApplyDialogResources(this, "savefiledialogwithpreview");
 		Resources["NoDataFound"] = LocalizedText.Get("Wpf.ucdesktopfolderbrowser.NoDataFound");
 		txtFileName.TextChanged += (_, _) => UpdateSaveAvailability();
@@ -104,8 +107,8 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 		previewSheet = sheet;
 		previewConfiguration = settings;
 		previewRotated = rotated;
-		previewLayout.ColumnDefinitions[1].Width = new GridLength(0.55, GridUnitType.Star);
 		outputPreviewPanel.IsVisible = true;
+		UpdateLayout(ClientSize.Width);
 		outputPreviewSize.Text = sheetSize;
 		outputPreviewSize.IsVisible = !string.IsNullOrEmpty(sheetSize);
 	}
@@ -169,6 +172,29 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 	{
 		txtFileName.Focus();
 		txtFileName.SelectAll();
+	}
+
+	private void SaveDialog_SizeChanged(object sender, SizeChangedEventArgs e)
+	{
+		if (e.WidthChanged)
+			UpdateLayout(e.NewSize.Width);
+	}
+
+	private void UpdateLayout(double width)
+	{
+		bool compact = width < 660;
+		bool hasPreview = outputPreviewPanel.IsVisible;
+		var previewSize = new GridLength(0.55, GridUnitType.Star);
+		previewLayout.ColumnDefinitions[1].Width = hasPreview && !compact ? previewSize : new GridLength(0);
+		previewLayout.RowDefinitions[1].Height = hasPreview && compact ? previewSize : new GridLength(0);
+		Grid.SetColumn(outputPreviewPanel, compact ? 0 : 1);
+		Grid.SetRow(outputPreviewPanel, compact ? 1 : 0);
+		outputPreviewPanel.Margin = compact ? new Thickness(0, 8, 0, 0) : new Thickness(10, 0, 0, 0);
+
+		Grid.SetColumn(saveActions, compact ? 0 : 2);
+		Grid.SetColumnSpan(saveActions, compact ? 2 : 1);
+		Grid.SetRow(saveActions, compact ? 2 : 1);
+		saveActions.Margin = compact ? new Thickness(0, 8, 0, 0) : new Thickness(16, 8, 0, 0);
 	}
 
 	private void OutputPreview_SizeChanged(object sender, SizeChangedEventArgs e) => RenderOutputPreview();

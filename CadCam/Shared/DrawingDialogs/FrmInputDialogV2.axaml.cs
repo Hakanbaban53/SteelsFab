@@ -9,6 +9,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using SteelsCAM.CadCam.Controls.NumericTextBox;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
 
@@ -23,25 +24,22 @@ public partial class FrmInputDialogV2 : Window
 	public object SelectedObject { get; }
 	internal bool Accepted { get; private set; }
 
-	public FrmInputDialogV2() => InitializeComponent();
+	public FrmInputDialogV2()
+	{
+		InitializeComponent();
+		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+	}
 
-	public FrmInputDialogV2(object inputParameter, bool showMouseInput, bool showSheetHeading) : this()
+	public FrmInputDialogV2(object inputParameter, bool showMouseInput, bool inlineActions) : this()
 	{
 		SelectedObject = inputParameter;
 		DataContext = inputParameter;
 		epdMouseInput.IsVisible = showMouseInput;
-		if (showSheetHeading)
-		{
-			sheetHeading.IsVisible = true;
-			MinWidth = Width;
-			SizeToContent = SizeToContent.WidthAndHeight;
-		}
 		if (inputParameter != null)
-			InitializeInputParameters(inputParameter, showSheetHeading);
-		pnlRight.IsVisible = pnlRight.Children.Count != 0;
+			InitializeInputParameters(inputParameter, inlineActions);
 	}
 
-	private void InitializeInputParameters(object inputParameter, bool showSheetHeading)
+	private void InitializeInputParameters(object inputParameter, bool inlineActions)
 	{
 		var type = inputParameter.GetType();
 		var members = type.GetProperties().Cast<MemberInfo>()
@@ -50,9 +48,9 @@ public partial class FrmInputDialogV2 : Window
 		foreach (var category in members.GroupBy(FrmInputDialogV2Helper.GetMemberCategory))
 		{
 			var membersInGroup = category.ToArray();
-			if (showSheetHeading && membersInGroup is [MethodInfo action])
+			if (inlineActions && membersInGroup is [MethodInfo action])
 			{
-				pnlRight.Children.Add(CreateActionButton(action));
+				pnlMain.Children.Add(CreateActionButton(action));
 				continue;
 			}
 
@@ -95,7 +93,8 @@ public partial class FrmInputDialogV2 : Window
 				TextBoxType = property.PropertyType == typeof(int) ? NumericTextBoxType.Int : NumericTextBoxType.Double,
 				// These dialogs use the unlocked numeric input, without a separate lock indicator.
 				InnerRightContent = null,
-				TextAlignment = Avalonia.Media.TextAlignment.Right,
+				FlowDirection = FlowDirection.LeftToRight,
+				TextAlignment = TextAlignment.Right,
 				IsInputPositiveOnly = property.GetCustomAttribute<IsUnsignedDoubleAttribute>()?.IsUnsignedDouble == true,
 				IsInputNonZeroPositiveOnly = property.IsDefined(typeof(NonZeroPositiveDoubleIndicatorAttribute))
 			}

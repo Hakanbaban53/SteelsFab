@@ -14,6 +14,16 @@ public partial class OuterCuttingStrategySettings : UserControl
 	public OuterCuttingStrategySettings()
 	{
 		InitializeComponent();
+		SizeChanged += (_, e) =>
+		{
+			if (!e.WidthChanged)
+				return;
+
+			bool compact = e.NewSize.Width < 560;
+			Grid.SetRow(pnlCommonCutStrategy, compact ? 5 : 1);
+			Grid.SetRowSpan(pnlCommonCutStrategy, compact ? 1 : 3);
+			Grid.SetColumnSpan(pnlCommonCutStrategy, compact ? 4 : 1);
+		};
 		strategies = [rbtnOuterStrategy1, rbtnOuterStrategy2, rbtnOuterStrategy3, rbtnOuterStrategy4];
 		directions = [rbOuterXPlusYPlus, rbOuterXPlusYMinus, rbOuterXMinusYPlus, rbOuterXMinusYMinus];
 		Loaded += (_, _) => RefreshPreview();

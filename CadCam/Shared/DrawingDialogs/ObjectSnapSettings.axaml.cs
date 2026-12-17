@@ -7,6 +7,9 @@ public partial class ObjectSnapSettings : UserControl
 {
 	public ObjectSnapSettings() => InitializeComponent();
 
+	private void SnapSettingsSizeChanged(object sender, SizeChangedEventArgs e) =>
+		Classes.Set("narrow", e.NewSize.Width < 540);
+
 	internal Color CanvasBackground
 	{
 		set

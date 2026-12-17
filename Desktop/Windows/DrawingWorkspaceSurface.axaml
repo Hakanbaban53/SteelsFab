@@ -1,8 +1,9 @@
 <UserControl x:Class="SteelsCAM.Desktop.DrawingWorkspaceSurface"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:SteelsCAM.Desktop"
              UseLayoutRounding="True">
-  <Grid>
+  <Grid RowDefinitions="*,Auto">
     <Grid Name="CadDockPanel" RowDefinitions="*,Auto" ColumnDefinitions="Auto,*">
       <ContentControl Name="CadSurface" Grid.Column="1"
                       HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
@@ -11,11 +12,14 @@
       <ContentControl Name="VerticalRuler" Grid.RowSpan="2"
                       VerticalContentAlignment="Stretch" ClipToBounds="True" />
     </Grid>
-    <DockPanel Name="CamDockPanel" IsVisible="False">
-      <ContentControl Name="CamTools" DockPanel.Dock="Bottom"
-                      HorizontalContentAlignment="Stretch" />
-      <ContentControl Name="CamSurface"
-                      HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
-    </DockPanel>
+    <ContentControl Name="CamSurface" IsVisible="False"
+                    HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+    <Border Grid.Row="1" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}"
+            BorderThickness="0,1,0,0">
+      <Grid RowDefinitions="Auto,Auto">
+        <ContentControl Name="CamTools" IsVisible="False" HorizontalContentAlignment="Stretch" />
+        <local:DrawingStatusBar Name="StatusBar" Grid.Row="1" />
+      </Grid>
+    </Border>
   </Grid>
 </UserControl>

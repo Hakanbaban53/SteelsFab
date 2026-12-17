@@ -4,9 +4,9 @@
         xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
         x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmBevelInputDialogWithPriview"
         x:Name="BevelInputDialogWithPreview" KeyDown="Window_KeyDown"
-        Opened="WindowBase_Loaded" Closing="BevelInputDialog_Closing"
-        Title="{DynamicResource Title}" Width="1024" Height="720" MinWidth="620" MinHeight="420"
-        ShowInTaskbar="False" CanMinimize="False" WindowState="Maximized" WindowStartupLocation="CenterScreen"
+        Opened="WindowBase_Loaded" Closing="BevelInputDialog_Closing" SizeChanged="BevelWindow_SizeChanged"
+        Title="{DynamicResource Title}" Width="1024" Height="720" MinWidth="320" MinHeight="230"
+        ShowInTaskbar="False" CanMinimize="False" WindowState="Maximized" WindowStartupLocation="CenterOwner"
         Icon="avares://SteelsCAM.CadCam/Assets/app.ico"
         Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
   <Window.Resources>
@@ -34,40 +34,55 @@
       <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
       <Setter Property="BorderThickness" Value="1" />
     </Style>
+    <Style Selector="Border.bevel-field > TextBlock">
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
     <Style Selector="TextBox.bevel-number">
-      <Setter Property="MinHeight" Value="23" />
+      <Setter Property="MinHeight" Value="32" />
+      <Setter Property="FlowDirection" Value="LeftToRight" />
       <Setter Property="Padding" Value="5,2" />
     </Style>
   </Window.Styles>
-    <DockPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-      <Grid DockPanel.Dock="Left">
+    <DockPanel KeyboardNavigation.TabNavigation="Cycle">
+      <Border DockPanel.Dock="Bottom" Classes="notice-footer">
+        <WrapPanel HorizontalAlignment="Right">
+          <Button Name="btnPreview" Classes="application-dialog" IsVisible="False" MinWidth="80" MinHeight="34"
+                  Content="{DynamicResource Preview}" Margin="4" Click="btnPreview_Click" />
+          <Button Name="btnApply" Classes="application-dialog" MinWidth="80" MinHeight="34"
+                  Content="{DynamicResource Apply}" Margin="4" Click="btnApply_Click" />
+          <Button Name="btnCancel" Classes="application-dialog" MinWidth="80" MinHeight="34"
+                  Content="{DynamicResource Cancel}" Margin="4" Click="btnCancel_Click" />
+        </WrapPanel>
+      </Border>
+      <Grid Name="bevelLayout" RowDefinitions="*,0">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="*" />
           <ColumnDefinition Width="300" />
         </Grid.ColumnDefinitions>
         <HeaderedContentControl Classes="bevel-group" Name="pnlPart" Grid.Column="0" Margin="5" Header="{DynamicResource Preview}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-          <scene3D:SceneSurface x:Name="viewPort" Background="{DynamicResource ThemeSurface}"
+          <scene3D:SceneSurface x:Name="viewPort" FlowDirection="LeftToRight" Background="{DynamicResource ThemeSurface}"
                                 AutomationProperties.AutomationId="viewPort" />
         </HeaderedContentControl>
-        <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Disabled">
+        <ScrollViewer Name="bevelForm" Grid.Column="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
           <DockPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
             <Grid DockPanel.Dock="Top" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
               <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
               </Grid.RowDefinitions>
               <HeaderedContentControl Classes="bevel-group" Grid.Row="0" Grid.Column="0" Header="{DynamicResource Dimensions}" Margin="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-                <StackPanel Orientation="Vertical">
-                  <Canvas Name="sheetSizeCanvas" Width="280" Height="220" HorizontalAlignment="Center" VerticalAlignment="Top">
+                <Grid RowDefinitions="Auto,Auto,Auto">
+                  <Viewbox Name="dimensionDrawing" MaxHeight="220" StretchDirection="DownOnly" FlowDirection="LeftToRight">
+                    <Canvas Name="sheetSizeCanvas" Width="280" Height="220" HorizontalAlignment="Center" VerticalAlignment="Top">
                     <Image Width="280" Height="220" Source="avares://SteelsCAM.CadCam/Assets/bevel-preview.png" Stretch="Uniform" />
                   <TextBlock Name="imgTopAngle" Canvas.Right="30" Canvas.Top="7" Text="{DynamicResource Top_Bevel_Angle}" Foreground="Black" />
                   <TextBlock Name="imgTopHeight" Canvas.Left="82" Canvas.Top="53" Text="{DynamicResource Top_Bevel_Height}" Foreground="Black" />
                   <TextBlock Name="imgSideHeight" Canvas.Left="82" Canvas.Top="102" Text="{DynamicResource Side_Height}" Foreground="Black" />
                   <TextBlock Name="imgBottomHeight" Canvas.Left="75" Canvas.Top="148" Text="{DynamicResource Bottom_Bevel_Height}" Foreground="Black" />
                   <TextBlock Name="imgBottomAngle" Canvas.Right="30" Canvas.Bottom="12" Text="{DynamicResource Bottom_Bevel_Angle}" Foreground="Black" />
-                  </Canvas>
-                  <Grid Name="propertyGrid" Margin="0 5 0 0" HorizontalAlignment="Stretch">
+                    </Canvas>
+                  </Viewbox>
+                  <Grid Name="propertyGrid" Grid.Row="1" Margin="0 5 0 0" HorizontalAlignment="Stretch">
                     <Grid.ColumnDefinitions>
                       <ColumnDefinition Width="*" />
                       <ColumnDefinition Width="*" />
@@ -128,28 +143,23 @@
                       <ProgressBar IsIndeterminate="True" MinHeight="15" Margin="3 3 5 0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
                     </StackPanel>
                   </Grid>
-                  <Border IsVisible="False" DockPanel.Dock="Bottom" BorderThickness="0 1 0 1" Background="{StaticResource BackgroundBrushBrush}">
+                  <Border IsVisible="False" Grid.Row="2" BorderThickness="0 1 0 1" Background="{StaticResource BackgroundBrushBrush}">
                     <StackPanel Orientation="Vertical" Margin="5">
                       <TextBlock Name="tbPropertyName" FontWeight="Bold" />
                       <TextBlock Name="tbPropertyDesc" Margin="0 3 0 0" TextWrapping="Wrap" />
                     </StackPanel>
                   </Border>
-                </StackPanel>
+                </Grid>
               </HeaderedContentControl>
               <HeaderedContentControl Classes="bevel-group" Grid.Row="1" Grid.Column="0" Header="{DynamicResource BevelCuttingSequence}" Margin="5 0 5 5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
                 <local:UcBevelCuttingSequence x:Name="ucBevelCuttingSequence" SaveCuttingSequenceOnSelectionChanged="True" />
               </HeaderedContentControl>
-              <UniformGrid Grid.Row="2" Grid.Column="0" Columns="2" Rows="1" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Button Name="btnPreview" Classes="application-dialog" IsVisible="False" HorizontalAlignment="Stretch" MinWidth="80" Height="25" Content="{DynamicResource Preview}" Margin="5 2 2 2" Click="btnPreview_Click" />
-                <Button Name="btnApply" Classes="application-dialog" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" MinWidth="80" Height="25" Content="{DynamicResource Apply}" Margin="2" Click="btnApply_Click" />
-                <Button Name="btnCancel" Classes="application-dialog" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" MinWidth="80" Height="25" Content="{DynamicResource Cancel}" Margin="2 2 5 2" Click="btnCancel_Click" />
-              </UniformGrid>
             </Grid>
             <HeaderedContentControl Classes="bevel-group" DockPanel.Dock="Bottom" Header="{DynamicResource SheetDetails}" Margin="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
               <Grid VerticalAlignment="Center">
                 <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="Auto" />
-                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
                   <RowDefinition Height="Auto" />
@@ -157,18 +167,18 @@
                   <RowDefinition Height="Auto" />
                   <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <TextBlock VerticalAlignment="Top" Foreground="{DynamicResource ThemeAccent}" Grid.Row="0" Grid.Column="0">
+                <TextBlock TextWrapping="Wrap" VerticalAlignment="Top" Foreground="{DynamicResource ThemeAccent}" Grid.Row="0" Grid.Column="0">
                   <Run Text="{DynamicResource SHEET_THICKNESS}" /> <Run Text=" : " /></TextBlock>
-                <TextBlock Name="txtSheetThicness" Foreground="{DynamicResource ThemeAccent}" Grid.Row="0" Grid.Column="1" VerticalAlignment="Top" />
-                <TextBlock Foreground="{DynamicResource ThemeAccent}" Margin="0 5 0 0" VerticalAlignment="Top" Grid.Row="1" Grid.Column="0">
+                <TextBlock Name="txtSheetThicness" TextWrapping="Wrap" FlowDirection="LeftToRight" Foreground="{DynamicResource ThemeAccent}" Grid.Row="0" Grid.Column="1" VerticalAlignment="Top" />
+                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource ThemeAccent}" Margin="0 5 0 0" VerticalAlignment="Top" Grid.Row="1" Grid.Column="0">
                   <Run Text="{DynamicResource SHEET_SIZE}" /> <Run Text=" : " /></TextBlock>
-                <TextBlock Name="txtSheetSize" Foreground="{DynamicResource ThemeAccent}" Margin="0 5 0 0" Grid.Row="1" Grid.Column="1" VerticalAlignment="Top" />
-                <TextBlock Foreground="{DynamicResource ThemeAccent}" Margin="0 5 0 0" VerticalAlignment="Top" Grid.Row="2" Grid.Column="0">
+                <TextBlock Name="txtSheetSize" TextWrapping="Wrap" FlowDirection="LeftToRight" Foreground="{DynamicResource ThemeAccent}" Margin="0 5 0 0" Grid.Row="1" Grid.Column="1" VerticalAlignment="Top" />
+                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource ThemeAccent}" Margin="0 5 0 0" VerticalAlignment="Top" Grid.Row="2" Grid.Column="0">
                   <Run Text="{DynamicResource MATERIAL_TYPE}" /> <Run Text=" : " /></TextBlock>
-                <TextBlock Name="txtMetarialType" Foreground="{DynamicResource ThemeAccent}" Margin="0 5 0 0" Grid.Row="2" Grid.Column="1" VerticalAlignment="Top" />
-                <TextBlock Foreground="{DynamicResource ThemeAccent}" Margin="0 5 0 0" VerticalAlignment="Top" Grid.Row="3" Grid.Column="0">
+                <TextBlock Name="txtMetarialType" TextWrapping="Wrap" FlowDirection="LeftToRight" Foreground="{DynamicResource ThemeAccent}" Margin="0 5 0 0" Grid.Row="2" Grid.Column="1" VerticalAlignment="Top" />
+                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource ThemeAccent}" Margin="0 5 0 0" VerticalAlignment="Top" Grid.Row="3" Grid.Column="0">
                   <Run Text="{DynamicResource AMPERAGE}" /> <Run Text=" : " /></TextBlock>
-                <TextBlock Name="txtAmperage" Foreground="{DynamicResource ThemeAccent}" Margin="0 5 0 0" VerticalAlignment="Top" Grid.Row="3" Grid.Column="1" />
+                <TextBlock Name="txtAmperage" TextWrapping="Wrap" FlowDirection="LeftToRight" Foreground="{DynamicResource ThemeAccent}" Margin="0 5 0 0" VerticalAlignment="Top" Grid.Row="3" Grid.Column="1" />
               </Grid>
             </HeaderedContentControl>
           </DockPanel>

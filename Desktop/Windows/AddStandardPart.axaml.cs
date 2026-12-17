@@ -126,6 +126,21 @@ public partial class AddStandardPart : Window
 		RefreshPreview();
 	}
 
+	private void StandardPartSizeChanged(object sender, SizeChangedEventArgs e)
+	{
+		bool compact = e.NewSize.Width < 650;
+		Classes.Set("compact", compact);
+		PartLayout.ColumnDefinitions[1].Width = new GridLength(compact ? 0 : 16);
+		PartLayout.ColumnDefinitions[2].Width = new GridLength(compact ? 0 : 292);
+		PartLayout.RowDefinitions[0].Height = compact
+			? new GridLength(Math.Clamp(e.NewSize.Height * 0.28, 92, 190))
+			: GridLength.Star;
+		PartLayout.RowDefinitions[1].Height = compact ? GridLength.Star : new GridLength(0);
+		Grid.SetRow(DimensionsCard, compact ? 1 : 0);
+		Grid.SetColumn(DimensionsCard, compact ? 0 : 2);
+		DimensionsCard.Margin = compact ? new Thickness(0, 8, 0, 0) : default;
+	}
+
 	private void PreviewViewport_SizeChanged(object sender, SizeChangedEventArgs e) => RefreshPreview();
 
 	private void RefreshPreview()

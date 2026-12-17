@@ -26,7 +26,6 @@ public static class ApplicationPaths
     public static string StandardPartsDirectory => Path.Combine(InstallationDirectory, "StandardParts");
     public static string StandardPartImagesDirectory => Path.Combine(StandardPartsDirectory, "ImageStandardPart");
     public static string ReportLogo => Path.Combine(InstallationDirectory, "Images", "logo-128.png");
-    public static string HelpFile(bool turkish) => Path.Combine(InstallationDirectory, "Help", turkish ? "Guide.tr-TR.html" : "Guide.html");
     public static string WindowsInstallerExecutable => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "msiexec.exe");
     public static string LegacyUninstallGalleryDirectory => Path.GetFullPath(GalleryName);
     public static string SystemTemporaryDirectory => Path.GetTempPath();

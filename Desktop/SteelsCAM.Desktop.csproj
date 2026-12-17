@@ -24,7 +24,6 @@
   </PropertyGroup>
   <ItemGroup>
     <RuntimeAsset Include="$(MSBuildThisFileDirectory)..\Assets\Icons\Product\logo-128.png" Dest="Images\" />
-    <RuntimeAsset Include="$(RuntimeAssetsDir)Help\**" Dest="Help\" />
     <RuntimeAsset Include="$(RuntimeAssetsDir)StandardParts\**" Dest="StandardParts\" />
     <ProjectReference Include="..\Simulator\SteelsCAM.Simulator.csproj" ReferenceOutputAssembly="false" Private="false" OutputItemType="SimulatorExe" />
   </ItemGroup>

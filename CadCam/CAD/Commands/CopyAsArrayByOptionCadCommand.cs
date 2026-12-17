@@ -98,7 +98,7 @@ public class CopyAsArrayByOptionCadCommand : BaseCommand
 	{
 		CaptureSnapPoint = false;
 		frmCopyAsArrayDialog_0 = new FrmCopyAsArrayDialog(copyAsArrayByOptionCadInputParam_0);
-		DialogHelper.ShowAvaloniaDialog(null, frmCopyAsArrayDialog_0);
+		DialogHelper.ShowAvaloniaDialog(CurrentCanvas.GetOwnerWindow(), frmCopyAsArrayDialog_0);
 		if (frmCopyAsArrayDialog_0.IsOkClicked && copyAsArrayByOptionCadInputParam_0 != null)
 		{
 			if (copyAsArrayByOptionCadInputParam_0.IsPcikCenterPoint)

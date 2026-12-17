@@ -493,9 +493,6 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
   <data name="LegacyMessages.ZoomStarted" xml:space="preserve">
     <value>Zoom In/Out: Hold Ctrl key to Zoom In, Hold Shift key to Zoom out, Esc to Cancel operation </value>
   </data>
-  <data name="MainWindow.TutorialsUnavailable" xml:space="preserve">
-    <value>Tutorials are currently unavailable.</value>
-  </data>
   <data name="Messages.ACCESS_DENIED" xml:space="preserve">
     <value>Access Denied</value>
   </data>
@@ -881,15 +878,6 @@ Are you sure that you want to continue?</value>
   </data>
   <data name="Messages.ERROR_IN_SHAPE" xml:space="preserve">
     <value>Error in Shape</value>
-  </data>
-  <data name="Messages.ERROR_REPORT" xml:space="preserve">
-    <value>Error Report</value>
-  </data>
-  <data name="Messages.ERROR_REPORT_GENERATED" xml:space="preserve">
-    <value>Error report generated.</value>
-  </data>
-  <data name="Messages.ERROR_REPORT_GENERATION_FAILED" xml:space="preserve">
-    <value>Error report generation failed.</value>
   </data>
   <data name="Messages.ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE" xml:space="preserve">
     <value>The error size is bigger than the tolerance given.</value>
@@ -4563,9 +4551,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.addstandardpart.Sides" xml:space="preserve">
     <value>Sides</value>
   </data>
-  <data name="Wpf.addstandardpart.StandardParts" xml:space="preserve">
-    <value>Standard Parts</value>
-  </data>
   <data name="Wpf.addstandardpart.StandardPartsGallery" xml:space="preserve">
     <value>Standard Parts Gallery</value>
   </data>
@@ -4749,9 +4734,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.frmconsumablecostmanagment.ConsumableCost" xml:space="preserve">
     <value>Consumable Cost</value>
   </data>
-  <data name="Wpf.frmconsumablecostmanagment.Consumables" xml:space="preserve">
-    <value>Consumables</value>
-  </data>
   <data name="Wpf.frmconsumablecostmanagment.Currency" xml:space="preserve">
     <value>Currency</value>
   </data>
@@ -4795,7 +4777,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Russian Ruble</value>
   </data>
   <data name="Wpf.frmconsumablecostmanagment.Reset" xml:space="preserve">
-    <value>Reset</value>
+    <value>Restore Values</value>
   </data>
   <data name="Wpf.frmconsumablecostmanagment.ShieldCapPrice" xml:space="preserve">
     <value>Shield Cap Price</value>
@@ -4819,10 +4801,10 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Cancel</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.CenterPointX" xml:space="preserve">
-    <value>Center Point X :</value>
+    <value>Center X</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.CenterPointY" xml:space="preserve">
-    <value>Center Point Y :</value>
+    <value>Center Y</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.ColumnQty" xml:space="preserve">
     <value>X Axis Quantity :</value>
@@ -4840,7 +4822,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Part Quantity :</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.PickCenterPoint" xml:space="preserve">
-    <value>Pick Center Point</value>
+    <value>Pick center point</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.PolarArray" xml:space="preserve">
     <value>Polar Array</value>
@@ -5002,7 +4984,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Bottom Margin</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.DialogBoxMessage" xml:space="preserve">
-    <value>Lead In/Lead Out length should be less than plate margins and part spacing.</value>
+    <value>Lead-in and lead-out lengths should be shorter than the sheet margins and part spacing.</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.LeftMargin" xml:space="preserve">
     <value>Left Margin</value>
@@ -5017,7 +4999,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Right Margin</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.Title" xml:space="preserve">
-    <value>Lead In Lead Out Validation</value>
+    <value>Lead-in and lead-out validation</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.TopMargin" xml:space="preserve">
     <value>Top Margin</value>
@@ -5032,7 +5014,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Length</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.LoopCutSettingDialog" xml:space="preserve">
-    <value>Loop Cut Setting Dialog</value>
+    <value>Loop Cutting Settings</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.Ok" xml:space="preserve">
     <value>Ok</value>
@@ -5378,18 +5360,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.frmradiusslotinputdialog.Title" xml:space="preserve">
     <value>Radius Slot</value>
-  </data>
-  <data name="Wpf.frmreporterror.Cancel" xml:space="preserve">
-    <value>Cancel</value>
-  </data>
-  <data name="Wpf.frmreporterror.ErrorDescription" xml:space="preserve">
-    <value>Error Description</value>
-  </data>
-  <data name="Wpf.frmreporterror.Next" xml:space="preserve">
-    <value>Next</value>
-  </data>
-  <data name="Wpf.frmreporterror.ReportError" xml:space="preserve">
-    <value>Report Error</value>
   </data>
   <data name="Wpf.frmsortpartsdialog.Apply" xml:space="preserve">
     <value>Apply</value>
@@ -5878,7 +5848,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Sheet {0}</value>
   </data>
   <data name="Wpf.mainwindow.CamEmptyParts" xml:space="preserve">
-    <value>No parts in this job.</value>
+    <value>This job has no parts.</value>
   </data>
   <data name="Wpf.mainwindow.CamPanelHide" xml:space="preserve">
     <value>Hide panel</value>
@@ -6813,9 +6783,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.Turkey" xml:space="preserve">
     <value>Tükçe</value>
   </data>
-  <data name="Wpf.mainwindow.Tutorial" xml:space="preserve">
-    <value>Tutorial</value>
-  </data>
   <data name="Wpf.mainwindow.Undo" xml:space="preserve">
     <value>Undo</value>
   </data>
@@ -7016,24 +6983,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.mygallery.Select" xml:space="preserve">
     <value>Select</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.Help" xml:space="preserve">
-    <value>Help</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.New_Features_And_Improvements" xml:space="preserve">
-    <value>New features and improvements</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.OK" xml:space="preserve">
-    <value>OK</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.Tutorial" xml:space="preserve">
-    <value>Tutorial</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.WelComeTitle" xml:space="preserve">
-    <value>Welcome To %PRODUCT%</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.WhatsNew" xml:space="preserve">
-    <value>What's New</value>
   </data>
   <data name="Wpf.openfiledialogwithpreview.Cancel" xml:space="preserve">
     <value>Cancel</value>
@@ -7330,7 +7279,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Cancel</value>
   </data>
   <data name="Wpf.toolpathcuttingpathstrategywindow.Title" xml:space="preserve">
-    <value>Toolpath</value>
+    <value>Marking and Cutting Order</value>
   </data>
   <data name="Wpf.toolpathdialogwindow.Apply" xml:space="preserve">
     <value>Apply</value>
@@ -7741,7 +7690,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Angle</value>
   </data>
   <data name="Wpf.ucoptiondialog.AngleAlreadyPresent" xml:space="preserve">
-    <value>This angle is already present in the list</value>
+    <value>This angle is already in the list.</value>
   </data>
   <data name="Wpf.ucoptiondialog.Apply" xml:space="preserve">
     <value>Apply</value>
@@ -7798,7 +7747,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>CAM Distance</value>
   </data>
   <data name="Wpf.ucoptiondialog.CalculationSettings" xml:space="preserve">
-    <value>Calculation Settings</value>
+    <value>Calculation settings</value>
   </data>
   <data name="Wpf.ucoptiondialog.Cancel" xml:space="preserve">
     <value>Cancel</value>
@@ -7969,10 +7918,10 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Lead CuttingOffset</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeadIn" xml:space="preserve">
-    <value>LeadIn</value>
+    <value>Lead-in</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeadInLeadOut" xml:space="preserve">
-    <value>LeadIn LeadOut</value>
+    <value>Lead-in and lead-out</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeadInLineThickness" xml:space="preserve">
     <value>Leadin Line Thickness</value>
@@ -7981,7 +7930,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Lead In/Lead Out Cutting Time</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeadOut" xml:space="preserve">
-    <value>LeadOut</value>
+    <value>Lead-out</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeftMargin" xml:space="preserve">
     <value>Left Margin</value>
@@ -8038,7 +7987,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Nearest</value>
   </data>
   <data name="Wpf.ucoptiondialog.NestFileLocation" xml:space="preserve">
-    <value>Nest File Directory</value>
+    <value>Nesting File Directory</value>
   </data>
   <data name="Wpf.ucoptiondialog.NewTorchType" xml:space="preserve">
     <value>New Type Torch</value>

@@ -1,5 +1,7 @@
+using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using SteelsCAM.CadCam;
 
 namespace SteelsCAM.Desktop;
@@ -11,6 +13,7 @@ public partial class ToolPathCuttingPathStrategyWindow : Window
 	public ToolPathCuttingPathStrategyWindow()
 	{
 		InitializeComponent();
+		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 		DialogHelper.ApplyDialogResources(this, "toolpathcuttingpathstrategywindow");
 		rbtnApplyForThisSheetOnly.IsChecked = true;
 	}

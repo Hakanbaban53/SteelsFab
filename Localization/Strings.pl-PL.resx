@@ -190,9 +190,6 @@ System Windows 7 wymaga dodatku Service Pack 1 i aktualizacji platformy.</value>
   <data name="FileDialog.SupportedFiles" xml:space="preserve">
     <value>Obs?ugiwane pliki</value>
   </data>
-  <data name="MainWindow.TutorialsUnavailable" xml:space="preserve">
-    <value>Samouczki są obecnie niedostępne.</value>
-  </data>
   <data name="Messages.ADD_FILE" xml:space="preserve">
     <value>Dodaj pliki Pierwszej</value>
   </data>
@@ -566,15 +563,6 @@ Czy na pewno chcesz kontynuować?</value>
   </data>
   <data name="Messages.ERROR_IN_SHAPE" xml:space="preserve">
     <value>Błąd w kształcie</value>
-  </data>
-  <data name="Messages.ERROR_REPORT" xml:space="preserve">
-    <value>Zgłoś Błąd</value>
-  </data>
-  <data name="Messages.ERROR_REPORT_GENERATED" xml:space="preserve">
-    <value>Zgłoś błąd wygenerowany.</value>
-  </data>
-  <data name="Messages.ERROR_REPORT_GENERATION_FAILED" xml:space="preserve">
-    <value>Generowanie raportów błędów nie powiodło się.</value>
   </data>
   <data name="Messages.ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE" xml:space="preserve">
     <value>Wielkość błędu jest większe niż tolerancja na daną.</value>
@@ -3448,9 +3436,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.addstandardpart.Sides" xml:space="preserve">
     <value>Krawędzie</value>
   </data>
-  <data name="Wpf.addstandardpart.StandardParts" xml:space="preserve">
-    <value>Kształt</value>
-  </data>
   <data name="Wpf.addstandardpart.StandardPartsGallery" xml:space="preserve">
     <value>Biblioteka Kształtów</value>
   </data>
@@ -3628,9 +3613,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.frmconsumablecostmanagment.ConsumableCost" xml:space="preserve">
     <value>Koszty Eksploatacji</value>
   </data>
-  <data name="Wpf.frmconsumablecostmanagment.Consumables" xml:space="preserve">
-    <value>Eksploatacja</value>
-  </data>
   <data name="Wpf.frmconsumablecostmanagment.Currency" xml:space="preserve">
     <value>Waluta</value>
   </data>
@@ -3674,7 +3656,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>rubel rosyjski</value>
   </data>
   <data name="Wpf.frmconsumablecostmanagment.Reset" xml:space="preserve">
-    <value>Resetuj</value>
+    <value>Przywróć wartości</value>
   </data>
   <data name="Wpf.frmconsumablecostmanagment.ShieldCapPrice" xml:space="preserve">
     <value>Osłona Główna</value>
@@ -3698,10 +3680,10 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Anuluj</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.CenterPointX" xml:space="preserve">
-    <value>Punkt Środkowy X:</value>
+    <value>Środek X</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.CenterPointY" xml:space="preserve">
-    <value>Punkt Środkowy Y:</value>
+    <value>Środek Y</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.ColumnQty" xml:space="preserve">
     <value>Ilość osi X:</value>
@@ -3719,7 +3701,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Ilość Sztuk:</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.PickCenterPoint" xml:space="preserve">
-    <value>Wybierz Punkt Środkowy</value>
+    <value>Wskaż środek</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.PolarArray" xml:space="preserve">
     <value>Powielanie na Okręgu</value>
@@ -3881,7 +3863,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Dolny Margines</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.DialogBoxMessage" xml:space="preserve">
-    <value>Odległość między elementami powinna być większa niż długość WE/WY.</value>
+    <value>Długość najazdu i zjazdu powinna być mniejsza od marginesów blachy i odstępów między detalami.</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.LeftMargin" xml:space="preserve">
     <value>Lewy Margines</value>
@@ -3896,7 +3878,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Prawy Margines</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.Title" xml:space="preserve">
-    <value>Ostrzeżenie we/wy</value>
+    <value>Sprawdzanie najazdu i zjazdu</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.TopMargin" xml:space="preserve">
     <value>Górny Margines</value>
@@ -3911,7 +3893,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Promień/Długość</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.LoopCutSettingDialog" xml:space="preserve">
-    <value>Ustawienia Pętli</value>
+    <value>Ustawienia pętli cięcia</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.Ok" xml:space="preserve">
     <value>Ok</value>
@@ -3920,7 +3902,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Promień</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.RoundCorner" xml:space="preserve">
-    <value>Zaokrąglona</value>
+    <value>Zaokrąglony narożnik</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.RoundCornerCutSettingDialog" xml:space="preserve">
     <value>Pętle</value>
@@ -3932,7 +3914,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Wybierz Rodzaj Pętli</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.TriangluarCorner" xml:space="preserve">
-    <value>Trójkątna</value>
+    <value>Trójkątny narożnik</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.Cancel" xml:space="preserve">
     <value>Anuluj</value>
@@ -4232,7 +4214,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Kąt końcowy</value>
   </data>
   <data name="Wpf.frmradiusslotinputdialog.InnerRadius" xml:space="preserve">
-    <value>Wewnętrzna Średnica</value>
+    <value>Promień wewnętrzny</value>
   </data>
   <data name="Wpf.frmradiusslotinputdialog.InnerRadiusIsMore" xml:space="preserve">
     <value>Promień zewnętrzny może być większa niż promień wewnętrzny.</value>
@@ -4244,7 +4226,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Ok</value>
   </data>
   <data name="Wpf.frmradiusslotinputdialog.OuterRadius" xml:space="preserve">
-    <value>Zewnętrzna Średnica</value>
+    <value>Promień zewnętrzny</value>
   </data>
   <data name="Wpf.frmradiusslotinputdialog.OuterRadiusIsZero" xml:space="preserve">
     <value>Promień zewnętrzny jest 0.</value>
@@ -4254,18 +4236,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.frmradiusslotinputdialog.Title" xml:space="preserve">
     <value>promień Slot</value>
-  </data>
-  <data name="Wpf.frmreporterror.Cancel" xml:space="preserve">
-    <value>Anuluj</value>
-  </data>
-  <data name="Wpf.frmreporterror.ErrorDescription" xml:space="preserve">
-    <value>Opis błędu</value>
-  </data>
-  <data name="Wpf.frmreporterror.Next" xml:space="preserve">
-    <value>Dalej</value>
-  </data>
-  <data name="Wpf.frmreporterror.ReportError" xml:space="preserve">
-    <value>Zgłoś Błąd</value>
   </data>
   <data name="Wpf.frmsortpartsdialog.Apply" xml:space="preserve">
     <value>Zastosować</value>
@@ -4406,7 +4376,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Anuluj</value>
   </data>
   <data name="Wpf.frmstocksheetsavedialognew.Close" xml:space="preserve">
-    <value>Blisko</value>
+    <value>Zamknij</value>
   </data>
   <data name="Wpf.frmstocksheetsavedialognew.OK" xml:space="preserve">
     <value>Zapisz</value>
@@ -4549,6 +4519,108 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.frmvectortextdialog.Title" xml:space="preserve">
     <value>Make A tekst wektor</value>
   </data>
+  <data name="Wpf.mainwindow.CamSortShort" xml:space="preserve">
+    <value>Sortuj</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsAngle" xml:space="preserve">
+    <value>Kąt (°)</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsAngleError" xml:space="preserve">
+    <value>Wprowadź prawidłowy kąt w stopniach.</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsCaption" xml:space="preserve">
+    <value>Narzędzia</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsCollapse" xml:space="preserve">
+    <value>Zwiń narzędzia</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsCutting" xml:space="preserve">
+    <value>Cięcie i znakowanie</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsDirection" xml:space="preserve">
+    <value>Kierunek cięcia</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsEdge" xml:space="preserve">
+    <value>Opcje cięcia krawędzi</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsEdit" xml:space="preserve">
+    <value>Edycja</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsExpand" xml:space="preserve">
+    <value>Rozwiń narzędzia</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsFile" xml:space="preserve">
+    <value>Plik</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsMore" xml:space="preserve">
+    <value>Operacje na plikach</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsNesting" xml:space="preserve">
+    <value>Rozkrój</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsTextMark" xml:space="preserve">
+    <value>Znakowanie tekstu</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsTransform" xml:space="preserve">
+    <value>Przekształcanie i pomiary</value>
+  </data>
+  <data name="Wpf.mainwindow.TopAllTools" xml:space="preserve">
+    <value>Wszystkie narzędzia</value>
+  </data>
+  <data name="Wpf.mainwindow.TopBevel" xml:space="preserve">
+    <value>Ukosowanie</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCommon" xml:space="preserve">
+    <value>Cięcie wspólne</value>
+  </data>
+  <data name="Wpf.mainwindow.TopConnect" xml:space="preserve">
+    <value>Połącz części</value>
+  </data>
+  <data name="Wpf.mainwindow.TopContourCheck" xml:space="preserve">
+    <value>Sprawdź</value>
+  </data>
+  <data name="Wpf.mainwindow.TopControlGroup" xml:space="preserve">
+    <value>Kontrola</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCutDetails" xml:space="preserve">
+    <value>Szczegóły cięcia</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCutPathGroup" xml:space="preserve">
+    <value>Ścieżka narzędzia</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCutPathOptions" xml:space="preserve">
+    <value>Kolejność i strategia</value>
+  </data>
+  <data name="Wpf.mainwindow.TopLeads" xml:space="preserve">
+    <value>Wejścia i wyjścia</value>
+  </data>
+  <data name="Wpf.mainwindow.TopLoops" xml:space="preserve">
+    <value>Pętle</value>
+  </data>
+  <data name="Wpf.mainwindow.TopManagement" xml:space="preserve">
+    <value>Zarządzanie</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMicro" xml:space="preserve">
+    <value>Mikromostek</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMoreCut" xml:space="preserve">
+    <value>Szczegóły</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
+    <value>MPG / ESSI</value>
+  </data>
+  <data name="Wpf.mainwindow.TopOtherEdit" xml:space="preserve">
+    <value>Inne operacje edycji</value>
+  </data>
+  <data name="Wpf.mainwindow.TopOtherShapes" xml:space="preserve">
+    <value>Inne kształty</value>
+  </data>
+  <data name="Wpf.mainwindow.TopRemnant" xml:space="preserve">
+    <value>Resztka arkusza</value>
+  </data>
+  <data name="Wpf.mainwindow.TopStockGroup" xml:space="preserve">
+    <value>Arkusz i części</value>
+  </data>
   <data name="Wpf.mainwindow.About" xml:space="preserve">
     <value>Informacje</value>
   </data>
@@ -4638,6 +4710,9 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.mainwindow.CAD" xml:space="preserve">
     <value>CAD</value>
+  </data>
+  <data name="Wpf.mainwindow.CamEmptyParts" xml:space="preserve">
+    <value>To zadanie nie zawiera części.</value>
   </data>
   <data name="Wpf.mainwindow.CAMShapeTools" xml:space="preserve">
     <value>Narzędzia kształt</value>
@@ -5572,9 +5647,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.mainwindow.Turkey" xml:space="preserve">
     <value>Tükçe</value>
   </data>
-  <data name="Wpf.mainwindow.Tutorial" xml:space="preserve">
-    <value>Instruktaż</value>
-  </data>
   <data name="Wpf.mainwindow.Undo" xml:space="preserve">
     <value>Poprzedni</value>
   </data>
@@ -5775,24 +5847,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.mygallery.Select" xml:space="preserve">
     <value>Wybierz</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.Help" xml:space="preserve">
-    <value>Pomoc</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.New_Features_And_Improvements" xml:space="preserve">
-    <value>Nowe funkcje i ulepszenia</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.OK" xml:space="preserve">
-    <value>Dobrze</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.Tutorial" xml:space="preserve">
-    <value>Tutorial</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.WelComeTitle" xml:space="preserve">
-    <value>Witamy %PRODUCT%</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.WhatsNew" xml:space="preserve">
-    <value>Co nowego</value>
   </data>
   <data name="Wpf.openfiledialogwithpreview.Cancel" xml:space="preserve">
     <value>Anuluj</value>
@@ -6068,7 +6122,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Anuluj</value>
   </data>
   <data name="Wpf.toolpathcuttingpathstrategywindow.Title" xml:space="preserve">
-    <value>Toolpath</value>
+    <value>Kolejność znakowania i cięcia</value>
   </data>
   <data name="Wpf.toolpathdialogwindow.Apply" xml:space="preserve">
     <value>Zastosuj</value>
@@ -6476,7 +6530,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Kąt</value>
   </data>
   <data name="Wpf.ucoptiondialog.AngleAlreadyPresent" xml:space="preserve">
-    <value>Ten anioł jest już obecny na liście</value>
+    <value>Ten kąt jest już na liście.</value>
   </data>
   <data name="Wpf.ucoptiondialog.Apply" xml:space="preserve">
     <value>Zatwierdź</value>
@@ -6533,7 +6587,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>CAM Odległość</value>
   </data>
   <data name="Wpf.ucoptiondialog.CalculationSettings" xml:space="preserve">
-    <value>Ustawienia Przeliczeń</value>
+    <value>Ustawienia obliczeń</value>
   </data>
   <data name="Wpf.ucoptiondialog.Cancel" xml:space="preserve">
     <value>Anuluj</value>
@@ -6773,7 +6827,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Najbliższy</value>
   </data>
   <data name="Wpf.ucoptiondialog.NestFileLocation" xml:space="preserve">
-    <value>Nest File Directory</value>
+    <value>Folder plików rozmieszczenia</value>
   </data>
   <data name="Wpf.ucoptiondialog.NewTorchType" xml:space="preserve">
     <value>Palnik nowego typu</value>

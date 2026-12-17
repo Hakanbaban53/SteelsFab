@@ -2,9 +2,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:my="using:SteelsCAM.CadCam.DrawingDialogs"
         x:Class="SteelsCAM.Desktop.FrmPipeOptionDialog"
-        Title="{DynamicResource Settings}" Height="600" Width="950" CanResize="False"
+        Title="{DynamicResource Settings}" Height="600" Width="950" MinWidth="344" MinHeight="280" Classes="fit-work-area"
         Icon="avares://SteelsCAM.CadCam/Assets/app.ico"
-        WindowStartupLocation="CenterScreen" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
         Loaded="Window_Loaded" Closed="method_1" KeyDown="Window_KeyDown">
   <my:UcPipeOptionDialog Name="ucPipesOptionDialog" Margin="7" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />

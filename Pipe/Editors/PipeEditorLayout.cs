@@ -74,7 +74,7 @@ internal static class PipeEditorLayout
 
     internal static Button Button(string text, EventHandler<RoutedEventArgs> click, bool primary = false)
     {
-        var button = new Button { Content = text, MinHeight = 32, Padding = new Thickness(10, 2),
+        var button = new Button { Content = text, MinHeight = 36, Padding = new Thickness(10, 2),
             Margin = new Thickness(0, 3, 4, 3), CornerRadius = new CornerRadius(6) };
         if (primary)
             button.Classes.Add("accent");
@@ -85,7 +85,7 @@ internal static class PipeEditorLayout
     internal static TextBox Input(string name, string caption, string value)
     {
         var input = new TextBox { Name = name, Text = value, TextAlignment = TextAlignment.Right,
-            MaxLength = 16, MinHeight = 30, Padding = new Thickness(4, 3), Margin = new Thickness(2, 3, 4, 3),
+            MaxLength = 16, MinHeight = 36, Padding = new Thickness(4, 3), Margin = new Thickness(2, 3, 4, 3),
             CornerRadius = new CornerRadius(5) };
         AutomationProperties.SetName(input, caption);
         AutomationProperties.SetAutomationId(input, name);

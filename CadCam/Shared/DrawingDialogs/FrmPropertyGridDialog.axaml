@@ -1,6 +1,6 @@
 <Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmPropertyGridDialog"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        WindowStartupLocation="CenterScreen" CanResize="False" SizeToContent="WidthAndHeight"
+        Classes="fit-work-area" WindowStartupLocation="CenterOwner" CanResize="False" SizeToContent="WidthAndHeight"
         ShowInTaskbar="False" KeyDown="Window_KeyDown"
         Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
   <Window.Styles>
@@ -54,25 +54,27 @@
     <Border DockPanel.Dock="Bottom" Margin="0,4,0,0" Padding="14,9,14,11"
             Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}"
             BorderThickness="0,1,0,0">
-      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+      <WrapPanel HorizontalAlignment="Right">
         <Button Name="btnOk" Classes="application-dialog" MinWidth="76" MinHeight="29" Content="{DynamicResource Ok}"
                 IsDefault="True" Click="btnApply_Click" />
         <Button Name="btnApply" Classes="application-dialog" MinWidth="76" MinHeight="29" Content="{DynamicResource Apply}"
                 IsVisible="False" Click="btnApply_Click" />
         <Button Name="btnNo" Classes="application-dialog" MinWidth="76" MinHeight="29" Margin="8,0,0,0"
                 Content="{DynamicResource Cancel}" Click="btnNo_Click" />
-      </StackPanel>
+      </WrapPanel>
     </Border>
-    <StackPanel>
-      <ContentControl Name="controlContainer" />
-      <Border Name="propertyHelp" Margin="14,2,14,9" Padding="9,7" CornerRadius="5"
-              Background="{DynamicResource ThemeRaised}" BorderBrush="{DynamicResource ThemeBorder}"
-              BorderThickness="1" IsVisible="False">
-        <StackPanel>
-          <TextBlock Name="helpName" FontWeight="SemiBold" Foreground="{DynamicResource ThemeText}" TextWrapping="Wrap" />
-          <TextBlock Name="helpDescription" Margin="0,3,0,0" Foreground="{DynamicResource ThemeMuted}" TextWrapping="Wrap" />
-        </StackPanel>
-      </Border>
-    </StackPanel>
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+        <ContentControl Name="controlContainer" />
+        <Border Name="propertyHelp" Margin="14,2,14,9" Padding="9,7" CornerRadius="5"
+                Background="{DynamicResource ThemeRaised}" BorderBrush="{DynamicResource ThemeBorder}"
+                BorderThickness="1" IsVisible="False">
+          <StackPanel>
+            <TextBlock Name="helpName" FontWeight="SemiBold" Foreground="{DynamicResource ThemeText}" TextWrapping="Wrap" />
+            <TextBlock Name="helpDescription" Margin="0,3,0,0" Foreground="{DynamicResource ThemeMuted}" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
   </DockPanel>
 </Window>

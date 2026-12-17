@@ -66,11 +66,8 @@ public partial class FrmOptionDialog : Window
 		this.ucOptionDialog.LoadTabs(list_1);
 		if (autosave)
 		{
-			CanResize = true;
 			Width = 1120;
 			Height = 720;
-			MinWidth = 820;
-			MinHeight = 520;
 			this.ucOptionDialog.EnableAutosaveWorkspace();
 			this.ucOptionDialog.WorkspaceLanguageChanged += (sender, args) =>
 			{

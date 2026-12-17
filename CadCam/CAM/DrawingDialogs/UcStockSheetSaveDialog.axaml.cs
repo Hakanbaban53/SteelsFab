@@ -33,6 +33,9 @@ public partial class UcStockSheetSaveDialog : UserControl
 		txtSheetCode.Focus();
 	}
 
+	private void EditorSizeChanged(object sender, SizeChangedEventArgs e) =>
+		editorActions.Classes.Set("compact", e.NewSize.Width < 400);
+
 	private void txtSheetCode_TextChanged(object sender, TextChangedEventArgs e)
 	{
 		btnOK.IsEnabled = !string.IsNullOrWhiteSpace(txtSheetCode.Text);

@@ -190,9 +190,6 @@ Unter Windows 7 sind Service Pack 1 und das Plattformupdate erforderlich.</value
   <data name="FileDialog.SupportedFiles" xml:space="preserve">
     <value>Unterst?tzte Dateien</value>
   </data>
-  <data name="MainWindow.TutorialsUnavailable" xml:space="preserve">
-    <value>Die Anleitungen sind derzeit nicht verfügbar.</value>
-  </data>
   <data name="Messages.ACCESS_DENIED" xml:space="preserve">
     <value>Zugriff abgelehnt</value>
   </data>
@@ -577,15 +574,6 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   </data>
   <data name="Messages.ERROR_IN_SHAPE" xml:space="preserve">
     <value>Fehler in Form</value>
-  </data>
-  <data name="Messages.ERROR_REPORT" xml:space="preserve">
-    <value>Fehlerbericht</value>
-  </data>
-  <data name="Messages.ERROR_REPORT_GENERATED" xml:space="preserve">
-    <value>Fehlerbericht generiert.</value>
-  </data>
-  <data name="Messages.ERROR_REPORT_GENERATION_FAILED" xml:space="preserve">
-    <value>Fehlerberichterstellung fehlgeschlagen.</value>
   </data>
   <data name="Messages.ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE" xml:space="preserve">
     <value>Die Fehlergröße ist größer als angesichts der Toleranz.</value>
@@ -3398,9 +3386,6 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Wpf.addstandardpart.Sides" xml:space="preserve">
     <value>Ecken</value>
   </data>
-  <data name="Wpf.addstandardpart.StandardParts" xml:space="preserve">
-    <value>Normteile</value>
-  </data>
   <data name="Wpf.addstandardpart.StandardPartsGallery" xml:space="preserve">
     <value>Standardformen Gallerie</value>
   </data>
@@ -3578,9 +3563,6 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Wpf.frmconsumablecostmanagment.ConsumableCost" xml:space="preserve">
     <value>Verbrauchskosten</value>
   </data>
-  <data name="Wpf.frmconsumablecostmanagment.Consumables" xml:space="preserve">
-    <value>Verbrauchsmaterial</value>
-  </data>
   <data name="Wpf.frmconsumablecostmanagment.Currency" xml:space="preserve">
     <value>Währung</value>
   </data>
@@ -3624,7 +3606,7 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>russischer Rubel</value>
   </data>
   <data name="Wpf.frmconsumablecostmanagment.Reset" xml:space="preserve">
-    <value>RESET</value>
+    <value>Werte wiederherstellen</value>
   </data>
   <data name="Wpf.frmconsumablecostmanagment.ShieldCapPrice" xml:space="preserve">
     <value>Preis Schutzkappe</value>
@@ -3648,10 +3630,10 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>Abbruch</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.CenterPointX" xml:space="preserve">
-    <value>Mittelpunkt X:</value>
+    <value>Mittelpunkt X</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.CenterPointY" xml:space="preserve">
-    <value>Mittelpunkt Y:</value>
+    <value>Mittelpunkt Y</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.ColumnQty" xml:space="preserve">
     <value>X-Achsen-Menge:</value>
@@ -3669,7 +3651,7 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>Teil Menge:</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.PickCenterPoint" xml:space="preserve">
-    <value>Pick-Mittelpunkt</value>
+    <value>Mittelpunkt wählen</value>
   </data>
   <data name="Wpf.frmcopyasarraydialog.PolarArray" xml:space="preserve">
     <value>Polar Reihe</value>
@@ -3831,7 +3813,7 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>Unterer Rand</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.DialogBoxMessage" xml:space="preserve">
-    <value>Blei in / Lead Out Länge sollte kleiner als Plattenränder und Teilabstand sein.</value>
+    <value>Die An- und Abfahrwege sollten kürzer als die Blechrandabstände und der Abstand zwischen den Teilen sein.</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.LeftMargin" xml:space="preserve">
     <value>Linker Rand</value>
@@ -3840,13 +3822,13 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>Bearbeiten</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.PartSpacing" xml:space="preserve">
-    <value>Part Spacing</value>
+    <value>Teileabstand</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.RightMargin" xml:space="preserve">
     <value>Rechter Rand</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.Title" xml:space="preserve">
-    <value>Blei in Blei Out Validation</value>
+    <value>An- und Abfahrten prüfen</value>
   </data>
   <data name="Wpf.frmleadinleadoutvalidationerrordialog.TopMargin" xml:space="preserve">
     <value>Oberer Rand</value>
@@ -3861,7 +3843,7 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>Länge</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.LoopCutSettingDialog" xml:space="preserve">
-    <value>SCHNITTSCHLEIFE EINSTELLEN</value>
+    <value>Schneidschleifen einstellen</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.Ok" xml:space="preserve">
     <value>OK</value>
@@ -3870,7 +3852,7 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>Radius</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.RoundCorner" xml:space="preserve">
-    <value>RUNDE ECKE</value>
+    <value>Runde Ecke</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.RoundCornerCutSettingDialog" xml:space="preserve">
     <value>RoundCorner Cut Dialog einstellen</value>
@@ -3882,7 +3864,7 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>Wählen Round Corner Cutting-Strategie</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.TriangluarCorner" xml:space="preserve">
-    <value>DREIECKIGE ECKE</value>
+    <value>Dreieckige Ecke</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.Cancel" xml:space="preserve">
     <value>Abbruch</value>
@@ -4205,18 +4187,6 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Wpf.frmradiusslotinputdialog.Title" xml:space="preserve">
     <value>Radius-Steckplatz</value>
   </data>
-  <data name="Wpf.frmreporterror.Cancel" xml:space="preserve">
-    <value>Abbruch</value>
-  </data>
-  <data name="Wpf.frmreporterror.ErrorDescription" xml:space="preserve">
-    <value>Fehler Beschreibung</value>
-  </data>
-  <data name="Wpf.frmreporterror.Next" xml:space="preserve">
-    <value>WEİTER</value>
-  </data>
-  <data name="Wpf.frmreporterror.ReportError" xml:space="preserve">
-    <value>Fehler melden</value>
-  </data>
   <data name="Wpf.frmsortpartsdialog.Apply" xml:space="preserve">
     <value>anwenden</value>
   </data>
@@ -4499,6 +4469,108 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Wpf.frmvectortextdialog.Title" xml:space="preserve">
     <value>Machen Sie ein Foto Text</value>
   </data>
+  <data name="Wpf.mainwindow.CamSortShort" xml:space="preserve">
+    <value>Sortieren</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsAngle" xml:space="preserve">
+    <value>Winkel (°)</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsAngleError" xml:space="preserve">
+    <value>Geben Sie einen gültigen Winkel in Grad ein.</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsCaption" xml:space="preserve">
+    <value>Werkzeuge</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsCollapse" xml:space="preserve">
+    <value>Werkzeuge einklappen</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsCutting" xml:space="preserve">
+    <value>Schneiden und markieren</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsDirection" xml:space="preserve">
+    <value>Schneidrichtung</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsEdge" xml:space="preserve">
+    <value>Kantenschnittoptionen</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsEdit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsExpand" xml:space="preserve">
+    <value>Werkzeuge ausklappen</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsFile" xml:space="preserve">
+    <value>Datei</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsMore" xml:space="preserve">
+    <value>Dateiaktionen</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsNesting" xml:space="preserve">
+    <value>Verschachtelung</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsTextMark" xml:space="preserve">
+    <value>Textmarkierung</value>
+  </data>
+  <data name="Wpf.mainwindow.LeftToolsTransform" xml:space="preserve">
+    <value>Transformieren und messen</value>
+  </data>
+  <data name="Wpf.mainwindow.TopAllTools" xml:space="preserve">
+    <value>Alle Werkzeuge</value>
+  </data>
+  <data name="Wpf.mainwindow.TopBevel" xml:space="preserve">
+    <value>Fasenschnitt</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCommon" xml:space="preserve">
+    <value>Gemeinsamer Schnitt</value>
+  </data>
+  <data name="Wpf.mainwindow.TopConnect" xml:space="preserve">
+    <value>Teile verbinden</value>
+  </data>
+  <data name="Wpf.mainwindow.TopContourCheck" xml:space="preserve">
+    <value>Prüfen</value>
+  </data>
+  <data name="Wpf.mainwindow.TopControlGroup" xml:space="preserve">
+    <value>Prüfung</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCutDetails" xml:space="preserve">
+    <value>Schnittdetails</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCutPathGroup" xml:space="preserve">
+    <value>Werkzeugweg</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCutPathOptions" xml:space="preserve">
+    <value>Reihenfolge und Strategie</value>
+  </data>
+  <data name="Wpf.mainwindow.TopLeads" xml:space="preserve">
+    <value>An- und Ausfahrwege</value>
+  </data>
+  <data name="Wpf.mainwindow.TopLoops" xml:space="preserve">
+    <value>Schleifen</value>
+  </data>
+  <data name="Wpf.mainwindow.TopManagement" xml:space="preserve">
+    <value>Verwaltung</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMicro" xml:space="preserve">
+    <value>Mikrosteg</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMoreCut" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
+    <value>MPG / ESSI</value>
+  </data>
+  <data name="Wpf.mainwindow.TopOtherEdit" xml:space="preserve">
+    <value>Weitere Bearbeitungen</value>
+  </data>
+  <data name="Wpf.mainwindow.TopOtherShapes" xml:space="preserve">
+    <value>Weitere Formen</value>
+  </data>
+  <data name="Wpf.mainwindow.TopRemnant" xml:space="preserve">
+    <value>Restblech</value>
+  </data>
+  <data name="Wpf.mainwindow.TopStockGroup" xml:space="preserve">
+    <value>Blech und Teile</value>
+  </data>
   <data name="Wpf.mainwindow.About" xml:space="preserve">
     <value>Info</value>
   </data>
@@ -4588,6 +4660,9 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   </data>
   <data name="Wpf.mainwindow.CAD" xml:space="preserve">
     <value>CAD</value>
+  </data>
+  <data name="Wpf.mainwindow.CamEmptyParts" xml:space="preserve">
+    <value>Dieser Auftrag enthält keine Teile.</value>
   </data>
   <data name="Wpf.mainwindow.CAMShapeTools" xml:space="preserve">
     <value>Formwerkzeuge</value>
@@ -5519,9 +5594,6 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Wpf.mainwindow.Turkey" xml:space="preserve">
     <value>Tükçe</value>
   </data>
-  <data name="Wpf.mainwindow.Tutorial" xml:space="preserve">
-    <value>ANLEITUNG</value>
-  </data>
   <data name="Wpf.mainwindow.Undo" xml:space="preserve">
     <value>Zurück</value>
   </data>
@@ -5722,24 +5794,6 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   </data>
   <data name="Wpf.mygallery.Select" xml:space="preserve">
     <value>wählen</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.Help" xml:space="preserve">
-    <value>Hilfe</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.New_Features_And_Improvements" xml:space="preserve">
-    <value>Neue Funktionen und Verbesserungen</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.OK" xml:space="preserve">
-    <value>OK</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.Tutorial" xml:space="preserve">
-    <value>Lernprogramm</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.WelComeTitle" xml:space="preserve">
-    <value>Willkommen zu %PRODUCT%</value>
-  </data>
-  <data name="Wpf.newfeaturesdialog.WhatsNew" xml:space="preserve">
-    <value>Was gibt&amp;#39;s Neues</value>
   </data>
   <data name="Wpf.openfiledialogwithpreview.Cancel" xml:space="preserve">
     <value>Abbruch</value>
@@ -6015,7 +6069,7 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>Abbruch</value>
   </data>
   <data name="Wpf.toolpathcuttingpathstrategywindow.Title" xml:space="preserve">
-    <value>Toolpath</value>
+    <value>Markier- und Schneidreihenfolge</value>
   </data>
   <data name="Wpf.toolpathdialogwindow.Apply" xml:space="preserve">
     <value>Bewerben</value>
@@ -6426,7 +6480,7 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>Winkel</value>
   </data>
   <data name="Wpf.ucoptiondialog.AngleAlreadyPresent" xml:space="preserve">
-    <value>Dieser Engel ist bereits in der Liste</value>
+    <value>Dieser Winkel ist bereits in der Liste.</value>
   </data>
   <data name="Wpf.ucoptiondialog.Apply" xml:space="preserve">
     <value>EİNSETZEN</value>
@@ -6483,7 +6537,7 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>CAM Entfernung</value>
   </data>
   <data name="Wpf.ucoptiondialog.CalculationSettings" xml:space="preserve">
-    <value>Bildschirmeinstellungen</value>
+    <value>Berechnungseinstellungen</value>
   </data>
   <data name="Wpf.ucoptiondialog.Cancel" xml:space="preserve">
     <value>Abbruch</value>
@@ -6654,10 +6708,10 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>Blei CuttingOffset</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeadIn" xml:space="preserve">
-    <value>Einführen</value>
+    <value>Anfahrt</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeadInLeadOut" xml:space="preserve">
-    <value>Einführen Ausführen</value>
+    <value>An- und Abfahrten</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeadInLineThickness" xml:space="preserve">
     <value>Führende Linienstärke</value>
@@ -6666,7 +6720,7 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>Blei in / Lead Out Schneidzeit</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeadOut" xml:space="preserve">
-    <value>Ausführen</value>
+    <value>Abfahrt</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeftMargin" xml:space="preserve">
     <value>Linker Rand</value>
@@ -6723,7 +6777,7 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>Nächste</value>
   </data>
   <data name="Wpf.ucoptiondialog.NestFileLocation" xml:space="preserve">
-    <value>Nest File Directory</value>
+    <value>Ordner für Verschachtelungsdateien</value>
   </data>
   <data name="Wpf.ucoptiondialog.NewTorchType" xml:space="preserve">
     <value>Neuer Taschenlampentyp</value>

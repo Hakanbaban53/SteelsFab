@@ -127,6 +127,7 @@ public sealed class App : Application
 				OpenJob(new SimulatorArguments(path, startup.InterfaceCulture, IsTemporaryJob: false, OpenFilePicker: false));
 		};
 		desktop.MainWindow = picker;
+		DialogHelper.FitToWorkingArea(null, picker);
 		picker.Show();
 	}
 }

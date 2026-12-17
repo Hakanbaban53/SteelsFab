@@ -100,6 +100,7 @@ internal sealed class PipeEditorPanels : Grid
         SetRowSpan(dimensions, narrow ? 1 : 2);
         dimensions.Margin = narrow ? default : new Thickness(0, 0, gutter, 0);
         navigation.IsVisible = !wide;
+        dimensionsButton.MinHeight = modelButton.MinHeight = developmentButton.MinHeight = narrow ? 44 : 32;
         dimensionsButton.IsVisible = narrow;
         dimensions.IsVisible = !narrow || showDimensions;
         model.IsVisible = wide || ((!narrow || !showDimensions) && showModel);

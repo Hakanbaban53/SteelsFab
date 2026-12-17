@@ -12,6 +12,7 @@
     <Compile Include="../Printing/Utils/VectorPrintDocument.cs" Link="Printing/VectorPrintDocument.cs" />
     <None Update="Fixtures/**/*" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../RuntimeAssets/StandardParts/**/*.cca;../RuntimeAssets/StandardParts/**/*.CCA" Link="StandardParts/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <PackageReference Include="Avalonia.Headless" Version="12.2.2" />
     <PackageReference Include="xunit.v3" Version="4.0.4" />
     <PackageReference Include="System.Runtime.Serialization.Formatters" Version="11.0.1" />
     <ProjectReference Include="../CadCam/SteelsCAM.CadCam.csproj" />

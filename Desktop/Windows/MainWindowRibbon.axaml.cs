@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -8,16 +9,11 @@ namespace SteelsCAM.Desktop;
 
 internal sealed partial class MainWindowRibbon : UserControl
 {
-	private readonly Action welcome;
-	private readonly Action tutorial;
-	private readonly Action reportError;
+	private const string ProjectUrl = "https://github.com/Zarestia-Dev/SteelsCAM";
 	private readonly Action about;
 
-	internal MainWindowRibbon(Action welcome, Action tutorial, Action reportError, Action about)
+	internal MainWindowRibbon(Action about)
 	{
-		this.welcome = welcome;
-		this.tutorial = tutorial;
-		this.reportError = reportError;
 		this.about = about;
 		InitializeComponent();
 		ModeTabs.SelectionChanged += (_, _) =>
@@ -40,10 +36,14 @@ internal sealed partial class MainWindowRibbon : UserControl
 	internal bool IsPipeSelected => tabPipe.IsSelected;
 	internal bool IsMinimized => RibbonVisibilityButton.IsChecked == true;
 
-	private void btnWelcomeDialog_Click(object sender, RoutedEventArgs e) => welcome();
-	private void btnTutoruial_Click(object sender, RoutedEventArgs e) => tutorial();
-	private void btnReportError_Click(object sender, RoutedEventArgs e) => reportError();
+	private void ReleaseNotes_Click(object sender, RoutedEventArgs e) => OpenBrowser(ProjectUrl + "/releases");
+	private void btnReportError_Click(object sender, RoutedEventArgs e) => OpenBrowser(ProjectUrl);
 	private void btnAbout_Click(object sender, RoutedEventArgs e) => about();
+
+	private static void OpenBrowser(string url)
+	{
+		using var browser = Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+	}
 
 	private void ThemeMenu_Click(object sender, RoutedEventArgs e) =>
 		ThemeSelected?.Invoke((string)((MenuItem)sender).Tag);

@@ -23,7 +23,8 @@ public sealed partial class DrawingWorkspaceSurface : UserControl
 	internal void SetMode(bool cam)
 	{
 		CadDockPanel.IsVisible = !cam;
-		CamDockPanel.IsVisible = cam;
+		CamSurface.IsVisible = cam;
+		CamTools.IsVisible = cam;
 	}
 
 	internal void SetRulerSize(double size)

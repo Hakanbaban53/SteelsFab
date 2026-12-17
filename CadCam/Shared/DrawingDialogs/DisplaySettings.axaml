@@ -3,8 +3,13 @@
              xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
              xmlns:input="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
              x:Class="SteelsCAM.CadCam.DrawingDialogs.DisplaySettings"
-             Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" x:CompileBindings="False">
-  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+             Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" x:CompileBindings="False" SizeChanged="DisplaySizeChanged">
+  <UserControl.Styles>
+    <Style Selector="local|CanvasColorPicker.canvas-color TextBlock">
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </UserControl.Styles>
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
     <StackPanel Margin="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
       <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
         <Grid.RowDefinitions>
@@ -17,7 +22,7 @@
           <RowDefinition Height="5" />
           <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <Grid Grid.Row="1">
+        <Grid Name="displayOptions" Grid.Row="1" RowDefinitions="Auto,Auto">
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="2*" />
             <ColumnDefinition Width="*" />
@@ -28,184 +33,171 @@
                 <RowDefinition />
                 <RowDefinition />
               </Grid.RowDefinitions>
-              <Grid Name="canvasColors" Margin="0,7,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="*" />
-                  <ColumnDefinition Width="*" />
-                  <ColumnDefinition Width="*" />
-                  <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                  <RowDefinition Height="Auto" />
-                  <RowDefinition Height="Auto" />
-                  <RowDefinition Height="Auto" />
-                  <RowDefinition Height="Auto" />
-                  <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-                <local:CanvasColorPicker Name="cpBGColor" Classes="canvas-color" Color="White" Grid.Row="0" Grid.Column="0" IsCanvasBackground="True"
+              <UniformGrid Name="canvasColors" Columns="4" Margin="0,7,0,0">
+                <local:CanvasColorPicker Name="cpBGColor" Classes="canvas-color" Color="White" IsCanvasBackground="True"
                                          AutomationProperties.Name="{DynamicResource Background}">
-                  <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                     <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}"
                             Background="{Binding #cpBGColor.PreviewBrush}" />
-                    <TextBlock Text="{DynamicResource Background}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{DynamicResource Background}" VerticalAlignment="Center" />
+                  </Grid>
                 </local:CanvasColorPicker>
-                <local:CanvasColorPicker Name="cpDwColor" Classes="canvas-color" Color="Black" Grid.Row="0" Grid.Column="1"
+                <local:CanvasColorPicker Name="cpDwColor" Classes="canvas-color" Color="Black"
                                          AutomationProperties.Name="{DynamicResource Drawing}">
-                  <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                     <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}"
                             Background="{Binding #cpDwColor.PreviewBrush}" />
-                    <TextBlock Text="{DynamicResource Drawing}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{DynamicResource Drawing}" VerticalAlignment="Center" />
+                  </Grid>
                 </local:CanvasColorPicker>
-                <local:CanvasColorPicker Name="cpSelColor" Classes="canvas-color" Color="Red" Grid.Row="0" Grid.Column="2"
+                <local:CanvasColorPicker Name="cpSelColor" Classes="canvas-color" Color="Red"
                                          AutomationProperties.Name="{DynamicResource Selection}">
-                  <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                     <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}"
                             Background="{Binding #cpSelColor.PreviewBrush}" />
-                    <TextBlock Text="{DynamicResource Selection}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{DynamicResource Selection}" VerticalAlignment="Center" />
+                  </Grid>
                 </local:CanvasColorPicker>
-                <local:CanvasColorPicker Name="cpMarColor" Classes="canvas-color" Color="Green" Grid.Row="0" Grid.Column="3" IsEnabled="False"
+                <local:CanvasColorPicker Name="cpMarColor" Classes="canvas-color" Color="Green" IsEnabled="False"
                                          AutomationProperties.Name="{DynamicResource Marking}">
-                  <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                     <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}"
                             Background="{Binding #cpMarColor.PreviewBrush}" />
-                    <TextBlock Text="{DynamicResource Marking}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{DynamicResource Marking}" VerticalAlignment="Center" />
+                  </Grid>
                 </local:CanvasColorPicker>
-                <local:CanvasColorPicker Name="cpOpenShapeColor" Classes="canvas-color" Color="Green" Grid.Row="1" Grid.Column="0" IsEnabled="False"
+                <local:CanvasColorPicker Name="cpOpenShapeColor" Classes="canvas-color" Color="Green" IsEnabled="False"
                                          AutomationProperties.Name="{DynamicResource OpenShape}">
-                  <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                     <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}"
                             Background="{Binding #cpOpenShapeColor.PreviewBrush}" />
-                    <TextBlock Text="{DynamicResource OpenShape}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{DynamicResource OpenShape}" VerticalAlignment="Center" />
+                  </Grid>
                 </local:CanvasColorPicker>
-                <local:CanvasColorPicker Name="cpLeadInColor" Classes="canvas-color" Color="Green" Grid.Row="1" Grid.Column="1"
+                <local:CanvasColorPicker Name="cpLeadInColor" Classes="canvas-color" Color="Green"
                                          AutomationProperties.Name="{DynamicResource LeadIn}">
-                  <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                     <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}"
                             Background="{Binding #cpLeadInColor.PreviewBrush}" />
-                    <TextBlock Text="{DynamicResource LeadIn}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{DynamicResource LeadIn}" VerticalAlignment="Center" />
+                  </Grid>
                 </local:CanvasColorPicker>
-                <local:CanvasColorPicker Name="cpLeadOutColor" Classes="canvas-color" Color="Green" Grid.Row="1" Grid.Column="2"
+                <local:CanvasColorPicker Name="cpLeadOutColor" Classes="canvas-color" Color="Green"
                                          AutomationProperties.Name="{DynamicResource LeadOut}">
-                  <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                     <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}"
                             Background="{Binding #cpLeadOutColor.PreviewBrush}" />
-                    <TextBlock Text="{DynamicResource LeadOut}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{DynamicResource LeadOut}" VerticalAlignment="Center" />
+                  </Grid>
                 </local:CanvasColorPicker>
-                <local:CanvasColorPicker Name="cpToolPathColor" Classes="canvas-color" Color="Green" Grid.Row="1" Grid.Column="3"
+                <local:CanvasColorPicker Name="cpToolPathColor" Classes="canvas-color" Color="Green"
                                          AutomationProperties.Name="{DynamicResource ToolPath}">
-                  <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                     <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}"
                             Background="{Binding #cpToolPathColor.PreviewBrush}" />
-                    <TextBlock Text="{DynamicResource ToolPath}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{DynamicResource ToolPath}" VerticalAlignment="Center" />
+                  </Grid>
                 </local:CanvasColorPicker>
-                <local:CanvasColorPicker Name="cpRemnantColor" Classes="canvas-color" Color="Black" Grid.Row="2" Grid.Column="0"
+                <local:CanvasColorPicker Name="cpRemnantColor" Classes="canvas-color" Color="Black"
                                          AutomationProperties.Name="{DynamicResource Remnant}">
-                  <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                     <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}"
                             Background="{Binding #cpRemnantColor.PreviewBrush}" />
-                    <TextBlock Text="{DynamicResource Remnant}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{DynamicResource Remnant}" VerticalAlignment="Center" />
+                  </Grid>
                 </local:CanvasColorPicker>
-                <local:CanvasColorPicker Name="cpInvalidRemnantColor" Classes="canvas-color" Color="Black" Grid.Row="2" Grid.Column="1"
+                <local:CanvasColorPicker Name="cpInvalidRemnantColor" Classes="canvas-color" Color="Black"
                                          AutomationProperties.Name="{DynamicResource InvalidRemnant}">
-                  <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                     <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}"
                             Background="{Binding #cpInvalidRemnantColor.PreviewBrush}" />
-                    <TextBlock Text="{DynamicResource InvalidRemnant}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{DynamicResource InvalidRemnant}" VerticalAlignment="Center" />
+                  </Grid>
                 </local:CanvasColorPicker>
-                <local:CanvasColorPicker Name="cpDimensionColor" Classes="canvas-color" Color="Black" Grid.Row="2" Grid.Column="2"
+                <local:CanvasColorPicker Name="cpDimensionColor" Classes="canvas-color" Color="Black"
                                          AutomationProperties.Name="{DynamicResource Dimension}">
-                  <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                     <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}"
                             Background="{Binding #cpDimensionColor.PreviewBrush}" />
-                    <TextBlock Text="{DynamicResource Dimension}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{DynamicResource Dimension}" VerticalAlignment="Center" />
+                  </Grid>
                 </local:CanvasColorPicker>
-                <local:CanvasColorPicker Name="cpGuideLineColor" Classes="canvas-color" Color="Black" Grid.Row="2" Grid.Column="3"
+                <local:CanvasColorPicker Name="cpGuideLineColor" Classes="canvas-color" Color="Black"
                                          AutomationProperties.Name="{DynamicResource GuideLine}">
-                  <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                     <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}"
                             Background="{Binding #cpGuideLineColor.PreviewBrush}" />
-                    <TextBlock Text="{DynamicResource GuideLine}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{DynamicResource GuideLine}" VerticalAlignment="Center" />
+                  </Grid>
                 </local:CanvasColorPicker>
-                <local:CanvasColorPicker Name="cpPiercingHoleColor" Classes="canvas-color" Color="Black" Grid.Row="3" Grid.Column="0"
+                <local:CanvasColorPicker Name="cpPiercingHoleColor" Classes="canvas-color" Color="Black"
                                          AutomationProperties.Name="{DynamicResource Piercing}">
-                  <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                     <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}"
                             Background="{Binding #cpPiercingHoleColor.PreviewBrush}" />
-                    <TextBlock Text="{DynamicResource Piercing}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{DynamicResource Piercing}" VerticalAlignment="Center" />
+                  </Grid>
                 </local:CanvasColorPicker>
-                <local:CanvasColorPicker Name="cpZeroPiercingHoleColor" Classes="canvas-color" Color="Black" Grid.Row="3" Grid.Column="1"
+                <local:CanvasColorPicker Name="cpZeroPiercingHoleColor" Classes="canvas-color" Color="Black"
                                          AutomationProperties.Name="{DynamicResource ZeroPiercing}">
-                  <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                     <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}"
                             Background="{Binding #cpZeroPiercingHoleColor.PreviewBrush}" />
-                    <TextBlock Text="{DynamicResource ZeroPiercing}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{DynamicResource ZeroPiercing}" VerticalAlignment="Center" />
+                  </Grid>
                 </local:CanvasColorPicker>
-                <local:CanvasColorPicker Name="cpCrossHairLinesColor" Classes="canvas-color" Color="Black" Grid.Row="3" Grid.Column="2"
+                <local:CanvasColorPicker Name="cpCrossHairLinesColor" Classes="canvas-color" Color="Black"
                                          AutomationProperties.Name="{DynamicResource CrossHairLines}">
-                  <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                     <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}"
                             Background="{Binding #cpCrossHairLinesColor.PreviewBrush}" />
-                    <TextBlock Text="{DynamicResource CrossHairLines}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{DynamicResource CrossHairLines}" VerticalAlignment="Center" />
+                  </Grid>
                 </local:CanvasColorPicker>
-                <local:CanvasColorPicker Name="cpTopBevelColor" Classes="canvas-color" Color="Black" Grid.Row="3" Grid.Column="3"
+                <local:CanvasColorPicker Name="cpTopBevelColor" Classes="canvas-color" Color="Black"
                                          AutomationProperties.Name="{DynamicResource TopBevel}">
-                  <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                     <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}"
                             Background="{Binding #cpTopBevelColor.PreviewBrush}" />
-                    <TextBlock Text="{DynamicResource TopBevel}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{DynamicResource TopBevel}" VerticalAlignment="Center" />
+                  </Grid>
                 </local:CanvasColorPicker>
-                <local:CanvasColorPicker Name="cpBottomBevelColor" Classes="canvas-color" Color="Black" Grid.Row="4" Grid.Column="0"
+                <local:CanvasColorPicker Name="cpBottomBevelColor" Classes="canvas-color" Color="Black"
                                          AutomationProperties.Name="{DynamicResource BottomBevel}">
-                  <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                     <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}"
                             Background="{Binding #cpBottomBevelColor.PreviewBrush}" />
-                    <TextBlock Text="{DynamicResource BottomBevel}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{DynamicResource BottomBevel}" VerticalAlignment="Center" />
+                  </Grid>
                 </local:CanvasColorPicker>
-                <local:CanvasColorPicker Name="cpCutEdgeColor" Classes="canvas-color" Color="Black" Grid.Row="4" Grid.Column="1"
+                <local:CanvasColorPicker Name="cpCutEdgeColor" Classes="canvas-color" Color="Black"
                                          AutomationProperties.Name="{DynamicResource CutEdge}">
-                  <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                     <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}"
                             Background="{Binding #cpCutEdgeColor.PreviewBrush}" />
-                    <TextBlock Text="{DynamicResource CutEdge}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{DynamicResource CutEdge}" VerticalAlignment="Center" />
+                  </Grid>
                 </local:CanvasColorPicker>
-                <local:CanvasColorPicker Name="cpNotCutEdgeColor" Classes="canvas-color" Color="Black" Grid.Row="4" Grid.Column="2"
+                <local:CanvasColorPicker Name="cpNotCutEdgeColor" Classes="canvas-color" Color="Black"
                                          AutomationProperties.Name="{DynamicResource NotCutEdge}">
-                  <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                     <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}"
                             Background="{Binding #cpNotCutEdgeColor.PreviewBrush}" />
-                    <TextBlock Text="{DynamicResource NotCutEdge}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{DynamicResource NotCutEdge}" VerticalAlignment="Center" />
+                  </Grid>
                 </local:CanvasColorPicker>
-                <local:CanvasColorPicker Name="cpBevelPiercingHoleColor" Classes="canvas-color" Color="Black" Grid.Row="4" Grid.Column="3" IsVisible="False"
+                <local:CanvasColorPicker Name="cpBevelPiercingHoleColor" Classes="canvas-color" Color="Black" IsVisible="False"
                                          AutomationProperties.Name="{DynamicResource BevelPiercing}">
-                  <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                     <Border Width="16" Height="16" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorder}"
                             Background="{Binding #cpBevelPiercingHoleColor.PreviewBrush}" />
-                    <TextBlock Text="{DynamicResource BevelPiercing}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{DynamicResource BevelPiercing}" VerticalAlignment="Center" />
+                  </Grid>
                 </local:CanvasColorPicker>
-              </Grid>
+              </UniformGrid>
             </Grid>
           </HeaderedContentControl>
-          <HeaderedContentControl Classes="application-dialog" Header="" Grid.Row="1" Grid.Column="1" Margin="10,0,0,0">
+          <HeaderedContentControl Classes="application-dialog" Name="displayValues" Header="" Grid.Column="1" Margin="10,0,0,0">
             <Grid>
               <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="auto" />
@@ -241,10 +233,8 @@
               <Label Grid.Row="3" Grid.Column="0" Content="{DynamicResource Language}" />
               <ComboBox Name="cmbLanguage" AutomationProperties.Name="{DynamicResource Language}" DisplayMemberBinding="{ReflectionBinding Value}" SelectedValueBinding="{ReflectionBinding Key}" Margin="0,2,2,2" Grid.Row="3" Grid.Column="1" Width="80" SelectedIndex="0" HorizontalAlignment="Left" />
               <Label Grid.Row="4" Grid.Column="0" Content="{DynamicResource RulerStyle}" HorizontalAlignment="Left" />
-              <ComboBox Name="cmbRulerStyle" AutomationProperties.Name="{DynamicResource RulerStyle}" Grid.Row="4" Grid.Column="1" Margin="0,2,2,2" SelectedIndex="0" Width="80" HorizontalAlignment="Left" IsEnabled="{Binding #chkShowRuler.IsChecked}">
-                <ComboBoxItem Content="{DynamicResource ThinRuler}" />
-                <ComboBoxItem Content="{DynamicResource ThickRuler}" />
-              </ComboBox>
+              <ComboBox Name="cmbRulerStyle" AutomationProperties.Name="{DynamicResource RulerStyle}" Grid.Row="4" Grid.Column="1"
+                        Margin="0,2,2,2" Width="80" HorizontalAlignment="Left" IsEnabled="{Binding #chkShowRuler.IsChecked}" />
               <CheckBox Name="chkShowRuler" Content="{DynamicResource ShowRuler}" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="5 5 0 0" IsChecked="True" />
               <CheckBox Name="chkShowCrossHairLines" Content="{DynamicResource ShowCrossHairLines}" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Margin="5 0 0 0" IsChecked="True" />
               <CheckBox Name="chkIsFillPartsDisplay" Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2" Margin="5 0 0 0" Content="{DynamicResource FillPartsWithColor}" />
@@ -272,11 +262,7 @@
         <StackPanel Name="rendering3dSettings" Grid.Row="5" Margin="0,4" Spacing="4">
           <TextBlock Name="rendering3dLabel" />
           <ComboBox Name="cmbRendering3d" MinWidth="114" HorizontalAlignment="Left"
-                    AutomationProperties.Name="{Binding #rendering3dLabel.Text}">
-            <ComboBoxItem />
-            <ComboBoxItem />
-            <ComboBoxItem />
-          </ComboBox>
+                    AutomationProperties.Name="{Binding #rendering3dLabel.Text}" />
           <TextBlock Name="rendering3dRestart" TextWrapping="Wrap" />
         </StackPanel>
         <HeaderedContentControl Classes="application-dialog" Grid.Row="7" Header="{DynamicResource NestFileLocation}" FontWeight="Bold">

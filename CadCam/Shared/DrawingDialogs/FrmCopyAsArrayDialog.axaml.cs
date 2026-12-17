@@ -1,8 +1,10 @@
 using System;
 using System.Globalization;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using SteelsCAM.CadCam.Command;
 
 namespace SteelsCAM.CadCam.DrawingDialogs;
@@ -20,6 +22,7 @@ public partial class FrmCopyAsArrayDialog : Window
 	public FrmCopyAsArrayDialog(CopyAsArrayByOptionCadInputParam inputParameters)
 	{
 		InitializeComponent();
+		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 		DialogHelper.ApplyDialogResources(this, "frmcopyasarraydialog");
 		this.inputParameters = inputParameters;
 		foreach (var field in new[] { txtRowQuantity, txtColumnQuantity, txtPartQuantity,
@@ -68,9 +71,28 @@ public partial class FrmCopyAsArrayDialog : Window
 
 	private void radioAsPolarArray_Click(object sender, RoutedEventArgs e) => UpdateFields();
 
+	private void ArrayDialog_SizeChanged(object sender, SizeChangedEventArgs e) => UpdatePanelLayout(e.NewSize);
+
+	private void UpdatePanelLayout(Size size)
+	{
+		const double sideBySideWidth = 520;
+		const double shortHeight = 340;
+		bool shortLayout = size.Width >= sideBySideWidth && size.Height < shortHeight;
+		bool compact = size.Width < sideBySideWidth || shortLayout;
+		bool rectangular = radioAsRectangularArray.IsChecked == true;
+		rectangularPanel.IsVisible = !compact || rectangular;
+		polarPanel.IsVisible = !compact || !rectangular;
+		rectangularPanel.Classes.Set("short", shortLayout);
+		polarPanel.Classes.Set("short", shortLayout);
+		Grid.SetColumn(polarPanel, compact ? 0 : 1);
+		Grid.SetColumnSpan(rectangularPanel, compact ? 2 : 1);
+		Grid.SetColumnSpan(polarPanel, compact ? 2 : 1);
+	}
+
 	private void UpdateFields()
 	{
 		bool rectangular = radioAsRectangularArray.IsChecked == true;
+		UpdatePanelLayout(ClientSize);
 		txtRowQuantity.IsEnabled = rectangular;
 		txtColumnQuantity.IsEnabled = rectangular;
 		txtHorizontalDistance.IsEnabled = rectangular;

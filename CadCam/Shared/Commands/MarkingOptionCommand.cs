@@ -80,7 +80,7 @@ public class MarkingOptionCommand : BaseCommand
 			return;
 		}
 		var dialog = new UcMarkingOptionWindow();
-		DialogHelper.ShowAvaloniaDialog(null, dialog);
+		DialogHelper.ShowAvaloniaDialog(CurrentCanvas.GetOwnerWindow(), dialog);
 		if (!dialog.Accepted)
 		{
 			CurrentCanvas.SetCommand(new NoneCommand());

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -12,6 +13,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SteelsCAM.Localization;
@@ -157,6 +159,7 @@ public partial class AddPart : Window
 	public AddPart()
 	{
 		InitializeComponent();
+		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 		DialogHelper.ApplyDialogResources(this, "addpart");
 		dgvShapeDetails.ItemsSource = observableCollection_0;
 		var headers = new[] { "ShapeName", "Quantity", "Length", "Width", "Note", "Note1" };
@@ -408,6 +411,22 @@ public partial class AddPart : Window
 		{
 			method_62();
 		}
+	}
+
+	private void PartWindow_SizeChanged(object sender, SizeChangedEventArgs e)
+	{
+		const double splitWidth = 600;
+		const double splitHeight = 430;
+		bool narrow = e.NewSize.Width < splitWidth;
+		bool sideBySide = !narrow && e.NewSize.Height < splitHeight;
+		var browserWeight = new GridLength(1.6, GridUnitType.Star);
+		partWorkspace.RowDefinitions[0].Height = narrow ? browserWeight : GridLength.Star;
+		partWorkspace.RowDefinitions[2].Height = sideBySide ? new GridLength(0) : GridLength.Star;
+		partWorkspace.ColumnDefinitions[0].Width = sideBySide ? browserWeight : GridLength.Star;
+		partWorkspace.ColumnDefinitions[1].Width = sideBySide ? GridLength.Star : new GridLength(0);
+		Grid.SetRow(nestingShapesPanel, sideBySide ? 0 : 2);
+		Grid.SetColumn(nestingShapesPanel, sideBySide ? 1 : 0);
+		Grid.SetRowSpan(nestingShapesPanel, sideBySide ? 2 : 1);
 	}
 
 	private void WindowBase_ContentRendered(object sender, EventArgs e)

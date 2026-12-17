@@ -1,10 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.Localization;
@@ -54,6 +57,7 @@ public partial class OpenFileDialogWithPreview : Window, IDisposable
 	{
 		this.fileSystemOnly = fileSystemOnly;
 		InitializeComponent();
+		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 		DialogHelper.ApplyDialogResources(this, "openfiledialogwithpreview");
 		wPFExplorerTree1 = new UcDesktopFolderBrowser();
 		fileExplorerHost.Child = wPFExplorerTree1;
@@ -201,6 +205,19 @@ public partial class OpenFileDialogWithPreview : Window, IDisposable
 
 	private void WindowBase_ContentRendered(object sender, EventArgs e) =>
 		wPFExplorerTree1.SetSelectedFilePath(initialDirectory ?? Configuration.GetConfiguration().OpenFileDialogFolderPath);
+
+	private void OpenDialog_SizeChanged(object sender, SizeChangedEventArgs e)
+	{
+		if (!e.WidthChanged)
+			return;
+
+		const double footerWidth = 480;
+		bool compact = e.NewSize.Width < footerWidth;
+		Grid.SetRow(openActions, compact ? 1 : 0);
+		Grid.SetColumn(openActions, compact ? 0 : 2);
+		Grid.SetColumnSpan(openActions, compact ? 3 : 1);
+		openActions.Margin = compact ? new Thickness(0, 6, 0, 0) : default;
+	}
 
 	private void ThemeChanged(object sender, EventArgs e) => ucSheetStockHolding_0?.RenderPreview();
 

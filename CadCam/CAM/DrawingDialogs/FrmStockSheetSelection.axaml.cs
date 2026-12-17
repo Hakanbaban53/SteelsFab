@@ -5,6 +5,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using SteelsCAM.CadCam.Command;
@@ -39,6 +40,16 @@ public partial class FrmStockSheetSelection : Window
 			column.Header = TextFor((string)column.Header);
 		method_12();
 		AppTheme.Changed += ThemeChanged;
+	}
+
+	private void StockWindowSizeChanged(object sender, SizeChangedEventArgs e)
+	{
+		if (!e.HeightChanged)
+			return;
+
+		bool shortWindow = e.NewSize.Height < 420;
+		StockBodyScroll.VerticalScrollBarVisibility = shortWindow ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled;
+		StockBody.Height = shortWindow ? 270 : double.NaN;
 	}
 
 	private string TextFor(string key) => (string)Resources[key];
@@ -189,6 +200,7 @@ public partial class FrmStockSheetSelection : Window
 		try
 		{
 			var editor = new FrmStockSheetCreateModify(sheet, creating);
+			DialogHelper.FitToWorkingArea(this, editor);
 			await editor.ShowDialog(this);
 			return editor.Accepted;
 		}

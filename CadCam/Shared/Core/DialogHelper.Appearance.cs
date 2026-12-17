@@ -55,6 +55,9 @@ public partial class DialogHelper
 
 	internal static void ShowOwnedAvaloniaDialog(Window owner, Window dialog, bool allowHide = false)
 	{
+		if (dialog.Classes.Contains("fit-work-area"))
+			FitToWorkingArea(owner, dialog);
+
 		var frame = new DispatcherFrame();
 		void EndFrameOnClose(object sender, EventArgs e) => frame.Continue = false;
 		void EndFrameOnHide(object sender, AvaloniaPropertyChangedEventArgs e)
@@ -88,5 +91,25 @@ public partial class DialogHelper
 			if (allowHide)
 				dialog.PropertyChanged -= EndFrameOnHide;
 		}
+	}
+
+	internal static void FitToWorkingArea(Window owner, Window dialog)
+	{
+		var screen = (owner == null ? null : owner.Screens.ScreenFromWindow(owner))
+			?? dialog.Screens.Primary ?? dialog.Screens.All.FirstOrDefault();
+		if (screen == null)
+			return;
+
+		// WorkingArea excludes reserved desktop space, but the window still needs room for its frame.
+		const double horizontalFrameAllowance = 16;
+		const double verticalFrameAllowance = 48;
+		double width = Math.Max(dialog.MinWidth, screen.WorkingArea.Width / screen.Scaling - horizontalFrameAllowance);
+		double height = Math.Max(dialog.MinHeight, screen.WorkingArea.Height / screen.Scaling - verticalFrameAllowance);
+		dialog.MaxWidth = Math.Min(dialog.MaxWidth, width);
+		dialog.MaxHeight = Math.Min(dialog.MaxHeight, height);
+		if (dialog.Width > width)
+			dialog.Width = width;
+		if (dialog.Height > height)
+			dialog.Height = height;
 	}
 }

@@ -55,13 +55,7 @@ public class SmartDimensionCommand : DimensionBaseCommand
 		}
 	}
 
-	public override void Cancel()
-	{
-		if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
-		{
-			CancelDimensionCommand(CurrentCanvas);
-		}
-	}
+	public override void Cancel() => CancelDimensionCommand(CommandEnums.CommandStatusExtended.Step2);
 
 	public override void ShowCommandStatus()
 	{

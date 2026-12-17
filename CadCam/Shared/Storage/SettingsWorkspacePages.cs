@@ -67,16 +67,16 @@ public partial class UcOptionDialog
     {
         var kerf = WorkspaceChecks(chkUseOffsetFromDatabase, chkAllowLeadInOutPointOutsideCanvas);
         AddWorkspaceRow(kerf, "CuttingOffset", txtCuttingOffset);
-        chkUseOffsetFromDatabase.Content = AvaloniaWorkspaceLabel("Settings.EnterKerfManually", wrap: true);
+        chkUseOffsetFromDatabase.Content = AvaloniaWorkspaceLabel("Settings.EnterKerfManually");
 
         var settings = WorkspaceChecks(chkManualLeadInput, chkZeroLeadInOut);
         AddWorkspaceRow(settings, "LeadInLineThickness", udLeadThickness);
-        chkManualLeadInput.Content = AvaloniaWorkspaceLabel("Settings.EditLeadValuesManually", wrap: true);
+        chkManualLeadInput.Content = AvaloniaWorkspaceLabel("Settings.EditLeadValuesManually");
 
         MoveWorkspaceControl(leadSettings);
         leadSettings.IsLineArcSelectionVisible = false;
         var geometry = new Av.StackPanel();
-        var automaticHint = AvaloniaWorkspaceLabel("Settings.AutomaticValuesHint", wrap: true, muted: true);
+        var automaticHint = AvaloniaWorkspaceLabel("Settings.AutomaticValuesHint", muted: true);
         void ShowAutomaticHint() => automaticHint.IsVisible = chkManualLeadInput.IsChecked != true;
         ShowAutomaticHint();
         chkManualLeadInput.IsCheckedChanged += (_, _) => ShowAutomaticHint();
@@ -113,11 +113,11 @@ public partial class UcOptionDialog
     private void BuildWorkspaceSimulation()
     {
         var simulation = new Av.StackPanel();
-        AddWorkspaceRow(simulation, "KerfWidtInSimulation", cmbSimulationKurf, wrapLabel: true);
-        simulation.Children.Add(AvaloniaWorkspaceLabel("Settings.KerfHint", wrap: true, muted: true));
+        AddWorkspaceRow(simulation, "KerfWidtInSimulation", cmbSimulationKurf);
+        simulation.Children.Add(AvaloniaWorkspaceLabel("Settings.KerfHint", muted: true));
 
         var essi = new Av.StackPanel();
-        AddWorkspaceRow(essi, "EssiCodeTolerance", txtEssiTolerance, wrapLabel: true);
+        AddWorkspaceRow(essi, "EssiCodeTolerance", txtEssiTolerance);
         var page = new Av.StackPanel();
         page.Children.Add(WorkspaceColumns(
             WorkspaceCard(AvaloniaWorkspaceLabel("Settings.CutWidth"), simulation),
@@ -137,9 +137,9 @@ public partial class UcOptionDialog
     {
         var fields = new Av.StackPanel();
         AddWorkspaceRow(fields, "ConvertToArcs", txtConvertToArcsTolerance);
-        AddWorkspaceRow(fields, "DetectErrorAndPartTolerance", txtDetectErrorTolerance, wrapLabel: true);
+        AddWorkspaceRow(fields, "DetectErrorAndPartTolerance", txtDetectErrorTolerance);
         AddWorkspaceRow(fields, "ReduceNodes", txtReduceNodesTolerance);
-        fields.Children.Add(AvaloniaWorkspaceLabel("Settings.MeasurementUnitHint", wrap: true, muted: true));
+        fields.Children.Add(AvaloniaWorkspaceLabel("Settings.MeasurementUnitHint", muted: true));
         var card = WorkspaceCard(AvaloniaWorkspaceLabel("Settings.ToleranceValues"), fields);
         var page = new Av.Grid { MaxWidth = 660, HorizontalAlignment = AvLayout.HorizontalAlignment.Left };
         page.Children.Add(card);
@@ -149,10 +149,10 @@ public partial class UcOptionDialog
     private void BuildWorkspaceFilenames()
     {
         var controls = WorkspaceChecks(chkAddNumberCounterForFileName, chkExcludeFirstfileFromCounting);
-        chkAddNumberCounterForFileName.Content = AvaloniaWorkspaceLabel("Settings.NumberFilesWhenExportingMultipleSheets", wrap: true);
-        chkExcludeFirstfileFromCounting.Content = AvaloniaWorkspaceLabel("Settings.LeaveTheFirstFileUnnumbered", wrap: true);
-        AddWorkspaceRow(controls, "StartCountingFileNameFromNumber", txtFileCounter, wrapLabel: true);
-        AddWorkspaceRow(controls, "AddSymbolBetweenFileNameandNumbers", txtSymbolBetweenFileNameAndNumber, wrapLabel: true);
+        chkAddNumberCounterForFileName.Content = AvaloniaWorkspaceLabel("Settings.NumberFilesWhenExportingMultipleSheets");
+        chkExcludeFirstfileFromCounting.Content = AvaloniaWorkspaceLabel("Settings.LeaveTheFirstFileUnnumbered");
+        AddWorkspaceRow(controls, "StartCountingFileNameFromNumber", txtFileCounter);
+        AddWorkspaceRow(controls, "AddSymbolBetweenFileNameandNumbers", txtSymbolBetweenFileNameAndNumber);
         numberingPreview = new Av.TextBlock
         {
             Name = "workspaceFilenamePreview",
@@ -181,7 +181,7 @@ public partial class UcOptionDialog
             : stem + ".mpg";
     }
 
-    private Av.TextBlock AvaloniaWorkspaceLabel(string key, bool wrap = false, bool muted = false)
+    private Av.TextBlock AvaloniaWorkspaceLabel(string key, bool muted = false)
     {
         string Text() => key.StartsWith("Settings.", StringComparison.Ordinal)
             ? SettingsText(key)
@@ -190,8 +190,7 @@ public partial class UcOptionDialog
         {
             Text = Text(),
             VerticalAlignment = AvLayout.VerticalAlignment.Center,
-            TextWrapping = wrap ? AvMedia.TextWrapping.Wrap : AvMedia.TextWrapping.NoWrap,
-            TextTrimming = wrap ? AvMedia.TextTrimming.None : AvMedia.TextTrimming.CharacterEllipsis
+            TextWrapping = AvMedia.TextWrapping.Wrap
         };
         label.Classes.Add(muted ? "settings-note" : "settings-label");
         translateWorkspaceLabels.Add(() => label.Text = Text());
@@ -212,13 +211,13 @@ public partial class UcOptionDialog
         return card;
     }
 
-    private void AddWorkspaceRow(Av.Panel panel, string key, Av.Control editor, bool wrapLabel = false)
+    private void AddWorkspaceRow(Av.Panel panel, string key, Av.Control editor)
     {
         MoveWorkspaceControl(editor);
         editor.Width = 114;
         editor.MinHeight = 27;
         editor.Margin = new Avalonia.Thickness(8, 0, 0, 0);
-        var label = AvaloniaWorkspaceLabel(key, wrapLabel);
+        var label = AvaloniaWorkspaceLabel(key);
         Avalonia.Automation.AutomationProperties.SetLabeledBy(editor, label);
         var row = new Av.DockPanel { MinHeight = 32 };
         Av.DockPanel.SetDock(editor, Av.Dock.Right);
@@ -249,6 +248,19 @@ public partial class UcOptionDialog
         Av.Grid.SetColumn(right, 2);
         grid.Children.Add(left);
         grid.Children.Add(right);
+        grid.RowDefinitions = new Av.RowDefinitions("Auto,Auto");
+        grid.SizeChanged += (_, e) =>
+        {
+            if (!e.WidthChanged)
+                return;
+
+            bool stack = e.NewSize.Width < 560;
+            grid.ColumnDefinitions[0].Width = new Av.GridLength(stack ? 1 : leftWeight, Av.GridUnitType.Star);
+            grid.ColumnDefinitions[1].Width = new Av.GridLength(stack ? 0 : 14);
+            grid.ColumnDefinitions[2].Width = stack ? new Av.GridLength(0) : Av.GridLength.Star;
+            Av.Grid.SetRow(right, stack ? 1 : 0);
+            Av.Grid.SetColumn(right, stack ? 0 : 2);
+        };
         return grid;
     }
 

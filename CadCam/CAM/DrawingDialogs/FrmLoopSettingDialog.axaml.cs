@@ -3,6 +3,7 @@ using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 
 namespace SteelsCAM.CadCam.DrawingDialogs;
 
@@ -19,6 +20,7 @@ public partial class FrmLoopSettingDialog : Window
 	public FrmLoopSettingDialog(LoopSetting loopSetting)
 	{
 		InitializeComponent();
+		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 		DialogHelper.ApplyDialogResources(this, "frmloopsettingdialog");
 		this.loopSetting = loopSetting;
 		txtRadius.Text = loopSetting.Radius.ToString(CultureInfo.CurrentCulture);

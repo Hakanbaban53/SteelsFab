@@ -42,6 +42,7 @@ public partial class DialogHelper
 		string initialDirectory, bool allowNewFolder = true)
 	{
 		var dialog = new FolderSelectionDialog(title, initialDirectory, allowNewFolder);
+		FitToWorkingArea(owner, dialog);
 		return dialog.ShowDialog<string>(owner);
 	}
 }

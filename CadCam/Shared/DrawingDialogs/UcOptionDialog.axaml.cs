@@ -11,6 +11,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.LogicalTree;
 using SteelsCAM.Localization;
 using AvImaging = Avalonia.Media.Imaging;
@@ -743,9 +744,10 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 
 	public void SetLanguangeDictionary()
 	{
+		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 		DialogHelper.ApplyLocalizedResources(this, "ucoptiondialog");
 		leadSettings.RefreshLanguage();
-		displaySettings.RefreshRenderingText();
+		displaySettings.RefreshLanguage();
 		simulationSettings.Resources["MergeSameDAngle"] = LocalizedText.Get("Cam.MergeSameDAngle");
 		fileNamingSettings.Resources["InvalidText"] = LocalizedText.Get("Common.InvalidText");
 		if (cmbSimulationKurf.Items.FirstOrDefault() is Av.ComboBoxItem actualKerf)
@@ -815,6 +817,9 @@ public partial class UcOptionDialog : UserControl, INotifyPropertyChanged
 		btnNext.IsDefault = btnNext.IsEnabled;
 		btnUpdate.IsDefault = !btnNext.IsEnabled;
 	}
+
+	private void SettingsSizeChanged(object sender, SizeChangedEventArgs e) =>
+		tabControl.Classes.Set("narrow", e.NewSize.Width < 700);
 
 	private bool IsTabAvailable(int index) => tabControl.Items[index] is TabItem { IsVisible: true, IsEnabled: true };
 

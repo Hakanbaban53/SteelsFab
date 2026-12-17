@@ -10,14 +10,6 @@ public partial class UcOptionDialog
 
     private void BuildWorkspaceAppearance()
     {
-        var page = new Av.Grid
-        {
-            ColumnDefinitions = new Av.ColumnDefinitions("0.9*,14,1.5*"),
-            RowDefinitions = new Av.RowDefinitions("Auto,Auto")
-        };
-        page.ColumnDefinitions[0].MinWidth = 244;
-        page.ColumnDefinitions[2].MinWidth = 245;
-
         var viewOptions = new Av.StackPanel();
         AddWorkspaceRow(viewOptions, "Language", cmbLanguage);
         AddWorkspaceRow(viewOptions, "Unit", cmbMeasurementUnit);
@@ -33,12 +25,16 @@ public partial class UcOptionDialog
         }
         MoveWorkspaceControl(displaySettings.rendering3dSettings);
         viewOptions.Children.Add(displaySettings.rendering3dSettings);
-        page.Children.Add(WorkspaceCard(AvaloniaWorkspaceLabel("DisplaySettings"), viewOptions));
-
+        var displayCard = WorkspaceCard(AvaloniaWorkspaceLabel("DisplaySettings"), viewOptions);
         workspaceColors = new Av.Primitives.UniformGrid { Columns = 2 };
         var colorsCard = WorkspaceCard(AvaloniaWorkspaceLabel("ColorSettings"), workspaceColors);
-        Av.Grid.SetColumn(colorsCard, 2);
-        page.Children.Add(colorsCard);
+        colorsCard.SizeChanged += (_, e) =>
+        {
+            if (e.WidthChanged)
+                workspaceColors.Columns = e.NewSize.Width < 370 ? 1 : 2;
+        };
+        var page = new Av.StackPanel();
+        page.Children.Add(WorkspaceColumns(displayCard, colorsCard, 0.75));
 
         var paths = new Av.StackPanel();
         txtExportDirectoryPath.IsEnabled = true;
@@ -46,8 +42,6 @@ public partial class UcOptionDialog
         AddDirectoryRow(paths, "ExportDirectory", txtExportDirectoryPath, displaySettings.btnExportDirctoryBrowse);
         AddDirectoryRow(paths, "NestFileLocation", txtNestFileLocation, displaySettings.btnNestFileLocation);
         var pathsCard = WorkspaceCard(AvaloniaWorkspaceLabel("ExportSettings"), paths);
-        Av.Grid.SetRow(pathsCard, 1);
-        Av.Grid.SetColumnSpan(pathsCard, 3);
         page.Children.Add(pathsCard);
         SetWorkspacePage(displaySettings, page);
     }
@@ -59,7 +53,7 @@ public partial class UcOptionDialog
             return;
 
         MoveWorkspaceControl(picker);
-        ((Av.StackPanel)picker.Content).Children.RemoveAt(1);
+        ((Av.Panel)picker.Content).Children.RemoveAt(1);
         picker.Margin = new Avalonia.Thickness(6, 0, 0, 0);
         picker.MinWidth = 0;
         picker.Width = 54;
@@ -84,6 +78,7 @@ public partial class UcOptionDialog
         MoveWorkspaceControl(browse);
         editor.MinHeight = 27;
         editor.Margin = default;
+        editor.FlowDirection = FlowDirection.LeftToRight;
         editor.Classes.Add("application-dialog");
         browse.MinWidth = 82;
         browse.Margin = new Avalonia.Thickness(8, 0, 0, 0);

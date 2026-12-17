@@ -9,6 +9,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs;
 public partial class PdfReportSettings : UserControl
 {
 	public PdfReportSettings() => InitializeComponent();
+
+	private void ReportSettingsSizeChanged(object sender, SizeChangedEventArgs e) =>
+		Classes.Set("narrow", e.NewSize.Width < 600);
 }
 
 public sealed class ReportPartPreview : Image

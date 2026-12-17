@@ -229,12 +229,6 @@ public class StatusBarMessageContainer
 
 	public static string ERROR_IN_SHAPE => ResourceManager.GetString("ERROR_IN_SHAPE", cultureInfo_0);
 
-	public static string ERROR_REPORT => ResourceManager.GetString("ERROR_REPORT", cultureInfo_0);
-
-	public static string ERROR_REPORT_GENERATED => ResourceManager.GetString("ERROR_REPORT_GENERATED", cultureInfo_0);
-
-	public static string ERROR_REPORT_GENERATION_FAILED => ResourceManager.GetString("ERROR_REPORT_GENERATION_FAILED", cultureInfo_0);
-
 	public static string ERRORS_ARE_HILIGHTED_PLEASE_CORRECT_ERRORS => ResourceManager.GetString("ERRORS_ARE_HILIGHTED_PLEASE_CORRECT_ERRORS", cultureInfo_0);
 
 	public static string ESSI_FILE_EXT => ResourceManager.GetString("ESSI_FILE_EXT", cultureInfo_0);

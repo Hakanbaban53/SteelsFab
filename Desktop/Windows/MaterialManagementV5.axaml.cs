@@ -6,6 +6,7 @@ using System.Globalization;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -311,6 +312,30 @@ public partial class MaterialManagementV5 : Window
         dgvMaterialThickness.CancelEdit();
         MaterialDataProvider.ResetDataSet();
         InitializeMaterialGrids();
+    }
+
+    private void MaterialSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        bool narrow = e.NewSize.Width < 780;
+        bool shortWindow = e.NewSize.Height < 440;
+        MaterialScroll.VerticalScrollBarVisibility = narrow || shortWindow
+            ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled;
+        MaterialWorkspace.MinHeight = shortWindow && !narrow ? 380 : 0;
+        if (!e.WidthChanged)
+            return;
+
+        MaterialWorkspace.ColumnDefinitions[0].Width = narrow ? GridLength.Star : new GridLength(272);
+        MaterialWorkspace.ColumnDefinitions[1].Width = new GridLength(narrow ? 0 : 12);
+        MaterialWorkspace.ColumnDefinitions[2].Width = narrow ? new GridLength(0) : GridLength.Star;
+        DockPanel.SetDock(MaterialPrimaryActions, narrow ? Dock.Bottom : Dock.Right);
+        MaterialPrimaryActions.Margin = narrow ? new Thickness(0, 5, 0, 0) : default;
+        MaterialSelection.Height = narrow ? 370 : double.NaN;
+        MaterialParameters.Height = narrow ? 430 : double.NaN;
+        MaterialParameters.Margin = narrow ? new Thickness(0, 8, 0, 0) : default;
+        Grid.SetRowSpan(MaterialSelection, narrow ? 1 : 2);
+        Grid.SetRow(MaterialParameters, narrow ? 1 : 0);
+        Grid.SetColumn(MaterialParameters, narrow ? 0 : 2);
+        Grid.SetRowSpan(MaterialParameters, narrow ? 1 : 2);
     }
 
     private void ShowMaterialError(string key) =>

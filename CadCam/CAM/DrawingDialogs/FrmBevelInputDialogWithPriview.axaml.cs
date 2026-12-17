@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
@@ -161,6 +162,7 @@ public partial class FrmBevelInputDialogWithPriview : Window
 	public FrmBevelInputDialogWithPriview()
 	{
 		InitializeComponent();
+		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 		DialogHelper.ApplyDialogResources(this, "frmbevelinputdialogwithpriview");
 		Resources["PreparingPreview"] = LocalizedText.Get("Common.PreparingPreview");
 		viewPort.Pose = new ViewportCamera(new(315.4f, -237.3f, 128.3f), new(-315.4f, 237.3f, -113.3f),
@@ -186,6 +188,21 @@ public partial class FrmBevelInputDialogWithPriview : Window
 		{
 			ExceptionHelper.LogError(exception_);
 		}
+	}
+
+	private void BevelWindow_SizeChanged(object sender, SizeChangedEventArgs e)
+	{
+		if (!e.WidthChanged)
+			return;
+
+		const double sideBySideWidth = 580;
+		bool stacked = e.NewSize.Width < sideBySideWidth;
+		bevelLayout.ColumnDefinitions[1].Width = stacked ? new GridLength(0) : new GridLength(300);
+		bevelLayout.RowDefinitions[1].Height = stacked ? new GridLength(1.5, GridUnitType.Star) : new GridLength(0);
+		Grid.SetRow(bevelForm, stacked ? 1 : 0);
+		Grid.SetColumn(bevelForm, stacked ? 0 : 1);
+		Grid.SetRow(propertyGrid, stacked ? 0 : 1);
+		Grid.SetRow(dimensionDrawing, stacked ? 1 : 0);
 	}
 
 	private void WindowBase_Loaded(object sender, EventArgs e)
@@ -446,6 +463,7 @@ public partial class FrmBevelInputDialogWithPriview : Window
 		try
 		{
 			var dialog = new FrmBevelPartsSelectionDialog(wpfcommonCanvas_0.CurrentCommand, BevelOffsetInput, CommonEnums.ApplyOperationMode.Cancel);
+			DialogHelper.FitToWorkingArea(this, dialog);
 			await dialog.ShowDialog(this);
 			if (!dialog.Applied)
 			{
@@ -647,6 +665,7 @@ public partial class FrmBevelInputDialogWithPriview : Window
             MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
 			CommonFunction.GetUIMessage("DO_NOT_SHOW_THIS_MESSAGE_AGAIN"));
 		DialogHelper.ApplyDialogResources(dialog);
+		DialogHelper.FitToWorkingArea(this, dialog);
 		await dialog.ShowDialog(this);
 		bool_2 = dialog.Outcome == CommonEnums.MessageBoxResult.Yes;
 		bool_1 = !dialog.IsDoNotShowChecked;

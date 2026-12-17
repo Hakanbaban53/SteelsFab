@@ -568,7 +568,7 @@ public class RemnantCommand : BaseCommand
 			frmStockSheetSaveDialogNew.SaveSheetStockDelegate = saveSheetStockDelegate_0;
 			try
 			{
-				DialogHelper.ShowAvaloniaDialog(null, frmStockSheetSaveDialogNew);
+				DialogHelper.ShowAvaloniaDialog(camCanvas.GetOwnerWindow(), frmStockSheetSaveDialogNew);
 			}
 			finally
 			{

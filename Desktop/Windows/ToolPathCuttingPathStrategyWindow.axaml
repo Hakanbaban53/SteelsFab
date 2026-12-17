@@ -3,7 +3,7 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="{DynamicResource Title}" WindowStartupLocation="CenterOwner" CanResize="False"
-    SizeToContent="WidthAndHeight" ShowInTaskbar="False" Icon="/Assets/app.ico"
+    SizeToContent="Height" Width="512" Classes="fit-work-area" ShowInTaskbar="False" Icon="/Assets/app.ico"
     Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
   <Window.Resources>
       <ControlTemplate x:Key="MarkingPartPreview" TargetType="TemplatedControl">
@@ -30,29 +30,32 @@
         </Border>
       </ControlTemplate>
   </Window.Resources>
-  <StackPanel Margin="16" Width="480">
-    <RadioButton Name="rbtnApplyForThisSheetOnly" Classes="radio-card"
-                 AutomationProperties.Name="{DynamicResource AllShapesMarkingThenCut}">
-      <DockPanel>
-        <StackPanel DockPanel.Dock="Right" Width="236" Margin="12,0,0,0" Orientation="Horizontal" IsHitTestVisible="False">
-          <TemplatedControl Width="112" Height="62" Focusable="False" Foreground="{DynamicResource ThemeSuccess}" Template="{StaticResource MarkingSheetPreview}" />
-        </StackPanel>
-        <TextBlock Text="{DynamicResource AllShapesMarkingThenCut}" TextWrapping="Wrap" VerticalAlignment="Center" />
-      </DockPanel>
-    </RadioButton>
-    <RadioButton Name="rbtnApplyForAllSheets" Margin="0,8,0,0" Classes="radio-card"
-                 AutomationProperties.Name="{DynamicResource AllSheetsMarkingThenCut}">
-      <DockPanel>
-        <StackPanel DockPanel.Dock="Right" Width="236" Margin="12,0,0,0" Orientation="Horizontal" IsHitTestVisible="False">
-          <TemplatedControl Width="112" Height="62" Focusable="False" Foreground="{DynamicResource ThemeSuccess}" Template="{StaticResource MarkingSheetPreview}" />
-          <TemplatedControl Width="112" Height="62" Margin="12,0,0,0" Focusable="False" Foreground="{DynamicResource ThemeMuted}" Template="{StaticResource MarkingSheetPreview}" />
-        </StackPanel>
-        <TextBlock Text="{DynamicResource AllSheetsMarkingThenCut}" TextWrapping="Wrap" VerticalAlignment="Center" />
-      </DockPanel>
-    </RadioButton>
-    <StackPanel Margin="0,16,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
+  <DockPanel Margin="16" KeyboardNavigation.TabNavigation="Cycle">
+    <WrapPanel DockPanel.Dock="Bottom" Margin="0,10,0,0" HorizontalAlignment="Right">
       <Button Classes="application-dialog" Name="btnApply" MinWidth="90" MinHeight="29" Content="{DynamicResource Apply}" IsDefault="True" Click="btnApply_Click" />
       <Button Classes="application-dialog" Name="btnCancel" MinWidth="90" MinHeight="29" Margin="8,0,0,0" Content="{DynamicResource Cancel}" IsCancel="True" Click="btnCancel_Click" />
-    </StackPanel>
-  </StackPanel>
+    </WrapPanel>
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+        <RadioButton Name="rbtnApplyForThisSheetOnly" Classes="radio-card" HorizontalAlignment="Stretch"
+                     AutomationProperties.Name="{DynamicResource AllShapesMarkingThenCut}">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <TextBlock Text="{DynamicResource AllShapesMarkingThenCut}" TextWrapping="Wrap" VerticalAlignment="Center" />
+            <TemplatedControl Grid.Column="1" Width="86" FlowDirection="LeftToRight" Height="48" Focusable="False" Foreground="{DynamicResource ThemeSuccess}" Template="{StaticResource MarkingSheetPreview}" />
+          </Grid>
+        </RadioButton>
+        <RadioButton Name="rbtnApplyForAllSheets" Margin="0,8,0,0" Classes="radio-card" HorizontalAlignment="Stretch"
+                     AutomationProperties.Name="{DynamicResource AllSheetsMarkingThenCut}">
+          <Grid ColumnDefinitions="*,1.35*" ColumnSpacing="10">
+            <TextBlock Text="{DynamicResource AllSheetsMarkingThenCut}" TextWrapping="Wrap" VerticalAlignment="Center" />
+            <Grid Grid.Column="1" ColumnDefinitions="*,*" ColumnSpacing="6" MaxWidth="184"
+                  HorizontalAlignment="Right" IsHitTestVisible="False" FlowDirection="LeftToRight">
+              <TemplatedControl Height="48" Focusable="False" Foreground="{DynamicResource ThemeSuccess}" Template="{StaticResource MarkingSheetPreview}" />
+              <TemplatedControl Grid.Column="1" Height="48" Focusable="False" Foreground="{DynamicResource ThemeMuted}" Template="{StaticResource MarkingSheetPreview}" />
+            </Grid>
+          </Grid>
+        </RadioButton>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
 </Window>

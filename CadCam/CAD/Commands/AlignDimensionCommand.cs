@@ -50,13 +50,7 @@ public class AlignDimensionCommand : DimensionBaseCommand
 		method_3(mousePoint, commandSenderType);
 	}
 
-	public override void Cancel()
-	{
-		if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3)
-		{
-			CancelDimensionCommand(CurrentCanvas);
-		}
-	}
+	public override void Cancel() => CancelDimensionCommand(CommandEnums.CommandStatusExtended.Step3);
 
 	public override void ShowCommandStatus()
 	{

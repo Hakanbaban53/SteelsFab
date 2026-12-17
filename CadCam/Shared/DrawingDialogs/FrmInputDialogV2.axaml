@@ -1,7 +1,7 @@
 <Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmInputDialogV2"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Name="dialog" Title="{DynamicResource Title}" Width="350"
-        WindowDecorations="None" WindowStartupLocation="CenterScreen" SizeToContent="Height"
+        Title="{DynamicResource Title}" Width="350" Classes="fit-work-area"
+        WindowStartupLocation="CenterOwner" SizeToContent="Height"
         CanResize="False" ShowInTaskbar="False" Opened="WindowBase_Loaded" KeyDown="Window_KeyDown"
         Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
   <Window.Styles>
@@ -33,6 +33,13 @@
       <Setter Property="HorizontalAlignment" Value="Stretch" />
       <Setter Property="HorizontalContentAlignment" Value="Center" />
     </Style>
+    <Style Selector="Button.parameter-input">
+      <Setter Property="ContentTemplate">
+        <DataTemplate>
+          <TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center" />
+        </DataTemplate>
+      </Setter>
+    </Style>
     <Style Selector="Button.mouse-input">
       <Setter Property="Margin" Value="1" />
       <Setter Property="Padding" Value="2" />
@@ -43,15 +50,10 @@
       <Setter Property="HorizontalContentAlignment" Value="Center" />
     </Style>
   </Window.Styles>
-  <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="2" CornerRadius="3">
-    <Grid RowDefinitions="Auto,Auto,Auto" Margin="12,10">
-      <TextBlock Name="sheetHeading" IsVisible="False" Text="{Binding #dialog.Title}"
-                 FontSize="15" FontWeight="SemiBold" Margin="10,4,10,8" />
-      <StackPanel Grid.Row="1" Spacing="6">
-        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
-          <StackPanel Name="pnlMain" Spacing="6" />
-          <StackPanel Name="pnlRight" Grid.Column="1" IsVisible="False" VerticalAlignment="Top" />
-        </Grid>
+  <Grid RowDefinitions="*,Auto" Margin="12,10">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="6">
+        <StackPanel Name="pnlMain" Spacing="6" />
         <Expander Name="epdMouseInput" Classes="input-group" Header="{DynamicResource MouseInput}" Focusable="False">
           <StackPanel Margin="4" Spacing="4" HorizontalAlignment="Center">
             <UniformGrid Columns="3" Width="156">
@@ -76,12 +78,12 @@
           </StackPanel>
         </Expander>
       </StackPanel>
-      <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="5" Spacing="20">
-        <Button Name="btnOk" Classes="application-dialog" Content="{DynamicResource Ok}" MinWidth="60"
-                Height="30" IsDefault="True" Click="btnOk_Click" />
-        <Button Name="btnCancel" Classes="application-dialog" Content="{DynamicResource Cancel}" MinWidth="60"
-                Height="30" Click="btnCancel_Click" />
-      </StackPanel>
-    </Grid>
-  </Border>
+    </ScrollViewer>
+    <WrapPanel Grid.Row="1" HorizontalAlignment="Center" Margin="5">
+      <Button Name="btnOk" Classes="application-dialog" Content="{DynamicResource Ok}" MinWidth="60"
+              MinHeight="32" Margin="4" IsDefault="True" Click="btnOk_Click" />
+      <Button Name="btnCancel" Classes="application-dialog" Content="{DynamicResource Cancel}" MinWidth="60"
+              MinHeight="32" Margin="4" Click="btnCancel_Click" />
+    </WrapPanel>
+  </Grid>
 </Window>

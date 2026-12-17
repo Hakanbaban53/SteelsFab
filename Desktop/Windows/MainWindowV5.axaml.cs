@@ -375,8 +375,6 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		drawingSurface = new DrawingWorkspaceSurface();
 		drawingSurface.SetSurfaces(cadCanvasDx, camCanvasDx, hruler, vruler);
 		workspace.DrawingSurfaceHost.Child = drawingSurface;
-		workspace.StatusSplitter.DragStarted += method_294;
-		workspace.StatusSplitter.DragCompleted += method_295;
 		ConnectWorkspaceFileDrops(workspace);
 		ucBevelCuttingSequence = new UcBevelCuttingSequence { SaveCuttingSequenceOnSelectionChanged = true };
 		topTools.bevelCuttingSequenceHost.Content = ucBevelCuttingSequence;
@@ -416,8 +414,8 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		cadCanvasDx.OnMeasurementChange += method_6;
 		camCanvasDx.OnMeasurementChange += UpdateBottomZoom;
 		cadCanvasDx.ViewportPanned += CadViewportPanned;
-		SizeChanged += (_, args) => UpdateBottomPanelWidth(args.NewSize.Width);
-		UpdateBottomPanelWidth(Bounds.Width);
+		SizeChanged += (_, args) => UpdateBottomPanelLayout(args.NewSize.Width, args.NewSize.Height);
+		UpdateBottomPanelLayout(Bounds.Width, Bounds.Height);
 		InitializeBottomPanel();
 		camCanvas.OnCanvasInvalidated += camCanvas_OnCanvasInvalidated;
 		UpdateSimulationAvailability();
@@ -681,7 +679,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 			(CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvasDx.CanvasD2D : camCanvasDx.CanvasD2D)
 				.InputModifiers = e.KeyModifiers;
 		bool isWindowShortcut = e.KeyModifiers.HasFlag(DrawingModifiers.Control)
-			|| e.Key is DrawingKey.F1 or DrawingKey.F4;
+			|| e.Key == DrawingKey.F4;
 		if (!drawingHasFocus && !isWindowShortcut)
 			return;
 		if (camWorkspacePanel?.IsKeyboardFocusWithin == true)
@@ -769,16 +767,6 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		else if (e.Key == DrawingKey.S && e.KeyModifiers == (DrawingModifiers.Control | DrawingModifiers.Shift))
 		{
 			qabtnSaveAs_Click(this, null);
-		}
-		else if (e.Key == DrawingKey.F1)
-		{
-			string helpFilePath = Common.GetHelpFilePath();
-			if (!File.Exists(helpFilePath))
-			{
-				DialogHelper.ShowMessage(null, CommonFunction.GetUIMessage("FILE_NOT_FOUND"));
-				return;
-			}
-			Process.Start(new ProcessStartInfo(helpFilePath) { UseShellExecute = true });
 		}
 		if (e.Key == DrawingKey.Enter)
 		{
@@ -1516,8 +1504,7 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	private void InitializeRibbon()
 	{
-		ribbonMain1 = new MainWindowRibbon(() => btnWelcomeDialog_Click(this, null), () => btnTutoruial_Click(this, null),
-			() => btnReportError_Click(this, null), () => btnAbout_Click(this, null));
+		ribbonMain1 = new MainWindowRibbon(() => btnAbout_Click(this, null));
 		ribbonMain1.SelectedTabChanged += ribbonMain1_SelectedTabChanged;
 		ribbonMain1.VisibilityChanged += (_, _) => UpdateTopCommandBarVisibility();
 		ribbonMain1.ThemeSelected += ThemeMenu_Click;
@@ -4747,32 +4734,6 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		DialogHelper.ShowOwnedAvaloniaDialog(this, new About());
 	}
 
-	private void btnReportError_Click(object sender, RoutedEventArgs e)
-	{
-		FrmReportError frmReportError = new FrmReportError();
-		DialogHelper.ShowOwnedAvaloniaDialog(this, frmReportError);
-	}
-
-	private void btnTutoruial_Click(object sender, RoutedEventArgs e)
-	{
-		string helpFilePath = Common.GetHelpFilePath();
-		if (File.Exists(helpFilePath))
-		{
-			Process.Start(new ProcessStartInfo(helpFilePath) { UseShellExecute = true });
-		}
-		else
-		{
-			DialogHelper.ShowMessage(null, Localization.LocalizedText.Get("MainWindow.TutorialsUnavailable"), Localization.LocalizedText.Get("Common.NotAvailable"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
-		}
-	}
-
-
-	private void btnWelcomeDialog_Click(object sender, RoutedEventArgs e)
-	{
-		WelcomeDialog welcomeDialog = new WelcomeDialog();
-		DialogHelper.ShowOwnedAvaloniaDialog(this, welcomeDialog);
-	}
-
 	private void btnShapeProperty_Click(object sender, RoutedEventArgs e)
 	{
 		PropertyCommand propertyCommand = new PropertyCommand(cadCanvas);
@@ -4870,6 +4831,9 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 
 	private void RefreshRibbonResources()
 	{
+		var flowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft
+			? Avalonia.Media.FlowDirection.RightToLeft : Avalonia.Media.FlowDirection.LeftToRight;
+		topTools.FlowDirection = sideTools.FlowDirection = flowDirection;
 		DialogHelper.ApplyThemeResources(workspace);
 		DialogHelper.ApplyThemeResources(ribbonMain1);
 		DialogHelper.ApplyLocalizedResources(ribbonMain1, "mainwindow");
@@ -6723,26 +6687,6 @@ public partial class MainWindowV5 : Avalonia.Controls.Window, INotifyPropertyCha
 		DrawingCanvasControl surface = CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvasDx : camCanvasDx;
 		surface.ZoomAt(surface.LastMouseWheelPoint, zoomIn: false);
 	}
-
-	private void method_294(object sender, Avalonia.Input.VectorEventArgs e)
-	{
-		DrawingCanvasSurface.DisableResizing();
-	}
-
-	private void method_295(object sender, Avalonia.Input.VectorEventArgs e)
-	{
-		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
-		{
-			DrawingCanvasSurface.EnableResizing(cadCanvasDx.CanvasD2D);
-			cadCanvasDx.DoInvalidate();
-		}
-		else
-		{
-			DrawingCanvasSurface.EnableResizing(camCanvasDx.CanvasD2D);
-			camCanvasDx.DoInvalidate();
-		}
-	}
-
 
 	private void method_298(CommonEnums.eFlipType eFlipType_0)
 	{

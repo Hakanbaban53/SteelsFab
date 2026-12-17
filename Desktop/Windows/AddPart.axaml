@@ -3,10 +3,10 @@
         xmlns:parts="using:SteelsCAM.CadCam.DrawingDialogs"
         xmlns:input="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
         x:Class="SteelsCAM.Desktop.AddPart" Title="{DynamicResource AddCAMShapes}"
-        Width="840" Height="630" MinWidth="680" MinHeight="540"
-        Icon="avares://SteelsCAM/Assets/app.ico" WindowStartupLocation="CenterScreen"
+        Width="840" Height="630" MinWidth="344" MinHeight="300" Classes="fit-work-area"
+        Icon="avares://SteelsCAM/Assets/app.ico" WindowStartupLocation="CenterOwner"
         CanMinimize="False" ShowInTaskbar="False" Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
-        Opened="WindowBase_ContentRendered" Closing="method_3">
+        Opened="WindowBase_ContentRendered" Closing="method_3" SizeChanged="PartWindow_SizeChanged">
   <Window.Styles>
     <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
     <Style Selector="Button.add-part-action">
@@ -17,18 +17,17 @@
   <Grid Name="grdMain">
       <Grid Name="partWorkspace">
         <Grid.RowDefinitions>
-          <RowDefinition Height="43*" />
+          <RowDefinition Height="*" />
           <RowDefinition Height="Auto" />
-          <RowDefinition Height="43*" />
+          <RowDefinition Height="*" />
           <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="33*" />
-          <ColumnDefinition Width="40*" />
-          <ColumnDefinition Width="26*" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="0" />
         </Grid.ColumnDefinitions>
-        <parts:UcDesktopFolderBrowser Name="wPFExplorerTree1" Margin="5" Grid.Row="0" Grid.ColumnSpan="3" />
-        <Border Margin="5,2,5,0" CornerRadius="5" BorderBrush="{DynamicResource ThemeBorder}" Grid.Row="1" Grid.ColumnSpan="3" BorderThickness="1">
+        <parts:UcDesktopFolderBrowser Name="wPFExplorerTree1" Margin="5" />
+        <Border Margin="5,2,5,0" CornerRadius="5" BorderBrush="{DynamicResource ThemeBorder}" Grid.Row="1" BorderThickness="1">
           <WrapPanel Orientation="Horizontal">
             <Button Classes="application-dialog add-part-action" Name="btnBrowseFiles" Content="{DynamicResource BrowseFiles}" MinWidth="112" Click="btnBrowseFiles_Click" />
             <Button Classes="application-dialog add-part-action" Name="btnAddShapesFromGallery" IsVisible="False" HorizontalAlignment="Left" Content="{DynamicResource AddShapeFromMyGallery}" Width="135" Click="btnAddShapesFromGallery_Click" />
@@ -40,12 +39,12 @@
                                          MinWidth="60" TextAlignment="Left" IsInputNonZeroPositiveOnly="True" />
           </WrapPanel>
         </Border>
-        <Border Grid.Row="2" Grid.ColumnSpan="3" Margin="5" BorderBrush="{DynamicResource ThemeBorder}"
+        <Border Name="nestingShapesPanel" Grid.Row="2" Margin="5" BorderBrush="{DynamicResource ThemeBorder}"
                 BorderThickness="1" CornerRadius="5" Background="{DynamicResource ThemeSurface}">
           <DockPanel>
             <TextBlock DockPanel.Dock="Top" Margin="8,5" Text="{DynamicResource NestingShapes}" FontWeight="SemiBold" />
             <DataGrid Name="dgvShapeDetails" AutoGenerateColumns="False" SelectionMode="Extended"
-                      HeadersVisibility="All" GridLinesVisibility="All" RowHeight="52"
+                      HeadersVisibility="All" GridLinesVisibility="All" RowHeight="52" HorizontalScrollBarVisibility="Auto"
                       LoadingRow="method_12" KeyDown="dgvShapeDetails_KeyDown">
               <DataGrid.ContextMenu>
                 <ContextMenu>
@@ -57,11 +56,11 @@
                 <DataGridTemplateColumn Width="SizeToCells" IsReadOnly="True">
                   <DataGridTemplateColumn.CellTemplate>
                     <DataTemplate>
-                      <parts:ReportPartPreview Height="50" Width="100" DrawingShapes="{ReflectionBinding DrawingShapes}" />
+                      <parts:ReportPartPreview Height="50" Width="100" FlowDirection="LeftToRight" DrawingShapes="{ReflectionBinding DrawingShapes}" />
                     </DataTemplate>
                   </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTemplateColumn Width="48*" SortMemberPath="ShapeName">
+                <DataGridTemplateColumn Width="48*" MinWidth="110" SortMemberPath="ShapeName">
                   <DataGridTemplateColumn.CellTemplate>
                     <DataTemplate><TextBlock Text="{ReflectionBinding ShapeName}" TextWrapping="Wrap" /></DataTemplate>
                   </DataGridTemplateColumn.CellTemplate>
@@ -92,11 +91,11 @@
             </DataGrid>
           </DockPanel>
         </Border>
-        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="0" Grid.ColumnSpan="3">
+        <WrapPanel Grid.Row="3" HorizontalAlignment="Right" Grid.ColumnSpan="2">
           <Button Classes="application-dialog add-part-action" Name="btnQuickNesting" Content="{DynamicResource AutoNesting}" MinWidth="100" Click="btnQuickNesting_Click" />
           <Button Classes="application-dialog add-part-action" Name="btnManualNesting" Content="{DynamicResource ManualNesting}" MinWidth="100" Click="btnManualNesting_Click" />
           <Button Classes="application-dialog add-part-action" Name="btnCancel" Content="{DynamicResource Cancel}" MinWidth="100" Click="btnCancel_Click" />
-        </StackPanel>
+        </WrapPanel>
       </Grid>
       <Grid Name="busyIndicator" IsVisible="False">
         <Border Background="{DynamicResource ThemeWindow}" Opacity="0.65" />

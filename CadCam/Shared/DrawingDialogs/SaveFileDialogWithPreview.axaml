@@ -1,10 +1,10 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="SteelsCAM.CadCam.DrawingDialogs.SaveFileDialogWithPreview"
-        Title="{DynamicResource TitleSave}" Width="940" Height="540" MinWidth="700" MinHeight="430"
+        Title="{DynamicResource TitleSave}" Width="940" Height="540" MinWidth="344" MinHeight="270" Classes="fit-work-area"
         Icon="avares://SteelsCAM.CadCam/Assets/app.ico" WindowStartupLocation="CenterOwner"
         ShowInTaskbar="False" UseLayoutRounding="True" Background="{DynamicResource ThemeWindow}"
-        Foreground="{DynamicResource ThemeText}" Loaded="SaveDialog_Loaded" Opened="SaveDialog_ContentRendered">
+        Foreground="{DynamicResource ThemeText}" Loaded="SaveDialog_Loaded" Opened="SaveDialog_ContentRendered" SizeChanged="SaveDialog_SizeChanged">
   <Window.Styles>
     <Style Selector="Button.save-footer">
       <Setter Property="MinWidth" Value="92" />
@@ -25,7 +25,7 @@
       <RowDefinition Height="*" />
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
-    <Grid Name="previewLayout" Margin="14,12">
+    <Grid Name="previewLayout" Margin="14,12" RowDefinitions="*,0">
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="*" />
         <ColumnDefinition Width="0" />
@@ -34,15 +34,16 @@
                       HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
       <Border x:Name="nestingPanel" IsVisible="False" Background="{DynamicResource ThemeSurface}"
               BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" CornerRadius="5" Padding="20">
-        <StackPanel>
-          <TextBlock Text="{DynamicResource NestingSaveTitle}" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap" />
-          <TextBlock x:Name="nestingDescription" Text="{DynamicResource NestingSaveDescription}"
-                     Margin="0,8,0,18" TextWrapping="Wrap" Foreground="{DynamicResource ThemeMuted}" />
-          <TextBlock x:Name="nestingDestinationLabel" Text="{DynamicResource NestingDestination}"
-                     Margin="0,0,0,6" FontWeight="SemiBold" />
-          <TextBox x:Name="nestingDestination" IsReadOnly="True" Padding="8,6" TextWrapping="Wrap"
-                   AutomationProperties.LabeledBy="{Binding #nestingDestinationLabel}" />
-        </StackPanel>
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+          <StackPanel>
+            <TextBlock x:Name="nestingDescription" Text="{DynamicResource NestingSaveDescription}"
+                       Margin="0,0,0,12" TextWrapping="Wrap" Foreground="{DynamicResource ThemeMuted}" />
+            <TextBlock x:Name="nestingDestinationLabel" Text="{DynamicResource NestingDestination}"
+                       Margin="0,0,0,6" FontWeight="SemiBold" />
+            <TextBox x:Name="nestingDestination" IsReadOnly="True" Padding="8,6" TextWrapping="Wrap" FlowDirection="LeftToRight"
+                     AutomationProperties.LabeledBy="{Binding #nestingDestinationLabel}" />
+          </StackPanel>
+        </ScrollViewer>
       </Border>
       <Border x:Name="outputPreviewPanel" Grid.Column="1" IsVisible="False" Margin="10,0,0,0" Padding="10"
               Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}"
@@ -51,9 +52,9 @@
           <TextBlock DockPanel.Dock="Top" Margin="0,0,0,8" FontWeight="SemiBold"
                      Text="{DynamicResource SavePreviewHeading}" />
           <TextBlock x:Name="outputPreviewSize" DockPanel.Dock="Bottom" IsVisible="False"
-                     Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource ThemeMuted}" />
+                     Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource ThemeMuted}" FlowDirection="LeftToRight" />
           <Grid Name="outputPreviewViewport" Background="{DynamicResource ThemeCanvas}" SizeChanged="OutputPreview_SizeChanged">
-            <Image Name="outputPreview" Stretch="Uniform" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+            <Image Name="outputPreview" Stretch="Uniform" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" FlowDirection="LeftToRight" />
             <TextBlock Name="outputNoData" Text="{DynamicResource NoDataFound}" IsVisible="False"
                        Foreground="{DynamicResource ThemeDanger}" FontSize="15"
                        HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -63,11 +64,7 @@
     </Grid>
     <Border Grid.Row="1" Background="{DynamicResource ThemeSurface}"
         BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0" Padding="14,12">
-      <Grid>
-        <Grid.RowDefinitions>
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
+      <Grid RowDefinitions="Auto,Auto,Auto">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto" />
           <ColumnDefinition Width="*" />
@@ -75,20 +72,20 @@
         </Grid.ColumnDefinitions>
         <Label x:Name="fileNameLabel" Target="{Binding #txtFileName}" Padding="0,0,14,0"
                VerticalAlignment="Center" Foreground="{DynamicResource ThemeText}" Content="{DynamicResource FileName}" />
-        <TextBox Name="txtFileName" Grid.Column="1" Padding="8,3" MinHeight="32" VerticalContentAlignment="Center"
+        <TextBox Name="txtFileName" Grid.Column="1" Padding="8,3" MinHeight="32" VerticalContentAlignment="Center" FlowDirection="LeftToRight"
                  AutomationProperties.LabeledBy="{Binding #fileNameLabel}" />
         <Label Name="fileTypeLabel" Grid.Row="1" Target="{Binding #cmbFileTypes}" Padding="0,0,14,0"
                VerticalAlignment="Center" Foreground="{DynamicResource ThemeText}" Content="{DynamicResource FileOfType}" />
         <ComboBox Name="cmbFileTypes" Grid.Row="1" Grid.Column="1" Margin="0,8,0,0" Padding="8,3" MinHeight="32"
                   AutomationProperties.LabeledBy="{Binding #fileTypeLabel}" DisplayMemberBinding="{ReflectionBinding Value}"
                   SelectionChanged="cmbFileTypes_SelectionChanged" />
-        <TextBlock Name="singleFileType" Grid.Row="1" Grid.Column="1" Margin="8,8,0,0" VerticalAlignment="Center" IsVisible="False" />
-        <StackPanel Grid.Row="1" Grid.Column="2" Margin="16,8,0,0" Orientation="Horizontal">
+        <TextBlock Name="singleFileType" Grid.Row="1" Grid.Column="1" Margin="8,8,0,0" TextWrapping="Wrap" VerticalAlignment="Center" IsVisible="False" />
+        <WrapPanel Name="saveActions" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Right" Margin="16,8,0,0">
           <Button Name="btnSave" Classes="application-dialog save-footer" Content="{DynamicResource Save}" IsEnabled="False"
                   IsDefault="{Binding !#fileBrowserHost.IsKeyboardFocusWithin}" Click="btnSave_Click" />
           <Button Name="btnCancel" Classes="application-dialog save-footer" Margin="8,0,0,0" Content="{DynamicResource Cancel}"
                   IsCancel="True" Click="btnCancel_Click" />
-        </StackPanel>
+        </WrapPanel>
       </Grid>
     </Border>
   </Grid>

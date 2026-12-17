@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -69,19 +70,32 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 		AppTheme.Changed -= RefreshTheme;
 		AppTheme.Changed += RefreshTheme;
 		RefreshTheme(this, EventArgs.Empty);
-		if (!ShowFileExplorer)
-		{
-			gridContainer.ColumnDefinitions[1].Width = new GridLength(0);
-			filePane.IsVisible = false;
-		}
-		if (!ShowPreview)
-		{
-			gridContainer.ColumnDefinitions[2].Width = new GridLength(0);
-			previewPane.IsVisible = false;
-		}
-		gridSplitter.IsVisible = ShowFileExplorer || ShowPreview;
+		filePane.IsVisible = ShowFileExplorer;
+		previewPane.IsVisible = ShowPreview;
+		ApplyBrowserLayout(Bounds.Size);
 		spFolderOperation.IsVisible = AllowFolderOperations;
 		btnDeleteFolder.IsVisible = AllowFolderDeletion;
+	}
+
+	private void BrowserSizeChanged(object sender, SizeChangedEventArgs e) => ApplyBrowserLayout(e.NewSize);
+
+	private void ApplyBrowserLayout(Size size)
+	{
+		const double stackedPreviewWidth = 600;
+		const double minimumSideBySideWidth = 360;
+		const double shortBrowserHeight = 220;
+		bool fitsSideBySide = size.Width >= stackedPreviewWidth ||
+			(size.Width >= minimumSideBySideWidth && size.Height < shortBrowserHeight);
+		bool stackPreview = ShowPreview && !fitsSideBySide;
+		gridContainer.ColumnDefinitions[1].Width = ShowFileExplorer
+			? new GridLength(1.1, GridUnitType.Star)
+			: new GridLength(0);
+		gridContainer.ColumnDefinitions[2].Width = ShowPreview && !stackPreview ? GridLength.Star : new GridLength(0);
+		gridContainer.RowDefinitions[1].Height = stackPreview ? GridLength.Star : new GridLength(0);
+		Grid.SetRow(previewPane, stackPreview ? 1 : 0);
+		Grid.SetColumn(previewPane, stackPreview ? 0 : 2);
+		Grid.SetColumnSpan(previewPane, stackPreview ? 3 : 1);
+		gridSplitter.IsVisible = ShowFileExplorer || (ShowPreview && !stackPreview);
 	}
 
 	private void RefreshTheme(object sender, EventArgs args)
@@ -427,7 +441,7 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 		var token = source.Token;
 		busyIndicator.IsVisible = true;
 		previewContent.IsVisible = false;
-		btnEnlarge.Content = FolderText(zoomIn ? "ZoomOut" : "ZoomIn");
+		previewDetailLabel.Text = FolderText(zoomIn ? "ZoomOut" : "ZoomIn");
 		try
 		{
 			if (isImage)

@@ -2,12 +2,37 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
              x:Class="SteelsCAM.CadCam.DrawingDialogs.PdfReportSettings"
-             Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" x:CompileBindings="False">
+             Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" x:CompileBindings="False"
+             SizeChanged="ReportSettingsSizeChanged">
   <UserControl.Styles>
     <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
     <Style Selector="CheckBox.report-option">
-      <Setter Property="MinHeight" Value="24" />
+      <Setter Property="MinHeight" Value="32" />
       <Setter Property="Padding" Value="0" />
+      <Setter Property="ContentTemplate">
+        <DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" /></DataTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Grid#pdfDetails">
+      <Setter Property="Grid.Column" Value="1" />
+    </Style>
+    <Style Selector=":is(UserControl).narrow Grid#pdfSections > StackPanel">
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+    <Style Selector=":is(UserControl).narrow Grid#pdfDetails">
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+    <Style Selector="StackPanel#pdfLogoFields">
+      <Setter Property="Grid.Column" Value="1" />
+    </Style>
+    <Style Selector=":is(UserControl).narrow Grid#pdfBranding > StackPanel">
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+    <Style Selector=":is(UserControl).narrow StackPanel#pdfLogoFields">
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Grid.Column" Value="0" />
     </Style>
     <Style Selector="DataGridRow">
       <Setter Property="MinHeight" Value="66" />
@@ -28,19 +53,14 @@
       <Setter Property="AcceptsReturn" Value="True" />
     </Style>
   </UserControl.Styles>
-  <Grid Name="grpPdfExportOptions" Margin="14,12,14,12" UseLayoutRounding="True">
-    <Grid.RowDefinitions>
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="*" />
-    </Grid.RowDefinitions>
-    <TextBlock Name="pdfOptionsHeading" Text="{DynamicResource PDFExportOptions}" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,10" />
-    <Grid Grid.Row="1">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="0.78*" MinWidth="245" />
-        <ColumnDefinition Width="12" />
-        <ColumnDefinition Width="1.22*" />
-      </Grid.ColumnDefinitions>
-      <ScrollViewer x:Name="pdfOptionsScroll" VerticalScrollBarVisibility="Auto">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <Grid Name="grpPdfExportOptions" Margin="10,10" UseLayoutRounding="True">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <TextBlock Name="pdfOptionsHeading" Text="{DynamicResource PDFExportOptions}" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,10" />
+      <Grid Name="pdfSections" Grid.Row="1" ColumnDefinitions="0.78*,1.22*" ColumnSpacing="12" RowDefinitions="Auto,Auto" RowSpacing="10">
         <StackPanel>
           <HeaderedContentControl Classes="application-dialog" BorderBrush="{DynamicResource ThemeBorder}" Header="{DynamicResource CalculationSettings}" Padding="12" Margin="0,0,0,10">
             <StackPanel>
@@ -64,61 +84,53 @@
             </StackPanel>
           </HeaderedContentControl>
         </StackPanel>
-      </ScrollViewer>
-      <Grid Grid.Column="2">
-        <Grid.RowDefinitions>
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="10" />
-          <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
-        <HeaderedContentControl Classes="application-dialog" BorderBrush="{DynamicResource ThemeBorder}" Header="{DynamicResource Logo}" Padding="12">
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="14" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <StackPanel>
-              <TextBlock x:Name="pdfCustomerLabel" Text="{DynamicResource CustomerName}"
-                         Foreground="{DynamicResource ThemeMuted}" />
-              <TextBox Name="txtCustomerName" Classes="application-dialog" Margin="0,5,0,8" MinHeight="27" VerticalContentAlignment="Center"
-                       AutomationProperties.LabeledBy="{Binding #pdfCustomerLabel}" />
-              <DockPanel LastChildFill="False">
-                <TextBlock x:Name="pdfFontColorLabel" Text="{DynamicResource FontColor}" Margin="0,0,8,0" VerticalAlignment="Center"
-                           Foreground="{DynamicResource ThemeMuted}" />
-                <local:CanvasColorPicker Classes="canvas-color" Name="cpPdfNumberColor" MinWidth="0" Width="54" Height="27" AutomationProperties.Name="{DynamicResource FontColor}" AutomationProperties.LabeledBy="{Binding #pdfFontColorLabel}" />
-              </DockPanel>
-            </StackPanel>
-            <StackPanel Grid.Column="2" HorizontalAlignment="Stretch">
-              <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1"
-                      Background="{DynamicResource ThemeRaised}" CornerRadius="4" Padding="5">
-                <Image Name="imgLogo" MaxWidth="190" Height="52" Stretch="Uniform" />
-              </Border>
-              <Button Name="btnLogo" MinHeight="26" Margin="0,6,0,0"
-                      Content="{DynamicResource Edit}" Classes="application-dialog" />
-            </StackPanel>
-          </Grid>
-        </HeaderedContentControl>
-        <HeaderedContentControl Classes="application-dialog" Name="pdfNotesSection" BorderBrush="{DynamicResource ThemeBorder}" Grid.Row="2" Header="{DynamicResource UserData}" Padding="10">
-          <DataGrid Name="dgvShapeDetails" FontWeight="Normal" HeadersVisibility="Column"
-                    GridLinesVisibility="Horizontal"
-                    HorizontalScrollBarVisibility="Auto" AutoGenerateColumns="False" Background="{DynamicResource ThemeSurface}" Foreground="{DynamicResource ThemeText}"
-                    AutomationProperties.Name="{DynamicResource UserData}">
-            <DataGrid.Columns>
-              <DataGridTemplateColumn Width="82" IsReadOnly="True">
-                <DataGridTemplateColumn.CellTemplate>
-                  <DataTemplate>
-                    <local:ReportPartPreview Height="50" Width="68" Margin="5" VerticalAlignment="Center" DrawingShape="{Binding Part}" />
-                  </DataTemplate>
-                </DataGridTemplateColumn.CellTemplate>
-              </DataGridTemplateColumn>
-              <DataGridTextColumn Header="{DynamicResource ShapeName}" Width="120" IsReadOnly="True" Binding="{Binding Title, Mode=OneWay}" />
-              <DataGridTextColumn Header="{DynamicResource Note}" Width="*" MinWidth="150" Binding="{Binding Note, Mode=TwoWay}" />
-              <DataGridTextColumn Header="{DynamicResource Note1}" Width="*" MinWidth="138" Binding="{Binding Note1, Mode=TwoWay}" />
-            </DataGrid.Columns>
-          </DataGrid>
-        </HeaderedContentControl>
+        <Grid Name="pdfDetails" RowDefinitions="Auto,Auto" RowSpacing="10">
+          <HeaderedContentControl Classes="application-dialog" BorderBrush="{DynamicResource ThemeBorder}" Header="{DynamicResource Logo}" Padding="12">
+            <Grid Name="pdfBranding" ColumnDefinitions="*,*" ColumnSpacing="14" RowDefinitions="Auto,Auto" RowSpacing="8">
+              <StackPanel>
+                <TextBlock x:Name="pdfCustomerLabel" Text="{DynamicResource CustomerName}"
+                           Foreground="{DynamicResource ThemeMuted}" TextWrapping="Wrap" />
+                <TextBox Name="txtCustomerName" Classes="application-dialog" Margin="0,5,0,8" MinHeight="27" VerticalContentAlignment="Center"
+                         AutomationProperties.LabeledBy="{Binding #pdfCustomerLabel}" />
+                <DockPanel>
+                  <local:CanvasColorPicker Classes="canvas-color" Name="cpPdfNumberColor" DockPanel.Dock="Right" MinWidth="0"
+                                           Width="54" Height="27" AutomationProperties.Name="{DynamicResource FontColor}"
+                                           AutomationProperties.LabeledBy="{Binding #pdfFontColorLabel}" />
+                  <TextBlock x:Name="pdfFontColorLabel" Text="{DynamicResource FontColor}" Margin="0,0,8,0" VerticalAlignment="Center"
+                             Foreground="{DynamicResource ThemeMuted}" TextWrapping="Wrap" />
+                </DockPanel>
+              </StackPanel>
+              <StackPanel Name="pdfLogoFields" HorizontalAlignment="Stretch">
+                <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1"
+                        Background="{DynamicResource ThemeRaised}" CornerRadius="4" Padding="5">
+                  <Image Name="imgLogo" MaxWidth="190" Height="52" Stretch="Uniform" />
+                </Border>
+                <Button Name="btnLogo" MinHeight="26" Margin="0,6,0,0"
+                        Content="{DynamicResource Edit}" Classes="application-dialog" />
+              </StackPanel>
+            </Grid>
+          </HeaderedContentControl>
+          <HeaderedContentControl Classes="application-dialog" Name="pdfNotesSection" BorderBrush="{DynamicResource ThemeBorder}" Grid.Row="1" Header="{DynamicResource UserData}" Padding="10">
+            <DataGrid Name="dgvShapeDetails" FontWeight="Normal" HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal" Height="236"
+                      HorizontalScrollBarVisibility="Auto" AutoGenerateColumns="False" Background="{DynamicResource ThemeSurface}" Foreground="{DynamicResource ThemeText}"
+                      AutomationProperties.Name="{DynamicResource UserData}">
+              <DataGrid.Columns>
+                <DataGridTemplateColumn Width="82" IsReadOnly="True">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <local:ReportPartPreview Height="50" Width="68" Margin="5" VerticalAlignment="Center" DrawingShape="{Binding Part}" />
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="{DynamicResource ShapeName}" Width="120" IsReadOnly="True" Binding="{Binding Title, Mode=OneWay}" />
+                <DataGridTextColumn Header="{DynamicResource Note}" Width="*" MinWidth="150" Binding="{Binding Note, Mode=TwoWay}" />
+                <DataGridTextColumn Header="{DynamicResource Note1}" Width="*" MinWidth="138" Binding="{Binding Note1, Mode=TwoWay}" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </HeaderedContentControl>
+        </Grid>
       </Grid>
     </Grid>
-  </Grid>
+  </ScrollViewer>
 </UserControl>

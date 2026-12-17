@@ -1,6 +1,8 @@
+using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 
 namespace SteelsCAM.CadCam.DrawingDialogs;
 
@@ -11,6 +13,7 @@ public partial class FrmLeadInLeadOutValidationErrorDialog : Window
 	public FrmLeadInLeadOutValidationErrorDialog()
 	{
 		InitializeComponent();
+		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 		DialogHelper.ApplyDialogResources(this, "frmleadinleadoutvalidationerrordialog");
 	}
 
@@ -30,6 +33,7 @@ public partial class FrmLeadInLeadOutValidationErrorDialog : Window
 	{
 		if (e.Key == Key.Escape)
 		{
+			e.Handled = true;
 			btnNo_Click(this, e);
 		}
 	}

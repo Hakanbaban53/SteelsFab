@@ -775,12 +775,6 @@ public static class Common
 
 	public const string SHEET_QUANTITY_IS_NOT_DEDUCTED_FROM_STOCK_MANAGEMENT = "SHEET_QUANTITY_IS_NOT_DEDUCTED_FROM_STOCK_MANAGEMENT";
 
-	public const string ERROR_REPORT = "ERROR_REPORT";
-
-	public const string ERROR_REPORT_GENERATED = "ERROR_REPORT_GENERATED";
-
-	public const string ERROR_REPORT_GENERATION_FAILED = "ERROR_REPORT_GENERATION_FAILED";
-
 	public const string ORIGIN_POINT = "ORIGIN_POINT";
 
 	public const string INVALID_ORIGIN_POINT = "INVALID_ORIGIN_POINT";
@@ -1302,12 +1296,5 @@ public static class Common
 		value = stringBuilder.ToString().Replace("%%d", '°'.ToString()).Replace("%%c", 'Ø'.ToString());
 		dictionary_0.Add(string_1, value);
 		return value;
-	}
-
-
-	public static string GetHelpFilePath()
-	{
-		CommonEnums.eLanguare currentLanguage = Configuration.GetConfiguration().CurrentLanguage;
-		return ApplicationPaths.HelpFile(currentLanguage == CommonEnums.eLanguare.Turkey);
 	}
 }

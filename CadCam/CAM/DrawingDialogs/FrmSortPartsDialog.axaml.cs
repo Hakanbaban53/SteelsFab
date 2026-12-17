@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Avalonia;
@@ -256,6 +257,7 @@ public partial class FrmSortPartsDialog : Window
 	public FrmSortPartsDialog(List<IPartInfo> list_6, Configuration configuration_1)
 	{
 		InitializeComponent();
+		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 		DialogHelper.ApplyDialogResources(this, "frmsortpartsdialog");
 		_PartsCollection = list_6;
 		_Configuration = configuration_1;
@@ -276,11 +278,6 @@ public partial class FrmSortPartsDialog : Window
 
 	private void WindowBase_Loaded(object sender, EventArgs e)
 	{
-		if (Screens.ScreenFromWindow(this) is { } screen)
-		{
-			Width = Math.Min(Width, screen.WorkingArea.Width / RenderScaling);
-			PartsScroll.MaxHeight = Math.Min(PartsScroll.MaxHeight, screen.WorkingArea.Height / RenderScaling / 2);
-		}
 		method_16(_PartsCollection);
 	}
 
@@ -299,7 +296,10 @@ public partial class FrmSortPartsDialog : Window
 		}
 		else if (e.Key == Key.Escape)
 		{
-			CancelDrag();
+			if (_DragStart)
+				CancelDrag();
+			else
+				Close();
 			e.Handled = true;
 		}
 	}
@@ -385,6 +385,7 @@ public partial class FrmSortPartsDialog : Window
 		dragSource = null;
 		if (_MovingCanvas != null)
 			method_38();
+		_DragStart = false;
 		pointer?.Capture(null);
 	}
 	private void method_4(Grid grid_, Grid grid)

@@ -6,7 +6,6 @@ using System.Resources;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using Avalonia.Controls;
-using Avalonia.Input;
 using Avalonia.Interactivity;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Command;
@@ -531,18 +530,6 @@ public partial class UcPipeOptionDialog : UserControl, INotifyPropertyChanged
 		tabPipeSheetSize.IsVisible = visible;
 		tabPipeMargins.IsVisible = visible;
 		tabCuttingDirection.IsVisible = visible;
-	}
-
-	private void method_3(object sender, PointerPressedEventArgs e)
-	{
-		if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
-			rbOuterXPlusYPlus.IsChecked = true;
-	}
-
-	private void method_4(object sender, PointerPressedEventArgs e)
-	{
-		if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
-			rbOuterXMinusYPlus.IsChecked = true;
 	}
 
 	private void tabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)

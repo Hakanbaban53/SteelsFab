@@ -61,16 +61,31 @@ public abstract class DimensionBaseCommand : BaseCommand
 		}
 	}
 
-	protected void CancelDimensionCommand(CommonCanvas wpfcommonCanvas_1)
+	protected void CancelDimensionCommand(CommandEnums.CommandStatusExtended placementStep)
 	{
-		if (wpfcommonCanvas_1 != null && wpfcommonCanvas_1.NewDrawingObject != null && wpfcommonCanvas_1.NewDrawingObject.ObjectType == CommonEnums.eShape.Dimension)
+		if (IsEditMode)
 		{
-			IDrawObject drawObject = wpfcommonCanvas_1.DataModel.DimensionLayer.Objects.FirstOrDefault((IDrawObject idrawObject_0) => idrawObject_0.Id == wpfcommonCanvas_1.NewDrawingObject.Id);
-			if (drawObject != null)
-			{
-				wpfcommonCanvas_1.DataModel.DimensionLayer.DeleteObject(drawObject);
-			}
+			CloseHiddenPropertyDialog();
+			return;
 		}
+
+		if (CurrentCommandStatusExtended != placementStep ||
+			CurrentCanvas?.NewDrawingObject is not { ObjectType: CommonEnums.eShape.Dimension } dimension)
+			return;
+
+		var layer = CurrentCanvas.DataModel.DimensionLayer;
+		var provisionalObject = layer.Objects.FirstOrDefault(item => item.Id == dimension.Id);
+		if (provisionalObject != null)
+			layer.DeleteObject(provisionalObject);
+	}
+
+	internal void CloseHiddenPropertyDialog()
+	{
+		if (propertyDialog is not { IsHidden: true } dialog)
+			return;
+
+		propertyDialog = null;
+		dialog.Close();
 	}
 
 	protected virtual IDrawObject GetDrawingObjectToMeasure(UnitPoint unitPoint_1, CommonCanvas wpfcommonCanvas_1)
@@ -267,6 +282,7 @@ public abstract class DimensionBaseCommand : BaseCommand
 
 	public void ResetData()
 	{
+		CloseHiddenPropertyDialog();
 		ExistingObject = null;
 		propertyDialog = null;
 		CurrentCanvas.SetCommand(new SelectCommand());

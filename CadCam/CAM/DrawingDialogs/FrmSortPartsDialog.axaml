@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmSortPartsDialog"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Opened="WindowBase_Loaded" Closing="SortDialog_Closing" Width="928" SizeToContent="Height"
+        Opened="WindowBase_Loaded" Closing="SortDialog_Closing" Width="928" SizeToContent="Height" Classes="fit-work-area"
         WindowStartupLocation="CenterOwner" CanResize="False" CanMinimize="False" UseLayoutRounding="True" ShowInTaskbar="False"
         Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" Icon="/Assets/app.ico"
         Title="{DynamicResource Title}">
@@ -47,20 +47,20 @@
       <Setter Property="MinHeight" Value="30" />
     </Style>
   </Window.Styles>
-  <DockPanel>
-    <Border DockPanel.Dock="Bottom" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0" Padding="16,10">
-      <DockPanel LastChildFill="False">
+  <DockPanel KeyboardNavigation.TabNavigation="Cycle">
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0" Padding="8">
+      <WrapPanel HorizontalAlignment="Right">
         <Button x:Name="btnRestoreDefaults" Classes="application-dialog sort-action"
-                Content="{DynamicResource RestoreDefaults}" Click="btnRestoreDefaults_Click" />
-        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                Margin="4" Content="{DynamicResource RestoreDefaults}" Click="btnRestoreDefaults_Click" />
+        <StackPanel Orientation="Horizontal" Margin="4">
           <Button x:Name="btnCancel" Classes="application-dialog sort-action"
                   Content="{DynamicResource Cancel}" Click="btnCancel_Click" />
           <Button x:Name="btnApply" Classes="application-dialog sort-action" Margin="8,0,0,0" IsDefault="True"
                   BorderBrush="{DynamicResource ThemeAccent}" Content="{DynamicResource Apply}" Click="btnApply_Click" />
         </StackPanel>
-      </DockPanel>
+      </WrapPanel>
     </Border>
-    <StackPanel Margin="16,14">
+    <Grid Margin="12,10" RowDefinitions="Auto,Auto,*">
       <Border Padding="12" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}"
               BorderThickness="1" CornerRadius="6">
         <Grid>
@@ -72,7 +72,7 @@
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
           </Grid.ColumnDefinitions>
-          <TextBlock Text="{DynamicResource SortType}" Foreground="{DynamicResource ThemeMuted}"
+          <TextBlock Text="{DynamicResource SortType}" Foreground="{DynamicResource ThemeMuted}" TextWrapping="Wrap"
                      VerticalAlignment="Center" Margin="0,0,12,0" />
           <WrapPanel Grid.Column="1">
             <RadioButton x:Name="rbSwapParts" GroupName="SortMode" Classes="radio-card sort-mode"
@@ -80,7 +80,7 @@
             <RadioButton x:Name="rbMoveParts" GroupName="SortMode" Classes="radio-card sort-mode"
                          Content="{DynamicResource MoveParts}" />
           </WrapPanel>
-          <TextBlock Grid.Row="1" Text="{DynamicResource PartColor}" Foreground="{DynamicResource ThemeMuted}"
+          <TextBlock Grid.Row="1" Text="{DynamicResource PartColor}" Foreground="{DynamicResource ThemeMuted}" TextWrapping="Wrap"
                      VerticalAlignment="Center" Margin="0,8,12,0" />
           <WrapPanel Grid.Row="1" Grid.Column="1" Margin="0,8,0,0">
             <CheckBox x:Name="chkFillPartsWithColor"
@@ -120,8 +120,8 @@
           </WrapPanel>
         </Grid>
       </Border>
-      <TextBlock Margin="0,12,0,6" Foreground="{DynamicResource ThemeMuted}" TextWrapping="Wrap" Text="{DynamicResource ReorderHint}" />
-      <Border Background="{DynamicResource ThemeCanvas}" BorderBrush="{DynamicResource ThemeBorder}"
+      <TextBlock Grid.Row="1" Margin="0,8,0,6" Foreground="{DynamicResource ThemeMuted}" TextWrapping="Wrap" Text="{DynamicResource ReorderHint}" />
+      <Border Grid.Row="2" Background="{DynamicResource ThemeCanvas}" BorderBrush="{DynamicResource ThemeBorder}"
               BorderThickness="1" CornerRadius="6" Padding="6">
         <ScrollViewer x:Name="PartsScroll"
                       HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" MaxHeight="418">
@@ -138,6 +138,6 @@
           </Grid>
         </ScrollViewer>
       </Border>
-    </StackPanel>
+    </Grid>
   </DockPanel>
 </Window>

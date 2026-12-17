@@ -19,7 +19,8 @@ public partial class MainWindowV5
 	public bool PartSortingAvailable => CamPartsCount > 1;
 
 	private bool wideCamPanelExpanded = true;
-	private bool narrowCamPanelExpanded;
+	private bool constrainedCamPanelExpanded;
+	private bool camPanelConstrained;
 	private DrawingStatusBar drawingStatusBar;
 	private CamWorkspacePanel camWorkspacePanel;
 	private CamPartStrip camPartStrip;
@@ -111,11 +112,10 @@ public partial class MainWindowV5
 
 	private void InitializeStatusBar()
 	{
-		drawingStatusBar = new DrawingStatusBar();
+		drawingStatusBar = drawingSurface.StatusBar;
 		drawingStatusBar.ConnectZoomButtons(
 			() => stbtnZoomWindow_Click(this, null), () => stbtnFitToWindow_Click(this, null),
 			() => btnZoomWindowZoomOut_Click(this, null), () => btnZoomWindowZoomIn_Click(this, null));
-		workspace.StatusBarHost.Child = drawingStatusBar;
 	}
 
 	private void RefreshStatusBarResources()
@@ -151,29 +151,32 @@ public partial class MainWindowV5
 		}
 	}
 
-	private void UpdateBottomPanelWidth(double width)
+	private void UpdateBottomPanelLayout(double width, double height)
 	{
-		if (width > 0)
+		if (width <= 0 || height <= 0)
+			return;
+
+		IsCompactBottomPanel = width < 640;
+		IsNarrowBottomPanel = width < 465;
+		bool shortWorkspace = height < 480;
+		bool constrainCamPanel = IsNarrowBottomPanel || shortWorkspace;
+		if (constrainCamPanel != camPanelConstrained && camWorkspacePanel != null)
 		{
-			IsCompactBottomPanel = width < 640;
-			bool narrow = width < 465;
-			if (narrow != IsNarrowBottomPanel && camWorkspacePanel != null)
+			if (constrainCamPanel)
 			{
-				if (narrow)
-				{
-					wideCamPanelExpanded = camWorkspacePanel.IsExpanded;
-					camWorkspacePanel.IsExpanded = narrowCamPanelExpanded;
-				}
-				else
-				{
-					narrowCamPanelExpanded = camWorkspacePanel.IsExpanded;
-					camWorkspacePanel.IsExpanded = wideCamPanelExpanded;
-				}
+				wideCamPanelExpanded = camWorkspacePanel.IsExpanded;
+				camWorkspacePanel.IsExpanded = constrainedCamPanelExpanded;
 			}
-			IsNarrowBottomPanel = narrow;
-			drawingStatusBar?.SetResponsive(IsCompactBottomPanel, narrow);
-			camWorkspacePanel?.SetCompact(IsCompactBottomPanel);
+			else
+			{
+				constrainedCamPanelExpanded = camWorkspacePanel.IsExpanded;
+				camWorkspacePanel.IsExpanded = wideCamPanelExpanded;
+			}
+			camPanelConstrained = constrainCamPanel;
 		}
+		drawingStatusBar?.SetResponsive(IsCompactBottomPanel, IsNarrowBottomPanel);
+		camWorkspacePanel?.SetLayout(IsCompactBottomPanel, IsNarrowBottomPanel,
+			shortWorkspace ? height * 0.18 : double.PositiveInfinity);
 	}
 
 	private void CadViewportPanned(object sender, EventArgs e)

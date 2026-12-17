@@ -2,10 +2,17 @@
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:base="using:SteelsCAM.CadCam.DrawingDialogs.Base" x:CompileBindings="False"
         x:Name="FrmMain" Loaded="Window_Loaded" Width="700" SizeToContent="Height"
-        WindowStartupLocation="CenterScreen" CanResize="False" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" CanResize="False" ShowInTaskbar="False"
         Icon="avares://SteelsCAM.CadCam/Assets/app.ico" FontSize="12"
         Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
   <Window.Styles>
+    <Style Selector="Label">
+      <Setter Property="ContentTemplate">
+        <DataTemplate>
+          <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+        </DataTemplate>
+      </Setter>
+    </Style>
     <Style Selector="Button.stock-action">
       <Setter Property="MinWidth" Value="100" />
       <Setter Property="Margin" Value="2.5" />
@@ -26,63 +33,65 @@
       <RowDefinition Height="*" />
       <RowDefinition Height="auto" />
     </Grid.RowDefinitions>
-    <Border Classes="round-dialog" Padding="5">
-      <Border Name="brdGrdMain" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
-        <Grid>
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition />
-            <ColumnDefinition />
-          </Grid.ColumnDefinitions>
-          <Grid.RowDefinitions>
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-          </Grid.RowDefinitions>
-          <Label Content="{DynamicResource Code}" />
-          <TextBox Classes="application-dialog" GotFocus="textbox_GotFocus" Name="txtCode" Grid.Column="1" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" Text="{Binding Code, Mode=TwoWay}" />
-          <Label Grid.Row="1" Background="{DynamicResource ThemeRaised}" Content="{DynamicResource Machine}" />
-          <ComboBox Name="cmbMachine" Grid.Row="1" Grid.Column="1" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" SelectedValueBinding="{Binding Key}" DisplayMemberBinding="{Binding Value}" Background="{DynamicResource ThemeRaised}" SelectedValue="{Binding MachineId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="cmbMachine_SelectionChanged" />
-          <Label Grid.Row="2" Content="{DynamicResource Material}" />
-          <ComboBox Name="cmbMaterial" Grid.Row="2" Grid.Column="1" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" SelectedValueBinding="{Binding Key}" DisplayMemberBinding="{Binding Value}" SelectedValue="{Binding MaterialId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="cmbMaterial_SelectionChanged" />
-          <Label Grid.Row="3" Content="{DynamicResource Thickness}" Background="{DynamicResource ThemeRaised}" />
-          <ComboBox Name="cmbThickness" Grid.Row="3" Grid.Column="1" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" SelectedValueBinding="{Binding Key}" DisplayMemberBinding="{Binding Value}" Background="{DynamicResource ThemeRaised}" SelectedValue="{Binding MaterialThicknessId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-          <Label Grid.Row="4" Content="{DynamicResource SheetLength}" />
-          <base:PropertyInputBox Classes="application-dialog stock-number" GotFocus="textbox_GotFocus" x:Name="txtWidth" Rule="Positive" Grid.Row="4" Grid.Column="1" AllowNegative="False" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" Text="{Binding Width, Mode=TwoWay, UpdateSourceTrigger=Explicit, StringFormat='{}{0:0.000}'}" />
-          <Label Grid.Row="5" Content="{DynamicResource SheetWidth}" Background="{DynamicResource ThemeRaised}" />
-          <base:PropertyInputBox Classes="application-dialog stock-number" GotFocus="textbox_GotFocus" x:Name="txtHeight" Rule="Positive" Grid.Row="5" Grid.Column="1" AllowNegative="False" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" Background="{DynamicResource ThemeRaised}" Text="{Binding Height, Mode=TwoWay, UpdateSourceTrigger=Explicit, StringFormat='{}{0:0.000}'}" />
-          <Label Grid.Row="7" Content="{DynamicResource Quantity}" />
-          <base:PropertyInputBox Classes="application-dialog stock-number" GotFocus="textbox_GotFocus" x:Name="txtQuantity" Grid.Row="7" Grid.Column="1" AllowNegative="False" Text="{Binding Quantity, Mode=TwoWay, UpdateSourceTrigger=Explicit, StringFormat='{}{0:0}'}" />
-          <Label Grid.Row="8" Content="{DynamicResource Date}" Background="{DynamicResource ThemeRaised}" />
-          <CalendarDatePicker x:Name="txtDate" Grid.Row="8" Grid.Column="1" SelectedDateFormat="Short" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" Background="{DynamicResource ThemeRaised}" SelectedDate="{Binding Date, Mode=TwoWay}" />
-          <Label Grid.Row="9" Content="{DynamicResource UserData}" />
-          <TextBox Classes="application-dialog" GotFocus="textbox_GotFocus" Grid.Row="9" Grid.Column="1" Text="{Binding UserData}" />
-          <Label Name="lblUnitPrice" Grid.Row="10" Content="{DynamicResource UnitPriceKg}" Background="{DynamicResource ThemeRaised}" />
-          <base:PropertyInputBox Classes="application-dialog stock-number" GotFocus="textbox_GotFocus" x:Name="txtCost" Grid.Row="10" Grid.Column="1" AllowNegative="False" Background="{DynamicResource ThemeRaised}" Text="{Binding Cost, Mode=TwoWay, UpdateSourceTrigger=Explicit, StringFormat='{}{0:0.00}'}" />
-          <WrapPanel Grid.Row="12" Grid.Column="1" Margin="0,2,0,0">
-            <CheckBox Content="{DynamicResource Block}" IsChecked="{Binding IsBlocked}" />
-            <TextBlock Margin="5,0,0,0" TextWrapping="Wrap" VerticalAlignment="Center">
-              <Run Text="(" /><Run Text="{DynamicResource Blockedsheetscannotbeusedfornesting}" /><Run Text=")" />
-            </TextBlock>
-          </WrapPanel>
-        </Grid>
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <Border Classes="round-dialog" Padding="5">
+        <Border Name="brdGrdMain" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition />
+              <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="auto" />
+              <RowDefinition Height="auto" />
+              <RowDefinition Height="auto" />
+              <RowDefinition Height="auto" />
+              <RowDefinition Height="auto" />
+              <RowDefinition Height="auto" />
+              <RowDefinition Height="auto" />
+              <RowDefinition Height="auto" />
+              <RowDefinition Height="auto" />
+              <RowDefinition Height="auto" />
+              <RowDefinition Height="auto" />
+              <RowDefinition Height="auto" />
+              <RowDefinition Height="auto" />
+              <RowDefinition Height="auto" />
+            </Grid.RowDefinitions>
+            <Label Content="{DynamicResource Code}" />
+            <TextBox Classes="application-dialog" GotFocus="textbox_GotFocus" Name="txtCode" Grid.Column="1" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" Text="{Binding Code, Mode=TwoWay}" />
+            <Label Grid.Row="1" Background="{DynamicResource ThemeRaised}" Content="{DynamicResource Machine}" />
+            <ComboBox Name="cmbMachine" Grid.Row="1" Grid.Column="1" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" SelectedValueBinding="{Binding Key}" DisplayMemberBinding="{Binding Value}" Background="{DynamicResource ThemeRaised}" SelectedValue="{Binding MachineId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="cmbMachine_SelectionChanged" />
+            <Label Grid.Row="2" Content="{DynamicResource Material}" />
+            <ComboBox Name="cmbMaterial" Grid.Row="2" Grid.Column="1" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" SelectedValueBinding="{Binding Key}" DisplayMemberBinding="{Binding Value}" SelectedValue="{Binding MaterialId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="cmbMaterial_SelectionChanged" />
+            <Label Grid.Row="3" Content="{DynamicResource Thickness}" Background="{DynamicResource ThemeRaised}" />
+            <ComboBox Name="cmbThickness" Grid.Row="3" Grid.Column="1" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" SelectedValueBinding="{Binding Key}" DisplayMemberBinding="{Binding Value}" Background="{DynamicResource ThemeRaised}" SelectedValue="{Binding MaterialThicknessId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <Label Grid.Row="4" Content="{DynamicResource SheetLength}" />
+            <base:PropertyInputBox Classes="application-dialog stock-number" GotFocus="textbox_GotFocus" x:Name="txtWidth" Rule="Positive" Grid.Row="4" Grid.Column="1" AllowNegative="False" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" Text="{Binding Width, Mode=TwoWay, UpdateSourceTrigger=Explicit, StringFormat='{}{0:0.000}'}" />
+            <Label Grid.Row="5" Content="{DynamicResource SheetWidth}" Background="{DynamicResource ThemeRaised}" />
+            <base:PropertyInputBox Classes="application-dialog stock-number" GotFocus="textbox_GotFocus" x:Name="txtHeight" Rule="Positive" Grid.Row="5" Grid.Column="1" AllowNegative="False" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" Background="{DynamicResource ThemeRaised}" Text="{Binding Height, Mode=TwoWay, UpdateSourceTrigger=Explicit, StringFormat='{}{0:0.000}'}" />
+            <Label Grid.Row="7" Content="{DynamicResource Quantity}" />
+            <base:PropertyInputBox Classes="application-dialog stock-number" GotFocus="textbox_GotFocus" x:Name="txtQuantity" Grid.Row="7" Grid.Column="1" AllowNegative="False" Text="{Binding Quantity, Mode=TwoWay, UpdateSourceTrigger=Explicit, StringFormat='{}{0:0}'}" />
+            <Label Grid.Row="8" Content="{DynamicResource Date}" Background="{DynamicResource ThemeRaised}" />
+            <CalendarDatePicker x:Name="txtDate" Grid.Row="8" Grid.Column="1" SelectedDateFormat="Short" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" Background="{DynamicResource ThemeRaised}" SelectedDate="{Binding Date, Mode=TwoWay}" />
+            <Label Grid.Row="9" Content="{DynamicResource UserData}" />
+            <TextBox Classes="application-dialog" GotFocus="textbox_GotFocus" Grid.Row="9" Grid.Column="1" Text="{Binding UserData}" />
+            <Label Name="lblUnitPrice" Grid.Row="10" Content="{DynamicResource UnitPriceKg}" Background="{DynamicResource ThemeRaised}" />
+            <base:PropertyInputBox Classes="application-dialog stock-number" GotFocus="textbox_GotFocus" x:Name="txtCost" Grid.Row="10" Grid.Column="1" AllowNegative="False" Background="{DynamicResource ThemeRaised}" Text="{Binding Cost, Mode=TwoWay, UpdateSourceTrigger=Explicit, StringFormat='{}{0:0.00}'}" />
+            <WrapPanel Grid.Row="12" Grid.ColumnSpan="2" Margin="0,2,0,0">
+              <CheckBox Content="{DynamicResource Block}" IsChecked="{Binding IsBlocked}" />
+              <TextBlock Margin="5,0,0,0" TextWrapping="Wrap" VerticalAlignment="Center">
+                <Run Text="(" /><Run Text="{DynamicResource Blockedsheetscannotbeusedfornesting}" /><Run Text=")" />
+              </TextBlock>
+            </WrapPanel>
+          </Grid>
+        </Border>
       </Border>
-    </Border>
+    </ScrollViewer>
     <Border Grid.Row="1" Classes="round-dialog">
-      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+      <WrapPanel HorizontalAlignment="Right">
         <Button Classes="application-dialog stock-action" Name="btnOK" IsDefault="True" Content="{DynamicResource Save}" Click="btnOK_Click" />
         <Button Classes="application-dialog stock-action" IsCancel="True" Click="btnCancel_Click" Content="{DynamicResource Cancel}" />
-      </StackPanel>
+      </WrapPanel>
     </Border>
   </Grid>
 </Window>

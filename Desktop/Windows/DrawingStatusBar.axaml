@@ -75,9 +75,8 @@
       <Setter Property="Height" Value="44" />
     </Style>
   </UserControl.Styles>
-  <Border Name="statusBarBorder" BorderThickness="0,1,0,0"
-          BorderBrush="{DynamicResource ThemeBorder}" Background="{DynamicResource ThemeSurface}">
-    <Grid Name="gridStatusBar" MinHeight="34" Margin="8,3,5,3" RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*,Auto">
+  <Border Padding="10,3,6,3">
+    <Grid Name="gridStatusBar" MinHeight="34" RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*,Auto">
       <StackPanel Name="coordinates" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
         <TextBlock Text="X" Foreground="{DynamicResource ThemeMuted}" VerticalAlignment="Center" />
         <TextBlock Name="lblCanvasCordX" Text="0" Margin="3,0,7,0" Classes="coordinate" />

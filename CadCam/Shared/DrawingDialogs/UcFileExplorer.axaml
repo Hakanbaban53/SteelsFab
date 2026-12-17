@@ -5,16 +5,16 @@
   <Grid>
     <ListBox Name="lstFiles" BorderThickness="0" Background="{DynamicResource ThemeWindow}"
              AutomationProperties.Name="{DynamicResource FileListHeading}"
-             SelectionMode="Single"
+             SelectionMode="Single" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
              TextSearch.TextBinding="{ReflectionBinding Value}" SelectionChanged="lstFiles_SelectionChanged"
              DoubleTapped="lstFiles_MouseDoubleClick" KeyDown="lstFiles_KeyDown" IsTextSearchEnabled="True">
       <ListBox.ItemTemplate>
         <DataTemplate>
-          <StackPanel Orientation="Horizontal" Margin="2">
+          <Grid ColumnDefinitions="Auto,*" Margin="2">
             <icons:AvaloniaCommandIcon IconName="open" Width="16" Height="16" Margin="0,0,7,0"
                                        Foreground="{DynamicResource ThemeMuted}" />
-            <TextBlock Text="{ReflectionBinding Value}" VerticalAlignment="Center" />
-          </StackPanel>
+            <TextBlock Grid.Column="1" Text="{ReflectionBinding Value}" TextWrapping="Wrap" VerticalAlignment="Center" />
+          </Grid>
         </DataTemplate>
       </ListBox.ItemTemplate>
     </ListBox>

@@ -303,10 +303,10 @@ public partial class UcOptionDialog
     private void ApplyWorkspaceLanguage()
     {
         currentLanguage = Configuration.GetConfiguration().CurrentLanguage.ToString();
-        ApplyOptionLanguage(currentLanguage);
         synchronizingSettings = true;
         try
         {
+            ApplyOptionLanguage(currentLanguage);
             method_26();
             cmbLanguage.SelectedValue = currentLanguage;
         }

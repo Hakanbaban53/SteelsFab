@@ -3,6 +3,6 @@
         xmlns:sim="using:SteelsCAM.Simulator"
         Title="{DynamicResource Simulation}" Icon="avares://SteelsCAM.CadCam/Assets/app.ico"
         WindowStartupLocation="CenterScreen" WindowState="Maximized" Width="1180" Height="760"
-        MinWidth="360" MinHeight="480" Background="{DynamicResource ThemeSurface}" FontSize="13" UseLayoutRounding="True">
+        MinWidth="360" MinHeight="340" Background="{DynamicResource ThemeSurface}" FontSize="13" UseLayoutRounding="True">
   <sim:SimulationWorkspace Name="Workspace" />
 </Window>
