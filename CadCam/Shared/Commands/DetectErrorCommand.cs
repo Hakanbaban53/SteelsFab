@@ -141,17 +141,17 @@ public class DetectErrorCommand : ErrorBaseCommand
 
 	private void method_41()
 	{
-		List<ErrorToolV7> list = CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ErrorToolV7>().ToList();
+		List<ContourErrorTool> list = CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ContourErrorTool>().ToList();
 		if (list.IsNullOrEmpty())
 		{
 			return;
 		}
 		CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 		List<IDrawObject> source = CurrentCanvas.DataModel.ActiveDrawingObjects.Where((IDrawObject idrawObject_0) => !idrawObject_0.IsSelected).ToList();
-		List<ErrorToolV7> list2 = new List<ErrorToolV7>();
+		List<ContourErrorTool> list2 = new List<ContourErrorTool>();
 		for (int num = 0; num < list.Count; num++)
 		{
-			ErrorToolV7 errorToolV = list[num];
+			ContourErrorTool errorToolV = list[num];
 			if (errorToolV == null)
 			{
 				continue;

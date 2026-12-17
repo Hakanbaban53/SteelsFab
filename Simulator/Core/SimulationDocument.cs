@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using SteelsCAM.CadCam;
 using SteelsCAM.DrawingGeometry;
+using SteelsCAM.Localization;
 
 namespace SteelsCAM.Simulator;
 
@@ -16,8 +17,7 @@ internal sealed class SimulationDocument
 	internal SimulationDocument(string name, string codes, RectangleF canvas = default, RectangleF fallbackSheet = default)
 	{
 		Name = name;
-		using var reader = new StringReader(codes);
-		Job = EssiSimulationJob.Read(reader);
+		Job = GCodeProgram.ReadFile(name, codes);
 		using var commands = new StringReader(codes);
 		var lines = new List<string>();
 		for (string line = commands.ReadLine(); line != null; line = commands.ReadLine())
@@ -39,7 +39,8 @@ internal sealed class SimulationDocument
 		}
 		Sheet = canvas.IsZero ? fallbackSheet : canvas;
 		plotOffset = new UnitPoint(0, -(Sheet.Height + Sheet.Y));
-		Home = new UnitPoint(origin.XWhole, origin.YWhole - Sheet.Height);
+		Home = Job.IsGCode ? Job.Contours[0].LeadIn + plotOffset
+			: new UnitPoint(origin.XWhole, origin.YWhole - Sheet.Height);
 
 		Motions = new DrawingMotion[Job.Contours.Count][];
 		OpenContours = new bool[Job.Contours.Count];
@@ -54,6 +55,13 @@ internal sealed class SimulationDocument
 			var operation = contour.IsMarking ? CommonEnums.eOperationMode.Marking
 				: OpenContours[i] && !lastOpenLinearContour ? CommonEnums.eOperationMode.OpenShape
 				: CommonEnums.eOperationMode.Cutting;
+			operation = contour.ProgramMotion switch
+			{
+				ProgramMotionKind.Rapid => CommonEnums.eOperationMode.CommoncutIgnore,
+				ProgramMotionKind.Feed => CommonEnums.eOperationMode.Loop,
+				ProgramMotionKind.Cut => CommonEnums.eOperationMode.Cutting,
+				_ => operation
+			};
 			Operations[i] = operation;
 			int travelLine = contour.TravelLine > 0 ? contour.TravelLine : contour.Moves[0].Line;
 			Motions[i] = ExpandMoves(contour, operation).ToArray();
@@ -64,7 +72,9 @@ internal sealed class SimulationDocument
 				previousFeed = feed;
 			}
 			var motions = Motions[i].Select(move => new PlaybackMotion(move.PointAt(0), move.PointAt(1), move.Length, move.Line,
-				move.IsLine, contour.IsMarking, move.IsCutting, move.Move.FeedOverride ?? 0, ReadBevel(move.Line))).ToArray();
+				move.IsLine, contour.IsMarking, move.IsCutting, move.Move.FeedOverride ?? 0,
+				Job.IsGCode ? (move.Move.Bevel.IsEmpty ? null : move.Move.Bevel) : ReadBevel(move.Line),
+				contour.ProgramMotion == ProgramMotionKind.Rapid)).ToArray();
 			playback[i] = new PlaybackContour(motions, travelLine, feed, contour.LeadIn + plotOffset);
 		}
 	}
@@ -78,12 +88,19 @@ internal sealed class SimulationDocument
 	internal CommonEnums.eOperationMode[] Operations { get; }
 	internal UnitPoint Home { get; }
 
+	internal string ProgramContourTitle(int contour) => Job.Contours[contour].ProgramMotion switch
+	{
+		ProgramMotionKind.Rapid => LocalizedText.Get("Program.Rapid"),
+		ProgramMotionKind.Feed => LocalizedText.Get("Program.Feed"),
+		_ => null
+	};
+
 	internal UnitPoint Entry(int contour) => playback[contour].Entry;
 
 	internal UnitPoint PreviewExit(int contour) => Job.Contours[contour].LeadOut + plotOffset;
 
 	internal SimulationTimeline BuildTimeline(PlaybackParameters parameters) =>
-		SimulationTimeline.Build(playback, Home, Lines.Length, parameters);
+		SimulationTimeline.Build(playback, Home, Lines.Length, parameters, Job.IsGCode);
 
 	internal SimulationTimeline BuildTimeline(double speed) =>
 		BuildTimeline(new PlaybackParameters(speed, 15000, 6350, false, .5, 3, 12,

@@ -238,12 +238,12 @@ public class RotationHelper
 		{
 			wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 		}
-		List<DimensionToolV7> list = new List<DimensionToolV7>();
+		List<CompositeDimensionTool> list = new List<CompositeDimensionTool>();
 		for (int i = 0; i < list_0.Count; i++)
 		{
 			CAMShapeTool cAMShapeTool = list_0[i];
 			cAMShapeTool.UpdateMeasurementsAndLocation();
-			List<DimensionToolV7> ienumerable_ = DimensionHelper.FindAssociatedDimensions(cAMShapeTool, list);
+			List<CompositeDimensionTool> ienumerable_ = DimensionHelper.FindAssociatedDimensions(cAMShapeTool, list);
 			if (ienumerable_.IsNullOrEmpty())
 			{
 				ienumerable_ = DimensionHelper.FindAssociatedDimensions(wpfcamCanvas_0, cAMShapeTool);
@@ -251,7 +251,7 @@ public class RotationHelper
 				{
 					for (int j = 0; j < ienumerable_.Count; j++)
 					{
-						DimensionToolV7 dimensionToolV = ienumerable_[j];
+						CompositeDimensionTool dimensionToolV = ienumerable_[j];
 						dimensionToolV.RotateDimension(double_0, unitPoint_0);
 						if (bool_0)
 						{
@@ -297,7 +297,7 @@ public class RotationHelper
 			}
 			for (int k = 0; k < list.Count; k++)
 			{
-				DimensionToolV7 dimensionToolV2 = list[k];
+				CompositeDimensionTool dimensionToolV2 = list[k];
 				dimensionToolV2.MoveDimension(empty);
 				if (bool_0)
 				{
@@ -325,7 +325,7 @@ public class RotationHelper
 		{
 			item.UpdateInRTree();
 		}
-		foreach (DimensionToolV7 item2 in list)
+		foreach (CompositeDimensionTool item2 in list)
 		{
 			item2.UpdateInRTree();
 		}

@@ -438,6 +438,13 @@ public abstract class CommonCanvas : ICanvas
 
 	public IModel DataModel => dataModel_0;
 
+	internal DataModel ExchangeDrawingModel(DataModel replacement)
+	{
+		var previous = dataModel_0;
+		dataModel_0 = replacement;
+		return previous;
+	}
+
 	public CommonEnums.eCommandType CommandType => MCommandType;
 
 	public object Other1
@@ -628,6 +635,7 @@ public abstract class CommonCanvas : ICanvas
 
 	internal Func<string, string, MessageBoxIcon, Task> PresentCommandMessage { get; set; }
 	internal Func<PropertyGridForm, Task> PresentPropertyGrid { get; set; }
+	internal Func<InvalidCAxisWarning, Task> PresentInvalidCAxisWarning { get; set; }
 
 	internal async Task<bool> EditProperties(CommonEnums.PropertyGridUserControlType type, object input, bool useApplyButton = false)
 	{
@@ -2149,7 +2157,7 @@ public abstract class CommonCanvas : ICanvas
 		if (wPFCamCanvas.CurrentCommand is SelectCommand)
 		{
 			SelectCommand selectCommand = wPFCamCanvas.CurrentCommand as SelectCommand;
-			flag = selectCommand.ParentCommand != null && selectCommand.ParentCommand is CutEdgeNotCutEdgeCommandV2;
+			flag = selectCommand.ParentCommand != null && selectCommand.ParentCommand is SetEdgeCutModeCommand;
 		}
 		if (!wPFCamCanvas.IsBevelEdgeSelectionModeOn && !flag)
 		{
@@ -2400,19 +2408,19 @@ public abstract class CommonCanvas : ICanvas
 			}
 			else
 			{
-				List<DimensionToolV7> list2 = new List<DimensionToolV7>();
+				List<CompositeDimensionTool> list2 = new List<CompositeDimensionTool>();
 				for (int i = 0; i < list_0.Count; i++)
 				{
 					IDrawObject idrawObject_ = list_0[i];
-					List<DimensionToolV7> list3 = DimensionHelper.FindAssociatedDimensions(this, idrawObject_);
+					List<CompositeDimensionTool> list3 = DimensionHelper.FindAssociatedDimensions(this, idrawObject_);
 					if (list3.IsNullOrEmpty())
 					{
 						continue;
 					}
 					for (int j = 0; j < list3.Count; j++)
 					{
-						DimensionToolV7 dimensionToolV7_0 = list3[j];
-						if (!list2.Exists((DimensionToolV7 dimensionToolV) => dimensionToolV == dimensionToolV7_0) && !list_0.Exists((IDrawObject drawObject) => drawObject == dimensionToolV7_0))
+						CompositeDimensionTool dimensionToolV7_0 = list3[j];
+						if (!list2.Exists((CompositeDimensionTool dimensionToolV) => dimensionToolV == dimensionToolV7_0) && !list_0.Exists((IDrawObject drawObject) => drawObject == dimensionToolV7_0))
 						{
 							list2.Add(dimensionToolV7_0);
 						}
@@ -2652,11 +2660,17 @@ public abstract class CommonCanvas : ICanvas
 			Common.ShowMessage("FILE_NOT_FOUND", "DXF_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
-		DataModel.DeleteAllObject();
 		try
 		{
+			var geometry = DataModel.Open(string_4);
+			if (geometry.IsNullOrEmpty())
+			{
+				Common.ShowMessage("INVALID_OPERATION", "DXF_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
+				return;
+			}
+			DataModel.DeleteAllObject();
 			DataModel.UndoRedoBuffer.Clear();
-			SetShapes(DataModel.Open(string_4), bool_6: true);
+			SetShapes(geometry, bool_6: true);
 			FileName = string_4;
 			DataModel.UndoRedoBuffer.Dirty = false;
 			IsDirty = false;
@@ -2677,11 +2691,17 @@ public abstract class CommonCanvas : ICanvas
 			Common.ShowMessage("FILE_NOT_FOUND", "CCA_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
-		DataModel.DeleteAllObject();
 		try
 		{
+			var geometry = DataModel.Open(string_4);
+			if (geometry.IsNullOrEmpty())
+			{
+				Common.ShowMessage("INVALID_OPERATION", "CCA_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
+				return;
+			}
+			DataModel.DeleteAllObject();
 			DataModel.UndoRedoBuffer.Clear();
-			SetShapes(DataModel.Open(string_4), bool_6: true);
+			SetShapes(geometry, bool_6: true);
 			FileName = string_4;
 			DataModel.UndoRedoBuffer.Dirty = false;
 			IsDirty = false;
@@ -2691,17 +2711,6 @@ public abstract class CommonCanvas : ICanvas
 			ExceptionHelper.LogError(ex);
 			Common.ShowMessage(ex.Message, "CCA_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
-		SetCommand(CommonEnums.eCommandType.Select);
-	}
-
-	public void SaveGCode()
-	{
-		string fileName = FileManager.SelectSaveFile(ConfigurationSettings.ExportDirectoryPath, string.Empty,
-			CommonEnums.FileExtension.GCODE);
-		if (fileName == null)
-			return;
-
-		GCodeExport.ExportToGCode(DataModel.DrawingObjects, fileName);
 		SetCommand(CommonEnums.eCommandType.Select);
 	}
 
@@ -3105,7 +3114,7 @@ public abstract class CommonCanvas : ICanvas
 		}
 		if (!list.IsNullOrEmpty())
 		{
-			List<IDrawObject> list_ = list.Where((IDrawObject idrawObject_0) => !(idrawObject_0 is DimensionToolV7)).ToList();
+			List<IDrawObject> list_ = list.Where((IDrawObject idrawObject_0) => !(idrawObject_0 is CompositeDimensionTool)).ToList();
 			UnitPoint unitPoint_ = RectangleHelper.RectangleCenterPoint(RectangleHelper.GetBoundingRectangleLight(list_));
 			if (flag)
 			{
@@ -3130,23 +3139,23 @@ public abstract class CommonCanvas : ICanvas
 		{
 			num = 0.0 - Common.RotationAngle;
 		}
-		Dictionary<DimensionToolV7, object> dictionary = new Dictionary<DimensionToolV7, object>();
+		Dictionary<CompositeDimensionTool, object> dictionary = new Dictionary<CompositeDimensionTool, object>();
 		foreach (IDrawObject item in list_0)
 		{
 			item.RotateShape(num, unitPoint_1);
 			item.UpdateInRTree();
 		}
-		List<DimensionToolV7> allDimensionShapes = GetAllDimensionShapes();
+		List<CompositeDimensionTool> allDimensionShapes = GetAllDimensionShapes();
 		if (!allDimensionShapes.IsNullOrEmpty())
 		{
 			foreach (IDrawObject item2 in list_0)
 			{
-				List<DimensionToolV7> list = DimensionHelper.FindAssociatedDimensions(item2, allDimensionShapes);
+				List<CompositeDimensionTool> list = DimensionHelper.FindAssociatedDimensions(item2, allDimensionShapes);
 				if (list.IsNullOrEmpty())
 				{
 					continue;
 				}
-				foreach (DimensionToolV7 item3 in list)
+				foreach (CompositeDimensionTool item3 in list)
 				{
 					if (!dictionary.ContainsKey(item3))
 					{
@@ -3156,7 +3165,7 @@ public abstract class CommonCanvas : ICanvas
 			}
 			if (!dictionary.IsNullOrEmpty())
 			{
-				foreach (DimensionToolV7 key in dictionary.Keys)
+				foreach (CompositeDimensionTool key in dictionary.Keys)
 				{
 					key.RotateDimension(num, unitPoint_1);
 					key.UpdateInRTree();
@@ -3168,7 +3177,7 @@ public abstract class CommonCanvas : ICanvas
 		DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateCAD(num, unitPoint_1, list_0));
 		if (!dictionary.IsNullOrEmpty())
 		{
-			DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateDimensionV7(num, unitPoint_1, dictionary.Keys.ToList()));
+			DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateCompositeDimension(num, unitPoint_1, dictionary.Keys.ToList()));
 		}
 		DataModel.UndoRedoBuffer.CompleteCommandBunch();
 		dictionary.Clear();
@@ -3373,13 +3382,13 @@ public abstract class CommonCanvas : ICanvas
 		return unitPoint_1;
 	}
 
-	public List<DimensionToolV7> GetAllDimensionShapes()
+	public List<CompositeDimensionTool> GetAllDimensionShapes()
 	{
 		if (DataModel.DimensionLayer.Objects.IsNullOrEmpty())
 		{
 			return null;
 		}
-		return DataModel.DimensionLayer.Objects.OfType<DimensionToolV7>().ToList();
+		return DataModel.DimensionLayer.Objects.OfType<CompositeDimensionTool>().ToList();
 	}
 
 	public List<IDrawObject> GetAllImages()
@@ -3401,7 +3410,7 @@ public abstract class CommonCanvas : ICanvas
 			for (int i = 0; i < list.Count; i++)
 			{
 				IDrawObject idrawObject_ = list[i];
-				List<DimensionToolV7> list3 = DimensionHelper.FindAssociatedDimensions(this, idrawObject_);
+				List<CompositeDimensionTool> list3 = DimensionHelper.FindAssociatedDimensions(this, idrawObject_);
 				if (list3.IsNullOrEmpty())
 				{
 					continue;
@@ -3414,7 +3423,7 @@ public abstract class CommonCanvas : ICanvas
 				{
 					for (int j = 0; j < list3.Count; j++)
 					{
-						DimensionToolV7 dimensionToolV7_0 = list3[j];
+						CompositeDimensionTool dimensionToolV7_0 = list3[j];
 						if (!list2.Exists((IDrawObject drawObject) => drawObject == dimensionToolV7_0))
 						{
 							list2.Add(dimensionToolV7_0);
@@ -3436,7 +3445,7 @@ public abstract class CommonCanvas : ICanvas
 		List<IDrawObject> list = new List<IDrawObject>();
 		if (!canvasLayers_0.Any((CommonEnums.CanvasLayers canvasLayers) => canvasLayers == CommonEnums.CanvasLayers.DimensionLayer))
 		{
-			List<DimensionToolV7> allDimensionShapes = GetAllDimensionShapes();
+			List<CompositeDimensionTool> allDimensionShapes = GetAllDimensionShapes();
 			if (!allDimensionShapes.IsNullOrEmpty())
 			{
 				list.AddRange(allDimensionShapes);

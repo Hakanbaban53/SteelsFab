@@ -211,7 +211,7 @@ public class SelectCommand : BaseCommand
 				{
 					if (CurrentCanvas.SetDrawingInputControl != null && CurrentCanvas.GetDrawingInputControl != null)
 					{
-						CurrentCanvas.SetCommand(new EditNodeCommandV7());
+						CurrentCanvas.SetCommand(new EditDrawingNodesCommand());
 						CurrentCanvas.NewDrawingObject = CurrentCanvas.DataModel.ObjectToEdit;
 						CurrentCanvas.CurrentCommand.Execute();
 					}
@@ -280,7 +280,7 @@ public class SelectCommand : BaseCommand
 			}
 			CurrentCanvas.SelectionRectangle = null;
 		}
-		else if (ParentCommand != null && ParentCommand is CutEdgeNotCutEdgeCommandV2 && !(ParentCommand as CutEdgeNotCutEdgeCommandV2).SelectedEdges.IsNullOrEmpty())
+		else if (ParentCommand != null && ParentCommand is SetEdgeCutModeCommand && !(ParentCommand as SetEdgeCutModeCommand).SelectedEdges.IsNullOrEmpty())
 		{
 			ParentCommand.CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
 			ParentCommand.Execute();
@@ -303,7 +303,7 @@ public class SelectCommand : BaseCommand
 		{
 			method_6();
 		}
-		else if (ParentCommand != null && ParentCommand is CutEdgeNotCutEdgeCommandV2)
+		else if (ParentCommand != null && ParentCommand is SetEdgeCutModeCommand)
 		{
 			if (CurrentCanvas.SelectionRectangle != null)
 			{
@@ -313,12 +313,12 @@ public class SelectCommand : BaseCommand
 					List<IDrawObject> list = method_9();
 					if (!list.IsNullOrEmpty())
 					{
-						(ParentCommand as CutEdgeNotCutEdgeCommandV2).SelectedEdges = list;
+						(ParentCommand as SetEdgeCutModeCommand).SelectedEdges = list;
 					}
 				}
 				else
 				{
-					(ParentCommand as CutEdgeNotCutEdgeCommandV2).Execute(MousePoint, CommandEnums.CommandSenderType.MouseDown);
+					(ParentCommand as SetEdgeCutModeCommand).Execute(MousePoint, CommandEnums.CommandSenderType.MouseDown);
 				}
 				CurrentCanvas.SelectionRectangle = null;
 			}
@@ -677,7 +677,7 @@ public class SelectCommand : BaseCommand
 		{
 			return;
 		}
-		ErrorToolV7 errorToolV = method_20();
+		ContourErrorTool errorToolV = method_20();
 		if (errorToolV != null)
 		{
 			ZoomWindowCommand zoomWindowCommand = new ZoomWindowCommand();
@@ -692,15 +692,15 @@ public class SelectCommand : BaseCommand
 		}
 	}
 
-	private ErrorToolV7 method_20()
+	private ContourErrorTool method_20()
 	{
-		List<ErrorToolV7> list = CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ErrorToolV7>().ToList();
+		List<ContourErrorTool> list = CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ContourErrorTool>().ToList();
 		if (list.IsNullOrEmpty())
 		{
 			return null;
 		}
 		int num = 0;
-		ErrorToolV7 errorToolV;
+		ContourErrorTool errorToolV;
 		while (true)
 		{
 			if (num < list.Count)

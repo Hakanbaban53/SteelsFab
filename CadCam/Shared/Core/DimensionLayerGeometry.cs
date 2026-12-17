@@ -59,18 +59,18 @@ public class DimensionLayerGeometry : LayerGeometryBase
 
 	public override void DeleteDrawObject(IDrawObject objectToDelete, bool createOrUpdateGeometry = true)
 	{
-		if (objectToDelete is DimensionToolV7 dimension && createOrUpdateGeometry && LayerGeometryUpdateRequired)
+		if (objectToDelete is CompositeDimensionTool dimension && createOrUpdateGeometry && LayerGeometryUpdateRequired)
 			Rebuild(dimension);
 	}
 
 	public override void CreateOrUpdateGeometry() => Rebuild(null);
 
-	private void Rebuild(DimensionToolV7 removed)
+	private void Rebuild(CompositeDimensionTool removed)
 	{
 		Clear();
 		foreach (var item in layerToDraw.Objects)
 		{
-			if (item is not DimensionToolV7 dimension || ReferenceEquals(dimension, removed)
+			if (item is not CompositeDimensionTool dimension || ReferenceEquals(dimension, removed)
 				|| dimension.DimensionParameter.DimensionObjects is not { Count: > 0 } objects)
 				continue;
 

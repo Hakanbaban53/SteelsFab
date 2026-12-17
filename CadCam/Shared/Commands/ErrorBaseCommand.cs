@@ -544,7 +544,7 @@ public class ErrorBaseCommand : BaseCommand
 			{
 				return detectErrorResult;
 			}
-			CloseShapeHelperV7 closeShapeHelperV = new CloseShapeHelperV7();
+			ContourChainBuilder closeShapeHelperV = new ContourChainBuilder();
 			CloseShapeTestResult closeShapeTestResult = closeShapeHelperV.IsCloseShape(toleranceValue, quadrantMatrix);
 			if (closeShapeTestResult.IsPassed)
 			{
@@ -703,7 +703,7 @@ public class ErrorBaseCommand : BaseCommand
 		return list;
 	}
 
-	protected void AddErrorToolToCanvas(ErrorToolV7 errorToolV7_0)
+	protected void AddErrorToolToCanvas(ContourErrorTool errorToolV7_0)
 	{
 		errorToolV7_0.IsSelected = false;
 		CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.BackgroundLayer, errorToolV7_0);
@@ -720,12 +720,12 @@ public class ErrorBaseCommand : BaseCommand
 		CurrentCanvas.DataModel.RemoveFromSelectedObjectList(list_0);
 	}
 
-	protected void DeleteErrorToolFromCanvas(ErrorToolV7 errorToolV7_0)
+	protected void DeleteErrorToolFromCanvas(ContourErrorTool errorToolV7_0)
 	{
 		CurrentCanvas.DataModel.DeleteObject(CurrentCanvas.DataModel.BackgroundLayer, errorToolV7_0);
 	}
 
-	protected void DeleteErrorToolsFromCanvas(List<ErrorToolV7> list_0)
+	protected void DeleteErrorToolsFromCanvas(List<ContourErrorTool> list_0)
 	{
 		CurrentCanvas.DataModel.DeleteObjects(CurrentCanvas.DataModel.BackgroundLayer, list_0);
 	}

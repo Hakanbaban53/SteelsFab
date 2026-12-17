@@ -27,6 +27,7 @@ public class SinglePartInfo : BasePartInfo
 		}
 	}
 
+	[ProtoMember(3)]
 	public ExtraInfo ExtraInfo
 	{
 		get
@@ -39,9 +40,22 @@ public class SinglePartInfo : BasePartInfo
 		}
 	}
 
+	public bool ShouldSerializeExtraInfo() =>
+		!string.IsNullOrEmpty(ExtraInfo?.Note) || !string.IsNullOrEmpty(ExtraInfo?.Note1);
+
 	public SinglePartInfo()
 	{
 		mExtraInfo = new ExtraInfo();
+	}
+
+	public override object Clone()
+	{
+		var clone = (SinglePartInfo)base.Clone();
+		clone.RealPart = RealPart?.Clone();
+		clone.ExtraInfo = new ExtraInfo { Note = ExtraInfo?.Note, Note1 = ExtraInfo?.Note1 };
+		clone.Exclude = Exclude;
+		clone.IsVisible = IsVisible;
+		return clone;
 	}
 
 	public override void UpdateTotalPartsQuantity()

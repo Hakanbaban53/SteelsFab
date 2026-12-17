@@ -2499,7 +2499,7 @@ public partial class ShapeHelper
 			return smethod_14(offsetShape_0, closeShapeTool_0);
 		}
 		List<IDrawObject> list_ = smethod_11(drawingObjects);
-		List<CloseShapeTool> closeShapes = new CloseShapeHelperV7().GetCloseShapes(list_);
+		List<CloseShapeTool> closeShapes = new ContourChainBuilder().GetCloseShapes(list_);
 		if (closeShapes.IsNullOrEmpty())
 		{
 			return null;

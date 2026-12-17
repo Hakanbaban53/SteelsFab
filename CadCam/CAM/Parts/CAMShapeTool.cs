@@ -504,7 +504,7 @@ public partial class CAMShapeTool : IDrawObject
 
 	private void method_0(double double_0, List<IDrawObject> list_0, List<IDrawObject> list_1, List<IDrawObject> list_2, List<IDrawObject> list_3 = null, bool bool_0 = false, CAMShapeToolOptions camshapeToolOptions_0 = null)
 	{
-		CloseShapeHelperV7 closeShapeHelperV = new CloseShapeHelperV7();
+		ContourChainBuilder closeShapeHelperV = new ContourChainBuilder();
 		List<CloseShapeTool> markingCloseShapes = MarkingHelper.GetMarkingCloseShapes(list_1);
 		List<CloseShapeTool> openCloseShapes = OpenShapeHelper.GetOpenCloseShapes(list_2);
 		List<CloseShapeTool> list_4 = double.IsNaN(double_0) ? closeShapeHelperV.GetCloseShapes(list_0) : closeShapeHelperV.GetCloseShapes(double_0, list_0);

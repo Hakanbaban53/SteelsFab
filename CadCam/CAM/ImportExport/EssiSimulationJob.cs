@@ -12,6 +12,9 @@ public sealed class EssiSimulationJob
 	public ESSIImportExport.EssiHeaderDetail Header { get; private set; }
 	public IReadOnlyList<EssiSimulationContour> Contours => contours;
 	public bool IsIncomplete { get; private set; }
+	internal bool IsGCode { get; init; }
+	internal bool IsAjan { get; init; }
+	internal void Add(EssiSimulationContour contour) => contours.Add(contour);
 
 	public static EssiSimulationJob Read(TextReader input)
 	{
@@ -159,6 +162,7 @@ public sealed class EssiSimulationContour
 	}
 
 	public bool IsMarking { get; }
+	internal ProgramMotionKind? ProgramMotion { get; init; }
 	public string ShapeId { get; }
 	public double FeedRate { get; }
 	public int TravelLine { get; }
@@ -194,7 +198,7 @@ public readonly struct EssiSimulationMove
 	public UnitPoint Bevel { get; }
 	public int Line { get; }
 	public int? FeedOverride { get; }
-	public bool IsCircle => Center.HasValue && Start.IsEqual(End);
+	public bool IsCircle => Center.HasValue && Start.XWhole == End.XWhole && Start.YWhole == End.YWhole;
 	public double Radius => Center.HasValue ? PointHelper.Distance(End, Center.Value) : 0;
 
 	public double Length => Center.HasValue ? Radius * Math.Abs(Sweep) : PointHelper.Distance(Start, End);

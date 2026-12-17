@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 
-public class EllipseInputParameter : BaseInputParameterV2
+public class EllipseInputParameter : ShapeEditInputParameters
 {
 	protected double mXRadius;
 

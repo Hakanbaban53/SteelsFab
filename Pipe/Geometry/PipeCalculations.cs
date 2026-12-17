@@ -4394,6 +4394,9 @@ public class PipeCalculations
 		objIdentifier4.Add(new DrawingObject(2, ix));
 	}
 
+	internal static bool IsCutLine(Line line) =>
+		line.GetRenk != 1 && (line.GetStartPointX != line.GetEndPointX || line.GetStartPointY != line.GetEndPointY);
+
 	internal static void WriteDxf(Stream stream, IEnumerable<Line> lines)
 	{
 		using var writer = new StreamWriter(stream, new System.Text.UTF8Encoding(false), 1024, leaveOpen: true);
@@ -4408,8 +4411,7 @@ public class PipeCalculations
 			double y1 = line.GetStartPointY;
 			double x2 = line.GetEndPointX;
 			double y2 = line.GetEndPointY;
-			// Color 1 denotes the wrap/seam guides used in the legacy preview.
-			if (line.GetRenk == 1 || (x1 == x2 && y1 == y2))
+			if (!IsCutLine(line))
 				continue;
 
 			if (!open || x1 != previousX || y1 != previousY)

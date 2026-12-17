@@ -5,7 +5,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Platform.Storage;
-using CommonHelpers;
+using ExceptionHelper = CommonHelpers.ExceptionHelper;
 using SteelsCAM.Localization;
 
 namespace SteelsCAM.Simulator;
@@ -58,9 +58,9 @@ public sealed partial class App
 				var selected = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
 				{
 					Title = openLabel,
-					FileTypeFilter = [new FilePickerFileType("MPG")
+					FileTypeFilter = [new FilePickerFileType(LocalizedText.Get("Program.FileTypes"))
 					{
-						Patterns = ["*.mpg"],
+						Patterns = ["*.mpg", "*.nc", "*.cam", "*.gcode"],
 						MimeTypes = ["video/mpeg", "application/octet-stream", "text/plain"]
 					}]
 				});
@@ -68,20 +68,15 @@ public sealed partial class App
 					return;
 
 				using var file = selected[0];
-				if (!string.Equals(Path.GetExtension(file.Name), ".mpg", StringComparison.OrdinalIgnoreCase))
-					throw new InvalidDataException("The selected file is not an MPG job.");
-
 				using var reader = new StreamReader(await file.OpenReadAsync());
 				var document = SimulationController.ReadDocument(file.Name, await reader.ReadToEndAsync());
-				if (document.Motions.Length == 0)
-					throw new InvalidDataException("The file contains no simulation moves.");
 				if (host.IsLoaded)
 					ShowWorkspace(document);
 			}
 			catch (Exception exception) when (exception is IOException or InvalidDataException or UnauthorizedAccessException or FormatException)
 			{
 				ExceptionHelper.LogError(exception);
-				header.JobError.Text = LocalizedText.Get("Simulation.CannotOpenJob");
+				header.JobError.Text = LocalizedText.Get("Simulation.CannotOpenJob") + Environment.NewLine + exception.Message;
 				header.JobError.IsVisible = true;
 			}
 			finally

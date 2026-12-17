@@ -30,7 +30,7 @@ public class SnapPointHelper
 			if (icanvas_0 is CommonCanvas wPFCommonCanvas)
 			{
 				ICommand currentCommand = wPFCommonCanvas.GetCurrentCommand();
-				if (currentCommand != null && (currentCommand is EditNodeCommand || currentCommand is EditNodeCommandV7))
+				if (currentCommand != null && (currentCommand is EditNodeCommand || currentCommand is EditDrawingNodesCommand))
 				{
 					UnitPoint pointToEdit = UndoRedoHelper.GetPointToEdit(idrawObject_0.ShapeParam, idrawObject_0.PointToEdit);
 					if (pointToEdit != UnitPoint.Empty && pointToEdit != UnitPoint.Null && unitPoint.EqualsInPrecision4(pointToEdit))
@@ -116,7 +116,7 @@ public class SnapPointHelper
 			if (icanvas_0 is CommonCanvas wPFCommonCanvas)
 			{
 				ICommand currentCommand = wPFCommonCanvas.GetCurrentCommand();
-				if (currentCommand != null && (currentCommand is EditNodeCommand || currentCommand is EditNodeCommandV7))
+				if (currentCommand != null && (currentCommand is EditNodeCommand || currentCommand is EditDrawingNodesCommand))
 				{
 					UnitPoint pointToEdit = UndoRedoHelper.GetPointToEdit(idrawObject_0.ShapeParam, idrawObject_0.PointToEdit);
 					if (pointToEdit != UnitPoint.Empty && pointToEdit != UnitPoint.Null && unitPoint.EqualsInPrecision4(pointToEdit))

@@ -16,15 +16,15 @@ public class RotateCadCommand : BaseCommand
 {
 	private List<IDrawObject> list_0 = new List<IDrawObject>();
 
-	private List<DimensionToolV7> list_1 = new List<DimensionToolV7>();
+	private List<CompositeDimensionTool> list_1 = new List<CompositeDimensionTool>();
 
 	private List<IDrawObject> list_2 = new List<IDrawObject>();
 
 	private List<IDrawObject> list_3 = new List<IDrawObject>();
 
-	private List<DimensionToolV7> list_4 = new List<DimensionToolV7>();
+	private List<CompositeDimensionTool> list_4 = new List<CompositeDimensionTool>();
 
-	private List<DimensionToolV7> list_5 = new List<DimensionToolV7>();
+	private List<CompositeDimensionTool> list_5 = new List<CompositeDimensionTool>();
 
 	private double double_0 = double.NaN;
 
@@ -192,16 +192,16 @@ public class RotateCadCommand : BaseCommand
 		{
 			return;
 		}
-		List<DimensionToolV7> allDimensionShapes = CurrentCanvas.GetAllDimensionShapes();
-		Dictionary<DimensionToolV7, object> dictionary = new Dictionary<DimensionToolV7, object>();
+		List<CompositeDimensionTool> allDimensionShapes = CurrentCanvas.GetAllDimensionShapes();
+		Dictionary<CompositeDimensionTool, object> dictionary = new Dictionary<CompositeDimensionTool, object>();
 		for (int i = 0; i < list.Count; i++)
 		{
 			IDrawObject drawObject = list[i];
 			IDrawObject item = drawObject.Clone();
-			List<DimensionToolV7> list2 = DimensionHelper.FindAssociatedDimensions(drawObject, allDimensionShapes);
+			List<CompositeDimensionTool> list2 = DimensionHelper.FindAssociatedDimensions(drawObject, allDimensionShapes);
 			if (!list2.IsNullOrEmpty())
 			{
-				foreach (DimensionToolV7 item2 in list2)
+				foreach (CompositeDimensionTool item2 in list2)
 				{
 					if (!dictionary.ContainsKey(item2))
 					{
@@ -345,21 +345,21 @@ public class RotateCadCommand : BaseCommand
 			item.RotateShape(_RotationAngle, _ReferencePoint);
 			item.UpdateInRTree();
 		}
-		foreach (DimensionToolV7 item2 in list_1)
+		foreach (CompositeDimensionTool item2 in list_1)
 		{
 			item2.RotateDimension(_RotationAngle, _ReferencePoint);
 			item2.UpdateInRTree();
 		}
 		CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 		CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateCAD(_RotationAngle, _ReferencePoint, list_0));
-		CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateDimensionV7(_RotationAngle, _ReferencePoint, list_1));
+		CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateCompositeDimension(_RotationAngle, _ReferencePoint, list_1));
 		CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 		CurrentCanvas.DataModel.RemoveSelectedObjects();
 		CurrentCanvas.DataModel.UpdateRTree();
 		CurrentCanvas.SetCommand(new NoneCommand());
 		CurrentCanvas.DoInvalidate();
 		list_0 = new List<IDrawObject>();
-		list_1 = new List<DimensionToolV7>();
+		list_1 = new List<CompositeDimensionTool>();
 	}
 
 	private void method_15()
@@ -372,7 +372,7 @@ public class RotateCadCommand : BaseCommand
 			idrawObject_0.IsRotateObject = false;
 		});
 		list_0 = new List<IDrawObject>();
-		list_1 = new List<DimensionToolV7>();
+		list_1 = new List<CompositeDimensionTool>();
 		list_2 = new List<IDrawObject>();
 	}
 

@@ -3,7 +3,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 
-public class LineInputParameter : BaseInputParameterV2
+public class LineInputParameter : ShapeEditInputParameters
 {
 	private double _length;
 

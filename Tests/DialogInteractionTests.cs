@@ -253,7 +253,7 @@ public sealed class DialogInteractionTests
 			canvas.Initialize();
 			var dimension = new HorizontalDimensionTool(new HorizontalDimensionParameter(
 				new UnitPoint(0, 20), new UnitPoint(0, 0), new UnitPoint(100, 0), null, null));
-			var dialog = new FrmPropertyDialogV2(canvas, [dimension]);
+			var dialog = new PropertyGridWindow(canvas, [dimension]);
 			var owner = new Window();
 			owner.Show();
 			try
@@ -402,7 +402,7 @@ public sealed class DialogInteractionTests
 		await session.Dispatch(async () =>
 		{
 			var sheet = new NewSheetInputParam { Width = 3000, Height = 1500 };
-			var dialog = new FrmInputDialogV2(sheet, false, true);
+			var dialog = new DrawingInputWindow(sheet, false, true);
 			var owner = new Window();
 			owner.Show();
 
@@ -570,6 +570,42 @@ public sealed class DialogInteractionTests
 			{
 				host.Close();
 			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Theory]
+	[InlineData(0, (int)BevelScopePreview.Operation.RemoveTop)]
+	[InlineData(2, (int)BevelScopePreview.Operation.RemoveBottom)]
+	[InlineData(3, (int)BevelScopePreview.Operation.RemoveAll)]
+	public async Task BevelRemovalScopeCancellationKeepsTheSelectedType(int removalType, int preview)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var form = new DeleteBevelInput(removalType);
+			int completions = 0;
+			form.Finished += () => completions++;
+			form.SelectScope = operation =>
+			{
+				Assert.Equal((BevelScopePreview.Operation)preview, operation);
+				return Task.FromResult(CommonEnums.ApplyOperationMode.Cancel);
+			};
+
+			await form.Confirm();
+			Assert.Equal(CommonEnums.ApplyOperationMode.Cancel, form.Result);
+			Assert.Equal(removalType, form.RemovalType);
+			Assert.Equal(0, completions);
+
+			form.SelectScope = operation =>
+			{
+				Assert.Equal((BevelScopePreview.Operation)preview, operation);
+				return Task.FromResult(CommonEnums.ApplyOperationMode.OnlyCurrentPart);
+			};
+			await form.Confirm();
+			await form.Confirm();
+			Assert.Equal(CommonEnums.ApplyOperationMode.OnlyCurrentPart, form.Result);
+			Assert.Equal(1, completions);
 			return true;
 		}, CancellationToken.None);
 	}
@@ -839,7 +875,7 @@ public sealed class DialogInteractionTests
 		{
 			var owner = new Window();
 			var sheet = new NewSheetInputParam { Width = 3000, Height = 1500 };
-			var parent = new FrmInputDialogV2(sheet, false, true);
+			var parent = new DrawingInputWindow(sheet, false, true);
 			owner.Show();
 
 			try
@@ -886,7 +922,7 @@ public sealed class DialogInteractionTests
 		{
 			var owner = new Window();
 			owner.Show();
-			var dialog = new FrmPropertyDialogV2();
+			var dialog = new PropertyGridWindow();
 			var closed = false;
 			dialog.Closed += (_, _) => closed = true;
 
@@ -944,14 +980,20 @@ public sealed class DialogInteractionTests
 		}, CancellationToken.None);
 	}
 
-	[Fact]
-	public async Task RestoringConsumableCostsRevertsPriceAndCurrency()
+	[Theory]
+	[InlineData(false)]
+	[InlineData(true)]
+	public async Task RestoringConsumableCostsRevertsPriceAndCurrency(bool embedded)
 	{
 		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
 		await session.Dispatch(async () =>
 		{
 			var owner = new Window();
-			var dialog = new FrmConsumableCostManagment();
+			var form = new ConsumableCostForm();
+			if (embedded)
+				form.Classes.Add("touch");
+			Window dialog = embedded ? new Window { Width = 360, Height = 640, Content = form }
+				: new FrmConsumableCostManagment(form);
 			var loaded = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 			dialog.Loaded += (_, _) => loaded.SetResult();
 			owner.Show();
@@ -959,8 +1001,8 @@ public sealed class DialogInteractionTests
 			{
 				var completion = dialog.ShowDialog(owner);
 				await loaded.Task.WaitAsync(TimeSpan.FromSeconds(5));
-				var currency = dialog.FindControl<ComboBox>("cbCurrency");
-				var price = dialog.FindControl<TextBox>("txtTorchPrice");
+				var currency = form.FindControl<ComboBox>("cbCurrency");
+				var price = form.FindControl<TextBox>("txtTorchPrice");
 				var previousCurrency = currency.SelectedItem;
 				var previousPrice = price.Text;
 				Assert.NotNull(previousCurrency);
@@ -971,7 +1013,7 @@ public sealed class DialogInteractionTests
 				dialog.KeyTextInput("19");
 				Assert.NotSame(previousCurrency, currency.SelectedItem);
 				Assert.Equal("19", price.Text);
-				var restore = dialog.FindControl<Button>("btnReset");
+				var restore = form.FindControl<Button>("btnReset");
 				restore.Focus();
 				restore.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);

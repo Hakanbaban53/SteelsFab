@@ -5,7 +5,9 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.DrawingDialogs;
+using SteelsCAM.Localization;
 
 namespace SteelsCAM.Desktop;
 
@@ -17,6 +19,8 @@ public partial class CamPartStrip : UserControl
 	internal event Action<IPartInfo> PartDeleted;
 	internal event Action<FrmEditPartQuantityDialog> EditPartRequested;
 	internal event Action SortRequested;
+	internal event Action<SinglePartInfo> CopyToCadRequested;
+	internal IPartInfo SelectedPart => pnlParts.SelectedItem as IPartInfo;
 
 	internal void SetParts(ObservableCollection<IPartInfo> parts)
 	{
@@ -45,7 +49,20 @@ public partial class CamPartStrip : UserControl
 
 	private void pnlParts_ContextRequested(object sender, ContextRequestedEventArgs e)
 	{
-		SortRequested?.Invoke();
+		if ((e.Source as Control)?.DataContext is not SinglePartInfo { RealPart: CAMShapeTool } part)
+		{
+			SortRequested?.Invoke();
+			e.Handled = true;
+			return;
+		}
+
+		var copy = new MenuItem { Header = LocalizedText.Get("Workspace.CopyOriginalToCad") };
+		copy.Click += (_, _) => CopyToCadRequested?.Invoke(part);
+		var sort = new MenuItem { Header = LocalizedText.Get("Wpf.mainwindow.CamSortParts") };
+		sort.Click += (_, _) => SortRequested?.Invoke();
+		var menu = new ContextMenu { Items = { copy, sort } };
+		DialogHelper.ApplyThemeResources(menu);
+		menu.Open(pnlParts);
 		e.Handled = true;
 	}
 

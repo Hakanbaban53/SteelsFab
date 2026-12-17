@@ -82,7 +82,7 @@ public class LinearDimensionCommand : DimensionBaseCommand
 		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 	}
 
-	internal LinearDimensionCommand(bool bool_5, DimensionToolV7 dimensionToolV7_1, DrawingProperties form)
+	internal LinearDimensionCommand(bool bool_5, CompositeDimensionTool dimensionToolV7_1, DrawingProperties form)
 	{
 		IsEditMode = bool_5;
 		ExistingObject = dimensionToolV7_1;
@@ -267,7 +267,7 @@ public class LinearDimensionCommand : DimensionBaseCommand
 
 	private void method_8(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_4)
 	{
-		DimensionToolV7 dimensionToolV = null;
+		CompositeDimensionTool dimensionToolV = null;
 		switch (dimensionType_0)
 		{
 		case CommonEnums.DimensionType.Horizontal:
@@ -304,7 +304,7 @@ public class LinearDimensionCommand : DimensionBaseCommand
 			CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 			return;
 		}
-		if (!(CurrentCanvas.NewDrawingObject is DimensionToolV7 { DimensionType: var dimensionType } dimensionToolV))
+		if (!(CurrentCanvas.NewDrawingObject is CompositeDimensionTool { DimensionType: var dimensionType } dimensionToolV))
 		{
 			method_12();
 			CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
@@ -323,7 +323,7 @@ public class LinearDimensionCommand : DimensionBaseCommand
 
 	private void method_10(UnitPoint unitPoint_4)
 	{
-		if (CurrentCanvas.NewDrawingObject is DimensionToolV7 { DimensionType: var dimensionType } dimensionToolV)
+		if (CurrentCanvas.NewDrawingObject is CompositeDimensionTool { DimensionType: var dimensionType } dimensionToolV)
 		{
 			CommonEnums.DimensionType dimensionType2 = method_11(dimensionType, unitPoint_4, unitPoint_1, unitPoint_2);
 			if (dimensionType == dimensionType2)
@@ -331,7 +331,7 @@ public class LinearDimensionCommand : DimensionBaseCommand
 				dimensionToolV.UpdateDimensionTool(unitPoint_4);
 				return;
 			}
-			DimensionToolV7 newDrawingObject = method_20(dimensionType2, unitPoint_4);
+			CompositeDimensionTool newDrawingObject = method_20(dimensionType2, unitPoint_4);
 			CurrentCanvas.NewDrawingObject = newDrawingObject;
 			newDimensionTool = newDrawingObject;
 		}
@@ -566,7 +566,7 @@ public class LinearDimensionCommand : DimensionBaseCommand
 		return result;
 	}
 
-	private void method_18(DimensionToolV7 dimensionToolV7_1, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
+	private void method_18(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
 	{
 		if (dimensionToolV7_1.ShapeParam is HorizontalDimensionParameter)
 		{
@@ -584,7 +584,7 @@ public class LinearDimensionCommand : DimensionBaseCommand
 		}
 	}
 
-	private DimensionToolV7 method_19(UnitPoint unitPoint_4)
+	private CompositeDimensionTool method_19(UnitPoint unitPoint_4)
 	{
 		if (class981_0 != null && class981_1 != null)
 		{
@@ -603,9 +603,9 @@ public class LinearDimensionCommand : DimensionBaseCommand
 		return null;
 	}
 
-	private DimensionToolV7 method_20(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_4)
+	private CompositeDimensionTool method_20(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_4)
 	{
-		DimensionToolV7 result = null;
+		CompositeDimensionTool result = null;
 		switch (dimensionType_0)
 		{
 		case CommonEnums.DimensionType.Horizontal:
@@ -637,7 +637,7 @@ public class LinearDimensionCommand : DimensionBaseCommand
 		}
 		else if (CurrentCanvas.NewDrawingObject != null)
 		{
-			SetUpdatedParameter(CurrentCanvas.NewDrawingObject as DimensionToolV7);
+			SetUpdatedParameter(CurrentCanvas.NewDrawingObject as CompositeDimensionTool);
 		}
 	}
 

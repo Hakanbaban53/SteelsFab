@@ -23,7 +23,7 @@ public class AlignDimensionCommand : DimensionBaseCommand
 		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 	}
 
-	internal AlignDimensionCommand(bool bool_4, DimensionToolV7 dimensionToolV7_1, DrawingProperties form)
+	internal AlignDimensionCommand(bool bool_4, CompositeDimensionTool dimensionToolV7_1, DrawingProperties form)
 	{
 		IsEditMode = bool_4;
 		ExistingObject = dimensionToolV7_1;
@@ -219,7 +219,7 @@ public class AlignDimensionCommand : DimensionBaseCommand
 		}
 		else if (CurrentCanvas.NewDrawingObject != null && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3)
 		{
-			(CurrentCanvas.NewDrawingObject as DimensionToolV7).UpdateDimensionTool(unitPoint_4);
+			(CurrentCanvas.NewDrawingObject as CompositeDimensionTool).UpdateDimensionTool(unitPoint_4);
 			unitPoint_3 = unitPoint_4;
 		}
 	}
@@ -232,7 +232,7 @@ public class AlignDimensionCommand : DimensionBaseCommand
 			alignDimensionParameter.Step1point = unitPoint_1;
 			alignDimensionParameter.Step2point = unitPoint_2;
 			alignDimensionParameter.Step3point = unitPoint_3 = unitPoint_4;
-			DimensionToolV7 dimesion = AlignDimensionTool.GetDimesion(alignDimensionParameter);
+			CompositeDimensionTool dimesion = AlignDimensionTool.GetDimesion(alignDimensionParameter);
 			if (dimesion != null)
 			{
 				CurrentCanvas.NewDrawingObject = dimesion;
@@ -246,7 +246,7 @@ public class AlignDimensionCommand : DimensionBaseCommand
 		}
 	}
 
-	private DimensionToolV7 method_10(UnitPoint unitPoint_4)
+	private CompositeDimensionTool method_10(UnitPoint unitPoint_4)
 	{
 		return AlignDimensionTool.GetDimesion(new AlignDimensionParameter(unitPoint_4, unitPoint_1, unitPoint_2, idrawObject_0, idrawObject_1));
 	}
@@ -258,7 +258,7 @@ public class AlignDimensionCommand : DimensionBaseCommand
 			method_12();
 			CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 		}
-		else if (!(CurrentCanvas.NewDrawingObject is DimensionToolV7 dimensionToolV))
+		else if (!(CurrentCanvas.NewDrawingObject is CompositeDimensionTool dimensionToolV))
 		{
 			method_12();
 			CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
@@ -341,11 +341,11 @@ public class AlignDimensionCommand : DimensionBaseCommand
 		}
 		else if (CurrentCanvas.NewDrawingObject != null)
 		{
-			SetUpdatedParameter(CurrentCanvas.NewDrawingObject as DimensionToolV7);
+			SetUpdatedParameter(CurrentCanvas.NewDrawingObject as CompositeDimensionTool);
 		}
 	}
 
-	private void method_14(DimensionToolV7 dimensionToolV7_1, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
+	private void method_14(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
 	{
 		AlignDimensionParameter alignDimensionParameter = dimensionToolV7_1.ShapeParam as AlignDimensionParameter;
 		alignDimensionParameter.Step1point = unitPoint_4;

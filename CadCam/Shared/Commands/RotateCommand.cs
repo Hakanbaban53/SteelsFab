@@ -365,7 +365,7 @@ public class RotateCommand : BaseCommand
 		DimensionUpdateHelper.RotationAngle = 0.0;
 		DimensionUpdateHelper.ReferencePoint = unitPoint_2;
 		DimensionUpdateHelper.UpdateDimensions(CurrentCanvas, CurrentCanvas.DataModel.SelectedObjects.ToList(), CommonEnums.eCommandType.Rotate, bool_3: false);
-		List<DimensionToolV7> list2 = new List<DimensionToolV7>();
+		List<CompositeDimensionTool> list2 = new List<CompositeDimensionTool>();
 		for (int i = 0; i < list.Count; i++)
 		{
 			CAMShapeTool camshapeTool_0 = list[i];
@@ -389,7 +389,7 @@ public class RotateCommand : BaseCommand
 			{
 				continue;
 			}
-			List<DimensionToolV7> ienumerable_ = DimensionHelper.FindAssociatedDimensions(camshapeTool_0, list2);
+			List<CompositeDimensionTool> ienumerable_ = DimensionHelper.FindAssociatedDimensions(camshapeTool_0, list2);
 			if (ienumerable_.IsNullOrEmpty())
 			{
 				ienumerable_ = DimensionHelper.FindAssociatedDimensions(wPFCamCanvas, camshapeTool_0);
@@ -397,7 +397,7 @@ public class RotateCommand : BaseCommand
 				{
 					for (int num = 0; num < ienumerable_.Count; num++)
 					{
-						DimensionToolV7 dimensionToolV = ienumerable_[num];
+						CompositeDimensionTool dimensionToolV = ienumerable_[num];
 						wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateDimensionSingle(dimensionToolV.Id, double_1, unitPoint_2));
 						list2.Add(dimensionToolV);
 					}

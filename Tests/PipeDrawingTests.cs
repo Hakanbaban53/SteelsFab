@@ -5,6 +5,7 @@ using System.Linq;
 using System.Numerics;
 using System.Text;
 using SteelsCAM.Pipe;
+using SteelsCAM.CadCam;
 using Xunit;
 
 namespace SteelsCAM.Tests;
@@ -28,6 +29,13 @@ public sealed class PipeDrawingTests
         Assert.Equal(numberOfDrawings, result.Drawings.Length);
         Assert.All(result.Drawings, drawing => Assert.True(drawing.IsValid));
         Assert.True(PipeTemplateModel.TryGetBounds(result.Model, out _, out _));
+    }
+
+    [Fact]
+    public void ConeDevelopmentShowsItsAngleInDegrees()
+    {
+        var result = Calculate(12, PipeDrawingDefaults.Dimensions(12));
+        Assert.Equal($" · {PipeEditorText.PipeText("ConeAngle")} {PipeEditorText.Format(65.854)}°", result.Detail);
     }
 
     [Theory]
@@ -104,6 +112,40 @@ public sealed class PipeDrawingTests
         Assert.Equal(4, dxf.Split("\nVERTEX\n").Length - 1);
         Assert.Contains("\n10\n-250.25\n", dxf);
         Assert.EndsWith("\n0\nEOF\n", dxf);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    public void SelectedConnectionDevelopmentCopiesTheDxfEdgesInModelCoordinates(int selected)
+    {
+        var template = PipeConnection.Template.Expert;
+        var values = Array.ConvertAll(PipeConnection.DefaultDimensions(template), value => (double)value);
+        var drawing = PipeConnection.Calculate(template, values).Drawings[selected];
+        using var output = new MemoryStream();
+        PipeCalculations.WriteDxf(output, drawing.Lines);
+        using var stream = new StreamReader(new MemoryStream(output.ToArray()));
+        var vertices = stream.ReadToEnd().ReplaceLineEndings("\n").Split("\nVERTEX\n").Skip(1)
+            .Select(vertex => vertex.Split('\n')).Select(items =>
+                (X: double.Parse(items[3], System.Globalization.CultureInfo.InvariantCulture),
+                 Y: double.Parse(items[5], System.Globalization.CultureInfo.InvariantCulture))).ToArray();
+
+        var copies = PipeDevelopmentExport.CopyCutGeometry(drawing, 1).Cast<LineTool>().ToArray();
+        var inches = PipeDevelopmentExport.CopyCutGeometry(drawing, 1 / 25.4).Cast<LineTool>().ToArray();
+        var expectedEnds = drawing.Lines.Where(line => line.GetRenk != 1 &&
+            (line.GetStartPointX != line.GetEndPointX || line.GetStartPointY != line.GetEndPointY)).ToArray();
+        Assert.NotEmpty(copies);
+        Assert.Equal(expectedEnds.Length, copies.Length);
+        for (int i = 0; i < copies.Length; i++)
+        {
+            var current = copies[i].LineParam;
+            Assert.Equal(expectedEnds[i].GetStartPointX, current.StartPoint.XWhole, 8);
+            Assert.Equal(expectedEnds[i].GetStartPointY, current.StartPoint.YWhole, 8);
+            Assert.Contains(vertices, vertex => Math.Abs(vertex.X - current.EndPoint.XWhole) < .000001 &&
+                Math.Abs(vertex.Y - current.EndPoint.YWhole) < .000001);
+            Assert.Equal(current.EndPoint.XWhole / 25.4, inches[i].LineParam.EndPoint.XWhole, 8);
+            Assert.Equal(current.EndPoint.YWhole / 25.4, inches[i].LineParam.EndPoint.YWhole, 8);
+        }
     }
 
     [Fact]

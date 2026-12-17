@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam;
 
 [Serializable]
 [ProtoContract(SkipConstructor = true)]
-public sealed class AlignDimensionParameter : DimensionParameterV7
+public sealed class AlignDimensionParameter : CompositeDimensionParameter
 {
 	[ProtoMember(1)]
 	public UnitPoint Step1point { get; set; }

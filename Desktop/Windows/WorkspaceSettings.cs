@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using Avalonia.Controls;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.DrawingDialogs;
 
@@ -7,6 +8,48 @@ namespace SteelsCAM.Desktop;
 
 public partial class MainWorkspace
 {
+	private async Task OpenMaterialManagement()
+	{
+		var form = new MaterialManagement();
+		form.PresentConsumableCosts = () => OpenConsumableCosts(TopLevel.GetTopLevel(form) as Window);
+		try
+		{
+			if (OwnerWindow is { } owner)
+			{
+				var window = new MaterialManagementWindow(form);
+				DialogHelper.FitToWorkingArea(owner, window);
+				await window.ShowDialog(owner);
+			}
+			else
+			{
+				form.PresentMessage = ShowWorkspaceMessage;
+				form.UseTouchLayout();
+				await ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
+					focus: null, width: 1120);
+			}
+		}
+		finally
+		{
+			form.FinishSession();
+		}
+	}
+
+	private async Task OpenConsumableCosts(Window owner)
+	{
+		var form = new ConsumableCostForm();
+		if (owner != null)
+		{
+			var window = new FrmConsumableCostManagment(form);
+			DialogHelper.FitToWorkingArea(owner, window);
+			await window.ShowDialog(owner);
+			return;
+		}
+
+		form.Classes.Add("touch");
+		await ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
+			form.FocusCurrency, width: 430, compact: true);
+	}
+
 	private async Task OpenOptions(UcOptionDialog options, string titleKey, bool autosave = false)
 	{
 		if (OwnerWindow is { } owner)

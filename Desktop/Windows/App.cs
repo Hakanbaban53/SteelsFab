@@ -119,7 +119,7 @@ public sealed class App : Application
 
 			string path = startup.VerifyStartup ? Path.GetFullPath(startup.DrawingPath) : startup.DrawingPath;
 
-			var window = new MainWindowV5(path);
+			var window = new MainWindow(path);
 			ApplicationExtensions.BaseOwner = window;
 			desktop.MainWindow = window;
 			desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;

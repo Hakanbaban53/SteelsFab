@@ -1,0 +1,87 @@
+using System;
+using System.Globalization;
+using System.Linq;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
+using Avalonia.Media;
+using Avalonia.VisualTree;
+using SteelsCAM.CadCam.DrawingDialogs.Base;
+using SteelsCAM.Localization;
+
+namespace SteelsCAM.CadCam.DrawingDialogs;
+
+internal partial class ConsumableCostForm : UserControl
+{
+	private readonly ConsumableCostInfo consumableCostInfo;
+	internal string Title => (string)Resources["ConsumableCost"];
+	internal event Action Finished;
+
+	private sealed class CurrencyOption(string code, string culture, string name)
+	{
+		public string Code { get; } = code;
+		public string Culture { get; } = culture;
+		public string Name { get; } = name;
+		public string Flag { get; } = "CurrencyFlags/" + code.ToLowerInvariant();
+		public string Symbol { get; } = new RegionInfo(culture).CurrencySymbol;
+	}
+
+	public ConsumableCostForm()
+	{
+		InitializeComponent();
+		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+		DialogHelper.ApplyLocalizedResources(this, "frmconsumablecostmanagment");
+		consumableCostInfo = ConsumableCostHelper.GetConsumableCostInfo();
+		validationMessage.Text = LocalizedText.Get("Messages.INVALID_PROPERTY_VALUE_MESSAGE");
+		AddHandler(TextBox.TextChangedEvent, (_, _) => validationMessage.IsVisible = false);
+		var currencies = new[]
+		{
+			CreateCurrency("USD", "en-US"),
+			CreateCurrency("TRY", "tr-TR"),
+			CreateCurrency("EUR", "de-DE"),
+			CreateCurrency("GBP", "en-GB"),
+			CreateCurrency("RUB", "ru-RU"),
+			CreateCurrency("PLN", "pl-PL"),
+			CreateCurrency("HUF", "hu-HU"),
+			CreateCurrency("BRL", "pt-BR"),
+		};
+		cbCurrency.ItemsSource = currencies;
+		RestoreSavedValues();
+	}
+
+	private void btnSave_Click(object sender, RoutedEventArgs e)
+	{
+		foreach (var input in this.GetVisualDescendants().OfType<PropertyInputBox>())
+		{
+			if (string.IsNullOrEmpty(input.Text))
+				input.SetCurrentValue(TextBox.TextProperty, "0");
+			if (!input.TryCommit())
+			{
+				validationMessage.IsVisible = Classes.Contains("touch");
+				DialogHelper.ReportInvalidNumber(input);
+				return;
+			}
+		}
+		var edited = (ConsumableCostInfo)DataContext;
+		if (cbCurrency.SelectedItem is CurrencyOption selected)
+			edited.Currency = selected.Culture;
+		ConsumableCostHelper.SaveConsumableCostInfo(edited);
+		Finished?.Invoke();
+	}
+
+	private void btnCancel_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+
+	private void btnReset_Click(object sender, RoutedEventArgs e) => RestoreSavedValues();
+
+	internal void FocusCurrency() => cbCurrency.Focus();
+
+	private void RestoreSavedValues()
+	{
+		validationMessage.IsVisible = false;
+		DataContext = consumableCostInfo.Clone();
+		cbCurrency.SelectedItem = cbCurrency.Items.OfType<CurrencyOption>()
+			.FirstOrDefault(option => option.Culture == consumableCostInfo.Currency) ?? cbCurrency.Items[0];
+	}
+
+	private CurrencyOption CreateCurrency(string code, string culture) =>
+		new CurrencyOption(code, culture, (string)Resources[code]);
+}

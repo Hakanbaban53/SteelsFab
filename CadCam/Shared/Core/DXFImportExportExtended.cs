@@ -173,9 +173,9 @@ public class DXFImportExportExtended : Interface0
 					dxfDocument.AddEntity(dimensionTool.GetNetDxfDimension("*D" + num));
 					num++;
 				}
-				else if (item is DimensionToolV7)
+				else if (item is CompositeDimensionTool)
 				{
-					DimensionToolV7 dimensionToolV = (DimensionToolV7)item;
+					CompositeDimensionTool dimensionToolV = (CompositeDimensionTool)item;
 					dxfDocument.AddEntity(dimensionToolV.GetNetDxfDimension("*D" + num));
 					num++;
 				}

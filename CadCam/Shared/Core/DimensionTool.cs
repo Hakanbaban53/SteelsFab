@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam;
 
 [Serializable]
 [ProtoContract(SkipConstructor = true)]
-// The original CCA dimension type is still supported alongside DimensionToolV7.
+// The original CCA dimension type is still supported alongside CompositeDimensionTool.
 public class DimensionTool : IDrawObject
 {
 	private static int blockID = -1;

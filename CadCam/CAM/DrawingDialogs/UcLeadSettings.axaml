@@ -69,6 +69,13 @@
     <Style Selector="local|UcLeadSettings.narrow TextBox.application-dialog">
       <Setter Property="MinHeight" Value="30" />
     </Style>
+    <Style Selector="local|UcLeadSettings.touch TextBox.application-dialog">
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="TextInputOptions.ContentType" Value="Number" />
+    </Style>
+    <Style Selector="local|UcLeadSettings.touch TabItem, local|UcLeadSettings.touch Button.application-dialog">
+      <Setter Property="MinHeight" Value="44" />
+    </Style>
     <Style Selector="local|UcLeadSettings.narrow Grid.lead-profiles > HeaderedContentControl">
       <Setter Property="Grid.ColumnSpan" Value="2" />
     </Style>

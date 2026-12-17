@@ -7,24 +7,19 @@ namespace SteelsCAM.CadCam.CAM.Nesting;
 
 public class NestingAlgorithmHelper
 {
-	public static INestingAlgorithmV6 GetPipeNestingAlgorithmV6()
+	public static IGroupedNestingAlgorithm GetPipeNestingAlgorithm()
 	{
-		return new MultiSheetQuickFitTestAlgoWithBottomLeftV6_5_ForPipe();
+		return new PipeQuickFitNestingAlgorithm();
 	}
 
-	public static INestingAlgorithmV6 GetQuickNestingAlgorithmV6()
+	public static IGroupedNestingAlgorithm GetQuickNestingAlgorithm()
 	{
-		return new MultiSheetQuickFitTestAlgoWithBottomLeftV6_5();
-	}
-
-	public static INestingAlgorithm GetQuickNestingAlgorithm()
-	{
-		return GetQuickNestingAlgorithmV6();
+		return new MultiSheetQuickFitNestingAlgorithm();
 	}
 
 	public static INestingAlgorithm GetAutoNestingAlgorithm()
 	{
-		return new MultiSheetBestFittingHelperExtendedV4X1();
+		return new MultiSheetBestFitNestingAlgorithm();
 	}
 
 	public static INestingAlgorithm GetNestingAlgorithmByName(string string_0)

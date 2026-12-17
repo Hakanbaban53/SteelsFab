@@ -16,7 +16,7 @@ public class ProtoBufInitializer
 		runtimeTypeModel.Add(typeof(ColorSurrogate), applyDefaultBehaviour: true);
 		runtimeTypeModel.Add(typeof(Color), applyDefaultBehaviour: true).SetSurrogate(typeof(ColorSurrogate));
 		NativeDrawingModel.RegisterGeometry(runtimeTypeModel);
-		MetaType metaType = runtimeTypeModel.Add<DimensionParameterV7>().AddSubType(201, runtimeTypeModel.Add<AlignDimensionParameter>().Type).AddSubType(202, runtimeTypeModel.Add<AngularDimensionParameter>().Type)
+		MetaType metaType = runtimeTypeModel.Add<CompositeDimensionParameter>().AddSubType(201, runtimeTypeModel.Add<AlignDimensionParameter>().Type).AddSubType(202, runtimeTypeModel.Add<AngularDimensionParameter>().Type)
 			.AddSubType(203, runtimeTypeModel.Add<DiameterDimensionParameter>().Type)
 			.AddSubType(204, runtimeTypeModel.Add<HorizontalDimensionParameter>().Type)
 			.AddSubType(205, runtimeTypeModel.Add<RadiusDimensionParameter>().Type)
@@ -39,7 +39,7 @@ public class ProtoBufInitializer
 			.AddSubType(226, runtimeTypeModel.Add<ImageParameter>().Type);
 		MetaType metaType2 = runtimeTypeModel.Add<IDrawObject>();
 		runtimeTypeModel.Add<CAMShapeTool>().AddSubType(201, runtimeTypeModel.Add<UsedPortionTool>().Type);
-		MetaType metaType7 = runtimeTypeModel.Add<DimensionToolV7>().AddSubType(201, runtimeTypeModel.Add<AlignDimensionTool>().Type).AddSubType(202, runtimeTypeModel.Add<AngularDimensionTool>().Type)
+		MetaType metaType7 = runtimeTypeModel.Add<CompositeDimensionTool>().AddSubType(201, runtimeTypeModel.Add<AlignDimensionTool>().Type).AddSubType(202, runtimeTypeModel.Add<AngularDimensionTool>().Type)
 			.AddSubType(203, runtimeTypeModel.Add<DiameterDimensionTool>().Type)
 			.AddSubType(204, runtimeTypeModel.Add<HorizontalDimensionTool>().Type)
 			.AddSubType(205, runtimeTypeModel.Add<RadiusDimensionTool>().Type)
@@ -101,20 +101,21 @@ public class ProtoBufInitializer
 			.AddSubType(224, runtimeTypeModel.Add<UndoRedoAddDimension>().Type)
 			.AddSubType(225, runtimeTypeModel.Add<UndoRedoAddImage>().Type)
 			.AddSubType(226, runtimeTypeModel.Add<UndoRedoMoveDimensionSingle>().Type)
-			.AddSubType(227, runtimeTypeModel.Add<UndoRedoMoveDimensionV7>().Type)
+			.AddSubType(227, runtimeTypeModel.Add<UndoRedoMoveCompositeDimension>().Type)
 			.AddSubType(228, runtimeTypeModel.Add<UndoRedoRemoveDimension>().Type)
 			.AddSubType(229, runtimeTypeModel.Add<UndoRedoRemoveErrorTool>().Type)
 			.AddSubType(230, runtimeTypeModel.Add<UndoRedoRemoveImage>().Type)
 			.AddSubType(231, runtimeTypeModel.Add<UndoRedoRotateCAD>().Type)
 			.AddSubType(232, runtimeTypeModel.Add<UndoRedoRotateDimensionSingle>().Type)
-			.AddSubType(233, runtimeTypeModel.Add<UndoRedoRotateDimensionV7>().Type)
+			.AddSubType(233, runtimeTypeModel.Add<UndoRedoRotateCompositeDimension>().Type)
 			.AddSubType(234, runtimeTypeModel.Add<UndoRedoRotateImageSingle>().Type)
 			.AddSubType(235, runtimeTypeModel.Add<UndoRedoWholeSheet>().Type)
 			.AddSubType(236, runtimeTypeModel.Add<UndoRedoAddMarkingOption>().Type)
 			.AddSubType(237, runtimeTypeModel.Add<UndoRedoRemoveMarkingOption>().Type)
 			.AddSubType(238, runtimeTypeModel.Add<UnDoRedoTextMarkAdd>().Type)
 			.AddSubType(239, runtimeTypeModel.Add<UndoRedoTextMark>().Type)
-			.AddSubType(240, runtimeTypeModel.Add<UnDoRedoTextMarkRemove>().Type);
+			.AddSubType(240, runtimeTypeModel.Add<UnDoRedoTextMarkRemove>().Type)
+			.AddSubType(241, runtimeTypeModel.Add<UndoRedoAddParts>().Type);
 		runtimeTypeModel.Add<IRevertConnectionType>().AddSubType(238, runtimeTypeModel.Add<Meet>().Type).AddSubType(239, runtimeTypeModel.Add<Merge>().Type);
 	}
 }

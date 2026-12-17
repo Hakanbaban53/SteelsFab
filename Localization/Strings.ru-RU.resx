@@ -4626,7 +4626,7 @@
     <value>Подробности</value>
   </data>
   <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
-    <value>MPG / ESSI</value>
+    <value>ESSI / G-код</value>
   </data>
   <data name="Wpf.mainwindow.TopOtherEdit" xml:space="preserve">
     <value>Другие операции</value>
@@ -7696,5 +7696,98 @@
   </data>
   <data name="Rendering3D.DrawRate" xml:space="preserve">
     <value>{0:0.#} отрисовок 3D/с</value>
+  </data>
+  <data name="Workspace.CopyToCad" xml:space="preserve">
+    <value>Копировать в CAD</value>
+  </data>
+  <data name="Workspace.SendToCam" xml:space="preserve">
+    <value>Передать в CAM</value>
+  </data>
+  <data name="Workspace.SendDrawingToCam" xml:space="preserve">
+    <value>Передать чертёж в CAM</value>
+  </data>
+  <data name="Workspace.SendSelectionToCam" xml:space="preserve">
+    <value>Передать выделение в CAM</value>
+  </data>
+  <data name="Workspace.CopyOriginalToCad" xml:space="preserve">
+    <value>Копировать исходную деталь в CAD</value>
+  </data>
+  <data name="Workspace.InvalidTransfer" xml:space="preserve">
+    <value>Проверьте открытые или неподдерживаемые контуры и ошибки смещения. Исправьте геометрию в CAD.</value>
+  </data>
+  <data name="Workspace.ApplyCorrection" xml:space="preserve">
+    <value>Применить исправление</value>
+  </data>
+  <data name="Workspace.CancelCorrection" xml:space="preserve">
+    <value>Отменить исправление</value>
+  </data>
+  <data name="Program.XyPreview" xml:space="preserve">
+    <value>Предпросмотр XY G-кода (*.gcode)</value>
+  </data>
+  <data name="Program.AjanCam" xml:space="preserve">
+    <value>G-код AJAN (*.CAM)</value>
+  </data>
+  <data name="Program.AjanNc" xml:space="preserve">
+    <value>G-код AJAN (*.NC)</value>
+  </data>
+  <data name="Program.FileTypes" xml:space="preserve">
+    <value>Задания ESSI и G-кода</value>
+  </data>
+  <data name="Program.UnknownFormat" xml:space="preserve">
+    <value>Файл пуст, неполон или имеет неизвестный формат программы.</value>
+  </data>
+  <data name="Program.AfterEnd" xml:space="preserve">
+    <value>Команда после конца программы.</value>
+  </data>
+  <data name="Program.InvalidWord" xml:space="preserve">
+    <value>Недопустимое слово или числовое значение.</value>
+  </data>
+  <data name="Program.Unsupported" xml:space="preserve">
+    <value>Команда не поддерживается в этом формате.</value>
+  </data>
+  <data name="Program.Conflict" xml:space="preserve">
+    <value>Несовместимые команды в одном блоке.</value>
+  </data>
+  <data name="Program.InvalidArc" xml:space="preserve">
+    <value>Недопустимый центр или радиус дуги.</value>
+  </data>
+  <data name="Program.Incomplete" xml:space="preserve">
+    <value>Нет движений траектории или программа неполна.</value>
+  </data>
+  <data name="Program.LineError" xml:space="preserve">
+    <value>Строка {0} [{1}]. {2}</value>
+  </data>
+  <data name="Program.ExportFromCam" xml:space="preserve">
+    <value>Для экспорта G-кода создайте траекторию CAM.</value>
+  </data>
+  <data name="Program.DuplicateOutput" xml:space="preserve">
+    <value>Выберите отдельный выходной файл для каждого листа.</value>
+  </data>
+  <data name="Program.ExportResult" xml:space="preserve">
+    <value>Записано файлов: {0}. Пропущено листов: {1}.</value>
+  </data>
+  <data name="Program.SheetError" xml:space="preserve">
+    <value>Лист {0}. {1}</value>
+  </data>
+  <data name="Program.OperationError" xml:space="preserve">
+    <value>Операцию {0} нельзя экспортировать в этот формат ({1}).</value>
+  </data>
+  <data name="Program.Disconnected" xml:space="preserve">
+    <value>Разрыв траектории</value>
+  </data>
+  <data name="Program.Rapid" xml:space="preserve">
+    <value>Быстрое перемещение</value>
+  </data>
+  <data name="Program.Feed" xml:space="preserve">
+    <value>Движение с подачей</value>
+  </data>
+  <data name="Program.SimulateOutput" xml:space="preserve">
+    <value>Симулировать экспортированный файл</value>
+  </data>
+  <data name="Program.SimulatorUnavailable" xml:space="preserve">
+    <value>Симулятор или выбранный выходной файл не найден.</value>
+  </data>
+  <data name="Program.Export" xml:space="preserve">
+    <value>Экспорт G-кода…</value>
   </data>
 </root>

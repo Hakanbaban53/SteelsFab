@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam;
 
-public class ConnectionErrorParameter : ErrorParameterV7
+public class ConnectionErrorParameter : ContourErrorParameter
 {
 	public CommonEnums.DisConnectedPoint DisConnectedPointType { get; set; }
 

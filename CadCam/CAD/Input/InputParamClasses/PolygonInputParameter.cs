@@ -4,7 +4,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 
-public class PolygonInputParameter : BaseInputParameterV2
+public class PolygonInputParameter : ShapeEditInputParameters
 {
 	private int _sides = 6;
 

@@ -152,7 +152,7 @@ public class CadCanvas : CommonCanvas
 
 	public override CommonEnums.CursorType GetCursorType()
 	{
-		if (!(CurrentCommand is DrawCommand) && !(CurrentCommand is EditNodeCommandV7))
+		if (!(CurrentCommand is DrawCommand) && !(CurrentCommand is EditDrawingNodesCommand))
 		{
 			return CommonEnums.CursorType.ArrowWithSquare;
 		}
@@ -245,7 +245,7 @@ public class CadCanvas : CommonCanvas
 		{
 			return true;
 		}
-		if ((CurrentCommand is EditNodeCommand || CurrentCommand is EditNodeCommandV7) && NewDrawingObject != null && idrawObject_0 == NewDrawingObject)
+		if ((CurrentCommand is EditNodeCommand || CurrentCommand is EditDrawingNodesCommand) && NewDrawingObject != null && idrawObject_0 == NewDrawingObject)
 		{
 			return true;
 		}
@@ -268,7 +268,7 @@ public class CadCanvas : CommonCanvas
 		{
 			return CommonEnums.SnapPointMode.NonCalculative;
 		}
-		if ((CurrentCommand is DrawCommand || CurrentCommand is EditNodeCommand || CurrentCommand is EditNodeCommandV7) && isSelected && drawingObject.ObjectType == CommonEnums.eShape.Spline)
+		if ((CurrentCommand is DrawCommand || CurrentCommand is EditNodeCommand || CurrentCommand is EditDrawingNodesCommand) && isSelected && drawingObject.ObjectType == CommonEnums.eShape.Spline)
 		{
 			return CommonEnums.SnapPointMode.NonCalculative;
 		}
@@ -294,7 +294,7 @@ public class CadCanvas : CommonCanvas
 
 	private bool method_46()
 	{
-		if (!(CurrentCommand is EditNodeCommand) && !(CurrentCommand is EditNodeCommandV7) && !(CurrentCommand is DrawCommand))
+		if (!(CurrentCommand is EditNodeCommand) && !(CurrentCommand is EditDrawingNodesCommand) && !(CurrentCommand is DrawCommand))
 		{
 			return false;
 		}

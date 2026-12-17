@@ -320,14 +320,9 @@
                         <local:CommandToolButton Name="btnBevelOperations" Header="{DynamicResource TopBevel}" AutomationProperties.Name="{DynamicResource TopBevel}" ToolTip.Tip="{DynamicResource TopBevel}" IconName="bevel" Classes="menu top-command" IsMomentary="True">
                           <local:CommandToolButton.Flyout>
                             <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
-                              <StackPanel>
-                                <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
-                                  <Grid Background="{DynamicResource ThemeSurface}">
-                                    <Grid.RowDefinitions>
-                                      <RowDefinition/>
-                                    </Grid.RowDefinitions>
-                                    <WrapPanel Margin="4" Orientation="Horizontal">
-                                      <WrapPanel Margin="0,2" VerticalAlignment="Top">
+                              <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" Background="{DynamicResource ThemeSurface}">
+                                <StackPanel Margin="4" Spacing="6">
+                                      <WrapPanel Name="BevelCommands" Margin="0,2" VerticalAlignment="Top">
                                         <local:CommandToolButton Name="btnBevel" GroupName="CAM" Header="{DynamicResource Bevel}" IconName="bevel"/>
                                         <local:CommandToolButton Name="btnSelectBevelEdge" GroupName="CAM" Header="{DynamicResource SelectEdge}" IconName="mouse-right-click"/>
                                         <local:CommandToolButton Name="btnManualCutOnlyBevelEdge" GroupName="CAM" Header="{DynamicResource OnlyEdgeBevel}" IconName="bevel-edge-lead"/>
@@ -336,25 +331,12 @@
                                         <local:CommandToolButton Name="btnBevelPiercing" GroupName="CAM" IsVisible="False" Header="{DynamicResource BevelPiercing}" IconName="bevel-piercing"/>
                                         <local:CommandToolButton Name="btnExtendBevel" IsVisible="False" GroupName="CAM" Header="{DynamicResource ExtendBevel}" IconName="bevel"/>
                                       </WrapPanel>
-                                      <StackPanel Orientation="Horizontal" Margin="5 2 5 5" HorizontalAlignment="Left" VerticalAlignment="Center">
-                                        <Grid>
-                                          <Grid.ColumnDefinitions>
-                                            <ColumnDefinition/>
-                                            <ColumnDefinition/>
-                                            <ColumnDefinition/>
-                                          </Grid.ColumnDefinitions>
-                                          <Grid.RowDefinitions>
-                                            <RowDefinition Height="Auto"/>
-                                            <RowDefinition Height="Auto"/>
-                                          </Grid.RowDefinitions>
-                                          <TextBlock Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Text="{DynamicResource BevelCuttingSequence}" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                                          <ContentControl Name="bevelCuttingSequenceHost" Grid.Row="1" Grid.Column="2"/>
-                                        </Grid>
+                                      <StackPanel Margin="5,0,5,5" Spacing="4">
+                                        <TextBlock Text="{DynamicResource BevelCuttingSequence}" TextWrapping="Wrap" />
+                                        <ContentControl Name="bevelCuttingSequenceHost" />
                                       </StackPanel>
-                                    </WrapPanel>
-                                  </Grid>
-                                </Border>
-                              </StackPanel>
+                                </StackPanel>
+                              </Border>
                             </Flyout>
                           </local:CommandToolButton.Flyout>
                         </local:CommandToolButton>

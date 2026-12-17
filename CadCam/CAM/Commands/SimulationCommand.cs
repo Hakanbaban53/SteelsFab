@@ -43,9 +43,9 @@ public class SimulationCommand : BaseCommand
 
 	private void method_1(string string_0)
 	{
-		GenerateEssiCommandV7 generateEssiCommandV = new GenerateEssiCommandV7();
+		ExportEssiCommand generateEssiCommandV = new ExportEssiCommand();
 		generateEssiCommandV.CurrentCanvas = CurrentCanvas;
-		GenerateEssiCommandV7 generateEssiCommandV2 = generateEssiCommandV;
+		ExportEssiCommand generateEssiCommandV2 = generateEssiCommandV;
 		generateEssiCommandV2.GenerateEssiCodeAsPerV6OrV7(string_0);
 	}
 }

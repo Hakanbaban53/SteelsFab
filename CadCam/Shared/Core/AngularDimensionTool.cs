@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam;
 
 [Serializable]
 [ProtoContract(SkipConstructor = true)]
-public class AngularDimensionTool : DimensionToolV7
+public class AngularDimensionTool : CompositeDimensionTool
 {
 	public AngularDimensionParameter AngularDimensionParameter => (AngularDimensionParameter)ShapeParam;
 
@@ -23,7 +23,7 @@ public class AngularDimensionTool : DimensionToolV7
 		SetDimensionType(CommonEnums.DimensionType.Angular);
 	}
 
-	public static DimensionToolV7 GetDimesion(AngularDimensionParameter angularDimensionParameter_0)
+	public static CompositeDimensionTool GetDimesion(AngularDimensionParameter angularDimensionParameter_0)
 	{
 		return new AngularDimensionTool(angularDimensionParameter_0);
 	}

@@ -4567,7 +4567,7 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
     <value>Részletek</value>
   </data>
   <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
-    <value>MPG / ESSI</value>
+    <value>ESSI / G-kód</value>
   </data>
   <data name="Wpf.mainwindow.TopOtherEdit" xml:space="preserve">
     <value>Egyéb szerkesztések</value>
@@ -7643,5 +7643,98 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Rendering3D.DrawRate" xml:space="preserve">
     <value>{0:0.#} 3D renderelés/mp</value>
+  </data>
+  <data name="Workspace.CopyToCad" xml:space="preserve">
+    <value>Másolás a CAD-be</value>
+  </data>
+  <data name="Workspace.SendToCam" xml:space="preserve">
+    <value>Küldés a CAM-be</value>
+  </data>
+  <data name="Workspace.SendDrawingToCam" xml:space="preserve">
+    <value>Rajz küldése a CAM-be</value>
+  </data>
+  <data name="Workspace.SendSelectionToCam" xml:space="preserve">
+    <value>Kijelölés küldése a CAM-be</value>
+  </data>
+  <data name="Workspace.CopyOriginalToCad" xml:space="preserve">
+    <value>Eredeti alkatrész másolása a CAD-be</value>
+  </data>
+  <data name="Workspace.InvalidTransfer" xml:space="preserve">
+    <value>Ellenőrizze a nyitott vagy nem támogatott kontúrokat és az eltolási hibákat. Javítsa a geometriát a CAD-ben.</value>
+  </data>
+  <data name="Workspace.ApplyCorrection" xml:space="preserve">
+    <value>Javítás alkalmazása</value>
+  </data>
+  <data name="Workspace.CancelCorrection" xml:space="preserve">
+    <value>Javítás megszakítása</value>
+  </data>
+  <data name="Program.XyPreview" xml:space="preserve">
+    <value>G-kód XY előnézet (*.gcode)</value>
+  </data>
+  <data name="Program.AjanCam" xml:space="preserve">
+    <value>AJAN G-kód (*.CAM)</value>
+  </data>
+  <data name="Program.AjanNc" xml:space="preserve">
+    <value>AJAN G-kód (*.NC)</value>
+  </data>
+  <data name="Program.FileTypes" xml:space="preserve">
+    <value>ESSI és G-kód feladatok</value>
+  </data>
+  <data name="Program.UnknownFormat" xml:space="preserve">
+    <value>A fájl üres, hiányos vagy ismeretlen programformátumú.</value>
+  </data>
+  <data name="Program.AfterEnd" xml:space="preserve">
+    <value>Parancs a program vége után.</value>
+  </data>
+  <data name="Program.InvalidWord" xml:space="preserve">
+    <value>Érvénytelen szó vagy számérték.</value>
+  </data>
+  <data name="Program.Unsupported" xml:space="preserve">
+    <value>A formátumban nem támogatott parancs.</value>
+  </data>
+  <data name="Program.Conflict" xml:space="preserve">
+    <value>Ütköző parancsok egy blokkban.</value>
+  </data>
+  <data name="Program.InvalidArc" xml:space="preserve">
+    <value>Érvénytelen ívközéppont vagy sugár.</value>
+  </data>
+  <data name="Program.Incomplete" xml:space="preserve">
+    <value>Hiányoznak a pályamozgások vagy a program hiányos.</value>
+  </data>
+  <data name="Program.LineError" xml:space="preserve">
+    <value>{0}. sor [{1}]. {2}</value>
+  </data>
+  <data name="Program.ExportFromCam" xml:space="preserve">
+    <value>G-kód exportálásához hozzon létre CAM szerszámpályát.</value>
+  </data>
+  <data name="Program.DuplicateOutput" xml:space="preserve">
+    <value>Minden lemezhez válasszon külön kimeneti fájlt.</value>
+  </data>
+  <data name="Program.ExportResult" xml:space="preserve">
+    <value>Kiírt fájlok: {0}. Kihagyott lemezek: {1}.</value>
+  </data>
+  <data name="Program.SheetError" xml:space="preserve">
+    <value>{0}. lemez. {1}</value>
+  </data>
+  <data name="Program.OperationError" xml:space="preserve">
+    <value>A(z) {0}. művelet nem exportálható ebben a formátumban ({1}).</value>
+  </data>
+  <data name="Program.Disconnected" xml:space="preserve">
+    <value>Megszakadt pálya</value>
+  </data>
+  <data name="Program.Rapid" xml:space="preserve">
+    <value>Gyorsjárat</value>
+  </data>
+  <data name="Program.Feed" xml:space="preserve">
+    <value>Előtolásos mozgás</value>
+  </data>
+  <data name="Program.SimulateOutput" xml:space="preserve">
+    <value>Exportált fájl szimulálása</value>
+  </data>
+  <data name="Program.SimulatorUnavailable" xml:space="preserve">
+    <value>A szimulátor vagy a kiválasztott kimeneti fájl nem található.</value>
+  </data>
+  <data name="Program.Export" xml:space="preserve">
+    <value>G-kód exportálása…</value>
   </data>
 </root>

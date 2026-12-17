@@ -70,11 +70,11 @@ public partial class SheetInfo
 		return null;
 	}
 
-	public List<DimensionToolV7> GetAllDimensionShapes()
+	public List<CompositeDimensionTool> GetAllDimensionShapes()
 	{
 		if (DimensionLayer != null)
 		{
-			return DimensionLayer.Objects.OfType<DimensionToolV7>().ToList();
+			return DimensionLayer.Objects.OfType<CompositeDimensionTool>().ToList();
 		}
 		return null;
 	}

@@ -20,10 +20,10 @@ namespace SteelsCAM.Desktop;
 
 public partial class MainWorkspace
 {
-	private async Task StartNewCamJob()
+	private async Task<bool> StartNewCamJob(Func<AddPart, Task<bool>> prepare = null)
 	{
 		if (IsCamBusy)
-			return;
+			return false;
 
 		var options = FrmOptionDialog.CreateOptions([
 			CommonEnums.OptionDialogTabs.SheetSize, CommonEnums.OptionDialogTabs.SheetMargins,
@@ -33,23 +33,30 @@ public partial class MainWorkspace
 		options.IsJobPreparation = true;
 		await OpenOptions(options, "NewJob");
 		if (options.PreparedJob is not { } draft)
-			return;
+			return false;
 
 		var parts = new AddPart(camCanvas, camCanvas.PartsCollection.ToList())
 		{
 			JobSettings = draft,
 			JobStock = options.PreparedStock
 		};
+		if (prepare != null && !await prepare(parts))
+		{
+			parts.Dispose();
+			return false;
+		}
+		if (prepare != null)
+			method_316(CommonEnums.eApplicationMode.CAM);
 		await ShowAddPart(parts);
-		await CompleteNewCamJob(parts);
+		return await CompleteNewCamJob(parts);
 	}
 
-	private async Task CompleteNewCamJob(AddPart parts)
+	private async Task<bool> CompleteNewCamJob(AddPart parts)
 	{
 		if (parts.IsEditShape)
 		{
 			method_115(parts);
-			return;
+			return true;
 		}
 		if (parts.NestingType == CommonEnums.NestingAlgorithm.OpenNestFile)
 		{
@@ -57,14 +64,14 @@ public partial class MainWorkspace
 				method_106([CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.ESSI]);
 			else
 				await OpenCamNestingDocument();
-			return;
+			return true;
 		}
 		if (parts.LstCAMShapes is not { Count: > 0 })
-			return;
+			return false;
 		if (!await ConfirmNewCamJob())
 		{
 			parts.Dispose();
-			return;
+			return false;
 		}
 
 		try
@@ -76,7 +83,7 @@ public partial class MainWorkspace
 			ExceptionHelper.LogError(error);
 			parts.Dispose();
 			await ShowCamJobMessage(LocalizedText.Get("Settings.SaveFailed"), CommonFunction.GetUIMessage("ERROR"), IconKind.Error);
-			return;
+			return false;
 		}
 
 		addPart_0 = null;
@@ -100,6 +107,7 @@ public partial class MainWorkspace
 		UpdateDocumentTitle();
 		topTools.txtMicroJointLenght.Text = Math.Round(camCanvas.ConfigurationSettings.MicroJointLength,
 			camCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.MM ? 2 : 3).ToString();
+		return true;
 	}
 
 	private async Task<bool> ConfirmNewCamJob()

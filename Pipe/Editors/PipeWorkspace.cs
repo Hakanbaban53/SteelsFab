@@ -71,6 +71,7 @@ public sealed class PipeWorkspace : ContentControl, INotifyPropertyChanged, IDis
     public ReadOnlyObservableCollection<Page> Drawings { get; }
     public string CatalogTitle => catalogPage.Title;
     internal Func<string> SelectDxfExportPath { get; }
+    public Func<string, List<IDrawObject>, bool, Task> TransferDevelopment { get; set; }
     public bool IsCatalogSelected => SelectedPage == catalogPage;
     public bool CanCloseSelectedPage => SelectedPage?.Editor != null;
 

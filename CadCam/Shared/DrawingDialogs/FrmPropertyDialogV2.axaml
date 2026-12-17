@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmPropertyDialogV2"
-    xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    x:CompileBindings="False" KeyDown="Window_KeyDown"
-    Title="{DynamicResource Properties}"
-    Background="{DynamicResource ThemeSurface}" Foreground="{DynamicResource ThemeText}"
-    Classes="fit-work-area" CanResize="False" CanMinimize="False" SizeToContent="WidthAndHeight" UseLayoutRounding="True"
-    ShowInTaskbar="False" WindowStartupLocation="CenterOwner" Icon="/Assets/app.ico">
-</Window>

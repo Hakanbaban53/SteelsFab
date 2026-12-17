@@ -197,7 +197,7 @@ internal static class PipeDrawing
 		{
 			return new PipeDrawingResult(0, PipeText("TheseDimensionsDidNotProduceAValid3DAssembly"));
 		}
-		string detail = template == 12 ? $"  ?  {PipeText("ConeAngle")} {Format(calculator.HA)}?" : null;
+		string detail = template == 12 ? $" · {PipeText("ConeAngle")} {Format(calculator.HA)}°" : null;
 		return new PipeDrawingResult(drawings, assembly, detail);
 	}
 

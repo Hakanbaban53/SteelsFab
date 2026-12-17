@@ -3,7 +3,7 @@ using System.Linq;
 
 namespace SteelsCAM.CadCam;
 
-public class MultipleParentErrorParameter : ErrorParameterV7
+public class MultipleParentErrorParameter : ContourErrorParameter
 {
 	public List<IDrawObject> DrawingObjects { get; set; }
 

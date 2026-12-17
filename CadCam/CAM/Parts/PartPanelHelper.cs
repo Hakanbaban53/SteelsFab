@@ -603,7 +603,13 @@ public class PartPanelHelper
 				List<IDrawObject> list3 = new List<IDrawObject>();
 				CAMShapeTool cAMShapeTool = partInfo.Part as CAMShapeTool;
 				empty = (string)(cAMShapeTool.Data = ApplicationExtensions.GetUniqueTmpStandardPartFileName(Path.GetExtension(string_0)));
-				if (partInfo.ParentParts == null)
+				if (partInfo is SinglePartInfo { RealPart: CAMShapeTool original })
+				{
+					var copy = (CAMShapeTool)original.Clone();
+					copy.Data = empty;
+					list3.AddRange(copy.GetDrawingObjects());
+				}
+				else if (partInfo.ParentParts == null)
 				{
 					IDrawObject drawObject = cAMShapeTool.Offset(double_0 / 2.0, isInsideOffset: true, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.Clone() as CloseShapeTool);
 					if (drawObject != null)

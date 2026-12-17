@@ -117,7 +117,7 @@ public class PropertyCommand : BaseCommand
 		{
 			return;
 		}
-		List<IDrawObject> list = enumerable.Where((IDrawObject idrawObject_0) => idrawObject_0 is DimensionToolV7).ToList();
+		List<IDrawObject> list = enumerable.Where((IDrawObject idrawObject_0) => idrawObject_0 is CompositeDimensionTool).ToList();
 		List<IDrawObject> ienumerable_1 = enumerable.Except(list).ToList();
 		bool flag = ienumerable_1.IsNullOrEmpty() && !list.IsNullOrEmpty();
 		bool flag2 = !ienumerable_1.IsNullOrEmpty() && list.IsNullOrEmpty();
@@ -138,7 +138,7 @@ public class PropertyCommand : BaseCommand
 			}
 			else
 			{
-				var dialog = new FrmPropertyDialogV2(wpfcadCanvas_0, enumerable);
+				var dialog = new PropertyGridWindow(wpfcadCanvas_0, enumerable);
 				if (!ShowPropertyDialog(dialog))
 					return;
 
@@ -215,7 +215,7 @@ public class PropertyCommand : BaseCommand
 		textCommand.Execute();
 	}
 
-	public bool ShowPropertyDialog(FrmPropertyDialogV2 frmPropertyDialogV2_0)
+	public bool ShowPropertyDialog(PropertyGridWindow frmPropertyDialogV2_0)
 	{
 		if (frmPropertyDialogV2_0 == null)
 		{

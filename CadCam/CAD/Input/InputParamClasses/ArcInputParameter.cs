@@ -3,7 +3,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 
-public class ArcInputParameter : BaseInputParameterV2
+public class ArcInputParameter : ShapeEditInputParameters
 {
 	protected UnitPoint mCenterPoint;
 

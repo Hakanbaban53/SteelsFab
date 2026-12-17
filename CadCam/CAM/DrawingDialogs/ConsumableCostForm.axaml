@@ -1,0 +1,121 @@
+<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.ConsumableCostForm"
+             xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:base="using:SteelsCAM.CadCam.DrawingDialogs.Base"
+             xmlns:icons="using:SteelsCAM.Appearance" x:CompileBindings="False"
+             Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
+             FontSize="13" UseLayoutRounding="True">
+  <UserControl.Styles>
+    <Style Selector="Label.price-label">
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+      <Setter Property="BorderThickness" Value="1,1,1,0" />
+    </Style>
+    <Style Selector="TextBox.price-input">
+      <Setter Property="TextAlignment" Value="Right" />
+      <Setter Property="FlowDirection" Value="LeftToRight" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="MinHeight" Value="28" />
+      <Setter Property="Padding" Value="4,2" />
+      <Setter Property="BorderThickness" Value="0,1,1,0" />
+      <Setter Property="CornerRadius" Value="0" />
+    </Style>
+    <Style Selector="TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.application-dialog, ComboBox">
+      <Setter Property="MinHeight" Value="32" />
+    </Style>
+    <Style Selector=":is(UserControl).touch TextBox.price-input, :is(UserControl).touch Button.application-dialog, :is(UserControl).touch ComboBox">
+      <Setter Property="MinHeight" Value="44" />
+    </Style>
+    <Style Selector=":is(UserControl).touch Button.application-dialog">
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector=":is(UserControl).touch TextBox.price-input">
+      <Setter Property="TextInputOptions.ContentType" Value="Number" />
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="*,Auto" KeyboardNavigation.TabNavigation="Cycle">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <Border Classes="round-dialog">
+        <Grid ColumnDefinitions="*,158" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+          <Label Grid.Row="0" Background="{DynamicResource ThemeRaised}" Target="{Binding #cbCurrency}" Classes="price-label">
+            <TextBlock Text="{DynamicResource Currency}" TextWrapping="Wrap" />
+          </Label>
+          <ComboBox Name="cbCurrency" Grid.Row="0" Grid.Column="1" Padding="4,2"
+                    HorizontalAlignment="Stretch" FlowDirection="LeftToRight">
+            <ComboBox.ItemTemplate>
+              <DataTemplate>
+                <Grid HorizontalAlignment="Left" VerticalAlignment="Stretch" MinWidth="132" Margin="1" ToolTip.Tip="{Binding Name}">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <icons:AvaloniaCommandIcon Name="imgFlag" Grid.Column="0" Height="16" Width="24" HorizontalAlignment="Center" VerticalAlignment="Center" IconName="{Binding Flag}" />
+                  <TextBlock Name="tbCurrencyCode" Grid.Column="1" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding Code}" />
+                  <TextBlock Name="tbCurrencySymbol" Grid.Column="2" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" Text="{Binding Symbol}" />
+                </Grid>
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <Label Grid.Row="1" Target="{Binding #txtTorchPrice}" Classes="price-label">
+            <TextBlock Text="{DynamicResource TorchPrice}" TextWrapping="Wrap" />
+          </Label>
+          <base:PropertyInputBox x:Name="txtTorchPrice" Grid.Row="1" Grid.Column="1" Classes="application-dialog price-input" Text="{Binding TorchPrice, Mode=TwoWay, UpdateSourceTrigger=Explicit, StringFormat='{}{0:0.00}'}" />
+          <Label Background="{DynamicResource ThemeRaised}" Grid.Row="2" Target="{Binding #txtSwirlRingPrice}" Classes="price-label">
+            <TextBlock Text="{DynamicResource SwirlRingPrice}" TextWrapping="Wrap" />
+          </Label>
+          <base:PropertyInputBox x:Name="txtSwirlRingPrice" Background="{DynamicResource ThemeRaised}" Grid.Row="2" Grid.Column="1" Classes="application-dialog price-input" Text="{Binding SwirlRingPrice, Mode=TwoWay, UpdateSourceTrigger=Explicit, StringFormat='{}{0:0.00}'}" />
+          <Label Grid.Row="3" Target="{Binding #txtGasRingPrice}" Classes="price-label">
+            <TextBlock Text="{DynamicResource GasRingPrice}" TextWrapping="Wrap" />
+          </Label>
+          <base:PropertyInputBox x:Name="txtGasRingPrice" Grid.Row="3" Grid.Column="1" Classes="application-dialog price-input" Text="{Binding GasRingPrice, Mode=TwoWay, UpdateSourceTrigger=Explicit, StringFormat='{}{0:0.00}'}" />
+          <Label Background="{DynamicResource ThemeRaised}" Grid.Row="4" Target="{Binding #txtShieldCapPrice}" Classes="price-label">
+            <TextBlock Text="{DynamicResource ShieldCapPrice}" TextWrapping="Wrap" />
+          </Label>
+          <base:PropertyInputBox x:Name="txtShieldCapPrice" Background="{DynamicResource ThemeRaised}" Grid.Row="4" Grid.Column="1" Classes="application-dialog price-input" Text="{Binding ShieldCapPrice, Mode=TwoWay, UpdateSourceTrigger=Explicit, StringFormat='{}{0:0.00}'}" />
+          <Label Grid.Row="5" Target="{Binding #txtNozzlePrice}" Classes="price-label">
+            <TextBlock Text="{DynamicResource NozzlePrice}" TextWrapping="Wrap" />
+          </Label>
+          <base:PropertyInputBox x:Name="txtNozzlePrice" Grid.Row="5" Grid.Column="1" Classes="application-dialog price-input" Text="{Binding NozzlePrice, Mode=TwoWay, UpdateSourceTrigger=Explicit, StringFormat='{}{0:0.00}'}" />
+          <Label Background="{DynamicResource ThemeRaised}" Grid.Row="6" Target="{Binding #txtElectrodePrice}" Classes="price-label">
+            <TextBlock Text="{DynamicResource ElectrodePrice}" TextWrapping="Wrap" />
+          </Label>
+          <base:PropertyInputBox x:Name="txtElectrodePrice" Background="{DynamicResource ThemeRaised}" Grid.Row="6" Grid.Column="1" Classes="application-dialog price-input" Text="{Binding ElectrodePrice, Mode=TwoWay, UpdateSourceTrigger=Explicit, StringFormat='{}{0:0.00}'}" />
+          <Label Grid.Row="7" Target="{Binding #txtShieldPrice}" Classes="price-label">
+            <TextBlock Text="{DynamicResource ShieldPrice}" TextWrapping="Wrap" />
+          </Label>
+          <base:PropertyInputBox x:Name="txtShieldPrice" Grid.Row="7" Grid.Column="1" Classes="application-dialog price-input" Text="{Binding ShieldPrice, Mode=TwoWay, UpdateSourceTrigger=Explicit, StringFormat='{}{0:0.00}'}" />
+          <Label Background="{DynamicResource ThemeRaised}" Grid.Row="8" Target="{Binding #txtElectric}" Classes="price-label">
+            <TextBlock Text="{DynamicResource Electric}" TextWrapping="Wrap" />
+          </Label>
+          <base:PropertyInputBox x:Name="txtElectric" Background="{DynamicResource ThemeRaised}" Grid.Row="8" Grid.Column="1" Classes="application-dialog price-input" Text="{Binding Electric, Mode=TwoWay, UpdateSourceTrigger=Explicit, StringFormat='{}{0:0.00}'}" />
+          <Label Grid.Row="9" Target="{Binding #txtGasLiterPrice}" Classes="price-label">
+            <TextBlock Text="{DynamicResource GasLiterPrice}" TextWrapping="Wrap" />
+          </Label>
+          <base:PropertyInputBox x:Name="txtGasLiterPrice" Grid.Row="9" Grid.Column="1" Classes="application-dialog price-input" Text="{Binding GasLiterPrice, Mode=TwoWay, UpdateSourceTrigger=Explicit, StringFormat='{}{0:0.000000}'}" />
+          <Label Grid.Row="10" Background="{DynamicResource ThemeRaised}" Target="{Binding #txtOperatorPrice}" Classes="price-label">
+            <TextBlock Text="{DynamicResource OperatorPrice}" TextWrapping="Wrap" />
+          </Label>
+          <base:PropertyInputBox x:Name="txtOperatorPrice" Background="{DynamicResource ThemeRaised}" Grid.Row="10" Grid.Column="1" Classes="application-dialog price-input" Text="{Binding OperatorPrice, Mode=TwoWay, UpdateSourceTrigger=Explicit, StringFormat='{}{0:0.000000}'}" />
+          <Label Grid.Row="11" Target="{Binding #txtMetalPerKGPrice}" Classes="price-label" BorderThickness="1,1,1,1">
+            <TextBlock Text="{DynamicResource MetalPerKGPrice}" TextWrapping="Wrap" />
+          </Label>
+          <base:PropertyInputBox x:Name="txtMetalPerKGPrice" Grid.Row="11" Grid.Column="1" BorderThickness="0,1,1,1" Classes="application-dialog price-input" Text="{Binding MetalPerKGPrice, Mode=TwoWay, UpdateSourceTrigger=Explicit, StringFormat='{}{0:0.00}'}" />
+        </Grid>
+      </Border>
+    </ScrollViewer>
+    <StackPanel Grid.Row="1">
+      <TextBlock Name="validationMessage" IsVisible="False" TextWrapping="Wrap" Margin="9,4"
+                 Foreground="{DynamicResource ThemeDanger}" />
+      <WrapPanel HorizontalAlignment="Right" Margin="5,3">
+      <Button Classes="application-dialog" Name="btnSave" IsDefault="True" MinWidth="75" Margin="4"
+              Content="{DynamicResource Ok}" Click="btnSave_Click" />
+      <Button Classes="application-dialog" IsCancel="True" Click="btnCancel_Click" MinWidth="75" Margin="4"
+              Content="{DynamicResource Cancel}" />
+      <Button Classes="application-dialog" Name="btnReset" MinWidth="75" Margin="4"
+              Content="{DynamicResource Reset}" Click="btnReset_Click" />
+      </WrapPanel>
+    </StackPanel>
+  </Grid>
+</UserControl>

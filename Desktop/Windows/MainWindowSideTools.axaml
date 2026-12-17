@@ -81,6 +81,10 @@
                       <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                         <StackPanel MinWidth="156">
                     <local:CommandToolButton Classes="side-command" Name="qabtnSaveAs" IsMomentary="True" HeaderResourceKey="LPB_SaveAs" Header="{DynamicResource LPB_SaveAs}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource SaveAs}" IconName="saveas"  />
+                    <local:CommandToolButton Classes="side-command" Name="ApplyCadCorrection" IsMomentary="True" IsVisible="False" IconName="save" />
+                    <local:CommandToolButton Classes="side-command" Name="CancelCadCorrection" IsMomentary="True" IsVisible="False" />
+                    <local:CommandToolButton Classes="side-command" Name="ExportGCode" IsMomentary="True" IsVisible="False" IconName="saveas" />
+                    <local:CommandToolButton Classes="side-command" Name="SendDrawingToCam" IsMomentary="True" IconName="add-part" />
                     <local:CommandToolButton Classes="side-command" Name="qabtnPrint" IsMomentary="True" HeaderResourceKey="LPB_Print" Header="{DynamicResource LPB_Print}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource Print}" IconName="printer"  />
                                           </StackPanel>
                       </Flyout>

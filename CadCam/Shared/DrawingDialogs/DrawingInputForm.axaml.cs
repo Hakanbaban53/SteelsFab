@@ -62,8 +62,8 @@ internal partial class DrawingInputForm : UserControl
 		var type = inputParameter.GetType();
 		var members = type.GetProperties().Cast<MemberInfo>()
 			.Concat(type.GetMethods(BindingFlags.Instance | BindingFlags.NonPublic))
-			.Where(FrmInputDialogV2Helper.IsValidMember);
-		foreach (var category in members.GroupBy(FrmInputDialogV2Helper.GetMemberCategory))
+			.Where(DrawingInputFormHelper.IsValidMember);
+		foreach (var category in members.GroupBy(DrawingInputFormHelper.GetMemberCategory))
 		{
 			var membersInGroup = category.ToArray();
 			if (inlineActions && membersInGroup is [MethodInfo action])
@@ -103,7 +103,7 @@ internal partial class DrawingInputForm : UserControl
 
 	private void AddField(Panel panel, PropertyInfo property)
 	{
-		string label = FrmInputDialogV2Helper.GetMemberLabel(property);
+		string label = DrawingInputFormHelper.GetMemberLabel(property);
 		panel.Children.Add(new TextBlock { Text = label, Classes = { "input-label" } });
 		TextBox editor = property.PropertyType == typeof(double) || property.PropertyType == typeof(int)
 			? new DrawingNumericTextBox
@@ -138,7 +138,7 @@ internal partial class DrawingInputForm : UserControl
 	{
 		var button = new Button
 		{
-			Content = FrmInputDialogV2Helper.GetMemberLabel(method),
+			Content = DrawingInputFormHelper.GetMemberLabel(method),
 			Classes = { "application-dialog", "parameter-input" }
 		};
 		AutomationProperties.SetAutomationId(button, method.Name);

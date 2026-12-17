@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam;
@@ -8,6 +9,21 @@ namespace SteelsCAM.Pipe;
 
 internal static class PipeDevelopmentExport
 {
+    internal static List<IDrawObject> CopyCutGeometry(PipeDevelopment drawing, double scale)
+    {
+        var geometry = new List<IDrawObject>();
+        foreach (var line in drawing.Lines)
+        {
+            if (!PipeCalculations.IsCutLine(line))
+                continue;
+
+            var start = new UnitPoint(line.GetStartPointX * scale, line.GetStartPointY * scale);
+            var end = new UnitPoint(line.GetEndPointX * scale, line.GetEndPointY * scale);
+            geometry.Add(LineTool.GetLine(new LineParameter(start, end)));
+        }
+        return geometry;
+    }
+
     internal static string Save(PipeDevelopment drawing, Control owner)
     {
         try

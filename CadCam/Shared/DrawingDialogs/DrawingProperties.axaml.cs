@@ -25,7 +25,7 @@ public partial class DrawingProperties : UserControl
 	[CompilerGenerated]
 	private static class Class2344
 	{
-		public static CallSite<Func<CallSite, object, BaseInputParameterV2>> callSite_0;
+		public static CallSite<Func<CallSite, object, ShapeEditInputParameters>> callSite_0;
 	}
 
 	public const string All = "All";
@@ -317,9 +317,9 @@ public partial class DrawingProperties : UserControl
 					drawingItem2.Count = 1;
 					drawingItem2.ShapeTypeAsPerCulture = method_5(text);
 					DrawingItem drawingItem3 = drawingItem2;
-					if (selectedIDrawObject is DimensionToolV7)
+					if (selectedIDrawObject is CompositeDimensionTool)
 					{
-						CommonEnums.DimensionType dimensionType = (selectedIDrawObject as DimensionToolV7).DimensionType;
+						CommonEnums.DimensionType dimensionType = (selectedIDrawObject as CompositeDimensionTool).DimensionType;
 						try
 						{
 							drawingItem3.ShapeTypeAsPerCulture = $"{method_5(CommonEnums.eShape.Dimension.ToString())}-{method_5(dimensionType.ToString())}";
@@ -367,9 +367,9 @@ public partial class DrawingProperties : UserControl
 		switch (idrawObject_0.ObjectType)
 		{
 		case CommonEnums.eShape.Dimension:
-			if (idrawObject_0 is DimensionToolV7)
+			if (idrawObject_0 is CompositeDimensionTool)
 			{
-				CommonEnums.DimensionType dimensionType = (idrawObject_0 as DimensionToolV7).DimensionType;
+				CommonEnums.DimensionType dimensionType = (idrawObject_0 as CompositeDimensionTool).DimensionType;
 				return $"{CommonEnums.eShape.Dimension.ToString()}-{dimensionType.ToString()}";
 			}
 			return idrawObject_0.ObjectType.ToString();
@@ -460,14 +460,14 @@ public partial class DrawingProperties : UserControl
 		case CommonEnums.DimensionType.Angular:
 		{
 			IDrawObject idrawObject_4 = drawingItem_0.ObjectList.First();
-			CurrentCanvas.SetCommand(new AngularDimensionCommand(bool_4: true, idrawObject_4.CloneDrawingObjectWithSameId() as DimensionToolV7, this));
+			CurrentCanvas.SetCommand(new AngularDimensionCommand(bool_4: true, idrawObject_4.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
 			CurrentCanvas.CurrentCommand.Execute();
 			break;
 		}
 		case CommonEnums.DimensionType.Align:
 		{
 			IDrawObject idrawObject_3 = drawingItem_0.ObjectList.First();
-			CurrentCanvas.SetCommand(new AlignDimensionCommand(bool_4: true, idrawObject_3.CloneDrawingObjectWithSameId() as DimensionToolV7, this));
+			CurrentCanvas.SetCommand(new AlignDimensionCommand(bool_4: true, idrawObject_3.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
 			CurrentCanvas.CurrentCommand.Execute();
 			break;
 		}
@@ -475,7 +475,7 @@ public partial class DrawingProperties : UserControl
 		case CommonEnums.DimensionType.Radius:
 		{
 			IDrawObject idrawObject_2 = drawingItem_0.ObjectList.First();
-			CurrentCanvas.SetCommand(new SmartDimensionCommand(bool_5: true, idrawObject_2.CloneDrawingObjectWithSameId() as DimensionToolV7, this));
+			CurrentCanvas.SetCommand(new SmartDimensionCommand(bool_5: true, idrawObject_2.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
 			CurrentCanvas.CurrentCommand.Execute();
 			break;
 		}
@@ -483,7 +483,7 @@ public partial class DrawingProperties : UserControl
 		case CommonEnums.DimensionType.Vertical:
 		{
 			IDrawObject idrawObject_ = drawingItem_0.ObjectList.First();
-			CurrentCanvas.SetCommand(new LinearDimensionCommand(bool_5: true, idrawObject_.CloneDrawingObjectWithSameId() as DimensionToolV7, this));
+			CurrentCanvas.SetCommand(new LinearDimensionCommand(bool_5: true, idrawObject_.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
 			CurrentCanvas.CurrentCommand.Execute();
 			break;
 		}
@@ -556,7 +556,7 @@ public partial class DrawingProperties : UserControl
 			{
 				return;
 			}
-			BaseInputParameterV2 matchedObjectParameter = ucDrawingPropertyInputControlBase_0.InputParameter;
+			ShapeEditInputParameters matchedObjectParameter = ucDrawingPropertyInputControlBase_0.InputParameter;
 			if (ucDrawingPropertyInputControlBase_0 is UcDimensionInputControl)
 			{
 				CommonEnums.DimensionType dimensionType = (ucDrawingPropertyInputControlBase_0 as UcDimensionInputControl).DimensionType;
@@ -572,7 +572,7 @@ public partial class DrawingProperties : UserControl
 		}
 	}
 
-	private static UcDrawingPropertyInputControlBase GetInputControl(DrawingItem selectedObject, List<IShapeParameter> selectedObjectShapeParamList, BaseInputParameterV2 existingParam)
+	private static UcDrawingPropertyInputControlBase GetInputControl(DrawingItem selectedObject, List<IShapeParameter> selectedObjectShapeParamList, ShapeEditInputParameters existingParam)
 	{
 		IShapeParameter shapeParameter = selectedObjectShapeParamList.FirstOrDefault();
 		if (shapeParameter == null)
@@ -618,7 +618,7 @@ public partial class DrawingProperties : UserControl
 			}
 			if (selectedObject.ShapeType.StartsWith(CommonEnums.eShape.Dimension.ToString()))
 			{
-				List<DimensionParameterV7> dimensionParameterlist = selectedObjectShapeParamList.Cast<DimensionParameterV7>().ToList();
+				List<CompositeDimensionParameter> dimensionParameterlist = selectedObjectShapeParamList.Cast<CompositeDimensionParameter>().ToList();
 				if (selectedObject.ShapeType.Contains("-"))
 				{
 					return GetDimensionPropertyInputControlWithMatchedValue(dimensionParameterlist, existingParam);
@@ -630,9 +630,9 @@ public partial class DrawingProperties : UserControl
 		return GetArcPropertyInputControlWithMatchedValue(selectedObjectShapeParamList, existingParam);
 	}
 
-	private static UcDrawingPropertyInputControlBase GetDimensionPropertyInputControlWithMatchedValue(List<DimensionParameterV7> dimensionParameterlist, BaseInputParameterV2 existingParam)
+	private static UcDrawingPropertyInputControlBase GetDimensionPropertyInputControlWithMatchedValue(List<CompositeDimensionParameter> dimensionParameterlist, ShapeEditInputParameters existingParam)
 	{
-		DimensionParameterV7 dimensionParameterV = dimensionParameterlist.FirstOrDefault();
+		CompositeDimensionParameter dimensionParameterV = dimensionParameterlist.FirstOrDefault();
 		if (dimensionParameterV == null)
 		{
 			return null;
@@ -684,7 +684,7 @@ public partial class DrawingProperties : UserControl
 		return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Dimension, existingParam);
 	}
 
-	private UcPropertyGridControlBase GetTextPropertyControlWithMatchedValues(List<TextParameter> selectedObjectShapeParamList, BaseInputParameterV2 existinglineInputParam)
+	private UcPropertyGridControlBase GetTextPropertyControlWithMatchedValues(List<TextParameter> selectedObjectShapeParamList, ShapeEditInputParameters existinglineInputParam)
 	{
 		TextParameter firstObjectfromList = selectedObjectShapeParamList.FirstOrDefault();
 		if (firstObjectfromList == null)
@@ -721,7 +721,7 @@ public partial class DrawingProperties : UserControl
 		return new UcTextToolsInputShapeDialog(existinglineInputParam);
 	}
 
-	private static UcDrawingPropertyInputControlBase GetPointPropertyInputControlWithMatchedValue(List<PointParameter> selectedObjectShapeParamList, BaseInputParameterV2 existinglineInputParam)
+	private static UcDrawingPropertyInputControlBase GetPointPropertyInputControlWithMatchedValue(List<PointParameter> selectedObjectShapeParamList, ShapeEditInputParameters existinglineInputParam)
 	{
 		PointParameter pointParameter = selectedObjectShapeParamList.FirstOrDefault();
 		if (pointParameter == null)
@@ -752,7 +752,7 @@ public partial class DrawingProperties : UserControl
 		return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Point, existinglineInputParam);
 	}
 
-	private static UcDrawingPropertyInputControlBase GetSplinePropertyInputControlWithMatchedValue(List<SplineParameter> selectedObjectShapeParamList, BaseInputParameterV2 existinglineInputParam)
+	private static UcDrawingPropertyInputControlBase GetSplinePropertyInputControlWithMatchedValue(List<SplineParameter> selectedObjectShapeParamList, ShapeEditInputParameters existinglineInputParam)
 	{
 		SplineParameter splineParameter = selectedObjectShapeParamList.FirstOrDefault();
 		if (splineParameter == null)
@@ -789,7 +789,7 @@ public partial class DrawingProperties : UserControl
 		return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Spline, existinglineInputParam);
 	}
 
-	private static UcDrawingPropertyInputControlBase GetEllipsePropertyInputControlWithMatchedValue(List<EllipseParameter> selectedObjectShapeParamList, BaseInputParameterV2 existinglineInputParam)
+	private static UcDrawingPropertyInputControlBase GetEllipsePropertyInputControlWithMatchedValue(List<EllipseParameter> selectedObjectShapeParamList, ShapeEditInputParameters existinglineInputParam)
 	{
 		EllipseParameter ellipseParameter = selectedObjectShapeParamList.FirstOrDefault();
 		if (ellipseParameter == null)
@@ -820,7 +820,7 @@ public partial class DrawingProperties : UserControl
 		return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Ellipse, existinglineInputParam);
 	}
 
-	private static UcDrawingPropertyInputControlBase GetLinePropertyInputControlWithMatchedValue(List<LineParameter> selectedObjectShapeParamList, BaseInputParameterV2 existinglineInputParam)
+	private static UcDrawingPropertyInputControlBase GetLinePropertyInputControlWithMatchedValue(List<LineParameter> selectedObjectShapeParamList, ShapeEditInputParameters existinglineInputParam)
 	{
 		LineParameter lineParameter = selectedObjectShapeParamList.FirstOrDefault();
 		if (lineParameter == null)
@@ -857,7 +857,7 @@ public partial class DrawingProperties : UserControl
 		return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Line, existinglineInputParam);
 	}
 
-	private static UcDrawingPropertyInputControlBase GetRectanglePropertyInputControlWithMatchedValue(List<RectangleParameter> selectedObjectShapeParamList, BaseInputParameterV2 existingInputParam)
+	private static UcDrawingPropertyInputControlBase GetRectanglePropertyInputControlWithMatchedValue(List<RectangleParameter> selectedObjectShapeParamList, ShapeEditInputParameters existingInputParam)
 	{
 		RectangleParameter rectangleParameter = selectedObjectShapeParamList.FirstOrDefault();
 		if (rectangleParameter == null)
@@ -921,7 +921,7 @@ public partial class DrawingProperties : UserControl
 		return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Rectangle, existingInputParam);
 	}
 
-	private static UcDrawingPropertyInputControlBase GetCirclePropertyInputControlWithMatchedValue(List<CircleParameter> selectedObjectShapeParamList, BaseInputParameterV2 existingInputParam)
+	private static UcDrawingPropertyInputControlBase GetCirclePropertyInputControlWithMatchedValue(List<CircleParameter> selectedObjectShapeParamList, ShapeEditInputParameters existingInputParam)
 	{
 		CircleParameter circleParameter = selectedObjectShapeParamList.FirstOrDefault();
 		if (circleParameter == null)
@@ -950,7 +950,7 @@ public partial class DrawingProperties : UserControl
 		return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Circle, existingInputParam);
 	}
 
-	private static UcDrawingPropertyInputControlBase GetPolygonPropertyInputControlWithMatchedValue(List<PolygonParameter> selectedObjectShapeParamList, BaseInputParameterV2 existingInputParam)
+	private static UcDrawingPropertyInputControlBase GetPolygonPropertyInputControlWithMatchedValue(List<PolygonParameter> selectedObjectShapeParamList, ShapeEditInputParameters existingInputParam)
 	{
 		PolygonParameter polygonParameter = selectedObjectShapeParamList.FirstOrDefault();
 		if (polygonParameter == null)
@@ -983,7 +983,7 @@ public partial class DrawingProperties : UserControl
 		return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Polygon, existingInputParam);
 	}
 
-	private static UcDrawingPropertyInputControlBase GetArcPropertyInputControlWithMatchedValue(List<IShapeParameter> selectedObjectShapeParamList, BaseInputParameterV2 existingInputParam)
+	private static UcDrawingPropertyInputControlBase GetArcPropertyInputControlWithMatchedValue(List<IShapeParameter> selectedObjectShapeParamList, ShapeEditInputParameters existingInputParam)
 	{
 		IShapeParameter shapeParameter = selectedObjectShapeParamList.FirstOrDefault();
 		CommonEnums.eShape drawingObjectType = CommonEnums.eShape.Arc;
@@ -1044,7 +1044,7 @@ public partial class DrawingProperties : UserControl
 		wPFCadCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 		foreach (KeyValuePair<string, DrawingItem> updateDrawingItem in UpdateDrawingItems)
 		{
-			BaseInputParameterV2 matchedObjectParameter = updateDrawingItem.Value.MatchedObjectParameter;
+			ShapeEditInputParameters matchedObjectParameter = updateDrawingItem.Value.MatchedObjectParameter;
 			if (updateDrawingItem.Key.Equals("All"))
 			{
 				continue;
@@ -1072,7 +1072,7 @@ public partial class DrawingProperties : UserControl
 				{
 					list_2.Add(idrawObject_0.ShapeParam);
 				});
-				wPFCadCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoPropertyEditV2(list_, list, list_2));
+				wPFCadCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoDrawingPropertyEdit(list_, list, list_2));
 			}
 			CurrentCanvas.DataModel.UpdateRTree();
 		}

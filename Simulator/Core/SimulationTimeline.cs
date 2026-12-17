@@ -28,13 +28,14 @@ internal sealed class TimelineStep
 }
 
 internal readonly struct PlaybackMotion(UnitPoint from, UnitPoint to, double length, int line,
-	bool lineGeometry, bool marking, bool cutting, int feedChange, UnitPoint? bevel)
+	bool lineGeometry, bool marking, bool cutting, int feedChange, UnitPoint? bevel, bool rapid = false)
 {
 	internal readonly UnitPoint From = from;
 	internal readonly UnitPoint To = to;
 	internal readonly double Length = length;
 	internal readonly int Line = line;
 	internal readonly bool IsLine = lineGeometry;
+	internal readonly bool IsRapid = rapid;
 	internal readonly bool IsMarking = marking;
 	internal readonly bool IsCutting = cutting;
 	internal readonly int FeedChange = feedChange;
@@ -71,7 +72,7 @@ internal sealed class SimulationTimeline
 	internal TimeSpan Duration { get; private set; }
 
 	internal static SimulationTimeline Build(IReadOnlyList<PlaybackContour> contours, UnitPoint homePosition,
-		int lineCount, PlaybackParameters parameters)
+		int lineCount, PlaybackParameters parameters, bool useProgramTravel = false)
 	{
 		var result = new SimulationTimeline
 		{
@@ -93,16 +94,21 @@ internal sealed class SimulationTimeline
 			bool home = contour == contours.Count;
 			int line = home ? lineCount : contours[contour].TravelLine;
 			var start = home ? homePosition : contours[contour].Entry;
-			var lift = result.AddStep(contour, -1, line, cursor, cursor, cutDepth, travelDepth, parameters.Lift);
-			if (lift != null && lastMotion != null)
+			if (home && useProgramTravel)
+				break;
+			if (!useProgramTravel)
 			{
-				lift.TiltFrom = lastMotion.TiltTo;
-				lift.AzimuthFrom = lastMotion.AzimuthTo;
-				lift.AzimuthTo = lift.AzimuthFrom;
+				var lift = result.AddStep(contour, -1, line, cursor, cursor, cutDepth, travelDepth, parameters.Lift);
+				if (lift != null && lastMotion != null)
+				{
+					lift.TiltFrom = lastMotion.TiltTo;
+					lift.AzimuthFrom = lastMotion.AzimuthTo;
+					lift.AzimuthTo = lift.AzimuthFrom;
+				}
+				result.AddStep(contour, -1, line, cursor, start, travelDepth, travelDepth,
+					TravelTime(PointHelper.Distance(cursor, start), parameters.TravelSpeed), PlaybackSound.Traverse);
+				result.AddStep(contour, -1, line, start, start, travelDepth, cutDepth, parameters.Lower);
 			}
-			result.AddStep(contour, -1, line, cursor, start, travelDepth, travelDepth,
-				TravelTime(PointHelper.Distance(cursor, start), parameters.TravelSpeed), PlaybackSound.Traverse);
-			result.AddStep(contour, -1, line, start, start, travelDepth, cutDepth, parameters.Lower);
 			if (home)
 				break;
 
@@ -132,7 +138,7 @@ internal sealed class SimulationTimeline
 				var motion = motions[segment];
 				if (motion.FeedChange > 0)
 					feed = motion.FeedChange;
-				double speed = motion.IsMarking ? parameters.MarkingSpeed : feed;
+				double speed = motion.IsRapid ? parameters.TravelSpeed : motion.IsMarking && !useProgramTravel ? parameters.MarkingSpeed : feed;
 				var duration = TravelTime(motion.Length, speed);
 				if (duration <= TimeSpan.Zero)
 					continue;
@@ -149,8 +155,9 @@ internal sealed class SimulationTimeline
 					previousLine = motionLine;
 				}
 				cursor = motion.To;
-				var step = result.AddStep(contour, segment, line, motion.From, cursor, cutDepth, cutDepth, duration,
-					motion.IsCutting ? PlaybackSound.Cutting : PlaybackSound.Silent);
+				double depth = motion.IsRapid ? travelDepth : cutDepth;
+				var step = result.AddStep(contour, segment, line, motion.From, cursor, depth, depth, duration,
+					motion.IsRapid ? PlaybackSound.Traverse : motion.IsCutting ? PlaybackSound.Cutting : PlaybackSound.Silent);
 				step.TiltFrom = step.TiltTo = tilt;
 				step.AzimuthFrom = motion.IsLine || tilt == 0 ? azimuth : previousAzimuth;
 				step.AzimuthTo = azimuth;

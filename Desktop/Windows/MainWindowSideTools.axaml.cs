@@ -21,6 +21,10 @@ public sealed partial class MainWindowSideTools : UserControl
     public MainWindowSideTools()
     {
         InitializeComponent();
+        SetActionText(SendDrawingToCam, "Workspace.SendToCam");
+        SetActionText(ExportGCode, "Program.Export");
+        SetActionText(ApplyCadCorrection, "Workspace.ApplyCorrection");
+        SetActionText(CancelCadCorrection, "Workspace.CancelCorrection");
         menus = [LeftFileActions, LeftRotateCam, LeftMirrorCam, LeftDimensions, LeftCutEdge, BottomMore];
         bottomCommands =
         [
@@ -72,6 +76,13 @@ public sealed partial class MainWindowSideTools : UserControl
         };
     }
 
+    private static void SetActionText(CommandToolButton button, string key)
+    {
+        string text = Localization.LocalizedText.Get(key);
+        button.Header = text;
+        Avalonia.Automation.AutomationProperties.SetName(button, text);
+    }
+
     internal void ClearSelection()
     {
         if (selectedCommand != null)
@@ -82,7 +93,8 @@ public sealed partial class MainWindowSideTools : UserControl
     internal void SetMode(bool isCam, bool pipeCam)
     {
         CloseMenus();
-        qabtnNew.IsVisible = qabtnSaveAs.IsVisible = qabtnRotateWithAngleCAD.IsVisible = qabtnVMirrorCad.IsVisible = !isCam;
+        qabtnNew.IsVisible = SendDrawingToCam.IsVisible = qabtnSaveAs.IsVisible = qabtnRotateWithAngleCAD.IsVisible = qabtnVMirrorCad.IsVisible = !isCam;
+        ExportGCode.IsVisible = isCam;
         btnNewJob.IsVisible = LeftRotateCam.IsVisible = LeftMirrorCam.IsVisible =
             LeftNestingTools.IsVisible = LeftCuttingTools.IsVisible = isCam;
         btnAutonestRemaningShape.IsVisible = btnTextMarkCam.IsVisible = isCam && !pipeCam;

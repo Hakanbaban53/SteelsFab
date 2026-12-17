@@ -14,6 +14,7 @@ public sealed class PlatformDirectoryTests
     [InlineData(@"C:\jobs\plate.v2.DXF", "plate.v2")]
     [InlineData("/tmp/nesting jobs/plate.v2.DXF", "plate.v2")]
     [InlineData("/tmp/nesting jobs/plate", "plate")]
+    [InlineData("/tmp/nesting jobs/plate.v2.GcOdE", "plate.v2")]
     [InlineData("/tmp/nesting jobs/plate.unrecognized", "plate.unrecognized")]
     public void ExportNameHandlesWindowsAndUnixPaths(string path, string expected)
     {
@@ -76,7 +77,7 @@ public sealed class PlatformDirectoryTests
             string occupiedPath = Path.Combine(directory.FullName, existingName);
             File.WriteAllText(occupiedPath, "existing numbered report");
 
-            string nextPath = SaveFileCommandV7.FindNumberedReportPath(requestedPath, settings, settings,
+            string nextPath = SaveCamFileCommand.FindNumberedReportPath(requestedPath, settings, settings,
                 reportSheetCount, multipleSheets: true);
 
             Assert.Equal(Path.Combine(directory.FullName, $"nesting-{expectedNumber}{extension}"), nextPath);

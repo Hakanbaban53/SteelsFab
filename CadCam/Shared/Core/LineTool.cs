@@ -129,7 +129,7 @@ public partial class LineTool : IDrawObject
 		string text = string.Empty;
 		if (ShapeParam.HasBevel())
 		{
-			text = GenerateGCodeCommandV7.GetBevelString(ShapeParam.Bevel, ShapeParam.Bevel.CAxisStartAngle, bevelCutting);
+			text = ExportGCodeCommand.GetBevelString(ShapeParam.Bevel, ShapeParam.Bevel.CAxisStartAngle, bevelCutting);
 		}
 		string string_ = ("G01 X" + Math.Round(ShapeParam.Points[1].X, 1) + " Y" + Math.Round(ShapeParam.Points[1].Y, 1) + text).Trim();
 		sr.WriteGcodeLine(string_);

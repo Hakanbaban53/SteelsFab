@@ -65,6 +65,7 @@ internal static class NativeDrawingModel
 			.AddSubType(205, model.Add<UndoRedoBunch>().Type)
 			.AddSubType(211, model.Add<UndoRedoMove>().Type)
 			.AddSubType(212, model.Add<UndoRedoMoveSingle>().Type)
-			.AddSubType(222, model.Add<UndoRedoSheetMargin>().Type);
+			.AddSubType(222, model.Add<UndoRedoSheetMargin>().Type)
+			.AddSubType(241, model.Add<UndoRedoAddParts>().Type);
 	}
 }

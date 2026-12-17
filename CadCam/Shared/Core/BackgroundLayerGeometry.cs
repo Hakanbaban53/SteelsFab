@@ -52,18 +52,18 @@ public class BackgroundLayerGeometry : LayerGeometryBase
 
 	public override void DeleteDrawObject(IDrawObject objectToDelete, bool createOrUpdateGeometry = true)
 	{
-		if (objectToDelete is ErrorToolV7 error && createOrUpdateGeometry && LayerGeometryUpdateRequired)
+		if (objectToDelete is ContourErrorTool error && createOrUpdateGeometry && LayerGeometryUpdateRequired)
 			Rebuild(error);
 	}
 
 	public override void CreateOrUpdateGeometry() => Rebuild(null);
 
-	private void Rebuild(ErrorToolV7 removed)
+	private void Rebuild(ContourErrorTool removed)
 	{
 		Clear();
 		foreach (var item in layerToDraw.Objects)
 		{
-			if (item is not ErrorToolV7 error || ReferenceEquals(error, removed) || error.ErrorParameter is not { } parameter)
+			if (item is not ContourErrorTool error || ReferenceEquals(error, removed) || error.ErrorParameter is not { } parameter)
 				continue;
 
 			if (parameter.OverlayGeometry is { } marker)

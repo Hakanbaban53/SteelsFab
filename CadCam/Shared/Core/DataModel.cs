@@ -150,7 +150,7 @@ public class DataModel : IModel
 			if (icanvasLayer_9 == BackgroundLayer)
 			{
 				BackgroundLayer.AddObject(idrawObject_1);
-				if (_undoBuffer.CanCapture && idrawObject_1 != null && idrawObject_1 is ErrorToolV7)
+				if (_undoBuffer.CanCapture && idrawObject_1 != null && idrawObject_1 is ContourErrorTool)
 				{
 					_undoBuffer.AddCommand(new UndoRedoAddErrorTool(icanvasLayer_9, new IDrawObject[1] { idrawObject_1 }));
 				}
@@ -205,7 +205,7 @@ public class DataModel : IModel
 			{
 			case CommonEnums.CanvasLayers.BackgroundLayer:
 				BackgroundLayer.AddObject(drawobject);
-				if (_undoBuffer.CanCapture && drawobject is ErrorToolV7)
+				if (_undoBuffer.CanCapture && drawobject is ContourErrorTool)
 				{
 					_undoBuffer.AddCommand(new UndoRedoAddErrorTool(layer, new IDrawObject[1] { drawobject }));
 				}
@@ -252,7 +252,7 @@ public class DataModel : IModel
 				list_3.ForEach(BackgroundLayer.AddObject);
 				if (_undoBuffer.CanCapture && !list_3.IsNullOrEmpty())
 				{
-					IEnumerable<ErrorToolV7> ienumerable_ = list_3.OfType<ErrorToolV7>();
+					IEnumerable<ContourErrorTool> ienumerable_ = list_3.OfType<ContourErrorTool>();
 					if (!ienumerable_.IsNullOrEmpty())
 					{
 						_undoBuffer.AddCommand(new UndoRedoAddErrorTool(icanvasLayer_9, ienumerable_));
@@ -324,7 +324,7 @@ public class DataModel : IModel
 				BackgroundLayer.AddObject(drawobjects);
 				if (_undoBuffer.CanCapture)
 				{
-					IEnumerable<ErrorToolV7> ienumerable_ = drawobjects.OfType<ErrorToolV7>();
+					IEnumerable<ContourErrorTool> ienumerable_ = drawobjects.OfType<ContourErrorTool>();
 					if (!ienumerable_.IsNullOrEmpty())
 					{
 						_undoBuffer.AddCommand(new UndoRedoAddErrorTool(layer, ienumerable_));
@@ -470,7 +470,7 @@ public class DataModel : IModel
 			switch (layer.Type)
 			{
 			case CommonEnums.CanvasLayers.BackgroundLayer:
-				if (drawobject is ErrorToolV7)
+				if (drawobject is ContourErrorTool)
 				{
 					_undoBuffer.AddCommand(new UndoRedoRemoveErrorTool(layer, drawobject));
 				}
@@ -510,7 +510,7 @@ public class DataModel : IModel
 			{
 			case CommonEnums.CanvasLayers.BackgroundLayer:
 			{
-				List<IDrawObject> list = drawingObjects.Where((IDrawObject idrawObject_1) => idrawObject_1 is ErrorToolV7).ToList();
+				List<IDrawObject> list = drawingObjects.Where((IDrawObject idrawObject_1) => idrawObject_1 is ContourErrorTool).ToList();
 				_undoBuffer.AddCommand(new UndoRedoRemoveErrorTool(layer, list));
 				break;
 			}
@@ -735,7 +735,7 @@ public class DataModel : IModel
 	{
 		lock (this)
 		{
-			if (!(drawobject is IStaticObject) && !(drawobject is ErrorToolV7) && !(drawobject is ErrorTool) && !dictionary_0.ContainsKey(drawobject))
+			if (!(drawobject is IStaticObject) && !(drawobject is ContourErrorTool) && !(drawobject is ErrorTool) && !dictionary_0.ContainsKey(drawobject))
 			{
 				dictionary_0[drawobject] = true;
 				drawobject.IsSelected = true;

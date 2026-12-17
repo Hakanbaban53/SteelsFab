@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 
-public class CircleInputParameter : BaseInputParameterV2
+public class CircleInputParameter : ShapeEditInputParameters
 {
 	private double _Radius;
 

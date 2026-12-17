@@ -660,7 +660,8 @@ public class CommonEnums
 		Zip,
 		LogoImage,
 		XPS,
-		PRN
+		PRN,
+		XyGCode
 	}
 
 	public enum CursorType

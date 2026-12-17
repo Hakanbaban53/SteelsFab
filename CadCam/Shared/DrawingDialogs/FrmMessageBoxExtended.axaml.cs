@@ -18,11 +18,15 @@ public partial class FrmMessageBoxExtended : Window
 	}
 
 	internal FrmMessageBoxExtended(string text, string caption, Buttons buttons, IconKind icon, string verification = null,
-		bool noIsCancel = false)
+		bool noIsCancel = false) : this(new DialogMessage(text, buttons, icon, verification, noIsCancel), caption)
+	{
+	}
+
+	internal FrmMessageBoxExtended(DialogMessage message, string caption)
 	{
 		InitializeComponent();
 		Title = caption;
-		message = new DialogMessage(text, buttons, icon, verification, noIsCancel);
+		this.message = message;
 		Content = message;
 		FlowDirection = message.FlowDirection;
 		message.Finished += Close;

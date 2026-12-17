@@ -4,7 +4,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 
-public class RectangleInputParameter : BaseInputParameterV2
+public class RectangleInputParameter : ShapeEditInputParameters
 {
 	private double _browsableWidth;
 

@@ -30,6 +30,8 @@
         <Button Name="fit" AutomationProperties.AutomationId="FitDevelopment" />
       </StackPanel>
       <Button Name="export" Margin="0,3,4,3" AutomationProperties.AutomationId="ExportDevelopment" />
+      <Button Name="copyToCad" Margin="0,3,4,3" IsVisible="False" />
+      <Button Name="sendToCam" Margin="0,3,4,3" IsVisible="False" />
     </WrapPanel>
     <Border Grid.Row="2" Margin="0,5,0,0" Padding="3" CornerRadius="8" BorderThickness="1"
             Background="{DynamicResource PipePaneCanvas}" BorderBrush="{DynamicResource PipePaneBorder}">

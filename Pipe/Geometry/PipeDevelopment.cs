@@ -32,7 +32,7 @@ internal sealed class PipeDevelopment
             right = Math.Max(right, Math.Max(x1, x2));
             bottom = Math.Min(bottom, Math.Min(y1, y2));
             top = Math.Max(top, Math.Max(y1, y2));
-            hasCut |= line.GetRenk != 1 && (x1 != x2 || y1 != y2);
+            hasCut |= PipeCalculations.IsCutLine(line);
         }
         if (!hasCut)
             return;

@@ -12,7 +12,7 @@ public class CopyAsArrayByOptionCadCommand : BaseCommand
 {
 	private List<IDrawObject> list_0 = new List<IDrawObject>();
 
-	private List<DimensionToolV7> list_1 = new List<DimensionToolV7>();
+	private List<CompositeDimensionTool> list_1 = new List<CompositeDimensionTool>();
 
 	private CopyAsArrayByOptionCadInputParam copyAsArrayByOptionCadInputParam_0;
 
@@ -149,7 +149,7 @@ public class CopyAsArrayByOptionCadCommand : BaseCommand
 		list_0.Clear();
 		list_1.Clear();
 		list_0 = new List<IDrawObject>();
-		list_1 = new List<DimensionToolV7>();
+		list_1 = new List<CompositeDimensionTool>();
 	}
 
 	private void method_3()
@@ -166,7 +166,7 @@ public class CopyAsArrayByOptionCadCommand : BaseCommand
 		list_0.Clear();
 		list_1.Clear();
 		list_0 = new List<IDrawObject>();
-		list_1 = new List<DimensionToolV7>();
+		list_1 = new List<CompositeDimensionTool>();
 	}
 
 	private void method_4(List<IDrawObject> list_2)
@@ -186,23 +186,23 @@ public class CopyAsArrayByOptionCadCommand : BaseCommand
 					continue;
 				}
 				List<IDrawObject> list = new List<IDrawObject>();
-				List<DimensionToolV7> list2 = new List<DimensionToolV7>();
+				List<CompositeDimensionTool> list2 = new List<CompositeDimensionTool>();
 				for (int j = 0; j < list_2.Count; j++)
 				{
 					IDrawObject drawObject = list_2[j];
 					IDrawObject drawObject2 = drawObject.Clone();
 					if (bool_3)
 					{
-						List<DimensionToolV7> list3 = DimensionHelper.FindAssociatedDimensions(CurrentCanvas, drawObject);
+						List<CompositeDimensionTool> list3 = DimensionHelper.FindAssociatedDimensions(CurrentCanvas, drawObject);
 						if (!list3.IsNullOrEmpty())
 						{
 							for (int k = 0; k < list3.Count; k++)
 							{
-								DimensionToolV7 dimensionToolV = list3[k];
+								CompositeDimensionTool dimensionToolV = list3[k];
 								int num3 = list2.IndexOf(dimensionToolV);
 								if (num3 < 0)
 								{
-									DimensionToolV7 dimensionToolV2 = dimensionToolV.Clone() as DimensionToolV7;
+									CompositeDimensionTool dimensionToolV2 = dimensionToolV.Clone() as CompositeDimensionTool;
 									dimensionToolV2.UpdateOwnerObject(drawObject, drawObject2);
 									dimensionToolV2.RotateDimension((double)i * num2, unitPoint);
 									list2.Add(dimensionToolV2);
@@ -236,7 +236,7 @@ public class CopyAsArrayByOptionCadCommand : BaseCommand
 				continue;
 			}
 			List<IDrawObject> list4 = new List<IDrawObject>();
-			List<DimensionToolV7> list5 = new List<DimensionToolV7>();
+			List<CompositeDimensionTool> list5 = new List<CompositeDimensionTool>();
 			UnitPoint unitPoint3 = new UnitPoint(unitPoint2.X, unitPoint2.Y);
 			UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(unitPoint3, unitPoint, (double)l * num2);
 			UnitPoint offSet = rotatedPoint - unitPoint2;
@@ -246,16 +246,16 @@ public class CopyAsArrayByOptionCadCommand : BaseCommand
 				IDrawObject drawObject4 = drawObject3.Clone();
 				if (bool_3)
 				{
-					List<DimensionToolV7> list6 = DimensionHelper.FindAssociatedDimensions(CurrentCanvas, drawObject3);
+					List<CompositeDimensionTool> list6 = DimensionHelper.FindAssociatedDimensions(CurrentCanvas, drawObject3);
 					if (!list6.IsNullOrEmpty())
 					{
 						for (int n = 0; n < list6.Count; n++)
 						{
-							DimensionToolV7 dimensionToolV3 = list6[n];
+							CompositeDimensionTool dimensionToolV3 = list6[n];
 							int num4 = list5.IndexOf(dimensionToolV3);
 							if (num4 < 0)
 							{
-								DimensionToolV7 dimensionToolV4 = dimensionToolV3.Clone() as DimensionToolV7;
+								CompositeDimensionTool dimensionToolV4 = dimensionToolV3.Clone() as CompositeDimensionTool;
 								dimensionToolV4.UpdateOwnerObject(drawObject3, drawObject4);
 								dimensionToolV4.MoveDimension(offSet);
 								list5.Add(dimensionToolV4);
@@ -294,7 +294,7 @@ public class CopyAsArrayByOptionCadCommand : BaseCommand
 					continue;
 				}
 				List<IDrawObject> list = new List<IDrawObject>();
-				List<DimensionToolV7> list2 = new List<DimensionToolV7>();
+				List<CompositeDimensionTool> list2 = new List<CompositeDimensionTool>();
 				for (int k = 0; k < list_2.Count; k++)
 				{
 					IDrawObject drawObject = list_2[k];
@@ -302,16 +302,16 @@ public class CopyAsArrayByOptionCadCommand : BaseCommand
 					UnitPoint offSet = new UnitPoint((double)j * horizontalDistanceBetweenParts, (double)i * verticalDistanceBetweenParts);
 					if (bool_3)
 					{
-						List<DimensionToolV7> list3 = DimensionHelper.FindAssociatedDimensions(CurrentCanvas, drawObject);
+						List<CompositeDimensionTool> list3 = DimensionHelper.FindAssociatedDimensions(CurrentCanvas, drawObject);
 						if (!list3.IsNullOrEmpty())
 						{
 							for (int l = 0; l < list3.Count; l++)
 							{
-								DimensionToolV7 dimensionToolV = list3[l];
+								CompositeDimensionTool dimensionToolV = list3[l];
 								int num = list2.IndexOf(dimensionToolV);
 								if (num < 0)
 								{
-									DimensionToolV7 dimensionToolV2 = dimensionToolV.Clone() as DimensionToolV7;
+									CompositeDimensionTool dimensionToolV2 = dimensionToolV.Clone() as CompositeDimensionTool;
 									dimensionToolV2.UpdateOwnerObject(drawObject, drawObject2);
 									dimensionToolV2.MoveDimension(offSet);
 									list2.Add(dimensionToolV2);

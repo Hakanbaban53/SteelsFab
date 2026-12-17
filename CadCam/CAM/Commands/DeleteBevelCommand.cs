@@ -7,7 +7,6 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
@@ -109,7 +108,7 @@ public class DeleteBevelCommand : BaseCommand
 		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 	}
 
-	public override void Execute()
+	public override async void Execute()
 	{
 		if (!CanExecute())
 		{
@@ -158,7 +157,7 @@ public class DeleteBevelCommand : BaseCommand
 			if (!method_26(camCanvas.DataModel.SelectedObjects.ToList()))
 			{
 				method_29();
-				Common.ShowMessage(CurrentCanvas.GetUIMessage("BEVEL_IS_REQUIRE_TO_PERFORM_DELETE_BEVEL"), CurrentCanvas.GetUIMessage("BEVEL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+				await CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("BEVEL_IS_REQUIRE_TO_PERFORM_DELETE_BEVEL"), CurrentCanvas.GetUIMessage("BEVEL"), MessageBoxIcon.Information);
 				return;
 			}
 			camshapeTool_0 = (from cAMShapeTool2 in camCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
@@ -176,7 +175,7 @@ public class DeleteBevelCommand : BaseCommand
 			if (!BevelShapeHelper.HasAnyBevelCloseShape(camshapeTool_0))
 			{
 				method_29();
-				Common.ShowMessage(CurrentCanvas.GetUIMessage("BEVEL_IS_REQUIRE_TO_PERFORM_DELETE_BEVEL"), CurrentCanvas.GetUIMessage("BEVEL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+				await CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("BEVEL_IS_REQUIRE_TO_PERFORM_DELETE_BEVEL"), CurrentCanvas.GetUIMessage("BEVEL"), MessageBoxIcon.Information);
 				return;
 			}
 			int_0 = 2;
@@ -187,33 +186,23 @@ public class DeleteBevelCommand : BaseCommand
 			return;
 		}
 		string_0 = camshapeTool_0.UniqueID;
-		BevelOffsetInput bevelOffsetInput = new BevelOffsetInput();
-		bevelOffsetInput.TopAngle = 0.0;
-		bevelOffsetInput.TopHeight = 0.0;
-		bevelOffsetInput.SideHeight = 0.0;
-		bevelOffsetInput.BottomAngle = 0.0;
-		bevelOffsetInput.BottomHeight = 0.0;
-		bevelOffsetInput.Type = (int_1 != -1) ? int_1 : 0;
-		bevelOffsetInput.Mode = int_0;
-		BevelOffsetInput bevelOffsetInput_ = bevelOffsetInput;
-		FrmDeleteBevelInputDialog frmDeleteBevelInputDialog = new FrmDeleteBevelInputDialog(bevelOffsetInput_, deleteBevel: true);
-		DialogHelper.ShowAvaloniaDialog(null, frmDeleteBevelInputDialog);
-		if (frmDeleteBevelInputDialog.IsCancel && !frmDeleteBevelInputDialog.IsInputTaken)
+		var form = new DeleteBevelInput(int_1);
+		await camCanvas.EditBevelRemoval(form);
+		if (form.Result == CommonEnums.ApplyOperationMode.Cancel)
 		{
 			method_10(camCanvas, isBevelEdgeSelectionModeOn);
 			camCanvas.IsBevelEdgeSelectionModeOn = isBevelEdgeSelectionModeOn;
 			return;
 		}
-		int_0 = frmDeleteBevelInputDialog.BevelOffsetInput.Mode;
-		int_1 = frmDeleteBevelInputDialog.BevelOffsetInput.Type;
+		int_1 = form.RemovalType;
 		CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 		switch (int_0)
 		{
 		case 0:
-			method_14(frmDeleteBevelInputDialog.ApplyOperationMode, camshapeTool_0, list_0, int_1, camCanvas);
+			method_14(form.Result, camshapeTool_0, list_0, int_1, camCanvas);
 			break;
 		case 2:
-			switch (frmDeleteBevelInputDialog.ApplyOperationMode)
+			switch (form.Result)
 			{
 			case CommonEnums.ApplyOperationMode.OnlyCurrentPart:
 				if (method_11(camCanvas, camshapeTool_0, int_1))

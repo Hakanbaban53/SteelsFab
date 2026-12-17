@@ -232,7 +232,7 @@ public partial class SimulationController
 			var contour = new SimulationContour
 			{
 				Number = (index + 1).ToString("00"),
-				Title = (string)workspace.Resources[document.Operations[index] switch
+				Title = document.ProgramContourTitle(index) ?? (string)workspace.Resources[document.Operations[index] switch
 				{
 					CommonEnums.eOperationMode.Marking => "SimMarking",
 					CommonEnums.eOperationMode.OpenShape => "SimOpenCut",

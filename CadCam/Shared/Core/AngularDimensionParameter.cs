@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam;
 
 [Serializable]
 [ProtoContract(SkipConstructor = true)]
-public sealed class AngularDimensionParameter : DimensionParameterV7
+public sealed class AngularDimensionParameter : CompositeDimensionParameter
 {
 	private class LineData
 	{

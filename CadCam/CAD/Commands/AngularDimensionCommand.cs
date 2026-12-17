@@ -75,14 +75,14 @@ public class AngularDimensionCommand : DimensionBaseCommand
 		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 	}
 
-	public AngularDimensionCommand(bool bool_4, DimensionToolV7 dimensionToolV7_1)
+	public AngularDimensionCommand(bool bool_4, CompositeDimensionTool dimensionToolV7_1)
 	{
 		IsEditMode = bool_4;
 		ExistingObject = dimensionToolV7_1;
 		CaptureSnapPoint = true;
 	}
 
-	internal AngularDimensionCommand(bool bool_4, DimensionToolV7 dimensionToolV7_1, DrawingProperties form)
+	internal AngularDimensionCommand(bool bool_4, CompositeDimensionTool dimensionToolV7_1, DrawingProperties form)
 	{
 		IsEditMode = bool_4;
 		ExistingObject = dimensionToolV7_1;
@@ -349,7 +349,7 @@ public class AngularDimensionCommand : DimensionBaseCommand
 		}
 		else if (CurrentCanvas.NewDrawingObject != null && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3)
 		{
-			(CurrentCanvas.NewDrawingObject as DimensionToolV7).UpdateDimensionTool(unitPoint_4);
+			(CurrentCanvas.NewDrawingObject as CompositeDimensionTool).UpdateDimensionTool(unitPoint_4);
 		}
 		Step3Point = unitPoint_4;
 	}
@@ -424,7 +424,7 @@ public class AngularDimensionCommand : DimensionBaseCommand
 			return;
 		}
 		AngularDimensionParameter angularDimensionParameter = new AngularDimensionParameter(unitPoint_4, idrawObject_0, idrawObject_2, idrawObject_1, idrawObject_3);
-		DimensionToolV7 dimesion = AngularDimensionTool.GetDimesion(angularDimensionParameter);
+		CompositeDimensionTool dimesion = AngularDimensionTool.GetDimesion(angularDimensionParameter);
 		if (dimesion != null)
 		{
 			angularDimensionParameter.Step1point = Step1Point;
@@ -436,9 +436,9 @@ public class AngularDimensionCommand : DimensionBaseCommand
 		}
 	}
 
-	private DimensionToolV7 method_13(UnitPoint unitPoint_4)
+	private CompositeDimensionTool method_13(UnitPoint unitPoint_4)
 	{
-		DimensionToolV7 dimesion = AngularDimensionTool.GetDimesion(new AngularDimensionParameter(unitPoint_4, idrawObject_0, idrawObject_2, idrawObject_1, idrawObject_3));
+		CompositeDimensionTool dimesion = AngularDimensionTool.GetDimesion(new AngularDimensionParameter(unitPoint_4, idrawObject_0, idrawObject_2, idrawObject_1, idrawObject_3));
 		if (dimesion == null)
 		{
 			return null;
@@ -458,7 +458,7 @@ public class AngularDimensionCommand : DimensionBaseCommand
 			method_17();
 			CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 		}
-		else if (!(CurrentCanvas.NewDrawingObject is DimensionToolV7 dimensionToolV))
+		else if (!(CurrentCanvas.NewDrawingObject is CompositeDimensionTool dimensionToolV))
 		{
 			method_17();
 			CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
@@ -542,7 +542,7 @@ public class AngularDimensionCommand : DimensionBaseCommand
 		return value;
 	}
 
-	public void UpdateDimensionPointsOnly(DimensionToolV7 dimensionToolV7_1, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
+	public void UpdateDimensionPointsOnly(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
 	{
 		AngularDimensionParameter angularDimensionParameter = dimensionToolV7_1.ShapeParam as AngularDimensionParameter;
 		angularDimensionParameter.Step1point = unitPoint_4;

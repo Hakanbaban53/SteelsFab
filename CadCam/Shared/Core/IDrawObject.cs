@@ -408,7 +408,7 @@ public abstract partial class IDrawObject : IDisposable
 
 	public bool CanDrawCADSnapPointsForCurrentObject()
 	{
-		if (!(this is ErrorTool) && !(this is ErrorToolV7))
+		if (!(this is ErrorTool) && !(this is ContourErrorTool))
 		{
 			return true;
 		}
@@ -417,7 +417,7 @@ public abstract partial class IDrawObject : IDisposable
 
 	private bool CanDrawCAMSnapPointsForCurrentObject(CamCanvas camCanvas)
 	{
-		if (this is DimensionToolV7)
+		if (this is CompositeDimensionTool)
 		{
 			if (this == camCanvas.NewDrawingObject)
 			{

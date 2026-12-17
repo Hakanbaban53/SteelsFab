@@ -74,7 +74,7 @@ public class FixErrorCommand : ErrorBaseCommand
 
 	private Dictionary<IDrawObject, IDrawObject> dictionary_3;
 
-	private Dictionary<ErrorToolV7, object> dictionary_4;
+	private Dictionary<ContourErrorTool, object> dictionary_4;
 
 	public FixErrorCommand(double double_2, IBusyIndicator ibusyIndicator_0)
 	{
@@ -143,7 +143,7 @@ public class FixErrorCommand : ErrorBaseCommand
 			errorTools = errorTools2.ErrorTools;
 		}
 		dictionary_3 = new Dictionary<IDrawObject, IDrawObject>();
-		dictionary_4 = new Dictionary<ErrorToolV7, object>();
+		dictionary_4 = new Dictionary<ContourErrorTool, object>();
 		CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 		method_42(errorTools.IntersectionErrorTools);
 		method_45(list3, errorTools.OverlapErrorTools);
@@ -187,7 +187,7 @@ public class FixErrorCommand : ErrorBaseCommand
 			});
 			return;
 		}
-		CloseShapeHelperV7 closeShapeHelperV = new CloseShapeHelperV7();
+		ContourChainBuilder closeShapeHelperV = new ContourChainBuilder();
 		CloseShapeTestResult closeShapeTestResult = closeShapeHelperV.IsCloseShape(toleranceValue, quadrantMatrix);
 		if (!closeShapeTestResult.IsPassed)
 		{
@@ -249,7 +249,7 @@ public class FixErrorCommand : ErrorBaseCommand
 	{
 		int num = 0;
 		int count = list_0.Count;
-		List<ErrorToolV7> list = new List<ErrorToolV7>();
+		List<ContourErrorTool> list = new List<ContourErrorTool>();
 		for (int i = 0; i < list_0.Count; i++)
 		{
 			IsCancellationRequested(ErrorDisplayTaskContext);
@@ -311,7 +311,7 @@ public class FixErrorCommand : ErrorBaseCommand
 	{
 		int num = 0;
 		int count = list_1.Count;
-		List<ErrorToolV7> list = new List<ErrorToolV7>();
+		List<ContourErrorTool> list = new List<ContourErrorTool>();
 		for (int i = 0; i < list_1.Count; i++)
 		{
 			IsCancellationRequested(ErrorDisplayTaskContext);
@@ -377,7 +377,7 @@ public class FixErrorCommand : ErrorBaseCommand
 	{
 		int num = 0;
 		int count = list_0.Count;
-		List<ErrorToolV7> list = new List<ErrorToolV7>();
+		List<ContourErrorTool> list = new List<ContourErrorTool>();
 		for (int i = 0; i < list_0.Count; i++)
 		{
 			IsCancellationRequested(ErrorDisplayTaskContext);
@@ -971,7 +971,7 @@ public class FixErrorCommand : ErrorBaseCommand
 		CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list);
 	}
 
-	private void method_56(ErrorToolV7 errorToolV7_0)
+	private void method_56(ContourErrorTool errorToolV7_0)
 	{
 		if (!dictionary_4.ContainsKey(errorToolV7_0))
 		{
@@ -979,7 +979,7 @@ public class FixErrorCommand : ErrorBaseCommand
 		}
 	}
 
-	private void method_57(ErrorToolV7 errorToolV7_0)
+	private void method_57(ContourErrorTool errorToolV7_0)
 	{
 		dictionary_4.Remove(errorToolV7_0);
 	}
@@ -991,10 +991,10 @@ public class FixErrorCommand : ErrorBaseCommand
 			return;
 		}
 		List<IDrawObject> list = new List<IDrawObject>();
-		List<ErrorToolV7> list2 = new List<ErrorToolV7>();
-		foreach (KeyValuePair<ErrorToolV7, object> item in dictionary_4)
+		List<ContourErrorTool> list2 = new List<ContourErrorTool>();
+		foreach (KeyValuePair<ContourErrorTool, object> item in dictionary_4)
 		{
-			ErrorToolV7 errorToolV = null;
+			ContourErrorTool errorToolV = null;
 			switch (item.Key.ErrorToolType)
 			{
 			case ErrorToolType.Intersection:
@@ -1017,7 +1017,7 @@ public class FixErrorCommand : ErrorBaseCommand
 		AddErrorToolsToCanvas(list);
 	}
 
-	private ErrorToolV7 method_59(IntersectionErrorTool intersectionErrorTool_0)
+	private ContourErrorTool method_59(IntersectionErrorTool intersectionErrorTool_0)
 	{
 		Class990 @class = method_51(intersectionErrorTool_0.IntersectionErrorParameter.DrawingObject);
 		Class990 class2 = method_51(intersectionErrorTool_0.IntersectionErrorParameter.IntersectingDrawingObject);
@@ -1036,7 +1036,7 @@ public class FixErrorCommand : ErrorBaseCommand
 		return list.First();
 	}
 
-	private ErrorToolV7 method_60(ConnectionErrorTool connectionErrorTool_0)
+	private ContourErrorTool method_60(ConnectionErrorTool connectionErrorTool_0)
 	{
 		Class990 @class = method_51(connectionErrorTool_0.ConnectionErrorParameter.DrawingObject);
 		if (!@class.Boolean_0)
@@ -1052,7 +1052,7 @@ public class FixErrorCommand : ErrorBaseCommand
 		return list.First();
 	}
 
-	private ErrorToolV7 method_61(OverlapErrorTool overlapErrorTool_0)
+	private ContourErrorTool method_61(OverlapErrorTool overlapErrorTool_0)
 	{
 		Class990 @class = method_51(overlapErrorTool_0.OverlapErrorParameter.DrawingObject);
 		Class990 class2 = method_51(overlapErrorTool_0.OverlapErrorParameter.OverlappingDrawingObject);
@@ -1074,7 +1074,7 @@ public class FixErrorCommand : ErrorBaseCommand
 	private ErrorTools method_62(IEnumerable<IDrawObject> ienumerable_0)
 	{
 		ErrorTools errorTools = new ErrorTools();
-		List<ErrorToolV7> list = CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ErrorToolV7>().ToList();
+		List<ContourErrorTool> list = CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ContourErrorTool>().ToList();
 		if (!list.IsNullOrEmpty())
 		{
 			Dictionary<IDrawObject, object> dictionary = new Dictionary<IDrawObject, object>();
@@ -1086,7 +1086,7 @@ public class FixErrorCommand : ErrorBaseCommand
 			int num;
 			for (num = 0; num < list.Count; num++)
 			{
-				ErrorToolV7 errorToolV = list[num];
+				ContourErrorTool errorToolV = list[num];
 				bool flag = false;
 				foreach (IDrawObject errorDrawingObject in errorToolV.ErrorParameter.ErrorDrawingObjects)
 				{

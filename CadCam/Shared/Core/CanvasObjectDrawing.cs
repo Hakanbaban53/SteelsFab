@@ -66,7 +66,7 @@ internal static class CanvasObjectDrawing
 
 				var ink = item switch
 				{
-					DimensionTool or DimensionToolV7 => colors.DimensionColor,
+					DimensionTool or CompositeDimensionTool => colors.DimensionColor,
 					TextMarkTool => colors.MarkingColor,
 					_ when item.OperationMode.Mode == Operation.Marking => colors.MarkingColor,
 					_ when item.OperationMode.Mode == Operation.OpenShape => colors.OpenShapeColor,
@@ -99,7 +99,7 @@ internal static class CanvasObjectDrawing
 			case CAMShapeTool cam:
 				DrawCamPart(drawGeometry, cam, pen, fillCamParts, null, null, retainFigures);
 				return;
-			case DimensionToolV7 dimension:
+			case CompositeDimensionTool dimension:
 				foreach (var component in dimension.DimensionParameter.DimensionObjects ?? [])
 				{
 					if (component is CloseShapeTool)
@@ -326,7 +326,7 @@ internal static class CanvasObjectDrawing
 						Operation.Marking => operationColors ? Colors.Green : colors.MarkingColor,
 						Operation.OpenShape => operationColors ? Colors.Red : colors.OpenShapeColor,
 						_ when operationColors => Colors.Blue,
-						_ when item is DimensionToolV7 => colors.DimensionColor,
+						_ when item is CompositeDimensionTool => colors.DimensionColor,
 						_ => colors.DrawingColor,
 					};
 					Draw(context, item, new Pen(colors.GetBrush(ink), 1 / scale), fillCamParts);

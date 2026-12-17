@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam;
 
 [Serializable]
 [ProtoContract(SkipConstructor = true)]
-public class VerticalDimensionTool : DimensionToolV7
+public class VerticalDimensionTool : CompositeDimensionTool
 {
 	public VerticalDimensionParameter VerticalDimensionParameter => (VerticalDimensionParameter)ShapeParam;
 
@@ -22,7 +22,7 @@ public class VerticalDimensionTool : DimensionToolV7
 		SetDimensionType(CommonEnums.DimensionType.Vertical);
 	}
 
-	public static DimensionToolV7 GetDimesion(VerticalDimensionParameter verticalDimensionParameter_0)
+	public static CompositeDimensionTool GetDimesion(VerticalDimensionParameter verticalDimensionParameter_0)
 	{
 		return new VerticalDimensionTool(verticalDimensionParameter_0);
 	}

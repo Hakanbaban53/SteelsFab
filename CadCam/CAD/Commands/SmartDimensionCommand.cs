@@ -27,7 +27,7 @@ public class SmartDimensionCommand : DimensionBaseCommand
 		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 	}
 
-	internal SmartDimensionCommand(bool bool_5, DimensionToolV7 dimensionToolV7_1, DrawingProperties form)
+	internal SmartDimensionCommand(bool bool_5, CompositeDimensionTool dimensionToolV7_1, DrawingProperties form)
 	{
 		IsEditMode = bool_5;
 		ExistingObject = dimensionToolV7_1;
@@ -132,7 +132,7 @@ public class SmartDimensionCommand : DimensionBaseCommand
 		}
 		else if (CurrentCanvas.NewDrawingObject != null && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
 		{
-			(CurrentCanvas.NewDrawingObject as DimensionToolV7).UpdateDimensionTool(unitPoint_4);
+			(CurrentCanvas.NewDrawingObject as CompositeDimensionTool).UpdateDimensionTool(unitPoint_4);
 			unitPoint_3 = unitPoint_4;
 		}
 	}
@@ -241,7 +241,7 @@ public class SmartDimensionCommand : DimensionBaseCommand
 
 	private void method_9(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_4, IDrawObject idrawObject_2, IDrawObject idrawObject_3)
 	{
-		DimensionToolV7 dimensionToolV = null;
+		CompositeDimensionTool dimensionToolV = null;
 		switch (dimensionType_0)
 		{
 		case CommonEnums.DimensionType.Horizontal:
@@ -283,7 +283,7 @@ public class SmartDimensionCommand : DimensionBaseCommand
 		RadiusDimensionParameter radiusDimensionParameter = new RadiusDimensionParameter(unitPoint_4, idrawObject_2, idrawObject_3);
 		radiusDimensionParameter.Step1point = unitPoint_4;
 		radiusDimensionParameter.Step3point = unitPoint_4;
-		DimensionToolV7 dimesion = RadiusDimensionTool.GetDimesion(radiusDimensionParameter);
+		CompositeDimensionTool dimesion = RadiusDimensionTool.GetDimesion(radiusDimensionParameter);
 		if (dimesion != null)
 		{
 			CurrentCanvas.NewDrawingObject = dimesion;
@@ -294,7 +294,7 @@ public class SmartDimensionCommand : DimensionBaseCommand
 	private void method_11(UnitPoint unitPoint_4, IDrawObject idrawObject_2, IDrawObject idrawObject_3 = null)
 	{
 		DiameterDimensionParameter diameterDimensionParameter = new DiameterDimensionParameter(unitPoint_4, idrawObject_2, idrawObject_3);
-		DimensionToolV7 dimesion = DiameterDimensionTool.GetDimesion(diameterDimensionParameter);
+		CompositeDimensionTool dimesion = DiameterDimensionTool.GetDimesion(diameterDimensionParameter);
 		diameterDimensionParameter.Step3point = unitPoint_4;
 		if (dimesion != null)
 		{
@@ -311,7 +311,7 @@ public class SmartDimensionCommand : DimensionBaseCommand
 			CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 			return;
 		}
-		if (!(CurrentCanvas.NewDrawingObject is DimensionToolV7 { DimensionType: var dimensionType } dimensionToolV))
+		if (!(CurrentCanvas.NewDrawingObject is CompositeDimensionTool { DimensionType: var dimensionType } dimensionToolV))
 		{
 			method_17();
 			CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
@@ -528,14 +528,14 @@ public class SmartDimensionCommand : DimensionBaseCommand
 		bool flag = UpdateLocalMemberIfParameterChanged(unitPoint_3, LocalDimensionInputParameter);
 		if (CurrentCanvas.NewDrawingObject != null && flag)
 		{
-			newDimensionTool = CurrentCanvas.NewDrawingObject as DimensionToolV7;
+			newDimensionTool = CurrentCanvas.NewDrawingObject as CompositeDimensionTool;
 			newDimensionTool.UpdateDimensionTool(unitPoint_3);
 			method_20(newDimensionTool, unitPoint_1, unitPoint_2, unitPoint_3);
 			SetUpdatedParameter(newDimensionTool);
 		}
 		else if (CurrentCanvas.NewDrawingObject != null)
 		{
-			SetUpdatedParameter(CurrentCanvas.NewDrawingObject as DimensionToolV7);
+			SetUpdatedParameter(CurrentCanvas.NewDrawingObject as CompositeDimensionTool);
 		}
 	}
 
@@ -561,7 +561,7 @@ public class SmartDimensionCommand : DimensionBaseCommand
 		return result;
 	}
 
-	private void method_20(DimensionToolV7 dimensionToolV7_1, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
+	private void method_20(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
 	{
 		if (dimensionToolV7_1.ShapeParam is RadiusDimensionParameter)
 		{

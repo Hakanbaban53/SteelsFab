@@ -1,12 +1,26 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.Serialization;
+using SteelsCAM.CadCam.UndoRedo;
 
 namespace SteelsCAM.CadCam;
 
 internal sealed class LegacyDrawingBinder : SerializationBinder
 {
 	internal static readonly LegacyDrawingBinder Instance = new();
+
+	// Binary drawings contain CLR type names. Protobuf retains the original field numbers.
+	private static readonly Dictionary<string, Type> RenamedTypes = new(StringComparer.Ordinal)
+	{
+		["SteelsCAM.CadCam.DimensionToolV7"] = typeof(CompositeDimensionTool),
+		["SteelsCAM.CadCam.DimensionParameterV7"] = typeof(CompositeDimensionParameter),
+		["SteelsCAM.CadCam.ErrorToolV7"] = typeof(ContourErrorTool),
+		["SteelsCAM.CadCam.ErrorParameterV7"] = typeof(ContourErrorParameter),
+		["SteelsCAM.CadCam.UndoRedo.UndoRedoMoveDimensionV7"] = typeof(UndoRedoMoveCompositeDimension),
+		["SteelsCAM.CadCam.UndoRedo.UndoRedoRotateDimensionV7"] = typeof(UndoRedoRotateCompositeDimension),
+		["SteelsCAM.CadCam.UndoRedo.UndoRedoPropertyEditV2"] = typeof(UndoRedoDrawingPropertyEdit)
+	};
 
 	public override Type BindToType(string assemblyName, string typeName)
 	{
@@ -20,7 +34,13 @@ internal sealed class LegacyDrawingBinder : SerializationBinder
 				_ => null
 			};
 		}
-		return null;
+		if (RenamedTypes.TryGetValue(typeName, out Type replacement))
+			return replacement;
+
+		string updated = typeName;
+		foreach (var (previous, current) in RenamedTypes)
+			updated = updated.Replace(previous, current.FullName, StringComparison.Ordinal);
+		return updated == typeName ? null : Type.GetType($"{updated}, {assemblyName}", throwOnError: false);
 	}
 }
 

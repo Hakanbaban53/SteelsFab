@@ -38,18 +38,31 @@ internal static class NativeDrawingFile
 		{
 			var drawing = (T)Model.Deserialize(payload, null, typeof(T));
 			token.ThrowIfCancellationRequested();
-			// Protobuf skips unknown fields. Refuse files whose data this model cannot preserve on save.
-			using var verified = new MemoryStream();
-			if (drawing != null)
-				Model.Serialize(verified, drawing);
-			if (!payload.GetBuffer().AsSpan(0, (int)payload.Length).SequenceEqual(verified.GetBuffer().AsSpan(0, (int)verified.Length)))
-				throw new InvalidDataException("The file contains data this version cannot preserve.");
+			if (!ContainsLegacyTypeNames(payload))
+			{
+				using var verified = new MemoryStream();
+				if (drawing != null)
+					Model.Serialize(verified, drawing);
+				if (!payload.GetBuffer().AsSpan(0, (int)payload.Length).SequenceEqual(verified.GetBuffer().AsSpan(0, (int)verified.Length)))
+					throw new InvalidDataException("The file contains data this version cannot preserve.");
+			}
 			return drawing;
 		}
 		catch (Exception error) when (error is ProtoException or InvalidOperationException or EndOfStreamException or NotSupportedException)
 		{
 			throw new InvalidDataException("Could not read the drawing file.", error);
 		}
+	}
+
+	private static bool ContainsLegacyTypeNames(MemoryStream payload)
+	{
+		string text = System.Text.Encoding.UTF8.GetString(payload.GetBuffer(), 0, checked((int)payload.Length));
+		return text.Contains("DimensionToolV7", StringComparison.Ordinal)
+			|| text.Contains("DimensionParameterV7", StringComparison.Ordinal)
+			|| text.Contains("ErrorToolV7", StringComparison.Ordinal)
+			|| text.Contains("UndoRedoMoveDimensionV7", StringComparison.Ordinal)
+			|| text.Contains("UndoRedoRotateDimensionV7", StringComparison.Ordinal)
+			|| text.Contains("UndoRedoPropertyEditV2", StringComparison.Ordinal);
 	}
 
 	internal static void Save(string path, List<IDrawObject> shapes) => SaveRecord(path, shapes);

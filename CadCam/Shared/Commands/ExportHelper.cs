@@ -235,12 +235,18 @@ public class ExportHelper
 		return true;
 	}
 
-	public static bool IsValidToExport(CamCanvas wpfcamCanvas_0)
+	public static bool IsValidToExport(CamCanvas canvas) =>
+		!HasMissingToolPaths(canvas.ToolPath, canvas.DataModel.ActiveDrawingObjects) ||
+		Common.ShowMessage(CommonFunction.GetUIMessage("SOME_CONTOURS_HAVE_NOT_BEEN_CUT"),
+			CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == MessageBoxResult.Yes;
+
+	internal static bool HasMissingToolPaths(ToolPath toolPath, IEnumerable<IDrawObject> geometry)
 	{
 		bool flag = false;
-		ToolPath toolPath = wpfcamCanvas_0.ToolPath;
 		List<LeadPoint> list = toolPath.Where((LeadPoint leadPoint_0) => !(leadPoint_0 is OriginLeadPoint) && !(leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint)).ToList();
-		List<CAMShapeTool> source = wpfcamCanvas_0.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>().ToList();
+		List<CAMShapeTool> source = geometry.OfType<CAMShapeTool>().ToList();
+		if (source.Count > 0 && list.Count == 0)
+			return true;
 		List<CAMShapeTool> list2 = source.Where((CAMShapeTool cAMShapeTool) => cAMShapeTool.CommoncutGroupId == CommonConstants.DefaultCommonCutGroupId).ToList();
 		List<CAMShapeTool> list3 = source.Where((CAMShapeTool cAMShapeTool) => cAMShapeTool.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId).ToList();
 		if (list != null && list.Count > 0)
@@ -464,12 +470,7 @@ public class ExportHelper
 				}
 			}
 		}
-		if (flag)
-		{
-			MessageBoxResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("SOME_CONTOURS_HAVE_NOT_BEEN_CUT"), CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-			return dialogResult == MessageBoxResult.Yes;
-		}
-		return true;
+		return flag;
 	}
 
 }

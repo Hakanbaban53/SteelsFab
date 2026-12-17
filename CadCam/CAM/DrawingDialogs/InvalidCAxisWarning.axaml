@@ -1,0 +1,41 @@
+<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.InvalidCAxisWarning"
+             xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:icons="using:SteelsCAM.Appearance"
+             Loaded="RenderPreviews" Unloaded="ReleasePreviews">
+  <UserControl.Styles>
+    <Style Selector=":is(UserControl)">
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector=":is(UserControl).touch">
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector=":is(UserControl).touch Button">
+      <Setter Property="MinHeight" Value="44" />
+    </Style>
+  </UserControl.Styles>
+  <DockPanel KeyboardNavigation.TabNavigation="Cycle">
+    <Button Name="btnOk" DockPanel.Dock="Bottom" HorizontalAlignment="Right" VerticalAlignment="Center"
+            Margin="10" MinWidth="70" MinHeight="26" Padding="6,2" HorizontalContentAlignment="Center"
+            Content="{DynamicResource Ok}" IsDefault="True" Click="Accept" />
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="10" Spacing="10">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+          <icons:AvaloniaCommandIcon VerticalAlignment="Center" Height="32" Width="32"
+                                     IconName="detecterror" Foreground="{DynamicResource ThemeText}" />
+          <TextBlock Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center"
+                     Text="{DynamicResource InvalidCAxisMessage}" />
+        </Grid>
+        <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="6">
+          <Viewbox StretchDirection="DownOnly" IsHitTestVisible="False">
+            <Image Name="previewOriginal" Height="200" Width="200" FlowDirection="LeftToRight" />
+          </Viewbox>
+          <icons:AvaloniaCommandIcon Grid.Column="1" VerticalAlignment="Center" Height="32" Width="32"
+                                     IconName="x-right-icon" Foreground="{DynamicResource ThemeText}" />
+          <Viewbox Grid.Column="2" StretchDirection="DownOnly" IsHitTestVisible="False">
+            <Image Name="previewRotated" Height="200" Width="200" FlowDirection="LeftToRight" />
+          </Viewbox>
+        </Grid>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

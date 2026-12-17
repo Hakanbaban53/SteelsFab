@@ -34,6 +34,18 @@ public sealed class CadGeometryTests
     }
 
     [Fact]
+    public void PreRenameBinaryDrawingKeepsItsDimensionGeometry()
+    {
+        string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "legacy-dimension.bin");
+        var dimension = SerializationHelper.ProtoDeserialize<CompositeDimensionParameter>(path);
+
+        Assert.NotNull(dimension);
+        Assert.Equal("Old drawing measurement", dimension.DimensionText);
+        Assert.Equal(23.75, dimension.MousePoint.XWhole);
+        Assert.Equal(-2.5, dimension.MousePoint.YWhole);
+    }
+
+    [Fact]
     public void LegacyDrawingFontKeepsItsNameSizeAndStyleWithoutGdi()
     {
         // A .NET Framework System.Drawing.Font serialized by the former drawing format.

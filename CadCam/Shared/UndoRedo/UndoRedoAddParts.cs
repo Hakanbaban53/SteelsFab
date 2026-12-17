@@ -1,0 +1,46 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using ProtoBuf;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Canvases;
+
+namespace SteelsCAM.CadCam.UndoRedo;
+
+[Serializable]
+[ProtoContract(SkipConstructor = true)]
+internal sealed class UndoRedoAddParts : IUndoRedoBase
+{
+	[ProtoMember(1, AsReference = true)]
+	private List<SinglePartInfo> parts;
+
+	internal UndoRedoAddParts(List<SinglePartInfo> parts) => this.parts = parts;
+
+	public bool DoUndo(ICanvas canvas)
+	{
+		if (canvas is not CamCanvas cam)
+			return false;
+
+		var entries = parts.Select(part => cam.PartsCollection.OfType<SinglePartInfo>()
+			.SingleOrDefault(current => current.Part.Id == part.Part.Id)).ToList();
+		if (entries.Any(part => part == null || part.NestedParts != 0 || part.DependentParts is { Count: > 0 }))
+			return false;
+
+		parts = entries;
+		foreach (var part in parts)
+			cam.PartsCollection.Remove(part);
+		cam.IsDirty = true;
+		return true;
+	}
+
+	public bool DoRedo(ICanvas canvas)
+	{
+		if (canvas is not CamCanvas cam || parts.Any(part => cam.PartsCollection.Any(current => current.Part.Id == part.Part.Id)))
+			return false;
+
+		foreach (var part in parts)
+			cam.PartsCollection.Add(part);
+		cam.IsDirty = true;
+		return true;
+	}
+}

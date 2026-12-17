@@ -1,28 +1,7 @@
 <Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmInvalidCAxisMessageBox"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:icons="using:SteelsCAM.Appearance"
-        Loaded="WindowBase_Loaded" WindowStartupLocation="CenterScreen" CanResize="False"
-        SizeToContent="Height" Width="480" ShowInTaskbar="False" Title="{DynamicResource Warning}" FontSize="12"
+        WindowStartupLocation="CenterOwner" CanResize="False" Classes="fit-work-area"
+        SizeToContent="Height" Width="480" ShowInTaskbar="False"
         Icon="avares://SteelsCAM.CadCam/Assets/app.ico"
         Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
-  <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*">
-    <icons:AvaloniaCommandIcon Name="imgMessageBoxIcon" Grid.Row="0" Grid.Column="0" Margin="10"
-                               HorizontalAlignment="Center" VerticalAlignment="Center" Height="32" Width="32"
-                               IconName="detecterror" Foreground="{DynamicResource ThemeText}" />
-    <TextBlock Name="tbMessage" Grid.Row="0" Grid.Column="1" Margin="10" TextWrapping="Wrap"
-               HorizontalAlignment="Stretch" VerticalAlignment="Center" TextAlignment="Left"
-               Text="{DynamicResource InvalidCAxisMessage}" />
-    <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="*,Auto,*">
-      <Image x:Name="previewCamCanvasOriginal" Grid.Column="0" Margin="5" Height="200" Width="200"
-             IsHitTestVisible="False" VerticalAlignment="Center" HorizontalAlignment="Center" />
-      <icons:AvaloniaCommandIcon Grid.Column="1" Margin="5" Height="32" Width="32"
-                                 HorizontalAlignment="Center" VerticalAlignment="Center"
-                                 IconName="x-right-icon" Foreground="{DynamicResource ThemeText}" />
-      <Image x:Name="previewCamCanvasRotated" Grid.Column="2" Margin="5" Height="200" Width="200"
-             IsHitTestVisible="False" VerticalAlignment="Center" HorizontalAlignment="Center" />
-    </Grid>
-    <Button Name="btnYes" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"
-            Margin="5" MinWidth="70" MinHeight="24" Padding="6,2" HorizontalContentAlignment="Center"
-            Content="{DynamicResource Ok}" IsDefault="True" Click="btnYes_Click" />
-  </Grid>
 </Window>

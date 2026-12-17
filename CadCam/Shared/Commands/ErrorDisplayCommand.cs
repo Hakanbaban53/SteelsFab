@@ -139,7 +139,7 @@ public class ErrorDisplayCommand : BaseCommand
 		{
 			public Class1984 class1984_0;
 
-			public ErrorToolV7 errorToolV7_0;
+			public ContourErrorTool errorToolV7_0;
 
 			public bool method_0(IDrawObject idrawObject_0)
 			{
@@ -166,7 +166,7 @@ public class ErrorDisplayCommand : BaseCommand
 			return !list_0.Any((IDrawObject idrawObject_0) => smethod_1(idrawObject_0.Id, errorTool_0.ErrorParam.ShapeIds[0]));
 		}
 
-		public bool method_2(ErrorToolV7 errorToolV7_0)
+		public bool method_2(ContourErrorTool errorToolV7_0)
 		{
 			return !list_0.Any((IDrawObject idrawObject_0) => smethod_1(idrawObject_0.Id, errorToolV7_0.ErrorParameter.ErrorDrawingObjects[0].Id));
 		}
@@ -1402,7 +1402,7 @@ public class ErrorDisplayCommand : BaseCommand
 	{
 		try
 		{
-			List<ErrorToolV7> list = icanvas_0.DataModel.BackgroundLayer.Objects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.ErrorTool).OfType<ErrorToolV7>().ToList();
+			List<ContourErrorTool> list = icanvas_0.DataModel.BackgroundLayer.Objects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.ErrorTool).OfType<ContourErrorTool>().ToList();
 			List<ErrorTool> list_ = icanvas_0.DataModel.BackgroundLayer.Objects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.ErrorTool).OfType<ErrorTool>().ToList();
 			List<ErrorTool> list2 = list_.Where((ErrorTool errorTool) => errorTool.ErrorType == ErrorToolType.Overlapping).ToList();
 			List<IDrawObject> list3 = (from idrawObject_0 in icanvas_0.DataModel.GetSelectedObjects(CommonEnums.eShape.Dimension, CommonEnums.eShape.Image).ToList().GetFilterCloseShapeIDrawObjects()
@@ -1419,7 +1419,7 @@ public class ErrorDisplayCommand : BaseCommand
 				list_2.Add(drawObject3);
 			});
 			list_.RemoveAll((ErrorTool errorTool) => !list_2.Any((IDrawObject idrawObject_0) => smethod_1(idrawObject_0.Id, errorTool.ErrorParam.ShapeIds[0])));
-			list.RemoveAll((ErrorToolV7 errorToolV7_0) => !list_2.Any((IDrawObject idrawObject_0) => smethod_1(idrawObject_0.Id, errorToolV7_0.ErrorParameter.ErrorDrawingObjects[0].Id)));
+			list.RemoveAll((ContourErrorTool errorToolV7_0) => !list_2.Any((IDrawObject idrawObject_0) => smethod_1(idrawObject_0.Id, errorToolV7_0.ErrorParameter.ErrorDrawingObjects[0].Id)));
 			list_2 = list_2.FilterCloseShapeIDrawObjects();
 			float float_0 = Convert.ToSingle(0.1 * CommonConstants.MMScan);
 			List<List<IDrawObject>> list4 = smethod_14(list_2, float_0);

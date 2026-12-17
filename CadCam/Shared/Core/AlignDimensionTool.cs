@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam;
 
 [Serializable]
 [ProtoContract(SkipConstructor = true)]
-public class AlignDimensionTool : DimensionToolV7
+public class AlignDimensionTool : CompositeDimensionTool
 {
 	public AlignDimensionParameter AlignDimensionParameter => (AlignDimensionParameter)ShapeParam;
 
@@ -22,7 +22,7 @@ public class AlignDimensionTool : DimensionToolV7
 		SetDimensionType(CommonEnums.DimensionType.Align);
 	}
 
-	public static DimensionToolV7 GetDimesion(AlignDimensionParameter alignDimensionParameter_0)
+	public static CompositeDimensionTool GetDimesion(AlignDimensionParameter alignDimensionParameter_0)
 	{
 		return new AlignDimensionTool(alignDimensionParameter_0);
 	}

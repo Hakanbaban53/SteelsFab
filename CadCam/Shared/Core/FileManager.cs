@@ -125,8 +125,11 @@ public class FileManager
 			case CommonEnums.FileExtension.PRN:
 				dictionary.Add(item, "PRN (*.prn)");
 				break;
+			case CommonEnums.FileExtension.XyGCode:
+				dictionary.Add(item, Localization.LocalizedText.Get("Program.XyPreview"));
+				break;
 			case CommonEnums.FileExtension.GCODE:
-				dictionary.Add(item, string.Format("CAM Files {0} (*{0})", ".CAM"));
+				dictionary.Add(item, Localization.LocalizedText.Get("Program.AjanCam"));
 				break;
 			case CommonEnums.FileExtension.EXCEL:
 				dictionary.Add(item, string.Format("Excel Files {0} (*{0})", ".XLSX"));
@@ -144,7 +147,7 @@ public class FileManager
 				dictionary.Add(item, string.Format("Pipe Files {0} (*{0})", ".PIPE"));
 				break;
 			case CommonEnums.FileExtension.NC:
-				dictionary.Add(item, string.Format("NC Files {0} (*{0})", ".NC"));
+				dictionary.Add(item, Localization.LocalizedText.Get("Program.AjanNc"));
 				break;
 			case CommonEnums.FileExtension.LXD:
 				dictionary.Add(item, string.Format("LXD Files {0} (*{0})", ".LXD"));
@@ -173,7 +176,8 @@ public class FileManager
 			CommonEnums.FileExtension.PDF => ".PDF", 
 			CommonEnums.FileExtension.XPS => ".xps",
 			CommonEnums.FileExtension.PRN => ".prn",
-			CommonEnums.FileExtension.GCODE => ".CAM", 
+			CommonEnums.FileExtension.GCODE => ".CAM",
+			CommonEnums.FileExtension.XyGCode => CommonConstants.FileExtension.XyGCode,
 			CommonEnums.FileExtension.EXCEL => ".XLSX", 
 			CommonEnums.FileExtension.CCA => ".NEST", 
 			CommonEnums.FileExtension.CAM => ".CCM", 

@@ -8,6 +8,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.DrawingGeometry;
+using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam.Command;
 
@@ -319,16 +320,8 @@ public class OpenFileCommand : BaseCommand
 		}
 	}
 
-	private CommonEnums.FileExtension[] method_0()
-	{
-		return new CommonEnums.FileExtension[4]
-		{
-			CommonEnums.FileExtension.DXF,
-			CommonEnums.FileExtension.ESSI,
-			CommonEnums.FileExtension.IMAGE,
-			CommonEnums.FileExtension.NC
-		};
-	}
+	private static CommonEnums.FileExtension[] method_0() =>
+		[CommonEnums.FileExtension.DXF, CommonEnums.FileExtension.IMAGE, .. GCodeProgram.FileTypes];
 
 	private void method_1()
 	{
@@ -347,9 +340,16 @@ public class OpenFileCommand : BaseCommand
 		}
 		else
 		{
-			using (new OverrideCursor(CurrentCanvas))
+			try
 			{
+				using var cursor = new OverrideCursor(CurrentCanvas);
 				list_0 = StaticCanvas.OpenFile(file);
+			}
+			catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
+			{
+				ImportFiles.Clear();
+				DialogHelper.ShowMessage(GetParentWindow(), error.Message, LocalizedText.Get("Simulation.CannotOpenJob"));
+				return;
 			}
 			if (list_0.IsNullOrEmpty())
 			{
@@ -358,8 +358,7 @@ public class OpenFileCommand : BaseCommand
 			}
 			BoundingRectangle = RectangleHelper.GetBoundingRectangle(list_0);
 		}
-		MostRecentlyUsedList.AddToRecentCategory(file);
-		CurrentCanvas.FileName = file;
+
 	}
 
 	private void method_2()
@@ -410,12 +409,14 @@ public class OpenFileCommand : BaseCommand
 				{
 					CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.DimensionLayer, list3);
 				}
-				foreach (DimensionToolV7 item in list3)
+				foreach (CompositeDimensionTool item in list3)
 				{
 					item.UpdateDimensionPropertiesForOpenedDXF(list2);
 				}
 			}
 		}
+		MostRecentlyUsedList.AddToRecentCategory(text);
+		CurrentCanvas.IsDirty = true;
 		if (CurrentCanvas.SelectionRectangle != null)
 		{
 			CurrentCanvas.SelectionRectangle.Reset();

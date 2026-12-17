@@ -681,18 +681,27 @@ public class CAxisHelper
 		}
 	}
 
-	public static void ShowInvalidCAxisWarningMessage(CommonCanvas wpfcommonCanvas_0)
+	public static void ShowInvalidCAxisWarningMessage(CommonCanvas canvas)
 	{
-		if (bool_1)
+		if (!bool_1)
+			return;
+
+		bool_1 = false;
+		var shape = camshapeTool_0;
+		camshapeTool_0 = null;
+		bool fillShape = canvas.ConfigurationSettings.IsFillPartsWithColor;
+		if (canvas.PresentInvalidCAxisWarning is { } present)
 		{
-			bool_1 = false;
-			using (new OverrideCursor(wpfcommonCanvas_0, Avalonia.Input.StandardCursorType.Arrow))
-			{
-				var dialog = new FrmInvalidCAxisMessageBox(wpfcommonCanvas_0.ConfigurationSettings.IsFillPartsWithColor, camshapeTool_0);
-				DialogHelper.ShowAvaloniaDialog(wpfcommonCanvas_0.GetOwnerWindow(), dialog);
-			}
-			camshapeTool_0 = null;
+			void DisplayWarning() => _ = present(new InvalidCAxisWarning(fillShape, shape));
+			if (canvas.Dispatcher.CheckAccess())
+				DisplayWarning();
+			else
+				canvas.Dispatcher.Post(DisplayWarning);
+			return;
 		}
+
+		using var cursor = new OverrideCursor(canvas, Avalonia.Input.StandardCursorType.Arrow);
+		DialogHelper.ShowAvaloniaDialog(canvas.GetOwnerWindow(), new FrmInvalidCAxisMessageBox(fillShape, shape));
 	}
 
 	public static void ReCalculateCAxis(BevelLeadPoint bevelLeadPoint_0)

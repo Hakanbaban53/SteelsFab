@@ -27,7 +27,7 @@ public class UndoRedoRotateDimensionSingle : IUndoRedoBase
 	public bool DoUndo(ICanvas canvas)
 	{
 		double degree = (360.0 - _degree) % 360.0;
-		DimensionToolV7 dimensionToolV = method_0(canvas);
+		CompositeDimensionTool dimensionToolV = method_0(canvas);
 		if (dimensionToolV == null)
 		{
 			return false;
@@ -38,7 +38,7 @@ public class UndoRedoRotateDimensionSingle : IUndoRedoBase
 
 	public bool DoRedo(ICanvas canvas)
 	{
-		DimensionToolV7 dimensionToolV = method_0(canvas);
+		CompositeDimensionTool dimensionToolV = method_0(canvas);
 		if (dimensionToolV == null)
 		{
 			return false;
@@ -47,9 +47,9 @@ public class UndoRedoRotateDimensionSingle : IUndoRedoBase
 		return true;
 	}
 
-	private DimensionToolV7 method_0(ICanvas icanvas_0)
+	private CompositeDimensionTool method_0(ICanvas icanvas_0)
 	{
-		return icanvas_0.DataModel.DimensionLayer.Objects.OfType<DimensionToolV7>().FirstOrDefault((DimensionToolV7 dimensionToolV7_0) => _shapeId.Contains(dimensionToolV7_0.Id));
+		return icanvas_0.DataModel.DimensionLayer.Objects.OfType<CompositeDimensionTool>().FirstOrDefault((CompositeDimensionTool dimensionToolV7_0) => _shapeId.Contains(dimensionToolV7_0.Id));
 	}
 
 }

@@ -12,15 +12,15 @@ public abstract class DimensionBaseCommand : BaseCommand
 {
 	protected DrawingProperties propertyDialog;
 
-	protected DimensionToolV7 newDimensionTool;
+	protected CompositeDimensionTool newDimensionTool;
 
 	[CompilerGenerated]
-	private DimensionToolV7 dimensionToolV7_0;
+	private CompositeDimensionTool dimensionToolV7_0;
 
 	[CompilerGenerated]
 	private bool bool_3;
 
-	public DimensionToolV7 ExistingObject
+	public CompositeDimensionTool ExistingObject
 	{
 		[CompilerGenerated]
 		get
@@ -252,7 +252,7 @@ public abstract class DimensionBaseCommand : BaseCommand
 		return true;
 	}
 
-	protected void SetUpdatedParameter(DimensionToolV7 dimensionToolV7_1)
+	protected void SetUpdatedParameter(CompositeDimensionTool dimensionToolV7_1)
 	{
 		LocalDimensionInputParameter.UpdatedDimensionParameter = dimensionToolV7_1.ShapeParam;
 	}

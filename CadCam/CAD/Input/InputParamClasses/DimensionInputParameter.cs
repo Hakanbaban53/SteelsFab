@@ -4,7 +4,7 @@ using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 
-public class DimensionInputParameter : BaseInputParameterV2
+public class DimensionInputParameter : ShapeEditInputParameters
 {
 	private double _Xs;
 
@@ -152,7 +152,7 @@ public class DimensionInputParameter : BaseInputParameterV2
 		FillPropertyPointsDetails(diameterParam);
 	}
 
-	private void FillPropertyPointsDetails(DimensionParameterV7 dimenstionParameter)
+	private void FillPropertyPointsDetails(CompositeDimensionParameter dimenstionParameter)
 	{
 		switch (DimensionType)
 		{
@@ -229,7 +229,7 @@ public class DimensionInputParameter : BaseInputParameterV2
 			{
 				continue;
 			}
-			_ = (DimensionParameterV7)idrawObject.ShapeParam;
+			_ = (CompositeDimensionParameter)idrawObject.ShapeParam;
 			if (UpdatedDimensionParameter == null)
 			{
 				break;
@@ -239,18 +239,18 @@ public class DimensionInputParameter : BaseInputParameterV2
 			case CommonEnums.DimensionType.Horizontal:
 			case CommonEnums.DimensionType.Vertical:
 			{
-				if (DimensionType == (idrawObject as DimensionToolV7).DimensionType)
+				if (DimensionType == (idrawObject as CompositeDimensionTool).DimensionType)
 				{
 					ICanvasLayer layer4 = idrawObject.ShapeParam.Layer;
 					idrawObject.ShapeParam = UpdatedDimensionParameter;
 					idrawObject.ShapeParam.Layer = layer4;
 					break;
 				}
-				DimensionToolV7 dimensionToolV = null;
+				CompositeDimensionTool dimensionToolV = null;
 				_ = idrawObject.Id;
 				_ = idrawObject.ShapeParam.Layer;
 				CadCanvas wPFCadCanvas = iCurrentCanvas as CadCanvas;
-				if (wPFCadCanvas.NewDrawingObject is DimensionToolV7 drawobject)
+				if (wPFCadCanvas.NewDrawingObject is CompositeDimensionTool drawobject)
 				{
 					IDrawObject drawObject = wPFCadCanvas.DataModel.DimensionLayer.Objects.FirstOrDefault((IDrawObject d) => d.Id == idrawObject.Id);
 					if (drawObject != null)

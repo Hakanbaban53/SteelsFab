@@ -4,7 +4,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam;
 
-public class OverlapErrorParameter : ErrorParameterV7
+public class OverlapErrorParameter : ContourErrorParameter
 {
 	public bool IsFullOverlap { get; set; }
 

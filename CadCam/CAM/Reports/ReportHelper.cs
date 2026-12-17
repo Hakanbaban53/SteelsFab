@@ -1763,7 +1763,7 @@ public class ReportHelper
 	{
 		Configuration configuration = Configuration.GetConfiguration();
 		CloseShapeTool closeShapeTool_ = smethod_28(leadPoint_0.OriginalDrawObject as CloseShapeTool, camshapeTool_0);
-		GenerateEssiCommandV7 generateEssiCommandV = new GenerateEssiCommandV7();
+		ExportEssiCommand generateEssiCommandV = new ExportEssiCommand();
 		if (leadPoint_0 is BevelCloseShapeLeadPoint)
 		{
 			BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = leadPoint_0 as BevelCloseShapeLeadPoint;
@@ -2069,7 +2069,7 @@ public class ReportHelper
 		int_0 = 0;
 		int num2 = 0;
 		TimeSpan result = TimeSpan.Zero;
-		GenerateEssiCommandV7 generateEssiCommandV = new GenerateEssiCommandV7();
+		ExportEssiCommand generateEssiCommandV = new ExportEssiCommand();
 		List<LeadPoint> list = (from leadPoint_0 in toolPath_0.Skip(1)
 			where leadPoint_0.GetType() != typeof(MarkingShapeLeadPoint)
 			select leadPoint_0).ToList();

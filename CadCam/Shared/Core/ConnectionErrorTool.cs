@@ -1,6 +1,6 @@
 namespace SteelsCAM.CadCam;
 
-public class ConnectionErrorTool : ErrorToolV7
+public class ConnectionErrorTool : ContourErrorTool
 {
 	public ConnectionErrorParameter ConnectionErrorParameter => (ConnectionErrorParameter)ShapeParam;
 

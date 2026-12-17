@@ -105,7 +105,7 @@ public partial class UcTextToolsInputShapeDialog : UcPropertyGridControlBase
 	{
 	}
 
-	public UcTextToolsInputShapeDialog(BaseInputParameterV2 baseInputParameterV2_0)
+	public UcTextToolsInputShapeDialog(ShapeEditInputParameters baseInputParameterV2_0)
 	{
 		InitializeComponent();
 		DialogHelper.ApplyLocalizedResources(this, "uctexttoolsinputdialog");

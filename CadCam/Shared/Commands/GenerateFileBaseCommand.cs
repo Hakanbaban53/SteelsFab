@@ -119,7 +119,6 @@ public abstract class GenerateFileBaseCommand : BaseCommand
 		else
 		{
 			empty = func_0(wpfcamCanvas_0, method_1(string_4), sheetInfo_0);
-			empty = Path.ChangeExtension(empty, Path.GetExtension(empty).ToLower());
 			if (string.IsNullOrEmpty(empty))
 			{
 				return string.Empty;
@@ -184,6 +183,8 @@ public abstract class GenerateFileBaseCommand : BaseCommand
 		{
 		case "dxf":
 			return CommonEnums.FileExtension.DXF;
+		case "gcode":
+			return CommonEnums.FileExtension.XyGCode;
 		case "cam":
 			return CommonEnums.FileExtension.GCODE;
 		case "essi":

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 
-public class PointInputParameter : BaseInputParameterV2
+public class PointInputParameter : ShapeEditInputParameters
 {
 	private double _X;
 

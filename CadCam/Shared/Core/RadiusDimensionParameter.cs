@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam;
 
 [Serializable]
 [ProtoContract(SkipConstructor = true)]
-public sealed class RadiusDimensionParameter : DimensionParameterV7
+public sealed class RadiusDimensionParameter : CompositeDimensionParameter
 {
 	[ProtoMember(1, AsReference = true)]
 	private IDrawObject _TargetChildObject;

@@ -45,7 +45,6 @@ public partial class AddPart : UserControl
 	private bool viewDisposed;
 	private bool finishRequested;
 	private TaskCompletionSource operation;
-	private string correctedFile;
 
 	internal event Action Finished;
 	internal string Title => (string)Resources["AddCAMShapes"];
@@ -191,10 +190,24 @@ public partial class AddPart : UserControl
 		}
 	}
 
-	public void AddCorrectedDxfFile(string path)
+	internal void ContinueAfterCorrection()
 	{
 		IsEditShape = false;
-		correctedFile = path;
+		correctedFiles = [];
+	}
+
+	internal bool PrepareCorrection(string name, List<IDrawObject> geometry)
+	{
+		bool closed = FormClosed;
+		FormClosed = false;
+		try
+		{
+			return PrepareTransferredGeometry(name, geometry);
+		}
+		finally
+		{
+			FormClosed = closed;
+		}
 	}
 
 	internal async Task ShowInWindow(Window owner)
@@ -234,7 +247,10 @@ public partial class AddPart : UserControl
 		if (keepResults)
 			method_62();
 		else
+		{
+			DeleteUncommittedTransferFiles();
 			DisposeOnUIThread();
+		}
 	}
 
 	internal void UseTouchLayout()
@@ -421,12 +437,12 @@ public partial class AddPart : UserControl
 			{
 				wPFExplorerTree1.SetSelectionMode(SelectionMode.Multiple);
 			}
-			if (correctedFile is { } path)
+			if (correctedFiles is { } files)
 			{
-				correctedFile = null;
-				await AddFiles([path]);
+				correctedFiles = null;
+				await AddFiles(files);
 			}
-			else
+			else if (transferredFiles.Count == 0)
 				await LoadPreviousParts();
 			if (ApplicationInfo.IsPipeCAM() && IsAddPart)
 			{
@@ -906,7 +922,7 @@ public partial class AddPart : UserControl
 	{
 		list_3 = new List<IDrawObject>();
 		list_2.FilterShapes(out var list, out var list_4, out var list_5);
-		CloseShapeHelperV7 closeShapeHelperV = new CloseShapeHelperV7();
+		ContourChainBuilder closeShapeHelperV = new ContourChainBuilder();
 		List<CloseShapeTool> closeShapes = closeShapeHelperV.GetCloseShapes(CurrentConfiguration.ToleranceValue, bool_0: false, bool_1: false, list);
 		if (closeShapes.IsNullOrEmpty())
 		{
@@ -1082,6 +1098,80 @@ public partial class AddPart : UserControl
 		}
 		return camshapeTool_0;
 	}
+
+	internal void DeleteUncommittedTransferFiles()
+	{
+		foreach (string path in transferredFiles)
+			Directory.Delete(Path.GetDirectoryName(path), recursive: true);
+		transferredFiles.Clear();
+	}
+
+	internal void QueuePartFiles(List<string> paths) => correctedFiles = paths;
+
+	internal bool PrepareTransferredGeometry(string name, List<IDrawObject> geometry)
+	{
+		var options = new CAMShapeToolOptions();
+		var single = method_57(null, geometry, out var processed, bool_9: true, options);
+		if (processed.IsNullOrEmpty() || single == null || options.IsSelfIntersectionFound)
+			return false;
+
+		var parts = method_22(processed, out _);
+		if (parts.Count == 0 || parts.Any(part => part.CAMShapeParam.ClosedShapeOuterLayer == null ||
+			part.BoundingBox.Width < CommonConstants.MMScan || part.BoundingBox.Height < CommonConstants.MMScan ||
+			!method_41(part)))
+			return false;
+
+		double inputLength = processed.Sum(Utils.CalculatePerimeter);
+		double partLength = parts.Sum(part => part.GetDrawingObjects().Sum(Utils.CalculatePerimeter));
+		if (!double.IsFinite(inputLength) || Math.Abs(inputLength - partLength) > CurrentConfiguration.ToleranceValue)
+			return false;
+
+		List<(CAMShapeTool Shape, CAMShapeTool Offset)> prepared = [];
+		foreach (var part in parts)
+		{
+			var offset = new ShapeHelperExtended().OffsetCamShape(method_39(), (CAMShapeTool)part.Clone());
+			if (offset == null)
+				return false;
+			prepared.Add((part, offset));
+		}
+
+		// The parts list and last-job history use the native part store as their source.
+		// NEST also serializes the nominal and offset geometry in its parts collection.
+		string safeName = string.Concat(name.Select(character =>
+			Path.GetInvalidFileNameChars().Contains(character) || character is '/' or '\\' ? '_' : character));
+		List<string> paths = [];
+		try
+		{
+			for (int i = 0; i < prepared.Count; i++)
+			{
+				var (part, offset) = prepared[i];
+				string title = prepared.Count == 1 ? safeName : $"{safeName}-{i + 1}";
+				string directory = Path.Combine(ApplicationPaths.ProfileRoot, "ImportedParts", Guid.NewGuid().ToString("N"));
+				Directory.CreateDirectory(directory);
+				string path = Path.Combine(directory, title + ".CCA");
+				paths.Add(path);
+				part.Data = offset.Data = path;
+				part.ShapeName = offset.ShapeName = title;
+				if (!new CCAImportExport().Save(part.GetDrawingObjects(), path))
+					throw new IOException(path);
+			}
+			foreach (var (part, offset) in prepared)
+				method_38(part, offset, 1, null);
+			transferredFiles.AddRange(paths);
+			return true;
+		}
+		catch
+		{
+			foreach (string path in paths)
+				Directory.Delete(Path.GetDirectoryName(path), recursive: true);
+			throw;
+		}
+	}
+
+	internal bool HasTransferredParts => transferredFiles.Count > 0;
+
+	private readonly List<string> transferredFiles = [];
+	private List<string> correctedFiles;
 
 	private Task AddFiles(List<string> paths) => paths.IsNullOrEmpty() ? Task.CompletedTask : RunOperation(() => ImportFiles(paths));
 

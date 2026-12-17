@@ -157,7 +157,7 @@ public class DeleteCommand : BaseCommand
 		for (int num2 = 0; num2 < list.Count; num2++)
 		{
 			IDrawObject drawObject = list[num2];
-			if (drawObject is DimensionToolV7)
+			if (drawObject is CompositeDimensionTool)
 			{
 				CurrentCanvas.DataModel.DeleteObject(CurrentCanvas.DataModel.DimensionLayer, drawObject);
 				list.RemoveAt(num2);
@@ -186,7 +186,7 @@ public class DeleteCommand : BaseCommand
 	{
 		CamCanvas camCanvas = CurrentCanvas as CamCanvas;
 		List<CAMShapeTool> list = CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().ToList();
-		List<DimensionToolV7> list2 = CurrentCanvas.DataModel.SelectedObjects.OfType<DimensionToolV7>().ToList();
+		List<CompositeDimensionTool> list2 = CurrentCanvas.DataModel.SelectedObjects.OfType<CompositeDimensionTool>().ToList();
 		CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 		list.ForEach((CAMShapeTool camshapeTool_0) =>
 		{
@@ -216,7 +216,7 @@ public class DeleteCommand : BaseCommand
 		CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 	}
 
-	private void method_4(List<DimensionToolV7> list_0)
+	private void method_4(List<CompositeDimensionTool> list_0)
 	{
 		if (!list_0.IsNullOrEmpty())
 		{
@@ -248,12 +248,12 @@ public class DeleteCommand : BaseCommand
 		{
 			return;
 		}
-		List<ErrorToolV7> list = CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ErrorToolV7>().ToList();
+		List<ContourErrorTool> list = CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ContourErrorTool>().ToList();
 		if (list.IsNullOrEmpty())
 		{
 			return;
 		}
-		List<ErrorToolV7> list2 = list.Where((ErrorToolV7 errorToolV7_0) => (errorToolV7_0.ShapeParam as ErrorParameterV7).ErrorDrawingObjects.Exists((IDrawObject drawObject) => drawObject == idrawObject_0 || drawObject.ShapeParam.OriginalDrawing == idrawObject_0)).ToList();
+		List<ContourErrorTool> list2 = list.Where((ContourErrorTool errorToolV7_0) => (errorToolV7_0.ShapeParam as ContourErrorParameter).ErrorDrawingObjects.Exists((IDrawObject drawObject) => drawObject == idrawObject_0 || drawObject.ShapeParam.OriginalDrawing == idrawObject_0)).ToList();
 		if (!list2.IsNullOrEmpty())
 		{
 			CurrentCanvas.DataModel.DeleteObjects(CurrentCanvas.DataModel.BackgroundLayer, list2);
@@ -269,7 +269,7 @@ public class DeleteCommand : BaseCommand
 			{
 				CurrentCanvas.DataModel.DeleteObjects(CurrentCanvas.DataModel.BackgroundLayer, list);
 			}
-			List<ErrorToolV7> list2 = CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ErrorToolV7>().ToList();
+			List<ContourErrorTool> list2 = CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ContourErrorTool>().ToList();
 			if (!list2.IsNullOrEmpty())
 			{
 				CurrentCanvas.DataModel.DeleteObjects(CurrentCanvas.DataModel.BackgroundLayer, list2);

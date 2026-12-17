@@ -10,7 +10,7 @@ using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam;
 
-public class TextToolInputDataParameter : BaseInputParameterV2
+public class TextToolInputDataParameter : ShapeEditInputParameters
 {
 	public const string VARIES = "*VARIES*";
 

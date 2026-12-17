@@ -87,6 +87,7 @@ public sealed partial class MainWindowTopTools : UserControl
         TopToolsScroll.MaxHeight = Math.Max(80, Math.Min(310, height - 120));
         double menuWidth = Math.Max(1, width - 20);
         const double cutDetailsMenuWidth = 320;
+        BevelCommands.MaxWidth = Math.Max(1, Math.Min(menuWidth, cutDetailsMenuWidth) - 16);
         foreach (var menu in menus)
         {
             var flyout = (Flyout)menu.Flyout;

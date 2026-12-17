@@ -27,14 +27,14 @@ public class DrawingInputControlHelper
 		return GetPropertyCommandInputControl(drawingObjectType, drawingObjectParameter);
 	}
 
-	public static UcDrawingPropertyInputControlBase GetPropertyInputControlV2(CommonEnums.eShape drawingObjectType, BaseInputParameterV2 drawingObjectParameter)
+	public static UcDrawingPropertyInputControlBase GetPropertyInputControlV2(CommonEnums.eShape drawingObjectType, ShapeEditInputParameters drawingObjectParameter)
 	{
 		return GetPropertyCommandInputControlV2(drawingObjectType, drawingObjectParameter);
 	}
 
 	public static bool CanShowDrawingInputControl(ICommand icommand_0)
 	{
-		if (!(icommand_0 is DrawCommand) && !(icommand_0 is EditNodeCommandV7) && !(icommand_0 is MoveCommand) && !(icommand_0 is RotateCadCommand))
+		if (!(icommand_0 is DrawCommand) && !(icommand_0 is EditDrawingNodesCommand) && !(icommand_0 is MoveCommand) && !(icommand_0 is RotateCadCommand))
 		{
 			return false;
 		}
@@ -131,7 +131,7 @@ public class DrawingInputControlHelper
 		}
 	}
 
-	private static UcDrawingPropertyInputControlBase GetPropertyCommandInputControlV2(CommonEnums.eShape drawingObjectType, BaseInputParameterV2 drawingObjectParameter)
+	private static UcDrawingPropertyInputControlBase GetPropertyCommandInputControlV2(CommonEnums.eShape drawingObjectType, ShapeEditInputParameters drawingObjectParameter)
 	{
 		switch (drawingObjectType)
 		{

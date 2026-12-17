@@ -10,7 +10,6 @@ using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Data;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
@@ -223,7 +222,7 @@ public class PartialBevelEdgeCommand : BaseCommand
 		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 	}
 
-	public override void Execute()
+	public override async void Execute()
 	{
 		mIsCanceled = true;
 		if (!CanExecute())
@@ -288,7 +287,7 @@ public class PartialBevelEdgeCommand : BaseCommand
 			Dictionary<IPartInfo, int> partInfosFromCamShapes = PartPanelHelper.GetPartInfosFromCamShapes(list2, wPFCamCanvas);
 			if (partInfosFromCamShapes != null && partInfosFromCamShapes.Count > 0 && partInfosFromCamShapes.Any((KeyValuePair<IPartInfo, int> keyValuePair_0) => keyValuePair_0.Key is ConnectedPartInfo))
 			{
-				DialogHelper.ShowMessage(CurrentCanvas.GetOwnerWindow(), CommonFunction.GetUIMessage("BEVEL_CAN_NOT_PERFORM_ON_CONNECTED_PARTS"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+				await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("BEVEL_CAN_NOT_PERFORM_ON_CONNECTED_PARTS"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Information);
 				method_1(wPFCamCanvas, isBevelEdgeSelectionModeOn);
 				return;
 			}
@@ -329,30 +328,30 @@ public class PartialBevelEdgeCommand : BaseCommand
 				BevelOffset.CurrentCanvas = CurrentCanvas;
 			}
 			BevelOffset.FetchMaterialThicknessDetails();
-			FrmBevelInputDialogWithPriview frmBevelInputDialogWithPriview = new FrmBevelInputDialogWithPriview(CurrentCanvas, bevelOffsetInput_, cAMShapeTool, text.ConvertToDoubleSafe(), list_0, bevelCuttingSequence_);
-			DialogHelper.ShowAvaloniaDialog(CurrentCanvas.GetOwnerWindow(), frmBevelInputDialogWithPriview);
-			if (frmBevelInputDialogWithPriview.IsCancel && !frmBevelInputDialogWithPriview.IsInputTaken)
+			var form = new BevelInputWithPreview(wPFCamCanvas, bevelOffsetInput_, cAMShapeTool, text.ConvertToDoubleSafe(), list_0, bevelCuttingSequence_);
+			await wPFCamCanvas.EditBevel(form);
+			if (form.ApplyOperationMode == CommonEnums.ApplyOperationMode.Cancel)
 			{
 				method_0(wPFCamCanvas);
 				method_1(wPFCamCanvas, bool_5: false);
 				return;
 			}
 			BevelVGroove bevelVGroove = new BevelVGroove();
-			bevelVGroove.TopAngle = frmBevelInputDialogWithPriview.BevelOffsetInput.TopAngle % 360.0;
-			bevelVGroove.TopHeight = frmBevelInputDialogWithPriview.BevelOffsetInput.TopHeight;
-			bevelVGroove.SideHeight = frmBevelInputDialogWithPriview.BevelOffsetInput.SideHeight;
-			bevelVGroove.BottomAngle = frmBevelInputDialogWithPriview.BevelOffsetInput.BottomAngle % 360.0;
-			bevelVGroove.BottomHeight = frmBevelInputDialogWithPriview.BevelOffsetInput.BottomHeight;
-			bevelVGroove.AppliedOn = frmBevelInputDialogWithPriview.BevelOffsetInput.Mode;
+			bevelVGroove.TopAngle = form.BevelOffsetInput.TopAngle % 360.0;
+			bevelVGroove.TopHeight = form.BevelOffsetInput.TopHeight;
+			bevelVGroove.SideHeight = form.BevelOffsetInput.SideHeight;
+			bevelVGroove.BottomAngle = form.BevelOffsetInput.BottomAngle % 360.0;
+			bevelVGroove.BottomHeight = form.BevelOffsetInput.BottomHeight;
+			bevelVGroove.AppliedOn = form.BevelOffsetInput.Mode;
 			BevelVGroove ibevel_ = bevelVGroove;
 			cAMShapeTool.NeedToPreviewBevel = true;
-			int_0 = frmBevelInputDialogWithPriview.BevelOffsetInput.Type;
-			int_1 = frmBevelInputDialogWithPriview.BevelOffsetInput.Mode;
-			double_0 = frmBevelInputDialogWithPriview.BevelOffsetInput.TopAngle % 360.0;
-			double_1 = frmBevelInputDialogWithPriview.BevelOffsetInput.TopHeight;
-			double_2 = frmBevelInputDialogWithPriview.BevelOffsetInput.SideHeight;
-			double_3 = frmBevelInputDialogWithPriview.BevelOffsetInput.BottomAngle % 360.0;
-			double_4 = frmBevelInputDialogWithPriview.BevelOffsetInput.BottomHeight;
+			int_0 = form.BevelOffsetInput.Type;
+			int_1 = form.BevelOffsetInput.Mode;
+			double_0 = form.BevelOffsetInput.TopAngle % 360.0;
+			double_1 = form.BevelOffsetInput.TopHeight;
+			double_2 = form.BevelOffsetInput.SideHeight;
+			double_3 = form.BevelOffsetInput.BottomAngle % 360.0;
+			double_4 = form.BevelOffsetInput.BottomHeight;
 			CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 			switch (int_1)
 			{
@@ -732,7 +731,7 @@ public class PartialBevelEdgeCommand : BaseCommand
 		}
 		if (CurrentCanvas.DataModel.SelectedCount == 0)
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			_ = CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
 			CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 			method_1(wPFCamCanvas, wPFCamCanvas.IsBevelEdgeSelectionModeOn);
 			return false;

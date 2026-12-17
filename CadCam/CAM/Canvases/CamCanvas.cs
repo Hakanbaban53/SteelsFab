@@ -8,6 +8,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
+using Avalonia.Controls;
 using Avalonia.Threading;
 using NetTopologySuite.Geometries.Prepared;
 using SteelsCAM.CadCam.CAMHelper;
@@ -45,9 +46,11 @@ public class CamCanvas : CommonCanvas
 	private DispatcherOperation pendingPartSort;
 	private readonly HashSet<INotifyPropertyChanged> observedParts = new HashSet<INotifyPropertyChanged>();
 	internal Func<PartScopeSelection, Task> PresentPartScope { get; set; }
+	internal Func<DeleteBevelInput, Task> PresentDeleteBevelInput { get; set; }
+	internal Func<BevelInputWithPreview, Task> PresentBevelInput { get; set; }
 
 	internal async Task<CommonEnums.ApplyOperationMode> SelectPartScope(CommonEnums.ApplyOperationMode initialMode,
-		BevelScopePreview.Operation? bevelPreview = null)
+		BevelScopePreview.Operation? bevelPreview = null, Window owner = null)
 	{
 		var form = new PartScopeSelection(initialMode, showLeadPreviews: bevelPreview == null);
 		if (bevelPreview is { } operation)
@@ -55,15 +58,52 @@ public class CamCanvas : CommonCanvas
 
 		if (PresentPartScope != null)
 			await PresentPartScope(form);
-		else if (GetOwnerWindow() is { IsVisible: true } owner)
+		else if ((owner ?? GetOwnerWindow()) is { IsVisible: true } visibleOwner)
 		{
 			var dialog = new FrmPartsSelectionDialog(form);
-			DialogHelper.FitToWorkingArea(owner, dialog);
-			await dialog.ShowDialog(owner);
+			DialogHelper.FitToWorkingArea(visibleOwner, dialog);
+			await dialog.ShowDialog(visibleOwner);
 		}
 		else
 			DialogHelper.ShowAvaloniaDialog(null, new FrmPartsSelectionDialog(form));
 		return form.Result;
+	}
+
+	internal async Task EditBevelRemoval(DeleteBevelInput form)
+	{
+		form.SelectScope = operation => SelectPartScope(CommonEnums.ApplyOperationMode.Cancel, operation,
+			TopLevel.GetTopLevel(form) as Window);
+		if (PresentDeleteBevelInput != null)
+			await PresentDeleteBevelInput(form);
+		else if (GetOwnerWindow() is { IsVisible: true } owner)
+		{
+			var dialog = new FrmDeleteBevelInputDialog(form);
+			DialogHelper.FitToWorkingArea(owner, dialog);
+			await dialog.ShowDialog(owner);
+		}
+		else
+			DialogHelper.ShowAvaloniaDialog(null, new FrmDeleteBevelInputDialog(form));
+	}
+
+	internal async Task EditBevel(BevelInputWithPreview form)
+	{
+		try
+		{
+			if (PresentBevelInput != null)
+				await PresentBevelInput(form);
+			else if (GetOwnerWindow() is { IsVisible: true } owner)
+			{
+				var dialog = new FrmBevelInputDialogWithPriview(form);
+				DialogHelper.FitToWorkingArea(owner, dialog);
+				await dialog.ShowDialog(owner);
+			}
+			else
+				DialogHelper.ShowAvaloniaDialog(null, new FrmBevelInputDialogWithPriview(form));
+		}
+		finally
+		{
+			await form.ReleasePreview();
+		}
 	}
 
 	[CompilerGenerated]

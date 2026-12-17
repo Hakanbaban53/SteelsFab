@@ -25,7 +25,7 @@ public partial class DialogHelper
 	public static T GetDialogInputV2<T>(T gparam_0, bool bool_0 = true, string string_0 = null,
 		Avalonia.Controls.Window owner = null) where T : class
 	{
-		var frmInputDialogV = new FrmInputDialogV2(gparam_0, bool_0, gparam_0 is NewSheetInputParam);
+		var frmInputDialogV = new DrawingInputWindow(gparam_0, bool_0, gparam_0 is NewSheetInputParam);
 		ApplyDialogResources(frmInputDialogV, "frminputdialogv2");
 		if (!string.IsNullOrEmpty(string_0))
 		{

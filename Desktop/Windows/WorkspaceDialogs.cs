@@ -51,13 +51,40 @@ public partial class MainWorkspace
 			form.FocusSelection, width: 510, compact: true);
 	}
 
+	private Task ShowInvalidCAxisWarning(InvalidCAxisWarning form)
+	{
+		form.Classes.Add("touch");
+		return ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
+			form.FocusAction, width: 480, compact: true);
+	}
+
+	private Task ShowDeleteBevelInput(DeleteBevelInput form)
+	{
+		form.Classes.Add("touch");
+		return ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
+			form.FocusType, width: 380, compact: true);
+	}
+
+	private Task ShowBevelInput(BevelInputWithPreview form)
+	{
+		form.Classes.Add("touch");
+		form.PresentMessage = ShowWorkspaceMessage;
+		return ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
+			focus: null, width: 1120, canDismiss: form.TryClose);
+	}
+
 	private async Task<Result> ShowWorkspaceMessage(string text, string title, Buttons buttons, IconKind icon)
 	{
 		var message = new DialogMessage(text, buttons, icon, noIsCancel: true);
-		message.Classes.Add("touch");
-		await ShowWorkspaceDialog(message, title, handler => message.Finished += handler,
-			message.FocusPrimaryAction, width: 450, compact: true);
+		await ShowWorkspaceMessage(message, title);
 		return message.Outcome == Result.None ? message.CloseResult : message.Outcome;
+	}
+
+	private Task ShowWorkspaceMessage(DialogMessage message, string title)
+	{
+		message.Classes.Add("touch");
+		return ShowWorkspaceDialog(message, title, handler => message.Finished += handler,
+			message.FocusPrimaryAction, width: 450, compact: true, canDismiss: () => !message.RequireChoice);
 	}
 
 	private async Task ShowWorkspaceDialog(Control view, string title, Action<Action> subscribeToFinish,

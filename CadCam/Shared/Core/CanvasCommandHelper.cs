@@ -85,11 +85,11 @@ public class CanvasCommandHelper
 
 	private List<IDrawObject> list_0 = new List<IDrawObject>();
 
-	private List<DimensionToolV7> list_1 = new List<DimensionToolV7>();
+	private List<CompositeDimensionTool> list_1 = new List<CompositeDimensionTool>();
 
 	private List<IDrawObject> list_2 = new List<IDrawObject>();
 
-	private List<DimensionToolV7> list_3 = new List<DimensionToolV7>();
+	private List<CompositeDimensionTool> list_3 = new List<CompositeDimensionTool>();
 
 	private List<CAMShapeTool> list_4 = new List<CAMShapeTool>();
 
@@ -157,9 +157,9 @@ public class CanvasCommandHelper
 			list_5 = new List<IDrawObject>();
 		}
 		list_0 = new List<IDrawObject>();
-		list_1 = new List<DimensionToolV7>();
+		list_1 = new List<CompositeDimensionTool>();
 		list_2 = new List<IDrawObject>();
-		list_3 = new List<DimensionToolV7>();
+		list_3 = new List<CompositeDimensionTool>();
 		unitPoint_0 = new UnitPoint(0.0, 0.0);
 		unitPoint_1 = new UnitPoint(0.0, 0.0);
 		unitPoint_2 = UnitPoint.Empty;
@@ -599,8 +599,8 @@ public class CanvasCommandHelper
 			method_0();
 			break;
 		}
-		list_1 = new List<DimensionToolV7>();
-		list_3 = new List<DimensionToolV7>();
+		list_1 = new List<CompositeDimensionTool>();
+		list_3 = new List<CompositeDimensionTool>();
 		if (ManualNesting.CurrentShape != null)
 		{
 			MoveExceptOuter(ManualNesting.CurrentShape, ManualNestingMovingCamShapeData.Offset);
@@ -646,18 +646,18 @@ public class CanvasCommandHelper
 		}
 		list_0 = list;
 		list_2 = list.ToList();
-		List<DimensionToolV7> allDimensionShapes = mCanvas.GetAllDimensionShapes();
+		List<CompositeDimensionTool> allDimensionShapes = mCanvas.GetAllDimensionShapes();
 		if (!allDimensionShapes.IsNullOrEmpty())
 		{
-			Dictionary<DimensionToolV7, object> dictionary = new Dictionary<DimensionToolV7, object>();
+			Dictionary<CompositeDimensionTool, object> dictionary = new Dictionary<CompositeDimensionTool, object>();
 			foreach (IDrawObject item in list_0)
 			{
-				List<DimensionToolV7> list2 = DimensionHelper.FindAssociatedDimensions(item, allDimensionShapes);
+				List<CompositeDimensionTool> list2 = DimensionHelper.FindAssociatedDimensions(item, allDimensionShapes);
 				if (list2.IsNullOrEmpty())
 				{
 					continue;
 				}
-				foreach (DimensionToolV7 item2 in list2)
+				foreach (CompositeDimensionTool item2 in list2)
 				{
 					if (!dictionary.ContainsKey(item2))
 					{
@@ -688,7 +688,7 @@ public class CanvasCommandHelper
 			item.UpdateInRTree();
 			mCanvas.DataModel.AddObjectToSelectedList(item);
 		}
-		foreach (DimensionToolV7 item2 in list_1)
+		foreach (CompositeDimensionTool item2 in list_1)
 		{
 			item2.MoveDimension(offSet);
 			item2.UpdateInRTree();
@@ -698,11 +698,11 @@ public class CanvasCommandHelper
 		mCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoMove(offSet, list_0));
 		if (!list_1.IsNullOrEmpty())
 		{
-			mCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoMoveDimensionV7(offSet, list_1));
+			mCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoMoveCompositeDimension(offSet, list_1));
 		}
 		mCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 		list_0 = new List<IDrawObject>();
-		list_1 = new List<DimensionToolV7>();
+		list_1 = new List<CompositeDimensionTool>();
 		list_2 = new List<IDrawObject>();
 	}
 
@@ -714,18 +714,18 @@ public class CanvasCommandHelper
 			return;
 		}
 		list_2 = list;
-		List<DimensionToolV7> allDimensionShapes = mCanvas.GetAllDimensionShapes();
+		List<CompositeDimensionTool> allDimensionShapes = mCanvas.GetAllDimensionShapes();
 		if (!allDimensionShapes.IsNullOrEmpty())
 		{
-			Dictionary<DimensionToolV7, object> dictionary = new Dictionary<DimensionToolV7, object>();
+			Dictionary<CompositeDimensionTool, object> dictionary = new Dictionary<CompositeDimensionTool, object>();
 			foreach (IDrawObject item in list)
 			{
-				List<DimensionToolV7> list2 = DimensionHelper.FindAssociatedDimensions(item, allDimensionShapes);
+				List<CompositeDimensionTool> list2 = DimensionHelper.FindAssociatedDimensions(item, allDimensionShapes);
 				if (list2.IsNullOrEmpty())
 				{
 					continue;
 				}
-				foreach (DimensionToolV7 item2 in list2)
+				foreach (CompositeDimensionTool item2 in list2)
 				{
 					if (!dictionary.ContainsKey(item2))
 					{
@@ -737,7 +737,7 @@ public class CanvasCommandHelper
 			{
 				list_3.AddRange(dictionary.Keys);
 				dictionary.Clear();
-				dictionary = new Dictionary<DimensionToolV7, object>();
+				dictionary = new Dictionary<CompositeDimensionTool, object>();
 			}
 		}
 		list_2.ForEach((IDrawObject idrawObject_0) =>
@@ -756,7 +756,7 @@ public class CanvasCommandHelper
 		UnitPoint offSet = new UnitPoint(double_, double_2);
 		Dictionary<IDrawObject, IDrawObject> dictionary = new Dictionary<IDrawObject, IDrawObject>();
 		Dictionary<IDrawObject, IDrawObject> dictionary2 = new Dictionary<IDrawObject, IDrawObject>();
-		Dictionary<DimensionToolV7, DimensionToolV7> dictionary3 = new Dictionary<DimensionToolV7, DimensionToolV7>();
+		Dictionary<CompositeDimensionTool, CompositeDimensionTool> dictionary3 = new Dictionary<CompositeDimensionTool, CompositeDimensionTool>();
 		for (int i = 0; i < list_2.Count; i++)
 		{
 			IDrawObject drawObject = list_2[i];
@@ -776,21 +776,21 @@ public class CanvasCommandHelper
 		{
 			foreach (KeyValuePair<IDrawObject, IDrawObject> item in dictionary2)
 			{
-				List<DimensionToolV7> list = DimensionHelper.FindAssociatedDimensions(item.Key, list_3);
+				List<CompositeDimensionTool> list = DimensionHelper.FindAssociatedDimensions(item.Key, list_3);
 				if (list.IsNullOrEmpty())
 				{
 					continue;
 				}
 				IDrawObject value = item.Value;
-				foreach (DimensionToolV7 item2 in list)
+				foreach (CompositeDimensionTool item2 in list)
 				{
-					DimensionToolV7 value2;
+					CompositeDimensionTool value2;
 					if (dictionary3.TryGetValue(item2, out value2))
 					{
 						value2.UpdateOwnerObject(item.Key, value);
 						continue;
 					}
-					value2 = item2.Clone() as DimensionToolV7;
+					value2 = item2.Clone() as CompositeDimensionTool;
 					value2.MoveDimension(offSet);
 					value2.UpdateOwnerObject(item.Key, value);
 					dictionary3.Add(item2, value2);
@@ -798,21 +798,21 @@ public class CanvasCommandHelper
 			}
 			foreach (KeyValuePair<IDrawObject, IDrawObject> item3 in dictionary)
 			{
-				List<DimensionToolV7> list2 = DimensionHelper.FindAssociatedDimensions(item3.Key, list_3);
+				List<CompositeDimensionTool> list2 = DimensionHelper.FindAssociatedDimensions(item3.Key, list_3);
 				if (list2.IsNullOrEmpty())
 				{
 					continue;
 				}
 				IDrawObject value3 = item3.Value;
-				foreach (DimensionToolV7 item4 in list2)
+				foreach (CompositeDimensionTool item4 in list2)
 				{
-					DimensionToolV7 value4;
+					CompositeDimensionTool value4;
 					if (dictionary3.TryGetValue(item4, out value4))
 					{
 						value4.UpdateOwnerObject(item3.Key, value3);
 						continue;
 					}
-					value4 = item4.Clone() as DimensionToolV7;
+					value4 = item4.Clone() as CompositeDimensionTool;
 					value4.MoveDimension(offSet);
 					value4.UpdateOwnerObjects(item3.Key, value3);
 					dictionary3.Add(item4, value4);
@@ -870,8 +870,8 @@ public class CanvasCommandHelper
 			if (eCommandType_0 != CommonEnums.eCommandType.Copy)
 			{
 				list_4.Clear();
-				list_1 = new List<DimensionToolV7>();
-				list_3 = new List<DimensionToolV7>();
+				list_1 = new List<CompositeDimensionTool>();
+				list_3 = new List<CompositeDimensionTool>();
 				foreach (CAMShapeTool item in list_6)
 				{
 					mCanvas.DataModel.DeleteObject(item);
@@ -1001,16 +1001,16 @@ public class CanvasCommandHelper
 			CAMShapeTool cAMShapeTool2 = cAMShapeTool.Clone() as CAMShapeTool;
 			CAMShapeTool cAMShapeTool3 = cAMShapeTool.Clone() as CAMShapeTool;
 			cAMShapeTool3.IsShadowShape = true;
-			List<DimensionToolV7> list = DimensionHelper.FindAssociatedDimensions(mCanvas, cAMShapeTool);
+			List<CompositeDimensionTool> list = DimensionHelper.FindAssociatedDimensions(mCanvas, cAMShapeTool);
 			if (!list.IsNullOrEmpty())
 			{
 				for (int j = 0; j < list.Count; j++)
 				{
-					DimensionToolV7 dimensionToolV = list[j];
+					CompositeDimensionTool dimensionToolV = list[j];
 					int num = list_1.IndexOf(dimensionToolV);
 					if (num < 0)
 					{
-						DimensionToolV7 dimensionToolV2 = dimensionToolV.Clone() as DimensionToolV7;
+						CompositeDimensionTool dimensionToolV2 = dimensionToolV.Clone() as CompositeDimensionTool;
 						dimensionToolV2.UpdateOwnerObject(cAMShapeTool, cAMShapeTool2);
 						list_1.Add(dimensionToolV);
 						list_3.Add(dimensionToolV2);
@@ -1100,12 +1100,12 @@ public class CanvasCommandHelper
 		for (int num2 = 0; num2 < list.Count; num2++)
 		{
 			CAMShapeTool cAMShapeTool = list[num2];
-			List<DimensionToolV7> list2 = DimensionHelper.FindAssociatedDimensions(cAMShapeTool, list_1);
+			List<CompositeDimensionTool> list2 = DimensionHelper.FindAssociatedDimensions(cAMShapeTool, list_1);
 			if (!list2.IsNullOrEmpty())
 			{
 				for (int num3 = 0; num3 < list2.Count; num3++)
 				{
-					DimensionToolV7 dimensionToolV = list2[num3];
+					CompositeDimensionTool dimensionToolV = list2[num3];
 					dimensionToolV.MoveDimension(offSet);
 					wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoMoveDimensionSingle(offSet, dimensionToolV.Id));
 					dimensionToolV.UpdateInRTree();
@@ -1153,7 +1153,7 @@ public class CanvasCommandHelper
 				referencePoint += unitPoint;
 			}
 		}
-		List<DimensionToolV7> list = new List<DimensionToolV7>();
+		List<CompositeDimensionTool> list = new List<CompositeDimensionTool>();
 		mCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 		for (int i = 0; i < list_6.Count; i++)
 		{
@@ -1164,13 +1164,13 @@ public class CanvasCommandHelper
 			CAMShapeTool cAMShapeTool5 = cAMShapeTool3.Clone() as CAMShapeTool;
 			if (eCommandType_0 == CommonEnums.eCommandType.Copy)
 			{
-				List<DimensionToolV7> list2 = DimensionHelper.FindAssociatedDimensions(cAMShapeTool3, list_3);
+				List<CompositeDimensionTool> list2 = DimensionHelper.FindAssociatedDimensions(cAMShapeTool3, list_3);
 				if (!list2.IsNullOrEmpty())
 				{
 					for (int j = 0; j < list2.Count; j++)
 					{
-						DimensionToolV7 dimensionToolV = list2[j];
-						List<DimensionToolV7> list3 = DimensionHelper.FindAssociatedDimensions(cAMShapeTool3, list);
+						CompositeDimensionTool dimensionToolV = list2[j];
+						List<CompositeDimensionTool> list3 = DimensionHelper.FindAssociatedDimensions(cAMShapeTool3, list);
 						if (list3.IsNullOrEmpty())
 						{
 							dimensionToolV.MoveDimension(offSet);
@@ -1178,7 +1178,7 @@ public class CanvasCommandHelper
 							{
 								dimensionToolV.RotateDimension(degree, referencePoint);
 							}
-							DimensionToolV7 dimensionToolV2 = dimensionToolV.Clone() as DimensionToolV7;
+							CompositeDimensionTool dimensionToolV2 = dimensionToolV.Clone() as CompositeDimensionTool;
 							dimensionToolV2.UpdateOwnerObject(cAMShapeTool3, cAMShapeTool5);
 							list.Add(dimensionToolV2);
 						}

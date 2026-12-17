@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading;
+using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
@@ -284,8 +285,11 @@ public partial class ArcTool : IDrawObject
 
 	public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
 	{
-		UnitPoint unitPoint = ArcParam.CenterPoint.Subtract(ArcParam.StartPoint);
-		sr.WriteGcodeLine("G03 X" + Math.Round(ArcParam.EndPoint.X, 1) + " Y" + Math.Round(ArcParam.EndPoint.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1));
+		UnitPoint offset = ArcParam.CenterPoint - ArcParam.StartPoint;
+		string direction = ArcParam.SweepAngle < 0 ? "G02" : "G03";
+		sr.WriteGcodeLine($"{direction} X{ExportGCodeCommand.Number(ArcParam.EndPoint.XWhole)} " +
+			$"Y{ExportGCodeCommand.Number(ArcParam.EndPoint.YWhole)} " +
+			$"I{ExportGCodeCommand.Number(offset.XWhole)} J{ExportGCodeCommand.Number(offset.YWhole)}");
 	}
 
 	public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)

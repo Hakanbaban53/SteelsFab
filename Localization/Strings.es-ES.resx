@@ -4321,7 +4321,7 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
     <value>Detalles</value>
   </data>
   <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
-    <value>MPG / ESSI</value>
+    <value>ESSI / G-code</value>
   </data>
   <data name="Wpf.mainwindow.TopOtherEdit" xml:space="preserve">
     <value>Otras ediciones</value>
@@ -7394,5 +7394,98 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Rendering3D.DrawRate" xml:space="preserve">
     <value>{0:0.#} renderizados 3D/s</value>
+  </data>
+  <data name="Workspace.CopyToCad" xml:space="preserve">
+    <value>Copiar a CAD</value>
+  </data>
+  <data name="Workspace.SendToCam" xml:space="preserve">
+    <value>Enviar a CAM</value>
+  </data>
+  <data name="Workspace.SendDrawingToCam" xml:space="preserve">
+    <value>Enviar dibujo a CAM</value>
+  </data>
+  <data name="Workspace.SendSelectionToCam" xml:space="preserve">
+    <value>Enviar selección a CAM</value>
+  </data>
+  <data name="Workspace.CopyOriginalToCad" xml:space="preserve">
+    <value>Copiar pieza original a CAD</value>
+  </data>
+  <data name="Workspace.InvalidTransfer" xml:space="preserve">
+    <value>Revise los contornos abiertos o no admitidos y los errores de compensación. Corrija la geometría en CAD.</value>
+  </data>
+  <data name="Workspace.ApplyCorrection" xml:space="preserve">
+    <value>Aplicar corrección</value>
+  </data>
+  <data name="Workspace.CancelCorrection" xml:space="preserve">
+    <value>Cancelar corrección</value>
+  </data>
+  <data name="Program.XyPreview" xml:space="preserve">
+    <value>Vista previa XY de G-code (*.gcode)</value>
+  </data>
+  <data name="Program.AjanCam" xml:space="preserve">
+    <value>G-code AJAN (*.CAM)</value>
+  </data>
+  <data name="Program.AjanNc" xml:space="preserve">
+    <value>G-code AJAN (*.NC)</value>
+  </data>
+  <data name="Program.FileTypes" xml:space="preserve">
+    <value>Trabajos ESSI y G-code</value>
+  </data>
+  <data name="Program.UnknownFormat" xml:space="preserve">
+    <value>El archivo está vacío, incompleto o tiene un formato de programa desconocido.</value>
+  </data>
+  <data name="Program.AfterEnd" xml:space="preserve">
+    <value>Comando después del fin del programa.</value>
+  </data>
+  <data name="Program.InvalidWord" xml:space="preserve">
+    <value>Palabra o valor numérico no válido.</value>
+  </data>
+  <data name="Program.Unsupported" xml:space="preserve">
+    <value>Comando no admitido en este formato.</value>
+  </data>
+  <data name="Program.Conflict" xml:space="preserve">
+    <value>Comandos incompatibles en el mismo bloque.</value>
+  </data>
+  <data name="Program.InvalidArc" xml:space="preserve">
+    <value>Centro o radio de arco no válido.</value>
+  </data>
+  <data name="Program.Incomplete" xml:space="preserve">
+    <value>Faltan movimientos de trayectoria o el programa está incompleto.</value>
+  </data>
+  <data name="Program.LineError" xml:space="preserve">
+    <value>Línea {0} [{1}]. {2}</value>
+  </data>
+  <data name="Program.ExportFromCam" xml:space="preserve">
+    <value>Genere una trayectoria CAM para exportar G-code.</value>
+  </data>
+  <data name="Program.DuplicateOutput" xml:space="preserve">
+    <value>Elija un archivo de salida distinto para cada chapa.</value>
+  </data>
+  <data name="Program.ExportResult" xml:space="preserve">
+    <value>Archivos escritos: {0}. Chapas omitidas: {1}.</value>
+  </data>
+  <data name="Program.SheetError" xml:space="preserve">
+    <value>Chapa {0}. {1}</value>
+  </data>
+  <data name="Program.OperationError" xml:space="preserve">
+    <value>La operación {0} no se puede exportar en este formato ({1}).</value>
+  </data>
+  <data name="Program.Disconnected" xml:space="preserve">
+    <value>Trayectoria desconectada</value>
+  </data>
+  <data name="Program.Rapid" xml:space="preserve">
+    <value>Desplazamiento rápido</value>
+  </data>
+  <data name="Program.Feed" xml:space="preserve">
+    <value>Movimiento de avance</value>
+  </data>
+  <data name="Program.SimulateOutput" xml:space="preserve">
+    <value>Simular archivo exportado</value>
+  </data>
+  <data name="Program.SimulatorUnavailable" xml:space="preserve">
+    <value>No se encontró el simulador o el archivo de salida seleccionado.</value>
+  </data>
+  <data name="Program.Export" xml:space="preserve">
+    <value>Exportar G-code…</value>
   </data>
 </root>

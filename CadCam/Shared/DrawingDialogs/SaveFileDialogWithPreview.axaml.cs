@@ -82,6 +82,8 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 		method_5();
 	}
 
+	internal CommonEnums.FileExtension? SelectedFormat => selectedFormat;
+
 	public string GetFilePath()
 	{
 		return mFilePath;
@@ -238,7 +240,8 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 
 	private static bool IsCutOutput(CommonEnums.FileExtension format) =>
 		format is CommonEnums.FileExtension.ESSI_PDF or CommonEnums.FileExtension.ESSI
-			or CommonEnums.FileExtension.NC or CommonEnums.FileExtension.PDF;
+			or CommonEnums.FileExtension.NC or CommonEnums.FileExtension.PDF
+			or CommonEnums.FileExtension.GCODE or CommonEnums.FileExtension.XyGCode;
 
 	private static CommonEnums.FileExtension FileNameGroup(CommonEnums.FileExtension format) =>
 		IsCutOutput(format) ? CommonEnums.FileExtension.ESSI : format == CommonEnums.FileExtension.CCA
@@ -363,13 +366,15 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 	{
 		if (IsExecuteDefaultConfirmSave)
 		{
+			bool pathOnly = SelectPathOnly || selectedFormat is CommonEnums.FileExtension.XyGCode
+				or CommonEnums.FileExtension.GCODE or CommonEnums.FileExtension.NC;
 			if (string.IsNullOrEmpty(mFilePath))
 			{
 				return true;
 			}
 			if (!File.Exists(mFilePath))
 			{
-				if (SelectPathOnly || method_4(mFilePath))
+				if (pathOnly || method_4(mFilePath))
 				{
 					return true;
 				}
@@ -379,7 +384,7 @@ public partial class SaveFileDialogWithPreview : Window, IDisposable
 			string message = $"{fileName} {ResourceText("FileAlreadyExists")}{Environment.NewLine}{ResourceText("DoYouWantToReplaceIt")}";
 			MessageBoxResult dialogResult = DialogHelper.ShowMessage(this, message, ResourceText("ConfirmSave"),
 				MessageBoxButtons.YesNo, MessageBoxIcon.Warning, noIsCancel: true);
-			if (dialogResult == MessageBoxResult.Yes && (SelectPathOnly || method_4(mFilePath)))
+			if (dialogResult == MessageBoxResult.Yes && (pathOnly || method_4(mFilePath)))
 			{
 				return true;
 			}

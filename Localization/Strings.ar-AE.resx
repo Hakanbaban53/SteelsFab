@@ -4306,7 +4306,7 @@ English to Arabic translation
     <value>التفاصيل</value>
   </data>
   <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
-    <value>MPG / ESSI</value>
+    <value>ESSI / G-code</value>
   </data>
   <data name="Wpf.mainwindow.TopOtherEdit" xml:space="preserve">
     <value>تحريرات أخرى</value>
@@ -7406,5 +7406,98 @@ English to Arabic translation
   </data>
   <data name="Rendering3D.DrawRate" xml:space="preserve">
     <value>{0:0.#} عملية رسم ثلاثي الأبعاد/ث</value>
+  </data>
+  <data name="Workspace.CopyToCad" xml:space="preserve">
+    <value>نسخ إلى CAD</value>
+  </data>
+  <data name="Workspace.SendToCam" xml:space="preserve">
+    <value>إرسال إلى CAM</value>
+  </data>
+  <data name="Workspace.SendDrawingToCam" xml:space="preserve">
+    <value>إرسال الرسم إلى CAM</value>
+  </data>
+  <data name="Workspace.SendSelectionToCam" xml:space="preserve">
+    <value>إرسال التحديد إلى CAM</value>
+  </data>
+  <data name="Workspace.CopyOriginalToCad" xml:space="preserve">
+    <value>نسخ القطعة الأصلية إلى CAD</value>
+  </data>
+  <data name="Workspace.InvalidTransfer" xml:space="preserve">
+    <value>تحقق من المسارات المفتوحة أو غير المدعومة وأخطاء الإزاحة. صحح الشكل في CAD وحاول مجددًا.</value>
+  </data>
+  <data name="Workspace.ApplyCorrection" xml:space="preserve">
+    <value>تطبيق التصحيح</value>
+  </data>
+  <data name="Workspace.CancelCorrection" xml:space="preserve">
+    <value>إلغاء التصحيح</value>
+  </data>
+  <data name="Program.XyPreview" xml:space="preserve">
+    <value>معاينة XY لـ G-code ‏(*.gcode)</value>
+  </data>
+  <data name="Program.AjanCam" xml:space="preserve">
+    <value>G-code ‏AJAN ‏(*.CAM)</value>
+  </data>
+  <data name="Program.AjanNc" xml:space="preserve">
+    <value>G-code ‏AJAN ‏(*.NC)</value>
+  </data>
+  <data name="Program.FileTypes" xml:space="preserve">
+    <value>ملفات ESSI وG-code</value>
+  </data>
+  <data name="Program.UnknownFormat" xml:space="preserve">
+    <value>الملف فارغ أو غير مكتمل أو بتنسيق برنامج غير معروف.</value>
+  </data>
+  <data name="Program.AfterEnd" xml:space="preserve">
+    <value>أمر بعد نهاية البرنامج.</value>
+  </data>
+  <data name="Program.InvalidWord" xml:space="preserve">
+    <value>كلمة أو قيمة رقمية غير صالحة.</value>
+  </data>
+  <data name="Program.Unsupported" xml:space="preserve">
+    <value>أمر غير مدعوم في هذا التنسيق.</value>
+  </data>
+  <data name="Program.Conflict" xml:space="preserve">
+    <value>أوامر متعارضة في كتلة واحدة.</value>
+  </data>
+  <data name="Program.InvalidArc" xml:space="preserve">
+    <value>مركز القوس أو نصف قطره غير صالح.</value>
+  </data>
+  <data name="Program.Incomplete" xml:space="preserve">
+    <value>حركات المسار مفقودة أو البرنامج غير مكتمل.</value>
+  </data>
+  <data name="Program.LineError" xml:space="preserve">
+    <value>السطر {0} [{1}]. {2}</value>
+  </data>
+  <data name="Program.ExportFromCam" xml:space="preserve">
+    <value>أنشئ مسار أداة في CAM لتصدير G-code.</value>
+  </data>
+  <data name="Program.DuplicateOutput" xml:space="preserve">
+    <value>اختر ملف إخراج مختلفًا لكل لوح.</value>
+  </data>
+  <data name="Program.ExportResult" xml:space="preserve">
+    <value>الملفات المكتوبة: {0}. الألواح المتخطاة: {1}.</value>
+  </data>
+  <data name="Program.SheetError" xml:space="preserve">
+    <value>اللوح {0}. {1}</value>
+  </data>
+  <data name="Program.OperationError" xml:space="preserve">
+    <value>لا يمكن تصدير العملية {0} بهذا التنسيق ({1}).</value>
+  </data>
+  <data name="Program.Disconnected" xml:space="preserve">
+    <value>مسار غير متصل</value>
+  </data>
+  <data name="Program.Rapid" xml:space="preserve">
+    <value>حركة سريعة</value>
+  </data>
+  <data name="Program.Feed" xml:space="preserve">
+    <value>حركة بالتغذية</value>
+  </data>
+  <data name="Program.SimulateOutput" xml:space="preserve">
+    <value>محاكاة الملف المصدّر</value>
+  </data>
+  <data name="Program.SimulatorUnavailable" xml:space="preserve">
+    <value>تعذر العثور على المحاكي أو ملف الإخراج المحدد.</value>
+  </data>
+  <data name="Program.Export" xml:space="preserve">
+    <value>تصدير G-code…</value>
   </data>
 </root>

@@ -19,12 +19,7 @@ public partial class FrmPartsSelectionDialog : Window
 	{
 	}
 
-	public FrmPartsSelectionDialog(ApplyMode mode) : this(mode, showDefaultPreviews: true)
-	{
-	}
-
-	protected FrmPartsSelectionDialog(ApplyMode mode, bool showDefaultPreviews)
-		: this(new PartScopeSelection(mode, showDefaultPreviews))
+	public FrmPartsSelectionDialog(ApplyMode mode) : this(new PartScopeSelection(mode))
 	{
 	}
 
@@ -40,6 +35,4 @@ public partial class FrmPartsSelectionDialog : Window
 		Opened += (_, _) => form.FocusSelection();
 		Closed += (_, _) => form.Finished -= Close;
 	}
-
-	private protected void SetPreviews(BevelScopePreview.Operation operation) => form.SetBevelPreviews(operation);
 }

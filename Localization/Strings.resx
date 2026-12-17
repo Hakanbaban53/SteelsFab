@@ -5740,7 +5740,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Details</value>
   </data>
   <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
-    <value>MPG / ESSI</value>
+    <value>ESSI / G-code</value>
   </data>
   <data name="Wpf.mainwindow.TopOtherEdit" xml:space="preserve">
     <value>Other edits</value>
@@ -8846,5 +8846,98 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Rendering3D.DrawRate" xml:space="preserve">
     <value>{0:0.#} 3D draws/s</value>
+  </data>
+  <data name="Workspace.CopyToCad" xml:space="preserve">
+    <value>Copy to CAD</value>
+  </data>
+  <data name="Workspace.SendToCam" xml:space="preserve">
+    <value>Send to CAM</value>
+  </data>
+  <data name="Workspace.SendDrawingToCam" xml:space="preserve">
+    <value>Send drawing to CAM</value>
+  </data>
+  <data name="Workspace.SendSelectionToCam" xml:space="preserve">
+    <value>Send selection to CAM</value>
+  </data>
+  <data name="Workspace.CopyOriginalToCad" xml:space="preserve">
+    <value>Copy original part to CAD</value>
+  </data>
+  <data name="Workspace.InvalidTransfer" xml:space="preserve">
+    <value>Check for open or unsupported contours and offset errors. Correct the geometry in CAD and try again.</value>
+  </data>
+  <data name="Workspace.ApplyCorrection" xml:space="preserve">
+    <value>Apply correction</value>
+  </data>
+  <data name="Workspace.CancelCorrection" xml:space="preserve">
+    <value>Cancel correction</value>
+  </data>
+  <data name="Program.XyPreview" xml:space="preserve">
+    <value>G-code XY preview (*.gcode)</value>
+  </data>
+  <data name="Program.AjanCam" xml:space="preserve">
+    <value>AJAN G-code (*.CAM)</value>
+  </data>
+  <data name="Program.AjanNc" xml:space="preserve">
+    <value>AJAN G-code (*.NC)</value>
+  </data>
+  <data name="Program.FileTypes" xml:space="preserve">
+    <value>ESSI and G-code jobs</value>
+  </data>
+  <data name="Program.UnknownFormat" xml:space="preserve">
+    <value>The file is empty, incomplete, or has an unrecognized program format.</value>
+  </data>
+  <data name="Program.AfterEnd" xml:space="preserve">
+    <value>Command after program end.</value>
+  </data>
+  <data name="Program.InvalidWord" xml:space="preserve">
+    <value>Invalid word or numeric value.</value>
+  </data>
+  <data name="Program.Unsupported" xml:space="preserve">
+    <value>Unsupported command in this format.</value>
+  </data>
+  <data name="Program.Conflict" xml:space="preserve">
+    <value>Conflicting commands in one block.</value>
+  </data>
+  <data name="Program.InvalidArc" xml:space="preserve">
+    <value>Invalid arc center or radius.</value>
+  </data>
+  <data name="Program.Incomplete" xml:space="preserve">
+    <value>Missing path moves or incomplete program.</value>
+  </data>
+  <data name="Program.LineError" xml:space="preserve">
+    <value>Line {0} [{1}]. {2}</value>
+  </data>
+  <data name="Program.ExportFromCam" xml:space="preserve">
+    <value>Generate a CAM toolpath to export G-code.</value>
+  </data>
+  <data name="Program.DuplicateOutput" xml:space="preserve">
+    <value>Choose a different output file for each sheet.</value>
+  </data>
+  <data name="Program.ExportResult" xml:space="preserve">
+    <value>Files written: {0}. Sheets skipped: {1}.</value>
+  </data>
+  <data name="Program.SheetError" xml:space="preserve">
+    <value>Sheet {0}. {1}</value>
+  </data>
+  <data name="Program.OperationError" xml:space="preserve">
+    <value>Operation {0} cannot be exported in this format ({1}).</value>
+  </data>
+  <data name="Program.Disconnected" xml:space="preserve">
+    <value>Disconnected path</value>
+  </data>
+  <data name="Program.Rapid" xml:space="preserve">
+    <value>Rapid travel</value>
+  </data>
+  <data name="Program.Feed" xml:space="preserve">
+    <value>Feed move</value>
+  </data>
+  <data name="Program.SimulateOutput" xml:space="preserve">
+    <value>Simulate exported file</value>
+  </data>
+  <data name="Program.SimulatorUnavailable" xml:space="preserve">
+    <value>The simulator or the selected output file could not be found.</value>
+  </data>
+  <data name="Program.Export" xml:space="preserve">
+    <value>Export G-code…</value>
   </data>
 </root>

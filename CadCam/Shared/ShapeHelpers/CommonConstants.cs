@@ -24,6 +24,8 @@ public class CommonConstants
 
 		public const string GCODE = ".CAM";
 
+		public const string XyGCode = ".gcode";
+
 		public const string CAM = ".CCM";
 
 		public const string EXCEL = ".XLSX";
@@ -49,6 +51,7 @@ public class CommonConstants
 			list.Add(".MPG");
 			list.Add(".PDF");
 			list.Add(".CAM");
+			list.Add(XyGCode);
 			list.Add(".CCM");
 			list.Add(".XLSX");
 			list.Add(".CCA");

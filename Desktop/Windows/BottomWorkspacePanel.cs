@@ -1,3 +1,7 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
 using System;
 using System.Globalization;
 using Avalonia.Interactivity;
@@ -55,6 +59,7 @@ public partial class MainWorkspace
 
 		camPartStrip.PartSelected += method_49;
 		camPartStrip.PartDeleted += method_50;
+		camPartStrip.CopyToCadRequested += CopyCamPartToCad;
 		camPartStrip.EditPartRequested += dialog => DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, dialog);
 		pnlMultiSheet.Children.CollectionChanged += (_, _) => method_0(nameof(CamSheetsCount));
 	}
@@ -67,20 +72,50 @@ public partial class MainWorkspace
 
 	private void ConnectWorkspaceFileDrops(Avalonia.Controls.Control workspace)
 	{
+		List<string> SupportedPaths(Avalonia.Input.DragEventArgs e)
+		{
+			if (IsPipeWorkspaceSelected || cadBeforeCorrection != null || transferringParts || e.DataTransfer.TryGetFiles() is not { Length: > 0 } files)
+				return [];
+			var paths = files.Select(file => file.TryGetLocalPath()).ToList();
+			if (CurrentAppMode == CommonEnums.eApplicationMode.CAM)
+				return !IsCamBusy && paths.All(path => File.Exists(path) &&
+					FileManager.HasSupportedExtension(path, AddPart.SupportedPartFileTypes())) ? paths : [];
+			return paths.Count == 1 && File.Exists(paths[0]) &&
+				(GCodeProgram.IsProgramExtension(paths[0]) || Path.GetExtension(paths[0]).ToLowerInvariant()
+					is ".dxf" or ".jpeg" or ".jpg" or ".gif" or ".png" or ".bmp")
+				? paths : [];
+		}
+
 		void OnDragOver(object sender, Avalonia.Input.DragEventArgs e) =>
-			e.DragEffects = !IsPipeWorkspaceSelected && e.DataTransfer.Contains(DataFormat.File)
-				? DragDropEffects.Copy : DragDropEffects.None;
+			e.DragEffects = SupportedPaths(e).Count > 0 ? DragDropEffects.Copy : DragDropEffects.None;
+
 		AvaloniaDragDrop.SetAllowDrop(workspace, true);
 		AvaloniaDragDrop.AddDragEnterHandler(workspace, OnDragOver);
 		AvaloniaDragDrop.AddDragOverHandler(workspace, OnDragOver);
-		AvaloniaDragDrop.AddDropHandler(workspace, (_, e) =>
+		AvaloniaDragDrop.AddDropHandler(workspace, async (_, e) =>
 		{
-			if (!IsPipeWorkspaceSelected && e.DataTransfer.TryGetFiles() is { Length: > 0 } files && files[0].TryGetLocalPath() is { } path)
+			var paths = SupportedPaths(e);
+			e.DragEffects = paths.Count > 0 ? DragDropEffects.Copy : DragDropEffects.None;
+			e.Handled = true;
+			if (paths.Count == 0)
+				return;
+			if (CurrentAppMode == CommonEnums.eApplicationMode.CAM)
 			{
-				OpenDroppedFile(path);
-				e.DragEffects = DragDropEffects.Copy;
-				e.Handled = true;
+				await AddWorkspaceParts(parts =>
+				{
+					parts.QueuePartFiles(paths);
+					return Task.FromResult(true);
+				});
 			}
+			else if (GCodeProgram.IsProgramExtension(paths[0]))
+				await ReadCadProgram(paths[0]);
+			else if (Path.GetExtension(paths[0]).Equals(".dxf", StringComparison.OrdinalIgnoreCase))
+			{
+				if (await ConfirmCadReplacement())
+					method_150(paths[0]);
+			}
+			else
+				method_151(paths[0]);
 		});
 	}
 

@@ -5603,7 +5603,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Ayrıntılar</value>
   </data>
   <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
-    <value>MPG / ESSI</value>
+    <value>ESSI / G-code</value>
   </data>
   <data name="Wpf.mainwindow.TopOtherEdit" xml:space="preserve">
     <value>Diğer düzenleme</value>
@@ -7677,5 +7677,98 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Rendering3D.DrawRate" xml:space="preserve">
     <value>{0:0.#} 3B çizim/sn</value>
+  </data>
+  <data name="Workspace.CopyToCad" xml:space="preserve">
+    <value>CAD'e kopyala</value>
+  </data>
+  <data name="Workspace.SendToCam" xml:space="preserve">
+    <value>CAM'e gönder</value>
+  </data>
+  <data name="Workspace.SendDrawingToCam" xml:space="preserve">
+    <value>Çizimi CAM'e gönder</value>
+  </data>
+  <data name="Workspace.SendSelectionToCam" xml:space="preserve">
+    <value>Seçimi CAM'e gönder</value>
+  </data>
+  <data name="Workspace.CopyOriginalToCad" xml:space="preserve">
+    <value>Özgün parçayı CAD'e kopyala</value>
+  </data>
+  <data name="Workspace.InvalidTransfer" xml:space="preserve">
+    <value>Açık veya desteklenmeyen konturları ve ofset hatalarını kontrol edin. Geometriyi CAD'de düzeltip yeniden deneyin.</value>
+  </data>
+  <data name="Workspace.ApplyCorrection" xml:space="preserve">
+    <value>Düzeltmeyi uygula</value>
+  </data>
+  <data name="Workspace.CancelCorrection" xml:space="preserve">
+    <value>Düzeltmeyi iptal et</value>
+  </data>
+  <data name="Program.XyPreview" xml:space="preserve">
+    <value>G-code XY önizleme (*.gcode)</value>
+  </data>
+  <data name="Program.AjanCam" xml:space="preserve">
+    <value>AJAN G-code (*.CAM)</value>
+  </data>
+  <data name="Program.AjanNc" xml:space="preserve">
+    <value>AJAN G-code (*.NC)</value>
+  </data>
+  <data name="Program.FileTypes" xml:space="preserve">
+    <value>ESSI ve G-code işleri</value>
+  </data>
+  <data name="Program.UnknownFormat" xml:space="preserve">
+    <value>Dosya boş, eksik veya program biçimi tanınmıyor.</value>
+  </data>
+  <data name="Program.AfterEnd" xml:space="preserve">
+    <value>Program sonundan sonra komut var.</value>
+  </data>
+  <data name="Program.InvalidWord" xml:space="preserve">
+    <value>Geçersiz sözcük veya sayı.</value>
+  </data>
+  <data name="Program.Unsupported" xml:space="preserve">
+    <value>Bu biçimde desteklenmeyen komut.</value>
+  </data>
+  <data name="Program.Conflict" xml:space="preserve">
+    <value>Aynı blokta çelişen komutlar var.</value>
+  </data>
+  <data name="Program.InvalidArc" xml:space="preserve">
+    <value>Geçersiz yay merkezi veya yarıçapı.</value>
+  </data>
+  <data name="Program.Incomplete" xml:space="preserve">
+    <value>Yol hareketleri eksik veya program tamamlanmamış.</value>
+  </data>
+  <data name="Program.LineError" xml:space="preserve">
+    <value>Satır {0} [{1}]. {2}</value>
+  </data>
+  <data name="Program.ExportFromCam" xml:space="preserve">
+    <value>G-code dışa aktarmak için CAM takım yolu üretin.</value>
+  </data>
+  <data name="Program.DuplicateOutput" xml:space="preserve">
+    <value>Her sac için farklı bir çıktı dosyası seçin.</value>
+  </data>
+  <data name="Program.ExportResult" xml:space="preserve">
+    <value>Yazılan dosya: {0}. Atlanan sac: {1}.</value>
+  </data>
+  <data name="Program.SheetError" xml:space="preserve">
+    <value>Sac {0}. {1}</value>
+  </data>
+  <data name="Program.OperationError" xml:space="preserve">
+    <value>{0}. işlem bu biçimde dışa aktarılamıyor ({1}).</value>
+  </data>
+  <data name="Program.Disconnected" xml:space="preserve">
+    <value>Kopuk takım yolu</value>
+  </data>
+  <data name="Program.Rapid" xml:space="preserve">
+    <value>Hızlı hareket</value>
+  </data>
+  <data name="Program.Feed" xml:space="preserve">
+    <value>İlerlemeli hareket</value>
+  </data>
+  <data name="Program.SimulateOutput" xml:space="preserve">
+    <value>Dışa aktarılan dosyayı simüle et</value>
+  </data>
+  <data name="Program.SimulatorUnavailable" xml:space="preserve">
+    <value>Simülatör veya seçili çıktı dosyası bulunamadı.</value>
+  </data>
+  <data name="Program.Export" xml:space="preserve">
+    <value>G-code dışa aktar…</value>
   </data>
 </root>

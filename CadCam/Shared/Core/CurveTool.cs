@@ -725,11 +725,11 @@ public class CurveTool : IDrawObject
 		if (ShapeParam.HasBevel())
 		{
 			num3 = ShapeParam.Bevel.CAxisEndAngle;
-			text = GenerateGCodeCommandV7.GetBevelString(ShapeParam.Bevel, num3, bevelCutting);
+			text = ExportGCodeCommand.GetBevelString(ShapeParam.Bevel, num3, bevelCutting);
 		}
 		if (string.IsNullOrEmpty(text) && hasBevelLead && bevelCutting == BevelCuttingType.Side)
 		{
-			text = string.Format(GenerateGCodeCommandV7.mDefaultBevelString, "+0", "+0");
+			text = string.Format(ExportGCodeCommand.mDefaultBevelString, "+0", "+0");
 		}
 		string text2 = (CurveParam.Direction == CommonEnums.eArc3PDirection.kCCW) ? "G03 X" : "G02 X";
 		UnitPoint unitPoint = CurveParam.CenterPoint.Subtract(CurveParam.StartPoint);

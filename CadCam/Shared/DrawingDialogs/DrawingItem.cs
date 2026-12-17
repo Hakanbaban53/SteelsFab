@@ -76,7 +76,7 @@ public class DrawingItem
 		}
 	}
 
-	public BaseInputParameterV2 MatchedObjectParameter { get; set; }
+	public ShapeEditInputParameters MatchedObjectParameter { get; set; }
 
 	public int Count
 	{

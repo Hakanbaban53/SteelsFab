@@ -106,7 +106,8 @@ public sealed partial class App : Application
 		catch (Exception exception)
 		{
 			ExceptionHelper.LogError(exception);
-			desktop.Shutdown(1);
+			DialogHelper.ShowMessage(null, LocalizedText.Get("Simulation.CannotOpenJob") + Environment.NewLine + exception.Message);
+			ShowFilePicker();
 		}
 		finally
 		{
@@ -118,7 +119,7 @@ public sealed partial class App : Application
 	private void ShowFilePicker()
 	{
 		var picker = new OpenFileDialogWithPreview(Configuration.GetConfiguration().OpenFileDialogFolderPath,
-			allowMultiple: false, CommonEnums.FileExtension.ESSI)
+			allowMultiple: false, GCodeProgram.FileTypes)
 		{
 			ShowInTaskbar = true,
 			WindowStartupLocation = WindowStartupLocation.CenterScreen

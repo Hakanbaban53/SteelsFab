@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 
-public class SplineInputParameter : BaseInputParameterV2
+public class SplineInputParameter : ShapeEditInputParameters
 {
 	private int selectIndex = -1;
 

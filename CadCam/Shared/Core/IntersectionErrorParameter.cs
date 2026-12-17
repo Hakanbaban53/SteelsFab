@@ -3,7 +3,7 @@ using System.Linq;
 
 namespace SteelsCAM.CadCam;
 
-public class IntersectionErrorParameter : ErrorParameterV7
+public class IntersectionErrorParameter : ContourErrorParameter
 {
 	public UnitPoint IntersectionPoint { get; set; }
 

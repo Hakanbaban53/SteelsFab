@@ -1,0 +1,293 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using SteelsCAM.CadCam.CAM.Lead;
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.Data.Providers;
+using SteelsCAM.Localization;
+using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+
+namespace SteelsCAM.CadCam.Command;
+
+public class ExportGCodeCommand : GenerateFileBaseCommand
+{
+	public const string mDefaultBevelString = " C{0} D{1}";
+
+	internal bool IsXyPreview { get; init; }
+	internal bool CurrentSheetOnly { get; init; }
+	internal Action<IReadOnlyList<string>, int> OutputWritten { get; init; }
+
+	public ExportGCodeCommand() => CurrentFileExtension = "cam";
+
+	public override bool CanExecute() => CurrentCanvas is CamCanvas;
+
+	public override void Execute()
+	{
+		if (CurrentCanvas is not CamCanvas canvas)
+			return;
+		var owner = canvas.GetOwnerWindow();
+		if ((CurrentSheetOnly || canvas.MultiSheetFileNames.Count <= 1) && canvas.ToolPath.Count < 2)
+		{
+			DialogHelper.ShowMessage(owner, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"),
+				CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			return;
+		}
+		canvas.SetCommand(new NoneCommand());
+		canvas.NewDrawingObject = null;
+		canvas.MCommandHelper.HandleCancelMove();
+		canvas.DisableMouseMove();
+		List<string> written = [];
+		var sheets = new List<(SheetInfo Sheet, int Index, bool Multiple, string Program)>();
+		int skipped = 0;
+		List<string> invalidSheets = [];
+		try
+		{
+			var settings = canvas.ConfigurationSettings;
+			bool inches = settings.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH;
+			double feed = IsXyPreview ? MaterialThicknessDataProvider.GetMaterialThicknessDataProvider().GetCuttingSpeed(settings.MaterialThicknessId) : 0;
+			if (CurrentSheetOnly)
+				Collect(SheetHelper.GetSheet(canvas), 0, false);
+			else
+				SheetHelper.ExecuteOnSheets(canvas, (_, sheet, index, multiple) => Collect(sheet, index, multiple),
+					(_, sheet, index) => Collect(sheet, index, true), bool_0: true);
+			if (invalidSheets.Count > 0)
+				throw new InvalidDataException(string.Join(Environment.NewLine, invalidSheets));
+			if (sheets.Count == 0)
+				throw new InvalidDataException(CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"));
+
+			List<(string Path, string Program)> targets = [];
+			var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+			string stem = ExportFileNameOnly;
+			foreach (var (sheet, index, multiple, program) in sheets.OrderBy(item => item.Index))
+			{
+				string path = GenerateFileNameToSave(canvas, stem, index, multiple, CurrentFileExtension, sheet);
+				if (string.IsNullOrEmpty(path))
+					return;
+				if (!names.Add(Path.GetFullPath(path)))
+					throw new InvalidDataException(LocalizedText.Get("Program.DuplicateOutput"));
+				targets.Add((path, program));
+			}
+
+			foreach (var (path, program) in targets)
+			{
+				WriteAtomically(path, program);
+				written.Add(path);
+				MostRecentlyUsedList.AddToRecentCategory(path);
+			}
+
+			settings.ExportDirectoryPath = Path.GetDirectoryName(written[^1]);
+			UpdateFileCounterV7(targets[0].Path, written.Count, settings, bool_4: false);
+			Configuration.Save(settings);
+			Configuration.ReadAndUpdateLastJobConfig();
+			string message = string.Format(LocalizedText.Get("Program.ExportResult"), written.Count, skipped);
+			if (OutputWritten == null)
+				DialogHelper.ShowMessage(owner, message, "", MessageBoxButtons.Ok, MessageBoxIcon.Information);
+			else
+				OutputWritten(written, skipped);
+
+			void Collect(SheetInfo sheet, int index, bool multiple)
+			{
+				if (sheet.ReplicationCount <= 0 || sheet.ToolPath is not { Count: > 1 })
+				{
+					skipped++;
+					return;
+				}
+
+				try
+				{
+					if (ExportHelper.HasMissingToolPaths(sheet.ToolPath, sheet.ActiveLayer.Objects))
+						throw new InvalidDataException(CommonFunction.GetUIMessage("SOME_CONTOURS_HAVE_NOT_BEEN_CUT"));
+					sheets.Add((sheet, index, multiple, BuildProgram(sheet.ToolPath, IsXyPreview, inches, feed)));
+				}
+				catch (InvalidDataException error)
+				{
+					invalidSheets.Add(string.Format(LocalizedText.Get("Program.SheetError"), index + 1, error.Message));
+				}
+			}
+		}
+		catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
+		{
+			ExceptionHelper.LogError(error);
+			DialogHelper.ShowMessage(owner, string.Format(LocalizedText.Get("Program.ExportResult"), written.Count, skipped) +
+				Environment.NewLine + error.Message, CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+		}
+		finally
+		{
+			canvas.EnableMouseMove();
+		}
+	}
+
+	private static void WriteAtomically(string path, string program)
+	{
+		string staging = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path)), Path.GetRandomFileName());
+		var file = new FileStream(staging, FileMode.CreateNew, FileAccess.Write);
+		try
+		{
+			using (file)
+			using (var writer = new StreamWriter(file))
+				writer.Write(program);
+			File.Move(staging, path, overwrite: true);
+		}
+		finally
+		{
+			File.Delete(staging);
+		}
+	}
+
+	internal static string BuildProgram(ToolPath toolPath, bool preview, bool inches, double feed = 0)
+	{
+		var code = new StringBuilder();
+		if (preview)
+			code.AppendLine("(Steel's CAM XY geometry preview)").AppendLine("G17")
+				.AppendLine(inches ? "G20" : "G21").AppendLine("G90").AppendLine("G91.1");
+		else
+			code.AppendLine("G90");
+		double coordinateScale = !preview && inches ? 25.4 : 1;
+		if (preview && feed > 0 && double.IsFinite(feed))
+			code.AppendLine($"F{Number(feed)}");
+		UnitPoint cursor = new(0, 0);
+		Rapid(toolPath.FirstOrDefault() is OriginLeadPoint origin ? origin.LeadInPoint : cursor);
+		int operation = 0;
+		foreach (var lead in LeadHelper.GetLeadPointsForExport(toolPath))
+		{
+			if (lead is OriginLeadPoint)
+				continue;
+			operation++;
+			if (lead.DrawObjects is not { Count: > 0 })
+				throw Unsupported(lead.GetType().Name);
+			bool marking = lead.OperationMode == CommonEnums.eOperationMode.Marking;
+			if (lead is MicroJointLeadPoint or CommonCutLeadPoint or GroupedCommonCutLeadPoint ||
+				lead.DrawObjects.Any(shape => shape.OperationMode.Mode is CommonEnums.eOperationMode.MicroJoint
+					or CommonEnums.eOperationMode.CommoncutIgnore or CommonEnums.eOperationMode.CommonCutConsider))
+				throw Unsupported(lead.GetType().Name);
+			if (preview && (marking || lead is BevelLeadPoint or RemnantLeadPoint || lead.Type != BevelCuttingType.Side))
+				throw Unsupported(lead.GetType().Name);
+
+			var entry = lead.IsLiloPointOnShapeDifferent ? lead.LiPointOnShape : lead.LiloPointOnShape;
+			var exit = lead.IsLiloPointOnShapeDifferent ? lead.LoPointOnShape : lead.LiloPointOnShape;
+			bool resetBevel = !preview && lead.Type == BevelCuttingType.Side && lead.DrawObjects.Any(o => o.ShapeParam.HasBevel());
+			Rapid(lead.LeadInPoint, Bevel(lead.LeadInObject, lead.Type, resetBevel));
+			if (!preview)
+				code.AppendLine(marking ? "M09" : "M07");
+
+			if (!marking && lead is not RemnantLeadPoint)
+				LeadMove(entry, lead.LeadInObject, lead.IsLeadInAsArcSelected, lead.Type, resetBevel);
+			foreach (var shape in lead.DrawObjects)
+				ShapeMove(shape, lead.CuttingDirection, lead.Type, resetBevel);
+			if (!preview)
+				code.AppendLine(marking ? "M10" : "M08");
+			if (!marking && lead is not RemnantLeadPoint)
+			{
+				RequireConnected(exit);
+				LeadMove(lead.LeadOutPoint, lead.LeadOutObject, lead.IsLeadOutAsArcSelected, lead.Type, resetBevel);
+			}
+		}
+		if (preview)
+			code.AppendLine("M30");
+		string program = code.ToString();
+		GCodeProgram.Read(program, ajan: !preview);
+		return program;
+
+		void ShapeMove(IDrawObject shape, CommonEnums.eRotationDirection direction, BevelCuttingType side, bool resetBevel)
+		{
+			string bevel = Bevel(shape, side, resetBevel, endAngle: true);
+			switch (shape)
+			{
+				case LineTool line:
+					RequireConnected(line.LineParam.StartPoint);
+					Linear(line.LineParam.EndPoint, bevel);
+					break;
+				case CurveTool curve:
+					RequireConnected(curve.CurveParam.StartPoint);
+					Arc(curve.CurveParam.EndPoint, curve.CurveParam.CenterPoint,
+						curve.CurveParam.Direction == CommonEnums.eArc3PDirection.kCCW, bevel);
+					break;
+				case ArcTool arc:
+					RequireConnected(arc.ArcParam.StartPoint);
+					Arc(arc.ArcParam.EndPoint, arc.ArcParam.CenterPoint, arc.ArcParam.SweepAngle > 0, bevel);
+					break;
+				case CircleTool circle:
+					var center = circle.CircleParam.CenterPoint;
+					if (Math.Abs(PointHelper.Distance(cursor, center) - circle.CircleParam.Radius) > 0.00001)
+						throw Unsupported(shape.ObjectType.ToString());
+					var start = cursor;
+					bool ccw = direction == CommonEnums.eRotationDirection.CCW;
+					Arc(center * 2 - start, center, ccw, bevel);
+					Arc(start, center, ccw, bevel);
+					break;
+				case RemnantTool remnant when !preview:
+					foreach (var point in remnant.RemnantParam.Points)
+						Linear(point, bevel);
+					break;
+				default:
+					throw Unsupported(shape.ObjectType.ToString());
+			}
+		}
+
+		void LeadMove(UnitPoint end, IDrawObject shape, bool asArc, BevelCuttingType side, bool resetBevel)
+		{
+			string bevel = Bevel(shape, side, resetBevel);
+			if (!asArc)
+				Linear(end, bevel);
+			else if (shape is ArcTool arc)
+				Arc(end, arc.ArcParam.CenterPoint, arc.ArcParam.SweepAngle > 0, bevel);
+			else if (shape is CurveTool curve)
+				Arc(end, curve.CurveParam.CenterPoint, curve.CurveParam.Direction == CommonEnums.eArc3PDirection.kCCW, bevel);
+			else
+				throw Unsupported(nameof(ArcTool));
+		}
+
+		string Bevel(IDrawObject shape, BevelCuttingType side, bool reset, bool endAngle = false)
+		{
+			if (shape?.ShapeParam.HasBevel() == true)
+			{
+				if (preview)
+					throw Unsupported(nameof(BevelLeadPoint));
+				var bevel = shape.ShapeParam.Bevel;
+				return GetBevelString(bevel, endAngle ? bevel.CAxisEndAngle : bevel.CAxisStartAngle, side);
+			}
+			return reset ? " C+0 D+0" : "";
+		}
+
+		void Rapid(UnitPoint end, string bevel = "") => Move("G00", end, bevel);
+		void Linear(UnitPoint end, string bevel) => Move("G01", end, bevel);
+		void Arc(UnitPoint end, UnitPoint center, bool ccw, string bevel)
+		{
+			UnitPoint offset = center - cursor;
+			Move(ccw ? "G03" : "G02", end, $" I{Coordinate(offset.XWhole)} J{Coordinate(offset.YWhole)}{bevel}");
+		}
+		void Move(string command, UnitPoint end, string words)
+		{
+			code.AppendLine($"{command} X{Coordinate(end.XWhole)} Y{Coordinate(end.YWhole)}{words}");
+			cursor = end;
+		}
+		void RequireConnected(UnitPoint start)
+		{
+			if (!cursor.IsConnected(start, 0.0001))
+				throw Unsupported(LocalizedText.Get("Program.Disconnected"));
+		}
+		string Coordinate(double value) => Number(value * coordinateScale);
+		InvalidDataException Unsupported(string shape) =>
+			new(string.Format(LocalizedText.Get("Program.OperationError"), operation, shape));
+	}
+
+	internal static string Number(double value) => value.ToString("0.##########", CultureInfo.InvariantCulture);
+
+	public static string GetBevelString(IBevel bevel, double azimuth, BevelCuttingType side)
+	{
+		if (bevel == null || side == BevelCuttingType.Side)
+			return "";
+		double tilt = BevelDAngleRange.ValidateDAngle(side == BevelCuttingType.Top ? bevel.TopAngle : bevel.BottomAngle);
+		if (tilt == 0)
+			return "";
+		return string.Format(CultureInfo.InvariantCulture, mDefaultBevelString,
+			azimuth.ToString("+0.##########;-0.##########;+0", CultureInfo.InvariantCulture),
+			tilt.ToString("+0.##########;-0.##########;+0", CultureInfo.InvariantCulture));
+	}
+}

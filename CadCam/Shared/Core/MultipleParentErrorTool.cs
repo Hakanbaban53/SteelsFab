@@ -2,7 +2,7 @@ using SteelsCAM.CadCam.Rendering;
 
 namespace SteelsCAM.CadCam;
 
-public class MultipleParentErrorTool : ErrorToolV7
+public class MultipleParentErrorTool : ContourErrorTool
 {
 	public MultipleParentErrorParameter MultipleParentErrorParameter => (MultipleParentErrorParameter)ShapeParam;
 
