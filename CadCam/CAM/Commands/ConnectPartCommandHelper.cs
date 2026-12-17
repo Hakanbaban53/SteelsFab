@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
-using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
