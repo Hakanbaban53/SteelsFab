@@ -10,7 +10,9 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
+using Avalonia.Platform.Storage;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Compat;
@@ -193,17 +195,46 @@ public partial class UcSheetStockHolding : UserControl, IDisposable
 
 	private async void btnImport_Click(object sender, RoutedEventArgs e)
 	{
-		if (IsBusy || TopLevel.GetTopLevel(this) is not Window owner)
+		if (IsBusy)
 			return;
 
 		string title = ResourceText("Import");
-		using var dialog = new OpenFileDialogWithPreview(Configuration.GetConfiguration().OpenFileDialogFolderPath,
-			allowMultiple: false, CommonEnums.FileExtension.Zip) { Title = title };
-		if (!dialog.OpenForSelection(owner) || disposed)
-			return;
+		string archive = null;
+		string temporaryArchive = null;
+		if (TopLevel.GetTopLevel(this) is Window owner)
+		{
+			using var dialog = new OpenFileDialogWithPreview(Configuration.GetConfiguration().OpenFileDialogFolderPath,
+				allowMultiple: false, CommonEnums.FileExtension.Zip) { Title = title };
+			if (!dialog.OpenForSelection(owner) || disposed)
+				return;
 
-		string archive = dialog.SelectedFiles[0];
-		await RunArchiveOperation(ResourceText("ImportInProgress"), title, ResourceText("SheetStocksImported"), token =>
+			archive = dialog.SelectedFiles[0];
+		}
+		else
+		{
+			var storage = TopLevel.GetTopLevel(this)?.StorageProvider;
+			if (storage?.CanOpen != true)
+				return;
+
+			using var file = (await storage.OpenFilePickerAsync(new FilePickerOpenOptions
+			{
+				Title = title,
+				AllowMultiple = false,
+				FileTypeFilter = [ArchiveFileType]
+			})).FirstOrDefault();
+			if (file == null || !this.IsAttachedToVisualTree())
+				return;
+
+			temporaryArchive = Path.Combine(Path.GetTempPath(), $"steelscam-sheet-stock-{Guid.NewGuid():N}.zip");
+			await using (var input = await file.OpenReadAsync())
+			await using (var output = File.Create(temporaryArchive))
+				await input.CopyToAsync(output);
+			archive = temporaryArchive;
+		}
+
+		try
+		{
+			await RunArchiveOperation(ResourceText("ImportInProgress"), title, ResourceText("SheetStocksImported"), token =>
 		{
 			string staging = ApplicationPaths.TempSheetStocksDirectory(Guid.NewGuid().ToString("N"));
 			try
@@ -216,12 +247,18 @@ public partial class UcSheetStockHolding : UserControl, IDisposable
 			{
 				Directory.Delete(staging, recursive: true);
 			}
-		}, refresh: true);
+			}, refresh: true);
+		}
+		finally
+		{
+			if (temporaryArchive != null)
+				File.Delete(temporaryArchive);
+		}
 	}
 
 	private async void btnExport_Click(object sender, RoutedEventArgs e)
 	{
-		if (IsBusy || TopLevel.GetTopLevel(this) is not Window owner)
+		if (IsBusy)
 			return;
 
 		string title = ResourceText("Export");
@@ -232,17 +269,45 @@ public partial class UcSheetStockHolding : UserControl, IDisposable
 			return;
 		}
 
-		using var dialog = new SaveFileDialogWithPreview(CommonEnums.eApplicationMode.CAM, CommonEnums.FileExtension.Zip)
+		IStorageFile target = null;
+		string archive = null;
+		string temporaryArchive = null;
+		if (TopLevel.GetTopLevel(this) is Window owner)
 		{
-			Title = title,
-			FileName = $"SheetStockHolding_{DateTime.Now:ddMMyyy_HHmmss}.zip",
-			SelectPathOnly = true
-		};
-		if (!dialog.ShowForSave(owner) || disposed)
-			return;
+			using var dialog = new SaveFileDialogWithPreview(CommonEnums.eApplicationMode.CAM, CommonEnums.FileExtension.Zip)
+			{
+				Title = title,
+				FileName = $"SheetStockHolding_{DateTime.Now:ddMMyyy_HHmmss}.zip",
+				SelectPathOnly = true
+			};
+			if (!dialog.ShowForSave(owner) || disposed)
+				return;
 
-		string archive = dialog.GetFilePath();
-		await RunArchiveOperation(ResourceText("ExportInProgress"), title, ResourceText("SheetStocksExported"), token =>
+			archive = dialog.GetFilePath();
+		}
+		else
+		{
+			var storage = TopLevel.GetTopLevel(this)?.StorageProvider;
+			if (storage?.CanSave != true)
+				return;
+
+			target = await storage.SaveFilePickerAsync(new FilePickerSaveOptions
+			{
+				Title = title,
+				SuggestedFileName = $"SheetStockHolding_{DateTime.Now:ddMMyyy_HHmmss}.zip",
+				DefaultExtension = "zip",
+				FileTypeChoices = [ArchiveFileType]
+			});
+			if (target == null || !this.IsAttachedToVisualTree())
+				return;
+
+			temporaryArchive = Path.Combine(Path.GetTempPath(), $"steelscam-sheet-stock-{Guid.NewGuid():N}.zip");
+			archive = temporaryArchive;
+		}
+
+		try
+		{
+			await RunArchiveOperation(ResourceText("ExportInProgress"), title, ResourceText("SheetStocksExported"), token =>
 		{
 			using var zip = new ZipFile();
 			for (int i = 0; i < files.Length; i++)
@@ -252,11 +317,31 @@ public partial class UcSheetStockHolding : UserControl, IDisposable
 				zip.AddFile(files[i].FullName, string.Empty);
 			}
 			zip.Save(archive);
-		}, refresh: false);
+			}, refresh: false, afterOperation: target == null ? null : async () =>
+			{
+				await using var input = File.OpenRead(archive);
+				await using var output = await target.OpenWriteAsync();
+				if (output.CanSeek)
+					output.SetLength(0);
+				await input.CopyToAsync(output);
+			});
+		}
+		finally
+		{
+			target?.Dispose();
+			if (temporaryArchive != null)
+				File.Delete(temporaryArchive);
+		}
 	}
 
+	private static FilePickerFileType ArchiveFileType => new(LocalizedText.Get("FileDialog.ZipArchive"))
+	{
+		Patterns = ["*.zip"],
+		MimeTypes = ["application/zip", "application/x-zip-compressed"]
+	};
+
 	private async Task RunArchiveOperation(string status, string title, string completed,
-		Action<CancellationToken> operation, bool refresh)
+		Action<CancellationToken> operation, bool refresh, Func<Task> afterOperation = null)
 	{
 		using var cancellation = new CancellationTokenSource();
 		archiveCancellation = cancellation;
@@ -267,6 +352,8 @@ public partial class UcSheetStockHolding : UserControl, IDisposable
 			if (disposed)
 				return;
 
+			if (afterOperation != null)
+				await afterOperation();
 			ShowMessage(completed, title, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			if (refresh)
 				await method_0();
