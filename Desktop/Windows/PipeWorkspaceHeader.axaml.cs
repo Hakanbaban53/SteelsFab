@@ -70,7 +70,7 @@ internal sealed partial class PipeWorkspaceHeader : UserControl
 		{
 			Title = (string)Resources["PipeOpenDraft"],
 			AllowMultiple = false,
-			FileTypeFilter = [new FilePickerFileType("Steel's CAM pipe draft") { Patterns = ["*.pipejob"] }]
+			FileTypeFilter = [new FilePickerFileType((string)Resources["PipeOpenDraft"]) { Patterns = ["*.pipejob"] }]
 		});
 		if (files.Count == 0)
 			return;
@@ -104,7 +104,7 @@ internal sealed partial class PipeWorkspaceHeader : UserControl
 			Title = (string)Resources["PipeSaveDraft"],
 			SuggestedFileName = "pipe-draft.pipejob",
 			DefaultExtension = "pipejob",
-			FileTypeChoices = [new FilePickerFileType("Steel's CAM pipe draft") { Patterns = ["*.pipejob"] }]
+			FileTypeChoices = [new FilePickerFileType((string)Resources["PipeSaveDraft"]) { Patterns = ["*.pipejob"] }]
 		});
 		if (file == null)
 			return;
