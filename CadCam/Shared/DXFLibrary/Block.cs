@@ -180,11 +180,13 @@ public class Block : Element
 				block_0.method_0(Line.DxfLineRead(reader_0));
 				continue;
 			case "CIRCLE":
+				reader_0.IncreaseCurrentLineNumberBy1();
 				block_0.method_0(Circle.DxfCircleRead(reader_0));
-				break;
+				continue;
 			case "ARC":
+				reader_0.IncreaseCurrentLineNumberBy1();
 				block_0.method_0(Arc.DxfArcRead(reader_0));
-				break;
+				continue;
 			case "POLYLINE":
 				block_0.method_0(PolyLine.DxfPolyLineRead(reader_0));
 				break;

@@ -1,10 +1,8 @@
 using System;
 using System.Globalization;
-using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using SteelsCAM.CadCam;
-using SteelsCAM.Localization;
 
 namespace DXFLibrary;
 
@@ -250,9 +248,7 @@ public class Line : Entity
 			case "30":
 			case "31":
 			case "39":
-				if (reader.ReadFiniteCoordinate("LINE", value) != 0)
-					throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
-						LocalizedText.Get("DxfImport.EntityDepth"), "LINE", reader.FileLineNumber));
+				reader.RequireZeroDepth("LINE", value);
 				break;
 			case "62": color = short.Parse(value, CultureInfo.InvariantCulture); break;
 			case "999": comment = value.Trim(); break;

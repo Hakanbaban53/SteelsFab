@@ -7804,7 +7804,7 @@ in → {2:G6} × {3:G6} {4}</value>
     <value>Rozmiar rysunku {0:G6} × {1:G6} {2}</value>
   </data>
   <data name="DxfImport.EntityDepth" xml:space="preserve">
-    <value>Obiekt {0} w wierszu {1} pliku DXF ma współrzędne Z lub grubość. Wyeksportuj zamierzony kontur na płaszczyźnie XY bez grubości.</value>
+    <value>Element {0} w wierszu {1} pliku DXF leży poza płaszczyzną XY lub ma grubość. Wyeksportuj żądany kontur w płaszczyźnie XY bez grubości.</value>
   </data>
   <data name="DxfImport.InvalidCoordinate" xml:space="preserve">
     <value>Obiekt {0} w wierszu {1} pliku DXF zawiera nieprawidłową współrzędną ({2}). Sprawdź obiekt w rysunku źródłowym.</value>

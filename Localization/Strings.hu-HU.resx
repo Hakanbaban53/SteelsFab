@@ -7752,7 +7752,7 @@ in → {2:G6} × {3:G6} {4}</value>
     <value>A rajz mérete {0:G6} × {1:G6} {2}</value>
   </data>
   <data name="DxfImport.EntityDepth" xml:space="preserve">
-    <value>A DXF-fájl {1}. sorában lévő {0} elem Z-koordinátát vagy vastagságot tartalmaz. Exportálja a kívánt kontúrt az XY síkban, vastagság nélkül.</value>
+    <value>A(z) {0} elem a DXF {1}. sorában az XY síkon kívül esik, vagy vastagsága van. Exportálja a kívánt kontúrt az XY síkban, vastagság nélkül.</value>
   </data>
   <data name="DxfImport.InvalidCoordinate" xml:space="preserve">
     <value>A DXF-fájl {1}. sorában lévő {0} elem érvénytelen koordinátát tartalmaz ({2}). Ellenőrizze az elemet a forrásrajzban.</value>

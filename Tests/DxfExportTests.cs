@@ -45,7 +45,7 @@ public sealed class DxfExportTests
 			var drawing = reader.Open(source, reportInvalidFormat: false);
 			AssertGeometry(drawing, 1e-9);
 			Assert.True(reader.Save(drawing, saved));
-			AssertGeometry(reader.Open(saved, reportInvalidFormat: false), 5e-6);
+			AssertGeometry(reader.Open(saved, reportInvalidFormat: false), 1e-9);
 		}
 		finally
 		{
@@ -63,6 +63,64 @@ public sealed class DxfExportTests
 			Assert.Equal(50.8, circle.CenterPoint.XWhole, tolerance);
 			Assert.Equal(76.2, circle.CenterPoint.YWhole, tolerance);
 		}
+	}
+
+	[Theory]
+	[InlineData(false)]
+	[InlineData(true)]
+	public void KeepsRoundEntityCenterAndMirroredArcAnglesWithReorderedDxfGroups(bool insideBlock)
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-round-dxf-");
+		try
+		{
+			var source = Path.Combine(directory.FullName, "round.dxf");
+			var saved = Path.Combine(directory.FullName, "saved.dxf");
+			const string roundEntities = "0\nCIRCLE\n20\n-987654.7654321\n10\n1234567.123456789\n40\n7.123456789\n" +
+				"0\nARC\n51\n10\n230\n-1\n20\n3.123456789\n40\n0.123456789\n10\n2.123456789\n50\n350\n";
+			string sections = insideBlock
+				? $"0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nround\n{roundEntities}0\nENDBLK\n0\nENDSEC\n" +
+					"0\nSECTION\n2\nENTITIES\n0\nINSERT\n2\nround\n10\n0\n20\n0\n"
+				: $"0\nSECTION\n2\nENTITIES\n{roundEntities}";
+			File.WriteAllText(source, sections + "0\nENDSEC\n0\nEOF\n");
+			var token = TestContext.Current.CancellationToken;
+			var drawing = StaticCanvas.OpenFile(source, token);
+			AssertRoundGeometry(drawing);
+			Assert.True(new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM).Save(drawing, saved));
+			AssertRoundGeometry(StaticCanvas.OpenFile(saved, token));
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		void AssertRoundGeometry(List<IDrawObject> drawing)
+		{
+			if (insideBlock)
+				drawing = Assert.IsType<InsertTool>(Assert.Single(drawing)).InsertParam.InsertObjects;
+			var circle = Assert.Single(drawing.OfType<CircleTool>()).CircleParam;
+			Assert.Equal(1234567.123456789, circle.CenterPoint.XWhole, 9);
+			Assert.Equal(-987654.7654321, circle.CenterPoint.YWhole, 9);
+			Assert.Equal(7.123456789, circle.Radius, 9);
+			var arc = Assert.Single(drawing.OfType<ArcTool>()).ArcParam;
+			Assert.Equal(-2.123456789, arc.CenterPoint.XWhole, 9);
+			Assert.Equal(3.123456789, arc.CenterPoint.YWhole, 9);
+			Assert.Equal(0.123456789, arc.Radius, 9);
+			Assert.Equal(170, arc.StartAngle, 9);
+			Assert.Equal(190, arc.EndAngle, 9);
+		}
+	}
+
+	[Theory]
+	[InlineData("CIRCLE", "30", "-1")]
+	[InlineData("CIRCLE", "40", "NaN")]
+	[InlineData("ARC", "39", "0.25")]
+	[InlineData("ARC", "210", "0.25")]
+	public void RejectsRoundDxfEntitiesWithDepthOrInvalidNumbers(string entity, string code, string value)
+	{
+		var input = $"0\nSECTION\n2\nENTITIES\n0\n{entity}\n10\n9\n20\n8\n40\n10\n" +
+			$"50\n20\n51\n90\n{code}\n{value}\n0\nENDSEC\n0\nEOF\n";
+		using var stream = new MemoryStream(Encoding.ASCII.GetBytes(input));
+		Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken));
 	}
 
 	[Theory]

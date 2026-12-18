@@ -8955,7 +8955,7 @@ in → {2:G6} × {3:G6} {4}</value>
     <value>Drawing size {0:G6} × {1:G6} {2}</value>
   </data>
   <data name="DxfImport.EntityDepth" xml:space="preserve">
-    <value>The {0} entity at DXF line {1} has Z coordinates or thickness. Export the intended contour in the XY plane without thickness.</value>
+    <value>The {0} entity at DXF line {1} lies outside the XY plane or has thickness. Export the intended contour in the XY plane without thickness.</value>
   </data>
   <data name="DxfImport.InvalidCoordinate" xml:space="preserve">
     <value>The {0} entity at DXF line {1} has an invalid coordinate ({2}). Check the entity in the source drawing.</value>

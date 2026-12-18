@@ -337,6 +337,13 @@ public partial class Reader
 		return coordinate;
 	}
 
+	internal void RequireZeroDepth(string entity, string value)
+	{
+		if (ReadFiniteCoordinate(entity, value) != 0)
+			throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
+				LocalizedText.Get("DxfImport.EntityDepth"), entity, FileLineNumber));
+	}
+
 	private bool method_1()
 	{
 		return CurrentLineString == "999";

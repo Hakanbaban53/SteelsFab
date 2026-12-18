@@ -7786,7 +7786,7 @@ in → {2:G6} × {3:G6} {4}</value>
     <value>Çizim boyutu {0:G6} × {1:G6} {2}</value>
   </data>
   <data name="DxfImport.EntityDepth" xml:space="preserve">
-    <value>DXF dosyasının {1}. satırındaki {0} öğesinde Z koordinatı veya kalınlık var. Kullanılacak konturu kalınlıksız olarak XY düzleminde dışa aktarın.</value>
+    <value>DXF dosyasının {1}. satırındaki {0} öğesi XY düzleminin dışında veya kalınlığa sahip. İstenen konturu XY düzleminde, kalınlık vermeden dışa aktarın.</value>
   </data>
   <data name="DxfImport.InvalidCoordinate" xml:space="preserve">
     <value>DXF dosyasının {1}. satırındaki {0} öğesinde geçersiz koordinat ({2}) var. Kaynak çizimdeki öğeyi kontrol edin.</value>
