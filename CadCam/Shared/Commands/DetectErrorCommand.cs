@@ -68,7 +68,9 @@ public class DetectErrorCommand : ErrorBaseCommand
 	private void method_40()
 	{
 		method_41();
-		List<IDrawObject> list = CurrentCanvas.DataModel.SelectedObjects.ToList();
+		List<IDrawObject> list = CurrentCanvas.DataModel.SelectedCount > 0
+			? CurrentCanvas.DataModel.SelectedObjects.ToList()
+			: CurrentCanvas.DataModel.ActiveDrawingObjects;
 		List<IDrawObject> validDrawingObjectsToErrorCheck = GetValidDrawingObjectsToErrorCheck(list);
 		list.Clear();
 		List<IDrawObject> list2 = ExplodeDrawingObjects(validDrawingObjectsToErrorCheck);
