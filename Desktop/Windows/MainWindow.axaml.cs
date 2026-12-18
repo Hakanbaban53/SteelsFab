@@ -54,7 +54,15 @@ public partial class MainWindow : Window
 		Closed += (_, _) => workspace.Dispose();
 	}
 
-	public MainWindow(string path) : this() => workspace.StartupFilePath = path;
+	public MainWindow(string path) : this(path, verifyStartup: false)
+	{
+	}
+
+	internal MainWindow(string path, bool verifyStartup) : this()
+	{
+		workspace.StartupFilePath = path;
+		workspace.VerifyStartup = verifyStartup;
+	}
 
 	internal bool HasOpenedDrawing(string path) => workspace.HasOpenedDrawing(path);
 }
@@ -555,6 +563,8 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	internal string StartupFilePath { private get; set; }
 
+	internal bool VerifyStartup { private get; set; }
+
 	internal bool HasOpenedDrawing(string path) => IsVisible && cadCanvas.FileName == path
 		&& cadCanvas.DataModel.ActiveDrawingObjects.Count > 0;
 
@@ -584,7 +594,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		switch (Path.GetExtension(path).ToUpperInvariant())
 		{
 		case ".DXF":
-			method_150(path);
+			OpenCadDxf(path, promptForUnits: !VerifyStartup);
 			break;
 		case ".NC":
 		case ".CAM":
@@ -5055,9 +5065,12 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		method_17();
 	}
 
-	private void method_150(string string_1)
+	private void OpenCadDxf(string path, bool promptForUnits = true)
 	{
-		cadCanvas.ReadDXF(string_1);
+		if (promptForUnits)
+			cadCanvas.ReadDXF(path);
+		else
+			cadCanvas.ReadDXF(path, resolveMissingUnits: null);
 		UpdateDocumentTitle();
 		method_17();
 	}

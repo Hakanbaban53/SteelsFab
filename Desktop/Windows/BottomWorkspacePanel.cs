@@ -113,7 +113,7 @@ public partial class MainWorkspace
 			else if (Path.GetExtension(paths[0]).Equals(".dxf", StringComparison.OrdinalIgnoreCase))
 			{
 				if (await ConfirmCadReplacement())
-					method_150(paths[0]);
+					OpenCadDxf(paths[0]);
 			}
 			else
 				method_151(paths[0]);

@@ -24,6 +24,7 @@ using SheetDimensions = SteelsCAM.DrawingGeometry.SizeF;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using netDxf.Units;
 
 namespace SteelsCAM.CadCam.Canvases;
 
@@ -2653,17 +2654,25 @@ public abstract class CommonCanvas : ICanvas
 		}
 	}
 
-	public void ReadDXF(string string_4)
+	public void ReadDXF(string path) =>
+		ReadDXF(path, (bounds, target) => OpenFileCommand.ResolveMissingDxfUnits(GetOwnerWindow(), bounds, target));
+
+	internal void ReadDXF(string path, Func<RectangleF, DrawingUnits, DrawingUnits?> resolveMissingUnits)
 	{
 		string title = CommonFunction.GetUIMessage("DXF_FILE_IMPORT");
-		if (!File.Exists(string_4))
+		if (!File.Exists(path))
 		{
 			Common.ShowMessage("FILE_NOT_FOUND", title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
+
 		try
 		{
-			var geometry = DataModel.Open(string_4);
+			bool cancelled = false;
+			var importer = new DXFImportExportExtended(ConfigurationSettings.MeasurementUnit);
+			var geometry = importer.Open(path, reportInvalidFormat: true, resolveMissingUnits == null ? null : ChooseUnits);
+			if (cancelled)
+				return;
 			if (geometry.IsNullOrEmpty())
 			{
 				Common.ShowMessage("INVALID_OPERATION", title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
@@ -2672,10 +2681,17 @@ public abstract class CommonCanvas : ICanvas
 			DataModel.DeleteAllObject();
 			DataModel.UndoRedoBuffer.Clear();
 			SetShapes(geometry, bool_6: true);
-			FileName = string_4;
+			FileName = path;
 			DataModel.UndoRedoBuffer.Dirty = false;
 			IsDirty = false;
 			UpdateCanvasOnSizeChange();
+
+			DrawingUnits? ChooseUnits(RectangleF bounds, DrawingUnits target)
+			{
+				var chosen = resolveMissingUnits(bounds, target);
+				cancelled = chosen == null;
+				return chosen;
+			}
 		}
 		catch (Exception ex)
 		{
