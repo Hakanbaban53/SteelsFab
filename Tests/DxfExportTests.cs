@@ -40,12 +40,23 @@ public sealed class DxfExportTests
 			};
 			var shapes = reader.Open(source);
 			AssertGeometry(shapes, expectedLengthMm);
+			var confirmed = reader.Open(source, reportInvalidFormat: false, (bounds, project) =>
+			{
+				Assert.Equal(DrawingUnits.Unitless, sourceUnit);
+				Assert.Equal(DrawingUnits.Millimeters, project);
+				Assert.Equal(5.5, bounds.Width, 9);
+				return DrawingUnits.Inches;
+			});
+			AssertGeometry(confirmed, sourceUnit == DrawingUnits.Unitless ? 50.8 : expectedLengthMm);
 			var saved = Path.Combine(directory.FullName, "saved.DXF");
 			Assert.True(reader.Save(shapes, saved));
 			AssertGeometry(reader.Open(saved), expectedLengthMm);
 
 			if (sourceUnit == DrawingUnits.Unitless)
+			{
+				Assert.Empty(reader.Open(source, reportInvalidFormat: false, (_, _) => null));
 				return;
+			}
 			var inchReader = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.INCH)
 			{
 				CancellationToken_0 = TestContext.Current.CancellationToken

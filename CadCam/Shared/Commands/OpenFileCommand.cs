@@ -1,9 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
+using Avalonia.Controls;
+using netDxf.Units;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
@@ -14,6 +17,8 @@ namespace SteelsCAM.CadCam.Command;
 
 public class OpenFileCommand : BaseCommand
 {
+	private string importedDxfSize;
+
 	public enum eFileType
 	{
 		DXF = 1,
@@ -290,6 +295,7 @@ public class OpenFileCommand : BaseCommand
 			CaptureSnapPoint = true;
 			CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFMove;
 			CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
+			ShowImportedDxfSize();
 		}
 		if (CurrentCanvas is CamCanvas)
 		{
@@ -317,6 +323,7 @@ public class OpenFileCommand : BaseCommand
 				break;
 			}
 			CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
+			ShowImportedDxfSize();
 		}
 	}
 
@@ -327,6 +334,7 @@ public class OpenFileCommand : BaseCommand
 	{
 		ImportFiles = new List<string>();
 		list_0 = null;
+		importedDxfSize = null;
 		string file = FileManager.SelectFile(fileExtension_0 ?? method_0());
 		if (file == null)
 		{
@@ -340,10 +348,19 @@ public class OpenFileCommand : BaseCommand
 		}
 		else
 		{
+			DrawingUnits? projectUnits = null;
 			try
 			{
 				using var cursor = new OverrideCursor(CurrentCanvas);
-				list_0 = StaticCanvas.OpenFile(file);
+				var importer = Class2453.smethod_0(file);
+				if (importer is DXFImportExportExtended dxf)
+				{
+					list_0 = dxf.Open(file, reportInvalidFormat: true,
+						(bounds, target) => ResolveMissingDxfUnits(GetParentWindow(), bounds, target));
+					projectUnits = dxf.ProjectDrawingUnits;
+				}
+				else
+					list_0 = importer.Open(file);
 			}
 			catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
 			{
@@ -357,9 +374,50 @@ public class OpenFileCommand : BaseCommand
 				return;
 			}
 			BoundingRectangle = RectangleHelper.GetBoundingRectangle(list_0);
+			if (projectUnits is { } units)
+				importedDxfSize = DescribeDxfSize(BoundingRectangle, units);
 		}
 
 	}
+
+	internal static DrawingUnits? ResolveMissingDxfUnits(Window owner, RectangleF bounds, DrawingUnits target)
+	{
+		if (owner == null)
+			return target;
+
+		double millimeters = UnitHelper.ConversionFactor(DrawingUnits.Millimeters, target);
+		double inches = UnitHelper.ConversionFactor(DrawingUnits.Inches, target);
+		string text = string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.MissingUnits"),
+			bounds.Width * millimeters, bounds.Height * millimeters, bounds.Width * inches, bounds.Height * inches,
+			UnitSymbol(target));
+		var message = new DialogMessage(text, CommonEnums.MessageBoxButtons.YesNoCancel, CommonEnums.MessageBoxIcon.Question);
+		message.SetChoiceLabels("mm", "in");
+		var dialog = new FrmMessageBoxExtended(message, LocalizedText.Get("Properties.UNITS"));
+		DialogHelper.ApplyDialogResources(dialog);
+		DialogHelper.ShowAvaloniaDialog(owner, dialog);
+		return dialog.Outcome switch
+		{
+			CommonEnums.MessageBoxResult.Yes => DrawingUnits.Millimeters,
+			CommonEnums.MessageBoxResult.No => DrawingUnits.Inches,
+			_ => null
+		};
+	}
+
+	internal static string DescribeDxfSize(RectangleF bounds, DrawingUnits projectUnits) =>
+		string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.DrawingSize"),
+			bounds.Width, bounds.Height, UnitSymbol(projectUnits));
+
+	private void ShowImportedDxfSize()
+	{
+		if (importedDxfSize == null)
+			return;
+		var message = CurrentOperationStatus == CommandEnums.CommandStatus.ImportDXFMove
+			? CurrentCanvas.GetUIMessage("Select_Location_To_Import_DXF") + " · " + importedDxfSize
+			: importedDxfSize;
+		CurrentCanvas.SetStatusBarMessage(message);
+	}
+
+	private static string UnitSymbol(DrawingUnits unit) => unit == DrawingUnits.Inches ? "in" : "mm";
 
 	private void method_2()
 	{

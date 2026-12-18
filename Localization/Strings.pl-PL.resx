@@ -7795,4 +7795,12 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="DxfImport.DimensionUnitChange" xml:space="preserve">
     <value>Plik DXF zawiera wymiary wymagające przeliczenia jednostek. Wyeksportuj rysunek w bieżącej jednostce projektu i otwórz go ponownie.</value>
   </data>
+  <data name="DxfImport.MissingUnits" xml:space="preserve">
+    <value>W pliku DXF nie podano jednostki. Wybierz jednostkę współrzędnych źródłowych.
+mm → {0:G6} × {1:G6} {4}
+in → {2:G6} × {3:G6} {4}</value>
+  </data>
+  <data name="DxfImport.DrawingSize" xml:space="preserve">
+    <value>Rozmiar rysunku {0:G6} × {1:G6} {2}</value>
+  </data>
 </root>

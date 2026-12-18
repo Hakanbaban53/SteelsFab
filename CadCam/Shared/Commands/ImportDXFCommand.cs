@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -10,6 +11,9 @@ namespace SteelsCAM.CadCam.Command;
 
 public class ImportDXFCommand : BaseCommand
 {
+	private List<IDrawObject> pendingGeometry;
+	private string drawingSize;
+
 	[CompilerGenerated]
 	private List<string> list_0;
 
@@ -60,7 +64,7 @@ public class ImportDXFCommand : BaseCommand
 				return;
 			}
 			CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFMove;
-			CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
+			ShowPlacementStatus();
 		}
 		if (CurrentCanvas is CamCanvas)
 		{
@@ -86,20 +90,43 @@ public class ImportDXFCommand : BaseCommand
 				CurrentCanvas.DoInvalidate();
 				break;
 			}
-			CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
+			ShowPlacementStatus();
 		}
 	}
 
 	private void method_0()
 	{
 		ImportFiles = new List<string>();
+		pendingGeometry = null;
 		string file = FileManager.SelectFile(CommonEnums.FileExtension.DXF);
 		if (file == null)
 		{
 			return;
 		}
+		var dxf = new DXFImportExportExtended();
+		try
+		{
+			pendingGeometry = dxf.Open(file, reportInvalidFormat: true,
+				(bounds, target) => OpenFileCommand.ResolveMissingDxfUnits(GetParentWindow(), bounds, target));
+		}
+		catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
+		{
+			DialogHelper.ShowMessage(GetParentWindow(), error.Message, CommonFunction.GetUIMessage("DXF_FILE_IMPORT"));
+			return;
+		}
+		if (pendingGeometry.Count == 0)
+			return;
 		ImportFiles.Add(file);
-		BoundingRectangle = RectangleHelper.GetBoundingRectangle(CurrentCanvas.DataModel.Open(ImportFiles.First()));
+		BoundingRectangle = RectangleHelper.GetBoundingRectangle(pendingGeometry);
+		drawingSize = OpenFileCommand.DescribeDxfSize(BoundingRectangle, dxf.ProjectDrawingUnits);
+	}
+
+	private void ShowPlacementStatus()
+	{
+		var message = CurrentOperationStatus == CommandEnums.CommandStatus.ImportDXFMove
+			? CurrentCanvas.GetUIMessage("Select_Location_To_Import_DXF") + " · " + drawingSize
+			: drawingSize;
+		CurrentCanvas.SetStatusBarMessage(message);
 	}
 
 	private void method_1()
@@ -108,19 +135,11 @@ public class ImportDXFCommand : BaseCommand
 		{
 			return;
 		}
-		string text = ImportFiles.First();
-		if (File.Exists(text))
+		if (pendingGeometry is { } list)
 		{
-			List<IDrawObject> list = CurrentCanvas.DataModel.Open(text);
-			RectangleF rectangleF_0 = RectangleHelper.GetBoundingRectangle(list);
-			list.ForEach((IDrawObject idrawObject_0) =>
-			{
-				idrawObject_0.Move(new UnitPoint(0.0 - rectangleF_0.X, 0.0 - rectangleF_0.Y));
-			});
-			list.ForEach((IDrawObject idrawObject_0) =>
-			{
-				idrawObject_0.Move(MousePoint);
-			});
+			pendingGeometry = null;
+			var offset = new UnitPoint(MousePoint.XWhole - BoundingRectangle.X, MousePoint.YWhole - BoundingRectangle.Y);
+			list.ForEach(shape => shape.Move(offset));
 			CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list);
 			if (CurrentCanvas.SelectionRectangle != null)
 			{

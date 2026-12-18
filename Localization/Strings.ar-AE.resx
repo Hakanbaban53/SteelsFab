@@ -7506,4 +7506,12 @@ English to Arabic translation
   <data name="DxfImport.DimensionUnitChange" xml:space="preserve">
     <value>يحتوي ملف DXF على أبعاد تتطلب تحويل الوحدات. صدّر الرسم بوحدة المشروع الحالية ثم افتحه مجددًا.</value>
   </data>
+  <data name="DxfImport.MissingUnits" xml:space="preserve">
+    <value>لم تُحدَّد وحدة في ملف DXF. اختر وحدة إحداثيات الملف المصدر.
+‎mm → {0:G6} × {1:G6} {4}‎
+‎in → {2:G6} × {3:G6} {4}‎</value>
+  </data>
+  <data name="DxfImport.DrawingSize" xml:space="preserve">
+    <value>حجم الرسم ‎{0:G6} × {1:G6} {2}‎</value>
+  </data>
 </root>

@@ -7497,4 +7497,12 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="DxfImport.DimensionUnitChange" xml:space="preserve">
     <value>O ficheiro DXF contém cotas que exigem a conversão de unidades. Exporte o desenho na unidade atual do projeto e volte a abri-lo.</value>
   </data>
+  <data name="DxfImport.MissingUnits" xml:space="preserve">
+    <value>O ficheiro DXF não indica uma unidade. Escolha a unidade das coordenadas de origem.
+mm → {0:G6} × {1:G6} {4}
+in → {2:G6} × {3:G6} {4}</value>
+  </data>
+  <data name="DxfImport.DrawingSize" xml:space="preserve">
+    <value>Dimensão do desenho {0:G6} × {1:G6} {2}</value>
+  </data>
 </root>

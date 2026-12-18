@@ -29,7 +29,7 @@ public class DXFImportExportExtended : Interface0
 		this.projectUnit = projectUnit;
 	}
 
-	private DrawingUnits ProjectDrawingUnits =>
+	internal DrawingUnits ProjectDrawingUnits =>
 		(projectUnit ?? Configuration.GetConfiguration().MeasurementUnit) == CommonEnums.eMeasurementUnit.INCH
 			? DrawingUnits.Inches : DrawingUnits.Millimeters;
 
@@ -218,7 +218,8 @@ public class DXFImportExportExtended : Interface0
 
 	public List<IDrawObject> Open(string FileName) => Open(FileName, reportInvalidFormat: true);
 
-	internal List<IDrawObject> Open(string FileName, bool reportInvalidFormat)
+	internal List<IDrawObject> Open(string FileName, bool reportInvalidFormat,
+		Func<SteelsCAM.DrawingGeometry.RectangleF, DrawingUnits, DrawingUnits?> resolveMissingUnits = null)
 	{
 		List<IDrawObject> list = new List<IDrawObject>();
 		bool bool_ = false;
@@ -235,7 +236,6 @@ public class DXFImportExportExtended : Interface0
 				? (DrawingUnits)unit : DrawingUnits.Unitless;
 			if (!Enum.IsDefined(sourceUnits))
 				throw new InvalidDataException(LocalizedText.Get("DxfImport.InvalidUnits"));
-			double scale = UnitHelper.ConversionFactor(sourceUnits, ProjectDrawingUnits);
 			if (!string.IsNullOrEmpty(reader.D.CreatedBy))
 			{
 				Version result = null;
@@ -329,6 +329,15 @@ public class DXFImportExportExtended : Interface0
 				}
 				return new List<IDrawObject>();
 			}
+			var targetUnits = ProjectDrawingUnits;
+			if (sourceUnits == DrawingUnits.Unitless && list.Count > 0 && resolveMissingUnits != null)
+			{
+				var resolved = resolveMissingUnits(RectangleHelper.GetBoundingRectangle(list), targetUnits);
+				if (resolved == null)
+					return [];
+				sourceUnits = resolved.Value;
+			}
+			double scale = UnitHelper.ConversionFactor(sourceUnits, targetUnits);
 			if (scale == 1)
 				return list;
 			if (list.Any(HasDimension))
