@@ -55,6 +55,25 @@ public sealed class DxfExportTests
 		Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
 	}
 
+	[Fact]
+	public void AppliesNegativeInsertRotationToBlockGeometry()
+	{
+		var block = new DXFLibrary.Block();
+		block.AddEntity(new DXFLibrary.Line(0, 0, 10, 0, 0));
+		block.SetName("ROTATED");
+		var blocks = new DXFLibrary.Blocks();
+		blocks.addBlock(block);
+
+		var insert = new DXFLibrary.Insert("ROTATED", 0, 0, 0, 0, 0, 1, 1, 1, -90);
+		var insertTool = Assert.IsType<InsertTool>(DXFImportExportExtended.DrawInsertDXF(insert, blocks, bool_0: false));
+		var line = Assert.IsType<LineTool>(Assert.Single(insertTool.InsertParam.InsertObjects));
+
+		Assert.Equal(0, line.LineParam.StartPoint.XWhole, 8);
+		Assert.Equal(0, line.LineParam.StartPoint.YWhole, 8);
+		Assert.Equal(0, line.LineParam.EndPoint.XWhole, 8);
+		Assert.Equal(-10, line.LineParam.EndPoint.YWhole, 8);
+	}
+
 	private static string CreateSplineDxf(string controlPointData)
 	{
 		return $"0\nSECTION\n2\nENTITIES\n0\nSPLINE\n70\n0\n71\n2\n72\n6\n73\n3\n40\n0\n40\n0\n40\n0\n40\n1\n40\n1\n40\n1\n{controlPointData}\n0\nENDSEC\n0\nEOF\n";
