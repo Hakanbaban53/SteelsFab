@@ -7885,4 +7885,7 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
     <value>Предложено назначение для {0} траекторий резки, {1} траекторий маркировки и {2} открытых траекторий. Продолжить с этими назначениями?</value>
   </data>
+  <data name="DxfImport.InvalidEllipse" xml:space="preserve">
+    <value>У эллипса в строке {0} файла DXF недопустимая ось, отношение радиусов или нормаль.</value>
+  </data>
 </root>

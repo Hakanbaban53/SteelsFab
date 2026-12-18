@@ -7834,4 +7834,7 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
   <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
     <value>Für {0} Schnittpfade, {1} Markierungspfade und {2} offene Pfade liegen Vorschläge vor. Mit diesen Rollen fortfahren?</value>
   </data>
+  <data name="DxfImport.InvalidEllipse" xml:space="preserve">
+    <value>Die Ellipse in DXF-Zeile {0} hat eine ungültige Achse, ein ungültiges Radienverhältnis oder eine ungültige Normale.</value>
+  </data>
 </root>

@@ -91,27 +91,12 @@ public class EllipseHelper
 
 	public static UnitPoint GetPointOnEllipseUsingLinearEqn(EllipseParameter ellipseParam, double angleR)
 	{
-		double xRadius = ellipseParam.XRadius;
-		double yRadius = ellipseParam.YRadius;
-		double num = angleR * (180.0 / Math.PI);
-		double num2 = num;
-		if (num2 < 0.0)
-		{
-			num2 += 360.0;
-		}
-		int num3 = (!(num2 > 90.0) || num2 > 270.0) ? 1 : (-1);
-		double num4 = xRadius * xRadius;
-		double num5 = yRadius * yRadius;
-		double num6 = Math.Tan(angleR);
-		double num7 = num6 * num6;
-		double num8 = (double)num3 * xRadius * yRadius / Math.Sqrt(num5 + num4 * num7);
-		double num9 = num6 * num8;
-		double num10 = ConversionHelper.DegressToRadians(ellipseParam.Angle).RoundToThreePrecision();
-		double num11 = num8 * Math.Cos(num10) - num9 * Math.Sin(num10);
-		double num12 = num9 * Math.Cos(num10) + num8 * Math.Sin(num10);
-		double double_ = ellipseParam.CenterPoint.XWhole + num11;
-		double double_2 = ellipseParam.CenterPoint.YWhole + num12;
-		return new UnitPoint(double_, double_2);
+		var (sin, cos) = Math.SinCos(angleR);
+		double radius = 1 / double.Hypot(cos / ellipseParam.XRadius, sin / ellipseParam.YRadius);
+		var (rotationSin, rotationCos) = Math.SinCos(ConversionHelper.DegressToRadians(ellipseParam.Angle));
+		return new UnitPoint(
+			ellipseParam.CenterPoint.XWhole + radius * (cos * rotationCos - sin * rotationSin),
+			ellipseParam.CenterPoint.YWhole + radius * (cos * rotationSin + sin * rotationCos));
 	}
 
 	public static UnitPoint GetPointOnEllipse(EllipseTool ellipseTool_0, double double_0)

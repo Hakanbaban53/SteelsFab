@@ -7832,4 +7832,7 @@ Alkalmazza a rajzon látható javítást?</value>
   <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
     <value>{0} vágási, {1} jelölési és {2} nyitott pálya szerepe javaslat. Folytatja ezekkel a szerepekkel?</value>
   </data>
+  <data name="DxfImport.InvalidEllipse" xml:space="preserve">
+    <value>A DXF {0}. sorában lévő ellipszis tengelye, sugáraránya vagy normálvektora érvénytelen.</value>
+  </data>
 </root>

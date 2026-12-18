@@ -17,6 +17,90 @@ namespace SteelsCAM.Tests;
 
 public sealed class DxfExportTests
 {
+	[Theory]
+	[InlineData(1, -0.7, 0.95)]
+	[InlineData(-1, -0.7, 0.95)]
+	[InlineData(1, 0.4, 0.40005)]
+	public void KeepsPhysicalEndpointsOfRotatedPartialDxfEllipses(int normal, double start, double end)
+	{
+		const double x = 1234567.123456789;
+		const double y = -987654.7654321;
+		const double tolerance = 1e-8;
+		var directory = Directory.CreateTempSubdirectory("steelscam-ellipse-dxf-");
+		try
+		{
+			var source = Path.Combine(directory.FullName, "source.dxf");
+			var saved = Path.Combine(directory.FullName, "saved.dxf");
+			string entity = FormattableString.Invariant(
+				$"0\nELLIPSE\n42\n{end:R}\n21\n30\n20\n{y:R}\n10\n{x:R}\n11\n40\n40\n0.4\n41\n{start:R}\n230\n{normal}\n");
+			File.WriteAllText(source, "0\nSECTION\n2\nENTITIES\n" + entity + "0\nENDSEC\n0\nEOF\n");
+			var token = TestContext.Current.CancellationToken;
+			var drawing = StaticCanvas.OpenFile(source, token);
+			var expectedStart = Expected(normal > 0 ? start : end);
+			var expectedEnd = Expected(normal > 0 ? end : start);
+			AssertDesktop(drawing, expectedStart, expectedEnd, x, y);
+			Assert.True(new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM).Save(drawing, saved));
+			AssertDesktop(StaticCanvas.OpenFile(saved, token), expectedStart, expectedEnd, x, y);
+
+			using var stream = File.OpenRead(saved);
+			var independent = Assert.IsType<Ellipse>(Assert.Single(CadDrawing.Read(stream, token).Entities));
+			var independentPoints = Assert.Single(DxfGeometry.PathsFor(independent));
+			AssertPoint(expectedStart, independentPoints[0]);
+			AssertPoint(expectedEnd, independentPoints[^1]);
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		UnitPoint Expected(double parameter) => new(
+			x + 40 * Math.Cos(parameter) - normal * 12 * Math.Sin(parameter),
+			y + 30 * Math.Cos(parameter) + normal * 16 * Math.Sin(parameter));
+
+		static void AssertDesktop(List<IDrawObject> drawing, UnitPoint startPoint, UnitPoint endPoint, double x, double y)
+		{
+			var ellipse = Assert.IsType<EllipseTool>(Assert.Single(drawing));
+			Assert.False(ellipse.EllipseParam.IsFullEllipse);
+			AssertPoint(new UnitPoint(x, y), ellipse.EllipseParam.CenterPoint);
+			Assert.Equal(50, ellipse.EllipseParam.XRadius, 9);
+			Assert.Equal(20, ellipse.EllipseParam.YRadius, 9);
+			var points = ellipse.GetPolylinePoints(isAllPoints: true);
+			AssertPoint(startPoint, points[0]);
+			AssertPoint(endPoint, points[^1]);
+			var segments = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing).Cast<LineTool>().ToArray();
+			AssertPoint(startPoint, segments[0].LineParam.StartPoint);
+			AssertPoint(endPoint, segments[^1].LineParam.EndPoint);
+			Assert.All(segments, segment =>
+			{
+				var midpoint = (segment.LineParam.StartPoint + segment.LineParam.EndPoint) / 2;
+				double localX = 0.8 * (midpoint.XWhole - x) + 0.6 * (midpoint.YWhole - y);
+				double localY = -0.6 * (midpoint.XWhole - x) + 0.8 * (midpoint.YWhole - y);
+				double relativeRadius = double.Hypot(localX / 50, localY / 20);
+				Assert.InRange(50 * Math.Abs(1 - relativeRadius), 0, 0.02);
+			});
+		}
+
+		static void AssertPoint(UnitPoint expected, UnitPoint actual)
+		{
+			Assert.Equal(expected.XWhole, actual.XWhole, tolerance);
+			Assert.Equal(expected.YWhole, actual.YWhole, tolerance);
+		}
+	}
+
+	[Theory]
+	[InlineData(30, "1")]
+	[InlineData(31, "-2")]
+	[InlineData(220, "0.125")]
+	[InlineData(230, "0")]
+	[InlineData(40, "1.25")]
+	[InlineData(42, "NaN")]
+	public void RejectsInvalidOrNonPlanarDxfEllipses(int code, string value)
+	{
+		string ellipse = $"0\nSECTION\n2\nENTITIES\n0\nELLIPSE\n10\n13\n20\n-5\n11\n40\n21\n30\n40\n0.4\n{code}\n{value}\n0\nENDSEC\n0\nEOF\n";
+		using var stream = new MemoryStream(Encoding.ASCII.GetBytes(ellipse));
+		Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken));
+	}
+
 	[Fact]
 	public void ReadsExplicitProductionRolesWhenDxfColorsChange()
 	{

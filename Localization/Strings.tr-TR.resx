@@ -7866,4 +7866,7 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
   <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
     <value>{0} kesim yolu, {1} markalama yolu ve {2} açık yol için işlem türü önerildi. Bu işlem türleriyle devam edilsin mi?</value>
   </data>
+  <data name="DxfImport.InvalidEllipse" xml:space="preserve">
+    <value>DXF dosyasının {0}. satırındaki elipsin ekseni, yarıçap oranı veya normal vektörü geçersiz.</value>
+  </data>
 </root>

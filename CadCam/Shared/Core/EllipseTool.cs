@@ -73,26 +73,6 @@ public partial class EllipseTool : IDrawObject
 		}
 	}
 
-	private double method_0(UnitPoint unitPoint_0)
-	{
-		UnitPoint centerPoint = EllipseParam.CenterPoint;
-		double yRadius = EllipseParam.YRadius;
-		double d = (unitPoint_0.YWhole - centerPoint.YWhole) / yRadius;
-		double num = Math.Asin(d) * (180.0 / Math.PI);
-		num = (360.0 + num) % 360.0;
-		double num2 = 180.0 - num;
-		num2 = (360.0 + num2) % 360.0;
-		UnitPoint unitPoint_1 = CircleHelper.PointOnCircle(centerPoint, yRadius, num * (Math.PI / 180.0));
-		UnitPoint unitPoint_2 = CircleHelper.PointOnCircle(centerPoint, yRadius, num2 * (Math.PI / 180.0));
-		double num3 = PointHelper.Distance(unitPoint_0, unitPoint_1);
-		double num4 = PointHelper.Distance(unitPoint_0, unitPoint_2);
-		if (num3 < num4)
-		{
-			return num * (Math.PI / 180.0);
-		}
-		return num2 * (Math.PI / 180.0);
-	}
-
 	public override string GetInfoAsString()
 	{
 		EllipseParam.AnglePoint(Angle, EllipseParam.XRadius);
@@ -345,40 +325,36 @@ public partial class EllipseTool : IDrawObject
 
 	public override Entity GetDXFEntity()
 	{
-		UnitPoint unitPoint = HitUtil.LineEndpointFloating(new UnitPoint(0.0, 0.0), ConversionHelper.DegressToRadians(EllipseParam.Angle), EllipseParam.XRadius, bool_0: false);
-		double xWhole = unitPoint.XWhole;
-		double yWhole = unitPoint.YWhole;
-		double double_ = 0.0;
-		double double_2 = Math.PI * 2.0;
-		if (!EllipseParam.IsFullEllipse)
-		{
-			double_ = method_0(EllipseParam.StartPoint);
-			double_2 = method_0(EllipseParam.EndPoint);
-		}
-		return new DXFLibrary.Ellipse(EllipseParam.CenterPoint.XWhole, EllipseParam.CenterPoint.YWhole, xWhole, yWhole, EllipseParam.YRadius / EllipseParam.XRadius, double_, double_2, "0", OperationMode.ToColorCode());
+		var (major, minor, angle, shift) = DxfAxes();
+		var (sin, cos) = Math.SinCos(ConversionHelper.DegressToRadians(angle));
+		double start = EllipseParam.IsFullEllipse ? 0 : ToCurveParameter(EllipseParam.StartAngleR - shift);
+		double end = EllipseParam.IsFullEllipse ? Math.Tau : ToCurveParameter(EllipseParam.EndAngleR - shift);
+		return new DXFLibrary.Ellipse(EllipseParam.CenterPoint.XWhole, EllipseParam.CenterPoint.YWhole,
+			major * cos, major * sin, minor / major, start, end, "0", OperationMode.ToColorCode());
+
+		double ToCurveParameter(double angleR) => Math.Atan2(major * Math.Sin(angleR), minor * Math.Cos(angleR));
 	}
 
 	public override EntityObject GetNetDXFEntity()
 	{
-		bool flag;
-		double num = (flag = EllipseParam.XRadius < EllipseParam.YRadius) ? EllipseParam.YRadius : EllipseParam.XRadius;
-		double num2 = flag ? EllipseParam.XRadius : EllipseParam.YRadius;
-		double num3 = EllipseParam.Angle;
-		if (flag)
+		var (major, minor, angle, shift) = DxfAxes();
+		var ellipse = new netDxf.Entities.Ellipse(DxfGeometry.ToVector(EllipseParam.CenterPoint), 2 * major, 2 * minor)
 		{
-			num3 += 90.0;
-		}
-		netDxf.Entities.Ellipse ellipse = new netDxf.Entities.Ellipse(new Vector2(EllipseParam.CenterPoint.XWhole, EllipseParam.CenterPoint.YWhole), num * 2.0, num2 * 2.0);
-		ellipse.Color = new AciColor(OperationMode.ToColorCode());
-		netDxf.Entities.Ellipse ellipse2 = ellipse;
+			Color = new AciColor(OperationMode.ToColorCode()),
+			Rotation = angle
+		};
 		if (!EllipseParam.IsFullEllipse)
 		{
-			ellipse2.StartAngle = LineHelper.LineAngle(EllipseParam.CenterPoint, EllipseParam.StartPoint);
-			ellipse2.EndAngle = LineHelper.LineAngle(EllipseParam.CenterPoint, EllipseParam.EndPoint);
+			ellipse.StartAngle = (EllipseParam.StartAngleR - shift) * (180 / Math.PI);
+			ellipse.EndAngle = (EllipseParam.EndAngleR - shift) * (180 / Math.PI);
 		}
-		ellipse2.Rotation = num3;
-		return ellipse2;
+		return ellipse;
 	}
+
+	private (double Major, double Minor, double Angle, double Shift) DxfAxes() =>
+		EllipseParam.XRadius >= EllipseParam.YRadius
+			? (EllipseParam.XRadius, EllipseParam.YRadius, EllipseParam.Angle, 0)
+			: (EllipseParam.YRadius, EllipseParam.XRadius, EllipseParam.Angle + 90, Math.PI / 2);
 
 	protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
 	{

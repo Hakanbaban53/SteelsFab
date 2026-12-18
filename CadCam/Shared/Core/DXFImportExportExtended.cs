@@ -746,25 +746,27 @@ public class DXFImportExportExtended : Interface0
 
 	public static IDrawObject DrawEllipseDxf(Entity entity_0)
 	{
-		double double_ = 1.0;
-		Ellipse ellipse = entity_0 as Ellipse;
-		UnitPoint unitPoint = OCSToWCSUtil.ConvertOCSToWCS(new UnitPoint(ellipse.StartX, ellipse.StartY), 0.0, 0.0, double_);
-		UnitPoint unitPoint2 = new UnitPoint(unitPoint.XWhole + ellipse.EndX, unitPoint.YWhole + ellipse.EndY);
-		double num = PointHelper.Distance(unitPoint2, unitPoint);
-		double yRadius = num * ellipse.Ratio;
-		EllipseParameter ellipseParameter = new EllipseParameter(unitPoint);
-		ellipseParameter.XRadius = num;
-		ellipseParameter.YRadius = yRadius;
-		ellipseParameter.Angle = LineHelper.LineAngle(unitPoint, unitPoint2);
-		ellipseParameter.StartAngleR = GetEllipsePointAngleFromParametricAngle(ellipseParameter, ellipse.StartParameter);
-		ellipseParameter.EndAngleR = GetEllipsePointAngleFromParametricAngle(ellipseParameter, ellipse.EndParameter);
-		return ShapeFactory.CreateShape(CommonEnums.eShape.Ellipse, ellipseParameter, ellipse.Color);
-	}
+		var ellipse = (Ellipse)entity_0;
+		var center = new UnitPoint(ellipse.StartX, ellipse.StartY);
+		double majorRadius = double.Hypot(ellipse.EndX, ellipse.EndY);
+		double rotation = MathHelper.NormalizeAngle(Math.Atan2(ellipse.EndY, ellipse.EndX) * (180 / Math.PI));
+		var parameter = new EllipseParameter(center, majorRadius, majorRadius * ellipse.Ratio, rotation);
+		double sweep = ellipse.EndParameter - ellipse.StartParameter;
+		bool legacyFullEllipse = ellipse.StartParameter == 0 && ellipse.EndParameter == (float)Math.Tau;
+		if (Math.Abs(sweep) != Math.Tau && sweep != 0 && !legacyFullEllipse)
+		{
+			// CAD stores counter-clockwise angles relative to the major axis.
+			bool reversed = ellipse.NormalZ < 0;
+			parameter.StartAngleR = ToPolarAngle(reversed ? -ellipse.EndParameter : ellipse.StartParameter);
+			parameter.EndAngleR = ToPolarAngle(reversed ? -ellipse.StartParameter : ellipse.EndParameter);
+		}
+		return ShapeFactory.CreateShape(CommonEnums.eShape.Ellipse, parameter, ellipse.Color);
 
-	private static double GetEllipsePointAngleFromParametricAngle(EllipseParameter ellipseParam, double angleParam)
-	{
-		UnitPoint unitPoint = CircleHelper.PointOnCircle(ellipseParam.CenterPoint, ellipseParam.XRadius, angleParam);
-		return LineHelper.LineAngleR(unitPoint_1: new UnitPoint(double_1: CircleHelper.PointOnCircle(ellipseParam.CenterPoint, ellipseParam.YRadius, angleParam).YWhole, double_0: unitPoint.XWhole), unitPoint_0: ellipseParam.CenterPoint, double_0: 0.0) % (Math.PI * 2.0);
+		double ToPolarAngle(double angle)
+		{
+			double polarAngle = Math.Atan2(ellipse.Ratio * Math.Sin(angle), Math.Cos(angle));
+			return polarAngle < 0 ? polarAngle + Math.Tau : polarAngle;
+		}
 	}
 
 	public static IDrawObject DrawTextDxf(Entity entity_0, bool bool_0)

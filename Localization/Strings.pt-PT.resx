@@ -7586,4 +7586,7 @@ Aplicar a reparação apresentada no desenho?</value>
   <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
     <value>Foram sugeridas funções para {0} trajetórias de corte, {1} de marcação e {2} abertas. Continuar com estas funções?</value>
   </data>
+  <data name="DxfImport.InvalidEllipse" xml:space="preserve">
+    <value>A elipse na linha {0} do DXF tem um eixo, uma relação de raios ou uma normal inválidos.</value>
+  </data>
 </root>

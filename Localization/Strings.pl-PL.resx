@@ -7884,4 +7884,7 @@ Zastosować naprawę pokazaną na rysunku?</value>
   <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
     <value>Zasugerowano role dla {0} ścieżek cięcia, {1} ścieżek znakowania i {2} otwartych ścieżek. Kontynuować z tymi rolami?</value>
   </data>
+  <data name="DxfImport.InvalidEllipse" xml:space="preserve">
+    <value>Elipsa w wierszu {0} pliku DXF ma nieprawidłową oś, stosunek promieni lub wektor normalny.</value>
+  </data>
 </root>
