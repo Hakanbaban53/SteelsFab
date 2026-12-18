@@ -7712,6 +7712,9 @@
   <data name="Workspace.CopyOriginalToCad" xml:space="preserve">
     <value>Копировать исходную деталь в CAD</value>
   </data>
+  <data name="Workspace.SplineConversionFailed" xml:space="preserve">
+    <value>Не удалось преобразовать сплайн с допуском {0:0.00} мм. Перед добавлением детали проверьте контрольные точки или упростите кривую.</value>
+  </data>
   <data name="Workspace.InvalidTransfer" xml:space="preserve">
     <value>Проверьте открытые или неподдерживаемые контуры и ошибки смещения. Исправьте геометрию в CAD.</value>
   </data>

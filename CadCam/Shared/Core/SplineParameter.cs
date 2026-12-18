@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam;
 
 [Serializable]
 [ProtoContract(SkipConstructor = true)]
-public class SplineParameter : IShapeParameter
+public partial class SplineParameter : IShapeParameter
 {
 	internal const int MaxDegree = 10;
 
@@ -334,33 +334,47 @@ public class SplineParameter : IShapeParameter
 		}
 	}
 
-	private UnitPoint EvaluateSpan(IReadOnlyList<double> knots, IReadOnlyList<double> weights,
-		int span, double parameter, Span<(double X, double Y, double Weight)> work)
+	private readonly record struct WeightedPoint(double X, double Y, double Weight)
+	{
+		public UnitPoint Position => new(X, Y);
+		public bool IsFinite => double.IsFinite(X) && double.IsFinite(Y) && double.IsFinite(Weight) && Weight > 0;
+
+		public static WeightedPoint Blend(WeightedPoint left, WeightedPoint right, double fraction)
+		{
+			if (fraction == 0)
+				return left;
+			if (fraction == 1)
+				return right;
+
+			// Keep positions divided by weight to avoid overflowing X * Weight or Y * Weight.
+			double rightWeight = fraction * right.Weight;
+			double weight = (1 - fraction) * left.Weight + rightWeight;
+			double mix = rightWeight / weight;
+			return new((1 - mix) * left.X + mix * right.X, (1 - mix) * left.Y + mix * right.Y, weight);
+		}
+	}
+
+	private WeightedPoint EvaluateBlossom(IReadOnlyList<double> knots, IReadOnlyList<double> weights, int span,
+		double start, double end, int endArgumentCount, Span<WeightedPoint> work)
 	{
 		for (int i = 0; i <= mDegree; i++)
 		{
 			int index = span - mDegree + i;
 			var point = mControlPoints[index];
-			work[i] = (point.XWhole, point.YWhole, weights[index]);
+			work[i] = new(point.XWhole, point.YWhole, weights[index]);
 		}
 
-		// De Boor interpolation in homogeneous coordinates, with positions kept divided by weight.
 		for (int level = 1; level <= mDegree; level++)
 		{
+			double argument = level <= mDegree - endArgumentCount ? start : end;
 			for (int i = mDegree; i >= level; i--)
 			{
 				int index = span - mDegree + i;
-				double fraction = (parameter - knots[index]) / (knots[index + mDegree + 1 - level] - knots[index]);
-				var left = work[i - 1];
-				var right = work[i];
-				double rightWeight = fraction * right.Weight;
-				double weight = (1 - fraction) * left.Weight + rightWeight;
-				double mix = rightWeight / weight;
-				work[i] = ((1 - mix) * left.X + mix * right.X, (1 - mix) * left.Y + mix * right.Y, weight);
+				double fraction = (argument - knots[index]) / (knots[index + mDegree + 1 - level] - knots[index]);
+				work[i] = WeightedPoint.Blend(work[i - 1], work[i], fraction);
 			}
 		}
-		var result = work[mDegree];
-		return new UnitPoint(result.X, result.Y);
+		return work[mDegree];
 	}
 
 	private void CalculatePoints()
@@ -395,7 +409,7 @@ public class SplineParameter : IShapeParameter
 		}
 
 		int stepsPerSpan = Math.Max(1, count * Math.Max(1, mPointsPerControlPoint) / spanCount);
-		Span<(double X, double Y, double Weight)> work = stackalloc (double, double, double)[mDegree + 1];
+		Span<WeightedPoint> work = stackalloc WeightedPoint[mDegree + 1];
 		int lastSpan = mDegree;
 		for (int span = mDegree; span < count; span++)
 		{
@@ -405,10 +419,10 @@ public class SplineParameter : IShapeParameter
 			for (int step = 0; step < stepsPerSpan; step++)
 			{
 				double parameter = start + (end - start) * ((double)step / stepsPerSpan);
-				mSplinePoints.Add(EvaluateSpan(knots, weights, span, parameter, work));
+				mSplinePoints.Add(EvaluateBlossom(knots, weights, span, parameter, parameter, 0, work).Position);
 			}
 			lastSpan = span;
 		}
-		mSplinePoints.Add(IsPeriodic ? mSplinePoints[0] : EvaluateSpan(knots, weights, lastSpan, knots[count], work));
+		mSplinePoints.Add(IsPeriodic ? mSplinePoints[0] : EvaluateBlossom(knots, weights, lastSpan, knots[count], knots[count], 0, work).Position);
 	}
 }

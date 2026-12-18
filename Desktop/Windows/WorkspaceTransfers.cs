@@ -149,7 +149,7 @@ public partial class MainWorkspace
 			else
 				await PresentExistingCamParts(parts);
 		}
-		catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+		catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
 		{
 			await ShowCamJobMessage(error.Message, FindText("AddPart"), MessageBoxIconKind.Error);
 		}
@@ -244,9 +244,18 @@ public partial class MainWorkspace
 	{
 		await AddWorkspaceParts(async parts =>
 		{
-			if (prepare(parts))
-				return true;
-			await ShowCamJobMessage(LocalizedText.Get("Workspace.InvalidTransfer"), FindText("AddPart"), MessageBoxIconKind.Warning);
+			string message;
+			try
+			{
+				if (prepare(parts))
+					return true;
+				message = LocalizedText.Get("Workspace.InvalidTransfer");
+			}
+			catch (InvalidDataException error)
+			{
+				message = error.Message;
+			}
+			await ShowCamJobMessage(message, FindText("AddPart"), MessageBoxIconKind.Warning);
 			return false;
 		});
 	}

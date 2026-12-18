@@ -7711,6 +7711,9 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Workspace.CopyOriginalToCad" xml:space="preserve">
     <value>Kopiuj oryginalną część do CAD</value>
   </data>
+  <data name="Workspace.SplineConversionFailed" xml:space="preserve">
+    <value>Nie można przekształcić splajnu z tolerancją {0:0.00} mm. Sprawdź punkty kontrolne lub uprość krzywą przed dodaniem części.</value>
+  </data>
   <data name="Workspace.InvalidTransfer" xml:space="preserve">
     <value>Sprawdź otwarte lub nieobsługiwane kontury i błędy odsunięcia. Popraw geometrię w CAD.</value>
   </data>

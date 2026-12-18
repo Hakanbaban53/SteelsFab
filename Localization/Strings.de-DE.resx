@@ -7661,6 +7661,9 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Workspace.CopyOriginalToCad" xml:space="preserve">
     <value>Originalteil in CAD kopieren</value>
   </data>
+  <data name="Workspace.SplineConversionFailed" xml:space="preserve">
+    <value>Der Spline konnte nicht innerhalb von {0:0.00} mm umgewandelt werden. Prüfen Sie die Kontrollpunkte oder vereinfachen Sie die Kurve, bevor Sie das Teil hinzufügen.</value>
+  </data>
   <data name="Workspace.InvalidTransfer" xml:space="preserve">
     <value>Prüfen Sie offene oder nicht unterstützte Konturen und Versatzfehler. Korrigieren Sie die Geometrie in CAD.</value>
   </data>

@@ -8862,6 +8862,9 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Workspace.CopyOriginalToCad" xml:space="preserve">
     <value>Copy original part to CAD</value>
   </data>
+  <data name="Workspace.SplineConversionFailed" xml:space="preserve">
+    <value>The spline could not be converted within {0:0.00} mm. Check its control points or simplify the curve before adding the part.</value>
+  </data>
   <data name="Workspace.InvalidTransfer" xml:space="preserve">
     <value>Check for open or unsupported contours and offset errors. Correct the geometry in CAD and try again.</value>
   </data>

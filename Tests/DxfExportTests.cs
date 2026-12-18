@@ -1100,6 +1100,116 @@ public sealed class DxfExportTests
 		}
 	}
 
+	[Theory]
+	[InlineData(CommonEnums.eMeasurementUnit.MM, 1)]
+	[InlineData(CommonEnums.eMeasurementUnit.INCH, 25.4)]
+	public void CamPolylineKeepsALargeRationalQuarterCircleWithinPhysicalTolerance(
+		CommonEnums.eMeasurementUnit units, double millimetersPerUnit)
+	{
+		const double radiusMillimeters = 2000;
+		const double toleranceMillimeters = 0.05;
+		double radius = radiusMillimeters / millimetersPerUnit;
+		var temporary = Directory.CreateTempSubdirectory("steelscam-cam-spline-tolerance-");
+		try
+		{
+			string path = Path.Combine(temporary.FullName, "large-spline.dxf");
+			File.WriteAllText(path, SplineDxf([0, 0, 0, 1, 1, 1],
+				[(radiusMillimeters, 0), (radiusMillimeters, radiusMillimeters), (0, radiusMillimeters)], [1, Math.Sqrt(0.5), 1], flags: 4));
+			var importer = new DXFImportExportExtended(units) { CancellationToken_0 = TestContext.Current.CancellationToken };
+			var drawing = importer.Open(path, reportInvalidFormat: false);
+			var source = Assert.IsType<SplineTool>(Assert.Single(drawing));
+
+			var edges = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(ShapeHelper.ConvertSplinesToPolylines(drawing, units))
+				.Cast<LineTool>().ToArray();
+
+			Assert.Equal(radius, edges[0].LineParam.StartPoint.XWhole, 10);
+			Assert.Equal(radius, edges[^1].LineParam.EndPoint.YWhole, 10);
+			Assert.Equal(3, source.SplineParam.ControlPoints.Count);
+			double maxSagitta = edges.Max(line =>
+			{
+				var a = line.LineParam.StartPoint;
+				var b = line.LineParam.EndPoint;
+				// For a chord of a circle the largest distance from the circle is at the chord's midpoint.
+				return radius - double.Hypot((a.XWhole + b.XWhole) / 2, (a.YWhole + b.YWhole) / 2);
+			});
+			Assert.InRange(maxSagitta * millimetersPerUnit, 0, toleranceMillimeters);
+		}
+		finally
+		{
+			temporary.Delete(recursive: true);
+		}
+	}
+
+	[Fact]
+	public void CamPolylineResolvesBothSidesOfAnInflectionAndAShortKnotSpan()
+	{
+		(double X, double Y)[] controls = [(0, 0), (25, 50), (50, -50), (75, 0), (100, 55), (120, 75), (150, 60)];
+		double[] weights = [1, 1, 1, 1, 0.1, 4, 1];
+		using var stream = new MemoryStream(Encoding.ASCII.GetBytes(SplineDxf(
+			[0, 0, 0, 0, 1e-6, 1e-6, 1e-6, 1, 1, 1, 1], controls, weights, flags: 4, degree: 3)));
+		var document = DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken);
+		var source = DXFImportExportExtended.DrawSPLineDXF(Assert.Single(document.entities.method_12().OfType<DXFLibrary.SpLine>()));
+		source.AssignProductionRole(ProductionRole.Marking);
+		var join = JoinTool.GetJoinTool(new JointToolParameter(source));
+
+		var converted = ShapeHelper.ConvertSplinesToPolylines([join], CommonEnums.eMeasurementUnit.MM);
+		var chords = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(converted).Cast<LineTool>().ToArray();
+
+		Assert.Contains(chords, chord => chord.LineParam.EndPoint.XWhole == 75 && chord.LineParam.EndPoint.YWhole == 0);
+		Assert.All(chords, chord => Assert.Equal(ProductionRole.Marking, chord.ProductionRole));
+		for (int span = 0; span < 2; span++)
+		{
+			for (int step = 0; step <= 512; step++)
+			{
+				double t = step / 512.0, u = 1 - t;
+				double[] bernstein = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+				double x = 0, y = 0, weight = 0;
+				for (int i = 0; i < 4; i++)
+				{
+					int index = 3 * span + i;
+					double term = bernstein[i] * weights[index];
+					x += term * controls[index].X;
+					y += term * controls[index].Y;
+					weight += term;
+				}
+				var point = new UnitPoint(x / weight, y / weight);
+				Assert.InRange(chords.Min(chord => LineHelper.FindDistanceToSegment(
+					point, chord.LineParam.StartPoint, chord.LineParam.EndPoint)), 0, 0.05);
+			}
+		}
+	}
+
+	[Fact]
+	public void CamPolylineKeepsGeometryWhenAllSplineWeightsShareAVerySmallScale()
+	{
+		const double scale = 1e-318;
+		double[] knots = [0, 0, 0, 1, 1, 1];
+		(double X, double Y)[] controls = [(100, 0), (100, 100), (0, 100)];
+		double[] weights = [scale, Math.Sqrt(0.5) * scale, scale];
+		using var stream = new MemoryStream(Encoding.ASCII.GetBytes(SplineDxf(knots, controls, weights, flags: 4)));
+		var document = DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken);
+		var source = DXFImportExportExtended.DrawSPLineDXF(Assert.Single(document.entities.method_12().OfType<DXFLibrary.SpLine>()));
+
+		var converted = ShapeHelper.ConvertSplinesToPolylines([source], CommonEnums.eMeasurementUnit.MM);
+
+		var vertices = Assert.IsType<PolyLineTool>(Assert.Single(converted)).PolyLineParam.Points;
+		Assert.All(vertices, point => Assert.InRange(double.Hypot(point.XWhole, point.YWhole), 99.9997, 100.0003));
+	}
+
+	[Fact]
+	public void CamPolylineRejectsASplineThatWouldExhaustTheSegmentBudget()
+	{
+		const double radius = 1e9;
+		using var stream = new MemoryStream(Encoding.ASCII.GetBytes(SplineDxf(
+			[0, 0, 0, 1, 1, 1], [(radius, 0), (radius, radius), (0, radius)], [1, Math.Sqrt(0.5), 1], flags: 4)));
+		var document = DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken);
+		var source = DXFImportExportExtended.DrawSPLineDXF(Assert.Single(document.entities.method_12().OfType<DXFLibrary.SpLine>()));
+
+		Assert.Throws<InvalidDataException>(() => ShapeHelper.ConvertSplinesToPolylines([source], CommonEnums.eMeasurementUnit.MM));
+		Assert.IsType<SplineTool>(source);
+		Assert.Equal(radius, source.GetPolylinePoints(isAllPoints: true)[0].XWhole);
+	}
+
 	[Fact]
 	public void SamplesARepeatedKnotEvenWhenItsSplineSpanIsShort()
 	{
@@ -1315,10 +1425,10 @@ public sealed class DxfExportTests
 		return $"0\nSECTION\n2\nENTITIES\n0\nSPLINE\n70\n0\n71\n2\n72\n6\n73\n3\n40\n0\n40\n0\n40\n0\n40\n1\n40\n1\n40\n1\n{controlPointData}\n0\nENDSEC\n0\nEOF\n";
 	}
 
-	private static string SplineDxf(double[] knots, (double X, double Y)[] controls, double[] weights, int flags = 0, string otherEntities = "")
+	private static string SplineDxf(double[] knots, (double X, double Y)[] controls, double[] weights, int flags = 0, string otherEntities = "", int degree = 2)
 	{
 		var groups = new StringBuilder(FormattableString.Invariant(
-			$"0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nSPLINE\n71\n2\n70\n{flags}\n72\n{knots.Length}\n73\n{controls.Length}\n"));
+			$"0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nSPLINE\n71\n{degree}\n70\n{flags}\n72\n{knots.Length}\n73\n{controls.Length}\n"));
 		foreach (double knot in knots)
 			groups.Append(FormattableString.Invariant($"40\n{knot:R}\n"));
 		foreach (double weight in weights)

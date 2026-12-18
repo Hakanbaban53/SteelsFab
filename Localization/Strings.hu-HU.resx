@@ -7659,6 +7659,9 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Workspace.CopyOriginalToCad" xml:space="preserve">
     <value>Eredeti alkatrész másolása a CAD-be</value>
   </data>
+  <data name="Workspace.SplineConversionFailed" xml:space="preserve">
+    <value>A spline nem alakítható át {0:0.00} mm tűrésen belül. Az alkatrész hozzáadása előtt ellenőrizze a vezérlőpontokat, vagy egyszerűsítse a görbét.</value>
+  </data>
   <data name="Workspace.InvalidTransfer" xml:space="preserve">
     <value>Ellenőrizze a nyitott vagy nem támogatott kontúrokat és az eltolási hibákat. Javítsa a geometriát a CAD-ben.</value>
   </data>

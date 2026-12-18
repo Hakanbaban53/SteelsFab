@@ -7413,6 +7413,9 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Workspace.CopyOriginalToCad" xml:space="preserve">
     <value>Copiar peça original para CAD</value>
   </data>
+  <data name="Workspace.SplineConversionFailed" xml:space="preserve">
+    <value>Não foi possível converter a spline com uma tolerância de {0:0.00} mm. Verifique os pontos de controlo ou simplifique a curva antes de adicionar a peça.</value>
+  </data>
   <data name="Workspace.InvalidTransfer" xml:space="preserve">
     <value>Verifique os contornos abertos ou incompatíveis e os erros de compensação. Corrija a geometria no CAD.</value>
   </data>

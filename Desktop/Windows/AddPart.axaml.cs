@@ -308,7 +308,8 @@ public partial class AddPart : UserControl
 		{
 			ExceptionHelper.LogError(error);
 			if (!FormClosed)
-				await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), Title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
+				await ShowMessage(error is InvalidDataException ? error.Message : CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"),
+					Title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 		finally
 		{
@@ -1148,8 +1149,7 @@ public partial class AddPart : UserControl
 		var reference = expanded.Where(IsTransferCandidate).ToList();
 		if (reference.IsNullOrEmpty())
 			return false;
-		var usable = method_59(reference);
-		var flattened = ShapeHelper.ConvertSplinesToPolylines(usable);
+		var flattened = method_59(ShapeHelper.ConvertSplinesToPolylines(reference, CurrentConfiguration.MeasurementUnit));
 		var processed = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(flattened, bool_0: false);
 		var validation = PartTransferGeometry.Check(processed);
 		if (validation == null)
@@ -1196,8 +1196,8 @@ public partial class AddPart : UserControl
 			string summary = string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("Workspace.TransferSummary"),
 				parts.Count, parts.Sum(part => part.CAMShapeParam.ClosedShapeInnerObjects.Count),
 				parts.Sum(part => part.CAMShapeParam.MarkingShapes.Count),
-				parts.Sum(part => part.CAMShapeParam.OpenShapes.Count), excluded + expanded.Count - usable.Count,
-				usable.Count(ContainsSpline));
+				parts.Sum(part => part.CAMShapeParam.OpenShapes.Count), excluded + expanded.Count - flattened.Count,
+				reference.Count(ContainsSpline));
 			transferSummary.Text = sourcePath == null ? summary : Path.GetFileName(sourcePath) + Environment.NewLine + summary;
 			transferSummary.IsVisible = true;
 			return true;
@@ -1703,7 +1703,7 @@ public partial class AddPart : UserControl
 		}
 		list_3 = list_3.FilterIdrawObjectsForInsertTool();
 		list_3.RemoveAll((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.MText || idrawObject_0.ObjectType == CommonEnums.eShape.Text || idrawObject_0.ObjectType == CommonEnums.eShape.Insert || idrawObject_0.ObjectType == CommonEnums.eShape.Dimension);
-		list_3 = method_59(list_3);
+		list_3 = method_59(ShapeHelper.ConvertSplinesToPolylines(list_3, CurrentConfiguration.MeasurementUnit));
 		list_3 = CorrectContourCommand.CorrectShapesForCam(list_3);
 		list_3 = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list_3, bool_0: false);
 		list_2 = list_3;
@@ -1752,8 +1752,7 @@ public partial class AddPart : UserControl
 		}
 		list_2 = list_2.FilterIdrawObjectsForInsertTool();
 		list_2 = list_2.ExcludeDrawingObjects(CommonEnums.eShape.MText, CommonEnums.eShape.Text, CommonEnums.eShape.Insert, CommonEnums.eShape.Dimension);
-		list_2 = method_59(list_2);
-		list_2 = ShapeHelper.ConvertSplinesToPolylines(list_2);
+		list_2 = method_59(ShapeHelper.ConvertSplinesToPolylines(list_2, CurrentConfiguration.MeasurementUnit));
 		list_2 = CorrectContourCommand.CorrectShapesForCam(list_2);
 		list_2 = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list_2, bool_0: false);
 		list_3 = list_2;
