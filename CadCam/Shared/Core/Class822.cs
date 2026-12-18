@@ -30,7 +30,7 @@ internal class Class822
 
 	private static bool smethod_1(IDrawObject idrawObject_0)
 	{
-		if (idrawObject_0 == null)
+		if (idrawObject_0 == null || idrawObject_0.IsDxfHatch)
 		{
 			return false;
 		}

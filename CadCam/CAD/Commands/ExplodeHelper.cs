@@ -42,7 +42,7 @@ public class ExplodeHelper
 				List<IDrawObject> list_1 = CorrectContourCommand.CorrectShapesForCam(list2);
 				list.AddRange(ExplodeObjects(list_1));
 			}
-			else if (drawObject is JoinTool)
+			else if (drawObject is JoinTool { IsDxfHatch: false })
 			{
 				JoinTool joinTool = drawObject as JoinTool;
 				list.AddRange(joinTool.JointToolParameter.DrawingObjects);
@@ -148,7 +148,7 @@ public class ExplodeHelper
 				List<IDrawObject> collection = CorrectContourCommand.CorrectShapesForCam(list2);
 				list.AddRange(collection);
 			}
-			else if (drawObject is JoinTool)
+			else if (drawObject is JoinTool { IsDxfHatch: false })
 			{
 				JoinTool joinTool = drawObject as JoinTool;
 				list.AddRange(joinTool.JointToolParameter.DrawingObjects);

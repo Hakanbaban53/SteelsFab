@@ -354,7 +354,9 @@ public class DXFImportExportExtended : Interface0
 						throw unsupported.ImportError();
 					IDrawObject drawObject = null;
 					string value = entity_0.ToString().Replace("DXFLibrary.", string.Empty);
-					switch ((CommonEnums.eDXFSections)Enum.Parse(typeof(CommonEnums.eDXFSections), value, ignoreCase: true))
+					var type = entity_0 is SolidHatch ? CommonEnums.eDXFSections.HATCH
+						: Enum.Parse<CommonEnums.eDXFSections>(value, ignoreCase: true);
+					switch (type)
 					{
 					case CommonEnums.eDXFSections.LINE:
 						drawObject = DrawLineDXF(entity_0);
@@ -416,6 +418,9 @@ public class DXFImportExportExtended : Interface0
 						break;
 					case CommonEnums.eDXFSections.POINT:
 						drawObject = DrawPointDXF(entity_0);
+						break;
+					case CommonEnums.eDXFSections.HATCH:
+						drawObject = ImportHatch((SolidHatch)entity_0);
 						break;
 					}
 					if (drawObject != null)
@@ -748,6 +753,82 @@ public class DXFImportExportExtended : Interface0
 		return segments;
 	}
 
+	private static JoinTool ImportHatch(SolidHatch source)
+	{
+		const double connectionTolerance = 1e-9;
+		var boundaries = new JointToolParameter();
+		foreach (var path in source.Paths)
+		{
+			var edges = path is [netDxf.Entities.HatchBoundaryPath.Polyline polyline]
+				? ReadPolylineSegments(polyline.Vertexes.Select(vertex => new Vertex(vertex.X, vertex.Y, vertex.Z)).ToList(),
+					1, source.NormalZ, DxfColor.DefaultIndex, "HATCH", source.SourceLine)
+				: path.Select(ConvertEdge).ToList();
+			if (edges.Count == 0 || !IsClosed(edges))
+				throw new UnsupportedEntity("HATCH", source.SourceLine).ImportError();
+
+			if (path is not [netDxf.Entities.HatchBoundaryPath.Polyline] && source.NormalZ < 0)
+				edges = ScaleCommand.ScaleShapes(edges, new UnitPoint(0, 0), -1, 1);
+			var loop = JoinTool.GetJoinTool(new JointToolParameter { DrawingObjects = edges });
+			loop.AssignProductionRole(ProductionRole.Auxiliary);
+			foreach (var edge in edges)
+				edge.AssignProductionRole(ProductionRole.Auxiliary);
+			boundaries.DrawingObjects.Add(loop);
+		}
+		var hatch = JoinTool.GetJoinTool(boundaries);
+		hatch.IsDxfHatch = true;
+		hatch.AssignProductionRole(ProductionRole.Auxiliary);
+		return hatch;
+
+		IDrawObject ConvertEdge(netDxf.Entities.HatchBoundaryPath.Edge edge)
+		{
+			if (edge is netDxf.Entities.HatchBoundaryPath.Ellipse axis &&
+				!(double.Hypot(axis.EndMajorAxis.X, axis.EndMajorAxis.Y) is > 0 and < double.PositiveInfinity))
+				throw new UnsupportedEntity("HATCH", source.SourceLine).ImportError();
+
+			return edge.ConvertTo() switch
+			{
+				netDxf.Entities.Line line => LineTool.GetLine(new LineParameter(ToPoint(line.StartPoint), ToPoint(line.EndPoint))),
+				netDxf.Entities.Circle circle => CircleTool.GetCircle(new CircleParameter(ToPoint(circle.Center), circle.Radius)),
+				netDxf.Entities.Arc arc => ArcTool.GetArc(new ArcParameter(ToPoint(arc.Center), arc.Radius, arc.StartAngle, arc.EndAngle)),
+				netDxf.Entities.Ellipse ellipse => EllipseTool.GetEllipse(new EllipseParameter(ToPoint(ellipse.Center),
+					ellipse.MajorAxis / 2, ellipse.MinorAxis / 2, ellipse.Rotation,
+					ConversionHelper.DegressToRadians(ellipse.StartAngle),
+					ellipse.IsFullEllipse ? Math.Tau : ConversionHelper.DegressToRadians(ellipse.EndAngle))),
+				_ => throw new UnsupportedEntity("HATCH", source.SourceLine).ImportError()
+			};
+		}
+
+		static bool IsClosed(List<IDrawObject> edges)
+		{
+			if (edges is [CircleTool or EllipseTool { EllipseParam.IsFullEllipse: true }])
+				return true;
+			if (edges.Count < 2 || edges.Any(edge => edge is CircleTool or EllipseTool { EllipseParam.IsFullEllipse: true }))
+				return false;
+
+			var first = ShapeHelper.GetStartPoint(edges[0]);
+			var second = ShapeHelper.GetEndPoint(edges[0]);
+			return Connects(first, second) || Connects(second, first);
+
+			bool Connects(UnitPoint start, UnitPoint end)
+			{
+				for (int index = 1; index < edges.Count; index++)
+				{
+					var nextStart = ShapeHelper.GetStartPoint(edges[index]);
+					var nextEnd = ShapeHelper.GetEndPoint(edges[index]);
+					if (end.IsConnected(nextStart, connectionTolerance))
+						end = nextEnd;
+					else if (end.IsConnected(nextEnd, connectionTolerance))
+						end = nextStart;
+					else
+						return false;
+				}
+				return start.IsConnected(end, connectionTolerance);
+			}
+		}
+
+		static UnitPoint ToPoint(Vector3 point) => new(point.X, point.Y);
+	}
+
 	public static IDrawObject DrawEllipseDxf(Entity entity_0)
 	{
 		var ellipse = (Ellipse)entity_0;
@@ -852,6 +933,11 @@ public class DXFImportExportExtended : Interface0
 				}
 				foreach (object item2 in item.method_12())
 				{
+					if (item2 is SolidHatch hatch)
+					{
+						list.Add(ImportHatch(hatch));
+						continue;
+					}
 					if (item2 is UnsupportedEntity { EntityType: "SOLID" })
 						continue;
 					if (item2 is UnsupportedEntity unsupported)
@@ -1063,7 +1149,7 @@ public class DXFImportExportExtended : Interface0
 				item.DxfLinetypeScale = patternScale;
 				item.DxfDisplayColor = effective;
 				item.OperationMode.Mode = item.OperationMode.ToOperationMode(effective.Index);
-				if (item.ObjectType == CommonEnums.eShape.Dimension)
+				if (item.ObjectType == CommonEnums.eShape.Dimension || shape.IsDxfHatch)
 					item.AssignProductionRole(ProductionRole.Auxiliary);
 				else if (attributes.ProductionRole != ProductionRole.Unspecified)
 					item.AssignProductionRole(attributes.ProductionRole);
@@ -1110,6 +1196,11 @@ public class DXFImportExportExtended : Interface0
 					{
 					case UnsupportedEntity unsupported:
 						throw unsupported.ImportError();
+					case SolidHatch hatch:
+						remainingEntities -= hatch.EdgeCount;
+						if (remainingEntities < 0)
+							throw BlockError("DxfImport.BlockExpansion", name);
+						break;
 					case PolyLine polyline:
 						AddPolylines(polyline, DrawPolyLineDxf(polyline));
 						continue;
@@ -1129,6 +1220,7 @@ public class DXFImportExportExtended : Interface0
 						Insert nested => Expand(nested, layer, color, pattern),
 						MText text => DrawMTextDxf(text, legacyTextPlacement),
 						DXFLibrary.Point point => DrawPointDXF(point),
+						SolidHatch hatch => ImportHatch(hatch),
 						_ => null
 					};
 					if (shape is TextTool textShape && string.Equals(textShape.TextParam.Text.Trim(), "NIL", StringComparison.OrdinalIgnoreCase))

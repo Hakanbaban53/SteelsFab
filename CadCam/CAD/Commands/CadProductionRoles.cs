@@ -38,7 +38,7 @@ internal static class CadProductionRoles
 		return true;
 	}
 
-	private static bool CanMachine(IDrawObject shape) => shape is not GuideTool && shape.ObjectType is not
+	private static bool CanMachine(IDrawObject shape) => !shape.IsDxfHatch && shape is not GuideTool && shape.ObjectType is not
 		(CommonEnums.eShape.Text or CommonEnums.eShape.MText or CommonEnums.eShape.Dimension or
 		 CommonEnums.eShape.Image or CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Remnant);
 
@@ -58,7 +58,7 @@ internal static class CadProductionRoles
 			IEnumerable<IDrawObject> children = shape switch
 			{
 				InsertTool insert => insert.InsertParam.InsertObjects,
-				JoinTool join => join.JointToolParameter.DrawingObjects,
+				JoinTool join when !shape.IsDxfHatch => join.JointToolParameter.DrawingObjects,
 				_ => []
 			};
 			foreach (var child in Enumerate(children, layer))

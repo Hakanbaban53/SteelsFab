@@ -176,12 +176,12 @@ public abstract partial class IDrawObject : IDisposable
 		return this switch
 		{
 			InsertTool insert => insert.InsertParam.InsertObjects.SelectMany(child => child.VisibleDxfObjects()),
-			JoinTool join => join.JointToolParameter.DrawingObjects.SelectMany(child => child.VisibleDxfObjects()),
+			JoinTool join when !IsDxfHatch => join.JointToolParameter.DrawingObjects.SelectMany(child => child.VisibleDxfObjects()),
 			_ => [this]
 		};
 	}
 
-	internal bool IsProductionGeometry => !IsDxfHidden && ProductionRole is not (ProductionRole.Auxiliary or ProductionRole.Excluded);
+	internal bool IsProductionGeometry => !IsDxfHatch && !IsDxfHidden && ProductionRole is not (ProductionRole.Auxiliary or ProductionRole.Excluded);
 
 	internal ProductionRole EffectiveProductionRole => ProductionRole is ProductionRole.Cut or ProductionRole.Marking
 		? OperationMode.Mode switch
@@ -688,6 +688,7 @@ public abstract partial class IDrawObject : IDisposable
 		drawObject.DxfDisplayPattern = DxfDisplayPattern;
 		drawObject.DxfLinetypeScale = DxfLinetypeScale;
 		drawObject.DxfDimensionTextOverride = DxfDimensionTextOverride;
+		drawObject.IsDxfHatch = IsDxfHatch;
 		drawObject.ShapeParam.CutEdgeNotCutEdgeInfo = ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
 		drawObject.ObjectTypePresentingFor = ObjectTypePresentingFor;
 		drawObject.IsMarkingCommandApplied = IsMarkingCommandApplied;
@@ -837,6 +838,7 @@ public abstract partial class IDrawObject : IDisposable
 		DxfDisplayPattern = sourceDrawingObject.DxfDisplayPattern;
 		DxfLinetypeScale = sourceDrawingObject.DxfLinetypeScale;
 		DxfDimensionTextOverride = sourceDrawingObject.DxfDimensionTextOverride;
+		IsDxfHatch = sourceDrawingObject.IsDxfHatch;
 		ShapeParam.IsGenerated = sourceDrawingObject.ShapeParam.IsGenerated;
 		ShapeParam.IsConvertedToNormal = sourceDrawingObject.ShapeParam.IsConvertedToNormal;
 		ShapeParam.IsLastCut = sourceDrawingObject.ShapeParam.IsLastCut;

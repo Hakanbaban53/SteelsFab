@@ -14,7 +14,7 @@ public class LayerGeometry : LayerGeometryBase
 	private readonly CanvasOperationPaths paths = new();
 	private readonly Dictionary<DxfStroke, GeometryGroup> dxfPaths = new();
 
-	private readonly record struct DxfStroke(DxfColor? Color, OperationMode Operation, bool Filled, DxfLinePattern Pattern, double Scale);
+	private readonly record struct DxfStroke(DxfColor? Color, OperationMode Operation, bool Filled, DxfLinePattern Pattern, double Scale, IDrawObject Hatch);
 	private readonly List<(OperationMode Mode, Geometry Geometry)> filledPoints = new();
 
 	public LayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer)
@@ -117,9 +117,10 @@ public class LayerGeometry : LayerGeometryBase
 			if (imported == new DxfColor(DxfColor.DefaultIndex))
 				imported = null;
 			var pattern = item.DxfDisplayPattern is { Segments.Length: > 0 } patterned ? patterned : null;
-			if (cad && (imported.HasValue || pattern != null))
+			if (cad && (imported.HasValue || pattern != null || item.IsDxfHatch))
 			{
-				var key = new DxfStroke(imported, mode, point, pattern, item.DxfLinetypeScale ?? 1);
+				var key = new DxfStroke(imported, mode, point || item.IsDxfHatch, pattern, item.DxfLinetypeScale ?? 1,
+					item.IsDxfHatch ? item : null);
 				if (!dxfPaths.TryGetValue(key, out var path))
 					dxfPaths.Add(key, path = new GeometryGroup());
 				path.Children.Add(geometry);
@@ -178,6 +179,11 @@ public class LayerGeometry : LayerGeometryBase
 				_ => colors.DrawingColor
 			}
 		};
+		if (style.Hatch != null)
+		{
+			context.DrawGeometry(new SolidColorBrush(color, 0.4), null, geometry);
+			return;
+		}
 		var brush = colors.GetBrush(color);
 		var dash = style.Pattern == null || style.Filled ? null : CreateDashStyle(style.Pattern, style.Scale, strokeWidth);
 		var cap = dash != null && style.Pattern.Segments.Contains(0) ? PenLineCap.Round : PenLineCap.Flat;

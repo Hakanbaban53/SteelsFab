@@ -131,6 +131,8 @@ internal sealed class CanvasContour(Point start, IReadOnlyList<CanvasContour.Seg
 		{
 		case CommonEnums.eShape.ErrorTool:
 			return [];
+		case CommonEnums.eShape.JoinTool when item.IsDxfHatch:
+			return ((JointToolParameter)item.ShapeParam).DrawingObjects.OfType<JoinTool>().Select(DescribeHatchLoop).Where(loop => loop != null);
 		case CommonEnums.eShape.JoinTool:
 			return ((JointToolParameter)item.ShapeParam).DrawingObjects.SelectMany(DescribeCadContours);
 		case CommonEnums.eShape.Insert:
@@ -196,6 +198,14 @@ internal sealed class CanvasContour(Point start, IReadOnlyList<CanvasContour.Seg
 			break;
 		}
 		return contour == null ? [] : [contour];
+	}
+
+	private static CanvasContour DescribeHatchLoop(JoinTool loop)
+	{
+		var edges = loop.JointToolParameter.DrawingObjects;
+		if (edges is [EllipseTool ellipse] && ellipse.EllipseParam.IsFullEllipse)
+			return DescribeEllipse(ellipse.EllipseParam);
+		return PrepareContour(edges);
 	}
 
 	private static IEnumerable<CanvasContour> DescribeTextContours(IEnumerable<IDrawObject> textPaths)

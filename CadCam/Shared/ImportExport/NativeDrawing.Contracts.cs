@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Runtime.Serialization;
 using SteelsCAM.DrawingGeometry;
 using ProtoBuf;
 
@@ -138,6 +139,10 @@ public abstract partial class IDrawObject
 
 	[ProtoMember(39)]
 	internal string DxfDimensionTextOverride { get; set; }
+
+	[field: OptionalField]
+	[ProtoMember(40)]
+	internal bool IsDxfHatch { get; set; }
 }
 
 internal enum ProductionRole

@@ -520,6 +520,57 @@ public sealed class DxfExportTests
 	}
 
 	[Theory]
+	[InlineData("70\n0\n230\n1\n", "73\n1\n")]
+	[InlineData("70\n1\n210\n0.6\n230\n0.8\n", "73\n1\n")]
+	[InlineData("70\n1\n230\n1\n", "73\n0\n")]
+	public void ReportsPatternedNonPlanarAndOpenHatches(string header, string closure)
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-hatch-rejected-");
+		try
+		{
+			string file = Path.Combine(directory.FullName, "hatch.dxf");
+			File.WriteAllText(file, "0\nSECTION\n2\nENTITIES\n0\nHATCH\n8\n0\n" + header +
+				"91\n1\n92\n3\n72\n0\n" + closure + "93\n3\n10\n1\n20\n1\n10\n5\n20\n1\n" +
+				"10\n2\n20\n3\n97\n0\n75\n0\n0\nENDSEC\n0\nEOF\n");
+			var error = Assert.Throws<InvalidDataException>(() => StaticCanvas.OpenFile(file, TestContext.Current.CancellationToken));
+			Assert.Contains("HATCH", error.Message, StringComparison.Ordinal);
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+	}
+
+	[Fact]
+	public void KeepsReflectedHatchBulgeAtItsAnalyticCenterAfterSave()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-hatch-bulge-");
+		try
+		{
+			string file = Path.Combine(directory.FullName, "bulge.dxf");
+			string output = Path.Combine(directory.FullName, "saved.dxf");
+			File.WriteAllText(file, "0\nSECTION\n2\nENTITIES\n0\nHATCH\n8\n0\n70\n1\n230\n-1\n" +
+				"91\n1\n92\n3\n72\n1\n73\n1\n93\n3\n10\n1\n20\n1\n42\n1\n10\n5\n20\n1\n" +
+				"10\n3\n20\n3\n97\n0\n75\n0\n0\nENDSEC\n0\nEOF\n");
+			var importer = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM);
+			var drawing = importer.Open(file);
+			Assert.True(importer.Save(drawing, output));
+			var hatch = Assert.Single(DxfDocument.Load(output).Entities.All.OfType<Hatch>());
+			var arc = Assert.Single(hatch.BoundaryPaths.Single().Edges.OfType<HatchBoundaryPath.Arc>());
+			Assert.Equal(-3, arc.Center.X, 9);
+			Assert.Equal(1, arc.Center.Y, 9);
+			Assert.Equal(2, arc.Radius, 9);
+			var curve = Assert.IsType<Arc>(arc.ConvertTo());
+			Assert.Equal(180, curve.StartAngle, 9);
+			Assert.Equal(0, curve.EndAngle, 9);
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+	}
+
+	[Theory]
 	[InlineData("HATCH", false, true)]
 	[InlineData("BODY", false, true)]
 	[InlineData("HATCH", true, true)]

@@ -861,7 +861,12 @@ public partial class JoinTool : IDrawObject
 
 	public override EntityObject GetNetDXFEntity()
 	{
-		return method_6(JointToolParameter.DrawingObjects);
+		if (!IsDxfHatch)
+			return method_6(JointToolParameter.DrawingObjects);
+
+		var paths = JointToolParameter.DrawingObjects.OfType<JoinTool>()
+			.Select(loop => new HatchBoundaryPath(loop.JointToolParameter.DrawingObjects.Select(edge => edge.GetNetDXFEntity())));
+		return new Hatch(HatchPattern.Solid, paths, associative: false);
 	}
 
 	private EntityObject method_6(List<IDrawObject> list_0)

@@ -79,6 +79,7 @@ public abstract class Entity : Element
 			"DIMENSION" => Dimension.DxfDimensionRead(reader),
 			"MTEXT" => MText.DxfTextRead(reader),
 			"POINT" => Point.DxfPointRead(reader),
+			"HATCH" => SolidHatch.Read(reader, line),
 			_ => ReadUnconvertedRecord(reader, type, line)
 		};
 		if (entity != null)

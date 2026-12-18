@@ -35,6 +35,10 @@ using Xunit;
 using DxfCircle = netDxf.Entities.Circle;
 using DxfLine = netDxf.Entities.Line;
 using DxfPolyline = netDxf.Entities.Polyline2D;
+using Hatch = netDxf.Entities.Hatch;
+using HatchBoundaryPath = netDxf.Entities.HatchBoundaryPath;
+using HatchFillType = netDxf.Entities.HatchFillType;
+using HatchPattern = netDxf.Entities.HatchPattern;
 
 namespace SteelsCAM.Tests;
 
@@ -55,6 +59,108 @@ public sealed class DialogInteractionTestCollection;
 public sealed class DialogInteractionTests
 {
 	static DialogInteractionTests() => ProtoBufInitializer.Init();
+
+	[Theory]
+	[InlineData(false, false)]
+	[InlineData(true, true)]
+	public async Task PreservesSolidHatchAndIslandsAsNonProductionCadReferences(bool binary, bool insideBlock)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(() =>
+		{
+			var directory = Directory.CreateTempSubdirectory("steelscam-dxf-hatch-");
+			try
+			{
+				string source = Path.Combine(directory.FullName, "source.dxf");
+				string native = Path.Combine(directory.FullName, "model.cca");
+				string output = Path.Combine(directory.FullName, "model.dxf");
+				var document = new DxfDocument(DxfVersion.AutoCad2007);
+				document.DrawingVariables.InsUnits = DrawingUnits.Inches;
+				document.AddEntity(Rectangle(0, 0, 8, 4));
+				var hatch = new Hatch(HatchPattern.Solid,
+					[new HatchBoundaryPath(new netDxf.Entities.EntityObject[] { Rectangle(1, 1, 3, 2) }), new HatchBoundaryPath(new netDxf.Entities.EntityObject[] { new DxfCircle(new Vector2(2, 1.5), 0.25) })],
+					associative: false)
+				{
+					Layer = new netDxf.Tables.Layer("Shading"),
+					Color = AciColor.Red
+				};
+				if (insideBlock)
+				{
+					var block = new netDxf.Blocks.Block("Detail", new netDxf.Entities.EntityObject[] { hatch });
+					document.AddEntity(new netDxf.Entities.Insert(block, new Vector2(1, 1)) { Scale = new Vector3(1.5, 0.75, 1) });
+				}
+				else
+					document.AddEntity(hatch);
+				Assert.True(document.Save(source, isBinary: binary));
+
+				var importer = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM);
+				var drawing = importer.Open(source);
+				var reference = AssertReference(drawing, new UnitPoint(0, 0));
+				reference.Move(new UnitPoint(8, 12));
+				AssertReference(drawing, new UnitPoint(8, 12));
+				Assert.True(new CCAImportExport().Save(drawing, native));
+				var reopened = StaticCanvas.OpenFile(native, token);
+				AssertReference(reopened, new UnitPoint(8, 12));
+				Assert.True(importer.Save(reopened, output));
+				AssertReference(importer.Open(output), new UnitPoint(8, 12));
+
+				var independent = DxfDocument.Load(output);
+				var saved = Assert.Single(insideBlock
+					? independent.Entities.All.OfType<netDxf.Entities.Insert>().Single().Block.Entities.OfType<Hatch>()
+					: independent.Entities.All.OfType<Hatch>());
+				Assert.Equal("Shading", saved.Layer.Name);
+				Assert.Equal(HatchFillType.SolidFill, saved.Pattern.Fill);
+				Assert.Equal(2, saved.BoundaryPaths.Count);
+				var edges = saved.BoundaryPaths.SelectMany(path => path.Edges);
+				if (insideBlock)
+				{
+					var island = Assert.Single(edges.OfType<HatchBoundaryPath.Ellipse>());
+					Assert.Equal(9.525, island.EndMajorAxis.Modulus(), 7);
+					Assert.Equal(0.5, island.MinorRatio, 7);
+				}
+				else
+				{
+					var island = Assert.Single(edges.OfType<HatchBoundaryPath.Arc>());
+					Assert.Equal(6.35, island.Radius, 7);
+				}
+				return true;
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+		}, token);
+
+		JoinTool AssertReference(List<IDrawObject> drawing, UnitPoint offset)
+		{
+			var reference = Assert.IsType<JoinTool>(Assert.Single(drawing.SelectMany(shape => shape.VisibleDxfObjects()),
+				shape => shape.DxfLayerName == "Shading"));
+			Assert.False(reference.IsProductionGeometry);
+			var geometry = CanvasContour.CreateGeometry(reference);
+			Assert.True(geometry.FillContains(ToCanvas(1.5, 1.5, offset)));
+			Assert.False(geometry.FillContains(ToCanvas(2, 1.5, offset)));
+			var production = drawing.ExpandInsertsForTransfer();
+			Assert.DoesNotContain(production, shape => shape.DxfLayerName == "Shading");
+			var part = new CAMShapeTool(production);
+			Assert.Equal(203.2, part.BoundingBox.Width, 4);
+			Assert.Equal(101.6, part.BoundingBox.Height, 4);
+			Assert.Empty(part.CAMShapeParam.ClosedShapeInnerObjects);
+			Assert.Empty(part.CAMShapeParam.MarkingShapes);
+			return reference;
+		}
+
+		Point ToCanvas(double xInches, double yInches, UnitPoint offset)
+		{
+			double x = insideBlock ? xInches * 1.5 + 1 : xInches;
+			double y = insideBlock ? yInches * 0.75 + 1 : yInches;
+			return new Point(x * 25.4 + offset.XWhole, -(y * 25.4 + offset.YWhole));
+		}
+
+		static DxfPolyline Rectangle(double left, double bottom, double right, double top) =>
+			new([new Vector2(left, bottom), new Vector2(right, bottom),
+				new Vector2(right, top), new Vector2(left, top)], isClosed: true);
+	}
 
 	[Fact]
 	public async Task NormalizesLinearDimensionsWithTheirDrawingAndKeepsThemOutOfCam()
