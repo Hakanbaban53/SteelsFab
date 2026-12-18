@@ -1289,25 +1289,19 @@ public class DXFImportExportExtended : Interface0
 
 	public static IDrawObject DrawSPLineDXF(Entity entity_0)
 	{
-		SpLine spLine = entity_0 as SpLine;
-		List<UnitPoint> list_0 = new List<UnitPoint>();
-		List<float> list = spLine.Weights.Count == 0
-			? new List<float>()
-			: new List<float>(spLine.Weights);
-		if (list.Count != 0 && list.Count != spLine.ControlPoints.Count)
+		var spline = (SpLine)entity_0;
+		var controls = spline.PreciseControls ?? spline.ControlPoints.ConvertAll(point => new UnitPoint(point.X, point.Y));
+		var knots = spline.PreciseKnots ?? spline.KnotPoints.ConvertAll(value => (double)value);
+		var weights = spline.PreciseWeights ?? spline.Weights.ConvertAll(value => (double)value);
+		if (weights.Count == 0)
+			weights = Enumerable.Repeat(1.0, controls.Count).ToList();
+		if (weights.Count != controls.Count)
 		{
-			throw new InvalidDataException("SPLINE weight count does not match its control point count.");
+			throw SpLine.InvalidDefinition(spline.SourceLine);
 		}
-		spLine.ControlPoints.ForEach((SteelsCAM.DrawingGeometry.PointF pointF_0) =>
-		{
-			list_0.Add(new UnitPoint(pointF_0.X, pointF_0.Y));
-		});
-		for (int num = list.Count; num < spLine.ControlPoints.Count; num++)
-		{
-			list.Add(1f);
-		}
-		SplineParameter shapeParam = new SplineParameter(list_0, spLine.KnotPoints, spLine.Degree, 1E-10, 1E-10, list);
-		return ShapeFactory.CreateShape(CommonEnums.eShape.Spline, shapeParam, spLine.Color);
+		var parameter = new SplineParameter(controls.ToList(), knots, spline.Degree, spline.ControlTolerance,
+			spline.KnotTolerance, weights, spline.IsPeriodic);
+		return ShapeFactory.CreateShape(CommonEnums.eShape.Spline, parameter, spline.Color);
 	}
 
 	private static double smethod_10(int int_0, int int_1, double double_0, int int_2, List<double> list_0)

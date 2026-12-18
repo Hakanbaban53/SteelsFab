@@ -1035,6 +1035,159 @@ public sealed class DxfExportTests
 		Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
 	}
 
+	[Theory]
+	[InlineData(false)]
+	[InlineData(true)]
+	public void SamplesOnlyTheActualDomainOfAnUnclampedDxfSpline(bool weighted)
+	{
+		const double origin = 100000000.125;
+		double startX = origin + (weighted ? 20.0 / 3.0 : 5);
+		double startY = weighted ? 40.0 / 3.0 : 10;
+		double endX = origin + (weighted ? 180.0 / 7.0 : 25);
+		double endY = weighted ? 80.0 / 7.0 : 10;
+		string source = SplineDxf([3, 4, 5, 6, 7, 8, 9],
+			[(origin, 0), (origin + 10, 20), (origin + 20, 0), (origin + 30, 20)], weighted ? [1, 2, 3, 4] : []);
+		var temporary = Directory.CreateTempSubdirectory("steelscam-spline-domain-");
+		try
+		{
+			var token = TestContext.Current.CancellationToken;
+			string input = Path.Combine(temporary.FullName, "unclamped.dxf");
+			File.WriteAllText(input, source);
+			var exporter = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM);
+			var original = StaticCanvas.OpenFile(input, token);
+			CheckEndpoints(original);
+			string output = Path.Combine(temporary.FullName, "saved.dxf");
+			Assert.True(exporter.Save(original.Select(shape => shape.Clone()).ToList(), output));
+			CheckEndpoints(StaticCanvas.OpenFile(output, token));
+			using var stream = File.OpenRead(output);
+			var dxf = Assert.IsType<Spline>(Assert.Single(CadDrawing.Read(stream, token).Entities));
+			Assert.Equal(origin, dxf.ControlPoints[0].X);
+			Assert.Equal(new double[] { 3, 4, 5, 6, 7, 8, 9 }, dxf.Knots);
+			var reversed = Assert.IsType<SplineTool>(Assert.Single(original.CloneWithSameId()));
+			reversed.SplineParam.ChangeParameterOrder();
+			string reversedPath = Path.Combine(temporary.FullName, "reversed.dxf");
+			Assert.True(exporter.Save([reversed], reversedPath));
+			var reopened = Assert.IsType<SplineTool>(Assert.Single(StaticCanvas.OpenFile(reversedPath, token)));
+			var samples = reopened.GetPolylinePoints(isAllPoints: true);
+			Assert.Equal(endX, samples[0].XWhole, 5);
+			Assert.Equal(endY, samples[0].YWhole, 8);
+			Assert.Equal(startX, samples[^1].XWhole, 5);
+			Assert.Equal(startY, samples[^1].YWhole, 8);
+		}
+		finally
+		{
+			temporary.Delete(recursive: true);
+		}
+
+		void CheckEndpoints(List<IDrawObject> geometry)
+		{
+			var part = Assert.IsType<SplineTool>(Assert.Single(geometry));
+			var samples = part.GetPolylinePoints(isAllPoints: true);
+			Assert.Equal(startX, samples[0].XWhole, 5);
+			Assert.Equal(startY, samples[0].YWhole, 8);
+			Assert.Equal(endX, samples[^1].XWhole, 5);
+			Assert.Equal(endY, samples[^1].YWhole, 8);
+			Assert.Equal(startX, part.Minimum().XWhole, 5);
+			Assert.Equal(endX, part.Maximum().XWhole, 5);
+			var toolpath = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(geometry);
+			Assert.NotEmpty(toolpath);
+			Assert.All(toolpath, item =>
+			{
+				var line = Assert.IsType<LineTool>(item);
+				Assert.InRange(line.LineParam.StartPoint.XWhole, startX - 1e-6, endX + 1e-6);
+				Assert.InRange(line.LineParam.EndPoint.XWhole, startX - 1e-6, endX + 1e-6);
+			});
+		}
+	}
+
+	[Fact]
+	public void SamplesARepeatedKnotEvenWhenItsSplineSpanIsShort()
+	{
+		using var input = new MemoryStream(Encoding.ASCII.GetBytes(SplineDxf([0, 0, 0, 1e-6, 1e-6, 1, 1, 1],
+			[(5, 20), (5, 50), (15, 40), (25, 30), (40, 35)], [])));
+		var doc = DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken);
+		var shape = Assert.IsType<SplineTool>(DXFImportExportExtended.DrawSPLineDXF(Assert.Single(doc.entities.method_12().OfType<DXFLibrary.SpLine>())));
+		var points = shape.GetPolylinePoints(isAllPoints: true);
+		Assert.Contains(points, point => point.XWhole == 15 && point.YWhole == 40);
+		Assert.Contains(points, point => point.XWhole is > 7 and < 10 && point.YWhole > 36);
+	}
+
+	[Fact]
+	public void RoundTripsTheWrappedControlsAndGeometryOfAPeriodicDxfSpline()
+	{
+		var temporary = Directory.CreateTempSubdirectory("steelscam-spline-periodic-");
+		try
+		{
+			var token = TestContext.Current.CancellationToken;
+			var controls = new (double X, double Y)[] { (30, 30), (0, 30), (0, 0), (30, 0), (30, 30), (0, 30) };
+			string source = Path.Combine(temporary.FullName, "periodic.dxf");
+			File.WriteAllText(source, SplineDxf([-2, -1, 0, 1, 2, 3, 4, 5, 6], controls, [], flags: 3,
+				otherEntities: "0\nCIRCLE\n10\n15\n20\n15\n40\n2\n"));
+			var drawing = StaticCanvas.OpenFile(source, token);
+			Check(drawing);
+			string target = Path.Combine(temporary.FullName, "saved.dxf");
+			Assert.True(new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM).Save(drawing, target));
+			Check(StaticCanvas.OpenFile(target, token));
+			using var stream = File.OpenRead(target);
+			var saved = Assert.Single(CadDrawing.Read(stream, token).Entities.OfType<Spline>());
+			Assert.True(saved.IsClosedPeriodic);
+			Assert.Equal(controls.Skip(2).ToArray(), saved.ControlPoints.Select(point => (point.X, point.Y)).ToArray());
+			Assert.Equal(new double[] { -2, -1, 0, 1, 2, 3, 4, 5, 6 }, saved.Knots);
+		}
+		finally
+		{
+			temporary.Delete(recursive: true);
+		}
+
+		static void Check(List<IDrawObject> drawing)
+		{
+			var spline = Assert.Single(drawing.OfType<SplineTool>());
+			var points = spline.GetPolylinePoints(isAllPoints: true);
+			Assert.Equal((15.0, 30.0), (points[0].XWhole, points[0].YWhole));
+			Assert.Equal((points[0].XWhole, points[0].YWhole), (points[^1].XWhole, points[^1].YWhole));
+			var paths = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(ShapeHelper.ConvertSplinesToPolylines(drawing));
+			Assert.NotNull(PartTransferGeometry.Check(paths));
+			var part = new CAMShapeTool(paths.CloneWithSameId());
+			Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects);
+		}
+	}
+
+	[Fact]
+	public void KeepsAClampedClosedSplineInWcsWithANegativeNormal()
+	{
+		const string normal = "210\n0\n220\n0\n230\n-1\n";
+		string source = SplineDxf([-2, -2, -2, -1, 0, 0, 0], [(35, 25), (20, 60), (50, 60), (35, 25)], [], flags: 9);
+		int firstKnot = source.IndexOf("40\n-2\n", StringComparison.Ordinal);
+		source = source.Insert(firstKnot, normal);
+		using var input = new MemoryStream(Encoding.ASCII.GetBytes(source));
+		var doc = DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken);
+		var shape = Assert.IsType<SplineTool>(DXFImportExportExtended.DrawSPLineDXF(Assert.Single(doc.entities.method_12().OfType<DXFLibrary.SpLine>())));
+		var points = shape.GetPolylinePoints(isAllPoints: true);
+		Assert.Equal((35.0, 25.0), (points[0].XWhole, points[0].YWhole));
+		Assert.Equal(points[0], points[^1]);
+		Assert.Contains(points, point => point.XWhole < 30 && point.YWhole > 40);
+		Assert.True(Assert.IsType<Spline>(shape.GetNetDXFEntity()).IsClosed);
+	}
+
+	[Theory]
+	[InlineData("40\nNaN", "40\n0")]
+	[InlineData("40\n-1", "40\n1")]
+	[InlineData("72\n7", "72\n6")]
+	[InlineData("71\n10", "71\n2")]
+	[InlineData("70\n2", "70\n0")]
+	[InlineData("70\n1", "70\n0")]
+	[InlineData("30\n2", "30\n0")]
+	[InlineData("20\nInfinity", "20\n0")]
+	[InlineData("41\n0", "41\n1")]
+	public void RejectsAnInvalidSplineAtTheDxfEntity(string replacement, string original)
+	{
+		string source = CreateSplineDxf("41\n1\n41\n1\n41\n1\n10\n100\n20\n0\n30\n0\n10\n100\n20\n100\n30\n0\n10\n0\n20\n100\n30\n0");
+		int index = source.LastIndexOf(original + "\n", StringComparison.Ordinal);
+		Assert.True(index >= 0);
+		using var input = new MemoryStream(Encoding.ASCII.GetBytes(source[..index] + replacement + source[(index + original.Length)..]));
+		Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
+	}
+
 	[Fact]
 	public void AppliesNegativeInsertRotationToBlockGeometry()
 	{
@@ -1160,6 +1313,19 @@ public sealed class DxfExportTests
 	private static string CreateSplineDxf(string controlPointData)
 	{
 		return $"0\nSECTION\n2\nENTITIES\n0\nSPLINE\n70\n0\n71\n2\n72\n6\n73\n3\n40\n0\n40\n0\n40\n0\n40\n1\n40\n1\n40\n1\n{controlPointData}\n0\nENDSEC\n0\nEOF\n";
+	}
+
+	private static string SplineDxf(double[] knots, (double X, double Y)[] controls, double[] weights, int flags = 0, string otherEntities = "")
+	{
+		var groups = new StringBuilder(FormattableString.Invariant(
+			$"0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nSPLINE\n71\n2\n70\n{flags}\n72\n{knots.Length}\n73\n{controls.Length}\n"));
+		foreach (double knot in knots)
+			groups.Append(FormattableString.Invariant($"40\n{knot:R}\n"));
+		foreach (double weight in weights)
+			groups.Append(FormattableString.Invariant($"41\n{weight:R}\n"));
+		foreach (var (x, y) in controls)
+			groups.Append(FormattableString.Invariant($"10\n{x:R}\n20\n{y:R}\n30\n0\n"));
+		return groups.Append(otherEntities).Append("0\nENDSEC\n0\nEOF\n").ToString();
 	}
 
     [Fact]

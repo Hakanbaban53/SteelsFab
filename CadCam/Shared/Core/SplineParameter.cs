@@ -9,6 +9,8 @@ namespace SteelsCAM.CadCam;
 [ProtoContract(SkipConstructor = true)]
 public class SplineParameter : IShapeParameter
 {
+	internal const int MaxDegree = 10;
+
 	[ProtoMember(1)]
 	private readonly int mPointsPerControlPoint = 30;
 
@@ -38,6 +40,15 @@ public class SplineParameter : IShapeParameter
 
 	[ProtoMember(10)]
 	private List<UnitPoint> mFitPoints;
+
+	[ProtoMember(11)]
+	private List<double> preciseKnots;
+
+	[ProtoMember(12)]
+	private List<double> preciseWeights;
+
+	[ProtoMember(13)]
+	internal bool IsPeriodic { get; private set; }
 
 	public List<UnitPoint> ControlPoints
 	{
@@ -74,6 +85,7 @@ public class SplineParameter : IShapeParameter
 		set
 		{
 			mKnotVector = value;
+			preciseKnots = null;
 			SetDirty(isDirty: true);
 		}
 	}
@@ -87,11 +99,16 @@ public class SplineParameter : IShapeParameter
 		set
 		{
 			mWeights = value;
+			preciseWeights = null;
 			SetDirty(isDirty: true);
 		}
 	}
 
 	public int Degree => mDegree;
+
+	internal IReadOnlyList<double> NurbsKnots => preciseKnots ?? mKnotVector.ConvertAll(value => (double)value);
+
+	internal IReadOnlyList<double> NurbsWeights => preciseWeights ?? mWeights.ConvertAll(value => (double)value);
 
 	public double KnotPointTolerance
 	{
@@ -168,6 +185,21 @@ public class SplineParameter : IShapeParameter
 		CalculatePoints();
 	}
 
+	internal SplineParameter(List<UnitPoint> controlPoints, List<double> knots, int degree, double controlTolerance,
+		double knotTolerance, List<double> weights, bool isPeriodic)
+	{
+		mControlPoints = controlPoints;
+		mKnotVector = knots.ConvertAll(value => (float)value);
+		mWeights = weights.ConvertAll(value => (float)value);
+		preciseKnots = knots.Exists(value => (double)(float)value != value) ? knots : null;
+		preciseWeights = weights.Exists(value => (double)(float)value != value) ? weights : null;
+		mDegree = degree;
+		mControlPointTolerance = controlTolerance;
+		mKnotPointTolerance = knotTolerance;
+		IsPeriodic = isPeriodic;
+		CalculatePoints();
+	}
+
 	public SplineParameter(List<UnitPoint> controlPoints, List<float> knotValues, int degree, double controlPointTolerance, double knotPointTolerance, List<float> weights, List<UnitPoint> calculatedKnotPoints)
 	{
 		calculateKnotVector = knotValues.Count == 0;
@@ -184,6 +216,10 @@ public class SplineParameter : IShapeParameter
 	public SplineParameter(SplineParameter splineParam)
 		: this(splineParam.ControlPoints.ToList(), splineParam.KnotVector.ToList(), splineParam.Degree, splineParam.ControlPointTolerance, splineParam.KnotPointTolerance, splineParam.Weights.ToList(), splineParam.SplinePoints.ToList())
 	{
+		preciseKnots = splineParam.preciseKnots?.ToList();
+		preciseWeights = splineParam.preciseWeights?.ToList();
+		calculateKnotVector = splineParam.calculateKnotVector;
+		IsPeriodic = splineParam.IsPeriodic;
 	}
 
 	[ProtoAfterDeserialization]
@@ -197,12 +233,15 @@ public class SplineParameter : IShapeParameter
 		{
 			mKnotVector = new List<float>();
 		}
+		mWeights ??= Enumerable.Repeat(1f, mControlPoints?.Count ?? 0).ToList();
 	}
 
 	public override void SetPoint(int pointToChange, UnitPoint point)
 	{
 		if (mControlPoints.Count == pointToChange)
 		{
+			if (!calculateKnotVector && mKnotVector.Count != 0)
+				return;
 			if (mControlPoints.Last() == point)
 			{
 				return;
@@ -217,6 +256,14 @@ public class SplineParameter : IShapeParameter
 				return;
 			}
 			mControlPoints[pointToChange] = point;
+			if (IsPeriodic)
+			{
+				int cycleLength = mControlPoints.Count - mDegree;
+				if (pointToChange < mDegree)
+					mControlPoints[pointToChange + cycleLength] = point;
+				else if (pointToChange >= cycleLength)
+					mControlPoints[pointToChange - cycleLength] = point;
+			}
 		}
 		CalculatePoints();
 		SetDirty(isDirty: true);
@@ -239,6 +286,17 @@ public class SplineParameter : IShapeParameter
 
 	public override void ChangeParameterOrder()
 	{
+		mControlPoints.Reverse();
+		mWeights.Reverse();
+		preciseWeights?.Reverse();
+		if (mKnotVector.Count != 0)
+		{
+			var knots = NurbsKnots;
+			double start = knots[0], end = knots[^1];
+			var reversed = knots.Reverse().Select(value => start + (end - value)).ToList();
+			mKnotVector = reversed.ConvertAll(value => (float)value);
+			preciseKnots = reversed.Exists(value => (double)(float)value != value) ? reversed : null;
+		}
 		mSplinePoints.Reverse();
 		SetDirty(isDirty: true);
 	}
@@ -250,7 +308,7 @@ public class SplineParameter : IShapeParameter
 
 	public static SplineParameter NewSpline(SplineParameter spline)
 	{
-		SplineParameter splineParameter = new SplineParameter(spline.ControlPoints.ToList(), spline.KnotVector.ToList(), spline.Degree, spline.ControlPointTolerance, spline.KnotPointTolerance, spline.Weights.ToList(), spline.SplinePoints.ToList());
+		SplineParameter splineParameter = new SplineParameter(spline);
 		spline.CloneExtraPropertiesTo(splineParameter);
 		return splineParameter;
 	}
@@ -276,85 +334,81 @@ public class SplineParameter : IShapeParameter
 		}
 	}
 
-	private UnitPoint GetSplinePoint(double time)
+	private UnitPoint EvaluateSpan(IReadOnlyList<double> knots, IReadOnlyList<double> weights,
+		int span, double parameter, Span<(double X, double Y, double Weight)> work)
 	{
-		double num = 0.0;
-		double num2 = 0.0;
-		double num3 = 0.0;
-		double[] array = new double[mControlPoints.Count];
-		for (int i = 0; i < mControlPoints.Count; i++)
+		for (int i = 0; i <= mDegree; i++)
 		{
-			array[i] = CalculateRational(time, i);
-			num += array[i] * mControlPoints[i].XWhole;
-			num2 += array[i] * mControlPoints[i].YWhole;
-			num3 += array[i];
+			int index = span - mDegree + i;
+			var point = mControlPoints[index];
+			work[i] = (point.XWhole, point.YWhole, weights[index]);
 		}
-		num /= num3;
-		num2 /= num3;
-		return new UnitPoint(num, num2);
-	}
 
-	private double CalculateRational(double time, int controlPointIndex)
-	{
-		return (double)mWeights[controlPointIndex] * CoxDeBoorBlending(time, controlPointIndex, mDegree);
-	}
-
-	private double CoxDeBoorBlending(double time, int controlPointIndex, int degree)
-	{
-		float num = mKnotVector[controlPointIndex];
-		float num2 = mKnotVector[controlPointIndex + 1];
-		float num3 = mKnotVector[controlPointIndex + degree];
-		float num4 = mKnotVector[controlPointIndex + degree + 1];
-		if (degree == 0)
+		// De Boor interpolation in homogeneous coordinates, with positions kept divided by weight.
+		for (int level = 1; level <= mDegree; level++)
 		{
-			if ((double)num <= time && time <= (double)num2)
+			for (int i = mDegree; i >= level; i--)
 			{
-				return 1.0;
+				int index = span - mDegree + i;
+				double fraction = (parameter - knots[index]) / (knots[index + mDegree + 1 - level] - knots[index]);
+				var left = work[i - 1];
+				var right = work[i];
+				double rightWeight = fraction * right.Weight;
+				double weight = (1 - fraction) * left.Weight + rightWeight;
+				double mix = rightWeight / weight;
+				work[i] = ((1 - mix) * left.X + mix * right.X, (1 - mix) * left.Y + mix * right.Y, weight);
 			}
-			return 0.0;
 		}
-		double num5 = (num3 == num) ? 0.0 : ((time - (double)num) / (double)(num3 - num) * CoxDeBoorBlending(time, controlPointIndex, degree - 1));
-		double num6 = (num4 == num2) ? 0.0 : (((double)num4 - time) / (double)(num4 - num2) * CoxDeBoorBlending(time, controlPointIndex + 1, degree - 1));
-		return num5 + num6;
+		var result = work[mDegree];
+		return new UnitPoint(result.X, result.Y);
 	}
 
 	private void CalculatePoints()
 	{
 		mSplinePoints.Clear();
-		if (mControlPoints.Count <= 2)
+		int count = mControlPoints.Count;
+		if (count <= mDegree || mDegree is < 1 or > MaxDegree)
 		{
 			mSplinePoints.AddRange(mControlPoints);
 			return;
 		}
+
 		InitKnotVector();
-		int num = mControlPoints.Count * mPointsPerControlPoint;
-		float num2 = mKnotVector.Last();
-		bool flag;
-		if (flag = num2 == 0f)
+		var knots = NurbsKnots;
+		var weights = NurbsWeights;
+		if (knots.Count != count + mDegree + 1 || weights.Count != count)
 		{
-			num2 = mKnotVector.First();
+			mSplinePoints.AddRange(mControlPoints);
+			return;
 		}
-		int num3 = num - 1;
-		mSplinePoints.Add(mControlPoints.First());
-		for (int i = 0; i < num; i++)
+
+		int spanCount = 0;
+		for (int span = mDegree; span < count; span++)
 		{
-			float num4 = num2 * (float)i / (float)num3;
-			if (num4 >= mKnotVector[mDegree])
+			if (knots[span] < knots[span + 1])
+				spanCount++;
+		}
+		if (spanCount == 0)
+		{
+			mSplinePoints.AddRange(mControlPoints);
+			return;
+		}
+
+		int stepsPerSpan = Math.Max(1, count * Math.Max(1, mPointsPerControlPoint) / spanCount);
+		Span<(double X, double Y, double Weight)> work = stackalloc (double, double, double)[mDegree + 1];
+		int lastSpan = mDegree;
+		for (int span = mDegree; span < count; span++)
+		{
+			double start = knots[span], end = knots[span + 1];
+			if (start >= end)
+				continue;
+			for (int step = 0; step < stepsPerSpan; step++)
 			{
-				UnitPoint splinePoint = GetSplinePoint(num4);
-				if (!splinePoint.IsNaN && !splinePoint.IsEmpty && !splinePoint.IsNull)
-				{
-					mSplinePoints.Add(splinePoint);
-				}
+				double parameter = start + (end - start) * ((double)step / stepsPerSpan);
+				mSplinePoints.Add(EvaluateSpan(knots, weights, span, parameter, work));
 			}
+			lastSpan = span;
 		}
-		mSplinePoints.Add(mControlPoints.Last());
-		if (flag && mSplinePoints.Count > 1)
-		{
-			UnitPoint value = mSplinePoints.First();
-			UnitPoint value2 = mSplinePoints.Last();
-			mSplinePoints[0] = value2;
-			mSplinePoints[mSplinePoints.Count - 1] = value;
-		}
+		mSplinePoints.Add(IsPeriodic ? mSplinePoints[0] : EvaluateSpan(knots, weights, lastSpan, knots[count], work));
 	}
 }

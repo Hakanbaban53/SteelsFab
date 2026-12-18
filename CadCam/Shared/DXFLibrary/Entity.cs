@@ -71,7 +71,7 @@ public abstract class Entity : Element
 			"ARC" => Arc.DxfArcRead(reader),
 			"CIRCLE" => Circle.DxfCircleRead(reader),
 			"TEXT" => Text.DxfTextRead(reader),
-			"SPLINE" => SpLine.DxfSpLineRead(reader),
+			"SPLINE" => SpLine.DxfSpLineRead(reader, line),
 			"POLYLINE" => PolyLine.DxfPolyLineRead(reader),
 			"LWPOLYLINE" => LWPolyLine.DxfLWPolyLineRead(reader),
 			"ELLIPSE" => Ellipse.DxfEllipseRead(reader),

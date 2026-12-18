@@ -9047,6 +9047,9 @@ Excluded items {4} · Items with converted splines {5}</value>
   <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
     <value>{0} cut paths, {1} marking paths and {2} open paths have suggested roles. Continue with these roles?</value>
   </data>
+  <data name="DxfImport.InvalidSpline" xml:space="preserve">
+    <value>The SPLINE at DXF line {0} has an invalid or unsupported definition. Check its degree, knots, control points, weights and closure.</value>
+  </data>
   <data name="DxfImport.InvalidEllipse" xml:space="preserve">
     <value>The ellipse at DXF line {0} has an invalid axis, radius ratio, or normal.</value>
   </data>

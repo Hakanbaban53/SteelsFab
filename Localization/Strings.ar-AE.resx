@@ -7607,6 +7607,9 @@ English to Arabic translation
   <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
     <value>هناك أدوار مقترحة لـ {0} مسارات قطع و{1} مسارات وسم و{2} مسارات مفتوحة. هل تريد المتابعة بهذه الأدوار؟</value>
   </data>
+  <data name="DxfImport.InvalidSpline" xml:space="preserve">
+    <value>تعريف SPLINE في سطر DXF رقم {0} غير صالح أو غير مدعوم. تحقق من الدرجة والعقد ونقاط التحكم والأوزان والإغلاق.</value>
+  </data>
   <data name="DxfImport.InvalidEllipse" xml:space="preserve">
     <value>القطع الناقص في سطر DXF رقم {0} له محور أو نسبة أنصاف أقطار أو متجه عمودي غير صالح.</value>
   </data>

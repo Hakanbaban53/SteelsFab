@@ -1200,7 +1200,7 @@ public sealed class DialogInteractionTests
 					var savedCarrier = Assert.Single(CadDrawing.Read(stream, token).Entities.OfType<netDxf.Entities.Insert>());
 					var savedInner = Assert.IsType<netDxf.Entities.Insert>(Assert.Single(savedCarrier.Explode()));
 					var savedCurve = Assert.IsType<netDxf.Entities.Spline>(Assert.Single(savedInner.Explode()));
-					Assert.Equal(Math.Sqrt(0.5), savedCurve.Weights[1], precision: 6);
+					Assert.Equal(Math.Sqrt(0.5), savedCurve.Weights[1], precision: 14);
 					Assert.Equal(2, savedCurve.Degree);
 					Assert.Equal(new double[] { 0, 0, 0, 1, 1, 1 }, savedCurve.Knots);
 					Assert.Collection(savedCurve.ControlPoints,
@@ -1211,6 +1211,12 @@ public sealed class DialogInteractionTests
 
 				var reopened = StaticCanvas.OpenFile(saved, token);
 				AssertQuarterCircle(reopened, centerX: 255, direction: -1);
+				string savedCca = Path.Combine(directory.FullName, "mirrored.cca");
+				model.Save(savedCca);
+				var reopenedCca = StaticCanvas.OpenFile(savedCca, token);
+				AssertQuarterCircle(reopenedCca, centerX: 255, direction: -1);
+				var nativeSpline = Assert.Single(reopenedCca.ExpandInsertsForTransfer().OfType<SplineTool>());
+				Assert.Equal(Math.Sqrt(0.5), nativeSpline.SplineParam.NurbsWeights[1], precision: 14);
 				var segments = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(reopened.ExpandInsertsForTransfer());
 				var validation = PartTransferGeometry.Check(segments);
 				Assert.NotNull(validation);

@@ -7595,6 +7595,9 @@ Longitud del contorno: {4:G6} → {5:G6} {3}.
   <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
     <value>Hay funciones sugeridas para {0} trayectorias de corte, {1} de marcado y {2} abiertas. ¿Continuar con estas funciones?</value>
   </data>
+  <data name="DxfImport.InvalidSpline" xml:space="preserve">
+    <value>La entidad SPLINE de la línea {0} del DXF tiene una definición no válida o incompatible. Compruebe su grado, nudos, puntos de control, pesos y cierre.</value>
+  </data>
   <data name="DxfImport.InvalidEllipse" xml:space="preserve">
     <value>La elipse de la línea {0} del DXF tiene un eje, una relación de radios o una normal no válidos.</value>
   </data>

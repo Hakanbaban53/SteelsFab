@@ -7598,6 +7598,9 @@ Aplicar a reparação apresentada no desenho?</value>
   <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
     <value>Foram sugeridas funções para {0} trajetórias de corte, {1} de marcação e {2} abertas. Continuar com estas funções?</value>
   </data>
+  <data name="DxfImport.InvalidSpline" xml:space="preserve">
+    <value>A entidade SPLINE na linha {0} do DXF tem uma definição inválida ou não suportada. Verifique o grau, os nós, os pontos de controlo, os pesos e o fecho.</value>
+  </data>
   <data name="DxfImport.InvalidEllipse" xml:space="preserve">
     <value>A elipse na linha {0} do DXF tem um eixo, uma relação de raios ou uma normal inválidos.</value>
   </data>
