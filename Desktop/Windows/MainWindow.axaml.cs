@@ -1587,7 +1587,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			if (pipeWorkspace == null)
 			{
 				pipeWorkspace = new SteelsCAM.Pipe.PipeWorkspace(FindText("PipeCatalogTitle"),
-					PresentPipeDialog)
+					PresentHostedWindow)
 				{
 					TransferDevelopment = TransferPipeDevelopment
 				};
@@ -2306,7 +2306,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			{
 				frmPipeOptionDialog_0.ucPipesOptionDialog.IsContinuous = false;
 				frmPipeOptionDialog_0.ucPipesOptionDialog.CamCanvas = camCanvas;
-				await PresentPipeDialog(frmPipeOptionDialog_0);
+				await PresentHostedWindow(frmPipeOptionDialog_0);
 			}
 		}
 	}
@@ -3878,14 +3878,17 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		method_134(bool_6: true);
 	}
 
-	private void btnAutoCommonCut_Click(object sender, RoutedEventArgs e)
+	private async void btnAutoCommonCut_Click(object sender, RoutedEventArgs e)
 	{
 		if (camCanvas.PartsCollection.Count == 0)
 		{
 			return;
 		}
 		CommonCutInput commonCutInput = new CommonCutInput();
-		DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, commonCutInput);
+		if (OwnerWindow is { } owner)
+			DialogHelper.ShowOwnedAvaloniaDialog(owner, commonCutInput);
+		else
+			await PresentHostedWindow(commonCutInput);
 		if (commonCutInput.SelectedCommonCutType == CommonEnums.CommonCutType.None)
 		{
 			return;
@@ -6893,7 +6896,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		else
 		{
 			frmPipeOptionDialog.ucPipesOptionDialog.CamCanvas = camCanvas;
-			await PresentPipeDialog(frmPipeOptionDialog);
+			await PresentHostedWindow(frmPipeOptionDialog);
 		}
 	}
 

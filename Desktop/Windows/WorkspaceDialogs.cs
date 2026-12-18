@@ -20,7 +20,7 @@ public partial class MainWorkspace
 {
 	private Action dismissWorkspaceDialog;
 
-	private async Task PresentPipeDialog(Window dialog)
+	private async Task PresentHostedWindow(Window dialog)
 	{
 		if (dialog.Content is not Control content)
 			return;
