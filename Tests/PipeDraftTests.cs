@@ -1,4 +1,7 @@
 using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using Avalonia.Headless;
 using SteelsCAM.Pipe;
 using Xunit;
 
@@ -50,5 +53,35 @@ public sealed class PipeDraftTests
         {
             Directory.Delete(directory, recursive: true);
         }
+    }
+
+    [Fact]
+    public async Task WorkspaceOpensADraftAsAnEditableDrawingPage()
+    {
+        await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+        await session.Dispatch(() =>
+        {
+            string directory = Directory.CreateTempSubdirectory("steelscam-pipe-workspace-").FullName;
+            string path = Path.Combine(directory, "cylinder.pipejob");
+            try
+            {
+                PipeDraftFile.Save(path, new PipeDraft
+                {
+                    Editor = 2,
+                    Values = PipeDrawingDefaults.Dimensions(2).Select(value => (double)value).ToArray()
+                });
+                using var workspace = new PipeWorkspace("Catalog");
+
+                Assert.True(workspace.OpenDraft(path));
+                Assert.Single(workspace.Drawings);
+                Assert.IsType<cizimFrm>(workspace.SelectedDrawing.Editor);
+                Assert.True(workspace.CanSaveSelectedDraft);
+            }
+            finally
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+            return true;
+        }, TestContext.Current.CancellationToken);
     }
 }
