@@ -7543,4 +7543,8 @@ in → {2:G6} × {3:G6} {4}</value>
 Comprimento do contorno: {4:G6} → {5:G6} {3}.
 Aplicar a reparação apresentada no desenho?</value>
   </data>
+  <data name="Workspace.TransferSummary" xml:space="preserve">
+    <value>{0} peças · {1} furos · {2} trajetórias de marcação · {3} trajetórias abertas
+{4} elementos excluídos · Splines convertidas em {5} elementos</value>
+  </data>
 </root>

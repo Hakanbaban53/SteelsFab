@@ -7789,4 +7789,8 @@ in → {2:G6} × {3:G6} {4}</value>
 Kontúrhossz: {4:G6} → {5:G6} {3}.
 Alkalmazza a rajzon látható javítást?</value>
   </data>
+  <data name="Workspace.TransferSummary" xml:space="preserve">
+    <value>{0} alkatrész · {1} furat · {2} jelölési pálya · {3} nyitott pálya
+{4} elem kihagyva · {5} elem spline-görbéje átalakítva</value>
+  </data>
 </root>

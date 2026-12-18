@@ -8992,4 +8992,8 @@ in → {2:G6} × {3:G6} {4}</value>
 Contour length: {4:G6} → {5:G6} {3}.
 Apply the repair shown in the drawing?</value>
   </data>
+  <data name="Workspace.TransferSummary" xml:space="preserve">
+    <value>Parts {0} · Holes {1} · Marking paths {2} · Open paths {3}
+Excluded items {4} · Items with converted splines {5}</value>
+  </data>
 </root>

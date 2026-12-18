@@ -46,6 +46,7 @@
                 BorderThickness="1" CornerRadius="5" Background="{DynamicResource ThemeSurface}">
           <DockPanel>
               <TextBlock DockPanel.Dock="Top" Margin="8,5" Text="{DynamicResource NestingShapes}" FontWeight="SemiBold" />
+            <TextBlock Name="transferSummary" DockPanel.Dock="Top" IsVisible="False" Margin="8,0,8,5" TextWrapping="Wrap" />
             <DataGrid Name="dgvShapeDetails" AutoGenerateColumns="False" SelectionMode="Extended"
                       HeadersVisibility="All" GridLinesVisibility="All" RowHeight="52" HorizontalScrollBarVisibility="Auto"
                       LoadingRow="method_12" KeyDown="dgvShapeDetails_KeyDown" PreparingCellForEdit="dgvShapeDetails_PreparingCellForEdit">

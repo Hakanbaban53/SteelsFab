@@ -7841,4 +7841,8 @@ in → {2:G6} × {3:G6} {4}</value>
 Długość konturu: {4:G6} → {5:G6} {3}.
 Zastosować naprawę pokazaną na rysunku?</value>
   </data>
+  <data name="Workspace.TransferSummary" xml:space="preserve">
+    <value>{0} części · {1} otworów · {2} ścieżek znakowania · {3} ścieżek otwartych
+{4} elementów pominięto · Krzywe splajn przekształcono w {5} elementach</value>
+  </data>
 </root>

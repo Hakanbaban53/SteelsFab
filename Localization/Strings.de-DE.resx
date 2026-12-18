@@ -7791,4 +7791,8 @@ in → {2:G6} × {3:G6} {4}</value>
 Konturlänge: {4:G6} → {5:G6} {3}.
 Die in der Zeichnung angezeigte Reparatur anwenden?</value>
   </data>
+  <data name="Workspace.TransferSummary" xml:space="preserve">
+    <value>{0} Teile · {1} Löcher · {2} Markierpfade · {3} offene Pfade
+{4} Elemente ausgeschlossen · Splines in {5} Elementen umgewandelt</value>
+  </data>
 </root>

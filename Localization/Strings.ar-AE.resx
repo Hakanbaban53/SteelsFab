@@ -7552,4 +7552,8 @@ English to Arabic translation
 طول المحيط: {4:G6} ← {5:G6} {3}.
 هل تريد تطبيق الإصلاح المعروض في الرسم؟</value>
   </data>
+  <data name="Workspace.TransferSummary" xml:space="preserve">
+    <value>{0} أجزاء · {1} ثقوب · {2} مسارات تعليم · {3} مسارات مفتوحة
+{4} عناصر مستبعدة · {5} عناصر حُوّلت منحنياتها</value>
+  </data>
 </root>

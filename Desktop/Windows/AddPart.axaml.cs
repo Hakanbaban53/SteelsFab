@@ -1108,22 +1108,25 @@ public partial class AddPart : UserControl
 
 	internal void QueuePartFiles(List<string> paths) => correctedFiles = paths;
 
-	internal bool PrepareTransferredGeometry(string name, List<IDrawObject> geometry)
+	internal bool PrepareTransferredGeometry(string name, List<IDrawObject> geometry, int excluded = 0)
 	{
-		var options = new CAMShapeToolOptions();
-		var single = method_57(null, geometry, out var processed, bool_9: true, options);
-		if (processed.IsNullOrEmpty() || single == null || options.IsSelfIntersectionFound)
+		var expanded = geometry.ExpandInsertsForTransfer();
+		var reference = expanded.Where(shape => shape is not GuideTool && shape.ObjectType is not
+			(CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Dimension or
+			 CommonEnums.eShape.Image or CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Remnant)).ToList();
+		if (reference.IsNullOrEmpty())
+			return false;
+		var usable = method_59(reference);
+		var flattened = ShapeHelper.ConvertSplinesToPolylines(usable);
+		var processed = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(flattened, bool_0: false);
+		var validation = PartTransferGeometry.Check(processed);
+		if (validation == null)
 			return false;
 
 		var parts = method_22(processed, out _);
 		if (parts.Count == 0 || parts.Any(part => part.CAMShapeParam.ClosedShapeOuterLayer == null ||
 			part.BoundingBox.Width < CommonConstants.MMScan || part.BoundingBox.Height < CommonConstants.MMScan ||
-			!method_41(part)))
-			return false;
-
-		double inputLength = processed.Sum(Utils.CalculatePerimeter);
-		double partLength = parts.Sum(part => part.GetDrawingObjects().Sum(Utils.CalculatePerimeter));
-		if (!double.IsFinite(inputLength) || Math.Abs(inputLength - partLength) > CurrentConfiguration.ToleranceValue)
+			!method_41(part)) || !validation.Matches(parts, CurrentConfiguration.ToleranceValue))
 			return false;
 
 		List<(CAMShapeTool Shape, CAMShapeTool Offset)> prepared = [];
@@ -1158,6 +1161,12 @@ public partial class AddPart : UserControl
 			foreach (var (part, offset) in prepared)
 				method_38(part, offset, 1, null);
 			transferredFiles.AddRange(paths);
+			transferSummary.Text = string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("Workspace.TransferSummary"),
+				parts.Count, parts.Sum(part => part.CAMShapeParam.ClosedShapeInnerObjects.Count),
+				parts.Sum(part => part.CAMShapeParam.MarkingShapes.Count),
+				parts.Sum(part => part.CAMShapeParam.OpenShapes.Count), excluded + expanded.Count - usable.Count,
+				usable.Count(ContainsSpline));
+			transferSummary.IsVisible = true;
 			return true;
 		}
 		catch
@@ -1167,6 +1176,9 @@ public partial class AddPart : UserControl
 			throw;
 		}
 	}
+
+	private static bool ContainsSpline(IDrawObject shape) => shape is SplineTool ||
+		shape is JoinTool join && join.JointToolParameter.DrawingObjects.Any(ContainsSpline);
 
 	internal bool HasTransferredParts => transferredFiles.Count > 0;
 
@@ -1705,7 +1717,7 @@ public partial class AddPart : UserControl
 				}
 			}
 		});
-		return idrawObject_0.ToList();
+		return idrawObject_0.Where(shape => shape != null).ToList();
 	}
 
 	private List<CloseShapeTool> method_60(List<CloseShapeTool> list_2)

@@ -172,8 +172,8 @@ public partial class MainWorkspace
 			cadBeforeCorrection != null || cadCanvas.CurrentCommand is not (null or NoneCommand or SelectCommand))
 			return;
 
-		var source = cadCanvas.DataModel.SelectedCount > 0
-			? cadCanvas.DataModel.SelectedObjects : cadCanvas.DataModel.ActiveDrawingObjects;
+		var source = (cadCanvas.DataModel.SelectedCount > 0
+			? cadCanvas.DataModel.SelectedObjects : cadCanvas.DataModel.ActiveDrawingObjects).ToList();
 		var geometry = source.Where(shape => shape is not GuideTool && shape.ObjectType is not
 			(CommonEnums.eShape.Dimension or CommonEnums.eShape.Image or CommonEnums.eShape.ErrorTool)).ToList();
 		string name = Path.GetFileNameWithoutExtension(cadCanvas.FileName);
@@ -181,7 +181,7 @@ public partial class MainWorkspace
 			name = FindText("Part");
 
 		await PrepareWorkspaceParts(parts => parts.PrepareTransferredGeometry(name,
-			CopyGeometry(geometry)));
+			CopyGeometry(geometry), source.Count - geometry.Count));
 	}
 
 	private Task TransferPipeDevelopment(string name, List<IDrawObject> geometry, bool toCam)

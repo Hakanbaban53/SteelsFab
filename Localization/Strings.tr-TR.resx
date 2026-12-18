@@ -7823,4 +7823,8 @@ in → {2:G6} × {3:G6} {4}</value>
 Kontur uzunluğu: {4:G6} → {5:G6} {3}.
 Çizimde gösterilen onarım uygulansın mı?</value>
   </data>
+  <data name="Workspace.TransferSummary" xml:space="preserve">
+    <value>{0} parça · {1} delik · {2} markalama yolu · {3} açık yol
+{4} öğe hariç tutuldu · {5} öğedeki spline dönüştürüldü</value>
+  </data>
 </root>
