@@ -14,12 +14,6 @@
       <Setter Property="MinWidth" Value="49" />
       <Setter Property="TextAlignment" Value="Right" />
     </Style>
-    <Style Selector="StackPanel#coordinates">
-      <Setter Property="Grid.RowSpan" Value="2" />
-    </Style>
-    <Style Selector=":is(UserControl).narrow StackPanel#coordinates">
-      <Setter Property="Grid.RowSpan" Value="1" />
-    </Style>
     <Style Selector="TextBlock#lblOperationStatus">
       <Setter Property="Grid.Column" Value="1" />
       <Setter Property="MinWidth" Value="0" />
@@ -39,11 +33,9 @@
     </Style>
     <Style Selector="Grid#canvasZoomToolbar">
       <Setter Property="Grid.Column" Value="2" />
-      <Setter Property="Grid.RowSpan" Value="2" />
     </Style>
     <Style Selector=":is(UserControl).narrow Grid#canvasZoomToolbar">
       <Setter Property="Grid.Row" Value="2" />
-      <Setter Property="Grid.RowSpan" Value="1" />
       <Setter Property="Grid.Column" Value="0" />
       <Setter Property="Grid.ColumnSpan" Value="3" />
     </Style>
@@ -98,7 +90,7 @@
     </Style>
   </UserControl.Styles>
   <Border Padding="10,3,6,3">
-    <Grid Name="gridStatusBar" MinHeight="34" RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*,Auto">
+    <Grid Name="gridStatusBar" RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*,Auto">
       <StackPanel Name="coordinates" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0"
                   FlowDirection="LeftToRight">
         <TextBlock Text="X" Foreground="{DynamicResource ThemeMuted}" VerticalAlignment="Center" />

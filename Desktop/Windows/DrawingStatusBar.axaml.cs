@@ -6,11 +6,16 @@ namespace SteelsCAM.Desktop;
 
 public partial class DrawingStatusBar : UserControl
 {
+	private const double SingleRowHeight = 34;
 	private bool commandCanCancel;
 	internal event EventHandler CancelRequested;
 
 	private void CancelCommand_Click(object sender, RoutedEventArgs e) => CancelRequested?.Invoke(this, EventArgs.Empty);
-	public DrawingStatusBar() => InitializeComponent();
+	public DrawingStatusBar()
+	{
+		InitializeComponent();
+		gridStatusBar.RowDefinitions[0].MinHeight = SingleRowHeight;
+	}
 
 	internal void ConnectZoomButtons(Action zoomWindow, Action fitToWindow, Action zoomOut, Action zoomIn)
 	{
@@ -24,6 +29,7 @@ public partial class DrawingStatusBar : UserControl
 	{
 		Classes.Set("compact", compact);
 		Classes.Set("narrow", narrow);
+		gridStatusBar.RowDefinitions[0].MinHeight = narrow ? 0 : SingleRowHeight;
 		btnCancelCommand.IsVisible = compact && commandCanCancel;
 	}
 
