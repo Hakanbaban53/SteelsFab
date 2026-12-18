@@ -7790,4 +7790,10 @@
   <data name="Program.Export" xml:space="preserve">
     <value>Экспорт G-кода…</value>
   </data>
+  <data name="DxfImport.InvalidUnits" xml:space="preserve">
+    <value>В файле DXF указано недопустимое значение $INSUNITS. Проверьте единицы чертежа в исходном приложении и экспортируйте его заново.</value>
+  </data>
+  <data name="DxfImport.DimensionUnitChange" xml:space="preserve">
+    <value>Файл DXF содержит размеры, требующие преобразования единиц. Экспортируйте чертёж в текущих единицах проекта и откройте его заново.</value>
+  </data>
 </root>

@@ -7,6 +7,7 @@ using System.Text;
 using netDxf;
 using netDxf.Entities;
 using netDxf.Header;
+using netDxf.Units;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -16,6 +17,82 @@ namespace SteelsCAM.Tests;
 
 public sealed class DxfExportTests
 {
+	[Theory]
+	[InlineData(DrawingUnits.Inches, 50.8)]
+	[InlineData(DrawingUnits.Millimeters, 2)]
+	[InlineData(DrawingUnits.Centimeters, 20)]
+	[InlineData(DrawingUnits.Unitless, 2)]
+	public void DeclaredDxfUnitsConvertOnceToTheProjectUnit(DrawingUnits sourceUnit, double expectedLengthMm)
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-units-");
+		try
+		{
+			var source = Path.Combine(directory.FullName, "source.DXF");
+			var document = new DxfDocument();
+			document.DrawingVariables.InsUnits = sourceUnit;
+			document.AddEntity(new Line(new Vector2(-1, 2), new Vector2(1, 2)) { Color = AciColor.FromCadIndex(100) });
+			document.AddEntity(new Circle(new Vector2(4, 5), 0.5));
+			Assert.True(document.Save(source));
+
+			var reader = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM)
+			{
+				CancellationToken_0 = TestContext.Current.CancellationToken
+			};
+			var shapes = reader.Open(source);
+			AssertGeometry(shapes, expectedLengthMm);
+			var saved = Path.Combine(directory.FullName, "saved.DXF");
+			Assert.True(reader.Save(shapes, saved));
+			AssertGeometry(reader.Open(saved), expectedLengthMm);
+
+			if (sourceUnit == DrawingUnits.Unitless)
+				return;
+			var inchReader = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.INCH)
+			{
+				CancellationToken_0 = TestContext.Current.CancellationToken
+			};
+			var inchShapes = inchReader.Open(source);
+			AssertGeometry(inchShapes, expectedLengthMm / 25.4);
+			var savedInches = Path.Combine(directory.FullName, "saved-inches.DXF");
+			Assert.True(inchReader.Save(inchShapes, savedInches));
+			Assert.Equal(DrawingUnits.Inches, DxfDocument.Load(savedInches).DrawingVariables.InsUnits);
+			AssertGeometry(inchReader.Open(savedInches), expectedLengthMm / 25.4);
+			AssertGeometry(reader.Open(savedInches), expectedLengthMm);
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		static void AssertGeometry(List<IDrawObject> shapes, double length)
+		{
+			var line = Assert.Single(shapes.OfType<LineTool>());
+			Assert.Equal(-length / 2, line.LineParam.StartPoint.XWhole, 9);
+			Assert.Equal(length / 2, line.LineParam.EndPoint.XWhole, 9);
+			Assert.Equal(CommonEnums.eOperationMode.Marking, line.OperationMode.Mode);
+			var circle = Assert.Single(shapes.OfType<CircleTool>());
+			Assert.Equal(length / 4, circle.CircleParam.Radius, 9);
+		}
+	}
+
+	[Theory]
+	[InlineData("1", "4")]
+	[InlineData("70", "bad")]
+	[InlineData("70", "25")]
+	public void RejectsInvalidDxfUnits(string group, string value)
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-units-");
+		try
+		{
+			var path = Path.Combine(directory.FullName, "invalid.DXF");
+			File.WriteAllText(path, $"0\nSECTION\n2\nHEADER\n9\n$INSUNITS\n{group}\n{value}\n0\nENDSEC\n0\nEOF\n");
+			Assert.Throws<InvalidDataException>(() => StaticCanvas.OpenFile(path, TestContext.Current.CancellationToken));
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+	}
+
 	[Fact]
 	public void RationalSplineKeepsItsGeometryWhenSavedFromTheDesktopDrawing()
 	{
@@ -96,7 +173,7 @@ public sealed class DxfExportTests
 			var innerBlock = new netDxf.Blocks.Block("Curve", [curve]) { Origin = new Vector3(2, 3, 0) };
 			var outerBlock = new netDxf.Blocks.Block("Carrier", [new Insert(innerBlock, new Vector2(10, 20))]);
 			var document = new DxfDocument();
-			document.DrawingVariables.InsUnits = netDxf.Units.DrawingUnits.Unitless;
+			document.DrawingVariables.InsUnits = DrawingUnits.Unitless;
 			document.AddEntity(new Insert(outerBlock, new Vector2(200, 300))
 			{
 				Rotation = 270,

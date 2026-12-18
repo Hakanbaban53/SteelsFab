@@ -7488,4 +7488,10 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Program.Export" xml:space="preserve">
     <value>Exportar G-code…</value>
   </data>
+  <data name="DxfImport.InvalidUnits" xml:space="preserve">
+    <value>El DXF contiene un valor de $INSUNITS no válido. Compruebe las unidades de dibujo en la aplicación de origen y vuelva a exportarlo.</value>
+  </data>
+  <data name="DxfImport.DimensionUnitChange" xml:space="preserve">
+    <value>El DXF contiene cotas que requieren una conversión de unidades. Exporte el dibujo en la unidad actual del proyecto y vuelva a abrirlo.</value>
+  </data>
 </root>

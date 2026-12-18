@@ -7737,4 +7737,10 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Program.Export" xml:space="preserve">
     <value>G-kód exportálása…</value>
   </data>
+  <data name="DxfImport.InvalidUnits" xml:space="preserve">
+    <value>A DXF-fájl $INSUNITS értéke érvénytelen. Ellenőrizze a rajz mértékegységét a forrásalkalmazásban, majd exportálja újra a rajzot.</value>
+  </data>
+  <data name="DxfImport.DimensionUnitChange" xml:space="preserve">
+    <value>A DXF-fájl olyan méretezéseket tartalmaz, amelyekhez mértékegység-átváltás szükséges. Exportálja a rajzot a projekt aktuális mértékegységében, majd nyissa meg újra.</value>
+  </data>
 </root>

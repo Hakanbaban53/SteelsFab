@@ -184,14 +184,16 @@ public class ScaleCommand : BaseCommand
 			List<IDrawObject> drawingObjects = joinTool.JointToolParameter.DrawingObjects.Select((IDrawObject idrawObject_1) => smethod_0(idrawObject_1, unitPoint_2, double_0, double_1)).ToList();
 			JointToolParameter jointToolParameter = new JointToolParameter();
 			jointToolParameter.DrawingObjects = drawingObjects;
-			return JoinTool.GetJoinTool(jointToolParameter);
+			var scaled = JoinTool.GetJoinTool(jointToolParameter);
+			scaled.SetProperties(joinTool);
+			return scaled;
 		}
 		if (idrawObject_0 is LineTool)
 		{
 			LineTool lineTool = (LineTool)idrawObject_0.CloneDrawingObjectWithSameId();
-			UnitPoint p = smethod_1(unitPoint_3, lineTool.LineParam.StartPoint, double_0, double_1);
-			UnitPoint p2 = smethod_1(unitPoint_3, lineTool.LineParam.EndPoint, double_0, double_1);
-			return ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p, p2));
+			lineTool.LineParam.StartPoint = smethod_1(unitPoint_3, lineTool.LineParam.StartPoint, double_0, double_1);
+			lineTool.LineParam.EndPoint = smethod_1(unitPoint_3, lineTool.LineParam.EndPoint, double_0, double_1);
+			return lineTool;
 		}
 		if (idrawObject_0 is ArcTool)
 		{
@@ -286,6 +288,14 @@ public class ScaleCommand : BaseCommand
 			UnitPoint[] points = splineTool.SplineParam.Points.Select((UnitPoint unitPoint_4) => smethod_1(unitPoint_3, unitPoint_4, double_0, double_1)).ToArray();
 			splineTool.ShapeParam.Points = points;
 			return splineTool;
+		}
+		if (idrawObject_0 is MTextTool text && double_0 == double_1 && double_0 > 0)
+		{
+			var scaled = (MTextTool)text.CloneDrawingObjectWithSameId();
+			var parameter = scaled.MTextParam;
+			parameter.Points = parameter.Points.Select(point => smethod_1(unitPoint_3, point, double_0, double_1)).ToArray();
+			parameter.FontSize *= double_0;
+			return scaled;
 		}
 		if (idrawObject_0 is ImageTool)
 		{

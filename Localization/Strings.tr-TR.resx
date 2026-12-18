@@ -7771,4 +7771,10 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Program.Export" xml:space="preserve">
     <value>G-code dışa aktar…</value>
   </data>
+  <data name="DxfImport.InvalidUnits" xml:space="preserve">
+    <value>DXF dosyasındaki $INSUNITS değeri geçersiz. Kaynak uygulamada çizim birimini kontrol edip dosyayı yeniden dışa aktarın.</value>
+  </data>
+  <data name="DxfImport.DimensionUnitChange" xml:space="preserve">
+    <value>DXF dosyasında birim dönüşümü gerektiren ölçülendirmeler var. Çizimi mevcut proje biriminde dışa aktarıp tekrar açın.</value>
+  </data>
 </root>

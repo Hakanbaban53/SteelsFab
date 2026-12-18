@@ -7739,4 +7739,10 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Program.Export" xml:space="preserve">
     <value>G-Code exportieren…</value>
   </data>
+  <data name="DxfImport.InvalidUnits" xml:space="preserve">
+    <value>Die DXF-Datei enthält einen ungültigen Wert für $INSUNITS. Prüfen Sie die Zeichnungseinheiten in der Quellanwendung und exportieren Sie die Zeichnung erneut.</value>
+  </data>
+  <data name="DxfImport.DimensionUnitChange" xml:space="preserve">
+    <value>Die DXF-Datei enthält Bemaßungen, für die eine Einheitenumrechnung erforderlich ist. Exportieren Sie die Zeichnung in der aktuellen Projekteinheit und öffnen Sie sie erneut.</value>
+  </data>
 </root>

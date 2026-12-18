@@ -396,7 +396,7 @@ public partial class Reader
 		if (CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.RADIUS_40)))
 		{
 			IncreaseCurrentLineNumberBy1();
-			result = ReadSingle(CurrentLineString);
+			result = ReadDouble(CurrentLineString);
 		}
 		return result;
 	}

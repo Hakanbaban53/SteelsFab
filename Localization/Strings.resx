@@ -8940,4 +8940,10 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Program.Export" xml:space="preserve">
     <value>Export G-code…</value>
   </data>
+  <data name="DxfImport.InvalidUnits" xml:space="preserve">
+    <value>The DXF has an invalid $INSUNITS value. Check the drawing units in the source application and export it again.</value>
+  </data>
+  <data name="DxfImport.DimensionUnitChange" xml:space="preserve">
+    <value>The DXF contains dimensions that require a unit conversion. Export the drawing in the current project unit and open it again.</value>
+  </data>
 </root>

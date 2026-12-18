@@ -8,14 +8,31 @@ using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Controls.RulerControl;
 using netDxf;
+using netDxf.Units;
 using DXFLibrary;
 
 using SteelsCAM.Data;
+using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam;
 
 public class DXFImportExportExtended : Interface0
 {
+	private readonly CommonEnums.eMeasurementUnit? projectUnit;
+
+	public DXFImportExportExtended()
+	{
+	}
+
+	internal DXFImportExportExtended(CommonEnums.eMeasurementUnit projectUnit)
+	{
+		this.projectUnit = projectUnit;
+	}
+
+	private DrawingUnits ProjectDrawingUnits =>
+		(projectUnit ?? Configuration.GetConfiguration().MeasurementUnit) == CommonEnums.eMeasurementUnit.INCH
+			? DrawingUnits.Inches : DrawingUnits.Millimeters;
+
 	[CompilerGenerated]
 	private CancellationToken cancellationToken_0;
 
@@ -85,7 +102,7 @@ public class DXFImportExportExtended : Interface0
 	public bool Save(List<IDrawObject> lstObjects, string FileName)
 	{
 		string string_ = (!FileName.ToUpper().EndsWith(".DXF")) ? (FileName + ".DXF") : (FileName.Substring(0, FileName.Length - 3) + "DXF");
-		if (!lstObjects.Any(RequiresModernDxf))
+		if (ProjectDrawingUnits == DrawingUnits.Millimeters && !lstObjects.Any(RequiresModernDxf))
 		{
 			return SaveInOldFormat(lstObjects, string_);
 		}
@@ -162,6 +179,7 @@ public class DXFImportExportExtended : Interface0
 		try
 		{
 			DxfDocument dxfDocument = new DxfDocument { BuildDimensionBlocks = false };
+			dxfDocument.DrawingVariables.InsUnits = ProjectDrawingUnits;
 			dxfDocument.Comments.Clear();
 			dxfDocument.Comments.Add($"Created By {ProductIdentity.Name} Version {ProductIdentity.Version}");
 			int num = 1;
@@ -213,6 +231,11 @@ public class DXFImportExportExtended : Interface0
 			{
 				return new List<IDrawObject>();
 			}
+			var sourceUnits = reader.D.header_0?.valueOf("$INSUNITS") is short unit
+				? (DrawingUnits)unit : DrawingUnits.Unitless;
+			if (!Enum.IsDefined(sourceUnits))
+				throw new InvalidDataException(LocalizedText.Get("DxfImport.InvalidUnits"));
+			double scale = UnitHelper.ConversionFactor(sourceUnits, ProjectDrawingUnits);
 			if (!string.IsNullOrEmpty(reader.D.CreatedBy))
 			{
 				Version result = null;
@@ -306,13 +329,20 @@ public class DXFImportExportExtended : Interface0
 				}
 				return new List<IDrawObject>();
 			}
-			return list;
+			if (scale == 1)
+				return list;
+			if (list.Any(HasDimension))
+				throw new InvalidDataException(LocalizedText.Get("DxfImport.DimensionUnitChange"));
+			return ScaleCommand.ScaleShapes(list, new UnitPoint(0, 0), scale, scale);
 		}
 		finally
 		{
 			reader.CloseFile();
 		}
 	}
+
+	private static bool HasDimension(IDrawObject shape) => shape.ObjectType == CommonEnums.eShape.Dimension ||
+		shape is InsertTool insert && insert.InsertParam.InsertObjects.Any(HasDimension);
 
 	public List<IDrawObject> Open(string[] FileName)
 	{

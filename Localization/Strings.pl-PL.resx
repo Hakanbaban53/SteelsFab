@@ -7789,4 +7789,10 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Program.Export" xml:space="preserve">
     <value>Eksportuj G-code…</value>
   </data>
+  <data name="DxfImport.InvalidUnits" xml:space="preserve">
+    <value>Plik DXF zawiera nieprawidłową wartość $INSUNITS. Sprawdź jednostki rysunku w aplikacji źródłowej i wyeksportuj go ponownie.</value>
+  </data>
+  <data name="DxfImport.DimensionUnitChange" xml:space="preserve">
+    <value>Plik DXF zawiera wymiary wymagające przeliczenia jednostek. Wyeksportuj rysunek w bieżącej jednostce projektu i otwórz go ponownie.</value>
+  </data>
 </root>
