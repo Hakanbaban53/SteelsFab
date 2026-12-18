@@ -57,6 +57,82 @@ public sealed class DialogInteractionTests
 	static DialogInteractionTests() => ProtoBufInitializer.Init();
 
 	[Fact]
+	public async Task NormalizesLinearDimensionsWithTheirDrawingAndKeepsThemOutOfCam()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(() =>
+		{
+			var directory = Directory.CreateTempSubdirectory("steelscam-dxf-dimension-units-");
+			try
+			{
+				string source = Path.Combine(directory.FullName, "inch.dxf");
+				string native = Path.Combine(directory.FullName, "plate.cca");
+				string saved = Path.Combine(directory.FullName, "plate.dxf");
+				var document = new DxfDocument(DxfVersion.AutoCad2007) { BuildDimensionBlocks = true };
+				document.DrawingVariables.InsUnits = DrawingUnits.Inches;
+				document.AddEntity(new DxfPolyline([new Vector2(0, 0), new Vector2(8, 0),
+					new Vector2(8, 4), new Vector2(0, 4)], isClosed: true));
+				document.AddEntity(new netDxf.Entities.LinearDimension(new Vector2(0, 4), new Vector2(8, 4), 1, 0));
+				document.AddEntity(new netDxf.Entities.LinearDimension(new Vector2(8, 0), new Vector2(8, 4), 1, 90));
+				document.AddEntity(new netDxf.Entities.AlignedDimension(new Vector2(0, 4), new Vector2(3, 0), 1) { UserText = "REF" });
+				Assert.True(document.Save(source));
+
+				var importer = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM);
+				var drawing = importer.Open(source);
+				AssertDrawing(drawing);
+				Assert.True(new CCAImportExport().Save(drawing, native));
+				var reopened = StaticCanvas.OpenFile(native, token);
+				AssertDrawing(reopened);
+				Assert.True(importer.Save(reopened, saved));
+				AssertDrawing(importer.Open(saved));
+
+				var dimensions = DxfDocument.Load(saved).Entities.All.OfType<netDxf.Entities.Dimension>().ToArray();
+				Assert.Equal(3, dimensions.Length);
+				Assert.Equal(203.2, dimensions[0].Measurement, 6);
+				Assert.Equal(101.6, dimensions[1].Measurement, 6);
+				Assert.Equal(127, dimensions[2].Measurement, 6);
+				Assert.Equal("REF", dimensions[2].UserText);
+
+				string invalid = Path.Combine(directory.FullName, "scaled-label.dxf");
+				string original = File.ReadAllText(source);
+				string mismatched = original.Replace("8.0000\n", "16.0000\n", StringComparison.Ordinal);
+				Assert.NotEqual(original, mismatched);
+				File.WriteAllText(invalid, mismatched);
+				Assert.Throws<InvalidDataException>(() => importer.Open(invalid));
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+
+		static void AssertDrawing(List<IDrawObject> drawing)
+		{
+			var horizontal = Assert.Single(drawing.OfType<HorizontalDimensionTool>()).DimensionParameter;
+			var vertical = Assert.Single(drawing.OfType<VerticalDimensionTool>()).DimensionParameter;
+			double width = 203.2;
+			double height = 101.6;
+			Assert.Equal(width, horizontal.DimensionOwnerDetails.Single().Points.Last().XWhole, 6);
+			Assert.Equal(height, vertical.DimensionOwnerDetails.Single().Points.Last().YWhole, 6);
+			var widthLabel = Assert.Single(horizontal.DimensionObjects.OfType<TextTool>()).TextParam;
+			var heightLabel = Assert.Single(vertical.DimensionObjects.OfType<TextTool>()).TextParam;
+			Assert.Equal(width, double.Parse(widthLabel.Text, CultureInfo.InvariantCulture), 6);
+			Assert.Equal(height, double.Parse(heightLabel.Text, CultureInfo.InvariantCulture), 6);
+			Assert.Equal(0, widthLabel.Angle, 6);
+			Assert.Equal(90, heightLabel.Angle, 6);
+			var referenceLabel = Assert.Single(drawing.OfType<AlignDimensionTool>()).DimensionParameter;
+			Assert.Equal("REF", Assert.Single(referenceLabel.DimensionObjects.OfType<TextTool>()).TextParam.Text);
+			Assert.All(drawing.OfType<CompositeDimensionTool>(), dimension => Assert.False(dimension.IsProductionGeometry));
+			var part = new CAMShapeTool(drawing.Where(shape => shape.IsProductionGeometry).ToList());
+			Assert.Equal(width, part.BoundingBox.Width, 4);
+			Assert.Equal(height, part.BoundingBox.Height, 4);
+			Assert.Empty(part.CAMShapeParam.ClosedShapeInnerObjects);
+		}
+	}
+
+	[Fact]
 	public void PreservesSimpleDxfLinetypesAndPhysicalScaleAcrossNestedBlocks()
 	{
 		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-linetypes-");

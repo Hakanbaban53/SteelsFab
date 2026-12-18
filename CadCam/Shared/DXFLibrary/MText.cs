@@ -2,6 +2,7 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace DXFLibrary;
 
@@ -378,6 +379,8 @@ public class MText : Entity
 		double double_5 = 0.0;
 		double double_6 = 0.0;
 		double double_7 = 1.0;
+		double directionX = 0, directionY = 0;
+		bool useDirection = false;
 		while (true)
 		{
 			if (!Expressions.NumericRegex.IsMatch(reader_0.CurrentLineString) || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader_0.CurrentLineString)))
@@ -413,9 +416,20 @@ public class MText : Entity
 				reader_0.IncreaseCurrentLineNumberBy1();
 				short_ = Convert.ToInt16(reader_0.CurrentLineString);
 				break;
+			case CommonEnums.eDXFCodes.X_11:
+				reader_0.IncreaseCurrentLineNumberBy1();
+				Reader.TryReadDouble(reader_0.CurrentLineString, out directionX);
+				useDirection = true;
+				break;
+			case CommonEnums.eDXFCodes.Y_21:
+				reader_0.IncreaseCurrentLineNumberBy1();
+				Reader.TryReadDouble(reader_0.CurrentLineString, out directionY);
+				useDirection = true;
+				break;
 			case CommonEnums.eDXFCodes.START_ANGLE_50:
 				reader_0.IncreaseCurrentLineNumberBy1();
 				double_ = Reader.ReadSingle(reader_0.CurrentLineString);
+				useDirection = false;
 				break;
 			case CommonEnums.eDXFCodes.RADIUS_40:
 				reader_0.IncreaseCurrentLineNumberBy1();
@@ -456,6 +470,8 @@ public class MText : Entity
 				double_5 = reader_0.CurrentLineString.ConvertToDoubleSafe();
 				break;
 			case CommonEnums.eDXFCodes.START_ELEMENT_0:
+				if (useDirection && (directionX != 0 || directionY != 0))
+					double_ = ConversionHelper.RadiansToDegrees(Math.Atan2(directionY, directionX));
 				return new MText(string_, double_3, double_4, double_2, short_2, double_, short_, double_5, double_6, double_7);
 			}
 			if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDSEC))

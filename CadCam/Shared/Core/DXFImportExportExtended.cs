@@ -118,6 +118,8 @@ public class DXFImportExportExtended : Interface0
 	{
 		TextTool text => !string.IsNullOrEmpty(text.TextParam.Text) && !System.Text.Ascii.IsValid(text.TextParam.Text),
 		MTextTool text => !string.IsNullOrEmpty(text.MTextParam.Text) && !System.Text.Ascii.IsValid(text.MTextParam.Text),
+		CompositeDimensionTool dimension => dimension.DxfDimensionTextOverride is { } value && !System.Text.Ascii.IsValid(value) ||
+			dimension.DimensionParameter.DimensionObjects?.Any(HasUnicodeText) == true,
 		InsertTool insert => insert.InsertParam.InsertObjects.Any(HasUnicodeText),
 		_ => false
 	};
@@ -274,6 +276,8 @@ public class DXFImportExportExtended : Interface0
 			entity.Color = CreateAciColor(color);
 		if (shape.DxfEntityHidden)
 			entity.IsVisible = false;
+		if (entity is netDxf.Entities.Dimension dimension && shape.DxfDimensionTextOverride is { } overrideText)
+			dimension.UserText = overrideText;
 		var role = shape.EffectiveProductionRole;
 		if (role != ProductionRole.Unspecified)
 		{
@@ -336,6 +340,7 @@ public class DXFImportExportExtended : Interface0
 			var drawingScale = reader.D.header_0?.valueOf("$LTSCALE") as string;
 			double globalLinetypeScale = drawingScale == null ? 1 : Reader.TryReadDouble(drawingScale, out double factor) ? factor : double.NaN;
 			var visibility = new LayerVisibility(reader.D.getTables(), globalLinetypeScale);
+			var dimensions = new Dictionary<IDrawObject, Dimension>();
 			BlockExpansion blockExpansion = null;
 			foreach (Entity entity_0 in reader.D.getEntities().method_12())
 			{
@@ -403,6 +408,8 @@ public class DXFImportExportExtended : Interface0
 						break;
 					case CommonEnums.eDXFSections.DIMENSION:
 						drawObject = DrawDimensionDXF(entity_0, reader.D.getBlocks(), reader.D.getTables(), bool_);
+						if (drawObject != null)
+							dimensions.Add(drawObject, (Dimension)entity_0);
 						break;
 					case CommonEnums.eDXFSections.MTEXT:
 						drawObject = DrawMTextDxf(entity_0, bool_);
@@ -437,9 +444,11 @@ public class DXFImportExportExtended : Interface0
 			double scale = UnitHelper.ConversionFactor(sourceUnits, targetUnits);
 			if (scale == 1)
 				return list;
-			if (list.Any(HasDimension))
-				throw new InvalidDataException(LocalizedText.Get("DxfImport.DimensionUnitChange"));
-			var scaled = ScaleCommand.ScaleShapes(list, new UnitPoint(0, 0), scale, scale);
+			var origin = new UnitPoint(0, 0);
+			var scaled = ScaleCommand.ScaleShapes(list, origin, scale, scale);
+			for (int index = 0; index < list.Count; index++)
+				if (dimensions.TryGetValue(list[index], out var source))
+					scaled[index] = ScaleImportedDimension((CompositeDimensionTool)list[index], source, scale);
 			ScaleLinetypes(scaled, scale);
 			return scaled;
 		}
@@ -466,8 +475,48 @@ public class DXFImportExportExtended : Interface0
 		}
 	}
 
-	private static bool HasDimension(IDrawObject shape) => shape.ObjectType == CommonEnums.eShape.Dimension ||
-		shape is InsertTool insert && insert.InsertParam.InsertObjects.Any(HasDimension);
+	private static IDrawObject ScaleImportedDimension(CompositeDimensionTool original, Dimension source, double scale)
+	{
+		if (!source.CanScaleLinearDimension)
+			throw new InvalidDataException(LocalizedText.Get("DxfImport.DimensionUnitChange"));
+
+		var picture = ScaleCommand.ScaleShapes(original.DimensionParameter.DimensionObjects, new UnitPoint(0, 0), scale, scale);
+		var first = Scale(source.FirstReferencePoint);
+		var second = Scale(source.SecondReferencePoint);
+		var labels = picture.OfType<TextTool>().ToArray();
+		if (source.UsesAutomaticText && labels.Length != 0)
+		{
+			if (labels.Length != 1)
+				throw new InvalidDataException(LocalizedText.Get("DxfImport.DimensionUnitChange"));
+			var label = labels[0];
+			double length = source.DimensionType switch
+			{
+				CommonEnums.DimensionType.Horizontal => Math.Abs(source.SecondReferencePoint.XWhole - source.FirstReferencePoint.XWhole),
+				CommonEnums.DimensionType.Vertical => Math.Abs(source.SecondReferencePoint.YWhole - source.FirstReferencePoint.YWhole),
+				_ => PointHelper.Distance(source.FirstReferencePoint, source.SecondReferencePoint)
+			};
+			var parameter = label.TextParam;
+			string originalValue = parameter.Text;
+			int decimalPoint = originalValue.IndexOf('.');
+			int decimals = decimalPoint == -1 ? 0 : originalValue.Length - decimalPoint - 1;
+			if (decimals > 15 || !double.TryParse(originalValue, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out double displayed)
+				|| Math.Abs(displayed - length) > 0.5 * Math.Pow(10, -decimals) + 1e-10)
+				throw new InvalidDataException(LocalizedText.Get("DxfImport.DimensionUnitChange"));
+
+			var previousWidth = parameter.SecondPoint - parameter.FirstPoint;
+			parameter.Text = (length * scale).ToString("0.####", CultureInfo.InvariantCulture);
+			var newWidth = parameter.SecondPoint - parameter.FirstPoint;
+			label.Move((previousWidth - newWidth) * source.LabelHorizontalAlignment);
+		}
+
+		var scaled = CreateImportedDimension(source.DimensionType, first, second, Scale(source.DefinitionPoint), picture,
+			Scale(new UnitPoint(source.Step1Point.X, source.Step1Point.Y)), Scale(new UnitPoint(source.Step2Point.X, source.Step2Point.Y)),
+			source.Step3Point.IsEmpty ? UnitPoint.Empty : Scale(new UnitPoint(source.Step3Point.X, source.Step3Point.Y)));
+		scaled.SetProperties(original);
+		return scaled;
+
+		UnitPoint Scale(UnitPoint point) => new(point.XWhole * scale, point.YWhole * scale);
+	}
 
 	public List<IDrawObject> Open(string[] FileName)
 	{
@@ -780,14 +829,10 @@ public class DXFImportExportExtended : Interface0
 	{
 		Dimension dimension = entity_0 as Dimension;
 		List<IDrawObject> list = new List<IDrawObject>();
-		UnitPoint unitPoint_ = new UnitPoint(dimension.DimensionLocationPoint.X, dimension.DimensionLocationPoint.Y);
-		new UnitPoint(dimension.DimensionTextMidPoint.X, dimension.DimensionTextMidPoint.Y);
-		UnitPoint unitPoint_2 = new UnitPoint(dimension.DimensionReferencePoint1.X, dimension.DimensionReferencePoint1.Y);
-		UnitPoint unitPoint_3 = new UnitPoint(dimension.DimensionReferencePoint2.X, dimension.DimensionReferencePoint2.Y);
+		UnitPoint unitPoint_ = dimension.DefinitionPoint;
+		UnitPoint unitPoint_2 = dimension.FirstReferencePoint;
+		UnitPoint unitPoint_3 = dimension.SecondReferencePoint;
 		CommonEnums.DimensionType dimensionType = dimension.DimensionType;
-		double extrusionX = dimension.ExtrusionX;
-		double extrusionY = dimension.ExtrusionY;
-		double extrusionZ = dimension.ExtrusionZ;
 		UnitPoint unitPoint_4 = new UnitPoint(dimension.Step1Point.X, dimension.Step1Point.Y);
 		UnitPoint unitPoint_5 = new UnitPoint(dimension.Step2Point.X, dimension.Step2Point.Y);
 		UnitPoint unitPoint_6 = UnitPoint.Empty;
@@ -823,10 +868,12 @@ public class DXFImportExportExtended : Interface0
 						break;
 					case CommonEnums.eDXFSections.MTEXT:
 					{
-						IDrawObject drawObject3 = ConvertDimensionMTextToText((MText)item2);
-						if (drawObject3 != null)
+						var text = (MText)item2;
+						var drawObject = ConvertDimensionMTextToText(text);
+						if (drawObject != null)
 						{
-							list.Add(drawObject3);
+							dimension.LabelHorizontalAlignment = ((text.AttachmentPoint - 1) % 3) / 2.0;
+							list.Add(drawObject);
 						}
 						break;
 					}
@@ -860,13 +907,13 @@ public class DXFImportExportExtended : Interface0
 		{
 			unitPoint_ = new UnitPoint(0.0, 0.0);
 		}
-		unitPoint_2 = OCSToWCSUtil.ConvertOCSToWCS(unitPoint_2, extrusionX, extrusionY, extrusionZ);
-		unitPoint_3 = OCSToWCSUtil.ConvertOCSToWCS(unitPoint_3, extrusionX, extrusionY, extrusionZ);
-		unitPoint_ = OCSToWCSUtil.ConvertOCSToWCS(unitPoint_, extrusionX, extrusionY, extrusionZ);
-		return smethod_9(dimensionType, Common.DecodeEncodedNonAsciiCharacters(dimension.DimensionText), unitPoint_2, unitPoint_3, unitPoint_, list, dimension.Color, unitPoint_4, unitPoint_5, unitPoint_6);
+		var drawing = CreateImportedDimension(dimensionType, unitPoint_2, unitPoint_3, unitPoint_, list, unitPoint_4, unitPoint_5, unitPoint_6);
+		if (drawing != null && !dimension.UsesAutomaticText)
+			drawing.DxfDimensionTextOverride = Common.DecodeEncodedNonAsciiCharacters(dimension.UserText);
+		return drawing;
 	}
 
-	private static IDrawObject smethod_9(CommonEnums.DimensionType dimensionType_0, string string_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, List<IDrawObject> list_0, short short_0, UnitPoint unitPoint_3, UnitPoint unitPoint_4, UnitPoint unitPoint_5)
+	private static IDrawObject CreateImportedDimension(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, List<IDrawObject> list_0, UnitPoint unitPoint_3, UnitPoint unitPoint_4, UnitPoint unitPoint_5)
 	{
 		switch (dimensionType_0)
 		{
@@ -1014,7 +1061,9 @@ public class DXFImportExportExtended : Interface0
 				item.DxfLinetypeScale = patternScale;
 				item.DxfDisplayColor = effective;
 				item.OperationMode.Mode = item.OperationMode.ToOperationMode(effective.Index);
-				if (attributes.ProductionRole != ProductionRole.Unspecified)
+				if (item.ObjectType == CommonEnums.eShape.Dimension)
+					item.AssignProductionRole(ProductionRole.Auxiliary);
+				else if (attributes.ProductionRole != ProductionRole.Unspecified)
 					item.AssignProductionRole(attributes.ProductionRole);
 			}
 		}
@@ -1521,32 +1570,22 @@ public class DXFImportExportExtended : Interface0
 		return string.Empty;
 	}
 
-	public static IDrawObject ConvertDimensionMTextToText(Entity entity_0)
+	public static IDrawObject ConvertDimensionMTextToText(Entity entity)
 	{
-		MText mText = entity_0 as MText;
-		string textString = mText.TextString;
-		if (string.IsNullOrEmpty(textString))
-		{
+		var text = (MText)entity;
+		if (string.IsNullOrEmpty(text.TextString) || text.AttachmentPoint is < 1 or > 9)
 			return null;
-		}
-		textString = Common.DecodeEncodedNonAsciiCharacters(textString);
-		UnitPoint p = new UnitPoint(mText.X, mText.Y);
-		short attachmentPoint = mText.AttachmentPoint;
-		TextParameter textParameter = new TextParameter(p, textString);
-		textParameter.Angle = mText.Angle;
-		textParameter.FontSize = DipHelper.PtToDip(mText.Height * CommonConstants.MMScan);
-		TextParameter textParameter2 = textParameter;
-		switch (attachmentPoint)
+
+		var parameter = new TextParameter(new UnitPoint(text.X, text.Y), Common.DecodeEncodedNonAsciiCharacters(text.TextString))
 		{
-		case 5:
-			textParameter2.ShiftFirstPointToMidpoint();
-			break;
-		default:
-			return null;
-		case 1:
-			break;
-		}
-		return ShapeFactory.CreateShape(CommonEnums.eShape.Text, textParameter2, mText.Color);
+			Angle = text.Angle,
+			FontSize = DipHelper.PtToDip(text.Height * CommonConstants.MMScan)
+		};
+		int attachment = text.AttachmentPoint - 1;
+		var width = parameter.SecondPoint - parameter.FirstPoint;
+		var height = parameter.FourthPoint - parameter.FirstPoint;
+		parameter.AddOffset(width * (-(attachment % 3) / 2.0) + height * (-(attachment / 3) / 2.0));
+		return ShapeFactory.CreateShape(CommonEnums.eShape.Text, parameter, text.Color);
 	}
 
 	public static IDrawObject DrawDimensionTextDxf(Entity entity_0, Tables tables_0, bool bool_0)

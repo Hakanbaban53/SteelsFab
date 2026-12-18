@@ -687,6 +687,7 @@ public abstract partial class IDrawObject : IDisposable
 		drawObject.DxfLayerPattern = DxfLayerPattern;
 		drawObject.DxfDisplayPattern = DxfDisplayPattern;
 		drawObject.DxfLinetypeScale = DxfLinetypeScale;
+		drawObject.DxfDimensionTextOverride = DxfDimensionTextOverride;
 		drawObject.ShapeParam.CutEdgeNotCutEdgeInfo = ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
 		drawObject.ObjectTypePresentingFor = ObjectTypePresentingFor;
 		drawObject.IsMarkingCommandApplied = IsMarkingCommandApplied;
@@ -835,6 +836,7 @@ public abstract partial class IDrawObject : IDisposable
 		DxfLayerPattern = sourceDrawingObject.DxfLayerPattern;
 		DxfDisplayPattern = sourceDrawingObject.DxfDisplayPattern;
 		DxfLinetypeScale = sourceDrawingObject.DxfLinetypeScale;
+		DxfDimensionTextOverride = sourceDrawingObject.DxfDimensionTextOverride;
 		ShapeParam.IsGenerated = sourceDrawingObject.ShapeParam.IsGenerated;
 		ShapeParam.IsConvertedToNormal = sourceDrawingObject.ShapeParam.IsConvertedToNormal;
 		ShapeParam.IsLastCut = sourceDrawingObject.ShapeParam.IsLastCut;

@@ -135,6 +135,9 @@ public abstract partial class IDrawObject
 
 	[ProtoMember(38)]
 	internal double? DxfLinetypeScale { get; set; }
+
+	[ProtoMember(39)]
+	internal string DxfDimensionTextOverride { get; set; }
 }
 
 internal enum ProductionRole
