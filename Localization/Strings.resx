@@ -557,7 +557,7 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
     <value>Bevel toolpaths are overlapping.</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>CADCAM Files .CCA|*.CCA</value>
+    <value>CAD/CAM drawings (*.CCA)|*.CCA</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>Calculator does not exist.</value>
@@ -829,7 +829,7 @@ Are you sure that you want to continue?</value>
     <value>DXF Files .DXF|*.DXF</value>
   </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
-    <value>DXF File Import</value>
+    <value>Import DXF</value>
   </data>
   <data name="Messages.DarwRemnant" xml:space="preserve">
     <value>Draw Remnamt: </value>
@@ -8865,6 +8865,9 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Workspace.DrawingSaveFailed" xml:space="preserve">
     <value>Could not save the drawing.</value>
   </data>
+  <data name="Workspace.SplineConversionFailed" xml:space="preserve">
+    <value>The spline could not be converted within {0:0.00} mm. Check its control points or simplify the curve before adding the part.</value>
+  </data>
   <data name="Workspace.InvalidTransfer" xml:space="preserve">
     <value>Check for open or unsupported contours and offset errors. Correct the geometry in CAD and try again.</value>
   </data>
@@ -8942,5 +8945,127 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Program.Export" xml:space="preserve">
     <value>Export G-code…</value>
+  </data>
+  <data name="DxfImport.InvalidUnits" xml:space="preserve">
+    <value>The DXF has an invalid $INSUNITS value. Check the drawing units in the source application and export it again.</value>
+  </data>
+  <data name="DxfImport.DimensionUnitChange" xml:space="preserve">
+    <value>The DXF contains dimensions that require a unit conversion. Export the drawing in the current project unit and open it again.</value>
+  </data>
+  <data name="DxfImport.MissingUnits" xml:space="preserve">
+    <value>The DXF has no declared unit. Choose how to interpret the source coordinates.
+mm → {0:G6} × {1:G6} {4}
+in → {2:G6} × {3:G6} {4}</value>
+  </data>
+  <data name="DxfImport.DrawingSize" xml:space="preserve">
+    <value>Drawing size {0:G6} × {1:G6} {2}</value>
+  </data>
+  <data name="DxfImport.EntityDepth" xml:space="preserve">
+    <value>The {0} entity at DXF line {1} lies outside the XY plane or has thickness. Export the intended contour in the XY plane without thickness.</value>
+  </data>
+  <data name="DxfImport.InvalidCoordinate" xml:space="preserve">
+    <value>The {0} entity at DXF line {1} has an invalid coordinate ({2}). Check the entity in the source drawing.</value>
+  </data>
+  <data name="DxfExport.SplineVersionNotice" xml:space="preserve">
+    <value>Saved in a newer DXF version to preserve the spline curves. DXF R12 requires approximating these curves.</value>
+  </data>
+  <data name="Drawing.NestingOpenFailed" xml:space="preserve">
+    <value>Could not read {0} as a nesting file.</value>
+  </data>
+  <data name="Drawing.SaveFailed" xml:space="preserve">
+    <value>Could not save {0}. Check whether the destination is writable and has free space.</value>
+  </data>
+  <data name="Wpf.mainwindow.PreviousContourIssue" xml:space="preserve">
+    <value>Previous issue</value>
+  </data>
+  <data name="Wpf.mainwindow.NextContourIssue" xml:space="preserve">
+    <value>Next issue</value>
+  </data>
+  <data name="ContourCheck.NoIssues" xml:space="preserve">
+    <value>Run Detect Error to locate issues in the drawing.</value>
+  </data>
+  <data name="ContourCheck.Gap" xml:space="preserve">
+    <value>Gap {0:G6} {1}</value>
+  </data>
+  <data name="ContourCheck.Duplicate" xml:space="preserve">
+    <value>Duplicate edge</value>
+  </data>
+  <data name="ContourCheck.OpenEndpoint" xml:space="preserve">
+    <value>Open endpoint</value>
+  </data>
+  <data name="ContourCheck.Intersection" xml:space="preserve">
+    <value>Intersection</value>
+  </data>
+  <data name="ContourCheck.Overlap" xml:space="preserve">
+    <value>Overlapping edges</value>
+  </data>
+  <data name="ContourCheck.Nesting" xml:space="preserve">
+    <value>Contour nesting conflict</value>
+  </data>
+  <data name="ContourRepair.NoProposal" xml:space="preserve">
+    <value>Select the affected contour. A closed repair within the tolerance could not be verified. Check the marked endpoints, overlaps or intersections.</value>
+  </data>
+  <data name="ContourRepair.Preview" xml:space="preserve">
+    <value>Changed objects: {0}. Removed objects: {1}. Maximum endpoint movement: {2:G6} {3}.
+Contour length: {4:G6} → {5:G6} {3}.
+Apply the repair shown in the drawing?</value>
+  </data>
+  <data name="Workspace.TransferSummary" xml:space="preserve">
+    <value>Parts {0} · Holes {1} · Marking paths {2} · Open paths {3}
+Excluded items {4} · Items with converted splines {5}</value>
+  </data>
+  <data name="DxfImport.BlockDefinition" xml:space="preserve">
+    <value>Block {0} has a missing or ambiguous definition. Resolve the reference in the source drawing and export it again.</value>
+  </data>
+  <data name="DxfImport.BlockTransform" xml:space="preserve">
+    <value>Block {0} uses an array, elevation, orientation or scale that this 2D import cannot preserve. Export the individual outlines in the XY plane.</value>
+  </data>
+  <data name="DxfImport.BlockExpansion" xml:space="preserve">
+    <value>Block {0} has a circular reference or exceeds the import limit. Simplify the nested blocks and export the drawing again.</value>
+  </data>
+  <data name="DxfImport.InvalidBinary" xml:space="preserve">
+    <value>The binary DXF data is invalid at byte {0}.</value>
+  </data>
+  <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
+    <value>The DXF entity {0} at line {1} cannot be imported. Export the intended contours as supported 2D geometry.</value>
+  </data>
+  <data name="Workspace.ProductionRole" xml:space="preserve">
+    <value>Production role</value>
+  </data>
+  <data name="Workspace.ProductionRoleSelection" xml:space="preserve">
+    <value>Selected objects</value>
+  </data>
+  <data name="Workspace.ProductionRoleLayers" xml:space="preserve">
+    <value>DXF layers of selection</value>
+  </data>
+  <data name="Workspace.ProductionRoleCut" xml:space="preserve">
+    <value>Cut</value>
+  </data>
+  <data name="Workspace.ProductionRoleMark" xml:space="preserve">
+    <value>Marking</value>
+  </data>
+  <data name="Workspace.ProductionRoleAuxiliary" xml:space="preserve">
+    <value>Auxiliary</value>
+  </data>
+  <data name="Workspace.ProductionRoleExclude" xml:space="preserve">
+    <value>Excluded</value>
+  </data>
+  <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
+    <value>{0} cut paths, {1} marking paths and {2} open paths have suggested roles. Continue with these roles?</value>
+  </data>
+  <data name="DxfImport.InvalidSpline" xml:space="preserve">
+    <value>The SPLINE at DXF line {0} has an invalid or unsupported definition. Check its degree, knots, control points, weights and closure.</value>
+  </data>
+  <data name="DxfImport.InvalidEllipse" xml:space="preserve">
+    <value>The ellipse at DXF line {0} has an invalid axis, radius ratio, or normal.</value>
+  </data>
+  <data name="DxfImport.PolylineDefinition" xml:space="preserve">
+    <value>The {0} polyline near DXF line {1} has an invalid definition.</value>
+  </data>
+  <data name="DxfImport.PolylineWidth" xml:space="preserve">
+    <value>The {0} entity at DXF line {1} has a defined width. Export its outlines as separate zero-width contours.</value>
+  </data>
+  <data name="DxfImport.UnsupportedLinetype" xml:space="preserve">
+    <value>The linetype {0} used near DXF line {1} is missing, invalid, or contains an unsupported pattern. Check it in the source drawing or replace it with a simple linetype.</value>
   </data>
 </root>

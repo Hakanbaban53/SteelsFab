@@ -70,7 +70,7 @@ public class DimensionLayerGeometry : LayerGeometryBase
 		Clear();
 		foreach (var item in layerToDraw.Objects)
 		{
-			if (item is not CompositeDimensionTool dimension || ReferenceEquals(dimension, removed)
+			if (item.IsDxfHidden || item is not CompositeDimensionTool dimension || ReferenceEquals(dimension, removed)
 				|| dimension.DimensionParameter.DimensionObjects is not { Count: > 0 } objects)
 				continue;
 

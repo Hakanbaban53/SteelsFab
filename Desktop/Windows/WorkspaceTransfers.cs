@@ -7,6 +7,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
+using Avalonia.Threading;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Canvases;
@@ -94,7 +95,7 @@ public partial class MainWorkspace
 
 		try
 		{
-			var geometry = StaticCanvas.OpenFile(parts.PathOfFileToEdit);
+			var geometry = parts.CorrectionGeometry ?? StaticCanvas.OpenFile(parts.PathOfFileToEdit);
 			if (geometry is not { Count: > 0 })
 				throw new InvalidDataException(LocalizedText.Get("Workspace.InvalidTransfer"));
 
@@ -151,7 +152,7 @@ public partial class MainWorkspace
 			else
 				await PresentExistingCamParts(parts);
 		}
-		catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+		catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
 		{
 			await ShowCamJobMessage(error.Message, FindText("AddPart"), MessageBoxIconKind.Error);
 		}
@@ -170,22 +171,66 @@ public partial class MainWorkspace
 
 	private bool transferringParts;
 
+	private MenuItem CreateProductionRoleMenu()
+	{
+		var selected = cadCanvas.DataModel.SelectedObjects.ToList();
+		var menu = new MenuItem { Header = LocalizedText.Get("Workspace.ProductionRole") };
+		menu.Items.Add(CreateScope("Workspace.ProductionRoleSelection", byLayer: false));
+		if (selected.Any(shape => !string.IsNullOrEmpty(shape.DxfLayerName)))
+			menu.Items.Add(CreateScope("Workspace.ProductionRoleLayers", byLayer: true));
+		return menu;
+
+		MenuItem CreateScope(string title, bool byLayer)
+		{
+			var scope = new MenuItem { Header = LocalizedText.Get(title) };
+			foreach (var (role, key) in new[]
+			{
+				(ProductionRole.Cut, "Workspace.ProductionRoleCut"),
+				(ProductionRole.Marking, "Workspace.ProductionRoleMark"),
+				(ProductionRole.Auxiliary, "Workspace.ProductionRoleAuxiliary"),
+				(ProductionRole.Excluded, "Workspace.ProductionRoleExclude")
+			})
+			{
+				var targets = CadProductionRoles.Targets(cadCanvas.DataModel, selected, role, byLayer);
+				var choice = new MenuItem
+				{
+					Header = LocalizedText.Get(key),
+					IsEnabled = targets.Count > 0,
+					ToggleType = MenuItemToggleType.Radio,
+					GroupName = title,
+					IsChecked = targets.Count > 0 && targets.All(shape => shape.EffectiveProductionRole == role)
+				};
+				choice.Click += (_, _) => Dispatcher.UIThread.Post(() =>
+				{
+					if (CadProductionRoles.Assign(cadCanvas.DataModel, selected, role, byLayer))
+						cadCanvas.DoInvalidate();
+				});
+				scope.Items.Add(choice);
+			}
+			return scope;
+		}
+	}
+
 	private async void SendDrawingToCam_Click(object sender, RoutedEventArgs e)
 	{
 		if (IsPipeWorkspaceSelected || CurrentAppMode != CommonEnums.eApplicationMode.CAD || transferringParts ||
 			cadBeforeCorrection != null || cadCanvas.CurrentCommand is not (null or NoneCommand or SelectCommand))
 			return;
 
-		var source = cadCanvas.DataModel.SelectedCount > 0
-			? cadCanvas.DataModel.SelectedObjects : cadCanvas.DataModel.ActiveDrawingObjects;
+		var source = (cadCanvas.DataModel.SelectedCount > 0
+			? cadCanvas.DataModel.SelectedObjects : cadCanvas.DataModel.ActiveDrawingObjects).ToList();
 		var geometry = source.Where(shape => shape is not GuideTool && shape.ObjectType is not
 			(CommonEnums.eShape.Dimension or CommonEnums.eShape.Image or CommonEnums.eShape.ErrorTool)).ToList();
+		if (AddPart.DescribeSuggestedProductionRoles(geometry) is { } message &&
+			DialogHelper.ShowMessage(OwnerWindow, message, LocalizedText.Get("Workspace.ProductionRole"),
+				CommonEnums.MessageBoxButtons.YesNo, MessageBoxIconKind.Question) != CommonEnums.MessageBoxResult.Yes)
+			return;
 		string name = Path.GetFileNameWithoutExtension(cadCanvas.FileName);
 		if (string.IsNullOrWhiteSpace(name))
 			name = FindText("Part");
 
 		await PrepareWorkspaceParts(parts => parts.PrepareTransferredGeometry(name,
-			CopyGeometry(geometry)));
+			CopyGeometry(geometry), source.Count - geometry.Count));
 	}
 
 	private Task TransferPipeDevelopment(string name, List<IDrawObject> geometry, bool toCam)
@@ -202,9 +247,18 @@ public partial class MainWorkspace
 	{
 		await AddWorkspaceParts(async parts =>
 		{
-			if (prepare(parts))
-				return true;
-			await ShowCamJobMessage(LocalizedText.Get("Workspace.InvalidTransfer"), FindText("AddPart"), MessageBoxIconKind.Warning);
+			string message;
+			try
+			{
+				if (prepare(parts))
+					return true;
+				message = LocalizedText.Get("Workspace.InvalidTransfer");
+			}
+			catch (InvalidDataException error)
+			{
+				message = error.Message;
+			}
+			await ShowCamJobMessage(message, FindText("AddPart"), MessageBoxIconKind.Warning);
 			return false;
 		});
 	}
@@ -350,8 +404,12 @@ public partial class MainWorkspace
 			command = new OpenFileCommand();
 			method_1(command);
 			cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnOpen.HeaderResourceKey);
-			if (!command.PrepareCadImport(path))
-				throw new InvalidDataException(CommonFunction.GetUIMessage("FILE_FORMAT"));
+			if (!await command.PrepareCadImportAsync(path))
+			{
+				if (cadCanvas.CurrentCommand == command)
+					cadCanvas.SetCommand(new NoneCommand());
+				return;
+			}
 			UpdateDocumentTitle();
 			FocusDrawingInput();
 		}

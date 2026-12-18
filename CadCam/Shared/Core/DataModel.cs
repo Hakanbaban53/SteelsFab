@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -737,7 +738,8 @@ public class DataModel : IModel
 	{
 		lock (this)
 		{
-			if (!(drawobject is IStaticObject) && !(drawobject is ContourErrorTool) && !(drawobject is ErrorTool) && !dictionary_0.ContainsKey(drawobject))
+			if (drawobject is not (IStaticObject or ContourErrorTool or ErrorTool) &&
+				!(ApplicationInfo.IsCad() && !drawobject.CanEditInCad) && !dictionary_0.ContainsKey(drawobject))
 			{
 				dictionary_0[drawobject] = true;
 				drawobject.IsSelected = true;
@@ -1295,8 +1297,11 @@ public class DataModel : IModel
 
 	private static void WriteDrawing(string path, List<IDrawObject> objects)
 	{
+		if (objects.Any(IsInspectionMarker))
+			objects = objects.Where(shape => !IsInspectionMarker(shape)).ToList();
 		if (!Class2453.smethod_0(path).Save(objects, path))
-			throw new IOException(LocalizedText.Get("Workspace.DrawingSaveFailed"));
+			throw new IOException(string.Format(CultureInfo.CurrentCulture,
+				LocalizedText.Get("Drawing.SaveFailed"), Path.GetFileName(path)));
 	}
 
 	public override void Save(string filePath, List<IDrawObject> lstShapes)
@@ -1307,6 +1312,9 @@ public class DataModel : IModel
 			_undoBuffer.Dirty = false;
 		}
 	}
+
+	private static bool IsInspectionMarker(IDrawObject shape) =>
+		shape is ContourErrorTool { InspectedSources: not null };
 
 	public override List<IDrawObject> Open(string filePath)
 	{

@@ -56,7 +56,15 @@ public partial class MainWindow : Window
 		Closed += (_, _) => workspace.Dispose();
 	}
 
-	public MainWindow(string path) : this() => workspace.StartupFilePath = path;
+	public MainWindow(string path) : this(path, verifyStartup: false)
+	{
+	}
+
+	internal MainWindow(string path, bool verifyStartup) : this()
+	{
+		workspace.StartupFilePath = path;
+		workspace.VerifyStartup = verifyStartup;
+	}
 
 	internal bool HasOpenedDrawing(string path) => workspace.HasOpenedDrawing(path);
 }
@@ -469,6 +477,8 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	public void Dispose()
 	{
+		if (cadCanvas?.CancellationToken.CanBeCanceled == true)
+			cadCanvasDx.ProgressOverlay.Cancel();
 		AppTheme.Changed -= OnAppThemeChanged;
 		ReleaseCadSaveDestination();
 		cadCanvasDx.ProgressOverlay.IsBusy = false;
@@ -564,8 +574,16 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	internal string StartupFilePath { private get; set; }
 
-	internal bool HasOpenedDrawing(string path) => IsVisible && cadCanvas.FileName == path
-		&& cadCanvas.DataModel.ActiveDrawingObjects.Count > 0;
+	internal bool VerifyStartup { private get; set; }
+
+	private string startupNestingPath;
+
+	internal bool HasOpenedDrawing(string path) => IsVisible &&
+		(Path.GetExtension(path).Equals(".NEST", StringComparison.OrdinalIgnoreCase)
+			? startupNestingPath == path && CurrentAppMode == CommonEnums.eApplicationMode.CAM
+				&& CamSheetsCount == 1 && camCanvas.MultiSheetFileNames.Count == 1
+				&& SelectedPanel?.Name == camCanvas.CurrentSheetName
+			: cadCanvas.FileName == path && cadCanvas.DataModel.ActiveDrawingObjects.Count > 0);
 
 	private void InitializeWorkspace(object sender, RoutedEventArgs e)
 	{
@@ -590,10 +608,14 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		{
 			return;
 		}
-		switch (Path.GetExtension(path).ToUpperInvariant())
+		string extension = Path.GetExtension(path).ToUpperInvariant();
+		switch (extension)
 		{
 		case ".DXF":
-			method_150(path);
+			if (VerifyStartup)
+				cadCanvas.ReadDXF(path, resolveMissingUnits: null);
+			else
+				await OpenCadDxf(path);
 			break;
 		case ".NC":
 		case ".CAM":
@@ -602,19 +624,36 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			break;
 		case ".CCA":
 		case ".NEST":
+		{
 			SheetInfo sheet = SheetHelper.LoadSheet(path);
-			if (sheet?.ActiveLayer == null || sheet.InformerLayer == null || sheet.SheetSize.Width <= 0 || sheet.SheetSize.Height <= 0)
+			if (sheet?.ActiveLayer == null || sheet.InformerLayer == null ||
+				!float.IsFinite(sheet.SheetSize.Width) || sheet.SheetSize.Width <= 0 ||
+				!float.IsFinite(sheet.SheetSize.Height) || sheet.SheetSize.Height <= 0)
 			{
-				await cadCanvas.ReadCcaAsync(path);
-				UpdateDocumentTitle();
-				method_17();
+				if (extension == ".CCA")
+				{
+					await cadCanvas.ReadCcaAsync(path);
+					UpdateDocumentTitle();
+					method_17();
+				}
+				else if (!VerifyStartup)
+					await ShowCamJobMessage(string.Format(CultureInfo.CurrentCulture,
+						LocalizedText.Get("Drawing.NestingOpenFailed"), Path.GetFileName(path)),
+						CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION"), MessageBoxIcon.Warning);
 				break;
 			}
+			var initialSelection = SelectedPanel;
+			var unusedStartupSheet = CamSheetsCount == 1 && !camWorkspaceChanged &&
+				!camCanvas.DataModel.UndoRedoBuffer.Dirty && camCanvas.PartsCollection.Count == 0 &&
+				camCanvas.DataModel.DrawingObjects.Count == 0 ? initialSelection : null;
 			method_316(CommonEnums.eApplicationMode.CAM);
-			await OpenNestingSheets(new List<SheetInfo> { sheet }, camCanvas.ConfigurationSettings.MaterialThicknessId, new List<SheetStockDetails>());
+			await OpenNestingSheets([sheet], camCanvas.ConfigurationSettings.MaterialThicknessId, [], unusedStartupSheet);
+			if (SelectedPanel != initialSelection)
+				startupNestingPath = path;
 			UpdateDocumentTitle();
 			method_17();
 			break;
+		}
 		}
 	}
 
@@ -729,6 +768,14 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	private void HandleWorkspaceKeyDown(object sender, Avalonia.Input.KeyEventArgs e)
 	{
+		if (cadCanvas?.CancellationToken.CanBeCanceled == true)
+		{
+			if (e.Key == DrawingKey.Escape)
+				cadCanvasDx.ProgressOverlay.Cancel();
+			if (e.Key == DrawingKey.Escape || e.KeyModifiers.HasFlag(DrawingModifiers.Control))
+				e.Handled = true;
+			return;
+		}
 		if (!workspace.IsEnabled)
 			return;
 		if (e.Key == DrawingKey.Escape)
@@ -1230,7 +1277,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 	private async void btnCheckShape_Click(object sender, RoutedEventArgs e)
 	{
 		method_311(topTools.btnCheckShape);
-		if (cadCanvas.DataModel.SelectedCount == 0)
+		if (cadCanvas.DataModel.ActiveDrawingObjects.Count == 0)
 		{
 			string message = CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE");
 			string title = CommonFunction.GetUIMessage("SELECT_SHAPE");
@@ -1245,6 +1292,52 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			await ExamineContours();
 			cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnCheckShape.HeaderResourceKey);
 		}
+	}
+
+	private ContourErrorTool focusedContourIssue;
+
+	private void FocusContourIssue(int direction)
+	{
+		var drawing = new HashSet<IDrawObject>(cadCanvas.DataModel.ActiveDrawingObjects);
+		var issues = cadCanvas.DataModel.BackgroundLayer.Objects.OfType<ContourErrorTool>()
+			.Where(issue => (issue.InspectedSources ?? issue.ErrorParameter.ErrorDrawingObjects).Any(drawing.Contains))
+			.OrderBy(issue => issue.GetRectangle().X).ThenBy(issue => issue.GetRectangle().Y)
+			.ThenBy(issue => issue.ErrorToolType).ToArray();
+		if (issues.Length == 0)
+		{
+			cadCanvas.SetStatusBarMessage(LocalizedText.Get("ContourCheck.NoIssues"));
+			return;
+		}
+
+		int current = Array.IndexOf(issues, focusedContourIssue);
+		int index = current < 0 ? (direction > 0 ? 0 : issues.Length - 1) : (current + direction + issues.Length) % issues.Length;
+		focusedContourIssue = issues[index];
+		var bounds = focusedContourIssue.GetRectangle();
+		cadCanvasDx.FitToWindow(bounds);
+		cadCanvas.DoInvalidate();
+		string unit = cadCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? "in" : "mm";
+		string issue = focusedContourIssue switch
+		{
+			ConnectionErrorTool { ConnectionErrorParameter.GapDistance: double gap } =>
+				string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("ContourCheck.Gap"), gap, unit),
+			ConnectionErrorTool => LocalizedText.Get("ContourCheck.OpenEndpoint"),
+			OverlapErrorTool { HasCoincidentEdges: true } => LocalizedText.Get("ContourCheck.Duplicate"),
+			OverlapErrorTool => LocalizedText.Get("ContourCheck.Overlap"),
+			_ when focusedContourIssue.ErrorToolType == ErrorToolType.Intersection => LocalizedText.Get("ContourCheck.Intersection"),
+			_ => LocalizedText.Get("ContourCheck.Nesting")
+		};
+		var location = focusedContourIssue switch
+		{
+			ConnectionErrorTool endpoint => endpoint.ConnectionErrorParameter.TargetPoint,
+			OverlapErrorTool overlap => overlap.OverlapErrorParameter.OverlappingPoint,
+			_ => new UnitPoint(bounds.X + bounds.Width / 2, bounds.Y + bounds.Height / 2)
+		};
+		var layers = (focusedContourIssue.InspectedSources ?? focusedContourIssue.ErrorParameter.ErrorDrawingObjects)
+			.Select(shape => shape.DxfLayerName).Where(layer => !string.IsNullOrEmpty(layer)).Distinct(StringComparer.OrdinalIgnoreCase);
+		string source = string.Join(", ", layers);
+		string status = string.Format(CultureInfo.CurrentCulture, "{0}/{1} {2} · X {3:G6} Y {4:G6} {5}",
+			index + 1, issues.Length, issue, location.XWhole, location.YWhole, unit);
+		cadCanvas.SetStatusBarMessage(string.IsNullOrEmpty(source) ? status : status + " · " + source);
 	}
 
 	private async void btnCorrectContour_Click(object sender, RoutedEventArgs e)
@@ -1357,6 +1450,16 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			return;
 
 		var commandType = input.CommandType;
+		if (commandType == CommandEnums.ErrorDisplayCommandType.Fix && cadCanvas.DataModel.SelectedCount == 0)
+		{
+			var message = CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE");
+			var title = CommonFunction.GetUIMessage("SELECT_SHAPE");
+			if (OwnerWindow is { } window)
+				DialogHelper.ShowMessage(window, message, title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			else
+				await ShowWorkspaceMessage(message, title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			return;
+		}
 		camCanvas.ConfigurationSettings.ToleranceValue = modifiedData.Tolerance;
 		Configuration.Save(cadCanvas.ConfigurationSettings);
 		Configuration.ReadAndUpdateLastJobConfig();
@@ -1457,6 +1560,14 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			FixErrorCommand fixErrorCommand = new FixErrorCommand(modifiedData.Tolerance, ibusyIndicator_0);
 			fixErrorCommand.ErrorDisplayTaskContext = nestingTaskContext_0;
 			fixErrorCommand.PresentResult = presentResult;
+			fixErrorCommand.ConfirmRepair = async text =>
+			{
+				string title = CommonFunction.GetUIMessage("FIX_ERROR");
+				var answer = OwnerWindow is { } ownerWindow
+					? await DialogHelper.ShowOwnedMessageAsync(ownerWindow, text, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+					: await ShowWorkspaceMessage(text, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+				return answer == MessageBoxResult.Yes;
+			};
 			FixErrorCommand icommand_ = fixErrorCommand;
 			method_1(icommand_);
 			CurrentCommand.Execute();
@@ -1863,6 +1974,8 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		BindTopCommand(topTools.btnMarking, btnMarking_Click);
 		BindTopCommand(topTools.btnOpenShape, btnOpenShape_Click);
 		BindTopCommand(topTools.btnCheckShape, btnCheckShape_Click);
+		BindTopCommand(topTools.btnPreviousContourIssue, (_, _) => FocusContourIssue(-1));
+		BindTopCommand(topTools.btnNextContourIssue, (_, _) => FocusContourIssue(1));
 		BindTopCommand(topTools.btnCorrectContour, btnCorrectContour_Click);
 		BindTopCommand(topTools.btnConvertToArcs, btnConvertToArcs_Click);
 		BindTopCommand(topTools.TopCadSettings, method_188);
@@ -4515,7 +4628,8 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 				if (flag)
 				{
 					cadCanvas.IsDirty = false;
-					string message = CommonFunction.GetUIMessage("FILES_SAVED");
+					string message = DXFImportExportExtended.GetSplineSaveNotice(cadCanvas.FileName, cadCanvas.DataModel.DrawingObjects)
+						?? CommonFunction.GetUIMessage("FILES_SAVED");
 					if (OwnerWindow is { } owner)
 						DialogHelper.ShowMessage(owner, message, string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 					else
@@ -4570,18 +4684,19 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 					return false;
 				}
 				string string_ = string.Empty;
+				string splineNotice = null;
 				TemporaryTrackSnapPointHelper.ClearAllTrackingPointsAndObjects(cadCanvas);
 				if (cadCanvas.DataModel.SelectedCount != 0)
 				{
 					IEnumerable<IDrawObject> selectedObjects = cadCanvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Image);
 					if (!selectedObjects.IsNullOrEmpty())
 					{
-						flag = cadCanvas.SaveCadCommon(ref string_, selectedObjects.ToList(), addPart_0 != null);
+						flag = cadCanvas.SaveCadCommon(ref string_, out splineNotice, selectedObjects.ToList());
 					}
 				}
 				else
 				{
-					flag = cadCanvas.SaveCadCommon(ref string_, null, addPart_0 != null);
+					flag = cadCanvas.SaveCadCommon(ref string_, out splineNotice);
 				}
 				if (flag)
 				{
@@ -4592,7 +4707,8 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 						Configuration.Save(configuration);
 						Configuration.ReadAndUpdateLastJobConfig();
 					}
-					DialogHelper.ShowMessage(OwnerWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
+					DialogHelper.ShowMessage(OwnerWindow, splineNotice ?? CommonFunction.GetUIMessage("FILES_SAVED"),
+						string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 					cadCanvas.IsDirty = false;
 
 				}
@@ -4758,14 +4874,20 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		TemporaryTrackSnapPointHelper.ClearAllTrackingPointsAndObjects(cadCanvas);
 		string originalPath = cadCanvas.FileName;
 		string savedPath = string.Empty;
-		bool saved = saveCurrentDxf && string.Equals(Path.GetExtension(originalPath), ".dxf", StringComparison.OrdinalIgnoreCase)
+		string splineNotice = null;
+		bool saveInPlace = saveCurrentDxf && string.Equals(Path.GetExtension(originalPath), ".dxf", StringComparison.OrdinalIgnoreCase);
+		bool saved = saveInPlace
 			? cadCanvas.SaveDXF(bool_6: true, addPart_0 == null)
-			: cadCanvas.SaveCadCommon(ref savedPath);
+			: cadCanvas.SaveCadCommon(ref savedPath, out splineNotice);
+		if (saved && saveInPlace)
+			splineNotice = DXFImportExportExtended.GetSplineSaveNotice(originalPath, cadCanvas.DataModel.DrawingObjects);
 		if (!saved)
 		{
 			cadCanvas.FileName = originalPath;
 			return false;
 		}
+		if (splineNotice != null)
+			DialogHelper.ShowMessage(OwnerWindow, splineNotice, string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		cadCanvas.IsDirty = false;
 		UpdateDocumentTitle();
 		return true;
@@ -5069,11 +5191,15 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		method_17();
 	}
 
-	private void method_150(string string_1)
+	private async Task OpenCadDxf(string path)
 	{
-		cadCanvas.ReadDXF(string_1);
-		UpdateDocumentTitle();
-		method_17();
+		if (await cadCanvas.ReadDXFAsync(path,
+			(bounds, target) => OpenFileCommand.ResolveMissingDxfUnits(OwnerWindow, bounds, target)))
+		{
+			UpdateDocumentTitle();
+			method_17();
+		}
+		FocusDrawingInput();
 	}
 
 	private void method_151(string string_1)
@@ -5420,12 +5546,13 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		await OpenNestingSheets(sheets, e.MaterialThicknessId, e.SelectedSSHFiles);
 	}
 
-	private async Task OpenNestingSheets(List<SheetInfo> sheets, int materialThicknessId, List<SheetStockDetails> selectedStock)
+	private async Task OpenNestingSheets(List<SheetInfo> sheets, int materialThicknessId, List<SheetStockDetails> selectedStock,
+		UcSheetInfo unusedStartupSheet = null)
 	{
 		bool hasToolPathOrRemnants = sheets.Any(sheet =>
 			sheet.ToolPath?.Count > 1 || sheet.RemnantTool != null || !sheet.RemnantTools.IsNullOrEmpty());
 		bool flag2 = false;
-		if (hasToolPathOrRemnants)
+		if (hasToolPathOrRemnants && !VerifyStartup)
 		{
 			string message = CommonFunction.GetUIMessage("DO_YOU_WANT_TO_LOAD_REMANT_TOOLPATH");
 			string title = CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION");
@@ -5441,6 +5568,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		}
 		foreach (SheetInfo item in sheets)
 		{
+			item.ApplyStoredContourOffsets();
 			if (!flag2)
 			{
 				item.RemnantTool = null;
@@ -5503,7 +5631,25 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 				text = Path.Combine(ApplicationPaths.MultiSheetDirectory, path);
 			}
 			item.FileName = text;
-			SheetHelper.SaveSheet(item);
+			bool saved = SheetHelper.SaveSheet(item);
+			if (unusedStartupSheet != null)
+			{
+				if (!saved)
+				{
+					camCanvas.PartsCollection.Clear();
+					method_70(unusedStartupSheet);
+					if (!VerifyStartup)
+						await ShowCamJobMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"),
+							CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION"), MessageBoxIcon.Error);
+					return;
+				}
+				pnlMultiSheet.Children.Remove(unusedStartupSheet);
+				camCanvas.MultiSheetFileNames.Remove(unusedStartupSheet.Name);
+				FileManager.DeleteFile(unusedStartupSheet.Name);
+				SheetHelper.LoadUndoRedoBufferToCanvas(camCanvas, item);
+				camCanvas.DataModel.UndoRedoBuffer.Dirty = false;
+				unusedStartupSheet = null;
+			}
 			UcSheetInfo ucSheetInfo = new UcSheetInfo(text, ref camCanvas);
 			method_74(ucSheetInfo, text);
 			pnlMultiSheet.Children.Add(ucSheetInfo);
@@ -6075,6 +6221,8 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		object snapStatus = FindText(cadCanvas.ConfigurationSettings.SnapPointSettings.SnapPointEnable ? "On" : "Off");
 		AddCanvasMenuItem(menu, $"{FindText("ObjectSnap")} : {snapStatus}", method_230, ready);
 		AddCanvasMenuItem(menu, FindText("Properties"), method_88, cadCanvas.DataModel.SelectedCount > 0);
+		if (ready && cadCanvas.DataModel.SelectedCount > 0)
+			menu.Items.Add(CreateProductionRoleMenu());
 		if (cadBeforeCorrection != null)
 		{
 			AddCanvasMenuItem(menu, LocalizedText.Get("Workspace.ApplyCorrection"), async (_, _) => await FinishCadCorrection(true), ready);

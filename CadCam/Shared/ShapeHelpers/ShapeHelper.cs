@@ -1,13 +1,17 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
+using netDxf.Units;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ExceptionHandling;
 using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.Localization;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -11036,36 +11040,42 @@ public partial class ShapeHelper
 		return null;
 	}
 
-	public static List<IDrawObject> ConvertSplinesToPolylines(List<IDrawObject> list_0)
+	private const double CamSplineToleranceMillimeters = 0.05;
+
+	public static List<IDrawObject> ConvertSplinesToPolylines(List<IDrawObject> drawing) =>
+		ConvertSplinesToPolylines(drawing, Configuration.GetConfiguration().MeasurementUnit);
+
+	public static List<IDrawObject> ConvertSplinesToPolylines(List<IDrawObject> drawing, CommonEnums.eMeasurementUnit unit)
 	{
-		int count = list_0.Count;
-		IDrawObject[] idrawObject_0 = new IDrawObject[count];
-		Parallel.For(0, count, (int int_0) =>
+		double tolerance = CamSplineToleranceMillimeters * UnitHelper.ConversionFactor(DrawingUnits.Millimeters,
+			unit == CommonEnums.eMeasurementUnit.INCH ? DrawingUnits.Inches : DrawingUnits.Millimeters);
+		return drawing.ConvertAll(shape => ConvertCamSpline(shape, tolerance));
+	}
+
+	private static IDrawObject ConvertCamSpline(IDrawObject shape, double tolerance)
+	{
+		if (shape is SplineTool spline)
 		{
-			IDrawObject drawObject = list_0[int_0];
-			if (drawObject.ObjectType == CommonEnums.eShape.Spline)
+			UnitPoint[] vertices = spline.SplineParam.ApproximateForCam(tolerance);
+			if (vertices == null)
+				throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
+					LocalizedText.Get("Workspace.SplineConversionFailed"), CamSplineToleranceMillimeters));
+			var polyline = PolyLineTool.GetPolyLine(vertices);
+			polyline.SetProperties(spline);
+			return polyline;
+		}
+		if (shape is JoinTool join)
+		{
+			var source = join.JointToolParameter.DrawingObjects;
+			var children = source.ConvertAll(child => ConvertCamSpline(child, tolerance));
+			if (!children.SequenceEqual(source, ReferenceEqualityComparer.Instance))
 			{
-				UnitPoint[] polylinePoints = drawObject.GetPolylinePoints(isAllPoints: true);
-				if (polylinePoints[0] == polylinePoints[polylinePoints.Length - 1])
-				{
-					List<UnitPoint> list = polylinePoints.Take(polylinePoints.Length - 1).Distinct().ToList();
-					list.Add(polylinePoints[0]);
-					polylinePoints = list.ToArray();
-				}
-				else
-				{
-					polylinePoints = polylinePoints.Distinct().ToArray();
-				}
-				PolyLineTool polyLine = PolyLineTool.GetPolyLine(polylinePoints);
-				polyLine.SetProperties(drawObject);
-				idrawObject_0[int_0] = polyLine;
+				var replacement = JoinTool.GetJoinTool(new JointToolParameter { DrawingObjects = children });
+				replacement.SetProperties(join);
+				return replacement;
 			}
-			else
-			{
-				idrawObject_0[int_0] = drawObject;
-			}
-		});
-		return idrawObject_0.ToList();
+		}
+		return shape;
 	}
 
 	public static UnitPoint GetMidPoint(IDrawObject idrawObject_0)

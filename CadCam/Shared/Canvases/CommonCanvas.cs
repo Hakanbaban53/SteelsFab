@@ -25,6 +25,7 @@ using SheetDimensions = SteelsCAM.DrawingGeometry.SizeF;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using netDxf.Units;
 
 namespace SteelsCAM.CadCam.Canvases;
 
@@ -2398,32 +2399,41 @@ public abstract class CommonCanvas : ICanvas
 		}
 	}
 
-	public bool SaveCadCommon(ref string string_4, List<IDrawObject> list_0 = null, bool bool_6 = false)
+	public bool SaveCadCommon(ref string string_4, List<IDrawObject> list_0 = null, bool bool_6 = false) =>
+		SaveCadCommon(ref string_4, out _, list_0);
+
+	internal bool SaveCadCommon(ref string string_4, out string splineNotice, List<IDrawObject> list_0 = null)
 	{
-		bool pipe = string.Equals(Path.GetExtension(FileName), ".PIPE", StringComparison.OrdinalIgnoreCase);
-		var types = pipe ? new[] { CommonEnums.FileExtension.PIPE, CommonEnums.FileExtension.DXF }
-			: new[] { CommonEnums.FileExtension.DXF };
+		splineNotice = null;
+		string extension = Path.GetExtension(FileName)?.ToUpperInvariant();
+		var types = extension switch
+		{
+			".PIPE" => new[] { CommonEnums.FileExtension.PIPE, CommonEnums.FileExtension.DXF },
+			".CCA" => new[] { CommonEnums.FileExtension.LegacyCca, CommonEnums.FileExtension.DXF },
+			_ => new[] { CommonEnums.FileExtension.DXF, CommonEnums.FileExtension.LegacyCca }
+		};
 		bool hasExistingFile = File.Exists(FileName);
 		string directory = hasExistingFile ? Path.GetDirectoryName(FileName) : ConfigurationSettings.OpenFileDialogFolderPath;
-		string name = pipe || hasExistingFile ? Path.GetFileNameWithoutExtension(FileName) : string.Empty;
+		string name = extension == ".PIPE" || hasExistingFile ? Path.GetFileNameWithoutExtension(FileName) : string.Empty;
 		string selectedFile = FileManager.SelectSaveFile(directory, name, types);
 		if (selectedFile == null)
 		{
 			return false;
 		}
-		FileName = selectedFile;
 		try
 		{
 			if (list_0 == null)
 			{
-				DataModel.Save(FileName);
+				DataModel.Save(selectedFile);
 			}
 			else
 			{
 				AddAssociatedDrawingDimensions(list_0);
-				DataModel.Save(FileName, list_0);
+				DataModel.Save(selectedFile, list_0);
 			}
-			string_4 = FileName;
+			FileName = selectedFile;
+			string_4 = selectedFile;
+			splineNotice = DXFImportExportExtended.GetSplineSaveNotice(FileName, list_0 ?? DataModel.DrawingObjects);
 			return true;
 		}
 		catch (Exception ex)
@@ -2651,34 +2661,131 @@ public abstract class CommonCanvas : ICanvas
 		}
 	}
 
-	public void ReadDXF(string string_4)
+	public void ReadDXF(string path) =>
+		ReadDXF(path, (bounds, target) => OpenFileCommand.ResolveMissingDxfUnits(GetOwnerWindow(), bounds, target));
+
+	internal async Task<bool> ReadDXFAsync(string path, Func<RectangleF, DrawingUnits, DrawingUnits?> resolveMissingUnits)
 	{
-		if (!File.Exists(string_4))
-		{
-			Common.ShowMessage("FILE_NOT_FOUND", "DXF_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
-			return;
-		}
+		var progress = DirectXCanvas?.ProgressOverlay;
+		if (CancellationToken.CanBeCanceled || progress?.IsBusy == true)
+			return false;
+
+		string title = CommonFunction.GetUIMessage("DXF_FILE_IMPORT");
+		using var cancellation = new CancellationTokenSource();
+		EventHandler cancel = (_, _) => cancellation.Cancel();
+		var model = DataModel;
+		var undo = model.UndoRedoBuffer.GetLastUndoCommand();
+		var redo = model.UndoRedoBuffer.GetLastRedoCommand();
+		string currentPath = FileName;
 		try
 		{
-			var geometry = DataModel.Open(string_4);
+			CancellationToken = cancellation.Token;
+			if (progress != null)
+			{
+				progress.SetTitle(title);
+				progress.SetMessage(Path.GetFileName(path));
+				progress.OnCancel += cancel;
+				progress.IsIndeterminate = true;
+				progress.IsBusy = true;
+			}
+			var importer = new DXFImportExportExtended(ConfigurationSettings.MeasurementUnit)
+			{
+				CancellationToken_0 = cancellation.Token
+			};
+			var geometry = await Task.Run(() => importer.Open(path, reportInvalidFormat: true,
+				resolveMissingUnits == null ? null : (bounds, target) =>
+					AvaloniaDispatcher.UIThread.InvokeAsync(() =>
+					{
+						if (cancellation.IsCancellationRequested)
+							return null;
+						var choice = resolveMissingUnits(bounds, target);
+						if (!choice.HasValue)
+							cancellation.Cancel();
+						return choice;
+					}).GetAwaiter().GetResult()),
+				cancellation.Token);
+			cancellation.Token.ThrowIfCancellationRequested();
+			if (DataModel != model || FileName != currentPath || model.UndoRedoBuffer.GetLastUndoCommand() != undo ||
+				model.UndoRedoBuffer.GetLastRedoCommand() != redo)
+				return false;
 			if (geometry.IsNullOrEmpty())
 			{
-				Common.ShowMessage("INVALID_OPERATION", "DXF_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
+				Common.ShowMessage("INVALID_OPERATION", title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
+				return false;
+			}
+			ApplyOpenedDxf(path, geometry);
+			return true;
+		}
+		catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+		{
+			return false;
+		}
+		catch (Exception error)
+		{
+			ExceptionHelper.LogError(error);
+			if (!cancellation.IsCancellationRequested)
+				Common.ShowMessage(error.Message, title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			return false;
+		}
+		finally
+		{
+			CancellationToken = default;
+			if (progress != null)
+			{
+				progress.OnCancel -= cancel;
+				progress.IsBusy = false;
+				progress.IsIndeterminate = false;
+			}
+		}
+	}
+
+	internal void ReadDXF(string path, Func<RectangleF, DrawingUnits, DrawingUnits?> resolveMissingUnits)
+	{
+		string title = CommonFunction.GetUIMessage("DXF_FILE_IMPORT");
+		if (!File.Exists(path))
+		{
+			Common.ShowMessage("FILE_NOT_FOUND", title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			return;
+		}
+
+		try
+		{
+			bool cancelled = false;
+			var importer = new DXFImportExportExtended(ConfigurationSettings.MeasurementUnit);
+			var geometry = importer.Open(path, reportInvalidFormat: true, resolveMissingUnits == null ? null : ChooseUnits);
+			if (cancelled)
+				return;
+			if (geometry.IsNullOrEmpty())
+			{
+				Common.ShowMessage("INVALID_OPERATION", title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				return;
 			}
-			DataModel.DeleteAllObject();
-			DataModel.UndoRedoBuffer.Clear();
-			SetShapes(geometry, bool_6: true);
-			FileName = string_4;
-			DataModel.UndoRedoBuffer.Dirty = false;
-			IsDirty = false;
-			UpdateCanvasOnSizeChange();
+			ApplyOpenedDxf(path, geometry);
+
+			DrawingUnits? ChooseUnits(RectangleF bounds, DrawingUnits target)
+			{
+				var chosen = resolveMissingUnits(bounds, target);
+				cancelled = chosen == null;
+				return chosen;
+			}
 		}
 		catch (Exception ex)
 		{
 			ExceptionHelper.LogError(ex);
-			Common.ShowMessage(ex.Message, "DXF_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			Common.ShowMessage(ex.Message, title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			SetCommand(CommonEnums.eCommandType.Select);
 		}
+	}
+
+	private void ApplyOpenedDxf(string path, List<IDrawObject> geometry)
+	{
+		DataModel.DeleteAllObject();
+		DataModel.UndoRedoBuffer.Clear();
+		SetShapes(geometry, bool_6: true);
+		FileName = path;
+		DataModel.UndoRedoBuffer.Dirty = false;
+		IsDirty = false;
+		UpdateCanvasOnSizeChange();
 		SetCommand(CommonEnums.eCommandType.Select);
 	}
 
@@ -2702,7 +2809,7 @@ public abstract class CommonCanvas : ICanvas
 				return false;
 			DataModel.DeleteAllObject();
 			DataModel.UndoRedoBuffer.Clear();
-			SetShapes(geometry, bool_6: true);
+			SetShapes(geometry, bool_6: false);
 			FileName = path;
 			DataModel.UndoRedoBuffer.Dirty = false;
 			IsDirty = false;
@@ -2716,6 +2823,22 @@ public abstract class CommonCanvas : ICanvas
 		}
 		SetCommand(CommonEnums.eCommandType.Select);
 		return true;
+	}
+
+	public void ReadCCA(string path)
+	{
+		if (!File.Exists(path))
+			return;
+		var geometry = new CCAImportExport().OpenDrawing(path);
+		if (geometry.IsNullOrEmpty())
+			return;
+		DataModel.DeleteAllObject();
+		DataModel.UndoRedoBuffer.Clear();
+		SetShapes(geometry, bool_6: false);
+		FileName = path;
+		DataModel.UndoRedoBuffer.Dirty = false;
+		IsDirty = false;
+		SetCommand(CommonEnums.eCommandType.Select);
 	}
 
 	public void SetShapes(List<IDrawObject> list_0, bool bool_6)
@@ -2815,6 +2938,8 @@ public abstract class CommonCanvas : ICanvas
 		{
 			list_ = dataModel_0.GetHitObjects(this, MousePoint);
 		}
+		if (this is CadCanvas)
+			list_?.RemoveAll(shape => !shape.CanEditInCad);
 		if (this is CamCanvas && list_ != null)
 		{
 			List<CAMShapeTool> list = DataModel.ActiveDrawingObjects.Cast<CAMShapeTool>().ToList();
@@ -3091,7 +3216,7 @@ public abstract class CommonCanvas : ICanvas
 		foreach (RTreeNode item in enumerable)
 		{
 			IDrawObject data = item.Data;
-			if (ShapeFinder.smethod_21(this, data, unitPoint_1))
+			if (data.CanEditInCad && ShapeFinder.smethod_21(this, data, unitPoint_1))
 			{
 				DataModel.AddToMouseHoverList(data);
 			}

@@ -1,7 +1,10 @@
 using System;
+using System.Globalization;
+using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using SteelsCAM.CadCam;
+using SteelsCAM.Localization;
 
 namespace DXFLibrary;
 
@@ -98,6 +101,8 @@ public class Ellipse : Entity
 	public double StartParameter { get; set; }
 
 	public double EndParameter { get; set; }
+
+	internal double NormalZ { get; private set; } = 1;
 
 	public short Color
 	{
@@ -322,92 +327,38 @@ public class Ellipse : Entity
 		throw new Exception(reader_0.CurrentLineString + " is not implemented for Ellipse...");
 	}
 
-	public static Ellipse DxfEllipseRead(Reader reader_0)
+	public static Ellipse DxfEllipseRead(Reader reader)
 	{
-		double double_ = 0.0;
-		double double_2 = 0.0;
-		double double_3 = 0.0;
-		double double_4 = 0.0;
-		double double_5 = 0.0;
-		double double_6 = 0.0;
-		double double_7 = Math.PI * 2.0;
-		short short_ = 0;
-		while (true)
+		const string entity = "ELLIPSE";
+		int line = reader.FileLineNumber;
+		var ellipse = new Ellipse(0, 0, 0, 0, 0, 0, Math.Tau, 0);
+		while (!reader.IsStartElement())
 		{
-			if (!Expressions.NumericRegex.IsMatch(reader_0.CurrentLineString) || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader_0.CurrentLineString)))
+			reader.ThrowExceptionIfEOFBeforeExpected();
+			string value = reader.NextLineString;
+			switch (reader.CurrentLineString)
 			{
-				if (reader_0.IsExtendedData())
-				{
-					reader_0.IncreaseCurrentLineNumberBy2();
-					continue;
-				}
-				if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDSEC))
-				{
-					break;
-				}
-				reader_0.IncreaseCurrentLineNumberBy1();
-				continue;
-			}
-			switch ((CommonEnums.eDXFCodes)Enum.Parse(typeof(CommonEnums.eDXFCodes), reader_0.CurrentLineString.ToString()))
-			{
-			case CommonEnums.eDXFCodes.HANDLE_5:
-				reader_0.IncreaseCurrentLineNumberBy2();
-				goto default;
-			case CommonEnums.eDXFCodes.LAYER_8:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto default;
-			case CommonEnums.eDXFCodes.COLOR_62:
-				short_ = reader_0.GetColor();
-				goto default;
-			case CommonEnums.eDXFCodes.RADIUS_40:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_5 = Reader.ReadSingle(reader_0.CurrentLineString);
-				goto default;
-			case CommonEnums.eDXFCodes.START_PARAM:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_6 = Reader.ReadSingle(reader_0.CurrentLineString);
-				goto default;
-			case CommonEnums.eDXFCodes.END_PARAM:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_7 = Reader.ReadSingle(reader_0.CurrentLineString);
-				goto default;
-			case CommonEnums.eDXFCodes.STYLE_6:
-			case CommonEnums.eDXFCodes.Z_30:
-			case CommonEnums.eDXFCodes.Z_31:
-			case CommonEnums.eDXFCodes.LINE_TYPE_SCALE_48:
-			case CommonEnums.eDXFCodes.OBJECT_VISIBILITY_60:
-			case CommonEnums.eDXFCodes.ABSENT_OR_ZERO_67:
-			case CommonEnums.eDXFCodes.SUBCLASS_MARKER_100:
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_X_210:
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_Y_220:
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_Z_230:
-			case CommonEnums.eDXFCodes.OPTIONAL_370:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto default;
-			default:
-			{
-				System.Drawing.PointF startXY = reader_0.GetStartXY();
-						SteelsCAM.DrawingGeometry.PointF empty = new SteelsCAM.DrawingGeometry.PointF(startXY.X, startXY.Y);
-				if (!empty.IsEmpty)
-				{
-					double_ = empty.X;
-					double_2 = empty.Y;
-				}
-				startXY = reader_0.GetEndXY();
-				empty = new SteelsCAM.DrawingGeometry.PointF(startXY.X, startXY.Y);
-				if (!empty.IsEmpty)
-				{
-					double_3 = empty.X;
-					double_4 = empty.Y;
-				}
-				reader_0.ThrowExceptionIfEOFBeforeExpected();
-				reader_0.IncreaseCurrentLineNumberBy1();
+			case "10": ellipse.StartX = reader.ReadFiniteCoordinate(entity, value); break;
+			case "20": ellipse.StartY = reader.ReadFiniteCoordinate(entity, value); break;
+			case "11": ellipse.EndX = reader.ReadFiniteCoordinate(entity, value); break;
+			case "21": ellipse.EndY = reader.ReadFiniteCoordinate(entity, value); break;
+			case "30":
+			case "31":
+			case "210":
+			case "220":
+				reader.RequireZeroDepth(entity, value);
 				break;
+			case "230": ellipse.NormalZ = reader.ReadFiniteCoordinate(entity, value); break;
+			case "40": ellipse.Ratio = reader.ReadFiniteCoordinate(entity, value); break;
+			case "41": ellipse.StartParameter = reader.ReadFiniteCoordinate(entity, value); break;
+			case "42": ellipse.EndParameter = reader.ReadFiniteCoordinate(entity, value); break;
+			case "62": ellipse.Color = short.Parse(value, CultureInfo.InvariantCulture); break;
 			}
-			case CommonEnums.eDXFCodes.START_ELEMENT_0:
-				return new Ellipse(double_, double_2, double_3, double_4, double_5, double_6, double_7, short_);
-			}
+			reader.IncreaseCurrentLineNumberBy2();
 		}
-		throw new Exception(reader_0.CurrentLineString + " is not implemented for Ellipse...");
+		double axisLength = double.Hypot(ellipse.EndX, ellipse.EndY);
+		if (!double.IsFinite(axisLength) || axisLength <= 0 || ellipse.Ratio is <= 0 or > 1 || ellipse.NormalZ == 0)
+			throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.InvalidEllipse"), line));
+		return ellipse;
 	}
 }

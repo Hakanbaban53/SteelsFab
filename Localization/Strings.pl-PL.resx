@@ -251,7 +251,7 @@ System Windows 7 wymaga dodatku Service Pack 1 i aktualizacji platformy.</value>
     <value>Ścieżki narzędzia stożkowe są nakładających.</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>Pliki CADCAM .CCA|*.CCA</value>
+    <value>Rysunki CAD/CAM (*.CCA)|*.CCA</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>Kalkulator nie istnieje.</value>
@@ -520,7 +520,7 @@ Czy na pewno chcesz kontynuować?</value>
     <value>Pliki DXF .DXF|*.DXF</value>
   </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
-    <value>Import plików DXF</value>
+    <value>Import DXF</value>
   </data>
   <data name="Messages.DarwRemnant" xml:space="preserve">
     <value>Remis Remnamt:</value>
@@ -7714,6 +7714,9 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Workspace.DrawingSaveFailed" xml:space="preserve">
     <value>Nie udało się zapisać rysunku.</value>
   </data>
+  <data name="Workspace.SplineConversionFailed" xml:space="preserve">
+    <value>Nie można przekształcić splajnu z tolerancją {0:0.00} mm. Sprawdź punkty kontrolne lub uprość krzywą przed dodaniem części.</value>
+  </data>
   <data name="Workspace.InvalidTransfer" xml:space="preserve">
     <value>Sprawdź otwarte lub nieobsługiwane kontury i błędy odsunięcia. Popraw geometrię w CAD.</value>
   </data>
@@ -7791,5 +7794,127 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Program.Export" xml:space="preserve">
     <value>Eksportuj G-code…</value>
+  </data>
+  <data name="DxfImport.InvalidUnits" xml:space="preserve">
+    <value>Plik DXF zawiera nieprawidłową wartość $INSUNITS. Sprawdź jednostki rysunku w aplikacji źródłowej i wyeksportuj go ponownie.</value>
+  </data>
+  <data name="DxfImport.DimensionUnitChange" xml:space="preserve">
+    <value>Plik DXF zawiera wymiary wymagające przeliczenia jednostek. Wyeksportuj rysunek w bieżącej jednostce projektu i otwórz go ponownie.</value>
+  </data>
+  <data name="DxfImport.MissingUnits" xml:space="preserve">
+    <value>W pliku DXF nie podano jednostki. Wybierz jednostkę współrzędnych źródłowych.
+mm → {0:G6} × {1:G6} {4}
+in → {2:G6} × {3:G6} {4}</value>
+  </data>
+  <data name="DxfImport.DrawingSize" xml:space="preserve">
+    <value>Rozmiar rysunku {0:G6} × {1:G6} {2}</value>
+  </data>
+  <data name="DxfImport.EntityDepth" xml:space="preserve">
+    <value>Element {0} w wierszu {1} pliku DXF leży poza płaszczyzną XY lub ma grubość. Wyeksportuj żądany kontur w płaszczyźnie XY bez grubości.</value>
+  </data>
+  <data name="DxfImport.InvalidCoordinate" xml:space="preserve">
+    <value>Obiekt {0} w wierszu {1} pliku DXF zawiera nieprawidłową współrzędną ({2}). Sprawdź obiekt w rysunku źródłowym.</value>
+  </data>
+  <data name="DxfExport.SplineVersionNotice" xml:space="preserve">
+    <value>Rysunek zapisano w nowszej wersji DXF, aby zachować krzywe splajn. Format DXF R12 wymaga przybliżenia tych krzywych.</value>
+  </data>
+  <data name="Drawing.NestingOpenFailed" xml:space="preserve">
+    <value>Nie udało się odczytać pliku {0} jako pliku rozkroju.</value>
+  </data>
+  <data name="Drawing.SaveFailed" xml:space="preserve">
+    <value>Nie można zapisać pliku {0}. Sprawdź uprawnienia do zapisu i wolne miejsce w lokalizacji docelowej.</value>
+  </data>
+  <data name="Wpf.mainwindow.PreviousContourIssue" xml:space="preserve">
+    <value>Poprzedni problem</value>
+  </data>
+  <data name="Wpf.mainwindow.NextContourIssue" xml:space="preserve">
+    <value>Następny problem</value>
+  </data>
+  <data name="ContourCheck.NoIssues" xml:space="preserve">
+    <value>Uruchom wykrywanie błędów, aby znaleźć problemy na rysunku.</value>
+  </data>
+  <data name="ContourCheck.Gap" xml:space="preserve">
+    <value>Szczelina {0:G6} {1}</value>
+  </data>
+  <data name="ContourCheck.Duplicate" xml:space="preserve">
+    <value>Zduplikowana krawędź</value>
+  </data>
+  <data name="ContourCheck.OpenEndpoint" xml:space="preserve">
+    <value>Otwarty koniec</value>
+  </data>
+  <data name="ContourCheck.Intersection" xml:space="preserve">
+    <value>Przecięcie</value>
+  </data>
+  <data name="ContourCheck.Overlap" xml:space="preserve">
+    <value>Nakładające się krawędzie</value>
+  </data>
+  <data name="ContourCheck.Nesting" xml:space="preserve">
+    <value>Konflikt zagnieżdżenia konturów</value>
+  </data>
+  <data name="ContourRepair.NoProposal" xml:space="preserve">
+    <value>Wybierz kontur wymagający naprawy. Nie udało się potwierdzić jego zamknięcia w granicach tolerancji. Sprawdź oznaczone końce, nałożenia lub przecięcia.</value>
+  </data>
+  <data name="ContourRepair.Preview" xml:space="preserve">
+    <value>Zmienione obiekty: {0}. Usunięte obiekty: {1}. Maksymalne przesunięcie końca: {2:G6} {3}.
+Długość konturu: {4:G6} → {5:G6} {3}.
+Zastosować naprawę pokazaną na rysunku?</value>
+  </data>
+  <data name="Workspace.TransferSummary" xml:space="preserve">
+    <value>{0} części · {1} otworów · {2} ścieżek znakowania · {3} ścieżek otwartych
+{4} elementów pominięto · Krzywe splajn przekształcono w {5} elementach</value>
+  </data>
+  <data name="DxfImport.BlockDefinition" xml:space="preserve">
+    <value>Definicja bloku {0} jest nieobecna lub niejednoznaczna. Popraw odwołanie w rysunku źródłowym i wyeksportuj go ponownie.</value>
+  </data>
+  <data name="DxfImport.BlockTransform" xml:space="preserve">
+    <value>Blok {0} używa szyku, rzędnej, orientacji lub skali, których ten import 2D nie zachowa. Wyeksportuj pojedyncze kontury w płaszczyźnie XY.</value>
+  </data>
+  <data name="DxfImport.BlockExpansion" xml:space="preserve">
+    <value>Blok {0} zawiera odwołanie cykliczne lub przekracza limit importu. Uprość zagnieżdżone bloki i wyeksportuj rysunek ponownie.</value>
+  </data>
+  <data name="DxfImport.InvalidBinary" xml:space="preserve">
+    <value>Nieprawidłowe dane binarne DXF przy bajcie {0}.</value>
+  </data>
+  <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
+    <value>Nie można zaimportować elementu DXF {0} z wiersza {1}. Wyeksportuj żądane kontury jako obsługiwaną geometrię 2D.</value>
+  </data>
+  <data name="Workspace.ProductionRole" xml:space="preserve">
+    <value>Rola w obróbce</value>
+  </data>
+  <data name="Workspace.ProductionRoleSelection" xml:space="preserve">
+    <value>Wybrane obiekty</value>
+  </data>
+  <data name="Workspace.ProductionRoleLayers" xml:space="preserve">
+    <value>Warstwy DXF zaznaczenia</value>
+  </data>
+  <data name="Workspace.ProductionRoleCut" xml:space="preserve">
+    <value>Cięcie</value>
+  </data>
+  <data name="Workspace.ProductionRoleMark" xml:space="preserve">
+    <value>Znakowanie</value>
+  </data>
+  <data name="Workspace.ProductionRoleAuxiliary" xml:space="preserve">
+    <value>Pomocniczy</value>
+  </data>
+  <data name="Workspace.ProductionRoleExclude" xml:space="preserve">
+    <value>Wykluczony</value>
+  </data>
+  <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
+    <value>Zasugerowano role dla {0} ścieżek cięcia, {1} ścieżek znakowania i {2} otwartych ścieżek. Kontynuować z tymi rolami?</value>
+  </data>
+  <data name="DxfImport.InvalidSpline" xml:space="preserve">
+    <value>Definicja SPLINE w wierszu {0} pliku DXF jest nieprawidłowa lub nieobsługiwana. Sprawdź stopień, węzły, punkty kontrolne, wagi i zamknięcie.</value>
+  </data>
+  <data name="DxfImport.InvalidEllipse" xml:space="preserve">
+    <value>Elipsa w wierszu {0} pliku DXF ma nieprawidłową oś, stosunek promieni lub wektor normalny.</value>
+  </data>
+  <data name="DxfImport.PolylineDefinition" xml:space="preserve">
+    <value>Polilinia {0} w pobliżu wiersza {1} pliku DXF ma nieprawidłową definicję.</value>
+  </data>
+  <data name="DxfImport.PolylineWidth" xml:space="preserve">
+    <value>Element {0} w wierszu {1} pliku DXF ma zdefiniowaną szerokość. Wyeksportuj jego obrysy jako oddzielne kontury o zerowej szerokości.</value>
+  </data>
+  <data name="DxfImport.UnsupportedLinetype" xml:space="preserve">
+    <value>Typ linii {0} użyty w pobliżu wiersza {1} pliku DXF jest niedostępny, nieprawidłowy lub zawiera nieobsługiwany wzór. Sprawdź go w rysunku źródłowym lub zastąp prostym typem linii.</value>
   </data>
 </root>

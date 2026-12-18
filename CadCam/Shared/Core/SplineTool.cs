@@ -91,12 +91,12 @@ public class SplineTool : IDrawObject
 
 	public override RectangleF GetRectangle()
 	{
-		return ScreenUtils.GetRect(SplineParam.Points);
+		return ScreenUtils.GetRect(IsSelected ? SplineParam.ControlPoints : CurvePoints);
 	}
 
 	public override Envelope GetEnvelope()
 	{
-		return ScreenUtils.smethod_4(SplineParam.Points);
+		return ScreenUtils.smethod_4(IsSelected ? SplineParam.ControlPoints : CurvePoints);
 	}
 
 	public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
@@ -193,13 +193,15 @@ public class SplineTool : IDrawObject
 
 	public override UnitPoint Minimum()
 	{
-		return new UnitPoint(SplineParam.Points.Min((UnitPoint unitPoint_0) => unitPoint_0.XWhole), SplineParam.SplinePoints.Min((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
+		return new UnitPoint(CurvePoints.Min(point => point.XWhole), CurvePoints.Min(point => point.YWhole));
 	}
 
 	public override UnitPoint Maximum()
 	{
-		return new UnitPoint(SplineParam.Points.Max((UnitPoint unitPoint_0) => unitPoint_0.XWhole), SplineParam.SplinePoints.Max((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
+		return new UnitPoint(CurvePoints.Max(point => point.XWhole), CurvePoints.Max(point => point.YWhole));
 	}
+
+	private List<UnitPoint> CurvePoints => SplineParam.SplinePoints.Count == 0 ? SplineParam.ControlPoints : SplineParam.SplinePoints;
 
 	public static SplineTool GetSpline(SplineParameter splineParameter_0)
 	{
@@ -222,14 +224,19 @@ public class SplineTool : IDrawObject
 
 	public override EntityObject GetNetDXFEntity()
 	{
-		List<Vector3> list = new List<Vector3>();
-		for (int i = 0; i < SplineParam.ControlPoints.Count; i++)
+		// netDxf writes the repeated leading controls when exporting a periodic spline.
+		int wrappedControls = SplineParam.IsPeriodic ? SplineParam.Degree : 0;
+		var controlPoints = SplineParam.ControlPoints.Skip(wrappedControls)
+			.Select(point => new Vector3(point.XWhole, point.YWhole, 0));
+		var weights = SplineParam.NurbsWeights.Skip(wrappedControls);
+		var spline = new Spline(controlPoints, weights, SplineParam.NurbsKnots, (short)SplineParam.Degree, SplineParam.IsPeriodic)
 		{
-			list.Add(new Vector3(SplineParam.ControlPoints[i].X, SplineParam.ControlPoints[i].Y, 0.0));
-		}
-		var knots = SplineParam.KnotVector.Select(knot => (double)knot);
-		Spline spline = new Spline(list, null, knots, (short)SplineParam.Degree, closedPeriodic: false);
-		spline.Color = new AciColor(OperationMode.ToColorCode());
+			Color = new AciColor(OperationMode.ToColorCode())
+		};
+		if (SplineParam.KnotPointTolerance > 0 && double.IsFinite(SplineParam.KnotPointTolerance))
+			spline.KnotTolerance = SplineParam.KnotPointTolerance;
+		if (SplineParam.ControlPointTolerance > 0 && double.IsFinite(SplineParam.ControlPointTolerance))
+			spline.CtrlPointTolerance = SplineParam.ControlPointTolerance;
 		return spline;
 	}
 

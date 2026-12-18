@@ -124,6 +124,9 @@ internal static class CanvasObjectDrawing
 				else
 					drawGeometry(null, pen, marker);
 				return;
+			case JoinTool { IsDxfHatch: true } hatch:
+				DrawGeometry(drawGeometry, hatch, pen.Brush, null, retainFigures);
+				return;
 			case JoinTool join:
 				DrawChildren(join.JointToolParameter.DrawingObjects);
 				return;

@@ -7,14 +7,21 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
 using SteelsCAM.CadCam;
+using SteelsCAM.Localization;
 
 namespace DXFLibrary;
 
 public partial class Reader
 {
+	private const int HeaderProbeBytes = 64 * 1024;
 	private static readonly Encoding LegacyEncoding = CodePagesEncodingProvider.Instance.GetEncoding(1252);
 
 	private List<string> list_0 = new List<string>();
+	// Retain the common groups even when an entity-specific reader has no use for them.
+	private readonly Dictionary<int, EntityDisplayAttributes> entityAttributes = new();
+	private EntityDisplayAttributes currentEntityAttributes;
+	private int entityAttributeOffset;
+	private bool readingProductionRole;
 
 	public Document D = new Document();
 
@@ -26,8 +33,9 @@ public partial class Reader
 
 	private Stream stream_0;
 
-	private StreamReader streamReader_0;
+	private TextReader streamReader_0;
 	private bool leaveOpen;
+	private CancellationToken readCancellation;
 
 	[CompilerGenerated]
 	private int int_2;
@@ -45,6 +53,7 @@ public partial class Reader
 		[CompilerGenerated]
 		set
 		{
+			readCancellation.ThrowIfCancellationRequested();
 			int_2 = value;
 		}
 	}
@@ -83,6 +92,7 @@ public partial class Reader
 				if (CurrentLineNumber == 0)
 				{
 					list_0.Insert(0, item);
+					entityAttributeOffset = 1;
 				}
 			}
 			if (CurrentLineNumber + 1 >= list_0.Count)
@@ -93,9 +103,16 @@ public partial class Reader
 		}
 	}
 
-	public void Initialize(string string_1)
+	internal EntityDisplayAttributes CurrentEntityAttributes =>
+		entityAttributes.GetValueOrDefault(CurrentLineNumber - entityAttributeOffset);
+
+	public void Initialize(string path) => Initialize(path, default);
+
+	internal void Initialize(string path, CancellationToken cancellationToken)
 	{
-		stream_0 = new FileStream(string_1, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+		readCancellation = cancellationToken;
+		readCancellation.ThrowIfCancellationRequested();
+		stream_0 = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
 		ReadLines();
 	}
 
@@ -103,12 +120,11 @@ public partial class Reader
 	{
 		if (stream == null)
 			throw new ArgumentNullException(nameof(stream));
-		var reader = new Reader { stream_0 = stream, leaveOpen = true };
+		var reader = new Reader { stream_0 = stream, leaveOpen = true, readCancellation = cancellationToken };
 		try
 		{
-			cancellationToken.ThrowIfCancellationRequested();
 			reader.ReadLines();
-			bool valid = reader.ReadDrawing(cancellationToken);
+			bool valid = reader.ReadDrawing();
 			cancellationToken.ThrowIfCancellationRequested();
 			if (!valid)
 				throw new InvalidDataException("The file is not a supported DXF drawing.");
@@ -122,34 +138,191 @@ public partial class Reader
 
 	public bool ReadLines()
 	{
+		readCancellation.ThrowIfCancellationRequested();
 		if (bool_0)
 		{
 			return false;
 		}
 		if (streamReader_0 == null)
 		{
-			streamReader_0 = new StreamReader(stream_0, LegacyEncoding, true, 1024, leaveOpen);
+			streamReader_0 = OpenGroupReader(stream_0);
 		}
 		list_0.Clear();
-		for (int i = 0; i < int_0; i++)
+		entityAttributes.Clear();
+		entityAttributeOffset = 0;
+		while (list_0.Count < int_0)
 		{
-			string text = streamReader_0.ReadLine();
-			if (text != null)
-			{
-				if (!string.IsNullOrEmpty(text.Trim()))
-				{
-					list_0.Add(text);
-				}
+			readCancellation.ThrowIfCancellationRequested();
+			string code = streamReader_0.ReadLine();
+			if (code == null)
+				break;
+			if (string.IsNullOrWhiteSpace(code))
 				continue;
-			}
-			CloseFile();
-			break;
+			readCancellation.ThrowIfCancellationRequested();
+			string value = streamReader_0.ReadLine();
+			if (value == null)
+				break;
+			CaptureEntityAttributes(code.AsSpan().Trim(), value.AsSpan().Trim());
+			list_0.Add(code);
+			list_0.Add(value);
 		}
+		if (list_0.Count < int_0)
+			CloseFile();
 		if (list_0.Count > 0)
 		{
 			int_1++;
 		}
 		return list_0.Count > 0;
+	}
+
+	private void CaptureEntityAttributes(ReadOnlySpan<char> code, ReadOnlySpan<char> value)
+	{
+		switch (code)
+		{
+		case "0":
+			currentEntityAttributes = new EntityDisplayAttributes();
+			entityAttributes.Add(list_0.Count, currentEntityAttributes);
+			readingProductionRole = false;
+			break;
+		case "8" when currentEntityAttributes != null:
+			currentEntityAttributes.Layer = value.ToString();
+			break;
+		case "6" when currentEntityAttributes != null:
+			currentEntityAttributes.Linetype = value.ToString();
+			break;
+		case "48" when currentEntityAttributes != null:
+			currentEntityAttributes.LinetypeScale = double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture,
+				out double scale) ? scale : double.NaN;
+			break;
+		case "60" when currentEntityAttributes != null:
+			currentEntityAttributes.Invisible = IsNonzero(value);
+			break;
+		case "62" when currentEntityAttributes != null:
+			if (short.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out short color))
+			{
+				currentEntityAttributes.LayerOff = color < 0;
+				int index = Math.Abs((int)color);
+				if (index <= DxfColor.ByLayer)
+					currentEntityAttributes.ColorIndex = (short)index;
+			}
+			break;
+		case "420" when currentEntityAttributes != null:
+			if (TryReadTrueColor(value, out int rgb))
+				currentEntityAttributes.TrueColor = rgb;
+			break;
+		case "67" when currentEntityAttributes != null:
+			currentEntityAttributes.PaperSpace = IsNonzero(value);
+			break;
+		case "1001":
+			readingProductionRole = value.SequenceEqual(EntityDisplayAttributes.ProductionRoleApplication);
+			break;
+		case "1070" when currentEntityAttributes != null && readingProductionRole:
+			if (short.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out short role)
+				&& Enum.IsDefined((ProductionRole)role))
+				currentEntityAttributes.ProductionRole = (ProductionRole)role;
+			else
+				currentEntityAttributes.ProductionRole = ProductionRole.Excluded;
+			readingProductionRole = false;
+			break;
+		}
+
+		static bool IsNonzero(ReadOnlySpan<char> flag) =>
+			short.TryParse(flag, NumberStyles.Integer, CultureInfo.InvariantCulture, out short number) && number != 0;
+	}
+
+	internal static bool TryReadTrueColor(ReadOnlySpan<char> value, out int rgb)
+	{
+		bool read = int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out rgb);
+		// Writers may use the high byte as a color flag. The low three bytes contain RGB.
+		rgb &= 0xFFFFFF;
+		return read;
+	}
+
+	private TextReader OpenGroupReader(Stream stream)
+	{
+		if (!stream.CanSeek)
+			return new StreamReader(stream, LegacyEncoding, true, 1024, leaveOpen);
+
+		var start = stream.Position;
+		var bytes = new byte[HeaderProbeBytes];
+		int length = 0;
+		try
+		{
+			while (length < bytes.Length)
+			{
+				readCancellation.ThrowIfCancellationRequested();
+				int count = stream.Read(bytes.AsSpan(length));
+				if (count == 0)
+					break;
+				length += count;
+			}
+		}
+		finally
+		{
+			stream.Position = start;
+		}
+
+		readCancellation.ThrowIfCancellationRequested();
+		bool binary = bytes.AsSpan(0, length).StartsWith(BinaryDxfReader.Signature);
+		using TextReader probe = binary
+			? new BinaryDxfReader(new MemoryStream(bytes, 0, length), Encoding.Latin1, leaveOpen: false)
+			: new StringReader(Encoding.Latin1.GetString(bytes, 0, length));
+		var encoding = ReadDrawingEncoding(probe);
+		return binary ? new BinaryDxfReader(stream, encoding, leaveOpen)
+			: new StreamReader(stream, encoding, true, 1024, leaveOpen);
+	}
+
+	private static Encoding ReadDrawingEncoding(TextReader probe)
+	{
+		// Group codes and the two header declarations use ASCII even when drawing text uses a different code page.
+		string variable = null;
+		Encoding declared = null;
+		bool legacySteelCam = false;
+		while (probe.ReadLine() is string code)
+		{
+			if (string.IsNullOrWhiteSpace(code))
+				continue;
+			string value = probe.ReadLine()?.Trim();
+			code = code.Trim();
+			if (code == "0")
+			{
+				if (value == "SECTION" && probe.ReadLine()?.Trim() == "2" && probe.ReadLine()?.Trim() == "HEADER")
+					continue;
+				break;
+			}
+			switch (code)
+			{
+			case "999":
+				legacySteelCam |= value?.StartsWith(Common.DXF_CREATED_BY, StringComparison.OrdinalIgnoreCase) == true;
+				continue;
+			case "9":
+				variable = value;
+				continue;
+			case "1" when variable == "$ACADVER":
+				if (value is { Length: 6 } && value.StartsWith("AC", StringComparison.Ordinal)
+					&& int.TryParse(value.AsSpan(2), NumberStyles.None, CultureInfo.InvariantCulture, out int version)
+					&& version >= 1021)
+					return Encoding.UTF8;
+				break;
+			case "3" when variable == "$DWGCODEPAGE":
+				declared = ReadCodePage(value);
+				break;
+			}
+			variable = null;
+		}
+		return declared ?? (legacySteelCam ? Encoding.UTF8 : LegacyEncoding);
+	}
+
+	private static Encoding ReadCodePage(string value)
+	{
+		if (value == null)
+			return null;
+		int prefixLength = value.StartsWith("ANSI_", StringComparison.OrdinalIgnoreCase) ? 5
+			: value.StartsWith("DOS", StringComparison.OrdinalIgnoreCase) ? 3 : 0;
+		return prefixLength > 0
+			&& int.TryParse(value.AsSpan(prefixLength), NumberStyles.None, CultureInfo.InvariantCulture, out int codePage)
+			&& codePage is > 0 and <= ushort.MaxValue
+			? CodePagesEncodingProvider.Instance.GetEncoding(codePage) : null;
 	}
 
 	public void CloseFile()
@@ -173,19 +346,31 @@ public partial class Reader
 		ReadDXF(default);
 	}
 
-	public void ReadDXF(CancellationToken cancellationToken) => ReadDXF(cancellationToken, reportInvalidFormat: true);
-
-	internal bool ReadDXF(CancellationToken cancellationToken, bool reportInvalidFormat)
+	public void ReadDXF(CancellationToken cancellationToken)
 	{
-		bool readable = ReadDrawing(cancellationToken);
-		if (!readable && reportInvalidFormat && !cancellationToken.IsCancellationRequested)
-			ReportInvalidFormat();
+		readCancellation = cancellationToken;
+		try
+		{
+			if (!ReadDxfContents())
+				ReportInvalidFormat();
+		}
+		catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+		{
+			return;
+		}
+	}
+
+	internal bool ReadDxfContents()
+	{
+		bool readable = ReadDrawing();
+		readCancellation.ThrowIfCancellationRequested();
 		return readable;
 	}
 
-	private bool ReadDrawing(CancellationToken cancellationToken)
+	private bool ReadDrawing()
 	{
-		while (!cancellationToken.IsCancellationRequested)
+		readCancellation.ThrowIfCancellationRequested();
+		while (true)
 		{
 			if (IsStartElement())
 			{
@@ -246,6 +431,33 @@ public partial class Reader
 		float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out number);
 	internal static bool TryReadDouble(string value, out double number) =>
 		double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out number);
+
+	internal double ReadFiniteCoordinate(string entity, string value)
+	{
+		if (!TryReadDouble(value, out double coordinate) || !double.IsFinite(coordinate))
+			throw InvalidCoordinate(entity, FileLineNumber, value);
+		return coordinate;
+	}
+
+	internal static InvalidDataException InvalidCoordinate(string entity, int line, string value) =>
+		new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.InvalidCoordinate"), entity, line, value));
+
+	internal void RequireZeroDepth(string entity, string value)
+	{
+		if (ReadFiniteCoordinate(entity, value) != 0)
+			throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
+				LocalizedText.Get("DxfImport.EntityDepth"), entity, FileLineNumber));
+	}
+
+	internal void RequireZeroPolylineWidth(string entity, string value)
+	{
+		if (ReadFiniteCoordinate(entity, value) != 0)
+			throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
+				LocalizedText.Get("DxfImport.PolylineWidth"), entity, FileLineNumber));
+	}
+
+	internal static InvalidDataException InvalidPolyline(string entity, int line) =>
+		new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.PolylineDefinition"), entity, line));
 
 	private bool method_1()
 	{
@@ -396,7 +608,7 @@ public partial class Reader
 		if (CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.RADIUS_40)))
 		{
 			IncreaseCurrentLineNumberBy1();
-			result = ReadSingle(CurrentLineString);
+			result = ReadDouble(CurrentLineString);
 		}
 		return result;
 	}

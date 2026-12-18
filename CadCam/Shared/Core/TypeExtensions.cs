@@ -108,12 +108,14 @@ public static partial class TypeExtensions
 		return list_0.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension && idrawObject_0.ObjectType != CommonEnums.eShape.Text && idrawObject_0.ObjectType != CommonEnums.eShape.MText && idrawObject_0.ObjectType != CommonEnums.eShape.Insert && idrawObject_0.ObjectType != CommonEnums.eShape.ErrorTool && idrawObject_0.ObjectType != CommonEnums.eShape.Remnant && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Marking && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.OpenShape).ToList();
 	}
 
-	private static List<IDrawObject> smethod_2(List<IDrawObject> list_0)
+	private static List<IDrawObject> smethod_2(List<IDrawObject> list_0, bool preserveOperations = false)
 	{
 		List<IDrawObject> list = new List<IDrawObject>();
 		List<IDrawObject> list2 = new List<IDrawObject>();
 		foreach (IDrawObject item in list_0)
 		{
+			if (!item.IsProductionGeometry)
+				continue;
 			if (item.ObjectType == CommonEnums.eShape.Insert)
 			{
 				list.Add(item);
@@ -123,7 +125,7 @@ public static partial class TypeExtensions
 				list2.Add(item);
 			}
 		}
-		List<IDrawObject> list3 = smethod_3(list);
+		List<IDrawObject> list3 = preserveOperations ? list.SelectMany(smethod_4).ToList() : smethod_3(list);
 		if (!list3.IsNullOrEmpty())
 		{
 			list2.AddRange(list3);
@@ -154,6 +156,8 @@ public static partial class TypeExtensions
 		}
 		foreach (IDrawObject item in insertObjects)
 		{
+			if (!item.IsProductionGeometry)
+				continue;
 			if (item.ObjectType == CommonEnums.eShape.Insert)
 			{
 				list.AddRange(smethod_4(item));
@@ -170,6 +174,9 @@ public static partial class TypeExtensions
 	{
 		return smethod_2(list_0);
 	}
+
+	internal static List<IDrawObject> ExpandInsertsForTransfer(this List<IDrawObject> drawing) =>
+		smethod_2(drawing, preserveOperations: true);
 
 	private static List<IDrawObject> smethod_6(InsertTool insertTool_0)
 	{

@@ -254,7 +254,7 @@ Windows 7 eset?n a Service Pack 1 ?s a platformfriss?t?s sz?ks?ges.</value>
     <value>Fazetta szerszámutakat átfedő.</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>CADCAM fájlok. CCA | *. CCA</value>
+    <value>CAD/CAM-rajzok (*.CCA)|*.CCA</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>Kalkulátor nem létezik.</value>
@@ -523,7 +523,7 @@ Biztos benne, hogy folytatni szeretné?</value>
     <value>DXF fájlok. DXF | *. DXF</value>
   </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
-    <value>Dosya DXF İthalat</value>
+    <value>DXF importálása</value>
   </data>
   <data name="Messages.DarwRemnant" xml:space="preserve">
     <value>Remnamt Beraberlik:</value>
@@ -7662,6 +7662,9 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Workspace.DrawingSaveFailed" xml:space="preserve">
     <value>A rajz mentése sikertelen.</value>
   </data>
+  <data name="Workspace.SplineConversionFailed" xml:space="preserve">
+    <value>A spline nem alakítható át {0:0.00} mm tűrésen belül. Az alkatrész hozzáadása előtt ellenőrizze a vezérlőpontokat, vagy egyszerűsítse a görbét.</value>
+  </data>
   <data name="Workspace.InvalidTransfer" xml:space="preserve">
     <value>Ellenőrizze a nyitott vagy nem támogatott kontúrokat és az eltolási hibákat. Javítsa a geometriát a CAD-ben.</value>
   </data>
@@ -7739,5 +7742,127 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Program.Export" xml:space="preserve">
     <value>G-kód exportálása…</value>
+  </data>
+  <data name="DxfImport.InvalidUnits" xml:space="preserve">
+    <value>A DXF-fájl $INSUNITS értéke érvénytelen. Ellenőrizze a rajz mértékegységét a forrásalkalmazásban, majd exportálja újra a rajzot.</value>
+  </data>
+  <data name="DxfImport.DimensionUnitChange" xml:space="preserve">
+    <value>A DXF-fájl olyan méretezéseket tartalmaz, amelyekhez mértékegység-átváltás szükséges. Exportálja a rajzot a projekt aktuális mértékegységében, majd nyissa meg újra.</value>
+  </data>
+  <data name="DxfImport.MissingUnits" xml:space="preserve">
+    <value>A DXF-fájl nem ad meg mértékegységet. Válassza ki a forráskoordináták mértékegységét.
+mm → {0:G6} × {1:G6} {4}
+in → {2:G6} × {3:G6} {4}</value>
+  </data>
+  <data name="DxfImport.DrawingSize" xml:space="preserve">
+    <value>A rajz mérete {0:G6} × {1:G6} {2}</value>
+  </data>
+  <data name="DxfImport.EntityDepth" xml:space="preserve">
+    <value>A(z) {0} elem a DXF {1}. sorában az XY síkon kívül esik, vagy vastagsága van. Exportálja a kívánt kontúrt az XY síkban, vastagság nélkül.</value>
+  </data>
+  <data name="DxfImport.InvalidCoordinate" xml:space="preserve">
+    <value>A DXF-fájl {1}. sorában lévő {0} elem érvénytelen koordinátát tartalmaz ({2}). Ellenőrizze az elemet a forrásrajzban.</value>
+  </data>
+  <data name="DxfExport.SplineVersionNotice" xml:space="preserve">
+    <value>A rajz újabb DXF-verzióban lett mentve a spline-görbék megőrzése érdekében. A DXF R12 használatához közelíteni kell ezeket a görbéket.</value>
+  </data>
+  <data name="Drawing.NestingOpenFailed" xml:space="preserve">
+    <value>A(z) {0} nem olvasható be elrendezési fájlként.</value>
+  </data>
+  <data name="Drawing.SaveFailed" xml:space="preserve">
+    <value>Nem sikerült menteni a fájlt ({0}). Ellenőrizze, hogy a célhely írható-e, és van-e rajta szabad hely.</value>
+  </data>
+  <data name="Wpf.mainwindow.PreviousContourIssue" xml:space="preserve">
+    <value>Előző hiba</value>
+  </data>
+  <data name="Wpf.mainwindow.NextContourIssue" xml:space="preserve">
+    <value>Következő hiba</value>
+  </data>
+  <data name="ContourCheck.NoIssues" xml:space="preserve">
+    <value>Futtassa a hibakeresést a rajz hibáinak megkereséséhez.</value>
+  </data>
+  <data name="ContourCheck.Gap" xml:space="preserve">
+    <value>Hézag {0:G6} {1}</value>
+  </data>
+  <data name="ContourCheck.Duplicate" xml:space="preserve">
+    <value>Ismétlődő él</value>
+  </data>
+  <data name="ContourCheck.OpenEndpoint" xml:space="preserve">
+    <value>Nyitott végpont</value>
+  </data>
+  <data name="ContourCheck.Intersection" xml:space="preserve">
+    <value>Metszés</value>
+  </data>
+  <data name="ContourCheck.Overlap" xml:space="preserve">
+    <value>Átfedő élek</value>
+  </data>
+  <data name="ContourCheck.Nesting" xml:space="preserve">
+    <value>Kontúrbeágyazási ütközés</value>
+  </data>
+  <data name="ContourRepair.NoProposal" xml:space="preserve">
+    <value>Jelölje ki az érintett kontúrt. A tűrésen belüli zárt javítás nem igazolható. Ellenőrizze a megjelölt végpontokat, átfedéseket vagy metszéseket.</value>
+  </data>
+  <data name="ContourRepair.Preview" xml:space="preserve">
+    <value>Módosított objektumok: {0}. Eltávolított objektumok: {1}. Legnagyobb végpont-elmozdulás: {2:G6} {3}.
+Kontúrhossz: {4:G6} → {5:G6} {3}.
+Alkalmazza a rajzon látható javítást?</value>
+  </data>
+  <data name="Workspace.TransferSummary" xml:space="preserve">
+    <value>{0} alkatrész · {1} furat · {2} jelölési pálya · {3} nyitott pálya
+{4} elem kihagyva · {5} elem spline-görbéje átalakítva</value>
+  </data>
+  <data name="DxfImport.BlockDefinition" xml:space="preserve">
+    <value>A(z) {0} blokk meghatározása hiányzik vagy nem egyértelmű. Javítsa a hivatkozást a forrásrajzban, majd exportálja újra.</value>
+  </data>
+  <data name="DxfImport.BlockTransform" xml:space="preserve">
+    <value>A(z) {0} blokk olyan tömböt, magasságot, tájolást vagy léptéket használ, amelyet ez a 2D importálás nem tud megőrizni. Exportálja az egyes kontúrokat az XY síkban.</value>
+  </data>
+  <data name="DxfImport.BlockExpansion" xml:space="preserve">
+    <value>A(z) {0} blokk körkörös hivatkozást tartalmaz vagy túllépi az importálási korlátot. Egyszerűsítse a beágyazott blokkokat, majd exportálja újra a rajzot.</value>
+  </data>
+  <data name="DxfImport.InvalidBinary" xml:space="preserve">
+    <value>A bináris DXF-adat érvénytelen a(z) {0}. bájtnál.</value>
+  </data>
+  <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
+    <value>A(z) {0} DXF-elem a(z) {1}. sorban nem importálható. Exportálja a kívánt kontúrokat támogatott 2D geometriaként.</value>
+  </data>
+  <data name="Workspace.ProductionRole" xml:space="preserve">
+    <value>Gyártási szerep</value>
+  </data>
+  <data name="Workspace.ProductionRoleSelection" xml:space="preserve">
+    <value>Kijelölt objektumok</value>
+  </data>
+  <data name="Workspace.ProductionRoleLayers" xml:space="preserve">
+    <value>A kijelölés DXF-rétegei</value>
+  </data>
+  <data name="Workspace.ProductionRoleCut" xml:space="preserve">
+    <value>Vágás</value>
+  </data>
+  <data name="Workspace.ProductionRoleMark" xml:space="preserve">
+    <value>Jelölés</value>
+  </data>
+  <data name="Workspace.ProductionRoleAuxiliary" xml:space="preserve">
+    <value>Segédgeometria</value>
+  </data>
+  <data name="Workspace.ProductionRoleExclude" xml:space="preserve">
+    <value>Kizárt</value>
+  </data>
+  <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
+    <value>{0} vágási, {1} jelölési és {2} nyitott pálya szerepe javaslat. Folytatja ezekkel a szerepekkel?</value>
+  </data>
+  <data name="DxfImport.InvalidSpline" xml:space="preserve">
+    <value>A(z) {0}. DXF-sorban lévő SPLINE definíciója érvénytelen vagy nem támogatott. Ellenőrizze a fokszámot, a csomópontokat, a vezérlőpontokat, a súlyokat és a zártságot.</value>
+  </data>
+  <data name="DxfImport.InvalidEllipse" xml:space="preserve">
+    <value>A DXF {0}. sorában lévő ellipszis tengelye, sugáraránya vagy normálvektora érvénytelen.</value>
+  </data>
+  <data name="DxfImport.PolylineDefinition" xml:space="preserve">
+    <value>A(z) {0} vonallánc meghatározása a DXF {1}. sora közelében érvénytelen.</value>
+  </data>
+  <data name="DxfImport.PolylineWidth" xml:space="preserve">
+    <value>A DXF {1}. sorában lévő {0} elemnek megadott szélessége van. Exportálja a körvonalait külön, nulla szélességű kontúrként.</value>
+  </data>
+  <data name="DxfImport.UnsupportedLinetype" xml:space="preserve">
+    <value>A DXF {1}. sora közelében használt {0} vonaltípus hiányzik, érvénytelen vagy nem támogatott mintát tartalmaz. Ellenőrizze a forrásrajzon, vagy cserélje egyszerű vonaltípusra.</value>
   </data>
 </root>

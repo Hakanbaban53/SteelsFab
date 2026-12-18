@@ -254,7 +254,7 @@ Unter Windows 7 sind Service Pack 1 und das Plattformupdate erforderlich.</value
     <value>Bevel Werkzeugwege überlappen.</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>CADCAM Files .cca | * .cca</value>
+    <value>CAD/CAM-Zeichnungen (*.CCA)|*.CCA</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>Rechner existiert nicht.</value>
@@ -525,7 +525,7 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>DXF-Dateien .DXF | * .DXF</value>
   </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
-    <value>DXF Datei-Import</value>
+    <value>DXF importieren</value>
   </data>
   <data name="Messages.DarwRemnant" xml:space="preserve">
     <value>Zeichnen Remnamt:</value>
@@ -7664,6 +7664,9 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Workspace.DrawingSaveFailed" xml:space="preserve">
     <value>Die Zeichnung konnte nicht gespeichert werden.</value>
   </data>
+  <data name="Workspace.SplineConversionFailed" xml:space="preserve">
+    <value>Der Spline konnte nicht innerhalb von {0:0.00} mm umgewandelt werden. Prüfen Sie die Kontrollpunkte oder vereinfachen Sie die Kurve, bevor Sie das Teil hinzufügen.</value>
+  </data>
   <data name="Workspace.InvalidTransfer" xml:space="preserve">
     <value>Prüfen Sie offene oder nicht unterstützte Konturen und Versatzfehler. Korrigieren Sie die Geometrie in CAD.</value>
   </data>
@@ -7741,5 +7744,127 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   </data>
   <data name="Program.Export" xml:space="preserve">
     <value>G-Code exportieren…</value>
+  </data>
+  <data name="DxfImport.InvalidUnits" xml:space="preserve">
+    <value>Die DXF-Datei enthält einen ungültigen Wert für $INSUNITS. Prüfen Sie die Zeichnungseinheiten in der Quellanwendung und exportieren Sie die Zeichnung erneut.</value>
+  </data>
+  <data name="DxfImport.DimensionUnitChange" xml:space="preserve">
+    <value>Die DXF-Datei enthält Bemaßungen, für die eine Einheitenumrechnung erforderlich ist. Exportieren Sie die Zeichnung in der aktuellen Projekteinheit und öffnen Sie sie erneut.</value>
+  </data>
+  <data name="DxfImport.MissingUnits" xml:space="preserve">
+    <value>Die DXF-Datei enthält keine Einheit. Wählen Sie die Einheit der Quellkoordinaten.
+mm → {0:G6} × {1:G6} {4}
+in → {2:G6} × {3:G6} {4}</value>
+  </data>
+  <data name="DxfImport.DrawingSize" xml:space="preserve">
+    <value>Zeichnungsgröße {0:G6} × {1:G6} {2}</value>
+  </data>
+  <data name="DxfImport.EntityDepth" xml:space="preserve">
+    <value>Das Element {0} in DXF-Zeile {1} liegt außerhalb der XY-Ebene oder hat eine Dicke. Exportieren Sie die gewünschte Kontur ohne Dicke in der XY-Ebene.</value>
+  </data>
+  <data name="DxfImport.InvalidCoordinate" xml:space="preserve">
+    <value>Das Objekt {0} in DXF-Zeile {1} enthält eine ungültige Koordinate ({2}). Prüfen Sie das Objekt in der Quellzeichnung.</value>
+  </data>
+  <data name="DxfExport.SplineVersionNotice" xml:space="preserve">
+    <value>Die Zeichnung wurde in einer neueren DXF-Version gespeichert, damit die Spline-Kurven erhalten bleiben. DXF R12 erfordert eine Annäherung dieser Kurven.</value>
+  </data>
+  <data name="Drawing.NestingOpenFailed" xml:space="preserve">
+    <value>{0} konnte nicht als Verschachtelungsdatei gelesen werden.</value>
+  </data>
+  <data name="Drawing.SaveFailed" xml:space="preserve">
+    <value>{0} konnte nicht gespeichert werden. Prüfen Sie die Schreibberechtigung und den freien Speicherplatz am Ziel.</value>
+  </data>
+  <data name="Wpf.mainwindow.PreviousContourIssue" xml:space="preserve">
+    <value>Vorheriges Problem</value>
+  </data>
+  <data name="Wpf.mainwindow.NextContourIssue" xml:space="preserve">
+    <value>Nächstes Problem</value>
+  </data>
+  <data name="ContourCheck.NoIssues" xml:space="preserve">
+    <value>Starten Sie die Fehlererkennung, um Probleme in der Zeichnung zu finden.</value>
+  </data>
+  <data name="ContourCheck.Gap" xml:space="preserve">
+    <value>Lücke {0:G6} {1}</value>
+  </data>
+  <data name="ContourCheck.Duplicate" xml:space="preserve">
+    <value>Doppelte Kante</value>
+  </data>
+  <data name="ContourCheck.OpenEndpoint" xml:space="preserve">
+    <value>Offener Endpunkt</value>
+  </data>
+  <data name="ContourCheck.Intersection" xml:space="preserve">
+    <value>Schnittpunkt</value>
+  </data>
+  <data name="ContourCheck.Overlap" xml:space="preserve">
+    <value>Überlappende Kanten</value>
+  </data>
+  <data name="ContourCheck.Nesting" xml:space="preserve">
+    <value>Konflikt bei verschachtelten Konturen</value>
+  </data>
+  <data name="ContourRepair.NoProposal" xml:space="preserve">
+    <value>Wählen Sie die betroffene Kontur. Eine geschlossene Reparatur innerhalb der Toleranz konnte nicht bestätigt werden. Prüfen Sie die markierten Endpunkte, Überlappungen oder Schnittpunkte.</value>
+  </data>
+  <data name="ContourRepair.Preview" xml:space="preserve">
+    <value>Geänderte Objekte: {0}. Entfernte Objekte: {1}. Größte Endpunktverschiebung: {2:G6} {3}.
+Konturlänge: {4:G6} → {5:G6} {3}.
+Die in der Zeichnung angezeigte Reparatur anwenden?</value>
+  </data>
+  <data name="Workspace.TransferSummary" xml:space="preserve">
+    <value>{0} Teile · {1} Löcher · {2} Markierpfade · {3} offene Pfade
+{4} Elemente ausgeschlossen · Splines in {5} Elementen umgewandelt</value>
+  </data>
+  <data name="DxfImport.BlockDefinition" xml:space="preserve">
+    <value>Die Definition von Block {0} fehlt oder ist mehrdeutig. Korrigieren Sie die Referenz in der Quellzeichnung und exportieren Sie sie erneut.</value>
+  </data>
+  <data name="DxfImport.BlockTransform" xml:space="preserve">
+    <value>Block {0} verwendet eine Anordnung, Höhe, Ausrichtung oder Skalierung, die beim 2D-Import verloren ginge. Exportieren Sie die einzelnen Konturen in der XY-Ebene.</value>
+  </data>
+  <data name="DxfImport.BlockExpansion" xml:space="preserve">
+    <value>Block {0} enthält einen Zirkelbezug oder überschreitet das Importlimit. Vereinfachen Sie die verschachtelten Blöcke und exportieren Sie die Zeichnung erneut.</value>
+  </data>
+  <data name="DxfImport.InvalidBinary" xml:space="preserve">
+    <value>Die binären DXF-Daten sind an Byte {0} ungültig.</value>
+  </data>
+  <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
+    <value>Das DXF-Element {0} in Zeile {1} kann nicht importiert werden. Exportieren Sie die gewünschten Konturen als unterstützte 2D-Geometrie.</value>
+  </data>
+  <data name="Workspace.ProductionRole" xml:space="preserve">
+    <value>Fertigungsrolle</value>
+  </data>
+  <data name="Workspace.ProductionRoleSelection" xml:space="preserve">
+    <value>Ausgewählte Objekte</value>
+  </data>
+  <data name="Workspace.ProductionRoleLayers" xml:space="preserve">
+    <value>DXF-Layer der Auswahl</value>
+  </data>
+  <data name="Workspace.ProductionRoleCut" xml:space="preserve">
+    <value>Schneiden</value>
+  </data>
+  <data name="Workspace.ProductionRoleMark" xml:space="preserve">
+    <value>Markieren</value>
+  </data>
+  <data name="Workspace.ProductionRoleAuxiliary" xml:space="preserve">
+    <value>Hilfsgeometrie</value>
+  </data>
+  <data name="Workspace.ProductionRoleExclude" xml:space="preserve">
+    <value>Ausgeschlossen</value>
+  </data>
+  <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
+    <value>Für {0} Schnittpfade, {1} Markierungspfade und {2} offene Pfade liegen Vorschläge vor. Mit diesen Rollen fortfahren?</value>
+  </data>
+  <data name="DxfImport.InvalidSpline" xml:space="preserve">
+    <value>Der SPLINE in DXF-Zeile {0} ist ungültig oder wird nicht unterstützt. Prüfen Sie Grad, Knoten, Kontrollpunkte, Gewichte und Schließung.</value>
+  </data>
+  <data name="DxfImport.InvalidEllipse" xml:space="preserve">
+    <value>Die Ellipse in DXF-Zeile {0} hat eine ungültige Achse, ein ungültiges Radienverhältnis oder eine ungültige Normale.</value>
+  </data>
+  <data name="DxfImport.PolylineDefinition" xml:space="preserve">
+    <value>Die Polylinie {0} bei DXF-Zeile {1} hat eine ungültige Definition.</value>
+  </data>
+  <data name="DxfImport.PolylineWidth" xml:space="preserve">
+    <value>Das Element {0} in DXF-Zeile {1} hat eine definierte Breite. Exportieren Sie seine Umrisse als separate Konturen ohne Breite.</value>
+  </data>
+  <data name="DxfImport.UnsupportedLinetype" xml:space="preserve">
+    <value>Der nahe DXF-Zeile {1} verwendete Linientyp {0} fehlt, ist ungültig oder enthält ein nicht unterstütztes Muster. Prüfen Sie ihn in der Quellzeichnung oder ersetzen Sie ihn durch einen einfachen Linientyp.</value>
   </data>
 </root>

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
@@ -17,10 +18,15 @@ using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using netDxf;
+using netDxf.Header;
+using netDxf.Units;
 using SkiaSharp;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Lead;
+using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs;
@@ -35,6 +41,13 @@ using SteelsCAM.Printing.Utils;
 using SteelsCAM.Printing.Views;
 using SteelsCAM.Simulator;
 using Xunit;
+using DxfCircle = netDxf.Entities.Circle;
+using DxfLine = netDxf.Entities.Line;
+using DxfPolyline = netDxf.Entities.Polyline2D;
+using Hatch = netDxf.Entities.Hatch;
+using HatchBoundaryPath = netDxf.Entities.HatchBoundaryPath;
+using HatchFillType = netDxf.Entities.HatchFillType;
+using HatchPattern = netDxf.Entities.HatchPattern;
 
 namespace SteelsCAM.Tests;
 
@@ -54,6 +67,1602 @@ public sealed class DialogInteractionTestCollection;
 [Collection(nameof(DialogInteractionTests))]
 public sealed class DialogInteractionTests
 {
+	static DialogInteractionTests() => ProtoBufInitializer.Init();
+
+	[Theory]
+	[InlineData(false, false)]
+	[InlineData(true, true)]
+	public async Task PreservesSolidHatchAndIslandsAsNonProductionCadReferences(bool binary, bool insideBlock)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(() =>
+		{
+			var directory = Directory.CreateTempSubdirectory("steelscam-dxf-hatch-");
+			try
+			{
+				string source = Path.Combine(directory.FullName, "source.dxf");
+				string native = Path.Combine(directory.FullName, "model.cca");
+				string output = Path.Combine(directory.FullName, "model.dxf");
+				var document = new DxfDocument(DxfVersion.AutoCad2007);
+				document.DrawingVariables.InsUnits = DrawingUnits.Inches;
+				document.AddEntity(Rectangle(0, 0, 8, 4));
+				var hatch = new Hatch(HatchPattern.Solid,
+					[new HatchBoundaryPath(new netDxf.Entities.EntityObject[] { Rectangle(1, 1, 3, 2) }), new HatchBoundaryPath(new netDxf.Entities.EntityObject[] { new DxfCircle(new Vector2(2, 1.5), 0.25) })],
+					associative: false)
+				{
+					Layer = new netDxf.Tables.Layer("Shading"),
+					Color = AciColor.Red
+				};
+				if (insideBlock)
+				{
+					var block = new netDxf.Blocks.Block("Detail", new netDxf.Entities.EntityObject[] { hatch });
+					document.AddEntity(new netDxf.Entities.Insert(block, new Vector2(1, 1)) { Scale = new Vector3(1.5, 0.75, 1) });
+				}
+				else
+					document.AddEntity(hatch);
+				Assert.True(document.Save(source, isBinary: binary));
+
+				var importer = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM);
+				var drawing = importer.Open(source);
+				var reference = AssertReference(drawing, new UnitPoint(0, 0));
+				reference.Move(new UnitPoint(8, 12));
+				AssertReference(drawing, new UnitPoint(8, 12));
+				Assert.True(new CCAImportExport().Save(drawing, native));
+				var reopened = StaticCanvas.OpenFile(native, token);
+				AssertReference(reopened, new UnitPoint(8, 12));
+				Assert.True(importer.Save(reopened, output));
+				AssertReference(importer.Open(output), new UnitPoint(8, 12));
+
+				var independent = DxfDocument.Load(output);
+				var saved = Assert.Single(insideBlock
+					? independent.Entities.All.OfType<netDxf.Entities.Insert>().Single().Block.Entities.OfType<Hatch>()
+					: independent.Entities.All.OfType<Hatch>());
+				Assert.Equal("Shading", saved.Layer.Name);
+				Assert.Equal(HatchFillType.SolidFill, saved.Pattern.Fill);
+				Assert.Equal(2, saved.BoundaryPaths.Count);
+				var edges = saved.BoundaryPaths.SelectMany(path => path.Edges);
+				if (insideBlock)
+				{
+					var island = Assert.Single(edges.OfType<HatchBoundaryPath.Ellipse>());
+					Assert.Equal(9.525, island.EndMajorAxis.Modulus(), 7);
+					Assert.Equal(0.5, island.MinorRatio, 7);
+				}
+				else
+				{
+					var island = Assert.Single(edges.OfType<HatchBoundaryPath.Arc>());
+					Assert.Equal(6.35, island.Radius, 7);
+				}
+				return true;
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+		}, token);
+
+		JoinTool AssertReference(List<IDrawObject> drawing, UnitPoint offset)
+		{
+			var reference = Assert.IsType<JoinTool>(Assert.Single(drawing.SelectMany(shape => shape.VisibleDxfObjects()),
+				shape => shape.DxfLayerName == "Shading"));
+			Assert.False(reference.IsProductionGeometry);
+			var geometry = CanvasContour.CreateGeometry(reference);
+			Assert.True(geometry.FillContains(ToCanvas(1.5, 1.5, offset)));
+			Assert.False(geometry.FillContains(ToCanvas(2, 1.5, offset)));
+			var production = drawing.ExpandInsertsForTransfer();
+			Assert.DoesNotContain(production, shape => shape.DxfLayerName == "Shading");
+			var part = new CAMShapeTool(production);
+			Assert.Equal(203.2, part.BoundingBox.Width, 4);
+			Assert.Equal(101.6, part.BoundingBox.Height, 4);
+			Assert.Empty(part.CAMShapeParam.ClosedShapeInnerObjects);
+			Assert.Empty(part.CAMShapeParam.MarkingShapes);
+			return reference;
+		}
+
+		Point ToCanvas(double xInches, double yInches, UnitPoint offset)
+		{
+			double x = insideBlock ? xInches * 1.5 + 1 : xInches;
+			double y = insideBlock ? yInches * 0.75 + 1 : yInches;
+			return new Point(x * 25.4 + offset.XWhole, -(y * 25.4 + offset.YWhole));
+		}
+
+		static DxfPolyline Rectangle(double left, double bottom, double right, double top) =>
+			new([new Vector2(left, bottom), new Vector2(right, bottom),
+				new Vector2(right, top), new Vector2(left, top)], isClosed: true);
+	}
+
+	[Fact]
+	public async Task NormalizesLinearDimensionsWithTheirDrawingAndKeepsThemOutOfCam()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(() =>
+		{
+			var directory = Directory.CreateTempSubdirectory("steelscam-dxf-dimension-units-");
+			try
+			{
+				string source = Path.Combine(directory.FullName, "inch.dxf");
+				string native = Path.Combine(directory.FullName, "plate.cca");
+				string saved = Path.Combine(directory.FullName, "plate.dxf");
+				var document = new DxfDocument(DxfVersion.AutoCad2007) { BuildDimensionBlocks = true };
+				document.DrawingVariables.InsUnits = DrawingUnits.Inches;
+				document.AddEntity(new DxfPolyline([new Vector2(0, 0), new Vector2(8, 0),
+					new Vector2(8, 4), new Vector2(0, 4)], isClosed: true));
+				document.AddEntity(new netDxf.Entities.LinearDimension(new Vector2(0, 4), new Vector2(8, 4), 1, 0));
+				document.AddEntity(new netDxf.Entities.LinearDimension(new Vector2(8, 0), new Vector2(8, 4), 1, 90));
+				document.AddEntity(new netDxf.Entities.AlignedDimension(new Vector2(0, 4), new Vector2(3, 0), 1) { UserText = "REF" });
+				Assert.True(document.Save(source));
+
+				var importer = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM);
+				var drawing = importer.Open(source);
+				AssertDrawing(drawing);
+				Assert.True(new CCAImportExport().Save(drawing, native));
+				var reopened = StaticCanvas.OpenFile(native, token);
+				AssertDrawing(reopened);
+				Assert.True(importer.Save(reopened, saved));
+				AssertDrawing(importer.Open(saved));
+
+				var dimensions = DxfDocument.Load(saved).Entities.All.OfType<netDxf.Entities.Dimension>().ToArray();
+				Assert.Equal(3, dimensions.Length);
+				Assert.Equal(203.2, dimensions[0].Measurement, 6);
+				Assert.Equal(101.6, dimensions[1].Measurement, 6);
+				Assert.Equal(127, dimensions[2].Measurement, 6);
+				Assert.Equal("REF", dimensions[2].UserText);
+
+				string invalid = Path.Combine(directory.FullName, "scaled-label.dxf");
+				string original = File.ReadAllText(source);
+				string mismatched = original.Replace("8.0000\n", "16.0000\n", StringComparison.Ordinal);
+				Assert.NotEqual(original, mismatched);
+				File.WriteAllText(invalid, mismatched);
+				Assert.Throws<InvalidDataException>(() => importer.Open(invalid));
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+
+		static void AssertDrawing(List<IDrawObject> drawing)
+		{
+			var horizontal = Assert.Single(drawing.OfType<HorizontalDimensionTool>()).DimensionParameter;
+			var vertical = Assert.Single(drawing.OfType<VerticalDimensionTool>()).DimensionParameter;
+			double width = 203.2;
+			double height = 101.6;
+			Assert.Equal(width, horizontal.DimensionOwnerDetails.Single().Points.Last().XWhole, 6);
+			Assert.Equal(height, vertical.DimensionOwnerDetails.Single().Points.Last().YWhole, 6);
+			var widthLabel = Assert.Single(horizontal.DimensionObjects.OfType<TextTool>()).TextParam;
+			var heightLabel = Assert.Single(vertical.DimensionObjects.OfType<TextTool>()).TextParam;
+			Assert.Equal(width, double.Parse(widthLabel.Text, CultureInfo.InvariantCulture), 6);
+			Assert.Equal(height, double.Parse(heightLabel.Text, CultureInfo.InvariantCulture), 6);
+			Assert.Equal(0, widthLabel.Angle, 6);
+			Assert.Equal(90, heightLabel.Angle, 6);
+			var referenceLabel = Assert.Single(drawing.OfType<AlignDimensionTool>()).DimensionParameter;
+			Assert.Equal("REF", Assert.Single(referenceLabel.DimensionObjects.OfType<TextTool>()).TextParam.Text);
+			Assert.All(drawing.OfType<CompositeDimensionTool>(), dimension => Assert.False(dimension.IsProductionGeometry));
+			var part = new CAMShapeTool(drawing.Where(shape => shape.IsProductionGeometry).ToList());
+			Assert.Equal(width, part.BoundingBox.Width, 4);
+			Assert.Equal(height, part.BoundingBox.Height, 4);
+			Assert.Empty(part.CAMShapeParam.ClosedShapeInnerObjects);
+		}
+	}
+
+	[Fact]
+	public void PreservesSimpleDxfLinetypesAndPhysicalScaleAcrossNestedBlocks()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-linetypes-");
+		try
+		{
+			string source = Path.Combine(directory.FullName, "pattern.dxf");
+			string native = Path.Combine(directory.FullName, "pattern.cca");
+			string saved = Path.Combine(directory.FullName, "saved.dxf");
+			File.WriteAllText(source, "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n" +
+				"9\n$INSUNITS\n70\n1\n9\n$LTSCALE\n40\n2\n0\nENDSEC\n" +
+				"0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLTYPE\n70\n2\n" +
+				"0\nLTYPE\n2\nDash\n70\n0\n3\nDash\n72\n65\n73\n2\n40\n0.3\n49\n0.2\n74\n0\n49\n-0.1\n74\n0\n" +
+				"0\nLTYPE\n2\nDot\n70\n0\n3\nDot\n72\n65\n73\n2\n40\n0.2\n49\n0\n74\n0\n49\n-0.2\n74\n0\n0\nENDTAB\n" +
+				"0\nTABLE\n2\nLAYER\n70\n1\n0\nLAYER\n2\nPattern\n70\n0\n62\n1\n6\nDash\n0\nENDTAB\n0\nENDSEC\n" +
+				"0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nInner\n" +
+				Line("0", 1, "6\nBYLAYER\n48\n0.5\n") + Line("0", 2, "6\nBYBLOCK\n48\n2\n") +
+				Line("0", 3, "6\nCONTINUOUS\n") + "0\nENDBLK\n" +
+				"0\nBLOCK\n2\nOuter\n0\nINSERT\n2\nInner\n8\n0\n6\nBYBLOCK\n0\nENDBLK\n0\nENDSEC\n" +
+				"0\nSECTION\n2\nENTITIES\n" + Line("Pattern", 0, "") +
+				"0\nINSERT\n2\nOuter\n8\nPattern\n6\nDot\n0\nENDSEC\n0\nEOF\n");
+
+			var importer = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM);
+			var drawing = importer.Open(source);
+			Assert.True(new CCAImportExport().Save(drawing, native));
+			var reopened = StaticCanvas.OpenFile(native, TestContext.Current.CancellationToken);
+			Assert.NotNull(reopened);
+			Assert.True(importer.Save(reopened, saved));
+			var independent = DxfDocument.Load(saved);
+			Assert.Equal("Dash", independent.Layers["Pattern"].Linetype.Name);
+			var main = Assert.Single(independent.Entities.All.OfType<DxfLine>());
+			Assert.Equal("ByLayer", main.Linetype.Name, ignoreCase: true);
+			var outer = Assert.Single(independent.Entities.All.OfType<netDxf.Entities.Insert>());
+			Assert.Equal("Dot", outer.Linetype.Name, ignoreCase: true);
+			var inner = Assert.Single(outer.Block.Entities.OfType<netDxf.Entities.Insert>());
+			Assert.Equal("ByBlock", inner.Linetype.Name, ignoreCase: true);
+			var lines = inner.Block.Entities.OfType<DxfLine>().OrderBy(line => line.StartPoint.Y).ToArray();
+			Assert.Equal(new[] { "BYLAYER", "BYBLOCK", "CONTINUOUS" }, lines.Select(line => line.Linetype.Name.ToUpperInvariant()));
+			Assert.Equal(10.16, main.Layer.Linetype.Segments[0].Length * main.LinetypeScale * independent.DrawingVariables.LtScale, 8);
+			Assert.Equal(5.08, independent.Linetypes["Dash"].Segments[0].Length * lines[0].LinetypeScale * independent.DrawingVariables.LtScale, 8);
+			Assert.Equal(-20.32, outer.Linetype.Segments[1].Length * lines[1].LinetypeScale * independent.DrawingVariables.LtScale, 8);
+
+			var expected = reopened.ExpandInsertsForTransfer().OfType<LineTool>().OrderBy(line => line.LineParam.StartPoint.YWhole);
+			var actual = importer.Open(saved).ExpandInsertsForTransfer().OfType<LineTool>().OrderBy(line => line.LineParam.StartPoint.YWhole);
+			Assert.Equal(expected.Select(line => line.LineParam.StartPoint), actual.Select(line => line.LineParam.StartPoint));
+			Assert.Equal(expected.Select(line => line.OperationMode.Mode), actual.Select(line => line.OperationMode.Mode));
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		static string Line(string layer, int y, string attributes) =>
+			$"0\nLINE\n8\n{layer}\n{attributes}10\n0\n20\n{y}\n11\n8\n21\n{y}\n";
+	}
+
+	[Theory]
+	[InlineData("Missing", "1")]
+	[InlineData("Complex", "1")]
+	[InlineData("Simple", "0")]
+	public void ReportsUnsupportedDxfLinetypesWithTheirNameAndLocation(string name, string scale)
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-linetype-error-");
+		try
+		{
+			string path = Path.Combine(directory.FullName, "invalid.dxf");
+			File.WriteAllText(path, "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLTYPE\n70\n2\n" +
+				"0\nLTYPE\n2\nComplex\n73\n2\n49\n1\n74\n2\n49\n-1\n74\n0\n" +
+				"0\nLTYPE\n2\nSimple\n73\n2\n49\n1\n74\n0\n49\n-1\n74\n0\n" +
+				"0\nENDTAB\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n" +
+				$"6\n{name}\n48\n{scale}\n10\n0\n20\n0\n11\n2\n21\n0\n0\nENDSEC\n0\nEOF\n");
+			var error = Assert.Throws<InvalidDataException>(() => new DXFImportExportExtended().Open(path));
+			Assert.Contains(name, error.Message, StringComparison.OrdinalIgnoreCase);
+			File.WriteAllText(path, File.ReadAllText(path).Replace($"6\n{name}\n", "6\nCONTINUOUS\n", StringComparison.Ordinal));
+			Assert.Single(new DXFImportExportExtended().Open(path));
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+	}
+
+	[Fact]
+	public void ResolvesDxfColorsAcrossLayersAndNestedBlocksAndPreservesThemOnSave()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-colors-");
+		try
+		{
+			var token = TestContext.Current.CancellationToken;
+			string source = Path.Combine(directory.FullName, "colors.dxf");
+			string native = Path.Combine(directory.FullName, "colors.cca");
+			string saved = Path.Combine(directory.FullName, "saved.dxf");
+			File.WriteAllText(source, "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n0\nENDSEC\n" +
+				"0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n3\n" +
+				"0\nLAYER\n2\n0\n70\n0\n62\n7\n6\nCONTINUOUS\n" +
+				"0\nLAYER\n2\nRed\n70\n0\n62\n1\n6\nCONTINUOUS\n" +
+				"0\nLAYER\n2\nCyan\n70\n0\n62\n4\n6\nCONTINUOUS\n0\nENDTAB\n0\nENDSEC\n" +
+				"0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nInner\n" +
+				Line("0", 30) + Line("Cyan", 40, "62\n0\n") + Line("Cyan", 50) +
+				Line("0", 60, "62\n4\n420\n8388736\n") + Line("0", 70, "62\n1\n1001\nSTEELSCAM_ROLE\n1070\n1\n") +
+				"0\nENDBLK\n0\nBLOCK\n2\nOuter\n0\nINSERT\n2\nInner\n8\n0\n62\n0\n" +
+				"0\nENDBLK\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n" +
+				Line("Red", 10) + Line("Unknown", 20) +
+				"0\nINSERT\n2\nOuter\n8\nRed\n62\n3\n0\nENDSEC\n0\nEOF\n");
+			var importer = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM);
+			var drawing = importer.Open(source);
+			AssertModes(drawing);
+			Assert.True(new CCAImportExport().Save(drawing, native));
+			var reopened = StaticCanvas.OpenFile(native, token);
+			AssertModes(reopened);
+			Assert.True(importer.Save(reopened, saved));
+			AssertModes(importer.Open(saved));
+
+			var independent = DxfDocument.Load(saved);
+			Assert.Equal(1, independent.Layers["Red"].Color.Index);
+			Assert.Equal(4, independent.Layers["Cyan"].Color.Index);
+			Assert.All(independent.Entities.All.OfType<DxfLine>(), line => Assert.True(line.Color.IsByLayer));
+			var outer = Assert.Single(independent.Entities.All.OfType<netDxf.Entities.Insert>());
+			Assert.Equal(3, outer.Color.Index);
+			var inner = Assert.Single(outer.Block.Entities.OfType<netDxf.Entities.Insert>());
+			Assert.True(inner.Color.IsByBlock);
+			Assert.Equal("0", inner.Layer.Name);
+			var lines = inner.Block.Entities.OfType<DxfLine>().OrderBy(line => line.StartPoint.Y).ToList();
+			Assert.Equal(new[] { "0", "Cyan", "Cyan", "0", "0" }, lines.Select(line => line.Layer.Name));
+			Assert.True(lines[0].Color.IsByLayer);
+			Assert.True(lines[1].Color.IsByBlock);
+			Assert.True(lines[2].Color.IsByLayer);
+			Assert.True(lines[3].Color.UseTrueColor);
+			Assert.Equal(128, lines[3].Color.R);
+			Assert.Equal(0, lines[3].Color.G);
+			Assert.Equal(128, lines[3].Color.B);
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		static string Line(string layer, int y, string attributes = "") =>
+			$"0\nLINE\n8\n{layer}\n{attributes}10\n0\n20\n{y}\n11\n100\n21\n{y}\n";
+
+		static void AssertModes(List<IDrawObject> drawing)
+		{
+			var lines = drawing.ExpandInsertsForTransfer().OfType<LineTool>()
+				.OrderBy(line => line.LineParam.StartPoint.YWhole).ToList();
+			Assert.Equal(new[]
+			{
+				CommonEnums.eOperationMode.Marking, CommonEnums.eOperationMode.Cutting,
+				CommonEnums.eOperationMode.Marking, CommonEnums.eOperationMode.Cutting,
+				CommonEnums.eOperationMode.OpenShape, CommonEnums.eOperationMode.Cutting,
+				CommonEnums.eOperationMode.Cutting
+			}, lines.Select(line => line.OperationMode.Mode));
+			Assert.Equal(new DxfColor?[] { new(1), new(7), new(1), new(3), new(4), new(7, 0x800080), new(1) },
+				lines.Select(line => line.DxfDisplayColor));
+			Assert.Equal(ProductionRole.Cut, lines[^1].EffectiveProductionRole);
+		}
+	}
+
+	[Fact]
+	public void DxfLayerLockProtectsGeometryAndSurvivesBothDrawingFormats()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-layer-lock-");
+		try
+		{
+			var path = Path.Combine(directory.FullName, "locked.dxf");
+			var token = TestContext.Current.CancellationToken;
+			File.WriteAllText(path, "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n3\n" +
+				"0\nLAYER\n2\n0\n70\n4\n62\n7\n6\nCONTINUOUS\n" +
+				"0\nLAYER\n2\nProtected\n70\n4\n62\n7\n6\nCONTINUOUS\n" +
+				"0\nLAYER\n2\nEditable\n70\n0\n62\n7\n6\nCONTINUOUS\n0\nENDTAB\n0\nENDSEC\n" +
+				"0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nprofile\n" + Circle("Protected", 5) + "0\nENDBLK\n0\nENDSEC\n" +
+				"0\nSECTION\n2\nENTITIES\n" + Circle("protected", 100) + Circle("Editable", 10) +
+				"0\nCIRCLE\n8\n0\n10\n40\n20\n20\n40\n5\n" +
+				"0\nINSERT\n2\nprofile\n8\nEditable\n10\n25\n20\n20\n0\nENDSEC\n0\nEOF\n");
+
+			var drawing = StaticCanvas.OpenFile(path, token);
+			CheckSelectionAndTransfer(drawing);
+			var native = Path.Combine(directory.FullName, "saved.CCA");
+			Assert.True(new CCAImportExport().Save(drawing, native));
+			CheckSelectionAndTransfer(StaticCanvas.OpenFile(native, token));
+			var dxf = Path.Combine(directory.FullName, "saved.dxf");
+			Assert.True(new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM).Save(drawing, dxf));
+			var independentlyRead = DxfDocument.Load(dxf);
+			Assert.True(independentlyRead.Layers["0"].IsLocked);
+			Assert.True(independentlyRead.Layers["Protected"].IsLocked);
+			Assert.False(independentlyRead.Layers["Editable"].IsLocked);
+			CheckSelectionAndTransfer(StaticCanvas.OpenFile(dxf, token));
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		static string Circle(string layer, int radius) =>
+			$"0\nCIRCLE\n8\n{layer}\n10\n0\n20\n0\n40\n{radius}\n";
+
+		static void CheckSelectionAndTransfer(List<IDrawObject> shapes)
+		{
+			var model = new DataModel();
+			model.AddObjects(model.ActiveLayer, shapes);
+			model.AddAllToSelectedObjectList();
+			Assert.Equal(10, Assert.IsType<CircleTool>(Assert.Single(model.SelectedObjects)).CircleParam.Radius);
+			var productionGeometry = shapes.ExpandInsertsForTransfer();
+			Assert.Equal(4, productionGeometry.Count);
+			var validation = PartTransferGeometry.Check(productionGeometry);
+			Assert.NotNull(validation);
+			var part = new CAMShapeTool(productionGeometry.CloneWithSameId());
+			Assert.True(validation.Matches([part], 0.1));
+			Assert.Equal(3, part.CAMShapeParam.ClosedShapeInnerObjects.Count);
+			model.DeleteSelectedObjects();
+			Assert.Equal(3, model.ActiveDrawingObjects.Count());
+		}
+	}
+
+	[Theory]
+	[InlineData(DrawingUnits.Unitless, false)]
+	[InlineData(DrawingUnits.Inches, false)]
+	[InlineData(DrawingUnits.Inches, true)]
+	public void ChecksInchDxfPlateBeforePersistingCamGeometry(DrawingUnits units, bool openCut)
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-cam-dxf-");
+		try
+		{
+			string source = Path.Combine(directory.FullName, "inch-plate.dxf");
+			var document = new DxfDocument(DxfVersion.AutoCad2000);
+			document.DrawingVariables.InsUnits = units;
+			var outline = new List<Vector2> { PointInInches(0, 0), PointInInches(200, 0),
+				PointInInches(200, 100), PointInInches(0, 100) };
+			if (openCut)
+				outline.Add(PointInInches(0, 0.08));
+			document.AddEntity(new DxfPolyline(outline, !openCut));
+			foreach (var (x, y) in new[] { (15, 15), (185, 15), (15, 85), (185, 85) })
+				document.AddEntity(new DxfCircle(PointInInches(x, y), 5 / 25.4));
+			document.AddEntity(new DxfLine(PointInInches(50, 50), PointInInches(150, 50))
+			{
+				Color = AciColor.FromCadIndex(100)
+			});
+			Assert.True(document.Save(source));
+
+			bool asked = false;
+			var importer = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM);
+			var drawing = importer.Open(source, reportInvalidFormat: false, (bounds, target) =>
+			{
+				asked = true;
+				Assert.Equal(DrawingUnits.Millimeters, target);
+				Assert.Equal(200 / 25.4, bounds.Width, 6);
+				return OpenFileCommand.DxfUnitsFromChoice(CommonEnums.MessageBoxResult.No);
+			});
+			Assert.Equal(units == DrawingUnits.Unitless, asked);
+			if (asked)
+				Assert.Empty(importer.Open(source, reportInvalidFormat: false, (_, _) =>
+					OpenFileCommand.DxfUnitsFromChoice(CommonEnums.MessageBoxResult.Cancel)));
+
+			var edges = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing);
+			var validation = PartTransferGeometry.Check(edges);
+			if (openCut)
+			{
+				Assert.False(validation?.Matches([new CAMShapeTool(edges.CloneWithSameId())], 0.1) ?? false);
+				return;
+			}
+
+			Assert.NotNull(validation);
+			var part = new CAMShapeTool(edges.CloneWithSameId());
+			Assert.True(validation.Matches([part], 0.1));
+			string saved = Path.Combine(directory.FullName, "part.CCA");
+			Assert.True(new CCAImportExport().Save(part.GetDrawingObjects(), saved));
+			var reopened = new CAMShapeTool(StaticCanvas.OpenFile(saved, TestContext.Current.CancellationToken));
+			Assert.True(validation.Matches([reopened], 0.1));
+			Assert.Equal(200, reopened.BoundingBox.Width, 5);
+			Assert.Equal(100, reopened.BoundingBox.Height, 5);
+			Assert.Single(reopened.CAMShapeParam.MarkingShapes);
+			Assert.Equal(4, reopened.CAMShapeParam.ClosedShapeInnerObjects.Count);
+			foreach (var hole in reopened.CAMShapeParam.ClosedShapeInnerObjects)
+				Assert.Equal(5, Assert.IsType<CircleTool>(Assert.Single(hole.CloseShapeParam.DrawingObjects)).CircleParam.Radius, 9);
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		static Vector2 PointInInches(double x, double y) => new(x / 25.4, y / 25.4);
+	}
+
+	[Fact]
+	public async Task ExplicitlyMarksImportedTextWithoutReplacingItsEditableGeometry()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(() =>
+		{
+			var directory = Directory.CreateTempSubdirectory("steelscam-dxf-marking-text-");
+			try
+			{
+				string source = Path.Combine(directory.FullName, "labels.dxf");
+				string native = Path.Combine(directory.FullName, "labels.cca");
+				string exported = Path.Combine(directory.FullName, "labels-export.dxf");
+				var document = new DxfDocument(DxfVersion.AutoCad2007);
+				document.DrawingVariables.InsUnits = DrawingUnits.Millimeters;
+				var labelLayer = new netDxf.Tables.Layer("Labels") { Color = AciColor.Red };
+				document.AddEntity(new DxfPolyline([new Vector2(0, 0), new Vector2(200, 0),
+					new Vector2(200, 100), new Vector2(0, 100)], isClosed: true));
+				document.AddEntity(new netDxf.Entities.Text("B", new Vector2(45, 35), 8) { Layer = labelLayer, Rotation = 90 });
+				document.AddEntity(new netDxf.Entities.MText("I", new Vector2(90, 40), 8)
+				{
+					Layer = labelLayer,
+					AttachmentPoint = netDxf.Entities.MTextAttachmentPoint.MiddleCenter,
+					Rotation = 30,
+					Value = @"I\PI"
+				});
+				document.AddEntity(new netDxf.Entities.Text("REF", new Vector2(135, 35), 6) { Layer = labelLayer });
+				document.AddEntity(new netDxf.Entities.MText("FMT", new Vector2(135, 60), 6)
+				{
+					Layer = labelLayer,
+					Value = @"{\C1;FMT}"
+				});
+				Assert.True(document.Save(source));
+
+				var drawing = StaticCanvas.OpenFile(source, token);
+				var label = Assert.Single(drawing.OfType<TextTool>(), text => text.TextParam.Text == "B");
+				var multiline = Assert.Single(drawing.OfType<MTextTool>(), text => !text.MTextParam.ContainsDxfFormatting);
+				var formatted = Assert.Single(drawing.OfType<MTextTool>(), text => text.MTextParam.ContainsDxfFormatting);
+				var canvas = new CadCanvas();
+				canvas.Initialize();
+				canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+				var model = canvas.DataModel;
+				model.AddObjects(model.ActiveLayer, drawing);
+				model.UndoRedoBuffer.Clear();
+
+				Assert.Empty(CadProductionRoles.Targets(model, [label], ProductionRole.Marking, byLayer: true));
+				Assert.Empty(CadProductionRoles.Targets(model, [label], ProductionRole.Cut, byLayer: false));
+				Assert.False(CadProductionRoles.Assign(model, [formatted], ProductionRole.Marking, byLayer: false));
+				Assert.True(CadProductionRoles.Assign(model, [label, multiline], ProductionRole.Marking, byLayer: false));
+				Assert.True(model.DoUndo(canvas));
+				Assert.Equal(ProductionRole.Unspecified, label.ProductionRole);
+				Assert.Equal(ProductionRole.Unspecified, multiline.ProductionRole);
+				Assert.True(model.DoRedo(canvas));
+				Assert.Same(label, Assert.Single(model.ActiveDrawingObjects.OfType<TextTool>(), text => text.TextParam.Text == "B"));
+
+				var marking = AssertMarking(drawing);
+				Assert.True(new CCAImportExport().Save(drawing, native));
+				AssertSameMarking(marking, AssertMarking(StaticCanvas.OpenFile(native, token)));
+				Assert.True(new DXFImportExportExtended().Save(drawing, exported));
+				AssertSameMarking(marking, AssertMarking(StaticCanvas.OpenFile(exported, token)));
+
+				var independent = DxfDocument.Load(exported);
+				var rotated = Assert.Single(independent.Entities.All.OfType<netDxf.Entities.Text>(), text => text.Value == "B");
+				Assert.Equal(90, rotated.Rotation);
+				Assert.Equal(8, rotated.Height);
+				Assert.Contains(independent.Entities.All.OfType<netDxf.Entities.MText>(), text => text.Value == @"{\C1;FMT}");
+
+				formatted.AssignProductionRole(ProductionRole.Marking);
+				Assert.Null(PartTransferGeometry.ExpandMarkingText(drawing.ExpandInsertsForTransfer(), out _));
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+
+		static (RectangleF Text, RectangleF Multiline) AssertMarking(List<IDrawObject> drawing)
+		{
+			var label = Assert.Single(drawing.OfType<TextTool>(), text => text.TextParam.Text == "B");
+			var multiline = Assert.Single(drawing.OfType<MTextTool>(), text => !text.MTextParam.ContainsDxfFormatting);
+			var reference = Assert.Single(drawing.OfType<TextTool>(), text => text.TextParam.Text == "REF");
+			Assert.Equal(ProductionRole.Marking, label.EffectiveProductionRole);
+			Assert.Equal(ProductionRole.Marking, multiline.EffectiveProductionRole);
+			Assert.Equal(ProductionRole.Unspecified, reference.EffectiveProductionRole);
+			var textPoints = label.TextParam.lstShapePolyLines.SelectMany(outline => outline.ShapeParam.Points).ToArray();
+			var geometry = PartTransferGeometry.ExpandMarkingText(drawing.ExpandInsertsForTransfer(), out int annotations);
+			Assert.Equal(2, annotations);
+			Assert.Equal(textPoints, label.TextParam.lstShapePolyLines.SelectMany(outline => outline.ShapeParam.Points));
+			var vectorGeometry = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(geometry, bool_0: false);
+			var validation = PartTransferGeometry.Check(vectorGeometry);
+			var part = new CAMShapeTool(vectorGeometry);
+			Assert.NotNull(validation);
+			Assert.True(validation.Matches([part], 0.1));
+			Assert.Equal(200, part.BoundingBox.Width, 5);
+			Assert.Equal(100, part.BoundingBox.Height, 5);
+			Assert.Empty(part.CAMShapeParam.ClosedShapeInnerObjects);
+			Assert.Equal("I\nI", multiline.MTextParam.Text);
+			Assert.Equal(5, part.CAMShapeParam.MarkingShapes.Count);
+			Assert.Equal(2, part.CAMShapeParam.MarkingShapes.Select(shape => shape.MarkingGroupId).Distinct().Count());
+			return (RectangleHelper.GetBoundingRectangle(label.TextParam.lstShapePolyLines),
+				RectangleHelper.GetBoundingRectangle(multiline.MTextParam.lstShapePolyLines));
+		}
+
+		static void AssertSameMarking((RectangleF Text, RectangleF Multiline) expected, (RectangleF Text, RectangleF Multiline) actual)
+		{
+			AssertSameBounds(expected.Text, actual.Text);
+			AssertSameBounds(expected.Multiline, actual.Multiline);
+		}
+
+		static void AssertSameBounds(RectangleF expected, RectangleF actual)
+		{
+			Assert.Equal(expected.X, actual.X, 4);
+			Assert.Equal(expected.Y, actual.Y, 4);
+			Assert.Equal(expected.Width, actual.Width, 4);
+			Assert.Equal(expected.Height, actual.Height, 4);
+		}
+	}
+
+	[Fact]
+	public async Task AppliesCadProductionRolesToTheSelectionOrItsDxfLayerAndUndoesEachChange()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(() =>
+		{
+			var canvas = new CadCanvas();
+			canvas.Initialize();
+			canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+			var model = canvas.DataModel;
+			var selected = LineOn("Contour", 0);
+			var sameLayer = LineOn("contour", 10);
+			var hidden = LineOn("Contour", 20);
+			hidden.AssignProductionRole(ProductionRole.Excluded);
+			var other = LineOn("Reference", 30);
+			model.AddObjects(model.ActiveLayer, [selected, sameLayer, hidden, other]);
+			model.UndoRedoBuffer.Clear();
+
+			Assert.True(CadProductionRoles.Assign(model, [selected], ProductionRole.Marking, byLayer: true));
+			Assert.Equal(CommonEnums.eOperationMode.Marking, selected.OperationMode.Mode);
+			Assert.Equal(CommonEnums.eOperationMode.Marking, sameLayer.OperationMode.Mode);
+			Assert.Equal(ProductionRole.Excluded, hidden.ProductionRole);
+			Assert.Equal(ProductionRole.Unspecified, other.ProductionRole);
+
+			Assert.True(CadProductionRoles.Assign(model, [sameLayer], ProductionRole.Auxiliary, byLayer: false));
+			Assert.False(sameLayer.IsProductionGeometry);
+			Assert.Equal(ProductionRole.Marking, selected.ProductionRole);
+			Assert.True(model.DoUndo(canvas));
+			Assert.Equal(ProductionRole.Marking, sameLayer.ProductionRole);
+			Assert.True(model.DoUndo(canvas));
+			Assert.Equal(ProductionRole.Unspecified, selected.ProductionRole);
+			Assert.Equal(CommonEnums.eOperationMode.Cutting, sameLayer.OperationMode.Mode);
+			Assert.False(model.CanUndo());
+			Assert.True(model.DoRedo(canvas));
+			Assert.Equal(ProductionRole.Marking, sameLayer.ProductionRole);
+			Assert.True(model.DoRedo(canvas));
+			Assert.Equal(ProductionRole.Auxiliary, sameLayer.ProductionRole);
+			Assert.True(CadProductionRoles.Assign(model, [selected], ProductionRole.Cut, byLayer: true));
+			Assert.Equal(ProductionRole.Cut, sameLayer.ProductionRole);
+			Assert.Equal(ProductionRole.Excluded, hidden.ProductionRole);
+			return true;
+		}, token);
+
+		static LineTool LineOn(string layer, double y)
+		{
+			var line = LineTool.GetLine(new LineParameter(new UnitPoint(0, y), new UnitPoint(100, y)));
+			line.DxfLayerName = layer;
+			return line;
+		}
+	}
+
+	[Fact]
+	public void KeepsInvisibleAndLayoutGeometryOutOfCamWithoutRemovingItFromTheDrawing()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-visibility-");
+		try
+		{
+			var path = Path.Combine(directory.FullName, "visibility.dxf");
+			File.WriteAllText(path, "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n3\n" +
+				"0\nLAYER\n2\nVisible\n70\n0\n62\n7\n6\nCONTINUOUS\n" +
+				"0\nLAYER\n2\nOff\n70\n0\n62\n-7\n6\nCONTINUOUS\n" +
+				"0\nLAYER\n2\nFrozen\n70\n1\n62\n7\n6\nCONTINUOUS\n0\nENDTAB\n0\nENDSEC\n" +
+				"0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nvisible-profile\n" + Circle("Visible", 35) +
+				"0\nENDBLK\n0\nBLOCK\n2\nfrozen-profile\n" + Circle("Frozen", 40) +
+				"0\nENDBLK\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n" +
+				Circle("Visible", 100) + Circle("Visible", 10) + Circle("off", 15, "1001\nSTEELSCAM_ROLE\n1070\n2\n") + Circle("Frozen", 20) +
+				Circle("Visible", 25, "60\n1\n") + Circle("Visible", 30, "67\n1\n410\nLayout1\n") +
+				Circle("Visible", 12, "1001\nSTEELSCAM_ROLE\n1070\n3\n") +
+				"0\nINSERT\n2\nvisible-profile\n8\nOff\n0\nINSERT\n2\nfrozen-profile\n8\nVisible\n" +
+				"0\nENDSEC\n0\nEOF\n");
+			var token = TestContext.Current.CancellationToken;
+			var drawing = StaticCanvas.OpenFile(path, token);
+			AssertVisibility(drawing);
+			AssertPart(path);
+
+			var native = Path.Combine(directory.FullName, "saved.CCA");
+			Assert.True(new CCAImportExport().Save(drawing, native));
+			AssertVisibility(StaticCanvas.OpenFile(native, token));
+			using (var independent = File.OpenRead(native))
+				AssertVisibility(NativeDrawingFile.Read(independent, token));
+			AssertPart(native);
+
+			var dxf = Path.Combine(directory.FullName, "saved.DXF");
+			Assert.True(new DXFImportExportExtended().Save(drawing, dxf));
+			AssertVisibility(StaticCanvas.OpenFile(dxf, token));
+			AssertPart(dxf);
+			var independentDxf = DxfDocument.Load(dxf);
+			Assert.False(independentDxf.Layers["Off"].IsVisible);
+			Assert.True(independentDxf.Layers["Frozen"].IsFrozen);
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		static string Circle(string layer, int radius, string commonData = "") =>
+			$"0\nCIRCLE\n8\n{layer}\n{commonData}10\n0\n20\n0\n40\n{radius}\n";
+
+		static void AssertVisibility(List<IDrawObject> drawing)
+		{
+			Assert.Equal(9, drawing.Count);
+			Assert.Equal(6, drawing.Count(shape => !shape.IsProductionGeometry));
+			var offCircle = Assert.Single(drawing.OfType<CircleTool>(), shape => shape.CircleParam.Radius == 15);
+			Assert.Equal("Off", offCircle.DxfLayerName, ignoreCase: true);
+			Assert.Equal(ProductionRole.Marking, offCircle.EffectiveProductionRole);
+			var model = new DataModel();
+			model.AddObjects(model.ActiveLayer, drawing);
+			model.AddAllToSelectedObjectList();
+			Assert.Equal(new double[] { 10, 12, 100 },
+				model.SelectedObjects.OfType<CircleTool>().Select(circle => circle.CircleParam.Radius).Order());
+			Assert.Equal(3, model.SelectedCount);
+			Assert.Equal(3, drawing.SelectMany(shape => shape.VisibleDxfObjects()).Count());
+			var visibleBlock = Assert.Single(drawing.OfType<InsertTool>(), shape => shape.IsProductionGeometry);
+			Assert.False(Assert.Single(visibleBlock.InsertParam.InsertObjects).IsProductionGeometry);
+		}
+
+		static void AssertPart(string path)
+		{
+			var part = StaticCanvas.GetCamShapeFromFile(path);
+			Assert.NotNull(part.CAMShapeParam.ClosedShapeOuterLayer);
+			Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects);
+		}
+	}
+
+	[Theory]
+	[InlineData(DxfVersion.AutoCad2000, 1254, false)]
+	[InlineData(DxfVersion.AutoCad2007, 65001, false)]
+	[InlineData(DxfVersion.AutoCad2007, 65001, true)]
+	public async Task KeepsTurkishTextWhenOpeningAndSavingDxf(DxfVersion version, int codePage, bool binary)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(() =>
+		{
+			const string annotation = "Ölçü İğış";
+			var directory = Directory.CreateTempSubdirectory("steelscam-dxf-text-");
+			try
+			{
+				var source = Path.Combine(directory.FullName, "source.dxf");
+				var saved = Path.Combine(directory.FullName, "saved.dxf");
+				var document = new DxfDocument(version);
+				document.AddEntity(new netDxf.Entities.Text(binary ? annotation : "annotation", new Vector2(10, 20), 5));
+				Assert.True(document.Save(source, isBinary: binary));
+				if (!binary)
+				{
+					var template = File.ReadAllText(source);
+					Assert.Contains("ANSI_1252", template);
+					var encoding = codePage == 65001 ? new UTF8Encoding(false) : CodePagesEncodingProvider.Instance.GetEncoding(codePage);
+					File.WriteAllText(source, template.Replace("annotation", annotation, StringComparison.Ordinal)
+						.Replace("ANSI_1252", "ANSI_1254", StringComparison.Ordinal), encoding);
+				}
+
+				AssertText(source);
+				var drawing = StaticCanvas.OpenFile(source, token);
+				Assert.Equal(annotation, Assert.IsType<TextTool>(Assert.Single(drawing)).TextParam.Text);
+
+				Assert.True(new DXFImportExportExtended().Save(drawing, saved));
+				Assert.True(DxfDocument.CheckDxfFileVersion(saved, out _) >= DxfVersion.AutoCad2007);
+				AssertText(saved);
+				Assert.Equal(annotation, Assert.IsType<TextTool>(Assert.Single(StaticCanvas.OpenFile(saved, token))).TextParam.Text);
+
+				void AssertText(string path)
+				{
+					using var stream = File.OpenRead(path);
+					Assert.Equal(annotation, Assert.IsType<netDxf.Entities.Text>(Assert.Single(CadDrawing.Read(stream, token).Entities)).Value);
+				}
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+	}
+
+	[Fact]
+	public async Task ReadsR12TextWrittenByEarlierSteelCam()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(() =>
+		{
+			var directory = Directory.CreateTempSubdirectory("steelscam-dxf-text-");
+			try
+			{
+				var filename = Path.Combine(directory.FullName, "r12.DXF");
+				File.WriteAllText(filename, "999\nCreated By Steel's CAM Version 10.0\n0\nSECTION\n2\nHEADER\n" +
+					"9\n$ACADVER\n1\nAC1009\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nTEXT\n" +
+					"8\n0\n10\n10\n20\n20\n30\n0\n40\n5\n1\nÖlçü İğış\n0\nENDSEC\n0\nEOF\n");
+				var drawing = StaticCanvas.OpenFile(filename, token);
+				Assert.Equal("Ölçü İğış", Assert.IsType<TextTool>(Assert.Single(drawing)).TextParam.Text);
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+	}
+
+	[Theory]
+	[InlineData(true)]
+	[InlineData(false)]
+	public async Task ContourCheckHighlightsErrorsWithoutEditingDrawingOrSelection(bool selectedOnly)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(async () =>
+		{
+			var canvas = new CadCanvas();
+			canvas.Initialize();
+			var control = new CadCanvasControl { CurrentCanvas = canvas };
+			canvas.DirectXCanvas = control;
+			var rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(15, 60), 100, 50));
+			var edge = LineTool.GetLine(new LineParameter(rectangle.RectangleParam.Points[0], rectangle.RectangleParam.Points[1]));
+			var mark = LineTool.GetLine(new LineParameter(new UnitPoint(32, 32), new UnitPoint(54, 32)));
+			mark.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+			canvas.DataModel.AddObjects(canvas.DataModel.ActiveLayer, [rectangle, edge, mark]);
+			if (selectedOnly)
+			{
+				canvas.DataModel.AddObjectToSelectedList(rectangle);
+				canvas.DataModel.AddObjectToSelectedList(edge);
+				canvas.DataModel.AddObjectToSelectedList(mark);
+			}
+			canvas.DataModel.UndoRedoBuffer.Clear();
+			canvas.DataModel.UndoRedoBuffer.Dirty = false;
+			var selection = canvas.DataModel.SelectedObjects.ToArray();
+			var command = new DetectErrorCommand(0.1, control.ProgressOverlay)
+			{
+				CurrentCanvas = canvas,
+				ErrorDisplayTaskContext = new NestingTaskContext(TaskScheduler.Default),
+				PresentResult = (_, _, _) => { }
+			};
+
+			canvas.SetCommand(command);
+			command.Execute();
+			await command.ErrorDisplayTaskContext.NestingTask.WaitAsync(TimeSpan.FromSeconds(10), token);
+
+			Assert.Equal<IDrawObject>([rectangle, edge, mark], canvas.DataModel.ActiveDrawingObjects);
+			Assert.Equal(selection, canvas.DataModel.SelectedObjects);
+			Assert.False(canvas.DataModel.UndoRedoBuffer.Dirty);
+			Assert.False(canvas.DataModel.CanUndo());
+			Assert.NotEmpty(canvas.DataModel.BackgroundLayer.Objects.OfType<ContourErrorTool>());
+			var directory = Directory.CreateTempSubdirectory("steelscam-checked-drawing-");
+			try
+			{
+				var path = Path.Combine(directory.FullName, "checked.DXF");
+				canvas.DataModel.Save(path);
+				using var file = File.OpenRead(path);
+				var saved = DXFLibrary.Reader.Read(file, token);
+				Assert.Equal(3, saved.getEntities().method_12().Count);
+
+				var nativePath = Path.Combine(directory.FullName, "checked.CCA");
+				canvas.DataModel.Save(nativePath);
+				var reopened = StaticCanvas.OpenFile(nativePath, token);
+				Assert.NotNull(reopened);
+				Assert.Equal(3, reopened.Count);
+				Assert.DoesNotContain(reopened, shape => shape is ContourErrorTool);
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+	}
+
+	[Fact]
+	public async Task DxfDocumentOpenPreservesTheCurrentDrawingWhenUnitSelectionIsCancelled()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(() =>
+		{
+			var directory = Directory.CreateTempSubdirectory("steelscam-dxf-open-unit-");
+			try
+			{
+				string path = Path.Combine(directory.FullName, "unitless.dxf");
+				File.WriteAllText(path, "0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n10\n0\n20\n0\n11\n8\n21\n0\n0\nENDSEC\n0\nEOF\n");
+				var canvas = new CadCanvas();
+				canvas.Initialize();
+				canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+				var model = canvas.DataModel;
+				var existing = LineTool.GetLine(new LineParameter(new UnitPoint(2, 2), new UnitPoint(3, 3)));
+				model.AddObject(model.ActiveLayer, existing);
+				canvas.FileName = "current.cca";
+				canvas.IsDirty = true;
+
+				int choices = 0;
+				canvas.ReadDXF(path, (bounds, target) =>
+				{
+					choices++;
+					Assert.Equal(8, bounds.Width, 6);
+					Assert.Equal(DrawingUnits.Millimeters, target);
+					return null;
+				});
+				Assert.Equal("current.cca", canvas.FileName);
+				Assert.True(canvas.IsDirty);
+				Assert.Same(existing, Assert.Single(model.ActiveDrawingObjects));
+
+				canvas.ReadDXF(path, (_, _) =>
+				{
+					choices++;
+					return DrawingUnits.Inches;
+				});
+				Assert.Equal(2, choices);
+				Assert.Equal(path, canvas.FileName);
+				Assert.False(canvas.IsDirty);
+				Assert.False(model.CanUndo());
+				var opened = Assert.IsType<LineTool>(Assert.Single(model.ActiveDrawingObjects));
+				Assert.Equal(203.2, opened.LineParam.EndPoint.XWhole - opened.LineParam.StartPoint.XWhole, 8);
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+	}
+
+	[Theory]
+	[InlineData(false)]
+	[InlineData(true)]
+	public async Task BackgroundDxfOpenKeepsTheCurrentDrawingWhenCancelledOrSuperseded(bool changeDrawing)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(async () =>
+		{
+			var directory = Directory.CreateTempSubdirectory("steelscam-dxf-background-");
+			try
+			{
+				string path = Path.Combine(directory.FullName, "unitless.dxf");
+				File.WriteAllText(path, "0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n10\n0\n20\n0\n11\n8\n21\n0\n0\nENDSEC\n0\nEOF\n");
+				var canvas = new CadCanvas();
+				canvas.Initialize();
+				canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+				var model = canvas.DataModel;
+				var existing = LineTool.GetLine(new LineParameter(new UnitPoint(2, 2), new UnitPoint(3, 3)));
+				model.AddObject(model.ActiveLayer, existing);
+				canvas.FileName = "current.cca";
+				canvas.IsDirty = true;
+
+				bool opened = await canvas.ReadDXFAsync(path, (_, target) =>
+				{
+					Assert.True(Dispatcher.UIThread.CheckAccess());
+					if (changeDrawing)
+						model.MoveObjects(new UnitPoint(1, 0), [existing]);
+					else
+						canvas.DirectXCanvas.ProgressOverlay.Cancel();
+					return target;
+				});
+
+				Assert.False(opened);
+				Assert.Equal("current.cca", canvas.FileName);
+				Assert.True(canvas.IsDirty);
+				Assert.Same(existing, Assert.Single(model.ActiveDrawingObjects));
+				Assert.Equal(changeDrawing ? 3 : 2, existing.LineParam.StartPoint.XWhole);
+				Assert.False(canvas.DirectXCanvas.ProgressOverlay.IsBusy);
+				Assert.False(canvas.CancellationToken.CanBeCanceled);
+
+				Assert.True(await canvas.ReadDXFAsync(path, (_, target) => target));
+				Assert.Equal(path, canvas.FileName);
+				Assert.False(canvas.IsDirty);
+				Assert.False(model.CanUndo());
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+	}
+
+	[Fact]
+	public void CcaSaveFailureKeepsThePreviousDrawing()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-cca-save-failure-");
+		try
+		{
+			var path = Path.Combine(directory.FullName, "drawing.CCA");
+			File.Copy(NativeDrawingTests.Fixture, path);
+			byte[] original = File.ReadAllBytes(path);
+			var line = LineTool.GetLine(new LineParameter(new UnitPoint(1, 2), new UnitPoint(3, 4)));
+
+			Assert.False(new CCAImportExport().Save([line, new UnsupportedLine()], path));
+			Assert.Equal(original, File.ReadAllBytes(path));
+			Assert.Equal(path, Assert.Single(Directory.GetFiles(directory.FullName)));
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+	}
+
+	private sealed class UnsupportedLine : LineTool;
+
+	[Theory]
+	[InlineData("workspace.CCA")]
+	[InlineData("layered.CCA")]
+	public async Task LegacyCcaPreservesWorldCoordinatesThroughDesktopOpenEditAndSave(string fixtureName)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(() =>
+		{
+			var fixture = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", fixtureName);
+			var temporary = Directory.CreateTempSubdirectory("steelscam-cca-desktop-");
+			try
+			{
+				using var source = File.OpenRead(fixture);
+				var original = CadDrawing.ReadFile(source, fixture, token);
+				var expectedLine = Assert.Single(original.Entities.OfType<DxfLine>());
+				var path = Path.Combine(temporary.FullName, "edited.CCA");
+				File.Copy(fixture, path);
+
+				var canvas = new CadCanvas();
+				canvas.Initialize();
+				canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+				canvas.ReadCCA(path);
+				Assert.Equal(path, canvas.FileName);
+				Assert.False(canvas.IsDirty);
+				Assert.False(canvas.DataModel.CanUndo());
+				var line = Assert.Single(canvas.DataModel.ActiveDrawingObjects.OfType<LineTool>());
+				Assert.Equal(expectedLine.StartPoint.X, line.LineParam.StartPoint.XWhole, 8);
+				Assert.Equal(expectedLine.StartPoint.Y, line.LineParam.StartPoint.YWhole, 8);
+				Assert.Equal(expectedLine.EndPoint.X, line.LineParam.EndPoint.XWhole, 8);
+				Assert.Equal(expectedLine.EndPoint.Y, line.LineParam.EndPoint.YWhole, 8);
+				if (fixtureName == "layered.CCA")
+				{
+					Assert.Equal("fixture-mark", line.MarkingGroupId);
+					Assert.Equal(CommonEnums.eOperationMode.Marking, line.OperationMode.Mode);
+				}
+
+				var originalId = line.Id;
+				var offset = new UnitPoint(10, -5);
+				canvas.DataModel.MoveObjects(offset, [line]);
+				Assert.True(canvas.DataModel.DoUndo(canvas));
+				Assert.Equal(expectedLine.StartPoint.Y, line.LineParam.StartPoint.YWhole, 8);
+				Assert.True(canvas.DataModel.DoRedo(canvas));
+				Assert.True(canvas.Save());
+
+				using (var saved = File.OpenRead(path))
+				{
+					var independentlyRead = CadDrawing.ReadFile(saved, path, token);
+					Assert.Equal(original.Entities.Count(), independentlyRead.Entities.Count());
+					var edited = Assert.Single(independentlyRead.Entities.OfType<DxfLine>());
+					Assert.Equal(expectedLine.StartPoint.X + offset.XWhole, edited.StartPoint.X, 8);
+					Assert.Equal(expectedLine.StartPoint.Y + offset.YWhole, edited.StartPoint.Y, 8);
+					Assert.Equal(expectedLine.EndPoint.X + offset.XWhole, edited.EndPoint.X, 8);
+					Assert.Equal(expectedLine.EndPoint.Y + offset.YWhole, edited.EndPoint.Y, 8);
+					Assert.Equal(expectedLine.Color.Index, edited.Color.Index);
+					Assert.Equal(DxfExportCompatibility.GetDxfComment(expectedLine), DxfExportCompatibility.GetDxfComment(edited));
+				}
+				canvas.ReadCCA(path);
+				var reopened = Assert.Single(canvas.DataModel.ActiveDrawingObjects.OfType<LineTool>());
+				Assert.Equal(originalId, reopened.Id);
+				Assert.Equal(expectedLine.StartPoint.X + offset.XWhole, reopened.LineParam.StartPoint.XWhole, 8);
+				Assert.Equal(expectedLine.StartPoint.Y + offset.YWhole, reopened.LineParam.StartPoint.YWhole, 8);
+				Assert.Equal(line.OperationMode.Mode, reopened.OperationMode.Mode);
+				Assert.Equal(line.MarkingGroupId, reopened.MarkingGroupId);
+			}
+			finally
+			{
+				temporary.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+	}
+
+	[Fact]
+	public async Task LegacyNestAppliesItsStoredContourOffsetBeforeDrawingAndRotating()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(() =>
+		{
+			string fixture = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "contours.NEST");
+			Assert.True(SheetHelper.LoadSheet(fixture, out var sheet));
+			var canvas = new CamCanvas();
+			canvas.Initialize();
+			canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
+			SheetHelper.LoadCanvasFromSheetInfo(sheet, canvas);
+			var partInfo = Assert.Single(sheet.PartsColletion);
+			canvas.PartsCollection.Add(partInfo);
+			PartPanelHelper.RestoreNestedQuantities(canvas);
+			Assert.Equal((2, 4), (partInfo.NestedParts, partInfo.RemainingParts));
+			var part = Assert.IsType<CAMShapeTool>(Assert.Single(canvas.DataModel.ActiveDrawingObjects));
+			AssertOutline(part, (60, 40), (100, 40), (100, 65), (60, 65));
+			part.RotateShape(90, new UnitPoint(80, 52.5));
+			AssertOutline(part, (92.5, 32.5), (92.5, 72.5), (67.5, 72.5), (67.5, 32.5));
+
+			var directory = Directory.CreateTempSubdirectory("steelscam-legacy-contour-edit-");
+			try
+			{
+				string copy = Path.Combine(directory.FullName, "rotated.NEST");
+				Assert.True(SheetHelper.SaveNestedSheet(canvas, copy));
+				Assert.Equal((2, 4), (partInfo.NestedParts, partInfo.RemainingParts));
+				Assert.True(SheetHelper.LoadSheet(copy, out var reloaded));
+				var saved = Assert.Single(reloaded.GetAllCamShapes());
+				AssertOutline(saved, (92.5, 32.5), (92.5, 72.5), (67.5, 72.5), (67.5, 32.5));
+				SheetHelper.LoadCanvasFromSheetInfo(reloaded, canvas);
+				var reopenedPartInfo = Assert.Single(reloaded.PartsColletion);
+				Assert.Equal(1, reopenedPartInfo.NestedParts);
+				canvas.PartsCollection.Clear();
+				canvas.PartsCollection.Add(reopenedPartInfo);
+				PartPanelHelper.RestoreNestedQuantities(canvas);
+				Assert.Equal((2, 4), (reopenedPartInfo.NestedParts, reopenedPartInfo.RemainingParts));
+				Assert.Same(saved, reopenedPartInfo.Part);
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+
+		static void AssertOutline(CAMShapeTool part, params (double X, double Y)[] expectedVertices)
+		{
+			var contours = CanvasContour.DescribeCamContours(part).ToArray();
+			Assert.Equal(2, contours.Length);
+			var vertices = contours[0].Segments.Select(segment => segment.End).Append(contours[0].Start).ToArray();
+			foreach (var (x, y) in expectedVertices)
+				Assert.Contains(vertices, vertex => Math.Abs(vertex.X - x) < 1e-5 && Math.Abs(vertex.Y + y) < 1e-5);
+			Assert.Equal(new Point(80, -52.5), contours[1].Start);
+			Assert.Equal(new Size(4, 4), contours[1].EllipseRadii);
+		}
+	}
+
+	[Fact]
+	public void SavesAndReopensAnInchDrawingPlacedTwiceWithRotationAndPartHistory()
+	{
+		var token = TestContext.Current.CancellationToken;
+		var file = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "inch-placement.dxf");
+		var drawing = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM)
+			{ CancellationToken_0 = token }.Open(file, reportInvalidFormat: false);
+		var contours = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing.ExpandInsertsForTransfer());
+		var validation = PartTransferGeometry.Check(contours);
+		Assert.NotNull(validation);
+		var nominal = new CAMShapeTool(contours.CloneWithSameId());
+		Assert.True(validation.Matches([nominal], 0.1));
+
+		var first = (CAMShapeTool)nominal.Clone();
+		Place(first, new UnitPoint(20, 30));
+		var turned = (CAMShapeTool)nominal.Clone();
+		turned.RotateShape(90, new UnitPoint(0, 0));
+		Place(turned, new UnitPoint(410, 40));
+		var activeLayer = new DrawingLayer(CommonEnums.CanvasLayers.ActiveLayer, true);
+		activeLayer.AddObject([first, turned]);
+		var part = new SinglePartInfo { Part = nominal, TotalParts = 2, NestedParts = 2 };
+		var history = new UndoRedoBuffer();
+		history.AddCommand(new UndoRedoAddParts([part]));
+		var sheet = new SheetInfo
+		{
+			SheetSize = new System.Drawing.SizeF(600, 400),
+			ActiveLayer = activeLayer,
+			InformerLayer = new DrawingLayer(CommonEnums.CanvasLayers.InformerLayer, false),
+			PartsColletion = [part],
+			UndoRedoBuffer = history
+		};
+
+		var directory = Directory.CreateTempSubdirectory("steelscam-inch-placement-");
+		try
+		{
+			sheet.FileName = Path.Combine(directory.FullName, "two-placements.NEST");
+			Assert.True(SheetHelper.SaveSheet(sheet));
+			Assert.True(SheetHelper.LoadSheet(sheet.FileName, out var desktopReopened));
+			AssertSheet(desktopReopened);
+			using var stream = File.OpenRead(sheet.FileName);
+			AssertSheet(NativeDrawingFile.ReadSheet(stream, token));
+			stream.Close();
+
+			byte[] saved = File.ReadAllBytes(sheet.FileName);
+			history.AddCommand(new UnsupportedSheetUndo());
+			Assert.False(SheetHelper.SaveSheet(sheet));
+			Assert.Equal(saved, File.ReadAllBytes(sheet.FileName));
+			Assert.Single(Directory.EnumerateFiles(directory.FullName));
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		static void Place(CAMShapeTool shape, UnitPoint position)
+		{
+			shape.CAMShapeParam.ClosedShapeOuterLayer.Move(position);
+			CanvasCommandHelper.MoveExceptOuter(shape, position);
+			shape.UpdateMeasurementsAndLocation();
+		}
+
+		static void AssertSheet(SheetInfo reopened)
+		{
+			var part = Assert.IsType<SinglePartInfo>(Assert.Single(reopened.PartsColletion));
+			Assert.Equal((2, 2, 0), (part.TotalParts, part.NestedParts, part.RemainingParts));
+			Assert.True(reopened.UndoRedoBuffer.CanUndo);
+			Assert.IsType<UndoRedoAddParts>(reopened.UndoRedoBuffer.GetLastUndoCommand());
+			var placed = reopened.GetAllCamShapes().OrderBy(shape => shape.RotationAngle).ToArray();
+			Assert.Equal(2, placed.Length);
+			Assert.Equal(0, placed[0].RotationAngle, 6);
+			Assert.Equal(90, placed[1].RotationAngle, 6);
+			AssertGeometry(placed[0], 200, 100, (x, y) => new UnitPoint(20 + x, 30 + y));
+			AssertGeometry(placed[1], 100, 200, (x, y) => new UnitPoint(410 - y, 40 + x));
+		}
+
+		static void AssertGeometry(CAMShapeTool shape, double width, double height, Func<double, double, UnitPoint> transform)
+		{
+			Assert.Equal(width, shape.BoundingBox.Width, 5);
+			Assert.Equal(height, shape.BoundingBox.Height, 5);
+			var holes = shape.CAMShapeParam.ClosedShapeInnerObjects
+				.Select(hole => Assert.IsType<CircleTool>(Assert.Single(hole.CloseShapeParam.DrawingObjects))).ToArray();
+			Assert.Equal(4, holes.Length);
+			foreach (var (x, y) in new[] { (30, 22), (185, 15), (15, 85), (185, 85) })
+			{
+				var center = transform(x, y);
+				var hole = Assert.Single(holes, hole => Near(center, hole.CircleParam.CenterPoint));
+				Assert.Equal(5, hole.CircleParam.Radius, 6);
+			}
+			var mark = Assert.Single(shape.CAMShapeParam.MarkingShapes);
+			var line = Assert.IsType<LineTool>(Assert.Single(mark.CloseShapeParam.DrawingObjects));
+			Assert.True(Near(transform(55, 35), line.LineParam.StartPoint));
+			Assert.True(Near(transform(148, 55), line.LineParam.EndPoint));
+		}
+
+		static bool Near(UnitPoint expected, UnitPoint actual) =>
+			PointHelper.Distance(expected, actual, true) < 1e-6;
+	}
+
+	private sealed class UnsupportedSheetUndo : IUndoRedoBase
+	{
+		public bool DoUndo(ICanvas canvas) => false;
+		public bool DoRedo(ICanvas canvas) => false;
+	}
+
+	[Theory]
+	[InlineData(false)]
+	[InlineData(true)]
+	public async Task MirrorsNestedRationalSplineUsingTheClickedAxisThroughDxfAndCam(bool previewDifferentAxis)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(() =>
+		{
+			var directory = Directory.CreateTempSubdirectory("steelscam-dxf-mirror-");
+			try
+			{
+				string source = Path.Combine(directory.FullName, "nested-spline.dxf");
+				var curve = new netDxf.Entities.Spline([new(100, 0, 0), new(100, 100, 0), new(0, 100, 0)],
+					[1, Math.Sqrt(0.5), 1], [0, 0, 0, 1, 1, 1], 2, false) { Color = AciColor.Red };
+				var inner = new netDxf.Blocks.Block("Curve", [curve]);
+				var carrier = new netDxf.Blocks.Block("Carrier", [new netDxf.Entities.Insert(inner, new Vector2(5, 10))]);
+				var document = new DxfDocument(DxfVersion.AutoCad2000);
+				document.DrawingVariables.InsUnits = DrawingUnits.Millimeters;
+				document.AddEntity(new netDxf.Entities.Insert(carrier, new Vector2(40, 30)));
+				document.AddEntity(new DxfPolyline([new Vector2(0, 0), new(300, 0), new(300, 220), new(0, 220)], true));
+				Assert.True(document.Save(source));
+				var drawing = StaticCanvas.OpenFile(source, token);
+				AssertQuarterCircle(drawing, centerX: 45, direction: 1);
+
+				var canvas = new CadCanvas();
+				canvas.Initialize();
+				canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+				var model = canvas.DataModel;
+				model.AddObjects(model.ActiveLayer, drawing);
+				model.UndoRedoBuffer.Clear();
+				model.UndoRedoBuffer.Dirty = false;
+				foreach (var shape in drawing)
+					model.AddObjectToSelectedList(shape);
+
+				int confirmations = 0;
+				canvas.PresentCommandDialog = (_, _, _, _) =>
+				{
+					confirmations++;
+					return Task.FromResult(CommonEnums.MessageBoxResult.No);
+				};
+				var command = new MirrorCadCommand(CommonEnums.eFlipType.YFlip);
+				var start = new UnitPoint(150, 0);
+				canvas.SetCommand(command);
+				command.Execute();
+				command.Execute(start, CommandEnums.CommandSenderType.MouseDown);
+				if (previewDifferentAxis)
+				{
+					command.Execute(new UnitPoint(160, 0), CommandEnums.CommandSenderType.MouseMove);
+					command.Execute(new UnitPoint(170, 0), CommandEnums.CommandSenderType.MouseMove);
+				}
+				else
+				{
+					command.Execute(start, CommandEnums.CommandSenderType.MouseDown);
+					Assert.Equal(0, confirmations);
+					Assert.False(model.CanUndo());
+				}
+				command.Execute(new UnitPoint(150, 220), CommandEnums.CommandSenderType.MouseDown);
+				Assert.Equal(1, confirmations);
+				Assert.Empty(model.TemporaryLayer.Objects);
+				AssertQuarterCircle(model.ActiveDrawingObjects, centerX: 255, direction: -1);
+				Assert.True(model.DoUndo(canvas));
+				AssertQuarterCircle(model.ActiveDrawingObjects, centerX: 45, direction: 1);
+				Assert.True(model.DoRedo(canvas));
+
+				string saved = Path.Combine(directory.FullName, "mirrored.dxf");
+				model.Save(saved);
+				Assert.True(DxfDocument.CheckDxfFileVersion(saved, out _) >= DxfVersion.AutoCad2000);
+				using (var stream = File.OpenRead(saved))
+				{
+					var savedCarrier = Assert.Single(CadDrawing.Read(stream, token).Entities.OfType<netDxf.Entities.Insert>());
+					var savedInner = Assert.IsType<netDxf.Entities.Insert>(Assert.Single(savedCarrier.Explode()));
+					var savedCurve = Assert.IsType<netDxf.Entities.Spline>(Assert.Single(savedInner.Explode()));
+					Assert.Equal(Math.Sqrt(0.5), savedCurve.Weights[1], precision: 14);
+					Assert.Equal(2, savedCurve.Degree);
+					Assert.Equal(new double[] { 0, 0, 0, 1, 1, 1 }, savedCurve.Knots);
+					Assert.Collection(savedCurve.ControlPoints,
+						point => AssertControlPoint(point, 155, 40),
+						point => AssertControlPoint(point, 155, 140),
+						point => AssertControlPoint(point, 255, 140));
+				}
+
+				var reopened = StaticCanvas.OpenFile(saved, token);
+				AssertQuarterCircle(reopened, centerX: 255, direction: -1);
+				string savedCca = Path.Combine(directory.FullName, "mirrored.cca");
+				model.Save(savedCca);
+				var reopenedCca = StaticCanvas.OpenFile(savedCca, token);
+				AssertQuarterCircle(reopenedCca, centerX: 255, direction: -1);
+				var nativeSpline = Assert.Single(reopenedCca.ExpandInsertsForTransfer().OfType<SplineTool>());
+				Assert.Equal(Math.Sqrt(0.5), nativeSpline.SplineParam.NurbsWeights[1], precision: 14);
+				var segments = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(reopened.ExpandInsertsForTransfer());
+				var validation = PartTransferGeometry.Check(segments);
+				Assert.NotNull(validation);
+				var part = new CAMShapeTool(segments.CloneWithSameId());
+				Assert.True(validation.Matches([part], 0.1));
+				Assert.Equal(300, part.BoundingBox.Width, 5);
+				Assert.Equal(220, part.BoundingBox.Height, 5);
+				var marking = Assert.Single(part.CAMShapeParam.MarkingShapes);
+				Assert.All(marking.CloseShapeParam.DrawingObjects, segment =>
+				{
+					var line = Assert.IsType<LineTool>(segment);
+					var midpoint = (line.LineParam.StartPoint + line.LineParam.EndPoint) / 2;
+					Assert.InRange(PointHelper.Distance(midpoint, new UnitPoint(255, 40), true), 99.95, 100.00001);
+				});
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+
+		static void AssertControlPoint(Vector3 point, double x, double y)
+		{
+			Assert.Equal(x, point.X, 8);
+			Assert.Equal(y, point.Y, 8);
+			Assert.Equal(0, point.Z, 8);
+		}
+
+		static void AssertQuarterCircle(IEnumerable<IDrawObject> drawing, double centerX, int direction)
+		{
+			var carrier = Assert.Single(drawing.OfType<InsertTool>());
+			var inner = Assert.IsType<InsertTool>(Assert.Single(carrier.InsertParam.InsertObjects));
+			var spline = Assert.IsType<SplineTool>(Assert.Single(inner.InsertParam.InsertObjects));
+			var points = spline.GetPolylinePoints(isAllPoints: true);
+			Assert.Equal(centerX + direction * 100, points[0].XWhole, 5);
+			Assert.Equal(40, points[0].YWhole, 5);
+			Assert.Equal(centerX, points[^1].XWhole, 5);
+			Assert.Equal(140, points[^1].YWhole, 5);
+			Assert.All(points, point =>
+				Assert.InRange(PointHelper.Distance(point, new UnitPoint(centerX, 40), true), 99.99999, 100.00001));
+		}
+	}
+
+	[Theory]
+	[InlineData(false)]
+	[InlineData(true)]
+	public async Task ReportsAndRepairsSmallDxfGapsBesideReversedDuplicateEdges(bool duplicateOnOpenEdge)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(async () =>
+		{
+			var directory = Directory.CreateTempSubdirectory("steelscam-dxf-check-repair-");
+			try
+			{
+				string source = Path.Combine(directory.FullName, "unitless.dxf");
+				var document = new DxfDocument(DxfVersion.AutoCad2007);
+				document.DrawingVariables.InsUnits = DrawingUnits.Unitless;
+				var cut = new netDxf.Tables.Layer("Contour") { Color = AciColor.FromCadIndex(93) };
+				var marking = new netDxf.Tables.Layer("Label") { Color = AciColor.Red };
+				document.AddEntity(Line(cut, 0.08, 0, 200, 0));
+				document.AddEntity(Line(cut, 200, 0, 200, 100));
+				document.AddEntity(Line(cut, 200, 100, 0, 100));
+				document.AddEntity(Line(cut, 0, 100, 0, 0));
+				document.AddEntity(duplicateOnOpenEdge ? Line(cut, 200, 0, 0.08, 0) : Line(cut, 200, 100, 200, 0));
+				document.AddEntity(Line(marking, 30, 30, 60, 30));
+				Assert.True(document.Save(source));
+
+				var importer = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM) { CancellationToken_0 = token };
+				int prompts = 0;
+				var drawing = importer.Open(source, reportInvalidFormat: true, (bounds, target) =>
+				{
+					prompts++;
+					Assert.Equal(DrawingUnits.Millimeters, target);
+					Assert.Equal(200 / 25.4, bounds.Width, 5);
+					return DrawingUnits.Inches;
+				});
+				Assert.Equal(1, prompts);
+				var mark = Assert.Single(drawing, shape => shape.OperationMode.Mode == CommonEnums.eOperationMode.Marking);
+				var canvas = new CadCanvas();
+				canvas.Initialize();
+				canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+				var model = canvas.DataModel;
+				model.AddObjects(model.ActiveLayer, drawing);
+				model.UndoRedoBuffer.Clear();
+				model.UndoRedoBuffer.Dirty = false;
+
+				await Inspect();
+				var duplicate = Assert.Single(model.BackgroundLayer.Objects.OfType<OverlapErrorTool>());
+				Assert.True(duplicate.OverlapErrorParameter.IsFullOverlap);
+				Assert.True(duplicate.HasCoincidentEdges);
+				Assert.Equal(2, duplicate.InspectedSources.Count);
+				var endpoints = model.BackgroundLayer.Objects.OfType<ConnectionErrorTool>()
+					.OrderBy(marker => marker.ConnectionErrorParameter.TargetPoint.XWhole).ToArray();
+				Assert.Equal(2, endpoints.Length);
+				Assert.Equal(0, endpoints[0].ConnectionErrorParameter.TargetPoint.XWhole, 8);
+				Assert.Equal(0.08, endpoints[1].ConnectionErrorParameter.TargetPoint.XWhole, 8);
+				Assert.All(endpoints, marker => Assert.Equal(0.08, marker.ConnectionErrorParameter.GapDistance!.Value, 8));
+				Assert.Null(PartTransferGeometry.Check(drawing.ExpandInsertsForTransfer()));
+				Assert.DoesNotContain(model.BackgroundLayer.Objects.OfType<ContourErrorTool>(), marker => marker.InspectedSources.Contains(mark));
+				Assert.Equal(drawing, model.ActiveDrawingObjects);
+				Assert.False(model.CanUndo());
+
+				foreach (var shape in drawing)
+					model.AddObjectToSelectedList(shape);
+				await Repair(approve: false);
+				Assert.Equal(drawing, model.ActiveDrawingObjects);
+				Assert.Equal(drawing, model.SelectedObjects);
+				Assert.False(model.CanUndo());
+
+				await Repair(approve: true);
+				Assert.Equal(5, model.ActiveDrawingObjects.Count);
+				Assert.Contains(mark, model.ActiveDrawingObjects);
+				await Inspect();
+				Assert.Empty(model.BackgroundLayer.Objects.OfType<ContourErrorTool>());
+				Assert.True(model.DoUndo(canvas));
+				Assert.True(new HashSet<IDrawObject>(drawing).SetEquals(model.ActiveDrawingObjects));
+				Assert.False(model.CanUndo());
+				Assert.True(model.DoRedo(canvas));
+				foreach (string extension in new[] { "dxf", "cca" })
+				{
+					string output = Path.Combine(directory.FullName, "repaired." + extension);
+					model.Save(output);
+					var reopened = StaticCanvas.OpenFile(output, token);
+					var geometry = reopened.ExpandInsertsForTransfer();
+					var validation = PartTransferGeometry.Check(geometry);
+					var part = new CAMShapeTool(geometry);
+					Assert.NotNull(validation);
+					Assert.True(validation.Matches([part], 0.1));
+					Assert.Equal(200, part.BoundingBox.Width, 5);
+					Assert.Equal(100, part.BoundingBox.Height, 5);
+					Assert.Single(part.CAMShapeParam.MarkingShapes);
+				}
+
+				async Task Inspect()
+				{
+					var check = new DetectErrorCommand(0.1, canvas.DirectXCanvas.ProgressOverlay)
+					{
+						CurrentCanvas = canvas,
+						ErrorDisplayTaskContext = new NestingTaskContext(TaskScheduler.Default),
+						PresentResult = (_, _, _) => { }
+					};
+					canvas.SetCommand(check);
+					check.Execute();
+					await check.ErrorDisplayTaskContext.NestingTask.WaitAsync(TimeSpan.FromSeconds(10), token);
+				}
+
+				async Task Repair(bool approve)
+				{
+					int proposals = 0;
+					var repair = new FixErrorCommand(0.1, canvas.DirectXCanvas.ProgressOverlay)
+					{
+						CurrentCanvas = canvas,
+						ErrorDisplayTaskContext = new NestingTaskContext(TaskScheduler.Default),
+						PresentResult = (_, _, _) => { },
+						ConfirmRepair = _ =>
+						{
+							proposals++;
+							Assert.Equal(drawing, model.ActiveDrawingObjects);
+							return Task.FromResult(approve);
+						}
+					};
+					canvas.SetCommand(repair);
+					repair.Execute();
+					await repair.ErrorDisplayTaskContext.NestingTask.WaitAsync(TimeSpan.FromSeconds(10), token);
+					Assert.Equal(1, proposals);
+				}
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+
+		static DxfLine Line(netDxf.Tables.Layer layer, double x1, double y1, double x2, double y2) =>
+			new(new Vector2(x1 / 25.4, y1 / 25.4), new Vector2(x2 / 25.4, y2 / 25.4)) { Layer = layer };
+	}
+
+	[Theory]
+	[InlineData(0.09, true, true, false, false)]
+	[InlineData(0.10, true, true, false, false)]
+	[InlineData(0.11, true, false, false, false)]
+	[InlineData(0.09, false, true, false, false)]
+	[InlineData(0, true, true, true, false)]
+	[InlineData(0.09, true, true, false, true)]
+	[InlineData(0.09, true, false, false, false, true)]
+	public async Task ContourRepairOnlyEditsAfterConfirmationAndUndoesAsOneStep(
+		double gapMm, bool approve, bool expectsProposal, bool duplicateEdge, bool collinearGap, bool ambiguousGap = false)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(async () =>
+		{
+			var canvas = new CadCanvas();
+			canvas.Initialize();
+			var control = new CadCanvasControl { CurrentCanvas = canvas };
+			canvas.DirectXCanvas = control;
+			var model = canvas.DataModel;
+			var layer = model.ActiveLayer;
+			LineTool MakeLine(double x1, double y1, double x2, double y2) =>
+				LineTool.GetLine(new LineParameter(new UnitPoint(x1, y1), new UnitPoint(x2, y2)));
+
+			var bottom = MakeLine(collinearGap ? 40 + gapMm : gapMm, 0, 200, 0);
+			List<IDrawObject> contour = [bottom, MakeLine(200, 0, 200, 100), MakeLine(200, 100, 0, 100), MakeLine(0, 100, 0, 0)];
+			if (collinearGap)
+				contour.Add(MakeLine(0, 0, 40, 0));
+			if (duplicateEdge)
+				contour.Add(MakeLine(200, 0, 0, 0));
+			if (ambiguousGap)
+				contour.Add(MakeLine(0.04, -0.03, -10, -10));
+			var mark = MakeLine(32, 32, 54, 32);
+			mark.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+			var reference = MakeLine(200, 100, 200, 0);
+			reference.AssignProductionRole(ProductionRole.Auxiliary);
+			model.AddObjects(layer, [.. contour, mark, reference]);
+			foreach (var shape in model.ActiveDrawingObjects)
+				model.AddObjectToSelectedList(shape);
+			var original = model.ActiveDrawingObjects.ToArray();
+			var originalSelection = model.SelectedObjects.ToArray();
+			model.UndoRedoBuffer.Clear();
+			model.UndoRedoBuffer.Dirty = false;
+
+			int proposals = 0;
+			var command = new FixErrorCommand(0.1, control.ProgressOverlay)
+			{
+				CurrentCanvas = canvas,
+				ErrorDisplayTaskContext = new NestingTaskContext(TaskScheduler.Default),
+				PresentResult = (_, _, _) => { },
+				ConfirmRepair = _ =>
+				{
+					proposals++;
+					Assert.Equal(original, model.ActiveDrawingObjects);
+					Assert.Equal(originalSelection, model.SelectedObjects);
+					Assert.False(model.CanUndo());
+					return Task.FromResult(approve);
+				}
+			};
+
+			canvas.SetCommand(command);
+			command.Execute();
+			await command.ErrorDisplayTaskContext.NestingTask.WaitAsync(TimeSpan.FromSeconds(10), token);
+
+			Assert.Equal(expectsProposal ? 1 : 0, proposals);
+			Assert.Empty(model.TemporaryLayer.Objects);
+			Assert.Contains(mark, model.ActiveDrawingObjects);
+			Assert.Contains(reference, model.ActiveDrawingObjects);
+			if (expectsProposal && approve)
+			{
+				Assert.Equal(collinearGap ? 7 : 6, model.ActiveDrawingObjects.Count);
+				Assert.Equal(600, model.ActiveDrawingObjects.Where(shape => shape != mark && shape != reference).Sum(Utils.CalculatePerimeter), 8);
+				if (duplicateEdge)
+				{
+					var directory = Directory.CreateTempSubdirectory("steelscam-repaired-contour-");
+					try
+					{
+						foreach (string extension in new[] { "DXF", "CCA" })
+						{
+							string path = Path.Combine(directory.FullName, "repaired." + extension);
+							model.Save(path);
+							var reopened = StaticCanvas.OpenFile(path, token);
+							Assert.NotNull(reopened);
+							Assert.Equal(6, reopened.Count);
+							Assert.Single(reopened, shape => shape.OperationMode.Mode == CommonEnums.eOperationMode.Marking);
+							var part = StaticCanvas.GetCamShapeFromFile(path);
+							Assert.NotNull(part.CAMShapeParam.ClosedShapeOuterLayer);
+							Assert.Equal(600, part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Sum(Utils.CalculatePerimeter), 8);
+						}
+					}
+					finally
+					{
+						directory.Delete(recursive: true);
+					}
+				}
+
+				Assert.True(model.DoUndo(canvas));
+				Assert.All(original, shape => Assert.Contains(shape, model.ActiveDrawingObjects));
+				Assert.False(model.CanUndo());
+			}
+			else
+			{
+				Assert.Equal(original, model.ActiveDrawingObjects);
+				Assert.Equal(originalSelection, model.SelectedObjects);
+				Assert.False(model.UndoRedoBuffer.Dirty);
+				Assert.False(model.CanUndo());
+			}
+			return true;
+		}, token);
+	}
+
 	[Fact]
 	public async Task CamEssiImportWithoutCuttingGeometryKeepsTheCurrentSheet()
 	{
@@ -737,20 +2346,20 @@ public sealed class DialogInteractionTests
 	public async Task PreparingADrawingImportWaitsForPlacementOnTheCanvas()
 	{
 		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
-		await session.Dispatch(() =>
+		await session.Dispatch(async () =>
 		{
 			var canvas = new CadCanvas();
 			canvas.Initialize();
 			string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "legacy-r12.DXF");
 			var command = new OpenFileCommand { CurrentCanvas = canvas };
 
-			Assert.False(command.PrepareCadImport(null));
+			Assert.False(await command.PrepareCadImportAsync(null));
 			Assert.False(command.CaptureSnapPoint);
-			Assert.True(command.PrepareCadImport(path));
+			Assert.True(await command.PrepareCadImportAsync(path));
 			Assert.Equal(CommandEnums.CommandStatus.ImportDXFMove, command.CurrentOperationStatus);
 			Assert.True(command.CaptureSnapPoint);
 			Assert.Empty(canvas.DataModel.DrawingObjects);
-			return Task.FromResult(true);
+			return true;
 		}, CancellationToken.None);
 	}
 

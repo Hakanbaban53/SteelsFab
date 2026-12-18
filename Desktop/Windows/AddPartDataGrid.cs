@@ -125,6 +125,8 @@ public class AddPartDataGrid : INotifyPropertyChanged
 		}
 	}
 
+	internal string SourceFilePath { get; init; }
+
 	public string DrawingFillColor
 	{
 		get

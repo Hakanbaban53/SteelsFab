@@ -73,26 +73,6 @@ public partial class EllipseTool : IDrawObject
 		}
 	}
 
-	private double method_0(UnitPoint unitPoint_0)
-	{
-		UnitPoint centerPoint = EllipseParam.CenterPoint;
-		double yRadius = EllipseParam.YRadius;
-		double d = (unitPoint_0.YWhole - centerPoint.YWhole) / yRadius;
-		double num = Math.Asin(d) * (180.0 / Math.PI);
-		num = (360.0 + num) % 360.0;
-		double num2 = 180.0 - num;
-		num2 = (360.0 + num2) % 360.0;
-		UnitPoint unitPoint_1 = CircleHelper.PointOnCircle(centerPoint, yRadius, num * (Math.PI / 180.0));
-		UnitPoint unitPoint_2 = CircleHelper.PointOnCircle(centerPoint, yRadius, num2 * (Math.PI / 180.0));
-		double num3 = PointHelper.Distance(unitPoint_0, unitPoint_1);
-		double num4 = PointHelper.Distance(unitPoint_0, unitPoint_2);
-		if (num3 < num4)
-		{
-			return num * (Math.PI / 180.0);
-		}
-		return num2 * (Math.PI / 180.0);
-	}
-
 	public override string GetInfoAsString()
 	{
 		EllipseParam.AnglePoint(Angle, EllipseParam.XRadius);
@@ -214,27 +194,37 @@ public partial class EllipseTool : IDrawObject
 		ShapeParam.Points = array;
 	}
 
+	public override void RotateShape(double degree, UnitPoint referencePoint)
+	{
+		EllipseParam.CenterPoint = PointHelper.GetRotatedPoint(EllipseParam.CenterPoint, referencePoint, degree);
+		EllipseParam.Angle = MathHelper.NormalizeAngle(EllipseParam.Angle + degree);
+	}
+
 	public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
 	{
-		double num = 0.0;
-		double num3 = 360.0;
-		int num4 = isAllPoints ? 1 : 5;
-		int num5 = num4;
-		if (!EllipseParam.IsFullEllipse)
+		var parameter = EllipseParam;
+		bool closed = parameter.IsFullEllipse;
+		double start = closed ? 0 : ParametricAngle(parameter.StartAngleR);
+		double end = closed ? Math.Tau : ParametricAngle(parameter.EndAngleR);
+		double sweep = end >= start ? end - start : end - start + Math.Tau;
+		double step = (isAllPoints ? 1 : 5) * (Math.PI / 180);
+		int segments = Math.Max(1, (int)Math.Ceiling(sweep / step));
+		var points = new UnitPoint[segments + 1];
+		var (rotationSin, rotationCos) = Math.SinCos(ConversionHelper.DegressToRadians(parameter.Angle));
+		for (int i = 0; i <= segments; i++)
 		{
-			num = EllipseParam.StartAngleR * (180.0 / Math.PI);
-			double num2 = EllipseParam.SweepAngleR * (180.0 / Math.PI);
-			num3 = num + num2;
-			num5 = Convert.ToInt32(num + ((double)num4 - num % (double)num4));
+			var (sin, cos) = Math.SinCos(start + sweep * i / segments);
+			double x = parameter.XRadius * cos;
+			double y = parameter.YRadius * sin;
+			points[i] = new UnitPoint(parameter.CenterPoint.XWhole + x * rotationCos - y * rotationSin,
+				parameter.CenterPoint.YWhole + x * rotationSin + y * rotationCos);
 		}
-		List<UnitPoint> list = new List<UnitPoint>();
-		list.Add(EllipseHelper.GetPointOnEllipse(this, num));
-		for (double num6 = num5; num6 < num3; num6 += (double)num4)
-		{
-			list.Add(EllipseHelper.GetPointOnEllipse(this, num6));
-		}
-		list.Add(EllipseHelper.GetPointOnEllipse(this, num3));
-		return list.ToArray();
+		if (closed)
+			points[^1] = points[0];
+		return points;
+
+		double ParametricAngle(double polarAngle) =>
+			Math.Atan2(parameter.XRadius * Math.Sin(polarAngle), parameter.YRadius * Math.Cos(polarAngle));
 	}
 
 	public override UnitPoint[] GetPolyLinePointsForDirection()
@@ -345,40 +335,36 @@ public partial class EllipseTool : IDrawObject
 
 	public override Entity GetDXFEntity()
 	{
-		UnitPoint unitPoint = HitUtil.LineEndpointFloating(new UnitPoint(0.0, 0.0), ConversionHelper.DegressToRadians(EllipseParam.Angle), EllipseParam.XRadius, bool_0: false);
-		double xWhole = unitPoint.XWhole;
-		double yWhole = unitPoint.YWhole;
-		double double_ = 0.0;
-		double double_2 = Math.PI * 2.0;
-		if (!EllipseParam.IsFullEllipse)
-		{
-			double_ = method_0(EllipseParam.StartPoint);
-			double_2 = method_0(EllipseParam.EndPoint);
-		}
-		return new DXFLibrary.Ellipse(EllipseParam.CenterPoint.XWhole, EllipseParam.CenterPoint.YWhole, xWhole, yWhole, EllipseParam.YRadius / EllipseParam.XRadius, double_, double_2, "0", OperationMode.ToColorCode());
+		var (major, minor, angle, shift) = DxfAxes();
+		var (sin, cos) = Math.SinCos(ConversionHelper.DegressToRadians(angle));
+		double start = EllipseParam.IsFullEllipse ? 0 : ToCurveParameter(EllipseParam.StartAngleR - shift);
+		double end = EllipseParam.IsFullEllipse ? Math.Tau : ToCurveParameter(EllipseParam.EndAngleR - shift);
+		return new DXFLibrary.Ellipse(EllipseParam.CenterPoint.XWhole, EllipseParam.CenterPoint.YWhole,
+			major * cos, major * sin, minor / major, start, end, "0", OperationMode.ToColorCode());
+
+		double ToCurveParameter(double angleR) => Math.Atan2(major * Math.Sin(angleR), minor * Math.Cos(angleR));
 	}
 
 	public override EntityObject GetNetDXFEntity()
 	{
-		bool flag;
-		double num = (flag = EllipseParam.XRadius < EllipseParam.YRadius) ? EllipseParam.YRadius : EllipseParam.XRadius;
-		double num2 = flag ? EllipseParam.XRadius : EllipseParam.YRadius;
-		double num3 = EllipseParam.Angle;
-		if (flag)
+		var (major, minor, angle, shift) = DxfAxes();
+		var ellipse = new netDxf.Entities.Ellipse(DxfGeometry.ToVector(EllipseParam.CenterPoint), 2 * major, 2 * minor)
 		{
-			num3 += 90.0;
-		}
-		netDxf.Entities.Ellipse ellipse = new netDxf.Entities.Ellipse(new Vector2(EllipseParam.CenterPoint.XWhole, EllipseParam.CenterPoint.YWhole), num * 2.0, num2 * 2.0);
-		ellipse.Color = new AciColor(OperationMode.ToColorCode());
-		netDxf.Entities.Ellipse ellipse2 = ellipse;
+			Color = new AciColor(OperationMode.ToColorCode()),
+			Rotation = angle
+		};
 		if (!EllipseParam.IsFullEllipse)
 		{
-			ellipse2.StartAngle = LineHelper.LineAngle(EllipseParam.CenterPoint, EllipseParam.StartPoint);
-			ellipse2.EndAngle = LineHelper.LineAngle(EllipseParam.CenterPoint, EllipseParam.EndPoint);
+			ellipse.StartAngle = (EllipseParam.StartAngleR - shift) * (180 / Math.PI);
+			ellipse.EndAngle = (EllipseParam.EndAngleR - shift) * (180 / Math.PI);
 		}
-		ellipse2.Rotation = num3;
-		return ellipse2;
+		return ellipse;
 	}
+
+	private (double Major, double Minor, double Angle, double Shift) DxfAxes() =>
+		EllipseParam.XRadius >= EllipseParam.YRadius
+			? (EllipseParam.XRadius, EllipseParam.YRadius, EllipseParam.Angle, 0)
+			: (EllipseParam.YRadius, EllipseParam.XRadius, EllipseParam.Angle + 90, Math.PI / 2);
 
 	protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
 	{

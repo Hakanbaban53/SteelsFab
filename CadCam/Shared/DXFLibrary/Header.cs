@@ -1,5 +1,8 @@
 using System;
+using System.Globalization;
+using System.IO;
 using SteelsCAM.CadCam;
+using SteelsCAM.Localization;
 
 namespace DXFLibrary;
 
@@ -132,12 +135,12 @@ public class Header : Section
 				}
 				else if (reader_0.CurrentLineString == "$INSUNITS")
 				{
-					string string_ = "$INSUNITS";
 					reader_0.IncreaseCurrentLineNumberBy1();
-					int int_ = Convert.ToInt32(reader_0.FileLineNumber);
+					if (reader_0.CurrentLineString != "70" ||
+						!short.TryParse(reader_0.NextLineString, NumberStyles.Integer, CultureInfo.InvariantCulture, out short units))
+						throw new InvalidDataException(LocalizedText.Get("DxfImport.InvalidUnits"));
 					reader_0.IncreaseCurrentLineNumberBy1();
-					object object_ = (!(reader_0.CurrentLineString == "70")) ? "0" : reader_0.NextLineString;
-					variable = new Variable(string_, int_, object_);
+					variable = new Variable("$INSUNITS", 70, units);
 				}
 				else if (!(reader_0.CurrentLineString == "$EXTMAX") && !(reader_0.CurrentLineString == "$EXTMIN"))
 				{

@@ -4,6 +4,8 @@ public class OverlapErrorTool : ContourErrorTool
 {
 	public OverlapErrorParameter OverlapErrorParameter => (OverlapErrorParameter)ShapeParam;
 
+	internal bool HasCoincidentEdges { get; set; }
+
 	private OverlapErrorTool(OverlapErrorParameter overlapErrorParameter_0)
 		: base(ErrorToolType.Overlapping, overlapErrorParameter_0)
 	{

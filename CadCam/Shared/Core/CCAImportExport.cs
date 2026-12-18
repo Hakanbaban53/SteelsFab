@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Threading;
+using SteelsCAM.Data.Storage;
 
 namespace SteelsCAM.CadCam;
 
@@ -27,7 +28,16 @@ public class CCAImportExport : Interface0
 
 	public bool Save(List<IDrawObject> lstObjects, string FileName)
 	{
-		return SerializationHelper.ProtoSerialize(lstObjects, FileName);
+		try
+		{
+			AtomicUserFile.Replace(FileName, output => ProtobufDrawingFile.Write(output, lstObjects));
+			return true;
+		}
+		catch (Exception error)
+		{
+			ExceptionHelper.LogError(error);
+			return false;
+		}
 	}
 
 	public List<IDrawObject> Open(string FileName)

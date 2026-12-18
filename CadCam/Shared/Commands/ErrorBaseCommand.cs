@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
+using NetTopologySuite.Index.Strtree;
+using NtsEnvelope = NetTopologySuite.Geometries.Envelope;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -497,10 +499,10 @@ public class ErrorBaseCommand : BaseCommand
 	{
 	}
 
-	protected DetectErrorResult GetErrorTools(double double_2, List<IDrawObject> list_0)
+	protected DetectErrorResult GetErrorTools(double double_2, List<IDrawObject> list_0, double? connectionTolerance = null)
 	{
 		DetectErrorResult detectErrorResult = new DetectErrorResult();
-		double toleranceValue = Configuration.GetConfiguration().ToleranceValue;
+		double toleranceValue = connectionTolerance ?? _Tolerance;
 		double double_3 = toleranceValue;
 		double double_4 = toleranceValue;
 		double double_5 = double_2 * CommonConstants.MMScan;
@@ -571,19 +573,76 @@ public class ErrorBaseCommand : BaseCommand
 		return detectErrorResult;
 	}
 
-	protected void DeleteSelectedObjects()
+	protected HashSet<IDrawObject> RetainDistinctEdges(List<IDrawObject> geometry,
+		IEnumerable<OverlapErrorTool> markers, double precision)
 	{
-		List<IDrawObject> list = CurrentCanvas.DataModel.SelectedObjects.ToList();
-		List<IDrawObject> list2 = new List<IDrawObject>();
-		CurrentCanvas.DataModel.RemoveSelectedObjects();
-		foreach (IDrawObject item in list)
+		var retained = new HashSet<IDrawObject>(geometry);
+		foreach (var marker in markers)
 		{
-			if (method_2(item))
+			ErrorDisplayTaskContext.CancellationToken.ThrowIfCancellationRequested();
+			var overlap = marker.OverlapErrorParameter;
+			if (overlap.IsFullOverlap && retained.Contains(overlap.DrawingObject)
+				&& AreCoincident(overlap.DrawingObject, overlap.OverlappingDrawingObject, precision))
 			{
-				list2.Add(item);
+				marker.HasCoincidentEdges = true;
+				retained.Remove(overlap.OverlappingDrawingObject);
 			}
 		}
-		CurrentCanvas.DataModel.DeleteObjects(CurrentCanvas.DataModel.ActiveLayer, list2);
+		return retained;
+	}
+
+	protected IEnumerable<(ConnectionErrorTool First, ConnectionErrorTool Second)> PairOpenEndpoints(
+		IReadOnlyList<ConnectionErrorTool> markers)
+	{
+		if (markers.Count < 2)
+			yield break;
+		var token = ErrorDisplayTaskContext.CancellationToken;
+		var endpoints = markers.Select(marker => marker.ConnectionErrorParameter).ToArray();
+		var index = new STRtree<int>();
+		for (int i = 0; i < endpoints.Length; i++)
+		{
+			var point = endpoints[i].TargetPoint;
+			index.Insert(new NtsEnvelope(point.XWhole, point.XWhole, point.YWhole, point.YWhole), i);
+		}
+		index.Build();
+		var neighbors = new int[endpoints.Length];
+		Array.Fill(neighbors, -1);
+		for (int i = 0; i < endpoints.Length; i++)
+		{
+			token.ThrowIfCancellationRequested();
+			var endpoint = endpoints[i];
+			var point = endpoint.TargetPoint;
+			var bounds = new NtsEnvelope(point.XWhole - _Tolerance, point.XWhole + _Tolerance,
+				point.YWhole - _Tolerance, point.YWhole + _Tolerance);
+			var matches = index.Query(bounds).Where(j => endpoint.DrawingObject != endpoints[j].DrawingObject
+				&& point.IsConnected(endpoints[j].TargetPoint, _Tolerance)).Take(2).ToArray();
+			if (matches.Length == 1)
+				neighbors[i] = matches[0];
+		}
+
+		for (int i = 0; i < endpoints.Length; i++)
+		{
+			token.ThrowIfCancellationRequested();
+			int neighbor = neighbors[i];
+			if (neighbor > i && neighbors[neighbor] == i)
+				yield return (markers[i], markers[neighbor]);
+		}
+	}
+
+	private static bool AreCoincident(IDrawObject first, IDrawObject second, double precision)
+	{
+		if (first.ObjectType != second.ObjectType)
+			return false;
+		if (first is CircleTool circle && second is CircleTool otherCircle)
+			return circle.CircleParam.CenterPoint.IsConnected(otherCircle.CircleParam.CenterPoint, precision)
+				&& Math.Abs(circle.CircleParam.Radius - otherCircle.CircleParam.Radius) <= precision;
+		if (first is not (LineTool or CurveTool))
+			return false;
+		var firstPoints = first.GetPolylinePoints(isAllPoints: true);
+		var secondPoints = second.GetPolylinePoints(isAllPoints: true);
+		return firstPoints.Length == secondPoints.Length &&
+			(firstPoints.Zip(secondPoints).All(pair => pair.First.IsConnected(pair.Second, precision)) ||
+			 firstPoints.Zip(secondPoints.Reverse()).All(pair => pair.First.IsConnected(pair.Second, precision)));
 	}
 
 	protected List<IDrawObject> GetValidDrawingObjectsToErrorCheck(IEnumerable<IDrawObject> ienumerable_0)
@@ -650,6 +709,8 @@ public class ErrorBaseCommand : BaseCommand
 				continue;
 			}
 			UnitPoint[] polylinePoints2 = idrawObject_0.GetPolylinePoints(isAllPoints: true);
+			if (polylinePoints2.Length == 0)
+				continue;
 			if (polylinePoints2[0] == polylinePoints2[polylinePoints2.Length - 1])
 			{
 				List<UnitPoint> list3 = polylinePoints2.Take(polylinePoints2.Length - 1).Distinct().ToList();
@@ -703,13 +764,6 @@ public class ErrorBaseCommand : BaseCommand
 		return list;
 	}
 
-	protected void AddErrorToolToCanvas(ContourErrorTool errorToolV7_0)
-	{
-		errorToolV7_0.IsSelected = false;
-		CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.BackgroundLayer, errorToolV7_0);
-		CurrentCanvas.DataModel.RemoveFromSelectedObjectList(errorToolV7_0);
-	}
-
 	protected void AddErrorToolsToCanvas(List<IDrawObject> list_0)
 	{
 		foreach (IDrawObject item in list_0)
@@ -720,11 +774,6 @@ public class ErrorBaseCommand : BaseCommand
 		CurrentCanvas.DataModel.RemoveFromSelectedObjectList(list_0);
 	}
 
-	protected void DeleteErrorToolFromCanvas(ContourErrorTool errorToolV7_0)
-	{
-		CurrentCanvas.DataModel.DeleteObject(CurrentCanvas.DataModel.BackgroundLayer, errorToolV7_0);
-	}
-
 	protected void DeleteErrorToolsFromCanvas(List<ContourErrorTool> list_0)
 	{
 		CurrentCanvas.DataModel.DeleteObjects(CurrentCanvas.DataModel.BackgroundLayer, list_0);
@@ -732,7 +781,7 @@ public class ErrorBaseCommand : BaseCommand
 
 	private bool method_2(IDrawObject idrawObject_0)
 	{
-		if (idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
+		if (!idrawObject_0.IsProductionGeometry || idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
 		{
 			return false;
 		}

@@ -636,6 +636,14 @@ public class PartPanelHelper
 				item2.Data = empty;
 			}
 		}
+		RestoreNestedQuantities(wpfcamCanvas_0);
+	}
+
+	internal static void RestoreNestedQuantities(CamCanvas canvas)
+	{
+		// Stock files can store counts per sheet. The parts panel counts every physical copy.
+		foreach (var (part, count) in GetSinglePartInfosFromCamShapes(canvas.GetCurrentCamShapes(), canvas))
+			part.NestedParts = count * canvas.CurrentSheetReplicateCount;
 	}
 
 	public static List<IPartInfo> GetClonedParts(IEnumerable<IPartInfo> ienumerable_0)

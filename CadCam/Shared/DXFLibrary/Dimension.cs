@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using SteelsCAM.CadCam;
@@ -7,6 +8,14 @@ namespace DXFLibrary;
 
 public partial class Dimension : Entity
 {
+	internal UnitPoint DefinitionPoint { get; private set; }
+	internal UnitPoint FirstReferencePoint { get; private set; }
+	internal UnitPoint SecondReferencePoint { get; private set; }
+	internal bool CanScaleLinearDimension { get; private set; }
+	internal string UserText { get; private set; }
+	internal bool UsesAutomaticText => string.IsNullOrEmpty(UserText) || UserText.Trim() == "<>";
+	internal double LabelHorizontalAlignment { get; set; }
+
 	private double double_0 = 1.0;
 
 	[CompilerGenerated]
@@ -510,111 +519,81 @@ public partial class Dimension : Entity
 		return null;
 	}
 
-	public static Dimension DxfDimensionRead(Reader reader_0)
+	public static Dimension DxfDimensionRead(Reader reader)
 	{
-		System.Drawing.PointF pointF_ = System.Drawing.PointF.Empty;
-		System.Drawing.PointF pointF_2 = System.Drawing.PointF.Empty;
-		System.Drawing.PointF pointF_3 = System.Drawing.PointF.Empty;
-		System.Drawing.PointF pointF_4 = System.Drawing.PointF.Empty;
-		System.Drawing.PointF empty = System.Drawing.PointF.Empty;
-		System.Drawing.PointF empty2 = System.Drawing.PointF.Empty;
-		System.Drawing.PointF empty3 = System.Drawing.PointF.Empty;
-		string string_ = string.Empty;
-		string string_2 = string.Empty;
-		CommonEnums.DimensionType dimensionType_ = CommonEnums.DimensionType.Horizontal;
-		short short_ = 0;
-		while (true)
+		string blockName = string.Empty;
+		string text = string.Empty;
+		short color = 0;
+		short flags = 0;
+		double rotation = 0;
+		var coordinates = new double?[4, 3];
+		System.Drawing.PointF step1 = default, step2 = default, step3 = default;
+		while (!reader.IsStartElement())
 		{
-			if (!Expressions.NumericRegex.IsMatch(reader_0.CurrentLineString) || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader_0.CurrentLineString)))
+			reader.ThrowExceptionIfEOFBeforeExpected();
+			string value = reader.NextLineString;
+			if (int.TryParse(reader.CurrentLineString, NumberStyles.Integer, CultureInfo.InvariantCulture, out int group))
 			{
-				if (reader_0.IsExtendedData())
+				switch (group)
 				{
-					reader_0.IncreaseCurrentLineNumberBy2();
-					continue;
-				}
-				if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDSEC))
-				{
+				case 2:
+					blockName = value.Trim();
+					break;
+				case 1:
+					text = value;
+					break;
+				case 62:
+					short.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out color);
+					break;
+				case 70:
+					short.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out flags);
+					break;
+				case 50:
+					rotation = ReadCoordinate(value);
+					break;
+				case 999:
+					reader.GetPointsFromComment(value, out step1, out step2, out step3);
+					break;
+				case 10 or 11 or 13 or 14 or 20 or 21 or 23 or 24 or 30 or 31 or 33 or 34:
+					int point = (group % 10) switch { 0 => 0, 1 => 1, 3 => 2, _ => 3 };
+					coordinates[point, group / 10 - 1] = ReadCoordinate(value);
 					break;
 				}
-				reader_0.IncreaseCurrentLineNumberBy1();
-				continue;
 			}
-			switch (reader_0.CurrentLineString)
-			{
-			case "100":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_02f8;
-			case "2":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				string_ = reader_0.CurrentLineString;
-				goto IL_02f8;
-			case "5":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_02f8;
-			case "8":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_02f8;
-			case "62":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				short_ = Convert.ToInt16(reader_0.CurrentLineString);
-				goto IL_02f8;
-			case "70":
-			{
-				reader_0.IncreaseCurrentLineNumberBy1();
-				short short_2 = 0;
-				dimensionType_ = smethod_3(reader_0.CurrentLineString, ref short_2);
-				goto IL_02f8;
-			}
-			case "1":
-				if (!(reader_0.NextLineString == "0"))
-				{
-					reader_0.IncreaseCurrentLineNumberBy1();
-					string_2 = reader_0.CurrentLineString;
-				}
-				goto IL_02f8;
-			case "10":
-				pointF_3 = reader_0.GetDimensionLinePoint();
-				goto IL_02f8;
-			case "11":
-				pointF_4 = reader_0.GetDimensionTextMidPoint();
-				goto IL_02f8;
-			case "13":
-				pointF_ = reader_0.GetDimensionStartXY();
-				goto IL_02f8;
-			case "14":
-				pointF_2 = reader_0.GetDimensionEndXY();
-				goto IL_02f8;
-			case "50":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				if (Convert.ToInt32(reader_0.CurrentLineString.ConvertToDoubleSafe()) != 0)
-				{
-					dimensionType_ = CommonEnums.DimensionType.Vertical;
-				}
-				goto IL_02f8;
-			case "999":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				reader_0.GetPointsFromComment(reader_0.CurrentLineString, out empty, out empty2, out empty3);
-				goto IL_02f8;
-			case "30":
-			case "31":
-			case "33":
-			case "34":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_02f8;
-			default:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_02f8;
-			case "0":
-				{
-					return smethod_1(string_, pointF_, pointF_2, pointF_3, pointF_4, empty, empty2, empty3, dimensionType_, short_, string_2);
-				}
-				IL_02f8:
-				reader_0.ThrowExceptionIfEOFBeforeExpected();
-				reader_0.IncreaseCurrentLineNumberBy1();
-				break;
-			}
+			reader.IncreaseCurrentLineNumberBy2();
 		}
-		return null;
+
+		rotation = netDxf.MathHelper.NormalizeAngle(rotation);
+		int kind = flags & 7;
+		var type = kind switch
+		{
+			1 => CommonEnums.DimensionType.Align,
+			2 => CommonEnums.DimensionType.Angular,
+			3 => CommonEnums.DimensionType.Diameter,
+			4 => CommonEnums.DimensionType.Radius,
+			_ => rotation is 0 or 180 ? CommonEnums.DimensionType.Horizontal : CommonEnums.DimensionType.Vertical
+		};
+		var definition = PointAt(0);
+		var textMidpoint = PointAt(1);
+		var first = PointAt(2);
+		var second = PointAt(3);
+		var dimension = smethod_1(blockName, LegacyPoint(first), LegacyPoint(second), LegacyPoint(definition), LegacyPoint(textMidpoint),
+			step1, step2, step3, type, color, text);
+		dimension.DefinitionPoint = definition;
+		dimension.FirstReferencePoint = first;
+		dimension.SecondReferencePoint = second;
+		dimension.CanScaleLinearDimension = (kind == 1 || kind == 0 && rotation is 0 or 90 or 180 or 270) &&
+			IsPlanar(0) && IsPlanar(2) && IsPlanar(3);
+		dimension.UserText = text;
+		return dimension;
+
+		UnitPoint PointAt(int point) => new(coordinates[point, 0] ?? 0, coordinates[point, 1] ?? 0);
+		bool IsPlanar(int point) =>
+			double.IsFinite(coordinates[point, 0] ?? double.NaN) && double.IsFinite(coordinates[point, 1] ?? double.NaN) &&
+			(coordinates[point, 2] ?? 0) == 0;
+		static System.Drawing.PointF LegacyPoint(UnitPoint point) => new((float)point.XWhole, (float)point.YWhole);
+		static double ReadCoordinate(string value) =>
+			Reader.TryReadDouble(value, out double coordinate) && double.IsFinite(coordinate) ? coordinate : double.NaN;
 	}
 
 	private static Dimension smethod_0(string string_5, string string_6, System.Drawing.PointF pointF_10, System.Drawing.PointF pointF_11, System.Drawing.PointF pointF_12, System.Drawing.PointF pointF_13, CommonEnums.DimensionType dimensionType_1, short short_1, string string_7)

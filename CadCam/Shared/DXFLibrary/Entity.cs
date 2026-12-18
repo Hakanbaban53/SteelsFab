@@ -1,10 +1,16 @@
+using System.Globalization;
+using System.IO;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam;
+using SteelsCAM.Localization;
 
 namespace DXFLibrary;
 
 public abstract class Entity : Element
 {
+	internal EntityDisplayAttributes DisplayAttributes { get; private set; }
+	internal int SourceLine { get; private set; }
+
 	[CompilerGenerated]
 	private string string_2;
 
@@ -49,84 +55,71 @@ public abstract class Entity : Element
 	{
 	}
 
-	public static Entity ReadEntity(Reader reader_0)
+	public static Entity ReadEntity(Reader reader)
 	{
-		reader_0.IncreaseCurrentLineNumberBy1();
-		while (true)
+		var display = reader.CurrentEntityAttributes;
+		reader.IncreaseCurrentLineNumberBy1();
+		string type = reader.CurrentLineString;
+		int line = reader.FileLineNumber + 1;
+		if (reader.IsEndSection())
+			return null;
+		reader.ThrowExceptionIfEOFBeforeExpected();
+		reader.IncreaseCurrentLineNumberBy1();
+		Entity entity = type switch
 		{
-			if (!reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.LINE))
-			{
-				if (!reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ARC))
-				{
-					if (!reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.CIRCLE))
-					{
-						if (!reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.TEXT))
-						{
-							if (!reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.SOLID))
-							{
-								if (!reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.SPLINE))
-								{
-									if (!reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.POLYLINE))
-									{
-										if (!reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.LWPOLYLINE))
-										{
-											if (!reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ELLIPSE))
-											{
-												if (!reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.INSERT))
-												{
-													if (!reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.DIMENSION))
-													{
-														if (!reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.MTEXT))
-														{
-															if (!reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.POINT))
-															{
-																if (reader_0.IsEndSection())
-																{
-																	break;
-																}
-																reader_0.ThrowExceptionIfEOFBeforeExpected();
-																reader_0.IncreaseCurrentLineNumberBy1();
-																continue;
-															}
-															reader_0.IncreaseCurrentLineNumberBy1();
-															return Point.DxfPointRead(reader_0);
-														}
-														reader_0.IncreaseCurrentLineNumberBy1();
-														return MText.DxfTextRead(reader_0);
-													}
-													reader_0.IncreaseCurrentLineNumberBy1();
-													return Dimension.DxfDimensionRead(reader_0);
-												}
-												reader_0.IncreaseCurrentLineNumberBy1();
-												return Insert.DxfInsertRead(reader_0);
-											}
-											reader_0.IncreaseCurrentLineNumberBy1();
-											return Ellipse.DxfEllipseRead(reader_0);
-										}
-										reader_0.IncreaseCurrentLineNumberBy1();
-										return LWPolyLine.DxfLWPolyLineRead(reader_0);
-									}
-									reader_0.IncreaseCurrentLineNumberBy1();
-									return PolyLine.DxfPolyLineRead(reader_0);
-								}
-								reader_0.IncreaseCurrentLineNumberBy1();
-								return SpLine.DxfSpLineRead(reader_0);
-							}
-							reader_0.IncreaseCurrentLineNumberBy1();
-							return null;
-						}
-						reader_0.IncreaseCurrentLineNumberBy1();
-						return Text.DxfTextRead(reader_0);
-					}
-					reader_0.IncreaseCurrentLineNumberBy1();
-					return Circle.DxfCircleRead(reader_0);
-				}
-				reader_0.IncreaseCurrentLineNumberBy1();
-				return Arc.DxfArcRead(reader_0);
-			}
-			reader_0.IncreaseCurrentLineNumberBy1();
-			return Line.DxfLineRead(reader_0);
+			"LINE" => Line.DxfLineRead(reader),
+			"ARC" => Arc.DxfArcRead(reader),
+			"CIRCLE" => Circle.DxfCircleRead(reader),
+			"TEXT" => Text.DxfTextRead(reader),
+			"SPLINE" => SpLine.DxfSpLineRead(reader, line),
+			"POLYLINE" => PolyLine.DxfPolyLineRead(reader),
+			"LWPOLYLINE" => LWPolyLine.DxfLWPolyLineRead(reader),
+			"ELLIPSE" => Ellipse.DxfEllipseRead(reader),
+			"INSERT" => Insert.DxfInsertRead(reader),
+			"DIMENSION" => Dimension.DxfDimensionRead(reader),
+			"MTEXT" => MText.DxfTextRead(reader),
+			"POINT" => Point.DxfPointRead(reader),
+			"HATCH" => SolidHatch.Read(reader, line),
+			_ => ReadUnconvertedRecord(reader, type, line)
+		};
+		if (entity != null)
+		{
+			entity.DisplayAttributes = display;
+			entity.SourceLine = line;
 		}
-		return null;
+		return entity;
 	}
+
+	private static Entity ReadUnconvertedRecord(Reader reader, string type, int line)
+	{
+		while (!reader.IsStartElement())
+		{
+			reader.ThrowExceptionIfEOFBeforeExpected();
+			reader.IncreaseCurrentLineNumberBy2();
+		}
+		return type is "SEQEND" or "VIEWPORT" ? null : new UnsupportedEntity(type, line);
+	}
+}
+
+internal sealed class EntityDisplayAttributes
+{
+	internal const string ProductionRoleApplication = "STEELSCAM_ROLE";
+
+	internal string Layer { get; set; }
+	internal bool Invisible { get; set; }
+	internal bool LayerOff { get; set; }
+	internal short ColorIndex { get; set; } = DxfColor.ByLayer;
+	internal int? TrueColor { get; set; }
+	internal string Linetype { get; set; }
+	internal double LinetypeScale { get; set; } = 1;
+	internal bool PaperSpace { get; set; }
+	internal ProductionRole ProductionRole { get; set; }
+}
+
+internal sealed class UnsupportedEntity(string entityType, int line) : Entity
+{
+	internal string EntityType => entityType;
+
+	internal InvalidDataException ImportError() =>
+		new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.UnsupportedEntity"), entityType, line));
 }

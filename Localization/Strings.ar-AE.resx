@@ -254,7 +254,7 @@
     <value>.مسارات أداة شطبة ومتداخلة</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>CADCAM Files .CCA|*.CCA</value>
+    <value>رسومات CAD/CAM (*.CCA)|*.CCA</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>لا وجود آلة حاسبة.</value>
@@ -523,7 +523,7 @@
     <value>DXF الملفات .DXF|*.DXF</value>
   </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
-    <value>ملف استيراد DXF</value>
+    <value>استيراد DXF</value>
   </data>
   <data name="Messages.DarwRemnant" xml:space="preserve">
     <value>:رسم بقايا ا</value>
@@ -7425,6 +7425,9 @@ English to Arabic translation
   <data name="Workspace.DrawingSaveFailed" xml:space="preserve">
     <value>تعذّر حفظ الرسم.</value>
   </data>
+  <data name="Workspace.SplineConversionFailed" xml:space="preserve">
+    <value>تعذر تحويل المنحنى المركب ضمن سماحية {0:0.00} مم. تحقق من نقاط التحكم أو بسّط المنحنى قبل إضافة القطعة.</value>
+  </data>
   <data name="Workspace.InvalidTransfer" xml:space="preserve">
     <value>تحقق من المسارات المفتوحة أو غير المدعومة وأخطاء الإزاحة. صحح الشكل في CAD وحاول مجددًا.</value>
   </data>
@@ -7502,5 +7505,127 @@ English to Arabic translation
   </data>
   <data name="Program.Export" xml:space="preserve">
     <value>تصدير G-code…</value>
+  </data>
+  <data name="DxfImport.InvalidUnits" xml:space="preserve">
+    <value>يحتوي ملف DXF على قيمة غير صالحة للحقل ‎$INSUNITS‎. تحقق من وحدات الرسم في التطبيق المصدر ثم صدّره مجددًا.</value>
+  </data>
+  <data name="DxfImport.DimensionUnitChange" xml:space="preserve">
+    <value>يحتوي ملف DXF على أبعاد تتطلب تحويل الوحدات. صدّر الرسم بوحدة المشروع الحالية ثم افتحه مجددًا.</value>
+  </data>
+  <data name="DxfImport.MissingUnits" xml:space="preserve">
+    <value>لم تُحدَّد وحدة في ملف DXF. اختر وحدة إحداثيات الملف المصدر.
+‎mm → {0:G6} × {1:G6} {4}‎
+‎in → {2:G6} × {3:G6} {4}‎</value>
+  </data>
+  <data name="DxfImport.DrawingSize" xml:space="preserve">
+    <value>حجم الرسم ‎{0:G6} × {1:G6} {2}‎</value>
+  </data>
+  <data name="DxfImport.EntityDepth" xml:space="preserve">
+    <value>العنصر {0} عند سطر DXF رقم {1} خارج المستوى XY أو له سماكة. صدّر المحيط المطلوب في المستوى XY دون سماكة.</value>
+  </data>
+  <data name="DxfImport.InvalidCoordinate" xml:space="preserve">
+    <value>يحتوي العنصر ‎{0}‎ عند السطر ‎{1}‎ في DXF على إحداثي غير صالح (‎{2}‎). تحقق من العنصر في الرسم المصدر.</value>
+  </data>
+  <data name="DxfExport.SplineVersionNotice" xml:space="preserve">
+    <value>حُفظ الرسم بإصدار أحدث من DXF للحفاظ على منحنيات السبلين. يتطلب إصدار DXF R12 تقريب هذه المنحنيات.</value>
+  </data>
+  <data name="Drawing.NestingOpenFailed" xml:space="preserve">
+    <value>تعذّرت قراءة {0} كملف تعشيق.</value>
+  </data>
+  <data name="Drawing.SaveFailed" xml:space="preserve">
+    <value>تعذّر حفظ ‎{0}‎. تحقق من إمكانية الكتابة في الوجهة ومن وجود مساحة خالية.</value>
+  </data>
+  <data name="Wpf.mainwindow.PreviousContourIssue" xml:space="preserve">
+    <value>المشكلة السابقة</value>
+  </data>
+  <data name="Wpf.mainwindow.NextContourIssue" xml:space="preserve">
+    <value>المشكلة التالية</value>
+  </data>
+  <data name="ContourCheck.NoIssues" xml:space="preserve">
+    <value>شغّل كشف الأخطاء لتحديد مواضع المشكلات في الرسم.</value>
+  </data>
+  <data name="ContourCheck.Gap" xml:space="preserve">
+    <value>&#x2067;فجوة &#x2066;{0:G6} {1}&#x2069;&#x2069;</value>
+  </data>
+  <data name="ContourCheck.Duplicate" xml:space="preserve">
+    <value>حافة مكررة</value>
+  </data>
+  <data name="ContourCheck.OpenEndpoint" xml:space="preserve">
+    <value>طرف مفتوح</value>
+  </data>
+  <data name="ContourCheck.Intersection" xml:space="preserve">
+    <value>تقاطع</value>
+  </data>
+  <data name="ContourCheck.Overlap" xml:space="preserve">
+    <value>حواف متداخلة</value>
+  </data>
+  <data name="ContourCheck.Nesting" xml:space="preserve">
+    <value>تعارض في تداخل المحيطات</value>
+  </data>
+  <data name="ContourRepair.NoProposal" xml:space="preserve">
+    <value>حدد المحيط المتأثر. تعذّر التحقق من إصلاح مغلق ضمن السماحية. افحص نقاط النهاية أو التداخلات أو التقاطعات المميزة.</value>
+  </data>
+  <data name="ContourRepair.Preview" xml:space="preserve">
+    <value>العناصر المعدلة: {0}. العناصر المحذوفة: {1}. أقصى إزاحة لنقطة نهاية: {2:G6} {3}.
+طول المحيط: {4:G6} ← {5:G6} {3}.
+هل تريد تطبيق الإصلاح المعروض في الرسم؟</value>
+  </data>
+  <data name="Workspace.TransferSummary" xml:space="preserve">
+    <value>{0} أجزاء · {1} ثقوب · {2} مسارات تعليم · {3} مسارات مفتوحة
+{4} عناصر مستبعدة · {5} عناصر حُوّلت منحنياتها</value>
+  </data>
+  <data name="DxfImport.BlockDefinition" xml:space="preserve">
+    <value>تعريف الكتلة ‎{0}‎ مفقود أو ملتبس. صحّح المرجع في الرسم المصدر ثم صدّره مجددًا.</value>
+  </data>
+  <data name="DxfImport.BlockTransform" xml:space="preserve">
+    <value>تستخدم الكتلة ‎{0}‎ مصفوفة أو ارتفاعًا أو اتجاهًا أو مقياسًا يتعذر حفظه في هذا الاستيراد ثنائي الأبعاد. صدّر المحيطات منفردةً في مستوى XY.</value>
+  </data>
+  <data name="DxfImport.BlockExpansion" xml:space="preserve">
+    <value>تحتوي الكتلة ‎{0}‎ على مرجع دائري أو تتجاوز حد الاستيراد. بسّط الكتل المتداخلة ثم صدّر الرسم مجددًا.</value>
+  </data>
+  <data name="DxfImport.InvalidBinary" xml:space="preserve">
+    <value>بيانات DXF الثنائية غير صالحة عند البايت {0}.</value>
+  </data>
+  <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
+    <value>يتعذر استيراد عنصر DXF ‏{0} في السطر {1}. صدّر المحيطات المطلوبة كأشكال ثنائية الأبعاد مدعومة.</value>
+  </data>
+  <data name="Workspace.ProductionRole" xml:space="preserve">
+    <value>دور التصنيع</value>
+  </data>
+  <data name="Workspace.ProductionRoleSelection" xml:space="preserve">
+    <value>العناصر المحددة</value>
+  </data>
+  <data name="Workspace.ProductionRoleLayers" xml:space="preserve">
+    <value>طبقات DXF للتحديد</value>
+  </data>
+  <data name="Workspace.ProductionRoleCut" xml:space="preserve">
+    <value>قطع</value>
+  </data>
+  <data name="Workspace.ProductionRoleMark" xml:space="preserve">
+    <value>وسم</value>
+  </data>
+  <data name="Workspace.ProductionRoleAuxiliary" xml:space="preserve">
+    <value>مساعد</value>
+  </data>
+  <data name="Workspace.ProductionRoleExclude" xml:space="preserve">
+    <value>مستبعد</value>
+  </data>
+  <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
+    <value>هناك أدوار مقترحة لـ {0} مسارات قطع و{1} مسارات وسم و{2} مسارات مفتوحة. هل تريد المتابعة بهذه الأدوار؟</value>
+  </data>
+  <data name="DxfImport.InvalidSpline" xml:space="preserve">
+    <value>تعريف SPLINE في سطر DXF رقم {0} غير صالح أو غير مدعوم. تحقق من الدرجة والعقد ونقاط التحكم والأوزان والإغلاق.</value>
+  </data>
+  <data name="DxfImport.InvalidEllipse" xml:space="preserve">
+    <value>القطع الناقص في سطر DXF رقم {0} له محور أو نسبة أنصاف أقطار أو متجه عمودي غير صالح.</value>
+  </data>
+  <data name="DxfImport.PolylineDefinition" xml:space="preserve">
+    <value>تعريف الخط المتعدد {0} قرب سطر DXF رقم {1} غير صالح.</value>
+  </data>
+  <data name="DxfImport.PolylineWidth" xml:space="preserve">
+    <value>عرض العنصر {0} في سطر DXF رقم {1} محدد. صدّر حدوده كمحيطات منفصلة بلا عرض.</value>
+  </data>
+  <data name="DxfImport.UnsupportedLinetype" xml:space="preserve">
+    <value>نوع الخط {0} المستخدم قرب السطر {1} في ملف DXF مفقود أو غير صالح أو يحتوي على نمط غير مدعوم. تحقّق منه في الرسم المصدر أو استبدله بنوع خط بسيط.</value>
   </data>
 </root>

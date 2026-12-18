@@ -145,7 +145,7 @@ public partial class EllipseParameter : IShapeParameter
 		}
 	}
 
-	public bool IsFullEllipse => mStartAngleR.EqualsInPrecision4(mEndAngleR % (Math.PI * 2.0));
+	public bool IsFullEllipse => Math.Abs(Math.IEEERemainder(mEndAngleR - mStartAngleR, Math.Tau)) <= 1e-12;
 
 	[Browsable(false)]
 	public override UnitPoint[] Points

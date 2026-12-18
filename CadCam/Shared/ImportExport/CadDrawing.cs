@@ -219,10 +219,15 @@ public sealed class CadDrawing
 				DXFLibrary.Circle circle => (DxfGeometry.CreateCircle(DxfGeometry.ReadCenter(circle.X, circle.Y,
 					circle.ExtrusionX, circle.ExtrusionY, circle.ExtrusionZ), circle.Radius), circle.Color),
 				DXFLibrary.Arc arc => (ReadArc(arc), arc.Color),
+				DXFLibrary.Point point => (new Point(new Vector2(point.X, point.Y))
+				{
+					Normal = new Vector3(point.ExtrusionX, point.ExtrusionY, point.ExtrusionZ)
+				}, point.Color),
 				DXFLibrary.PolyLine polyline => (ReadPolyline(polyline.Vertices, polyline.PolyLineFlag,
 					polyline.ExtrusionX, polyline.ExtrusionY, polyline.ExtrusionZ), polyline.Color),
 				DXFLibrary.LWPolyLine polyline => (ReadPolyline(polyline.Vertices, polyline.PolyLineFlag,
 					polyline.ExtrusionX, polyline.ExtrusionY, polyline.ExtrusionZ), polyline.Color),
+				DXFLibrary.UnsupportedEntity unsupported => throw unsupported.ImportError(),
 				_ => throw new InvalidDataException($"DXF entity {source.GetType().Name} is unavailable in the legacy importer.")
 			};
 			converted.Entity.Color = AciColor.FromCadIndex(Math.Clamp(converted.Color, (short)0, (short)256));
@@ -239,8 +244,6 @@ public sealed class CadDrawing
 
 		static Polyline2D ReadPolyline(IEnumerable<DXFLibrary.Vertex> vertices, int flags, double nx, double ny, double nz)
 		{
-			if ((flags & 0x78) != 0)
-				throw new InvalidDataException("The legacy DXF polyline is not planar.");
 			var polyline = new Polyline2D(vertices.Select(v => new Polyline2DVertex(v.X, v.Y,
 				double.IsNaN(v.Bulge) ? 0 : v.Bulge)), (flags & 1) != 0);
 			if (nx != 0 || ny != 0 || nz != 0)

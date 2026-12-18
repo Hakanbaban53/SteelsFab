@@ -97,6 +97,7 @@ public class CadCanvas : CommonCanvas
 		MMouseDownPoint = position;
 		UnitPoint point = MCoOrdinateSystem.ToUnit(MMouseDownPoint);
 		List<IDrawObject> hitObjects = DataModel.GetHitObjects(this, point);
+		hitObjects.RemoveAll(shape => !shape.CanEditInCad);
 		if (hitObjects.Count != 0)
 		{
 			PropertyCommand propertyCommand = new PropertyCommand(this);

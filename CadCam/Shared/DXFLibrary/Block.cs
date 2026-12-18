@@ -1,5 +1,9 @@
+using System;
+using System.Globalization;
+using System.IO;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam;
+using SteelsCAM.Localization;
 
 namespace DXFLibrary;
 
@@ -21,6 +25,9 @@ public class Block : Element
 			string_2 = value;
 		}
 	}
+
+	internal UnitPoint BasePoint => new(Convert.ToDouble(method_10(10).data), Convert.ToDouble(method_10(20).data));
+	internal double Elevation => Convert.ToDouble(method_10(30).data);
 
 	public Block()
 	{
@@ -141,82 +148,57 @@ public class Block : Element
 		AddReplace(70, short_0);
 	}
 
-	public static Block ReadBlock(Block block_0, Reader reader_0)
+	public static Block ReadBlock(Block block, Reader reader)
 	{
-		block_0 = new Block();
-		while (true)
+		block = new Block();
+		while (!reader.IsStartElement())
 		{
-			switch (reader_0.CurrentLineString)
+			reader.ThrowExceptionIfEOFBeforeExpected();
+			string value = reader.NextLineString;
+			switch (reader.CurrentLineString)
 			{
-			default:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				break;
 			case "2":
 			case "3":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				block_0.SetName(reader_0.CurrentLineString);
+				block.SetName(value.Trim());
 				break;
 			case "5":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				block_0.SetHandle(reader_0.CurrentLineString);
+				block.SetHandle(value.Trim());
 				break;
 			case "8":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				block_0.SetLayer(reader_0.CurrentLineString);
+				block.SetLayer(value.Trim());
 				break;
-			case "LINE":
-				block_0.method_0(Line.DxfLineRead(reader_0));
+			case "10":
+			case "20":
+			case "30":
+				int code = int.Parse(reader.CurrentLineString);
+				block.AddReplace(code, reader.ReadFiniteCoordinate("BLOCK", value));
 				break;
-			case "CIRCLE":
-				block_0.method_0(Circle.DxfCircleRead(reader_0));
-				break;
-			case "ARC":
-				block_0.method_0(Arc.DxfArcRead(reader_0));
-				break;
-			case "POLYLINE":
-				block_0.method_0(PolyLine.DxfPolyLineRead(reader_0));
-				break;
-			case "TEXT":
-				block_0.method_0(Text.DxfTextRead(reader_0));
-				break;
-			case "VERTEX":
-				block_0.method_0(Vertex.DxfVertexRead(reader_0));
-				break;
-			case "LWPOLYLINE":
-				block_0.method_0(LWPolyLine.DxfLWPolyLineRead(reader_0));
-				break;
-			case "ELLIPSE":
-				block_0.method_0(Ellipse.DxfEllipseRead(reader_0));
-				break;
-			case "DIMENSION":
-				block_0.method_0(Dimension.DxfDimensionRead(reader_0));
-				break;
-			case "MTEXT":
-				block_0.method_0(MText.DxfTextRead(reader_0));
-				break;
-			case "POINT":
-				block_0.method_0(Point.DxfPointRead(reader_0));
-				break;
-			case "SPLINE":
-				block_0.method_0(SpLine.DxfSpLineRead(reader_0));
-				break;
-			case "INSERT":
-				block_0.method_0(Insert.DxfInsertRead(reader_0));
-				break;
-			case "0":
-				if (reader_0.IsSectionByNextLine(CommonEnums.eDXFSections.ENDBLK))
-				{
-					return block_0;
-				}
-				break;
-			case "SOLID":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				break;
-			case "ENDBLK":
-				return block_0;
 			}
-			reader_0.ThrowExceptionIfEOFBeforeExpected();
-			reader_0.IncreaseCurrentLineNumberBy1();
+			reader.IncreaseCurrentLineNumberBy2();
 		}
+
+		while (true)
+		{
+			reader.ThrowExceptionIfEOFBeforeExpected();
+			if (reader.IsStartElement())
+			{
+				string type = reader.NextLineString.Trim();
+				if (type == "ENDBLK")
+					return block;
+				if (type is "ENDSEC" or "BLOCK")
+					break;
+				var entity = Entity.ReadEntity(reader);
+				if (entity != null)
+					block.method_0(entity);
+			}
+			else
+			{
+				if (reader.IsEndSection())
+					break;
+				reader.IncreaseCurrentLineNumberBy1();
+			}
+		}
+		throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
+			LocalizedText.Get("DxfImport.BlockDefinition"), block.BlockName));
 	}
 }

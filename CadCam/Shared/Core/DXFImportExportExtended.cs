@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -8,14 +9,32 @@ using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Controls.RulerControl;
 using netDxf;
+using netDxf.Header;
+using netDxf.Units;
 using DXFLibrary;
 
 using SteelsCAM.Data;
+using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam;
 
 public class DXFImportExportExtended : Interface0
 {
+	private readonly CommonEnums.eMeasurementUnit? projectUnit;
+
+	public DXFImportExportExtended()
+	{
+	}
+
+	internal DXFImportExportExtended(CommonEnums.eMeasurementUnit projectUnit)
+	{
+		this.projectUnit = projectUnit;
+	}
+
+	internal DrawingUnits ProjectDrawingUnits =>
+		(projectUnit ?? Configuration.GetConfiguration().MeasurementUnit) == CommonEnums.eMeasurementUnit.INCH
+			? DrawingUnits.Inches : DrawingUnits.Millimeters;
+
 	[CompilerGenerated]
 	private CancellationToken cancellationToken_0;
 
@@ -37,6 +56,8 @@ public class DXFImportExportExtended : Interface0
 	{
 		try
 		{
+			if (list_0.Any(ContainsSpline))
+				return false;
 			string path = (!string_0.ToUpper().EndsWith(".DXF")) ? (string_0 + ".DXF") : (string_0.Substring(0, string_0.Length - 3) + "DXF");
 			Document document = Writer.CreateR12Document();
 			foreach (IDrawObject item in list_0)
@@ -84,23 +105,51 @@ public class DXFImportExportExtended : Interface0
 
 	public bool Save(List<IDrawObject> lstObjects, string FileName)
 	{
-		string string_ = (!FileName.ToUpper().EndsWith(".DXF")) ? (FileName + ".DXF") : (FileName.Substring(0, FileName.Length - 3) + "DXF");
-		if (!method_0(lstObjects))
+		if (lstObjects.Any(shape => shape is ContourErrorTool))
+			lstObjects = lstObjects.Where(shape => shape is not ContourErrorTool).ToList();
+		string path = FileName.EndsWith(".dxf", StringComparison.OrdinalIgnoreCase) ? FileName : FileName + ".DXF";
+		bool unicodeText = lstObjects.Any(HasUnicodeText);
+		if (!unicodeText && ProjectDrawingUnits == DrawingUnits.Millimeters && !lstObjects.Any(RequiresModernDxf))
 		{
-			return SaveInOldFormat(lstObjects, string_);
+			return SaveInOldFormat(lstObjects, path);
 		}
-		return method_1(lstObjects, string_);
+		return SaveModernDxf(lstObjects, path, unicodeText);
 	}
 
-	private bool method_0(List<IDrawObject> list_0)
+	private static bool HasUnicodeText(IDrawObject shape) => shape switch
 	{
-		return list_0.Any((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Spline || idrawObject_0.ObjectType == CommonEnums.eShape.JoinTool || idrawObject_0.ObjectType == CommonEnums.eShape.Ellipse || idrawObject_0.ObjectType == CommonEnums.eShape.Dimension);
-	}
+		TextTool text => !string.IsNullOrEmpty(text.TextParam.Text) && !System.Text.Ascii.IsValid(text.TextParam.Text),
+		MTextTool text => !string.IsNullOrEmpty(text.MTextParam.Text) && !System.Text.Ascii.IsValid(text.MTextParam.Text),
+		CompositeDimensionTool dimension => dimension.DxfDimensionTextOverride is { } value && !System.Text.Ascii.IsValid(value) ||
+			dimension.DimensionParameter.DimensionObjects?.Any(HasUnicodeText) == true,
+		InsertTool insert => insert.InsertParam.InsertObjects.Any(HasUnicodeText),
+		_ => false
+	};
+
+	internal static string GetSplineSaveNotice(string path, IEnumerable<IDrawObject> shapes) =>
+		string.Equals(Path.GetExtension(path), ".dxf", StringComparison.OrdinalIgnoreCase) && shapes.Any(ContainsSpline)
+			? LocalizedText.Get("DxfExport.SplineVersionNotice")
+			: null;
+
+	private static bool ContainsSpline(IDrawObject shape) =>
+		shape is SplineTool || shape is InsertTool insert && insert.InsertParam.InsertObjects.Any(ContainsSpline);
+
+	private static bool RequiresModernDxf(IDrawObject shape) =>
+		shape.DxfEntityColor?.Rgb != null || shape.DxfLayerPattern != null || shape.DxfDisplayPattern != null ||
+		(shape.DxfLayerColor is { } layerColor && layerColor != new DxfColor(DxfColor.DefaultIndex)) ||
+		shape.EffectiveProductionRole != ProductionRole.Unspecified || shape.DxfLayerLocked || shape.IsDxfHidden ||
+		shape.DxfLayerName is { Length: > 0 } and not Layer.DefaultLayer ||
+		shape.ObjectType is CommonEnums.eShape.Spline or CommonEnums.eShape.JoinTool or
+			CommonEnums.eShape.Ellipse or CommonEnums.eShape.Dimension or CommonEnums.eShape.MText ||
+		shape is InsertTool insert && (shape.DxfEntityColor is { Index: not DxfColor.ByLayer } ||
+			insert.InsertParam.InsertObjects.Any(child => child is InsertTool || RequiresModernDxf(child)));
 
 	public bool SaveInOldFormat(List<IDrawObject> list_0, string string_0)
 	{
 		try
 		{
+			if (list_0.Any(ContainsSpline))
+				return false;
 			Document document = Writer.CreateR12Document();
 			bool flag = false;
 			foreach (IDrawObject item in list_0)
@@ -111,7 +160,10 @@ public class DXFImportExportExtended : Interface0
 					ovalTool.GetAllDXFEntity().ForEach(document.add);
 					continue;
 				}
-				document.add(item.GetDXFEntity());
+				var entity = item.GetDXFEntity();
+				if (GetDxfExportColor(item, inBlock: false) is { } color)
+					entity?.AddReplace(62, color.Index);
+				document.add(entity);
 				if (item is DimensionTool)
 				{
 					document.add(((DimensionTool)item).GetDXFBlock());
@@ -126,28 +178,8 @@ public class DXFImportExportExtended : Interface0
 					document.add(((InsertTool)item).GetDXFBlock());
 				}
 			}
-			try
-			{
-				using Stream stream = new FileStream(string_0, FileMode.Create);
-				Writer.Write(document, stream);
-				stream.Close();
-			}
-			catch (UnauthorizedAccessException exception_)
-			{
-				ExceptionHelper.LogError(exception_);
-				return false;
-			}
-			catch (DirectoryNotFoundException)
-			{
-				string directoryName = Path.GetDirectoryName(string_0);
-				if (!Directory.Exists(directoryName))
-				{
-					Directory.CreateDirectory(directoryName);
-				}
-				using Stream stream2 = new FileStream(string_0, FileMode.Create);
-				Writer.Write(document, stream2);
-				stream2.Close();
-			}
+			Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(string_0)));
+			DxfExportCompatibility.SaveR12(document, string_0);
 		}
 		catch (Exception exception_2)
 		{
@@ -157,38 +189,50 @@ public class DXFImportExportExtended : Interface0
 		return true;
 	}
 
-	private bool method_1(List<IDrawObject> list_0, string string_0)
+	private bool SaveModernDxf(List<IDrawObject> list_0, string string_0, bool unicodeText)
 	{
 		try
 		{
-			DxfDocument dxfDocument = new DxfDocument { BuildDimensionBlocks = false };
+			var layerObjects = EnumerateLayerObjects(list_0).ToList();
+			bool needs2007 = unicodeText || layerObjects.Any(shape => shape.DxfEntityColor?.Rgb != null || shape.DxfLayerColor?.Rgb != null);
+			DxfDocument dxfDocument = needs2007 ? new DxfDocument(DxfVersion.AutoCad2007) : new DxfDocument();
+			dxfDocument.BuildDimensionBlocks = false;
+			dxfDocument.DrawingVariables.InsUnits = ProjectDrawingUnits;
+			dxfDocument.DrawingVariables.LtScale = 1;
 			dxfDocument.Comments.Clear();
 			dxfDocument.Comments.Add($"Created By {ProductIdentity.Name} Version {ProductIdentity.Version}");
+			var defaultLayer = dxfDocument.Layers[Layer.DefaultLayer];
+			foreach (var shape in layerObjects.Where(shape => shape.DxfLayerName == Layer.DefaultLayer && !shape.DxfUsesInsertLayer))
+			{
+				defaultLayer.IsLocked |= shape.DxfLayerLocked;
+				defaultLayer.IsFrozen |= shape.DxfLayerFrozen;
+				defaultLayer.IsVisible &= !shape.DxfLayerOff;
+				if (shape.DxfLayerColor is { } color)
+					defaultLayer.Color = CreateAciColor(color);
+				if (shape.DxfLayerPattern is { } pattern)
+					defaultLayer.Linetype = CreateLinetype(pattern);
+			}
 			int num = 1;
 			foreach (IDrawObject item in list_0)
 			{
 				if (item is DimensionTool)
 				{
 					DimensionTool dimensionTool = (DimensionTool)item;
-					dxfDocument.AddEntity(dimensionTool.GetNetDxfDimension("*D" + num));
+					dxfDocument.AddEntity(ApplyDxfDisplay(dimensionTool, dimensionTool.GetNetDxfDimension("*D" + num)));
 					num++;
 				}
 				else if (item is CompositeDimensionTool)
 				{
 					CompositeDimensionTool dimensionToolV = (CompositeDimensionTool)item;
-					dxfDocument.AddEntity(dimensionToolV.GetNetDxfDimension("*D" + num));
+					dxfDocument.AddEntity(ApplyDxfDisplay(dimensionToolV, dimensionToolV.GetNetDxfDimension("*D" + num)));
 					num++;
 				}
 				else
 				{
-					dxfDocument.AddEntity(item.GetNetDXFEntity());
+					dxfDocument.AddEntity(GetNetDxfEntityWithDisplay(item));
 				}
 			}
-			string directoryName = Path.GetDirectoryName(string_0);
-			if (!Directory.Exists(directoryName))
-			{
-				Directory.CreateDirectory(directoryName);
-			}
+			Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(string_0)));
 			return DxfExportCompatibility.Save(dxfDocument, string_0);
 		}
 		catch (Exception exception_)
@@ -198,21 +242,104 @@ public class DXFImportExportExtended : Interface0
 		}
 	}
 
+	private static IEnumerable<IDrawObject> EnumerateLayerObjects(IEnumerable<IDrawObject> drawing)
+	{
+		foreach (var shape in drawing)
+		{
+			yield return shape;
+			if (shape is InsertTool insert)
+				foreach (var child in EnumerateLayerObjects(insert.InsertParam.InsertObjects))
+					yield return child;
+		}
+	}
+
+	internal static netDxf.Entities.EntityObject GetNetDxfEntityWithDisplay(IDrawObject shape, bool inBlock = false) =>
+		ApplyDxfDisplay(shape, shape.GetNetDXFEntity(), inBlock);
+
+	private static netDxf.Entities.EntityObject ApplyDxfDisplay(IDrawObject shape, netDxf.Entities.EntityObject entity, bool inBlock = false)
+	{
+		if (entity == null)
+			return null;
+		if (inBlock && shape.DxfUsesInsertLayer)
+			entity.Layer = netDxf.Tables.Layer.Default;
+		else if (!string.IsNullOrEmpty(shape.DxfLayerName))
+		{
+			entity.Layer = new netDxf.Tables.Layer(shape.DxfLayerName)
+			{
+				IsLocked = shape.DxfLayerLocked,
+				IsFrozen = shape.DxfLayerFrozen,
+				IsVisible = !shape.DxfLayerOff
+			};
+			if (shape.DxfLayerColor is { } layerColor)
+				entity.Layer.Color = CreateAciColor(layerColor);
+			if (shape.DxfLayerPattern is { } layerPattern)
+				entity.Layer.Linetype = CreateLinetype(layerPattern);
+		}
+		if (shape.DxfEntityLinetype is { } linetype)
+			entity.Linetype = linetype switch
+			{
+				DxfLinePattern.ByLayer => netDxf.Tables.Linetype.ByLayer,
+				DxfLinePattern.ByBlock when inBlock => netDxf.Tables.Linetype.ByBlock,
+				_ => shape.DxfDisplayPattern is { } pattern ? CreateLinetype(pattern) : netDxf.Tables.Linetype.Continuous
+			};
+		if (shape.DxfLinetypeScale is { } scale)
+			entity.LinetypeScale = scale;
+		if (GetDxfExportColor(shape, inBlock) is { } color)
+			entity.Color = CreateAciColor(color);
+		if (shape.DxfEntityHidden)
+			entity.IsVisible = false;
+		if (entity is netDxf.Entities.Dimension dimension && shape.DxfDimensionTextOverride is { } overrideText)
+			dimension.UserText = overrideText;
+		var role = shape.EffectiveProductionRole;
+		if (role != ProductionRole.Unspecified)
+		{
+			var attributes = new XData(new netDxf.Tables.ApplicationRegistry(EntityDisplayAttributes.ProductionRoleApplication));
+			attributes.XDataRecord.Add(new XDataRecord(XDataCode.Int16, (short)role));
+			entity.XData.Add(attributes);
+		}
+		return entity;
+	}
+
+	private static netDxf.Tables.Linetype CreateLinetype(DxfLinePattern pattern) =>
+		new(pattern.Name, pattern.Segments.Select(length => new netDxf.Tables.LinetypeSimpleSegment(length)));
+
+	private static AciColor CreateAciColor(DxfColor color) =>
+		color.Rgb is { } rgb ? AciColor.FromTrueColor(rgb) : AciColor.FromCadIndex(color.Index);
+
+	private static DxfColor? GetDxfExportColor(IDrawObject shape, bool inBlock)
+	{
+		if (shape.DxfEntityColor is not { } source || shape.DxfDisplayColor is not { } effective)
+			return null;
+
+		// Operation edits made with the legacy commands still use the application's DXF color convention.
+		if (shape is not InsertTool && shape.ProductionRole == ProductionRole.Unspecified &&
+			shape.OperationMode.Mode != shape.OperationMode.ToOperationMode(effective.Index))
+			return null;
+		return !inBlock && source.Index == DxfColor.ByBlock && source.Rgb == null && effective != new DxfColor(DxfColor.DefaultIndex)
+			? effective : source;
+	}
+
 	public List<IDrawObject> Open(string FileName) => Open(FileName, reportInvalidFormat: true);
 
-	internal List<IDrawObject> Open(string FileName, bool reportInvalidFormat)
+	internal List<IDrawObject> Open(string FileName, bool reportInvalidFormat,
+		Func<SteelsCAM.DrawingGeometry.RectangleF, DrawingUnits, DrawingUnits?> resolveMissingUnits = null)
 	{
 		List<IDrawObject> list = new List<IDrawObject>();
 		bool bool_ = false;
 		Reader reader = new Reader();
 		try
 		{
-			reader.Initialize(FileName);
-			bool readable = reader.ReadDXF(CancellationToken_0, reportInvalidFormat);
-			if (CancellationToken_0.IsCancelled() || (!readable && !reportInvalidFormat))
+			reader.Initialize(FileName, CancellationToken_0);
+			if (!reader.ReadDxfContents())
 			{
-				return new List<IDrawObject>();
+				if (reportInvalidFormat)
+					throw new InvalidDataException(LocalizedText.Get("Messages.Input_String_Was_Not_In_Correct_Format"));
+				return [];
 			}
+			var sourceUnits = reader.D.header_0?.valueOf("$INSUNITS") is short unit
+				? (DrawingUnits)unit : DrawingUnits.Unitless;
+			if (!Enum.IsDefined(sourceUnits))
+				throw new InvalidDataException(LocalizedText.Get("DxfImport.InvalidUnits"));
 			if (!string.IsNullOrEmpty(reader.D.CreatedBy))
 			{
 				Version result = null;
@@ -223,6 +350,11 @@ public class DXFImportExportExtended : Interface0
 					bool_ = true;
 				}
 			}
+			var drawingScale = reader.D.header_0?.valueOf("$LTSCALE") as string;
+			double globalLinetypeScale = drawingScale == null ? 1 : Reader.TryReadDouble(drawingScale, out double factor) ? factor : double.NaN;
+			var visibility = new LayerVisibility(reader.D.getTables(), globalLinetypeScale);
+			var dimensions = new Dictionary<IDrawObject, Dimension>();
+			BlockExpansion blockExpansion = null;
 			foreach (Entity entity_0 in reader.D.getEntities().method_12())
 			{
 				if (entity_0 == null)
@@ -231,9 +363,13 @@ public class DXFImportExportExtended : Interface0
 				}
 				if (!CancellationToken_0.IsCancelled())
 				{
+					if (entity_0 is UnsupportedEntity unsupported)
+						throw unsupported.ImportError();
 					IDrawObject drawObject = null;
 					string value = entity_0.ToString().Replace("DXFLibrary.", string.Empty);
-					switch ((CommonEnums.eDXFSections)Enum.Parse(typeof(CommonEnums.eDXFSections), value, ignoreCase: true))
+					var type = entity_0 is SolidHatch ? CommonEnums.eDXFSections.HATCH
+						: Enum.Parse<CommonEnums.eDXFSections>(value, ignoreCase: true);
+					switch (type)
 					{
 					case CommonEnums.eDXFSections.LINE:
 						drawObject = DrawLineDXF(entity_0);
@@ -253,6 +389,7 @@ public class DXFImportExportExtended : Interface0
 						foreach (IDrawObject item in list2)
 						{
 							item.IsSelected = false;
+							visibility.Apply(entity_0, item);
 							list.Add(item);
 						}
 						break;
@@ -281,10 +418,13 @@ public class DXFImportExportExtended : Interface0
 						drawObject = DrawSPLineDXF(entity_0);
 						break;
 					case CommonEnums.eDXFSections.INSERT:
-						drawObject = DrawInsertDXF(entity_0, reader.D.getBlocks(), bool_);
+						blockExpansion ??= new BlockExpansion(reader.D.getBlocks(), visibility, bool_, CancellationToken_0);
+						drawObject = blockExpansion.Expand((Insert)entity_0);
 						break;
 					case CommonEnums.eDXFSections.DIMENSION:
 						drawObject = DrawDimensionDXF(entity_0, reader.D.getBlocks(), reader.D.getTables(), bool_);
+						if (drawObject != null)
+							dimensions.Add(drawObject, (Dimension)entity_0);
 						break;
 					case CommonEnums.eDXFSections.MTEXT:
 						drawObject = DrawMTextDxf(entity_0, bool_);
@@ -292,9 +432,14 @@ public class DXFImportExportExtended : Interface0
 					case CommonEnums.eDXFSections.POINT:
 						drawObject = DrawPointDXF(entity_0);
 						break;
+					case CommonEnums.eDXFSections.HATCH:
+						drawObject = ImportHatch((SolidHatch)entity_0);
+						break;
 					}
 					if (drawObject != null)
 					{
+						if (entity_0 is not Insert)
+							visibility.Apply(entity_0, drawObject);
 						drawObject.IsSelected = false;
 						if (drawObject.OperationMode.Mode != CommonEnums.eOperationMode.Marking && drawObject.OperationMode.Mode != CommonEnums.eOperationMode.OpenShape && drawObject.OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
 						{
@@ -306,12 +451,91 @@ public class DXFImportExportExtended : Interface0
 				}
 				return new List<IDrawObject>();
 			}
-			return list;
+			var targetUnits = ProjectDrawingUnits;
+			if (sourceUnits == DrawingUnits.Unitless && list.Count > 0 && resolveMissingUnits != null)
+			{
+				var resolved = resolveMissingUnits(RectangleHelper.GetBoundingRectangle(list), targetUnits);
+				if (resolved == null)
+					return [];
+				sourceUnits = resolved.Value;
+			}
+			CancellationToken_0.ThrowIfCancellationRequested();
+			double scale = UnitHelper.ConversionFactor(sourceUnits, targetUnits);
+			if (scale == 1)
+				return list;
+			var origin = new UnitPoint(0, 0);
+			var scaled = ScaleCommand.ScaleShapes(list, origin, scale, scale);
+			for (int index = 0; index < list.Count; index++)
+				if (dimensions.TryGetValue(list[index], out var source))
+					scaled[index] = ScaleImportedDimension((CompositeDimensionTool)list[index], source, scale);
+			ScaleLinetypes(scaled, scale);
+			CancellationToken_0.ThrowIfCancellationRequested();
+			return scaled;
+		}
+		catch (OperationCanceledException) when (CancellationToken_0.IsCancellationRequested)
+		{
+			return [];
 		}
 		finally
 		{
 			reader.CloseFile();
 		}
+	}
+
+	private static void ScaleLinetypes(IEnumerable<IDrawObject> shapes, double scale)
+	{
+		foreach (var shape in shapes)
+		{
+			if (shape.DxfLinetypeScale is { } current)
+				shape.DxfLinetypeScale = current * scale;
+			if (shape is InsertTool insert)
+				ScaleLinetypes(insert.InsertParam.InsertObjects, scale);
+			else if (shape is JoinTool join)
+				ScaleLinetypes(join.JointToolParameter.DrawingObjects, scale);
+		}
+	}
+
+	private static IDrawObject ScaleImportedDimension(CompositeDimensionTool original, Dimension source, double scale)
+	{
+		if (!source.CanScaleLinearDimension)
+			throw new InvalidDataException(LocalizedText.Get("DxfImport.DimensionUnitChange"));
+
+		var picture = ScaleCommand.ScaleShapes(original.DimensionParameter.DimensionObjects, new UnitPoint(0, 0), scale, scale);
+		var first = Scale(source.FirstReferencePoint);
+		var second = Scale(source.SecondReferencePoint);
+		var labels = picture.OfType<TextTool>().ToArray();
+		if (source.UsesAutomaticText && labels.Length != 0)
+		{
+			if (labels.Length != 1)
+				throw new InvalidDataException(LocalizedText.Get("DxfImport.DimensionUnitChange"));
+			var label = labels[0];
+			double length = source.DimensionType switch
+			{
+				CommonEnums.DimensionType.Horizontal => Math.Abs(source.SecondReferencePoint.XWhole - source.FirstReferencePoint.XWhole),
+				CommonEnums.DimensionType.Vertical => Math.Abs(source.SecondReferencePoint.YWhole - source.FirstReferencePoint.YWhole),
+				_ => PointHelper.Distance(source.FirstReferencePoint, source.SecondReferencePoint)
+			};
+			var parameter = label.TextParam;
+			string originalValue = parameter.Text;
+			int decimalPoint = originalValue.IndexOf('.');
+			int decimals = decimalPoint == -1 ? 0 : originalValue.Length - decimalPoint - 1;
+			if (decimals > 15 || !double.TryParse(originalValue, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out double displayed)
+				|| Math.Abs(displayed - length) > 0.5 * Math.Pow(10, -decimals) + 1e-10)
+				throw new InvalidDataException(LocalizedText.Get("DxfImport.DimensionUnitChange"));
+
+			var previousWidth = parameter.SecondPoint - parameter.FirstPoint;
+			parameter.Text = (length * scale).ToString("0.####", CultureInfo.InvariantCulture);
+			var newWidth = parameter.SecondPoint - parameter.FirstPoint;
+			label.Move((previousWidth - newWidth) * source.LabelHorizontalAlignment);
+		}
+
+		var scaled = CreateImportedDimension(source.DimensionType, first, second, Scale(source.DefinitionPoint), picture,
+			Scale(new UnitPoint(source.Step1Point.X, source.Step1Point.Y)), Scale(new UnitPoint(source.Step2Point.X, source.Step2Point.Y)),
+			source.Step3Point.IsEmpty ? UnitPoint.Empty : Scale(new UnitPoint(source.Step3Point.X, source.Step3Point.Y)));
+		scaled.SetProperties(original);
+		return scaled;
+
+		UnitPoint Scale(UnitPoint point) => new(point.XWhole * scale, point.YWhole * scale);
 	}
 
 	public List<IDrawObject> Open(string[] FileName)
@@ -381,9 +605,9 @@ public class DXFImportExportExtended : Interface0
 
 	public static IDrawObject DrawPointDXF(Entity entity_0)
 	{
-		DXFLibrary.Point point = entity_0 as DXFLibrary.Point;
-		UnitPoint point2 = OCSToWCSUtil.ConvertOCSToWCS(new UnitPoint(point.X, point.Y), point.ExtrusionX, point.ExtrusionY, point.ExtrusionZ);
-		return ShapeFactory.CreateShape(CommonEnums.eShape.Point, new PointParameter(point2, point.Thickness), point.Color);
+		var point = (DXFLibrary.Point)entity_0;
+		// POINT uses world coordinates even when its extrusion direction differs.
+		return ShapeFactory.CreateShape(CommonEnums.eShape.Point, new PointParameter(point.X, point.Y, point.Thickness), point.Color);
 	}
 
 	public static IDrawObject DrawLineDXF(Entity entity_0)
@@ -439,117 +663,11 @@ public class DXFImportExportExtended : Interface0
 		return ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(p, circle.Radius), circle.Color);
 	}
 
-	public static List<IDrawObject> DrawPolyLineDxf(Entity entity_0)
+	public static List<IDrawObject> DrawPolyLineDxf(Entity entity)
 	{
-		List<UnitPoint> list = new List<UnitPoint>();
-		List<IDrawObject> list2 = new List<IDrawObject>();
-		short num = 0;
-		PolyLine polyLine = entity_0 as PolyLine;
-		short color = polyLine.Color;
-		int num2 = 0;
-		IDrawObject drawObject;
-		while (true)
-		{
-			if (num2 < polyLine.Vertices.Count)
-			{
-				Vertex vertex = polyLine.Vertices[num2];
-				if (num == polyLine.Vertices.Count - 1)
-				{
-					if (polyLine.PolyLineFlag != 1)
-					{
-						break;
-					}
-					num = -1;
-				}
-				UnitPoint unitPoint = new UnitPoint(vertex.X, vertex.Y);
-				Vertex vertex2 = polyLine.Vertices[num + 1];
-				UnitPoint unitPoint2 = new UnitPoint(vertex2.X, vertex2.Y);
-				double bulge = vertex.Bulge;
-				if (bulge.CompareTo(double.NaN) == 1)
-				{
-					if (bulge != 0.0)
-					{
-						drawObject = smethod_4(list, color);
-						list.Clear();
-						if (drawObject != null)
-						{
-							list2.Add(drawObject);
-						}
-						double double_ = 4.0 * Math.Atan(bulge);
-						double num3 = Math.Sqrt(Math.Pow(Math.Abs(unitPoint.X - unitPoint2.X), 2.0) + Math.Pow(Math.Abs(unitPoint.Y - unitPoint2.Y), 2.0));
-						double num4 = num3 / 2.0 * bulge;
-						double value = (Math.Pow(num3 / 2.0, 2.0) + Math.Pow(num4, 2.0)) / (2.0 * num4);
-						value = Math.Abs(value);
-						UnitPoint unitPoint3 = smethod_5(unitPoint, unitPoint2, bulge, value, double_);
-						double sAngle;
-						double eAngle;
-						if (bulge > 0.0)
-						{
-							sAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint3, unitPoint, 0.0));
-							eAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint3, unitPoint2, 0.0));
-						}
-						else
-						{
-							sAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint3, unitPoint2, 0.0));
-							eAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint3, unitPoint, 0.0));
-						}
-						IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(unitPoint3, value, sAngle, eAngle), color);
-						list2.Add(item);
-					}
-					else
-					{
-						list.Add(unitPoint);
-						list.Add(unitPoint2);
-					}
-				}
-				else
-				{
-					list.Add(unitPoint);
-					list.Add(unitPoint2);
-				}
-				num++;
-				num2++;
-				continue;
-			}
-			for (int i = 0; i < list.Count; i++)
-			{
-				list[i] = OCSToWCSUtil.ConvertOCSToWCS(list[i], polyLine.ExtrusionX, polyLine.ExtrusionY, polyLine.ExtrusionZ);
-			}
-			drawObject = smethod_4(list, color);
-			list.Clear();
-			if (drawObject != null)
-			{
-				list2.Add(drawObject);
-			}
-			return list2;
-		}
-		drawObject = smethod_4(list, color);
-		list.Clear();
-		if (drawObject != null)
-		{
-			list2.Add(drawObject);
-		}
-		return list2;
-	}
-
-	private static IDrawObject smethod_4(List<UnitPoint> list_0, short short_0)
-	{
-		if (list_0.Count < 2)
-		{
-			return null;
-		}
-		List<UnitPoint> list = new List<UnitPoint>();
-		list.Add(list_0[0]);
-		List<UnitPoint> list2 = list;
-		for (int i = 1; i < list_0.Count; i++)
-		{
-			if (!list_0[i - 1].IsEqual(list_0[i]))
-			{
-				list2.Add(list_0[i]);
-			}
-		}
-		PolyLineParameter shapeParam = new PolyLineParameter(list2.ToArray());
-		return ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, shapeParam, short_0);
+		var polyline = (PolyLine)entity;
+		return smethod_2(ReadPolylineSegments(polyline.Vertices, polyline.PolyLineFlag, polyline.ExtrusionZ,
+			polyline.Color, "POLYLINE", polyline.SourceLine));
 	}
 
 	public static IDrawObject DrawLWPolyLineDxf(Entity entity_0)
@@ -607,102 +725,148 @@ public class DXFImportExportExtended : Interface0
 
 	public static List<IDrawObject> DrawLWPolyLineDxfNew(Entity entity_0)
 	{
-		short num = 0;
-		List<IDrawObject> list = new List<IDrawObject>();
-		LWPolyLine lWPolyLine = entity_0 as LWPolyLine;
-		short color = lWPolyLine.Color;
-		int num2 = 0;
-		while (true)
-		{
-			if (num2 < lWPolyLine.Bulges.Length)
-			{
-				Vertex vertex = lWPolyLine.Vertices[num2];
-				if (num == lWPolyLine.Bulges.Length - 1)
-				{
-					if (lWPolyLine.PolyLineFlag != 1)
-					{
-						break;
-					}
-					num = -1;
-				}
-				UnitPoint unitPoint = new UnitPoint(vertex.X, vertex.Y);
-				Vertex vertex2 = lWPolyLine.Vertices[num + 1];
-				UnitPoint unitPoint2 = new UnitPoint(vertex2.X, vertex2.Y);
-				double num3 = lWPolyLine.Bulges[num2];
-				if (num3.CompareTo(double.NaN) == 1)
-				{
-					if (num3 != 0.0)
-					{
-						double double_ = 4.0 * Math.Atan(num3);
-						double num4 = Math.Sqrt(Math.Pow(Math.Abs(unitPoint.X - unitPoint2.X), 2.0) + Math.Pow(Math.Abs(unitPoint.Y - unitPoint2.Y), 2.0));
-						double num5 = num4 / 2.0 * num3;
-						double value = (Math.Pow(num4 / 2.0, 2.0) + Math.Pow(num5, 2.0)) / (2.0 * num5);
-						value = Math.Abs(value);
-						UnitPoint unitPoint3 = smethod_5(unitPoint, unitPoint2, num3, value, double_);
-						double sAngle;
-						double eAngle;
-						if (num3 > 0.0)
-						{
-							sAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint3, unitPoint, 0.0));
-							eAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint3, unitPoint2, 0.0));
-						}
-						else
-						{
-							sAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint3, unitPoint2, 0.0));
-							eAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint3, unitPoint, 0.0));
-						}
-						if (!unitPoint3.IsNaN && !double.IsNaN(value))
-						{
-							list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(unitPoint3, value, sAngle, eAngle), color));
-						}
-					}
-					else
-					{
-						list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint, unitPoint2), color));
-					}
-				}
-				else
-				{
-					list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint, unitPoint2), color));
-				}
-				num++;
-				num2++;
-				continue;
-			}
-			return list;
-		}
-		return list;
+		var polyline = (LWPolyLine)entity_0;
+		return ReadPolylineSegments(polyline.Vertices, polyline.PolyLineFlag, polyline.ExtrusionZ, polyline.Color,
+			"LWPOLYLINE", polyline.SourceLine);
 	}
 
-	private static UnitPoint smethod_5(UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0, double double_1, double double_2)
+	private static List<IDrawObject> ReadPolylineSegments(List<Vertex> vertices, int flags, double normalZ, short color,
+		string entity, int sourceLine)
 	{
-		double num = (1.0 / double_0 - double_0) / 2.0;
-		double double_3 = (0.0 - (unitPoint_1.Y - unitPoint_0.Y) * num + unitPoint_0.X + unitPoint_1.X) / 2.0;
-		double double_4 = ((unitPoint_1.X - unitPoint_0.X) * num + unitPoint_0.Y + unitPoint_1.Y) / 2.0;
-		return new UnitPoint(double_3, double_4);
+		bool closed = (flags & 1) != 0;
+		int count = closed ? vertices.Count : vertices.Count - 1;
+		bool mirrored = normalZ < 0;
+		double xDirection = mirrored ? -1 : 1;
+		var segments = new List<IDrawObject>(count);
+		for (int i = 0; i < count; i++)
+		{
+			var current = vertices[i];
+			var next = vertices[(i + 1) % vertices.Count];
+			var start = new UnitPoint(current.X * xDirection, current.Y);
+			var end = new UnitPoint(next.X * xDirection, next.Y);
+			double bulge = (double.IsNaN(current.Bulge) ? 0 : current.Bulge) * xDirection;
+			if (bulge == 0)
+			{
+				// A repeated terminal vertex and the closed flag describe the same closing point.
+				if (closed && i == count - 1 && start.IsConnected(end))
+					continue;
+				segments.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(start, end), color));
+				continue;
+			}
+
+			double dx = end.XWhole - start.XWhole;
+			double dy = end.YWhole - start.YWhole;
+			double offset = (1 / bulge - bulge) / 4;
+			var center = new UnitPoint(start.XWhole + dx / 2 - dy * offset, start.YWhole + dy / 2 + dx * offset);
+			double radius = double.Hypot(start.XWhole - center.XWhole, start.YWhole - center.YWhole);
+			if (!double.IsFinite(radius) || radius == 0 || start.IsConnected(end))
+				throw Reader.InvalidPolyline(entity, sourceLine);
+			var arc = new ArcParameter(center, radius, bulge > 0 ? start : end, bulge > 0 ? end : start,
+				CommonEnums.eArc3PDirection.kCCW);
+			segments.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, arc, color));
+		}
+		return segments;
+	}
+
+	private static JoinTool ImportHatch(SolidHatch source)
+	{
+		const double connectionTolerance = 1e-9;
+		var boundaries = new JointToolParameter();
+		foreach (var path in source.Paths)
+		{
+			var edges = path is [netDxf.Entities.HatchBoundaryPath.Polyline polyline]
+				? ReadPolylineSegments(polyline.Vertexes.Select(vertex => new Vertex(vertex.X, vertex.Y, vertex.Z)).ToList(),
+					1, source.NormalZ, DxfColor.DefaultIndex, "HATCH", source.SourceLine)
+				: path.Select(ConvertEdge).ToList();
+			if (edges.Count == 0 || !IsClosed(edges))
+				throw new UnsupportedEntity("HATCH", source.SourceLine).ImportError();
+
+			if (path is not [netDxf.Entities.HatchBoundaryPath.Polyline] && source.NormalZ < 0)
+				edges = ScaleCommand.ScaleShapes(edges, new UnitPoint(0, 0), -1, 1);
+			var loop = JoinTool.GetJoinTool(new JointToolParameter { DrawingObjects = edges });
+			loop.AssignProductionRole(ProductionRole.Auxiliary);
+			foreach (var edge in edges)
+				edge.AssignProductionRole(ProductionRole.Auxiliary);
+			boundaries.DrawingObjects.Add(loop);
+		}
+		var hatch = JoinTool.GetJoinTool(boundaries);
+		hatch.IsDxfHatch = true;
+		hatch.AssignProductionRole(ProductionRole.Auxiliary);
+		return hatch;
+
+		IDrawObject ConvertEdge(netDxf.Entities.HatchBoundaryPath.Edge edge)
+		{
+			if (edge is netDxf.Entities.HatchBoundaryPath.Ellipse axis &&
+				!(double.Hypot(axis.EndMajorAxis.X, axis.EndMajorAxis.Y) is > 0 and < double.PositiveInfinity))
+				throw new UnsupportedEntity("HATCH", source.SourceLine).ImportError();
+
+			return edge.ConvertTo() switch
+			{
+				netDxf.Entities.Line line => LineTool.GetLine(new LineParameter(ToPoint(line.StartPoint), ToPoint(line.EndPoint))),
+				netDxf.Entities.Circle circle => CircleTool.GetCircle(new CircleParameter(ToPoint(circle.Center), circle.Radius)),
+				netDxf.Entities.Arc arc => ArcTool.GetArc(new ArcParameter(ToPoint(arc.Center), arc.Radius, arc.StartAngle, arc.EndAngle)),
+				netDxf.Entities.Ellipse ellipse => EllipseTool.GetEllipse(new EllipseParameter(ToPoint(ellipse.Center),
+					ellipse.MajorAxis / 2, ellipse.MinorAxis / 2, ellipse.Rotation,
+					ConversionHelper.DegressToRadians(ellipse.StartAngle),
+					ellipse.IsFullEllipse ? Math.Tau : ConversionHelper.DegressToRadians(ellipse.EndAngle))),
+				_ => throw new UnsupportedEntity("HATCH", source.SourceLine).ImportError()
+			};
+		}
+
+		static bool IsClosed(List<IDrawObject> edges)
+		{
+			if (edges is [CircleTool or EllipseTool { EllipseParam.IsFullEllipse: true }])
+				return true;
+			if (edges.Count < 2 || edges.Any(edge => edge is CircleTool or EllipseTool { EllipseParam.IsFullEllipse: true }))
+				return false;
+
+			var first = ShapeHelper.GetStartPoint(edges[0]);
+			var second = ShapeHelper.GetEndPoint(edges[0]);
+			return Connects(first, second) || Connects(second, first);
+
+			bool Connects(UnitPoint start, UnitPoint end)
+			{
+				for (int index = 1; index < edges.Count; index++)
+				{
+					var nextStart = ShapeHelper.GetStartPoint(edges[index]);
+					var nextEnd = ShapeHelper.GetEndPoint(edges[index]);
+					if (end.IsConnected(nextStart, connectionTolerance))
+						end = nextEnd;
+					else if (end.IsConnected(nextEnd, connectionTolerance))
+						end = nextStart;
+					else
+						return false;
+				}
+				return start.IsConnected(end, connectionTolerance);
+			}
+		}
+
+		static UnitPoint ToPoint(Vector3 point) => new(point.X, point.Y);
 	}
 
 	public static IDrawObject DrawEllipseDxf(Entity entity_0)
 	{
-		double double_ = 1.0;
-		Ellipse ellipse = entity_0 as Ellipse;
-		UnitPoint unitPoint = OCSToWCSUtil.ConvertOCSToWCS(new UnitPoint(ellipse.StartX, ellipse.StartY), 0.0, 0.0, double_);
-		UnitPoint unitPoint2 = new UnitPoint(unitPoint.XWhole + ellipse.EndX, unitPoint.YWhole + ellipse.EndY);
-		double num = PointHelper.Distance(unitPoint2, unitPoint);
-		double yRadius = num * ellipse.Ratio;
-		EllipseParameter ellipseParameter = new EllipseParameter(unitPoint);
-		ellipseParameter.XRadius = num;
-		ellipseParameter.YRadius = yRadius;
-		ellipseParameter.Angle = LineHelper.LineAngle(unitPoint, unitPoint2);
-		ellipseParameter.StartAngleR = GetEllipsePointAngleFromParametricAngle(ellipseParameter, ellipse.StartParameter);
-		ellipseParameter.EndAngleR = GetEllipsePointAngleFromParametricAngle(ellipseParameter, ellipse.EndParameter);
-		return ShapeFactory.CreateShape(CommonEnums.eShape.Ellipse, ellipseParameter, ellipse.Color);
-	}
+		var ellipse = (Ellipse)entity_0;
+		var center = new UnitPoint(ellipse.StartX, ellipse.StartY);
+		double majorRadius = double.Hypot(ellipse.EndX, ellipse.EndY);
+		double rotation = MathHelper.NormalizeAngle(Math.Atan2(ellipse.EndY, ellipse.EndX) * (180 / Math.PI));
+		var parameter = new EllipseParameter(center, majorRadius, majorRadius * ellipse.Ratio, rotation);
+		double sweep = ellipse.EndParameter - ellipse.StartParameter;
+		bool legacyFullEllipse = ellipse.StartParameter == 0 && ellipse.EndParameter == (float)Math.Tau;
+		if (Math.Abs(sweep) != Math.Tau && sweep != 0 && !legacyFullEllipse)
+		{
+			// CAD stores counter-clockwise angles relative to the major axis.
+			bool reversed = ellipse.NormalZ < 0;
+			parameter.StartAngleR = ToPolarAngle(reversed ? -ellipse.EndParameter : ellipse.StartParameter);
+			parameter.EndAngleR = ToPolarAngle(reversed ? -ellipse.StartParameter : ellipse.EndParameter);
+		}
+		return ShapeFactory.CreateShape(CommonEnums.eShape.Ellipse, parameter, ellipse.Color);
 
-	private static double GetEllipsePointAngleFromParametricAngle(EllipseParameter ellipseParam, double angleParam)
-	{
-		UnitPoint unitPoint = CircleHelper.PointOnCircle(ellipseParam.CenterPoint, ellipseParam.XRadius, angleParam);
-		return LineHelper.LineAngleR(unitPoint_1: new UnitPoint(double_1: CircleHelper.PointOnCircle(ellipseParam.CenterPoint, ellipseParam.YRadius, angleParam).YWhole, double_0: unitPoint.XWhole), unitPoint_0: ellipseParam.CenterPoint, double_0: 0.0) % (Math.PI * 2.0);
+		double ToPolarAngle(double angle)
+		{
+			double polarAngle = Math.Atan2(ellipse.Ratio * Math.Sin(angle), Math.Cos(angle));
+			return polarAngle < 0 ? polarAngle + Math.Tau : polarAngle;
+		}
 	}
 
 	public static IDrawObject DrawTextDxf(Entity entity_0, bool bool_0)
@@ -735,40 +899,38 @@ public class DXFImportExportExtended : Interface0
 		return ShapeFactory.CreateShape(CommonEnums.eShape.Text, textParameter2, text.Color);
 	}
 
-	public static IDrawObject DrawMTextDxf(Entity entity_0, bool bool_0)
+	public static IDrawObject DrawMTextDxf(Entity entity, bool legacyTextPlacement)
 	{
-		MText mText = entity_0 as MText;
-		UnitPoint unitPoint_ = new UnitPoint(mText.X, mText.Y);
-		double fontSize = 0.0;
-		string textString = mText.TextString;
-		if (string.IsNullOrEmpty(textString))
-		{
+		var text = (MText)entity;
+		if (string.IsNullOrEmpty(text.TextString))
 			return null;
-		}
-		if (!bool_0)
+
+		var insertionPoint = new UnitPoint(text.X, text.Y);
+		bool plain = MText.TryDecodePlainText(text.TextString, out string value);
+		var parameter = new MTextParameter(insertionPoint, value)
 		{
-			fontSize = DipHelper.PtToDip(mText.Height * CommonConstants.MMScan);
+			ContainsDxfFormatting = !plain,
+			Angle = text.Angle,
+			FontSize = legacyTextPlacement || text.Height <= 0 ? 1 : text.Height,
+		};
+		if (!legacyTextPlacement)
+		{
+			int attachment = Math.Clamp(text.AttachmentPoint, (short)1, (short)9) - 1;
+			var width = parameter.SecondPoint - parameter.FirstPoint;
+			var height = parameter.FourthPoint - parameter.FirstPoint;
+			parameter.AddOffset(width * (-(attachment % 3) / 2.0) + height * (-(attachment / 3) / 2.0));
 		}
-		unitPoint_ = OCSToWCSUtil.ConvertOCSToWCS(unitPoint_, mText.ExtrusionX, mText.ExtrusionY, mText.ExtrusionZ);
-		MTextParameter mTextParameter = new MTextParameter(unitPoint_, textString);
-		mTextParameter.Angle = mText.Angle;
-		mTextParameter.FontSize = fontSize;
-		MTextParameter shapeParam = mTextParameter;
-		return ShapeFactory.CreateShape(CommonEnums.eShape.MText, shapeParam, mText.Color);
+		return ShapeFactory.CreateShape(CommonEnums.eShape.MText, parameter, text.Color);
 	}
 
 	public static IDrawObject DrawDimensionDXF(Entity entity_0, Blocks blocks_0, Tables tables_0, bool bool_0)
 	{
 		Dimension dimension = entity_0 as Dimension;
 		List<IDrawObject> list = new List<IDrawObject>();
-		UnitPoint unitPoint_ = new UnitPoint(dimension.DimensionLocationPoint.X, dimension.DimensionLocationPoint.Y);
-		new UnitPoint(dimension.DimensionTextMidPoint.X, dimension.DimensionTextMidPoint.Y);
-		UnitPoint unitPoint_2 = new UnitPoint(dimension.DimensionReferencePoint1.X, dimension.DimensionReferencePoint1.Y);
-		UnitPoint unitPoint_3 = new UnitPoint(dimension.DimensionReferencePoint2.X, dimension.DimensionReferencePoint2.Y);
+		UnitPoint unitPoint_ = dimension.DefinitionPoint;
+		UnitPoint unitPoint_2 = dimension.FirstReferencePoint;
+		UnitPoint unitPoint_3 = dimension.SecondReferencePoint;
 		CommonEnums.DimensionType dimensionType = dimension.DimensionType;
-		double extrusionX = dimension.ExtrusionX;
-		double extrusionY = dimension.ExtrusionY;
-		double extrusionZ = dimension.ExtrusionZ;
 		UnitPoint unitPoint_4 = new UnitPoint(dimension.Step1Point.X, dimension.Step1Point.Y);
 		UnitPoint unitPoint_5 = new UnitPoint(dimension.Step2Point.X, dimension.Step2Point.Y);
 		UnitPoint unitPoint_6 = UnitPoint.Empty;
@@ -786,6 +948,15 @@ public class DXFImportExportExtended : Interface0
 				}
 				foreach (object item2 in item.method_12())
 				{
+					if (item2 is SolidHatch hatch)
+					{
+						list.Add(ImportHatch(hatch));
+						continue;
+					}
+					if (item2 is UnsupportedEntity { EntityType: "SOLID" })
+						continue;
+					if (item2 is UnsupportedEntity unsupported)
+						throw unsupported.ImportError();
 					string value = item2.ToString().Replace("DXFLibrary.", string.Empty);
 					switch ((CommonEnums.eDXFSections)Enum.Parse(typeof(CommonEnums.eDXFSections), value, ignoreCase: true))
 					{
@@ -800,10 +971,12 @@ public class DXFImportExportExtended : Interface0
 						break;
 					case CommonEnums.eDXFSections.MTEXT:
 					{
-						IDrawObject drawObject3 = ConvertDimensionMTextToText((MText)item2);
-						if (drawObject3 != null)
+						var text = (MText)item2;
+						var drawObject = ConvertDimensionMTextToText(text);
+						if (drawObject != null)
 						{
-							list.Add(drawObject3);
+							dimension.LabelHorizontalAlignment = ((text.AttachmentPoint - 1) % 3) / 2.0;
+							list.Add(drawObject);
 						}
 						break;
 					}
@@ -837,13 +1010,13 @@ public class DXFImportExportExtended : Interface0
 		{
 			unitPoint_ = new UnitPoint(0.0, 0.0);
 		}
-		unitPoint_2 = OCSToWCSUtil.ConvertOCSToWCS(unitPoint_2, extrusionX, extrusionY, extrusionZ);
-		unitPoint_3 = OCSToWCSUtil.ConvertOCSToWCS(unitPoint_3, extrusionX, extrusionY, extrusionZ);
-		unitPoint_ = OCSToWCSUtil.ConvertOCSToWCS(unitPoint_, extrusionX, extrusionY, extrusionZ);
-		return smethod_9(dimensionType, Common.DecodeEncodedNonAsciiCharacters(dimension.DimensionText), unitPoint_2, unitPoint_3, unitPoint_, list, dimension.Color, unitPoint_4, unitPoint_5, unitPoint_6);
+		var drawing = CreateImportedDimension(dimensionType, unitPoint_2, unitPoint_3, unitPoint_, list, unitPoint_4, unitPoint_5, unitPoint_6);
+		if (drawing != null && !dimension.UsesAutomaticText)
+			drawing.DxfDimensionTextOverride = Common.DecodeEncodedNonAsciiCharacters(dimension.UserText);
+		return drawing;
 	}
 
-	private static IDrawObject smethod_9(CommonEnums.DimensionType dimensionType_0, string string_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, List<IDrawObject> list_0, short short_0, UnitPoint unitPoint_3, UnitPoint unitPoint_4, UnitPoint unitPoint_5)
+	private static IDrawObject CreateImportedDimension(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, List<IDrawObject> list_0, UnitPoint unitPoint_3, UnitPoint unitPoint_4, UnitPoint unitPoint_5)
 	{
 		switch (dimensionType_0)
 		{
@@ -899,127 +1072,239 @@ public class DXFImportExportExtended : Interface0
 		}
 	}
 
-	public static IDrawObject DrawInsertDXF(Entity entity_0, Blocks blocks_0, bool bool_0)
+	public static IDrawObject DrawInsertDXF(Entity entity_0, Blocks blocks_0, bool bool_0) =>
+		new BlockExpansion(blocks_0, new LayerVisibility(null), bool_0, CancellationToken.None).Expand((Insert)entity_0);
+
+	private sealed class LayerVisibility(Tables tables, double globalLinetypeScale = 1)
 	{
-		Insert insert_0 = entity_0 as Insert;
-		string block = insert_0.Block;
-		List<IDrawObject> list = new List<IDrawObject>();
-		if (!string.IsNullOrEmpty(block))
+		private readonly Dictionary<string, Layer> layers = (tables?.method_12().OfType<Table>() ?? [])
+			.Where(table => table.Name == "LAYER")
+			.SelectMany(table => table.method_12().OfType<Layer>())
+			.GroupBy(layer => layer.Name, StringComparer.OrdinalIgnoreCase)
+			.ToDictionary(group => group.Key, group => group.First(), StringComparer.OrdinalIgnoreCase);
+
+		private readonly Dictionary<string, LineType> linetypes = (tables?.method_12().OfType<Table>() ?? [])
+			.Where(table => table.Name == "LTYPE")
+			.SelectMany(table => table.method_12().OfType<LineType>())
+			.GroupBy(type => type.PatternName, StringComparer.OrdinalIgnoreCase)
+			.ToDictionary(group => group.Key, group => group.First(), StringComparer.OrdinalIgnoreCase);
+
+		internal static string ResolveLayer(Entity entity, string inheritedLayer) =>
+			entity.DisplayAttributes?.Layer is { Length: > 0 } and not Layer.DefaultLayer and var layer
+				? layer : inheritedLayer ?? Layer.DefaultLayer;
+
+		internal DxfColor ResolveColor(Entity entity, string layer, DxfColor? insertColor)
 		{
-			foreach (Block item in blocks_0.method_12())
+			var attributes = entity.DisplayAttributes;
+			var color = (attributes?.ColorIndex ?? DxfColor.ByLayer) switch
 			{
-				if (!(item.BlockName == block))
-				{
-					continue;
-				}
-				foreach (object item2 in item.method_12())
-				{
-					string value = item2.ToString().Replace("DXFLibrary.", string.Empty);
-					switch ((CommonEnums.eDXFSections)Enum.Parse(typeof(CommonEnums.eDXFSections), value, ignoreCase: true))
-					{
-					case CommonEnums.eDXFSections.LINE:
-						list.Add(DrawLineDXF((Line)item2));
-						break;
-					case CommonEnums.eDXFSections.ARC:
-						list.Add(DrawArcDXF((Arc)item2));
-						break;
-					case CommonEnums.eDXFSections.CIRCLE:
-						list.Add(DrawCircleDXF((Circle)item2));
-						break;
-					case CommonEnums.eDXFSections.ELLIPSE:
-						list.Add(DrawEllipseDxf((Ellipse)item2));
-						break;
-					case CommonEnums.eDXFSections.POLYLINE:
-						list.AddRange(DrawPolyLineDxf((PolyLine)item2));
-						break;
-					case CommonEnums.eDXFSections.LWPOLYLINE:
-					{
-						List<IDrawObject> list2 = DrawLWPolyLineDxfNew((LWPolyLine)item2);
-						if (list2 != null)
-						{
-							list.AddRange(list2);
-						}
-						break;
-					}
-					case CommonEnums.eDXFSections.TEXT:
-					{
-						IDrawObject drawObject2 = DrawTextDxf((Text)item2, bool_0);
-						string text = ((TextTool)drawObject2).TextParam.Text;
-						if (!(text.Trim().ToUpperInvariant() == "NIL"))
-						{
-							list.Add(drawObject2);
-						}
-						break;
-					}
-					case CommonEnums.eDXFSections.SPLINE:
-						list.Add(DrawSPLineDXF((SpLine)item2));
-						break;
-					case CommonEnums.eDXFSections.INSERT:
-					{
-						IDrawObject drawObject = DrawInsertDXF((Insert)item2, blocks_0, bool_0);
-						if (drawObject != null)
-						{
-							list.Add(drawObject);
-						}
-						break;
-					}
-					case CommonEnums.eDXFSections.MTEXT:
-						list.Add(DrawMTextDxf((MText)item2, bool_0));
-						break;
-					case CommonEnums.eDXFSections.POINT:
-						list.Add(DrawPointDXF((DXFLibrary.Point)item2));
-						break;
-					}
-				}
+				DxfColor.ByLayer => layers.TryGetValue(layer, out var definition) ? definition.Color : new DxfColor(DxfColor.DefaultIndex),
+				DxfColor.ByBlock => insertColor ?? new DxfColor(DxfColor.DefaultIndex),
+				short index => new DxfColor(index)
+			};
+			// True color is used for display and does not encode a machining operation.
+			return (attributes?.TrueColor ?? color.Rgb) is { } rgb ? new DxfColor(DxfColor.DefaultIndex, rgb) : color;
+		}
+
+		private static string EntityLinetype(Entity entity) =>
+			string.IsNullOrEmpty(entity.DisplayAttributes?.Linetype) ? DxfLinePattern.ByLayer
+				: entity.DisplayAttributes.Linetype.ToUpperInvariant();
+
+		internal DxfLinePattern ResolveLinetype(Entity entity, string layer, DxfLinePattern insertPattern)
+		{
+			string name = EntityLinetype(entity);
+			if (name == DxfLinePattern.ByBlock)
+				return insertPattern;
+			if (name == DxfLinePattern.ByLayer)
+				name = layers.TryGetValue(layer, out var definition) ? definition.Linetype : null;
+			if (string.IsNullOrEmpty(name) || name.Equals(DxfLinePattern.Continuous, StringComparison.OrdinalIgnoreCase))
+				return null;
+			if (linetypes.TryGetValue(name, out var linetype) && linetype.Pattern is { } pattern)
+				return pattern;
+
+			throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
+				LocalizedText.Get("DxfImport.UnsupportedLinetype"), name, entity.SourceLine));
+		}
+
+		internal void Apply(Entity entity, IDrawObject shape, string inheritedLayer = null,
+			DxfColor? insertColor = null, DxfLinePattern insertPattern = null)
+		{
+			string layer = ResolveLayer(entity, inheritedLayer);
+			layers.TryGetValue(layer, out var definition);
+			shape.DxfLayerName = definition?.Name ?? layer;
+			shape.DxfLayerLocked = definition?.IsLocked == true;
+			shape.DxfLayerOff = definition?.IsOff == true;
+			shape.DxfLayerFrozen = definition?.IsFrozen == true;
+			shape.DxfEntityHidden = entity.DisplayAttributes is
+				({ Invisible: true } or { LayerOff: true } or { PaperSpace: true });
+			var attributes = entity.DisplayAttributes;
+			if (attributes == null)
+				return;
+			shape.DxfLayerColor = definition?.Color;
+			shape.DxfUsesInsertLayer = inheritedLayer != null && (string.IsNullOrEmpty(attributes.Layer) || attributes.Layer == Layer.DefaultLayer);
+			shape.DxfEntityColor = new DxfColor(attributes.ColorIndex, attributes.TrueColor);
+			var effective = ResolveColor(entity, layer, insertColor);
+			shape.DxfEntityLinetype = EntityLinetype(entity);
+			if (!string.IsNullOrEmpty(definition?.Linetype) && linetypes.TryGetValue(definition.Linetype, out var lineType))
+				shape.DxfLayerPattern = lineType.Pattern;
+			var displayPattern = ResolveLinetype(entity, layer, insertPattern);
+			double? patternScale = displayPattern is { Segments.Length: > 0 } ? attributes.LinetypeScale * globalLinetypeScale : null;
+			if (patternScale is double lengthScale && (!double.IsFinite(lengthScale) || lengthScale <= 0 ||
+				!double.IsFinite(lengthScale * displayPattern.Segments.Sum(double.Abs))))
+				throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
+					LocalizedText.Get("DxfImport.UnsupportedLinetype"), displayPattern.Name, entity.SourceLine));
+
+			ApplyAppearance(shape);
+			if (shape is JoinTool join)
+				join.JointToolParameter.DrawingObjects.ForEach(ApplyAppearance);
+
+			void ApplyAppearance(IDrawObject item)
+			{
+				item.DxfDisplayPattern = displayPattern;
+				item.DxfLinetypeScale = patternScale;
+				item.DxfDisplayColor = effective;
+				item.OperationMode.Mode = item.OperationMode.ToOperationMode(effective.Index);
+				if (item.ObjectType == CommonEnums.eShape.Dimension || shape.IsDxfHatch)
+					item.AssignProductionRole(ProductionRole.Auxiliary);
+				else if (attributes.ProductionRole != ProductionRole.Unspecified)
+					item.AssignProductionRole(attributes.ProductionRole);
 			}
 		}
-		if (list.Count == 0)
+	}
+
+	private sealed class BlockExpansion(Blocks blocks, LayerVisibility visibility, bool legacyTextPlacement, CancellationToken cancellationToken)
+	{
+		private const int MaximumDepth = 32;
+		private const int MaximumExpandedEntities = 100_000;
+
+		private readonly ILookup<string, Block> definitions = blocks.method_12().OfType<Block>()
+			.ToLookup(block => block.BlockName, StringComparer.OrdinalIgnoreCase);
+		private readonly HashSet<string> activeBlocks = new(StringComparer.OrdinalIgnoreCase);
+		private int remainingEntities = MaximumExpandedEntities;
+
+		internal IDrawObject Expand(Insert insert, string inheritedLayer = null,
+			DxfColor? inheritedColor = null, DxfLinePattern inheritedPattern = null)
 		{
-			return null;
-		}
-		UnitPoint unitPoint_0 = default;
-		ref UnitPoint reference = ref unitPoint_0;
-		reference = new UnitPoint(insert_0.X, insert_0.Y);
-		unitPoint_0 = OCSToWCSUtil.ConvertOCSToWCS(unitPoint_0, insert_0.ExtrusionX, insert_0.ExtrusionY, insert_0.ExtrusionZ);
-		if (insert_0.XScale != 1.0 || insert_0.YScale != 1.0)
-		{
-			list = ScaleCommand.ScaleShapes(list, unitPoint_0, insert_0.XScale, insert_0.YScale);
-		}
-		list.ForEach((IDrawObject idrawObject_0) =>
-		{
-			idrawObject_0.Move(unitPoint_0);
-		});
-		if (insert_0.RotationAngle != 0.0)
-		{
-			list.ForEach((IDrawObject idrawObject_0) =>
+			cancellationToken.ThrowIfCancellationRequested();
+			var name = insert.Block;
+			if (definitions[name].Take(2).ToArray() is not [var definition])
+				throw BlockError("DxfImport.BlockDefinition", name);
+			if (insert.IsArray || insert.Elevation != 0 || definition.Elevation != 0
+				|| insert.ExtrusionX != 0 || insert.ExtrusionY != 0 || insert.ExtrusionZ < 0
+				|| insert.XScale == 0 || insert.YScale == 0)
+				throw BlockError("DxfImport.BlockTransform", name);
+			if (activeBlocks.Count >= MaximumDepth || !activeBlocks.Add(name))
+				throw BlockError("DxfImport.BlockExpansion", name);
+
+			try
 			{
-				idrawObject_0.RotateShape(insert_0.RotationAngle, unitPoint_0);
-			});
+				string layer = LayerVisibility.ResolveLayer(insert, inheritedLayer);
+				var color = visibility.ResolveColor(insert, layer, inheritedColor);
+				var pattern = visibility.ResolveLinetype(insert, layer, inheritedPattern);
+				var geometry = new List<IDrawObject>();
+				foreach (var entity in definition.method_12())
+				{
+					cancellationToken.ThrowIfCancellationRequested();
+					if (remainingEntities-- <= 0)
+						throw BlockError("DxfImport.BlockExpansion", name);
+					switch (entity)
+					{
+					case UnsupportedEntity unsupported:
+						throw unsupported.ImportError();
+					case SolidHatch hatch:
+						remainingEntities -= hatch.EdgeCount;
+						if (remainingEntities < 0)
+							throw BlockError("DxfImport.BlockExpansion", name);
+						break;
+					case PolyLine polyline:
+						AddPolylines(polyline, DrawPolyLineDxf(polyline));
+						continue;
+					case LWPolyLine polyline:
+						AddPolylines(polyline, DrawLWPolyLineDxfNew(polyline) ?? []);
+						continue;
+					}
+
+					var shape = entity switch
+					{
+						Line line => DrawLineDXF(line),
+						Arc arc => DrawArcDXF(arc),
+						Circle circle => DrawCircleDXF(circle),
+						Ellipse ellipse => DrawEllipseDxf(ellipse),
+						Text text => DrawTextDxf(text, legacyTextPlacement),
+						SpLine spline => DrawSPLineDXF(spline),
+						Insert nested => Expand(nested, layer, color, pattern),
+						MText text => DrawMTextDxf(text, legacyTextPlacement),
+						DXFLibrary.Point point => DrawPointDXF(point),
+						SolidHatch hatch => ImportHatch(hatch),
+						_ => null
+					};
+					if (shape is TextTool textShape && string.Equals(textShape.TextParam.Text.Trim(), "NIL", StringComparison.OrdinalIgnoreCase))
+						continue;
+					if (shape != null)
+					{
+						if (entity is not Insert)
+							visibility.Apply((Entity)entity, shape, layer, color, pattern);
+						geometry.Add(shape);
+					}
+				}
+				if (geometry.Count == 0)
+					return null;
+
+				var origin = new UnitPoint(0, 0);
+				var basePoint = definition.BasePoint;
+				if (basePoint != origin)
+					geometry.ForEach(shape => shape.Move(origin - basePoint));
+				if (insert.XScale != 1 || insert.YScale != 1)
+				{
+					geometry = ScaleCommand.ScaleShapes(geometry, origin, insert.XScale, insert.YScale);
+					if (Math.Abs(insert.XScale) == Math.Abs(insert.YScale))
+						ScaleLinetypes(geometry, Math.Abs(insert.XScale));
+				}
+
+				var translation = new UnitPoint(insert.X, insert.Y);
+				foreach (var shape in geometry)
+				{
+					if (insert.RotationAngle != 0)
+						shape.RotateShape(insert.RotationAngle, origin);
+					shape.Move(translation);
+				}
+				var expanded = ShapeFactory.CreateShape(CommonEnums.eShape.Insert,
+					new InsertParameter(insert.X, insert.Y, geometry, moveObjects: false));
+				visibility.Apply(insert, expanded, inheritedLayer, inheritedColor, inheritedPattern);
+				return expanded;
+
+				void AddPolylines(Entity entity, List<IDrawObject> shapes)
+				{
+					foreach (var shape in shapes)
+						visibility.Apply(entity, shape, layer, color, pattern);
+					geometry.AddRange(shapes);
+				}
+			}
+			finally
+			{
+				activeBlocks.Remove(name);
+			}
 		}
-		return ShapeFactory.CreateShape(CommonEnums.eShape.Insert, new InsertParameter(unitPoint_0.X, unitPoint_0.Y, list, moveObjects: false));
+
+		private static InvalidDataException BlockError(string key, string name) =>
+			new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get(key), name));
 	}
 
 	public static IDrawObject DrawSPLineDXF(Entity entity_0)
 	{
-		SpLine spLine = entity_0 as SpLine;
-		List<UnitPoint> list_0 = new List<UnitPoint>();
-		List<float> list = spLine.Weights.Count == 0
-			? new List<float>()
-			: new List<float>(spLine.Weights);
-		if (list.Count != 0 && list.Count != spLine.ControlPoints.Count)
+		var spline = (SpLine)entity_0;
+		var controls = spline.PreciseControls ?? spline.ControlPoints.ConvertAll(point => new UnitPoint(point.X, point.Y));
+		var knots = spline.PreciseKnots ?? spline.KnotPoints.ConvertAll(value => (double)value);
+		var weights = spline.PreciseWeights ?? spline.Weights.ConvertAll(value => (double)value);
+		if (weights.Count == 0)
+			weights = Enumerable.Repeat(1.0, controls.Count).ToList();
+		if (weights.Count != controls.Count)
 		{
-			throw new InvalidDataException("SPLINE weight count does not match its control point count.");
+			throw SpLine.InvalidDefinition(spline.SourceLine);
 		}
-		spLine.ControlPoints.ForEach((SteelsCAM.DrawingGeometry.PointF pointF_0) =>
-		{
-			list_0.Add(new UnitPoint(pointF_0.X, pointF_0.Y));
-		});
-		for (int num = list.Count; num < spLine.ControlPoints.Count; num++)
-		{
-			list.Add(1f);
-		}
-		SplineParameter shapeParam = new SplineParameter(list_0, spLine.KnotPoints, spLine.Degree, 1E-10, 1E-10, list);
-		return ShapeFactory.CreateShape(CommonEnums.eShape.Spline, shapeParam, spLine.Color);
+		var parameter = new SplineParameter(controls.ToList(), knots, spline.Degree, spline.ControlTolerance,
+			spline.KnotTolerance, weights, spline.IsPeriodic);
+		return ShapeFactory.CreateShape(CommonEnums.eShape.Spline, parameter, spline.Color);
 	}
 
 	private static double smethod_10(int int_0, int int_1, double double_0, int int_2, List<double> list_0)
@@ -1388,32 +1673,24 @@ public class DXFImportExportExtended : Interface0
 		return string.Empty;
 	}
 
-	public static IDrawObject ConvertDimensionMTextToText(Entity entity_0)
+	public static IDrawObject ConvertDimensionMTextToText(Entity entity)
 	{
-		MText mText = entity_0 as MText;
-		string textString = mText.TextString;
-		if (string.IsNullOrEmpty(textString))
-		{
+		var text = (MText)entity;
+		if (string.IsNullOrEmpty(text.TextString) || text.AttachmentPoint is < 1 or > 9)
 			return null;
-		}
-		textString = Common.DecodeEncodedNonAsciiCharacters(textString);
-		UnitPoint p = new UnitPoint(mText.X, mText.Y);
-		short attachmentPoint = mText.AttachmentPoint;
-		TextParameter textParameter = new TextParameter(p, textString);
-		textParameter.Angle = mText.Angle;
-		textParameter.FontSize = DipHelper.PtToDip(mText.Height * CommonConstants.MMScan);
-		TextParameter textParameter2 = textParameter;
-		switch (attachmentPoint)
+
+		if (!MText.TryDecodePlainText(text.TextString, out string value))
+			value = Common.DecodeEncodedNonAsciiCharacters(text.TextString);
+		var parameter = new TextParameter(new UnitPoint(text.X, text.Y), value)
 		{
-		case 5:
-			textParameter2.ShiftFirstPointToMidpoint();
-			break;
-		default:
-			return null;
-		case 1:
-			break;
-		}
-		return ShapeFactory.CreateShape(CommonEnums.eShape.Text, textParameter2, mText.Color);
+			Angle = text.Angle,
+			FontSize = DipHelper.PtToDip(text.Height * CommonConstants.MMScan)
+		};
+		int attachment = text.AttachmentPoint - 1;
+		var width = parameter.SecondPoint - parameter.FirstPoint;
+		var height = parameter.FourthPoint - parameter.FirstPoint;
+		parameter.AddOffset(width * (-(attachment % 3) / 2.0) + height * (-(attachment / 3) / 2.0));
+		return ShapeFactory.CreateShape(CommonEnums.eShape.Text, parameter, text.Color);
 	}
 
 	public static IDrawObject DrawDimensionTextDxf(Entity entity_0, Tables tables_0, bool bool_0)

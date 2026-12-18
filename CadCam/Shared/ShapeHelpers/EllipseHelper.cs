@@ -91,28 +91,69 @@ public class EllipseHelper
 
 	public static UnitPoint GetPointOnEllipseUsingLinearEqn(EllipseParameter ellipseParam, double angleR)
 	{
-		double xRadius = ellipseParam.XRadius;
-		double yRadius = ellipseParam.YRadius;
-		double num = angleR * (180.0 / Math.PI);
-		double num2 = num;
-		if (num2 < 0.0)
-		{
-			num2 += 360.0;
-		}
-		int num3 = (!(num2 > 90.0) || num2 > 270.0) ? 1 : (-1);
-		double num4 = xRadius * xRadius;
-		double num5 = yRadius * yRadius;
-		double num6 = Math.Tan(angleR);
-		double num7 = num6 * num6;
-		double num8 = (double)num3 * xRadius * yRadius / Math.Sqrt(num5 + num4 * num7);
-		double num9 = num6 * num8;
-		double num10 = ConversionHelper.DegressToRadians(ellipseParam.Angle).RoundToThreePrecision();
-		double num11 = num8 * Math.Cos(num10) - num9 * Math.Sin(num10);
-		double num12 = num9 * Math.Cos(num10) + num8 * Math.Sin(num10);
-		double double_ = ellipseParam.CenterPoint.XWhole + num11;
-		double double_2 = ellipseParam.CenterPoint.YWhole + num12;
-		return new UnitPoint(double_, double_2);
+		var (sin, cos) = Math.SinCos(angleR);
+		double radius = PolarRadius(ellipseParam.XRadius, ellipseParam.YRadius, sin, cos);
+		var (rotationSin, rotationCos) = Math.SinCos(ConversionHelper.DegressToRadians(ellipseParam.Angle));
+		return new UnitPoint(
+			ellipseParam.CenterPoint.XWhole + radius * (cos * rotationCos - sin * rotationSin),
+			ellipseParam.CenterPoint.YWhole + radius * (cos * rotationSin + sin * rotationCos));
 	}
+
+	internal static void Scale(EllipseParameter ellipse, UnitPoint origin, double scaleX, double scaleY)
+	{
+		ellipse.CenterPoint = PointHelper.GetScaledPoint(origin, ellipse.CenterPoint, scaleX, scaleY);
+		double xRadius = ellipse.XRadius;
+		double yRadius = ellipse.YRadius;
+		if (scaleX == scaleY && scaleX > 0)
+		{
+			ellipse.XRadius *= scaleX;
+			ellipse.YRadius *= scaleY;
+			return;
+		}
+
+		var (sin, cos) = Math.SinCos(ConversionHelper.DegressToRadians(ellipse.Angle));
+		double ux = (xRadius * cos) * scaleX;
+		double uy = (xRadius * sin) * scaleY;
+		double vx = (-yRadius * sin) * scaleX;
+		double vy = (yRadius * cos) * scaleY;
+		double scale = Math.Max(Math.Max(Math.Abs(ux), Math.Abs(uy)), Math.Max(Math.Abs(vx), Math.Abs(vy)));
+		ux /= scale;
+		uy /= scale;
+		vx /= scale;
+		vy /= scale;
+		// The principal axes are the eigenvectors of the transformed basis times its transpose.
+		double xx = ux * ux + vx * vx;
+		double yy = uy * uy + vy * vy;
+		double xy = ux * uy + vx * vy;
+		double semiMajor = Math.Sqrt((xx + yy + double.Hypot(xx - yy, 2 * xy)) / 2);
+		double axisAngle = Math.Atan2(2 * xy, xx - yy) / 2;
+		var (axisSin, axisCos) = Math.SinCos(axisAngle);
+
+		if (!ellipse.IsFullEllipse)
+		{
+			double start = TransformAngle(ellipse.StartAngleR);
+			double end = TransformAngle(ellipse.EndAngleR);
+			bool mirrored = (scaleX < 0) != (scaleY < 0);
+			ellipse.StartAngleR = mirrored ? end : start;
+			ellipse.EndAngleR = mirrored ? start : end;
+		}
+		ellipse.XRadius = semiMajor * scale;
+		ellipse.YRadius = Math.Abs(ux * vy - uy * vx) / semiMajor * scale;
+		ellipse.Angle = netDxf.MathHelper.NormalizeAngle(axisAngle * (180 / Math.PI));
+
+		double TransformAngle(double angle)
+		{
+			var (angleSin, angleCos) = Math.SinCos(angle);
+			double radius = PolarRadius(xRadius, yRadius, angleSin, angleCos);
+			double x = radius * (angleCos * cos - angleSin * sin) * scaleX;
+			double y = radius * (angleCos * sin + angleSin * cos) * scaleY;
+			double localAngle = Math.Atan2(y * axisCos - x * axisSin, x * axisCos + y * axisSin);
+			return localAngle < 0 ? localAngle + Math.Tau : localAngle;
+		}
+	}
+
+	private static double PolarRadius(double xRadius, double yRadius, double sin, double cos) =>
+		1 / double.Hypot(cos / xRadius, sin / yRadius);
 
 	public static UnitPoint GetPointOnEllipse(EllipseTool ellipseTool_0, double double_0)
 	{

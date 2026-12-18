@@ -254,7 +254,7 @@ Windows 7 i?in Service Pack 1 ve Platform G?ncellemesi gerekir.</value>
     <value>Açılı kesim için takım yolları çakışmaktadır.</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>CADCAM Files .CCA|*.CCA</value>
+    <value>CAD/CAM çizimleri (*.CCA)|*.CCA</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>Hesap makinesi yok.</value>
@@ -522,7 +522,7 @@ Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE
     <value>DXF Files .DXF|*.DXF</value>
   </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
-    <value>DXF Dosya İthalat</value>
+    <value>DXF içe aktarma</value>
   </data>
   <data name="Messages.DarwRemnant" xml:space="preserve">
     <value>Remnamt Beraberlik:</value>
@@ -7696,6 +7696,9 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Workspace.DrawingSaveFailed" xml:space="preserve">
     <value>Çizim kaydedilemedi.</value>
   </data>
+  <data name="Workspace.SplineConversionFailed" xml:space="preserve">
+    <value>Spline, {0:0.00} mm tolerans içinde dönüştürülemedi. Parçayı eklemeden önce kontrol noktalarını inceleyin veya eğriyi basitleştirin.</value>
+  </data>
   <data name="Workspace.InvalidTransfer" xml:space="preserve">
     <value>Açık veya desteklenmeyen konturları ve ofset hatalarını kontrol edin. Geometriyi CAD'de düzeltip yeniden deneyin.</value>
   </data>
@@ -7773,5 +7776,127 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Program.Export" xml:space="preserve">
     <value>G-code dışa aktar…</value>
+  </data>
+  <data name="DxfImport.InvalidUnits" xml:space="preserve">
+    <value>DXF dosyasındaki $INSUNITS değeri geçersiz. Kaynak uygulamada çizim birimini kontrol edip dosyayı yeniden dışa aktarın.</value>
+  </data>
+  <data name="DxfImport.DimensionUnitChange" xml:space="preserve">
+    <value>DXF dosyasında birim dönüşümü gerektiren ölçülendirmeler var. Çizimi mevcut proje biriminde dışa aktarıp tekrar açın.</value>
+  </data>
+  <data name="DxfImport.MissingUnits" xml:space="preserve">
+    <value>DXF dosyasında birim belirtilmemiş. Kaynak koordinatların birimini seçin.
+mm → {0:G6} × {1:G6} {4}
+in → {2:G6} × {3:G6} {4}</value>
+  </data>
+  <data name="DxfImport.DrawingSize" xml:space="preserve">
+    <value>Çizim boyutu {0:G6} × {1:G6} {2}</value>
+  </data>
+  <data name="DxfImport.EntityDepth" xml:space="preserve">
+    <value>DXF dosyasının {1}. satırındaki {0} öğesi XY düzleminin dışında veya kalınlığa sahip. İstenen konturu XY düzleminde, kalınlık vermeden dışa aktarın.</value>
+  </data>
+  <data name="DxfImport.InvalidCoordinate" xml:space="preserve">
+    <value>DXF dosyasının {1}. satırındaki {0} öğesinde geçersiz koordinat ({2}) var. Kaynak çizimdeki öğeyi kontrol edin.</value>
+  </data>
+  <data name="DxfExport.SplineVersionNotice" xml:space="preserve">
+    <value>Spline eğrilerini korumak için çizim daha yeni bir DXF sürümünde kaydedildi. DXF R12 bu eğrilerin yaklaşık geometriye dönüştürülmesini gerektirir.</value>
+  </data>
+  <data name="Drawing.NestingOpenFailed" xml:space="preserve">
+    <value>{0} yerleşim dosyası olarak okunamadı.</value>
+  </data>
+  <data name="Drawing.SaveFailed" xml:space="preserve">
+    <value>{0} kaydedilemedi. Hedefin yazılabilir olduğunu ve yeterli boş alan bulunduğunu kontrol edin.</value>
+  </data>
+  <data name="Wpf.mainwindow.PreviousContourIssue" xml:space="preserve">
+    <value>Önceki sorun</value>
+  </data>
+  <data name="Wpf.mainwindow.NextContourIssue" xml:space="preserve">
+    <value>Sonraki sorun</value>
+  </data>
+  <data name="ContourCheck.NoIssues" xml:space="preserve">
+    <value>Çizimdeki sorunları bulmak için Hata Algıla komutunu çalıştırın.</value>
+  </data>
+  <data name="ContourCheck.Gap" xml:space="preserve">
+    <value>Açıklık {0:G6} {1}</value>
+  </data>
+  <data name="ContourCheck.Duplicate" xml:space="preserve">
+    <value>Mükerrer kenar</value>
+  </data>
+  <data name="ContourCheck.OpenEndpoint" xml:space="preserve">
+    <value>Açık uç</value>
+  </data>
+  <data name="ContourCheck.Intersection" xml:space="preserve">
+    <value>Kesişim</value>
+  </data>
+  <data name="ContourCheck.Overlap" xml:space="preserve">
+    <value>Örtüşen kenarlar</value>
+  </data>
+  <data name="ContourCheck.Nesting" xml:space="preserve">
+    <value>Kontur iç içelik çakışması</value>
+  </data>
+  <data name="ContourRepair.NoProposal" xml:space="preserve">
+    <value>Sorunlu konturu seçin. Tolerans içinde kapalı bir onarım doğrulanamadı. İşaretli uçları, örtüşmeleri veya kesişimleri kontrol edin.</value>
+  </data>
+  <data name="ContourRepair.Preview" xml:space="preserve">
+    <value>Değişen nesne: {0}. Silinen nesne: {1}. En büyük uç kayması: {2:G6} {3}.
+Kontur uzunluğu: {4:G6} → {5:G6} {3}.
+Çizimde gösterilen onarım uygulansın mı?</value>
+  </data>
+  <data name="Workspace.TransferSummary" xml:space="preserve">
+    <value>{0} parça · {1} delik · {2} markalama yolu · {3} açık yol
+{4} öğe hariç tutuldu · {5} öğedeki spline dönüştürüldü</value>
+  </data>
+  <data name="DxfImport.BlockDefinition" xml:space="preserve">
+    <value>{0} blok tanımı eksik veya belirsiz. Kaynak çizimde başvuruyu düzeltip dosyayı yeniden dışa aktarın.</value>
+  </data>
+  <data name="DxfImport.BlockTransform" xml:space="preserve">
+    <value>{0} bloğunda bu 2B içe aktarmada korunamayan bir dizi, yükseklik, yön veya ölçek var. Konturları XY düzleminde ayrı ayrı dışa aktarın.</value>
+  </data>
+  <data name="DxfImport.BlockExpansion" xml:space="preserve">
+    <value>{0} bloğunda döngüsel başvuru var veya içe aktarma sınırı aşıldı. İç içe blokları sadeleştirip çizimi yeniden dışa aktarın.</value>
+  </data>
+  <data name="DxfImport.InvalidBinary" xml:space="preserve">
+    <value>İkili DXF verisi {0}. baytta geçersiz.</value>
+  </data>
+  <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
+    <value>DXF dosyasının {1}. satırındaki {0} öğesi içe aktarılamıyor. İstenen konturları desteklenen 2B geometri olarak dışa aktarın.</value>
+  </data>
+  <data name="Workspace.ProductionRole" xml:space="preserve">
+    <value>Üretim işlemi</value>
+  </data>
+  <data name="Workspace.ProductionRoleSelection" xml:space="preserve">
+    <value>Seçili nesneler</value>
+  </data>
+  <data name="Workspace.ProductionRoleLayers" xml:space="preserve">
+    <value>Seçimin DXF katmanları</value>
+  </data>
+  <data name="Workspace.ProductionRoleCut" xml:space="preserve">
+    <value>Kesim</value>
+  </data>
+  <data name="Workspace.ProductionRoleMark" xml:space="preserve">
+    <value>Markalama</value>
+  </data>
+  <data name="Workspace.ProductionRoleAuxiliary" xml:space="preserve">
+    <value>Yardımcı</value>
+  </data>
+  <data name="Workspace.ProductionRoleExclude" xml:space="preserve">
+    <value>Hariç</value>
+  </data>
+  <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
+    <value>{0} kesim yolu, {1} markalama yolu ve {2} açık yol için işlem türü önerildi. Bu işlem türleriyle devam edilsin mi?</value>
+  </data>
+  <data name="DxfImport.InvalidSpline" xml:space="preserve">
+    <value>DXF dosyasının {0}. satırındaki SPLINE tanımı geçersiz veya desteklenmiyor. Dereceyi, düğümleri, kontrol noktalarını, ağırlıkları ve kapalılığı kontrol edin.</value>
+  </data>
+  <data name="DxfImport.InvalidEllipse" xml:space="preserve">
+    <value>DXF dosyasının {0}. satırındaki elipsin ekseni, yarıçap oranı veya normal vektörü geçersiz.</value>
+  </data>
+  <data name="DxfImport.PolylineDefinition" xml:space="preserve">
+    <value>DXF dosyasının {1}. satırı yakınındaki {0} çoklu çizgisinin tanımı geçersiz.</value>
+  </data>
+  <data name="DxfImport.PolylineWidth" xml:space="preserve">
+    <value>DXF dosyasının {1}. satırındaki {0} öğesine genişlik verilmiş. Sınırlarını sıfır genişlikli ayrı konturlar olarak dışa aktarın.</value>
+  </data>
+  <data name="DxfImport.UnsupportedLinetype" xml:space="preserve">
+    <value>DXF dosyasının {1}. satırı yakınında kullanılan {0} çizgi tipi eksik, geçersiz veya desteklenmeyen bir desen içeriyor. Kaynak çizimde kontrol edin veya basit bir çizgi tipiyle değiştirin.</value>
   </data>
 </root>

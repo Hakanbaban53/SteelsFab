@@ -70,6 +70,17 @@ public partial class SheetInfo
 		return null;
 	}
 
+	internal void ApplyStoredContourOffsets()
+	{
+		foreach (var part in GetAllCamShapes() ?? [])
+		{
+			var contours = part.CAMShapeParam;
+			foreach (var contour in contours.ClosedShapeInnerObjects.Concat(contours.MarkingShapes)
+				.Concat(contours.OpenShapes).Prepend(contours.ClosedShapeOuterLayer))
+				contour?.ApplyStoredOffsets();
+		}
+	}
+
 	public List<CompositeDimensionTool> GetAllDimensionShapes()
 	{
 		if (DimensionLayer != null)

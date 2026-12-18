@@ -12,6 +12,7 @@ using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.Data;
+using SteelsCAM.Data.Storage;
 
 namespace SteelsCAM.CadCam;
 
@@ -182,8 +183,16 @@ public class SheetHelper
 		{
 			sheetInfo_0.FileName = GetFileName();
 		}
-		string fileName = sheetInfo_0.FileName;
-		return SerializationHelper.ProtoSerialize(sheetInfo_0, fileName);
+		try
+		{
+			AtomicUserFile.Replace(sheetInfo_0.FileName, output => ProtobufDrawingFile.Write(output, sheetInfo_0));
+			return true;
+		}
+		catch (Exception error)
+		{
+			ExceptionHelper.LogError(error);
+			return false;
+		}
 	}
 
 	public static bool LoadSheet(string string_0, out SheetInfo sheetInfo_0)
@@ -238,6 +247,7 @@ public class SheetHelper
 
 	public static void LoadCanvasFromSheetInfo(SheetInfo sheetInfo_0, CamCanvas wpfcamCanvas_0, bool bool_0 = false)
 	{
+		sheetInfo_0.ApplyStoredContourOffsets();
 		wpfcamCanvas_0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
 		{
 			wpfcamCanvas_0.DataModel.DeleteAllObject();

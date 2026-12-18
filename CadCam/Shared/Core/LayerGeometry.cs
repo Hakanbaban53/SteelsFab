@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Avalonia.Media;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Rendering;
 using OperationMode = SteelsCAM.CadCam.CommonEnums.eOperationMode;
 
@@ -10,6 +12,9 @@ public class LayerGeometry : LayerGeometryBase
 {
 	private readonly Dictionary<IDrawObject, Geometry> geometries = new();
 	private readonly CanvasOperationPaths paths = new();
+	private readonly Dictionary<DxfStroke, GeometryGroup> dxfPaths = new();
+
+	private readonly record struct DxfStroke(DxfColor? Color, OperationMode Operation, bool Filled, DxfLinePattern Pattern, double Scale, IDrawObject Hatch);
 	private readonly List<(OperationMode Mode, Geometry Geometry)> filledPoints = new();
 
 	public LayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer)
@@ -33,12 +38,19 @@ public class LayerGeometry : LayerGeometryBase
 		using var options = context.PushRenderOptions(new RenderOptions { EdgeMode = EdgeMode.Antialias });
 		paths.Draw(context, strokeWidth, colors.GetBrush(colors.DrawingColor),
 			colors.GetBrush(colors.MarkingColor), colors.GetBrush(colors.OpenShapeColor));
+		foreach (var (style, geometry) in dxfPaths)
+			DrawDxfGeometry(context, colors, strokeWidth, style, geometry);
 	}
 
 	public override void DeleteDrawObject(IDrawObject objectToDelete, bool createOrUpdateGeometry = true)
 	{
 		lock (insertRemoveLock)
+		{
 			geometries.Remove(objectToDelete);
+			if (drawingCanvas is CadCanvas && objectToDelete is (InsertTool or JoinTool))
+				foreach (var child in objectToDelete.VisibleDxfObjects())
+					geometries.Remove(child);
+		}
 	}
 
 	public override void Clear()
@@ -52,34 +64,29 @@ public class LayerGeometry : LayerGeometryBase
 	private void ClearPaths()
 	{
 		paths.Clear();
+		dxfPaths.Clear();
 		filledPoints.Clear();
 	}
 
 	private void UpdatePaths()
 	{
 		ClearPaths();
+		bool cad = drawingCanvas is CadCanvas;
 		foreach (var item in layerToDraw.Objects)
 		{
-			var mode = item.OperationMode.Mode;
-			var group = paths.GetGroup(mode);
-			bool isPoint = item.ObjectType == CommonEnums.eShape.Point;
-			if (group == null && !isPoint)
+			if (cad && item.IsDxfHidden)
 				continue;
-
 			try
 			{
-				if (!geometries.TryGetValue(item, out var geometry) || item.ShapeParam.IsDirty)
+				if (cad && item is (InsertTool or JoinTool))
 				{
-					geometry = CanvasContour.CreateGeometry(item);
-					lock (insertRemoveLock)
-						geometries[item] = geometry;
+					var groupMode = item is JoinTool ? item.OperationMode.Mode : (OperationMode?)null;
+					foreach (var child in item.VisibleDxfObjects())
+						AddPath(child, groupMode);
 					item.ShapeParam.SetDirty(isDirty: false);
 				}
-				if (geometry == null)
-					continue;
-				group?.Children.Add(geometry);
-				if (isPoint)
-					filledPoints.Add((mode, geometry));
+				else
+					AddPath(item);
 			}
 			catch (Exception exception)
 			{
@@ -87,6 +94,44 @@ public class LayerGeometry : LayerGeometryBase
 			}
 		}
 		layerToDraw.IsDirty = false;
+
+		void AddPath(IDrawObject item, OperationMode? groupMode = null)
+		{
+			var mode = groupMode ?? item.OperationMode.Mode;
+			var group = paths.GetGroup(mode);
+			bool point = item.ObjectType == CommonEnums.eShape.Point;
+			if (group == null && !point)
+				return;
+
+			if (!geometries.TryGetValue(item, out var geometry) || item.ShapeParam.IsDirty)
+			{
+				geometry = CanvasContour.CreateGeometry(item);
+				lock (insertRemoveLock)
+					geometries[item] = geometry;
+				item.ShapeParam.SetDirty(isDirty: false);
+			}
+			if (geometry == null)
+				return;
+
+			var imported = item.DxfDisplayColor;
+			if (imported == new DxfColor(DxfColor.DefaultIndex))
+				imported = null;
+			var pattern = item.DxfDisplayPattern is { Segments.Length: > 0 } patterned ? patterned : null;
+			if (cad && (imported.HasValue || pattern != null || item.IsDxfHatch))
+			{
+				var key = new DxfStroke(imported, mode, point || item.IsDxfHatch, pattern, item.DxfLinetypeScale ?? 1,
+					item.IsDxfHatch ? item : null);
+				if (!dxfPaths.TryGetValue(key, out var path))
+					dxfPaths.Add(key, path = new GeometryGroup());
+				path.Children.Add(geometry);
+			}
+			else
+			{
+				group?.Children.Add(geometry);
+				if (point)
+					filledPoints.Add((mode, geometry));
+			}
+		}
 	}
 
 	private void DrawScreenLayer(CanvasRenderTarget target, float strokeWidth)
@@ -97,6 +142,13 @@ public class LayerGeometry : LayerGeometryBase
 		var colors = target.DisplayBrush.DisplayColor;
 		paths.DrawScreen(target, strokeWidth, colors);
 		var view = target.ViewTransform;
+		foreach (var (style, geometry) in dxfPaths)
+		{
+			var bounds = CanvasOperationPaths.IncludeStrokeBounds(null, geometry, strokeWidth);
+			if (target.IntersectsViewport(bounds, view))
+				target.DrawAvaloniaLayer(bounds,
+					context => DrawDxfGeometry(context, colors, strokeWidth, style, geometry), EdgeMode.Antialias);
+		}
 		foreach (var (mode, point) in filledPoints)
 		{
 			var bounds = CanvasOperationPaths.IncludeStrokeBounds(null, point, strokeWidth);
@@ -111,6 +163,73 @@ public class LayerGeometry : LayerGeometryBase
 			target.DrawAvaloniaLayer(bounds, context => context.DrawGeometry(colors.GetBrush(color), null, point),
 				EdgeMode.Antialias);
 		}
+	}
+
+	private static void DrawDxfGeometry(DrawingContext context, DisplayColors colors, float strokeWidth,
+		DxfStroke style, Geometry geometry)
+	{
+		var color = style.Color switch
+		{
+			{ Rgb: int rgb } => Color.FromRgb((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb),
+			{ } imported => IndexedColor(imported.Index),
+			_ => style.Operation switch
+			{
+				OperationMode.Marking => colors.MarkingColor,
+				OperationMode.OpenShape => colors.OpenShapeColor,
+				_ => colors.DrawingColor
+			}
+		};
+		if (style.Hatch != null)
+		{
+			context.DrawGeometry(new SolidColorBrush(color, 0.4), null, geometry);
+			return;
+		}
+		var brush = colors.GetBrush(color);
+		var dash = style.Pattern == null || style.Filled ? null : CreateDashStyle(style.Pattern, style.Scale, strokeWidth);
+		var cap = dash != null && style.Pattern.Segments.Contains(0) ? PenLineCap.Round : PenLineCap.Flat;
+		context.DrawGeometry(style.Filled ? brush : null, new Pen(brush, strokeWidth, dash, cap), geometry);
+
+		static Color IndexedColor(short index)
+		{
+			var aci = netDxf.AciColor.FromCadIndex(index);
+			return Color.FromRgb(aci.R, aci.G, aci.B);
+		}
+	}
+
+	private static DashStyle CreateDashStyle(DxfLinePattern pattern, double scale, double strokeWidth)
+	{
+		var segments = pattern.Segments;
+		double factor = scale / strokeWidth;
+		double period = segments.Sum(double.Abs) * factor;
+		if (period is <= 1 or > float.MaxValue || !double.IsFinite(period) || !Array.Exists(segments, value => value < 0))
+			return null;
+		int firstDash = Array.FindIndex(segments, value => value >= 0);
+		if (firstDash < 0)
+			return null;
+		while (segments[(firstDash + segments.Length - 1) % segments.Length] >= 0)
+			firstDash = (firstDash + segments.Length - 1) % segments.Length;
+
+		// Avalonia takes alternating dash and gap lengths in multiples of the pen thickness.
+		List<double> intervals = [0];
+		double offset = 0;
+		bool dash = true;
+		for (int step = 0; step < segments.Length; step++)
+		{
+			int index = (firstDash + step) % segments.Length;
+			double segment = segments[index];
+			bool draw = segment >= 0;
+			if (draw != dash)
+			{
+				dash = draw;
+				intervals.Add(0);
+			}
+			double length = Math.Abs(segment) * factor;
+			intervals[^1] += length;
+			if (index >= firstDash)
+				offset += length;
+		}
+
+		return new DashStyle(intervals, firstDash == 0 ? 0 : offset);
 	}
 
 	private void DrawSelection(CanvasRenderTarget target, float strokeWidth)

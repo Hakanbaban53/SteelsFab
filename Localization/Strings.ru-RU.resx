@@ -254,7 +254,7 @@
     <value>Конические траектории перекрываются</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>CADCAM Files .CCA|*.CCA</value>
+    <value>Чертежи CAD/CAM (*.CCA)|*.CCA</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>Калькулятор не существует.</value>
@@ -523,7 +523,7 @@
     <value>DXF Files .DXF|*.DXF</value>
   </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
-    <value>Импорт файлов DXF</value>
+    <value>Импорт DXF</value>
   </data>
   <data name="Messages.DarwRemnant" xml:space="preserve">
     <value>Ничья Remnamt:</value>
@@ -7715,6 +7715,9 @@
   <data name="Workspace.DrawingSaveFailed" xml:space="preserve">
     <value>Не удалось сохранить чертёж.</value>
   </data>
+  <data name="Workspace.SplineConversionFailed" xml:space="preserve">
+    <value>Не удалось преобразовать сплайн с допуском {0:0.00} мм. Перед добавлением детали проверьте контрольные точки или упростите кривую.</value>
+  </data>
   <data name="Workspace.InvalidTransfer" xml:space="preserve">
     <value>Проверьте открытые или неподдерживаемые контуры и ошибки смещения. Исправьте геометрию в CAD.</value>
   </data>
@@ -7792,5 +7795,127 @@
   </data>
   <data name="Program.Export" xml:space="preserve">
     <value>Экспорт G-кода…</value>
+  </data>
+  <data name="DxfImport.InvalidUnits" xml:space="preserve">
+    <value>В файле DXF указано недопустимое значение $INSUNITS. Проверьте единицы чертежа в исходном приложении и экспортируйте его заново.</value>
+  </data>
+  <data name="DxfImport.DimensionUnitChange" xml:space="preserve">
+    <value>Файл DXF содержит размеры, требующие преобразования единиц. Экспортируйте чертёж в текущих единицах проекта и откройте его заново.</value>
+  </data>
+  <data name="DxfImport.MissingUnits" xml:space="preserve">
+    <value>В файле DXF не указаны единицы. Выберите единицу исходных координат.
+mm → {0:G6} × {1:G6} {4}
+in → {2:G6} × {3:G6} {4}</value>
+  </data>
+  <data name="DxfImport.DrawingSize" xml:space="preserve">
+    <value>Размер чертежа {0:G6} × {1:G6} {2}</value>
+  </data>
+  <data name="DxfImport.EntityDepth" xml:space="preserve">
+    <value>Объект {0} в строке {1} файла DXF выходит за пределы плоскости XY или имеет толщину. Экспортируйте нужный контур в плоскости XY без толщины.</value>
+  </data>
+  <data name="DxfImport.InvalidCoordinate" xml:space="preserve">
+    <value>Объект {0} в строке {1} файла DXF содержит недопустимую координату ({2}). Проверьте объект в исходном чертеже.</value>
+  </data>
+  <data name="DxfExport.SplineVersionNotice" xml:space="preserve">
+    <value>Чертёж сохранён в более новой версии DXF для сохранения сплайнов. В формате DXF R12 эти кривые нужно аппроксимировать.</value>
+  </data>
+  <data name="Drawing.NestingOpenFailed" xml:space="preserve">
+    <value>Не удалось прочитать {0} как файл раскладки.</value>
+  </data>
+  <data name="Drawing.SaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить {0}. Проверьте права на запись и наличие свободного места в папке назначения.</value>
+  </data>
+  <data name="Wpf.mainwindow.PreviousContourIssue" xml:space="preserve">
+    <value>Предыдущая проблема</value>
+  </data>
+  <data name="Wpf.mainwindow.NextContourIssue" xml:space="preserve">
+    <value>Следующая проблема</value>
+  </data>
+  <data name="ContourCheck.NoIssues" xml:space="preserve">
+    <value>Запустите поиск ошибок, чтобы найти проблемы на чертеже.</value>
+  </data>
+  <data name="ContourCheck.Gap" xml:space="preserve">
+    <value>Зазор {0:G6} {1}</value>
+  </data>
+  <data name="ContourCheck.Duplicate" xml:space="preserve">
+    <value>Дублирующееся ребро</value>
+  </data>
+  <data name="ContourCheck.OpenEndpoint" xml:space="preserve">
+    <value>Открытый конец</value>
+  </data>
+  <data name="ContourCheck.Intersection" xml:space="preserve">
+    <value>Пересечение</value>
+  </data>
+  <data name="ContourCheck.Overlap" xml:space="preserve">
+    <value>Перекрывающиеся кромки</value>
+  </data>
+  <data name="ContourCheck.Nesting" xml:space="preserve">
+    <value>Конфликт вложенности контуров</value>
+  </data>
+  <data name="ContourRepair.NoProposal" xml:space="preserve">
+    <value>Выберите нужный контур. Не удалось подтвердить замыкание контура в пределах допуска. Проверьте отмеченные концы, наложения или пересечения.</value>
+  </data>
+  <data name="ContourRepair.Preview" xml:space="preserve">
+    <value>Изменено объектов: {0}. Удалено объектов: {1}. Максимальное смещение конца: {2:G6} {3}.
+Длина контура: {4:G6} → {5:G6} {3}.
+Применить исправление, показанное на чертеже?</value>
+  </data>
+  <data name="Workspace.TransferSummary" xml:space="preserve">
+    <value>Детали {0} · Отверстия {1} · Траектории маркировки {2} · Открытые траектории {3}
+Исключено элементов {4} · Преобразованы сплайны в {5} элементах</value>
+  </data>
+  <data name="DxfImport.BlockDefinition" xml:space="preserve">
+    <value>Определение блока {0} отсутствует или неоднозначно. Исправьте ссылку в исходном чертеже и экспортируйте его заново.</value>
+  </data>
+  <data name="DxfImport.BlockTransform" xml:space="preserve">
+    <value>Блок {0} использует массив, высоту, ориентацию или масштаб, которые не сохраняются при этом импорте в 2D. Экспортируйте отдельные контуры в плоскости XY.</value>
+  </data>
+  <data name="DxfImport.BlockExpansion" xml:space="preserve">
+    <value>Блок {0} содержит циклическую ссылку или превышает предел импорта. Упростите вложенные блоки и экспортируйте чертёж заново.</value>
+  </data>
+  <data name="DxfImport.InvalidBinary" xml:space="preserve">
+    <value>Недопустимые данные двоичного DXF в байте {0}.</value>
+  </data>
+  <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
+    <value>Не удалось импортировать объект DXF {0} в строке {1}. Экспортируйте нужные контуры как поддерживаемую двумерную геометрию.</value>
+  </data>
+  <data name="Workspace.ProductionRole" xml:space="preserve">
+    <value>Назначение в обработке</value>
+  </data>
+  <data name="Workspace.ProductionRoleSelection" xml:space="preserve">
+    <value>Выбранные объекты</value>
+  </data>
+  <data name="Workspace.ProductionRoleLayers" xml:space="preserve">
+    <value>Слои DXF выбранных объектов</value>
+  </data>
+  <data name="Workspace.ProductionRoleCut" xml:space="preserve">
+    <value>Резка</value>
+  </data>
+  <data name="Workspace.ProductionRoleMark" xml:space="preserve">
+    <value>Маркировка</value>
+  </data>
+  <data name="Workspace.ProductionRoleAuxiliary" xml:space="preserve">
+    <value>Вспомогательная геометрия</value>
+  </data>
+  <data name="Workspace.ProductionRoleExclude" xml:space="preserve">
+    <value>Исключено</value>
+  </data>
+  <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
+    <value>Предложено назначение для {0} траекторий резки, {1} траекторий маркировки и {2} открытых траекторий. Продолжить с этими назначениями?</value>
+  </data>
+  <data name="DxfImport.InvalidSpline" xml:space="preserve">
+    <value>Определение SPLINE в строке {0} файла DXF недопустимо или не поддерживается. Проверьте степень, узлы, управляющие точки, веса и замкнутость.</value>
+  </data>
+  <data name="DxfImport.InvalidEllipse" xml:space="preserve">
+    <value>У эллипса в строке {0} файла DXF недопустимая ось, отношение радиусов или нормаль.</value>
+  </data>
+  <data name="DxfImport.PolylineDefinition" xml:space="preserve">
+    <value>Полилиния {0} около строки {1} файла DXF имеет недопустимое определение.</value>
+  </data>
+  <data name="DxfImport.PolylineWidth" xml:space="preserve">
+    <value>Объект {0} в строке {1} файла DXF имеет заданную ширину. Экспортируйте его границы отдельными контурами нулевой ширины.</value>
+  </data>
+  <data name="DxfImport.UnsupportedLinetype" xml:space="preserve">
+    <value>Тип линии {0}, используемый рядом со строкой {1} файла DXF, отсутствует, недействителен или содержит неподдерживаемый шаблон. Проверьте его в исходном чертеже или замените простым типом линии.</value>
   </data>
 </root>

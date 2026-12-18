@@ -861,17 +861,26 @@ public partial class JoinTool : IDrawObject
 
 	public override EntityObject GetNetDXFEntity()
 	{
-		return method_6(JointToolParameter.DrawingObjects, bool_0: false);
+		if (!IsDxfHatch)
+			return method_6(JointToolParameter.DrawingObjects);
+
+		var paths = JointToolParameter.DrawingObjects.OfType<JoinTool>()
+			.Select(loop => new HatchBoundaryPath(loop.JointToolParameter.DrawingObjects.Select(edge => edge.GetNetDXFEntity())));
+		return new Hatch(HatchPattern.Solid, paths, associative: false);
 	}
 
-	private EntityObject method_6(List<IDrawObject> list_0, bool bool_0)
+	private EntityObject method_6(List<IDrawObject> list_0)
 	{
 		string markgroupIdInCommentFormat = GetMarkgroupIdInCommentFormat(MarkingGroupId);
-		List<IDrawObject> list_1 = method_7(list_0);
+		List<IDrawObject> list_1 = method_7(list_0).CloneWithSameId();
+		if (list_1.Count == 0)
+			return null;
 		ShapeHelper.ArrangeShapesInStartEndFormat(ref list_1);
+		bool closed = ShapeHelper.GetStartPoint(list_1[0]).IsConnected(ShapeHelper.GetEndPoint(list_1[^1]), 1e-9);
 		List<Polyline2DVertex> list = list_1.Select((IDrawObject idrawObject_0) => method_8(idrawObject_0, bool_0: true)).ToList();
-		list.Add(method_8(list_1.Last(), bool_0: false));
-		Polyline2D lwPolyline = new Polyline2D(list, bool_0);
+		if (!closed)
+			list.Add(method_8(list_1[^1], bool_0: false));
+		Polyline2D lwPolyline = new Polyline2D(list, closed);
 		lwPolyline.Color = new AciColor(OperationMode.ToColorCode());
 		lwPolyline.SetDxfComment(markgroupIdInCommentFormat);
 		return lwPolyline;
@@ -887,24 +896,24 @@ public partial class JoinTool : IDrawObject
 		if (!bool_0)
 		{
 			UnitPoint endPoint = ShapeHelper.GetEndPoint(idrawObject_0);
-			return new Polyline2DVertex(endPoint.X, endPoint.Y);
+			return new Polyline2DVertex(endPoint.XWhole, endPoint.YWhole);
 		}
 		UnitPoint startPoint = ShapeHelper.GetStartPoint(idrawObject_0);
 		switch (idrawObject_0.ObjectType)
 		{
 		default:
-			return new Polyline2DVertex(startPoint.X, startPoint.Y);
+			return new Polyline2DVertex(startPoint.XWhole, startPoint.YWhole);
 		case CommonEnums.eShape.Curve:
 		{
 			double double_ = method_10(idrawObject_0);
-			return new Polyline2DVertex(startPoint.X, startPoint.Y, method_9(double_));
+			return new Polyline2DVertex(startPoint.XWhole, startPoint.YWhole, method_9(double_));
 		}
 		case CommonEnums.eShape.Arc:
 		case CommonEnums.eShape.Arc2:
 		case CommonEnums.eShape.Arc3:
 		{
 			double double_ = method_10(idrawObject_0);
-			return new Polyline2DVertex(startPoint.X, startPoint.Y, method_9(double_));
+			return new Polyline2DVertex(startPoint.XWhole, startPoint.YWhole, method_9(double_));
 		}
 		}
 	}

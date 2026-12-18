@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using SteelsCAM.CadCam;
@@ -330,96 +331,30 @@ public class Circle : Entity
 		throw new Exception(reader_0.CurrentLineString + " is not implemented in Circle");
 	}
 
-	public static Circle DxfCircleRead(Reader reader_0)
+	public static Circle DxfCircleRead(Reader reader)
 	{
-		double double_ = 0.0;
-		double double_2 = 0.0;
-		double double_3 = 0.0;
-		double extrusionX = 0.0;
-		double extrusionY = 0.0;
-		double extrusionZ = 1.0;
-		short short_ = 0;
-		while (true)
+		const string entity = "CIRCLE";
+		var circle = new Circle(0, 0, 0, 0) { ExtrusionZ = 1 };
+		while (!reader.IsStartElement())
 		{
-			if (!Expressions.NumericRegex.IsMatch(reader_0.CurrentLineString) || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader_0.CurrentLineString)))
+			reader.ThrowExceptionIfEOFBeforeExpected();
+			string value = reader.NextLineString;
+			switch (reader.CurrentLineString)
 			{
-				if (reader_0.IsExtendedData())
-				{
-					reader_0.IncreaseCurrentLineNumberBy2();
-					continue;
-				}
-				if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDSEC))
-				{
-					break;
-				}
-				reader_0.IncreaseCurrentLineNumberBy1();
-				continue;
-			}
-			switch ((CommonEnums.eDXFCodes)Enum.Parse(typeof(CommonEnums.eDXFCodes), reader_0.CurrentLineString.ToString()))
-			{
-			case CommonEnums.eDXFCodes.HANDLE_5:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_01c9;
-			case CommonEnums.eDXFCodes.RADIUS_40:
-			{
-				double r = reader_0.GetR();
-				if (r != 0.0)
-				{
-					double_3 = r;
-				}
-				goto IL_01c9;
-			}
-			case CommonEnums.eDXFCodes.Y_20:
-			{
-				reader_0.IncreaseCurrentLineNumberBy1();
-				if (Reader.TryReadSingle(reader_0.CurrentLineString, out var result2))
-				{
-					double_2 = result2;
-				}
-				goto IL_01c9;
-			}
-			case CommonEnums.eDXFCodes.X_10:
-			{
-				reader_0.IncreaseCurrentLineNumberBy1();
-				if (Reader.TryReadSingle(reader_0.CurrentLineString, out var result))
-				{
-					double_ = result;
-				}
-				goto IL_01c9;
-			}
-			case CommonEnums.eDXFCodes.OBJECT_VISIBILITY_60:
-			case CommonEnums.eDXFCodes.ABSENT_OR_ZERO_67:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_01c9;
-			case CommonEnums.eDXFCodes.COLOR_62:
-				short_ = reader_0.GetColor();
-				goto IL_01c9;
-			default:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_01c9;
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_Z_230:
-				extrusionZ = reader_0.GetExtrusionDirectionZ();
-				goto IL_01c9;
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_Y_220:
-				extrusionY = reader_0.GetExtrusionDirectionY();
-				goto IL_01c9;
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_X_210:
-				extrusionX = reader_0.GetExtrusionDirectionX();
-				goto IL_01c9;
-			case CommonEnums.eDXFCodes.START_ELEMENT_0:
-				{
-					Circle circle = new Circle(double_, double_2, double_3, short_);
-					circle.ExtrusionX = extrusionX;
-					circle.ExtrusionY = extrusionY;
-					circle.ExtrusionZ = extrusionZ;
-					return circle;
-				}
-				IL_01c9:
-				reader_0.ThrowExceptionIfEOFBeforeExpected();
-				reader_0.IncreaseCurrentLineNumberBy1();
+			case "10": circle.X = reader.ReadFiniteCoordinate(entity, value); break;
+			case "20": circle.Y = reader.ReadFiniteCoordinate(entity, value); break;
+			case "40": circle.Radius = reader.ReadFiniteCoordinate(entity, value); break;
+			case "30":
+			case "39":
+			case "210":
+			case "220":
+				reader.RequireZeroDepth(entity, value);
 				break;
+			case "230": circle.ExtrusionZ = reader.ReadFiniteCoordinate(entity, value); break;
+			case "62": circle.Color = short.Parse(value, CultureInfo.InvariantCulture); break;
 			}
+			reader.IncreaseCurrentLineNumberBy2();
 		}
-		throw new Exception(reader_0.CurrentLineString + " is not implemented in Circle");
+		return circle;
 	}
 }

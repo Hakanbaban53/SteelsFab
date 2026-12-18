@@ -160,7 +160,8 @@ public class MTextTool : IDrawObject
 
 	public override Entity GetDXFEntity()
 	{
-		return new DXFLibrary.MText(MTextParam.Text, MTextParam.FourthPoint.XWhole, MTextParam.FourthPoint.YWhole, Math.Abs(MTextParam.FourthPoint.YWhole - MTextParam.FirstPoint.YWhole), 7, MTextParam.Angle, "0", OperationMode.ToColorCode());
+		return new DXFLibrary.MText(DxfContent, MTextParam.FirstPoint.XWhole, MTextParam.FirstPoint.YWhole,
+			MTextParam.FontSize, 1, MTextParam.Angle, "0", OperationMode.ToColorCode());
 	}
 
 	public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
@@ -207,19 +208,17 @@ public class MTextTool : IDrawObject
 		return new List<EndPointsInfo>();
 	}
 
-	public override EntityObject GetNetDXFEntity()
+	private string DxfContent => MTextParam.ContainsDxfFormatting ? MTextParam.Text : DXFLibrary.MText.EncodePlainText(MTextParam.Text ?? string.Empty);
+
+	public override EntityObject GetNetDXFEntity() => new netDxf.Entities.MText
 	{
-		netDxf.Entities.MText mText = new netDxf.Entities.MText();
-		mText.Position = new Vector3(MTextParam.FourthPoint.XWhole, MTextParam.FourthPoint.YWhole, 0.0);
-		mText.Rotation = MTextParam.Angle;
-		mText.Layer = new netDxf.Tables.Layer("0");
-		mText.Height = Math.Abs(MTextParam.FourthPoint.YWhole - MTextParam.FirstPoint.YWhole);
-		mText.Color = new AciColor(OperationMode.ToColorCode());
-		mText.AttachmentPoint = MTextAttachmentPoint.BottomLeft;
-		netDxf.Entities.MText mText2 = mText;
-		mText2.Write(MTextParam.Text);
-		return mText2;
-	}
+		Position = new Vector3(MTextParam.FirstPoint.XWhole, MTextParam.FirstPoint.YWhole, 0),
+		Rotation = MTextParam.Angle,
+		Height = MTextParam.FontSize,
+		Color = new AciColor(OperationMode.ToColorCode()),
+		AttachmentPoint = MTextAttachmentPoint.TopLeft,
+		Value = DxfContent
+	};
 
 	public EntityObject GetNetDXFEntity_1()
 	{

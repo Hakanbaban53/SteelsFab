@@ -74,6 +74,10 @@ public class MTextParameter : IShapeParameter
 	[ProtoMember(19)]
 	private UnitPoint PreviousPC = UnitPoint.Empty;
 
+	[field: OptionalField]
+	[ProtoMember(20)]
+	internal bool ContainsDxfFormatting { get; set; }
+
 	[LocalizedDisplayName("FontStyle")]
 	public CadFontStyle FontStyle
 	{
@@ -320,9 +324,21 @@ public class MTextParameter : IShapeParameter
 		CalculatePoints();
 	}
 
-	public MTextParameter(MTextParameter P)
-		: this(P.FirstPoint, P.SecondPoint, P.ThirdPoint, P.FourthPoint, P.Text, P.FontSize, P.Angle, P.ScalePoint)
+	public MTextParameter(MTextParameter source)
 	{
+		Points = source.Points;
+		MidPoint12 = source.MidPoint12;
+		MidPoint23 = source.MidPoint23;
+		MidPoint34 = source.MidPoint34;
+		MidPoint41 = source.MidPoint41;
+		mText = source.mText;
+		mAngle = source.mAngle;
+		mFontSize = source.mFontSize;
+		cadFont = source.cadFont;
+		cadFontStyle = source.cadFontStyle;
+		mScalePoint = source.mScalePoint;
+		ContainsDxfFormatting = source.ContainsDxfFormatting;
+		lstShapePolyLines = source.lstShapePolyLines.Select(outline => outline.Clone()).ToList();
 	}
 
 	// These fields are read only by the old binary drawing importer.
@@ -450,10 +466,10 @@ public class MTextParameter : IShapeParameter
 		double left = FirstPoint.XWhole;
 		double top = FirstPoint.YWhole;
 		var transform = Matrix.CreateTranslation(left - bounds.Left, -top - bounds.Top);
-		var referencePoint = new UnitPoint(left + bounds.Width / 2, -top + bounds.Height / 2);
-		SecondPoint = new UnitPoint(left + bounds.Width, top);
-		ThirdPoint = new UnitPoint(left + bounds.Width, top - bounds.Height);
-		FourthPoint = new UnitPoint(left, top - bounds.Height);
+		var referencePoint = FirstPoint;
+		SecondPoint = PointHelper.GetRotatedPoint(new UnitPoint(left + bounds.Width, top), referencePoint, Angle);
+		ThirdPoint = PointHelper.GetRotatedPoint(new UnitPoint(left + bounds.Width, top - bounds.Height), referencePoint, Angle);
+		FourthPoint = PointHelper.GetRotatedPoint(new UnitPoint(left, top - bounds.Height), referencePoint, Angle);
 		foreach (var contour in TextHelper.FlattenOutline(outline, transform))
 		{
 			var points = contour.Select(point => new UnitPoint(point.X, -point.Y)).ToArray();

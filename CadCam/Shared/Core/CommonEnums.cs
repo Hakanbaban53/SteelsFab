@@ -353,7 +353,8 @@ public class CommonEnums
 		MTEXT = 44,
 		THUMBNAILIMAGE = 45,
 		POINT = 46,
-		ACDSDATA = 47
+		ACDSDATA = 47,
+		HATCH = 48
 	}
 
 	public enum eDXFCodes

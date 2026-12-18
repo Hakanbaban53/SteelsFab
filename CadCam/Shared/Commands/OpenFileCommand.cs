@@ -1,9 +1,14 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
+using System.Threading.Tasks;
+using Avalonia.Controls;
+using Avalonia.Threading;
+using netDxf.Units;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
@@ -14,6 +19,8 @@ namespace SteelsCAM.CadCam.Command;
 
 public class OpenFileCommand : BaseCommand
 {
+	private string importedDxfSize;
+
 	public enum eFileType
 	{
 		DXF = 1,
@@ -281,16 +288,8 @@ public class OpenFileCommand : BaseCommand
 		{
 			SupportedFileTypes = eFileType.DXF | eFileType.ESSI;
 			CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFStart;
-			try
-			{
-				if (PrepareCadImport(FileManager.SelectFile(fileExtension_0 ?? CadFileTypes())))
-					return;
-			}
-			catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
-			{
-				DialogHelper.ShowMessage(GetParentWindow(), error.Message, LocalizedText.Get("Simulation.CannotOpenJob"));
-			}
-			CurrentCanvas.SetCommand(new NoneCommand());
+			_ = ExecuteCadAsync();
+			return;
 		}
 		if (CurrentCanvas is CamCanvas)
 		{
@@ -301,7 +300,7 @@ public class OpenFileCommand : BaseCommand
 
 	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
 	{
-		if (!(CurrentCanvas is CamCanvas))
+		if (CurrentCanvas is CadCanvas && CaptureSnapPoint)
 		{
 			MousePoint = mousePoint;
 			switch (commandSenderType)
@@ -318,40 +317,174 @@ public class OpenFileCommand : BaseCommand
 				break;
 			}
 			CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
+			ShowImportedDxfSize();
+		}
+	}
+
+	private async Task ExecuteCadAsync()
+	{
+		try
+		{
+			if (await PrepareCadImportAsync(FileManager.SelectFile(fileExtension_0 ?? CadFileTypes())))
+				return;
+		}
+		catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or FormatException)
+		{
+			if (CurrentCanvas.CurrentCommand == this)
+				await CurrentCanvas.ShowCommandMessage(error.Message, CommonFunction.GetUIMessage("DXF_FILE_IMPORT"),
+					CommonEnums.MessageBoxIcon.Error);
+		}
+		if (CurrentCanvas.CurrentCommand == this)
+			CurrentCanvas.SetCommand(new NoneCommand());
+	}
+
+	internal async Task<bool> PrepareCadImportAsync(string file)
+	{
+		if (file == null || CurrentCanvas.CancellationToken.CanBeCanceled || CurrentCanvas.DirectXCanvas?.ProgressOverlay.IsBusy == true)
+			return false;
+
+		var model = CurrentCanvas.DataModel;
+		var undo = model.UndoRedoBuffer.GetLastUndoCommand();
+		var redo = model.UndoRedoBuffer.GetLastRedoCommand();
+		var originalPath = CurrentCanvas.FileName;
+		var command = CurrentCanvas.CurrentCommand;
+		List<IDrawObject> drawing = null;
+		RectangleF bounds;
+		string drawingSize = null;
+		if (Class1276.smethod_1(file))
+		{
+			var size = Class1276.GetCadImageSize(file);
+			bounds = new RectangleF(0.0, 0.0, size.Width, size.Height);
+		}
+		else
+		{
+			var importer = Class2453.smethod_0(file);
+			var dxf = importer as DXFImportExportExtended;
+			try
+			{
+				drawing = dxf != null
+					? await OpenDxfForPlacementAsync(file, dxf)
+					: await Task.Run(() => importer.Open(file));
+			}
+			catch (OperationCanceledException)
+			{
+				return false;
+			}
+			if (CurrentCanvas.CurrentCommand != command || CurrentCanvas.DataModel != model || CurrentCanvas.FileName != originalPath ||
+				model.UndoRedoBuffer.GetLastUndoCommand() != undo || model.UndoRedoBuffer.GetLastRedoCommand() != redo)
+				return false;
+			if (drawing.IsNullOrEmpty())
+				throw new InvalidDataException(CommonFunction.GetUIMessage("FILE_FORMAT"));
+
+			bounds = RectangleHelper.GetBoundingRectangle(drawing);
+			if (dxf != null)
+				drawingSize = DescribeDxfSize(bounds, dxf.ProjectDrawingUnits);
+		}
+
+		ImportFiles = [file];
+		list_0 = drawing;
+		BoundingRectangle = bounds;
+		importedDxfSize = drawingSize;
+		SupportedFileTypes = eFileType.DXF | eFileType.ESSI;
+		CaptureSnapPoint = true;
+		CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFMove;
+		CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
+		ShowImportedDxfSize();
+		return true;
+	}
+
+	private async Task<List<IDrawObject>> OpenDxfForPlacementAsync(string path, DXFImportExportExtended importer)
+	{
+		using var cancellation = new CancellationTokenSource();
+		var progress = CurrentCanvas.DirectXCanvas?.ProgressOverlay;
+		EventHandler cancel = (_, _) => cancellation.Cancel();
+		try
+		{
+			CurrentCanvas.CancellationToken = cancellation.Token;
+			if (progress != null)
+			{
+				progress.SetTitle(CommonFunction.GetUIMessage("DXF_FILE_IMPORT"));
+				progress.SetMessage(Path.GetFileName(path));
+				progress.OnCancel += cancel;
+				progress.IsIndeterminate = true;
+				progress.IsBusy = true;
+			}
+			importer.CancellationToken_0 = cancellation.Token;
+			var drawing = await Task.Run(() => importer.Open(path, reportInvalidFormat: true,
+				(bounds, target) => Dispatcher.UIThread.InvokeAsync(() =>
+				{
+					if (cancellation.IsCancellationRequested)
+						return null;
+					var choice = ResolveMissingDxfUnits(GetParentWindow(), bounds, target);
+					if (!choice.HasValue)
+						cancellation.Cancel();
+					return choice;
+				}).GetAwaiter().GetResult()), cancellation.Token);
+			cancellation.Token.ThrowIfCancellationRequested();
+			return drawing;
+		}
+		finally
+		{
+			CurrentCanvas.CancellationToken = default;
+			if (progress != null)
+			{
+				progress.OnCancel -= cancel;
+				progress.IsBusy = false;
+				progress.IsIndeterminate = false;
+			}
 		}
 	}
 
 	internal static CommonEnums.FileExtension[] CadFileTypes() =>
 		[CommonEnums.FileExtension.DXF, CommonEnums.FileExtension.IMAGE, .. GCodeProgram.FileTypes];
 
-	internal bool PrepareCadImport(string file)
+
+	internal static DrawingUnits? ResolveMissingDxfUnits(Window owner, RectangleF bounds, DrawingUnits target)
 	{
-		ImportFiles = [];
-		list_0 = null;
-		if (file == null)
-			return false;
+		if (owner == null)
+			return target;
 
-		if (Class1276.smethod_1(file))
-		{
-			var size = Class1276.GetCadImageSize(file);
-			BoundingRectangle = new RectangleF(0.0, 0.0, size.Width, size.Height);
-		}
-		else
-		{
-			using var cursor = new OverrideCursor(CurrentCanvas);
-			list_0 = StaticCanvas.OpenFile(file);
-			if (list_0.IsNullOrEmpty())
-				return false;
-			BoundingRectangle = RectangleHelper.GetBoundingRectangle(list_0);
-		}
-
-		ImportFiles.Add(file);
-		SupportedFileTypes = eFileType.DXF | eFileType.ESSI;
-		CaptureSnapPoint = true;
-		CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFMove;
-		CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
-		return true;
+		var message = CreateDxfUnitsMessage(bounds, target);
+		var dialog = new FrmMessageBoxExtended(message, LocalizedText.Get("Properties.UNITS"));
+		DialogHelper.ApplyDialogResources(dialog);
+		DialogHelper.ShowAvaloniaDialog(owner, dialog);
+		return DxfUnitsFromChoice(dialog.Outcome);
 	}
+
+	internal static DialogMessage CreateDxfUnitsMessage(RectangleF bounds, DrawingUnits target)
+	{
+		double millimeters = UnitHelper.ConversionFactor(DrawingUnits.Millimeters, target);
+		double inches = UnitHelper.ConversionFactor(DrawingUnits.Inches, target);
+		string text = string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.MissingUnits"),
+			bounds.Width * millimeters, bounds.Height * millimeters, bounds.Width * inches, bounds.Height * inches,
+			UnitSymbol(target));
+		var message = new DialogMessage(text, CommonEnums.MessageBoxButtons.YesNoCancel, CommonEnums.MessageBoxIcon.Question);
+		message.SetChoiceLabels("mm", "in");
+		return message;
+	}
+
+	internal static DrawingUnits? DxfUnitsFromChoice(CommonEnums.MessageBoxResult choice) => choice switch
+	{
+		CommonEnums.MessageBoxResult.Yes => DrawingUnits.Millimeters,
+		CommonEnums.MessageBoxResult.No => DrawingUnits.Inches,
+		_ => null
+	};
+
+	internal static string DescribeDxfSize(RectangleF bounds, DrawingUnits projectUnits) =>
+		string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.DrawingSize"),
+			bounds.Width, bounds.Height, UnitSymbol(projectUnits));
+
+	private void ShowImportedDxfSize()
+	{
+		if (importedDxfSize == null)
+			return;
+		var message = CurrentOperationStatus == CommandEnums.CommandStatus.ImportDXFMove
+			? CurrentCanvas.GetUIMessage("Select_Location_To_Import_DXF") + " · " + importedDxfSize
+			: importedDxfSize;
+		CurrentCanvas.SetStatusBarMessage(message);
+	}
+
+	private static string UnitSymbol(DrawingUnits unit) => unit == DrawingUnits.Inches ? "in" : "mm";
 
 	private void method_5()
 	{

@@ -3311,6 +3311,13 @@ public partial class CloseShapeTool : IDrawObject
 		Update();
 	}
 
+	internal void ApplyStoredOffsets()
+	{
+		Update();
+		mTopBevelCloseShape?.Update();
+		mBottomBevelCloseShape?.Update();
+	}
+
 	public void UpdateMeasurements()
 	{
 		Update();

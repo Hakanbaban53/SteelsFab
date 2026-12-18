@@ -25,7 +25,6 @@ public class ProtoBufInitializer
 			.AddSubType(207, runtimeTypeModel.Add<CuttingToolParameter>().Type)
 			.AddSubType(208, runtimeTypeModel.Add<DimensionParameter>().Type)
 			.AddSubType(210, runtimeTypeModel.Add<GuideParameter>().Type)
-			.AddSubType(211, runtimeTypeModel.Add<InsertParameter>().Type)
 			.AddSubType(212, runtimeTypeModel.Add<LightCurveParameter>().Type)
 			.AddSubType(213, runtimeTypeModel.Add<LightLineParameter>().Type)
 			.AddSubType(216, runtimeTypeModel.Add<MTextParameter>().Type)

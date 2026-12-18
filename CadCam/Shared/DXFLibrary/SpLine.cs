@@ -1,14 +1,23 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Runtime.CompilerServices;
-using System.Text.RegularExpressions;
 using SteelsCAM.CadCam;
+using SteelsCAM.DrawingGeometry;
+using SteelsCAM.Localization;
 
 namespace DXFLibrary;
 
 public class SpLine : Entity
 {
+	internal List<UnitPoint> PreciseControls { get; private init; }
+	internal List<double> PreciseKnots { get; private init; }
+	internal List<double> PreciseWeights { get; private init; }
+	internal double KnotTolerance { get; private init; } = 1e-7;
+	internal double ControlTolerance { get; private init; } = 1e-7;
+	internal bool IsPeriodic { get; private init; }
+
 	[CompilerGenerated]
 	private short short_0;
 
@@ -25,7 +34,7 @@ public class SpLine : Entity
 	private List<float> list_0;
 
 	[CompilerGenerated]
-	private List<SteelsCAM.DrawingGeometry.PointF> list_1;
+	private List<PointF> list_1;
 
 	[CompilerGenerated]
 	private List<float> weightList;
@@ -109,7 +118,7 @@ public class SpLine : Entity
 		}
 	}
 
-	public List<SteelsCAM.DrawingGeometry.PointF> ControlPoints
+	public List<PointF> ControlPoints
 	{
 		[CompilerGenerated]
 		get
@@ -179,7 +188,7 @@ public class SpLine : Entity
 		}
 	}
 
-	public SpLine(short short_1, int int_1, int int_2, int int_3, List<float> list_2, List<SteelsCAM.DrawingGeometry.PointF> list_3, double double_5, double double_6, double double_7)
+	public SpLine(short short_1, int int_1, int int_2, int int_3, List<float> list_2, List<PointF> list_3, double double_5, double double_6, double double_7)
 	{
 		Color = short_1;
 		Degree = int_1;
@@ -193,7 +202,7 @@ public class SpLine : Entity
 		ExtrusionZ = double_7;
 	}
 
-	public SpLine(double double_5, int int_1, int int_2, List<float> list_2, List<SteelsCAM.DrawingGeometry.PointF> list_3, string string_3, double double_6, double double_7, double double_8)
+	public SpLine(double double_5, int int_1, int int_2, List<float> list_2, List<PointF> list_3, string string_3, double double_6, double double_7, double double_8)
 		: this(double_5, int_1, int_2, list_2, list_3, string_3)
 	{
 		method_5(new Data(210, double_6));
@@ -201,7 +210,7 @@ public class SpLine : Entity
 		method_5(new Data(230, double_8));
 	}
 
-	public SpLine(double double_5, int int_1, int int_2, List<float> list_2, List<SteelsCAM.DrawingGeometry.PointF> list_3, string string_3, List<float> weights = null)
+	public SpLine(double double_5, int int_1, int int_2, List<float> list_2, List<PointF> list_3, string string_3, List<float> weights = null)
 		: base(CommonEnums.eDXFSections.SPLINE.ToString(), string_3)
 	{
 		dataAcceptanceList.AddRange(new int[21]
@@ -236,7 +245,7 @@ public class SpLine : Entity
 		}
 		for (int j = 0; j < list_3.Count; j++)
 		{
-			SteelsCAM.DrawingGeometry.PointF pointF = list_3[j];
+			PointF pointF = list_3[j];
 			AddData(41, Weights[j]);
 			AddData(10, pointF.X);
 			AddData(20, pointF.Y);
@@ -244,276 +253,155 @@ public class SpLine : Entity
 		}
 	}
 
-	public static SpLine DxfSpLineReadEx(Reader reader_0)
-	{
-		List<SteelsCAM.DrawingGeometry.PointF> list = new List<SteelsCAM.DrawingGeometry.PointF>();
-		List<float> list2 = new List<float>();
-		List<float> weights = new List<float>();
-		string string_ = string.Empty;
-		double double_ = 0.0;
-		int int_ = 0;
-		int int_2 = 0;
-		double double_2 = 0.0;
-		double double_3 = 0.0;
-		double double_4 = 1.0;
-		while (true)
-		{
-			if (!Regex.IsMatch(reader_0.CurrentLineString, "^\\d*$") || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader_0.CurrentLineString)))
-			{
-				if (reader_0.IsExtendedData())
-				{
-					reader_0.IncreaseCurrentLineNumberBy2();
-					continue;
-				}
-				if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDSEC))
-				{
-					break;
-				}
-				reader_0.IncreaseCurrentLineNumberBy1();
-				continue;
-			}
-			switch (reader_0.CurrentLineString)
-			{
-			case "8":
-			{
-				string layerName = reader_0.GetLayerName();
-				if (layerName != string.Empty)
-				{
-					string_ = layerName;
-				}
-				else
-				{
-					reader_0.IncreaseCurrentLineNumberBy1();
-				}
-				goto IL_037a;
-			}
-			case "210":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_2 = reader_0.CurrentLineString.ConvertToDoubleSafe();
-				goto IL_037a;
-			case "220":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_3 = reader_0.CurrentLineString.ConvertToDoubleSafe();
-				goto IL_037a;
-			case "230":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_4 = reader_0.CurrentLineString.ConvertToDoubleSafe();
-				goto IL_037a;
-			case "70":
-			case "71":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_ = reader_0.CurrentLineString.ConvertToDoubleSafe();
-				goto IL_037a;
-			case "72":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				int_ = reader_0.CurrentLineString.ConvertToInt32Safe();
-				goto IL_037a;
-			case "73":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				int_2 = reader_0.CurrentLineString.ConvertToInt32Safe();
-				goto IL_037a;
-			case "74":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_037a;
-			case "41":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				weights.Add(ReadWeight(reader_0.CurrentLineString));
-				goto IL_037a;
-			case "42":
-			case "43":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_037a;
-			case "62":
-				if (reader_0.CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.COLOR_62)))
-				{
-					reader_0.IncreaseCurrentLineNumberBy1();
-					Convert.ToInt16(reader_0.CurrentLineString);
-				}
-				else
-				{
-					reader_0.IncreaseCurrentLineNumberBy1();
-				}
-				goto IL_037a;
-			case "5":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_037a;
-			case "6":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_037a;
-			case "40":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				list2.Add(reader_0.CurrentLineString.ConvertToSingleSafe());
-				goto IL_037a;
-			case "10":
-			{
-				System.Drawing.PointF startXY = reader_0.GetStartXY();
-						SteelsCAM.DrawingGeometry.PointF empty = new SteelsCAM.DrawingGeometry.PointF(startXY.X, startXY.Y);
-				if (!empty.IsEmpty)
-				{
-					list.Add(empty);
-				}
-				break;
-			}
-			default:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_037a;
-			case "0":
-				{
-					return CreateReadSpline(double_, int_, int_2, list2, list, weights, string_, double_2, double_3, double_4);
-				}
-				IL_037a:
-				reader_0.ThrowExceptionIfEOFBeforeExpected();
-				reader_0.IncreaseCurrentLineNumberBy1();
-				break;
-			}
-		}
-		throw new Exception(reader_0.CurrentLineString + " is not implemented in SpLine...");
-	}
+	public static SpLine DxfSpLineReadEx(Reader reader) => DxfSpLineRead(reader);
 
-	public static SpLine DxfSpLineRead(Reader reader_0)
-	{
-		short short_ = 0;
-		int int_ = 0;
-		double double_ = 0.0;
-		double double_2 = 0.0;
-		double double_3 = 1.0;
-		int int_2 = 0;
-		int int_3 = 0;
-		List<SteelsCAM.DrawingGeometry.PointF> list = new List<SteelsCAM.DrawingGeometry.PointF>();
-		List<float> list2 = new List<float>();
-		List<float> weights = new List<float>();
-		while (true)
-		{
-			if (!Expressions.NumericRegex.IsMatch(reader_0.CurrentLineString) || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader_0.CurrentLineString)))
-			{
-				if (reader_0.IsExtendedData())
-				{
-					reader_0.IncreaseCurrentLineNumberBy2();
-					continue;
-				}
-				if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDSEC))
-				{
-					break;
-				}
-				reader_0.IncreaseCurrentLineNumberBy1();
-				continue;
-			}
-			switch (reader_0.CurrentLineString)
-			{
-			case "8":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_0349;
-			case "210":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_ = reader_0.CurrentLineString.ConvertToDoubleSafe();
-				goto IL_0349;
-			case "220":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_2 = reader_0.CurrentLineString.ConvertToDoubleSafe();
-				goto IL_0349;
-			case "230":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_3 = reader_0.CurrentLineString.ConvertToDoubleSafe();
-				goto IL_0349;
-			case "70":
-			case "71":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				int_ = reader_0.CurrentLineString.ConvertToInt32Safe();
-				goto IL_0349;
-			case "72":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				int_2 = reader_0.CurrentLineString.ConvertToInt32Safe();
-				goto IL_0349;
-			case "73":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				int_3 = reader_0.CurrentLineString.ConvertToInt32Safe();
-				goto IL_0349;
-			case "74":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_0349;
-			case "41":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				weights.Add(ReadWeight(reader_0.CurrentLineString));
-				goto IL_0349;
-			case "42":
-			case "43":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_0349;
-			case "62":
-				if (reader_0.CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.COLOR_62)))
-				{
-					reader_0.IncreaseCurrentLineNumberBy1();
-					short_ = Convert.ToInt16(reader_0.CurrentLineString);
-				}
-				else
-				{
-					reader_0.IncreaseCurrentLineNumberBy1();
-				}
-				goto IL_0349;
-			case "5":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_0349;
-			case "6":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_0349;
-			case "40":
-				reader_0.IncreaseCurrentLineNumberBy1();
-				list2.Add(reader_0.CurrentLineString.ConvertToSingleSafe());
-				goto IL_0349;
-			case "10":
-			{
-				System.Drawing.PointF startXY = reader_0.GetStartXY();
-				SteelsCAM.DrawingGeometry.PointF item = new SteelsCAM.DrawingGeometry.PointF(startXY.X, startXY.Y);
-				if (!item.IsEmpty)
-				{
-					list.Add(item);
-				}
-				break;
-			}
-			default:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_0349;
-			case "0":
-				{
-					if (weights.Count != 0 && weights.Count != list.Count)
-					{
-						throw new InvalidDataException($"SPLINE at line {reader_0.FileLineNumber} contains {weights.Count} weights for {list.Count} control points.");
-					}
-					var spline = new SpLine(short_, int_, int_2, int_3, list2, list, double_, double_2, double_3)
-					{
-						Weights = weights
-					};
-					return spline;
-				}
-				IL_0349:
-				reader_0.ThrowExceptionIfEOFBeforeExpected();
-				reader_0.IncreaseCurrentLineNumberBy1();
-				break;
-			}
-		}
-		throw new Exception(reader_0.CurrentLineString + " is not implemented in SpLine...");
-	}
+	public static SpLine DxfSpLineRead(Reader reader) => DxfSpLineRead(reader, reader.FileLineNumber);
 
-	private static SpLine CreateReadSpline(double degree, int knotCount, int controlPointCount, List<float> knots, List<SteelsCAM.DrawingGeometry.PointF> controlPoints, List<float> weights, string layer, double extrusionX, double extrusionY, double extrusionZ)
+	internal static SpLine DxfSpLineRead(Reader reader, int line)
 	{
-		if (weights.Count != 0 && weights.Count != controlPoints.Count)
+		const string entity = "SPLINE";
+		const int closedFlag = 1;
+		const int periodicFlags = 2 | 2048; // Autodesk flag and the flag written by netDxf.
+		var x = new List<double>();
+		var y = new List<double>();
+		var knots = new List<double>();
+		var weights = new List<double>();
+		int degree = 0, flags = 0;
+		int? declaredKnots = null, declaredControls = null;
+		double nx = 0, ny = 0, nz = 1;
+		double knotTolerance = 1e-7, controlTolerance = 1e-7;
+		short color = 0;
+		while (!reader.IsStartElement())
 		{
-			throw new InvalidDataException($"SPLINE contains {weights.Count} weights for {controlPoints.Count} control points.");
+			reader.ThrowExceptionIfEOFBeforeExpected();
+			string value = reader.NextLineString;
+			switch (reader.CurrentLineString)
+			{
+				case "10": x.Add(reader.ReadFiniteCoordinate(entity, value)); break;
+				case "20": y.Add(reader.ReadFiniteCoordinate(entity, value)); break;
+				case "11":
+				case "12":
+				case "13":
+				case "21":
+				case "22":
+				case "23":
+					reader.ReadFiniteCoordinate(entity, value);
+					break;
+				case "30":
+				case "31":
+				case "32":
+				case "33":
+				case "39":
+					reader.RequireZeroDepth(entity, value);
+					break;
+				case "40":
+					double knot = reader.ReadFiniteCoordinate(entity, value);
+					if (!float.IsFinite((float)knot))
+						throw InvalidDefinition(line);
+					knots.Add(knot);
+					break;
+				case "41":
+					double weight = reader.ReadFiniteCoordinate(entity, value);
+					if (!float.IsFinite((float)weight) || (float)weight <= 0)
+						throw InvalidDefinition(line);
+					weights.Add(weight);
+					break;
+				case "42": knotTolerance = reader.ReadFiniteCoordinate(entity, value); break;
+				case "43": controlTolerance = reader.ReadFiniteCoordinate(entity, value); break;
+				case "62":
+					if (!short.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out color))
+						throw InvalidDefinition(line);
+					break;
+				case "70": flags = ReadInteger(value); break;
+				case "71": degree = ReadInteger(value); break;
+				case "72": declaredKnots = ReadInteger(value); break;
+				case "73": declaredControls = ReadInteger(value); break;
+				case "210": nx = reader.ReadFiniteCoordinate(entity, value); break;
+				case "220": ny = reader.ReadFiniteCoordinate(entity, value); break;
+				case "230": nz = reader.ReadFiniteCoordinate(entity, value); break;
+			}
+			reader.IncreaseCurrentLineNumberBy2();
 		}
-		var spline = new SpLine(degree, knotCount, controlPointCount, knots, controlPoints, layer, extrusionX, extrusionY, extrusionZ)
+
+		int count = x.Count;
+		if (degree is < 1 or > SplineParameter.MaxDegree || count <= degree || count != y.Count ||
+			declaredControls.HasValue && count != declaredControls || declaredKnots.HasValue && knots.Count != declaredKnots ||
+			knots.Count != (long)count + degree + 1 || weights.Count != 0 && weights.Count != count ||
+			knotTolerance < 0 || controlTolerance < 0 || nx == 0 && ny == 0 && nz == 0)
+			throw InvalidDefinition(line);
+
+		ValidateKnots(knots, degree, count, line);
+		var points = new List<UnitPoint>(count);
+		for (int i = 0; i < count; i++)
+			points.Add(new UnitPoint(x[i], y[i]));
+
+		bool periodic = (flags & periodicFlags) != 0;
+		if (periodic)
+			ValidatePeriodic(points, knots, weights, degree, line);
+		// netDxf 3.0.1 and older Steel's CAM files emit 37 for open curves and omit the counts.
+		else if ((flags & closedFlag) != 0 && !(flags == 37 && declaredKnots == null && declaredControls == null) &&
+			(points[0] != points[^1] ||
+			knots[0] != knots[degree] || knots[^1] != knots[count]))
+			throw InvalidDefinition(line);
+
+		return new SpLine(color, degree, knots.Count, count, knots.ConvertAll(k => (float)k),
+			points.ConvertAll(point => new PointF(point.XWhole, point.YWhole)), nx, ny, nz)
 		{
-			Weights = weights
+			Weights = weights.ConvertAll(weight => (float)weight),
+			PreciseControls = points,
+			PreciseKnots = knots,
+			PreciseWeights = weights,
+			KnotTolerance = knotTolerance,
+			ControlTolerance = controlTolerance,
+			IsPeriodic = periodic
 		};
-		return spline;
+
+		int ReadInteger(string value)
+		{
+			if (!int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int number) || number < 0)
+				throw InvalidDefinition(line);
+			return number;
+		}
 	}
 
-	private static float ReadWeight(string value)
+	private static void ValidateKnots(List<double> knots, int degree, int count, int line)
 	{
-		float weight = value.ConvertToSingleSafe();
-		if (!float.IsFinite(weight) || weight <= 0f)
+		double start = knots[degree], end = knots[count];
+		if (start >= end)
+			throw InvalidDefinition(line);
+		int multiplicity = 1;
+		for (int i = 1; i < knots.Count; i++)
 		{
-			throw new InvalidDataException($"SPLINE weight '{value}' must be a finite positive number.");
+			if (knots[i] < knots[i - 1])
+				throw InvalidDefinition(line);
+			multiplicity = knots[i] == knots[i - 1] ? multiplicity + 1 : 1;
+			int maxMultiplicity = knots[i] > start && knots[i] < end ? degree : degree + 1;
+			if (multiplicity > maxMultiplicity)
+				throw InvalidDefinition(line);
 		}
-		return weight;
 	}
+
+	private static void ValidatePeriodic(List<UnitPoint> points, List<double> knots, List<double> weights, int degree, int line)
+	{
+		int uniqueCount = points.Count - degree;
+		if (uniqueCount <= degree)
+			throw InvalidDefinition(line);
+		for (int i = 0; i < degree; i++)
+		{
+			if (points[i] != points[uniqueCount + i] ||
+				weights.Count != 0 && weights[i] != weights[uniqueCount + i])
+				throw InvalidDefinition(line);
+		}
+
+		double period = knots[points.Count] - knots[degree];
+		for (int i = uniqueCount; i < knots.Count; i++)
+		{
+			double span = knots[i] - knots[i - uniqueCount];
+			if (Math.Abs(span - period) > period * 1e-7)
+				throw InvalidDefinition(line);
+		}
+	}
+
+	internal static InvalidDataException InvalidDefinition(int line) =>
+		new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.InvalidSpline"), line));
 }

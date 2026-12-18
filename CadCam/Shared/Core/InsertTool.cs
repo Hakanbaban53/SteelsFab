@@ -2,15 +2,18 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 using netDxf;
 using netDxf.Entities;
 using DXFLibrary;
+using ProtoBuf;
 
 namespace SteelsCAM.CadCam;
 
+[ProtoContract(SkipConstructor = true)]
 public class InsertTool : IDrawObject
 {
 	private static int int_0 = -1;
@@ -60,7 +63,8 @@ public class InsertTool : IDrawObject
 	{
 		foreach (IDrawObject insertObject in InsertParam.InsertObjects)
 		{
-			insertObject.DrawShapeDx(target, canvas, lineBrush, strokeStyle, strokeWidth);
+			if (canvas is not CadCanvas || !insertObject.IsDxfHidden)
+				insertObject.DrawShapeDx(target, canvas, lineBrush, strokeStyle, strokeWidth);
 		}
 	}
 
@@ -193,10 +197,12 @@ public class InsertTool : IDrawObject
 
 	public override EntityObject GetNetDXFEntity()
 	{
-		int_0++;
-		netDxf.Entities.Insert insert = new netDxf.Entities.Insert(new netDxf.Blocks.Block("U" + int_0), new Vector2(InsertParam.StartX, InsertParam.StartY));
-		insert.Layer = new netDxf.Tables.Layer("Insert");
-		return insert;
+		var entities = InsertParam.InsertObjects.Select(shape => DXFImportExportExtended.GetNetDxfEntityWithDisplay(shape, inBlock: true));
+		var block = new netDxf.Blocks.Block("U" + System.Threading.Interlocked.Increment(ref int_0), entities);
+		return new netDxf.Entities.Insert(block, new Vector2(InsertParam.StartX, InsertParam.StartY))
+		{
+			Layer = new netDxf.Tables.Layer("Insert")
+		};
 	}
 
 }

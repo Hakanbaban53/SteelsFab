@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using SteelsCAM.CadCam;
@@ -383,115 +384,33 @@ public class Arc : Entity
 		throw new Exception(reader_0.CurrentLineNumber + " is still not implemented in Arc.");
 	}
 
-	public static Arc DxfArcRead(Reader reader_0)
+	public static Arc DxfArcRead(Reader reader)
 	{
-		double double_ = 0.0;
-		double double_2 = 0.0;
-		double double_3 = 0.0;
-		double double_4 = 0.0;
-		double double_5 = 0.0;
-		double extrusionX = 0.0;
-		double extrusionY = 0.0;
-		double extrusionZ = 1.0;
-		short short_ = 0;
-		string string_ = string.Empty;
-		while (true)
+		const string entity = "ARC";
+		var arc = new Arc(0, 0, 0, 0, 0, 0) { ExtrusionZ = 1 };
+		while (!reader.IsStartElement())
 		{
-			if (!Expressions.NumericRegex.IsMatch(reader_0.CurrentLineString) || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader_0.CurrentLineString)))
+			reader.ThrowExceptionIfEOFBeforeExpected();
+			string value = reader.NextLineString;
+			switch (reader.CurrentLineString)
 			{
-				if (reader_0.IsExtendedData())
-				{
-					reader_0.IncreaseCurrentLineNumberBy2();
-					continue;
-				}
-				if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDSEC))
-				{
-					break;
-				}
-				reader_0.IncreaseCurrentLineNumberBy1();
-				continue;
-			}
-			switch ((CommonEnums.eDXFCodes)Enum.Parse(typeof(CommonEnums.eDXFCodes), reader_0.CurrentLineString.ToString()))
-			{
-			case CommonEnums.eDXFCodes.LAYER_8:
-				reader_0.IncreaseCurrentLineNumberBy2();
-				goto IL_028a;
-			case CommonEnums.eDXFCodes.X_10:
-			{
-				System.Drawing.PointF startXY = reader_0.GetStartXY();
-				SteelsCAM.DrawingGeometry.PointF pointF = new SteelsCAM.DrawingGeometry.PointF(startXY.X, startXY.Y);
-				if (!pointF.IsEmpty)
-				{
-					double_ = pointF.X;
-					double_2 = pointF.Y;
-				}
-				goto IL_028a;
-			}
-			case CommonEnums.eDXFCodes.HANDLE_5:
-				reader_0.IncreaseCurrentLineNumberBy2();
-				goto IL_028a;
-			case CommonEnums.eDXFCodes.START_ANGLE_50:
-			{
-				System.Drawing.PointF angleXY = reader_0.GetAngleXY();
-				SteelsCAM.DrawingGeometry.PointF pointF2 = new SteelsCAM.DrawingGeometry.PointF(angleXY.X, angleXY.Y);
-				if (!pointF2.IsEmpty)
-				{
-					double_4 = pointF2.X;
-					double_5 = pointF2.Y;
-				}
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_028a;
-			}
-			case CommonEnums.eDXFCodes.RADIUS_40:
-			{
-				double r = reader_0.GetR();
-				if (r != 0.0)
-				{
-					double_3 = r;
-					reader_0.IncreaseCurrentLineNumberBy1();
-				}
-				goto IL_028a;
-			}
-			case CommonEnums.eDXFCodes.Z_30:
-				reader_0.IncreaseCurrentLineNumberBy2();
-				goto IL_028a;
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_X_210:
-				extrusionX = reader_0.GetExtrusionDirectionX();
-				goto IL_028a;
-			case CommonEnums.eDXFCodes.COLOR_62:
-				short_ = reader_0.GetColor();
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_028a;
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_Z_230:
-				extrusionZ = reader_0.GetExtrusionDirectionZ();
-				goto IL_028a;
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_Y_220:
-				extrusionY = reader_0.GetExtrusionDirectionY();
-				goto IL_028a;
-			default:
-				reader_0.IncreaseCurrentLineNumberBy2();
-				goto IL_028a;
-			case CommonEnums.eDXFCodes.ERROR_999:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				string_ = reader_0.CurrentLineString;
-				goto IL_028a;
-			case CommonEnums.eDXFCodes.SUBCLASS_MARKER_100:
-			case CommonEnums.eDXFCodes.OPTIONAL_370:
-				reader_0.IncreaseCurrentLineNumberBy2();
-				goto IL_028a;
-			case CommonEnums.eDXFCodes.START_ELEMENT_0:
-				{
-					Arc arc = new Arc(double_, double_2, double_3, double_4, double_5, short_, string_);
-					arc.ExtrusionX = extrusionX;
-					arc.ExtrusionY = extrusionY;
-					arc.ExtrusionZ = extrusionZ;
-					return arc;
-				}
-				IL_028a:
-				reader_0.ThrowExceptionIfEOFBeforeExpected();
+			case "10": arc.X = reader.ReadFiniteCoordinate(entity, value); break;
+			case "20": arc.Y = reader.ReadFiniteCoordinate(entity, value); break;
+			case "40": arc.Radius = reader.ReadFiniteCoordinate(entity, value); break;
+			case "50": arc.StartAngle = reader.ReadFiniteCoordinate(entity, value); break;
+			case "51": arc.EndAngle = reader.ReadFiniteCoordinate(entity, value); break;
+			case "999": arc.Comment = value.Trim(); break;
+			case "30":
+			case "39":
+			case "210":
+			case "220":
+				reader.RequireZeroDepth(entity, value);
 				break;
+			case "230": arc.ExtrusionZ = reader.ReadFiniteCoordinate(entity, value); break;
+			case "62": arc.Color = short.Parse(value, CultureInfo.InvariantCulture); break;
 			}
+			reader.IncreaseCurrentLineNumberBy2();
 		}
-		throw new Exception(reader_0.FileLineNumber + " is still not implemented in Arc.");
+		return arc;
 	}
 }

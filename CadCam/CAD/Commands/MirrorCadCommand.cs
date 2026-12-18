@@ -15,13 +15,14 @@ public class MirrorCadCommand : BaseCommand
 
 	private List<IDrawObject> list_1 = new List<IDrawObject>();
 
-	private bool bool_3;
+	private bool previewAdded;
 
 	private bool bool_4;
 
 	private bool confirming;
 
 	private CommonEnums.eFlipType eFlipType_0;
+
 
 	public MirrorCadCommand(CommonEnums.eFlipType eFlipType_1)
 	{
@@ -110,7 +111,7 @@ public class MirrorCadCommand : BaseCommand
 		{
 			return;
 		}
-		bool_3 = false;
+		previewAdded = false;
 		foreach (IDrawObject item in list)
 		{
 			list_0.Add(item);
@@ -170,21 +171,29 @@ public class MirrorCadCommand : BaseCommand
 		}
 		else if (GuideLine != null && !CurrentCanvas.DataModel.SelectedObjects.IsNullOrEmpty())
 		{
-			UpdateAxisEnd();
-			if (!bool_3 && GuideLine.LineParam.Length > 0.0)
+			if (UpdateMirrorAxis() && !previewAdded)
 			{
-				bool_3 = true;
+				previewAdded = true;
 				CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.TemporaryLayer, list_1);
 			}
 			CurrentCanvas.DoInvalidate();
 		}
 	}
 
-	private void UpdateAxisEnd()
+	private bool UpdateMirrorAxis()
 	{
-		if (CurrentCanvas.CanDrawStraight)
-			MousePoint = CanvasCommandHelper.GetAngleSnapPoints(GuideLine.LineParam.StartPoint, MousePoint);
-		UpdateGuideLine(bool_3: false, MousePoint);
+		var origin = GuideLine.LineParam.StartPoint;
+		var end = CurrentCanvas.CanDrawStraight
+			? CanvasCommandHelper.GetAngleSnapPoints(origin, MousePoint)
+			: MousePoint;
+		if (end.IsNullOrEmpty())
+			return false;
+		UpdateGuideLine(bool_3: false, end);
+		if (GuideLine.LineParam.Length == 0.0)
+			return false;
+		DimensionUpdateHelper.ReferencePoint = origin;
+		DimensionUpdateHelper.RotationAngle = 2.0 * GuideLine.LineParam.Angle;
+		return true;
 	}
 
 	private async Task SelectAxisPointAsync()
@@ -194,6 +203,8 @@ public class MirrorCadCommand : BaseCommand
 
 		if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
 		{
+			if (MousePoint.IsNullOrEmpty())
+				return;
 			RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_0);
 			double num = MousePoint.Y - boundingRectangle.Bottom;
 			double double_ = boundingRectangle.Height + num * 2.0;
@@ -204,17 +215,15 @@ public class MirrorCadCommand : BaseCommand
 			}
 			CreateGuideLine(MousePoint);
 			DimensionUpdateHelper.OffsetPoint = unitPoint;
+			DimensionUpdateHelper.RotationAngle = 0.0;
 			ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
 			return;
 		}
-		if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step2 || GuideLine == null)
-			return;
-		UpdateAxisEnd();
-		if (GuideLine.LineParam.Length <= 0.0)
+		if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step2 || GuideLine == null || !UpdateMirrorAxis())
 			return;
 
 		UnitPoint axisStart = GuideLine.LineParam.StartPoint;
-		double rotation = 2.0 * GuideLine.LineParam.Angle;
+		double rotation = DimensionUpdateHelper.RotationAngle;
 		confirming = true;
 		MessageBoxResult answer;
 		try

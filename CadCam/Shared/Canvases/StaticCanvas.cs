@@ -33,7 +33,8 @@ public static class StaticCanvas
 		List<IDrawObject> list_ = OpenFile(string_0);
 		list_ = list_.FilterIdrawObjectsForInsertTool();
 		list_.RemoveAll((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.MText || idrawObject_0.ObjectType == CommonEnums.eShape.Text || idrawObject_0.ObjectType == CommonEnums.eShape.Insert || idrawObject_0.ObjectType == CommonEnums.eShape.Dimension || idrawObject_0.ObjectType == CommonEnums.eShape.ErrorTool);
-		if (Path.GetExtension(string_0).ToLowerInvariant() == ".dxf".ToLowerInvariant())
+		list_ = ShapeHelper.ConvertSplinesToPolylines(list_);
+		if (Path.GetExtension(string_0).Equals(".dxf", StringComparison.OrdinalIgnoreCase))
 		{
 			list_ = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list_);
 		}

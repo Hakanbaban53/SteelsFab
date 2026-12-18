@@ -64,6 +64,12 @@ internal partial class DialogMessage : UserControl
 
 	internal void FocusPrimaryAction() => btnYes.Focus();
 
+	internal void SetChoiceLabels(string primary, string secondary)
+	{
+		btnYes.Content = primary;
+		btnNo.Content = secondary;
+	}
+
 	private void ConfigureIcon(IconKind icon)
 	{
 		imgMessageBoxIcon.IsVisible = icon != IconKind.None;

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Avalonia;
@@ -6,6 +7,7 @@ using ProtoBuf;
 using SkiaSharp;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAMHelper;
+using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.RotatingCalipers;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
@@ -31,6 +33,76 @@ public sealed class CadGeometryTests
         Assert.True(part.ContainsMaterialPoint(new UnitPoint(10, 0)));
         Assert.False(part.ContainsMaterialPoint(center));
         Assert.False(part.ContainsMaterialPoint(new UnitPoint(25, 0)));
+    }
+
+    [Fact]
+    public void CamTransferChecksClosurePositionAndOperationRoles()
+    {
+        static LineTool Line(double x1, double y1, double x2, double y2) =>
+            LineTool.GetLine(new LineParameter(new UnitPoint(x1, y1), new UnitPoint(x2, y2)));
+
+        var mark = Line(31, 31, 52, 31);
+        mark.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+        var hole = CircleTool.GetCircle(new CircleParameter(new UnitPoint(15, 15), 5));
+        List<IDrawObject> source =
+        [
+            Line(0, 0, 200, 0), Line(200, 0, 200, 100), Line(200, 100, 0, 100), Line(0, 100, 0, 0),
+            hole, mark
+        ];
+        var validated = PartTransferGeometry.Check(source);
+        Assert.NotNull(validated);
+
+        var part = new CAMShapeTool(source.CloneWithSameId());
+        Assert.NotNull(part.CAMShapeParam.ClosedShapeOuterLayer);
+        Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects);
+        Assert.Single(part.CAMShapeParam.MarkingShapes);
+        Assert.True(validated.Matches([part], 0.1));
+
+        var markInPart = Assert.Single(Assert.Single(part.CAMShapeParam.MarkingShapes).CloseShapeParam.DrawingObjects);
+        part.CAMShapeParam.OpenShapes.Add(Assert.Single(part.CAMShapeParam.MarkingShapes));
+        part.CAMShapeParam.MarkingShapes.Clear();
+        Assert.False(validated.Matches([part], 0.1));
+        part.CAMShapeParam.MarkingShapes.Add(Assert.Single(part.CAMShapeParam.OpenShapes));
+        part.CAMShapeParam.OpenShapes.Clear();
+        Assert.Same(markInPart, Assert.Single(Assert.Single(part.CAMShapeParam.MarkingShapes).CloseShapeParam.DrawingObjects));
+        Assert.True(validated.Matches([part], 0.1));
+
+        var holeInPart = Assert.Single(Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects).CloseShapeParam.DrawingObjects);
+        holeInPart.Move(new UnitPoint(3, 0));
+        Assert.False(validated.Matches([part], 0.1));
+        Assert.Null(PartTransferGeometry.Check([Line(0.09, 0, 200, 0), .. source.Skip(1)]));
+    }
+
+    [Fact]
+    public void CamTransferRetainsMarkingInsideNestedInserts()
+    {
+        var mark = LineTool.GetLine(new LineParameter(new UnitPoint(10, 10), new UnitPoint(20, 10)));
+        mark.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+        var inner = InsertTool.GetInsert(new InsertParameter(0, 0, [mark], moveObjects: false));
+        var outer = InsertTool.GetInsert(new InsertParameter(0, 0, [inner], moveObjects: false));
+        List<IDrawObject> shapes = [outer];
+
+        var expanded = Assert.IsType<LineTool>(Assert.Single(shapes.ExpandInsertsForTransfer()));
+        Assert.Equal(CommonEnums.eOperationMode.Marking, expanded.OperationMode.Mode);
+        Assert.Equal(mark.LineParam.StartPoint, expanded.LineParam.StartPoint);
+        Assert.Equal(mark.LineParam.EndPoint, expanded.LineParam.EndPoint);
+    }
+
+    [Theory]
+    [InlineData(15, true)]
+    [InlineData(5, false)]
+    [InlineData(3, false)]
+    public void CamTransferRejectsCutContoursThatTouchOrCross(double distanceFromEdge, bool expected)
+    {
+        var outer = CircleTool.GetCircle(new CircleParameter(new UnitPoint(50, 50), 50));
+        var inner = CircleTool.GetCircle(new CircleParameter(new UnitPoint(distanceFromEdge, 50), 5));
+        List<IDrawObject> source = [outer, inner];
+        var validated = PartTransferGeometry.Check(source);
+        Assert.NotNull(validated);
+
+        var part = new CAMShapeTool([outer.Clone()]);
+        part.CAMShapeParam.ClosedShapeInnerObjects.Add(new CAMShapeTool([inner.Clone()]).CAMShapeParam.ClosedShapeOuterLayer);
+        Assert.Equal(expected, validated.Matches([part], 0.1));
     }
 
     [Fact]
