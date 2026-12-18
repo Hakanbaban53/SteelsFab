@@ -153,7 +153,7 @@ public class FileManager
 				dictionary.Add(item, string.Format("LXD Files {0} (*{0})", ".LXD"));
 				break;
 			case CommonEnums.FileExtension.LegacyCca:
-				dictionary.Add(item, "CADCAM Files .CCA (*.CCA)");
+				dictionary.Add(item, Localization.LocalizedText.Get("Messages.CAD_CAM_FILE_FILTER").Split('|', 2)[0].Trim());
 				break;
 			case CommonEnums.FileExtension.Zip:
 				dictionary.Add(item, Localization.LocalizedText.Get("FileDialog.ZipArchive"));

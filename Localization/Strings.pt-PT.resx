@@ -254,7 +254,7 @@ No Windows 7, s?o necess?rios o Service Pack 1 e a atualiza??o da plataforma.</v
     <value>Usinagens cônicas são sobrepostos.</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>CADCAM Files .CCA|*.CCA</value>
+    <value>Desenhos CAD/CAM (*.CCA)|*.CCA</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>A calculadora não existe.</value>

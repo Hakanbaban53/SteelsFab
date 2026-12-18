@@ -251,7 +251,7 @@ System Windows 7 wymaga dodatku Service Pack 1 i aktualizacji platformy.</value>
     <value>Ścieżki narzędzia stożkowe są nakładających.</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>Pliki CADCAM .CCA|*.CCA</value>
+    <value>Rysunki CAD/CAM (*.CCA)|*.CCA</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>Kalkulator nie istnieje.</value>

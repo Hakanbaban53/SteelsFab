@@ -254,7 +254,7 @@ Windows 7 requiere el Service Pack 1 y la actualizaci?n de plataforma.</value>
     <value>Trayectorias de bisel se superponen.</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>CADCAM Files .CCA|*.CCA</value>
+    <value>Dibujos CAD/CAM (*.CCA)|*.CCA</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>La calculadora no existe.</value>

@@ -557,7 +557,7 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
     <value>Bevel toolpaths are overlapping.</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>CADCAM Files .CCA|*.CCA</value>
+    <value>CAD/CAM drawings (*.CCA)|*.CCA</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>Calculator does not exist.</value>

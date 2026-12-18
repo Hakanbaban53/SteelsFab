@@ -963,6 +963,102 @@ public sealed class DialogInteractionTests
 	}
 
 	[Fact]
+	public void CcaSaveFailureKeepsThePreviousDrawing()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-cca-save-failure-");
+		try
+		{
+			var path = Path.Combine(directory.FullName, "drawing.CCA");
+			File.Copy(NativeDrawingTests.Fixture, path);
+			byte[] original = File.ReadAllBytes(path);
+			var line = LineTool.GetLine(new LineParameter(new UnitPoint(1, 2), new UnitPoint(3, 4)));
+
+			Assert.False(new CCAImportExport().Save([line, new UnsupportedLine()], path));
+			Assert.Equal(original, File.ReadAllBytes(path));
+			Assert.Equal(path, Assert.Single(Directory.GetFiles(directory.FullName)));
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+	}
+
+	private sealed class UnsupportedLine : LineTool;
+
+	[Theory]
+	[InlineData("workspace.CCA")]
+	[InlineData("layered.CCA")]
+	public async Task LegacyCcaPreservesWorldCoordinatesThroughDesktopOpenEditAndSave(string fixtureName)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(() =>
+		{
+			var fixture = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", fixtureName);
+			var temporary = Directory.CreateTempSubdirectory("steelscam-cca-desktop-");
+			try
+			{
+				using var source = File.OpenRead(fixture);
+				var original = CadDrawing.ReadFile(source, fixture, token);
+				var expectedLine = Assert.Single(original.Entities.OfType<DxfLine>());
+				var path = Path.Combine(temporary.FullName, "edited.CCA");
+				File.Copy(fixture, path);
+
+				var canvas = new CadCanvas();
+				canvas.Initialize();
+				canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+				canvas.ReadCCA(path);
+				Assert.Equal(path, canvas.FileName);
+				Assert.False(canvas.IsDirty);
+				Assert.False(canvas.DataModel.CanUndo());
+				var line = Assert.Single(canvas.DataModel.ActiveDrawingObjects.OfType<LineTool>());
+				Assert.Equal(expectedLine.StartPoint.X, line.LineParam.StartPoint.XWhole, 8);
+				Assert.Equal(expectedLine.StartPoint.Y, line.LineParam.StartPoint.YWhole, 8);
+				Assert.Equal(expectedLine.EndPoint.X, line.LineParam.EndPoint.XWhole, 8);
+				Assert.Equal(expectedLine.EndPoint.Y, line.LineParam.EndPoint.YWhole, 8);
+				if (fixtureName == "layered.CCA")
+				{
+					Assert.Equal("fixture-mark", line.MarkingGroupId);
+					Assert.Equal(CommonEnums.eOperationMode.Marking, line.OperationMode.Mode);
+				}
+
+				var originalId = line.Id;
+				var offset = new UnitPoint(10, -5);
+				canvas.DataModel.MoveObjects(offset, [line]);
+				Assert.True(canvas.DataModel.DoUndo(canvas));
+				Assert.Equal(expectedLine.StartPoint.Y, line.LineParam.StartPoint.YWhole, 8);
+				Assert.True(canvas.DataModel.DoRedo(canvas));
+				Assert.True(canvas.Save());
+
+				using (var saved = File.OpenRead(path))
+				{
+					var independentlyRead = CadDrawing.ReadFile(saved, path, token);
+					Assert.Equal(original.Entities.Count(), independentlyRead.Entities.Count());
+					var edited = Assert.Single(independentlyRead.Entities.OfType<DxfLine>());
+					Assert.Equal(expectedLine.StartPoint.X + offset.XWhole, edited.StartPoint.X, 8);
+					Assert.Equal(expectedLine.StartPoint.Y + offset.YWhole, edited.StartPoint.Y, 8);
+					Assert.Equal(expectedLine.EndPoint.X + offset.XWhole, edited.EndPoint.X, 8);
+					Assert.Equal(expectedLine.EndPoint.Y + offset.YWhole, edited.EndPoint.Y, 8);
+					Assert.Equal(expectedLine.Color.Index, edited.Color.Index);
+					Assert.Equal(DxfExportCompatibility.GetDxfComment(expectedLine), DxfExportCompatibility.GetDxfComment(edited));
+				}
+				canvas.ReadCCA(path);
+				var reopened = Assert.Single(canvas.DataModel.ActiveDrawingObjects.OfType<LineTool>());
+				Assert.Equal(originalId, reopened.Id);
+				Assert.Equal(expectedLine.StartPoint.X + offset.XWhole, reopened.LineParam.StartPoint.XWhole, 8);
+				Assert.Equal(expectedLine.StartPoint.Y + offset.YWhole, reopened.LineParam.StartPoint.YWhole, 8);
+				Assert.Equal(line.OperationMode.Mode, reopened.OperationMode.Mode);
+				Assert.Equal(line.MarkingGroupId, reopened.MarkingGroupId);
+			}
+			finally
+			{
+				temporary.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+	}
+
+	[Fact]
 	public async Task LegacyNestAppliesItsStoredContourOffsetBeforeDrawingAndRotating()
 	{
 		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));

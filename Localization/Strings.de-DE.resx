@@ -254,7 +254,7 @@ Unter Windows 7 sind Service Pack 1 und das Plattformupdate erforderlich.</value
     <value>Bevel Werkzeugwege überlappen.</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>CADCAM Files .cca | * .cca</value>
+    <value>CAD/CAM-Zeichnungen (*.CCA)|*.CCA</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>Rechner existiert nicht.</value>

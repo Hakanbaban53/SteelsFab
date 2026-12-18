@@ -254,7 +254,7 @@ Windows 7 i?in Service Pack 1 ve Platform G?ncellemesi gerekir.</value>
     <value>Açılı kesim için takım yolları çakışmaktadır.</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>CADCAM Files .CCA|*.CCA</value>
+    <value>CAD/CAM çizimleri (*.CCA)|*.CCA</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>Hesap makinesi yok.</value>

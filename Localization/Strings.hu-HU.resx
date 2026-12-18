@@ -254,7 +254,7 @@ Windows 7 eset?n a Service Pack 1 ?s a platformfriss?t?s sz?ks?ges.</value>
     <value>Fazetta szerszámutakat átfedő.</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>CADCAM fájlok. CCA | *. CCA</value>
+    <value>CAD/CAM-rajzok (*.CCA)|*.CCA</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>Kalkulátor nem létezik.</value>

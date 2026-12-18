@@ -2393,23 +2393,26 @@ public abstract class CommonCanvas : ICanvas
 	internal bool SaveCadCommon(ref string string_4, out string splineNotice, List<IDrawObject> list_0 = null)
 	{
 		splineNotice = null;
-		bool pipe = string.Equals(Path.GetExtension(FileName), ".PIPE", StringComparison.OrdinalIgnoreCase);
-		var types = pipe ? new[] { CommonEnums.FileExtension.PIPE, CommonEnums.FileExtension.DXF }
-			: new[] { CommonEnums.FileExtension.DXF };
+		string extension = Path.GetExtension(FileName)?.ToUpperInvariant();
+		var types = extension switch
+		{
+			".PIPE" => new[] { CommonEnums.FileExtension.PIPE, CommonEnums.FileExtension.DXF },
+			".CCA" => new[] { CommonEnums.FileExtension.LegacyCca, CommonEnums.FileExtension.DXF },
+			_ => new[] { CommonEnums.FileExtension.DXF, CommonEnums.FileExtension.LegacyCca }
+		};
 		bool hasExistingFile = File.Exists(FileName);
 		string directory = hasExistingFile ? Path.GetDirectoryName(FileName) : ConfigurationSettings.OpenFileDialogFolderPath;
-		string name = pipe || hasExistingFile ? Path.GetFileNameWithoutExtension(FileName) : string.Empty;
+		string name = extension == ".PIPE" || hasExistingFile ? Path.GetFileNameWithoutExtension(FileName) : string.Empty;
 		string selectedFile = FileManager.SelectSaveFile(directory, name, types);
 		if (selectedFile == null)
 		{
 			return false;
 		}
-		FileName = selectedFile;
 		try
 		{
 			if (list_0 == null)
 			{
-				DataModel.Save(FileName);
+				DataModel.Save(selectedFile);
 			}
 			else
 			{
@@ -2435,9 +2438,10 @@ public abstract class CommonCanvas : ICanvas
 				{
 					list_0.AddRange(list2);
 				}
-				DataModel.Save(FileName, list_0);
+				DataModel.Save(selectedFile, list_0);
 			}
-			string_4 = FileName;
+			FileName = selectedFile;
+			string_4 = selectedFile;
 			splineNotice = DXFImportExportExtended.GetSplineSaveNotice(FileName, list_0 ?? DataModel.DrawingObjects);
 			return true;
 		}
@@ -2723,7 +2727,7 @@ public abstract class CommonCanvas : ICanvas
 			}
 			DataModel.DeleteAllObject();
 			DataModel.UndoRedoBuffer.Clear();
-			SetShapes(geometry, bool_6: true);
+			SetShapes(geometry, bool_6: false);
 			FileName = string_4;
 			DataModel.UndoRedoBuffer.Dirty = false;
 			IsDirty = false;
