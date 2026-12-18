@@ -1130,7 +1130,10 @@ public partial class AddPart : UserControl
 	internal bool PrepareTransferredGeometry(string name, List<IDrawObject> geometry, int excluded = 0, string sourcePath = null)
 	{
 		excluded += geometry.Sum(CountExcludedGeometry);
-		var expanded = geometry.ExpandInsertsForTransfer();
+		var expanded = PartTransferGeometry.ExpandMarkingText(geometry.ExpandInsertsForTransfer(), out int excludedAnnotations);
+		if (expanded == null)
+			return false;
+		excluded += excludedAnnotations;
 		var reference = expanded.Where(IsTransferCandidate).ToList();
 		if (reference.IsNullOrEmpty())
 			return false;

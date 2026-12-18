@@ -1,5 +1,7 @@
 using System;
+using System.Globalization;
 using System.Runtime.CompilerServices;
+using System.Text;
 using System.Text.RegularExpressions;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -367,9 +369,56 @@ public class MText : Entity
 		throw new Exception(reader_0.CurrentLineString + " is not implemented in Text shape...");
 	}
 
+	internal static bool TryDecodePlainText(string raw, out string text)
+	{
+		text = raw;
+		var decoded = new StringBuilder(raw.Length);
+		for (int index = 0; index < raw.Length; index++)
+		{
+			char current = raw[index];
+			if (current is '{' or '}')
+				return false;
+			if (current != '\\')
+			{
+				decoded.Append(current);
+				continue;
+			}
+			if (++index == raw.Length)
+				return false;
+			switch (raw[index])
+			{
+			case 'P':
+				decoded.Append('\n');
+				break;
+			case '~':
+				decoded.Append('\u00A0');
+				break;
+			case '\\' or '{' or '}':
+				decoded.Append(raw[index]);
+				break;
+			case 'U' or 'u' when index + 5 < raw.Length && raw[index + 1] == '+' &&
+				ushort.TryParse(raw.AsSpan(index + 2, 4), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out ushort code):
+				decoded.Append((char)code);
+				index += 5;
+				break;
+			default:
+				return false;
+			}
+		}
+		text = decoded.ToString().Replace("%%d", "°", StringComparison.Ordinal).Replace("%%c", "Ø", StringComparison.Ordinal);
+		return true;
+	}
+
+	internal static string EncodePlainText(string text) => text.ReplaceLineEndings("\n")
+		.Replace("\\", "\\\\", StringComparison.Ordinal)
+		.Replace("{", "\\{", StringComparison.Ordinal)
+		.Replace("}", "\\}", StringComparison.Ordinal)
+		.Replace("\n", "\\P", StringComparison.Ordinal);
+
 	public static MText DxfTextRead(Reader reader_0)
 	{
-		string string_ = string.Empty;
+		var content = new StringBuilder();
+		string finalText = string.Empty;
 		double double_ = 0.0;
 		double double_2 = 0.0;
 		double double_3 = 0.0;
@@ -406,7 +455,7 @@ public class MText : Entity
 				break;
 			case CommonEnums.eDXFCodes.DEFAULT_TEXT_1:
 				reader_0.IncreaseCurrentLineNumberBy1();
-				string_ = reader_0.CurrentLineString.Replace("\\A0;", string.Empty).Replace("\\A1;", string.Empty).Replace("\\A2;", string.Empty);
+				finalText = reader_0.CurrentLineString;
 				break;
 			case CommonEnums.eDXFCodes.X_10:
 				reader_0.IncreaseCurrentLineNumberBy1();
@@ -440,6 +489,9 @@ public class MText : Entity
 				short_2 = Convert.ToInt16(reader_0.CurrentLineString);
 				break;
 			case CommonEnums.eDXFCodes.STYLE_FONT_FILE:
+				reader_0.IncreaseCurrentLineNumberBy1();
+				content.Append(reader_0.CurrentLineString);
+				break;
 			case CommonEnums.eDXFCodes.HANDLE_5:
 			case CommonEnums.eDXFCodes.TEXT_STYLE_NAME_7:
 			case CommonEnums.eDXFCodes.LAYER_8:
@@ -472,7 +524,7 @@ public class MText : Entity
 			case CommonEnums.eDXFCodes.START_ELEMENT_0:
 				if (useDirection && (directionX != 0 || directionY != 0))
 					double_ = ConversionHelper.RadiansToDegrees(Math.Atan2(directionY, directionX));
-				return new MText(string_, double_3, double_4, double_2, short_2, double_, short_, double_5, double_6, double_7);
+				return new MText(content.Append(finalText).ToString(), double_3, double_4, double_2, short_2, double_, short_, double_5, double_6, double_7);
 			}
 			if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDSEC))
 			{

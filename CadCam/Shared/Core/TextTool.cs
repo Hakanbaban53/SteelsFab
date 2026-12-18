@@ -221,7 +221,7 @@ public class TextTool : IDrawObject
 		text.Position = new Vector3(TextParam.FourthPoint.XWhole, TextParam.FourthPoint.YWhole, 0.0);
 		text.Rotation = TextParam.Angle;
 		text.Layer = new netDxf.Tables.Layer("0");
-		text.Height = Math.Abs(TextParam.FourthPoint.YWhole - TextParam.FirstPoint.YWhole);
+		text.Height = TextParam.FontSize;
 		text.Color = new AciColor(OperationMode.ToColorCode());
 		return text;
 	}

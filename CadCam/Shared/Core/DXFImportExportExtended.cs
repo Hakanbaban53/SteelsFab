@@ -130,7 +130,7 @@ public class DXFImportExportExtended : Interface0
 		shape.EffectiveProductionRole != ProductionRole.Unspecified || shape.DxfLayerLocked || shape.IsDxfHidden ||
 		shape.DxfLayerName is { Length: > 0 } and not Layer.DefaultLayer ||
 		shape.ObjectType is CommonEnums.eShape.Spline or CommonEnums.eShape.JoinTool or
-			CommonEnums.eShape.Ellipse or CommonEnums.eShape.Dimension ||
+			CommonEnums.eShape.Ellipse or CommonEnums.eShape.Dimension or CommonEnums.eShape.MText ||
 		shape is InsertTool insert && (shape.DxfEntityColor is { Index: not DxfColor.ByLayer } ||
 			insert.InsertParam.InsertObjects.Any(child => child is InsertTool || RequiresModernDxf(child)));
 
@@ -803,26 +803,28 @@ public class DXFImportExportExtended : Interface0
 		return ShapeFactory.CreateShape(CommonEnums.eShape.Text, textParameter2, text.Color);
 	}
 
-	public static IDrawObject DrawMTextDxf(Entity entity_0, bool bool_0)
+	public static IDrawObject DrawMTextDxf(Entity entity, bool legacyTextPlacement)
 	{
-		MText mText = entity_0 as MText;
-		UnitPoint unitPoint_ = new UnitPoint(mText.X, mText.Y);
-		double fontSize = 0.0;
-		string textString = mText.TextString;
-		if (string.IsNullOrEmpty(textString))
-		{
+		var text = (MText)entity;
+		if (string.IsNullOrEmpty(text.TextString))
 			return null;
-		}
-		if (!bool_0)
+
+		var insertionPoint = new UnitPoint(text.X, text.Y);
+		bool plain = MText.TryDecodePlainText(text.TextString, out string value);
+		var parameter = new MTextParameter(insertionPoint, value)
 		{
-			fontSize = DipHelper.PtToDip(mText.Height * CommonConstants.MMScan);
+			ContainsDxfFormatting = !plain,
+			Angle = text.Angle,
+			FontSize = legacyTextPlacement || text.Height <= 0 ? 1 : text.Height,
+		};
+		if (!legacyTextPlacement)
+		{
+			int attachment = Math.Clamp(text.AttachmentPoint, (short)1, (short)9) - 1;
+			var width = parameter.SecondPoint - parameter.FirstPoint;
+			var height = parameter.FourthPoint - parameter.FirstPoint;
+			parameter.AddOffset(width * (-(attachment % 3) / 2.0) + height * (-(attachment / 3) / 2.0));
 		}
-		unitPoint_ = OCSToWCSUtil.ConvertOCSToWCS(unitPoint_, mText.ExtrusionX, mText.ExtrusionY, mText.ExtrusionZ);
-		MTextParameter mTextParameter = new MTextParameter(unitPoint_, textString);
-		mTextParameter.Angle = mText.Angle;
-		mTextParameter.FontSize = fontSize;
-		MTextParameter shapeParam = mTextParameter;
-		return ShapeFactory.CreateShape(CommonEnums.eShape.MText, shapeParam, mText.Color);
+		return ShapeFactory.CreateShape(CommonEnums.eShape.MText, parameter, text.Color);
 	}
 
 	public static IDrawObject DrawDimensionDXF(Entity entity_0, Blocks blocks_0, Tables tables_0, bool bool_0)
@@ -1576,7 +1578,9 @@ public class DXFImportExportExtended : Interface0
 		if (string.IsNullOrEmpty(text.TextString) || text.AttachmentPoint is < 1 or > 9)
 			return null;
 
-		var parameter = new TextParameter(new UnitPoint(text.X, text.Y), Common.DecodeEncodedNonAsciiCharacters(text.TextString))
+		if (!MText.TryDecodePlainText(text.TextString, out string value))
+			value = Common.DecodeEncodedNonAsciiCharacters(text.TextString);
+		var parameter = new TextParameter(new UnitPoint(text.X, text.Y), value)
 		{
 			Angle = text.Angle,
 			FontSize = DipHelper.PtToDip(text.Height * CommonConstants.MMScan)

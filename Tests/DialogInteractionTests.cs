@@ -415,6 +415,125 @@ public sealed class DialogInteractionTests
 	}
 
 	[Fact]
+	public async Task ExplicitlyMarksImportedTextWithoutReplacingItsEditableGeometry()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(() =>
+		{
+			var directory = Directory.CreateTempSubdirectory("steelscam-dxf-marking-text-");
+			try
+			{
+				string source = Path.Combine(directory.FullName, "labels.dxf");
+				string native = Path.Combine(directory.FullName, "labels.cca");
+				string exported = Path.Combine(directory.FullName, "labels-export.dxf");
+				var document = new DxfDocument(DxfVersion.AutoCad2007);
+				document.DrawingVariables.InsUnits = DrawingUnits.Millimeters;
+				var labelLayer = new netDxf.Tables.Layer("Labels") { Color = AciColor.Red };
+				document.AddEntity(new DxfPolyline([new Vector2(0, 0), new Vector2(200, 0),
+					new Vector2(200, 100), new Vector2(0, 100)], isClosed: true));
+				document.AddEntity(new netDxf.Entities.Text("B", new Vector2(45, 35), 8) { Layer = labelLayer, Rotation = 90 });
+				document.AddEntity(new netDxf.Entities.MText("I", new Vector2(90, 40), 8)
+				{
+					Layer = labelLayer,
+					AttachmentPoint = netDxf.Entities.MTextAttachmentPoint.MiddleCenter,
+					Rotation = 30,
+					Value = @"I\PI"
+				});
+				document.AddEntity(new netDxf.Entities.Text("REF", new Vector2(135, 35), 6) { Layer = labelLayer });
+				document.AddEntity(new netDxf.Entities.MText("FMT", new Vector2(135, 60), 6)
+				{
+					Layer = labelLayer,
+					Value = @"{\C1;FMT}"
+				});
+				Assert.True(document.Save(source));
+
+				var drawing = StaticCanvas.OpenFile(source, token);
+				var label = Assert.Single(drawing.OfType<TextTool>(), text => text.TextParam.Text == "B");
+				var multiline = Assert.Single(drawing.OfType<MTextTool>(), text => !text.MTextParam.ContainsDxfFormatting);
+				var formatted = Assert.Single(drawing.OfType<MTextTool>(), text => text.MTextParam.ContainsDxfFormatting);
+				var canvas = new CadCanvas();
+				canvas.Initialize();
+				canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+				var model = canvas.DataModel;
+				model.AddObjects(model.ActiveLayer, drawing);
+				model.UndoRedoBuffer.Clear();
+
+				Assert.Empty(CadProductionRoles.Targets(model, [label], ProductionRole.Marking, byLayer: true));
+				Assert.Empty(CadProductionRoles.Targets(model, [label], ProductionRole.Cut, byLayer: false));
+				Assert.False(CadProductionRoles.Assign(model, [formatted], ProductionRole.Marking, byLayer: false));
+				Assert.True(CadProductionRoles.Assign(model, [label, multiline], ProductionRole.Marking, byLayer: false));
+				Assert.True(model.DoUndo(canvas));
+				Assert.Equal(ProductionRole.Unspecified, label.ProductionRole);
+				Assert.Equal(ProductionRole.Unspecified, multiline.ProductionRole);
+				Assert.True(model.DoRedo(canvas));
+				Assert.Same(label, Assert.Single(model.ActiveDrawingObjects.OfType<TextTool>(), text => text.TextParam.Text == "B"));
+
+				var marking = AssertMarking(drawing);
+				Assert.True(new CCAImportExport().Save(drawing, native));
+				AssertSameMarking(marking, AssertMarking(StaticCanvas.OpenFile(native, token)));
+				Assert.True(new DXFImportExportExtended().Save(drawing, exported));
+				AssertSameMarking(marking, AssertMarking(StaticCanvas.OpenFile(exported, token)));
+
+				var independent = DxfDocument.Load(exported);
+				var rotated = Assert.Single(independent.Entities.All.OfType<netDxf.Entities.Text>(), text => text.Value == "B");
+				Assert.Equal(90, rotated.Rotation);
+				Assert.Equal(8, rotated.Height);
+				Assert.Contains(independent.Entities.All.OfType<netDxf.Entities.MText>(), text => text.Value == @"{\C1;FMT}");
+
+				formatted.AssignProductionRole(ProductionRole.Marking);
+				Assert.Null(PartTransferGeometry.ExpandMarkingText(drawing.ExpandInsertsForTransfer(), out _));
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+
+		static (RectangleF Text, RectangleF Multiline) AssertMarking(List<IDrawObject> drawing)
+		{
+			var label = Assert.Single(drawing.OfType<TextTool>(), text => text.TextParam.Text == "B");
+			var multiline = Assert.Single(drawing.OfType<MTextTool>(), text => !text.MTextParam.ContainsDxfFormatting);
+			var reference = Assert.Single(drawing.OfType<TextTool>(), text => text.TextParam.Text == "REF");
+			Assert.Equal(ProductionRole.Marking, label.EffectiveProductionRole);
+			Assert.Equal(ProductionRole.Marking, multiline.EffectiveProductionRole);
+			Assert.Equal(ProductionRole.Unspecified, reference.EffectiveProductionRole);
+			var textPoints = label.TextParam.lstShapePolyLines.SelectMany(outline => outline.ShapeParam.Points).ToArray();
+			var geometry = PartTransferGeometry.ExpandMarkingText(drawing.ExpandInsertsForTransfer(), out int annotations);
+			Assert.Equal(2, annotations);
+			Assert.Equal(textPoints, label.TextParam.lstShapePolyLines.SelectMany(outline => outline.ShapeParam.Points));
+			var vectorGeometry = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(geometry, bool_0: false);
+			var validation = PartTransferGeometry.Check(vectorGeometry);
+			var part = new CAMShapeTool(vectorGeometry);
+			Assert.NotNull(validation);
+			Assert.True(validation.Matches([part], 0.1));
+			Assert.Equal(200, part.BoundingBox.Width, 5);
+			Assert.Equal(100, part.BoundingBox.Height, 5);
+			Assert.Empty(part.CAMShapeParam.ClosedShapeInnerObjects);
+			Assert.Equal("I\nI", multiline.MTextParam.Text);
+			Assert.Equal(5, part.CAMShapeParam.MarkingShapes.Count);
+			Assert.Equal(2, part.CAMShapeParam.MarkingShapes.Select(shape => shape.MarkingGroupId).Distinct().Count());
+			return (RectangleHelper.GetBoundingRectangle(label.TextParam.lstShapePolyLines),
+				RectangleHelper.GetBoundingRectangle(multiline.MTextParam.lstShapePolyLines));
+		}
+
+		static void AssertSameMarking((RectangleF Text, RectangleF Multiline) expected, (RectangleF Text, RectangleF Multiline) actual)
+		{
+			AssertSameBounds(expected.Text, actual.Text);
+			AssertSameBounds(expected.Multiline, actual.Multiline);
+		}
+
+		static void AssertSameBounds(RectangleF expected, RectangleF actual)
+		{
+			Assert.Equal(expected.X, actual.X, 4);
+			Assert.Equal(expected.Y, actual.Y, 4);
+			Assert.Equal(expected.Width, actual.Width, 4);
+			Assert.Equal(expected.Height, actual.Height, 4);
+		}
+	}
+
+	[Fact]
 	public async Task AppliesCadProductionRolesToTheSelectionOrItsDxfLayerAndUndoesEachChange()
 	{
 		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using NetTopologySuite.Index.Strtree;
 using SteelsCAM.CadCam.CAMHelper;
+using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using NtsEnvelope = NetTopologySuite.Geometries.Envelope;
 using Region = NetTopologySuite.Geometries.Geometry;
@@ -21,6 +22,40 @@ internal sealed class PartTransferGeometry
 		this.source = source;
 		this.contourCount = contourCount;
 		this.connectionTolerance = connectionTolerance;
+	}
+
+	internal static List<IDrawObject> ExpandMarkingText(List<IDrawObject> drawing, out int excludedAnnotations)
+	{
+		excludedAnnotations = 0;
+		List<IDrawObject> geometry = [];
+		foreach (var shape in drawing)
+		{
+			var outlines = shape switch
+			{
+				TextTool text => text.TextParam.lstShapePolyLines,
+				MTextTool text when !text.MTextParam.ContainsDxfFormatting => text.MTextParam.lstShapePolyLines,
+				_ => null
+			};
+			if (shape is not (TextTool or MTextTool))
+			{
+				geometry.Add(shape);
+				continue;
+			}
+			if (shape.EffectiveProductionRole != ProductionRole.Marking)
+			{
+				excludedAnnotations++;
+				continue;
+			}
+			if (outlines is not { Count: > 0 })
+				return null;
+
+			var markings = outlines.Select(outline => outline.Clone()).ToList();
+			foreach (var marking in markings)
+				marking.AssignProductionRole(ProductionRole.Marking);
+			VectorTextCommand.AssignMarkGroupToText(markings);
+			geometry.AddRange(markings);
+		}
+		return geometry;
 	}
 
 	internal static PartTransferGeometry Check(List<IDrawObject> geometry)

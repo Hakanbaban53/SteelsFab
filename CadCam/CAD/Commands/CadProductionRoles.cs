@@ -17,7 +17,9 @@ internal static class CadProductionRoles
 
 		return Enumerate(roots)
 			.Where(entry => entry.Shape.CanEditInCad && (!byLayer || layers.Contains(entry.Layer)))
-			.Where(entry => !isMachining || CanMachine(entry.Shape) &&
+			.Where(entry => !isMachining ||
+				(CanMachine(entry.Shape) ||
+				 role == ProductionRole.Marking && !byLayer && selected.Contains(entry.Shape) && IsMarkableText(entry.Shape)) &&
 				(entry.Shape.ProductionRole != ProductionRole.Excluded || !byLayer && selected.Contains(entry.Shape)))
 			.Select(entry => entry.Shape)
 			.Distinct()
@@ -39,6 +41,10 @@ internal static class CadProductionRoles
 	private static bool CanMachine(IDrawObject shape) => shape is not GuideTool && shape.ObjectType is not
 		(CommonEnums.eShape.Text or CommonEnums.eShape.MText or CommonEnums.eShape.Dimension or
 		 CommonEnums.eShape.Image or CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Remnant);
+
+	private static bool IsMarkableText(IDrawObject shape) => shape is
+		TextTool { TextParam.lstShapePolyLines.Count: > 0 } or
+		MTextTool { MTextParam: { ContainsDxfFormatting: false, lstShapePolyLines.Count: > 0 } };
 
 	private static IEnumerable<(IDrawObject Shape, string Layer)> Enumerate(IEnumerable<IDrawObject> shapes,
 		string inheritedLayer = null)
