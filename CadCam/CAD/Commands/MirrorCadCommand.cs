@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -14,13 +15,15 @@ public class MirrorCadCommand : BaseCommand
 
 	private List<IDrawObject> list_1 = new List<IDrawObject>();
 
-	private double double_0;
-
-	private bool bool_3;
+	private bool previewAdded;
 
 	private bool bool_4;
 
 	private CommonEnums.eFlipType eFlipType_0;
+
+	internal Func<MessageBoxResult> ConfirmKeepOriginal { get; init; } = () =>
+		Common.ShowMessage(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_KEEP_ORIGINAL_SHAPES"),
+			CommonFunction.GetUIMessage("MIRROR"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
 	public MirrorCadCommand(CommonEnums.eFlipType eFlipType_1)
 	{
@@ -59,6 +62,7 @@ public class MirrorCadCommand : BaseCommand
 
 	public override void Cancel()
 	{
+		DeleteGuideLine();
 		CurrentCanvas.DataModel.ClearTemporaryLayer();
 		list_0 = new List<IDrawObject>();
 		list_1 = new List<IDrawObject>();
@@ -105,7 +109,7 @@ public class MirrorCadCommand : BaseCommand
 		{
 			return;
 		}
-		bool_3 = false;
+		previewAdded = false;
 		foreach (IDrawObject item in list)
 		{
 			list_0.Add(item);
@@ -165,30 +169,37 @@ public class MirrorCadCommand : BaseCommand
 		}
 		else if (!CurrentCanvas.DataModel.SelectedObjects.IsNullOrEmpty())
 		{
-			if (!bool_3 && GuideLine.LineParam.Length > 0.0)
+			if (UpdateMirrorAxis() && !previewAdded)
 			{
-				bool_3 = true;
+				previewAdded = true;
 				CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.TemporaryLayer, list_1);
 			}
-			if (CurrentCanvas.CanDrawStraight)
-			{
-				MousePoint = CanvasCommandHelper.GetAngleSnapPoints(GuideLine.LineParam.StartPoint, MousePoint);
-			}
-			UpdateGuideLine(bool_3: false, MousePoint);
-			double angle = GuideLine.LineParam.Angle;
-			double num = angle - double_0;
-			num = 2.0 * num;
-			double_0 = angle;
-			DimensionUpdateHelper.ReferencePoint = GuideLine.LineParam.StartPoint;
-			DimensionUpdateHelper.RotationAngle += num;
 			CurrentCanvas.DoInvalidate();
 		}
+	}
+
+	private bool UpdateMirrorAxis()
+	{
+		var origin = GuideLine.LineParam.StartPoint;
+		var end = CurrentCanvas.CanDrawStraight
+			? CanvasCommandHelper.GetAngleSnapPoints(origin, MousePoint)
+			: MousePoint;
+		if (end.IsNullOrEmpty())
+			return false;
+		UpdateGuideLine(bool_3: false, end);
+		if (GuideLine.LineParam.Length == 0.0)
+			return false;
+		DimensionUpdateHelper.ReferencePoint = origin;
+		DimensionUpdateHelper.RotationAngle = 2.0 * GuideLine.LineParam.Angle;
+		return true;
 	}
 
 	private void method_3()
 	{
 		if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
 		{
+			if (MousePoint.IsNullOrEmpty() || list_0.Count == 0)
+				return;
 			RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_0);
 			double num = MousePoint.Y - boundingRectangle.Bottom;
 			double double_ = boundingRectangle.Height + num * 2.0;
@@ -199,26 +210,23 @@ public class MirrorCadCommand : BaseCommand
 			}
 			CreateGuideLine(MousePoint);
 			DimensionUpdateHelper.OffsetPoint = unitPoint;
-			DimensionUpdateHelper.RotationAngle = double_0;
+			DimensionUpdateHelper.RotationAngle = 0.0;
 			ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
 		}
 		else
 		{
-			if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step2)
+			if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step2 || !UpdateMirrorAxis())
 			{
 				return;
 			}
-			if (bool_3)
-			{
-				method_4(list_1, DimensionUpdateHelper.RotationAngle, GuideLine.LineParam.StartPoint, bool_5: true);
-			}
+			method_4(list_1, DimensionUpdateHelper.RotationAngle, GuideLine.LineParam.StartPoint, bool_5: true);
 			DeleteGuideLine();
 			CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 			if (bool_4)
 			{
 				DimensionUpdateHelper.UpdateDimensions(CurrentCanvas, list_0, CommonEnums.eCommandType.Mirror);
 			}
-			MessageBoxResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_KEEP_ORIGINAL_SHAPES"), CommonFunction.GetUIMessage("MIRROR"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+			MessageBoxResult dialogResult = ConfirmKeepOriginal();
 			if (dialogResult == MessageBoxResult.No)
 			{
 				if (bool_4)

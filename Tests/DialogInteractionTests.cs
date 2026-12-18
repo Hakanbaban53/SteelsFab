@@ -963,6 +963,136 @@ public sealed class DialogInteractionTests
 	[Theory]
 	[InlineData(false)]
 	[InlineData(true)]
+	public async Task MirrorsNestedRationalSplineUsingTheClickedAxisThroughDxfAndCam(bool previewDifferentAxis)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(() =>
+		{
+			var directory = Directory.CreateTempSubdirectory("steelscam-dxf-mirror-");
+			try
+			{
+				string source = Path.Combine(directory.FullName, "nested-spline.dxf");
+				var curve = new netDxf.Entities.Spline([new(100, 0, 0), new(100, 100, 0), new(0, 100, 0)],
+					[1, Math.Sqrt(0.5), 1], [0, 0, 0, 1, 1, 1], 2, false) { Color = AciColor.Red };
+				var inner = new netDxf.Blocks.Block("Curve", [curve]);
+				var carrier = new netDxf.Blocks.Block("Carrier", [new netDxf.Entities.Insert(inner, new Vector2(5, 10))]);
+				var document = new DxfDocument(DxfVersion.AutoCad2000);
+				document.DrawingVariables.InsUnits = DrawingUnits.Millimeters;
+				document.AddEntity(new netDxf.Entities.Insert(carrier, new Vector2(40, 30)));
+				document.AddEntity(new DxfPolyline([new Vector2(0, 0), new(300, 0), new(300, 220), new(0, 220)], true));
+				Assert.True(document.Save(source));
+				var drawing = StaticCanvas.OpenFile(source, token);
+				AssertQuarterCircle(drawing, centerX: 45, direction: 1);
+
+				var canvas = new CadCanvas();
+				canvas.Initialize();
+				canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+				var model = canvas.DataModel;
+				model.AddObjects(model.ActiveLayer, drawing);
+				model.UndoRedoBuffer.Clear();
+				model.UndoRedoBuffer.Dirty = false;
+				foreach (var shape in drawing)
+					model.AddObjectToSelectedList(shape);
+
+				int confirmations = 0;
+				var command = new MirrorCadCommand(CommonEnums.eFlipType.YFlip)
+				{
+					ConfirmKeepOriginal = () =>
+					{
+						confirmations++;
+						return CommonEnums.MessageBoxResult.No;
+					}
+				};
+				var start = new UnitPoint(150, 0);
+				canvas.SetCommand(command);
+				command.Execute();
+				command.Execute(start, CommandEnums.CommandSenderType.MouseDown);
+				if (previewDifferentAxis)
+				{
+					command.Execute(new UnitPoint(160, 0), CommandEnums.CommandSenderType.MouseMove);
+					command.Execute(new UnitPoint(170, 0), CommandEnums.CommandSenderType.MouseMove);
+				}
+				else
+				{
+					command.Execute(start, CommandEnums.CommandSenderType.MouseDown);
+					Assert.Equal(0, confirmations);
+					Assert.False(model.CanUndo());
+				}
+				command.Execute(new UnitPoint(150, 220), CommandEnums.CommandSenderType.MouseDown);
+				Assert.Equal(1, confirmations);
+				Assert.Empty(model.TemporaryLayer.Objects);
+				AssertQuarterCircle(model.ActiveDrawingObjects, centerX: 255, direction: -1);
+				Assert.True(model.DoUndo(canvas));
+				AssertQuarterCircle(model.ActiveDrawingObjects, centerX: 45, direction: 1);
+				Assert.True(model.DoRedo(canvas));
+
+				string saved = Path.Combine(directory.FullName, "mirrored.dxf");
+				model.Save(saved);
+				Assert.True(DxfDocument.CheckDxfFileVersion(saved, out _) >= DxfVersion.AutoCad2000);
+				using (var stream = File.OpenRead(saved))
+				{
+					var savedCarrier = Assert.Single(CadDrawing.Read(stream, token).Entities.OfType<netDxf.Entities.Insert>());
+					var savedInner = Assert.IsType<netDxf.Entities.Insert>(Assert.Single(savedCarrier.Explode()));
+					var savedCurve = Assert.IsType<netDxf.Entities.Spline>(Assert.Single(savedInner.Explode()));
+					Assert.Equal(Math.Sqrt(0.5), savedCurve.Weights[1], precision: 6);
+					Assert.Equal(2, savedCurve.Degree);
+					Assert.Equal(new double[] { 0, 0, 0, 1, 1, 1 }, savedCurve.Knots);
+					Assert.Collection(savedCurve.ControlPoints,
+						point => AssertControlPoint(point, 155, 40),
+						point => AssertControlPoint(point, 155, 140),
+						point => AssertControlPoint(point, 255, 140));
+				}
+
+				var reopened = StaticCanvas.OpenFile(saved, token);
+				AssertQuarterCircle(reopened, centerX: 255, direction: -1);
+				var segments = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(reopened.ExpandInsertsForTransfer());
+				var validation = PartTransferGeometry.Check(segments);
+				Assert.NotNull(validation);
+				var part = new CAMShapeTool(segments.CloneWithSameId());
+				Assert.True(validation.Matches([part], 0.1));
+				Assert.Equal(300, part.BoundingBox.Width, 5);
+				Assert.Equal(220, part.BoundingBox.Height, 5);
+				var marking = Assert.Single(part.CAMShapeParam.MarkingShapes);
+				Assert.All(marking.CloseShapeParam.DrawingObjects, segment =>
+				{
+					var line = Assert.IsType<LineTool>(segment);
+					var midpoint = (line.LineParam.StartPoint + line.LineParam.EndPoint) / 2;
+					Assert.InRange(PointHelper.Distance(midpoint, new UnitPoint(255, 40), true), 99.95, 100.00001);
+				});
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+
+		static void AssertControlPoint(Vector3 point, double x, double y)
+		{
+			Assert.Equal(x, point.X, 8);
+			Assert.Equal(y, point.Y, 8);
+			Assert.Equal(0, point.Z, 8);
+		}
+
+		static void AssertQuarterCircle(IEnumerable<IDrawObject> drawing, double centerX, int direction)
+		{
+			var carrier = Assert.Single(drawing.OfType<InsertTool>());
+			var inner = Assert.IsType<InsertTool>(Assert.Single(carrier.InsertParam.InsertObjects));
+			var spline = Assert.IsType<SplineTool>(Assert.Single(inner.InsertParam.InsertObjects));
+			var points = spline.GetPolylinePoints(isAllPoints: true);
+			Assert.Equal(centerX + direction * 100, points[0].XWhole, 5);
+			Assert.Equal(40, points[0].YWhole, 5);
+			Assert.Equal(centerX, points[^1].XWhole, 5);
+			Assert.Equal(140, points[^1].YWhole, 5);
+			Assert.All(points, point =>
+				Assert.InRange(PointHelper.Distance(point, new UnitPoint(centerX, 40), true), 99.99999, 100.00001));
+		}
+	}
+
+	[Theory]
+	[InlineData(false)]
+	[InlineData(true)]
 	public async Task ReportsAndRepairsSmallDxfGapsBesideReversedDuplicateEdges(bool duplicateOnOpenEdge)
 	{
 		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
