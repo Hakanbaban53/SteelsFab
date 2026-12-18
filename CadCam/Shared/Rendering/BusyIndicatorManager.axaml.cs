@@ -54,6 +54,12 @@ public sealed partial class BusyIndicatorManager : UserControl, IBusyIndicator
 		}
 	}
 
+	internal bool IsIndeterminate
+	{
+		get => OperationProgress.IsIndeterminate;
+		set => OperationProgress.IsIndeterminate = value;
+	}
+
 	public bool ShowElapsedTime
 	{
 		get => ElapsedTime.IsVisible;

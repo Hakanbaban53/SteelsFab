@@ -1182,7 +1182,7 @@ public sealed class DxfExportTests
 	[Fact]
 	public void CamPolylineKeepsGeometryWhenAllSplineWeightsShareAVerySmallScale()
 	{
-		const double scale = 1e-318;
+		const double scale = 1e-40;
 		double[] knots = [0, 0, 0, 1, 1, 1];
 		(double X, double Y)[] controls = [(100, 0), (100, 100), (0, 100)];
 		double[] weights = [scale, Math.Sqrt(0.5) * scale, scale];

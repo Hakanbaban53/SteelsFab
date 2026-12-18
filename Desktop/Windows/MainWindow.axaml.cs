@@ -469,6 +469,8 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	public void Dispose()
 	{
+		if (cadCanvas?.CancellationToken.CanBeCanceled == true)
+			cadCanvasDx.ProgressOverlay.Cancel();
 		AppTheme.Changed -= OnAppThemeChanged;
 		cadCanvasDx.ProgressOverlay.IsBusy = false;
 		camCanvasDx.ProgressOverlay.IsBusy = false;
@@ -601,7 +603,10 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		switch (extension)
 		{
 		case ".DXF":
-			OpenCadDxf(path, promptForUnits: !VerifyStartup);
+			if (VerifyStartup)
+				cadCanvas.ReadDXF(path, resolveMissingUnits: null);
+			else
+				await OpenCadDxf(path);
 			break;
 		case ".NC":
 		case ".CAM":
@@ -750,6 +755,14 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	private void HandleWorkspaceKeyDown(object sender, Avalonia.Input.KeyEventArgs e)
 	{
+		if (cadCanvas?.CancellationToken.CanBeCanceled == true)
+		{
+			if (e.Key == DrawingKey.Escape)
+				cadCanvasDx.ProgressOverlay.Cancel();
+			if (e.Key == DrawingKey.Escape || e.KeyModifiers.HasFlag(DrawingModifiers.Control))
+				e.Handled = true;
+			return;
+		}
 		if (!workspace.IsEnabled)
 			return;
 
@@ -5092,14 +5105,15 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		method_17();
 	}
 
-	private void OpenCadDxf(string path, bool promptForUnits = true)
+	private async Task OpenCadDxf(string path)
 	{
-		if (promptForUnits)
-			cadCanvas.ReadDXF(path);
-		else
-			cadCanvas.ReadDXF(path, resolveMissingUnits: null);
-		UpdateDocumentTitle();
-		method_17();
+		if (await cadCanvas.ReadDXFAsync(path,
+			(bounds, target) => OpenFileCommand.ResolveMissingDxfUnits(OwnerWindow, bounds, target)))
+		{
+			UpdateDocumentTitle();
+			method_17();
+		}
+		FocusDrawingInput();
 	}
 
 	private void method_151(string string_1)

@@ -2666,6 +2666,81 @@ public abstract class CommonCanvas : ICanvas
 	public void ReadDXF(string path) =>
 		ReadDXF(path, (bounds, target) => OpenFileCommand.ResolveMissingDxfUnits(GetOwnerWindow(), bounds, target));
 
+	internal async Task<bool> ReadDXFAsync(string path, Func<RectangleF, DrawingUnits, DrawingUnits?> resolveMissingUnits)
+	{
+		var progress = DirectXCanvas?.ProgressOverlay;
+		if (CancellationToken.CanBeCanceled || progress?.IsBusy == true)
+			return false;
+
+		string title = CommonFunction.GetUIMessage("DXF_FILE_IMPORT");
+		using var cancellation = new CancellationTokenSource();
+		EventHandler cancel = (_, _) => cancellation.Cancel();
+		var model = DataModel;
+		var undo = model.UndoRedoBuffer.GetLastUndoCommand();
+		var redo = model.UndoRedoBuffer.GetLastRedoCommand();
+		string currentPath = FileName;
+		try
+		{
+			CancellationToken = cancellation.Token;
+			if (progress != null)
+			{
+				progress.SetTitle(title);
+				progress.SetMessage(Path.GetFileName(path));
+				progress.OnCancel += cancel;
+				progress.IsIndeterminate = true;
+				progress.IsBusy = true;
+			}
+			var importer = new DXFImportExportExtended(ConfigurationSettings.MeasurementUnit)
+			{
+				CancellationToken_0 = cancellation.Token
+			};
+			var geometry = await Task.Run(() => importer.Open(path, reportInvalidFormat: true,
+				resolveMissingUnits == null ? null : (bounds, target) =>
+					AvaloniaDispatcher.UIThread.InvokeAsync(() =>
+					{
+						if (cancellation.IsCancellationRequested)
+							return null;
+						var choice = resolveMissingUnits(bounds, target);
+						if (!choice.HasValue)
+							cancellation.Cancel();
+						return choice;
+					}).GetAwaiter().GetResult()),
+				cancellation.Token);
+			cancellation.Token.ThrowIfCancellationRequested();
+			if (DataModel != model || FileName != currentPath || model.UndoRedoBuffer.GetLastUndoCommand() != undo ||
+				model.UndoRedoBuffer.GetLastRedoCommand() != redo)
+				return false;
+			if (geometry.IsNullOrEmpty())
+			{
+				Common.ShowMessage("INVALID_OPERATION", title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
+				return false;
+			}
+			ApplyOpenedDxf(path, geometry);
+			return true;
+		}
+		catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+		{
+			return false;
+		}
+		catch (Exception error)
+		{
+			ExceptionHelper.LogError(error);
+			if (!cancellation.IsCancellationRequested)
+				Common.ShowMessage(error.Message, title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			return false;
+		}
+		finally
+		{
+			CancellationToken = default;
+			if (progress != null)
+			{
+				progress.OnCancel -= cancel;
+				progress.IsBusy = false;
+				progress.IsIndeterminate = false;
+			}
+		}
+	}
+
 	internal void ReadDXF(string path, Func<RectangleF, DrawingUnits, DrawingUnits?> resolveMissingUnits)
 	{
 		string title = CommonFunction.GetUIMessage("DXF_FILE_IMPORT");
@@ -2687,13 +2762,7 @@ public abstract class CommonCanvas : ICanvas
 				Common.ShowMessage("INVALID_OPERATION", title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				return;
 			}
-			DataModel.DeleteAllObject();
-			DataModel.UndoRedoBuffer.Clear();
-			SetShapes(geometry, bool_6: true);
-			FileName = path;
-			DataModel.UndoRedoBuffer.Dirty = false;
-			IsDirty = false;
-			UpdateCanvasOnSizeChange();
+			ApplyOpenedDxf(path, geometry);
 
 			DrawingUnits? ChooseUnits(RectangleF bounds, DrawingUnits target)
 			{
@@ -2706,7 +2775,19 @@ public abstract class CommonCanvas : ICanvas
 		{
 			ExceptionHelper.LogError(ex);
 			Common.ShowMessage(ex.Message, title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			SetCommand(CommonEnums.eCommandType.Select);
 		}
+	}
+
+	private void ApplyOpenedDxf(string path, List<IDrawObject> geometry)
+	{
+		DataModel.DeleteAllObject();
+		DataModel.UndoRedoBuffer.Clear();
+		SetShapes(geometry, bool_6: true);
+		FileName = path;
+		DataModel.UndoRedoBuffer.Dirty = false;
+		IsDirty = false;
+		UpdateCanvasOnSizeChange();
 		SetCommand(CommonEnums.eCommandType.Select);
 	}
 

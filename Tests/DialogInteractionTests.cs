@@ -962,6 +962,60 @@ public sealed class DialogInteractionTests
 		}, token);
 	}
 
+	[Theory]
+	[InlineData(false)]
+	[InlineData(true)]
+	public async Task BackgroundDxfOpenKeepsTheCurrentDrawingWhenCancelledOrSuperseded(bool changeDrawing)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(async () =>
+		{
+			var directory = Directory.CreateTempSubdirectory("steelscam-dxf-background-");
+			try
+			{
+				string path = Path.Combine(directory.FullName, "unitless.dxf");
+				File.WriteAllText(path, "0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n10\n0\n20\n0\n11\n8\n21\n0\n0\nENDSEC\n0\nEOF\n");
+				var canvas = new CadCanvas();
+				canvas.Initialize();
+				canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+				var model = canvas.DataModel;
+				var existing = LineTool.GetLine(new LineParameter(new UnitPoint(2, 2), new UnitPoint(3, 3)));
+				model.AddObject(model.ActiveLayer, existing);
+				canvas.FileName = "current.cca";
+				canvas.IsDirty = true;
+
+				bool opened = await canvas.ReadDXFAsync(path, (_, target) =>
+				{
+					Assert.True(Dispatcher.UIThread.CheckAccess());
+					if (changeDrawing)
+						model.MoveObjects(new UnitPoint(1, 0), [existing]);
+					else
+						canvas.DirectXCanvas.ProgressOverlay.Cancel();
+					return target;
+				});
+
+				Assert.False(opened);
+				Assert.Equal("current.cca", canvas.FileName);
+				Assert.True(canvas.IsDirty);
+				Assert.Same(existing, Assert.Single(model.ActiveDrawingObjects));
+				Assert.Equal(changeDrawing ? 3 : 2, existing.LineParam.StartPoint.XWhole);
+				Assert.False(canvas.DirectXCanvas.ProgressOverlay.IsBusy);
+				Assert.False(canvas.CancellationToken.CanBeCanceled);
+
+				Assert.True(await canvas.ReadDXFAsync(path, (_, target) => target));
+				Assert.Equal(path, canvas.FileName);
+				Assert.False(canvas.IsDirty);
+				Assert.False(model.CanUndo());
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+	}
+
 	[Fact]
 	public void CcaSaveFailureKeepsThePreviousDrawing()
 	{
