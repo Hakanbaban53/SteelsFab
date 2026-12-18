@@ -57,6 +57,88 @@ public sealed class DialogInteractionTests
 	static DialogInteractionTests() => ProtoBufInitializer.Init();
 
 	[Fact]
+	public void PreservesSimpleDxfLinetypesAndPhysicalScaleAcrossNestedBlocks()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-linetypes-");
+		try
+		{
+			string source = Path.Combine(directory.FullName, "pattern.dxf");
+			string native = Path.Combine(directory.FullName, "pattern.cca");
+			string saved = Path.Combine(directory.FullName, "saved.dxf");
+			File.WriteAllText(source, "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n" +
+				"9\n$INSUNITS\n70\n1\n9\n$LTSCALE\n40\n2\n0\nENDSEC\n" +
+				"0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLTYPE\n70\n2\n" +
+				"0\nLTYPE\n2\nDash\n70\n0\n3\nDash\n72\n65\n73\n2\n40\n0.3\n49\n0.2\n74\n0\n49\n-0.1\n74\n0\n" +
+				"0\nLTYPE\n2\nDot\n70\n0\n3\nDot\n72\n65\n73\n2\n40\n0.2\n49\n0\n74\n0\n49\n-0.2\n74\n0\n0\nENDTAB\n" +
+				"0\nTABLE\n2\nLAYER\n70\n1\n0\nLAYER\n2\nPattern\n70\n0\n62\n1\n6\nDash\n0\nENDTAB\n0\nENDSEC\n" +
+				"0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nInner\n" +
+				Line("0", 1, "6\nBYLAYER\n48\n0.5\n") + Line("0", 2, "6\nBYBLOCK\n48\n2\n") +
+				Line("0", 3, "6\nCONTINUOUS\n") + "0\nENDBLK\n" +
+				"0\nBLOCK\n2\nOuter\n0\nINSERT\n2\nInner\n8\n0\n6\nBYBLOCK\n0\nENDBLK\n0\nENDSEC\n" +
+				"0\nSECTION\n2\nENTITIES\n" + Line("Pattern", 0, "") +
+				"0\nINSERT\n2\nOuter\n8\nPattern\n6\nDot\n0\nENDSEC\n0\nEOF\n");
+
+			var importer = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM);
+			var drawing = importer.Open(source);
+			Assert.True(new CCAImportExport().Save(drawing, native));
+			var reopened = StaticCanvas.OpenFile(native, TestContext.Current.CancellationToken);
+			Assert.NotNull(reopened);
+			Assert.True(importer.Save(reopened, saved));
+			var independent = DxfDocument.Load(saved);
+			Assert.Equal("Dash", independent.Layers["Pattern"].Linetype.Name);
+			var main = Assert.Single(independent.Entities.All.OfType<DxfLine>());
+			Assert.Equal("ByLayer", main.Linetype.Name, ignoreCase: true);
+			var outer = Assert.Single(independent.Entities.All.OfType<netDxf.Entities.Insert>());
+			Assert.Equal("Dot", outer.Linetype.Name, ignoreCase: true);
+			var inner = Assert.Single(outer.Block.Entities.OfType<netDxf.Entities.Insert>());
+			Assert.Equal("ByBlock", inner.Linetype.Name, ignoreCase: true);
+			var lines = inner.Block.Entities.OfType<DxfLine>().OrderBy(line => line.StartPoint.Y).ToArray();
+			Assert.Equal(new[] { "BYLAYER", "BYBLOCK", "CONTINUOUS" }, lines.Select(line => line.Linetype.Name.ToUpperInvariant()));
+			Assert.Equal(10.16, main.Layer.Linetype.Segments[0].Length * main.LinetypeScale * independent.DrawingVariables.LtScale, 8);
+			Assert.Equal(5.08, independent.Linetypes["Dash"].Segments[0].Length * lines[0].LinetypeScale * independent.DrawingVariables.LtScale, 8);
+			Assert.Equal(-20.32, outer.Linetype.Segments[1].Length * lines[1].LinetypeScale * independent.DrawingVariables.LtScale, 8);
+
+			var expected = reopened.ExpandInsertsForTransfer().OfType<LineTool>().OrderBy(line => line.LineParam.StartPoint.YWhole);
+			var actual = importer.Open(saved).ExpandInsertsForTransfer().OfType<LineTool>().OrderBy(line => line.LineParam.StartPoint.YWhole);
+			Assert.Equal(expected.Select(line => line.LineParam.StartPoint), actual.Select(line => line.LineParam.StartPoint));
+			Assert.Equal(expected.Select(line => line.OperationMode.Mode), actual.Select(line => line.OperationMode.Mode));
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		static string Line(string layer, int y, string attributes) =>
+			$"0\nLINE\n8\n{layer}\n{attributes}10\n0\n20\n{y}\n11\n8\n21\n{y}\n";
+	}
+
+	[Theory]
+	[InlineData("Missing", "1")]
+	[InlineData("Complex", "1")]
+	[InlineData("Simple", "0")]
+	public void ReportsUnsupportedDxfLinetypesWithTheirNameAndLocation(string name, string scale)
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-linetype-error-");
+		try
+		{
+			string path = Path.Combine(directory.FullName, "invalid.dxf");
+			File.WriteAllText(path, "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLTYPE\n70\n2\n" +
+				"0\nLTYPE\n2\nComplex\n73\n2\n49\n1\n74\n2\n49\n-1\n74\n0\n" +
+				"0\nLTYPE\n2\nSimple\n73\n2\n49\n1\n74\n0\n49\n-1\n74\n0\n" +
+				"0\nENDTAB\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n" +
+				$"6\n{name}\n48\n{scale}\n10\n0\n20\n0\n11\n2\n21\n0\n0\nENDSEC\n0\nEOF\n");
+			var error = Assert.Throws<InvalidDataException>(() => new DXFImportExportExtended().Open(path));
+			Assert.Contains(name, error.Message, StringComparison.OrdinalIgnoreCase);
+			File.WriteAllText(path, File.ReadAllText(path).Replace($"6\n{name}\n", "6\nCONTINUOUS\n", StringComparison.Ordinal));
+			Assert.Single(new DXFImportExportExtended().Open(path));
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+	}
+
+	[Fact]
 	public void ResolvesDxfColorsAcrossLayersAndNestedBlocksAndPreservesThemOnSave()
 	{
 		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-colors-");

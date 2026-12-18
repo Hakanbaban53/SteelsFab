@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Avalonia.Media;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Rendering;
@@ -11,7 +12,9 @@ public class LayerGeometry : LayerGeometryBase
 {
 	private readonly Dictionary<IDrawObject, Geometry> geometries = new();
 	private readonly CanvasOperationPaths paths = new();
-	private readonly Dictionary<(DxfColor Color, bool Filled), GeometryGroup> dxfPaths = new();
+	private readonly Dictionary<DxfStroke, GeometryGroup> dxfPaths = new();
+
+	private readonly record struct DxfStroke(DxfColor? Color, OperationMode Operation, bool Filled, DxfLinePattern Pattern, double Scale);
 	private readonly List<(OperationMode Mode, Geometry Geometry)> filledPoints = new();
 
 	public LayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer)
@@ -36,7 +39,7 @@ public class LayerGeometry : LayerGeometryBase
 		paths.Draw(context, strokeWidth, colors.GetBrush(colors.DrawingColor),
 			colors.GetBrush(colors.MarkingColor), colors.GetBrush(colors.OpenShapeColor));
 		foreach (var (style, geometry) in dxfPaths)
-			DrawDxfGeometry(context, colors, strokeWidth, style.Color, style.Filled, geometry);
+			DrawDxfGeometry(context, colors, strokeWidth, style, geometry);
 	}
 
 	public override void DeleteDrawObject(IDrawObject objectToDelete, bool createOrUpdateGeometry = true)
@@ -110,9 +113,13 @@ public class LayerGeometry : LayerGeometryBase
 			if (geometry == null)
 				return;
 
-			if (cad && item.DxfDisplayColor is { } imported && imported != new DxfColor(DxfColor.DefaultIndex))
+			var imported = item.DxfDisplayColor;
+			if (imported == new DxfColor(DxfColor.DefaultIndex))
+				imported = null;
+			var pattern = item.DxfDisplayPattern is { Segments.Length: > 0 } patterned ? patterned : null;
+			if (cad && (imported.HasValue || pattern != null))
 			{
-				var key = (imported, point);
+				var key = new DxfStroke(imported, mode, point, pattern, item.DxfLinetypeScale ?? 1);
 				if (!dxfPaths.TryGetValue(key, out var path))
 					dxfPaths.Add(key, path = new GeometryGroup());
 				path.Children.Add(geometry);
@@ -139,7 +146,7 @@ public class LayerGeometry : LayerGeometryBase
 			var bounds = CanvasOperationPaths.IncludeStrokeBounds(null, geometry, strokeWidth);
 			if (target.IntersectsViewport(bounds, view))
 				target.DrawAvaloniaLayer(bounds,
-					context => DrawDxfGeometry(context, colors, strokeWidth, style.Color, style.Filled, geometry), EdgeMode.Antialias);
+					context => DrawDxfGeometry(context, colors, strokeWidth, style, geometry), EdgeMode.Antialias);
 		}
 		foreach (var (mode, point) in filledPoints)
 		{
@@ -158,19 +165,65 @@ public class LayerGeometry : LayerGeometryBase
 	}
 
 	private static void DrawDxfGeometry(DrawingContext context, DisplayColors colors, float strokeWidth,
-		DxfColor imported, bool filled, Geometry geometry)
+		DxfStroke style, Geometry geometry)
 	{
-		var color = imported.Rgb is { } rgb
-			? Color.FromRgb((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb)
-			: IndexedColor(imported.Index);
+		var color = style.Color switch
+		{
+			{ Rgb: int rgb } => Color.FromRgb((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb),
+			{ } imported => IndexedColor(imported.Index),
+			_ => style.Operation switch
+			{
+				OperationMode.Marking => colors.MarkingColor,
+				OperationMode.OpenShape => colors.OpenShapeColor,
+				_ => colors.DrawingColor
+			}
+		};
 		var brush = colors.GetBrush(color);
-		context.DrawGeometry(filled ? brush : null, new Pen(brush, strokeWidth), geometry);
+		var dash = style.Pattern == null || style.Filled ? null : CreateDashStyle(style.Pattern, style.Scale, strokeWidth);
+		var cap = dash != null && style.Pattern.Segments.Contains(0) ? PenLineCap.Round : PenLineCap.Flat;
+		context.DrawGeometry(style.Filled ? brush : null, new Pen(brush, strokeWidth, dash, cap), geometry);
 
 		static Color IndexedColor(short index)
 		{
 			var aci = netDxf.AciColor.FromCadIndex(index);
 			return Color.FromRgb(aci.R, aci.G, aci.B);
 		}
+	}
+
+	private static DashStyle CreateDashStyle(DxfLinePattern pattern, double scale, double strokeWidth)
+	{
+		var segments = pattern.Segments;
+		double factor = scale / strokeWidth;
+		double period = segments.Sum(double.Abs) * factor;
+		if (period is <= 1 or > float.MaxValue || !double.IsFinite(period) || !Array.Exists(segments, value => value < 0))
+			return null;
+		int firstDash = Array.FindIndex(segments, value => value >= 0);
+		if (firstDash < 0)
+			return null;
+		while (segments[(firstDash + segments.Length - 1) % segments.Length] >= 0)
+			firstDash = (firstDash + segments.Length - 1) % segments.Length;
+
+		// Avalonia takes alternating dash and gap lengths in multiples of the pen thickness.
+		List<double> intervals = [0];
+		double offset = 0;
+		bool dash = true;
+		for (int step = 0; step < segments.Length; step++)
+		{
+			int index = (firstDash + step) % segments.Length;
+			double segment = segments[index];
+			bool draw = segment >= 0;
+			if (draw != dash)
+			{
+				dash = draw;
+				intervals.Add(0);
+			}
+			double length = Math.Abs(segment) * factor;
+			intervals[^1] += length;
+			if (index >= firstDash)
+				offset += length;
+		}
+
+		return new DashStyle(intervals, firstDash == 0 ? 0 : offset);
 	}
 
 	private void DrawSelection(CanvasRenderTarget target, float strokeWidth)

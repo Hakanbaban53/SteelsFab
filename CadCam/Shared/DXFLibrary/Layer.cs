@@ -11,6 +11,8 @@ public class Layer : TableEntry
 	internal bool IsOff => method_10(62).data is short color && color < 0;
 	internal bool IsFrozen => method_10(70).data is short flags && (flags & 1) != 0;
 
+	internal string Linetype => method_10(6).data as string;
+
 	internal DxfColor Color { get; private set; } = new(DxfColor.DefaultIndex);
 
 	internal bool IsLocked => method_10(70).data is short flags && (flags & 4) != 0;

@@ -1,75 +1,50 @@
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 using SteelsCAM.CadCam;
 
 namespace DXFLibrary;
 
-public class LineType : TableEntry
+internal sealed class LineType(string name, DxfLinePattern pattern) : TableEntry("LTYPE")
 {
-	private short short_0;
+	internal string PatternName { get; } = name;
+	internal DxfLinePattern Pattern { get; } = pattern;
 
-	public LineType(string string_2, string string_3, double double_0)
-		: base(CommonEnums.eDXFSections.LTYPE.ToString())
+	internal static LineType ReadLineType(Reader reader)
 	{
-		dataAcceptanceList.AddRange(new int[15]
+		string name = string.Empty;
+		List<double> segments = [];
+		int? count = null;
+		bool supported = true;
+		while (!reader.IsStartElement())
 		{
-			2, 70, 3, 72, 73, 40, 49, 74, 75, 340,
-			46, 50, 44, 45, 9
-		});
-		AddReplace(2, string_2);
-		AddData(70, (short)0);
-		AddData(3, string_3);
-		AddData(72, (short)65);
-		short_0 = 0;
-		AddReplace(73, short_0);
-		AddReplace(40, double_0);
-	}
-
-	public LineType(string string_2)
-		: base(string_2, bool_0: true)
-	{
-	}
-
-	public void AddElement(double double_0)
-	{
-		AddData(49, double_0);
-		short_0++;
-		AddReplace(73, short_0);
-	}
-
-	public void AddElement(double double_0, string string_2, bool bool_0, double double_1)
-	{
-		AddData(49, double_0);
-		if (bool_0)
-		{
-			AddData(74, (short)3);
+			reader.ThrowExceptionIfEOFBeforeExpected();
+			string value = reader.NextLineString;
+			switch (reader.CurrentLineString)
+			{
+			case "2":
+				name = value.Trim();
+				break;
+			case "73":
+				if (int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int declared))
+					count = declared;
+				else
+					supported = false;
+				break;
+			case "49":
+				if (Reader.TryReadDouble(value, out double length) && double.IsFinite(length))
+					segments.Add(length);
+				else
+					supported = false;
+				break;
+			case "74":
+				supported &= int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int flags) && flags == 0;
+				break;
+			}
+			reader.IncreaseCurrentLineNumberBy2();
 		}
-		else
-		{
-			AddData(74, (short)2);
-		}
-		AddData(75, (short)0);
-		AddData(50, double_1);
-		AddData(9, string_2);
-		short_0++;
-		AddReplace(73, short_0);
-	}
-
-	public void AddElement(double double_0, short short_1, bool bool_0, double double_1)
-	{
-		AddData(49, double_0);
-		if (bool_0)
-		{
-			AddData(74, (short)5);
-		}
-		else
-		{
-			AddData(74, (short)4);
-		}
-		AddData(75, short_1);
-		if (double_1 != -1000.0)
-		{
-			AddData(50, double_1);
-		}
-		short_0++;
-		AddReplace(73, short_0);
+		supported &= count == segments.Count && (segments.Count == 0 ||
+			(segments.Exists(length => length >= 0) && segments.Sum(double.Abs) is > 0 and < double.PositiveInfinity));
+		return new LineType(name, supported ? new DxfLinePattern(name, segments.ToArray()) : null);
 	}
 }

@@ -123,7 +123,7 @@ public class DXFImportExportExtended : Interface0
 	};
 
 	private static bool RequiresModernDxf(IDrawObject shape) =>
-		shape.DxfEntityColor?.Rgb != null ||
+		shape.DxfEntityColor?.Rgb != null || shape.DxfLayerPattern != null || shape.DxfDisplayPattern != null ||
 		(shape.DxfLayerColor is { } layerColor && layerColor != new DxfColor(DxfColor.DefaultIndex)) ||
 		shape.EffectiveProductionRole != ProductionRole.Unspecified || shape.DxfLayerLocked || shape.IsDxfHidden ||
 		shape.DxfLayerName is { Length: > 0 } and not Layer.DefaultLayer ||
@@ -184,6 +184,7 @@ public class DXFImportExportExtended : Interface0
 			DxfDocument dxfDocument = needs2007 ? new DxfDocument(DxfVersion.AutoCad2007) : new DxfDocument();
 			dxfDocument.BuildDimensionBlocks = false;
 			dxfDocument.DrawingVariables.InsUnits = ProjectDrawingUnits;
+			dxfDocument.DrawingVariables.LtScale = 1;
 			dxfDocument.Comments.Clear();
 			dxfDocument.Comments.Add($"Created By {ProductIdentity.Name} Version {ProductIdentity.Version}");
 			var defaultLayer = dxfDocument.Layers[Layer.DefaultLayer];
@@ -194,6 +195,8 @@ public class DXFImportExportExtended : Interface0
 				defaultLayer.IsVisible &= !shape.DxfLayerOff;
 				if (shape.DxfLayerColor is { } color)
 					defaultLayer.Color = CreateAciColor(color);
+				if (shape.DxfLayerPattern is { } pattern)
+					defaultLayer.Linetype = CreateLinetype(pattern);
 			}
 			int num = 1;
 			foreach (IDrawObject item in list_0)
@@ -255,7 +258,18 @@ public class DXFImportExportExtended : Interface0
 			};
 			if (shape.DxfLayerColor is { } layerColor)
 				entity.Layer.Color = CreateAciColor(layerColor);
+			if (shape.DxfLayerPattern is { } layerPattern)
+				entity.Layer.Linetype = CreateLinetype(layerPattern);
 		}
+		if (shape.DxfEntityLinetype is { } linetype)
+			entity.Linetype = linetype switch
+			{
+				DxfLinePattern.ByLayer => netDxf.Tables.Linetype.ByLayer,
+				DxfLinePattern.ByBlock when inBlock => netDxf.Tables.Linetype.ByBlock,
+				_ => shape.DxfDisplayPattern is { } pattern ? CreateLinetype(pattern) : netDxf.Tables.Linetype.Continuous
+			};
+		if (shape.DxfLinetypeScale is { } scale)
+			entity.LinetypeScale = scale;
 		if (GetDxfExportColor(shape, inBlock) is { } color)
 			entity.Color = CreateAciColor(color);
 		if (shape.DxfEntityHidden)
@@ -269,6 +283,9 @@ public class DXFImportExportExtended : Interface0
 		}
 		return entity;
 	}
+
+	private static netDxf.Tables.Linetype CreateLinetype(DxfLinePattern pattern) =>
+		new(pattern.Name, pattern.Segments.Select(length => new netDxf.Tables.LinetypeSimpleSegment(length)));
 
 	private static AciColor CreateAciColor(DxfColor color) =>
 		color.Rgb is { } rgb ? AciColor.FromTrueColor(rgb) : AciColor.FromCadIndex(color.Index);
@@ -316,7 +333,9 @@ public class DXFImportExportExtended : Interface0
 					bool_ = true;
 				}
 			}
-			var visibility = new LayerVisibility(reader.D.getTables());
+			var drawingScale = reader.D.header_0?.valueOf("$LTSCALE") as string;
+			double globalLinetypeScale = drawingScale == null ? 1 : Reader.TryReadDouble(drawingScale, out double factor) ? factor : double.NaN;
+			var visibility = new LayerVisibility(reader.D.getTables(), globalLinetypeScale);
 			BlockExpansion blockExpansion = null;
 			foreach (Entity entity_0 in reader.D.getEntities().method_12())
 			{
@@ -420,7 +439,9 @@ public class DXFImportExportExtended : Interface0
 				return list;
 			if (list.Any(HasDimension))
 				throw new InvalidDataException(LocalizedText.Get("DxfImport.DimensionUnitChange"));
-			return ScaleCommand.ScaleShapes(list, new UnitPoint(0, 0), scale, scale);
+			var scaled = ScaleCommand.ScaleShapes(list, new UnitPoint(0, 0), scale, scale);
+			ScaleLinetypes(scaled, scale);
+			return scaled;
 		}
 		catch (OperationCanceledException) when (CancellationToken_0.IsCancellationRequested)
 		{
@@ -429,6 +450,19 @@ public class DXFImportExportExtended : Interface0
 		finally
 		{
 			reader.CloseFile();
+		}
+	}
+
+	private static void ScaleLinetypes(IEnumerable<IDrawObject> shapes, double scale)
+	{
+		foreach (var shape in shapes)
+		{
+			if (shape.DxfLinetypeScale is { } current)
+				shape.DxfLinetypeScale = current * scale;
+			if (shape is InsertTool insert)
+				ScaleLinetypes(insert.InsertParam.InsertObjects, scale);
+			else if (shape is JoinTool join)
+				ScaleLinetypes(join.JointToolParameter.DrawingObjects, scale);
 		}
 	}
 
@@ -891,12 +925,18 @@ public class DXFImportExportExtended : Interface0
 	public static IDrawObject DrawInsertDXF(Entity entity_0, Blocks blocks_0, bool bool_0) =>
 		new BlockExpansion(blocks_0, new LayerVisibility(null), bool_0, CancellationToken.None).Expand((Insert)entity_0);
 
-	private sealed class LayerVisibility(Tables tables)
+	private sealed class LayerVisibility(Tables tables, double globalLinetypeScale = 1)
 	{
 		private readonly Dictionary<string, Layer> layers = (tables?.method_12().OfType<Table>() ?? [])
 			.Where(table => table.Name == "LAYER")
 			.SelectMany(table => table.method_12().OfType<Layer>())
 			.GroupBy(layer => layer.Name, StringComparer.OrdinalIgnoreCase)
+			.ToDictionary(group => group.Key, group => group.First(), StringComparer.OrdinalIgnoreCase);
+
+		private readonly Dictionary<string, LineType> linetypes = (tables?.method_12().OfType<Table>() ?? [])
+			.Where(table => table.Name == "LTYPE")
+			.SelectMany(table => table.method_12().OfType<LineType>())
+			.GroupBy(type => type.PatternName, StringComparer.OrdinalIgnoreCase)
 			.ToDictionary(group => group.Key, group => group.First(), StringComparer.OrdinalIgnoreCase);
 
 		internal static string ResolveLayer(Entity entity, string inheritedLayer) =>
@@ -916,7 +956,28 @@ public class DXFImportExportExtended : Interface0
 			return (attributes?.TrueColor ?? color.Rgb) is { } rgb ? new DxfColor(DxfColor.DefaultIndex, rgb) : color;
 		}
 
-		internal void Apply(Entity entity, IDrawObject shape, string inheritedLayer = null, DxfColor? insertColor = null)
+		private static string EntityLinetype(Entity entity) =>
+			string.IsNullOrEmpty(entity.DisplayAttributes?.Linetype) ? DxfLinePattern.ByLayer
+				: entity.DisplayAttributes.Linetype.ToUpperInvariant();
+
+		internal DxfLinePattern ResolveLinetype(Entity entity, string layer, DxfLinePattern insertPattern)
+		{
+			string name = EntityLinetype(entity);
+			if (name == DxfLinePattern.ByBlock)
+				return insertPattern;
+			if (name == DxfLinePattern.ByLayer)
+				name = layers.TryGetValue(layer, out var definition) ? definition.Linetype : null;
+			if (string.IsNullOrEmpty(name) || name.Equals(DxfLinePattern.Continuous, StringComparison.OrdinalIgnoreCase))
+				return null;
+			if (linetypes.TryGetValue(name, out var linetype) && linetype.Pattern is { } pattern)
+				return pattern;
+
+			throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
+				LocalizedText.Get("DxfImport.UnsupportedLinetype"), name, entity.SourceLine));
+		}
+
+		internal void Apply(Entity entity, IDrawObject shape, string inheritedLayer = null,
+			DxfColor? insertColor = null, DxfLinePattern insertPattern = null)
 		{
 			string layer = ResolveLayer(entity, inheritedLayer);
 			layers.TryGetValue(layer, out var definition);
@@ -933,12 +994,24 @@ public class DXFImportExportExtended : Interface0
 			shape.DxfUsesInsertLayer = inheritedLayer != null && (string.IsNullOrEmpty(attributes.Layer) || attributes.Layer == Layer.DefaultLayer);
 			shape.DxfEntityColor = new DxfColor(attributes.ColorIndex, attributes.TrueColor);
 			var effective = ResolveColor(entity, layer, insertColor);
-			ApplyColorAndRole(shape);
-			if (shape is JoinTool join)
-				join.JointToolParameter.DrawingObjects.ForEach(ApplyColorAndRole);
+			shape.DxfEntityLinetype = EntityLinetype(entity);
+			if (!string.IsNullOrEmpty(definition?.Linetype) && linetypes.TryGetValue(definition.Linetype, out var lineType))
+				shape.DxfLayerPattern = lineType.Pattern;
+			var displayPattern = ResolveLinetype(entity, layer, insertPattern);
+			double? patternScale = displayPattern is { Segments.Length: > 0 } ? attributes.LinetypeScale * globalLinetypeScale : null;
+			if (patternScale is double lengthScale && (!double.IsFinite(lengthScale) || lengthScale <= 0 ||
+				!double.IsFinite(lengthScale * displayPattern.Segments.Sum(double.Abs))))
+				throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
+					LocalizedText.Get("DxfImport.UnsupportedLinetype"), displayPattern.Name, entity.SourceLine));
 
-			void ApplyColorAndRole(IDrawObject item)
+			ApplyAppearance(shape);
+			if (shape is JoinTool join)
+				join.JointToolParameter.DrawingObjects.ForEach(ApplyAppearance);
+
+			void ApplyAppearance(IDrawObject item)
 			{
+				item.DxfDisplayPattern = displayPattern;
+				item.DxfLinetypeScale = patternScale;
 				item.DxfDisplayColor = effective;
 				item.OperationMode.Mode = item.OperationMode.ToOperationMode(effective.Index);
 				if (attributes.ProductionRole != ProductionRole.Unspecified)
@@ -957,7 +1030,8 @@ public class DXFImportExportExtended : Interface0
 		private readonly HashSet<string> activeBlocks = new(StringComparer.OrdinalIgnoreCase);
 		private int remainingEntities = MaximumExpandedEntities;
 
-		internal IDrawObject Expand(Insert insert, string inheritedLayer = null, DxfColor? inheritedColor = null)
+		internal IDrawObject Expand(Insert insert, string inheritedLayer = null,
+			DxfColor? inheritedColor = null, DxfLinePattern inheritedPattern = null)
 		{
 			cancellationToken.ThrowIfCancellationRequested();
 			var name = insert.Block;
@@ -974,6 +1048,7 @@ public class DXFImportExportExtended : Interface0
 			{
 				string layer = LayerVisibility.ResolveLayer(insert, inheritedLayer);
 				var color = visibility.ResolveColor(insert, layer, inheritedColor);
+				var pattern = visibility.ResolveLinetype(insert, layer, inheritedPattern);
 				var geometry = new List<IDrawObject>();
 				foreach (var entity in definition.method_12())
 				{
@@ -1000,7 +1075,7 @@ public class DXFImportExportExtended : Interface0
 						Ellipse ellipse => DrawEllipseDxf(ellipse),
 						Text text => DrawTextDxf(text, legacyTextPlacement),
 						SpLine spline => DrawSPLineDXF(spline),
-						Insert nested => Expand(nested, layer, color),
+						Insert nested => Expand(nested, layer, color, pattern),
 						MText text => DrawMTextDxf(text, legacyTextPlacement),
 						DXFLibrary.Point point => DrawPointDXF(point),
 						_ => null
@@ -1010,7 +1085,7 @@ public class DXFImportExportExtended : Interface0
 					if (shape != null)
 					{
 						if (entity is not Insert)
-							visibility.Apply((Entity)entity, shape, layer, color);
+							visibility.Apply((Entity)entity, shape, layer, color, pattern);
 						geometry.Add(shape);
 					}
 				}
@@ -1022,7 +1097,11 @@ public class DXFImportExportExtended : Interface0
 				if (basePoint != origin)
 					geometry.ForEach(shape => shape.Move(origin - basePoint));
 				if (insert.XScale != 1 || insert.YScale != 1)
+				{
 					geometry = ScaleCommand.ScaleShapes(geometry, origin, insert.XScale, insert.YScale);
+					if (Math.Abs(insert.XScale) == Math.Abs(insert.YScale))
+						ScaleLinetypes(geometry, Math.Abs(insert.XScale));
+				}
 
 				var translation = new UnitPoint(insert.X, insert.Y);
 				foreach (var shape in geometry)
@@ -1033,13 +1112,13 @@ public class DXFImportExportExtended : Interface0
 				}
 				var expanded = ShapeFactory.CreateShape(CommonEnums.eShape.Insert,
 					new InsertParameter(insert.X, insert.Y, geometry, moveObjects: false));
-				visibility.Apply(insert, expanded, inheritedLayer, inheritedColor);
+				visibility.Apply(insert, expanded, inheritedLayer, inheritedColor, inheritedPattern);
 				return expanded;
 
 				void AddPolylines(Entity entity, List<IDrawObject> shapes)
 				{
 					foreach (var shape in shapes)
-						visibility.Apply(entity, shape, layer, color);
+						visibility.Apply(entity, shape, layer, color, pattern);
 					geometry.AddRange(shapes);
 				}
 			}

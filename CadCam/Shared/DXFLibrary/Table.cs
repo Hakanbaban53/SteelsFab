@@ -71,7 +71,9 @@ public class Table : Element
 				reader_0.IncreaseCurrentLineNumberBy1();
 				table = new Table(reader_0.CurrentLineString);
 				if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.LAYER))
-					return ReadLayerTable(table, reader_0);
+					return ReadEntries(table, reader_0, "LAYER", Layer.ReadLayer);
+				if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.LTYPE))
+					return ReadEntries(table, reader_0, "LTYPE", LineType.ReadLineType);
 			}
 			if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDTAB))
 			{
@@ -83,7 +85,7 @@ public class Table : Element
 		return table;
 	}
 
-	private static Table ReadLayerTable(Table table, Reader reader)
+	private static Table ReadEntries(Table table, Reader reader, string type, Func<Reader, TableEntry> read)
 	{
 		reader.IncreaseCurrentLineNumberBy1();
 		while (true)
@@ -94,12 +96,13 @@ public class Table : Element
 				if (reader.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDTAB))
 					return table;
 				reader.ThrowExceptionIfEOFBeforeExpected();
-				bool layerEntry = reader.IsSectionByCurrentLine(CommonEnums.eDXFSections.LAYER);
+				bool isEntry = reader.CurrentLineString == type;
 				reader.IncreaseCurrentLineNumberBy1();
-				if (layerEntry)
-					table.AddTableEntry(Layer.ReadLayer(reader));
+				if (isEntry)
+					table.AddTableEntry(read(reader));
 				continue;
 			}
+			reader.ThrowExceptionIfEOFBeforeExpected();
 			reader.IncreaseCurrentLineNumberBy2();
 		}
 	}

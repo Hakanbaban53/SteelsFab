@@ -7893,4 +7893,7 @@ Zastosować naprawę pokazaną na rysunku?</value>
   <data name="DxfImport.PolylineWidth" xml:space="preserve">
     <value>Element {0} w wierszu {1} pliku DXF ma zdefiniowaną szerokość. Wyeksportuj jego obrysy jako oddzielne kontury o zerowej szerokości.</value>
   </data>
+  <data name="DxfImport.UnsupportedLinetype" xml:space="preserve">
+    <value>Typ linii {0} użyty w pobliżu wiersza {1} pliku DXF jest niedostępny, nieprawidłowy lub zawiera nieobsługiwany wzór. Sprawdź go w rysunku źródłowym lub zastąp prostym typem linii.</value>
+  </data>
 </root>

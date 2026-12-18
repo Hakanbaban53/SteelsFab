@@ -9044,4 +9044,7 @@ Excluded items {4} · Items with converted splines {5}</value>
   <data name="DxfImport.PolylineWidth" xml:space="preserve">
     <value>The {0} entity at DXF line {1} has a defined width. Export its outlines as separate zero-width contours.</value>
   </data>
+  <data name="DxfImport.UnsupportedLinetype" xml:space="preserve">
+    <value>The linetype {0} used near DXF line {1} is missing, invalid, or contains an unsupported pattern. Check it in the source drawing or replace it with a simple linetype.</value>
+  </data>
 </root>

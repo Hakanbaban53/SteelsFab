@@ -7592,4 +7592,7 @@ Longitud del contorno: {4:G6} → {5:G6} {3}.
   <data name="DxfImport.PolylineWidth" xml:space="preserve">
     <value>La entidad {0} de la línea {1} del DXF tiene anchura definida. Exporte sus bordes como contornos separados sin anchura.</value>
   </data>
+  <data name="DxfImport.UnsupportedLinetype" xml:space="preserve">
+    <value>El tipo de línea {0}, usado cerca de la línea {1} del DXF, falta, no es válido o contiene un patrón no compatible. Compruébelo en el dibujo de origen o sustitúyalo por un tipo de línea sencillo.</value>
+  </data>
 </root>

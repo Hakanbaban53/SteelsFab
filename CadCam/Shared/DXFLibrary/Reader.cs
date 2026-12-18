@@ -179,6 +179,13 @@ public partial class Reader
 		case "8" when currentEntityAttributes != null:
 			currentEntityAttributes.Layer = value.ToString();
 			break;
+		case "6" when currentEntityAttributes != null:
+			currentEntityAttributes.Linetype = value.ToString();
+			break;
+		case "48" when currentEntityAttributes != null:
+			currentEntityAttributes.LinetypeScale = double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture,
+				out double scale) ? scale : double.NaN;
+			break;
 		case "60" when currentEntityAttributes != null:
 			currentEntityAttributes.Invisible = IsNonzero(value);
 			break;

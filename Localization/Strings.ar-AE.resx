@@ -7604,4 +7604,7 @@ English to Arabic translation
   <data name="DxfImport.PolylineWidth" xml:space="preserve">
     <value>عرض العنصر {0} في سطر DXF رقم {1} محدد. صدّر حدوده كمحيطات منفصلة بلا عرض.</value>
   </data>
+  <data name="DxfImport.UnsupportedLinetype" xml:space="preserve">
+    <value>نوع الخط {0} المستخدم قرب السطر {1} في ملف DXF مفقود أو غير صالح أو يحتوي على نمط غير مدعوم. تحقّق منه في الرسم المصدر أو استبدله بنوع خط بسيط.</value>
+  </data>
 </root>

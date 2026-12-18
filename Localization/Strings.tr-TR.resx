@@ -7875,4 +7875,7 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
   <data name="DxfImport.PolylineWidth" xml:space="preserve">
     <value>DXF dosyasının {1}. satırındaki {0} öğesine genişlik verilmiş. Sınırlarını sıfır genişlikli ayrı konturlar olarak dışa aktarın.</value>
   </data>
+  <data name="DxfImport.UnsupportedLinetype" xml:space="preserve">
+    <value>DXF dosyasının {1}. satırı yakınında kullanılan {0} çizgi tipi eksik, geçersiz veya desteklenmeyen bir desen içeriyor. Kaynak çizimde kontrol edin veya basit bir çizgi tipiyle değiştirin.</value>
+  </data>
 </root>

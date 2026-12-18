@@ -123,6 +123,18 @@ public abstract partial class IDrawObject
 
 	[ProtoMember(34)]
 	internal bool DxfUsesInsertLayer { get; set; }
+
+	[ProtoMember(35)]
+	internal string DxfEntityLinetype { get; set; }
+
+	[ProtoMember(36)]
+	internal DxfLinePattern DxfLayerPattern { get; set; }
+
+	[ProtoMember(37)]
+	internal DxfLinePattern DxfDisplayPattern { get; set; }
+
+	[ProtoMember(38)]
+	internal double? DxfLinetypeScale { get; set; }
 }
 
 internal enum ProductionRole

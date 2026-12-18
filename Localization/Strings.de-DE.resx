@@ -7843,4 +7843,7 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
   <data name="DxfImport.PolylineWidth" xml:space="preserve">
     <value>Das Element {0} in DXF-Zeile {1} hat eine definierte Breite. Exportieren Sie seine Umrisse als separate Konturen ohne Breite.</value>
   </data>
+  <data name="DxfImport.UnsupportedLinetype" xml:space="preserve">
+    <value>Der nahe DXF-Zeile {1} verwendete Linientyp {0} fehlt, ist ungültig oder enthält ein nicht unterstütztes Muster. Prüfen Sie ihn in der Quellzeichnung oder ersetzen Sie ihn durch einen einfachen Linientyp.</value>
+  </data>
 </root>

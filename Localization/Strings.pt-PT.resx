@@ -7595,4 +7595,7 @@ Aplicar a reparação apresentada no desenho?</value>
   <data name="DxfImport.PolylineWidth" xml:space="preserve">
     <value>A entidade {0} na linha {1} do DXF tem uma largura definida. Exporte os seus limites como contornos separados de largura zero.</value>
   </data>
+  <data name="DxfImport.UnsupportedLinetype" xml:space="preserve">
+    <value>O tipo de linha {0}, usado perto da linha {1} do DXF, está em falta, é inválido ou contém um padrão não suportado. Verifique-o no desenho de origem ou substitua-o por um tipo de linha simples.</value>
+  </data>
 </root>
