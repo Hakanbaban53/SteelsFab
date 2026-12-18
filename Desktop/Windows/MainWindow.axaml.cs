@@ -4718,7 +4718,11 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	private void btnAbout_Click(object sender, RoutedEventArgs e)
 	{
-		DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, new About());
+		var about = new About();
+		if (OwnerWindow is { } owner)
+			DialogHelper.ShowOwnedAvaloniaDialog(owner, about);
+		else
+			_ = PresentHostedWindow(about);
 	}
 
 	private void btnShapeProperty_Click(object sender, RoutedEventArgs e)
