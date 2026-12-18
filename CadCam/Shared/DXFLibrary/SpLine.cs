@@ -218,6 +218,10 @@ public class SpLine : Entity
 		{
 			throw new ArgumentException("A SPLINE weight must be provided for every control point.", nameof(weights));
 		}
+		if (Weights.Exists(weight => !float.IsFinite(weight) || weight <= 0f))
+		{
+			throw new ArgumentException("SPLINE weights must be finite positive numbers.", nameof(weights));
+		}
 		if (Weights.Count == 0)
 		{
 			Weights.AddRange(new float[list_3.Count]);

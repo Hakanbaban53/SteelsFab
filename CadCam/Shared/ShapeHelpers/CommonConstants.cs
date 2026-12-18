@@ -349,6 +349,7 @@ public class CommonConstants
 		CurrentMeasurementUnit = CommonEnums.eMeasurementUnit.INCH;
 		MMScan = 0.03937;
 		InsideTestDistance = 0.03937;
+		InsideTestDistancePointFive = 0.019685;
 		MeetTolerance = 0.003937;
 		PointTolerance = 0.0;
 		ResolveTolerance = 0.0;
@@ -368,6 +369,7 @@ public class CommonConstants
 		CurrentMeasurementUnit = CommonEnums.eMeasurementUnit.MM;
 		MMScan = 1.0;
 		InsideTestDistance = 0.1;
+		InsideTestDistancePointFive = 0.5;
 		MeetTolerance = 0.1;
 		PointTolerance = 0.0;
 		ResolveTolerance = 0.0;
