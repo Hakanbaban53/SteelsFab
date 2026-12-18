@@ -1,16 +1,22 @@
 using System;
+using System.IO;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using Avalonia.Platform.Storage;
+using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.DrawingDialogs;
+using SteelsCAM.Data;
 using SteelsCAM.Pipe;
 
 namespace SteelsCAM.Desktop;
 
 internal sealed partial class PipeWorkspaceHeader : UserControl
 {
-	internal PipeWorkspaceHeader(PipeWorkspace workspace, string moduleTitle, string closeEditor, string draftPending)
+	internal PipeWorkspaceHeader(PipeWorkspace workspace, string moduleTitle, string closeEditor, string draftPending,
+		string openDraft, string saveDraft)
 	{
 		InitializeComponent();
 		DataContext = workspace;
@@ -18,6 +24,8 @@ internal sealed partial class PipeWorkspaceHeader : UserControl
 		AutomationProperties.SetName(PipeCloseButton, closeEditor);
 		ToolTip.SetTip(PipeCloseButton, closeEditor);
 		Resources["PipeDraftPending"] = draftPending;
+		Resources["PipeOpenDraft"] = openDraft;
+		Resources["PipeSaveDraft"] = saveDraft;
 	}
 
 	internal void SetButtonSize(double size)
@@ -53,6 +61,72 @@ internal sealed partial class PipeWorkspaceHeader : UserControl
 
 	private void PipeCatalogButton_Click(object sender, RoutedEventArgs e) =>
 		((PipeWorkspace)DataContext).ShowCatalog();
+
+	private async void PipeOpenDraft_Click(object sender, RoutedEventArgs e)
+	{
+		if (TopLevel.GetTopLevel(this)?.StorageProvider is not { CanOpen: true } storage)
+			return;
+		var files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
+		{
+			Title = (string)Resources["PipeOpenDraft"],
+			AllowMultiple = false,
+			FileTypeFilter = [new FilePickerFileType("Steel's CAM pipe draft") { Patterns = ["*.pipejob"] }]
+		});
+		if (files.Count == 0)
+			return;
+		try
+		{
+			await using var stream = await files[0].OpenReadAsync();
+			string temporary = Path.Combine(Path.GetTempPath(), "steelscam-pipe-" + Guid.NewGuid().ToString("N") + ".pipejob");
+			try
+			{
+				await using (var output = File.Create(temporary))
+					await stream.CopyToAsync(output);
+				((PipeWorkspace)DataContext).OpenDraft(temporary);
+			}
+			finally
+			{
+				File.Delete(temporary);
+			}
+		}
+		catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
+		{
+			DialogHelper.ShowMessage(TopLevel.GetTopLevel(this) as Window, error.Message, ProductIdentity.Name);
+		}
+	}
+
+	private async void PipeSaveDraft_Click(object sender, RoutedEventArgs e)
+	{
+		if (TopLevel.GetTopLevel(this)?.StorageProvider is not { CanSave: true } storage)
+			return;
+		var file = await storage.SaveFilePickerAsync(new FilePickerSaveOptions
+		{
+			Title = (string)Resources["PipeSaveDraft"],
+			SuggestedFileName = "pipe-draft.pipejob",
+			DefaultExtension = "pipejob",
+			FileTypeChoices = [new FilePickerFileType("Steel's CAM pipe draft") { Patterns = ["*.pipejob"] }]
+		});
+		if (file == null)
+			return;
+		string temporary = Path.Combine(Path.GetTempPath(), "steelscam-pipe-" + Guid.NewGuid().ToString("N") + ".pipejob");
+		try
+		{
+			((PipeWorkspace)DataContext).SaveSelectedDraft(temporary);
+			await using var input = File.OpenRead(temporary);
+			await using var output = await file.OpenWriteAsync();
+			if (output.CanSeek)
+				output.SetLength(0);
+			await input.CopyToAsync(output);
+		}
+		catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
+		{
+			DialogHelper.ShowMessage(TopLevel.GetTopLevel(this) as Window, error.Message, ProductIdentity.Name);
+		}
+		finally
+		{
+			File.Delete(temporary);
+		}
+	}
 }
 
 internal sealed class WorkspaceTabs : TabControl

@@ -1736,7 +1736,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 				};
 				workspace.PipeHost.Child = pipeWorkspace;
 				var header = new PipeWorkspaceHeader(pipeWorkspace, FindText("PipeModule"),
-					FindText("PipeCloseEditor"), FindText("PipeDraftPending"));
+					FindText("PipeCloseEditor"), FindText("PipeDraftPending"), FindText("LPB_Open"), FindText("LPB_SaveAs"));
 				pipeWorkspaceHeader = header;
 				header.SetButtonSize(commandLayout == CommandLayout.Desktop ? 32 : 44);
 				DialogHelper.ApplyThemeResources(header);

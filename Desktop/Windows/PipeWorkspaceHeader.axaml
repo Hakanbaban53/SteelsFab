@@ -25,6 +25,10 @@
       <Button Name="PipeCatalogButton" Classes="application-dialog catalog"
               Classes.selected="{CompiledBinding IsCatalogSelected}" DockPanel.Dock="Left"
               Content="{CompiledBinding CatalogTitle}" Margin="0,0,8,0" Click="PipeCatalogButton_Click" />
+      <Button Name="PipeOpenDraft" Classes="application-dialog" Content="{DynamicResource PipeOpenDraft}"
+              Margin="0,0,4,0" Click="PipeOpenDraft_Click" />
+      <Button Name="PipeSaveDraft" Classes="application-dialog" Content="{DynamicResource PipeSaveDraft}"
+              Margin="0,0,4,0" IsEnabled="{CompiledBinding CanSaveSelectedDraft}" Click="PipeSaveDraft_Click" />
       <Button Name="PipeCloseButton" Classes="application-dialog" DockPanel.Dock="Right"
               Content="×" Margin="8,0,0,0" Padding="0" Width="32" FontSize="17"
               IsVisible="{CompiledBinding CanCloseSelectedPage}" Click="PipeCloseEditor_Click" />

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
@@ -134,6 +135,38 @@ internal sealed class cizimFrm : UserControl
         else
             modelPane.SetPartLegend(Array.Empty<(string, int)>());
     }
+
+    internal PipeDraft CreateDraft()
+    {
+        var values = new double[parameterFields.Keys.DefaultIfEmpty().Max() + 1];
+        foreach (var (index, field) in parameterFields)
+            if (!TryNumber(field.Text, out values[index]))
+                throw new InvalidDataException($"Invalid pipe dimension at field {index}.");
+        return new PipeDraft
+        {
+            Editor = secim,
+            Values = values,
+            Branches = radialPipeList.Cast<VesselRadialPipes>().Select(CloneBranch).ToList()
+        };
+    }
+
+    internal bool ApplyDraft(PipeDraft draft)
+    {
+        if (draft == null || draft.IsConnection || draft.Editor != secim || draft.Values.Length <= 1)
+            return false;
+        foreach (var (index, field) in parameterFields)
+        {
+            if (index >= draft.Values.Length)
+                return false;
+            field.Text = PipeEditorText.Format(draft.Values[index]);
+        }
+        radialPipeList = new ArrayList(draft.Branches.Select(CloneBranch).ToArray());
+        button1_Click(this, new RoutedEventArgs());
+        return !development.IsOutdated;
+    }
+
+    private static VesselRadialPipes CloneBranch(VesselRadialPipes branch) =>
+        new(branch.B, branch.C, branch.D, branch.Vz, branch.Ang) { indexNo = branch.indexNo };
 
     private void ShowInputError(TextBox field, string message)
     {

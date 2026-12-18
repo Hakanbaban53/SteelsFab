@@ -1,0 +1,54 @@
+using System.IO;
+using SteelsCAM.Pipe;
+using Xunit;
+
+namespace SteelsCAM.Tests;
+
+public sealed class PipeDraftTests
+{
+    [Fact]
+    public void PipeDraftRoundTripsDimensionsAndBranches()
+    {
+        var draft = new PipeDraft
+        {
+            Editor = 9,
+            Values = [0, 200, 6, 1000, 0, 350, 0, 37, 120, 4, 80, 4, 0, 350, 4, 50, 3],
+            Branches = [new VesselRadialPipes(80, 120, 350, 0, 37), new VesselRadialPipes(50, 90, 700, 120, 90)]
+        };
+        string directory = Directory.CreateTempSubdirectory("steelscam-pipe-draft-").FullName;
+        string path = Path.Combine(directory, "multi-branch.pipe");
+        try
+        {
+            PipeDraftFile.Save(path, draft);
+            var reopened = PipeDraftFile.Load(path);
+
+            Assert.Equal(draft.Editor, reopened.Editor);
+            Assert.Equal(draft.Values, reopened.Values);
+            Assert.Collection(reopened.Branches,
+                first => Assert.Equal((80, 120, 350, 0, 37),
+                    (first.B, first.C, first.D, first.Vz, first.Ang)),
+                second => Assert.Equal((50, 90, 700, 120, 90),
+                    (second.B, second.C, second.D, second.Vz, second.Ang)));
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void PipeDraftRejectsNonFiniteDimensions()
+    {
+        string directory = Directory.CreateTempSubdirectory("steelscam-pipe-draft-invalid-").FullName;
+        string path = Path.Combine(directory, "invalid.pipe");
+        try
+        {
+            File.WriteAllText(path, "{\"Version\":1,\"Editor\":2,\"Values\":[0,\"NaN\"]}");
+            Assert.Throws<InvalidDataException>(() => PipeDraftFile.Load(path));
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+}

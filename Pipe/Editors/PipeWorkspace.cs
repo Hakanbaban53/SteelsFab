@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.IO;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using SteelsCAM.CadCam;
@@ -73,6 +74,48 @@ public sealed class PipeWorkspace : ContentControl, INotifyPropertyChanged, IDis
     public Func<string, List<IDrawObject>, bool, Task> TransferDevelopment { get; set; }
     public bool IsCatalogSelected => SelectedPage == catalogPage;
     public bool CanCloseSelectedPage => SelectedPage?.Editor != null;
+    public bool CanSaveSelectedDraft => CanCloseSelectedPage;
+
+    internal bool SaveSelectedDraft(string path)
+    {
+        if (SelectedPage?.Editor is not { } editor)
+            return false;
+        PipeDraft draft = editor switch
+        {
+            cizimFrm drawing => drawing.CreateDraft(),
+            PipeConnectionEditor connection => connection.CreateDraft(),
+            _ => null
+        };
+        if (draft == null)
+            return false;
+        PipeDraftFile.Save(path, draft);
+        return true;
+    }
+
+    internal bool OpenDraft(string path)
+    {
+        PipeDraft draft = PipeDraftFile.Load(path);
+        UserControl editor = draft.IsConnection
+            ? new PipeConnectionEditor((PipeConnection.Template)draft.Editor)
+            : new cizimFrm(draft.Editor, EditBranches);
+        bool applied = editor switch
+        {
+            cizimFrm drawing => drawing.ApplyDraft(draft),
+            PipeConnectionEditor connection => connection.ApplyDraft(draft),
+            _ => false
+        };
+        if (!applied)
+        {
+            (editor as IDisposable)?.Dispose();
+            return false;
+        }
+        string title = Path.GetFileNameWithoutExtension(path);
+        var page = new Page(editor, title);
+        pages.Add(page);
+        drawings.Add(page);
+        SelectedPage = page;
+        return true;
+    }
 
     public Page SelectedDrawing
     {
@@ -95,6 +138,7 @@ public sealed class PipeWorkspace : ContentControl, INotifyPropertyChanged, IDis
             Content = value.Editor ?? catalogView;
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedPage)));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CanCloseSelectedPage)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CanSaveSelectedDraft)));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedDrawing)));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsCatalogSelected)));
         }

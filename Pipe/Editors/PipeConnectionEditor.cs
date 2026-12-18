@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
@@ -240,6 +241,26 @@ internal sealed class PipeConnectionEditor : UserControl
         message.Text = field == null ? error : $"{AutomationProperties.GetName(field)} — {error}";
         field?.Focus();
         field?.SelectAll();
+    }
+
+    internal PipeDraft CreateDraft()
+    {
+        var values = new double[inputs.Length];
+        for (int i = 1; i < inputs.Length; i++)
+            if (inputs[i] != null && !TryNumber(inputs[i].Text, out values[i]))
+                throw new InvalidDataException($"Invalid pipe dimension at field {i}.");
+        return new PipeDraft { IsConnection = true, Editor = (int)template, Values = values };
+    }
+
+    internal bool ApplyDraft(PipeDraft draft)
+    {
+        if (draft == null || !draft.IsConnection || draft.Editor != (int)template || draft.Values.Length != inputs.Length)
+            return false;
+        for (int i = 1; i < inputs.Length; i++)
+            if (inputs[i] != null)
+                inputs[i].Text = PipeEditorText.Format(draft.Values[i]);
+        Calculate();
+        return !development.IsOutdated;
     }
 
     private Task ShowDiagram() => PipeEditorLayout.ShowDiagram(this, template switch
