@@ -35,7 +35,23 @@ public sealed class PipeDraftTests
         {
             Directory.Delete(directory, recursive: true);
         }
-    }
+	}
+
+	[Fact]
+	public void PipeDraftRejectsAnUnknownEditor()
+	{
+		string directory = Directory.CreateTempSubdirectory("steelscam-pipe-draft-editor-").FullName;
+		string path = Path.Combine(directory, "invalid.pipejob");
+		try
+		{
+			File.WriteAllText(path, "{\"Version\":1,\"Editor\":99,\"Values\":[]}");
+			Assert.Throws<InvalidDataException>(() => PipeDraftFile.Load(path));
+		}
+		finally
+		{
+			Directory.Delete(directory, recursive: true);
+		}
+	}
 
     [Fact]
     public void PipeDraftRejectsNonFiniteDimensions()

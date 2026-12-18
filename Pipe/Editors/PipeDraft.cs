@@ -61,7 +61,8 @@ internal static class PipeDraftFile
 
     private static void Validate(PipeDraft draft)
     {
-        if (draft.Version != 1 || draft.Editor < 0 || draft.Values == null || draft.Values.Length > 64 ||
+        bool editorValid = draft.IsConnection ? draft.Editor is >= 0 and <= 3 : draft.Editor is >= 1 and <= 12;
+        if (draft.Version != 1 || !editorValid || draft.Values == null || draft.Values.Length > 64 ||
             draft.Branches == null || draft.Branches.Count > 99 || draft.Branches.Any(branch =>
                 !Finite(branch.B) || !Finite(branch.C) || !Finite(branch.D) || !Finite(branch.Vz) || !Finite(branch.Ang)))
             throw new InvalidDataException("The pipe draft contains unsupported or invalid values.");
