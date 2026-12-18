@@ -20,11 +20,13 @@ using netDxf.Units;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.Data.Storage;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
@@ -958,6 +960,110 @@ public sealed class DialogInteractionTests
 			}
 			return true;
 		}, token);
+	}
+
+	[Fact]
+	public void SavesAndReopensAnInchDrawingPlacedTwiceWithRotationAndPartHistory()
+	{
+		var token = TestContext.Current.CancellationToken;
+		var file = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "inch-placement.dxf");
+		var drawing = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM)
+			{ CancellationToken_0 = token }.Open(file, reportInvalidFormat: false);
+		var contours = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing.ExpandInsertsForTransfer());
+		var validation = PartTransferGeometry.Check(contours);
+		Assert.NotNull(validation);
+		var nominal = new CAMShapeTool(contours.CloneWithSameId());
+		Assert.True(validation.Matches([nominal], 0.1));
+
+		var first = (CAMShapeTool)nominal.Clone();
+		Place(first, new UnitPoint(20, 30));
+		var turned = (CAMShapeTool)nominal.Clone();
+		turned.RotateShape(90, new UnitPoint(0, 0));
+		Place(turned, new UnitPoint(410, 40));
+		var activeLayer = new DrawingLayer(CommonEnums.CanvasLayers.ActiveLayer, true);
+		activeLayer.AddObject([first, turned]);
+		var part = new SinglePartInfo { Part = nominal, TotalParts = 2, NestedParts = 2 };
+		var history = new UndoRedoBuffer();
+		history.AddCommand(new UndoRedoAddParts([part]));
+		var sheet = new SheetInfo
+		{
+			SheetSize = new System.Drawing.SizeF(600, 400),
+			ActiveLayer = activeLayer,
+			InformerLayer = new DrawingLayer(CommonEnums.CanvasLayers.InformerLayer, false),
+			PartsColletion = [part],
+			UndoRedoBuffer = history
+		};
+
+		var directory = Directory.CreateTempSubdirectory("steelscam-inch-placement-");
+		try
+		{
+			sheet.FileName = Path.Combine(directory.FullName, "two-placements.NEST");
+			Assert.True(SheetHelper.SaveSheet(sheet));
+			Assert.True(SheetHelper.LoadSheet(sheet.FileName, out var desktopReopened));
+			AssertSheet(desktopReopened);
+			using var stream = File.OpenRead(sheet.FileName);
+			AssertSheet(NativeDrawingFile.ReadSheet(stream, token));
+			stream.Close();
+
+			byte[] saved = File.ReadAllBytes(sheet.FileName);
+			history.AddCommand(new UnsupportedSheetUndo());
+			Assert.False(SheetHelper.SaveSheet(sheet));
+			Assert.Equal(saved, File.ReadAllBytes(sheet.FileName));
+			Assert.Single(Directory.EnumerateFiles(directory.FullName));
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		static void Place(CAMShapeTool shape, UnitPoint position)
+		{
+			shape.CAMShapeParam.ClosedShapeOuterLayer.Move(position);
+			CanvasCommandHelper.MoveExceptOuter(shape, position);
+			shape.UpdateMeasurementsAndLocation();
+		}
+
+		static void AssertSheet(SheetInfo reopened)
+		{
+			var part = Assert.IsType<SinglePartInfo>(Assert.Single(reopened.PartsColletion));
+			Assert.Equal((2, 2, 0), (part.TotalParts, part.NestedParts, part.RemainingParts));
+			Assert.True(reopened.UndoRedoBuffer.CanUndo);
+			Assert.IsType<UndoRedoAddParts>(reopened.UndoRedoBuffer.GetLastUndoCommand());
+			var placed = reopened.GetAllCamShapes().OrderBy(shape => shape.RotationAngle).ToArray();
+			Assert.Equal(2, placed.Length);
+			Assert.Equal(0, placed[0].RotationAngle, 6);
+			Assert.Equal(90, placed[1].RotationAngle, 6);
+			AssertGeometry(placed[0], 200, 100, (x, y) => new UnitPoint(20 + x, 30 + y));
+			AssertGeometry(placed[1], 100, 200, (x, y) => new UnitPoint(410 - y, 40 + x));
+		}
+
+		static void AssertGeometry(CAMShapeTool shape, double width, double height, Func<double, double, UnitPoint> transform)
+		{
+			Assert.Equal(width, shape.BoundingBox.Width, 5);
+			Assert.Equal(height, shape.BoundingBox.Height, 5);
+			var holes = shape.CAMShapeParam.ClosedShapeInnerObjects
+				.Select(hole => Assert.IsType<CircleTool>(Assert.Single(hole.CloseShapeParam.DrawingObjects))).ToArray();
+			Assert.Equal(4, holes.Length);
+			foreach (var (x, y) in new[] { (30, 22), (185, 15), (15, 85), (185, 85) })
+			{
+				var center = transform(x, y);
+				var hole = Assert.Single(holes, hole => Near(center, hole.CircleParam.CenterPoint));
+				Assert.Equal(5, hole.CircleParam.Radius, 6);
+			}
+			var mark = Assert.Single(shape.CAMShapeParam.MarkingShapes);
+			var line = Assert.IsType<LineTool>(Assert.Single(mark.CloseShapeParam.DrawingObjects));
+			Assert.True(Near(transform(55, 35), line.LineParam.StartPoint));
+			Assert.True(Near(transform(148, 55), line.LineParam.EndPoint));
+		}
+
+		static bool Near(UnitPoint expected, UnitPoint actual) =>
+			PointHelper.Distance(expected, actual, true) < 1e-6;
+	}
+
+	private sealed class UnsupportedSheetUndo : IUndoRedoBase
+	{
+		public bool DoUndo(ICanvas canvas) => false;
+		public bool DoRedo(ICanvas canvas) => false;
 	}
 
 	[Theory]

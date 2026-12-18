@@ -113,8 +113,7 @@ public class ProtoBufInitializer
 			.AddSubType(237, runtimeTypeModel.Add<UndoRedoRemoveMarkingOption>().Type)
 			.AddSubType(238, runtimeTypeModel.Add<UnDoRedoTextMarkAdd>().Type)
 			.AddSubType(239, runtimeTypeModel.Add<UndoRedoTextMark>().Type)
-			.AddSubType(240, runtimeTypeModel.Add<UnDoRedoTextMarkRemove>().Type)
-			.AddSubType(241, runtimeTypeModel.Add<UndoRedoAddParts>().Type);
+			.AddSubType(240, runtimeTypeModel.Add<UnDoRedoTextMarkRemove>().Type);
 		runtimeTypeModel.Add<IRevertConnectionType>().AddSubType(238, runtimeTypeModel.Add<Meet>().Type).AddSubType(239, runtimeTypeModel.Add<Merge>().Type);
 	}
 }
