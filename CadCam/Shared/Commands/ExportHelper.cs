@@ -235,10 +235,19 @@ public class ExportHelper
 		return true;
 	}
 
-	public static bool IsValidToExport(CamCanvas canvas) =>
+	public static bool IsValidToExport(CamCanvas canvas)
+	{
+		if (!canvas.IsToolPathCurrent)
+		{
+			Common.ShowMessage(CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"),
+				CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			return false;
+		}
+		return
 		!HasMissingToolPaths(canvas.ToolPath, canvas.DataModel.ActiveDrawingObjects) ||
 		Common.ShowMessage(CommonFunction.GetUIMessage("SOME_CONTOURS_HAVE_NOT_BEEN_CUT"),
 			CommonFunction.GetUIMessage("Warning"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == MessageBoxResult.Yes;
+	}
 
 	internal static bool HasMissingToolPaths(ToolPath toolPath, IEnumerable<IDrawObject> geometry)
 	{

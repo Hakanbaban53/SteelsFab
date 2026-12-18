@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Avalonia.Threading;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.CadCam.Command;
@@ -20,6 +21,12 @@ public class SimulationCommand : BaseCommand
 
 	private void method_0()
 	{
+		if (CurrentCanvas is CamCanvas canvas && !canvas.IsToolPathCurrent)
+		{
+			DialogHelper.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_SIMULATION"),
+				CommonFunction.GetUIMessage("ERROR"), CommonEnums.MessageBoxButtons.Ok, CommonEnums.MessageBoxIcon.Error);
+			return;
+		}
 		simulationFileName = ApplicationExtensions.GetSimulationFileName();
 		if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam))
 		{

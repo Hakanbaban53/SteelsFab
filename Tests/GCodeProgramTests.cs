@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Lead;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.Simulator;
 using Xunit;
@@ -202,6 +203,32 @@ public sealed class GCodeProgramTests
 		Assert.Contains(timeline.Steps, step => step.Line == importedMove.Line &&
 			step.Phase == PlaybackSound.Silent);
 		Assert.Equal(new UnitPoint(30, 0), simulatedMove.End);
+	}
+
+	[Fact]
+	public void EditingTheModelInvalidatesTheExistingToolPath()
+	{
+		var canvas = new CamCanvas();
+		canvas.Initialize();
+		var line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(5, 0)));
+		var lead = new OuterCloseShapeLeadPoint
+		{
+			OriginalDrawObject = CloseShapeTool.CreateCloseShapeFromShapes([line]),
+			DrawObjects = [line],
+			LeadInPoint = new UnitPoint(0, 0),
+			LeadOutPoint = new UnitPoint(5, 0),
+			IsLiloPointOnShapeDifferent = true,
+			LiPointOnShape = new UnitPoint(0, 0),
+			LoPointOnShape = new UnitPoint(5, 0)
+		};
+		canvas.ToolPath = new ToolPath { new OriginLeadPoint(), lead };
+		canvas.MarkToolPathCurrent();
+
+		Assert.True(canvas.IsToolPathCurrent);
+		canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer,
+			LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(5, 0))));
+
+		Assert.False(canvas.IsToolPathCurrent);
 	}
 
 	[Fact]

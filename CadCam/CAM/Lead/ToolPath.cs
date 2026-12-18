@@ -1048,6 +1048,7 @@ public class ToolPath : Collection<LeadPoint>
 		{
 			LeadHelper.smethod_42(this, list, ParentCamCanvas.ConfigurationSettings);
 		}
+		ParentCamCanvas.MarkToolPathCurrent();
 	}
 
 	private bool method_0(BevelCuttingType bevelCuttingType_0)
