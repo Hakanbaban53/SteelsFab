@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using SteelsCAM.CadCam;
@@ -231,74 +232,36 @@ public class Point : Entity
 		throw new Exception(reader_0.CurrentLineString + " is not implemented in Point...");
 	}
 
-	public static Point DxfPointRead(Reader reader_0)
+	public static Point DxfPointRead(Reader reader)
 	{
-		double double_ = 0.0;
-		double double_2 = 0.0;
-		double double_3 = 0.0;
-		short short_ = 0;
-		double double_4 = 0.0;
-		double double_5 = 0.0;
-		double double_6 = 1.0;
-		while (true)
+		const string entity = "POINT";
+		int line = reader.FileLineNumber;
+		double? x = null, y = null;
+		double nx = 0, ny = 0, nz = 1;
+		short color = 0;
+		while (!reader.IsStartElement())
 		{
-			if (!Expressions.NumericRegex.IsMatch(reader_0.CurrentLineString) || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader_0.CurrentLineString)))
+			reader.ThrowExceptionIfEOFBeforeExpected();
+			string value = reader.NextLineString;
+			switch (reader.CurrentLineString)
 			{
-				if (reader_0.IsExtendedData())
-				{
-					reader_0.IncreaseCurrentLineNumberBy2();
-					continue;
-				}
-				if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDSEC))
-				{
-					break;
-				}
-				reader_0.IncreaseCurrentLineNumberBy1();
-				continue;
-			}
-			switch ((CommonEnums.eDXFCodes)Enum.Parse(typeof(CommonEnums.eDXFCodes), reader_0.CurrentLineString.ToString()))
-			{
-			case CommonEnums.eDXFCodes.HANDLE_5:
-				reader_0.IncreaseCurrentLineNumberBy2();
-				goto case CommonEnums.eDXFCodes.STYLE_6;
-			case CommonEnums.eDXFCodes.Y_20:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_2 = Reader.ReadDouble(reader_0.CurrentLineString);
-				goto case CommonEnums.eDXFCodes.STYLE_6;
-			case CommonEnums.eDXFCodes.X_10:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_ = Reader.ReadDouble(reader_0.CurrentLineString);
-				goto case CommonEnums.eDXFCodes.STYLE_6;
-			case CommonEnums.eDXFCodes.COLOR_62:
-				short_ = reader_0.GetColor();
-				goto case CommonEnums.eDXFCodes.STYLE_6;
-			case CommonEnums.eDXFCodes.THICKNESS_39:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_3 = Reader.ReadDouble(reader_0.CurrentLineString);
-				goto case CommonEnums.eDXFCodes.STYLE_6;
-			default:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto case CommonEnums.eDXFCodes.STYLE_6;
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_Z_230:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_6 = reader_0.CurrentLineString.ConvertToDoubleSafe();
-				goto case CommonEnums.eDXFCodes.STYLE_6;
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_Y_220:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_5 = reader_0.CurrentLineString.ConvertToDoubleSafe();
-				goto case CommonEnums.eDXFCodes.STYLE_6;
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_X_210:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_4 = reader_0.CurrentLineString.ConvertToDoubleSafe();
-				goto case CommonEnums.eDXFCodes.STYLE_6;
-			case CommonEnums.eDXFCodes.STYLE_6:
-				reader_0.ThrowExceptionIfEOFBeforeExpected();
-				reader_0.IncreaseCurrentLineNumberBy1();
+			case "10": x = reader.ReadFiniteCoordinate(entity, value); break;
+			case "20": y = reader.ReadFiniteCoordinate(entity, value); break;
+			case "30":
+			case "39":
+				reader.RequireZeroDepth(entity, value);
 				break;
-			case CommonEnums.eDXFCodes.START_ELEMENT_0:
-				return new Point(double_, double_2, double_3, short_, double_4, double_5, double_6);
+			case "62": color = short.Parse(value, CultureInfo.InvariantCulture); break;
+			case "210": nx = reader.ReadFiniteCoordinate(entity, value); break;
+			case "220": ny = reader.ReadFiniteCoordinate(entity, value); break;
+			case "230": nz = reader.ReadFiniteCoordinate(entity, value); break;
 			}
+			reader.IncreaseCurrentLineNumberBy2();
 		}
-		throw new Exception(reader_0.CurrentLineString + " is not implemented in Point...");
+		if (!x.HasValue || !y.HasValue)
+			throw Reader.InvalidCoordinate(entity, line, x.HasValue ? "Y" : "X");
+		if (nx == 0 && ny == 0 && nz == 0)
+			throw Reader.InvalidCoordinate(entity, line, "(0, 0, 0)");
+		return new Point(x.Value, y.Value, 0, color, nx, ny, nz);
 	}
 }

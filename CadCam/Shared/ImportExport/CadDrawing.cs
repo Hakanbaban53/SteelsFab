@@ -219,6 +219,10 @@ public sealed class CadDrawing
 				DXFLibrary.Circle circle => (DxfGeometry.CreateCircle(DxfGeometry.ReadCenter(circle.X, circle.Y,
 					circle.ExtrusionX, circle.ExtrusionY, circle.ExtrusionZ), circle.Radius), circle.Color),
 				DXFLibrary.Arc arc => (ReadArc(arc), arc.Color),
+				DXFLibrary.Point point => (new Point(new Vector2(point.X, point.Y))
+				{
+					Normal = new Vector3(point.ExtrusionX, point.ExtrusionY, point.ExtrusionZ)
+				}, point.Color),
 				DXFLibrary.PolyLine polyline => (ReadPolyline(polyline.Vertices, polyline.PolyLineFlag,
 					polyline.ExtrusionX, polyline.ExtrusionY, polyline.ExtrusionZ), polyline.Color),
 				DXFLibrary.LWPolyLine polyline => (ReadPolyline(polyline.Vertices, polyline.PolyLineFlag,

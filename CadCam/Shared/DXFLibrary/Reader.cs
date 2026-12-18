@@ -383,10 +383,12 @@ public partial class Reader
 	internal double ReadFiniteCoordinate(string entity, string value)
 	{
 		if (!TryReadDouble(value, out double coordinate) || !double.IsFinite(coordinate))
-			throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
-				LocalizedText.Get("DxfImport.InvalidCoordinate"), entity, FileLineNumber, value));
+			throw InvalidCoordinate(entity, FileLineNumber, value);
 		return coordinate;
 	}
+
+	internal static InvalidDataException InvalidCoordinate(string entity, int line, string value) =>
+		new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.InvalidCoordinate"), entity, line, value));
 
 	internal void RequireZeroDepth(string entity, string value)
 	{

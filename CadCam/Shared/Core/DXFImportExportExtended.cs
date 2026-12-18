@@ -443,9 +443,9 @@ public class DXFImportExportExtended : Interface0
 
 	public static IDrawObject DrawPointDXF(Entity entity_0)
 	{
-		DXFLibrary.Point point = entity_0 as DXFLibrary.Point;
-		UnitPoint point2 = OCSToWCSUtil.ConvertOCSToWCS(new UnitPoint(point.X, point.Y), point.ExtrusionX, point.ExtrusionY, point.ExtrusionZ);
-		return ShapeFactory.CreateShape(CommonEnums.eShape.Point, new PointParameter(point2, point.Thickness), point.Color);
+		var point = (DXFLibrary.Point)entity_0;
+		// POINT uses world coordinates even when its extrusion direction differs.
+		return ShapeFactory.CreateShape(CommonEnums.eShape.Point, new PointParameter(point.X, point.Y, point.Thickness), point.Color);
 	}
 
 	public static IDrawObject DrawLineDXF(Entity entity_0)

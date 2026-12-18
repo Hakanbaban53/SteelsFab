@@ -19,6 +19,75 @@ namespace SteelsCAM.Tests;
 public sealed class DxfExportTests
 {
 	[Theory]
+	[InlineData("230\n-1\n")]
+	[InlineData("210\n0.6\n230\n0.8\n")]
+	public void KeepsPlanarDxfPointInWorldCoordinatesThroughCadAndCam(string normal)
+	{
+		const double x = -12.123456789;
+		const double y = 36.987654321;
+		var temporary = Directory.CreateTempSubdirectory("steelscam-dxf-point-");
+		try
+		{
+			string source = Path.Combine(temporary.FullName, "mark.dxf");
+			File.WriteAllText(source, "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n0\nENDSEC\n" +
+				"0\nSECTION\n2\nENTITIES\n0\nPOINT\n8\n0\n" +
+				FormattableString.Invariant($"20\n{y:R}\n30\n0\n10\n{x:R}\n") + normal + "0\nENDSEC\n0\nEOF\n");
+			var token = TestContext.Current.CancellationToken;
+			var mark = Assert.IsType<PointTool>(Assert.Single(StaticCanvas.OpenFile(source, token)));
+			Assert.Equal(x, mark.PointParam.Point.XWhole, 9);
+			Assert.Equal(y, mark.PointParam.Point.YWhole, 9);
+
+			string savedR12 = Path.Combine(temporary.FullName, "saved-r12.dxf");
+			var exporter = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM);
+			Assert.True(exporter.Save([mark], savedR12));
+			mark.AssignProductionRole(ProductionRole.Marking);
+			string savedModern = Path.Combine(temporary.FullName, "saved-modern.dxf");
+			Assert.True(exporter.Save([mark], savedModern));
+
+			foreach (var file in new[] { source, savedR12, savedModern })
+			{
+				using var input = File.OpenRead(file);
+				var independent = Assert.IsType<Point>(Assert.Single(CadDrawing.Read(input, token).Entities));
+				Assert.Equal(x, independent.Position.X, 9);
+				Assert.Equal(y, independent.Position.Y, 9);
+			}
+
+			var reopened = Assert.IsType<PointTool>(Assert.Single(StaticCanvas.OpenFile(savedModern, token)));
+			Assert.Equal(ProductionRole.Marking, reopened.EffectiveProductionRole);
+			var outer = ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(new UnitPoint(-12, 37), 20));
+			var segments = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly([outer, reopened]);
+			var validation = PartTransferGeometry.Check(segments);
+			Assert.NotNull(validation);
+			var part = new CAMShapeTool(segments.CloneWithSameId());
+			Assert.True(validation.Matches([part], 0.1));
+			var marking = Assert.Single(Assert.Single(part.CAMShapeParam.MarkingShapes).CloseShapeParam.DrawingObjects);
+			var center = marking is LineTool line
+				? new UnitPoint((line.LineParam.StartPoint.XWhole + line.LineParam.EndPoint.XWhole) / 2,
+					(line.LineParam.StartPoint.YWhole + line.LineParam.EndPoint.YWhole) / 2)
+				: Assert.IsType<CircleTool>(marking).CircleParam.CenterPoint;
+			Assert.Equal(x, center.XWhole, 9);
+			Assert.Equal(y, center.YWhole, 9);
+		}
+		finally
+		{
+			temporary.Delete(recursive: true);
+		}
+	}
+
+	[Theory]
+	[InlineData("30\n0.001\n")]
+	[InlineData("39\n0.5\n")]
+	[InlineData("230\nNaN\n")]
+	[InlineData("230\n0\n")]
+	[InlineData("10\nInfinity\n")]
+	public void RejectsDxfPointWithDepthOrInvalidCoordinates(string group)
+	{
+		var source = "0\nSECTION\n2\nENTITIES\n0\nPOINT\n10\n-1\n20\n2\n" + group + "0\nENDSEC\n0\nEOF\n";
+		using var input = new MemoryStream(Encoding.ASCII.GetBytes(source));
+		Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
+	}
+
+	[Theory]
 	[InlineData(0, false)]
 	[InlineData(1, false)]
 	[InlineData(-1, true)]

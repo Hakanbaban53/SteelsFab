@@ -91,7 +91,7 @@ public class PointParameter : IShapeParameter
 	}
 
 	public PointParameter(UnitPoint point, double thickness = 0.0)
-		: this(point.X, point.Y, thickness)
+		: this(point.XWhole, point.YWhole, thickness)
 	{
 	}
 
