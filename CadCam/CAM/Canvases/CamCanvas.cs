@@ -914,6 +914,12 @@ public class CamCanvas : CommonCanvas
 
 	public void SaveEssi()
 	{
+		if (!IsToolPathCurrent)
+		{
+			Common.ShowMessage(CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"),
+				CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			return;
+		}
 		try
 		{
 			NewDrawingObject = null;

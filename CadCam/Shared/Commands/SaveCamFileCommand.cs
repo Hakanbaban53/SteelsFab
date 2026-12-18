@@ -64,7 +64,8 @@ public class SaveCamFileCommand : BaseCommand
 	private void method_0(CamCanvas wpfcamCanvas_0)
 	{
 		if (GCodeOnly && (wpfcamCanvas_0.SelectedPanel == null ||
-			((ExportCurrentSheetOnly || wpfcamCanvas_0.MultiSheetFileNames.Count <= 1) && wpfcamCanvas_0.ToolPath.Count < 2)))
+			((ExportCurrentSheetOnly || wpfcamCanvas_0.MultiSheetFileNames.Count <= 1) &&
+				(wpfcamCanvas_0.ToolPath.Count < 2 || !wpfcamCanvas_0.IsToolPathCurrent))))
 		{
 			Common.ShowMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE", "EXPORT_ERROR", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;

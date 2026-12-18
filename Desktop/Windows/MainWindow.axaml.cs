@@ -4422,7 +4422,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			DialogHelper.ShowMessage(OwnerWindow, CommonFunction.GetUIMessage("NO_PARTS_AVAILABLE_ON_SHEET"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
-		if (camCanvas.ToolPath.Count < 2)
+		if (camCanvas.ToolPath.Count < 2 || !camCanvas.IsToolPathCurrent)
 		{
 			DialogHelper.ShowMessage(OwnerWindow, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_SIMULATION"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;

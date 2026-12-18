@@ -533,6 +533,7 @@ public class SheetHelper
 				sheetInfo_0.UndoRedoBuffer = new UndoRedoBuffer();
 			}
 			wpfcamCanvas_0.DataModel.SetUndoRedoBuffer(sheetInfo_0.UndoRedoBuffer);
+			wpfcamCanvas_0.MarkToolPathCurrent();
 		}
 	}
 
