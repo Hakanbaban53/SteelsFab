@@ -7808,4 +7808,28 @@ Alkalmazza a rajzon látható javítást?</value>
   <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
     <value>A(z) {0} DXF-elem a(z) {1}. sorban nem importálható. Exportálja a kívánt kontúrokat támogatott 2D geometriaként.</value>
   </data>
+  <data name="Workspace.ProductionRole" xml:space="preserve">
+    <value>Gyártási szerep</value>
+  </data>
+  <data name="Workspace.ProductionRoleSelection" xml:space="preserve">
+    <value>Kijelölt objektumok</value>
+  </data>
+  <data name="Workspace.ProductionRoleLayers" xml:space="preserve">
+    <value>A kijelölés DXF-rétegei</value>
+  </data>
+  <data name="Workspace.ProductionRoleCut" xml:space="preserve">
+    <value>Vágás</value>
+  </data>
+  <data name="Workspace.ProductionRoleMark" xml:space="preserve">
+    <value>Jelölés</value>
+  </data>
+  <data name="Workspace.ProductionRoleAuxiliary" xml:space="preserve">
+    <value>Segédgeometria</value>
+  </data>
+  <data name="Workspace.ProductionRoleExclude" xml:space="preserve">
+    <value>Kizárt</value>
+  </data>
+  <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
+    <value>{0} vágási, {1} jelölési és {2} nyitott pálya szerepe javaslat. Folytatja ezekkel a szerepekkel?</value>
+  </data>
 </root>

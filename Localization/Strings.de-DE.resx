@@ -7810,4 +7810,28 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
   <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
     <value>Das DXF-Element {0} in Zeile {1} kann nicht importiert werden. Exportieren Sie die gewünschten Konturen als unterstützte 2D-Geometrie.</value>
   </data>
+  <data name="Workspace.ProductionRole" xml:space="preserve">
+    <value>Fertigungsrolle</value>
+  </data>
+  <data name="Workspace.ProductionRoleSelection" xml:space="preserve">
+    <value>Ausgewählte Objekte</value>
+  </data>
+  <data name="Workspace.ProductionRoleLayers" xml:space="preserve">
+    <value>DXF-Layer der Auswahl</value>
+  </data>
+  <data name="Workspace.ProductionRoleCut" xml:space="preserve">
+    <value>Schneiden</value>
+  </data>
+  <data name="Workspace.ProductionRoleMark" xml:space="preserve">
+    <value>Markieren</value>
+  </data>
+  <data name="Workspace.ProductionRoleAuxiliary" xml:space="preserve">
+    <value>Hilfsgeometrie</value>
+  </data>
+  <data name="Workspace.ProductionRoleExclude" xml:space="preserve">
+    <value>Ausgeschlossen</value>
+  </data>
+  <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
+    <value>Für {0} Schnittpfade, {1} Markierungspfade und {2} offene Pfade liegen Vorschläge vor. Mit diesen Rollen fortfahren?</value>
+  </data>
 </root>

@@ -7842,4 +7842,28 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
   <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
     <value>DXF dosyasının {1}. satırındaki {0} öğesi içe aktarılamıyor. İstenen konturları desteklenen 2B geometri olarak dışa aktarın.</value>
   </data>
+  <data name="Workspace.ProductionRole" xml:space="preserve">
+    <value>Üretim işlemi</value>
+  </data>
+  <data name="Workspace.ProductionRoleSelection" xml:space="preserve">
+    <value>Seçili nesneler</value>
+  </data>
+  <data name="Workspace.ProductionRoleLayers" xml:space="preserve">
+    <value>Seçimin DXF katmanları</value>
+  </data>
+  <data name="Workspace.ProductionRoleCut" xml:space="preserve">
+    <value>Kesim</value>
+  </data>
+  <data name="Workspace.ProductionRoleMark" xml:space="preserve">
+    <value>Markalama</value>
+  </data>
+  <data name="Workspace.ProductionRoleAuxiliary" xml:space="preserve">
+    <value>Yardımcı</value>
+  </data>
+  <data name="Workspace.ProductionRoleExclude" xml:space="preserve">
+    <value>Hariç</value>
+  </data>
+  <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
+    <value>{0} kesim yolu, {1} markalama yolu ve {2} açık yol için işlem türü önerildi. Bu işlem türleriyle devam edilsin mi?</value>
+  </data>
 </root>

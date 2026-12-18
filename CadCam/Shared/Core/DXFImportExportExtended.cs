@@ -123,7 +123,8 @@ public class DXFImportExportExtended : Interface0
 	};
 
 	private static bool RequiresModernDxf(IDrawObject shape) =>
-		!shape.IsProductionGeometry || shape.DxfLayerName is { Length: > 0 } and not Layer.DefaultLayer ||
+		shape.EffectiveProductionRole != ProductionRole.Unspecified ||
+		shape.DxfLayerName is { Length: > 0 } and not Layer.DefaultLayer ||
 		shape.ObjectType is CommonEnums.eShape.Spline or CommonEnums.eShape.JoinTool or
 			CommonEnums.eShape.Ellipse or CommonEnums.eShape.Dimension ||
 		shape is InsertTool insert && insert.InsertParam.InsertObjects.Any(child => child is InsertTool || RequiresModernDxf(child));
@@ -216,6 +217,13 @@ public class DXFImportExportExtended : Interface0
 			entity.Layer = new netDxf.Tables.Layer(shape.DxfLayerName);
 		if (!shape.IsProductionGeometry)
 			entity.IsVisible = false;
+		var role = shape.EffectiveProductionRole;
+		if (role != ProductionRole.Unspecified)
+		{
+			var attributes = new XData(new netDxf.Tables.ApplicationRegistry(EntityDisplayAttributes.ProductionRoleApplication));
+			attributes.XDataRecord.Add(new XDataRecord(XDataCode.Int16, (short)role));
+			entity.XData.Add(attributes);
+		}
 		return entity;
 	}
 
@@ -977,9 +985,16 @@ public class DXFImportExportExtended : Interface0
 		{
 			string layer = ResolveLayer(entity, inheritedLayer);
 			shape.DxfLayerName = layer;
-			if (hiddenLayers.Contains(layer) || entity.DisplayAttributes is
-				({ Invisible: true } or { LayerOff: true } or { PaperSpace: true }))
-				shape.ProductionRole = ProductionRole.Excluded;
+			var role = entity.DisplayAttributes?.ProductionRole ?? ProductionRole.Unspecified;
+			bool hidden = hiddenLayers.Contains(layer) ||
+				entity.DisplayAttributes is ({ Invisible: true } or { LayerOff: true } or { PaperSpace: true });
+			if (hidden && role != ProductionRole.Auxiliary)
+				role = ProductionRole.Excluded;
+			if (role == ProductionRole.Unspecified)
+				return;
+			shape.AssignProductionRole(role);
+			if (shape is JoinTool join && shape.IsProductionGeometry)
+				join.JointToolParameter.DrawingObjects.ForEach(child => child.AssignProductionRole(role));
 		}
 	}
 

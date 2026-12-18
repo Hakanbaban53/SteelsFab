@@ -159,6 +159,15 @@ public abstract partial class IDrawObject : IDisposable
 
 	internal bool IsProductionGeometry => ProductionRole is not (ProductionRole.Auxiliary or ProductionRole.Excluded);
 
+	internal ProductionRole EffectiveProductionRole => ProductionRole is ProductionRole.Cut or ProductionRole.Marking
+		? OperationMode.Mode switch
+		{
+			CommonEnums.eOperationMode.Cutting => ProductionRole.Cut,
+			CommonEnums.eOperationMode.Marking => ProductionRole.Marking,
+			_ => ProductionRole.Unspecified
+		}
+		: ProductionRole;
+
 	public OperationInfo OperationMode
 	{
 		get
@@ -757,6 +766,17 @@ public abstract partial class IDrawObject : IDisposable
 		{
 			ShapeParam.SetDirty(isDirty: true);
 		}
+	}
+
+	internal void AssignProductionRole(ProductionRole role)
+	{
+		ProductionRole = role;
+		SetOperationMode(role switch
+		{
+			ProductionRole.Cut => CommonEnums.eOperationMode.Cutting,
+			ProductionRole.Marking => CommonEnums.eOperationMode.Marking,
+			_ => OperationMode.Mode
+		});
 	}
 
 	public void SetProperties(IDrawObject sourceDrawingObject)

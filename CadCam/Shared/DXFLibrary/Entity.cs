@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.IO;
 using System.Runtime.CompilerServices;
+using SteelsCAM.CadCam;
 using SteelsCAM.Localization;
 
 namespace DXFLibrary;
@@ -97,10 +98,13 @@ public abstract class Entity : Element
 
 internal sealed class EntityDisplayAttributes
 {
+	internal const string ProductionRoleApplication = "STEELSCAM_ROLE";
+
 	internal string Layer { get; set; }
 	internal bool Invisible { get; set; }
 	internal bool LayerOff { get; set; }
 	internal bool PaperSpace { get; set; }
+	internal ProductionRole ProductionRole { get; set; }
 }
 
 internal sealed class UnsupportedEntity(string entityType, int line) : Entity

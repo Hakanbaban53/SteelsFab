@@ -7562,4 +7562,28 @@ Aplicar a reparação apresentada no desenho?</value>
   <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
     <value>Não é possível importar a entidade DXF {0} na linha {1}. Exporte os contornos pretendidos como geometria 2D suportada.</value>
   </data>
+  <data name="Workspace.ProductionRole" xml:space="preserve">
+    <value>Função de fabrico</value>
+  </data>
+  <data name="Workspace.ProductionRoleSelection" xml:space="preserve">
+    <value>Objetos selecionados</value>
+  </data>
+  <data name="Workspace.ProductionRoleLayers" xml:space="preserve">
+    <value>Camadas DXF da seleção</value>
+  </data>
+  <data name="Workspace.ProductionRoleCut" xml:space="preserve">
+    <value>Corte</value>
+  </data>
+  <data name="Workspace.ProductionRoleMark" xml:space="preserve">
+    <value>Marcação</value>
+  </data>
+  <data name="Workspace.ProductionRoleAuxiliary" xml:space="preserve">
+    <value>Auxiliar</value>
+  </data>
+  <data name="Workspace.ProductionRoleExclude" xml:space="preserve">
+    <value>Excluído</value>
+  </data>
+  <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
+    <value>Foram sugeridas funções para {0} trajetórias de corte, {1} de marcação e {2} abertas. Continuar com estas funções?</value>
+  </data>
 </root>

@@ -6054,6 +6054,8 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		object snapStatus = FindText(cadCanvas.ConfigurationSettings.SnapPointSettings.SnapPointEnable ? "On" : "Off");
 		AddCanvasMenuItem(menu, $"{FindText("ObjectSnap")} : {snapStatus}", method_230, ready);
 		AddCanvasMenuItem(menu, FindText("Properties"), method_88, cadCanvas.DataModel.SelectedCount > 0);
+		if (ready && cadCanvas.DataModel.SelectedCount > 0)
+			menu.Items.Add(CreateProductionRoleMenu());
 		if (cadBeforeCorrection != null)
 		{
 			AddCanvasMenuItem(menu, LocalizedText.Get("Workspace.ApplyCorrection"), async (_, _) => await FinishCadCorrection(true), ready);

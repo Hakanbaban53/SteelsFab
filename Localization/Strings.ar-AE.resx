@@ -7571,4 +7571,28 @@ English to Arabic translation
   <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
     <value>يتعذر استيراد عنصر DXF ‏{0} في السطر {1}. صدّر المحيطات المطلوبة كأشكال ثنائية الأبعاد مدعومة.</value>
   </data>
+  <data name="Workspace.ProductionRole" xml:space="preserve">
+    <value>دور التصنيع</value>
+  </data>
+  <data name="Workspace.ProductionRoleSelection" xml:space="preserve">
+    <value>العناصر المحددة</value>
+  </data>
+  <data name="Workspace.ProductionRoleLayers" xml:space="preserve">
+    <value>طبقات DXF للتحديد</value>
+  </data>
+  <data name="Workspace.ProductionRoleCut" xml:space="preserve">
+    <value>قطع</value>
+  </data>
+  <data name="Workspace.ProductionRoleMark" xml:space="preserve">
+    <value>وسم</value>
+  </data>
+  <data name="Workspace.ProductionRoleAuxiliary" xml:space="preserve">
+    <value>مساعد</value>
+  </data>
+  <data name="Workspace.ProductionRoleExclude" xml:space="preserve">
+    <value>مستبعد</value>
+  </data>
+  <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
+    <value>هناك أدوار مقترحة لـ {0} مسارات قطع و{1} مسارات وسم و{2} مسارات مفتوحة. هل تريد المتابعة بهذه الأدوار؟</value>
+  </data>
 </root>

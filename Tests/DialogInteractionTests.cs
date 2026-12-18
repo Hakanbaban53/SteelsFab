@@ -51,6 +51,58 @@ public sealed class DialogInteractionTests
 	static DialogInteractionTests() => ProtoBufInitializer.Init();
 
 	[Fact]
+	public async Task AppliesCadProductionRolesToTheSelectionOrItsDxfLayerAndUndoesEachChange()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(() =>
+		{
+			var canvas = new CadCanvas();
+			canvas.Initialize();
+			canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+			var model = canvas.DataModel;
+			var selected = LineOn("Contour", 0);
+			var sameLayer = LineOn("contour", 10);
+			var hidden = LineOn("Contour", 20);
+			hidden.AssignProductionRole(ProductionRole.Excluded);
+			var other = LineOn("Reference", 30);
+			model.AddObjects(model.ActiveLayer, [selected, sameLayer, hidden, other]);
+			model.UndoRedoBuffer.Clear();
+
+			Assert.True(CadProductionRoles.Assign(model, [selected], ProductionRole.Marking, byLayer: true));
+			Assert.Equal(CommonEnums.eOperationMode.Marking, selected.OperationMode.Mode);
+			Assert.Equal(CommonEnums.eOperationMode.Marking, sameLayer.OperationMode.Mode);
+			Assert.Equal(ProductionRole.Excluded, hidden.ProductionRole);
+			Assert.Equal(ProductionRole.Unspecified, other.ProductionRole);
+
+			Assert.True(CadProductionRoles.Assign(model, [sameLayer], ProductionRole.Auxiliary, byLayer: false));
+			Assert.False(sameLayer.IsProductionGeometry);
+			Assert.Equal(ProductionRole.Marking, selected.ProductionRole);
+			Assert.True(model.DoUndo(canvas));
+			Assert.Equal(ProductionRole.Marking, sameLayer.ProductionRole);
+			Assert.True(model.DoUndo(canvas));
+			Assert.Equal(ProductionRole.Unspecified, selected.ProductionRole);
+			Assert.Equal(CommonEnums.eOperationMode.Cutting, sameLayer.OperationMode.Mode);
+			Assert.False(model.CanUndo());
+			Assert.True(model.DoRedo(canvas));
+			Assert.Equal(ProductionRole.Marking, sameLayer.ProductionRole);
+			Assert.True(model.DoRedo(canvas));
+			Assert.Equal(ProductionRole.Auxiliary, sameLayer.ProductionRole);
+			Assert.True(CadProductionRoles.Assign(model, [selected], ProductionRole.Cut, byLayer: true));
+			Assert.Equal(ProductionRole.Cut, sameLayer.ProductionRole);
+			Assert.Equal(ProductionRole.Excluded, hidden.ProductionRole);
+			return true;
+		}, token);
+
+		static LineTool LineOn(string layer, double y)
+		{
+			var line = LineTool.GetLine(new LineParameter(new UnitPoint(0, y), new UnitPoint(100, y)));
+			line.DxfLayerName = layer;
+			return line;
+		}
+	}
+
+	[Fact]
 	public void KeepsInvisibleAndLayoutGeometryOutOfCamWithoutRemovingItFromTheDrawing()
 	{
 		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-visibility-");
@@ -287,7 +339,9 @@ public sealed class DialogInteractionTests
 				contour.Add(MakeLine(0.04, -0.03, -10, -10));
 			var mark = MakeLine(32, 32, 54, 32);
 			mark.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
-			model.AddObjects(layer, [.. contour, mark]);
+			var reference = MakeLine(200, 100, 200, 0);
+			reference.AssignProductionRole(ProductionRole.Auxiliary);
+			model.AddObjects(layer, [.. contour, mark, reference]);
 			foreach (var shape in model.ActiveDrawingObjects)
 				model.AddObjectToSelectedList(shape);
 			var original = model.ActiveDrawingObjects.ToArray();
@@ -318,10 +372,11 @@ public sealed class DialogInteractionTests
 			Assert.Equal(expectsProposal ? 1 : 0, proposals);
 			Assert.Empty(model.TemporaryLayer.Objects);
 			Assert.Contains(mark, model.ActiveDrawingObjects);
+			Assert.Contains(reference, model.ActiveDrawingObjects);
 			if (expectsProposal && approve)
 			{
-				Assert.Equal(collinearGap ? 6 : 5, model.ActiveDrawingObjects.Count);
-				Assert.Equal(600, model.ActiveDrawingObjects.Where(shape => shape != mark).Sum(Utils.CalculatePerimeter), 8);
+				Assert.Equal(collinearGap ? 7 : 6, model.ActiveDrawingObjects.Count);
+				Assert.Equal(600, model.ActiveDrawingObjects.Where(shape => shape != mark && shape != reference).Sum(Utils.CalculatePerimeter), 8);
 				if (duplicateEdge)
 				{
 					var directory = Directory.CreateTempSubdirectory("steelscam-repaired-contour-");
@@ -333,7 +388,7 @@ public sealed class DialogInteractionTests
 							model.Save(path);
 							var reopened = StaticCanvas.OpenFile(path, token);
 							Assert.NotNull(reopened);
-							Assert.Equal(5, reopened.Count);
+							Assert.Equal(6, reopened.Count);
 							Assert.Single(reopened, shape => shape.OperationMode.Mode == CommonEnums.eOperationMode.Marking);
 							var part = StaticCanvas.GetCamShapeFromFile(path);
 							Assert.NotNull(part.CAMShapeParam.ClosedShapeOuterLayer);

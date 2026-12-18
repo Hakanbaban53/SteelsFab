@@ -17,6 +17,42 @@ namespace SteelsCAM.Tests;
 
 public sealed class DxfExportTests
 {
+	[Fact]
+	public void ReadsExplicitProductionRolesWhenDxfColorsChange()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-roles-");
+		try
+		{
+			var chosen = new[] { ProductionRole.Cut, ProductionRole.Marking, ProductionRole.Auxiliary, ProductionRole.Excluded };
+			var shapes = chosen.Select((role, row) =>
+			{
+				var shape = LineTool.GetLine(new LineParameter(new UnitPoint(0, row), new UnitPoint(50, row)));
+				shape.ProductionRole = role;
+				if (role == ProductionRole.Marking)
+					shape.SetOperationMode(CommonEnums.eOperationMode.Marking);
+				return (IDrawObject)shape;
+			}).ToList();
+			var path = Path.Combine(directory.FullName, "roles.dxf");
+			Assert.True(new DXFImportExportExtended().Save(shapes, path));
+
+			var changed = Path.Combine(directory.FullName, "recolored.dxf");
+			var document = DxfDocument.Load(path);
+			foreach (var entity in document.Entities.All)
+				entity.Color = AciColor.FromCadIndex(93);
+			Assert.True(document.Save(changed));
+
+			var reopened = StaticCanvas.OpenFile(changed, TestContext.Current.CancellationToken)
+				.OfType<LineTool>().OrderBy(line => line.LineParam.StartPoint.YWhole).ToArray();
+			Assert.Equal(chosen, reopened.Select(line => line.ProductionRole));
+			Assert.Equal(CommonEnums.eOperationMode.Marking, reopened[1].OperationMode.Mode);
+			Assert.Equal(2, reopened.Count(line => line.IsProductionGeometry));
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+	}
+
 	[Theory]
 	[InlineData("HATCH", false, true)]
 	[InlineData("BODY", false, true)]

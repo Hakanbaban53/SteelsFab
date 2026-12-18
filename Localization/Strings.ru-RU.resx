@@ -7861,4 +7861,28 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
     <value>Не удалось импортировать объект DXF {0} в строке {1}. Экспортируйте нужные контуры как поддерживаемую двумерную геометрию.</value>
   </data>
+  <data name="Workspace.ProductionRole" xml:space="preserve">
+    <value>Назначение в обработке</value>
+  </data>
+  <data name="Workspace.ProductionRoleSelection" xml:space="preserve">
+    <value>Выбранные объекты</value>
+  </data>
+  <data name="Workspace.ProductionRoleLayers" xml:space="preserve">
+    <value>Слои DXF выбранных объектов</value>
+  </data>
+  <data name="Workspace.ProductionRoleCut" xml:space="preserve">
+    <value>Резка</value>
+  </data>
+  <data name="Workspace.ProductionRoleMark" xml:space="preserve">
+    <value>Маркировка</value>
+  </data>
+  <data name="Workspace.ProductionRoleAuxiliary" xml:space="preserve">
+    <value>Вспомогательная геометрия</value>
+  </data>
+  <data name="Workspace.ProductionRoleExclude" xml:space="preserve">
+    <value>Исключено</value>
+  </data>
+  <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
+    <value>Предложено назначение для {0} траекторий резки, {1} траекторий маркировки и {2} открытых траекторий. Продолжить с этими назначениями?</value>
+  </data>
 </root>

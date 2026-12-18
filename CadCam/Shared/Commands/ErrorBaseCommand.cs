@@ -707,7 +707,7 @@ public class ErrorBaseCommand : BaseCommand
 
 	private bool method_2(IDrawObject idrawObject_0)
 	{
-		if (idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
+		if (!idrawObject_0.IsProductionGeometry || idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
 		{
 			return false;
 		}

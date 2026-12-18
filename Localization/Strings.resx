@@ -9011,4 +9011,28 @@ Excluded items {4} · Items with converted splines {5}</value>
   <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
     <value>The DXF entity {0} at line {1} cannot be imported. Export the intended contours as supported 2D geometry.</value>
   </data>
+  <data name="Workspace.ProductionRole" xml:space="preserve">
+    <value>Production role</value>
+  </data>
+  <data name="Workspace.ProductionRoleSelection" xml:space="preserve">
+    <value>Selected objects</value>
+  </data>
+  <data name="Workspace.ProductionRoleLayers" xml:space="preserve">
+    <value>DXF layers of selection</value>
+  </data>
+  <data name="Workspace.ProductionRoleCut" xml:space="preserve">
+    <value>Cut</value>
+  </data>
+  <data name="Workspace.ProductionRoleMark" xml:space="preserve">
+    <value>Marking</value>
+  </data>
+  <data name="Workspace.ProductionRoleAuxiliary" xml:space="preserve">
+    <value>Auxiliary</value>
+  </data>
+  <data name="Workspace.ProductionRoleExclude" xml:space="preserve">
+    <value>Excluded</value>
+  </data>
+  <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
+    <value>{0} cut paths, {1} marking paths and {2} open paths have suggested roles. Continue with these roles?</value>
+  </data>
 </root>

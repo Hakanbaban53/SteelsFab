@@ -7860,4 +7860,28 @@ Zastosować naprawę pokazaną na rysunku?</value>
   <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
     <value>Nie można zaimportować elementu DXF {0} z wiersza {1}. Wyeksportuj żądane kontury jako obsługiwaną geometrię 2D.</value>
   </data>
+  <data name="Workspace.ProductionRole" xml:space="preserve">
+    <value>Rola w obróbce</value>
+  </data>
+  <data name="Workspace.ProductionRoleSelection" xml:space="preserve">
+    <value>Wybrane obiekty</value>
+  </data>
+  <data name="Workspace.ProductionRoleLayers" xml:space="preserve">
+    <value>Warstwy DXF zaznaczenia</value>
+  </data>
+  <data name="Workspace.ProductionRoleCut" xml:space="preserve">
+    <value>Cięcie</value>
+  </data>
+  <data name="Workspace.ProductionRoleMark" xml:space="preserve">
+    <value>Znakowanie</value>
+  </data>
+  <data name="Workspace.ProductionRoleAuxiliary" xml:space="preserve">
+    <value>Pomocniczy</value>
+  </data>
+  <data name="Workspace.ProductionRoleExclude" xml:space="preserve">
+    <value>Wykluczony</value>
+  </data>
+  <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
+    <value>Zasugerowano role dla {0} ścieżek cięcia, {1} ścieżek znakowania i {2} otwartych ścieżek. Kontynuować z tymi rolami?</value>
+  </data>
 </root>

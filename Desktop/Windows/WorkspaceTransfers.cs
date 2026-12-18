@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Canvases;
@@ -166,6 +168,46 @@ public partial class MainWorkspace
 
 	private bool transferringParts;
 
+	private MenuItem CreateProductionRoleMenu()
+	{
+		var selected = cadCanvas.DataModel.SelectedObjects.ToList();
+		var menu = new MenuItem { Header = LocalizedText.Get("Workspace.ProductionRole") };
+		menu.Items.Add(CreateScope("Workspace.ProductionRoleSelection", byLayer: false));
+		if (selected.Any(shape => !string.IsNullOrEmpty(shape.DxfLayerName)))
+			menu.Items.Add(CreateScope("Workspace.ProductionRoleLayers", byLayer: true));
+		return menu;
+
+		MenuItem CreateScope(string title, bool byLayer)
+		{
+			var scope = new MenuItem { Header = LocalizedText.Get(title) };
+			foreach (var (role, key) in new[]
+			{
+				(ProductionRole.Cut, "Workspace.ProductionRoleCut"),
+				(ProductionRole.Marking, "Workspace.ProductionRoleMark"),
+				(ProductionRole.Auxiliary, "Workspace.ProductionRoleAuxiliary"),
+				(ProductionRole.Excluded, "Workspace.ProductionRoleExclude")
+			})
+			{
+				var targets = CadProductionRoles.Targets(cadCanvas.DataModel, selected, role, byLayer);
+				var choice = new MenuItem
+				{
+					Header = LocalizedText.Get(key),
+					IsEnabled = targets.Count > 0,
+					ToggleType = MenuItemToggleType.Radio,
+					GroupName = title,
+					IsChecked = targets.Count > 0 && targets.All(shape => shape.EffectiveProductionRole == role)
+				};
+				choice.Click += (_, _) => Dispatcher.UIThread.Post(() =>
+				{
+					if (CadProductionRoles.Assign(cadCanvas.DataModel, selected, role, byLayer))
+						cadCanvas.DoInvalidate();
+				});
+				scope.Items.Add(choice);
+			}
+			return scope;
+		}
+	}
+
 	private async void SendDrawingToCam_Click(object sender, RoutedEventArgs e)
 	{
 		if (IsPipeWorkspaceSelected || CurrentAppMode != CommonEnums.eApplicationMode.CAD || transferringParts ||
@@ -176,6 +218,19 @@ public partial class MainWorkspace
 			? cadCanvas.DataModel.SelectedObjects : cadCanvas.DataModel.ActiveDrawingObjects).ToList();
 		var geometry = source.Where(shape => shape is not GuideTool && shape.ObjectType is not
 			(CommonEnums.eShape.Dimension or CommonEnums.eShape.Image or CommonEnums.eShape.ErrorTool)).ToList();
+		var suggested = geometry.ExpandInsertsForTransfer().Where(shape => !string.IsNullOrEmpty(shape.DxfLayerName) &&
+			shape.EffectiveProductionRole == ProductionRole.Unspecified &&
+			shape.ObjectType is not (CommonEnums.eShape.Text or CommonEnums.eShape.MText or CommonEnums.eShape.Dimension)).ToList();
+		if (suggested.Count > 0)
+		{
+			string message = string.Format(LocalizedText.Get("Workspace.ConfirmSuggestedProductionRoles"),
+				suggested.Count(shape => shape.OperationMode.Mode == CommonEnums.eOperationMode.Cutting),
+				suggested.Count(shape => shape.OperationMode.Mode == CommonEnums.eOperationMode.Marking),
+				suggested.Count(shape => shape.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape));
+			if (DialogHelper.ShowMessage(OwnerWindow, message, LocalizedText.Get("Workspace.ProductionRole"),
+				CommonEnums.MessageBoxButtons.YesNo, MessageBoxIconKind.Question) != CommonEnums.MessageBoxResult.Yes)
+				return;
+		}
 		string name = Path.GetFileNameWithoutExtension(cadCanvas.FileName);
 		if (string.IsNullOrWhiteSpace(name))
 			name = FindText("Part");

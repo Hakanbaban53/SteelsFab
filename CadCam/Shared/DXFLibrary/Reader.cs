@@ -21,6 +21,7 @@ public partial class Reader
 	private readonly Dictionary<int, EntityDisplayAttributes> entityAttributes = new();
 	private EntityDisplayAttributes currentEntityAttributes;
 	private int entityAttributeOffset;
+	private bool readingProductionRole;
 
 	public Document D = new Document();
 
@@ -173,6 +174,7 @@ public partial class Reader
 		case "0":
 			currentEntityAttributes = new EntityDisplayAttributes();
 			entityAttributes.Add(list_0.Count, currentEntityAttributes);
+			readingProductionRole = false;
 			break;
 		case "8" when currentEntityAttributes != null:
 			currentEntityAttributes.Layer = value.ToString();
@@ -186,6 +188,17 @@ public partial class Reader
 			break;
 		case "67" when currentEntityAttributes != null:
 			currentEntityAttributes.PaperSpace = IsNonzero(value);
+			break;
+		case "1001":
+			readingProductionRole = value.SequenceEqual(EntityDisplayAttributes.ProductionRoleApplication);
+			break;
+		case "1070" when currentEntityAttributes != null && readingProductionRole:
+			if (short.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out short role)
+				&& Enum.IsDefined((ProductionRole)role))
+				currentEntityAttributes.ProductionRole = (ProductionRole)role;
+			else
+				currentEntityAttributes.ProductionRole = ProductionRole.Excluded;
+			readingProductionRole = false;
 			break;
 		}
 

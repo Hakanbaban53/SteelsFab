@@ -7559,4 +7559,28 @@ Longitud del contorno: {4:G6} → {5:G6} {3}.
   <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
     <value>No se puede importar la entidad DXF {0} de la línea {1}. Exporte los contornos deseados como geometría 2D compatible.</value>
   </data>
+  <data name="Workspace.ProductionRole" xml:space="preserve">
+    <value>Función de fabricación</value>
+  </data>
+  <data name="Workspace.ProductionRoleSelection" xml:space="preserve">
+    <value>Objetos seleccionados</value>
+  </data>
+  <data name="Workspace.ProductionRoleLayers" xml:space="preserve">
+    <value>Capas DXF de la selección</value>
+  </data>
+  <data name="Workspace.ProductionRoleCut" xml:space="preserve">
+    <value>Corte</value>
+  </data>
+  <data name="Workspace.ProductionRoleMark" xml:space="preserve">
+    <value>Marcado</value>
+  </data>
+  <data name="Workspace.ProductionRoleAuxiliary" xml:space="preserve">
+    <value>Auxiliar</value>
+  </data>
+  <data name="Workspace.ProductionRoleExclude" xml:space="preserve">
+    <value>Excluido</value>
+  </data>
+  <data name="Workspace.ConfirmSuggestedProductionRoles" xml:space="preserve">
+    <value>Hay funciones sugeridas para {0} trayectorias de corte, {1} de marcado y {2} abiertas. ¿Continuar con estas funciones?</value>
+  </data>
 </root>
