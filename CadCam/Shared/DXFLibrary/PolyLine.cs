@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using SteelsCAM.CadCam;
@@ -343,99 +344,63 @@ public class PolyLine : Entity
 		throw new Exception(reader_0.CurrentLineString + " is not implemented in Polyline shape...");
 	}
 
-	public static PolyLine DxfPolyLineRead(Reader reader_0)
+	internal const int ClosedFlag = 1;
+	internal const int WcsFlag = 8;
+	internal const int ContinuousLinetypeFlag = 128;
+
+	public static PolyLine DxfPolyLineRead(Reader reader)
 	{
-		PolyLine polyLine = new PolyLine(0);
-		short num = 0;
-		double extrusionX = 0.0;
-		double extrusionY = 0.0;
-		double extrusionZ = 1.0;
-		while (true)
+		const string entity = "POLYLINE";
+		int line = reader.FileLineNumber;
+		var polyline = new PolyLine(0) { ExtrusionZ = 1, Vertices = [] };
+		while (!reader.IsStartElement())
 		{
-			if (!Expressions.NumericRegex.IsMatch(reader_0.CurrentLineString) || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader_0.CurrentLineString)))
+			reader.ThrowExceptionIfEOFBeforeExpected();
+			string value = reader.NextLineString;
+			switch (reader.CurrentLineString)
 			{
-				if (reader_0.IsExtendedData())
-				{
-					reader_0.IncreaseCurrentLineNumberBy2();
-					continue;
-				}
-				if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDSEC))
-				{
-					break;
-				}
-				reader_0.IncreaseCurrentLineNumberBy1();
-				continue;
-			}
-			switch ((CommonEnums.eDXFCodes)Enum.Parse(typeof(CommonEnums.eDXFCodes), reader_0.CurrentLineString.ToString()))
-			{
-			case CommonEnums.eDXFCodes.LAYER_8:
-			case CommonEnums.eDXFCodes.HANDLE_5:
-				reader_0.IncreaseCurrentLineNumberBy2();
-				goto IL_0251;
-			case CommonEnums.eDXFCodes.START_ELEMENT_0:
-				if (reader_0.IsSectionByNextLine(CommonEnums.eDXFSections.VERTEX))
-				{
-					reader_0.IncreaseCurrentLineNumberBy2();
-					polyLine.InsertVertex(Vertex.DxfVertexRead(reader_0));
-					goto IL_0251;
-				}
-				if (num != 0)
-				{
-					polyLine.Color = num;
-				}
-				polyLine.ExtrusionX = extrusionX;
-				polyLine.ExtrusionY = extrusionY;
-				polyLine.ExtrusionZ = extrusionZ;
-				return polyLine;
-			case CommonEnums.eDXFCodes.COLOR_62:
-				num = reader_0.GetColor();
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_0251;
-			case CommonEnums.eDXFCodes.RADIUS_40:
-				reader_0.IncreaseCurrentLineNumberBy2();
-				reader_0.IncreaseCurrentLineNumberBy2();
-				goto IL_0251;
-			case CommonEnums.eDXFCodes.POLYLINE_FLAG_70:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				polyLine.PolyLineFlag = Convert.ToInt16(reader_0.CurrentLineString);
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_0251;
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_Y_220:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				extrusionY = reader_0.CurrentLineString.ConvertToDoubleSafe();
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_0251;
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_X_210:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				extrusionX = reader_0.CurrentLineString.ConvertToDoubleSafe();
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_0251;
-			default:
-				reader_0.IncreaseCurrentLineNumberBy2();
-				goto IL_0251;
-			case CommonEnums.eDXFCodes.X_10:
-			case CommonEnums.eDXFCodes.Y_20:
-			case CommonEnums.eDXFCodes.Z_30:
-			case CommonEnums.eDXFCodes.OBJECT_VISIBILITY_60:
-			case CommonEnums.eDXFCodes.OPTIONAL_66:
-			case CommonEnums.eDXFCodes.ABSENT_OR_ZERO_67:
-			case CommonEnums.eDXFCodes.HOOK_LINE:
-			case CommonEnums.eDXFCodes.SUBCLASS_MARKER_100:
-			case CommonEnums.eDXFCodes.OPTIONAL_370:
-				reader_0.IncreaseCurrentLineNumberBy2();
-				goto IL_0251;
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_Z_230:
-				{
-					reader_0.IncreaseCurrentLineNumberBy1();
-					extrusionZ = reader_0.CurrentLineString.ConvertToDoubleSafe();
-					reader_0.IncreaseCurrentLineNumberBy1();
-					goto IL_0251;
-				}
-				IL_0251:
-				reader_0.ThrowExceptionIfEOFBeforeExpected();
+			case "30":
+			case "39":
+			case "210":
+			case "220":
+				reader.RequireZeroDepth(entity, value);
 				break;
+			case "40":
+			case "41":
+				reader.RequireZeroPolylineWidth(entity, value);
+				break;
+			case "62": polyline.Color = short.Parse(value, CultureInfo.InvariantCulture); break;
+			case "70":
+				if (!short.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out short flags) ||
+					(flags & ~(ClosedFlag | WcsFlag | ContinuousLinetypeFlag)) != 0)
+					throw Reader.InvalidPolyline(entity, line);
+				polyline.PolyLineFlag = flags;
+				break;
+			case "230": polyline.ExtrusionZ = reader.ReadFiniteCoordinate(entity, value); break;
+			case "999": polyline.Comment = value.Trim(); break;
 			}
+			reader.IncreaseCurrentLineNumberBy2();
 		}
-		throw new Exception(reader_0.CurrentLineString + " is not implemented in Polyline shape...");
+
+		if (polyline.ExtrusionZ == 0)
+			throw Reader.InvalidPolyline(entity, line);
+		bool wcs = (polyline.PolyLineFlag & WcsFlag) != 0;
+		if (wcs)
+			polyline.ExtrusionZ = 1;
+		while (reader.IsSectionByNextLine(CommonEnums.eDXFSections.VERTEX))
+		{
+			reader.IncreaseCurrentLineNumberBy2();
+			polyline.Vertices.Add(Vertex.DxfVertexRead(reader, wcs));
+		}
+		if (polyline.Vertices.Count < 2 || !reader.IsSectionByNextLine(CommonEnums.eDXFSections.SEQEND))
+			throw Reader.InvalidPolyline(entity, line);
+
+		reader.IncreaseCurrentLineNumberBy2();
+		while (!reader.IsStartElement())
+		{
+			reader.ThrowExceptionIfEOFBeforeExpected();
+			reader.IncreaseCurrentLineNumberBy2();
+		}
+		return polyline;
 	}
 }

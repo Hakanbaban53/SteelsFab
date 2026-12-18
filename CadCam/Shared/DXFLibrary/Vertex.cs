@@ -1,4 +1,4 @@
-using System;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam;
 
@@ -155,50 +155,39 @@ public class Vertex : Entity
 		return new Vertex(double_, double_2, string_, double_3);
 	}
 
-	public static Vertex DxfVertexRead(Reader reader_0)
+	public static Vertex DxfVertexRead(Reader reader) => DxfVertexRead(reader, wcsPolyline: false);
+
+	internal static Vertex DxfVertexRead(Reader reader, bool wcsPolyline)
 	{
-		double double_ = 0.0;
-		double double_2 = 0.0;
-		double double_3 = 0.0;
-		while (true)
+		const string entity = "POLYLINE";
+		int line = reader.FileLineNumber;
+		double? x = null, y = null;
+		double bulge = 0;
+		while (!reader.IsStartElement())
 		{
-			CommonEnums.eDXFCodes result;
-			if (Enum.TryParse<CommonEnums.eDXFCodes>(reader_0.CurrentLineString, out result))
+			reader.ThrowExceptionIfEOFBeforeExpected();
+			string value = reader.NextLineString;
+			switch (reader.CurrentLineString)
 			{
-				switch (result)
-				{
-				case CommonEnums.eDXFCodes.Y_20:
-					reader_0.IncreaseCurrentLineNumberBy1();
-					double_2 = Reader.ReadSingle(reader_0.CurrentLineString);
-					break;
-				case CommonEnums.eDXFCodes.X_10:
-					reader_0.IncreaseCurrentLineNumberBy1();
-					double_ = Reader.ReadSingle(reader_0.CurrentLineString);
-					break;
-				case CommonEnums.eDXFCodes.END_PARAM:
-					reader_0.IncreaseCurrentLineNumberBy1();
-					double_3 = Reader.ReadSingle(reader_0.CurrentLineString);
-					break;
-				case CommonEnums.eDXFCodes.HANDLE_5:
-				case CommonEnums.eDXFCodes.LAYER_8:
-				case CommonEnums.eDXFCodes.Z_30:
-				case CommonEnums.eDXFCodes.POLYLINE_FLAG_70:
-				case CommonEnums.eDXFCodes.TEXT_FLAG_71:
-				case CommonEnums.eDXFCodes.HZ_TEXT_JUST_72:
-				case CommonEnums.eDXFCodes.VT_TEXT_JUST_73:
-				case CommonEnums.eDXFCodes.NUMBER_OF_FIT_POINTS_74:
-				case CommonEnums.eDXFCodes.SUBCLASS_MARKER_100:
-					reader_0.IncreaseCurrentLineNumberBy1();
-					break;
-				case CommonEnums.eDXFCodes.START_ELEMENT_0:
-					return new Vertex(double_, double_2, double_3);
-				default:
-					reader_0.IncreaseCurrentLineNumberBy1();
-					break;
-				}
+			case "10": x = reader.ReadFiniteCoordinate(entity, value); break;
+			case "20": y = reader.ReadFiniteCoordinate(entity, value); break;
+			case "30": reader.RequireZeroDepth(entity, value); break;
+			case "40":
+			case "41":
+				reader.RequireZeroPolylineWidth(entity, value);
+				break;
+			case "42": bulge = reader.ReadFiniteCoordinate(entity, value); break;
+			case "70":
+				const int wcsVertexFlag = 32;
+				if (!short.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out short flags) ||
+					(flags & ~(wcsPolyline ? wcsVertexFlag : 0)) != 0)
+					throw Reader.InvalidPolyline(entity, line);
+				break;
 			}
-			reader_0.ThrowExceptionIfEOFBeforeExpected();
-			reader_0.IncreaseCurrentLineNumberBy1();
+			reader.IncreaseCurrentLineNumberBy2();
 		}
+		if (!x.HasValue || !y.HasValue || (wcsPolyline && bulge != 0))
+			throw Reader.InvalidPolyline(entity, line);
+		return new Vertex(x.Value, y.Value, bulge);
 	}
 }

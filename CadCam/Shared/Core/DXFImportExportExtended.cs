@@ -501,117 +501,11 @@ public class DXFImportExportExtended : Interface0
 		return ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(p, circle.Radius), circle.Color);
 	}
 
-	public static List<IDrawObject> DrawPolyLineDxf(Entity entity_0)
+	public static List<IDrawObject> DrawPolyLineDxf(Entity entity)
 	{
-		List<UnitPoint> list = new List<UnitPoint>();
-		List<IDrawObject> list2 = new List<IDrawObject>();
-		short num = 0;
-		PolyLine polyLine = entity_0 as PolyLine;
-		short color = polyLine.Color;
-		int num2 = 0;
-		IDrawObject drawObject;
-		while (true)
-		{
-			if (num2 < polyLine.Vertices.Count)
-			{
-				Vertex vertex = polyLine.Vertices[num2];
-				if (num == polyLine.Vertices.Count - 1)
-				{
-					if (polyLine.PolyLineFlag != 1)
-					{
-						break;
-					}
-					num = -1;
-				}
-				UnitPoint unitPoint = new UnitPoint(vertex.X, vertex.Y);
-				Vertex vertex2 = polyLine.Vertices[num + 1];
-				UnitPoint unitPoint2 = new UnitPoint(vertex2.X, vertex2.Y);
-				double bulge = vertex.Bulge;
-				if (bulge.CompareTo(double.NaN) == 1)
-				{
-					if (bulge != 0.0)
-					{
-						drawObject = smethod_4(list, color);
-						list.Clear();
-						if (drawObject != null)
-						{
-							list2.Add(drawObject);
-						}
-						double double_ = 4.0 * Math.Atan(bulge);
-						double num3 = Math.Sqrt(Math.Pow(Math.Abs(unitPoint.X - unitPoint2.X), 2.0) + Math.Pow(Math.Abs(unitPoint.Y - unitPoint2.Y), 2.0));
-						double num4 = num3 / 2.0 * bulge;
-						double value = (Math.Pow(num3 / 2.0, 2.0) + Math.Pow(num4, 2.0)) / (2.0 * num4);
-						value = Math.Abs(value);
-						UnitPoint unitPoint3 = smethod_5(unitPoint, unitPoint2, bulge, value, double_);
-						double sAngle;
-						double eAngle;
-						if (bulge > 0.0)
-						{
-							sAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint3, unitPoint, 0.0));
-							eAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint3, unitPoint2, 0.0));
-						}
-						else
-						{
-							sAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint3, unitPoint2, 0.0));
-							eAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint3, unitPoint, 0.0));
-						}
-						IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(unitPoint3, value, sAngle, eAngle), color);
-						list2.Add(item);
-					}
-					else
-					{
-						list.Add(unitPoint);
-						list.Add(unitPoint2);
-					}
-				}
-				else
-				{
-					list.Add(unitPoint);
-					list.Add(unitPoint2);
-				}
-				num++;
-				num2++;
-				continue;
-			}
-			for (int i = 0; i < list.Count; i++)
-			{
-				list[i] = OCSToWCSUtil.ConvertOCSToWCS(list[i], polyLine.ExtrusionX, polyLine.ExtrusionY, polyLine.ExtrusionZ);
-			}
-			drawObject = smethod_4(list, color);
-			list.Clear();
-			if (drawObject != null)
-			{
-				list2.Add(drawObject);
-			}
-			return list2;
-		}
-		drawObject = smethod_4(list, color);
-		list.Clear();
-		if (drawObject != null)
-		{
-			list2.Add(drawObject);
-		}
-		return list2;
-	}
-
-	private static IDrawObject smethod_4(List<UnitPoint> list_0, short short_0)
-	{
-		if (list_0.Count < 2)
-		{
-			return null;
-		}
-		List<UnitPoint> list = new List<UnitPoint>();
-		list.Add(list_0[0]);
-		List<UnitPoint> list2 = list;
-		for (int i = 1; i < list_0.Count; i++)
-		{
-			if (!list_0[i - 1].IsEqual(list_0[i]))
-			{
-				list2.Add(list_0[i]);
-			}
-		}
-		PolyLineParameter shapeParam = new PolyLineParameter(list2.ToArray());
-		return ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, shapeParam, short_0);
+		var polyline = (PolyLine)entity;
+		return smethod_2(ReadPolylineSegments(polyline.Vertices, polyline.PolyLineFlag, polyline.ExtrusionZ,
+			polyline.Color, "POLYLINE", polyline.SourceLine));
 	}
 
 	public static IDrawObject DrawLWPolyLineDxf(Entity entity_0)
@@ -709,14 +603,6 @@ public class DXFImportExportExtended : Interface0
 			segments.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, arc, color));
 		}
 		return segments;
-	}
-
-	private static UnitPoint smethod_5(UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0, double double_1, double double_2)
-	{
-		double num = (1.0 / double_0 - double_0) / 2.0;
-		double double_3 = (0.0 - (unitPoint_1.Y - unitPoint_0.Y) * num + unitPoint_0.X + unitPoint_1.X) / 2.0;
-		double double_4 = ((unitPoint_1.X - unitPoint_0.X) * num + unitPoint_0.Y + unitPoint_1.Y) / 2.0;
-		return new UnitPoint(double_3, double_4);
 	}
 
 	public static IDrawObject DrawEllipseDxf(Entity entity_0)

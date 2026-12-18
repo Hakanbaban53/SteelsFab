@@ -240,8 +240,6 @@ public sealed class CadDrawing
 
 		static Polyline2D ReadPolyline(IEnumerable<DXFLibrary.Vertex> vertices, int flags, double nx, double ny, double nz)
 		{
-			if ((flags & 0x78) != 0)
-				throw new InvalidDataException("The legacy DXF polyline is not planar.");
 			var polyline = new Polyline2D(vertices.Select(v => new Polyline2DVertex(v.X, v.Y,
 				double.IsNaN(v.Bulge) ? 0 : v.Bulge)), (flags & 1) != 0);
 			if (nx != 0 || ny != 0 || nz != 0)

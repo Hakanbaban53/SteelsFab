@@ -19,6 +19,142 @@ namespace SteelsCAM.Tests;
 public sealed class DxfExportTests
 {
 	[Theory]
+	[InlineData(0, false)]
+	[InlineData(1, false)]
+	[InlineData(-1, true)]
+	public void ReadsLegacyPolylineClosureAndPlanarReflectionThroughCam(int bulge, bool repeatedLastVertex)
+	{
+		const double left = 1000000.1234567;
+		const double right = left + 20;
+		var temporary = Directory.CreateTempSubdirectory("steelscam-legacy-polyline-");
+		try
+		{
+			var source = Path.Combine(temporary.FullName, "legacy.dxf");
+			var saved = Path.Combine(temporary.FullName, "saved.dxf");
+			File.WriteAllText(source,
+				"0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n" +
+				"0\nPOLYLINE\n8\n0\n66\n1\n70\n129\n230\n-1\n" +
+				Vertex(left, 0, bulge) + Vertex(right, 0) + Vertex(right, 20) + Vertex(left, 20) +
+				(repeatedLastVertex ? Vertex(left, 0) : "") + "0\nSEQEND\n0\nENDSEC\n0\nEOF\n");
+			var token = TestContext.Current.CancellationToken;
+			using (var input = File.OpenRead(source))
+			{
+				var independent = Assert.IsType<Polyline2D>(Assert.Single(CadDrawing.Read(input, token).Entities));
+				Assert.True(independent.IsClosed);
+				Assert.Equal(left, independent.Vertexes[0].Position.X, 8);
+				Assert.Equal(bulge, independent.Vertexes[0].Bulge);
+			}
+			var drawing = StaticCanvas.OpenFile(source, token);
+			AssertPart(drawing);
+			Assert.True(new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM).Save(drawing, saved));
+			AssertPart(StaticCanvas.OpenFile(saved, token));
+		}
+		finally
+		{
+			temporary.Delete(recursive: true);
+		}
+
+		static string Vertex(double x, double y, int bulge = 0) =>
+			FormattableString.Invariant($"0\nVERTEX\n8\n0\n20\n{y:R}\n10\n{x:R}\n42\n{bulge}\n");
+
+		void AssertPart(List<IDrawObject> drawing)
+		{
+			var segments = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing);
+			Assert.Equal(4, segments.Count);
+			var validation = PartTransferGeometry.Check(segments);
+			Assert.NotNull(validation);
+			var part = new CAMShapeTool(segments.CloneWithSameId());
+			Assert.True(validation.Matches([part], 0.1));
+			Assert.Equal(-right, segments.Min(edge => edge.Minimum().XWhole), 8);
+			Assert.Equal(-left, segments.Max(edge => edge.Maximum().XWhole), 8);
+			Assert.Equal(60 + (bulge == 0 ? 20 : 10 * Math.PI), segments.Sum(Utils.CalculatePerimeter), 8);
+		}
+	}
+
+	[Theory]
+	[InlineData("30\n-2\n", "")]
+	[InlineData("40\n2\n", "")]
+	[InlineData("70\n16\n", "")]
+	[InlineData("70\n2\n", "")]
+	[InlineData("70\n8\n", "42\n1\n")]
+	[InlineData("210\n0.1\n", "")]
+	[InlineData("", "30\n-2\n")]
+	[InlineData("", "41\n0.5\n")]
+	[InlineData("", "70\n64\n")]
+	public void RejectsLegacyPolylineGeometryOutsideTheSupportedPlanarCenterline(string header, string vertex)
+	{
+		string data = "0\nSECTION\n2\nENTITIES\n0\nPOLYLINE\n8\n0\n66\n1\n" + header +
+			"0\nVERTEX\n10\n0\n20\n0\n" + vertex + "0\nVERTEX\n10\n1\n20\n1\n" +
+			"0\nSEQEND\n0\nENDSEC\n0\nEOF\n";
+		using var input = new MemoryStream(Encoding.ASCII.GetBytes(data));
+		Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
+	}
+
+	[Fact]
+	public void OpensPlanarWcsPolylineWrittenByEarlierDesktopVersions()
+	{
+		const double x = 1234567.1234567;
+		var temporary = Directory.CreateTempSubdirectory("steelscam-wcs-polyline-");
+		try
+		{
+			var source = Path.Combine(temporary.FullName, "polyline-3d.dxf");
+			var document = new DxfDocument(DxfVersion.AutoCad2000);
+			document.AddEntity(new Polyline3D([new Vector3(x, 0, 0), new Vector3(x + 20, 0, 0),
+				new Vector3(x + 20, 20, 0), new Vector3(x, 20, 0), new Vector3(x, 0, 0)]));
+			Assert.True(document.Save(source));
+			var drawing = StaticCanvas.OpenFile(source, TestContext.Current.CancellationToken);
+			var segments = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing);
+			Assert.Equal(4, segments.Count);
+			Assert.Equal(x, segments.Min(edge => edge.Minimum().XWhole), 8);
+			Assert.Equal(80, segments.Sum(Utils.CalculatePerimeter), 8);
+			Assert.NotNull(PartTransferGeometry.Check(segments));
+		}
+		finally
+		{
+			temporary.Delete(recursive: true);
+		}
+	}
+
+	[Theory]
+	[InlineData(false)]
+	[InlineData(true)]
+	public void ExportsPlanarPolylineClosureAndPrecisionInLegacyAndModernDxf(bool closed)
+	{
+		const double x = 1234567.1234567;
+		var points = new List<UnitPoint> { new(x, 0), new(x + 20, 0), new(x + 20, 20), new(x, 20) };
+		if (closed)
+			points.Add(points[0]);
+		var shape = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(points.ToArray()));
+		var temporary = Directory.CreateTempSubdirectory("steelscam-polyline-format-");
+		try
+		{
+			var token = TestContext.Current.CancellationToken;
+			var exporter = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM);
+			var legacy = Path.Combine(temporary.FullName, "legacy.dxf");
+			var modern = Path.Combine(temporary.FullName, "modern.dxf");
+			Assert.True(exporter.Save([shape], legacy));
+			shape.ProductionRole = ProductionRole.Cut;
+			Assert.True(exporter.Save([shape], modern));
+			foreach (var file in new[] { legacy, modern })
+			{
+				using var input = File.OpenRead(file);
+				var polyline = Assert.IsType<Polyline2D>(Assert.Single(CadDrawing.Read(input, token).Entities));
+				Assert.Equal(closed, polyline.IsClosed);
+				Assert.Equal(4, polyline.Vertexes.Count);
+				Assert.Equal(x, polyline.Vertexes[0].Position.X, 8);
+				var drawing = StaticCanvas.OpenFile(file, token);
+				var segments = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing);
+				Assert.Equal(closed ? 4 : 3, segments.Count);
+				Assert.Equal(closed ? 80 : 60, segments.Sum(Utils.CalculatePerimeter), 8);
+			}
+		}
+		finally
+		{
+			temporary.Delete(recursive: true);
+		}
+	}
+
+	[Theory]
 	[InlineData(1, 1, false)]
 	[InlineData(-1, 1, false)]
 	[InlineData(-1, -1, true)]

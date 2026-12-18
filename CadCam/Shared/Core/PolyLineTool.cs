@@ -178,14 +178,12 @@ public partial class PolyLineTool : IDrawObject
 		polyLine.AddData(10, 0f);
 		polyLine.AddData(20, 0f);
 		polyLine.AddData(30, 0f);
-		polyLine.AddData(70, Convert.ToInt16(128));
+		var vertices = GetDxfVertices(out bool closed);
+		polyLine.AddData(70, (short)(PolyLine.ContinuousLinetypeFlag | (closed ? PolyLine.ClosedFlag : 0)));
 		polyLine.AddData(40, 0f);
 		polyLine.AddData(41, 0f);
-		foreach (UnitPoint polylinePoint in PolyLineParam.PolylinePoints)
-		{
-			Vertex vertex_ = new Vertex(polylinePoint.XWhole, polylinePoint.YWhole, "0");
-			polyLine.AddVertex(vertex_);
-		}
+		foreach (var point in vertices)
+			polyLine.AddVertex(point.XWhole, point.YWhole);
 		return polyLine;
 	}
 
@@ -374,13 +372,18 @@ public partial class PolyLineTool : IDrawObject
 
 	public override EntityObject GetNetDXFEntity()
 	{
-		Polyline3D polyline = new Polyline3D();
-		foreach (UnitPoint polylinePoint in PolyLineParam.PolylinePoints)
+		var vertices = GetDxfVertices(out bool closed);
+		return new Polyline2D(vertices.Select(DxfGeometry.ToVector), closed)
 		{
-			polyline.Vertexes.Add(new Vector3(polylinePoint.XWhole, polylinePoint.YWhole, 0.0));
-		}
-		polyline.Color = new AciColor(OperationMode.ToColorCode());
-		return polyline;
+			Color = new AciColor(OperationMode.ToColorCode())
+		};
+	}
+
+	private IEnumerable<UnitPoint> GetDxfVertices(out bool closed)
+	{
+		var points = PolyLineParam.PolylinePoints;
+		closed = points.Count > 2 && points[0].IsConnected(points[^1]);
+		return closed ? points.Take(points.Count - 1) : points;
 	}
 
 	protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
