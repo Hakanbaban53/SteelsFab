@@ -7544,4 +7544,12 @@ English to Arabic translation
   <data name="ContourCheck.Nesting" xml:space="preserve">
     <value>تعارض في تداخل المحيطات</value>
   </data>
+  <data name="ContourRepair.NoProposal" xml:space="preserve">
+    <value>حدد المحيط المتأثر. تعذّر التحقق من إصلاح مغلق ضمن السماحية. افحص نقاط النهاية أو التداخلات أو التقاطعات المميزة.</value>
+  </data>
+  <data name="ContourRepair.Preview" xml:space="preserve">
+    <value>العناصر المعدلة: {0}. العناصر المحذوفة: {1}. أقصى إزاحة لنقطة نهاية: {2:G6} {3}.
+طول المحيط: {4:G6} ← {5:G6} {3}.
+هل تريد تطبيق الإصلاح المعروض في الرسم؟</value>
+  </data>
 </root>

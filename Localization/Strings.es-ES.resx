@@ -7532,4 +7532,12 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="ContourCheck.Nesting" xml:space="preserve">
     <value>Conflicto de anidamiento de contornos</value>
   </data>
+  <data name="ContourRepair.NoProposal" xml:space="preserve">
+    <value>Seleccione el contorno afectado. No se pudo verificar una reparación cerrada dentro de la tolerancia. Revise los extremos, solapamientos o cruces señalados.</value>
+  </data>
+  <data name="ContourRepair.Preview" xml:space="preserve">
+    <value>Objetos modificados: {0}. Objetos eliminados: {1}. Desplazamiento máximo de un extremo: {2:G6} {3}.
+Longitud del contorno: {4:G6} → {5:G6} {3}.
+¿Aplicar la reparación que se muestra en el dibujo?</value>
+  </data>
 </root>

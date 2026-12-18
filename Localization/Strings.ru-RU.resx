@@ -7834,4 +7834,12 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="ContourCheck.Nesting" xml:space="preserve">
     <value>Конфликт вложенности контуров</value>
   </data>
+  <data name="ContourRepair.NoProposal" xml:space="preserve">
+    <value>Выберите нужный контур. Не удалось подтвердить замыкание контура в пределах допуска. Проверьте отмеченные концы, наложения или пересечения.</value>
+  </data>
+  <data name="ContourRepair.Preview" xml:space="preserve">
+    <value>Изменено объектов: {0}. Удалено объектов: {1}. Максимальное смещение конца: {2:G6} {3}.
+Длина контура: {4:G6} → {5:G6} {3}.
+Применить исправление, показанное на чертеже?</value>
+  </data>
 </root>

@@ -7781,4 +7781,12 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="ContourCheck.Nesting" xml:space="preserve">
     <value>Kontúrbeágyazási ütközés</value>
   </data>
+  <data name="ContourRepair.NoProposal" xml:space="preserve">
+    <value>Jelölje ki az érintett kontúrt. A tűrésen belüli zárt javítás nem igazolható. Ellenőrizze a megjelölt végpontokat, átfedéseket vagy metszéseket.</value>
+  </data>
+  <data name="ContourRepair.Preview" xml:space="preserve">
+    <value>Módosított objektumok: {0}. Eltávolított objektumok: {1}. Legnagyobb végpont-elmozdulás: {2:G6} {3}.
+Kontúrhossz: {4:G6} → {5:G6} {3}.
+Alkalmazza a rajzon látható javítást?</value>
+  </data>
 </root>

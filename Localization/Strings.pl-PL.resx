@@ -7833,4 +7833,12 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="ContourCheck.Nesting" xml:space="preserve">
     <value>Konflikt zagnieżdżenia konturów</value>
   </data>
+  <data name="ContourRepair.NoProposal" xml:space="preserve">
+    <value>Wybierz kontur wymagający naprawy. Nie udało się potwierdzić jego zamknięcia w granicach tolerancji. Sprawdź oznaczone końce, nałożenia lub przecięcia.</value>
+  </data>
+  <data name="ContourRepair.Preview" xml:space="preserve">
+    <value>Zmienione obiekty: {0}. Usunięte obiekty: {1}. Maksymalne przesunięcie końca: {2:G6} {3}.
+Długość konturu: {4:G6} → {5:G6} {3}.
+Zastosować naprawę pokazaną na rysunku?</value>
+  </data>
 </root>

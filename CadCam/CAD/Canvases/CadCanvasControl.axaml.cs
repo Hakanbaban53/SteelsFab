@@ -298,6 +298,8 @@ public partial class CadCanvasControl : DrawingCanvasControl
 				var rotation = Avalonia.Matrix.CreateRotation(angle, screenPivot);
 				preview.DrawPreview(target, view * rotation, opacity);
 			}
+			else if (command is FixErrorCommand)
+				preview.DrawPreview(target, view, opacity);
 		}
 		preview.DrawGuideObjects();
 	}

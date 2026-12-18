@@ -7783,4 +7783,12 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="ContourCheck.Nesting" xml:space="preserve">
     <value>Konflikt bei verschachtelten Konturen</value>
   </data>
+  <data name="ContourRepair.NoProposal" xml:space="preserve">
+    <value>Wählen Sie die betroffene Kontur. Eine geschlossene Reparatur innerhalb der Toleranz konnte nicht bestätigt werden. Prüfen Sie die markierten Endpunkte, Überlappungen oder Schnittpunkte.</value>
+  </data>
+  <data name="ContourRepair.Preview" xml:space="preserve">
+    <value>Geänderte Objekte: {0}. Entfernte Objekte: {1}. Größte Endpunktverschiebung: {2:G6} {3}.
+Konturlänge: {4:G6} → {5:G6} {3}.
+Die in der Zeichnung angezeigte Reparatur anwenden?</value>
+  </data>
 </root>

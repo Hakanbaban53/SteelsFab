@@ -7535,4 +7535,12 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="ContourCheck.Nesting" xml:space="preserve">
     <value>Conflito de aninhamento de contornos</value>
   </data>
+  <data name="ContourRepair.NoProposal" xml:space="preserve">
+    <value>Selecione o contorno afetado. Não foi possível confirmar uma reparação fechada dentro da tolerância. Verifique as extremidades, sobreposições ou interseções assinaladas.</value>
+  </data>
+  <data name="ContourRepair.Preview" xml:space="preserve">
+    <value>Objetos alterados: {0}. Objetos removidos: {1}. Deslocamento máximo de um ponto final: {2:G6} {3}.
+Comprimento do contorno: {4:G6} → {5:G6} {3}.
+Aplicar a reparação apresentada no desenho?</value>
+  </data>
 </root>

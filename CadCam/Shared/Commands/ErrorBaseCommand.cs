@@ -497,10 +497,10 @@ public class ErrorBaseCommand : BaseCommand
 	{
 	}
 
-	protected DetectErrorResult GetErrorTools(double double_2, List<IDrawObject> list_0)
+	protected DetectErrorResult GetErrorTools(double double_2, List<IDrawObject> list_0, double? connectionTolerance = null)
 	{
 		DetectErrorResult detectErrorResult = new DetectErrorResult();
-		double toleranceValue = _Tolerance;
+		double toleranceValue = connectionTolerance ?? _Tolerance;
 		double double_3 = toleranceValue;
 		double double_4 = toleranceValue;
 		double double_5 = double_2 * CommonConstants.MMScan;
@@ -569,21 +569,6 @@ public class ErrorBaseCommand : BaseCommand
 			}
 		}
 		return detectErrorResult;
-	}
-
-	protected void DeleteSelectedObjects()
-	{
-		List<IDrawObject> list = CurrentCanvas.DataModel.SelectedObjects.ToList();
-		List<IDrawObject> list2 = new List<IDrawObject>();
-		CurrentCanvas.DataModel.RemoveSelectedObjects();
-		foreach (IDrawObject item in list)
-		{
-			if (method_2(item))
-			{
-				list2.Add(item);
-			}
-		}
-		CurrentCanvas.DataModel.DeleteObjects(CurrentCanvas.DataModel.ActiveLayer, list2);
 	}
 
 	protected List<IDrawObject> GetValidDrawingObjectsToErrorCheck(IEnumerable<IDrawObject> ienumerable_0)
@@ -705,13 +690,6 @@ public class ErrorBaseCommand : BaseCommand
 		return list;
 	}
 
-	protected void AddErrorToolToCanvas(ContourErrorTool errorToolV7_0)
-	{
-		errorToolV7_0.IsSelected = false;
-		CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.BackgroundLayer, errorToolV7_0);
-		CurrentCanvas.DataModel.RemoveFromSelectedObjectList(errorToolV7_0);
-	}
-
 	protected void AddErrorToolsToCanvas(List<IDrawObject> list_0)
 	{
 		foreach (IDrawObject item in list_0)
@@ -720,11 +698,6 @@ public class ErrorBaseCommand : BaseCommand
 		}
 		CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.BackgroundLayer, list_0);
 		CurrentCanvas.DataModel.RemoveFromSelectedObjectList(list_0);
-	}
-
-	protected void DeleteErrorToolFromCanvas(ContourErrorTool errorToolV7_0)
-	{
-		CurrentCanvas.DataModel.DeleteObject(CurrentCanvas.DataModel.BackgroundLayer, errorToolV7_0);
 	}
 
 	protected void DeleteErrorToolsFromCanvas(List<ContourErrorTool> list_0)

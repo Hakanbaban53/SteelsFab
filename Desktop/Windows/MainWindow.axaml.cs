@@ -1473,6 +1473,14 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			FixErrorCommand fixErrorCommand = new FixErrorCommand(modifiedData.Tolerance, ibusyIndicator_0);
 			fixErrorCommand.ErrorDisplayTaskContext = nestingTaskContext_0;
 			fixErrorCommand.PresentResult = presentResult;
+			fixErrorCommand.ConfirmRepair = async text =>
+			{
+				string title = CommonFunction.GetUIMessage("FIX_ERROR");
+				var answer = OwnerWindow is { } ownerWindow
+					? await DialogHelper.ShowOwnedMessageAsync(ownerWindow, text, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+					: await ShowWorkspaceMessage(text, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+				return answer == MessageBoxResult.Yes;
+			};
 			FixErrorCommand icommand_ = fixErrorCommand;
 			method_1(icommand_);
 			CurrentCommand.Execute();

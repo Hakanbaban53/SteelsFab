@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -44,6 +45,8 @@ public sealed class DialogInteractionTestCollection;
 [Collection(nameof(DialogInteractionTests))]
 public sealed class DialogInteractionTests
 {
+	static DialogInteractionTests() => ProtoBufInitializer.Init();
+
 	[Theory]
 	[InlineData(true)]
 	[InlineData(false)]
@@ -99,6 +102,114 @@ public sealed class DialogInteractionTests
 			finally
 			{
 				directory.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+	}
+
+	[Theory]
+	[InlineData(0.09, true, true, false, false)]
+	[InlineData(0.10, true, true, false, false)]
+	[InlineData(0.11, true, false, false, false)]
+	[InlineData(0.09, false, true, false, false)]
+	[InlineData(0, true, true, true, false)]
+	[InlineData(0.09, true, true, false, true)]
+	[InlineData(0.09, true, false, false, false, true)]
+	public async Task ContourRepairOnlyEditsAfterConfirmationAndUndoesAsOneStep(
+		double gapMm, bool approve, bool expectsProposal, bool duplicateEdge, bool collinearGap, bool ambiguousGap = false)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(async () =>
+		{
+			var canvas = new CadCanvas();
+			canvas.Initialize();
+			var control = new CadCanvasControl { CurrentCanvas = canvas };
+			canvas.DirectXCanvas = control;
+			var model = canvas.DataModel;
+			var layer = model.ActiveLayer;
+			LineTool MakeLine(double x1, double y1, double x2, double y2) =>
+				LineTool.GetLine(new LineParameter(new UnitPoint(x1, y1), new UnitPoint(x2, y2)));
+
+			var bottom = MakeLine(collinearGap ? 40 + gapMm : gapMm, 0, 200, 0);
+			List<IDrawObject> contour = [bottom, MakeLine(200, 0, 200, 100), MakeLine(200, 100, 0, 100), MakeLine(0, 100, 0, 0)];
+			if (collinearGap)
+				contour.Add(MakeLine(0, 0, 40, 0));
+			if (duplicateEdge)
+				contour.Add(MakeLine(200, 0, 0, 0));
+			if (ambiguousGap)
+				contour.Add(MakeLine(0.04, -0.03, -10, -10));
+			var mark = MakeLine(32, 32, 54, 32);
+			mark.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+			model.AddObjects(layer, [.. contour, mark]);
+			foreach (var shape in model.ActiveDrawingObjects)
+				model.AddObjectToSelectedList(shape);
+			var original = model.ActiveDrawingObjects.ToArray();
+			var originalSelection = model.SelectedObjects.ToArray();
+			model.UndoRedoBuffer.Clear();
+			model.UndoRedoBuffer.Dirty = false;
+
+			int proposals = 0;
+			var command = new FixErrorCommand(0.1, control.ProgressOverlay)
+			{
+				CurrentCanvas = canvas,
+				ErrorDisplayTaskContext = new NestingTaskContext(TaskScheduler.Default),
+				PresentResult = (_, _, _) => { },
+				ConfirmRepair = _ =>
+				{
+					proposals++;
+					Assert.Equal(original, model.ActiveDrawingObjects);
+					Assert.Equal(originalSelection, model.SelectedObjects);
+					Assert.False(model.CanUndo());
+					return Task.FromResult(approve);
+				}
+			};
+
+			canvas.SetCommand(command);
+			command.Execute();
+			await command.ErrorDisplayTaskContext.NestingTask.WaitAsync(TimeSpan.FromSeconds(10), token);
+
+			Assert.Equal(expectsProposal ? 1 : 0, proposals);
+			Assert.Empty(model.TemporaryLayer.Objects);
+			Assert.Contains(mark, model.ActiveDrawingObjects);
+			if (expectsProposal && approve)
+			{
+				Assert.Equal(collinearGap ? 6 : 5, model.ActiveDrawingObjects.Count);
+				Assert.Equal(600, model.ActiveDrawingObjects.Where(shape => shape != mark).Sum(Utils.CalculatePerimeter), 8);
+				if (duplicateEdge)
+				{
+					var directory = Directory.CreateTempSubdirectory("steelscam-repaired-contour-");
+					try
+					{
+						foreach (string extension in new[] { "DXF", "CCA" })
+						{
+							string path = Path.Combine(directory.FullName, "repaired." + extension);
+							model.Save(path);
+							var reopened = StaticCanvas.OpenFile(path, token);
+							Assert.NotNull(reopened);
+							Assert.Equal(5, reopened.Count);
+							Assert.Single(reopened, shape => shape.OperationMode.Mode == CommonEnums.eOperationMode.Marking);
+							var part = StaticCanvas.GetCamShapeFromFile(path);
+							Assert.NotNull(part.CAMShapeParam.ClosedShapeOuterLayer);
+							Assert.Equal(600, part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Sum(Utils.CalculatePerimeter), 8);
+						}
+					}
+					finally
+					{
+						directory.Delete(recursive: true);
+					}
+				}
+
+				Assert.True(model.DoUndo(canvas));
+				Assert.All(original, shape => Assert.Contains(shape, model.ActiveDrawingObjects));
+				Assert.False(model.CanUndo());
+			}
+			else
+			{
+				Assert.Equal(original, model.ActiveDrawingObjects);
+				Assert.Equal(originalSelection, model.SelectedObjects);
+				Assert.False(model.UndoRedoBuffer.Dirty);
+				Assert.False(model.CanUndo());
 			}
 			return true;
 		}, token);
@@ -1152,7 +1263,6 @@ public sealed class DialogInteractionTests
 		try
 		{
 			string path = Path.Combine(directory.FullName, "sheet.NEST");
-			ProtoBufInitializer.Init();
 			CamSheetDocument.Create("Sheet", 500, 300).Save(path);
 			await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
 			await session.Dispatch(async () =>

@@ -8984,4 +8984,12 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="ContourCheck.Nesting" xml:space="preserve">
     <value>Contour nesting conflict</value>
   </data>
+  <data name="ContourRepair.NoProposal" xml:space="preserve">
+    <value>Select the affected contour. A closed repair within the tolerance could not be verified. Check the marked endpoints, overlaps or intersections.</value>
+  </data>
+  <data name="ContourRepair.Preview" xml:space="preserve">
+    <value>Changed objects: {0}. Removed objects: {1}. Maximum endpoint movement: {2:G6} {3}.
+Contour length: {4:G6} → {5:G6} {3}.
+Apply the repair shown in the drawing?</value>
+  </data>
 </root>
