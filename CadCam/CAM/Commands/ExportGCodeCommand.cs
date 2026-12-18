@@ -32,8 +32,8 @@ public class ExportGCodeCommand : GenerateFileBaseCommand
 		if (CurrentCanvas is not CamCanvas canvas)
 			return;
 		var owner = canvas.GetOwnerWindow();
-		if ((CurrentSheetOnly || canvas.MultiSheetFileNames.Count <= 1) &&
-			(canvas.ToolPath.Count < 2 || !canvas.IsToolPathCurrent))
+		if (!canvas.IsToolPathCurrent ||
+			(CurrentSheetOnly || canvas.MultiSheetFileNames.Count <= 1) && canvas.ToolPath.Count < 2)
 		{
 			DialogHelper.ShowMessage(owner, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"),
 				CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
