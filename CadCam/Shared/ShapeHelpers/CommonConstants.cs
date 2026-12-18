@@ -349,18 +349,18 @@ public class CommonConstants
 		CurrentMeasurementUnit = CommonEnums.eMeasurementUnit.INCH;
 		MMScan = 0.03937;
 		InsideTestDistance = 0.03937;
-		MeetTolerance *= 0.03937;
-		PointTolerance *= 0.03937;
-		ResolveTolerance *= 0.03937;
-		ArrangeTolerance *= 0.03937;
-		CheckCloseShapeTolerance *= 0.03937;
-		CamCorrectCountourTolerance *= 0.03937;
+		MeetTolerance = 0.003937;
+		PointTolerance = 0.0;
+		ResolveTolerance = 0.0;
+		ArrangeTolerance = 0.019685;
+		CheckCloseShapeTolerance = 0.019685;
+		CamCorrectCountourTolerance = 0.003937;
 		EssiPrecision = EssiPrecisionInch;
-		IntersectionTestTolerance *= 0.03937;
-		LineIntersectionTestTolerance *= 0.03937f;
-		LineIntersectionTolerance *= 0.03937f;
-		CloseShapeLineIntersectionTestTolerance *= 0.03937f;
-		DigitOneTolerance *= 0.03937;
+		IntersectionTestTolerance = 0.0003937;
+		LineIntersectionTestTolerance = 0.003937f;
+		LineIntersectionTolerance = 0.00003937f;
+		CloseShapeLineIntersectionTestTolerance = 0.0003937f;
+		DigitOneTolerance = 0.03937;
 	}
 
 	private static void smethod_3()
