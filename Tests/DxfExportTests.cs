@@ -224,6 +224,48 @@ public sealed class DxfExportTests
 	}
 
 	[Theory]
+	[InlineData(false)]
+	[InlineData(true)]
+	public void KeepsFractionalChordPrecisionInPolylineArcs(bool legacy)
+	{
+		const double startX = 3.123456789, startY = -2.345678901, radius = 1.000000123;
+		double endX = startX + radius, endY = startY + radius;
+		double bulge = Math.Tan(Math.PI / 8);
+		string first = FormattableString.Invariant($"10\n{startX:R}\n20\n{startY:R}\n42\n{bulge:R}\n");
+		string last = FormattableString.Invariant($"10\n{endX:R}\n20\n{endY:R}\n");
+		string polyline = legacy
+			? $"0\nPOLYLINE\n8\n0\n66\n1\n0\nVERTEX\n{first}0\nVERTEX\n{last}0\nSEQEND\n"
+			: $"0\nLWPOLYLINE\n8\n0\n90\n2\n{first}{last}";
+		var temporary = Directory.CreateTempSubdirectory("steelscam-dxf-bulge-precision-");
+		try
+		{
+			string source = Path.Combine(temporary.FullName, "quarter-arc.dxf");
+			string saved = Path.Combine(temporary.FullName, "saved.dxf");
+			File.WriteAllText(source, "0\nSECTION\n2\nENTITIES\n" + polyline + "0\nENDSEC\n0\nEOF\n");
+			var token = TestContext.Current.CancellationToken;
+			var drawing = StaticCanvas.OpenFile(source, token);
+			AssertArc(drawing);
+			Assert.True(new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM).Save(drawing, saved));
+			AssertArc(StaticCanvas.OpenFile(saved, token));
+		}
+		finally
+		{
+			temporary.Delete(recursive: true);
+		}
+
+		void AssertArc(List<IDrawObject> drawing)
+		{
+			var shape = Assert.Single(drawing);
+			var arc = Assert.IsType<ArcTool>(shape is JoinTool join
+				? Assert.Single(join.JointToolParameter.DrawingObjects) : shape).ArcParam;
+			Assert.Equal(startX, arc.CenterPoint.XWhole, 10);
+			Assert.Equal(endY, arc.CenterPoint.YWhole, 10);
+			Assert.Equal(radius, arc.Radius, 10);
+			Assert.Equal(90, arc.SweepAngle, 8);
+		}
+	}
+
+	[Theory]
 	[InlineData(1, 1, false)]
 	[InlineData(-1, 1, false)]
 	[InlineData(-1, -1, true)]

@@ -592,9 +592,10 @@ public class DXFImportExportExtended : Interface0
 				continue;
 			}
 
-			var chord = end - start;
+			double dx = end.XWhole - start.XWhole;
+			double dy = end.YWhole - start.YWhole;
 			double offset = (1 / bulge - bulge) / 4;
-			var center = start + chord / 2 + new UnitPoint(-chord.YWhole, chord.XWhole) * offset;
+			var center = new UnitPoint(start.XWhole + dx / 2 - dy * offset, start.YWhole + dy / 2 + dx * offset);
 			double radius = double.Hypot(start.XWhole - center.XWhole, start.YWhole - center.YWhole);
 			if (!double.IsFinite(radius) || radius == 0 || start.IsConnected(end))
 				throw Reader.InvalidPolyline(entity, sourceLine);
