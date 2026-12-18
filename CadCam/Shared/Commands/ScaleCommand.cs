@@ -229,8 +229,18 @@ public class ScaleCommand : BaseCommand
 		{
 			CircleTool circleTool = (CircleTool)idrawObject_0.CloneDrawingObjectWithSameId();
 			CircleParameter circleParam = circleTool.CircleParam;
-			circleParam.CenterPoint = smethod_1(unitPoint_3, circleParam.CenterPoint, double_0, double_1);
-			circleParam.Radius *= Math.Max(double_0, double_1);
+			var center = smethod_1(unitPoint_3, circleParam.CenterPoint, double_0, double_1);
+			double radiusX = circleParam.Radius * Math.Abs(double_0);
+			double radiusY = circleParam.Radius * Math.Abs(double_1);
+			if (radiusX != radiusY)
+			{
+				var ellipse = ShapeFactory.CreateShape(CommonEnums.eShape.Ellipse, new EllipseParameter(center, radiusX, radiusY, 0));
+				ellipse.SetProperties(circleTool);
+				ellipse.Id = circleTool.Id;
+				return ellipse;
+			}
+			circleParam.CenterPoint = center;
+			circleParam.Radius = radiusX;
 			return circleTool;
 		}
 		if (idrawObject_0 is RectangleTool)

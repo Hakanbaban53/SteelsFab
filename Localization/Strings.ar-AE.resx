@@ -7514,4 +7514,10 @@ English to Arabic translation
   <data name="DxfImport.DrawingSize" xml:space="preserve">
     <value>حجم الرسم ‎{0:G6} × {1:G6} {2}‎</value>
   </data>
+  <data name="DxfImport.EntityDepth" xml:space="preserve">
+    <value>يحتوي العنصر ‎{0}‎ عند السطر ‎{1}‎ في DXF على إحداثيات Z أو سماكة. صدّر المحيط المطلوب في مستوى XY دون سماكة.</value>
+  </data>
+  <data name="DxfImport.InvalidCoordinate" xml:space="preserve">
+    <value>يحتوي العنصر ‎{0}‎ عند السطر ‎{1}‎ في DXF على إحداثي غير صالح (‎{2}‎). تحقق من العنصر في الرسم المصدر.</value>
+  </data>
 </root>

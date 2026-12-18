@@ -7505,4 +7505,10 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="DxfImport.DrawingSize" xml:space="preserve">
     <value>Dimensão do desenho {0:G6} × {1:G6} {2}</value>
   </data>
+  <data name="DxfImport.EntityDepth" xml:space="preserve">
+    <value>A entidade {0} na linha {1} do DXF tem coordenadas Z ou espessura. Exporte o contorno pretendido no plano XY sem espessura.</value>
+  </data>
+  <data name="DxfImport.InvalidCoordinate" xml:space="preserve">
+    <value>A entidade {0} na linha {1} do DXF tem uma coordenada inválida ({2}). Verifique a entidade no desenho de origem.</value>
+  </data>
 </root>

@@ -7,6 +7,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
 using SteelsCAM.CadCam;
+using SteelsCAM.Localization;
 
 namespace DXFLibrary;
 
@@ -246,6 +247,14 @@ public partial class Reader
 		float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out number);
 	internal static bool TryReadDouble(string value, out double number) =>
 		double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out number);
+
+	internal double ReadFiniteCoordinate(string entity, string value)
+	{
+		if (!TryReadDouble(value, out double coordinate) || !double.IsFinite(coordinate))
+			throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
+				LocalizedText.Get("DxfImport.InvalidCoordinate"), entity, FileLineNumber, value));
+		return coordinate;
+	}
 
 	private bool method_1()
 	{

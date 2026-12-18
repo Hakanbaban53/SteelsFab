@@ -1,7 +1,10 @@
 using System;
+using System.Globalization;
+using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using SteelsCAM.CadCam;
+using SteelsCAM.Localization;
 
 namespace DXFLibrary;
 
@@ -227,72 +230,36 @@ public class Line : Entity
 		throw new Exception(reader_0.CurrentLineString + " is not implemented in Line...");
 	}
 
-	public static Line DxfLineRead(Reader reader_0)
+	public static Line DxfLineRead(Reader reader)
 	{
-		double double_ = 0.0;
-		double double_2 = 0.0;
-		double double_3 = 0.0;
-		double double_4 = 0.0;
-		short short_ = 0;
-		string string_ = string.Empty;
-		while (true)
+		double startX = 0, startY = 0, endX = 0, endY = 0;
+		short color = 0;
+		string comment = string.Empty;
+		string layer = string.Empty;
+		while (!reader.IsStartElement())
 		{
-			if (!Expressions.NumericRegex.IsMatch(reader_0.CurrentLineString) || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader_0.CurrentLineString)))
+			reader.ThrowExceptionIfEOFBeforeExpected();
+			string value = reader.NextLineString;
+			switch (reader.CurrentLineString)
 			{
-				if (reader_0.IsExtendedData())
-				{
-					reader_0.IncreaseCurrentLineNumberBy2();
-					continue;
-				}
-				if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDSEC))
-				{
-					break;
-				}
-				reader_0.IncreaseCurrentLineNumberBy1();
-				continue;
-			}
-			switch ((CommonEnums.eDXFCodes)Enum.Parse(typeof(CommonEnums.eDXFCodes), reader_0.CurrentLineString.ToString()))
-			{
-			case CommonEnums.eDXFCodes.HANDLE_5:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto case CommonEnums.eDXFCodes.STYLE_6;
-			case CommonEnums.eDXFCodes.LAYER_8:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto case CommonEnums.eDXFCodes.STYLE_6;
-			case CommonEnums.eDXFCodes.X_10:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_ = Reader.ReadDouble(reader_0.CurrentLineString);
-				goto case CommonEnums.eDXFCodes.STYLE_6;
-			case CommonEnums.eDXFCodes.X_11:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_3 = Reader.ReadDouble(reader_0.CurrentLineString);
-				goto case CommonEnums.eDXFCodes.STYLE_6;
-			default:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto case CommonEnums.eDXFCodes.STYLE_6;
-			case CommonEnums.eDXFCodes.ERROR_999:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				string_ = reader_0.CurrentLineString;
-				goto case CommonEnums.eDXFCodes.STYLE_6;
-			case CommonEnums.eDXFCodes.COLOR_62:
-				short_ = reader_0.GetColor();
-				goto case CommonEnums.eDXFCodes.STYLE_6;
-			case CommonEnums.eDXFCodes.Y_20:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_2 = Reader.ReadDouble(reader_0.CurrentLineString);
-				goto case CommonEnums.eDXFCodes.STYLE_6;
-			case CommonEnums.eDXFCodes.Y_21:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_4 = Reader.ReadDouble(reader_0.CurrentLineString);
-				goto case CommonEnums.eDXFCodes.STYLE_6;
-			case CommonEnums.eDXFCodes.STYLE_6:
-				reader_0.ThrowExceptionIfEOFBeforeExpected();
-				reader_0.IncreaseCurrentLineNumberBy1();
+			case "8": layer = value.Trim(); break;
+			case "10": startX = reader.ReadFiniteCoordinate("LINE", value); break;
+			case "20": startY = reader.ReadFiniteCoordinate("LINE", value); break;
+			case "11": endX = reader.ReadFiniteCoordinate("LINE", value); break;
+			case "21": endY = reader.ReadFiniteCoordinate("LINE", value); break;
+			case "30":
+			case "31":
+			case "39":
+				if (reader.ReadFiniteCoordinate("LINE", value) != 0)
+					throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
+						LocalizedText.Get("DxfImport.EntityDepth"), "LINE", reader.FileLineNumber));
 				break;
-			case CommonEnums.eDXFCodes.START_ELEMENT_0:
-				return new Line(double_, double_2, double_3, double_4, short_, string_);
+			case "62": color = short.Parse(value, CultureInfo.InvariantCulture); break;
+			case "999": comment = value.Trim(); break;
 			}
+			reader.IncreaseCurrentLineNumberBy2();
 		}
-		throw new Exception(reader_0.CurrentLineString + " is not implemented in Line...");
+		return new Line(startX, startY, endX, endY, color, comment) { LayerName = layer };
 	}
+
 }

@@ -277,6 +277,59 @@ public sealed class DxfExportTests
 		Assert.Equal(-10, line.LineParam.EndPoint.YWhole, 8);
 	}
 
+	[Fact]
+	public void NonUniformBlockScalingKeepsBothAxesOfTheEllipseOnSave()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-ellipse-block-");
+		try
+		{
+			var circle = new Circle(new Vector2(4, 8), 10);
+			var block = new netDxf.Blocks.Block("CircleBlock", [circle]);
+			var document = new DxfDocument();
+			document.AddEntity(new Insert(block, new Vector2(100, 200))
+			{
+				Rotation = 90,
+				Scale = new Vector3(-2, 0.5, 1)
+			});
+			var source = Path.Combine(directory.FullName, "source.DXF");
+			Assert.True(document.Save(source));
+			var drawing = StaticCanvas.OpenFile(source, TestContext.Current.CancellationToken);
+			AssertEllipse(drawing);
+
+			var saved = Path.Combine(directory.FullName, "saved.DXF");
+			Assert.True(new DXFImportExportExtended().Save(drawing, saved));
+			AssertEllipse(StaticCanvas.OpenFile(saved, TestContext.Current.CancellationToken));
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		static void AssertEllipse(List<IDrawObject> drawing)
+		{
+			var insert = Assert.IsType<InsertTool>(Assert.Single(drawing));
+			var ellipse = Assert.IsType<EllipseTool>(Assert.Single(insert.InsertParam.InsertObjects)).EllipseParam;
+			Assert.Equal(96, ellipse.CenterPoint.XWhole, 6);
+			Assert.Equal(192, ellipse.CenterPoint.YWhole, 6);
+			Assert.Equal(20, ellipse.XRadius, 6);
+			Assert.Equal(5, ellipse.YRadius, 6);
+			Assert.Equal(90, ellipse.Angle, 6);
+			Assert.True(ellipse.IsFullEllipse);
+		}
+	}
+
+	[Theory]
+	[InlineData("0", "2.5")]
+	[InlineData("-2.5", "-2.5")]
+	[InlineData("NaN", "0")]
+	public void DoesNotDiscardLineZWhenImportingADxf(string startZ, string endZ)
+	{
+		const string start = "0\nSECTION\n2\nENTITIES\n0\nLINE\n10\n1\n20\n2\n";
+		string contents = start + $"30\n{startZ}\n11\n10\n21\n12\n31\n{endZ}\n0\nENDSEC\n0\nEOF\n";
+		using var input = new MemoryStream(Encoding.ASCII.GetBytes(contents));
+		Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
+	}
+
 	private static string CreateSplineDxf(string controlPointData)
 	{
 		return $"0\nSECTION\n2\nENTITIES\n0\nSPLINE\n70\n0\n71\n2\n72\n6\n73\n3\n40\n0\n40\n0\n40\n0\n40\n1\n40\n1\n40\n1\n{controlPointData}\n0\nENDSEC\n0\nEOF\n";

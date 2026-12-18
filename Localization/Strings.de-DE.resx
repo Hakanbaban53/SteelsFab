@@ -7753,4 +7753,10 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="DxfImport.DrawingSize" xml:space="preserve">
     <value>Zeichnungsgröße {0:G6} × {1:G6} {2}</value>
   </data>
+  <data name="DxfImport.EntityDepth" xml:space="preserve">
+    <value>Das Objekt {0} in DXF-Zeile {1} enthält Z-Koordinaten oder eine Dicke. Exportieren Sie die gewünschte Kontur in der XY-Ebene ohne Dicke.</value>
+  </data>
+  <data name="DxfImport.InvalidCoordinate" xml:space="preserve">
+    <value>Das Objekt {0} in DXF-Zeile {1} enthält eine ungültige Koordinate ({2}). Prüfen Sie das Objekt in der Quellzeichnung.</value>
+  </data>
 </root>
