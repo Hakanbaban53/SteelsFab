@@ -1288,12 +1288,17 @@ public class DataModel : IModel
 	{
 		lock (this)
 		{
+			if (lstShapes.Any(IsInspectionMarker))
+				lstShapes = lstShapes.Where(shape => !IsInspectionMarker(shape)).ToList();
 			if (!Class2453.smethod_0(filePath).Save(lstShapes, filePath))
 				throw new IOException(string.Format(CultureInfo.CurrentCulture,
 					LocalizedText.Get("Drawing.SaveFailed"), Path.GetFileName(filePath)));
 			_undoBuffer.Dirty = false;
 		}
 	}
+
+	private static bool IsInspectionMarker(IDrawObject shape) =>
+		shape is ContourErrorTool { InspectedSources: not null };
 
 	public override List<IDrawObject> Open(string filePath)
 	{

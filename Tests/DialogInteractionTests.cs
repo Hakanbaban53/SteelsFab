@@ -98,6 +98,13 @@ public sealed class DialogInteractionTests
 				using var file = File.OpenRead(path);
 				var saved = DXFLibrary.Reader.Read(file, token);
 				Assert.Equal(3, saved.getEntities().method_12().Count);
+
+				var nativePath = Path.Combine(directory.FullName, "checked.CCA");
+				canvas.DataModel.Save(nativePath);
+				var reopened = StaticCanvas.OpenFile(nativePath, token);
+				Assert.NotNull(reopened);
+				Assert.Equal(3, reopened.Count);
+				Assert.DoesNotContain(reopened, shape => shape is ContourErrorTool);
 			}
 			finally
 			{
