@@ -82,7 +82,7 @@ internal sealed partial class PipeWorkspaceHeader : UserControl
 			{
 				await using (var output = File.Create(temporary))
 					await stream.CopyToAsync(output);
-				((PipeWorkspace)DataContext).OpenDraft(temporary);
+				((PipeWorkspace)DataContext).OpenDraft(temporary, Path.GetFileNameWithoutExtension(files[0].Name));
 			}
 			finally
 			{

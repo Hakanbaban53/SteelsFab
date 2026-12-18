@@ -92,7 +92,7 @@ public sealed class PipeWorkspace : ContentControl, INotifyPropertyChanged, IDis
         return true;
     }
 
-    internal bool OpenDraft(string path)
+    internal bool OpenDraft(string path, string title = null)
     {
         PipeDraft draft = PipeDraftFile.Load(path);
         UserControl editor = draft.IsConnection
@@ -109,7 +109,7 @@ public sealed class PipeWorkspace : ContentControl, INotifyPropertyChanged, IDis
             (editor as IDisposable)?.Dispose();
             return false;
         }
-        string title = Path.GetFileNameWithoutExtension(path);
+        title ??= Path.GetFileNameWithoutExtension(path);
         var page = new Page(editor, title);
         pages.Add(page);
         drawings.Add(page);
