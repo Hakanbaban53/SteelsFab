@@ -989,7 +989,7 @@ public class DXFImportExportExtended : Interface0
 		{
 			idrawObject_0.Move(unitPoint_0);
 		});
-		if (insert_0.RotationAngle > 0.0)
+		if (insert_0.RotationAngle != 0.0)
 		{
 			list.ForEach((IDrawObject idrawObject_0) =>
 			{
