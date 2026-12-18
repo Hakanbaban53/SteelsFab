@@ -829,7 +829,7 @@ Are you sure that you want to continue?</value>
     <value>DXF Files .DXF|*.DXF</value>
   </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
-    <value>DXF File Import</value>
+    <value>Import DXF</value>
   </data>
   <data name="Messages.DarwRemnant" xml:space="preserve">
     <value>Draw Remnamt: </value>
@@ -9007,5 +9007,8 @@ Excluded items {4} · Items with converted splines {5}</value>
   </data>
   <data name="DxfImport.InvalidBinary" xml:space="preserve">
     <value>The binary DXF data is invalid at byte {0}.</value>
+  </data>
+  <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
+    <value>The DXF entity {0} at line {1} cannot be imported. Export the intended contours as supported 2D geometry.</value>
   </data>
 </root>

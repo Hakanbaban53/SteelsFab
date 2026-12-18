@@ -523,7 +523,7 @@
     <value>DXF Files .DXF|*.DXF</value>
   </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
-    <value>Импорт файлов DXF</value>
+    <value>Импорт DXF</value>
   </data>
   <data name="Messages.DarwRemnant" xml:space="preserve">
     <value>Ничья Remnamt:</value>
@@ -7857,5 +7857,8 @@ in → {2:G6} × {3:G6} {4}</value>
   </data>
   <data name="DxfImport.InvalidBinary" xml:space="preserve">
     <value>Недопустимые данные двоичного DXF в байте {0}.</value>
+  </data>
+  <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
+    <value>Не удалось импортировать объект DXF {0} в строке {1}. Экспортируйте нужные контуры как поддерживаемую двумерную геометрию.</value>
   </data>
 </root>

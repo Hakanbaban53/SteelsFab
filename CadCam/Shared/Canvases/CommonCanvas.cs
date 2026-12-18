@@ -2655,9 +2655,10 @@ public abstract class CommonCanvas : ICanvas
 
 	public void ReadDXF(string string_4)
 	{
+		string title = CommonFunction.GetUIMessage("DXF_FILE_IMPORT");
 		if (!File.Exists(string_4))
 		{
-			Common.ShowMessage("FILE_NOT_FOUND", "DXF_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			Common.ShowMessage("FILE_NOT_FOUND", title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
 		try
@@ -2665,7 +2666,7 @@ public abstract class CommonCanvas : ICanvas
 			var geometry = DataModel.Open(string_4);
 			if (geometry.IsNullOrEmpty())
 			{
-				Common.ShowMessage("INVALID_OPERATION", "DXF_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
+				Common.ShowMessage("INVALID_OPERATION", title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				return;
 			}
 			DataModel.DeleteAllObject();
@@ -2679,7 +2680,7 @@ public abstract class CommonCanvas : ICanvas
 		catch (Exception ex)
 		{
 			ExceptionHelper.LogError(ex);
-			Common.ShowMessage(ex.Message, "DXF_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			Common.ShowMessage(ex.Message, title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 		SetCommand(CommonEnums.eCommandType.Select);
 	}

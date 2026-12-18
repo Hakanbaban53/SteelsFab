@@ -365,7 +365,10 @@ public class OpenFileCommand : BaseCommand
 			catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
 			{
 				ImportFiles.Clear();
-				DialogHelper.ShowMessage(GetParentWindow(), error.Message, LocalizedText.Get("Simulation.CannotOpenJob"));
+				string title = string.Equals(Path.GetExtension(file), ".dxf", StringComparison.OrdinalIgnoreCase)
+					? CommonFunction.GetUIMessage("DXF_FILE_IMPORT")
+					: LocalizedText.Get("Simulation.CannotOpenJob");
+				DialogHelper.ShowMessage(GetParentWindow(), error.Message, title);
 				return;
 			}
 			if (list_0.IsNullOrEmpty())

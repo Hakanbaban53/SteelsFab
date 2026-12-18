@@ -17,6 +17,43 @@ namespace SteelsCAM.Tests;
 
 public sealed class DxfExportTests
 {
+	[Theory]
+	[InlineData("HATCH", false, true)]
+	[InlineData("BODY", false, true)]
+	[InlineData("HATCH", true, true)]
+	[InlineData("HATCH", true, false)]
+	public void ReportsUnsupportedDxfEntitiesWhenTheyWouldAffectImportedGeometry(string entity, bool inBlock, bool referenced)
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-unsupported-");
+		try
+		{
+			var source = Path.Combine(directory.FullName, "unsupported.dxf");
+			string unsupportedRecord = $"0\n{entity}\n8\nReference\n";
+			string blocks = inBlock
+				? $"0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nreference\n{unsupportedRecord}0\nENDBLK\n0\nENDSEC\n"
+				: string.Empty;
+			string additionalEntity = inBlock
+				? referenced ? "0\nINSERT\n2\nreference\n" : string.Empty
+				: unsupportedRecord;
+			File.WriteAllText(source, blocks + "0\nSECTION\n2\nENTITIES\n" +
+				"0\nLINE\n10\n0\n20\n0\n11\n10\n21\n0\n" + additionalEntity + "0\nENDSEC\n0\nEOF\n");
+			var token = TestContext.Current.CancellationToken;
+			if (referenced)
+			{
+				var error = Assert.Throws<InvalidDataException>(() => StaticCanvas.OpenFile(source, token));
+				Assert.Contains(entity, error.Message, StringComparison.Ordinal);
+			}
+			else
+			{
+				Assert.IsType<LineTool>(Assert.Single(StaticCanvas.OpenFile(source, token)));
+			}
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+	}
+
 	[Fact]
 	public void OpensBinaryDxfThroughTheDesktopGeometryAndUnitConversion()
 	{

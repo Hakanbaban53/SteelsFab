@@ -223,6 +223,7 @@ public sealed class CadDrawing
 					polyline.ExtrusionX, polyline.ExtrusionY, polyline.ExtrusionZ), polyline.Color),
 				DXFLibrary.LWPolyLine polyline => (ReadPolyline(polyline.Vertices, polyline.PolyLineFlag,
 					polyline.ExtrusionX, polyline.ExtrusionY, polyline.ExtrusionZ), polyline.Color),
+				DXFLibrary.UnsupportedEntity unsupported => throw unsupported.ImportError(),
 				_ => throw new InvalidDataException($"DXF entity {source.GetType().Name} is unavailable in the legacy importer.")
 			};
 			converted.Entity.Color = AciColor.FromCadIndex(Math.Clamp(converted.Color, (short)0, (short)256));

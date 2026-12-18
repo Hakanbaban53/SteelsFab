@@ -526,7 +526,7 @@ Si hace clic en [CANCEL], no se realizará ninguna operación.</value>
     <value>DXF Files .DXF|*.DXF</value>
   </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
-    <value>Importación de archivos DXF</value>
+    <value>Importar DXF</value>
   </data>
   <data name="Messages.DarwRemnant" xml:space="preserve">
     <value>Dibuja Remnamt:</value>
@@ -7555,5 +7555,8 @@ Longitud del contorno: {4:G6} → {5:G6} {3}.
   </data>
   <data name="DxfImport.InvalidBinary" xml:space="preserve">
     <value>Los datos binarios DXF no son válidos en el byte {0}.</value>
+  </data>
+  <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
+    <value>No se puede importar la entidad DXF {0} de la línea {1}. Exporte los contornos deseados como geometría 2D compatible.</value>
   </data>
 </root>

@@ -525,7 +525,7 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>DXF-Dateien .DXF | * .DXF</value>
   </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
-    <value>DXF Datei-Import</value>
+    <value>DXF importieren</value>
   </data>
   <data name="Messages.DarwRemnant" xml:space="preserve">
     <value>Zeichnen Remnamt:</value>
@@ -7806,5 +7806,8 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
   </data>
   <data name="DxfImport.InvalidBinary" xml:space="preserve">
     <value>Die binären DXF-Daten sind an Byte {0} ungültig.</value>
+  </data>
+  <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
+    <value>Das DXF-Element {0} in Zeile {1} kann nicht importiert werden. Exportieren Sie die gewünschten Konturen als unterstützte 2D-Geometrie.</value>
   </data>
 </root>

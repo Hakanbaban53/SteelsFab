@@ -245,6 +245,8 @@ public class DXFImportExportExtended : Interface0
 				}
 				if (!CancellationToken_0.IsCancelled())
 				{
+					if (entity_0 is UnsupportedEntity unsupported)
+						throw unsupported.ImportError();
 					IDrawObject drawObject = null;
 					string value = entity_0.ToString().Replace("DXFLibrary.", string.Empty);
 					switch ((CommonEnums.eDXFSections)Enum.Parse(typeof(CommonEnums.eDXFSections), value, ignoreCase: true))
@@ -821,6 +823,10 @@ public class DXFImportExportExtended : Interface0
 				}
 				foreach (object item2 in item.method_12())
 				{
+					if (item2 is UnsupportedEntity { EntityType: "SOLID" })
+						continue;
+					if (item2 is UnsupportedEntity unsupported)
+						throw unsupported.ImportError();
 					string value = item2.ToString().Replace("DXFLibrary.", string.Empty);
 					switch ((CommonEnums.eDXFSections)Enum.Parse(typeof(CommonEnums.eDXFSections), value, ignoreCase: true))
 					{
@@ -970,6 +976,8 @@ public class DXFImportExportExtended : Interface0
 						throw BlockError("DxfImport.BlockExpansion", name);
 					switch (entity)
 					{
+					case UnsupportedEntity unsupported:
+						throw unsupported.ImportError();
 					case PolyLine polyline:
 						geometry.AddRange(DrawPolyLineDxf(polyline));
 						continue;

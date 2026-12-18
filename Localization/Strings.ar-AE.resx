@@ -523,7 +523,7 @@
     <value>DXF الملفات .DXF|*.DXF</value>
   </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
-    <value>ملف استيراد DXF</value>
+    <value>استيراد DXF</value>
   </data>
   <data name="Messages.DarwRemnant" xml:space="preserve">
     <value>:رسم بقايا ا</value>
@@ -7567,5 +7567,8 @@ English to Arabic translation
   </data>
   <data name="DxfImport.InvalidBinary" xml:space="preserve">
     <value>بيانات DXF الثنائية غير صالحة عند البايت {0}.</value>
+  </data>
+  <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
+    <value>يتعذر استيراد عنصر DXF ‏{0} في السطر {1}. صدّر المحيطات المطلوبة كأشكال ثنائية الأبعاد مدعومة.</value>
   </data>
 </root>

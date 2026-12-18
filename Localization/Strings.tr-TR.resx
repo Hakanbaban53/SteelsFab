@@ -522,7 +522,7 @@ Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE
     <value>DXF Files .DXF|*.DXF</value>
   </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
-    <value>DXF Dosya İthalat</value>
+    <value>DXF içe aktarma</value>
   </data>
   <data name="Messages.DarwRemnant" xml:space="preserve">
     <value>Remnamt Beraberlik:</value>
@@ -7838,5 +7838,8 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
   </data>
   <data name="DxfImport.InvalidBinary" xml:space="preserve">
     <value>İkili DXF verisi {0}. baytta geçersiz.</value>
+  </data>
+  <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
+    <value>DXF dosyasının {1}. satırındaki {0} öğesi içe aktarılamıyor. İstenen konturları desteklenen 2B geometri olarak dışa aktarın.</value>
   </data>
 </root>

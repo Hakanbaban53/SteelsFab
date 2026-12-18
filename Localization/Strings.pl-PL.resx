@@ -520,7 +520,7 @@ Czy na pewno chcesz kontynuować?</value>
     <value>Pliki DXF .DXF|*.DXF</value>
   </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
-    <value>Import plików DXF</value>
+    <value>Import DXF</value>
   </data>
   <data name="Messages.DarwRemnant" xml:space="preserve">
     <value>Remis Remnamt:</value>
@@ -7856,5 +7856,8 @@ Zastosować naprawę pokazaną na rysunku?</value>
   </data>
   <data name="DxfImport.InvalidBinary" xml:space="preserve">
     <value>Nieprawidłowe dane binarne DXF przy bajcie {0}.</value>
+  </data>
+  <data name="DxfImport.UnsupportedEntity" xml:space="preserve">
+    <value>Nie można zaimportować elementu DXF {0} z wiersza {1}. Wyeksportuj żądane kontury jako obsługiwaną geometrię 2D.</value>
   </data>
 </root>
