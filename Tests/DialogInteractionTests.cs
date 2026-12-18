@@ -16,12 +16,15 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using netDxf;
 using netDxf.Header;
+using netDxf.Units;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Nesting;
+using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.Rendering;
+using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.Data.Storage;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
@@ -29,6 +32,9 @@ using SteelsCAM.Pipe;
 using SteelsCAM.Printing.Views;
 using SteelsCAM.Simulator;
 using Xunit;
+using DxfCircle = netDxf.Entities.Circle;
+using DxfLine = netDxf.Entities.Line;
+using DxfPolyline = netDxf.Entities.Polyline2D;
 
 namespace SteelsCAM.Tests;
 
@@ -49,6 +55,75 @@ public sealed class DialogInteractionTestCollection;
 public sealed class DialogInteractionTests
 {
 	static DialogInteractionTests() => ProtoBufInitializer.Init();
+
+	[Theory]
+	[InlineData(DrawingUnits.Unitless, false)]
+	[InlineData(DrawingUnits.Inches, false)]
+	[InlineData(DrawingUnits.Inches, true)]
+	public void ChecksInchDxfPlateBeforePersistingCamGeometry(DrawingUnits units, bool openCut)
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-cam-dxf-");
+		try
+		{
+			string source = Path.Combine(directory.FullName, "inch-plate.dxf");
+			var document = new DxfDocument(DxfVersion.AutoCad2000);
+			document.DrawingVariables.InsUnits = units;
+			var outline = new List<Vector2> { PointInInches(0, 0), PointInInches(200, 0),
+				PointInInches(200, 100), PointInInches(0, 100) };
+			if (openCut)
+				outline.Add(PointInInches(0, 0.08));
+			document.AddEntity(new DxfPolyline(outline, !openCut));
+			foreach (var (x, y) in new[] { (15, 15), (185, 15), (15, 85), (185, 85) })
+				document.AddEntity(new DxfCircle(PointInInches(x, y), 5 / 25.4));
+			document.AddEntity(new DxfLine(PointInInches(50, 50), PointInInches(150, 50))
+			{
+				Color = AciColor.FromCadIndex(100)
+			});
+			Assert.True(document.Save(source));
+
+			bool asked = false;
+			var importer = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM);
+			var drawing = importer.Open(source, reportInvalidFormat: false, (bounds, target) =>
+			{
+				asked = true;
+				Assert.Equal(DrawingUnits.Millimeters, target);
+				Assert.Equal(200 / 25.4, bounds.Width, 6);
+				return OpenFileCommand.DxfUnitsFromChoice(CommonEnums.MessageBoxResult.No);
+			});
+			Assert.Equal(units == DrawingUnits.Unitless, asked);
+			if (asked)
+				Assert.Empty(importer.Open(source, reportInvalidFormat: false, (_, _) =>
+					OpenFileCommand.DxfUnitsFromChoice(CommonEnums.MessageBoxResult.Cancel)));
+
+			var edges = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing);
+			var validation = PartTransferGeometry.Check(edges);
+			if (openCut)
+			{
+				Assert.False(validation?.Matches([new CAMShapeTool(edges.CloneWithSameId())], 0.1) ?? false);
+				return;
+			}
+
+			Assert.NotNull(validation);
+			var part = new CAMShapeTool(edges.CloneWithSameId());
+			Assert.True(validation.Matches([part], 0.1));
+			string saved = Path.Combine(directory.FullName, "part.CCA");
+			Assert.True(new CCAImportExport().Save(part.GetDrawingObjects(), saved));
+			var reopened = new CAMShapeTool(StaticCanvas.OpenFile(saved, TestContext.Current.CancellationToken));
+			Assert.True(validation.Matches([reopened], 0.1));
+			Assert.Equal(200, reopened.BoundingBox.Width, 5);
+			Assert.Equal(100, reopened.BoundingBox.Height, 5);
+			Assert.Single(reopened.CAMShapeParam.MarkingShapes);
+			Assert.Equal(4, reopened.CAMShapeParam.ClosedShapeInnerObjects.Count);
+			foreach (var hole in reopened.CAMShapeParam.ClosedShapeInnerObjects)
+				Assert.Equal(5, Assert.IsType<CircleTool>(Assert.Single(hole.CloseShapeParam.DrawingObjects)).CircleParam.Radius, 9);
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		static Vector2 PointInInches(double x, double y) => new(x / 25.4, y / 25.4);
+	}
 
 	[Fact]
 	public async Task AppliesCadProductionRolesToTheSelectionOrItsDxfLayerAndUndoesEachChange()

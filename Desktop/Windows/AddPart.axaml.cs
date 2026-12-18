@@ -14,6 +14,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using netDxf.Units;
 using SteelsCAM.Localization;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Nesting;
@@ -52,6 +53,8 @@ public partial class AddPart : UserControl
 	internal Func<Task<List<string>>> PickPartFiles { get; set; }
 	internal Func<StandardPartGallery, Task> PresentGallery { get; set; }
 	internal Func<CamShapeError, Task> PresentShapeError { get; set; }
+	internal Func<DialogMessage, string, Task> PresentDxfUnits { get; set; }
+	internal List<IDrawObject> CorrectionGeometry { get; private set; }
 	internal Func<string, string, MessageBoxButtons, MessageBoxIcon, Task<MessageBoxResult>> PresentMessage { get; set; }
 	private Window OwnerWindow => TopLevel.GetTopLevel(this) as Window;
 
@@ -193,6 +196,7 @@ public partial class AddPart : UserControl
 	internal void ContinueAfterCorrection()
 	{
 		IsEditShape = false;
+		CorrectionGeometry = null;
 		correctedFiles = [];
 	}
 
@@ -202,7 +206,8 @@ public partial class AddPart : UserControl
 		FormClosed = false;
 		try
 		{
-			return PrepareTransferredGeometry(name, geometry);
+			return PrepareTransferredGeometry(name, geometry,
+				sourcePath: CorrectionGeometry != null ? PathOfFileToEdit : null);
 		}
 		finally
 		{
@@ -1108,13 +1113,25 @@ public partial class AddPart : UserControl
 
 	internal void QueuePartFiles(List<string> paths) => correctedFiles = paths;
 
-	internal bool PrepareTransferredGeometry(string name, List<IDrawObject> geometry, int excluded = 0)
+	internal static string DescribeSuggestedProductionRoles(List<IDrawObject> geometry)
+	{
+		var suggested = geometry.ExpandInsertsForTransfer().Where(shape => IsTransferCandidate(shape) &&
+			!string.IsNullOrEmpty(shape.DxfLayerName) && shape.EffectiveProductionRole == ProductionRole.Unspecified).ToList();
+		return suggested.Count == 0 ? null : string.Format(LocalizedText.Get("Workspace.ConfirmSuggestedProductionRoles"),
+			suggested.Count(shape => shape.OperationMode.Mode == CommonEnums.eOperationMode.Cutting),
+			suggested.Count(shape => shape.OperationMode.Mode == CommonEnums.eOperationMode.Marking),
+			suggested.Count(shape => shape.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape));
+	}
+
+	private static bool IsTransferCandidate(IDrawObject shape) => shape is not GuideTool && shape.ObjectType is not
+		(CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Dimension or
+		 CommonEnums.eShape.Image or CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Remnant);
+
+	internal bool PrepareTransferredGeometry(string name, List<IDrawObject> geometry, int excluded = 0, string sourcePath = null)
 	{
 		excluded += geometry.Sum(CountExcludedGeometry);
 		var expanded = geometry.ExpandInsertsForTransfer();
-		var reference = expanded.Where(shape => shape is not GuideTool && shape.ObjectType is not
-			(CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Dimension or
-			 CommonEnums.eShape.Image or CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Remnant)).ToList();
+		var reference = expanded.Where(IsTransferCandidate).ToList();
 		if (reference.IsNullOrEmpty())
 			return false;
 		var usable = method_59(reference);
@@ -1160,13 +1177,14 @@ public partial class AddPart : UserControl
 					throw new IOException(path);
 			}
 			foreach (var (part, offset) in prepared)
-				method_38(part, offset, 1, null);
+				method_38(part, offset, 1, null, sourcePath);
 			transferredFiles.AddRange(paths);
-			transferSummary.Text = string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("Workspace.TransferSummary"),
+			string summary = string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("Workspace.TransferSummary"),
 				parts.Count, parts.Sum(part => part.CAMShapeParam.ClosedShapeInnerObjects.Count),
 				parts.Sum(part => part.CAMShapeParam.MarkingShapes.Count),
 				parts.Sum(part => part.CAMShapeParam.OpenShapes.Count), excluded + expanded.Count - usable.Count,
 				usable.Count(ContainsSpline));
+			transferSummary.Text = sourcePath == null ? summary : Path.GetFileName(sourcePath) + Environment.NewLine + summary;
 			transferSummary.IsVisible = true;
 			return true;
 		}
@@ -1209,10 +1227,17 @@ public partial class AddPart : UserControl
 	{
 		if (FormClosed)
 			return;
-		if (observableCollection_0.Any(part => part.FilePath.Equals(path, StringComparison.InvariantCultureIgnoreCase)))
+		if (observableCollection_0.Any(part =>
+			string.Equals(part.SourceFilePath ?? part.FilePath, path, StringComparison.InvariantCultureIgnoreCase)))
 		{
 			if (!multiple)
 				await ShowMessage(CommonFunction.GetUIMessage("File_Already_Added"), Title, MessageBoxButtons.Ok, MessageBoxIcon.Information);
+			return;
+		}
+
+		if (!ApplicationInfo.IsPipeCAM() && Path.GetExtension(path).Equals(".dxf", StringComparison.OrdinalIgnoreCase))
+		{
+			await ImportDxfPart(path);
 			return;
 		}
 
@@ -1231,6 +1256,56 @@ public partial class AddPart : UserControl
 		var (shape, objects) = method_35(path) ? await Task.Run(Read) : Read();
 		if (!FormClosed)
 			await ValidatePart(path, objects, shape);
+	}
+
+	private async Task ImportDxfPart(string path)
+	{
+		var importer = new DXFImportExportExtended(CurrentConfiguration.MeasurementUnit);
+		bool cancelled = false;
+		List<IDrawObject> drawing;
+		try
+		{
+			drawing = await Task.Run(() => importer.Open(path, reportInvalidFormat: false, (bounds, target) =>
+			{
+				var unit = Dispatcher.UIThread.InvokeAsync(() => AskDxfUnits(bounds, target)).GetAwaiter().GetResult();
+				cancelled = unit == null;
+				return unit;
+			}));
+		}
+		catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or FormatException)
+		{
+			await ShowMessage(error.Message, Title, MessageBoxButtons.Ok, MessageBoxIcon.Warning);
+			return;
+		}
+
+		if (FormClosed || cancelled)
+			return;
+		if (drawing.Count == 0)
+		{
+			await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), Title, MessageBoxButtons.Ok, MessageBoxIcon.Warning);
+			return;
+		}
+
+		if (DescribeSuggestedProductionRoles(drawing) is { } message &&
+			await ShowMessage(Path.GetFileName(path) + Environment.NewLine + message, LocalizedText.Get("Workspace.ProductionRole"),
+				MessageBoxButtons.YesNo, MessageBoxIcon.Question) != MessageBoxResult.Yes)
+			return;
+
+		if (!FormClosed && !PrepareTransferredGeometry(Path.GetFileNameWithoutExtension(path), drawing.CloneWithSameId(), sourcePath: path))
+			await ShowShapeError(path, drawing);
+	}
+
+	private async Task<DrawingUnits?> AskDxfUnits(RectangleF bounds, DrawingUnits target)
+	{
+		if (FormClosed)
+			return null;
+		if (PresentDxfUnits is { } present)
+		{
+			var message = OpenFileCommand.CreateDxfUnitsMessage(bounds, target);
+			await present(message, LocalizedText.Get("Properties.UNITS"));
+			return OpenFileCommand.DxfUnitsFromChoice(message.Outcome);
+		}
+		return OpenFileCommand.ResolveMissingDxfUnits(OwnerWindow, bounds, target);
 	}
 
 	private async Task ValidatePart(string string_3, List<IDrawObject> list_2, CAMShapeTool camshapeTool_0)
@@ -1362,7 +1437,8 @@ public partial class AddPart : UserControl
 		return offset;
 	}
 
-	private void method_38(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, int int_3, ExtraInfo extraInfo_0)
+	private void method_38(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, int int_3, ExtraInfo extraInfo_0,
+		string sourcePath = null)
 	{
 		if (!FormClosed)
 		{
@@ -1383,6 +1459,7 @@ public partial class AddPart : UserControl
 				DrawingShapes = new List<IDrawObject> { camshapeTool_0 },
 				ShapeName = Path.GetFileNameWithoutExtension(text),
 				FilePath = text,
+				SourceFilePath = sourcePath,
 				Quantity = int_3,
 				Height = size.Height.Round(2),
 				Width = size.Width.Round(2),
@@ -1538,9 +1615,9 @@ public partial class AddPart : UserControl
 			EditPartInCad(path);
 	}
 
-	private void EditPartInCad(string path)
+	private void EditPartInCad(string path, List<IDrawObject> geometry = null)
 	{
-		if (PickPartFiles != null)
+		if (geometry == null && PickPartFiles != null)
 		{
 			string directory = Path.Combine(ApplicationPaths.ProfileRoot, "ImportedParts", "Corrections", Guid.NewGuid().ToString("N"));
 			Directory.CreateDirectory(directory);
@@ -1548,7 +1625,8 @@ public partial class AddPart : UserControl
 			File.Copy(path, copy);
 			PathOfFileToEdit = path = copy;
 		}
-		DxfToEditInCad = path;
+		PathOfFileToEdit = DxfToEditInCad = path;
+		CorrectionGeometry = geometry;
 		IsEditShape = true;
 		NestingType = CommonEnums.NestingAlgorithm.IsEditShape;
 		Finish();
@@ -1765,7 +1843,7 @@ public partial class AddPart : UserControl
 		return list_2;
 	}
 
-	private async Task ShowShapeError(string path)
+	private async Task ShowShapeError(string path, List<IDrawObject> geometry = null)
 	{
 		if (FormClosed)
 			return;
@@ -1779,7 +1857,7 @@ public partial class AddPart : UserControl
 			await dialog.ShowDialog(owner);
 		}
 		if (content.EditInCad)
-			EditPartInCad(path);
+			EditPartInCad(path, geometry);
 	}
 
 	private static void smethod_6(Control control) => control?.Focus();

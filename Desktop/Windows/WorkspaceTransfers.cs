@@ -92,7 +92,7 @@ public partial class MainWorkspace
 
 		try
 		{
-			var geometry = StaticCanvas.OpenFile(parts.PathOfFileToEdit);
+			var geometry = parts.CorrectionGeometry ?? StaticCanvas.OpenFile(parts.PathOfFileToEdit);
 			if (geometry is not { Count: > 0 })
 				throw new InvalidDataException(LocalizedText.Get("Workspace.InvalidTransfer"));
 
@@ -218,19 +218,10 @@ public partial class MainWorkspace
 			? cadCanvas.DataModel.SelectedObjects : cadCanvas.DataModel.ActiveDrawingObjects).ToList();
 		var geometry = source.Where(shape => shape is not GuideTool && shape.ObjectType is not
 			(CommonEnums.eShape.Dimension or CommonEnums.eShape.Image or CommonEnums.eShape.ErrorTool)).ToList();
-		var suggested = geometry.ExpandInsertsForTransfer().Where(shape => !string.IsNullOrEmpty(shape.DxfLayerName) &&
-			shape.EffectiveProductionRole == ProductionRole.Unspecified &&
-			shape.ObjectType is not (CommonEnums.eShape.Text or CommonEnums.eShape.MText or CommonEnums.eShape.Dimension)).ToList();
-		if (suggested.Count > 0)
-		{
-			string message = string.Format(LocalizedText.Get("Workspace.ConfirmSuggestedProductionRoles"),
-				suggested.Count(shape => shape.OperationMode.Mode == CommonEnums.eOperationMode.Cutting),
-				suggested.Count(shape => shape.OperationMode.Mode == CommonEnums.eOperationMode.Marking),
-				suggested.Count(shape => shape.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape));
-			if (DialogHelper.ShowMessage(OwnerWindow, message, LocalizedText.Get("Workspace.ProductionRole"),
+		if (AddPart.DescribeSuggestedProductionRoles(geometry) is { } message &&
+			DialogHelper.ShowMessage(OwnerWindow, message, LocalizedText.Get("Workspace.ProductionRole"),
 				CommonEnums.MessageBoxButtons.YesNo, MessageBoxIconKind.Question) != CommonEnums.MessageBoxResult.Yes)
-				return;
-		}
+			return;
 		string name = Path.GetFileNameWithoutExtension(cadCanvas.FileName);
 		if (string.IsNullOrWhiteSpace(name))
 			name = FindText("Part");

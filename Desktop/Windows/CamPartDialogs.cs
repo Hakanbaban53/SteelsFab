@@ -77,6 +77,7 @@ public partial class MainWorkspace
 			return false;
 		if (!await ConfirmNewCamJob())
 		{
+			parts.DeleteUncommittedTransferFiles();
 			parts.Dispose();
 			return false;
 		}
@@ -88,6 +89,7 @@ public partial class MainWorkspace
 		catch (Exception error) when (Configuration.IsSettingsStorageException(error) || error is ArgumentException)
 		{
 			ExceptionHelper.LogError(error);
+			parts.DeleteUncommittedTransferFiles();
 			parts.Dispose();
 			await ShowCamJobMessage(LocalizedText.Get("Settings.SaveFailed"), CommonFunction.GetUIMessage("ERROR"), IconKind.Error);
 			return false;
@@ -216,6 +218,7 @@ public partial class MainWorkspace
 		form.PickPartFiles = () => PickCamParts(form);
 		form.PresentGallery = ShowStandardParts;
 		form.PresentMessage = ShowWorkspaceMessage;
+		form.PresentDxfUnits = ShowWorkspaceMessage;
 		form.PresentShapeError = error =>
 		{
 			error.Classes.Add("touch");

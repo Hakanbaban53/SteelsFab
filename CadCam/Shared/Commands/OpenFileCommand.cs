@@ -388,6 +388,15 @@ public class OpenFileCommand : BaseCommand
 		if (owner == null)
 			return target;
 
+		var message = CreateDxfUnitsMessage(bounds, target);
+		var dialog = new FrmMessageBoxExtended(message, LocalizedText.Get("Properties.UNITS"));
+		DialogHelper.ApplyDialogResources(dialog);
+		DialogHelper.ShowAvaloniaDialog(owner, dialog);
+		return DxfUnitsFromChoice(dialog.Outcome);
+	}
+
+	internal static DialogMessage CreateDxfUnitsMessage(RectangleF bounds, DrawingUnits target)
+	{
 		double millimeters = UnitHelper.ConversionFactor(DrawingUnits.Millimeters, target);
 		double inches = UnitHelper.ConversionFactor(DrawingUnits.Inches, target);
 		string text = string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.MissingUnits"),
@@ -395,16 +404,15 @@ public class OpenFileCommand : BaseCommand
 			UnitSymbol(target));
 		var message = new DialogMessage(text, CommonEnums.MessageBoxButtons.YesNoCancel, CommonEnums.MessageBoxIcon.Question);
 		message.SetChoiceLabels("mm", "in");
-		var dialog = new FrmMessageBoxExtended(message, LocalizedText.Get("Properties.UNITS"));
-		DialogHelper.ApplyDialogResources(dialog);
-		DialogHelper.ShowAvaloniaDialog(owner, dialog);
-		return dialog.Outcome switch
-		{
-			CommonEnums.MessageBoxResult.Yes => DrawingUnits.Millimeters,
-			CommonEnums.MessageBoxResult.No => DrawingUnits.Inches,
-			_ => null
-		};
+		return message;
 	}
+
+	internal static DrawingUnits? DxfUnitsFromChoice(CommonEnums.MessageBoxResult choice) => choice switch
+	{
+		CommonEnums.MessageBoxResult.Yes => DrawingUnits.Millimeters,
+		CommonEnums.MessageBoxResult.No => DrawingUnits.Inches,
+		_ => null
+	};
 
 	internal static string DescribeDxfSize(RectangleF bounds, DrawingUnits projectUnits) =>
 		string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.DrawingSize"),

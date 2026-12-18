@@ -23,6 +23,8 @@ public partial class CadCanvasControl : DrawingCanvasControl
 {
 	private Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> dictionary_0 = new Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase>();
 
+	private IModel renderedModel;
+
 	private float float_0 = 1f;
 
 	public UcImageOpacity ImageOpacityControl => ucImageOpacity;
@@ -81,6 +83,15 @@ public partial class CadCanvasControl : DrawingCanvasControl
 	{
 		if (!Design.IsDesignMode && CreateResourcesIfNeeded(renderTarget))
 		{
+			var model = CurrentCanvas?.DataModel;
+			if (!ReferenceEquals(renderedModel, model))
+			{
+				renderedModel = model;
+				dictionary_0.Clear();
+				bitmaps.method_0();
+				CanvasD2D.PanImage?.Dispose();
+				CanvasD2D.PanImage = null;
+			}
 			method_3(renderTarget, bitmaps);
 		}
 	}
