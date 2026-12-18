@@ -170,9 +170,7 @@ public class CamCanvas : CommonCanvas
 
 	private ToolPath toolPath_0;
 	[NonSerialized]
-	private IUndoRedoBase toolPathUndoMarker;
-	[NonSerialized]
-	private IUndoRedoBase toolPathRedoMarker;
+	private long toolPathGeometryRevision;
 
 	private bool bool_8;
 
@@ -518,16 +516,13 @@ public class CamCanvas : CommonCanvas
 	}
 
 	internal bool IsToolPathCurrent => ToolPath.Count < 2 ||
-		DataModel != null &&
-		ReferenceEquals(toolPathUndoMarker, DataModel.UndoRedoBuffer.GetLastUndoCommand()) &&
-		ReferenceEquals(toolPathRedoMarker, DataModel.UndoRedoBuffer.GetLastRedoCommand());
+		DataModel != null && toolPathGeometryRevision == DataModel.UndoRedoBuffer.GeometryRevision;
 
 	internal void MarkToolPathCurrent()
 	{
 		if (DataModel == null)
 			return;
-		toolPathUndoMarker = DataModel.UndoRedoBuffer.GetLastUndoCommand();
-		toolPathRedoMarker = DataModel.UndoRedoBuffer.GetLastRedoCommand();
+		toolPathGeometryRevision = DataModel.UndoRedoBuffer.GeometryRevision;
 	}
 
 	public List<IDrawObject> ActiveWithInformerDrawingObjects => DataModel.ActiveDrawingObjects.Union(DataModel.InformerDrawingObjects).ToList();

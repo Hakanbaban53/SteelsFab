@@ -36,6 +36,11 @@ public class UndoRedoBuffer : INotifyPropertyChanged
 
 	private object syncObj = new object();
 
+	[field: NonSerialized]
+	private long geometryRevision;
+
+	internal long GeometryRevision => geometryRevision;
+
 	public bool CanCapture
 	{
 		get
@@ -100,6 +105,7 @@ public class UndoRedoBuffer : INotifyPropertyChanged
 	{
 		_undoBuffer = new List<IUndoRedoBase>();
 		_redoBuffer = new List<IUndoRedoBase>();
+		geometryRevision++;
 		method_2();
 	}
 
@@ -134,6 +140,7 @@ public class UndoRedoBuffer : INotifyPropertyChanged
 				method_2();
 			}
 			Dirty = true;
+			RecordGeometryChange(iundoRedoBase_0);
 		}
 	}
 
@@ -151,6 +158,7 @@ public class UndoRedoBuffer : INotifyPropertyChanged
 				method_2();
 			}
 			Dirty = true;
+			RecordGeometryChange(iundoRedoBase_0);
 		}
 	}
 
@@ -168,6 +176,7 @@ public class UndoRedoBuffer : INotifyPropertyChanged
 				method_2();
 			}
 			Dirty = true;
+			RecordGeometryChange(iundoRedoBase_0);
 		}
 	}
 
@@ -185,12 +194,16 @@ public class UndoRedoBuffer : INotifyPropertyChanged
 	{
 		var source = undo ? _undoBuffer : _redoBuffer;
 		var destination = undo ? _redoBuffer : _undoBuffer;
-		if (source.Count == 0 || !apply(source[^1]))
+		if (source.Count == 0)
 			return false;
-		destination.Add(source[^1]);
+		var command = source[^1];
+		if (!apply(command))
+			return false;
+		destination.Add(command);
 		source.RemoveAt(source.Count - 1);
 		method_2();
 		Dirty = true;
+		RecordGeometryChange(command);
 		return true;
 	}
 
@@ -231,13 +244,15 @@ public class UndoRedoBuffer : INotifyPropertyChanged
 			return false;
 		}
 		bool bool_0 = false;
+		var command = _undoBuffer[^1];
 		method_0(() =>
 		{
-			IUndoRedoBase undoRedoBase = _undoBuffer[_undoBuffer.Count - 1];
-			bool_0 = undoRedoBase.DoUndo(icanvas_0);
+			bool_0 = command.DoUndo(icanvas_0);
 			_undoBuffer.RemoveAt(_undoBuffer.Count - 1);
-			_redoBuffer.Add(undoRedoBase);
+			_redoBuffer.Add(command);
 		});
+		if (bool_0)
+			RecordGeometryChange(command);
 		return bool_0;
 	}
 
@@ -248,13 +263,15 @@ public class UndoRedoBuffer : INotifyPropertyChanged
 			return false;
 		}
 		bool bool_0 = false;
+		var command = _redoBuffer[^1];
 		method_0(() =>
 		{
-			IUndoRedoBase undoRedoBase = _redoBuffer[_redoBuffer.Count - 1];
-			bool_0 = undoRedoBase.DoRedo(icanvas_0);
+			bool_0 = command.DoRedo(icanvas_0);
 			_redoBuffer.RemoveAt(_redoBuffer.Count - 1);
-			_undoBuffer.Add(undoRedoBase);
+			_undoBuffer.Add(command);
 		});
+		if (bool_0)
+			RecordGeometryChange(command);
 		return bool_0;
 	}
 
@@ -331,4 +348,17 @@ public class UndoRedoBuffer : INotifyPropertyChanged
 			PropertyChanged(this, new PropertyChangedEventArgs(string_0));
 		}
 	}
+
+	private void RecordGeometryChange(IUndoRedoBase command)
+	{
+		if (!IsToolPathOnly(command))
+			geometryRevision++;
+	}
+
+	private static bool IsToolPathOnly(IUndoRedoBase command) => command switch
+	{
+		UndoRedoLeadAdd or UndoRedoLeadUpdate or UndoRedoLeadRemove => true,
+		UndoRedoBunch bunch when bunch.Commands.Count > 0 => bunch.Commands.All(IsToolPathOnly),
+		_ => false
+	};
 }
