@@ -2387,8 +2387,12 @@ public abstract class CommonCanvas : ICanvas
 		}
 	}
 
-	public bool SaveCadCommon(ref string string_4, List<IDrawObject> list_0 = null, bool bool_6 = false)
+	public bool SaveCadCommon(ref string string_4, List<IDrawObject> list_0 = null, bool bool_6 = false) =>
+		SaveCadCommon(ref string_4, out _, list_0);
+
+	internal bool SaveCadCommon(ref string string_4, out string splineNotice, List<IDrawObject> list_0 = null)
 	{
+		splineNotice = null;
 		bool pipe = string.Equals(Path.GetExtension(FileName), ".PIPE", StringComparison.OrdinalIgnoreCase);
 		var types = pipe ? new[] { CommonEnums.FileExtension.PIPE, CommonEnums.FileExtension.DXF }
 			: new[] { CommonEnums.FileExtension.DXF };
@@ -2434,6 +2438,7 @@ public abstract class CommonCanvas : ICanvas
 				DataModel.Save(FileName, list_0);
 			}
 			string_4 = FileName;
+			splineNotice = DXFImportExportExtended.GetSplineSaveNotice(FileName, list_0 ?? DataModel.DrawingObjects);
 			return true;
 		}
 		catch (Exception ex)

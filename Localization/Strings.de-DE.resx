@@ -7759,6 +7759,9 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="DxfImport.InvalidCoordinate" xml:space="preserve">
     <value>Das Objekt {0} in DXF-Zeile {1} enthält eine ungültige Koordinate ({2}). Prüfen Sie das Objekt in der Quellzeichnung.</value>
   </data>
+  <data name="DxfExport.SplineVersionNotice" xml:space="preserve">
+    <value>Die Zeichnung wurde in einer neueren DXF-Version gespeichert, damit die Spline-Kurven erhalten bleiben. DXF R12 erfordert eine Annäherung dieser Kurven.</value>
+  </data>
   <data name="Drawing.SaveFailed" xml:space="preserve">
     <value>{0} konnte nicht gespeichert werden. Prüfen Sie die Schreibberechtigung und den freien Speicherplatz am Ziel.</value>
   </data>

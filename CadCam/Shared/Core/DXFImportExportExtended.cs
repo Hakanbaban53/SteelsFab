@@ -56,6 +56,8 @@ public class DXFImportExportExtended : Interface0
 	{
 		try
 		{
+			if (list_0.Any(ContainsSpline))
+				return false;
 			string path = (!string_0.ToUpper().EndsWith(".DXF")) ? (string_0 + ".DXF") : (string_0.Substring(0, string_0.Length - 3) + "DXF");
 			Document document = Writer.CreateR12Document();
 			foreach (IDrawObject item in list_0)
@@ -124,6 +126,14 @@ public class DXFImportExportExtended : Interface0
 		_ => false
 	};
 
+	internal static string GetSplineSaveNotice(string path, IEnumerable<IDrawObject> shapes) =>
+		string.Equals(Path.GetExtension(path), ".dxf", StringComparison.OrdinalIgnoreCase) && shapes.Any(ContainsSpline)
+			? LocalizedText.Get("DxfExport.SplineVersionNotice")
+			: null;
+
+	private static bool ContainsSpline(IDrawObject shape) =>
+		shape is SplineTool || shape is InsertTool insert && insert.InsertParam.InsertObjects.Any(ContainsSpline);
+
 	private static bool RequiresModernDxf(IDrawObject shape) =>
 		shape.DxfEntityColor?.Rgb != null || shape.DxfLayerPattern != null || shape.DxfDisplayPattern != null ||
 		(shape.DxfLayerColor is { } layerColor && layerColor != new DxfColor(DxfColor.DefaultIndex)) ||
@@ -138,6 +148,8 @@ public class DXFImportExportExtended : Interface0
 	{
 		try
 		{
+			if (list_0.Any(ContainsSpline))
+				return false;
 			Document document = Writer.CreateR12Document();
 			bool flag = false;
 			foreach (IDrawObject item in list_0)

@@ -971,8 +971,16 @@ public sealed class DxfExportTests
 			var drawing = StaticCanvas.OpenFile(source, TestContext.Current.CancellationToken);
 			AssertMirroredQuarterCircle(drawing);
 
+			var exporter = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM);
+			var legacy = Path.Combine(directory.FullName, "legacy.DXF");
+			File.WriteAllText(legacy, "previous drawing");
+			Assert.False(exporter.SaveInOldFormat(drawing, legacy));
+			Assert.False(exporter.Save_old(drawing, legacy));
+			Assert.Equal("previous drawing", File.ReadAllText(legacy));
+
 			var saved = Path.Combine(directory.FullName, "saved.DXF");
-			Assert.True(new DXFImportExportExtended().Save(drawing, saved));
+			Assert.True(exporter.Save(drawing, saved));
+			Assert.NotNull(DXFImportExportExtended.GetSplineSaveNotice(saved, drawing));
 			Assert.True(DxfDocument.CheckDxfFileVersion(saved, out _) >= DxfVersion.AutoCad2000);
 			AssertMirroredQuarterCircle(StaticCanvas.OpenFile(saved, TestContext.Current.CancellationToken));
 			using var stream = File.OpenRead(saved);

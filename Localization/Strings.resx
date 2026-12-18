@@ -8960,6 +8960,9 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="DxfImport.InvalidCoordinate" xml:space="preserve">
     <value>The {0} entity at DXF line {1} has an invalid coordinate ({2}). Check the entity in the source drawing.</value>
   </data>
+  <data name="DxfExport.SplineVersionNotice" xml:space="preserve">
+    <value>Saved in a newer DXF version to preserve the spline curves. DXF R12 requires approximating these curves.</value>
+  </data>
   <data name="Drawing.SaveFailed" xml:space="preserve">
     <value>Could not save {0}. Check whether the destination is writable and has free space.</value>
   </data>

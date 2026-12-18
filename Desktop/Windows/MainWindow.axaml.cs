@@ -4506,7 +4506,8 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 				if (flag)
 				{
 					cadCanvas.IsDirty = false;
-					string message = CommonFunction.GetUIMessage("FILES_SAVED");
+					string message = DXFImportExportExtended.GetSplineSaveNotice(cadCanvas.FileName, cadCanvas.DataModel.DrawingObjects)
+						?? CommonFunction.GetUIMessage("FILES_SAVED");
 					if (OwnerWindow is { } owner)
 						DialogHelper.ShowMessage(owner, message, string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 					else
@@ -4561,18 +4562,19 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 					return false;
 				}
 				string string_ = string.Empty;
+				string splineNotice = null;
 				TemporaryTrackSnapPointHelper.ClearAllTrackingPointsAndObjects(cadCanvas);
 				if (cadCanvas.DataModel.SelectedCount != 0)
 				{
 					IEnumerable<IDrawObject> selectedObjects = cadCanvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Image);
 					if (!selectedObjects.IsNullOrEmpty())
 					{
-						flag = cadCanvas.SaveCadCommon(ref string_, selectedObjects.ToList(), addPart_0 != null);
+						flag = cadCanvas.SaveCadCommon(ref string_, out splineNotice, selectedObjects.ToList());
 					}
 				}
 				else
 				{
-					flag = cadCanvas.SaveCadCommon(ref string_, null, addPart_0 != null);
+					flag = cadCanvas.SaveCadCommon(ref string_, out splineNotice);
 				}
 				if (flag)
 				{
@@ -4583,7 +4585,8 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 						Configuration.Save(configuration);
 						Configuration.ReadAndUpdateLastJobConfig();
 					}
-					DialogHelper.ShowMessage(OwnerWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
+					DialogHelper.ShowMessage(OwnerWindow, splineNotice ?? CommonFunction.GetUIMessage("FILES_SAVED"),
+						string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 					cadCanvas.IsDirty = false;
 
 				}
@@ -4766,11 +4769,13 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		TemporaryTrackSnapPointHelper.ClearAllTrackingPointsAndObjects(cadCanvas);
 		string originalPath = cadCanvas.FileName;
 		string savedPath = string.Empty;
-		if (!cadCanvas.SaveCadCommon(ref savedPath))
+		if (!cadCanvas.SaveCadCommon(ref savedPath, out string splineNotice))
 		{
 			cadCanvas.FileName = originalPath;
 			return false;
 		}
+		if (splineNotice != null)
+			DialogHelper.ShowMessage(OwnerWindow, splineNotice, string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		cadCanvas.IsDirty = false;
 		UpdateDocumentTitle();
 		return true;
