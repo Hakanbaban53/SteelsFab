@@ -1,17 +1,69 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
 using netDxf;
 using netDxf.Entities;
+using netDxf.Header;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.ShapeHelpers;
 using Xunit;
 
 namespace SteelsCAM.Tests;
 
 public sealed class DxfExportTests
 {
+	[Fact]
+	public void RationalSplineKeepsItsGeometryWhenSavedFromTheDesktopDrawing()
+	{
+		var path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "rational-quarter-circle.dxf");
+		var original = StaticCanvas.OpenFile(path, TestContext.Current.CancellationToken);
+		AssertQuarterCircle(original);
+
+		var directory = Directory.CreateTempSubdirectory("steelscam-spline-");
+		try
+		{
+			var saved = Path.Combine(directory.FullName, "saved.DXF");
+			Assert.True(new DXFImportExportExtended().Save(original.Select(shape => shape.Clone()).ToList(), saved));
+			Assert.True(DxfDocument.CheckDxfFileVersion(saved, out _) >= DxfVersion.AutoCad2000);
+			AssertNetDxfQuarterCircle(saved);
+			AssertQuarterCircle(StaticCanvas.OpenFile(saved, TestContext.Current.CancellationToken));
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		static void AssertQuarterCircle(List<IDrawObject> geometry)
+		{
+			var spline = Assert.IsType<SplineTool>(Assert.Single(geometry));
+			Assert.Equal(MathF.Sqrt(0.5f), spline.SplineParam.Weights[1], precision: 6);
+			var points = spline.GetPolylinePoints(isAllPoints: true);
+			Assert.Equal((100, 0), (points[0].XWhole, points[0].YWhole));
+			Assert.Equal((0, 100), (points[^1].XWhole, points[^1].YWhole));
+			Assert.All(points, point =>
+				Assert.InRange(Math.Sqrt(point.XWhole * point.XWhole + point.YWhole * point.YWhole), 99.99999, 100.00001));
+			var segments = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(geometry);
+			Assert.NotEmpty(segments);
+			Assert.All(segments, segment =>
+			{
+				var line = Assert.IsType<LineTool>(segment);
+				var midpoint = (line.LineParam.StartPoint + line.LineParam.EndPoint) / 2;
+				Assert.InRange(Math.Sqrt(midpoint.XWhole * midpoint.XWhole + midpoint.YWhole * midpoint.YWhole), 99.95, 100.00001);
+			});
+		}
+
+		static void AssertNetDxfQuarterCircle(string filename)
+		{
+			using var stream = File.OpenRead(filename);
+			var spline = Assert.IsType<Spline>(Assert.Single(CadDrawing.Read(stream).Entities));
+			Assert.Equal(Math.Sqrt(0.5), spline.Weights[1], precision: 6);
+		}
+	}
+
 	[Fact]
 	public void ReadsRationalSplineWeightsThroughTheDrawingConversion()
 	{

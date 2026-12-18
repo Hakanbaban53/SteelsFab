@@ -222,15 +222,13 @@ public class SplineTool : IDrawObject
 
 	public override EntityObject GetNetDXFEntity()
 	{
-		List<Vector3> list = new List<Vector3>();
-		for (int i = 0; i < SplineParam.ControlPoints.Count; i++)
-		{
-			list.Add(new Vector3(SplineParam.ControlPoints[i].X, SplineParam.ControlPoints[i].Y, 0.0));
-		}
+		var controlPoints = SplineParam.ControlPoints.Select(point => new Vector3(point.XWhole, point.YWhole, 0));
+		var weights = SplineParam.Weights.Select(weight => (double)weight);
 		var knots = SplineParam.KnotVector.Select(knot => (double)knot);
-		Spline spline = new Spline(list, null, knots, (short)SplineParam.Degree, closedPeriodic: false);
-		spline.Color = new AciColor(OperationMode.ToColorCode());
-		return spline;
+		return new Spline(controlPoints, weights, knots, (short)SplineParam.Degree, closedPeriodic: false)
+		{
+			Color = new AciColor(OperationMode.ToColorCode())
+		};
 	}
 
 	public override void OnMouseUp(ICanvas canvas, UnitPoint point)
