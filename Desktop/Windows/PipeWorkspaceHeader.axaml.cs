@@ -30,7 +30,7 @@ internal sealed partial class PipeWorkspaceHeader : UserControl
 
 	internal void SetButtonSize(double size)
 	{
-		PipeCatalogButton.Height = PipeCloseButton.Height = size;
+		PipeCatalogButton.Height = PipeOpenDraft.Height = PipeSaveDraft.Height = PipeCloseButton.Height = size;
 		PipeCloseButton.Width = size;
 	}
 
