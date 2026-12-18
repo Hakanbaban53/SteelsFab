@@ -96,7 +96,7 @@ public class DeleteLoopCommand : BaseCommand
 			list.Add(@class.CAMShapeTool_0);
 			if (LoopHelper.IsToolPathExist(list, wPFCamCanvas.ToolPath))
 			{
-				Common.ShowMessage(CurrentCanvas.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CurrentCanvas.GetUIMessage("INVALID_OPERATION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+				_ = CurrentCanvas.ShowCommandDialog(CurrentCanvas.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CurrentCanvas.GetUIMessage("INVALID_OPERATION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 				wPFCamCanvas.DataModel.RemoveSelectedObjects();
 				wPFCamCanvas.DoInvalidate();
 				return;

@@ -294,6 +294,12 @@ internal partial class DrawingInputForm : UserControl
 
 	internal void FocusConfirmation() => btnOk.Focus();
 
+	private void InputFields_SizeChanged(object sender, SizeChangedEventArgs e)
+	{
+		if (Classes.Contains("side-actions") && lastEditor?.IsFocused == true)
+			lastEditor.BringIntoView();
+	}
+
 	internal void FocusFirstField() =>
 		fields.Find(field => field.Editor.IsEffectivelyVisible)?.Editor.Focus();
 

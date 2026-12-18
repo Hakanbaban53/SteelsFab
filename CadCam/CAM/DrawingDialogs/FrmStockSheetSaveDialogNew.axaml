@@ -1,23 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
 <Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmStockSheetSaveDialogNew"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Name="frmMain" Title="{DynamicResource SaveRemnant}" Height="500" Width="800" CanResize="False" Classes="fit-work-area"
+        Height="500" Width="800" CanResize="False" Classes="fit-work-area"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Icon="/Assets/app.ico"
-        Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
-        Loaded="frmMain_Loaded" KeyDown="frmMain_KeyDown">
-  <Grid Margin="5">
-    <Grid Name="pnlPreviewCanvas" RowDefinitions="Auto,*">
-      <TextBlock Margin="5,2,5,0" Foreground="{DynamicResource ThemeAccent}" Text="{DynamicResource SaveSheetNote}"
-                 TextWrapping="Wrap" />
-      <Grid Grid.Row="1" RowDefinitions="*,Auto" Margin="5" Background="{DynamicResource ThemeCanvas}">
-        <Grid Name="previewViewport" PointerPressed="PreviewPointerPressed" SizeChanged="PreviewSizeChanged"
-              Margin="5" MaxHeight="399" MaxWidth="700" FlowDirection="LeftToRight" Background="Transparent" Cursor="Hand">
-          <Image x:Name="previewCamCanvas" Stretch="None" IsHitTestVisible="False" />
-        </Grid>
-        <Button Grid.Row="1" Name="btnClose" Classes="application-dialog" Content="{DynamicResource Close}"
-                HorizontalAlignment="Right" MinWidth="75" MinHeight="36" Margin="3" Click="btnClose_Click" />
-      </Grid>
-    </Grid>
-    <Grid Name="pnlSaveDialog" IsVisible="False" />
-  </Grid>
-</Window>
+        Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" />

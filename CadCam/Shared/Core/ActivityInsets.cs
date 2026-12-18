@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Platform;
 using Avalonia.Controls.Primitives;
 using Avalonia.Markup.Xaml.MarkupExtensions;
+using Avalonia.Threading;
 
 namespace SteelsCAM.CadCam;
 
@@ -12,6 +13,7 @@ internal static class ActivityInsets
 	{
 		view[!TemplatedControl.BackgroundProperty] = new DynamicResourceExtension("ThemeWindow");
 		var margin = view.Margin;
+		TopLevel host = null;
 		IInputPane inputPane = null;
 		view.Loaded += (_, _) =>
 		{
@@ -20,23 +22,41 @@ internal static class ActivityInsets
 
 			insets.DisplayEdgeToEdgePreference = true;
 			inputPane = topLevel.InputPane;
-			if (inputPane != null)
-				inputPane.StateChanged += UpdateKeyboardMargin;
+			if (inputPane == null)
+				return;
+
+			host = topLevel;
+			inputPane.StateChanged += InputPaneStateChanged;
+			insets.SafeAreaChanged += SafeAreaChanged;
+			host.SizeChanged += HostSizeChanged;
+			RefreshKeyboardMargin();
 		};
 		view.Unloaded += (_, _) =>
 		{
 			if (inputPane == null)
 				return;
 
-			inputPane.StateChanged -= UpdateKeyboardMargin;
+			inputPane.StateChanged -= InputPaneStateChanged;
+			host.InsetsManager.SafeAreaChanged -= SafeAreaChanged;
+			host.SizeChanged -= HostSizeChanged;
+			host = null;
 			inputPane = null;
 			view.Margin = margin;
 		};
 
-		void UpdateKeyboardMargin(object sender, InputPaneStateEventArgs e)
-		{
-			double keyboardHeight = e.NewState == InputPaneState.Open ? e.EndRect.Height : 0;
+		void InputPaneStateChanged(object sender, InputPaneStateEventArgs e) =>
+			SetKeyboardMargin(e.NewState == InputPaneState.Open ? e.EndRect.Height : 0);
+
+		void SafeAreaChanged(object sender, SafeAreaChangedArgs e) => ScheduleKeyboardRefresh();
+		void HostSizeChanged(object sender, SizeChangedEventArgs e) => ScheduleKeyboardRefresh();
+
+		// Android can resize the input pane during rotation without a keyboard visibility change.
+		void ScheduleKeyboardRefresh() => Dispatcher.UIThread.Post(RefreshKeyboardMargin, DispatcherPriority.Loaded);
+
+		void RefreshKeyboardMargin() =>
+			SetKeyboardMargin(inputPane is { State: InputPaneState.Open } pane ? pane.OccludedRect.Height : 0);
+
+		void SetKeyboardMargin(double keyboardHeight) =>
 			view.Margin = new Thickness(margin.Left, margin.Top, margin.Right, margin.Bottom + keyboardHeight);
-		}
 	}
 }

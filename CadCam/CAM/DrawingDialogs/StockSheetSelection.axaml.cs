@@ -9,7 +9,6 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using Avalonia.Media.Imaging;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -30,7 +29,6 @@ internal partial class StockSheetSelection : UserControl
 	private bool isExporting;
 
 	private readonly StockSheetPreview preview = new();
-	private Bitmap previewImage;
 
 	public StockSheetInfo SelectedStockSheetInfo { get; private set; }
 	public bool Accepted { get; private set; }
@@ -70,7 +68,7 @@ internal partial class StockSheetSelection : UserControl
 
 	private void RefreshPreview()
 	{
-		Bitmap image = null;
+		DrawingImage image = null;
 		var viewport = SheetPreviewViewport.Bounds.Deflate(SheetViewer.Margin).Size;
 		if (SelectedStockSheetInfo is { Width: > 0, Height: > 0 } sheet && viewport.Width > 0 && viewport.Height > 0)
 		{
@@ -82,9 +80,7 @@ internal partial class StockSheetSelection : UserControl
 					preview.LoadRemnantText(used);
 					usedPortions = StockHelper.CreateUsedPortionTools(used);
 				}
-				double scaling = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
-				var dpi = new Vector(96 * scaling, 96 * scaling);
-				image = preview.Render(usedPortions, sheet.Width, sheet.Height, viewport, dpi, rotated: false);
+				image = preview.Render(usedPortions, sheet.Width, sheet.Height, viewport, rotated: false);
 			}
 			catch (Exception error)
 			{
@@ -92,8 +88,6 @@ internal partial class StockSheetSelection : UserControl
 			}
 		}
 		SheetViewer.Source = image;
-		previewImage?.Dispose();
-		previewImage = image;
 	}
 
 	private string method_1(Configuration configuration_0)
@@ -423,8 +417,6 @@ internal partial class StockSheetSelection : UserControl
 	{
 		AppTheme.Changed -= ThemeChanged;
 		SheetViewer.Source = null;
-		previewImage?.Dispose();
-		previewImage = null;
 		base.OnDetachedFromVisualTree(e);
 	}
 

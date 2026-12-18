@@ -14,11 +14,15 @@ internal static class CanvasViewport
 
 	internal static Matrix3x2 Zoom(Matrix3x2 view, Vector2 pointer, float percent)
 	{
-		float scale = view.M11;
 		float ratio = percent / 100f;
-		scale = ClampScale(ratio > 0f ? scale + scale * ratio : scale / (1f - ratio));
-		var anchor = ToDrawingPoint(view, pointer);
-		return new Matrix3x2(scale, 0f, 0f, scale, pointer.X - anchor.X * scale, pointer.Y + anchor.Y * scale);
+		return ScaleAt(view, pointer, pointer, ratio > 0f ? 1f + ratio : 1f / (1f - ratio));
+	}
+
+	internal static Matrix3x2 ScaleAt(Matrix3x2 view, Vector2 from, Vector2 to, float factor)
+	{
+		float scale = ClampScale(view.M11 * factor);
+		var anchor = ToDrawingPoint(view, from);
+		return new Matrix3x2(scale, 0f, 0f, scale, to.X - anchor.X * scale, to.Y + anchor.Y * scale);
 	}
 
 	internal static Matrix3x2? Fit(RectangleF bounds, int width, int height)

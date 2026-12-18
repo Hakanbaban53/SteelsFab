@@ -21,7 +21,8 @@ public class DeleteLoopAllCommand : BaseCommand
 		}
 		if (CurrentCanvas.DataModel.SelectedCount == 0)
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			_ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"),
+				CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			CurrentCanvas.SetCommand(new NoneCommand());
 			return;
 		}
@@ -46,7 +47,8 @@ public class DeleteLoopAllCommand : BaseCommand
 		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
 		if (LoopHelper.IsToolPathExist(wPFCamCanvas))
 		{
-			Common.ShowMessage(CurrentCanvas.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CurrentCanvas.GetUIMessage("INVALID_OPERATION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+			_ = CurrentCanvas.ShowCommandDialog(CurrentCanvas.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"),
+				CurrentCanvas.GetUIMessage("INVALID_OPERATION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 			wPFCamCanvas.DataModel.RemoveSelectedObjects();
 			wPFCamCanvas.DoInvalidate();
 			return;

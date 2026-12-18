@@ -25,7 +25,7 @@
   <ItemGroup>
     <RuntimeAsset Include="$(MSBuildThisFileDirectory)..\Assets\Icons\Product\logo-128.png" Dest="Images\" />
     <RuntimeAsset Include="$(RuntimeAssetsDir)StandardParts\**" Dest="StandardParts\" />
-    <ProjectReference Include="..\Simulator\SteelsCAM.Simulator.csproj" ReferenceOutputAssembly="false" Private="false" OutputItemType="SimulatorExe" />
+    <ProjectReference Include="..\Simulator\SteelsCAM.Simulator.csproj" Private="true" OutputItemType="SimulatorExe" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />

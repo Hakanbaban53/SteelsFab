@@ -302,7 +302,7 @@ public partial class MainWorkspace
 			return;
 
 		string title = FindText("LPB_Open");
-		var extensions = OpenFileCommand.CadFileTypes();
+		CommonEnums.FileExtension[] extensions = [.. OpenFileCommand.CadFileTypes(), CommonEnums.FileExtension.LegacyCca];
 		var previousFocus = topLevel.FocusManager?.GetFocusedElement();
 		OpenFileCommand command = null;
 		try
@@ -334,6 +334,18 @@ public partial class MainWorkspace
 			string path = await PreviewImportedFile(this, file, name, extensions, "ImportedDrawings");
 			if (path == null || IsPipeWorkspaceSelected || CurrentAppMode != CommonEnums.eApplicationMode.CAD)
 				return;
+			if (Path.GetExtension(path).Equals(".cca", StringComparison.OrdinalIgnoreCase))
+			{
+				if (await cadCanvas.ReadCcaAsync(path, async () => await ConfirmCadReplacement() &&
+					this.IsAttachedToVisualTree() && !IsPipeWorkspaceSelected && CurrentAppMode == CommonEnums.eApplicationMode.CAD))
+				{
+					cadCanvasDx.FitToWindow(cadCanvas.DataModel.ActiveDrawingObjects);
+					method_17();
+					UpdateDocumentTitle();
+					FocusDrawingInput();
+				}
+				return;
+			}
 
 			command = new OpenFileCommand();
 			method_1(command);

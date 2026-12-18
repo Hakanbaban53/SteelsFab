@@ -217,7 +217,7 @@ public class CutEdgeNotCutEdgeCommand : BaseCommand
 		}
 		if (flag3)
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("THIS_COMMAND_IS_FOR_STRAIGHT_CUT_ONLY"), CommonFunction.GetUIMessage(_IsCutEdgeMode ? "CUT_EDGE" : "NOT_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+			_ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("THIS_COMMAND_IS_FOR_STRAIGHT_CUT_ONLY"), CommonFunction.GetUIMessage(_IsCutEdgeMode ? "CUT_EDGE" : "NOT_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		}
 	}
 
@@ -485,7 +485,7 @@ public class CutEdgeNotCutEdgeCommand : BaseCommand
 		{
 			return false;
 		}
-		Common.ShowMessage(CommonFunction.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CommonFunction.GetUIMessage(_IsCutEdgeMode ? "CUT_EDGE" : "NOT_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+		_ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CommonFunction.GetUIMessage(_IsCutEdgeMode ? "CUT_EDGE" : "NOT_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		return true;
 	}
 
@@ -495,7 +495,7 @@ public class CutEdgeNotCutEdgeCommand : BaseCommand
 		{
 			return false;
 		}
-		Common.ShowMessage(CommonFunction.GetUIMessage("THIS_COMMAND_IS_FOR_STRAIGHT_CUT_ONLY"), CommonFunction.GetUIMessage(_IsCutEdgeMode ? "CUT_EDGE" : "NOT_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+		_ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("THIS_COMMAND_IS_FOR_STRAIGHT_CUT_ONLY"), CommonFunction.GetUIMessage(_IsCutEdgeMode ? "CUT_EDGE" : "NOT_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		return true;
 	}
 
@@ -505,7 +505,7 @@ public class CutEdgeNotCutEdgeCommand : BaseCommand
 		{
 			return false;
 		}
-		Common.ShowMessage(CommonFunction.GetUIMessage("THIS_COMMAND_IS_FOR_STRAIGHT_CUT_ONLY"), CommonFunction.GetUIMessage(_IsCutEdgeMode ? "CUT_EDGE" : "NOT_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+		_ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("THIS_COMMAND_IS_FOR_STRAIGHT_CUT_ONLY"), CommonFunction.GetUIMessage(_IsCutEdgeMode ? "CUT_EDGE" : "NOT_CUT_EDGE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 		return true;
 	}
 

@@ -16,6 +16,8 @@ namespace SteelsCAM.CadCam.Command;
 
 public class ConnectPartsManuallyCommand : BaseCommand
 {
+	private bool processingPoint;
+
 	private class Class1943
 	{
 		public IDrawObject idrawObject_0;
@@ -306,7 +308,7 @@ public class ConnectPartsManuallyCommand : BaseCommand
 
 	public override async void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
 	{
-		if (!CanExecute())
+		if (!CanExecute() || processingPoint)
 		{
 			return;
 		}
@@ -331,9 +333,21 @@ public class ConnectPartsManuallyCommand : BaseCommand
 		else
 		{
 			MousePoint = mousePoint;
-			if (commandSenderType == CommandEnums.CommandSenderType.MouseDown && !await method_21(MousePoint))
+			if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
 			{
-				CurrentCanvas.SetCommand(new NoneCommand());
+				processingPoint = true;
+				try
+				{
+					bool continueCommand = await method_21(mousePoint);
+					if (CurrentCanvas.CurrentCommand != this)
+						return;
+					if (!continueCommand)
+						CurrentCanvas.SetCommand(new NoneCommand());
+				}
+				finally
+				{
+					processingPoint = false;
+				}
 			}
 			ShowCommandStatus(CurrentCommandStatusExtended);
 			CurrentCanvas.DoInvalidate();
@@ -343,6 +357,18 @@ public class ConnectPartsManuallyCommand : BaseCommand
 	public override void Cancel()
 	{
 		method_25();
+	}
+
+	private async Task<bool> ConfirmConnection(LineTool first, LineTool second, CAMShapeTool from, CAMShapeTool to)
+	{
+		var canvas = (CamCanvas)CurrentCanvas;
+		if (ConnectPartCommandHelper.IsValidConnection(first, second, from, to, canvas))
+			return true;
+
+		var buttons = canvas.PresentCommandDialog == null ? MessageBoxButtons.YesNo : MessageBoxButtons.YesNoCancel;
+		var answer = await canvas.ShowCommandDialog(CustomResourceManager.GetUIMessage("INVALID_PART_CONNECTION_MESSAGE"),
+			CustomResourceManager.GetUIMessage("INVALID_PART_CONNECTION"), buttons, MessageBoxIcon.Warning);
+		return answer == MessageBoxResult.Yes && canvas.CurrentCommand == this;
 	}
 
 	public override void ShowCommandStatus()
@@ -364,7 +390,7 @@ public class ConnectPartsManuallyCommand : BaseCommand
 		CurrentCanvas.SetStatusBarMessage(empty, string_);
 	}
 
-	private void method_1(CAMShapeTool camshapeTool_2, CAMShapeTool camshapeTool_3, ref ConnectionData connectionData_0, ConnectingResult connectingResult_2, ConnectingResult connectingResult_3)
+	private async Task ConnectEdges(CAMShapeTool camshapeTool_2, CAMShapeTool camshapeTool_3, ConnectionData connectionData_0, ConnectingResult connectingResult_2, ConnectingResult connectingResult_3)
 	{
 		if (connectionData_0 == null || connectionData_0.ConnectionLine1 == null || connectionData_0.ConnectionLine2 == null)
 		{
@@ -372,14 +398,8 @@ public class ConnectPartsManuallyCommand : BaseCommand
 		}
 		LineTool connectionLine = connectionData_0.ConnectionLine1;
 		LineTool connectionLine2 = connectionData_0.ConnectionLine2;
-		if (!ConnectPartCommandHelper.IsValidConnection(connectionLine, connectionLine2, camshapeTool_2, camshapeTool_3, CurrentCanvas as CamCanvas))
-		{
-			MessageBoxResult dialogResult = Common.ShowMessage(CustomResourceManager.GetUIMessage("INVALID_PART_CONNECTION_MESSAGE"), CustomResourceManager.GetUIMessage("INVALID_PART_CONNECTION"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-			if (dialogResult == MessageBoxResult.No || dialogResult == MessageBoxResult.Cancel)
-			{
-				return;
-			}
-		}
+		if (!await ConfirmConnection(connectionLine, connectionLine2, camshapeTool_2, camshapeTool_3))
+			return;
 		UnitPoint unitPoint = UnitPoint.Null;
 		UnitPoint unitPoint2 = UnitPoint.Null;
 		List<Class1943> list = method_27(unitPoint_1, MousePoint, connectingResult_2.OuterCloseShapeDrawObjects, connectingResult_3.OuterCloseShapeDrawObjects);
@@ -1330,6 +1350,8 @@ public class ConnectPartsManuallyCommand : BaseCommand
 				CamShapeTool1 = cAMShapeTool;
 				ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
 				await ReadConnectionWidth();
+				if (CurrentCanvas.CurrentCommand != this)
+					return false;
 				if (LineOffset == -1.0)
 				{
 					method_6();
@@ -1382,7 +1404,7 @@ public class ConnectPartsManuallyCommand : BaseCommand
 						ConnectionData connectionData_ = method_2(unitPoint_1, unitPoint_5, ConnectingResultA.OuterCloseShapeDrawObjects, ConnectingResultB.OuterCloseShapeDrawObjects);
 						if (connectionData_ != null)
 						{
-							method_1(CamShapeTool1, CamShapeTool2, ref connectionData_, ConnectingResultA, ConnectingResultB);
+							await ConnectEdges(CamShapeTool1, CamShapeTool2, connectionData_, ConnectingResultA, ConnectingResultB);
 						}
 					}
 					else
@@ -1395,13 +1417,15 @@ public class ConnectPartsManuallyCommand : BaseCommand
 					ConnectingResultB = connectingResult;
 					try
 					{
-						method_23(CamShapeTool1, CamShapeTool2, ConnectingResultA, ConnectingResultB, num);
+						await ConnectCorners(CamShapeTool1, CamShapeTool2, ConnectingResultA, ConnectingResultB, num);
 					}
 					catch (Exception exception_)
 					{
 						ExceptionHelper.LogError(exception_);
 					}
 				}
+				if (CurrentCanvas.CurrentCommand != this)
+					return false;
 				CurrentCanvas.DoInvalidate();
 				CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 				method_25();
@@ -1867,7 +1891,7 @@ public class ConnectPartsManuallyCommand : BaseCommand
 		return null;
 	}
 
-	private void method_23(CAMShapeTool camshapeTool_2, CAMShapeTool camshapeTool_3, ConnectingResult connectingResult_2, ConnectingResult connectingResult_3, double double_1)
+	private async Task ConnectCorners(CAMShapeTool camshapeTool_2, CAMShapeTool camshapeTool_3, ConnectingResult connectingResult_2, ConnectingResult connectingResult_3, double double_1)
 	{
 		UnitPoint unitPoint = UnitPoint.Null;
 		UnitPoint unitPoint2 = UnitPoint.Null;
@@ -1974,14 +1998,8 @@ public class ConnectPartsManuallyCommand : BaseCommand
 			lineTool = connectingLinesFromPointsV3[0];
 			lineTool2 = connectingLinesFromPointsV3[1];
 		}
-		if (!ConnectPartCommandHelper.IsValidConnection(lineTool, lineTool2, camshapeTool_2, camshapeTool_3, CurrentCanvas as CamCanvas))
-		{
-			MessageBoxResult dialogResult = Common.ShowMessage(CustomResourceManager.GetUIMessage("INVALID_PART_CONNECTION_MESSAGE"), CustomResourceManager.GetUIMessage("INVALID_PART_CONNECTION"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-			if (dialogResult == MessageBoxResult.No || dialogResult == MessageBoxResult.Cancel)
-			{
-				return;
-			}
-		}
+		if (!await ConfirmConnection(lineTool, lineTool2, camshapeTool_2, camshapeTool_3))
+			return;
 		idrawObject_2 = list_2.First();
 		idrawObject_3 = list_2.Last();
 		if (!IsPossibleValidCornerConnectionBetween(list_2))

@@ -57,6 +57,21 @@ public sealed class CanvasViewportTests
 	}
 
 	[Fact]
+	public void PinchScaleKeepsTheGestureAnchorAndAppliesTranslation()
+	{
+		var view = new Matrix3x2(2, 0, 0, 2, 50, 250);
+		var from = new Vector2(150, 100);
+		var to = new Vector2(170, 120);
+		var drawingPoint = CanvasViewport.ToDrawingPoint(view, from);
+
+		var pinched = CanvasViewport.ScaleAt(view, from, to, 1.5f);
+
+		Assert.Equal(3f, pinched.M11);
+		Assert.Equal(to.X, CanvasViewport.ToScreenPoint(pinched, drawingPoint).X, 4);
+		Assert.Equal(to.Y, CanvasViewport.ToScreenPoint(pinched, drawingPoint).Y, 4);
+	}
+
+	[Fact]
 	public void FitCentersTheDrawingAndPreservesTheFitMargin()
 	{
 		var bounds = new RectangleF(-10, 20, 100, 50);

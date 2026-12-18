@@ -6,7 +6,6 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
@@ -155,7 +154,7 @@ public class MicroJointCommand : BaseCommand
 		}
 		if (leadPoint != null)
 		{
-			DialogHelper.ShowMessage(CurrentCanvas.GetOwnerWindow(), CommonFunction.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+			_ = CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Information);
 			return;
 		}
 		ShapeFinder.Class2134 class2 = ShapeFinder.smethod_7(@class, unitPoint_1, wPFCamCanvas, null, hitWidth, bool_0: false);
@@ -171,7 +170,7 @@ public class MicroJointCommand : BaseCommand
 		IDrawObject drawObject = closeShapeTool.CloseShapeParam.DrawingObjects[class2.Int32_0];
 		if (drawObject.ShapeParam.HasBevel())
 		{
-			DialogHelper.ShowMessage(CurrentCanvas.GetOwnerWindow(), CommonFunction.GetUIMessage("MICROJOINT_CAN_NOT_PERFORM_ON_BEVEL"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+			_ = CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("MICROJOINT_CAN_NOT_PERFORM_ON_BEVEL"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Information);
 			return;
 		}
 		List<CAMShapeTool> list_ = new List<CAMShapeTool>();

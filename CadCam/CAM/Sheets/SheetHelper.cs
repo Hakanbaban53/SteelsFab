@@ -193,7 +193,7 @@ public class SheetHelper
 		{
 			return false;
 		}
-		if (CamSheetDocument.IsSheetPath(string_0))
+		if (CamSheetDocument.IsSheetPath(string_0) || string.Equals(Path.GetExtension(string_0), ".cca", StringComparison.OrdinalIgnoreCase))
 		{
 			try
 			{

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Avalonia;
 using Avalonia.Media;
-using Avalonia.Media.Imaging;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Command.CommandParameter;
@@ -50,13 +49,9 @@ internal sealed class StockSheetPreview
 		}
 	}
 
-	internal RenderTargetBitmap Render(List<UsedPortionTool> usedPortions, double width, double height,
-		Size viewport, Vector dpi, bool rotated, bool showSheetSize = false)
+	internal DrawingImage Render(List<UsedPortionTool> usedPortions, double width, double height,
+		Size viewport, bool rotated, bool showSheetSize = false)
 	{
-		var pixels = PixelSize.FromSizeWithDpi(viewport, dpi);
-		if (pixels.Width <= 0 || pixels.Height <= 0)
-			return null;
-
 		var sheet = new Rect(0, -height, width, height);
 		Matrix transform = CreateTransform(sheet, viewport, rotated, out double scale);
 		if (!double.IsFinite(scale) || scale <= 0)
@@ -66,10 +61,12 @@ internal sealed class StockSheetPreview
 		var colors = new DisplayColors(configuration, screen: true);
 		using var remaining = RemnantHelper.CreateStockBoundary(sheet, usedPortions);
 		var geometry = ShapeClippingHelper.ToGeometry(remaining);
-		var target = new RenderTargetBitmap(pixels, dpi);
-		try
+		var drawing = new DrawingGroup();
+		using (var context = drawing.Open())
 		{
-			using var context = target.CreateDrawingContext();
+			var bounds = new Rect(viewport);
+			context.FillRectangle(Brushes.Transparent, bounds);
+			using var clip = context.PushClip(bounds);
 			using var view = context.PushTransform(transform);
 			var outline = colors.GetBrush(colors.DrawingColor);
 			context.DrawGeometry(colors.GetBrush(colors.SheetColor), new Pen(outline, 1 / scale), geometry);
@@ -82,13 +79,8 @@ internal sealed class StockSheetPreview
 					foreach (var shape in text.TextMarkToolParam.TextMarkCloseShapes)
 						CanvasObjectDrawing.Draw(context, shape, pen);
 			}
-			return target;
 		}
-		catch
-		{
-			target.Dispose();
-			throw;
-		}
+		return new DrawingImage { Drawing = drawing };
 	}
 
 	internal static Matrix CreateTransform(Rect sheet, Size viewport, bool rotated, out double scale)

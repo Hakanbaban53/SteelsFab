@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Interactivity;
 
 namespace SteelsCAM.Desktop;
 
@@ -25,7 +26,7 @@ public sealed partial class MainWindowSideTools : UserControl
         SetActionText(ExportGCode, "Program.Export");
         SetActionText(ApplyCadCorrection, "Workspace.ApplyCorrection");
         SetActionText(CancelCadCorrection, "Workspace.CancelCorrection");
-        menus = [LeftFileActions, LeftRotateCam, LeftMirrorCam, LeftDimensions, LeftCutEdge, BottomMore];
+        menus = [LeftFileActions, LeftRotateCam, LeftMirrorCam, LeftDimensions, LeftCutEdge, BottomMore, BottomInfo, BottomTheme];
         bottomCommands =
         [
             RememberPlacement(qabtnSelectShape, BottomSelect),
@@ -55,6 +56,10 @@ public sealed partial class MainWindowSideTools : UserControl
     }
 
     internal event EventHandler MenuOpened;
+    internal event EventHandler NewFeaturesRequested;
+    internal event EventHandler ReportErrorRequested;
+    internal event EventHandler AboutRequested;
+    internal event Action<string> ThemeSelected;
 
     internal void BindCommand(CommandToolButton button, Action<object> action, bool closeMenus = true)
     {
@@ -112,6 +117,7 @@ public sealed partial class MainWindowSideTools : UserControl
         bool moveButtons = phone != isPhone;
         desktop = isDesktop;
         phone = isPhone;
+        BottomGlobalTools.IsVisible = !desktop;
         if (moveButtons)
             MoveBottomCommands();
 
@@ -173,7 +179,13 @@ public sealed partial class MainWindowSideTools : UserControl
             LeftRailContent.Content = gridButtonGalleryContainer;
         LeftRailContent.IsVisible = !phone;
         BottomTools.IsVisible = phone;
+        BottomGlobalTools.IsVisible = !desktop;
     }
+
+    private void BottomNewFeatures_Click(object sender, RoutedEventArgs e) => NewFeaturesRequested?.Invoke(this, e);
+    private void BottomReportError_Click(object sender, RoutedEventArgs e) => ReportErrorRequested?.Invoke(this, e);
+    private void BottomAbout_Click(object sender, RoutedEventArgs e) => AboutRequested?.Invoke(this, e);
+    private void BottomTheme_Click(object sender, RoutedEventArgs e) => ThemeSelected?.Invoke((string)((Control)sender).Tag);
 
     internal void CloseMenus()
     {

@@ -1,9 +1,11 @@
 using System;
 using System.Diagnostics;
+using System.Threading.Tasks;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.Platform.Storage;
 
 namespace SteelsCAM.Desktop;
 
@@ -36,13 +38,29 @@ internal sealed partial class MainWindowRibbon : UserControl
 	internal bool IsPipeSelected => tabPipe.IsSelected;
 	internal bool IsMinimized => RibbonVisibilityButton.IsChecked == true;
 
-	private void ReleaseNotes_Click(object sender, RoutedEventArgs e) => OpenBrowser(ProjectUrl + "/releases");
-	private void btnReportError_Click(object sender, RoutedEventArgs e) => OpenBrowser(ProjectUrl);
+	private void ReleaseNotes_Click(object sender, RoutedEventArgs e) => _ = OpenBrowser(ProjectUrl + "/releases");
+	private void btnReportError_Click(object sender, RoutedEventArgs e) => _ = OpenBrowser(ProjectUrl);
 	private void btnAbout_Click(object sender, RoutedEventArgs e) => about();
+	internal void OpenReleaseNotes() => _ = OpenBrowser(ProjectUrl + "/releases");
+	internal void OpenReportError() => _ = OpenBrowser(ProjectUrl);
 
-	private static void OpenBrowser(string url)
+	private async Task OpenBrowser(string url)
 	{
-		using var browser = Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+		try
+		{
+			var topLevel = TopLevel.GetTopLevel(this);
+			if (topLevel?.Launcher is { } launcher && await launcher.LaunchUriAsync(new Uri(url)))
+				return;
+
+			if (!OperatingSystem.IsAndroid())
+			{
+				using var browser = Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+			}
+		}
+		catch (Exception exception)
+		{
+			CommonHelpers.ExceptionHelper.LogError(exception);
+		}
 	}
 
 	private void ThemeMenu_Click(object sender, RoutedEventArgs e) =>
@@ -76,6 +94,8 @@ internal sealed partial class MainWindowRibbon : UserControl
 
 	internal void SetCompact(bool compact)
 	{
+		ribbonHelpMenu.IsVisible = !compact;
+		themeMenu.IsVisible = !compact;
 		foreach (var tab in new[] { tabCAD, tabNewCam, tabPipe })
 		{
 			if (compact)

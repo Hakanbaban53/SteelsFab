@@ -279,7 +279,7 @@ public partial class CadCanvasControl : DrawingCanvasControl
 		{
 			var command = CurrentCanvas.CurrentCommand;
 			var view = target.ViewTransform;
-			float opacity = Math.Min(1f, strokeWidth);
+			float opacity = Math.Min(1f, Math.Max(.65f, strokeWidth));
 			if (command is MoveCommand or CopyCommand)
 			{
 				var origin = CurrentCanvas.MCommandHelper.OriginPoint;

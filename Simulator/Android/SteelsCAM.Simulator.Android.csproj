@@ -12,6 +12,7 @@
     <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
   </PropertyGroup>
   <ItemGroup>
+    <AndroidResource Include="Resources/drawable/steelscam.png" />
     <PackageReference Include="Avalonia.Android" Version="12.2.2" />
     <ProjectReference Include="../SteelsCAM.Simulator.csproj" />
   </ItemGroup>

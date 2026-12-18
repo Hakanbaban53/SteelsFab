@@ -20,13 +20,22 @@
     <Style Selector=":is(UserControl).narrow StackPanel#coordinates">
       <Setter Property="Grid.RowSpan" Value="1" />
     </Style>
-    <Style Selector="TextBox#lblOperationStatus">
+    <Style Selector="TextBlock#lblOperationStatus">
       <Setter Property="Grid.Column" Value="1" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="MaxHeight" Value="30" />
+      <Setter Property="TextWrapping" Value="NoWrap" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
     </Style>
-    <Style Selector=":is(UserControl).narrow TextBox#lblOperationStatus">
+    <Style Selector=":is(UserControl).narrow TextBlock#lblOperationStatus">
       <Setter Property="Grid.Row" Value="1" />
       <Setter Property="Grid.Column" Value="0" />
       <Setter Property="Grid.ColumnSpan" Value="3" />
+    </Style>
+    <Style Selector=":is(UserControl).compact TextBlock#lblOperationStatus">
+      <Setter Property="MaxHeight" Value="30" />
+      <Setter Property="FontSize" Value="11" />
     </Style>
     <Style Selector="Grid#canvasZoomToolbar">
       <Setter Property="Grid.Column" Value="2" />
@@ -74,6 +83,19 @@
       <Setter Property="Width" Value="44" />
       <Setter Property="Height" Value="44" />
     </Style>
+    <Style Selector=":is(UserControl).compact Button#btnCancelCommand">
+      <Setter Property="Width" Value="44" />
+      <Setter Property="Height" Value="44" />
+    </Style>
+    <Style Selector="Button#btnCancelCommand">
+      <Setter Property="Width" Value="32" />
+      <Setter Property="Height" Value="32" />
+      <Setter Property="Margin" Value="0,0,4,0" />
+      <Setter Property="FontSize" Value="20" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
   </UserControl.Styles>
   <Border Padding="10,3,6,3">
     <Grid Name="gridStatusBar" MinHeight="34" RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*,Auto">
@@ -85,24 +107,26 @@
         <TextBlock Name="lblCanvasCordY" Text="0" Margin="3,0,6,0" Classes="coordinate" />
         <TextBlock Name="CanvasCoordinateUnit" Text="mm" Foreground="{DynamicResource ThemeMuted}" VerticalAlignment="Center" />
       </StackPanel>
-      <TextBox Name="lblOperationStatus" AutomationProperties.AutomationId="lblOperationStatus" IsVisible="False" Classes="application-dialog"
-               Padding="3,2" MinHeight="0" MaxHeight="56" Margin="4,0" VerticalAlignment="Center"
-               IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
-               Foreground="{DynamicResource ThemeAccent}" FontSize="12" Background="Transparent" BorderThickness="0"
-               ScrollViewer.VerticalScrollBarVisibility="Auto" />
-      <Grid Name="canvasZoomToolbar" HorizontalAlignment="Right" VerticalAlignment="Center" ColumnDefinitions="Auto,Auto,Auto,Auto,Auto">
-        <TextBlock Name="CanvasZoomReadout" AutomationProperties.AutomationId="CanvasZoomReadout" Margin="0,0,8,0" MinWidth="42" TextAlignment="Right" FlowDirection="LeftToRight"
+      <TextBlock Name="lblOperationStatus" AutomationProperties.AutomationId="lblOperationStatus" IsVisible="False" Classes="application-dialog"
+               Padding="3,2" MinHeight="0" MaxHeight="30" Margin="4,0" VerticalAlignment="Center"
+               TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
+               Foreground="{DynamicResource ThemeMuted}" FontSize="12"
+               />
+      <Grid Name="canvasZoomToolbar" HorizontalAlignment="Right" VerticalAlignment="Center" ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+        <Button Name="btnCancelCommand" Grid.Column="0" IsVisible="False" Classes="application-dialog" Content="×"
+                AutomationProperties.AutomationId="btnCancelCommand" AutomationProperties.Name="{DynamicResource Cancel}" ToolTip.Tip="{DynamicResource Cancel}" Click="CancelCommand_Click" />
+        <TextBlock Name="CanvasZoomReadout" Grid.Column="1" AutomationProperties.AutomationId="CanvasZoomReadout" Margin="0,0,8,0" MinWidth="42" TextAlignment="Right" FlowDirection="LeftToRight"
                    VerticalAlignment="Center" Foreground="{DynamicResource ThemeMuted}" FontSize="11" Text="100%" />
-        <Button Name="stbtnZoomWindow" Grid.Column="1" Classes="zoom-button"
+        <Button Name="stbtnZoomWindow" Grid.Column="2" Classes="zoom-button"
                 AutomationProperties.AutomationId="stbtnZoomWindow" AutomationProperties.Name="{DynamicResource ZoomWindow}" ToolTip.Tip="{DynamicResource ZoomWindow}"
                 Content="{StaticResource ZoomWindowGlyph}" />
-        <Button Name="stbtnFitToWindow" Grid.Column="2" Classes="zoom-button"
+        <Button Name="stbtnFitToWindow" Grid.Column="3" Classes="zoom-button"
                 AutomationProperties.AutomationId="stbtnFitToWindow" AutomationProperties.Name="{DynamicResource FitToWindow}" ToolTip.Tip="{DynamicResource FitToWindow}"
                 Content="{StaticResource FitToWindowGlyph}" />
-        <RepeatButton Name="btnZoomWindowZoomOut" Grid.Column="3" Classes="zoom-button"
+        <RepeatButton Name="btnZoomWindowZoomOut" Grid.Column="4" Classes="zoom-button"
                       AutomationProperties.AutomationId="btnZoomWindowZoomOut" AutomationProperties.Name="{DynamicResource ZoomOut}" ToolTip.Tip="{DynamicResource ZoomOut}"
                       Content="{StaticResource ZoomOutGlyph}" />
-        <RepeatButton Name="btnZoomWindowZoomIn" Grid.Column="4" Classes="zoom-button"
+        <RepeatButton Name="btnZoomWindowZoomIn" Grid.Column="5" Classes="zoom-button"
                       AutomationProperties.AutomationId="btnZoomWindowZoomIn" AutomationProperties.Name="{DynamicResource ZoomIn}" ToolTip.Tip="{DynamicResource ZoomIn}"
                       Content="{StaticResource ZoomInGlyph}" />
         <TextBlock Name="lblCadPopupStatus" IsVisible="False" />

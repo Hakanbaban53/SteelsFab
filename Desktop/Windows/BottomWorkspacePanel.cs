@@ -149,6 +149,7 @@ public partial class MainWorkspace
 	private void InitializeStatusBar()
 	{
 		drawingStatusBar = drawingSurface.StatusBar;
+		drawingStatusBar.CancelRequested += (_, _) => CancelCommand(this, null);
 		drawingStatusBar.ConnectZoomButtons(
 			() => stbtnZoomWindow_Click(this, null), () => stbtnFitToWindow_Click(this, null),
 			() => btnZoomWindowZoomOut_Click(this, null), () => btnZoomWindowZoomIn_Click(this, null));
@@ -167,6 +168,7 @@ public partial class MainWorkspace
 	private void UpdateStatusMessage(string text)
 	{
 		drawingStatusBar.SetOperationStatus(text);
+		UpdateCommandCancellation();
 	}
 
 	private void InitializeBottomPanel()

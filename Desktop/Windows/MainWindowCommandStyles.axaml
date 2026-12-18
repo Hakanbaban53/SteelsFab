@@ -8,6 +8,13 @@
       <Setter Property="CornerRadius" Value="7" />
       <Setter Property="Padding" Value="4" />
     </Style>
+    <Style Selector="StackPanel.command-list > local|CommandToolButton">
+      <Setter Property="AutomationProperties.Name" Value="{Binding Header, RelativeSource={RelativeSource Self}}" />
+    </Style>
+    <Style Selector="StackPanel.command-list > local|CommandToolButton /template/ TextBlock#caption">
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="TextTrimming" Value="None" />
+    </Style>
     <Style Selector="local|CommandToolButton">
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />

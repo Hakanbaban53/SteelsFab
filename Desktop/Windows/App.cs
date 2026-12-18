@@ -85,6 +85,11 @@ public sealed class App : Application
 		{
 			CultureInfo.DefaultThreadCurrentCulture = CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
 			AppTheme.Initialize(this);
+			Dispatcher.UIThread.UnhandledException += (_, e) =>
+			{
+				e.Handled = true;
+				ExceptionHelper.LogError(e.Exception);
+			};
 			InitializeWorkspaceRuntime();
 			AppDomain.CurrentDomain.AssemblyResolve += ResolveEmbeddedAssembly;
 			activity.MainViewFactory = () =>

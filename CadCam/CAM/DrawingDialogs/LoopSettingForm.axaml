@@ -8,10 +8,10 @@
     <Style Selector="icons|AvaloniaCommandIcon.loop-preview">
       <Setter Property="Height" Value="95" />
     </Style>
-    <Style Selector="UserControl.touch TextBox.application-dialog, UserControl.touch Button.application-dialog">
+    <Style Selector=":is(UserControl).touch TextBox.application-dialog, :is(UserControl).touch Button.application-dialog">
       <Setter Property="MinHeight" Value="44" />
     </Style>
-    <Style Selector="UserControl.short icons|AvaloniaCommandIcon.loop-preview">
+    <Style Selector=":is(UserControl).short icons|AvaloniaCommandIcon.loop-preview">
       <Setter Property="Height" Value="56" />
     </Style>
     <Style Selector="Grid.loop-settings">
@@ -20,10 +20,10 @@
     <Style Selector="WrapPanel.loop-actions">
       <Setter Property="Margin" Value="0,8,0,0" />
     </Style>
-    <Style Selector="UserControl.short Grid.loop-settings">
+    <Style Selector=":is(UserControl).short Grid.loop-settings">
       <Setter Property="Margin" Value="8,0,8,4" />
     </Style>
-    <Style Selector="UserControl.short WrapPanel.loop-actions">
+    <Style Selector=":is(UserControl).short WrapPanel.loop-actions">
       <Setter Property="Margin" Value="0,2,0,0" />
     </Style>
   </UserControl.Styles>

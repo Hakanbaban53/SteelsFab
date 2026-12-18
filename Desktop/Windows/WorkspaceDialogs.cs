@@ -8,7 +8,9 @@ using Avalonia.Layout;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.VisualTree;
+using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.DrawingDialogs;
+using SteelsCAM.Data;
 using SteelsCAM.Localization;
 using SteelsCAM.Pipe;
 using SteelsCAM.Printing.Views;
@@ -96,11 +98,25 @@ public partial class MainWorkspace
 		}
 	}
 
-	private void PresentWorkspaceCommandMessage(string message, string title, IconKind icon) =>
-		_ = ShowWorkspaceCommandMessage(message, title, icon);
+	private async Task<bool> ShowScaleInput(ScaleInputParam draft)
+	{
+		var form = new DrawingInputForm(draft, showMouseInput: false, inlineActions: false);
+		DialogHelper.ApplyLocalizedResources(form, "frminputdialogv2");
+		form.UseTouchLayout();
+		await ShowWorkspaceDialog(form, LocalizedText.Get("Wpf.frminputdialogv2.Title"),
+			handler => form.Finished += handler, form.FocusConfirmation, width: 460, compact: true);
+		return form.Accepted;
+	}
 
-	private Task ShowWorkspaceCommandMessage(string message, string title, IconKind icon) =>
-		ShowWorkspaceMessage(message, title, Buttons.Ok, icon);
+	private void PresentWorkspaceCommandMessage(string message, string title, IconKind icon) =>
+		_ = ShowWorkspaceMessage(message, title, Buttons.Ok, icon);
+
+	private Task ShowRemnantSavePreview(RemnantSavePreview preview)
+	{
+		preview.Classes.Add("touch");
+		return ShowWorkspaceDialog(preview, preview.Title, handler => preview.Finished += handler,
+			preview.FocusClose, width: 750, canDismiss: preview.TryDismiss);
+	}
 
 	private Task ShowPropertyGrid(PropertyGridForm form)
 	{
@@ -159,7 +175,7 @@ public partial class MainWorkspace
 	private async Task<Result> ShowWorkspaceMessage(string text, string title, Buttons buttons, IconKind icon)
 	{
 		var message = new DialogMessage(text, buttons, icon, noIsCancel: true);
-		await ShowWorkspaceMessage(message, title);
+		await ShowWorkspaceMessage(message, title ?? ProductIdentity.Name);
 		return message.Outcome == Result.None ? message.CloseResult : message.Outcome;
 	}
 
@@ -184,20 +200,26 @@ public partial class MainWorkspace
 		void Finish() => completion.TrySetResult();
 		subscribeToFinish(Finish);
 
-		var header = new TextBlock
+		DockPanel panel = null;
+		Control cardContent = view;
+		if (!string.IsNullOrWhiteSpace(title) || titleResource != null)
 		{
-			Text = title, TextWrapping = TextWrapping.Wrap, FontWeight = FontWeight.SemiBold,
-			Margin = new Thickness(14, 9, 14, 6),
-			[!TextBlock.ForegroundProperty] = new DynamicResourceExtension("ThemeText")
-		};
-		if (titleResource != null)
-			header[!TextBlock.TextProperty] = new DynamicResourceExtension(titleResource);
-		header.Bind(FlowDirectionProperty, view.GetObservable(FlowDirectionProperty));
-		DockPanel.SetDock(header, Dock.Top);
-		var panel = new DockPanel { Children = { header, view } };
+			var header = new TextBlock
+			{
+				Text = title, TextWrapping = TextWrapping.Wrap, FontWeight = FontWeight.SemiBold,
+				Margin = new Thickness(14, 9, 14, 6),
+				[!TextBlock.ForegroundProperty] = new DynamicResourceExtension("ThemeText")
+			};
+			if (titleResource != null)
+				header[!TextBlock.TextProperty] = new DynamicResourceExtension(titleResource);
+			header.Bind(FlowDirectionProperty, view.GetObservable(FlowDirectionProperty));
+			DockPanel.SetDock(header, Dock.Top);
+			panel = new DockPanel { Children = { header, view } };
+			cardContent = panel;
+		}
 		var card = new Border
 		{
-			Child = panel,
+			Child = cardContent,
 			MaxWidth = width,
 			MaxHeight = compact ? double.PositiveInfinity : 760,
 			VerticalAlignment = compact ? VerticalAlignment.Center : VerticalAlignment.Stretch,
@@ -238,8 +260,10 @@ public partial class MainWorkspace
 				quantity.SetSideActions(availableSize.Width >= 480 && availableSize.Height < 190);
 			if (view is PropertyGridForm propertiesForm)
 				propertiesForm.SetSideActions(availableSize.Width >= 480 && availableSize.Height < 210);
+			if (view is DrawingInputForm { SelectedObject: ScaleInputParam } scale)
+				scale.Classes.Set("side-actions", availableSize.Width >= 480 && availableSize.Height < 190);
 			if (view is LoopSettingForm loop)
-				loop.SetShortLayout(availableSize.Height < 330);
+				loop.SetShortLayout(availableSize.Height < 350);
 		}
 		SetCardBounds(Bounds.Size);
 		layer.SizeChanged += (_, args) => SetCardBounds(args.NewSize);
@@ -312,7 +336,8 @@ public partial class MainWorkspace
 				form.ResumeEmbedded = null;
 			}
 			surface.Children.Remove(layer);
-			panel.Children.Remove(view);
+			if (panel != null)
+				panel.Children.Remove(view);
 			if (startsTask)
 				previousView.IsEnabled = true;
 			else

@@ -374,7 +374,7 @@ public class AngularDimensionCommand : DimensionBaseCommand
 			}
 			if (AreLinesParallel(drawObject.ShapeParam as LineParameter, drawObject2.ShapeParam as LineParameter))
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("LINES_ARE_PARALLEL"), CommonFunction.GetUIMessage("ANGULAR_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+				_ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("LINES_ARE_PARALLEL"), CommonFunction.GetUIMessage("ANGULAR_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 				return false;
 			}
 			return true;
@@ -402,7 +402,7 @@ public class AngularDimensionCommand : DimensionBaseCommand
 			}
 			if (AreLinesParallel(drawObject.ShapeParam as LineParameter, drawObject2.ShapeParam as LineParameter))
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("LINES_ARE_PARALLEL"), CommonFunction.GetUIMessage("ANGULAR_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+				_ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("LINES_ARE_PARALLEL"), CommonFunction.GetUIMessage("ANGULAR_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 				return false;
 			}
 			return true;

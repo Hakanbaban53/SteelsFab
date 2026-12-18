@@ -12,7 +12,7 @@ public class ManualCommonCutCuttingOrderCommand : BaseCommand
 	{
 		if (CanExecute() && CurrentCanvas.DataModel.SelectedCount == 0)
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			_ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			CurrentCanvas.SetCommand(new NoneCommand());
 		}
 	}

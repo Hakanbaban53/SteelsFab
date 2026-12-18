@@ -50,6 +50,7 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 	public UcFileExplorer FileExplorer => wpfFileExplorer;
 	public bool ShowFileExplorer { get; set; } = true;
 	public bool ShowPreview { get; set; } = true;
+	internal bool ShowLegacySheetPreview { get; init; }
 	public bool AllowFolderOperations { get; set; }
 	public bool AllowFolderDeletion { get; set; } = true;
 	internal Task PreviewCompletion { get; private set; } = Task.CompletedTask;
@@ -459,7 +460,8 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 
 		string extension = Path.GetExtension(filePath);
 		bool isImage = Class1276.smethod_0(extension);
-		bool isNesting = CamSheetDocument.IsSheetPath(filePath);
+		bool isNesting = CamSheetDocument.IsSheetPath(filePath) ||
+			ShowLegacySheetPreview && extension.Equals(".cca", StringComparison.OrdinalIgnoreCase);
 		btnEnlarge.IsVisible = !isNesting;
 		if (!isImage && !isNesting && extension.ToLowerInvariant() is not (".dxf" or ".mpg" or ".nc" or ".cca")
 			&& !string.Equals(extension, CommonResources.Properties.Resources.PIPE_FILE_EXT, StringComparison.OrdinalIgnoreCase))
@@ -494,9 +496,12 @@ public partial class UcDesktopFolderBrowser : UserControl, IDisposable
 					try
 					{
 						var reader = Class2453.smethod_1(filePath, token);
-						return previewingDocument && reader is DXFImportExportExtended dxf
-							? dxf.Open(filePath, reportInvalidFormat: false)
-							: reader.Open(filePath);
+						return reader switch
+						{
+							DXFImportExportExtended dxf when previewingDocument => dxf.Open(filePath, reportInvalidFormat: false),
+							CCAImportExport cca when extension.Equals(".cca", StringComparison.OrdinalIgnoreCase) => cca.OpenDrawing(filePath),
+							_ => reader.Open(filePath)
+						};
 					}
 					finally { culture.ResetCulture(); }
 				}, token);

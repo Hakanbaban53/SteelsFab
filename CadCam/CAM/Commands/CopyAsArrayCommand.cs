@@ -155,7 +155,7 @@ public class CopyAsArrayCommand : BaseCommand
 			}
 			if (!method_1(list_1))
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("INSUFFICIENT_COPYASARRAY_PARTS"), CommonFunction.GetUIMessage("INVALID_COPYASARRAY_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+				_ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("INSUFFICIENT_COPYASARRAY_PARTS"), CommonFunction.GetUIMessage("INVALID_COPYASARRAY_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				return;
 			}
 			method_0();
@@ -265,7 +265,7 @@ public class CopyAsArrayCommand : BaseCommand
 		}
 		if (CurrentCanvas.DataModel.SelectedCount == 0)
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			_ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			CurrentCanvas.SetCommand(new NoneCommand());
 			return false;
 		}

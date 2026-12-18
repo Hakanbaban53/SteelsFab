@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
@@ -278,21 +279,6 @@ public class CommonCutBySelectionCommand : BaseCommand
 
 	private CAMShapeTool camshapeTool_2;
 
-	private Avalonia.Controls.Window window_0;
-
-	private Avalonia.Controls.Window ParentWindow
-	{
-		get
-		{
-			if (window_0 != null)
-			{
-				return window_0;
-			}
-			window_0 = GetParentWindow();
-			return window_0;
-		}
-	}
-
 	public CommonCutBySelectionCommand()
 	{
 		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
@@ -349,7 +335,7 @@ public class CommonCutBySelectionCommand : BaseCommand
 		}
 		if (!method_8(camshapeTool_0, camshapeTool_1, lineTool_1, lineTool_2))
 		{
-			DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_HAS_MICROJOINT"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+			ShowCommonCutFailure("COMMONCUT_FAIL_HAS_MICROJOINT");
 			return;
 		}
 		bool flag = method_14(lineTool_1, LineHelper.LineMidpoint(lineTool_2.LineParam.StartPoint, lineTool_2.LineParam.EndPoint));
@@ -505,20 +491,20 @@ public class CommonCutBySelectionCommand : BaseCommand
 		UnitPoint unitPoint_1 = UnitPoint.Empty;
 		if (!method_9(list_0, lineTool_3, list_1, lineTool_4, ref unitPoint_1))
 		{
+			method_5(list_1, lineTool_3, lineTool_4, mode, mode2, unitPoint_1, unitPoint_0);
 			if (bool_4)
 			{
-				DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_ON_SELECTED_EDGES"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+				ShowCommonCutFailure("COMMONCUT_FAIL_ON_SELECTED_EDGES");
 			}
-			method_5(list_1, lineTool_3, lineTool_4, mode, mode2, unitPoint_1, unitPoint_0);
 			return false;
 		}
 		if (method_6(list3, list_1))
 		{
+			method_5(list_1, lineTool_3, lineTool_4, mode, mode2, unitPoint_1, unitPoint_0);
 			if (bool_4)
 			{
-				DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_INTERSECTION_WITH_OTHERS"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+				ShowCommonCutFailure("COMMONCUT_FAIL_INTERSECTION_WITH_OTHERS");
 			}
-			method_5(list_1, lineTool_3, lineTool_4, mode, mode2, unitPoint_1, unitPoint_0);
 			return false;
 		}
 		List<CAMShapeTool> list4 = new List<CAMShapeTool>();
@@ -531,11 +517,11 @@ public class CommonCutBySelectionCommand : BaseCommand
 		}
 		if (method_6(list4, list_1))
 		{
+			method_5(list_1, lineTool_3, lineTool_4, mode, mode2, unitPoint_1, unitPoint_0);
 			if (bool_4)
 			{
-				DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("SHAPE_OUT_OF_SHEET_OR_INTERSECT_WITH"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+				ShowCommonCutFailure("SHAPE_OUT_OF_SHEET_OR_INTERSECT_WITH");
 			}
-			method_5(list_1, lineTool_3, lineTool_4, mode, mode2, unitPoint_1, unitPoint_0);
 			return false;
 		}
 		if (unitPoint_1 != UnitPoint.Empty)
@@ -647,22 +633,22 @@ public class CommonCutBySelectionCommand : BaseCommand
 		{
 			if (CommonCutLeadPatternSelectionHelper.IsPatternExist(list4))
 			{
-				DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_HAS_PATTERN"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+				ShowCommonCutFailure("COMMONCUT_FAIL_HAS_PATTERN");
 				return false;
 			}
 			if (CommonCutLeadPatternSelectionHelper.IsPatternExist(list2))
 			{
-				DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_HAS_PATTERN"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+				ShowCommonCutFailure("COMMONCUT_FAIL_HAS_PATTERN");
 				return false;
 			}
 			if (!list2.Any((CAMShapeTool cAMShapeTool) => BevelShapeHelper.HasAnyBevelCloseShapeForCommonCut(cAMShapeTool)) && !list4.Any((CAMShapeTool cAMShapeTool) => BevelShapeHelper.HasAnyBevelCloseShapeForCommonCut(cAMShapeTool)))
 			{
 				return true;
 			}
-			DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_HAS_BEVEL"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+			ShowCommonCutFailure("COMMONCUT_FAIL_HAS_BEVEL");
 			return false;
 		}
-		DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_FAIL_LEAD_ALREADY_EXISTS"), CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+		ShowCommonCutFailure("COMMONCUT_FAIL_LEAD_ALREADY_EXISTS");
 		return false;
 	}
 
@@ -1365,61 +1351,57 @@ public class CommonCutBySelectionCommand : BaseCommand
 		}
 	}
 
-	public void ExplodeSelectedCommoncutShapes()
+	private void ShowCommonCutFailure(string messageKey) =>
+		_ = CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage(messageKey),
+			CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxIcon.Information);
+
+	internal async Task ExplodeSelectedCommoncutShapesAsync()
 	{
-		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
-		List<CAMShapeTool> list = wPFCamCanvas.DataModel.ActiveDrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.IsSelected).Cast<CAMShapeTool>().ToList();
-		if (list.Count == 0)
+		var canvas = (CamCanvas)CurrentCanvas;
+		var selectedParts = canvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>().Where(shape => shape.IsSelected).ToList();
+		if (selectedParts.Count == 0)
 		{
-			DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			await canvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"),
+				CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
 			return;
 		}
-		list = list.Where((CAMShapeTool camshapeTool_3) => camshapeTool_3.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId).ToList();
-		if (list != null && list.Count != 0)
+		var groupedParts = selectedParts.Where(shape => shape.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId).ToList();
+		if (groupedParts.Count == 0)
 		{
-			MessageBoxResult dialogResult = DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("COMMONCUT_EXPLODE_CONFIRMATION_MESSAGE"), CommonFunction.GetUIMessage("COMMONCUT_EXPLODE"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-			if (dialogResult != MessageBoxResult.Yes)
-			{
-				return;
-			}
-			CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-			List<int> list2 = list.Select((CAMShapeTool camshapeTool_3) => camshapeTool_3.CommoncutGroupId).Distinct().ToList();
-			using (List<int>.Enumerator enumerator = list2.GetEnumerator())
-			{
-				while (enumerator.MoveNext())
-				{
-					Func<CAMShapeTool, bool> func = null;
-					int int_0 = enumerator.Current;
-					List<CAMShapeTool> source = list;
-					func = (CAMShapeTool camshapeTool_0) => camshapeTool_0.CommoncutGroupId == int_0;
-					List<CAMShapeTool> list3 = source.Where(func).ToList();
-					foreach (CAMShapeTool item in list3)
-					{
-						UnitPoint unitPoint = new UnitPoint(0.0, 0.0);
-						List<IDrawObject> ienumerable_ = item.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore).ToList();
-						List<IDrawObject> ienumerable_2 = item.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.CommonCutConsider).ToList();
-						int commoncutGroupId = item.CommoncutGroupId;
-						CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoCommonCut(unitPoint, new List<IDrawObject> { item }, ienumerable_2, ienumerable_, commoncutGroupId, CommonConstants.DefaultCommonCutGroupId));
-						wPFCamCanvas.ToolPath.DeleteAllLeadsOfCamShape(item);
-						item.CommoncutGroupId = CommonConstants.DefaultCommonCutGroupId;
-						item.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.CommonCutConsider || idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore).ToList().ForEach((IDrawObject idrawObject_0) =>
-						{
-							idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.Cutting;
-						});
-						List<IDrawObject> list4 = item.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.CloneWithSameId();
-						GeneratedCurveAddRemoveHelper.AddGeneratedCurves(item, CurrentCanvas.ConfigurationSettings.CuttingOffset);
-						CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(item.UniqueID, item.CAMShapeParam.ClosedShapeOuterLayer.Id, list4));
-					}
-				}
-			}
-			CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-			wPFCamCanvas.DataModel.RemoveSelectedObjects();
+			await canvas.ShowCommandMessage(CommonFunction.GetUIMessage("SHAPES_ARE_ALREADY_EXPLODED"),
+				CommonFunction.GetUIMessage("Explode"), MessageBoxIcon.Error);
+			if (canvas.CurrentCommand == this)
+				canvas.DataModel.RemoveSelectedObjects();
+			return;
 		}
-		else
+
+		var answer = await canvas.ShowCommandDialog(CommonFunction.GetUIMessage("COMMONCUT_EXPLODE_CONFIRMATION_MESSAGE"),
+			CommonFunction.GetUIMessage("COMMONCUT_EXPLODE"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+		if (answer != MessageBoxResult.Yes || canvas.CurrentCommand != this)
+			return;
+
+		canvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+		foreach (var group in groupedParts.GroupBy(part => part.CommoncutGroupId))
 		{
-			DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("SHAPES_ARE_ALREADY_EXPLODED"), CommonFunction.GetUIMessage("Explode"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-			wPFCamCanvas.DataModel.RemoveSelectedObjects();
+			foreach (var part in group)
+			{
+				var contour = part.CAMShapeParam.ClosedShapeOuterLayer;
+				var edges = contour.CloseShapeParam.DrawingObjects;
+				var shared = edges.Where(edge => edge.OperationMode.Mode == CommonEnums.eOperationMode.CommonCutConsider).ToList();
+				var skipped = edges.Where(edge => edge.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore).ToList();
+				canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoCommonCut(new UnitPoint(0, 0), [part], shared, skipped,
+					group.Key, CommonConstants.DefaultCommonCutGroupId));
+				canvas.ToolPath.DeleteAllLeadsOfCamShape(part);
+				part.CommoncutGroupId = CommonConstants.DefaultCommonCutGroupId;
+				foreach (var edge in shared.Concat(skipped))
+					edge.OperationMode.Mode = CommonEnums.eOperationMode.Cutting;
+				var previousEdges = edges.CloneWithSameId();
+				GeneratedCurveAddRemoveHelper.AddGeneratedCurves(part, canvas.ConfigurationSettings.CuttingOffset);
+				canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(part.UniqueID, contour.Id, previousEdges));
+			}
 		}
+		canvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+		canvas.DataModel.RemoveSelectedObjects();
 	}
 
 	public static void UpdateCommonCutGroupID(List<CAMShapeTool> list_2)

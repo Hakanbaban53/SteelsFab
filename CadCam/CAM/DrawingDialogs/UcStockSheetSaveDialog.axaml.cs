@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
@@ -30,11 +31,25 @@ public partial class UcStockSheetSaveDialog : UserControl
 
 	private void frmMain_Loaded(object sender, RoutedEventArgs e)
 	{
-		txtSheetCode.Focus();
+		if (Classes.Contains("touch"))
+			btnCancel.Focus();
+		else
+			txtSheetCode.Focus();
 	}
 
-	private void EditorSizeChanged(object sender, SizeChangedEventArgs e) =>
+	internal void FocusSave() => btnOK.Focus();
+
+	private void EditorSizeChanged(object sender, SizeChangedEventArgs e)
+	{
 		editorActions.Classes.Set("compact", e.NewSize.Width < 400);
+		if (!Classes.Contains("touch") || !e.HeightChanged)
+			return;
+
+		const double minimumEditorHeight = 235;
+		bool needsScroll = e.NewSize.Height < minimumEditorHeight;
+		editorBody.Height = needsScroll ? minimumEditorHeight : double.NaN;
+		editorScroll.VerticalScrollBarVisibility = needsScroll ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled;
+	}
 
 	private void txtSheetCode_TextChanged(object sender, TextChangedEventArgs e)
 	{

@@ -49,6 +49,7 @@ public class CamCanvas : CommonCanvas
 	internal Func<DeleteBevelInput, Task> PresentDeleteBevelInput { get; set; }
 	internal Func<BevelInputWithPreview, Task> PresentBevelInput { get; set; }
 	internal Func<LoopSettingForm, Task> PresentLoopSettings { get; set; }
+	internal Func<RemnantSavePreview, Task> PresentRemnantSavePreview { get; set; }
 
 	internal async Task<bool> EditLoopSettings(LoopSetting settings)
 	{

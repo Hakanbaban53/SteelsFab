@@ -1,10 +1,15 @@
 using System;
 using Avalonia.Controls;
+using Avalonia.Interactivity;
 
 namespace SteelsCAM.Desktop;
 
 public partial class DrawingStatusBar : UserControl
 {
+	private bool commandCanCancel;
+	internal event EventHandler CancelRequested;
+
+	private void CancelCommand_Click(object sender, RoutedEventArgs e) => CancelRequested?.Invoke(this, EventArgs.Empty);
 	public DrawingStatusBar() => InitializeComponent();
 
 	internal void ConnectZoomButtons(Action zoomWindow, Action fitToWindow, Action zoomOut, Action zoomIn)
@@ -19,6 +24,13 @@ public partial class DrawingStatusBar : UserControl
 	{
 		Classes.Set("compact", compact);
 		Classes.Set("narrow", narrow);
+		btnCancelCommand.IsVisible = compact && commandCanCancel;
+	}
+
+	internal void SetCommandCancellation(bool canCancel)
+	{
+		commandCanCancel = canCancel;
+		btnCancelCommand.IsVisible = Classes.Contains("compact") && canCancel;
 	}
 
 	internal void SetCoordinates(string x, string y, string unit)

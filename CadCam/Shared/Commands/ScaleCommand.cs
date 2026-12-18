@@ -2,17 +2,16 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
+using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
 
 public class ScaleCommand : BaseCommand
 {
-	private ScaleInputParam scaleInputParam_0;
-
 	[CompilerGenerated]
 	private UnitPoint unitPoint_1;
 
@@ -51,7 +50,7 @@ public class ScaleCommand : BaseCommand
 			switch (commandSenderType)
 			{
 			case CommandEnums.CommandSenderType.MouseDown:
-				method_0();
+				_ = EditScaleAsync();
 				break;
 			case CommandEnums.CommandSenderType.MouseMove:
 				CurrentCanvas.DoInvalidate();
@@ -61,23 +60,8 @@ public class ScaleCommand : BaseCommand
 		}
 	}
 
-	public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
-	{
-		if (CanExecute())
-		{
-			MousePoint = mousePoint;
-			switch (commandSenderType)
-			{
-			case CommandEnums.CommandSenderType.MouseDown:
-				method_0();
-				break;
-			case CommandEnums.CommandSenderType.MouseMove:
-				CurrentCanvas.DoInvalidate();
-				break;
-			}
-			ShowCommandStatus(CurrentCommandStatusExtended);
-		}
-	}
+	public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType) =>
+		Execute(mousePoint, commandSenderType);
 
 	public override void ShowCommandStatus()
 	{
@@ -104,8 +88,9 @@ public class ScaleCommand : BaseCommand
 		{
 			if (CurrentCanvas.DataModel.SelectedCount == 0)
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 				CurrentCanvas.SetCommand(new NoneCommand());
+				_ = CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"),
+					CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
 				return false;
 			}
 			return true;
@@ -113,7 +98,7 @@ public class ScaleCommand : BaseCommand
 		return false;
 	}
 
-	private void method_0()
+	private async Task EditScaleAsync()
 	{
 		if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step1)
 		{
@@ -121,21 +106,41 @@ public class ScaleCommand : BaseCommand
 		}
 		OriginPoint = MousePoint;
 		ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-		if (scaleInputParam_0 == null)
+		var canvas = (CadCanvas)CurrentCanvas;
+		var saved = canvas.ConfigurationSettings.ScaleInput;
+		var draft = new ScaleInputParam
 		{
-			ScaleInputParam dialogInputV = DialogHelper.GetDialogInputV2(CurrentCanvas.ConfigurationSettings.ScaleInput);
-			if (dialogInputV == null)
-			{
-				method_1();
-				return;
-			}
-			scaleInputParam_0 = dialogInputV;
-			CurrentCanvas.ConfigurationSettings.ScaleInput = scaleInputParam_0;
-			Configuration.Save(CurrentCanvas.ConfigurationSettings);
-			Configuration.ReadAndUpdateLastJobConfig();
-			CurrentCanvas.UpdateConfiguration();
+			CurrentScalingFactor = saved.CurrentScalingFactor,
+			DesiredScalingFactor = saved.DesiredScalingFactor,
+			ScalingFactor = saved.ScalingFactor
+		};
+		bool accepted;
+		if (canvas.PresentScaleInput is { } present)
+			accepted = await present(draft);
+		else if (canvas.GetOwnerWindow() is { IsVisible: true } owner)
+		{
+			var window = new DrawingInputWindow(draft, showMouseInput: true, inlineActions: false);
+			DialogHelper.ApplyDialogResources(window, "frminputdialogv2");
+			DialogHelper.FitToWorkingArea(owner, window);
+			await window.ShowDialog(owner);
+			accepted = window.Accepted;
 		}
-		List<IDrawObject> list = ScaleShapes(CurrentCanvas.DataModel.SelectedObjects, OriginPoint, scaleInputParam_0.ScalingFactor, scaleInputParam_0.ScalingFactor);
+		else
+			accepted = false;
+
+		if (canvas.CurrentCommand != this)
+			return;
+		if (!accepted)
+		{
+			method_1();
+			return;
+		}
+
+		canvas.ConfigurationSettings.ScaleInput = draft;
+		Configuration.Save(canvas.ConfigurationSettings);
+		Configuration.ReadAndUpdateLastJobConfig();
+		canvas.UpdateConfiguration();
+		List<IDrawObject> list = ScaleShapes(canvas.DataModel.SelectedObjects, OriginPoint, draft.ScalingFactor, draft.ScalingFactor);
 		CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
 		CurrentCanvas.DataModel.DeleteSelectedObjects();
 		list.ForEach((IDrawObject idrawObject_0) =>

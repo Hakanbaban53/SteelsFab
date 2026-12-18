@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
@@ -14,11 +15,11 @@ public class MirrorCadCommand : BaseCommand
 
 	private List<IDrawObject> list_1 = new List<IDrawObject>();
 
-	private double double_0;
-
 	private bool bool_3;
 
 	private bool bool_4;
+
+	private bool confirming;
 
 	private CommonEnums.eFlipType eFlipType_0;
 
@@ -30,7 +31,7 @@ public class MirrorCadCommand : BaseCommand
 
 	public override void Execute()
 	{
-		if (CanExecute())
+		if (!confirming && CanExecute())
 		{
 			ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
 			method_0();
@@ -39,13 +40,13 @@ public class MirrorCadCommand : BaseCommand
 
 	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
 	{
-		if (CanExecute())
+		if (!confirming && CanExecute())
 		{
 			MousePoint = mousePoint;
 			switch (commandSenderType)
 			{
 			case CommandEnums.CommandSenderType.MouseDown:
-				method_3();
+				_ = SelectAxisPointAsync();
 				break;
 			case CommandEnums.CommandSenderType.MouseMove:
 				method_2();
@@ -59,7 +60,10 @@ public class MirrorCadCommand : BaseCommand
 
 	public override void Cancel()
 	{
+		DeleteGuideLine();
 		CurrentCanvas.DataModel.ClearTemporaryLayer();
+		if (bool_4)
+			DimensionUpdateHelper.ClearOriginalCloneObjectMapping();
 		list_0 = new List<IDrawObject>();
 		list_1 = new List<IDrawObject>();
 	}
@@ -91,8 +95,9 @@ public class MirrorCadCommand : BaseCommand
 		}
 		if (CurrentCanvas.DataModel.SelectedCount == 0)
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			CurrentCanvas.SetCommand(new NoneCommand());
+			_ = CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"),
+				CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
 			return false;
 		}
 		return true;
@@ -163,30 +168,30 @@ public class MirrorCadCommand : BaseCommand
 		{
 			CurrentCanvas.DoInvalidate();
 		}
-		else if (!CurrentCanvas.DataModel.SelectedObjects.IsNullOrEmpty())
+		else if (GuideLine != null && !CurrentCanvas.DataModel.SelectedObjects.IsNullOrEmpty())
 		{
+			UpdateAxisEnd();
 			if (!bool_3 && GuideLine.LineParam.Length > 0.0)
 			{
 				bool_3 = true;
 				CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.TemporaryLayer, list_1);
 			}
-			if (CurrentCanvas.CanDrawStraight)
-			{
-				MousePoint = CanvasCommandHelper.GetAngleSnapPoints(GuideLine.LineParam.StartPoint, MousePoint);
-			}
-			UpdateGuideLine(bool_3: false, MousePoint);
-			double angle = GuideLine.LineParam.Angle;
-			double num = angle - double_0;
-			num = 2.0 * num;
-			double_0 = angle;
-			DimensionUpdateHelper.ReferencePoint = GuideLine.LineParam.StartPoint;
-			DimensionUpdateHelper.RotationAngle += num;
 			CurrentCanvas.DoInvalidate();
 		}
 	}
 
-	private void method_3()
+	private void UpdateAxisEnd()
 	{
+		if (CurrentCanvas.CanDrawStraight)
+			MousePoint = CanvasCommandHelper.GetAngleSnapPoints(GuideLine.LineParam.StartPoint, MousePoint);
+		UpdateGuideLine(bool_3: false, MousePoint);
+	}
+
+	private async Task SelectAxisPointAsync()
+	{
+		if (list_0.Count == 0)
+			return;
+
 		if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
 		{
 			RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_0);
@@ -199,58 +204,64 @@ public class MirrorCadCommand : BaseCommand
 			}
 			CreateGuideLine(MousePoint);
 			DimensionUpdateHelper.OffsetPoint = unitPoint;
-			DimensionUpdateHelper.RotationAngle = double_0;
 			ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
+			return;
 		}
-		else
+		if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step2 || GuideLine == null)
+			return;
+		UpdateAxisEnd();
+		if (GuideLine.LineParam.Length <= 0.0)
+			return;
+
+		UnitPoint axisStart = GuideLine.LineParam.StartPoint;
+		double rotation = 2.0 * GuideLine.LineParam.Angle;
+		confirming = true;
+		MessageBoxResult answer;
+		try
 		{
-			if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step2)
-			{
-				return;
-			}
-			if (bool_3)
-			{
-				method_4(list_1, DimensionUpdateHelper.RotationAngle, GuideLine.LineParam.StartPoint, bool_5: true);
-			}
-			DeleteGuideLine();
-			CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-			if (bool_4)
-			{
-				DimensionUpdateHelper.UpdateDimensions(CurrentCanvas, list_0, CommonEnums.eCommandType.Mirror);
-			}
-			MessageBoxResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_KEEP_ORIGINAL_SHAPES"), CommonFunction.GetUIMessage("MIRROR"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-			if (dialogResult == MessageBoxResult.No)
-			{
-				if (bool_4)
-				{
-					DimensionUpdateHelper.UpdateDimensions(CurrentCanvas, list_0, CommonEnums.eCommandType.Delete);
-				}
-				CurrentCanvas.DataModel.DeleteSelectedObjects();
-			}
-			foreach (IDrawObject item2 in list_1)
-			{
-				item2.IsMirrorObject = false;
-				item2.IsMirrorObjectOriginal = false;
-				item2.IsSelected = false;
-			}
-			CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list_1);
-			CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-			CurrentCanvas.DataModel.ClearTemporaryLayer();
-			CurrentCanvas.DataModel.RemoveSelectedObjects();
-			CurrentCanvas.SetCommand(new NoneCommand());
-			CurrentCanvas.DoInvalidate();
-			list_0 = new List<IDrawObject>();
-			list_1 = new List<IDrawObject>();
+			answer = await CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_KEEP_ORIGINAL_SHAPES"),
+				CommonFunction.GetUIMessage("MIRROR"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
 		}
+		finally
+		{
+			confirming = false;
+		}
+		if (CurrentCanvas.CurrentCommand != this)
+			return;
+
+		if (answer is MessageBoxResult.Yes or MessageBoxResult.No)
+		{
+			ApplyMirror(axisStart, rotation, keepOriginal: answer == MessageBoxResult.Yes);
+			CurrentCanvas.DataModel.RemoveSelectedObjects();
+		}
+		Cancel();
+		CurrentCanvas.SetCommand(new NoneCommand());
+		CurrentCanvas.ClearStatusBarMessage();
+		CurrentCanvas.DoInvalidate();
 	}
 
-	private void method_4(List<IDrawObject> list_2, double double_1, UnitPoint unitPoint_1, bool bool_5)
+	private void ApplyMirror(UnitPoint axisStart, double rotation, bool keepOriginal)
 	{
-		foreach (IDrawObject item in list_2)
+		DimensionUpdateHelper.ReferencePoint = axisStart;
+		DimensionUpdateHelper.RotationAngle = rotation;
+		CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+		if (bool_4)
+			DimensionUpdateHelper.UpdateDimensions(CurrentCanvas, list_0, CommonEnums.eCommandType.Mirror);
+		if (!keepOriginal)
 		{
-			item.RotateShape(double_1, unitPoint_1);
-			item.IsMirrorObject = bool_5;
+			if (bool_4)
+				DimensionUpdateHelper.UpdateDimensions(CurrentCanvas, list_0, CommonEnums.eCommandType.Delete);
+			CurrentCanvas.DataModel.DeleteSelectedObjects();
 		}
+		foreach (IDrawObject item in list_1)
+		{
+			item.RotateShape(rotation, axisStart);
+			item.IsMirrorObject = false;
+			item.IsMirrorObjectOriginal = false;
+			item.IsSelected = false;
+		}
+		CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list_1);
+		CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
 	}
 
 }

@@ -320,57 +320,52 @@ public class StockHelper
 
 	public static void UpdateSheetStock(CamCanvas wpfcamCanvas_0, bool bool_0)
 	{
-		List<SheetInfo> list = new List<SheetInfo>();
-		if (bool_0)
-		{
-			SheetInfo sheetInfo_ = new SheetInfo();
-			if (!SheetHelper.LoadSheet(wpfcamCanvas_0.CurrentSheetName, out sheetInfo_))
-			{
-				return;
-			}
-			if (sheetInfo_.StockSheetId > -1 && !sheetInfo_.IsStockSheetQtyUpdated)
-			{
-				list.Add(sheetInfo_);
-			}
-		}
-		else
-		{
-			foreach (string multiSheetFileName in wpfcamCanvas_0.MultiSheetFileNames)
-			{
-				SheetInfo sheetInfo_2 = new SheetInfo();
-				if (SheetHelper.LoadSheet(multiSheetFileName, out sheetInfo_2))
-				{
-					if (sheetInfo_2.StockSheetId != -1 && !sheetInfo_2.IsStockSheetQtyUpdated)
-					{
-						list.Add(sheetInfo_2);
-					}
-					continue;
-				}
-				return;
-			}
-		}
-		if (list.Count <= 0)
-		{
+		var sheets = GetSheetsPendingStockUpdate(wpfcamCanvas_0, bool_0);
+		if (sheets.Count == 0)
 			return;
-		}
-		MessageBoxResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_UPDATE_SHEET_STOCK_QUANTITY_IN_DATABASE"), CommonFunction.GetUIMessage("UPDATE_SHEET_STOCK"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-		if (dialogResult == MessageBoxResult.Yes)
-		{
-			StockManager current2 = StockManager.Current;
-			current2.UpdateSheetInfo(list);
-			list.ForEach((SheetInfo sheetInfo) =>
-			{
-				sheetInfo.IsStockSheetQtyUpdated = true;
-				SheetHelper.SaveSheet(sheetInfo);
-			});
-			wpfcamCanvas_0.IsStockSheetQtyUpdated = true;
-			Common.ShowMessage(CommonFunction.GetUIMessage("SHEET_QUANTITY_IS_DEDUCTED_FROM_STOCK_MANAGEMENT"), CommonFunction.GetUIMessage("UPDATE_SHEET_STOCK"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
-		}
-		else
-		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SHEET_QUANTITY_IS_NOT_DEDUCTED_FROM_STOCK_MANAGEMENT"), CommonFunction.GetUIMessage("UPDATE_SHEET_STOCK"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
-		}
+
+		string title = CommonFunction.GetUIMessage("UPDATE_SHEET_STOCK");
+		var answer = Common.ShowMessage(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_UPDATE_SHEET_STOCK_QUANTITY_IN_DATABASE"), title, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+		bool deduct = answer == MessageBoxResult.Yes;
+		if (deduct)
+			DeductSheetStock(wpfcamCanvas_0, sheets);
+		Common.ShowMessage(StockUpdateMessage(deduct), title, MessageBoxButtons.Ok, MessageBoxIcon.Information);
 	}
+
+	internal static List<SheetInfo> GetSheetsPendingStockUpdate(CamCanvas canvas, bool currentSheetOnly)
+	{
+		var sheets = new List<SheetInfo>();
+		if (currentSheetOnly)
+		{
+			if (SheetHelper.LoadSheet(canvas.CurrentSheetName, out var sheet) && sheet.StockSheetId > -1 && !sheet.IsStockSheetQtyUpdated)
+				sheets.Add(sheet);
+			return sheets;
+		}
+
+		foreach (string fileName in canvas.MultiSheetFileNames)
+		{
+			if (!SheetHelper.LoadSheet(fileName, out var sheet))
+				return [];
+			if (sheet.StockSheetId != -1 && !sheet.IsStockSheetQtyUpdated)
+				sheets.Add(sheet);
+		}
+		return sheets;
+	}
+
+	internal static void DeductSheetStock(CamCanvas canvas, List<SheetInfo> sheets)
+	{
+		StockManager.Current.UpdateSheetInfo(sheets);
+		foreach (var sheet in sheets)
+		{
+			sheet.IsStockSheetQtyUpdated = true;
+			SheetHelper.SaveSheet(sheet);
+		}
+		canvas.IsStockSheetQtyUpdated = true;
+	}
+
+	internal static string StockUpdateMessage(bool deducted) => CommonFunction.GetUIMessage(deducted
+		? "SHEET_QUANTITY_IS_DEDUCTED_FROM_STOCK_MANAGEMENT"
+		: "SHEET_QUANTITY_IS_NOT_DEDUCTED_FROM_STOCK_MANAGEMENT");
 
 	internal static DummyUsedSheetInfo smethod_7(CamCanvas wpfcamCanvas_0)
 	{

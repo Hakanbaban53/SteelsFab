@@ -19,11 +19,13 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SkiaSharp;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.Rendering;
+using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.Data.Storage;
 using SteelsCAM.DrawingGeometry;
@@ -231,6 +233,28 @@ public sealed class DialogInteractionTests
 			finally
 			{
 				window.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task SimulationWorkspaceLoadsDocumentThroughActivityEntryPoint()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(() =>
+		{
+			var workspace = new SimulationWorkspace();
+			string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Simulation", "standard-reference.mpg");
+			workspace.LoadActivityDocument(Path.GetFileName(path), File.ReadAllText(path));
+			try
+			{
+				Assert.NotNull(workspace.Controller);
+				Assert.Equal(0, workspace.Viewport.Opacity);
+			}
+			finally
+			{
+				workspace.Controller.Stop();
 			}
 			return true;
 		}, CancellationToken.None);
@@ -476,16 +500,17 @@ public sealed class DialogInteractionTests
 				canvas.Initialize();
 				string originalName = canvas.FileName;
 				int messages = 0;
-				canvas.PresentCommandMessage = (message, title, icon) =>
+				canvas.PresentCommandDialog = (message, title, buttons, icon) =>
 				{
 					Assert.False(string.IsNullOrWhiteSpace(message));
 					Assert.Equal(canvas.GetUIMessage("CCA_FILE_IMPORT"), title);
+					Assert.Equal(CommonEnums.MessageBoxButtons.Ok, buttons);
 					Assert.Equal(CommonEnums.MessageBoxIcon.Error, icon);
 					messages++;
-					return Task.CompletedTask;
+					return Task.FromResult(CommonEnums.MessageBoxResult.Ok);
 				};
 
-				await canvas.ReadCcaAsync(path);
+				Assert.False(await canvas.ReadCcaAsync(path));
 
 				Assert.Equal(1, messages);
 				Assert.Equal(originalName, canvas.FileName);
@@ -496,6 +521,39 @@ public sealed class DialogInteractionTests
 		{
 			directory.Delete(recursive: true);
 		}
+	}
+
+	[Fact]
+	public async Task OpeningALegacyCadDocumentWaitsForReplacementApproval()
+	{
+		string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "workspace.CCA");
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var canvas = new CadCanvas();
+			canvas.Initialize();
+			var existing = LineTool.GetLine(new LineParameter(new UnitPoint(4, 8), new UnitPoint(12, 16)));
+			canvas.DataModel.AddObject(existing);
+			canvas.IsDirty = true;
+			int prompts = 0;
+			canvas.PresentCommandDialog = (message, _, _, _) => throw new InvalidOperationException(message);
+
+			Assert.False(await canvas.ReadCcaAsync(path, () =>
+			{
+				prompts++;
+				return Task.FromResult(false);
+			}));
+			Assert.Same(existing, Assert.Single(canvas.DataModel.ActiveLayer.Objects));
+			Assert.True(canvas.IsDirty);
+			Assert.Equal(1, prompts);
+
+			Assert.True(await canvas.ReadCcaAsync(path, () => Task.FromResult(true)));
+			Assert.Equal(path, canvas.FileName);
+			Assert.DoesNotContain(existing, canvas.DataModel.ActiveLayer.Objects);
+			Assert.NotEmpty(canvas.DataModel.ActiveLayer.Objects);
+			Assert.False(canvas.IsDirty);
+			return true;
+		}, CancellationToken.None);
 	}
 
 	[Fact]
@@ -768,6 +826,169 @@ public sealed class DialogInteractionTests
 	}
 
 	[Fact]
+	public async Task SavingWithoutARemnantReportsTheErrorThroughTheWorkspace()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var canvas = new CamCanvas();
+			canvas.Initialize();
+			var command = new RemnantCommand(CommandEnums.CommandType.RemnantSave) { CurrentCanvas = canvas };
+			int messages = 0;
+			canvas.PresentCommandDialog = (message, title, buttons, icon) =>
+			{
+				Assert.Equal(CommonFunction.GetUIMessage("REMNANT_IS_REQUIRED"), message);
+				Assert.Equal(CommonFunction.GetUIMessage("ERROR"), title);
+				Assert.Equal(CommonEnums.MessageBoxButtons.Ok, buttons);
+				Assert.Equal(CommonEnums.MessageBoxIcon.Error, icon);
+				messages++;
+				return Task.FromResult(CommonEnums.MessageBoxResult.Ok);
+			};
+			canvas.PresentRemnantSavePreview = _ => throw new InvalidOperationException("No remnant is available to preview.");
+
+			await command.ExecuteAsync();
+
+			Assert.Equal(1, messages);
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task CancellingAnObstructedPartConnectionKeepsTheThreePartsAndClearsTheGuides()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var canvas = new CamCanvas();
+			canvas.Initialize();
+			canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
+			var left = AddPart(50, 50, 80, 90);
+			var middle = AddPart(167, 35, 60, 135);
+			var right = AddPart(280, 50, 80, 90);
+			var command = new ConnectPartsManuallyCommand { LineOffset = 2 };
+			canvas.SetCommand(command);
+			command.Execute();
+			var response = new TaskCompletionSource<CommonEnums.MessageBoxResult>(TaskCreationOptions.RunContinuationsAsynchronously);
+			int shown = 0;
+			canvas.PresentCommandDialog = (_, _, buttons, icon) =>
+			{
+				Assert.Equal(CommonEnums.MessageBoxButtons.YesNoCancel, buttons);
+				Assert.Equal(CommonEnums.MessageBoxIcon.Warning, icon);
+				shown++;
+				return response.Task;
+			};
+
+			command.Execute(new UnitPoint(127, 95), CommandEnums.CommandSenderType.MouseDown);
+			Assert.Equal(CommandEnums.CommandStatusExtended.Step3, command.CurrentCommandStatusExtended);
+			command.Execute(new UnitPoint(282, 95), CommandEnums.CommandSenderType.MouseDown);
+			Assert.Equal(1, shown);
+			Assert.Equal(3, canvas.DataModel.ActiveLayer.Objects.Count());
+			command.Execute(new UnitPoint(170, 90), CommandEnums.CommandSenderType.MouseDown);
+			Assert.Equal(1, shown);
+
+			response.SetResult(CommonEnums.MessageBoxResult.Cancel);
+			await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+			Assert.Equal(CommandEnums.CommandStatusExtended.Step1, command.CurrentCommandStatusExtended);
+			Assert.Empty(canvas.DataModel.BackgroundLayer.Objects);
+			Assert.Equal(new IDrawObject[] { left, middle, right }, canvas.DataModel.ActiveLayer.Objects);
+			return true;
+
+			CAMShapeTool AddPart(double x, double y, double width, double height)
+			{
+				var start = new UnitPoint(x, y);
+				var topLeft = new UnitPoint(x, y + height);
+				var topRight = new UnitPoint(x + width, y + height);
+				var bottomRight = new UnitPoint(x + width, y);
+				var shape = CAMShapeTool.CreateCAMShape([
+					LineTool.GetLine(new LineParameter(start, topLeft)),
+					LineTool.GetLine(new LineParameter(topLeft, topRight)),
+					LineTool.GetLine(new LineParameter(topRight, bottomRight)),
+					LineTool.GetLine(new LineParameter(bottomRight, start))]);
+				Assert.NotNull(shape);
+				shape.UniqueID = IDrawObject.GenerateNewID("UID");
+				canvas.DataModel.AddObject(shape);
+				return shape;
+			}
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task MicroJointWithAnExistingLeadWarnsAndKeepsTheToolPath()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(() =>
+		{
+			var canvas = new CamCanvas();
+			canvas.Initialize();
+			canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
+			var part = CAMShapeTool.CreateCAMShape([CircleTool.GetCircle(new CircleParameter(new UnitPoint(80, 80), 30))]);
+			canvas.DataModel.AddObject(part);
+			var contour = part.CAMShapeParam.ClosedShapeOuterLayer;
+			var lead = new OuterCloseShapeLeadPoint { OriginalDrawObject = contour, CamShape = part };
+			canvas.ToolPath.Add(lead);
+			canvas.DataModel.UndoRedoBuffer.Clear();
+			int warnings = 0;
+			canvas.PresentCommandDialog = (message, _, buttons, icon) =>
+			{
+				Assert.Equal(CommonFunction.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), message);
+				Assert.Equal(CommonEnums.MessageBoxButtons.Ok, buttons);
+				Assert.Equal(CommonEnums.MessageBoxIcon.Information, icon);
+				warnings++;
+				return Task.FromResult(CommonEnums.MessageBoxResult.Ok);
+			};
+			var command = new MicroJointCommand();
+			canvas.SetCommand(command);
+			command.Execute(new UnitPoint(110, 80), [part], CommandEnums.CommandSenderType.MouseUp);
+			Assert.Equal(1, warnings);
+			Assert.Same(lead, canvas.ToolPath.FindLeadPoint(contour));
+			Assert.Same(command, canvas.CurrentCommand);
+			Assert.False(canvas.DataModel.UndoRedoBuffer.CanUndo);
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Theory]
+	[InlineData(CommonEnums.MessageBoxResult.Yes)]
+	[InlineData(CommonEnums.MessageBoxResult.No)]
+	public async Task ExplodingCommonCutWaitsForConfirmation(CommonEnums.MessageBoxResult answer)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var canvas = new CamCanvas();
+			canvas.Initialize();
+			canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
+			var part = CAMShapeTool.CreateCAMShape([CircleTool.GetCircle(new CircleParameter(new UnitPoint(80, 80), 30))]);
+			part.CommoncutGroupId = 3;
+			canvas.DataModel.AddObject(part);
+			canvas.DataModel.AddObjectToSelectedList(part);
+			canvas.DataModel.UndoRedoBuffer.Clear();
+			var edge = Assert.Single(part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
+			edge.OperationMode.Mode = CommonEnums.eOperationMode.CommonCutConsider;
+			var choice = new TaskCompletionSource<CommonEnums.MessageBoxResult>(TaskCreationOptions.RunContinuationsAsynchronously);
+			canvas.PresentCommandDialog = (_, _, buttons, _) =>
+			{
+				Assert.Equal(CommonEnums.MessageBoxButtons.YesNo, buttons);
+				return choice.Task;
+			};
+			var command = new CommonCutBySelectionCommand();
+			canvas.SetCommand(command);
+			var operation = command.ExplodeSelectedCommoncutShapesAsync();
+			Assert.False(operation.IsCompleted);
+			Assert.Equal(3, part.CommoncutGroupId);
+			Assert.False(canvas.DataModel.UndoRedoBuffer.IsCommandBunchStarted);
+			choice.SetResult(answer);
+			await operation.WaitAsync(TimeSpan.FromSeconds(5));
+
+			bool accepted = answer == CommonEnums.MessageBoxResult.Yes;
+			Assert.Equal(accepted ? CommonConstants.DefaultCommonCutGroupId : 3, part.CommoncutGroupId);
+			Assert.Equal(accepted ? CommonEnums.eOperationMode.Cutting : CommonEnums.eOperationMode.CommonCutConsider, edge.OperationMode.Mode);
+			Assert.Equal(accepted, canvas.DataModel.UndoRedoBuffer.CanUndo);
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
 	public async Task RemnantPreviewSelectsTheSameRegionAfterResizeAndEscapeDiscardsTheDraft()
 	{
 		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
@@ -801,9 +1022,10 @@ public sealed class DialogInteractionTests
 			{
 				var completion = dialog.ShowDialog(owner);
 				await loaded.Task.WaitAsync(TimeSpan.FromSeconds(5));
-				var viewport = dialog.FindControl<Grid>("previewViewport");
-				var editorPanel = dialog.FindControl<Grid>("pnlSaveDialog");
-				Assert.NotNull(dialog.FindControl<Image>("previewCamCanvas").Source);
+				var preview = Assert.IsType<RemnantSavePreview>(dialog.Content);
+				var viewport = preview.FindControl<Grid>("previewViewport");
+				var editorPanel = preview.FindControl<Grid>("pnlSaveDialog");
+				Assert.NotNull(preview.FindControl<Image>("previewCamCanvas").Source);
 				ClickPreview(new Point(5, 5));
 				Assert.False(editorPanel.IsVisible);
 
@@ -1347,6 +1569,50 @@ public sealed class DialogInteractionTests
 		}, CancellationToken.None);
 	}
 
+	[Theory]
+	[InlineData(false)]
+	[InlineData(true)]
+	public async Task CanvasWarningOpensAfterInputWhileOwnerRemainsVisible(bool closeOwner)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var canvas = new CadCanvas();
+			canvas.Initialize();
+			canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+			var owner = new Window { Content = canvas.DirectXCanvas };
+			owner.Show();
+			try
+			{
+				var completion = canvas.ShowCommandDialog("Select the part", "Select Shape",
+					CommonEnums.MessageBoxButtons.Ok, CommonEnums.MessageBoxIcon.Error);
+				Assert.Empty(owner.OwnedWindows);
+				if (closeOwner)
+				{
+					owner.Close();
+					Assert.Equal(CommonEnums.MessageBoxResult.Cancel, await completion.WaitAsync(TimeSpan.FromSeconds(5)));
+					Assert.Empty(owner.OwnedWindows);
+					return true;
+				}
+
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				var warning = Assert.IsType<FrmMessageBoxExtended>(Assert.Single(owner.OwnedWindows));
+				Assert.Equal("Select Shape", warning.Title);
+				Assert.False(completion.IsCompleted);
+				Assert.IsType<DialogMessage>(warning.Content).FindControl<Button>("btnYes")
+					.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				Assert.Equal(CommonEnums.MessageBoxResult.Ok, await completion.WaitAsync(TimeSpan.FromSeconds(5)));
+				Assert.Empty(owner.OwnedWindows);
+				Assert.True(owner.IsVisible);
+			}
+			finally
+			{
+				owner.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
 	[Fact]
 	public async Task PartQuantityKeepsTheDraftOpenUntilAnAllowedValueIsConfirmed()
 	{
@@ -1682,26 +1948,166 @@ public sealed class DialogInteractionTests
 		}, CancellationToken.None);
 	}
 
+	[Theory]
+	[InlineData(CommonEnums.MessageBoxResult.Yes)]
+	[InlineData(CommonEnums.MessageBoxResult.No)]
+	[InlineData(CommonEnums.MessageBoxResult.Cancel)]
+	public async Task MirrorCommitsOnceAfterConfirmationUsingTheTwoClickedPoints(CommonEnums.MessageBoxResult answer)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var canvas = new CadCanvas();
+			canvas.Initialize();
+			canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+			var source = ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(new UnitPoint(20, 30), 5));
+			canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, source);
+			canvas.DataModel.UndoRedoBuffer.Clear();
+			canvas.DataModel.AddObjectToSelectedList(source);
+			var completion = new TaskCompletionSource<CommonEnums.MessageBoxResult>(TaskCreationOptions.RunContinuationsAsynchronously);
+			int prompts = 0;
+			canvas.PresentCommandDialog = (_, _, buttons, _) =>
+			{
+				Assert.Equal(CommonEnums.MessageBoxButtons.YesNoCancel, buttons);
+				prompts++;
+				return completion.Task;
+			};
+			var command = new MirrorCadCommand(CommonEnums.eFlipType.YFlip);
+			canvas.SetCommand(command);
+			command.Execute();
+			var start = new UnitPoint(60, 10);
+			command.Execute(start, CommandEnums.CommandSenderType.MouseDown);
+			command.Execute(start, CommandEnums.CommandSenderType.MouseDown);
+			Assert.Equal(0, prompts);
+			command.Execute(new UnitPoint(60, 90), CommandEnums.CommandSenderType.MouseDown);
+			command.Execute(new UnitPoint(80, 20), CommandEnums.CommandSenderType.MouseDown);
+			Assert.Equal(1, prompts);
+			Assert.Same(source, Assert.Single(canvas.DataModel.ActiveLayer.Objects));
+			Assert.False(canvas.DataModel.UndoRedoBuffer.IsCommandBunchStarted);
+
+			completion.SetResult(answer);
+			await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+			Assert.IsType<NoneCommand>(canvas.CurrentCommand);
+			Assert.Empty(canvas.DataModel.TemporaryLayer.Objects);
+			var shapes = canvas.DataModel.ActiveLayer.Objects;
+			if (answer == CommonEnums.MessageBoxResult.Cancel)
+			{
+				Assert.Same(source, Assert.Single(shapes));
+				Assert.False(canvas.DataModel.UndoRedoBuffer.CanUndo);
+			}
+			else
+			{
+				Assert.Equal(answer == CommonEnums.MessageBoxResult.Yes, shapes.Contains(source));
+				var mirrored = Assert.IsType<CircleTool>(Assert.Single(shapes, shape => !ReferenceEquals(shape, source)));
+				Assert.Equal(100, mirrored.CircleParam.CenterPoint.XWhole, precision: 5);
+				Assert.Equal(30, mirrored.CircleParam.CenterPoint.YWhole, precision: 5);
+				Assert.True(canvas.DataModel.UndoRedoBuffer.DoUndo(canvas));
+				var restored = Assert.IsType<CircleTool>(Assert.Single(canvas.DataModel.ActiveLayer.Objects));
+				Assert.Equal(20, restored.CircleParam.CenterPoint.XWhole, precision: 5);
+				Assert.Equal(30, restored.CircleParam.CenterPoint.YWhole, precision: 5);
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
 	[Fact]
-	public async Task NestingDocumentShowsASheetPreviewBeforeOpening()
+	public async Task CancellingScaleInputKeepsTheDraftOutOfTheDrawingAndSettings()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var canvas = new CadCanvas();
+			canvas.Initialize();
+			canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+			var source = ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(new UnitPoint(40, 50), 10));
+			canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, source);
+			canvas.DataModel.AddObjectToSelectedList(source);
+			var saved = canvas.ConfigurationSettings.ScaleInput;
+			double previousFactor = saved.ScalingFactor;
+			var confirmation = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+			int presentations = 0;
+			canvas.PresentScaleInput = draft =>
+			{
+				presentations++;
+				Assert.Equal(previousFactor, draft.ScalingFactor);
+				draft.ScalingFactor = 2.5;
+				return confirmation.Task;
+			};
+			var command = new ScaleCommand();
+			canvas.SetCommand(command);
+			command.Execute();
+			command.Execute(new UnitPoint(0, 0), CommandEnums.CommandSenderType.MouseDown);
+			command.Execute(new UnitPoint(10, 10), CommandEnums.CommandSenderType.MouseDown);
+
+			Assert.Equal(1, presentations);
+			Assert.Equal(new UnitPoint(0, 0), command.OriginPoint);
+			confirmation.SetResult(false);
+			await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+
+			Assert.IsType<NoneCommand>(canvas.CurrentCommand);
+			Assert.Same(source, Assert.Single(canvas.DataModel.DrawingObjects));
+			Assert.Same(saved, canvas.ConfigurationSettings.ScaleInput);
+			Assert.Equal(previousFactor, saved.ScalingFactor);
+			Assert.False(canvas.DataModel.UndoRedoBuffer.IsCommandBunchStarted);
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task ShortScaleFormKeepsActionsNextToTheFocusedField()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(() =>
+		{
+			var form = new DrawingInputForm(new ScaleInputParam(), showMouseInput: false, inlineActions: false);
+			DialogHelper.ApplyLocalizedResources(form, "frminputdialogv2");
+			form.UseTouchLayout();
+			form.Classes.Add("side-actions");
+			var host = new Window { Width = 460, Height = 90, Content = form };
+			host.Show();
+			try
+			{
+				var fields = form.FindControl<ScrollViewer>("inputFields");
+				var actions = form.FindControl<WrapPanel>("inputActions");
+				Assert.Equal(1, Grid.GetColumnSpan(fields));
+				Assert.Equal(0, Grid.GetRow(actions));
+				Assert.Equal(1, Grid.GetColumn(actions));
+				Assert.True(fields.Bounds.Height >= 44);
+				Assert.True(actions.Bounds.Left >= fields.Bounds.Right);
+
+				form.Classes.Remove("side-actions");
+				host.Height = 360;
+				host.UpdateLayout();
+				Assert.Equal(2, Grid.GetColumnSpan(fields));
+				Assert.Equal(1, Grid.GetRow(actions));
+				Assert.True(actions.Bounds.Top >= fields.Bounds.Bottom);
+			}
+			finally
+			{
+				host.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Theory]
+	[InlineData(".NEST")]
+	[InlineData(".CCA")]
+	public async Task NestingDocumentShowsASheetPreviewBeforeOpening(string extension)
 	{
 		var directory = Directory.CreateTempSubdirectory("steelscam-nesting-preview-");
 		try
 		{
-			string path = Path.Combine(directory.FullName, "sheet.NEST");
-			ProtoBufInitializer.Init();
-			CamSheetDocument.Create("Sheet", 500, 300).Save(path);
+			string path = Path.Combine(directory.FullName, "sheet" + extension);
+			File.Copy(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "contours.NEST"), path);
 			var sheet = SheetHelper.LoadSheet(path);
-			sheet.FileName = Path.Combine(directory.FullName, "history.CCM");
-			sheet.UndoRedoBuffer = new UndoRedoBuffer();
-			sheet.UndoRedoBuffer.AddCommand(new UndoRedoAddParts([]));
-			Assert.True(SheetHelper.SaveSheet(sheet));
-			Assert.True(SheetHelper.LoadSheet(sheet.FileName).UndoRedoBuffer.CanUndo);
+			Assert.NotNull(sheet);
+			Assert.NotEmpty(sheet.ActiveLayer.Objects);
 			await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
 			await session.Dispatch(async () =>
 			{
 				using var selection = new OpenFileSelection(null, fileSystemOnly: true,
-					CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.ESSI);
+					CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.LegacyCca, CommonEnums.FileExtension.ESSI);
 				var host = new Window { Width = 360, Height = 640, Content = selection };
 				host.Show();
 				try
@@ -1722,6 +2128,28 @@ public sealed class DialogInteractionTests
 				}
 				return true;
 			}, CancellationToken.None);
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+	}
+
+	[Fact]
+	public void NestingSheetPreservesPartHistoryWhenSavedToTheWorkingFile()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-nesting-history-");
+		try
+		{
+			ProtoBufInitializer.Init();
+			string path = Path.Combine(directory.FullName, "sheet.NEST");
+			CamSheetDocument.Create("Sheet", 500, 300).Save(path);
+			var sheet = SheetHelper.LoadSheet(path);
+			sheet.FileName = Path.Combine(directory.FullName, "history.CCM");
+			sheet.UndoRedoBuffer = new UndoRedoBuffer();
+			sheet.UndoRedoBuffer.AddCommand(new UndoRedoAddParts([]));
+			Assert.True(SheetHelper.SaveSheet(sheet));
+			Assert.True(SheetHelper.LoadSheet(sheet.FileName).UndoRedoBuffer.CanUndo);
 		}
 		finally
 		{

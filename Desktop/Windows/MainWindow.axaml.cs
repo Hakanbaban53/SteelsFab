@@ -28,8 +28,10 @@ using SteelsCAM.Data;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
+using SteelsCAM.Simulator;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -322,6 +324,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		{
 			camCanvas.SetCommand(icommand_0);
 		}
+		UpdateCommandCancellation();
 	}
 
 	private void method_2(SteelsCAM.CadCam.Command.ICommand icommand_0, CommonEnums.eShape eShape_0)
@@ -347,6 +350,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		sideTools.ClearSelection();
 		topTools.ClearSelection(CurrentAppMode == CommonEnums.eApplicationMode.CAD);
 		CloseCommandDrawers();
+		UpdateCommandCancellation();
 	}
 
 	private readonly CadCanvasControl cadCanvasDx;
@@ -382,13 +386,15 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			cadCanvas.PresentProperties = ShowCadProperties;
 			cadCanvas.PresentRadiusSlotInput = ShowRadiusSlotInput;
 			cadCanvas.PresentCopyArrayInput = ShowCopyArrayInput;
-			cadCanvas.PresentCommandMessage = camCanvas.PresentCommandMessage = ShowWorkspaceCommandMessage;
+			cadCanvas.PresentScaleInput = ShowScaleInput;
+			cadCanvas.PresentCommandDialog = camCanvas.PresentCommandDialog = ShowWorkspaceMessage;
 			cadCanvas.PresentPropertyGrid = camCanvas.PresentPropertyGrid = ShowPropertyGrid;
 			cadCanvas.PresentInvalidCAxisWarning = camCanvas.PresentInvalidCAxisWarning = ShowInvalidCAxisWarning;
 			camCanvas.PresentPartScope = ShowPartScope;
 			camCanvas.PresentDeleteBevelInput = ShowDeleteBevelInput;
 			camCanvas.PresentBevelInput = ShowBevelInput;
 			camCanvas.PresentLoopSettings = ShowLoopSettings;
+			camCanvas.PresentRemnantSavePreview = ShowRemnantSavePreview;
 		}
 		camCanvas.Initialize();
 		sideTools = new MainWindowSideTools();
@@ -725,6 +731,15 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 	{
 		if (!workspace.IsEnabled)
 			return;
+		if (e.Key == DrawingKey.Escape)
+		{
+			DismissDrawingOverlays();
+			e.Handled = CurrentAppMode == CommonEnums.eApplicationMode.CAD
+				? cadCanvas.HandleDrawingKeyDown(DrawingKey.Escape, DrawingModifiers.None)
+				: camCanvas.HandleDrawingKeyDown(DrawingKey.Escape, DrawingModifiers.None);
+			UpdateCommandCancellation();
+			return;
+		}
 
 		bool drawingHasFocus = DrawingHasFocus(e.Source);
 		if (drawingHasFocus)
@@ -749,11 +764,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		if (!drawingHasFocus && (e.Source is Avalonia.Controls.TextBox
 			|| e.Source is not Visual source || TopLevel.GetTopLevel(source) != TopLevel.GetTopLevel(this)))
 			return;
-		if (e.Key == DrawingKey.Escape)
-		{
-			DismissDrawingOverlays();
-		}
-		else if (e.Key == DrawingKey.Z && e.KeyModifiers == DrawingModifiers.Control)
+		if (e.Key == DrawingKey.Z && e.KeyModifiers == DrawingModifiers.Control)
 		{
 			method_164();
 			e.Handled = true;
@@ -1574,6 +1585,10 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 	private void InitializeRibbon()
 	{
 		ribbonMain1 = new MainWindowRibbon(() => btnAbout_Click(this, null));
+		sideTools.NewFeaturesRequested += (_, _) => ribbonMain1.OpenReleaseNotes();
+		sideTools.ReportErrorRequested += (_, _) => ribbonMain1.OpenReportError();
+		sideTools.AboutRequested += (_, _) => btnAbout_Click(this, null);
+		sideTools.ThemeSelected += ThemeMenu_Click;
 		ribbonMain1.SelectedTabChanged += ribbonMain1_SelectedTabChanged;
 		ribbonMain1.VisibilityChanged += (_, _) => UpdateTopCommandBarVisibility();
 		ribbonMain1.ThemeSelected += ThemeMenu_Click;
@@ -1940,6 +1955,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		bool phone = next == CommandLayout.Phone;
 		sideTools.ApplyLayout(desktop, phone, width, Bounds.Height);
 		topTools.ApplyLayout(desktop, phone, width, Bounds.Height);
+		ribbonMain1?.SetCompact(!desktop);
 		if (next == commandLayout)
 		{
 			return;
@@ -3834,12 +3850,13 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		method_1(new NoneCommand());
 	}
 
-	private void btnCommonCutExplode_Click(object sender, RoutedEventArgs e)
+	private async void btnCommonCutExplode_Click(object sender, RoutedEventArgs e)
 	{
-		CommonCutBySelectionCommand commonCutBySelectionCommand = new CommonCutBySelectionCommand();
-		method_1(commonCutBySelectionCommand);
-		commonCutBySelectionCommand.ExplodeSelectedCommoncutShapes();
-		method_1(new NoneCommand());
+		var command = new CommonCutBySelectionCommand();
+		method_1(command);
+		await command.ExplodeSelectedCommoncutShapesAsync();
+		if (camCanvas.CurrentCommand == command)
+			method_1(new NoneCommand());
 	}
 
 	private async void btnCommonCutBySelectionToolPath_Click(object sender, RoutedEventArgs e)
@@ -4034,7 +4051,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		CurrentCommand.Execute();
 	}
 
-	private void btnConnectPartsAutomatically_Click(object sender, RoutedEventArgs e)
+	private async void btnConnectPartsAutomatically_Click(object sender, RoutedEventArgs e)
 	{
 		if (camCanvas.DataModel.DrawingObjects.Count == 0)
 		{
@@ -4043,11 +4060,11 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		ConnectPartsAutomaticallyCommand connectPartsAutomaticallyCommand = new ConnectPartsAutomaticallyCommand();
 		connectPartsAutomaticallyCommand.CurrentCanvas = camCanvas;
 		connectPartsAutomaticallyCommand.CurrentOperationStatus = CommandEnums.CommandStatus.CutManyPartsWithSingleLeadInManually_SelectShape1;
-		connectPartsAutomaticallyCommand.SelectedShapes = camCanvas.DataModel.SelectedObjects.Cast<CAMShapeTool>().ToList();
+		connectPartsAutomaticallyCommand.SelectedShapes = camCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().ToList();
 		ConnectPartsAutomaticallyCommand connectPartsAutomaticallyCommand2 = connectPartsAutomaticallyCommand;
 		if (!connectPartsAutomaticallyCommand2.CanExecute())
 		{
-			DialogHelper.ShowMessage(null, CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			await camCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
 			return;
 		}
 		method_1(connectPartsAutomaticallyCommand2);
@@ -4108,11 +4125,12 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		CurrentCommand.Execute();
 	}
 
-	private void btnSaveRemnant_Click(object sender, RoutedEventArgs e)
+	private async void btnSaveRemnant_Click(object sender, RoutedEventArgs e)
 	{
 		camCanvas.ClearStatusBarMessage();
-		method_1(new RemnantCommand(CommandEnums.CommandType.RemnantSave));
-		CurrentCommand.Execute();
+		var command = new RemnantCommand(CommandEnums.CommandType.RemnantSave);
+		method_1(command);
+		await command.ExecuteAsync();
 		method_161();
 	}
 
@@ -4220,6 +4238,12 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	private void LaunchSimulator(string path, bool temporaryJob = false)
 	{
+		if (Application.Current?.ApplicationLifetime is IActivityApplicationLifetime)
+		{
+			_ = LaunchSimulatorActivity(path, temporaryJob);
+			return;
+		}
+
 		bool started = false;
 		try
 		{
@@ -4241,6 +4265,35 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		finally
 		{
 			if (temporaryJob && !started)
+				ApplicationExtensions.DeleteTemporarySimulationJob(path);
+		}
+	}
+
+	private async Task LaunchSimulatorActivity(string path, bool temporaryJob)
+	{
+		try
+		{
+			if (!File.Exists(path))
+			{
+				await ShowWorkspaceMessage(LocalizedText.Get("Program.SimulatorUnavailable"), ProductIdentity.Name,
+					MessageBoxButtons.Ok, MessageBoxIcon.Error);
+				return;
+			}
+
+			var view = new SimulationWorkspace();
+			view.Classes.Add("touch");
+			view.LoadActivityDocument(Path.GetFileName(path), await File.ReadAllTextAsync(path));
+			await ShowWorkspaceDialog(view, title: null, subscribeToFinish: _ => { }, focus: null, width: 1200);
+		}
+		catch (Exception exception)
+		{
+			ExceptionHelper.LogError(exception);
+			await ShowWorkspaceMessage(LocalizedText.Get("Simulation.CannotOpenJob") + Environment.NewLine + exception.Message,
+				ProductIdentity.Name, MessageBoxButtons.Ok, MessageBoxIcon.Error);
+		}
+		finally
+		{
+			if (temporaryJob)
 				ApplicationExtensions.DeleteTemporarySimulationJob(path);
 		}
 	}
@@ -6205,6 +6258,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 	{
 		DismissDrawingOverlays();
 		cadCanvas.HandleDrawingKeyDown(DrawingKey.Escape, DrawingModifiers.None);
+		UpdateCommandCancellation();
 		method_304();
 		cadCanvas.EnableMouseMove();
 		method_286(cadCanvas.CurrentCommand);
@@ -6591,8 +6645,17 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	private void FocusDrawingInput()
 	{
+		if (Application.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IActivityApplicationLifetime)
+			return;
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD && ucDrawingInputControlBase_0?.IsVisible == true)
 			ucDrawingInputControlBase_0.FocusInput();
+	}
+
+	private void UpdateCommandCancellation()
+	{
+		var command = CurrentCommand;
+		bool canCancel = command?.CanCancelExecution == true && command is not (NoneCommand or SelectCommand or ZoomCommand);
+		drawingStatusBar?.SetCommandCancellation(canCancel);
 	}
 
 	private UcDrawingInputControlBase method_282()
@@ -6802,7 +6865,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 	{
 		ApplyResponsiveCommandLayout(e.NewSize.Width);
 		if (e.WidthChanged)
-			ribbonMain1?.SetCompact(e.NewSize.Width < 420);
+			ribbonMain1?.SetCompact(commandLayout != CommandLayout.Desktop);
 	}
 
 

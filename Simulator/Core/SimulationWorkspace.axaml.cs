@@ -26,6 +26,11 @@ public partial class SimulationWorkspace : UserControl
 	internal SimulationController Controller { get; private set; }
 	internal event Action<bool> LayoutModeChanged;
 
+	public void LoadActivityDocument(string name, string contents)
+	{
+		LoadActivityDocument(SimulationController.ReadDocument(name, contents));
+	}
+
 	internal void LoadActivityDocument(SimulationDocument document)
 	{
 		Viewport.Opacity = 0;

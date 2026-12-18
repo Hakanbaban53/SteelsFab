@@ -12,6 +12,7 @@ using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using SteelsCAM.Appearance;
+using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Scene3D;
 using RasterColor = System.Drawing.Color;
 
@@ -29,6 +30,7 @@ internal sealed class PipePreviewControl : SceneView
     private float pitch = IsometricElevation;
     private float yaw = IsometricAzimuth;
     private float zoom = 1;
+    private readonly TwoFingerGesture touchGesture = new();
     private Vector2 pan;
     private Point dragFrom;
     private IPointer dragPointer;
@@ -284,6 +286,17 @@ internal sealed class PipePreviewControl : SceneView
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
+        if (e.Pointer.Type == PointerType.Touch)
+        {
+            touchGesture.Press(this, e);
+            if (touchGesture.IsClaimed)
+            {
+                dragPointer?.Capture(null);
+                dragPointer = null;
+                e.Handled = true;
+                return;
+            }
+        }
         Focus(NavigationMethod.Pointer);
         var point = e.GetCurrentPoint(this);
         var button = point.Properties.PointerUpdateKind;
@@ -310,6 +323,12 @@ internal sealed class PipePreviewControl : SceneView
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
+        if (e.Pointer.Type == PointerType.Touch && touchGesture.IsClaimed)
+        {
+			touchGesture.Move(this, e, (_, point, factor) => ZoomAt(point, (float)factor));
+            e.Handled = true;
+            return;
+        }
         if (dragPointer != e.Pointer)
             return;
         var position = e.GetPosition(this);
@@ -332,6 +351,16 @@ internal sealed class PipePreviewControl : SceneView
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
         base.OnPointerReleased(e);
+        if (e.Pointer.Type == PointerType.Touch)
+        {
+            bool claimed = touchGesture.IsClaimed;
+            touchGesture.Release(e.Pointer);
+            if (claimed)
+            {
+                e.Handled = true;
+                return;
+            }
+        }
         if (dragPointer != e.Pointer)
             return;
         var released = e.GetCurrentPoint(this).Properties.PointerUpdateKind;
@@ -347,6 +376,8 @@ internal sealed class PipePreviewControl : SceneView
     protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
     {
         base.OnPointerCaptureLost(e);
+        if (e.Pointer.Type == PointerType.Touch)
+            touchGesture.Release(e.Pointer);
         dragPointer = null;
         Cursor = null;
     }

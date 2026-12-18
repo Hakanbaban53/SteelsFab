@@ -9,7 +9,7 @@ using Avalonia.Controls;
 
 namespace SteelsCAM.Simulator.Mobile;
 
-[Application]
+[Application(Icon = "@drawable/steelscam")]
 public sealed class SimulatorApplication(nint javaReference, JniHandleOwnership transfer)
 	: AvaloniaAndroidApplication<App>(javaReference, transfer)
 {

@@ -76,6 +76,11 @@ public sealed partial class App : Application
 		{
 			CultureInfo.DefaultThreadCurrentCulture = CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
 			AppTheme.Initialize(this);
+			Dispatcher.UIThread.UnhandledException += (_, e) =>
+			{
+				e.Handled = true;
+				ExceptionHelper.LogError(e.Exception);
+			};
 			activity.MainViewFactory = CreateActivityView;
 		}
 		base.OnFrameworkInitializationCompleted();

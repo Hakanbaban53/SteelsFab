@@ -280,7 +280,7 @@ public class DimensionCommand : BaseCommand
 				{
 					if (drawObject.ObjectType != CommonEnums.eShape.Arc && drawObject.ObjectType != CommonEnums.eShape.Curve && drawObject.ObjectType != CommonEnums.eShape.Circle)
 					{
-						Common.ShowMessage(CommonFunction.GetUIMessage("SPECIFY_CURVED_OBJECT"), CommonFunction.GetUIMessage("DIAMETER_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+						_ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SPECIFY_CURVED_OBJECT"), CommonFunction.GetUIMessage("DIAMETER_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 						break;
 					}
 					drawObject = ShapeHelper.CloneDrawingObjectWithSameId(drawObject);
@@ -421,7 +421,7 @@ public class DimensionCommand : BaseCommand
 			IDrawObject drawObject2 = method_4(unitPoint_1);
 			if (drawObject2 == null)
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("LINES_ARE_PARALLEL"), CommonFunction.GetUIMessage("ANGULAR_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+				_ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("LINES_ARE_PARALLEL"), CommonFunction.GetUIMessage("ANGULAR_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 				CurrentCanvas.SetCommand(new DimensionCommand(CommandEnums.CommandType.DimensionAngular));
 				CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 				SetCurrentCommandStatusInitially();
@@ -435,7 +435,7 @@ public class DimensionCommand : BaseCommand
 			IDrawObject drawObject = method_4(unitPoint_1);
 			if (drawObject == null)
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("SPECIFY_CURVED_OBJECT"), CommonFunction.GetUIMessage("DIAMETER_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+				_ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SPECIFY_CURVED_OBJECT"), CommonFunction.GetUIMessage("DIAMETER_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
 				CurrentCanvas.SetCommand(new DimensionCommand(CommandEnums.CommandType.DimensionDiameter));
 				CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 				SetCurrentCommandStatusInitially();

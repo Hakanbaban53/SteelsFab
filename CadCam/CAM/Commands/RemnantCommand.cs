@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
+using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -303,7 +304,9 @@ public class RemnantCommand : BaseCommand
 		}
 	}
 
-	public override void Execute()
+	public override async void Execute() => await ExecuteAsync();
+
+	internal async Task ExecuteAsync()
 	{
 		if (CanExecute())
 		{
@@ -328,7 +331,7 @@ public class RemnantCommand : BaseCommand
 				CurrentOperationStatus = CommandEnums.CommandStatus.None;
 				break;
 			case CommandEnums.CommandType.RemnantSave:
-				method_6();
+				await SaveRemnants();
 				CurrentOperationStatus = CommandEnums.CommandStatus.None;
 				break;
 			case CommandEnums.CommandType.RemnantDelete:
@@ -543,58 +546,73 @@ public class RemnantCommand : BaseCommand
 		}
 	}
 
-	private void method_6()
+	private async Task SaveRemnants()
 	{
-		if (camCanvas.RemnantShapes != null && camCanvas.RemnantShapes.Count != 0)
+		if (camCanvas.RemnantShapes is not { Count: > 0 })
 		{
-			if (camCanvas.RemnantShapes.Any((RemnantTool remnantTool_0) => !remnantTool_0.IsValidRemnant))
-			{
-				MessageBoxResult dialogResult = Common.ShowMessage(string.Format("{0} {1}", CommonFunction.GetUIMessage("INVALID_REMNANT_EXIST_ON_SHEET"), CommonFunction.GetUIMessage("DO_YOU_WANT_TO_CONTINUE")), CommonFunction.GetUIMessage("REMNANT"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-				if (dialogResult != MessageBoxResult.Yes)
-				{
-					return;
-				}
-			}
-			SheetHelper.SaveSheet(camCanvas);
-			StockHelper.DummyUsedSheetInfo dummyUsedSheetInfo = StockHelper.smethod_7(camCanvas);
-			if (dummyUsedSheetInfo == null)
-			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			await camCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("REMNANT_IS_REQUIRED"), CommonFunction.GetUIMessage("ERROR"), MessageBoxIcon.Error);
+			return;
+		}
+		if (camCanvas.RemnantShapes.Any(remnant => !remnant.IsValidRemnant))
+		{
+			string message = string.Format("{0} {1}", CommonFunction.GetUIMessage("INVALID_REMNANT_EXIST_ON_SHEET"), CommonFunction.GetUIMessage("DO_YOU_WANT_TO_CONTINUE"));
+			var answer = await camCanvas.ShowCommandDialog(message, CommonFunction.GetUIMessage("REMNANT"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+			if (answer != MessageBoxResult.Yes)
 				return;
-			}
-			updateSheetStock = false;
-			FrmStockSheetSaveDialogNew frmStockSheetSaveDialogNew = new FrmStockSheetSaveDialogNew(dummyUsedSheetInfo);
-			SaveSheetStockEvent += method_7;
-			frmStockSheetSaveDialogNew.SaveSheetStockDelegate = saveSheetStockDelegate_0;
-			try
-			{
-				DialogHelper.ShowAvaloniaDialog(camCanvas.GetOwnerWindow(), frmStockSheetSaveDialogNew);
-			}
-			finally
-			{
-				SaveSheetStockEvent -= method_7;
-			}
 		}
-		else
+
+		SheetHelper.SaveSheet(camCanvas);
+		var sheets = StockHelper.smethod_7(camCanvas);
+		if (sheets?.LatestStockUsedSheetInfos is not { Count: > 0 })
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("REMNANT_IS_REQUIRED"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			await camCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), CommonFunction.GetUIMessage("ERROR"), MessageBoxIcon.Error);
+			return;
 		}
+
+		updateSheetStock = false;
+		using var preview = new RemnantSavePreview(sheets) { SaveStock = SaveRemnant };
+		if (camCanvas.PresentRemnantSavePreview is { } present)
+			await present(preview);
+		else
+			DialogHelper.ShowAvaloniaDialog(camCanvas.GetOwnerWindow(), new FrmStockSheetSaveDialogNew(preview));
 	}
 
-	private bool method_7(StockUsedSheetInfo stockUsedSheetInfo_0, bool bool_5)
+	private async Task<bool> SaveRemnant(StockUsedSheetInfo stock)
 	{
 		if (!updateSheetStock)
 		{
-			StockHelper.UpdateSheetStock(camCanvas, bool_5);
+			if (camCanvas.PresentCommandDialog == null)
+				StockHelper.UpdateSheetStock(camCanvas, false);
+			else if (!await ConfirmStockUpdate())
+				return false;
 			updateSheetStock = true;
 		}
-		if (method_8(camCanvas, stockUsedSheetInfo_0))
+		saveSheetStockDelegate_0?.Invoke(stock, false);
+		if (method_8(camCanvas, stock))
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("REMAINING_SHEET_SAVED_TO_STOCK"));
+			await camCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("REMAINING_SHEET_SAVED_TO_STOCK"), null, MessageBoxIcon.None);
 			return true;
 		}
-		Common.ShowMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+		await camCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), CommonFunction.GetUIMessage("ERROR"), MessageBoxIcon.Error);
 		return false;
+	}
+
+	private async Task<bool> ConfirmStockUpdate()
+	{
+		var sheets = StockHelper.GetSheetsPendingStockUpdate(camCanvas, currentSheetOnly: false);
+		if (sheets.Count == 0)
+			return true;
+
+		string title = CommonFunction.GetUIMessage("UPDATE_SHEET_STOCK");
+		var answer = await camCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_UPDATE_SHEET_STOCK_QUANTITY_IN_DATABASE"), title, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+		if (answer is not (MessageBoxResult.Yes or MessageBoxResult.No))
+			return false;
+
+		bool deduct = answer == MessageBoxResult.Yes;
+		if (deduct)
+			StockHelper.DeductSheetStock(camCanvas, sheets);
+		await camCanvas.ShowCommandMessage(StockHelper.StockUpdateMessage(deduct), title, MessageBoxIcon.Information);
+		return true;
 	}
 
 	private bool method_8(CamCanvas wpfcamCanvas_0, StockUsedSheetInfo stockUsedSheetInfo_0)

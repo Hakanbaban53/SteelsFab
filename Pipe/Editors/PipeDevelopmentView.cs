@@ -8,6 +8,7 @@ using Avalonia.Media;
 using Avalonia.Media.TextFormatting;
 using Avalonia.Styling;
 using SteelsCAM.Appearance;
+using SteelsCAM.CadCam;
 
 namespace SteelsCAM.Pipe;
 
@@ -17,6 +18,7 @@ internal sealed class PipeDevelopmentView : Control
     private PipeDevelopment drawing;
     private Vector pan;
     private double zoom = 1;
+    private readonly TwoFingerGesture touchGesture = new();
     private Point dragFrom;
     private IPointer dragPointer;
     private StreamGeometry[] paths = [];
@@ -179,6 +181,17 @@ internal sealed class PipeDevelopmentView : Control
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
+        if (e.Pointer.Type == PointerType.Touch)
+        {
+            touchGesture.Press(this, e);
+            if (touchGesture.IsClaimed)
+            {
+                dragPointer?.Capture(null);
+                dragPointer = null;
+                e.Handled = true;
+                return;
+            }
+        }
         Focus(NavigationMethod.Pointer);
         var button = e.GetCurrentPoint(this).Properties.PointerUpdateKind;
         if (button == PointerUpdateKind.LeftButtonPressed && e.ClickCount == 2)
@@ -200,6 +213,12 @@ internal sealed class PipeDevelopmentView : Control
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
+        if (e.Pointer.Type == PointerType.Touch && touchGesture.IsClaimed)
+        {
+			touchGesture.Move(this, e, (_, point, factor) => ZoomAt(point, factor));
+            e.Handled = true;
+            return;
+        }
         if (dragPointer != e.Pointer)
             return;
         var position = e.GetPosition(this);
@@ -212,6 +231,16 @@ internal sealed class PipeDevelopmentView : Control
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
         base.OnPointerReleased(e);
+        if (e.Pointer.Type == PointerType.Touch)
+        {
+            bool claimed = touchGesture.IsClaimed;
+            touchGesture.Release(e.Pointer);
+            if (claimed)
+            {
+                e.Handled = true;
+                return;
+            }
+        }
         if (dragPointer != e.Pointer || e.InitialPressMouseButton is not (MouseButton.Left or MouseButton.Middle))
             return;
         dragPointer.Capture(null);
@@ -221,6 +250,8 @@ internal sealed class PipeDevelopmentView : Control
     protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
     {
         base.OnPointerCaptureLost(e);
+        if (e.Pointer.Type == PointerType.Touch)
+            touchGesture.Release(e.Pointer);
         dragPointer = null;
         Cursor = null;
     }

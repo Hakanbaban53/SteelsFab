@@ -60,17 +60,17 @@ public class TextToVectorCommand : BaseCommand
 	{
 		if (CurrentCanvas.DataModel.SelectedObjects.Count() == 0)
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECT_TEXT_SHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			_ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SELECT_TEXT_SHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
 		if (CurrentCanvas.DataModel.SelectedObjects.Count() > 1)
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("VALID_TEXT_SHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			_ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("VALID_TEXT_SHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
 		if (CurrentCanvas.DataModel.SelectedObjects.ToList()[0].ObjectType != CommonEnums.eShape.Text)
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("VALID_TEXT_SHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			_ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("VALID_TEXT_SHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
 			return;
 		}
 		TextTool textTool = (TextTool)CurrentCanvas.DataModel.SelectedObjects.ToList()[0];

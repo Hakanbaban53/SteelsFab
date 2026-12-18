@@ -81,6 +81,7 @@ public class DrawingCanvasSurface : Control
 	public event EventHandler OnMouseLeftDown;
 
 	internal PointerPressedEventArgs CurrentPointerPress { get; private set; }
+	private readonly TwoFingerGesture touchGesture = new();
 	public event EventHandler OnMouseMiddleDown;
 	public event EventHandler OnMouseRightDown;
 	public event EventHandler OnMouseLeftUp;
@@ -174,6 +175,15 @@ public class DrawingCanvasSurface : Control
 	protected override void OnPointerMoved(PointerEventArgs e)
 	{
 		base.OnPointerMoved(e);
+		if (e.Pointer.Type == PointerType.Touch)
+		{
+			if (touchGesture.IsClaimed)
+				touchGesture.Move(this, e, TransformTouchViewport);
+			else
+				MovePointer(GetPointer(e), false);
+			e.Handled = true;
+			return;
+		}
 		if (MovePointer(GetPointer(e), e.GetCurrentPoint(this).Properties.IsMiddleButtonPressed))
 			e.Handled = true;
 	}
@@ -181,6 +191,25 @@ public class DrawingCanvasSurface : Control
 	protected override void OnPointerPressed(PointerPressedEventArgs e)
 	{
 		base.OnPointerPressed(e);
+		if (e.Pointer.Type == PointerType.Touch)
+		{
+			touchGesture.Press(this, e);
+			if (!touchGesture.IsClaimed)
+			{
+				var previousPress = CurrentPointerPress;
+				CurrentPointerPress = e;
+				try
+				{
+					PressPointer(GetPointer(e), MouseButton.Left, e.ClickCount, () => { });
+				}
+				finally
+				{
+					CurrentPointerPress = previousPress;
+				}
+			}
+			e.Handled = true;
+			return;
+		}
 		var button = e.GetCurrentPoint(this).Properties.PointerUpdateKind switch
 		{
 			PointerUpdateKind.LeftButtonPressed => MouseButton.Left,
@@ -204,6 +233,17 @@ public class DrawingCanvasSurface : Control
 	protected override void OnPointerReleased(PointerReleasedEventArgs e)
 	{
 		base.OnPointerReleased(e);
+		if (e.Pointer.Type == PointerType.Touch)
+		{
+			bool claimed = touchGesture.IsClaimed;
+			touchGesture.Release(e.Pointer);
+			if (e.Pointer.Captured == this)
+				e.Pointer.Capture(null);
+			if (!claimed)
+				ReleasePointer(GetPointer(e), MouseButton.Left, () => { });
+			e.Handled = true;
+			return;
+		}
 		var button = e.GetCurrentPoint(this).Properties.PointerUpdateKind switch
 		{
 			PointerUpdateKind.LeftButtonReleased => MouseButton.Left,
@@ -222,7 +262,26 @@ public class DrawingCanvasSurface : Control
 	protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
 	{
 		base.OnPointerCaptureLost(e);
+		if (e.Pointer.Type == PointerType.Touch)
+		{
+			touchGesture.Release(e.Pointer);
+			return;
+		}
 		LosePointerCapture();
+	}
+
+	private void TransformTouchViewport(Point from, Point to, double factor)
+	{
+		if (!IsReadyForRendering || !renderTarget.IsReady)
+			return;
+
+		float scale = (float)(TopLevel.GetTopLevel(this)?.RenderScaling ?? 1);
+		SetViewTransform(CanvasViewport.ScaleAt(renderTarget.Transform,
+			new Vector2((float)from.X, (float)from.Y) * scale,
+			new Vector2((float)to.X, (float)to.Y) * scale, (float)factor));
+		MousePoint = GetCanvasPointFromScreenPoint(new Vector2((float)to.X, (float)to.Y) * scale);
+		OnMouseWheelHandle?.Invoke(this, EventArgs.Empty);
+		DoInvalidate();
 	}
 
 	protected override void OnPointerWheelChanged(PointerWheelEventArgs e)

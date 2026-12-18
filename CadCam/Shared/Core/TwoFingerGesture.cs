@@ -1,0 +1,52 @@
+using System;
+using System.Collections.Generic;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Input;
+
+namespace SteelsCAM.CadCam;
+
+internal sealed class TwoFingerGesture
+{
+	private readonly Dictionary<IPointer, Point> contacts = new();
+
+	internal bool IsClaimed { get; private set; }
+
+	internal void Press(Control surface, PointerPressedEventArgs args)
+	{
+		contacts[args.Pointer] = args.GetPosition(surface);
+		IsClaimed |= contacts.Count >= 2;
+		args.Pointer.Capture(surface);
+	}
+
+	internal bool Move(Control surface, PointerEventArgs args, System.Action<Point, Point, double> transform)
+	{
+		if (!contacts.ContainsKey(args.Pointer))
+			return false;
+
+		var previous = Pair();
+		contacts[args.Pointer] = args.GetPosition(surface);
+		if (previous.Distance >= 1 && Pair() is { Distance: >= 1 } current)
+			transform(previous.Center, current.Center, current.Distance / previous.Distance);
+		return IsClaimed;
+	}
+
+	internal void Release(IPointer pointer)
+	{
+		contacts.Remove(pointer);
+		if (contacts.Count == 0)
+			IsClaimed = false;
+	}
+
+	private (Point Center, double Distance) Pair()
+	{
+		if (contacts.Count != 2)
+			return default;
+		using var points = contacts.Values.GetEnumerator();
+		points.MoveNext();
+		var first = points.Current;
+		points.MoveNext();
+		var span = points.Current - first;
+		return (first + span / 2, Math.Sqrt(span.X * span.X + span.Y * span.Y));
+	}
+}

@@ -42,7 +42,11 @@ internal partial class OpenFileSelection : UserControl, IDisposable
 		InitializeComponent();
 		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 		DialogHelper.ApplyLocalizedResources(this, "openfiledialogwithpreview");
-		wPFExplorerTree1 = new UcDesktopFolderBrowser();
+		wPFExplorerTree1 = new UcDesktopFolderBrowser
+		{
+			ShowLegacySheetPreview = extensions.Contains(CommonEnums.FileExtension.CCA) &&
+				extensions.Contains(CommonEnums.FileExtension.LegacyCca)
+		};
 		fileExplorerHost.Child = wPFExplorerTree1;
 		wPFExplorerTree1.CancelRequested += CancelSelection;
 		wpfcamCanvas_0 = canvas;

@@ -45,6 +45,22 @@ public class CCAImportExport : Interface0
 		return result;
 	}
 
+	internal List<IDrawObject> OpenDrawing(string path)
+	{
+		try
+		{
+			using var input = File.OpenRead(path);
+			var shapes = NativeDrawingFile.Read(input, CancellationToken_0);
+			foreach (var shape in shapes)
+				shape.IsSelected = false;
+			return shapes;
+		}
+		catch (InvalidDataException)
+		{
+			return Open(path);
+		}
+	}
+
 	public List<IDrawObject> Open(string[] FileName)
 	{
 		throw new Exception("The method or operation is not implemented.");

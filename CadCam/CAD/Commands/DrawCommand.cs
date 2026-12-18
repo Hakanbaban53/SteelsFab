@@ -101,7 +101,11 @@ public class DrawCommand : BaseCommand
 	public override void Cancel()
 	{
 		ucDrawingInputControlBase_0 = null;
-		UpdateLayerGeometry();
+		// SetCommand calls Cancel on the previous command as part of the
+		// transition. Keep this operation idempotent so the second call does
+		// not clear the dirty flag that the first call set for the new objects.
+		if (list_0.Count > 0)
+			UpdateLayerGeometry();
 	}
 
 	public override void ShowCommandStatus()

@@ -8,6 +8,7 @@ using System.Resources;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
+using Avalonia.Threading;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ExceptionHandling;
@@ -633,7 +634,7 @@ public abstract class CommonCanvas : ICanvas
 		}
 	}
 
-	internal Func<string, string, MessageBoxIcon, Task> PresentCommandMessage { get; set; }
+	internal Func<string, string, MessageBoxButtons, MessageBoxIcon, Task<CommonEnums.MessageBoxResult>> PresentCommandDialog { get; set; }
 	internal Func<PropertyGridForm, Task> PresentPropertyGrid { get; set; }
 	internal Func<InvalidCAxisWarning, Task> PresentInvalidCAxisWarning { get; set; }
 
@@ -647,17 +648,28 @@ public abstract class CommonCanvas : ICanvas
 		return form.Accepted;
 	}
 
-	internal async Task ShowCommandMessage(string message, string title, MessageBoxIcon icon)
+	internal Task ShowCommandMessage(string message, string title, MessageBoxIcon icon) =>
+		ShowCommandDialog(message, title, MessageBoxButtons.Ok, icon);
+
+	internal async Task<CommonEnums.MessageBoxResult> ShowCommandDialog(string message, string title, MessageBoxButtons buttons, MessageBoxIcon icon)
 	{
-		if (PresentCommandMessage is not { } present)
-		{
-			Common.ShowMessage(message, title, MessageBoxButtons.Ok, icon);
-			return;
-		}
 		if (AvaloniaDispatcher.UIThread.CheckAccess())
-			await present(message, title, icon);
-		else
-			await AvaloniaDispatcher.UIThread.InvokeAsync(() => present(message, title, icon));
+			return await Present();
+		return await AvaloniaDispatcher.UIThread.InvokeAsync(Present);
+
+		Task<MessageBoxResult> Present()
+		{
+			if (PresentCommandDialog is { } present)
+				return present(message, title, buttons, icon);
+			if (GetOwnerWindow() is { IsVisible: true } owner)
+			{
+				// Let input handling and any command flyout dismissal finish before opening a native modal.
+				return AvaloniaDispatcher.UIThread.InvokeAsync(() => owner.IsVisible
+					? DialogHelper.ShowOwnedMessageAsync(owner, message, title, buttons, icon)
+					: Task.FromResult(MessageBoxResult.Cancel), DispatcherPriority.Background);
+			}
+			return Task.FromResult(Common.ShowMessage(message, title, buttons, icon));
+		}
 	}
 
 	private void ShowMissingSelection() => _ = ShowCommandMessage(GetUIMessage("SELECTION_ERROR_SELECTSHAPE"),
@@ -667,9 +679,9 @@ public abstract class CommonCanvas : ICanvas
 	{
 		if ((icommand_2 is MoveCommand || icommand_2 is DeleteCommand || icommand_2 is CopyAsArrayByOptionCadCommand || icommand_2 is CopyAsArrayCadCommand || icommand_2 is CopyAsArrayCommand || icommand_2 is MirrorCadCommand || icommand_2 is MirrorCommand || icommand_2 is RotateCadCommand || icommand_2 is RotateCommand || icommand_2 is OffsetCadCommand || icommand_2 is ScaleCommand || icommand_2 is ExplodeCommand || icommand_2 is MarkCommand || icommand_2 is OpenShapeCommand || icommand_2 is CorrectContourCommand || icommand_2 is ConnectPartsAutomaticallyCommand || icommand_2 is DeletePartConnectionAllCommand || icommand_2 is CommonCutCommand || icommand_2 is AutoCommonCutPartCuttingCommand || icommand_2 is AutoLoopCommand || icommand_2 is DeleteLoopAllCommand || icommand_2 is DeleteMicroJointAllCommand || icommand_2 is MakePartGroupCommand || icommand_2 is CommonCutLeadPatternRemoveCommand) && DataModel.SelectedCount == 0)
 		{
-			ShowMissingSelection();
 			CurrentCommand.Cancel();
 			SetCommand(new NoneCommand());
+			ShowMissingSelection();
 			return false;
 		}
 		return true;
@@ -2670,22 +2682,24 @@ public abstract class CommonCanvas : ICanvas
 		SetCommand(CommonEnums.eCommandType.Select);
 	}
 
-	internal async Task ReadCcaAsync(string path)
+	internal async Task<bool> ReadCcaAsync(string path, Func<Task<bool>> confirmReplacement = null)
 	{
 		string title = GetUIMessage("CCA_FILE_IMPORT");
 		if (!File.Exists(path))
 		{
 			await ShowCommandMessage(GetUIMessage("FILE_NOT_FOUND"), title, MessageBoxIcon.Error);
-			return;
+			return false;
 		}
 		try
 		{
-			var geometry = DataModel.Open(path);
+			var geometry = new CCAImportExport().OpenDrawing(path);
 			if (geometry.IsNullOrEmpty())
 			{
 				await ShowCommandMessage(GetUIMessage("INVALID_OPERATION"), title, MessageBoxIcon.Error);
-				return;
+				return false;
 			}
+			if (confirmReplacement != null && !await confirmReplacement())
+				return false;
 			DataModel.DeleteAllObject();
 			DataModel.UndoRedoBuffer.Clear();
 			SetShapes(geometry, bool_6: true);
@@ -2697,8 +2711,11 @@ public abstract class CommonCanvas : ICanvas
 		{
 			ExceptionHelper.LogError(ex);
 			await ShowCommandMessage(ex.Message, title, MessageBoxIcon.Error);
+			SetCommand(CommonEnums.eCommandType.Select);
+			return false;
 		}
 		SetCommand(CommonEnums.eCommandType.Select);
+		return true;
 	}
 
 	public void SetShapes(List<IDrawObject> list_0, bool bool_6)

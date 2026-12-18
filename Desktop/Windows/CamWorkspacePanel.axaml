@@ -178,7 +178,7 @@
       <Setter Property="Margin" Value="10,3" />
     </Style>
   </UserControl.Styles>
-  <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,0,0,1">
+  <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0">
     <Grid RowDefinitions="Auto,Auto" KeyboardNavigation.TabNavigation="Continue">
       <Grid Name="CamPanelHeader" RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*,Auto,Auto">
         <TabControl Name="tabCam" SelectedIndex="0" VerticalAlignment="Center">
