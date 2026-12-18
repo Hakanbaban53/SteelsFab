@@ -50,6 +50,66 @@ public sealed class DialogInteractionTests
 {
 	static DialogInteractionTests() => ProtoBufInitializer.Init();
 
+	[Fact]
+	public void KeepsInvisibleAndLayoutGeometryOutOfCamWithoutRemovingItFromTheDrawing()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-visibility-");
+		try
+		{
+			var path = Path.Combine(directory.FullName, "visibility.dxf");
+			File.WriteAllText(path, "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n3\n" +
+				"0\nLAYER\n2\nVisible\n70\n0\n62\n7\n6\nCONTINUOUS\n" +
+				"0\nLAYER\n2\nOff\n70\n0\n62\n-7\n6\nCONTINUOUS\n" +
+				"0\nLAYER\n2\nFrozen\n70\n1\n62\n7\n6\nCONTINUOUS\n0\nENDTAB\n0\nENDSEC\n" +
+				"0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nvisible-profile\n" + Circle("Visible", 35) +
+				"0\nENDBLK\n0\nBLOCK\n2\nfrozen-profile\n" + Circle("Frozen", 40) +
+				"0\nENDBLK\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n" +
+				Circle("Visible", 100) + Circle("Visible", 10) + Circle("off", 15) + Circle("Frozen", 20) +
+				Circle("Visible", 25, "60\n1\n") + Circle("Visible", 30, "67\n1\n410\nLayout1\n") +
+				"0\nINSERT\n2\nvisible-profile\n8\nOff\n0\nINSERT\n2\nfrozen-profile\n8\nVisible\n" +
+				"0\nENDSEC\n0\nEOF\n");
+			var token = TestContext.Current.CancellationToken;
+			var drawing = StaticCanvas.OpenFile(path, token);
+			AssertVisibility(drawing);
+			AssertPart(path);
+
+			var native = Path.Combine(directory.FullName, "saved.CCA");
+			Assert.True(new CCAImportExport().Save(drawing, native));
+			AssertVisibility(StaticCanvas.OpenFile(native, token));
+			using (var independent = File.OpenRead(native))
+				AssertVisibility(NativeDrawingFile.Read(independent, token));
+			AssertPart(native);
+
+			var dxf = Path.Combine(directory.FullName, "saved.DXF");
+			Assert.True(new DXFImportExportExtended().Save(drawing, dxf));
+			AssertVisibility(StaticCanvas.OpenFile(dxf, token));
+			AssertPart(dxf);
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		static string Circle(string layer, int radius, string commonData = "") =>
+			$"0\nCIRCLE\n8\n{layer}\n{commonData}10\n0\n20\n0\n40\n{radius}\n";
+
+		static void AssertVisibility(List<IDrawObject> drawing)
+		{
+			Assert.Equal(8, drawing.Count);
+			Assert.Equal(5, drawing.Count(shape => !shape.IsProductionGeometry));
+			Assert.Contains(drawing, shape => string.Equals(shape.DxfLayerName, "Off", StringComparison.OrdinalIgnoreCase));
+			var visibleBlock = Assert.Single(drawing.OfType<InsertTool>(), shape => shape.IsProductionGeometry);
+			Assert.False(Assert.Single(visibleBlock.InsertParam.InsertObjects).IsProductionGeometry);
+		}
+
+		static void AssertPart(string path)
+		{
+			var part = StaticCanvas.GetCamShapeFromFile(path);
+			Assert.NotNull(part.CAMShapeParam.ClosedShapeOuterLayer);
+			Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects);
+		}
+	}
+
 	[Theory]
 	[InlineData(DxfVersion.AutoCad2000, 1254, false)]
 	[InlineData(DxfVersion.AutoCad2007, 65001, false)]

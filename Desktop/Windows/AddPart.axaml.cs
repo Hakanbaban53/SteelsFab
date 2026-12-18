@@ -1110,6 +1110,7 @@ public partial class AddPart : UserControl
 
 	internal bool PrepareTransferredGeometry(string name, List<IDrawObject> geometry, int excluded = 0)
 	{
+		excluded += geometry.Sum(CountExcludedGeometry);
 		var expanded = geometry.ExpandInsertsForTransfer();
 		var reference = expanded.Where(shape => shape is not GuideTool && shape.ObjectType is not
 			(CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Dimension or
@@ -1176,6 +1177,10 @@ public partial class AddPart : UserControl
 			throw;
 		}
 	}
+
+	private static int CountExcludedGeometry(IDrawObject shape) =>
+		!shape.IsProductionGeometry ? 1
+		: shape is InsertTool insert ? insert.InsertParam.InsertObjects.Sum(CountExcludedGeometry) : 0;
 
 	private static bool ContainsSpline(IDrawObject shape) => shape is SplineTool ||
 		shape is JoinTool join && join.JointToolParameter.DrawingObjects.Any(ContainsSpline);

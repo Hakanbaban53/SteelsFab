@@ -157,6 +157,8 @@ public abstract partial class IDrawObject : IDisposable
 
 	public abstract int MaxDrawingPoints { get; }
 
+	internal bool IsProductionGeometry => ProductionRole is not (ProductionRole.Auxiliary or ProductionRole.Excluded);
+
 	public OperationInfo OperationMode
 	{
 		get
@@ -636,6 +638,8 @@ public abstract partial class IDrawObject : IDisposable
 		IDrawObject drawObject = CloneMembers();
 		drawObject.IsSelected = IsSelected;
 		drawObject.OperationMode = OperationMode.Clone();
+		drawObject.ProductionRole = ProductionRole;
+		drawObject.DxfLayerName = DxfLayerName;
 		drawObject.ShapeParam.CutEdgeNotCutEdgeInfo = ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
 		drawObject.ObjectTypePresentingFor = ObjectTypePresentingFor;
 		drawObject.IsMarkingCommandApplied = IsMarkingCommandApplied;
@@ -759,6 +763,8 @@ public abstract partial class IDrawObject : IDisposable
 	{
 		ShapeParam.DAngle = sourceDrawingObject.ShapeParam.DAngle;
 		OperationMode = new OperationInfo(sourceDrawingObject.OperationMode.Mode);
+		ProductionRole = sourceDrawingObject.ProductionRole;
+		DxfLayerName = sourceDrawingObject.DxfLayerName;
 		ShapeParam.IsGenerated = sourceDrawingObject.ShapeParam.IsGenerated;
 		ShapeParam.IsConvertedToNormal = sourceDrawingObject.ShapeParam.IsConvertedToNormal;
 		ShapeParam.IsLastCut = sourceDrawingObject.ShapeParam.IsLastCut;

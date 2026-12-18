@@ -17,6 +17,10 @@ public partial class Reader
 	private static readonly Encoding LegacyEncoding = CodePagesEncodingProvider.Instance.GetEncoding(1252);
 
 	private List<string> list_0 = new List<string>();
+	// Retain the common groups even when an entity-specific reader has no use for them.
+	private readonly Dictionary<int, EntityDisplayAttributes> entityAttributes = new();
+	private EntityDisplayAttributes currentEntityAttributes;
+	private int entityAttributeOffset;
 
 	public Document D = new Document();
 
@@ -85,6 +89,7 @@ public partial class Reader
 				if (CurrentLineNumber == 0)
 				{
 					list_0.Insert(0, item);
+					entityAttributeOffset = 1;
 				}
 			}
 			if (CurrentLineNumber + 1 >= list_0.Count)
@@ -94,6 +99,9 @@ public partial class Reader
 			return list_0[CurrentLineNumber + 1];
 		}
 	}
+
+	internal EntityDisplayAttributes CurrentEntityAttributes =>
+		entityAttributes.GetValueOrDefault(CurrentLineNumber - entityAttributeOffset);
 
 	public void Initialize(string string_1)
 	{
@@ -133,6 +141,8 @@ public partial class Reader
 			streamReader_0 = OpenGroupReader(stream_0);
 		}
 		list_0.Clear();
+		entityAttributes.Clear();
+		entityAttributeOffset = 0;
 		while (list_0.Count < int_0)
 		{
 			string code = streamReader_0.ReadLine();
@@ -143,6 +153,7 @@ public partial class Reader
 			string value = streamReader_0.ReadLine();
 			if (value == null)
 				break;
+			CaptureEntityAttributes(code.AsSpan().Trim(), value.AsSpan().Trim());
 			list_0.Add(code);
 			list_0.Add(value);
 		}
@@ -153,6 +164,33 @@ public partial class Reader
 			int_1++;
 		}
 		return list_0.Count > 0;
+	}
+
+	private void CaptureEntityAttributes(ReadOnlySpan<char> code, ReadOnlySpan<char> value)
+	{
+		switch (code)
+		{
+		case "0":
+			currentEntityAttributes = new EntityDisplayAttributes();
+			entityAttributes.Add(list_0.Count, currentEntityAttributes);
+			break;
+		case "8" when currentEntityAttributes != null:
+			currentEntityAttributes.Layer = value.ToString();
+			break;
+		case "60" when currentEntityAttributes != null:
+			currentEntityAttributes.Invisible = IsNonzero(value);
+			break;
+		case "62" when currentEntityAttributes != null:
+			currentEntityAttributes.LayerOff = short.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture,
+				out short color) && color < 0;
+			break;
+		case "67" when currentEntityAttributes != null:
+			currentEntityAttributes.PaperSpace = IsNonzero(value);
+			break;
+		}
+
+		static bool IsNonzero(ReadOnlySpan<char> flag) =>
+			short.TryParse(flag, NumberStyles.Integer, CultureInfo.InvariantCulture, out short number) && number != 0;
 	}
 
 	private TextReader OpenGroupReader(Stream stream)

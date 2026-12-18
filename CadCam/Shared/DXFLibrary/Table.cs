@@ -70,6 +70,8 @@ public class Table : Element
 			{
 				reader_0.IncreaseCurrentLineNumberBy1();
 				table = new Table(reader_0.CurrentLineString);
+				if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.LAYER))
+					return ReadLayerTable(table, reader_0);
 			}
 			if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDTAB))
 			{
@@ -79,6 +81,27 @@ public class Table : Element
 			reader_0.IncreaseCurrentLineNumberBy1();
 		}
 		return table;
+	}
+
+	private static Table ReadLayerTable(Table table, Reader reader)
+	{
+		reader.IncreaseCurrentLineNumberBy1();
+		while (true)
+		{
+			if (reader.IsStartElement())
+			{
+				reader.IncreaseCurrentLineNumberBy1();
+				if (reader.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDTAB))
+					return table;
+				reader.ThrowExceptionIfEOFBeforeExpected();
+				bool layerEntry = reader.IsSectionByCurrentLine(CommonEnums.eDXFSections.LAYER);
+				reader.IncreaseCurrentLineNumberBy1();
+				if (layerEntry)
+					table.AddTableEntry(Layer.ReadLayer(reader));
+				continue;
+			}
+			reader.IncreaseCurrentLineNumberBy2();
+		}
 	}
 
 	private static Style smethod_0(Reader reader_0)

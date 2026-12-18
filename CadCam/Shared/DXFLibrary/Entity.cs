@@ -7,6 +7,8 @@ namespace DXFLibrary;
 
 public abstract class Entity : Element
 {
+	internal EntityDisplayAttributes DisplayAttributes { get; private set; }
+
 	[CompilerGenerated]
 	private string string_2;
 
@@ -53,6 +55,7 @@ public abstract class Entity : Element
 
 	public static Entity ReadEntity(Reader reader)
 	{
+		var display = reader.CurrentEntityAttributes;
 		reader.IncreaseCurrentLineNumberBy1();
 		string type = reader.CurrentLineString;
 		int line = reader.FileLineNumber + 1;
@@ -60,7 +63,7 @@ public abstract class Entity : Element
 			return null;
 		reader.ThrowExceptionIfEOFBeforeExpected();
 		reader.IncreaseCurrentLineNumberBy1();
-		return type switch
+		Entity entity = type switch
 		{
 			"LINE" => Line.DxfLineRead(reader),
 			"ARC" => Arc.DxfArcRead(reader),
@@ -76,6 +79,9 @@ public abstract class Entity : Element
 			"POINT" => Point.DxfPointRead(reader),
 			_ => ReadUnconvertedRecord(reader, type, line)
 		};
+		if (entity != null)
+			entity.DisplayAttributes = display;
+		return entity;
 	}
 
 	private static Entity ReadUnconvertedRecord(Reader reader, string type, int line)
@@ -87,6 +93,14 @@ public abstract class Entity : Element
 		}
 		return type is "SEQEND" or "VIEWPORT" ? null : new UnsupportedEntity(type, line);
 	}
+}
+
+internal sealed class EntityDisplayAttributes
+{
+	internal string Layer { get; set; }
+	internal bool Invisible { get; set; }
+	internal bool LayerOff { get; set; }
+	internal bool PaperSpace { get; set; }
 }
 
 internal sealed class UnsupportedEntity(string entityType, int line) : Entity

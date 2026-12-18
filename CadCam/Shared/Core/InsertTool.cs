@@ -8,9 +8,11 @@ using SteelsCAM.DrawingGeometry;
 using netDxf;
 using netDxf.Entities;
 using DXFLibrary;
+using ProtoBuf;
 
 namespace SteelsCAM.CadCam;
 
+[ProtoContract(SkipConstructor = true)]
 public class InsertTool : IDrawObject
 {
 	private static int int_0 = -1;
@@ -193,7 +195,7 @@ public class InsertTool : IDrawObject
 
 	public override EntityObject GetNetDXFEntity()
 	{
-		var entities = InsertParam.InsertObjects.Select(shape => shape.GetNetDXFEntity());
+		var entities = InsertParam.InsertObjects.Select(DXFImportExportExtended.GetNetDxfEntityWithDisplay);
 		var block = new netDxf.Blocks.Block("U" + System.Threading.Interlocked.Increment(ref int_0), entities);
 		return new netDxf.Entities.Insert(block, new Vector2(InsertParam.StartX, InsertParam.StartY))
 		{

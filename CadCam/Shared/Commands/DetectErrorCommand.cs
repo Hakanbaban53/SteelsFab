@@ -88,7 +88,7 @@ public class DetectErrorCommand : ErrorBaseCommand
 
 	private static IEnumerable<IDrawObject> ContourMembers(IDrawObject shape)
 	{
-		if (shape.OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
+		if (!shape.IsProductionGeometry || shape.OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
 			return [];
 		return shape switch
 		{

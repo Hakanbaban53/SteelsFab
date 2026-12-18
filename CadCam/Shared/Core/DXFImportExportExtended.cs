@@ -123,6 +123,7 @@ public class DXFImportExportExtended : Interface0
 	};
 
 	private static bool RequiresModernDxf(IDrawObject shape) =>
+		!shape.IsProductionGeometry || shape.DxfLayerName is { Length: > 0 } and not Layer.DefaultLayer ||
 		shape.ObjectType is CommonEnums.eShape.Spline or CommonEnums.eShape.JoinTool or
 			CommonEnums.eShape.Ellipse or CommonEnums.eShape.Dimension ||
 		shape is InsertTool insert && insert.InsertParam.InsertObjects.Any(child => child is InsertTool || RequiresModernDxf(child));
@@ -193,7 +194,7 @@ public class DXFImportExportExtended : Interface0
 				}
 				else
 				{
-					dxfDocument.AddEntity(item.GetNetDXFEntity());
+					dxfDocument.AddEntity(GetNetDxfEntityWithDisplay(item));
 				}
 			}
 			Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(string_0)));
@@ -204,6 +205,18 @@ public class DXFImportExportExtended : Interface0
 			ExceptionHelper.LogError(exception_);
 			return false;
 		}
+	}
+
+	internal static netDxf.Entities.EntityObject GetNetDxfEntityWithDisplay(IDrawObject shape)
+	{
+		var entity = shape.GetNetDXFEntity();
+		if (entity == null)
+			return null;
+		if (!string.IsNullOrEmpty(shape.DxfLayerName))
+			entity.Layer = new netDxf.Tables.Layer(shape.DxfLayerName);
+		if (!shape.IsProductionGeometry)
+			entity.IsVisible = false;
+		return entity;
 	}
 
 	public List<IDrawObject> Open(string FileName) => Open(FileName, reportInvalidFormat: true);
@@ -236,6 +249,7 @@ public class DXFImportExportExtended : Interface0
 					bool_ = true;
 				}
 			}
+			var visibility = new LayerVisibility(reader.D.getTables());
 			BlockExpansion blockExpansion = null;
 			foreach (Entity entity_0 in reader.D.getEntities().method_12())
 			{
@@ -269,6 +283,7 @@ public class DXFImportExportExtended : Interface0
 						foreach (IDrawObject item in list2)
 						{
 							item.IsSelected = false;
+							visibility.Apply(entity_0, item);
 							list.Add(item);
 						}
 						break;
@@ -297,7 +312,7 @@ public class DXFImportExportExtended : Interface0
 						drawObject = DrawSPLineDXF(entity_0);
 						break;
 					case CommonEnums.eDXFSections.INSERT:
-						blockExpansion ??= new BlockExpansion(reader.D.getBlocks(), bool_, CancellationToken_0);
+						blockExpansion ??= new BlockExpansion(reader.D.getBlocks(), visibility, bool_, CancellationToken_0);
 						drawObject = blockExpansion.Expand((Insert)entity_0);
 						break;
 					case CommonEnums.eDXFSections.DIMENSION:
@@ -312,6 +327,8 @@ public class DXFImportExportExtended : Interface0
 					}
 					if (drawObject != null)
 					{
+						if (entity_0 is not Insert)
+							visibility.Apply(entity_0, drawObject);
 						drawObject.IsSelected = false;
 						if (drawObject.OperationMode.Mode != CommonEnums.eOperationMode.Marking && drawObject.OperationMode.Mode != CommonEnums.eOperationMode.OpenShape && drawObject.OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
 						{
@@ -941,9 +958,32 @@ public class DXFImportExportExtended : Interface0
 	}
 
 	public static IDrawObject DrawInsertDXF(Entity entity_0, Blocks blocks_0, bool bool_0) =>
-		new BlockExpansion(blocks_0, bool_0, CancellationToken.None).Expand((Insert)entity_0);
+		new BlockExpansion(blocks_0, new LayerVisibility(null), bool_0, CancellationToken.None).Expand((Insert)entity_0);
 
-	private sealed class BlockExpansion(Blocks blocks, bool legacyTextPlacement, CancellationToken cancellationToken)
+	private sealed class LayerVisibility(Tables tables)
+	{
+		private readonly HashSet<string> hiddenLayers = (tables?.method_12().OfType<Table>() ?? [])
+			.Where(table => table.Name == "LAYER")
+			.SelectMany(table => table.method_12().OfType<Layer>())
+			.Where(layer => layer.IsHidden)
+			.Select(layer => layer.Name)
+			.ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+		internal static string ResolveLayer(Entity entity, string inheritedLayer) =>
+			entity.DisplayAttributes?.Layer is { Length: > 0 } and not Layer.DefaultLayer and var layer
+				? layer : inheritedLayer ?? Layer.DefaultLayer;
+
+		internal void Apply(Entity entity, IDrawObject shape, string inheritedLayer = null)
+		{
+			string layer = ResolveLayer(entity, inheritedLayer);
+			shape.DxfLayerName = layer;
+			if (hiddenLayers.Contains(layer) || entity.DisplayAttributes is
+				({ Invisible: true } or { LayerOff: true } or { PaperSpace: true }))
+				shape.ProductionRole = ProductionRole.Excluded;
+		}
+	}
+
+	private sealed class BlockExpansion(Blocks blocks, LayerVisibility visibility, bool legacyTextPlacement, CancellationToken cancellationToken)
 	{
 		private const int MaximumDepth = 32;
 		private const int MaximumExpandedEntities = 100_000;
@@ -953,7 +993,7 @@ public class DXFImportExportExtended : Interface0
 		private readonly HashSet<string> activeBlocks = new(StringComparer.OrdinalIgnoreCase);
 		private int remainingEntities = MaximumExpandedEntities;
 
-		internal IDrawObject Expand(Insert insert)
+		internal IDrawObject Expand(Insert insert, string inheritedLayer = null)
 		{
 			cancellationToken.ThrowIfCancellationRequested();
 			var name = insert.Block;
@@ -968,6 +1008,7 @@ public class DXFImportExportExtended : Interface0
 
 			try
 			{
+				string layer = LayerVisibility.ResolveLayer(insert, inheritedLayer);
 				var geometry = new List<IDrawObject>();
 				foreach (var entity in definition.method_12())
 				{
@@ -979,10 +1020,10 @@ public class DXFImportExportExtended : Interface0
 					case UnsupportedEntity unsupported:
 						throw unsupported.ImportError();
 					case PolyLine polyline:
-						geometry.AddRange(DrawPolyLineDxf(polyline));
+						AddPolylines(polyline, DrawPolyLineDxf(polyline));
 						continue;
 					case LWPolyLine polyline:
-						geometry.AddRange(DrawLWPolyLineDxfNew(polyline) ?? []);
+						AddPolylines(polyline, DrawLWPolyLineDxfNew(polyline) ?? []);
 						continue;
 					}
 
@@ -994,7 +1035,7 @@ public class DXFImportExportExtended : Interface0
 						Ellipse ellipse => DrawEllipseDxf(ellipse),
 						Text text => DrawTextDxf(text, legacyTextPlacement),
 						SpLine spline => DrawSPLineDXF(spline),
-						Insert nested => Expand(nested),
+						Insert nested => Expand(nested, layer),
 						MText text => DrawMTextDxf(text, legacyTextPlacement),
 						DXFLibrary.Point point => DrawPointDXF(point),
 						_ => null
@@ -1002,7 +1043,11 @@ public class DXFImportExportExtended : Interface0
 					if (shape is TextTool textShape && string.Equals(textShape.TextParam.Text.Trim(), "NIL", StringComparison.OrdinalIgnoreCase))
 						continue;
 					if (shape != null)
+					{
+						if (entity is not Insert)
+							visibility.Apply((Entity)entity, shape, layer);
 						geometry.Add(shape);
+					}
 				}
 				if (geometry.Count == 0)
 					return null;
@@ -1021,8 +1066,17 @@ public class DXFImportExportExtended : Interface0
 						shape.RotateShape(insert.RotationAngle, origin);
 					shape.Move(translation);
 				}
-				return ShapeFactory.CreateShape(CommonEnums.eShape.Insert,
+				var expanded = ShapeFactory.CreateShape(CommonEnums.eShape.Insert,
 					new InsertParameter(insert.X, insert.Y, geometry, moveObjects: false));
+				visibility.Apply(insert, expanded, inheritedLayer);
+				return expanded;
+
+				void AddPolylines(Entity entity, List<IDrawObject> shapes)
+				{
+					foreach (var shape in shapes)
+						visibility.Apply(entity, shape, layer);
+					geometry.AddRange(shapes);
+				}
 			}
 			finally
 			{

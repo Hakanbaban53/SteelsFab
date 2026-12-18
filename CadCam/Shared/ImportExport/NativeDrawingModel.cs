@@ -18,6 +18,7 @@ internal static class NativeDrawingModel
 			.AddSubType(204, model.Add<CircleParameter>().Type)
 			.AddSubType(205, model.Add<CloseShapeParameter>().Type)
 			.AddSubType(209, model.Add<EllipseParameter>().Type)
+			.AddSubType(211, model.Add<InsertParameter>().Type)
 			.AddSubType(214, model.Add<JointToolParameter>().Type)
 			.AddSubType(215, model.Add<LineParameter>().Type)
 			.AddSubType(219, model.Add<PolyLineParameter>().Type)
@@ -35,7 +36,8 @@ internal static class NativeDrawingModel
 			.AddSubType(214, model.Add<PolyLineTool>().Type)
 			.AddSubType(215, model.Add<RectangleTool>().Type)
 			.AddSubType(220, model.Add<JoinTool>().Type)
-			.AddSubType(224, model.Add<Arc3Tool>().Type);
+			.AddSubType(224, model.Add<Arc3Tool>().Type)
+			.AddSubType(225, model.Add<InsertTool>().Type);
 	}
 
 	internal static void RegisterSheetSize(RuntimeTypeModel model)

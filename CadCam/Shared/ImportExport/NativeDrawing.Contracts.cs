@@ -93,6 +93,21 @@ public abstract partial class IDrawObject
 
 	[ProtoMember(23)]
 	public bool IsMarkingCommandApplied { get; set; }
+
+	[ProtoMember(25)]
+	internal ProductionRole ProductionRole { get; set; }
+
+	[ProtoMember(26)]
+	internal string DxfLayerName { get; set; }
+}
+
+internal enum ProductionRole
+{
+	Unspecified,
+	Cut,
+	Marking,
+	Auxiliary,
+	Excluded
 }
 
 [ProtoContract]

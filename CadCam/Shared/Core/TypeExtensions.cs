@@ -114,6 +114,8 @@ public static partial class TypeExtensions
 		List<IDrawObject> list2 = new List<IDrawObject>();
 		foreach (IDrawObject item in list_0)
 		{
+			if (!item.IsProductionGeometry)
+				continue;
 			if (item.ObjectType == CommonEnums.eShape.Insert)
 			{
 				list.Add(item);
@@ -154,6 +156,8 @@ public static partial class TypeExtensions
 		}
 		foreach (IDrawObject item in insertObjects)
 		{
+			if (!item.IsProductionGeometry)
+				continue;
 			if (item.ObjectType == CommonEnums.eShape.Insert)
 			{
 				list.AddRange(smethod_4(item));
