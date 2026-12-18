@@ -1230,6 +1230,7 @@ public class ToolPath : Collection<LeadPoint>
 		{
 			LeadHelper.smethod_42(this, list, ParentCamCanvas.ConfigurationSettings);
 		}
+		ParentCamCanvas.MarkToolPathCurrent();
 	}
 
 	private void method_7(LeadPoint leadPoint_0)
