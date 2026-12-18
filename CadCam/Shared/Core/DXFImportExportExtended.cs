@@ -101,12 +101,12 @@ public class DXFImportExportExtended : Interface0
 
 	public bool Save(List<IDrawObject> lstObjects, string FileName)
 	{
-		string string_ = (!FileName.ToUpper().EndsWith(".DXF")) ? (FileName + ".DXF") : (FileName.Substring(0, FileName.Length - 3) + "DXF");
+		string path = FileName.EndsWith(".dxf", StringComparison.OrdinalIgnoreCase) ? FileName : FileName + ".DXF";
 		if (ProjectDrawingUnits == DrawingUnits.Millimeters && !lstObjects.Any(RequiresModernDxf))
 		{
-			return SaveInOldFormat(lstObjects, string_);
+			return SaveInOldFormat(lstObjects, path);
 		}
-		return method_1(lstObjects, string_);
+		return method_1(lstObjects, path);
 	}
 
 	private static bool RequiresModernDxf(IDrawObject shape) =>
@@ -143,28 +143,8 @@ public class DXFImportExportExtended : Interface0
 					document.add(((InsertTool)item).GetDXFBlock());
 				}
 			}
-			try
-			{
-				using Stream stream = new FileStream(string_0, FileMode.Create);
-				Writer.Write(document, stream);
-				stream.Close();
-			}
-			catch (UnauthorizedAccessException exception_)
-			{
-				ExceptionHelper.LogError(exception_);
-				return false;
-			}
-			catch (DirectoryNotFoundException)
-			{
-				string directoryName = Path.GetDirectoryName(string_0);
-				if (!Directory.Exists(directoryName))
-				{
-					Directory.CreateDirectory(directoryName);
-				}
-				using Stream stream2 = new FileStream(string_0, FileMode.Create);
-				Writer.Write(document, stream2);
-				stream2.Close();
-			}
+			Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(string_0)));
+			DxfExportCompatibility.SaveR12(document, string_0);
 		}
 		catch (Exception exception_2)
 		{
@@ -202,11 +182,7 @@ public class DXFImportExportExtended : Interface0
 					dxfDocument.AddEntity(item.GetNetDXFEntity());
 				}
 			}
-			string directoryName = Path.GetDirectoryName(string_0);
-			if (!Directory.Exists(directoryName))
-			{
-				Directory.CreateDirectory(directoryName);
-			}
+			Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(string_0)));
 			return DxfExportCompatibility.Save(dxfDocument, string_0);
 		}
 		catch (Exception exception_)

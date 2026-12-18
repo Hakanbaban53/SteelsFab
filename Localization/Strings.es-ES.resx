@@ -7508,4 +7508,7 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="DxfImport.InvalidCoordinate" xml:space="preserve">
     <value>La entidad {0} de la línea {1} del DXF tiene una coordenada no válida ({2}). Revise la entidad en el dibujo de origen.</value>
   </data>
+  <data name="Drawing.SaveFailed" xml:space="preserve">
+    <value>No se pudo guardar {0}. Compruebe los permisos de escritura y el espacio libre del destino.</value>
+  </data>
 </root>

@@ -7810,4 +7810,7 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="DxfImport.InvalidCoordinate" xml:space="preserve">
     <value>Объект {0} в строке {1} файла DXF содержит недопустимую координату ({2}). Проверьте объект в исходном чертеже.</value>
   </data>
+  <data name="Drawing.SaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить {0}. Проверьте права на запись и наличие свободного места в папке назначения.</value>
+  </data>
 </root>

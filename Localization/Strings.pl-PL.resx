@@ -7809,4 +7809,7 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="DxfImport.InvalidCoordinate" xml:space="preserve">
     <value>Obiekt {0} w wierszu {1} pliku DXF zawiera nieprawidłową współrzędną ({2}). Sprawdź obiekt w rysunku źródłowym.</value>
   </data>
+  <data name="Drawing.SaveFailed" xml:space="preserve">
+    <value>Nie można zapisać pliku {0}. Sprawdź uprawnienia do zapisu i wolne miejsce w lokalizacji docelowej.</value>
+  </data>
 </root>

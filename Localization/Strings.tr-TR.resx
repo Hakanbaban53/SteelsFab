@@ -7791,4 +7791,7 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="DxfImport.InvalidCoordinate" xml:space="preserve">
     <value>DXF dosyasının {1}. satırındaki {0} öğesinde geçersiz koordinat ({2}) var. Kaynak çizimdeki öğeyi kontrol edin.</value>
   </data>
+  <data name="Drawing.SaveFailed" xml:space="preserve">
+    <value>{0} kaydedilemedi. Hedefin yazılabilir olduğunu ve yeterli boş alan bulunduğunu kontrol edin.</value>
+  </data>
 </root>

@@ -412,4 +412,36 @@ public sealed class DxfExportTests
             directory.Delete(recursive: true);
         }
     }
+
+	[Fact]
+	public void FailedDesktopDxfSaveKeepsTheDrawingDirtyAndCanBeRetried()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-save-");
+		try
+		{
+			var model = new DataModel();
+			var line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(25, 5)));
+			model.AddObject(model.ActiveLayer, line);
+			Assert.True(model.IsDirty);
+			var blocked = directory.CreateSubdirectory("blocked.DXF");
+			var existing = Path.Combine(blocked.FullName, "sentinel.txt");
+			File.WriteAllText(existing, "keep");
+			Assert.Throws<IOException>(() => model.Save(blocked.FullName));
+			Assert.True(model.IsDirty);
+			Assert.Equal("keep", File.ReadAllText(existing));
+			Assert.Equal(blocked.FullName, Assert.Single(Directory.EnumerateFileSystemEntries(directory.FullName)));
+
+			var saved = Path.Combine(directory.FullName, "drawing.dxf");
+			File.Copy(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "legacy-r12.DXF"), saved);
+			model.Save(saved);
+			Assert.False(model.IsDirty);
+			Assert.Equal(2, Directory.EnumerateFileSystemEntries(directory.FullName).Count());
+			var reopened = Assert.IsType<LineTool>(Assert.Single(StaticCanvas.OpenFile(saved, TestContext.Current.CancellationToken)));
+			Assert.Equal((25, 5), (reopened.LineParam.EndPoint.XWhole, reopened.LineParam.EndPoint.YWhole));
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+	}
 }
