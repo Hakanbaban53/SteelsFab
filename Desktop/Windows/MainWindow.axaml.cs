@@ -2298,7 +2298,16 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 				await method_53(configuration_1);
 				method_11();
 			};
-			DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, frmPipeOptionDialog_0);
+			if (OwnerWindow is { } owner)
+			{
+				DialogHelper.ShowOwnedAvaloniaDialog(owner, frmPipeOptionDialog_0);
+			}
+			else
+			{
+				frmPipeOptionDialog_0.ucPipesOptionDialog.IsContinuous = false;
+				frmPipeOptionDialog_0.ucPipesOptionDialog.CamCanvas = camCanvas;
+				await PresentPipeDialog(frmPipeOptionDialog_0);
+			}
 		}
 	}
 
@@ -6873,13 +6882,19 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		CurrentCommand.Execute();
 	}
 
-	private void method_325(object sender, RoutedEventArgs e)
+	private async void method_325(object sender, RoutedEventArgs e)
 	{
 		List<CommonEnums.PipeOptionDialogTabs> list = new List<CommonEnums.PipeOptionDialogTabs>();
 		list.Add(CommonEnums.PipeOptionDialogTabs.PipeCuttingPathStrategy);
 		List<CommonEnums.PipeOptionDialogTabs> list2 = list;
 		FrmPipeOptionDialog frmPipeOptionDialog = new FrmPipeOptionDialog(list2);
-		DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, frmPipeOptionDialog);
+		if (OwnerWindow is { } owner)
+			DialogHelper.ShowOwnedAvaloniaDialog(owner, frmPipeOptionDialog);
+		else
+		{
+			frmPipeOptionDialog.ucPipesOptionDialog.CamCanvas = camCanvas;
+			await PresentPipeDialog(frmPipeOptionDialog);
+		}
 	}
 
 	private void btnTextMarkCam_Click(object sender, RoutedEventArgs e)
