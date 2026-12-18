@@ -1202,7 +1202,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 	private async void btnCheckShape_Click(object sender, RoutedEventArgs e)
 	{
 		method_311(topTools.btnCheckShape);
-		if (cadCanvas.DataModel.SelectedCount == 0)
+		if (cadCanvas.DataModel.ActiveDrawingObjects.Count == 0)
 		{
 			string message = CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE");
 			string title = CommonFunction.GetUIMessage("SELECT_SHAPE");
@@ -1217,6 +1217,40 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			await ExamineContours();
 			cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnCheckShape.HeaderResourceKey);
 		}
+	}
+
+	private ContourErrorTool focusedContourIssue;
+
+	private void FocusContourIssue(int direction)
+	{
+		var drawing = new HashSet<IDrawObject>(cadCanvas.DataModel.ActiveDrawingObjects);
+		var issues = cadCanvas.DataModel.BackgroundLayer.Objects.OfType<ContourErrorTool>()
+			.Where(issue => (issue.InspectedSources ?? issue.ErrorParameter.ErrorDrawingObjects).Any(drawing.Contains))
+			.OrderBy(issue => issue.GetRectangle().X).ThenBy(issue => issue.GetRectangle().Y)
+			.ThenBy(issue => issue.ErrorToolType).ToArray();
+		if (issues.Length == 0)
+		{
+			cadCanvas.SetStatusBarMessage(LocalizedText.Get("ContourCheck.NoIssues"));
+			return;
+		}
+
+		int current = Array.IndexOf(issues, focusedContourIssue);
+		int index = current < 0 ? (direction > 0 ? 0 : issues.Length - 1) : (current + direction + issues.Length) % issues.Length;
+		focusedContourIssue = issues[index];
+		var bounds = focusedContourIssue.GetRectangle();
+		cadCanvasDx.FitToWindow(bounds);
+		cadCanvas.DoInvalidate();
+		var typeKey = focusedContourIssue.ErrorToolType switch
+		{
+			ErrorToolType.NotConnectedPoint => "ContourCheck.OpenEndpoint",
+			ErrorToolType.Intersection => "ContourCheck.Intersection",
+			ErrorToolType.Overlapping => "ContourCheck.Overlap",
+			_ => "ContourCheck.Nesting"
+		};
+		string unit = cadCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? "in" : "mm";
+		cadCanvas.SetStatusBarMessage(string.Format(CultureInfo.CurrentCulture,
+			"{0}/{1} {2} · X {3:G6} Y {4:G6} {5}", index + 1, issues.Length, LocalizedText.Get(typeKey),
+			bounds.X + bounds.Width / 2, bounds.Y + bounds.Height / 2, unit));
 	}
 
 	private async void btnCorrectContour_Click(object sender, RoutedEventArgs e)
@@ -1329,6 +1363,16 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			return;
 
 		var commandType = input.CommandType;
+		if (commandType == CommandEnums.ErrorDisplayCommandType.Fix && cadCanvas.DataModel.SelectedCount == 0)
+		{
+			var message = CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE");
+			var title = CommonFunction.GetUIMessage("SELECT_SHAPE");
+			if (OwnerWindow is { } window)
+				DialogHelper.ShowMessage(window, message, title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			else
+				await ShowWorkspaceMessage(message, title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			return;
+		}
 		camCanvas.ConfigurationSettings.ToleranceValue = modifiedData.Tolerance;
 		Configuration.Save(cadCanvas.ConfigurationSettings);
 		Configuration.ReadAndUpdateLastJobConfig();
@@ -1831,6 +1875,8 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		BindTopCommand(topTools.btnMarking, btnMarking_Click);
 		BindTopCommand(topTools.btnOpenShape, btnOpenShape_Click);
 		BindTopCommand(topTools.btnCheckShape, btnCheckShape_Click);
+		BindTopCommand(topTools.btnPreviousContourIssue, (_, _) => FocusContourIssue(-1));
+		BindTopCommand(topTools.btnNextContourIssue, (_, _) => FocusContourIssue(1));
 		BindTopCommand(topTools.btnCorrectContour, btnCorrectContour_Click);
 		BindTopCommand(topTools.btnConvertToArcs, btnConvertToArcs_Click);
 		BindTopCommand(topTools.TopCadSettings, method_188);

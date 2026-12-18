@@ -7813,4 +7813,25 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="Drawing.SaveFailed" xml:space="preserve">
     <value>Не удалось сохранить {0}. Проверьте права на запись и наличие свободного места в папке назначения.</value>
   </data>
+  <data name="Wpf.mainwindow.PreviousContourIssue" xml:space="preserve">
+    <value>Предыдущая проблема</value>
+  </data>
+  <data name="Wpf.mainwindow.NextContourIssue" xml:space="preserve">
+    <value>Следующая проблема</value>
+  </data>
+  <data name="ContourCheck.NoIssues" xml:space="preserve">
+    <value>Запустите поиск ошибок, чтобы найти проблемы на чертеже.</value>
+  </data>
+  <data name="ContourCheck.OpenEndpoint" xml:space="preserve">
+    <value>Открытый конец</value>
+  </data>
+  <data name="ContourCheck.Intersection" xml:space="preserve">
+    <value>Пересечение</value>
+  </data>
+  <data name="ContourCheck.Overlap" xml:space="preserve">
+    <value>Перекрывающиеся кромки</value>
+  </data>
+  <data name="ContourCheck.Nesting" xml:space="preserve">
+    <value>Конфликт вложенности контуров</value>
+  </data>
 </root>

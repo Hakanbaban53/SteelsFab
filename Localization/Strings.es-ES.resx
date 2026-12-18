@@ -7511,4 +7511,25 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="Drawing.SaveFailed" xml:space="preserve">
     <value>No se pudo guardar {0}. Compruebe los permisos de escritura y el espacio libre del destino.</value>
   </data>
+  <data name="Wpf.mainwindow.PreviousContourIssue" xml:space="preserve">
+    <value>Problema anterior</value>
+  </data>
+  <data name="Wpf.mainwindow.NextContourIssue" xml:space="preserve">
+    <value>Problema siguiente</value>
+  </data>
+  <data name="ContourCheck.NoIssues" xml:space="preserve">
+    <value>Ejecute la detección de errores para localizar problemas en el dibujo.</value>
+  </data>
+  <data name="ContourCheck.OpenEndpoint" xml:space="preserve">
+    <value>Extremo abierto</value>
+  </data>
+  <data name="ContourCheck.Intersection" xml:space="preserve">
+    <value>Intersección</value>
+  </data>
+  <data name="ContourCheck.Overlap" xml:space="preserve">
+    <value>Aristas superpuestas</value>
+  </data>
+  <data name="ContourCheck.Nesting" xml:space="preserve">
+    <value>Conflicto de anidamiento de contornos</value>
+  </data>
 </root>

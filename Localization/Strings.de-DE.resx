@@ -7762,4 +7762,25 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="Drawing.SaveFailed" xml:space="preserve">
     <value>{0} konnte nicht gespeichert werden. Prüfen Sie die Schreibberechtigung und den freien Speicherplatz am Ziel.</value>
   </data>
+  <data name="Wpf.mainwindow.PreviousContourIssue" xml:space="preserve">
+    <value>Vorheriges Problem</value>
+  </data>
+  <data name="Wpf.mainwindow.NextContourIssue" xml:space="preserve">
+    <value>Nächstes Problem</value>
+  </data>
+  <data name="ContourCheck.NoIssues" xml:space="preserve">
+    <value>Starten Sie die Fehlererkennung, um Probleme in der Zeichnung zu finden.</value>
+  </data>
+  <data name="ContourCheck.OpenEndpoint" xml:space="preserve">
+    <value>Offener Endpunkt</value>
+  </data>
+  <data name="ContourCheck.Intersection" xml:space="preserve">
+    <value>Schnittpunkt</value>
+  </data>
+  <data name="ContourCheck.Overlap" xml:space="preserve">
+    <value>Überlappende Kanten</value>
+  </data>
+  <data name="ContourCheck.Nesting" xml:space="preserve">
+    <value>Konflikt bei verschachtelten Konturen</value>
+  </data>
 </root>

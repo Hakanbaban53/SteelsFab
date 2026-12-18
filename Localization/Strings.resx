@@ -8963,4 +8963,25 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="Drawing.SaveFailed" xml:space="preserve">
     <value>Could not save {0}. Check whether the destination is writable and has free space.</value>
   </data>
+  <data name="Wpf.mainwindow.PreviousContourIssue" xml:space="preserve">
+    <value>Previous issue</value>
+  </data>
+  <data name="Wpf.mainwindow.NextContourIssue" xml:space="preserve">
+    <value>Next issue</value>
+  </data>
+  <data name="ContourCheck.NoIssues" xml:space="preserve">
+    <value>Run Detect Error to locate issues in the drawing.</value>
+  </data>
+  <data name="ContourCheck.OpenEndpoint" xml:space="preserve">
+    <value>Open endpoint</value>
+  </data>
+  <data name="ContourCheck.Intersection" xml:space="preserve">
+    <value>Intersection</value>
+  </data>
+  <data name="ContourCheck.Overlap" xml:space="preserve">
+    <value>Overlapping edges</value>
+  </data>
+  <data name="ContourCheck.Nesting" xml:space="preserve">
+    <value>Contour nesting conflict</value>
+  </data>
 </root>

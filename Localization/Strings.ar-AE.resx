@@ -7523,4 +7523,25 @@ English to Arabic translation
   <data name="Drawing.SaveFailed" xml:space="preserve">
     <value>تعذّر حفظ ‎{0}‎. تحقق من إمكانية الكتابة في الوجهة ومن وجود مساحة خالية.</value>
   </data>
+  <data name="Wpf.mainwindow.PreviousContourIssue" xml:space="preserve">
+    <value>المشكلة السابقة</value>
+  </data>
+  <data name="Wpf.mainwindow.NextContourIssue" xml:space="preserve">
+    <value>المشكلة التالية</value>
+  </data>
+  <data name="ContourCheck.NoIssues" xml:space="preserve">
+    <value>شغّل كشف الأخطاء لتحديد مواضع المشكلات في الرسم.</value>
+  </data>
+  <data name="ContourCheck.OpenEndpoint" xml:space="preserve">
+    <value>طرف مفتوح</value>
+  </data>
+  <data name="ContourCheck.Intersection" xml:space="preserve">
+    <value>تقاطع</value>
+  </data>
+  <data name="ContourCheck.Overlap" xml:space="preserve">
+    <value>حواف متداخلة</value>
+  </data>
+  <data name="ContourCheck.Nesting" xml:space="preserve">
+    <value>تعارض في تداخل المحيطات</value>
+  </data>
 </root>

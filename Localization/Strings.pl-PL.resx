@@ -7812,4 +7812,25 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="Drawing.SaveFailed" xml:space="preserve">
     <value>Nie można zapisać pliku {0}. Sprawdź uprawnienia do zapisu i wolne miejsce w lokalizacji docelowej.</value>
   </data>
+  <data name="Wpf.mainwindow.PreviousContourIssue" xml:space="preserve">
+    <value>Poprzedni problem</value>
+  </data>
+  <data name="Wpf.mainwindow.NextContourIssue" xml:space="preserve">
+    <value>Następny problem</value>
+  </data>
+  <data name="ContourCheck.NoIssues" xml:space="preserve">
+    <value>Uruchom wykrywanie błędów, aby znaleźć problemy na rysunku.</value>
+  </data>
+  <data name="ContourCheck.OpenEndpoint" xml:space="preserve">
+    <value>Otwarty koniec</value>
+  </data>
+  <data name="ContourCheck.Intersection" xml:space="preserve">
+    <value>Przecięcie</value>
+  </data>
+  <data name="ContourCheck.Overlap" xml:space="preserve">
+    <value>Nakładające się krawędzie</value>
+  </data>
+  <data name="ContourCheck.Nesting" xml:space="preserve">
+    <value>Konflikt zagnieżdżenia konturów</value>
+  </data>
 </root>

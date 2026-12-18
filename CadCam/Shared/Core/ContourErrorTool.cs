@@ -30,6 +30,8 @@ public class ContourErrorTool : IDrawObject
 
 	public ContourErrorParameter ErrorParameter => (ContourErrorParameter)ShapeParam;
 
+	internal IReadOnlyList<IDrawObject> InspectedSources { get; set; }
+
 	public override bool IsCloseShape => false;
 
 	public override CommonEnums.eShape ObjectType => CommonEnums.eShape.ErrorTool;

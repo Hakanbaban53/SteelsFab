@@ -7794,4 +7794,25 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="Drawing.SaveFailed" xml:space="preserve">
     <value>{0} kaydedilemedi. Hedefin yazılabilir olduğunu ve yeterli boş alan bulunduğunu kontrol edin.</value>
   </data>
+  <data name="Wpf.mainwindow.PreviousContourIssue" xml:space="preserve">
+    <value>Önceki sorun</value>
+  </data>
+  <data name="Wpf.mainwindow.NextContourIssue" xml:space="preserve">
+    <value>Sonraki sorun</value>
+  </data>
+  <data name="ContourCheck.NoIssues" xml:space="preserve">
+    <value>Çizimdeki sorunları bulmak için Hata Algıla komutunu çalıştırın.</value>
+  </data>
+  <data name="ContourCheck.OpenEndpoint" xml:space="preserve">
+    <value>Açık uç</value>
+  </data>
+  <data name="ContourCheck.Intersection" xml:space="preserve">
+    <value>Kesişim</value>
+  </data>
+  <data name="ContourCheck.Overlap" xml:space="preserve">
+    <value>Örtüşen kenarlar</value>
+  </data>
+  <data name="ContourCheck.Nesting" xml:space="preserve">
+    <value>Kontur iç içelik çakışması</value>
+  </data>
 </root>

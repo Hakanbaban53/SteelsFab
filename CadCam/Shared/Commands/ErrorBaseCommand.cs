@@ -500,7 +500,7 @@ public class ErrorBaseCommand : BaseCommand
 	protected DetectErrorResult GetErrorTools(double double_2, List<IDrawObject> list_0)
 	{
 		DetectErrorResult detectErrorResult = new DetectErrorResult();
-		double toleranceValue = Configuration.GetConfiguration().ToleranceValue;
+		double toleranceValue = _Tolerance;
 		double double_3 = toleranceValue;
 		double double_4 = toleranceValue;
 		double double_5 = double_2 * CommonConstants.MMScan;
@@ -650,6 +650,8 @@ public class ErrorBaseCommand : BaseCommand
 				continue;
 			}
 			UnitPoint[] polylinePoints2 = idrawObject_0.GetPolylinePoints(isAllPoints: true);
+			if (polylinePoints2.Length == 0)
+				continue;
 			if (polylinePoints2[0] == polylinePoints2[polylinePoints2.Length - 1])
 			{
 				List<UnitPoint> list3 = polylinePoints2.Take(polylinePoints2.Length - 1).Distinct().ToList();

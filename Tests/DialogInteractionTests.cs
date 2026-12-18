@@ -13,6 +13,7 @@ using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs;
@@ -43,6 +44,66 @@ public sealed class DialogInteractionTestCollection;
 [Collection(nameof(DialogInteractionTests))]
 public sealed class DialogInteractionTests
 {
+	[Theory]
+	[InlineData(true)]
+	[InlineData(false)]
+	public async Task ContourCheckHighlightsErrorsWithoutEditingDrawingOrSelection(bool selectedOnly)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(async () =>
+		{
+			var canvas = new CadCanvas();
+			canvas.Initialize();
+			var control = new CadCanvasControl { CurrentCanvas = canvas };
+			canvas.DirectXCanvas = control;
+			var rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(15, 60), 100, 50));
+			var edge = LineTool.GetLine(new LineParameter(rectangle.RectangleParam.Points[0], rectangle.RectangleParam.Points[1]));
+			var mark = LineTool.GetLine(new LineParameter(new UnitPoint(32, 32), new UnitPoint(54, 32)));
+			mark.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+			canvas.DataModel.AddObjects(canvas.DataModel.ActiveLayer, [rectangle, edge, mark]);
+			if (selectedOnly)
+			{
+				canvas.DataModel.AddObjectToSelectedList(rectangle);
+				canvas.DataModel.AddObjectToSelectedList(edge);
+				canvas.DataModel.AddObjectToSelectedList(mark);
+			}
+			canvas.DataModel.UndoRedoBuffer.Clear();
+			canvas.DataModel.UndoRedoBuffer.Dirty = false;
+			var selection = canvas.DataModel.SelectedObjects.ToArray();
+			var command = new DetectErrorCommand(0.1, control.ProgressOverlay)
+			{
+				CurrentCanvas = canvas,
+				ErrorDisplayTaskContext = new NestingTaskContext(TaskScheduler.Default),
+				PresentResult = (_, _, _) => { }
+			};
+
+			canvas.SetCommand(command);
+			command.Execute();
+			await command.ErrorDisplayTaskContext.NestingTask.WaitAsync(TimeSpan.FromSeconds(10), token);
+
+			Assert.Equal<IDrawObject>([rectangle, edge, mark], canvas.DataModel.ActiveDrawingObjects);
+			Assert.Equal(selection, canvas.DataModel.SelectedObjects);
+			Assert.False(canvas.DataModel.UndoRedoBuffer.Dirty);
+			Assert.False(canvas.DataModel.CanUndo());
+			Assert.NotEmpty(canvas.DataModel.BackgroundLayer.Objects.OfType<ContourErrorTool>());
+			var directory = Directory.CreateTempSubdirectory("steelscam-checked-drawing-");
+			try
+			{
+				var path = Path.Combine(directory.FullName, "checked.DXF");
+				canvas.DataModel.Save(path);
+				using var file = File.OpenRead(path);
+				var saved = DXFLibrary.Reader.Read(file, token);
+				Assert.Equal(3, saved.getEntities().method_12().Count);
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+	}
+
 	[Fact]
 	public async Task PipeDiagramBackRestoresTheDraftAndReturnsFocus()
 	{

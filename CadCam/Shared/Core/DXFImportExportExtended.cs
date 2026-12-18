@@ -101,6 +101,8 @@ public class DXFImportExportExtended : Interface0
 
 	public bool Save(List<IDrawObject> lstObjects, string FileName)
 	{
+		if (lstObjects.Any(shape => shape is ContourErrorTool))
+			lstObjects = lstObjects.Where(shape => shape is not ContourErrorTool).ToList();
 		string path = FileName.EndsWith(".dxf", StringComparison.OrdinalIgnoreCase) ? FileName : FileName + ".DXF";
 		if (ProjectDrawingUnits == DrawingUnits.Millimeters && !lstObjects.Any(RequiresModernDxf))
 		{
