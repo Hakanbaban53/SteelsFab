@@ -5,6 +5,7 @@ using System.Linq;
 using System.Resources;
 using System.Runtime.CompilerServices;
 using System.Threading;
+using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using SteelsCAM.CadCam.CAM.Parts;
@@ -109,6 +110,7 @@ public partial class UcPipeOptionDialog : UserControl, INotifyPropertyChanged
 	private PropertyChangedEventHandler propertyChangedEventHandler_0;
 
 	public CloseWindowDelegate CloseWindowHandler;
+	internal Func<string, Task> PresentRequiredMessage { get; set; }
 
 	private EventHandler eventHandler_0;
 	[CompilerGenerated]
@@ -753,8 +755,11 @@ public partial class UcPipeOptionDialog : UserControl, INotifyPropertyChanged
 
 	private void ShowRequiredMessage(string key)
 	{
-		if (TopLevel.GetTopLevel(this) is Window owner)
-			DialogHelper.ShowMessage(owner, $"{Resources[key]} {Resources["Required"]}", CommonFunction.GetUIMessage("Warning"),
+		string message = $"{Resources[key]} {Resources["Required"]}";
+		if (PresentRequiredMessage != null)
+			_ = PresentRequiredMessage(message);
+		else if (TopLevel.GetTopLevel(this) is Window owner)
+			DialogHelper.ShowMessage(owner, message, CommonFunction.GetUIMessage("Warning"),
 				MessageBoxButtons.Ok, MessageBoxIcon.Error);
 	}
 

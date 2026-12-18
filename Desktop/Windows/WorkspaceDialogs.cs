@@ -25,6 +25,9 @@ public partial class MainWorkspace
 		if (dialog.Content is not Control content)
 			return;
 
+		if (dialog is FrmPipeOptionDialog pipeOptions)
+			pipeOptions.ucPipesOptionDialog.PresentRequiredMessage = message =>
+				ShowWorkspaceMessage(message, dialog.Title, Buttons.Ok, IconKind.Error);
 		dialog.Content = null;
 		try
 		{
@@ -33,6 +36,8 @@ public partial class MainWorkspace
 		}
 		finally
 		{
+			if (dialog is FrmPipeOptionDialog hostedPipeOptions)
+				hostedPipeOptions.ucPipesOptionDialog.PresentRequiredMessage = null;
 			if (dialog.IsVisible)
 				dialog.Close();
 		}
