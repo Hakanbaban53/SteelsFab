@@ -7813,6 +7813,9 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="DxfExport.SplineVersionNotice" xml:space="preserve">
     <value>Чертёж сохранён в более новой версии DXF для сохранения сплайнов. В формате DXF R12 эти кривые нужно аппроксимировать.</value>
   </data>
+  <data name="Drawing.NestingOpenFailed" xml:space="preserve">
+    <value>Не удалось прочитать {0} как файл раскладки.</value>
+  </data>
   <data name="Drawing.SaveFailed" xml:space="preserve">
     <value>Не удалось сохранить {0}. Проверьте права на запись и наличие свободного места в папке назначения.</value>
   </data>

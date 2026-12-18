@@ -48,7 +48,7 @@ jobs:
         run: |
           dotnet publish Desktop/SteelsCAM.Desktop.csproj -c Release -r $env:STEELSCAM_RID --self-contained -warnaserror -o $env:STEELSCAM_PUBLISH_DIR
           exit $LASTEXITCODE
-      - name: Open a DXF in the Avalonia desktop app
+      - name: Open DXF and NEST files in the Avalonia desktop app
         timeout-minutes: 2
         shell: pwsh
         env:
@@ -56,7 +56,7 @@ jobs:
           STEELSCAM_PUBLISH_DIR: ${{ runner.temp }}/steelscam-arm64
           STEELSCAM_PROFILE_ROOT: ${{ runner.temp }}/steelscam-startup
         run: |
-          $startupArgs = @('--verify-startup', 'Tests/Fixtures/Cad/legacy-r12.DXF')
+          $applicationArgs = @()
           if ($env:STEELSCAM_RID) {
             $suffix = if ($IsWindows) { '.exe' } else { '' }
             $application = Join-Path $env:STEELSCAM_PUBLISH_DIR "SteelsCAM$suffix"
@@ -64,19 +64,27 @@ jobs:
             if (!(Test-Path -LiteralPath $simulator -PathType Leaf)) {
               throw "The ARM64 publish output does not contain the simulator."
             }
-            if ($IsWindows) {
+          } else {
+            $application = 'dotnet'
+            $applicationArgs = @('run', '--project', 'Desktop/SteelsCAM.Desktop.csproj', '-c', 'Release', '--no-build', '--')
+          }
+          $profileRoot = $env:STEELSCAM_PROFILE_ROOT
+          foreach ($document in @('Tests/Fixtures/Cad/legacy-r12.DXF', 'Tests/Fixtures/Cad/contours.NEST')) {
+            $env:STEELSCAM_PROFILE_ROOT = Join-Path $profileRoot ([IO.Path]::GetFileNameWithoutExtension($document))
+            $startupArgs = $applicationArgs + @('--verify-startup', $document)
+            if ($env:STEELSCAM_RID -and $IsWindows) {
               $process = Start-Process -FilePath $application -ArgumentList $startupArgs -PassThru -WindowStyle Hidden
               $null = $process.Handle
               $process.WaitForExit()
-              exit $process.ExitCode
+              $exitCode = $process.ExitCode
+            } elseif ($IsLinux) {
+              xvfb-run -a $application @startupArgs
+              $exitCode = $LASTEXITCODE
+            } else {
+              & $application @startupArgs
+              $exitCode = $LASTEXITCODE
             }
-          } else {
-            $application = 'dotnet'
-            $startupArgs = @('run', '--project', 'Desktop/SteelsCAM.Desktop.csproj', '-c', 'Release', '--no-build', '--') + $startupArgs
+            if ($exitCode -ne 0) {
+              throw "Startup verification failed for '$document' with exit code $exitCode."
+            }
           }
-          if ($IsLinux) {
-            xvfb-run -a $application @startupArgs
-          } else {
-            & $application @startupArgs
-          }
-          exit $LASTEXITCODE

@@ -565,8 +565,14 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	internal bool VerifyStartup { private get; set; }
 
-	internal bool HasOpenedDrawing(string path) => IsVisible && cadCanvas.FileName == path
-		&& cadCanvas.DataModel.ActiveDrawingObjects.Count > 0;
+	private string startupNestingPath;
+
+	internal bool HasOpenedDrawing(string path) => IsVisible &&
+		(Path.GetExtension(path).Equals(".NEST", StringComparison.OrdinalIgnoreCase)
+			? startupNestingPath == path && CurrentAppMode == CommonEnums.eApplicationMode.CAM
+				&& CamSheetsCount == 1 && camCanvas.MultiSheetFileNames.Count == 1
+				&& SelectedPanel?.Name == camCanvas.CurrentSheetName
+			: cadCanvas.FileName == path && cadCanvas.DataModel.ActiveDrawingObjects.Count > 0);
 
 	private void InitializeWorkspace(object sender, RoutedEventArgs e)
 	{
@@ -591,7 +597,8 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		{
 			return;
 		}
-		switch (Path.GetExtension(path).ToUpperInvariant())
+		string extension = Path.GetExtension(path).ToUpperInvariant();
+		switch (extension)
 		{
 		case ".DXF":
 			OpenCadDxf(path, promptForUnits: !VerifyStartup);
@@ -603,17 +610,32 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			break;
 		case ".CCA":
 		case ".NEST":
+		{
 			SheetInfo sheet = SheetHelper.LoadSheet(path);
-			if (sheet?.ActiveLayer == null || sheet.InformerLayer == null || sheet.SheetSize.Width <= 0 || sheet.SheetSize.Height <= 0)
+			if (sheet?.ActiveLayer == null || sheet.InformerLayer == null ||
+				!float.IsFinite(sheet.SheetSize.Width) || sheet.SheetSize.Width <= 0 ||
+				!float.IsFinite(sheet.SheetSize.Height) || sheet.SheetSize.Height <= 0)
 			{
-				method_152(path);
+				if (extension == ".CCA")
+					method_152(path);
+				else if (!VerifyStartup)
+					await ShowCamJobMessage(string.Format(CultureInfo.CurrentCulture,
+						LocalizedText.Get("Drawing.NestingOpenFailed"), Path.GetFileName(path)),
+						CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION"), MessageBoxIcon.Warning);
 				break;
 			}
+			var initialSelection = SelectedPanel;
+			var unusedStartupSheet = CamSheetsCount == 1 && !camWorkspaceChanged &&
+				!camCanvas.DataModel.UndoRedoBuffer.Dirty && camCanvas.PartsCollection.Count == 0 &&
+				camCanvas.DataModel.DrawingObjects.Count == 0 ? initialSelection : null;
 			method_316(CommonEnums.eApplicationMode.CAM);
-			await OpenNestingSheets(new List<SheetInfo> { sheet }, camCanvas.ConfigurationSettings.MaterialThicknessId, new List<SheetStockDetails>());
+			await OpenNestingSheets([sheet], camCanvas.ConfigurationSettings.MaterialThicknessId, [], unusedStartupSheet);
+			if (SelectedPanel != initialSelection)
+				startupNestingPath = path;
 			UpdateDocumentTitle();
 			method_17();
 			break;
+		}
 		}
 	}
 
@@ -5431,12 +5453,13 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		await OpenNestingSheets(sheets, e.MaterialThicknessId, e.SelectedSSHFiles);
 	}
 
-	private async Task OpenNestingSheets(List<SheetInfo> sheets, int materialThicknessId, List<SheetStockDetails> selectedStock)
+	private async Task OpenNestingSheets(List<SheetInfo> sheets, int materialThicknessId, List<SheetStockDetails> selectedStock,
+		UcSheetInfo unusedStartupSheet = null)
 	{
 		bool hasToolPathOrRemnants = sheets.Any(sheet =>
 			sheet.ToolPath?.Count > 1 || sheet.RemnantTool != null || !sheet.RemnantTools.IsNullOrEmpty());
 		bool flag2 = false;
-		if (hasToolPathOrRemnants)
+		if (hasToolPathOrRemnants && !VerifyStartup)
 		{
 			string message = CommonFunction.GetUIMessage("DO_YOU_WANT_TO_LOAD_REMANT_TOOLPATH");
 			string title = CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION");
@@ -5450,6 +5473,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		}
 		foreach (SheetInfo item in sheets)
 		{
+			item.ApplyStoredContourOffsets();
 			if (!flag2)
 			{
 				item.RemnantTool = null;
@@ -5512,7 +5536,25 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 				text = Path.Combine(ApplicationPaths.MultiSheetDirectory, path);
 			}
 			item.FileName = text;
-			SheetHelper.SaveSheet(item);
+			bool saved = SheetHelper.SaveSheet(item);
+			if (unusedStartupSheet != null)
+			{
+				if (!saved)
+				{
+					camCanvas.PartsCollection.Clear();
+					method_70(unusedStartupSheet);
+					if (!VerifyStartup)
+						await ShowCamJobMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"),
+							CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION"), MessageBoxIcon.Error);
+					return;
+				}
+				pnlMultiSheet.Children.Remove(unusedStartupSheet);
+				camCanvas.MultiSheetFileNames.Remove(unusedStartupSheet.Name);
+				FileManager.DeleteFile(unusedStartupSheet.Name);
+				SheetHelper.LoadUndoRedoBufferToCanvas(camCanvas, item);
+				camCanvas.DataModel.UndoRedoBuffer.Dirty = false;
+				unusedStartupSheet = null;
+			}
 			UcSheetInfo ucSheetInfo = new UcSheetInfo(text, ref camCanvas);
 			method_74(ucSheetInfo, text);
 			pnlMultiSheet.Children.Add(ucSheetInfo);

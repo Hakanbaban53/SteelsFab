@@ -228,6 +228,7 @@ public class SheetHelper
 
 	public static void LoadCanvasFromSheetInfo(SheetInfo sheetInfo_0, CamCanvas wpfcamCanvas_0, bool bool_0 = false)
 	{
+		sheetInfo_0.ApplyStoredContourOffsets();
 		wpfcamCanvas_0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
 		{
 			wpfcamCanvas_0.DataModel.DeleteAllObject();

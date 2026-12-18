@@ -7762,6 +7762,9 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="DxfExport.SplineVersionNotice" xml:space="preserve">
     <value>Die Zeichnung wurde in einer neueren DXF-Version gespeichert, damit die Spline-Kurven erhalten bleiben. DXF R12 erfordert eine Annäherung dieser Kurven.</value>
   </data>
+  <data name="Drawing.NestingOpenFailed" xml:space="preserve">
+    <value>{0} konnte nicht als Verschachtelungsdatei gelesen werden.</value>
+  </data>
   <data name="Drawing.SaveFailed" xml:space="preserve">
     <value>{0} konnte nicht gespeichert werden. Prüfen Sie die Schreibberechtigung und den freien Speicherplatz am Ziel.</value>
   </data>

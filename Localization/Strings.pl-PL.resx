@@ -7812,6 +7812,9 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="DxfExport.SplineVersionNotice" xml:space="preserve">
     <value>Rysunek zapisano w nowszej wersji DXF, aby zachować krzywe splajn. Format DXF R12 wymaga przybliżenia tych krzywych.</value>
   </data>
+  <data name="Drawing.NestingOpenFailed" xml:space="preserve">
+    <value>Nie udało się odczytać pliku {0} jako pliku rozkroju.</value>
+  </data>
   <data name="Drawing.SaveFailed" xml:space="preserve">
     <value>Nie można zapisać pliku {0}. Sprawdź uprawnienia do zapisu i wolne miejsce w lokalizacji docelowej.</value>
   </data>

@@ -7794,6 +7794,9 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="DxfExport.SplineVersionNotice" xml:space="preserve">
     <value>Spline eğrilerini korumak için çizim daha yeni bir DXF sürümünde kaydedildi. DXF R12 bu eğrilerin yaklaşık geometriye dönüştürülmesini gerektirir.</value>
   </data>
+  <data name="Drawing.NestingOpenFailed" xml:space="preserve">
+    <value>{0} yerleşim dosyası olarak okunamadı.</value>
+  </data>
   <data name="Drawing.SaveFailed" xml:space="preserve">
     <value>{0} kaydedilemedi. Hedefin yazılabilir olduğunu ve yeterli boş alan bulunduğunu kontrol edin.</value>
   </data>

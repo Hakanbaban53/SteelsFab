@@ -7523,6 +7523,9 @@ English to Arabic translation
   <data name="DxfExport.SplineVersionNotice" xml:space="preserve">
     <value>حُفظ الرسم بإصدار أحدث من DXF للحفاظ على منحنيات السبلين. يتطلب إصدار DXF R12 تقريب هذه المنحنيات.</value>
   </data>
+  <data name="Drawing.NestingOpenFailed" xml:space="preserve">
+    <value>تعذّرت قراءة {0} كملف تعشيق.</value>
+  </data>
   <data name="Drawing.SaveFailed" xml:space="preserve">
     <value>تعذّر حفظ ‎{0}‎. تحقق من إمكانية الكتابة في الوجهة ومن وجود مساحة خالية.</value>
   </data>

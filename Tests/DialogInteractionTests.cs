@@ -963,6 +963,65 @@ public sealed class DialogInteractionTests
 	}
 
 	[Fact]
+	public async Task LegacyNestAppliesItsStoredContourOffsetBeforeDrawingAndRotating()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(() =>
+		{
+			string fixture = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "contours.NEST");
+			Assert.True(SheetHelper.LoadSheet(fixture, out var sheet));
+			var canvas = new CamCanvas();
+			canvas.Initialize();
+			canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
+			SheetHelper.LoadCanvasFromSheetInfo(sheet, canvas);
+			var partInfo = Assert.Single(sheet.PartsColletion);
+			canvas.PartsCollection.Add(partInfo);
+			PartPanelHelper.RestoreNestedQuantities(canvas);
+			Assert.Equal((2, 4), (partInfo.NestedParts, partInfo.RemainingParts));
+			var part = Assert.IsType<CAMShapeTool>(Assert.Single(canvas.DataModel.ActiveDrawingObjects));
+			AssertOutline(part, (60, 40), (100, 40), (100, 65), (60, 65));
+			part.RotateShape(90, new UnitPoint(80, 52.5));
+			AssertOutline(part, (92.5, 32.5), (92.5, 72.5), (67.5, 72.5), (67.5, 32.5));
+
+			var directory = Directory.CreateTempSubdirectory("steelscam-legacy-contour-edit-");
+			try
+			{
+				string copy = Path.Combine(directory.FullName, "rotated.NEST");
+				Assert.True(SheetHelper.SaveNestedSheet(canvas, copy));
+				Assert.Equal((2, 4), (partInfo.NestedParts, partInfo.RemainingParts));
+				Assert.True(SheetHelper.LoadSheet(copy, out var reloaded));
+				var saved = Assert.Single(reloaded.GetAllCamShapes());
+				AssertOutline(saved, (92.5, 32.5), (92.5, 72.5), (67.5, 72.5), (67.5, 32.5));
+				SheetHelper.LoadCanvasFromSheetInfo(reloaded, canvas);
+				var reopenedPartInfo = Assert.Single(reloaded.PartsColletion);
+				Assert.Equal(1, reopenedPartInfo.NestedParts);
+				canvas.PartsCollection.Clear();
+				canvas.PartsCollection.Add(reopenedPartInfo);
+				PartPanelHelper.RestoreNestedQuantities(canvas);
+				Assert.Equal((2, 4), (reopenedPartInfo.NestedParts, reopenedPartInfo.RemainingParts));
+				Assert.Same(saved, reopenedPartInfo.Part);
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+
+		static void AssertOutline(CAMShapeTool part, params (double X, double Y)[] expectedVertices)
+		{
+			var contours = CanvasContour.DescribeCamContours(part).ToArray();
+			Assert.Equal(2, contours.Length);
+			var vertices = contours[0].Segments.Select(segment => segment.End).Append(contours[0].Start).ToArray();
+			foreach (var (x, y) in expectedVertices)
+				Assert.Contains(vertices, vertex => Math.Abs(vertex.X - x) < 1e-5 && Math.Abs(vertex.Y + y) < 1e-5);
+			Assert.Equal(new Point(80, -52.5), contours[1].Start);
+			Assert.Equal(new Size(4, 4), contours[1].EllipseRadii);
+		}
+	}
+
+	[Fact]
 	public void SavesAndReopensAnInchDrawingPlacedTwiceWithRotationAndPartHistory()
 	{
 		var token = TestContext.Current.CancellationToken;
