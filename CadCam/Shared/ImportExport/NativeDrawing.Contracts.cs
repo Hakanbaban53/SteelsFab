@@ -102,6 +102,15 @@ public abstract partial class IDrawObject
 
 	[ProtoMember(27)]
 	internal bool DxfLayerLocked { get; set; }
+
+	[ProtoMember(28)]
+	internal bool DxfLayerOff { get; set; }
+
+	[ProtoMember(29)]
+	internal bool DxfLayerFrozen { get; set; }
+
+	[ProtoMember(30)]
+	internal bool DxfEntityHidden { get; set; }
 }
 
 internal enum ProductionRole

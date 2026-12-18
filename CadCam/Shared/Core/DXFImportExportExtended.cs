@@ -123,7 +123,7 @@ public class DXFImportExportExtended : Interface0
 	};
 
 	private static bool RequiresModernDxf(IDrawObject shape) =>
-		shape.EffectiveProductionRole != ProductionRole.Unspecified || shape.DxfLayerLocked ||
+		shape.EffectiveProductionRole != ProductionRole.Unspecified || shape.DxfLayerLocked || shape.IsDxfHidden ||
 		shape.DxfLayerName is { Length: > 0 } and not Layer.DefaultLayer ||
 		shape.ObjectType is CommonEnums.eShape.Spline or CommonEnums.eShape.JoinTool or
 			CommonEnums.eShape.Ellipse or CommonEnums.eShape.Dimension ||
@@ -178,20 +178,26 @@ public class DXFImportExportExtended : Interface0
 			dxfDocument.DrawingVariables.InsUnits = ProjectDrawingUnits;
 			dxfDocument.Comments.Clear();
 			dxfDocument.Comments.Add($"Created By {ProductIdentity.Name} Version {ProductIdentity.Version}");
-			dxfDocument.Layers[Layer.DefaultLayer].IsLocked = list_0.Any(HasLockedDefaultLayer);
+			var defaultLayer = dxfDocument.Layers[Layer.DefaultLayer];
+			foreach (var shape in EnumerateLayerObjects(list_0).Where(shape => shape.DxfLayerName == Layer.DefaultLayer))
+			{
+				defaultLayer.IsLocked |= shape.DxfLayerLocked;
+				defaultLayer.IsFrozen |= shape.DxfLayerFrozen;
+				defaultLayer.IsVisible &= !shape.DxfLayerOff;
+			}
 			int num = 1;
 			foreach (IDrawObject item in list_0)
 			{
 				if (item is DimensionTool)
 				{
 					DimensionTool dimensionTool = (DimensionTool)item;
-					dxfDocument.AddEntity(dimensionTool.GetNetDxfDimension("*D" + num));
+					dxfDocument.AddEntity(ApplyDxfDisplay(dimensionTool, dimensionTool.GetNetDxfDimension("*D" + num)));
 					num++;
 				}
 				else if (item is CompositeDimensionTool)
 				{
 					CompositeDimensionTool dimensionToolV = (CompositeDimensionTool)item;
-					dxfDocument.AddEntity(dimensionToolV.GetNetDxfDimension("*D" + num));
+					dxfDocument.AddEntity(ApplyDxfDisplay(dimensionToolV, dimensionToolV.GetNetDxfDimension("*D" + num)));
 					num++;
 				}
 				else
@@ -209,18 +215,32 @@ public class DXFImportExportExtended : Interface0
 		}
 	}
 
-	private static bool HasLockedDefaultLayer(IDrawObject shape) =>
-		shape.DxfLayerLocked && shape.DxfLayerName == Layer.DefaultLayer ||
-		shape is InsertTool insert && insert.InsertParam.InsertObjects.Any(HasLockedDefaultLayer);
-
-	internal static netDxf.Entities.EntityObject GetNetDxfEntityWithDisplay(IDrawObject shape)
+	private static IEnumerable<IDrawObject> EnumerateLayerObjects(IEnumerable<IDrawObject> drawing)
 	{
-		var entity = shape.GetNetDXFEntity();
+		foreach (var shape in drawing)
+		{
+			yield return shape;
+			if (shape is InsertTool insert)
+				foreach (var child in EnumerateLayerObjects(insert.InsertParam.InsertObjects))
+					yield return child;
+		}
+	}
+
+	internal static netDxf.Entities.EntityObject GetNetDxfEntityWithDisplay(IDrawObject shape) =>
+		ApplyDxfDisplay(shape, shape.GetNetDXFEntity());
+
+	private static netDxf.Entities.EntityObject ApplyDxfDisplay(IDrawObject shape, netDxf.Entities.EntityObject entity)
+	{
 		if (entity == null)
 			return null;
 		if (!string.IsNullOrEmpty(shape.DxfLayerName))
-			entity.Layer = new netDxf.Tables.Layer(shape.DxfLayerName) { IsLocked = shape.DxfLayerLocked };
-		if (!shape.IsProductionGeometry)
+			entity.Layer = new netDxf.Tables.Layer(shape.DxfLayerName)
+			{
+				IsLocked = shape.DxfLayerLocked,
+				IsFrozen = shape.DxfLayerFrozen,
+				IsVisible = !shape.DxfLayerOff
+			};
+		if (shape.DxfEntityHidden)
 			entity.IsVisible = false;
 		var role = shape.EffectiveProductionRole;
 		if (role != ProductionRole.Unspecified)
@@ -855,11 +875,11 @@ public class DXFImportExportExtended : Interface0
 			layers.TryGetValue(layer, out var definition);
 			shape.DxfLayerName = definition?.Name ?? layer;
 			shape.DxfLayerLocked = definition?.IsLocked == true;
+			shape.DxfLayerOff = definition?.IsOff == true;
+			shape.DxfLayerFrozen = definition?.IsFrozen == true;
+			shape.DxfEntityHidden = entity.DisplayAttributes is
+				({ Invisible: true } or { LayerOff: true } or { PaperSpace: true });
 			var role = entity.DisplayAttributes?.ProductionRole ?? ProductionRole.Unspecified;
-			bool hidden = definition?.IsHidden == true ||
-				entity.DisplayAttributes is ({ Invisible: true } or { LayerOff: true } or { PaperSpace: true });
-			if (hidden && role != ProductionRole.Auxiliary)
-				role = ProductionRole.Excluded;
 			if (role == ProductionRole.Unspecified)
 				return;
 			shape.AssignProductionRole(role);

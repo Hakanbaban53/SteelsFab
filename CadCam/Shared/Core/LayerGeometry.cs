@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Avalonia.Media;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Rendering;
 using OperationMode = SteelsCAM.CadCam.CommonEnums.eOperationMode;
 
@@ -60,6 +61,9 @@ public class LayerGeometry : LayerGeometryBase
 		ClearPaths();
 		foreach (var item in layerToDraw.Objects)
 		{
+			bool cad = drawingCanvas is CadCanvas;
+			if (cad && item.IsDxfHidden)
+				continue;
 			var mode = item.OperationMode.Mode;
 			var group = paths.GetGroup(mode);
 			bool isPoint = item.ObjectType == CommonEnums.eShape.Point;
@@ -70,7 +74,9 @@ public class LayerGeometry : LayerGeometryBase
 			{
 				if (!geometries.TryGetValue(item, out var geometry) || item.ShapeParam.IsDirty)
 				{
-					geometry = CanvasContour.CreateGeometry(item);
+					geometry = cad && item is (InsertTool or JoinTool)
+						? CanvasContour.CreateGeometry(item.VisibleDxfObjects())
+						: CanvasContour.CreateGeometry(item);
 					lock (insertRemoveLock)
 						geometries[item] = geometry;
 					item.ShapeParam.SetDirty(isDirty: false);

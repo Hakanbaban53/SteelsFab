@@ -2,6 +2,7 @@ using RectangleF = System.Drawing.RectangleF;
 using Vector2 = System.Numerics.Vector2;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using Avalonia;
@@ -495,6 +496,8 @@ public class DrawingCanvasControl : UserControl
 
 	private void FitSurface(List<IDrawObject> objects)
 	{
+		if (CurrentCanvas is CadCanvas)
+			objects = objects.SelectMany(shape => shape.VisibleDxfObjects()).ToList();
 		if (objects.Count == 0)
 			CanvasD2D.SetDefaultTransform();
 		else

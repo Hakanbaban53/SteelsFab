@@ -164,7 +164,24 @@ public abstract partial class IDrawObject : IDisposable
 		_ => false
 	});
 
-	internal bool IsProductionGeometry => ProductionRole is not (ProductionRole.Auxiliary or ProductionRole.Excluded);
+	internal bool IsDxfHidden => DxfLayerOff || DxfLayerFrozen || DxfEntityHidden;
+
+	internal bool CanEditInCad => !IsDxfHidden && !IsDxfEditLocked &&
+		(this is not (InsertTool or JoinTool) || VisibleDxfObjects().Any());
+
+	internal IEnumerable<IDrawObject> VisibleDxfObjects()
+	{
+		if (IsDxfHidden)
+			return [];
+		return this switch
+		{
+			InsertTool insert => insert.InsertParam.InsertObjects.SelectMany(child => child.VisibleDxfObjects()),
+			JoinTool join => join.JointToolParameter.DrawingObjects.SelectMany(child => child.VisibleDxfObjects()),
+			_ => [this]
+		};
+	}
+
+	internal bool IsProductionGeometry => !IsDxfHidden && ProductionRole is not (ProductionRole.Auxiliary or ProductionRole.Excluded);
 
 	internal ProductionRole EffectiveProductionRole => ProductionRole is ProductionRole.Cut or ProductionRole.Marking
 		? OperationMode.Mode switch
@@ -329,7 +346,7 @@ public abstract partial class IDrawObject : IDisposable
 
 	public virtual void DrawDx(CanvasRenderTarget target, ICanvas canvas)
 	{
-		if (ShapeParam.HasEmptyPoint)
+		if (ShapeParam.HasEmptyPoint || IsDxfHidden && canvas is CadCanvas)
 		{
 			return;
 		}
@@ -448,6 +465,8 @@ public abstract partial class IDrawObject : IDisposable
 
 	public List<ISnapPoint> GetSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
 	{
+		if (IsDxfHidden && canvas is CadCanvas)
+			return [];
 		if (snapPointMode == CommonEnums.SnapPointMode.Calculative)
 		{
 			return CalculateSnapPoints(snapPointMode, canvas, snapPointSettings, mousePoint, newDrawingObject);
@@ -657,6 +676,9 @@ public abstract partial class IDrawObject : IDisposable
 		drawObject.ProductionRole = ProductionRole;
 		drawObject.DxfLayerName = DxfLayerName;
 		drawObject.DxfLayerLocked = DxfLayerLocked;
+		drawObject.DxfLayerOff = DxfLayerOff;
+		drawObject.DxfLayerFrozen = DxfLayerFrozen;
+		drawObject.DxfEntityHidden = DxfEntityHidden;
 		drawObject.ShapeParam.CutEdgeNotCutEdgeInfo = ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
 		drawObject.ObjectTypePresentingFor = ObjectTypePresentingFor;
 		drawObject.IsMarkingCommandApplied = IsMarkingCommandApplied;
@@ -794,6 +816,9 @@ public abstract partial class IDrawObject : IDisposable
 		ProductionRole = sourceDrawingObject.ProductionRole;
 		DxfLayerName = sourceDrawingObject.DxfLayerName;
 		DxfLayerLocked = sourceDrawingObject.DxfLayerLocked;
+		DxfLayerOff = sourceDrawingObject.DxfLayerOff;
+		DxfLayerFrozen = sourceDrawingObject.DxfLayerFrozen;
+		DxfEntityHidden = sourceDrawingObject.DxfEntityHidden;
 		ShapeParam.IsGenerated = sourceDrawingObject.ShapeParam.IsGenerated;
 		ShapeParam.IsConvertedToNormal = sourceDrawingObject.ShapeParam.IsConvertedToNormal;
 		ShapeParam.IsLastCut = sourceDrawingObject.ShapeParam.IsLastCut;

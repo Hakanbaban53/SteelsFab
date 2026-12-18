@@ -7,8 +7,8 @@ public class Layer : TableEntry
 {
 	public const string DefaultLayer = "0";
 
-	internal bool IsHidden => method_10(62).data is short color && color < 0
-		|| method_10(70).data is short flags && (flags & 1) != 0;
+	internal bool IsOff => method_10(62).data is short color && color < 0;
+	internal bool IsFrozen => method_10(70).data is short flags && (flags & 1) != 0;
 
 	internal bool IsLocked => method_10(70).data is short flags && (flags & 4) != 0;
 

@@ -2813,7 +2813,7 @@ public abstract class CommonCanvas : ICanvas
 			list_ = dataModel_0.GetHitObjects(this, MousePoint);
 		}
 		if (this is CadCanvas)
-			list_?.RemoveAll(shape => shape.IsDxfEditLocked);
+			list_?.RemoveAll(shape => !shape.CanEditInCad);
 		if (this is CamCanvas && list_ != null)
 		{
 			List<CAMShapeTool> list = DataModel.ActiveDrawingObjects.Cast<CAMShapeTool>().ToList();
@@ -3090,7 +3090,7 @@ public abstract class CommonCanvas : ICanvas
 		foreach (RTreeNode item in enumerable)
 		{
 			IDrawObject data = item.Data;
-			if (!data.IsDxfEditLocked && ShapeFinder.smethod_21(this, data, unitPoint_1))
+			if (data.CanEditInCad && ShapeFinder.smethod_21(this, data, unitPoint_1))
 			{
 				DataModel.AddToMouseHoverList(data);
 			}

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
@@ -62,7 +63,8 @@ public class InsertTool : IDrawObject
 	{
 		foreach (IDrawObject insertObject in InsertParam.InsertObjects)
 		{
-			insertObject.DrawShapeDx(target, canvas, lineBrush, strokeStyle, strokeWidth);
+			if (canvas is not CadCanvas || !insertObject.IsDxfHidden)
+				insertObject.DrawShapeDx(target, canvas, lineBrush, strokeStyle, strokeWidth);
 		}
 	}
 

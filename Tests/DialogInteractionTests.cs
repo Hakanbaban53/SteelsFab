@@ -247,8 +247,9 @@ public sealed class DialogInteractionTests
 				"0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nvisible-profile\n" + Circle("Visible", 35) +
 				"0\nENDBLK\n0\nBLOCK\n2\nfrozen-profile\n" + Circle("Frozen", 40) +
 				"0\nENDBLK\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n" +
-				Circle("Visible", 100) + Circle("Visible", 10) + Circle("off", 15) + Circle("Frozen", 20) +
+				Circle("Visible", 100) + Circle("Visible", 10) + Circle("off", 15, "1001\nSTEELSCAM_ROLE\n1070\n2\n") + Circle("Frozen", 20) +
 				Circle("Visible", 25, "60\n1\n") + Circle("Visible", 30, "67\n1\n410\nLayout1\n") +
+				Circle("Visible", 12, "1001\nSTEELSCAM_ROLE\n1070\n3\n") +
 				"0\nINSERT\n2\nvisible-profile\n8\nOff\n0\nINSERT\n2\nfrozen-profile\n8\nVisible\n" +
 				"0\nENDSEC\n0\nEOF\n");
 			var token = TestContext.Current.CancellationToken;
@@ -267,6 +268,9 @@ public sealed class DialogInteractionTests
 			Assert.True(new DXFImportExportExtended().Save(drawing, dxf));
 			AssertVisibility(StaticCanvas.OpenFile(dxf, token));
 			AssertPart(dxf);
+			var independentDxf = DxfDocument.Load(dxf);
+			Assert.False(independentDxf.Layers["Off"].IsVisible);
+			Assert.True(independentDxf.Layers["Frozen"].IsFrozen);
 		}
 		finally
 		{
@@ -278,9 +282,18 @@ public sealed class DialogInteractionTests
 
 		static void AssertVisibility(List<IDrawObject> drawing)
 		{
-			Assert.Equal(8, drawing.Count);
-			Assert.Equal(5, drawing.Count(shape => !shape.IsProductionGeometry));
-			Assert.Contains(drawing, shape => string.Equals(shape.DxfLayerName, "Off", StringComparison.OrdinalIgnoreCase));
+			Assert.Equal(9, drawing.Count);
+			Assert.Equal(6, drawing.Count(shape => !shape.IsProductionGeometry));
+			var offCircle = Assert.Single(drawing.OfType<CircleTool>(), shape => shape.CircleParam.Radius == 15);
+			Assert.Equal("Off", offCircle.DxfLayerName, ignoreCase: true);
+			Assert.Equal(ProductionRole.Marking, offCircle.EffectiveProductionRole);
+			var model = new DataModel();
+			model.AddObjects(model.ActiveLayer, drawing);
+			model.AddAllToSelectedObjectList();
+			Assert.Equal(new double[] { 10, 12, 100 },
+				model.SelectedObjects.OfType<CircleTool>().Select(circle => circle.CircleParam.Radius).Order());
+			Assert.Equal(3, model.SelectedCount);
+			Assert.Equal(3, drawing.SelectMany(shape => shape.VisibleDxfObjects()).Count());
 			var visibleBlock = Assert.Single(drawing.OfType<InsertTool>(), shape => shape.IsProductionGeometry);
 			Assert.False(Assert.Single(visibleBlock.InsertParam.InsertObjects).IsProductionGeometry);
 		}
