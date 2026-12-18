@@ -18,7 +18,6 @@ namespace SteelsCAM.Printing.ViewModels;
 
 public abstract class APrintControlViewModel : BindableBase
 {
-	private Window _previewWindow;
 	private IReadOnlyList<PrintDestination> _printers;
 	private PrintDestination _currentPrinter;
 	private IReadOnlyList<PrintPaper> _paperSizes;
@@ -127,7 +126,7 @@ public abstract class APrintControlViewModel : BindableBase
 	protected APrintControlViewModel(PrintControlView view)
 	{
 		PrintControlView = view;
-		CancelPrintCommand = new DelegateCommand(() => _previewWindow?.Close());
+		CancelPrintCommand = new DelegateCommand(view.RequestClose);
 		PrintDocumentCommand = new DelegateCommand(ExecutePrint);
 		MarkPageNumbersCommand = new DelegateCommand(async () => await UpdatePreviewAsync());
 		ActualPageSizeCommand = new DelegateCommand(async () => await UpdatePreviewAsync(ResetScale));
@@ -142,13 +141,18 @@ public abstract class APrintControlViewModel : BindableBase
 		}
 	}
 
-	public Window CreatePrintPreviewWindow()
+	internal PrintControlView CreatePreview()
 	{
 		PrintControlView.ViewModel = this;
-		_previewWindow = new Window
+		return PrintControlView;
+	}
+
+	public Window CreatePrintPreviewWindow()
+	{
+		var window = new Window
 		{
 			Title = PrintControlView.PreviewLabel,
-			Content = PrintControlView,
+			Content = CreatePreview(),
 			Width = 1160,
 			Height = 740,
 			MinWidth = 344,
@@ -157,11 +161,12 @@ public abstract class APrintControlViewModel : BindableBase
 			WindowStartupLocation = WindowStartupLocation.CenterOwner,
 			ShowInTaskbar = false
 		};
-		_previewWindow.Opened += async (_, _) => await UpdatePreviewAsync(InitializePropertiesAsync);
-		_previewWindow.Closing += (_, e) => e.Cancel = IsBusy;
-		_previewWindow.Closed += (_, _) => ClearPagePreviews();
-		return _previewWindow;
+		PrintControlView.Finished += window.Close;
+		window.Closing += (_, e) => e.Cancel = IsBusy;
+		return window;
 	}
+
+	internal Task InitializePreviewAsync() => UpdatePreviewAsync(InitializePropertiesAsync);
 
 	protected abstract void ResetScale();
 	protected abstract void ReloadPreview();
@@ -182,7 +187,8 @@ public abstract class APrintControlViewModel : BindableBase
 		{
 			await Dispatcher.Yield(DispatcherPriority.Background);
 			await update();
-			ReloadPreview();
+			if (PrintControlView.IsLoaded)
+				ReloadPreview();
 		}
 		finally
 		{
@@ -216,8 +222,14 @@ public abstract class APrintControlViewModel : BindableBase
 
 	internal async Task ApplyPrinterOptions(PrintDestination printer, PrintPaper paper = null, PageOrientation? orientation = null)
 	{
-		if (IsBusy || printer == null)
+		if (IsBusy)
 			return;
+
+		if (printer == null)
+		{
+			await UpdatePreviewAsync(() => PageOrientation = orientation ?? PageOrientation);
+			return;
+		}
 
 		IsLoadingPrinterOptions = true;
 		try
@@ -226,7 +238,8 @@ public abstract class APrintControlViewModel : BindableBase
 			var settings = await _printUtility.GetSettingsAsync(printer, paper, orientation, save: true);
 			SetPrinterProperties(printer, settings);
 			HasPrinterError = false;
-			ReloadPreview();
+			if (PrintControlView.IsLoaded)
+				ReloadPreview();
 		}
 		catch (Exception)
 		{
@@ -261,7 +274,7 @@ public abstract class APrintControlViewModel : BindableBase
 			string output = null;
 			if (_printUtility.OutputExtension is { } extension)
 			{
-				output = SelectOutputFile(_previewWindow, extension);
+				output = SelectOutputFile?.Invoke(TopLevel.GetTopLevel(PrintControlView) as Window, extension);
 				if (string.IsNullOrEmpty(output))
 					return;
 			}
@@ -281,7 +294,7 @@ public abstract class APrintControlViewModel : BindableBase
 		}
 	}
 
-	protected void ClearPagePreviews()
+	protected internal void ClearPagePreviews()
 	{
 		_printLayout = null;
 		_printDrawing = null;

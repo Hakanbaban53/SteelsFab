@@ -18,6 +18,8 @@ namespace SteelsCAM.Pipe;
 
 internal static class PipeEditorLayout
 {
+    internal static bool ShouldUsePreviewSideTools(Size size) => size.Width >= 460 && size.Height < 230;
+
     internal static void Add(Grid grid, Control control, int column, int row)
     {
         Grid.SetColumn(control, column);
@@ -97,7 +99,7 @@ internal static class PipeEditorLayout
         return input;
     }
 
-    internal static async Task ShowDiagram(Control owner, Func<Window, Task> showDialog, params string[] diagrams)
+    internal static async Task ShowDiagram(Control owner, params string[] diagrams)
     {
         var title = PipeText("DimensionDiagram");
         var assets = new Uri("avares://SteelsCAM.Pipe/Diagrams/");
@@ -138,10 +140,13 @@ internal static class PipeEditorLayout
 
         scroll.Content = layout;
         scroll.SizeChanged += (_, e) => Arrange(e.NewSize.Width);
-        if (TopLevel.GetTopLevel(owner) is not Window && owner is ContentControl { Content: PipeEditorPanels editor })
+        if (TopLevel.GetTopLevel(owner) is not Window window)
         {
-            Arrange(owner.Bounds.Width);
-            editor.ShowDiagram(title, scroll);
+            if (owner is ContentControl { Content: PipeEditorPanels editor })
+            {
+                Arrange(owner.Bounds.Width);
+                editor.ShowDiagram(title, scroll);
+            }
             return;
         }
 
@@ -162,6 +167,7 @@ internal static class PipeEditorLayout
         };
         dialog.Opened += (_, _) => scroll.Focus();
         Arrange(dialog.Width);
-        await showDialog(dialog);
+        CadCam.DialogHelper.FitToWorkingArea(window, dialog);
+        await dialog.ShowDialog(window);
     }
 }

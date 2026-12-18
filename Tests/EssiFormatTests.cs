@@ -1,4 +1,6 @@
+using System;
 using System.IO;
+using System.Linq;
 using System.Text;
 using SteelsCAM.CadCam;
 using Xunit;
@@ -7,6 +9,19 @@ namespace SteelsCAM.Tests;
 
 public sealed class EssiFormatTests
 {
+    [Fact]
+    public void AGroupedProgramCanContainContoursWithoutAPartIdentifier()
+    {
+        string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Simulation", "standard-reference.mpg");
+        var importer = new ESSIImportExport();
+        var groups = importer.OpenAllEssiShapes(path).GroupBy(shape => shape.CamShapeId).ToArray();
+        Assert.Contains(groups, group => string.IsNullOrEmpty(group.Key));
+        Assert.Contains(groups, group => group.Key?.Contains('|') == true);
+
+        foreach (var group in groups)
+            Assert.NotNull(importer.ProcessEssiCloseShapeToCreateCamShapes(group.ToList(), true, out _));
+    }
+
     [Fact]
     public void LegacyHeaderPreservesSheetMaterialAndOrigin()
     {

@@ -35,6 +35,7 @@ public partial class CadCanvasControl : DrawingCanvasControl
 			return;
 		bool restoreCanvasFocus = control == null && previous?.IsKeyboardFocusWithin == true;
 		drawingInputHost.Content = control;
+		drawingInputHost.IsHitTestVisible = control?.IsHitTestVisible == true;
 		CanvasD2D.FocusOnPointerEntry = control == null;
 		if (restoreCanvasFocus)
 			CanvasD2D.Focus();

@@ -4,7 +4,9 @@ using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Input.TextInput;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs.Base;
@@ -56,10 +58,28 @@ internal partial class PropertyGridForm : UserControl
 	{
 		Classes.Add("touch");
 		if (controlContainer.Content is Control panel)
+		{
 			panel.MinWidth = 0;
+			panel.Classes.Add("touch");
+		}
 		validationMessage.Text = LocalizedText.Get("Messages.INVALID_PROPERTY_VALUE_MESSAGE");
 		AddHandler(TextBox.TextChangedEvent, (_, _) => validationMessage.IsVisible = false);
 		Loaded += ConfigureKeyboards;
+	}
+
+	internal void SetSideActions(bool shortWide)
+	{
+		if (controlContainer.Content is not UcTextToolsInputDialog textSettings ||
+			Classes.Contains("side-actions") == shortWide)
+			return;
+
+		Classes.Set("side-actions", shortWide);
+		DockPanel.SetDock(actionFooter, shortWide ? Dock.Right : Dock.Bottom);
+		actions.VerticalAlignment = shortWide ? VerticalAlignment.Center : VerticalAlignment.Stretch;
+		textSettings.SetShortLayout(shortWide);
+		if (TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is TextBox field &&
+			this.IsVisualAncestorOf(field))
+			Dispatcher.UIThread.Post(() => field.BringIntoView(), DispatcherPriority.Loaded);
 	}
 
 	private void ConfigureKeyboards(object sender, RoutedEventArgs e)

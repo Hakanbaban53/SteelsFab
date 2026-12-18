@@ -8,12 +8,13 @@ using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Printing.Utils;
+using SteelsCAM.Printing.Views;
 
 namespace SteelsCAM.CadCam.Command;
 
 public class PrintCommand : BaseCommand
 {
-	internal Action<Window> PresentPreview { get; set; }
+	internal Action<PrintControlView> PresentPreview { get; set; }
 
 	public override void Execute()
 	{
@@ -87,13 +88,15 @@ public class PrintCommand : BaseCommand
 		}
 		var (drawing, size) = CanvasObjectDrawing.RecordPrint(list_0, (CurrentCanvas as CamCanvas)?.ToolPath,
 			rectangleF, CurrentCanvas.ConfigurationSettings);
+		if (PresentPreview is { } present)
+		{
+			present(PrintControlFactory.CreatePreview(drawing, size));
+			return;
+		}
 		var preview = PrintControlFactory.Create(drawing, size, SelectPrintOutput);
 		preview.Icon = ApplicationExtensions.BaseOwner?.Icon;
 		DialogHelper.ApplyDialogResources(preview);
-		if (PresentPreview != null)
-			PresentPreview(preview);
-		else
-			DialogHelper.ShowAvaloniaDialog(null, preview);
+		DialogHelper.ShowAvaloniaDialog(null, preview);
 	}
 
 	private string SelectPrintOutput(Window owner, string extension)

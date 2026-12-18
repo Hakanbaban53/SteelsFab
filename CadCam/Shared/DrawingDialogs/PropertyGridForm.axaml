@@ -35,6 +35,9 @@
     <Style Selector="TextBox.property-input, TextBox.property-value">
       <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
+    <Style Selector="TextBox.text-content">
+      <Setter Property="MinHeight" Value="34" />
+    </Style>
     <Style Selector="TextBox.property-value, ComboBox.property-choice">
       <Setter Property="MinWidth" Value="100" />
     </Style>
@@ -62,12 +65,23 @@
     <Style Selector=":is(UserControl).touch Grid.property-grid">
       <Setter Property="ColumnSpacing" Value="4" />
     </Style>
+    <Style Selector=":is(UserControl).side-actions Border#actionFooter">
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="Padding" Value="6,0" />
+      <Setter Property="BorderThickness" Value="1,0,0,0" />
+    </Style>
+    <Style Selector=":is(UserControl).side-actions Button.property-action, :is(UserControl).side-actions TextBox.text-content">
+      <Setter Property="MinHeight" Value="34" />
+    </Style>
+    <Style Selector=":is(UserControl).side-actions TextBox.text-content">
+      <Setter Property="Margin" Value="0" />
+    </Style>
   </UserControl.Styles>
   <DockPanel>
-    <Border DockPanel.Dock="Bottom" Margin="0,4,0,0" Padding="14,9,14,11"
+    <Border Name="actionFooter" DockPanel.Dock="Bottom" Margin="0,4,0,0" Padding="14,9,14,11"
             Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}"
             BorderThickness="0,1,0,0">
-      <WrapPanel HorizontalAlignment="Right">
+      <WrapPanel Name="actions" HorizontalAlignment="Right">
         <Button Name="btnOk" Classes="application-dialog property-action" MinWidth="76" Content="{DynamicResource Ok}"
                 IsDefault="True" Click="btnApply_Click" />
         <Button Name="btnApply" Classes="application-dialog property-action" MinWidth="76" Content="{DynamicResource Apply}"

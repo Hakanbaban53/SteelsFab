@@ -1,8 +1,8 @@
 using System;
 using System.Globalization;
 using Avalonia.Controls;
-using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Command;
 
@@ -14,7 +14,11 @@ public partial class EditPartQuantityForm : UserControl
 	internal IPartInfo PartInfo { get; }
 	internal event Action Finished;
 
-	public EditPartQuantityForm() => InitializeComponent();
+	public EditPartQuantityForm()
+	{
+		InitializeComponent();
+		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+	}
 
 	public EditPartQuantityForm(IPartInfo partInfo) : this()
 	{
@@ -28,6 +32,7 @@ public partial class EditPartQuantityForm : UserControl
 	}
 
 	internal void UseTouchLayout() => Classes.Add("touch");
+	internal void SetSideActions(bool useSideActions) => Classes.Set("side-actions", useSideActions);
 	internal void FocusQuantity() => txtQuantity.Focus();
 
 	private void btnOk_Click(object sender, RoutedEventArgs e)
@@ -57,15 +62,6 @@ public partial class EditPartQuantityForm : UserControl
 	{
 		if (string.IsNullOrEmpty(txtQuantity.Text))
 			txtQuantity.Text = "0";
-	}
-
-	private void Quantity_TextInput(object sender, TextInputEventArgs e)
-	{
-		var text = txtQuantity.Text ?? string.Empty;
-		int start = Math.Min(txtQuantity.SelectionStart, txtQuantity.SelectionEnd);
-		int length = Math.Abs(txtQuantity.SelectionStart - txtQuantity.SelectionEnd);
-		var candidate = text.Remove(start, length).Insert(start, e.Text ?? string.Empty);
-		e.Handled = candidate != CultureInfo.CurrentCulture.NumberFormat.NegativeSign && !int.TryParse(candidate, out _);
 	}
 
 	private void Quantity_TextChanged(object sender, TextChangedEventArgs e)

@@ -1,4 +1,4 @@
-<base:PropertyDialogPanel xmlns="https://github.com/avaloniaui" xmlns:base="using:SteelsCAM.CadCam.DrawingDialogs.Base" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="SteelsCAM.CadCam.DrawingDialogs.UcRotateByAngleInputDialog" Loaded="UcTextToolsInputDialog_Loaded" MinWidth="350" Width="350" x:CompileBindings="False">
+<base:PropertyDialogPanel xmlns="https://github.com/avaloniaui" xmlns:base="using:SteelsCAM.CadCam.DrawingDialogs.Base" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="SteelsCAM.CadCam.DrawingDialogs.UcRotateByAngleInputDialog" Loaded="UcTextToolsInputDialog_Loaded" MinWidth="350" MaxWidth="350" x:CompileBindings="False">
   <Grid>
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />
@@ -18,7 +18,7 @@
         <ColumnDefinition Width="*" />
       </Grid.ColumnDefinitions>
       <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource Degree}" Tag="txtAngle" Classes="property-label" x:Name="tbAngle" PointerPressed="FrameworkElement_MouseDown" />
-      <base:PropertyInputBox x:Name="txtAngle" GotFocus="FrameworkElement_GotFocus" LostFocus="FrameworkElement_LostFocus" Grid.Row="0" Grid.Column="1" TextAlignment="Left" Classes="application-dialog property-value" Rule="NonZero" Text="{Binding Degree, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+      <base:PropertyInputBox x:Name="txtAngle" GotFocus="FrameworkElement_GotFocus" LostFocus="FrameworkElement_LostFocus" Grid.Row="0" Grid.Column="1" TextAlignment="Left" FlowDirection="LeftToRight" Classes="application-dialog property-value" Rule="NonZero" Text="{Binding Degree, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
     </Grid>
   </Grid>
 </base:PropertyDialogPanel>

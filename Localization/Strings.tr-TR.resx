@@ -7693,6 +7693,9 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Workspace.CopyOriginalToCad" xml:space="preserve">
     <value>Özgün parçayı CAD'e kopyala</value>
   </data>
+  <data name="Workspace.DrawingSaveFailed" xml:space="preserve">
+    <value>Çizim kaydedilemedi.</value>
+  </data>
   <data name="Workspace.InvalidTransfer" xml:space="preserve">
     <value>Açık veya desteklenmeyen konturları ve ofset hatalarını kontrol edin. Geometriyi CAD'de düzeltip yeniden deneyin.</value>
   </data>

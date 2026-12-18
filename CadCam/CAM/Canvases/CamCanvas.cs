@@ -48,6 +48,17 @@ public class CamCanvas : CommonCanvas
 	internal Func<PartScopeSelection, Task> PresentPartScope { get; set; }
 	internal Func<DeleteBevelInput, Task> PresentDeleteBevelInput { get; set; }
 	internal Func<BevelInputWithPreview, Task> PresentBevelInput { get; set; }
+	internal Func<LoopSettingForm, Task> PresentLoopSettings { get; set; }
+
+	internal async Task<bool> EditLoopSettings(LoopSetting settings)
+	{
+		var form = new LoopSettingForm(settings);
+		if (PresentLoopSettings != null)
+			await PresentLoopSettings(form);
+		else
+			DialogHelper.ShowAvaloniaDialog(GetOwnerWindow(), new FrmLoopSettingDialog(form));
+		return form.Accepted;
+	}
 
 	internal async Task<CommonEnums.ApplyOperationMode> SelectPartScope(CommonEnums.ApplyOperationMode initialMode,
 		BevelScopePreview.Operation? bevelPreview = null, Window owner = null)

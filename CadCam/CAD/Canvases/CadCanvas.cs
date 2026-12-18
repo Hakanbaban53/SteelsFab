@@ -83,6 +83,8 @@ public class CadCanvas : CommonCanvas
 	}
 
 	internal Func<DrawingProperties, Task> PresentProperties { get; set; }
+	internal Func<RadiusSlotInput, Task> PresentRadiusSlotInput { get; set; }
+	internal Func<CopyArrayInput, Task> PresentCopyArrayInput { get; set; }
 
 	internal override async void OnMouseLeftButtonDownDoubleClick(PointF position)
 	{

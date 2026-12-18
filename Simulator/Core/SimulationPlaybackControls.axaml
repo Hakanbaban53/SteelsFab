@@ -43,16 +43,28 @@
       <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
     </Style>
     <Style Selector=":is(UserControl).compact Button#btnPlayPause, :is(UserControl).compact Button.simulation-action,
-                     UserControl.compact CheckBox#btnMute, :is(UserControl).compact ComboBox#PlaybackRate">
+                     :is(UserControl).compact CheckBox#btnMute, :is(UserControl).compact ComboBox#PlaybackRate">
       <Setter Property="MinHeight" Value="44" />
     </Style>
     <Style Selector=":is(UserControl).compact TextBlock#PlaybackPosition">
       <Setter Property="FontSize" Value="12" />
     </Style>
+    <Style Selector="Border#PlaybackFrame">
+      <Setter Property="Padding" Value="13,5,13,9" />
+    </Style>
+    <Style Selector=":is(UserControl).short Border#PlaybackFrame">
+      <Setter Property="Padding" Value="10,2,10,3" />
+    </Style>
+    <Style Selector="DockPanel#Timeline">
+      <Setter Property="Margin" Value="0,0,0,5" />
+    </Style>
+    <Style Selector=":is(UserControl).short DockPanel#Timeline">
+      <Setter Property="Margin" Value="0" />
+    </Style>
   </UserControl.Styles>
-  <Border Padding="13,5,13,9" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0">
+  <Border Name="PlaybackFrame" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0">
     <StackPanel>
-      <DockPanel Margin="0,0,0,5">
+      <DockPanel Name="Timeline" FlowDirection="LeftToRight">
         <TextBlock Name="PlaybackPosition" DockPanel.Dock="Right" Classes="simulation-caption" FontFamily="Consolas,monospace"
                    MinWidth="86" Margin="8,0,0,0" TextAlignment="Right" FlowDirection="LeftToRight" />
         <Slider Name="PlaybackProgress" Classes="simulation-slider" Minimum="0" Maximum="1" MinHeight="24" SmallChange="0.25" LargeChange="5" IsEnabled="False"
@@ -65,18 +77,20 @@
             <Button Name="btnPlayPause" Margin="0,2,6,3" Content="{DynamicResource Play}" AutomationProperties.AutomationId="btnPlayPause" />
             <Button Name="btnStop" Classes="application-dialog simulation-action" Margin="0,2,6,3" Content="{DynamicResource Stop}" AutomationProperties.AutomationId="btnStop" />
           </StackPanel>
-          <StackPanel Orientation="Horizontal" Margin="3,2,6,3">
-            <TextBlock Classes="simulation-caption" Text="{DynamicResource SimRate}" Margin="0,0,5,0" />
-            <ComboBox Name="PlaybackRate" Width="67" SelectedIndex="1" AutomationProperties.AutomationId="PlaybackRate"
-                      AutomationProperties.Name="{DynamicResource SimRate}">
-              <ComboBoxItem Content="&#x200E;0.5×" />
-              <ComboBoxItem Content="&#x200E;1×" />
-              <ComboBoxItem Content="&#x200E;2×" />
-              <ComboBoxItem Content="&#x200E;4×" />
-            </ComboBox>
+          <StackPanel Orientation="Horizontal">
+            <StackPanel Orientation="Horizontal" Margin="3,2,6,3">
+              <TextBlock Classes="simulation-caption" Text="{DynamicResource SimRate}" Margin="0,0,5,0" />
+              <ComboBox Name="PlaybackRate" Width="67" SelectedIndex="1" AutomationProperties.AutomationId="PlaybackRate"
+                        AutomationProperties.Name="{DynamicResource SimRate}">
+                <ComboBoxItem Content="&#x200E;0.5×" />
+                <ComboBoxItem Content="&#x200E;1×" />
+                <ComboBoxItem Content="&#x200E;2×" />
+                <ComboBoxItem Content="&#x200E;4×" />
+              </ComboBox>
+            </StackPanel>
+            <CheckBox Name="btnMute" Content="{DynamicResource Mute}" Padding="5,0,6,0" Margin="0,2,6,3"
+                      VerticalContentAlignment="Center" AutomationProperties.AutomationId="btnMute" />
           </StackPanel>
-          <CheckBox Name="btnMute" Content="{DynamicResource Mute}" Padding="5,0,6,0" Margin="0,2,6,3"
-                    VerticalContentAlignment="Center" AutomationProperties.AutomationId="btnMute" />
           <Button Name="PanelToggle" Classes="application-dialog simulation-action" Margin="0,2,6,3" Content="{DynamicResource SimInspector}"
                   AutomationProperties.AutomationId="PanelToggle" />
           <CheckBox Name="chkAutoViewMode" IsVisible="False" />

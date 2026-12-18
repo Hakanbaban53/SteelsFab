@@ -11,8 +11,7 @@ namespace SteelsCAM.Simulator;
 public partial class SimulationWorkspace : UserControl
 {
 	private bool compactWorkspace;
-	private bool compactInspectorOpen;
-	private bool wideInspectorOpen = true;
+	private bool? inspectorOpen;
 
 	public SimulationWorkspace()
 	{
@@ -60,8 +59,9 @@ public partial class SimulationWorkspace : UserControl
 		double height = Bounds.Height;
 		bool wasCompact = compactWorkspace;
 		compactWorkspace = width < 660;
-		bool isOpen = PlaybackControls.IsVisible && (compactWorkspace ? compactInspectorOpen : wideInspectorOpen);
+		bool isOpen = PlaybackControls.IsVisible && (inspectorOpen ?? !compactWorkspace);
 		bool belowViewport = compactWorkspace && !(height < 480 && width >= 600);
+		bool shortWorkspace = height < 420;
 		Inspector.IsVisible = isOpen;
 		mainGrid.ColumnDefinitions[1].Width = new GridLength(!belowViewport && isOpen ? (compactWorkspace ? 236 : width < 920 ? 260 : 310) : 0);
 		mainGrid.RowDefinitions[3].Height = new GridLength(belowViewport && isOpen ? Math.Min(235, Math.Max(128, height * 0.34)) : 0);
@@ -70,9 +70,10 @@ public partial class SimulationWorkspace : UserControl
 		Grid.SetColumnSpan(Inspector, belowViewport ? 2 : 1);
 		Inspector.InspectorFrame.BorderThickness = belowViewport ? new Thickness(0, 1, 0, 0) : new Thickness(1, 0, 0, 0);
 		PlaybackControls.Classes.Set("compact", compactWorkspace);
+		PlaybackControls.Classes.Set("short", shortWorkspace);
 		PlaybackControls.PlaybackStatus.IsVisible = !compactWorkspace;
 		Viewport.PlannedTraceLegend.Margin = new Thickness(0, 0, compactWorkspace ? 12 : ViewportGizmos.CubeSize, 13);
-		Header.SetCompact(width < 700);
+		Header.SetLayout(width < 700, shortWorkspace);
 		PlaybackControls.PanelToggle.Content = this.FindResource(isOpen ? "SimHideInspector" : "SimInspector");
 		if (wasCompact != compactWorkspace)
 			LayoutModeChanged?.Invoke(compactWorkspace);
@@ -80,10 +81,7 @@ public partial class SimulationWorkspace : UserControl
 
 	private void ToggleInspector()
 	{
-		if (compactWorkspace)
-			compactInspectorOpen = !compactInspectorOpen;
-		else
-			wideInspectorOpen = !wideInspectorOpen;
+		inspectorOpen = !Inspector.IsVisible;
 		UpdateLayoutForSize();
 	}
 }

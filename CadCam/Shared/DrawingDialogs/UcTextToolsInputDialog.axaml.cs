@@ -30,6 +30,18 @@ public partial class UcTextToolsInputDialog : PropertyDialogPanel
 
 	private void UcTextToolsInputDialog_Loaded(object sender, RoutedEventArgs e) => FocusControl(txtText);
 
+	internal void SetShortLayout(bool shortLayout)
+	{
+		Classes.Set("short", shortLayout);
+		DockPanel.SetDock(textLabel, shortLayout ? Dock.Right : Dock.Top);
+	}
+
+	private void UpdateTouchColumns(object sender, SizeChangedEventArgs e)
+	{
+		if (Classes.Contains("touch"))
+			textDimensions.Columns = e.NewSize.Width < 380 ? 2 : 3;
+	}
+
 	private void FontFamily_SelectionChanged(object sender, SelectionChangedEventArgs e)
 	{
 		if (cbFontFamily.SelectedItem is string name && name != input.FontFamily)

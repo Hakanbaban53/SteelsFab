@@ -1,0 +1,114 @@
+<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.CopyArrayInput"
+    xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:icons="using:SteelsCAM.Appearance" SizeChanged="ArrayDialog_SizeChanged">
+  <UserControl.Styles>
+    <Style Selector="TextBox.array-value">
+      <Setter Property="MinHeight" Value="32" />
+      <Setter Property="FlowDirection" Value="LeftToRight" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="TextAlignment" Value="Right" />
+    </Style>
+    <Style Selector="Label.array-label">
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Padding" Value="5" />
+    </Style>
+    <Style Selector="Grid.array-panel > :is(Control)">
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+    <Style Selector="Grid.array-panel > Grid.array-fields">
+      <Setter Property="Grid.Row" Value="1" />
+    </Style>
+    <Style Selector="Grid.array-panel.short > icons|AvaloniaCommandIcon">
+      <Setter Property="Grid.ColumnSpan" Value="1" />
+      <Setter Property="Margin" Value="10,0,20,0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Grid.array-panel.short > Grid.array-fields">
+      <Setter Property="Grid.ColumnSpan" Value="1" />
+      <Setter Property="Grid.Column" Value="1" />
+      <Setter Property="Grid.Row" Value="0" />
+    </Style>
+    <Style Selector=":is(UserControl).touch TextBox.array-value">
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="TextInputOptions.ContentType" Value="Number" />
+    </Style>
+    <Style Selector="Button.array-action">
+      <Setter Property="MinHeight" Value="34" />
+    </Style>
+    <Style Selector=":is(UserControl).touch Button.array-action">
+      <Setter Property="MinHeight" Value="44" />
+    </Style>
+  </UserControl.Styles>
+  <Grid Margin="12" RowDefinitions="Auto,*,Auto,Auto" KeyboardNavigation.TabNavigation="Cycle">
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,0,0,6">
+      <RadioButton x:Name="radioAsRectangularArray" HorizontalAlignment="Center" VerticalAlignment="Center"
+                     GroupName="ArrayStyle" IsChecked="True" Click="radioAsPolarArray_Click">
+        <TextBlock Text="{DynamicResource RectangularArray}" TextWrapping="Wrap" />
+      </RadioButton>
+      <RadioButton Grid.Column="1" x:Name="radioAsPolarArray" HorizontalAlignment="Center" VerticalAlignment="Center"
+                     GroupName="ArrayStyle" Click="radioAsPolarArray_Click">
+        <TextBlock Text="{DynamicResource PolarArray}" TextWrapping="Wrap" />
+      </RadioButton>
+    </Grid>
+    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+        <Grid Name="rectangularPanel" Classes="array-panel" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" RowSpacing="8">
+          <icons:AvaloniaCommandIcon Name="rectangularDiagram" IconName="preview-rectangular-array" Foreground="{DynamicResource ThemeText}"
+                                    Width="80" Height="80" FlowDirection="LeftToRight" HorizontalAlignment="Center" />
+          <Grid Classes="array-fields" RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="*,96" RowSpacing="4">
+            <Label Classes="array-label" Target="{Binding #txtRowQuantity}">
+              <TextBlock Text="{DynamicResource RowQty}" TextWrapping="Wrap" />
+            </Label>
+            <TextBox x:Name="txtRowQuantity" Grid.Column="1" Classes="application-dialog array-value" />
+            <Label Grid.Row="1" Classes="array-label" Target="{Binding #txtColumnQuantity}">
+              <TextBlock Text="{DynamicResource ColumnQty}" TextWrapping="Wrap" />
+            </Label>
+            <TextBox x:Name="txtColumnQuantity" Grid.Row="1" Grid.Column="1" Classes="application-dialog array-value" />
+            <Label Grid.Row="2" Classes="array-label" Target="{Binding #txtHorizontalDistance}">
+              <TextBlock Text="{DynamicResource HorizontalDistance}" TextWrapping="Wrap" />
+            </Label>
+            <TextBox x:Name="txtHorizontalDistance" Grid.Row="2" Grid.Column="1" Classes="application-dialog array-value" />
+            <Label Grid.Row="3" Classes="array-label" Target="{Binding #txtVerticalDistance}">
+              <TextBlock Text="{DynamicResource VerticalDistance}" TextWrapping="Wrap" />
+            </Label>
+            <TextBox x:Name="txtVerticalDistance" Grid.Row="3" Grid.Column="1" Classes="application-dialog array-value" />
+          </Grid>
+        </Grid>
+        <Grid Name="polarPanel" Classes="array-panel" Grid.Column="1" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" RowSpacing="8">
+          <icons:AvaloniaCommandIcon Name="polarDiagram" IconName="preview-polar-array" Foreground="{DynamicResource ThemeText}"
+                                    Width="80" Height="80" FlowDirection="LeftToRight" HorizontalAlignment="Center" />
+          <Grid Classes="array-fields" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="*,96" RowSpacing="4">
+            <Label Classes="array-label" Target="{Binding #txtPartQuantity}">
+              <TextBlock Text="{DynamicResource PartQty}" TextWrapping="Wrap" />
+            </Label>
+            <TextBox x:Name="txtPartQuantity" Grid.Column="1" Classes="application-dialog array-value" />
+            <Label Grid.Row="1" Classes="array-label" Target="{Binding #txtCenterPointX}">
+              <TextBlock Text="{DynamicResource CenterPointX}" TextWrapping="Wrap" />
+            </Label>
+            <TextBox x:Name="txtCenterPointX" Grid.Row="1" Grid.Column="1" Classes="application-dialog array-value" />
+            <Label Grid.Row="2" Classes="array-label" Target="{Binding #txtCenterPointY}">
+              <TextBlock Text="{DynamicResource CenterPointY}" TextWrapping="Wrap" />
+            </Label>
+            <TextBox x:Name="txtCenterPointY" Grid.Row="2" Grid.Column="1" Classes="application-dialog array-value" />
+            <Button x:Name="btnPickCenterPoint" Grid.Row="3" Grid.ColumnSpan="2" Classes="application-dialog array-action" HorizontalAlignment="Right"
+                    Click="btnPickCenterPoint_Click">
+              <TextBlock Text="{DynamicResource PickCenterPoint}" TextWrapping="Wrap" />
+            </Button>
+            <CheckBox x:Name="chkOrientElementsAboutAxis" Grid.Row="4" Grid.ColumnSpan="2" HorizontalAlignment="Left"
+                      Margin="5,0,0,0">
+              <TextBlock Text="{DynamicResource OrientElementsAbountAxis}" TextWrapping="Wrap" />
+            </CheckBox>
+          </Grid>
+        </Grid>
+      </Grid>
+    </ScrollViewer>
+    <TextBlock Grid.Row="2" Name="validationMessage" IsVisible="False" TextWrapping="Wrap"
+               Foreground="{DynamicResource ThemeDanger}" Margin="4,0" />
+    <WrapPanel Grid.Row="3" HorizontalAlignment="Right" Margin="0,6,0,0">
+      <Button x:Name="btnYes" Classes="application-dialog array-action" MinWidth="78" Content="{DynamicResource Ok}"
+              IsDefault="True" Margin="4" Click="btnYes_Click" />
+      <Button x:Name="btnNo" Classes="application-dialog array-action" MinWidth="78" Content="{DynamicResource Cancel}"
+              IsCancel="True" Margin="4" Click="btnNo_Click" />
+    </WrapPanel>
+  </Grid>
+</UserControl>

@@ -279,17 +279,18 @@ public class OpenFileCommand : BaseCommand
 		}
 		if (CurrentCanvas is CadCanvas)
 		{
-			SupportedFileTypes = (eFileType)3;
+			SupportedFileTypes = eFileType.DXF | eFileType.ESSI;
 			CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFStart;
-			method_1();
-			if (ImportFiles.Count == 0)
+			try
 			{
-				CurrentCanvas.SetCommand(new NoneCommand());
-				return;
+				if (PrepareCadImport(FileManager.SelectFile(fileExtension_0 ?? CadFileTypes())))
+					return;
 			}
-			CaptureSnapPoint = true;
-			CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFMove;
-			CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
+			catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
+			{
+				DialogHelper.ShowMessage(GetParentWindow(), error.Message, LocalizedText.Get("Simulation.CannotOpenJob"));
+			}
+			CurrentCanvas.SetCommand(new NoneCommand());
 		}
 		if (CurrentCanvas is CamCanvas)
 		{
@@ -320,51 +321,36 @@ public class OpenFileCommand : BaseCommand
 		}
 	}
 
-	private static CommonEnums.FileExtension[] method_0() =>
+	internal static CommonEnums.FileExtension[] CadFileTypes() =>
 		[CommonEnums.FileExtension.DXF, CommonEnums.FileExtension.IMAGE, .. GCodeProgram.FileTypes];
 
-	private void method_1()
+	internal bool PrepareCadImport(string file)
 	{
-		ImportFiles = new List<string>();
+		ImportFiles = [];
 		list_0 = null;
-		string file = FileManager.SelectFile(fileExtension_0 ?? method_0());
 		if (file == null)
-		{
-			return;
-		}
+			return false;
 
-		ImportFiles.Add(file);
 		if (Class1276.smethod_1(file))
 		{
-			method_2();
+			var size = Class1276.GetCadImageSize(file);
+			BoundingRectangle = new RectangleF(0.0, 0.0, size.Width, size.Height);
 		}
 		else
 		{
-			try
-			{
-				using var cursor = new OverrideCursor(CurrentCanvas);
-				list_0 = StaticCanvas.OpenFile(file);
-			}
-			catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
-			{
-				ImportFiles.Clear();
-				DialogHelper.ShowMessage(GetParentWindow(), error.Message, LocalizedText.Get("Simulation.CannotOpenJob"));
-				return;
-			}
+			using var cursor = new OverrideCursor(CurrentCanvas);
+			list_0 = StaticCanvas.OpenFile(file);
 			if (list_0.IsNullOrEmpty())
-			{
-				ImportFiles.Clear();
-				return;
-			}
+				return false;
 			BoundingRectangle = RectangleHelper.GetBoundingRectangle(list_0);
 		}
 
-	}
-
-	private void method_2()
-	{
-		var size = Class1276.GetCadImageSize(ImportFiles.First());
-		BoundingRectangle = new RectangleF(0.0, 0.0, size.Width, size.Height);
+		ImportFiles.Add(file);
+		SupportedFileTypes = eFileType.DXF | eFileType.ESSI;
+		CaptureSnapPoint = true;
+		CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFMove;
+		CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
+		return true;
 	}
 
 	private void method_5()
@@ -380,7 +366,8 @@ public class OpenFileCommand : BaseCommand
 		}
 		if (Class1276.smethod_1(text))
 		{
-			(CurrentCanvas as CadCanvas).AddCadImage(text, CurrentCanvas.SelectionRectangle.Selection(CurrentCanvas));
+			(CurrentCanvas as CadCanvas).AddCadImage(text,
+				new RectangleF(MousePoint.X, MousePoint.Y, BoundingRectangle.Width, BoundingRectangle.Height));
 		}
 		else
 		{
@@ -499,13 +486,13 @@ public class OpenFileCommand : BaseCommand
 		CurrentCanvas.DoInvalidate();
 	}
 
-	internal void OpenCamEssi(string path)
+	internal bool OpenCamEssi(string path)
 	{
 		ImportFiles = [path];
-		method_9();
+		return method_9();
 	}
 
-	private void method_9()
+	private bool method_9()
 	{
 		string text = ImportFiles.First();
 		CamCanvas wpfcamCanvas_ = CurrentCanvas as CamCanvas;
@@ -519,6 +506,7 @@ public class OpenFileCommand : BaseCommand
 		if (!new ESSIImportExport().Open(text, ref wpfcamCanvas_, ref isAllowAddPartsToPanel))
 		{
 			wpfcamCanvas_.DoInvalidate();
+			return false;
 		}
 		else if (eventHandler_0 != null)
 		{
@@ -529,6 +517,7 @@ public class OpenFileCommand : BaseCommand
 				IsNewSheet = isNewSheet
 			});
 		}
+		return true;
 	}
 
 	private void method_10(List<SheetStockDetails> list_2)

@@ -1,11 +1,10 @@
 using System;
 using System.IO;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
-using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Platform.Storage;
 using ExceptionHelper = CommonHelpers.ExceptionHelper;
+using SteelsCAM.CadCam;
 using SteelsCAM.Localization;
 
 namespace SteelsCAM.Simulator;
@@ -16,7 +15,7 @@ public sealed partial class App
 	{
 		string openLabel = LocalizedText.Get("Wpf.openfiledialogwithpreview.Open");
 		var host = new ContentControl();
-		host[!TemplatedControl.BackgroundProperty] = new DynamicResourceExtension("ThemeWindow");
+		ActivityInsets.ApplyTo(host);
 		TopLevel topLevel = null;
 		host.Loaded += (_, _) =>
 		{

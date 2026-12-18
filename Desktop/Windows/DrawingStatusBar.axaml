@@ -77,7 +77,8 @@
   </UserControl.Styles>
   <Border Padding="10,3,6,3">
     <Grid Name="gridStatusBar" MinHeight="34" RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*,Auto">
-      <StackPanel Name="coordinates" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
+      <StackPanel Name="coordinates" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0"
+                  FlowDirection="LeftToRight">
         <TextBlock Text="X" Foreground="{DynamicResource ThemeMuted}" VerticalAlignment="Center" />
         <TextBlock Name="lblCanvasCordX" Text="0" Margin="3,0,7,0" Classes="coordinate" />
         <TextBlock Text="Y" Foreground="{DynamicResource ThemeMuted}" VerticalAlignment="Center" />
@@ -90,7 +91,7 @@
                Foreground="{DynamicResource ThemeAccent}" FontSize="12" Background="Transparent" BorderThickness="0"
                ScrollViewer.VerticalScrollBarVisibility="Auto" />
       <Grid Name="canvasZoomToolbar" HorizontalAlignment="Right" VerticalAlignment="Center" ColumnDefinitions="Auto,Auto,Auto,Auto,Auto">
-        <TextBlock Name="CanvasZoomReadout" AutomationProperties.AutomationId="CanvasZoomReadout" Margin="0,0,8,0" MinWidth="42" TextAlignment="Right"
+        <TextBlock Name="CanvasZoomReadout" AutomationProperties.AutomationId="CanvasZoomReadout" Margin="0,0,8,0" MinWidth="42" TextAlignment="Right" FlowDirection="LeftToRight"
                    VerticalAlignment="Center" Foreground="{DynamicResource ThemeMuted}" FontSize="11" Text="100%" />
         <Button Name="stbtnZoomWindow" Grid.Column="1" Classes="zoom-button"
                 AutomationProperties.AutomationId="stbtnZoomWindow" AutomationProperties.Name="{DynamicResource ZoomWindow}" ToolTip.Tip="{DynamicResource ZoomWindow}"

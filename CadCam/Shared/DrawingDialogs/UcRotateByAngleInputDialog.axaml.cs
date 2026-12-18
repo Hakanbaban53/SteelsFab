@@ -37,7 +37,7 @@ public partial class UcRotateByAngleInputDialog : PropertyDialogPanel
 	private void UcTextToolsInputDialog_Loaded(object sender, RoutedEventArgs e)
 	{
 		DataContext = _Rotation;
-		txtAngle.Focus();
+		FocusControl(txtAngle);
 	}
 
 	public override void SetPropertyNameAndDescription(string controlName)

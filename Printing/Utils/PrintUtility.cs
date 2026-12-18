@@ -28,8 +28,12 @@ internal sealed partial class PrintUtility
 	private WindowsPrinterSettings.Selection windowsSelection;
 	internal string OutputExtension => OperatingSystem.IsWindows() ? windowsSelection?.OutputExtension : null;
 
-	internal Task<IReadOnlyList<PrintDestination>> GetPrintersAsync() =>
-		Task.Run(() => OperatingSystem.IsWindows() ? WindowsPrinterSettings.GetPrinters() : GetCupsPrinters());
+	internal Task<IReadOnlyList<PrintDestination>> GetPrintersAsync()
+	{
+		if (OperatingSystem.IsAndroid())
+			return Task.FromResult<IReadOnlyList<PrintDestination>>(Array.Empty<PrintDestination>());
+		return Task.Run(() => OperatingSystem.IsWindows() ? WindowsPrinterSettings.GetPrinters() : GetCupsPrinters());
+	}
 
 	internal Task<PrintSettings> GetSettingsAsync(PrintDestination printer, PrintPaper paper = null,
 		PageOrientation? orientation = null, bool save = false) => Task.Run(() =>

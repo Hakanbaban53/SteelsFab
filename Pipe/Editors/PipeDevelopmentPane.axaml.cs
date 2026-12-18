@@ -55,6 +55,7 @@ internal sealed partial class PipeDevelopmentPane : UserControl
         sendToCam.Content = LocalizedText.Get("Workspace.SendToCam");
         copyToCad.Click += async (_, _) => await Transfer(false);
         sendToCam.Click += async (_, _) => await Transfer(true);
+        SizeChanged += (_, e) => Classes.Set("short", PipeEditorLayout.ShouldUsePreviewSideTools(e.NewSize));
         Loaded += (_, _) => UpdateActions();
         ActualThemeVariantChanged += (_, _) => ApplyPalette();
         ApplyPalette();

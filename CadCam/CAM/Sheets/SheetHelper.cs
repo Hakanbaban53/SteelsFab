@@ -4,6 +4,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Threading;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;
@@ -191,6 +192,24 @@ public class SheetHelper
 		if (!File.Exists(string_0))
 		{
 			return false;
+		}
+		if (CamSheetDocument.IsSheetPath(string_0))
+		{
+			try
+			{
+				using var input = File.OpenRead(string_0);
+				sheetInfo_0 = NativeDrawingFile.ReadSheet(input, CancellationToken.None);
+				return true;
+			}
+			catch (InvalidDataException)
+			{
+				// Older sheets can use the application's original serialized representation.
+			}
+			catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+			{
+				ExceptionHelper.LogError(error);
+				return false;
+			}
 		}
 		SheetInfo sheetInfo = SerializationHelper.ProtoDeserialize<SheetInfo>(string_0);
 		if (sheetInfo != null)

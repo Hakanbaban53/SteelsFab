@@ -1,0 +1,71 @@
+<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.LoopSettingForm" x:ClassModifier="internal"
+    xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:icons="using:SteelsCAM.Appearance">
+  <UserControl.Styles>
+    <Style Selector="TextBox.application-dialog, Button.application-dialog">
+      <Setter Property="MinHeight" Value="34" />
+    </Style>
+    <Style Selector="icons|AvaloniaCommandIcon.loop-preview">
+      <Setter Property="Height" Value="95" />
+    </Style>
+    <Style Selector="UserControl.touch TextBox.application-dialog, UserControl.touch Button.application-dialog">
+      <Setter Property="MinHeight" Value="44" />
+    </Style>
+    <Style Selector="UserControl.short icons|AvaloniaCommandIcon.loop-preview">
+      <Setter Property="Height" Value="56" />
+    </Style>
+    <Style Selector="Grid.loop-settings">
+      <Setter Property="Margin" Value="12" />
+    </Style>
+    <Style Selector="WrapPanel.loop-actions">
+      <Setter Property="Margin" Value="0,8,0,0" />
+    </Style>
+    <Style Selector="UserControl.short Grid.loop-settings">
+      <Setter Property="Margin" Value="8,0,8,4" />
+    </Style>
+    <Style Selector="UserControl.short WrapPanel.loop-actions">
+      <Setter Property="Margin" Value="0,2,0,0" />
+    </Style>
+  </UserControl.Styles>
+  <Grid Classes="loop-settings" RowDefinitions="*,Auto" KeyboardNavigation.TabNavigation="Cycle">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="8">
+        <TextBlock Text="{DynamicResource SelectLoopCuttingStrategy}" TextWrapping="Wrap" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+          <RadioButton x:Name="rbtnStrategy1" IsChecked="True" GroupName="CommonCut" Classes="radio-card"
+                       HorizontalAlignment="Stretch" VerticalAlignment="Stretch" AutomationProperties.Name="{DynamicResource RoundCorner}">
+            <StackPanel HorizontalAlignment="Stretch" Spacing="3">
+              <icons:AvaloniaCommandIcon IconName="preview-round-corner" MaxWidth="112" Classes="loop-preview"
+                                         HorizontalAlignment="Stretch" FlowDirection="LeftToRight" Foreground="{DynamicResource ThemeText}" />
+              <TextBlock Text="{DynamicResource RoundCorner}" TextWrapping="Wrap" TextAlignment="Center" />
+            </StackPanel>
+          </RadioButton>
+          <RadioButton x:Name="rbtnStrategy2" Grid.Column="1" GroupName="CommonCut" Classes="radio-card"
+                       HorizontalAlignment="Stretch" VerticalAlignment="Stretch" AutomationProperties.Name="{DynamicResource TriangluarCorner}">
+            <StackPanel HorizontalAlignment="Stretch" Spacing="3">
+              <icons:AvaloniaCommandIcon IconName="preview-triangle-corner" MaxWidth="112" Classes="loop-preview"
+                                         HorizontalAlignment="Stretch" FlowDirection="LeftToRight" Foreground="{DynamicResource ThemeText}" />
+              <TextBlock Text="{DynamicResource TriangluarCorner}" TextWrapping="Wrap" TextAlignment="Center" />
+            </StackPanel>
+          </RadioButton>
+        </Grid>
+        <Grid ColumnDefinitions="*,96" ColumnSpacing="8">
+          <Label Target="{Binding #txtRadius}" IsVisible="{Binding #rbtnStrategy1.IsChecked}">
+            <TextBlock Text="{DynamicResource Radius}" TextWrapping="Wrap" />
+          </Label>
+          <Label Target="{Binding #txtRadius}" IsVisible="{Binding #rbtnStrategy2.IsChecked}">
+            <TextBlock Text="{DynamicResource Length}" TextWrapping="Wrap" />
+          </Label>
+          <TextBox x:Name="txtRadius" Grid.Column="1" Classes="application-dialog" TextInputOptions.ContentType="Number" FlowDirection="LeftToRight"
+                   LostFocus="txtRadius_LostKeyboardFocus" TextChanged="Radius_TextChanged" />
+        </Grid>
+      </StackPanel>
+    </ScrollViewer>
+    <WrapPanel Grid.Row="1" Classes="loop-actions" HorizontalAlignment="Right">
+      <Button x:Name="btnOk" Classes="application-dialog" Content="{DynamicResource Ok}" Margin="4" MinWidth="84"
+              IsDefault="True" Click="btnOk_Click" />
+      <Button x:Name="btnCancel" Classes="application-dialog" Content="{DynamicResource Cancel}" Margin="4" MinWidth="84"
+              IsCancel="True" Click="btnCancel_Click" />
+    </WrapPanel>
+  </Grid>
+</UserControl>

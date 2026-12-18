@@ -1,0 +1,24 @@
+<Styles xmlns="https://github.com/avaloniaui">
+  <Style Selector="ScrollViewer#Tools">
+    <Setter Property="Grid.Row" Value="1" />
+    <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
+  </Style>
+  <Style Selector=":is(UserControl).short ScrollViewer#Tools">
+    <Setter Property="Grid.Row" Value="2" />
+    <Setter Property="Grid.Column" Value="1" />
+    <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+    <Setter Property="Margin" Value="8,0,0,0" />
+  </Style>
+  <Style Selector=":is(UserControl).short WrapPanel#Commands">
+    <Setter Property="Orientation" Value="Vertical" />
+  </Style>
+  <Style Selector="Border.preview-frame">
+    <Setter Property="Margin" Value="0,5,0,0" />
+  </Style>
+  <Style Selector=":is(UserControl).short Border.preview-frame">
+    <Setter Property="Margin" Value="0" />
+  </Style>
+  <Style Selector=":is(UserControl).short TextBlock#heading">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+</Styles>

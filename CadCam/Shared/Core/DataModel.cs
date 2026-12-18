@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
+using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam;
 
@@ -1277,16 +1279,31 @@ public class DataModel : IModel
 	{
 		lock (this)
 		{
-			Class2453.smethod_0(filePath).Save(DrawingObjects.Union(BackgroundLayer.Objects).Union(DimensionLayer.Objects).ToList(), filePath);
+			WriteDrawing(filePath, GetDrawingForSave());
 			_undoBuffer.Dirty = false;
 		}
+	}
+
+	internal void SaveCopy(string filePath, List<IDrawObject> shapes = null)
+	{
+		lock (this)
+			WriteDrawing(filePath, shapes ?? GetDrawingForSave());
+	}
+
+	private List<IDrawObject> GetDrawingForSave() =>
+		DrawingObjects.Union(BackgroundLayer.Objects).Union(DimensionLayer.Objects).ToList();
+
+	private static void WriteDrawing(string path, List<IDrawObject> objects)
+	{
+		if (!Class2453.smethod_0(path).Save(objects, path))
+			throw new IOException(LocalizedText.Get("Workspace.DrawingSaveFailed"));
 	}
 
 	public override void Save(string filePath, List<IDrawObject> lstShapes)
 	{
 		lock (this)
 		{
-			Class2453.smethod_0(filePath).Save(lstShapes, filePath);
+			WriteDrawing(filePath, lstShapes);
 			_undoBuffer.Dirty = false;
 		}
 	}

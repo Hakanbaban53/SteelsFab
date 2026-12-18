@@ -4,7 +4,6 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
@@ -19,17 +18,18 @@ public class ManualLoopCommand : BaseCommand
 		CaptureSnapPoint = true;
 	}
 
-	public override void Execute()
+	public override async void Execute()
 	{
-		if (!CanExecute())
+		if (CurrentCanvas is not CamCanvas canvas)
 		{
 			CurrentCanvas.SetCommand(new NoneCommand());
+			return;
 		}
 		Configuration configuration = Configuration.GetConfiguration();
-		LoopSetting loopSetting = configuration.LoopSetting;
-		FrmLoopSettingDialog frmLoopSettingDialog = new FrmLoopSettingDialog(loopSetting);
-		DialogHelper.ShowAvaloniaDialog(CurrentCanvas.GetOwnerWindow(), frmLoopSettingDialog);
-		if (frmLoopSettingDialog.IsOkClicked)
+		bool accepted = await canvas.EditLoopSettings(configuration.LoopSetting);
+		if (canvas.CurrentCommand != this)
+			return;
+		if (accepted)
 		{
 			CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
 			Configuration.Save(configuration);

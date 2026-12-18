@@ -1,48 +1,5 @@
 <Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmLoopSettingDialog"
     xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:icons="using:SteelsCAM.Appearance"
-    Opened="WindowBase_Loaded" WindowStartupLocation="CenterOwner" CanResize="False"
-    Width="400" SizeToContent="Height" Classes="fit-work-area" ShowInTaskbar="False" Icon="/Assets/app.ico"
-    Title="{DynamicResource LoopCutSettingDialog}" Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
-  <Grid Margin="12" RowDefinitions="*,Auto" KeyboardNavigation.TabNavigation="Cycle">
-    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-      <StackPanel Spacing="8">
-        <TextBlock Text="{DynamicResource SelectLoopCuttingStrategy}" TextWrapping="Wrap" />
-        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
-          <RadioButton x:Name="rbtnStrategy1" IsChecked="True" GroupName="CommonCut" Classes="radio-card"
-                       HorizontalAlignment="Stretch" VerticalAlignment="Stretch" AutomationProperties.Name="{DynamicResource RoundCorner}">
-            <StackPanel HorizontalAlignment="Stretch" Spacing="3">
-              <icons:AvaloniaCommandIcon IconName="preview-round-corner" MaxWidth="112" Height="95"
-                                         HorizontalAlignment="Stretch" FlowDirection="LeftToRight" Foreground="{DynamicResource ThemeText}" />
-              <TextBlock Text="{DynamicResource RoundCorner}" TextWrapping="Wrap" TextAlignment="Center" />
-            </StackPanel>
-          </RadioButton>
-          <RadioButton x:Name="rbtnStrategy2" Grid.Column="1" GroupName="CommonCut" Classes="radio-card"
-                       HorizontalAlignment="Stretch" VerticalAlignment="Stretch" AutomationProperties.Name="{DynamicResource TriangluarCorner}">
-            <StackPanel HorizontalAlignment="Stretch" Spacing="3">
-              <icons:AvaloniaCommandIcon IconName="preview-triangle-corner" MaxWidth="112" Height="95"
-                                         HorizontalAlignment="Stretch" FlowDirection="LeftToRight" Foreground="{DynamicResource ThemeText}" />
-              <TextBlock Text="{DynamicResource TriangluarCorner}" TextWrapping="Wrap" TextAlignment="Center" />
-            </StackPanel>
-          </RadioButton>
-        </Grid>
-        <Grid ColumnDefinitions="*,96" ColumnSpacing="8">
-          <Label Target="{Binding #txtRadius}" IsVisible="{Binding #rbtnStrategy1.IsChecked}">
-            <TextBlock Text="{DynamicResource Radius}" TextWrapping="Wrap" />
-          </Label>
-          <Label Target="{Binding #txtRadius}" IsVisible="{Binding #rbtnStrategy2.IsChecked}">
-            <TextBlock Text="{DynamicResource Length}" TextWrapping="Wrap" />
-          </Label>
-          <TextBox x:Name="txtRadius" Grid.Column="1" Classes="application-dialog" MinHeight="34" FlowDirection="LeftToRight"
-                   LostFocus="txtRadius_LostKeyboardFocus" TextChanged="Radius_TextChanged" />
-        </Grid>
-      </StackPanel>
-    </ScrollViewer>
-    <WrapPanel Grid.Row="1" HorizontalAlignment="Right" Margin="0,8,0,0">
-      <Button x:Name="btnOk" Classes="application-dialog" Content="{DynamicResource Ok}" Margin="4" MinWidth="84" MinHeight="34"
-              IsDefault="True" Click="btnOk_Click" />
-      <Button x:Name="btnCancel" Classes="application-dialog" Content="{DynamicResource Cancel}" Margin="4" MinWidth="84" MinHeight="34"
-              IsCancel="True" Click="btnCancel_Click" />
-    </WrapPanel>
-  </Grid>
-</Window>
+    WindowStartupLocation="CenterOwner" CanResize="False" Width="400" SizeToContent="Height"
+    Classes="fit-work-area" ShowInTaskbar="False" Icon="/Assets/app.ico"
+    Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" />

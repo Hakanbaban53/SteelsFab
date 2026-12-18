@@ -1,0 +1,58 @@
+<UserControl x:Class="SteelsCAM.Desktop.CommonCutSelection"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <UserControl.Styles>
+    <Style Selector="Button">
+      <Setter Property="Margin" Value="5" />
+      <Setter Property="Width" Value="100" />
+    </Style>
+    <Style Selector="Image">
+      <Setter Property="MaxWidth" Value="150" />
+      <Setter Property="Height" Value="150" />
+    </Style>
+    <Style Selector="TextBlock">
+      <Setter Property="FontWeight" Value="UltraBold" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="TextAlignment" Value="Center" />
+    </Style>
+    <Style Selector=":is(UserControl).touch Button, :is(UserControl).touch RadioButton">
+      <Setter Property="MinHeight" Value="44" />
+    </Style>
+  </UserControl.Styles>
+    <HeaderedContentControl Name="grpCommonCutStrategy" Header="{DynamicResource SelectCommoncutStrategy}">
+      <HeaderedContentControl.Template>
+        <ControlTemplate>
+          <Grid Margin="4" RowDefinitions="Auto,Auto">
+            <Border Grid.Row="1" Margin="0,-6,0,0" BorderBrush="{DynamicResource ThemeBorder}"
+                    BorderThickness="1" CornerRadius="4" Padding="8,12,8,4">
+              <ContentPresenter Content="{TemplateBinding Content}" />
+            </Border>
+            <ContentPresenter Margin="9,0,0,0" Padding="4,0" HorizontalAlignment="Left"
+                              Content="{TemplateBinding Header}" Background="{DynamicResource ThemeSurface}" />
+          </Grid>
+        </ControlTemplate>
+      </HeaderedContentControl.Template>
+      <DockPanel LastChildFill="True">
+        <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
+          <Button Name="btnOk" Content="{DynamicResource Ok}" Classes="application-dialog" IsDefault="True" Click="btnOk_Click" />
+          <Button Name="btnCancel" Content="{DynamicResource Cancel}" Classes="application-dialog" IsCancel="True" Click="btnCancel_Click" />
+        </WrapPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="5" Margin="5">
+            <StackPanel>
+              <Image Source="/Assets/commoncut-strategy1.jpg" />
+              <RadioButton Name="rbtnStrategy1" IsChecked="True" GroupName="CommonCut"
+                           HorizontalAlignment="Center" Content="{DynamicResource Strategy1}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+              <Image Source="/Assets/commoncut-strategy2.jpg" />
+              <RadioButton Name="rbtnStrategy2" GroupName="CommonCut"
+                           HorizontalAlignment="Center" Content="{DynamicResource Strategy2}" />
+            </StackPanel>
+          </Grid>
+        </ScrollViewer>
+      </DockPanel>
+    </HeaderedContentControl>
+</UserControl>

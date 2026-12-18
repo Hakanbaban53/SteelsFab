@@ -7410,6 +7410,9 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Workspace.CopyOriginalToCad" xml:space="preserve">
     <value>Copiar pieza original a CAD</value>
   </data>
+  <data name="Workspace.DrawingSaveFailed" xml:space="preserve">
+    <value>No se pudo guardar el dibujo.</value>
+  </data>
   <data name="Workspace.InvalidTransfer" xml:space="preserve">
     <value>Revise los contornos abiertos o no admitidos y los errores de compensación. Corrija la geometría en CAD.</value>
   </data>

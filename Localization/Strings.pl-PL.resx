@@ -7711,6 +7711,9 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Workspace.CopyOriginalToCad" xml:space="preserve">
     <value>Kopiuj oryginalną część do CAD</value>
   </data>
+  <data name="Workspace.DrawingSaveFailed" xml:space="preserve">
+    <value>Nie udało się zapisać rysunku.</value>
+  </data>
   <data name="Workspace.InvalidTransfer" xml:space="preserve">
     <value>Sprawdź otwarte lub nieobsługiwane kontury i błędy odsunięcia. Popraw geometrię w CAD.</value>
   </data>

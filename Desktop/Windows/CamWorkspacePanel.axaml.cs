@@ -78,7 +78,7 @@ public partial class CamWorkspacePanel : UserControl
 		bool showParts = tabCam.SelectedIndex == 0;
 		CamPartsTools.IsVisible = showParts;
 		CamSheetsTools.IsVisible = !showParts;
-		PART_SelectedContentHost.Height = showParts && partsEmpty ? 68 : 112;
+		Classes.Set("empty-parts", showParts && partsEmpty);
 	}
 
 	private void CamPanelTab_PointerPressed(object sender, PointerPressedEventArgs e)
@@ -116,7 +116,11 @@ public partial class CamWorkspacePanel : UserControl
 	private void DeleteSheet_Click(object sender, RoutedEventArgs e) => DeleteSheetRequested?.Invoke();
 	private void CustomPartSort_Click(object sender, RoutedEventArgs e) => CustomPartSortRequested?.Invoke();
 
-	private void CamSheetActions_Click(object sender, RoutedEventArgs e) => CamSheetActions.ContextMenu.Open(CamSheetActions);
+	private void CamSheetActions_Click(object sender, RoutedEventArgs e)
+	{
+		CamSheetActions.ContextMenu.FlowDirection = FlowDirection;
+		CamSheetActions.ContextMenu.Open(CamSheetActions);
+	}
 
 	private void CamSortParts_Click(object sender, RoutedEventArgs e) => OpenPartSortMenu(CamSortParts, PlacementMode.Bottom);
 
@@ -124,6 +128,7 @@ public partial class CamWorkspacePanel : UserControl
 	{
 		if (DataContext is not MainWorkspace { CamPartsCount: > 0, IsCamBusy: false })
 			return;
+		partSortMenu.FlowDirection = FlowDirection;
 		partSortMenu.Placement = placement;
 		partSortMenu.Open(anchor);
 	}

@@ -2408,28 +2408,7 @@ public abstract class CommonCanvas : ICanvas
 			}
 			else
 			{
-				List<CompositeDimensionTool> list2 = new List<CompositeDimensionTool>();
-				for (int i = 0; i < list_0.Count; i++)
-				{
-					IDrawObject idrawObject_ = list_0[i];
-					List<CompositeDimensionTool> list3 = DimensionHelper.FindAssociatedDimensions(this, idrawObject_);
-					if (list3.IsNullOrEmpty())
-					{
-						continue;
-					}
-					for (int j = 0; j < list3.Count; j++)
-					{
-						CompositeDimensionTool dimensionToolV7_0 = list3[j];
-						if (!list2.Exists((CompositeDimensionTool dimensionToolV) => dimensionToolV == dimensionToolV7_0) && !list_0.Exists((IDrawObject drawObject) => drawObject == dimensionToolV7_0))
-						{
-							list2.Add(dimensionToolV7_0);
-						}
-					}
-				}
-				if (!list2.IsNullOrEmpty())
-				{
-					list_0.AddRange(list2);
-				}
+				AddAssociatedDrawingDimensions(list_0);
 				DataModel.Save(FileName, list_0);
 			}
 			string_4 = FileName;
@@ -2441,6 +2420,13 @@ public abstract class CommonCanvas : ICanvas
 			Common.ShowMessage(ex.Message, "CCA_FILE_EXPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
 		}
 		return false;
+	}
+
+	internal void AddAssociatedDrawingDimensions(List<IDrawObject> shapes)
+	{
+		var dimensions = shapes.SelectMany(shape => DimensionHelper.FindAssociatedDimensions(this, shape))
+			.Except(shapes).ToList();
+		shapes.AddRange(dimensions);
 	}
 
 	public bool Save()
@@ -2684,32 +2670,33 @@ public abstract class CommonCanvas : ICanvas
 		SetCommand(CommonEnums.eCommandType.Select);
 	}
 
-	public void ReadCCA(string string_4)
+	internal async Task ReadCcaAsync(string path)
 	{
-		if (!File.Exists(string_4))
+		string title = GetUIMessage("CCA_FILE_IMPORT");
+		if (!File.Exists(path))
 		{
-			Common.ShowMessage("FILE_NOT_FOUND", "CCA_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			await ShowCommandMessage(GetUIMessage("FILE_NOT_FOUND"), title, MessageBoxIcon.Error);
 			return;
 		}
 		try
 		{
-			var geometry = DataModel.Open(string_4);
+			var geometry = DataModel.Open(path);
 			if (geometry.IsNullOrEmpty())
 			{
-				Common.ShowMessage("INVALID_OPERATION", "CCA_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
+				await ShowCommandMessage(GetUIMessage("INVALID_OPERATION"), title, MessageBoxIcon.Error);
 				return;
 			}
 			DataModel.DeleteAllObject();
 			DataModel.UndoRedoBuffer.Clear();
 			SetShapes(geometry, bool_6: true);
-			FileName = string_4;
+			FileName = path;
 			DataModel.UndoRedoBuffer.Dirty = false;
 			IsDirty = false;
 		}
 		catch (Exception ex)
 		{
 			ExceptionHelper.LogError(ex);
-			Common.ShowMessage(ex.Message, "CCA_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			await ShowCommandMessage(ex.Message, title, MessageBoxIcon.Error);
 		}
 		SetCommand(CommonEnums.eCommandType.Select);
 	}

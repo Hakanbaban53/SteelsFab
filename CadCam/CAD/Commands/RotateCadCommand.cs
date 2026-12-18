@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using Avalonia.Input;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
@@ -30,6 +30,7 @@ public class RotateCadCommand : BaseCommand
 
 	private bool bool_3;
 	private UcDrawingInputControlBase ucDrawingInputControlBase_0;
+	private bool enteringAngle;
 
 	[CompilerGenerated]
 	private double double_1;
@@ -105,7 +106,7 @@ public class RotateCadCommand : BaseCommand
 
 	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
 	{
-		if (CanExecute())
+		if (!enteringAngle && CanExecute())
 		{
 			MousePoint = mousePoint;
 			switch (commandSenderType)
@@ -117,7 +118,7 @@ public class RotateCadCommand : BaseCommand
 				method_8();
 				break;
 			case CommandEnums.CommandSenderType.MouseDownRight:
-				method_6();
+				_ = EnterAngleAsync();
 				break;
 			case CommandEnums.CommandSenderType.MouseUp:
 				break;
@@ -127,7 +128,7 @@ public class RotateCadCommand : BaseCommand
 
 	public override void Execute(UnitPoint mousePoint, CommandEnums.KeySenderType keySenderType, Key key)
 	{
-		if (CanExecute())
+		if (!enteringAngle && CanExecute())
 		{
 			MousePoint = mousePoint;
 			if (keySenderType == CommandEnums.KeySenderType.KeyDown)
@@ -156,7 +157,8 @@ public class RotateCadCommand : BaseCommand
 		}
 		if (CurrentCanvas.DataModel.SelectedCount == 0 && ManualNesting.CurrentShape == null && CurrentCanvas.MCommandHelper.CopyOfCAMShapes.Count == 0)
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			_ = CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"),
+				CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
 			CurrentCanvas.SetCommand(new NoneCommand());
 			return false;
 		}
@@ -176,7 +178,8 @@ public class RotateCadCommand : BaseCommand
 			string_ = CurrentCanvas.GetStatusBarMessage("SELECT_REFERENCE_POINT");
 			break;
 		case CommandEnums.CommandStatusExtended.Step2:
-			string_ = CurrentCanvas.GetStatusBarMessage("RIGHT_CLICK_THE_MOUSE") + " | " + CurrentCanvas.GetStatusBarMessage("REFERENCE_POINT") + " = " + _ReferencePoint.X.RoundToThreePrecision() + " : " + _ReferencePoint.Y.RoundToThreePrecision() + " | " + CurrentCanvas.GetStatusBarMessage("ROTATION_ANGLE") + ": " + _ReferenceLineAngle;
+			string prompt = CurrentCanvas.PresentPropertyGrid == null ? "RIGHT_CLICK_THE_MOUSE" : "INPUT_ROTATE_ANGLE";
+			string_ = CurrentCanvas.GetStatusBarMessage(prompt) + " | " + CurrentCanvas.GetStatusBarMessage("REFERENCE_POINT") + " = " + _ReferencePoint.X.RoundToThreePrecision() + " : " + _ReferencePoint.Y.RoundToThreePrecision() + " | " + CurrentCanvas.GetStatusBarMessage("ROTATION_ANGLE") + ": " + _ReferenceLineAngle;
 			break;
 		case CommandEnums.CommandStatusExtended.Step3:
 			string_ = CurrentCanvas.GetStatusBarMessage("INPUT_ROTATE_ANGLE");
@@ -246,28 +249,37 @@ public class RotateCadCommand : BaseCommand
 		}
 	}
 
-	private void method_6()
+	internal async Task<bool> EnterAngleAsync()
 	{
-		if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
+		if (enteringAngle || CurrentCanvas?.CurrentCommand != this ||
+			CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step2)
+			return false;
+
+		enteringAngle = true;
+		try
 		{
 			ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-			Rotation rotation = new Rotation();
-			rotation.Degree = Math.Round(double_0, 0);
-			Rotation selectedObject = rotation;
-			FrmInputDialog frmInputDialog = new FrmInputDialog();
-			frmInputDialog.SelectedObject = selectedObject;
-			FrmInputDialog frmInputDialog2 = frmInputDialog;
-			frmInputDialog2.ShowModal();
-			if (!frmInputDialog2.IsOkClicked)
+			var rotation = new Rotation { Degree = Math.Round(double_0, 0) };
+			bool accepted;
+			if (CurrentCanvas.PresentPropertyGrid != null)
+				accepted = await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.RotateWithAngle, rotation);
+			else
+				accepted = new FrmInputDialog { SelectedObject = rotation }.ShowModal();
+
+			if (CurrentCanvas.CurrentCommand != this)
+				return false;
+			if (!accepted)
 			{
 				ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-				return;
+				return false;
 			}
-			selectedObject = (Rotation)frmInputDialog2.SelectedObject;
-			_ = selectedObject.Degree;
-			_ = _RotationAngle;
-			_RotationAngle = selectedObject.Degree;
+			_RotationAngle = rotation.Degree;
 			method_14();
+			return true;
+		}
+		finally
+		{
+			enteringAngle = false;
 		}
 	}
 

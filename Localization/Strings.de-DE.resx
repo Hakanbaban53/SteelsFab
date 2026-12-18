@@ -7661,6 +7661,9 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Workspace.CopyOriginalToCad" xml:space="preserve">
     <value>Originalteil in CAD kopieren</value>
   </data>
+  <data name="Workspace.DrawingSaveFailed" xml:space="preserve">
+    <value>Die Zeichnung konnte nicht gespeichert werden.</value>
+  </data>
   <data name="Workspace.InvalidTransfer" xml:space="preserve">
     <value>Prüfen Sie offene oder nicht unterstützte Konturen und Versatzfehler. Korrigieren Sie die Geometrie in CAD.</value>
   </data>

@@ -1,0 +1,66 @@
+<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.RadiusSlotInput"
+             xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:base="using:SteelsCAM.CadCam.DrawingDialogs.Base"
+             SizeChanged="UpdateLayout" x:CompileBindings="False">
+  <UserControl.Styles>
+    <Style Selector="Image">
+      <Setter Property="MaxHeight" Value="380" />
+    </Style>
+    <Style Selector="Button.application-dialog">
+      <Setter Property="MinHeight" Value="36" />
+    </Style>
+    <Style Selector="TextBox.application-dialog">
+      <Setter Property="MinHeight" Value="32" />
+      <Setter Property="FlowDirection" Value="LeftToRight" />
+    </Style>
+    <Style Selector=":is(UserControl).touch Image">
+      <Setter Property="MaxHeight" Value="145" />
+    </Style>
+    <Style Selector=":is(UserControl).touch TextBox.application-dialog">
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="TextInputOptions.ContentType" Value="Number" />
+    </Style>
+    <Style Selector=":is(UserControl).touch Button">
+      <Setter Property="MinHeight" Value="44" />
+    </Style>
+  </UserControl.Styles>
+  <Grid Margin="12" RowDefinitions="*,Auto" KeyboardNavigation.TabNavigation="Cycle">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <Grid Name="slotLayout" ColumnDefinitions="*,Auto" RowDefinitions="Auto,0" ColumnSpacing="12">
+        <Image Name="diagram" Source="avares://SteelsCAM.CadCam/Assets/radiusslot.png" MaxWidth="530"
+               Stretch="Uniform" StretchDirection="DownOnly" FlowDirection="LeftToRight" />
+        <Grid Name="radiusFields" Grid.Column="1" RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="*,96"
+              RowSpacing="6" ColumnSpacing="8" VerticalAlignment="Center">
+          <TextBlock Name="outerRadiusLabel" TextWrapping="Wrap" VerticalAlignment="Center">
+            <Run Text="{DynamicResource OuterRadius}" /><Run Text=" (R1)" />
+          </TextBlock>
+          <base:PropertyInputBox Classes="application-dialog" x:Name="txtOuterRadius" Grid.Column="1"
+                                AllowNegative="False" DefaultToOne="True" Text="{Binding OuterRadius, Mode=OneWay}"
+                                AutomationProperties.LabeledBy="{Binding #outerRadiusLabel}" />
+          <TextBlock Name="innerRadiusLabel" Grid.Row="1" TextWrapping="Wrap" VerticalAlignment="Center">
+            <Run Text="{DynamicResource InnerRadius}" /><Run Text=" (R2)" />
+          </TextBlock>
+          <base:PropertyInputBox Classes="application-dialog" x:Name="txtInnerRadius" Grid.Row="1" Grid.Column="1"
+                                AllowNegative="False" DefaultToOne="True" Text="{Binding InnerRadius, Mode=OneWay}"
+                                AutomationProperties.LabeledBy="{Binding #innerRadiusLabel}" />
+          <TextBlock Name="startAngleLabel" Grid.Row="2" TextWrapping="Wrap" VerticalAlignment="Center">
+            <Run Text="{DynamicResource StartAngle}" /><Run Text=" (SA)" />
+          </TextBlock>
+          <base:PropertyInputBox Classes="application-dialog" x:Name="txtStartAngle" Grid.Row="2" Grid.Column="1"
+                                Text="{Binding StartAngle, Mode=OneWay}" AutomationProperties.LabeledBy="{Binding #startAngleLabel}" />
+          <TextBlock Name="endAngleLabel" Grid.Row="3" TextWrapping="Wrap" VerticalAlignment="Center">
+            <Run Text="{DynamicResource EndAngle}" /><Run Text=" (EA)" />
+          </TextBlock>
+          <base:PropertyInputBox Classes="application-dialog" x:Name="txtEndAngle" Grid.Row="3" Grid.Column="1"
+                                Text="{Binding EndAngle, Mode=OneWay}" AutomationProperties.LabeledBy="{Binding #endAngleLabel}" />
+        </Grid>
+      </Grid>
+    </ScrollViewer>
+    <WrapPanel Grid.Row="1" HorizontalAlignment="Right" Margin="0,10,0,0">
+      <Button Classes="application-dialog" Name="btnYes" MinWidth="82"
+              Content="{DynamicResource Apply}" IsDefault="True" Click="Apply_Click" />
+      <Button Classes="application-dialog" Name="btnNo" MinWidth="82" Margin="8,0,0,0"
+              Content="{DynamicResource Cancel}" Click="Cancel_Click" />
+    </WrapPanel>
+  </Grid>
+</UserControl>

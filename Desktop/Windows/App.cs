@@ -90,9 +90,11 @@ public sealed class App : Application
 			activity.MainViewFactory = () =>
 			{
 				var workspace = new MainWorkspace();
+				var host = new ContentControl { Content = workspace };
+				ActivityInsets.ApplyTo(host);
 				workspace.ConnectInput(workspace);
 				workspace.Unloaded += (_, _) => workspace.Dispose();
-				return workspace;
+				return host;
 			};
 			return;
 		}

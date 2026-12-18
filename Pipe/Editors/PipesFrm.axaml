@@ -3,29 +3,5 @@
         x:Class="SteelsCAM.Pipe.PipesFrm"
         Width="650" Height="330" MinWidth="310" MinHeight="280"
         Background="{DynamicResource ThemeSurface}" Foreground="{DynamicResource ThemeText}"
-        KeyboardNavigation.TabNavigation="Cycle"
         ShowInTaskbar="False" WindowStartupLocation="CenterOwner">
-  <Window.Resources>
-    <x:Double x:Key="DataGridSortIconMinWidth">0</x:Double>
-  </Window.Resources>
-  <Window.Styles>
-    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
-    <Style Selector="DataGridColumnHeader">
-      <Setter Property="Padding" Value="3,5" />
-      <Setter Property="FontSize" Value="12" />
-      <Setter Property="VerticalContentAlignment" Value="Center" />
-      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
-      <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
-    </Style>
-  </Window.Styles>
-  <Grid Margin="14" RowDefinitions="Auto,*,Auto,Auto,Auto">
-    <WrapPanel Name="commands" />
-    <DataGrid Grid.Row="1" Name="BranchDimensions" Margin="0,6,0,0" AutoGenerateColumns="False"
-              HeadersVisibility="Column" GridLinesVisibility="All" RowHeight="32"
-              FlowDirection="LeftToRight" CanUserSortColumns="False"
-              ClipboardCopyMode="None" SelectionMode="Extended" />
-    <TextBlock Grid.Row="2" Name="status" TextWrapping="Wrap" Margin="0,7,0,0" />
-    <TextBlock Grid.Row="3" Name="hint" TextWrapping="Wrap" Margin="0,7,0,0" />
-    <WrapPanel Grid.Row="4" Name="footer" HorizontalAlignment="Right" />
-  </Grid>
 </Window>

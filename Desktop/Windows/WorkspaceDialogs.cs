@@ -10,6 +10,8 @@ using Avalonia.Media;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Localization;
+using SteelsCAM.Pipe;
+using SteelsCAM.Printing.Views;
 using Buttons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using IconKind = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using Result = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
@@ -19,6 +21,20 @@ namespace SteelsCAM.Desktop;
 public partial class MainWorkspace
 {
 	private Action dismissWorkspaceDialog;
+
+	private Task ShowPrintPreview(PrintControlView preview)
+	{
+		preview.Classes.Add("touch");
+		return ShowWorkspaceDialog(preview, preview.PreviewLabel, handler => preview.Finished += handler,
+			focus: null, width: 760, canDismiss: () => preview.CanDismiss);
+	}
+
+	private Task ShowPipeBranchEditor(PipeBranchEditor editor)
+	{
+		editor.Classes.Add("touch");
+		return ShowWorkspaceDialog(editor, PipeEditorText.PipeText("ConnectionBranches"),
+			handler => editor.Finished += handler, editor.FocusFirstBranch, width: 650, compact: true);
+	}
 
 	private async Task PresentHostedWindow(Window dialog)
 	{
@@ -52,6 +68,32 @@ public partial class MainWorkspace
 				form.Init();
 				form.FocusSelection();
 			}, width: 560);
+	}
+
+	private Task ShowRadiusSlotInput(RadiusSlotInput form)
+	{
+		form.Classes.Add("touch");
+		form.PresentWarning = (message, title) => ShowWorkspaceMessage(message, title, Buttons.Ok, IconKind.Warning);
+		return ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
+			form.FocusCancel, width: 720);
+	}
+
+	private async Task ShowCopyArrayInput(CopyArrayInput form)
+	{
+		form.Classes.Add("touch");
+		Action finish = null;
+		try
+		{
+			await ShowWorkspaceDialog(form, form.Title, handler =>
+			{
+				finish = handler;
+				form.Finished += handler;
+			}, form.FocusCancel, width: 620);
+		}
+		finally
+		{
+			form.Finished -= finish;
+		}
 	}
 
 	private void PresentWorkspaceCommandMessage(string message, string title, IconKind icon) =>
@@ -94,6 +136,24 @@ public partial class MainWorkspace
 		form.PresentMessage = ShowWorkspaceMessage;
 		return ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
 			focus: null, width: 1120, canDismiss: form.TryClose);
+	}
+
+	private async Task ShowLoopSettings(LoopSettingForm form)
+	{
+		form.Classes.Add("touch");
+		Action finish = null;
+		try
+		{
+			await ShowWorkspaceDialog(form, form.Title, handler =>
+			{
+				finish = handler;
+				form.Finished += handler;
+			}, form.FocusCancel, width: 400, compact: true);
+		}
+		finally
+		{
+			form.Finished -= finish;
+		}
 	}
 
 	private async Task<Result> ShowWorkspaceMessage(string text, string title, Buttons buttons, IconKind icon)
@@ -168,15 +228,21 @@ public partial class MainWorkspace
 			};
 		}
 		KeyboardNavigation.SetTabNavigation(layer, KeyboardNavigationMode.Cycle);
-		void SetCardBounds()
+		void SetCardBounds(Size availableSize)
 		{
-			bool framed = Bounds.Width >= width + 48 && Bounds.Height >= 340;
+			bool framed = availableSize.Width >= width + 48 && availableSize.Height >= 340;
 			card.Margin = framed ? new Thickness(24) : compact ? new Thickness(8) : default;
 			card.BorderThickness = framed || compact ? new Thickness(1) : default;
 			card.CornerRadius = framed || compact ? new CornerRadius(6) : default;
+			if (view is EditPartQuantityForm quantity)
+				quantity.SetSideActions(availableSize.Width >= 480 && availableSize.Height < 190);
+			if (view is PropertyGridForm propertiesForm)
+				propertiesForm.SetSideActions(availableSize.Width >= 480 && availableSize.Height < 210);
+			if (view is LoopSettingForm loop)
+				loop.SetShortLayout(availableSize.Height < 330);
 		}
-		SetCardBounds();
-		layer.SizeChanged += (_, _) => SetCardBounds();
+		SetCardBounds(Bounds.Size);
+		layer.SizeChanged += (_, args) => SetCardBounds(args.NewSize);
 		layer.Loaded += (_, _) =>
 		{
 			layer.Focus();

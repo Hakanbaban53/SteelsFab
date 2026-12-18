@@ -1,4 +1,7 @@
+using System;
+using System.Threading.Tasks;
 using Avalonia.Controls;
+using Avalonia.Input.TextInput;
 using Avalonia.Interactivity;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -8,6 +11,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
 
 public partial class UcRotateInputControl : UcRotateInputControlBase
 {
+	private Func<Task> enterAngleAsync;
+
 	public UcRotateInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
 	{
 	}
@@ -22,7 +27,7 @@ public partial class UcRotateInputControl : UcRotateInputControlBase
 	private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
 	{
 		DataContext = this;
-		txtReferencePointX.Focus();
+		FocusInput();
 	}
 
 	private void txtReferencePointX_LostFocus(object sender, RoutedEventArgs e)
@@ -38,6 +43,26 @@ public partial class UcRotateInputControl : UcRotateInputControlBase
 	private void txtAngle_LostFocus(object sender, RoutedEventArgs e)
 	{
 		OnAngleLostFocus(txtAngle);
+	}
+
+	internal void UseTouchAngleInput(Func<Task> action)
+	{
+		enterAngleAsync = action;
+		IsHitTestVisible = true;
+		TextInputOptions.SetContentType(txtReferencePointX, TextInputContentType.Number);
+		TextInputOptions.SetContentType(txtReferencePointY, TextInputContentType.Number);
+	}
+
+	internal override void FocusInput()
+	{
+		if (enterAngleAsync == null)
+			base.FocusInput();
+	}
+
+	private async void EnterAngle_Click(object sender, RoutedEventArgs e)
+	{
+		if (enterAngleAsync is { } action)
+			await action();
 	}
 
 	protected override void InitializeDrawingInputControl(CommandEnums.CommandStatusExtended commandStatus)
@@ -180,7 +205,13 @@ public partial class UcRotateInputControl : UcRotateInputControlBase
 		case CommandEnums.CommandStatusExtended.Step2:
 			method_0(true);
 			EnableDisableControls(false, txtReferencePointX, txtReferencePointY);
-			SetFocus(txtAngle);
+			if (enterAngleAsync == null)
+				SetFocus(txtAngle);
+			else
+			{
+				txtAngle.IsVisible = false;
+				enterAngle.IsVisible = true;
+			}
 			break;
 		}
 	}
@@ -190,6 +221,7 @@ public partial class UcRotateInputControl : UcRotateInputControlBase
 		txtReferencePointX.IsVisible = visible;
 		txtReferencePointY.IsVisible = visible;
 		txtAngle.IsVisible = visible;
+		enterAngle.IsVisible = false;
 		IsVisible = visible;
 	}
 

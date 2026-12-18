@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SteelsCAM.Pipe.PipeBranchEditor"
+             KeyboardNavigation.TabNavigation="Cycle">
+  <UserControl.Resources>
+    <x:Double x:Key="DataGridSortIconMinWidth">0</x:Double>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <Style Selector="DataGridColumnHeader">
+      <Setter Property="Padding" Value="3,5" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+      <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
+    </Style>
+    <Style Selector="DataGrid">
+      <Setter Property="RowHeight" Value="32" />
+    </Style>
+    <Style Selector=":is(UserControl).touch Button">
+      <Setter Property="MinHeight" Value="44" />
+    </Style>
+    <Style Selector=":is(UserControl).touch DataGrid">
+      <Setter Property="RowHeight" Value="40" />
+      <Setter Property="MaxHeight" Value="400" />
+    </Style>
+  </UserControl.Styles>
+  <Grid Margin="14" RowDefinitions="Auto,*,Auto,Auto,Auto">
+    <WrapPanel Name="commands" />
+    <DataGrid Grid.Row="1" Name="BranchDimensions" Margin="0,6,0,0" AutoGenerateColumns="False"
+              HeadersVisibility="Column" GridLinesVisibility="All"
+              FlowDirection="LeftToRight" CanUserSortColumns="False"
+              ClipboardCopyMode="None" SelectionMode="Extended" />
+    <TextBlock Grid.Row="2" Name="status" TextWrapping="Wrap" Margin="0,7,0,0" />
+    <TextBlock Grid.Row="3" Name="hint" TextWrapping="Wrap" Margin="0,7,0,0" />
+    <WrapPanel Grid.Row="4" Name="footer" HorizontalAlignment="Right" />
+  </Grid>
+</UserControl>

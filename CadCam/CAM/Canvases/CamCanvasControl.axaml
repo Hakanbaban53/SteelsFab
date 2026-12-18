@@ -5,8 +5,8 @@
                          xmlns:cursor="using:SteelsCAM.CadCam.DrawingDialogs"
                          x:Class="SteelsCAM.CadCam.Rendering.CamCanvasControl" Background="#00FFFFFF">
   <Grid>
-    <Decorator Name="host" Margin="0,0,0,25" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
-    <Canvas Margin="0,0,0,25" IsHitTestVisible="False" ClipToBounds="True">
+    <Decorator Name="host" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+    <Canvas IsHitTestVisible="False" ClipToBounds="True">
       <cursor:UcCursorImage Name="cursorImage" />
     </Canvas>
     <StackPanel Name="gridSheetControlPanel" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0" IsVisible="False">

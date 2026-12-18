@@ -49,7 +49,7 @@ public partial class MainWorkspace
 		void Run(EventHandler<RoutedEventArgs> command) => Dispatcher.UIThread.Post(() => command(this, new RoutedEventArgs()), DispatcherPriority.Normal);
 		camWorkspacePanel.AddPartRequested += () => Run(btnAddPart_Click);
 		camWorkspacePanel.AddSheetRequested += () => Run(CamAddSheet_Click);
-		camWorkspacePanel.DeleteSheetRequested += () => Run(method_69);
+		camWorkspacePanel.DeleteSheetRequested += () => Run(async (_, _) => await DeleteSelectedCamSheets());
 		camWorkspacePanel.SheetSizeRequested += () => Run(CamSheetSize_Click);
 		camWorkspacePanel.SheetMarginsRequested += () => Run(CamSheetMargins_Click);
 		camWorkspacePanel.CuttingStrategyRequested += () => Run(CamCuttingStrategy_Click);
@@ -211,8 +211,9 @@ public partial class MainWorkspace
 			camPanelConstrained = constrainCamPanel;
 		}
 		drawingStatusBar?.SetResponsive(IsCompactBottomPanel, IsNarrowBottomPanel);
-		camWorkspacePanel?.SetLayout(IsCompactBottomPanel, IsNarrowBottomPanel,
-			shortWorkspace ? height * 0.18 : double.PositiveInfinity);
+		double bodyMaxHeight = shortWorkspace ? height * 0.18
+			: IsNarrowBottomPanel ? height * 0.30 : double.PositiveInfinity;
+		camWorkspacePanel?.SetLayout(IsCompactBottomPanel, IsNarrowBottomPanel, bodyMaxHeight);
 	}
 
 	private void CadViewportPanned(object sender, EventArgs e)

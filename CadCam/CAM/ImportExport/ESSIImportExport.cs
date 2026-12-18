@@ -197,6 +197,9 @@ public partial class ESSIImportExport : Interface0
 					}
 				}
 			}
+			if (list_3.Count == 0)
+				return false;
+
 			wpfcamCanvas_0.DataModel.DeleteAllObject();
 			Dictionary<string, CAMShapeTool> dictionary = new Dictionary<string, CAMShapeTool>();
 			foreach (CAMShapeTool item in list_3)
@@ -327,8 +330,7 @@ public partial class ESSIImportExport : Interface0
 			empty = item.CamShapeId;
 			if (bool_0)
 			{
-				string[] array = item.CamShapeId.Split(new char[1] { '|' }, StringSplitOptions.RemoveEmptyEntries);
-				empty = array[0];
+				empty = item.CamShapeId.Split('|', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? string.Empty;
 			}
 			if (item.OperationMode == CommonEnums.eOperationMode.Marking)
 			{
@@ -1617,7 +1619,7 @@ public partial class ESSIImportExport : Interface0
 		list_0.Clear();
 		try
 		{
-			StreamReader streamReader = new StreamReader(string_3);
+			using var streamReader = new StreamReader(string_3);
 			string text = string.Empty;
 			int int_ = -1;
 			UnitPoint unitPoint_ = new UnitPoint(0.0, 0.0);
@@ -2106,7 +2108,6 @@ public partial class ESSIImportExport : Interface0
 					unitPoint = header.OriginPoint;
 				}
 			}
-			streamReader.Close();
 		}
 		catch (Exception exception_)
 		{

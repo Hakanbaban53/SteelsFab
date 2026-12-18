@@ -18,6 +18,7 @@ public class TextCommand : BaseCommand
 	}
 
 	private TextTool textTool_0;
+	private bool editingSettings;
 
 	[CompilerGenerated]
 	private TextToolsCommandType textToolsCommandType_0;
@@ -67,7 +68,17 @@ public class TextCommand : BaseCommand
 
 	public override async void Execute()
 	{
-		await StartText();
+		if (editingSettings)
+			return;
+		editingSettings = true;
+		try
+		{
+			await StartText();
+		}
+		finally
+		{
+			editingSettings = false;
+		}
 	}
 
 	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
@@ -107,12 +118,13 @@ public class TextCommand : BaseCommand
 
 	private void method_2(UnitPoint unitPoint_1, CommandEnums.CommandSenderType commandSenderType_0)
 	{
+		if (editingSettings || CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step2)
+			return;
 		switch (commandSenderType_0)
 		{
 		case CommandEnums.CommandSenderType.MouseDown:
-			if (CurrentCanvas.NewDrawingObject == null)
+			if (CurrentCanvas.NewDrawingObject == null && InputParam is TextToolInputData textToolInputData)
 			{
-				TextToolInputData textToolInputData = CurrentCanvas.Other1 as TextToolInputData;
 				textToolInputData.Font = new CadFont(textToolInputData.FontFamily, (float)textToolInputData.FontSize, textToolInputData.FontStyle);
 				unitPoint_1 = new UnitPoint(unitPoint_1.XWhole, unitPoint_1.YWhole + textToolInputData.FontSize);
 				CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CommonEnums.eShape.Text, new TextParameter(unitPoint_1, textToolInputData.Text.Trim(), 0.0, textToolInputData.SkewAngle, textToolInputData.Font, textToolInputData.FontStyle, textToolInputData.FontSize, textToolInputData.TextWidth, 0.0));
@@ -162,7 +174,8 @@ public class TextCommand : BaseCommand
 		if (CurrentCanvas.DataModel.SelectedObjects.Count() == 1 && CurrentCanvas.DataModel.SelectedObjects.First() is TextTool)
 		{
 			await EditSelectedText();
-			CurrentCanvas.SetCommand(new SelectCommand());
+			if (CurrentCanvas.CurrentCommand == this)
+				CurrentCanvas.SetCommand(new SelectCommand());
 			return;
 		}
 		CurrentCanvas.DataModel.RemoveSelectedObjects();
@@ -221,7 +234,10 @@ public class TextCommand : BaseCommand
 
 	private async Task<bool> EditTextSettings(object input)
 	{
-		if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.TextSettings, input))
+		bool accepted = await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.TextSettings, input);
+		if (CurrentCanvas.CurrentCommand != this)
+			return false;
+		if (!accepted)
 		{
 			CurrentCanvas.SetCommand(new SelectCommand());
 			ShowCommandStatus(CommandEnums.CommandStatusExtended.Select);
@@ -266,7 +282,9 @@ public class TextCommand : BaseCommand
 			}
 			textTool.TextParam.FontStyle = textToolInputData.FontStyle;
 			textTool.TextParam.Text = textToolInputData.Text;
+			textTool.UpdateInRTree();
 			CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoPropertyEdit(textTool.Id, oldShapeParam, textTool.ShapeParam));
+			CurrentCanvas.DoInvalidate();
 		}
 		else if (CommandType == TextToolsCommandType.VectorTextTool)
 		{

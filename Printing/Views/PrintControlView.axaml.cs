@@ -23,6 +23,9 @@ public partial class PrintControlView : UserControl
 		set => DataContext = _viewModel = value;
 	}
 
+	public event Action Finished;
+	public bool CanDismiss => _viewModel?.IsBusy != true;
+
 	public string PreviewLabel => LocalizedText.Get("PrintPreview.WindowTitle");
 	public string FitPreviewLabel => LocalizedText.Get("PrintPreview.FitPreview");
 	public string PrinterLabel => LocalizedText.Get("PrintPreview.PrinterAndPaper");
@@ -51,6 +54,25 @@ public partial class PrintControlView : UserControl
 	{
 		InitializeComponent();
 		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+	}
+
+	protected override async void OnLoaded(RoutedEventArgs e)
+	{
+		base.OnLoaded(e);
+		if (_viewModel != null)
+			await _viewModel.InitializePreviewAsync();
+	}
+
+	protected override void OnUnloaded(RoutedEventArgs e)
+	{
+		_viewModel?.ClearPagePreviews();
+		base.OnUnloaded(e);
+	}
+
+	internal void RequestClose()
+	{
+		if (CanDismiss)
+			Finished?.Invoke();
 	}
 
 	private void PrintControl_SizeChanged(object sender, SizeChangedEventArgs e)

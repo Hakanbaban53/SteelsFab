@@ -49,12 +49,10 @@ public sealed class PipeWorkspace : ContentControl, INotifyPropertyChanged, IDis
     private readonly Dictionary<string, int> drawingNumbers = new(StringComparer.Ordinal);
     private readonly PipeTemplateCatalog catalogView = new();
     private readonly Page catalogPage;
-    private readonly Func<Window, Task> showHostedDialog;
     private Page selectedPage;
 
-    public PipeWorkspace(string catalogText, Func<Window, Task> showHostedDialog = null, Func<string> selectDxfExportPath = null)
+    public PipeWorkspace(string catalogText, Func<string> selectDxfExportPath = null)
     {
-        this.showHostedDialog = showHostedDialog;
         SelectDxfExportPath = selectDxfExportPath;
         HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Stretch;
         VerticalContentAlignment = Avalonia.Layout.VerticalAlignment.Stretch;
@@ -71,6 +69,7 @@ public sealed class PipeWorkspace : ContentControl, INotifyPropertyChanged, IDis
     public ReadOnlyObservableCollection<Page> Drawings { get; }
     public string CatalogTitle => catalogPage.Title;
     internal Func<string> SelectDxfExportPath { get; }
+    internal Func<PipeBranchEditor, Task> PresentBranchEditor { get; set; }
     public Func<string, List<IDrawObject>, bool, Task> TransferDevelopment { get; set; }
     public bool IsCatalogSelected => SelectedPage == catalogPage;
     public bool CanCloseSelectedPage => SelectedPage?.Editor != null;
@@ -117,8 +116,8 @@ public sealed class PipeWorkspace : ContentControl, INotifyPropertyChanged, IDis
     private void OpenTemplate(PipeCatalogTemplate template)
     {
         UserControl editor = template.ConnectionTemplate is { } connection
-            ? new PipeConnectionEditor(connection, ShowDialog)
-            : new cizimFrm(template.Drawing, ShowDialog);
+            ? new PipeConnectionEditor(connection)
+            : new cizimFrm(template.Drawing, EditBranches);
         string title = template.Title;
         int number = drawingNumbers.TryGetValue(title, out int previous) ? previous + 1 : 1;
         var page = new Page(editor, number == 1 ? title : $"{title} · {number}");
@@ -128,14 +127,15 @@ public sealed class PipeWorkspace : ContentControl, INotifyPropertyChanged, IDis
         SelectedPage = page;
     }
 
-    private Task ShowDialog(Window dialog)
+    private Task EditBranches(PipeBranchEditor editor)
     {
         if (TopLevel.GetTopLevel(this) is Window owner)
         {
+            var dialog = new PipesFrm(editor);
             DialogHelper.FitToWorkingArea(owner, dialog);
             return dialog.ShowDialog(owner);
         }
-        return showHostedDialog?.Invoke(dialog) ?? Task.CompletedTask;
+        return PresentBranchEditor?.Invoke(editor) ?? Task.CompletedTask;
     }
 
     public void Dispose()

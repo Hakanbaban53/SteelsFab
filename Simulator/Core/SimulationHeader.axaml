@@ -3,13 +3,19 @@
              FontSize="13" Foreground="{DynamicResource ThemeText}" UseLayoutRounding="True">
   <UserControl.Styles>
     <StyleInclude Source="SimulationStyles.axaml" />
+    <Style Selector="Border#HeaderFrame">
+      <Setter Property="Padding" Value="15,10" />
+    </Style>
+    <Style Selector=":is(UserControl).short Border#HeaderFrame">
+      <Setter Property="Padding" Value="10,4" />
+    </Style>
     <Style Selector="TextBlock.simulation-meta">
       <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
       <Setter Property="FontWeight" Value="SemiBold" />
       <Setter Property="Text" Value="—" />
     </Style>
   </UserControl.Styles>
-  <Border Name="HeaderFrame" Background="{DynamicResource ThemeSurface}" Padding="15,10" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,0,0,1">
+  <Border Name="HeaderFrame" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,0,0,1">
     <DockPanel>
       <TextBlock Name="JobError" DockPanel.Dock="Bottom" Foreground="{DynamicResource ThemeDanger}" TextWrapping="Wrap"
                  IsVisible="False" Margin="0,6,0,0" AutomationProperties.LiveSetting="Polite" />

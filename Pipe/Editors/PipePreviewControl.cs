@@ -169,7 +169,7 @@ internal sealed class PipePreviewControl : SceneView
             if (frame?.PixelSize != size)
             {
                 ReleaseBitmap();
-                frame = new WriteableBitmap(size, new Avalonia.Vector(96 * dpi, 96 * dpi), PixelFormat.Bgra8888, AlphaFormat.Premul);
+                frame = new WriteableBitmap(size, new Avalonia.Vector(96, 96), PixelFormat.Bgra8888, AlphaFormat.Premul);
                 raster = new PipeCatalogArt.Raster(size.Width, size.Height);
             }
             if (rasterized != state)

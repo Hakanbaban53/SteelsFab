@@ -15,7 +15,7 @@ namespace SteelsCAM.Pipe;
 internal sealed class cizimFrm : UserControl
 {
     private readonly int secim;
-    private readonly Func<Window, Task> showDialog;
+    private readonly Func<PipeBranchEditor, Task> editBranches;
     private readonly PipeDevelopmentPane development;
     private readonly PipePreviewControl model;
     private readonly PipeModelPane modelPane;
@@ -24,10 +24,10 @@ internal sealed class cizimFrm : UserControl
     private ArrayList radialPipeList = new();
     private readonly ArrayList expertPipeList = new();
 
-    internal cizimFrm(int sec, Func<Window, Task> showDialog)
+    internal cizimFrm(int sec, Func<PipeBranchEditor, Task> editBranches)
     {
         secim = sec;
-        this.showDialog = showDialog;
+        this.editBranches = editBranches;
         model = new PipePreviewControl();
         modelPane = new PipeModelPane(model);
         development = new PipeDevelopmentPane();
@@ -56,7 +56,7 @@ internal sealed class cizimFrm : UserControl
             _ => []
         };
         parameters.Children.Add(PipeEditorLayout.SectionHeader(PipeText("PartDimensions"),
-            diagrams.Length > 0 ? () => PipeEditorLayout.ShowDiagram(this, showDialog, diagrams) : null));
+            diagrams.Length > 0 ? () => PipeEditorLayout.ShowDiagram(this, diagrams) : null));
 
         var fields = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*") };
         parameters.Children.Add(fields);
@@ -145,9 +145,9 @@ internal sealed class cizimFrm : UserControl
 
     private async void button7_Click(object sender, RoutedEventArgs e)
     {
-        var dialog = new PipesFrm(radialPipeList.Cast<VesselRadialPipes>());
-        await showDialog(dialog);
-        if (dialog.Branches is not { } branches)
+        var editor = new PipeBranchEditor(radialPipeList.Cast<VesselRadialPipes>());
+        await editBranches(editor);
+        if (editor.Branches is not { } branches)
             return;
         radialPipeList = new ArrayList(branches);
         development.SetOutdated(true);

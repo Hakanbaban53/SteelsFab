@@ -14,6 +14,7 @@
       <Setter Property="MinHeight" Value="32" />
       <Setter Property="Padding" Value="12,4" />
       <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
     <Style Selector="Button.preview-mode">
       <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
@@ -22,12 +23,26 @@
       <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
     </Style>
     <Style Selector="Border#PrintSettingsPanel ComboBox">
+      <Setter Property="MinHeight" Value="32" />
       <Setter Property="HorizontalAlignment" Value="Stretch" />
       <Setter Property="Background" Value="{DynamicResource ThemeInput}" />
       <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
     </Style>
     <Style Selector="UniformGrid > Button.preview-action">
       <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Border#PreviewToolbar, Border#PreviewFooter">
+      <Setter Property="Padding" Value="16,8" />
+    </Style>
+    <Style Selector="Grid#PreviewBody">
+      <Setter Property="Margin" Value="16,14" />
+      <Setter Property="ColumnSpacing" Value="14" />
+    </Style>
+    <Style Selector="StackPanel#PrintSettings">
+      <Setter Property="Margin" Value="16" />
+    </Style>
+    <Style Selector="TextBox#txtScaleRatio">
+      <Setter Property="MinHeight" Value="32" />
     </Style>
     <Style Selector=":is(UserControl).compact Border#PreviewToolbar, :is(UserControl).compact Border#PreviewFooter">
       <Setter Property="Padding" Value="8,5" />
@@ -43,6 +58,10 @@
     <Style Selector=":is(UserControl).compact StackPanel#PrintSettings">
       <Setter Property="Margin" Value="10" />
     </Style>
+    <Style Selector=":is(UserControl).touch Button.preview-action, :is(UserControl).touch Border#PrintSettingsPanel ComboBox,
+                     :is(UserControl).touch TextBox#txtScaleRatio, :is(UserControl).touch CheckBox#PageNumberMarker">
+      <Setter Property="MinHeight" Value="44" />
+    </Style>
   </UserControl.Styles>
   <Grid>
     <Grid.RowDefinitions>
@@ -52,7 +71,7 @@
     </Grid.RowDefinitions>
 
     <Border Name="PreviewToolbar" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}"
-            BorderThickness="0,0,0,1" Padding="16,8">
+            BorderThickness="0,0,0,1">
       <WrapPanel HorizontalAlignment="Right">
           <Button x:Name="FitPreviewButton" Classes="preview-action preview-mode selected" Content="{Binding #preview.FitPreviewLabel}"
                   Margin="0,0,8,0" Click="FitPreview_Click" />
@@ -60,7 +79,7 @@
       </WrapPanel>
     </Border>
 
-    <Grid Name="PreviewBody" Grid.Row="1" Margin="16,14" ColumnSpacing="14" RowDefinitions="*,0">
+    <Grid Name="PreviewBody" Grid.Row="1" RowDefinitions="*,0">
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="*" />
         <ColumnDefinition Width="280" />
@@ -80,18 +99,18 @@
               BorderThickness="1" CornerRadius="8">
         <Grid>
           <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-            <StackPanel Name="PrintSettings" Margin="16">
+            <StackPanel Name="PrintSettings">
               <TextBlock Text="{Binding #preview.PrinterLabel}" FontSize="16" FontWeight="SemiBold" />
               <TextBlock Margin="0,10,0,4" Text="{Binding #preview.PrinterChoiceLabel}" />
-              <ComboBox x:Name="PrinterChoice" MinHeight="32" ItemsSource="{Binding Printers}" DisplayMemberBinding="{ReflectionBinding FullName}"
+              <ComboBox x:Name="PrinterChoice" ItemsSource="{Binding Printers}" DisplayMemberBinding="{ReflectionBinding FullName}"
                         SelectedItem="{Binding CurrentPrinter, Mode=OneWay}" SelectionChanged="PrinterChoice_SelectionChanged"
                         AutomationProperties.Name="{Binding #preview.PrinterChoiceLabel}" />
               <TextBlock Margin="0,10,0,4" Text="{Binding #preview.PaperChoiceLabel}" />
-              <ComboBox x:Name="PaperChoice" MinHeight="32" ItemsSource="{Binding PaperSizes}" DisplayMemberBinding="{ReflectionBinding PaperName}"
+              <ComboBox x:Name="PaperChoice" ItemsSource="{Binding PaperSizes}" DisplayMemberBinding="{ReflectionBinding PaperName}"
                         SelectedItem="{Binding CurrentPaper, Mode=OneWay}" SelectionChanged="PaperChoice_SelectionChanged"
                         AutomationProperties.Name="{Binding #preview.PaperChoiceLabel}" />
               <TextBlock Margin="0,10,0,4" Text="{Binding #preview.OrientationChoiceLabel}" />
-              <ComboBox x:Name="OrientationChoice" MinHeight="32"
+              <ComboBox x:Name="OrientationChoice"
                         ItemsSource="{Binding #preview.Orientations}"
                         DisplayMemberBinding="{ReflectionBinding Value}" SelectedValueBinding="{ReflectionBinding Key}" SelectedValue="{Binding PageOrientation, Mode=OneWay}"
                         SelectionChanged="OrientationChoice_SelectionChanged"
@@ -107,7 +126,7 @@
                     <ColumnDefinition Width="8" />
                     <ColumnDefinition Width="Auto" />
                   </Grid.ColumnDefinitions>
-                  <TextBox x:Name="txtScaleRatio" Classes="application-dialog" MinHeight="32" VerticalContentAlignment="Center" Padding="8,3" FlowDirection="LeftToRight"
+                  <TextBox x:Name="txtScaleRatio" Classes="application-dialog" VerticalContentAlignment="Center" Padding="8,3" FlowDirection="LeftToRight"
                            AutomationProperties.Name="{Binding #preview.ScaleLabel}"
                            Text="{Binding ScaleRatio, Mode=TwoWay}" />
                   <Button Grid.Column="2" Classes="preview-action" Content="{Binding #preview.ApplyLabel}"
@@ -135,10 +154,10 @@
     </Grid>
 
     <Border Name="PreviewFooter" Grid.Row="2" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0"
-            Background="{DynamicResource ThemeSurface}" Padding="16,8">
+            Background="{DynamicResource ThemeSurface}">
       <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="6">
         <WrapPanel x:Name="PrintActions" Grid.Column="1" HorizontalAlignment="Right" IsEnabled="{Binding !IsBusy}">
-          <Button Content="{Binding #preview.CloseLabel}" Classes="preview-action" MinWidth="86"
+          <Button x:Name="ClosePreviewButton" Content="{Binding #preview.CloseLabel}" Classes="preview-action" MinWidth="86"
                   Margin="0,0,8,0" Command="{Binding CancelPrintCommand}" IsCancel="True" />
           <Button x:Name="PrintButton" Classes="preview-action" Content="{Binding #preview.PrintLabel}"
                   Background="{DynamicResource ThemeSelected}" FontWeight="SemiBold" MinWidth="100"

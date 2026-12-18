@@ -7422,6 +7422,9 @@ English to Arabic translation
   <data name="Workspace.CopyOriginalToCad" xml:space="preserve">
     <value>نسخ القطعة الأصلية إلى CAD</value>
   </data>
+  <data name="Workspace.DrawingSaveFailed" xml:space="preserve">
+    <value>تعذّر حفظ الرسم.</value>
+  </data>
   <data name="Workspace.InvalidTransfer" xml:space="preserve">
     <value>تحقق من المسارات المفتوحة أو غير المدعومة وأخطاء الإزاحة. صحح الشكل في CAD وحاول مجددًا.</value>
   </data>

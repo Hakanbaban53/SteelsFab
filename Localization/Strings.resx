@@ -8862,6 +8862,9 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Workspace.CopyOriginalToCad" xml:space="preserve">
     <value>Copy original part to CAD</value>
   </data>
+  <data name="Workspace.DrawingSaveFailed" xml:space="preserve">
+    <value>Could not save the drawing.</value>
+  </data>
   <data name="Workspace.InvalidTransfer" xml:space="preserve">
     <value>Check for open or unsupported contours and offset errors. Correct the geometry in CAD and try again.</value>
   </data>

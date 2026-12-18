@@ -26,7 +26,9 @@ internal static class CanvasViewport
 		if (double.IsNaN(bounds.Width) || double.IsNaN(bounds.Height) || bounds.Width == 0.0 || bounds.Height == 0.0)
 			return null;
 
-		float scale = ClampScale((float)Math.Min((width - 100) / bounds.Width, (height - 100) / bounds.Height));
+		double horizontalPadding = Math.Min(100, width * 0.25);
+		double verticalPadding = Math.Min(100, height * 0.25);
+		float scale = ClampScale((float)Math.Min((width - horizontalPadding) / bounds.Width, (height - verticalPadding) / bounds.Height));
 		var center = RectangleHelper.RectangleCenterPoint(bounds);
 		return new Matrix3x2(scale, 0f, 0f, scale,
 			(float)(width / 2 - center.X * scale), (float)(height / 2 + center.Y * scale));

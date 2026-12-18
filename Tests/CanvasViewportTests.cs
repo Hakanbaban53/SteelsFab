@@ -71,4 +71,19 @@ public sealed class CanvasViewportTests
 		Assert.Equal(80, visible.Height, 4);
 		Assert.Null(CanvasViewport.Fit(new RectangleF(0, 0, 0, 50), 600, 400));
 	}
+
+	[Fact]
+	public void FitUsesAvailableHeightWhenTheCanvasIsShort()
+	{
+		var bounds = new RectangleF(0, 0, 3000, 1500);
+		var fitted = CanvasViewport.Fit(bounds, 580, 88);
+
+		Assert.NotNull(fitted);
+		var first = CanvasViewport.ToScreenPoint(fitted.Value, Vector2.Zero);
+		var last = CanvasViewport.ToScreenPoint(fitted.Value, new Vector2(3000, 1500));
+		Assert.Equal(11f, last.Y, 3);
+		Assert.Equal(77f, first.Y, 3);
+		Assert.InRange(first.X, 0, 290);
+		Assert.InRange(last.X, 290, 580);
+	}
 }

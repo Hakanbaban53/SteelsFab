@@ -1,10 +1,26 @@
 <base:PropertyDialogPanel x:Class="SteelsCAM.CadCam.DrawingDialogs.UcTextToolsInputDialog"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:base="using:SteelsCAM.CadCam.DrawingDialogs.Base"
-        Loaded="UcTextToolsInputDialog_Loaded" MinWidth="406" MaxWidth="560" x:CompileBindings="False">
-  <StackPanel Margin="16,15,16,8">
-    <Label Classes="form-label" Target="{Binding #txtText}" Content="{DynamicResource EnterText}" />
-    <base:PropertyInputBox x:Name="txtText" Classes="application-dialog property-input" MinHeight="34" Rule="RequiredText" Text="{Binding Text, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+        Loaded="UcTextToolsInputDialog_Loaded" SizeChanged="UpdateTouchColumns"
+        MinWidth="406" MaxWidth="560" x:CompileBindings="False">
+  <base:PropertyDialogPanel.Styles>
+    <Style Selector="StackPanel#textFields">
+      <Setter Property="Margin" Value="16,15,16,8" />
+    </Style>
+    <Style Selector=":is(UserControl).short StackPanel#textFields">
+      <Setter Property="Margin" Value="8,0" />
+    </Style>
+    <Style Selector=":is(UserControl).short Label#textLabel">
+      <Setter Property="Margin" Value="6,0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </base:PropertyDialogPanel.Styles>
+  <StackPanel Name="textFields">
+    <DockPanel>
+      <Label Name="textLabel" DockPanel.Dock="Top" Classes="form-label" Target="{Binding #txtText}" Content="{DynamicResource EnterText}" />
+      <base:PropertyInputBox x:Name="txtText" Classes="application-dialog property-input text-content"
+                             Rule="RequiredText" Text="{Binding Text, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+    </DockPanel>
 
     <Grid Margin="0,8,0,0">
       <Grid.ColumnDefinitions>
@@ -39,17 +55,23 @@
       </StackPanel>
     </Grid>
 
-    <UniformGrid Columns="3" Margin="0,8,0,0">
+    <UniformGrid Name="textDimensions" Columns="3" Margin="0,8,0,0">
       <StackPanel Margin="0,0,10,0">
-        <Label Classes="form-label" Target="{Binding #txtTextHeight}" Content="{DynamicResource TextHeight}" />
+        <Label Classes="form-label" Target="{Binding #txtTextHeight}">
+          <TextBlock Text="{DynamicResource TextHeight}" TextWrapping="Wrap" />
+        </Label>
         <base:PropertyInputBox x:Name="txtTextHeight" Classes="application-dialog property-input" TextAlignment="Left" AllowNegative="False" DefaultToOne="True" Rule="NonZero" Text="{Binding FontSize, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
       </StackPanel>
       <StackPanel Margin="0,0,10,0">
-        <Label Classes="form-label" Target="{Binding #txtTextWidth}" Content="{DynamicResource TextWidth}" />
+        <Label Classes="form-label" Target="{Binding #txtTextWidth}">
+          <TextBlock Text="{DynamicResource TextWidth}" TextWrapping="Wrap" />
+        </Label>
         <base:PropertyInputBox x:Name="txtTextWidth" Classes="application-dialog property-input" TextAlignment="Left" AllowNegative="False" DefaultToOne="True" Text="{Binding TextWidth, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
       </StackPanel>
       <StackPanel>
-        <Label Classes="form-label" Target="{Binding #txtSkewAngle}" Content="{DynamicResource Slant}" />
+        <Label Classes="form-label" Target="{Binding #txtSkewAngle}">
+          <TextBlock Text="{DynamicResource Slant}" TextWrapping="Wrap" />
+        </Label>
         <base:PropertyInputBox x:Name="txtSkewAngle" Classes="application-dialog property-input" TextAlignment="Left" Text="{Binding SkewAngle, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
       </StackPanel>
     </UniformGrid>

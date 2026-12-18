@@ -125,8 +125,24 @@
       <Setter Property="Width" Value="56" />
     </Style>
     <Style Selector=":is(UserControl).cam-panel.compact TextBox#CamPartSpacing">
+      <Setter Property="MinWidth" Value="0" />
       <Setter Property="Height" Value="44" />
       <Setter Property="Width" Value="48" />
+    </Style>
+    <Style Selector="Button#CamSortParts">
+      <Setter Property="Margin" Value="0,0,10,0" />
+    </Style>
+    <Style Selector=":is(UserControl).cam-panel.compact Button#CamSortParts">
+      <Setter Property="Margin" Value="0,0,6,0" />
+    </Style>
+    <Style Selector="ContentPresenter#PART_SelectedContentHost">
+      <Setter Property="Height" Value="112" />
+    </Style>
+    <Style Selector=":is(UserControl).cam-panel.empty-parts ContentPresenter#PART_SelectedContentHost">
+      <Setter Property="Height" Value="68" />
+    </Style>
+    <Style Selector=":is(UserControl).cam-panel.compact ContentPresenter#PART_SelectedContentHost">
+      <Setter Property="Height" Value="NaN" />
     </Style>
     <Style Selector=":is(UserControl).cam-panel.narrow TextBlock#CamJobSummary">
       <Setter Property="TextWrapping" Value="Wrap" />
@@ -221,7 +237,7 @@
                     <TextBlock Text="{DynamicResource AddPart}" />
                   </StackPanel>
                 </Button>
-                <Button Name="CamSortParts" Classes="application-dialog cam-action" Margin="0,0,10,0"
+                <Button Name="CamSortParts" Classes="application-dialog cam-action"
                         IsEnabled="{Binding PartSortingAvailable}" Click="CamSortParts_Click"
                         AutomationProperties.AutomationId="CamSortParts" AutomationProperties.Name="{DynamicResource CamSortParts}">
                   <StackPanel Orientation="Horizontal">
@@ -236,6 +252,7 @@
                   <TextBox Name="CamPartSpacing" Classes="application-dialog" Classes.invalid="{Binding CamPartSpacingError}"
                            AutomationProperties.AutomationId="CamPartSpacing" AutomationProperties.LabeledBy="{Binding #PartSpacingLabel}"
                            MinHeight="32" Padding="5,2" VerticalContentAlignment="Center" TextAlignment="Right"
+                           FlowDirection="LeftToRight" TextInputOptions.ContentType="Number"
                            Text="{ReflectionBinding DistanceBwShapes, Mode=OneWay}" KeyDown="CamPartSpacing_KeyDown" LostFocus="CamPartSpacing_LostFocus" />
                   <TextBlock Text="{Binding CamPanelUnit}" Margin="5,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource ThemeMuted}" />
                   <TextBlock Width="14" Margin="4,0,0,0" Text="!" TextAlignment="Center" FontWeight="Bold" VerticalAlignment="Center"
@@ -272,7 +289,7 @@
               </WrapPanel>
             </Grid>
           </Border>
-          <ContentPresenter Name="PART_SelectedContentHost" Height="112" Content="{Binding #tabCam.SelectedContent}" ClipToBounds="True" />
+          <ContentPresenter Name="PART_SelectedContentHost" Content="{Binding #tabCam.SelectedContent}" ClipToBounds="True" />
         </DockPanel>
       </ScrollViewer>
     </Grid>

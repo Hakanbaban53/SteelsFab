@@ -17,6 +17,43 @@ public sealed class NativeDrawingTests
 	internal static string Fixture => Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "workspace.CCA");
 
 	[Fact]
+	public void SavingACopyAndFailedWritesPreserveTheDrawingDirtyState()
+	{
+		var drawing = new DataModel();
+		string source = Path.Combine(Path.GetDirectoryName(Fixture)!, "legacy-r12.DXF");
+		var original = drawing.Open(source);
+		Assert.NotEmpty(original);
+		drawing.AddObjects(original);
+		drawing.UndoRedoBuffer.Dirty = true;
+		var directory = Directory.CreateTempSubdirectory("steelscam-drawing-save-");
+		try
+		{
+			string copy = Path.Combine(directory.FullName, "copy.DXF");
+			drawing.SaveCopy(copy);
+			Assert.True(drawing.IsDirty);
+			Assert.Equal(original.Count, drawing.Open(copy).Count);
+
+			string selection = Path.Combine(directory.FullName, "selected.DXF");
+			drawing.SaveCopy(selection, [original[0]]);
+			Assert.Equal(original[0].ObjectType, Assert.Single(drawing.Open(selection)).ObjectType);
+			Assert.Equal(original.Count, drawing.DrawingObjects.Count);
+			Assert.True(drawing.IsDirty);
+
+			string blocked = Directory.CreateDirectory(Path.Combine(directory.FullName, "blocked.DXF")).FullName;
+			Assert.Throws<IOException>(() => drawing.Save(blocked));
+			Assert.True(drawing.IsDirty);
+			Assert.Equal(original.Count, drawing.DrawingObjects.Count);
+
+			drawing.Save(copy);
+			Assert.False(drawing.IsDirty);
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+	}
+
+	[Fact]
 	public void NativePartBackgroundRetainsTheLegacyStringField()
 	{
 		var model = RuntimeTypeModel.Create();
@@ -160,6 +197,9 @@ public sealed class NativeDrawingTests
 		Assert.Equal((80.0, 52.5, 4.0), (hole.Center.X, hole.Center.Y, hole.Radius));
 		var part = Assert.Single(sheet.Parts);
 		Assert.Equal(("Plate", 6, 2, 4), (part.Title, part.TotalParts, part.NestedParts, part.RemainingParts));
+		var workspaceSheet = SheetHelper.LoadSheet(fixture);
+		Assert.NotNull(workspaceSheet);
+		Assert.Same(Assert.Single(workspaceSheet.ActiveLayer.Objects), Assert.Single(workspaceSheet.PartsColletion).Part);
 
 		var directory = Directory.CreateTempSubdirectory("steelscam-nest-part-");
 		try

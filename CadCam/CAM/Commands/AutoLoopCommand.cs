@@ -5,8 +5,6 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
@@ -15,31 +13,31 @@ public class AutoLoopCommand : BaseCommand
 {
 	private bool bool_3 = true;
 
-	public override void Execute()
+	public override async void Execute()
 	{
-		if (!CanExecute())
+		if (CurrentCanvas is not CamCanvas canvas)
 		{
 			CurrentCanvas.SetCommand(new NoneCommand());
+			return;
 		}
 		if (CurrentCanvas.DataModel.SelectedCount == 0)
 		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+			await canvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
 			CurrentCanvas.SetCommand(new NoneCommand());
 			return;
 		}
-		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
-		if (!bool_3 && LoopHelper.IsToolPathExist(wPFCamCanvas))
+		if (!bool_3 && LoopHelper.IsToolPathExist(canvas))
 		{
-			Common.ShowMessage(CurrentCanvas.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CurrentCanvas.GetUIMessage("INVALID_OPERATION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
-			wPFCamCanvas.DataModel.RemoveSelectedObjects();
-			wPFCamCanvas.DoInvalidate();
+			await canvas.ShowCommandMessage(canvas.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), canvas.GetUIMessage("INVALID_OPERATION"), MessageBoxIcon.Information);
+			canvas.DataModel.RemoveSelectedObjects();
+			canvas.DoInvalidate();
 			return;
 		}
 		Configuration configuration = Configuration.GetConfiguration();
-		LoopSetting loopSetting = configuration.LoopSetting;
-		FrmLoopSettingDialog frmLoopSettingDialog = new FrmLoopSettingDialog(loopSetting);
-		DialogHelper.ShowAvaloniaDialog(CurrentCanvas.GetOwnerWindow(), frmLoopSettingDialog);
-		if (frmLoopSettingDialog.IsOkClicked)
+		bool accepted = await canvas.EditLoopSettings(configuration.LoopSetting);
+		if (canvas.CurrentCommand != this)
+			return;
+		if (accepted)
 		{
 			Configuration.Save(configuration);
 			Configuration.ReadAndUpdateLastJobConfig();

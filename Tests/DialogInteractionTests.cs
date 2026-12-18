@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -6,21 +7,29 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using SkiaSharp;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.Rendering;
+using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.Data.Storage;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
 using SteelsCAM.Pipe;
+using SteelsCAM.Printing.Utils;
 using SteelsCAM.Printing.Views;
 using SteelsCAM.Simulator;
 using Xunit;
@@ -43,6 +52,150 @@ public sealed class DialogInteractionTestCollection;
 [Collection(nameof(DialogInteractionTests))]
 public sealed class DialogInteractionTests
 {
+	[Fact]
+	public async Task CamEssiImportWithoutCuttingGeometryKeepsTheCurrentSheet()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-empty-essi-");
+		try
+		{
+			string path = Path.Combine(directory.FullName, "empty.mpg");
+			File.WriteAllText(path, "39\n");
+			await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+			await session.Dispatch(() =>
+			{
+				var canvas = new CamCanvas();
+				canvas.Initialize();
+				var existing = LineTool.GetLine(new LineParameter(new UnitPoint(4, 8), new UnitPoint(12, 16)));
+				canvas.DataModel.AddObject(existing);
+				bool addedParts = false;
+
+				Assert.False(new ESSIImportExport().Open(path, ref canvas, ref addedParts));
+				Assert.Contains(existing, canvas.DataModel.ActiveLayer.Objects);
+				Assert.False(addedParts);
+				return true;
+			}, CancellationToken.None);
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+	}
+
+	[Fact]
+	public async Task PipeAssemblyCpuPreviewCentersTheModelAtHighDensity()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var preview = new PipePreviewControl();
+			preview.SetModel(PipeCatalogArt.Drawing(2));
+			preview.SetOrientation(false);
+			var window = new Window { Width = 360, Height = 240, Content = preview, RequestedThemeVariant = ThemeVariant.Light };
+			window.SetRenderScaling(2);
+			window.Show();
+			try
+			{
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				using var frame = window.CaptureRenderedFrame();
+				Assert.NotNull(frame);
+				using var encoded = new MemoryStream();
+				frame.Save(encoded, PngBitmapEncoderOptions.Default);
+				encoded.Position = 0;
+				using var image = SKBitmap.Decode(encoded);
+				Assert.Equal(720, image.Width);
+				int row = image.Height / 2;
+				var background = image.GetPixel(image.Width / 4, row);
+				var center = image.GetPixel(image.Width / 2, row);
+				Assert.True(center.Red + 20 < background.Red, $"Center {center}, background {background}.");
+			}
+			finally
+			{
+				window.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task PipeAssemblyKeepsTheCameraAndGuidesWhenToolsMoveBesideTheModel()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var preview = new PipePreviewControl();
+			var pane = new PipeModelPane(preview);
+			pane.SetPartLegend([("Main pipe", 0), ("Branch", 1)]);
+			var window = new Window { Width = 360, Height = 440, Content = pane };
+			window.Show();
+			try
+			{
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				var views = pane.FindControl<ComboBox>("views");
+				var guides = pane.FindControl<ToggleButton>("reference");
+				views.SelectedIndex = 3;
+				guides.IsChecked = false;
+
+				window.Width = 560;
+				window.Height = 175;
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				Assert.True(preview.Bounds.Height > pane.Bounds.Height / 2,
+					$"Preview {preview.Bounds} inside assembly pane {pane.Bounds}.");
+				Assert.Equal(180, preview.Azimuth);
+				Assert.False(preview.ShowOrientation);
+
+				window.Width = 360;
+				window.Height = 440;
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				Assert.True(preview.Bounds.Width > 300);
+				Assert.Equal(3, views.SelectedIndex);
+				Assert.False(guides.IsChecked);
+			}
+			finally
+			{
+				window.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task PipeDevelopmentPreviewKeepsRoomInShortWorkspace()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var development = new PipeDevelopmentPane();
+			using var workspace = new PipeWorkspace("Templates")
+			{
+				Content = development,
+				TransferDevelopment = (_, _, _) => Task.CompletedTask
+			};
+			var window = new Window { Width = 360, Height = 460, Content = workspace };
+			window.Show();
+			try
+			{
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				Assert.True(development.View.Bounds.Width > 300);
+
+				window.Width = 560;
+				window.Height = 156;
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				Assert.True(development.View.Bounds.Height >= 100,
+					$"Preview {development.View.Bounds} inside development pane {development.Bounds}.");
+
+				window.Width = 360;
+				window.Height = 460;
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				Assert.True(development.View.Bounds.Width > 300);
+			}
+			finally
+			{
+				window.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
 	[Fact]
 	public async Task PipeDiagramBackRestoresTheDraftAndReturnsFocus()
 	{
@@ -110,6 +263,23 @@ public sealed class DialogInteractionTests
 				Assert.False(workspace.Inspector.IsVisible);
 				Assert.Same(tools, window.FocusManager?.GetFocusedElement());
 				Assert.False(workspace.TryCloseInspector());
+
+				window.Width = 820;
+				window.Height = 1180;
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				Assert.False(workspace.Inspector.IsVisible);
+				tools.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				workspace.Inspector.InspectorTabs.SelectedIndex = 1;
+				workspace.FlowDirection = FlowDirection.RightToLeft;
+				workspace.PlaybackControls.PlaybackProgress.Value = 0.5;
+
+				window.Width = 360;
+				window.Height = 640;
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				Assert.True(workspace.Inspector.IsVisible);
+				Assert.Equal(1, workspace.Inspector.InspectorTabs.SelectedIndex);
+				Assert.Equal(FlowDirection.LeftToRight, workspace.PlaybackControls.PlaybackProgress.FlowDirection);
+				Assert.Equal(0.5, workspace.PlaybackControls.PlaybackProgress.Value);
 			}
 			finally
 			{
@@ -162,20 +332,63 @@ public sealed class DialogInteractionTests
 	}
 
 	[Fact]
+	public async Task EmbeddedPrintPreviewRendersAndClosesWithoutClosingTheWorkspace()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var drawing = new GeometryDrawing { Geometry = new RectangleGeometry(new Rect(0, 0, 120, 80)) };
+			var preview = PrintControlFactory.CreatePreview(drawing, new Size(120, 80));
+			var workspace = new Grid { Children = { preview } };
+			var window = new Window { Width = 360, Height = 640, Content = workspace };
+			var pages = preview.FindControl<StackPanel>("PagePreviewContainer");
+			var actions = preview.FindControl<WrapPanel>("PrintActions");
+			var ready = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+			actions.PropertyChanged += (_, args) =>
+			{
+				if (args.Property == InputElement.IsEnabledProperty && actions.IsEnabled && pages.Children.Count > 0)
+					ready.TrySetResult();
+			};
+			preview.Finished += () => workspace.Children.Remove(preview);
+			window.Show();
+			try
+			{
+				await ready.Task.WaitAsync(TimeSpan.FromSeconds(10));
+				Assert.NotEmpty(pages.Children);
+
+				var close = preview.FindControl<Button>("ClosePreviewButton");
+				Assert.True(close.IsEnabled);
+				close.Command.Execute(close.CommandParameter);
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+
+				Assert.Empty(workspace.Children);
+				Assert.Empty(pages.Children);
+				Assert.True(window.IsVisible);
+			}
+			finally
+			{
+				window.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
 	public async Task InvalidPipeBranchCellKeepsKeyboardFocusUntilTheValueCanBeApplied()
 	{
 		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
 		await session.Dispatch(async () =>
 		{
 			var branch = new VesselRadialPipes(65, 85, 105, 0, 90);
-			var dialog = new PipesFrm([branch]) { Width = 344, Height = 312 };
+			var content = new PipeBranchEditor([branch]);
+			var dialog = new PipesFrm(content) { Width = 344, Height = 312 };
 			var owner = new Window();
 			owner.Show();
 			try
 			{
 				var completion = dialog.ShowDialog(owner);
 				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
-				var grid = dialog.FindControl<DataGrid>("BranchDimensions");
+				var grid = content.FindControl<DataGrid>("BranchDimensions");
 				Assert.NotNull(grid);
 				Assert.True(grid.BeginEdit());
 				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
@@ -185,13 +398,13 @@ public sealed class DialogInteractionTests
 				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
 				Assert.Same(editor, dialog.FocusManager?.GetFocusedElement());
 				Assert.Equal(editor.Text.Length, Math.Abs(editor.SelectionEnd - editor.SelectionStart));
-				Assert.Null(dialog.Branches);
+				Assert.Null(content.Branches);
 
 				editor.Text = "70";
 				var apply = Assert.Single(dialog.GetVisualDescendants().OfType<Button>(), button => button.IsDefault);
 				apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 				await completion.WaitAsync(TimeSpan.FromSeconds(5));
-				Assert.Equal(70, Assert.Single(dialog.Branches).B);
+				Assert.Equal(70, Assert.Single(content.Branches).B);
 				Assert.Equal(65, branch.B);
 			}
 			finally
@@ -210,14 +423,15 @@ public sealed class DialogInteractionTests
 		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
 		await session.Dispatch(async () =>
 		{
-			var dialog = new PipesFrm([new VesselRadialPipes(65, 85, 105, 0, 90)]);
+			var content = new PipeBranchEditor([new VesselRadialPipes(65, 85, 105, 0, 90)]);
+			var dialog = new PipesFrm(content);
 			var owner = new Window();
 			owner.Show();
 			try
 			{
 				var completion = dialog.ShowDialog(owner);
 				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
-				var grid = dialog.FindControl<DataGrid>("BranchDimensions");
+				var grid = content.FindControl<DataGrid>("BranchDimensions");
 				Assert.NotNull(grid);
 				Assert.True(grid.BeginEdit());
 				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
@@ -230,7 +444,7 @@ public sealed class DialogInteractionTests
 
 				dialog.KeyPressQwerty(PhysicalKey.Escape, RawInputModifiers.None);
 				await completion.WaitAsync(TimeSpan.FromSeconds(5));
-				Assert.Null(dialog.Branches);
+				Assert.Null(content.Branches);
 				Assert.True(owner.IsVisible);
 			}
 			finally
@@ -240,6 +454,245 @@ public sealed class DialogInteractionTests
 				owner.Close();
 			}
 			return true;
+		}, CancellationToken.None);
+	}
+
+	[Theory]
+	[InlineData(false)]
+	[InlineData(true)]
+	public async Task CcaStartupReadReportsOpenFailureThroughTheWorkspace(bool exists)
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-cca-");
+		try
+		{
+			string path = Path.Combine(directory.FullName, "invalid.cca");
+			if (exists)
+				File.WriteAllText(path, "invalid drawing");
+
+			await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+			await session.Dispatch(async () =>
+			{
+				var canvas = new CadCanvas();
+				canvas.Initialize();
+				string originalName = canvas.FileName;
+				int messages = 0;
+				canvas.PresentCommandMessage = (message, title, icon) =>
+				{
+					Assert.False(string.IsNullOrWhiteSpace(message));
+					Assert.Equal(canvas.GetUIMessage("CCA_FILE_IMPORT"), title);
+					Assert.Equal(CommonEnums.MessageBoxIcon.Error, icon);
+					messages++;
+					return Task.CompletedTask;
+				};
+
+				await canvas.ReadCcaAsync(path);
+
+				Assert.Equal(1, messages);
+				Assert.Equal(originalName, canvas.FileName);
+				return true;
+			}, CancellationToken.None);
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+	}
+
+	[Fact]
+	public async Task CadTextIsPlacedOnlyAfterConfirmationAndEditingCanBeCancelled()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var canvas = new CadCanvas();
+			canvas.Initialize();
+			canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+			var owner = new Window();
+			owner.Show();
+			async Task PresentTextDraft(PropertyGridForm form, string text, bool accept)
+			{
+				form.UseTouchLayout();
+				owner.Content = form;
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				var editor = Assert.Single(form.GetVisualDescendants().OfType<TextBox>(), field => field.Name == "txtText");
+				editor.Text = text;
+				if (accept)
+					Assert.True(form.Accept());
+			}
+
+			try
+			{
+				var command = new TextCommand(TextCommand.TextToolsCommandType.TextTool);
+				canvas.SetCommand(command);
+				var placement = new UnitPoint(20, 30);
+				var open = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+				canvas.PresentPropertyGrid = async form =>
+				{
+					await PresentTextDraft(form, "CAD draft", accept: true);
+					await open.Task;
+				};
+				command.Execute();
+				command.Execute(placement, CommandEnums.CommandSenderType.MouseDown);
+				Assert.Empty(canvas.DataModel.DrawingObjects);
+				open.SetResult();
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				Assert.Equal(CommandEnums.CommandStatusExtended.Step2, command.CurrentCommandStatusExtended);
+				Assert.Empty(canvas.DataModel.DrawingObjects);
+				command.Execute(placement, CommandEnums.CommandSenderType.MouseDown);
+				var text = Assert.IsType<TextTool>(Assert.Single(canvas.DataModel.DrawingObjects));
+				Assert.Equal("CAD draft", text.TextParam.Text);
+
+				canvas.DataModel.AddObjectToSelectedList(text);
+				var edit = new TextCommand(TextCommand.TextToolsCommandType.TextTool);
+				canvas.SetCommand(edit);
+				canvas.PresentPropertyGrid = form => PresentTextDraft(form, "discard this", accept: false);
+				edit.Execute();
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				Assert.Equal("CAD draft", text.TextParam.Text);
+				Assert.IsType<SelectCommand>(canvas.CurrentCommand);
+			}
+			finally
+			{
+				owner.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task CadRotationKeepsItsReferencePointAfterCancellingAngleEntry()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var canvas = new CadCanvas();
+			canvas.Initialize();
+			canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+			var pivot = new UnitPoint(20, 20);
+			var line = LineTool.GetLine(new LineParameter(pivot, new UnitPoint(60, 20)));
+			canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, line);
+			canvas.DataModel.AddObjectToSelectedList(line);
+			var command = new RotateCadCommand();
+			canvas.SetCommand(command);
+			command.Execute();
+			command.Execute(pivot, CommandEnums.CommandSenderType.MouseDown);
+
+			var owner = new Window();
+			owner.Show();
+			try
+			{
+				canvas.PresentPropertyGrid = form =>
+				{
+					owner.Content = form;
+					return Task.CompletedTask;
+				};
+				Assert.False(await command.EnterAngleAsync());
+				Assert.Same(command, canvas.CurrentCommand);
+				Assert.Equal(CommandEnums.CommandStatusExtended.Step2, command.CurrentCommandStatusExtended);
+				Assert.Equal(60, line.LineParam.EndPoint.X, 3);
+				Assert.Equal(20, line.LineParam.EndPoint.Y, 3);
+
+				canvas.PresentPropertyGrid = async form =>
+				{
+					form.UseTouchLayout();
+					owner.Content = form;
+					await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+					var angle = Assert.Single(form.GetVisualDescendants().OfType<TextBox>());
+					angle.Text = "0";
+					Assert.False(form.Accept());
+					Assert.Equal(60, line.LineParam.EndPoint.X, 3);
+					angle.Text = "90";
+					Assert.True(form.Accept());
+				};
+				Assert.True(await command.EnterAngleAsync());
+				Assert.IsType<NoneCommand>(canvas.CurrentCommand);
+				Assert.Equal(pivot, line.LineParam.StartPoint);
+				Assert.Equal(20, line.LineParam.EndPoint.X, 3);
+				Assert.Equal(60, line.LineParam.EndPoint.Y, 3);
+			}
+			finally
+			{
+				owner.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task RadiusSlotValidationKeepsTheDrawingUnchangedUntilApply()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var canvas = new CadCanvas();
+			canvas.Initialize();
+			canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+			canvas.SetDrawingShape(CommonEnums.eShape.RadiusSlot);
+			var command = new DrawCommand();
+			canvas.SetCommand(command);
+			command.Execute();
+			RadiusSlotInput form = null;
+			int warnings = 0;
+			canvas.PresentRadiusSlotInput = async view =>
+			{
+				form = view;
+				var finished = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+				view.Finished += () => finished.TrySetResult();
+				view.PresentWarning = (_, _) =>
+				{
+					warnings++;
+					return Task.CompletedTask;
+				};
+				await finished.Task;
+			};
+
+			var center = new UnitPoint(20, 30);
+			command.Execute(center, CommandEnums.CommandSenderType.MouseDown);
+			Assert.NotNull(form);
+			form.FindControl<TextBox>("txtOuterRadius").Text = "20";
+			form.FindControl<TextBox>("txtInnerRadius").Text = "30";
+			form.FindControl<TextBox>("txtStartAngle").Text = "0";
+			form.FindControl<TextBox>("txtEndAngle").Text = "90";
+			form.FindControl<Button>("btnYes").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+			Assert.Equal(1, warnings);
+			Assert.False(form.Accepted);
+			Assert.Empty(canvas.DataModel.DrawingObjects);
+
+			form.FindControl<Button>("btnNo").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+			await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+			Assert.Empty(canvas.DataModel.DrawingObjects);
+
+			command.Execute(center, CommandEnums.CommandSenderType.MouseDown);
+			form.FindControl<TextBox>("txtOuterRadius").Text = "30";
+			form.FindControl<TextBox>("txtInnerRadius").Text = "20";
+			form.FindControl<TextBox>("txtStartAngle").Text = "0";
+			form.FindControl<TextBox>("txtEndAngle").Text = "90";
+			form.FindControl<Button>("btnYes").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+			await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+			Assert.True(form.Accepted);
+			Assert.Equal(4, canvas.DataModel.DrawingObjects.Count);
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task PreparingADrawingImportWaitsForPlacementOnTheCanvas()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(() =>
+		{
+			var canvas = new CadCanvas();
+			canvas.Initialize();
+			string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "legacy-r12.DXF");
+			var command = new OpenFileCommand { CurrentCanvas = canvas };
+
+			Assert.False(command.PrepareCadImport(null));
+			Assert.False(command.CaptureSnapPoint);
+			Assert.True(command.PrepareCadImport(path));
+			Assert.Equal(CommandEnums.CommandStatus.ImportDXFMove, command.CurrentOperationStatus);
+			Assert.True(command.CaptureSnapPoint);
+			Assert.Empty(canvas.DataModel.DrawingObjects);
+			return Task.FromResult(true);
 		}, CancellationToken.None);
 	}
 
@@ -864,6 +1317,95 @@ public sealed class DialogInteractionTests
 	}
 
 	[Theory]
+	[InlineData("btnYes", CommonEnums.MessageBoxResult.Yes)]
+	[InlineData("btnNo", CommonEnums.MessageBoxResult.No)]
+	public async Task OwnedSheetConfirmationReturnsTheChosenAction(string action, CommonEnums.MessageBoxResult expected)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var owner = new Window();
+			owner.Show();
+			try
+			{
+				var completion = DialogHelper.ShowOwnedMessageAsync(owner, "Delete sheet 2?", "Delete Sheet",
+					CommonEnums.MessageBoxButtons.YesNo, CommonEnums.MessageBoxIcon.Question);
+				var confirmation = Assert.IsType<FrmMessageBoxExtended>(Assert.Single(owner.OwnedWindows));
+				Assert.False(completion.IsCompleted);
+				Assert.IsType<DialogMessage>(confirmation.Content).FindControl<Button>(action)
+					.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+
+				Assert.Equal(expected, await completion.WaitAsync(TimeSpan.FromSeconds(5)));
+				Assert.True(owner.IsVisible);
+				Assert.Empty(owner.OwnedWindows);
+			}
+			finally
+			{
+				owner.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task PartQuantityKeepsTheDraftOpenUntilAnAllowedValueIsConfirmed()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(() =>
+		{
+			var part = new SinglePartInfo { TotalParts = 4, NestedParts = 2 };
+			var form = new EditPartQuantityForm(part);
+			var quantity = form.FindControl<TextBox>("txtQuantity");
+			var accept = form.FindControl<Button>("btnOk");
+			int finishes = 0;
+			form.Finished += () => finishes++;
+
+			quantity.Text = "1";
+			accept.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+			Assert.True(form.FindControl<TextBlock>("QuantityError").IsVisible);
+			Assert.Equal(4, part.TotalParts);
+			Assert.Equal(0, finishes);
+
+			quantity.Text = "5";
+			accept.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+			Assert.False(form.IsCancel);
+			Assert.Equal(5, part.TotalParts);
+			Assert.Equal(1, finishes);
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task PartQuantityAndActionsFitBesideEachOtherInAShortViewport()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(() =>
+		{
+			var form = new EditPartQuantityForm(new SinglePartInfo { TotalParts = 2 });
+			form.UseTouchLayout();
+			form.SetSideActions(true);
+			var host = new Window { Content = form, Width = 430, Height = 92 };
+			host.Show();
+			try
+			{
+				host.UpdateLayout();
+				var body = form.FindControl<ScrollViewer>("QuantityBody");
+				var quantity = form.FindControl<TextBox>("txtQuantity");
+				var actions = form.FindControl<Border>("QuantityActions");
+				Assert.True(body.Viewport.Height >= quantity.Bounds.Height);
+				Assert.True(quantity.Bounds.Height >= 44);
+				Assert.Equal(1, Grid.GetColumn(actions));
+				Assert.True(actions.Bounds.Height >= 44);
+			}
+			finally
+			{
+				host.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Theory]
 	[InlineData(CommonEnums.MessageBoxButtons.YesNoCancel, false, false, CommonEnums.MessageBoxResult.Cancel)]
 	[InlineData(CommonEnums.MessageBoxButtons.YesNoCancel, false, true, CommonEnums.MessageBoxResult.Cancel)]
 	[InlineData(CommonEnums.MessageBoxButtons.YesNo, true, true, CommonEnums.MessageBoxResult.No)]
@@ -1047,10 +1589,11 @@ public sealed class DialogInteractionTests
 			try
 			{
 				var completion = dialog.ShowDialog(owner);
-				var rectangular = dialog.FindControl<RadioButton>("radioAsRectangularArray");
-				var polar = dialog.FindControl<RadioButton>("radioAsPolarArray");
-				var rows = dialog.FindControl<TextBox>("txtRowQuantity");
-				var parts = dialog.FindControl<TextBox>("txtPartQuantity");
+				var form = Assert.IsType<CopyArrayInput>(dialog.Content);
+				var rectangular = form.FindControl<RadioButton>("radioAsRectangularArray");
+				var polar = form.FindControl<RadioButton>("radioAsPolarArray");
+				var rows = form.FindControl<TextBox>("txtRowQuantity");
+				var parts = form.FindControl<TextBox>("txtPartQuantity");
 				rows.Text = "2";
 				polar.IsChecked = true;
 				polar.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -1065,7 +1608,7 @@ public sealed class DialogInteractionTests
 				polar.IsChecked = true;
 				polar.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 				Assert.Equal("3", parts.Text);
-				dialog.FindControl<Button>("btnPickCenterPoint").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				form.FindControl<Button>("btnPickCenterPoint").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 				await completion.WaitAsync(TimeSpan.FromSeconds(5));
 
 				Assert.True(dialog.IsOkClicked);
@@ -1085,6 +1628,61 @@ public sealed class DialogInteractionTests
 	}
 
 	[Fact]
+	public async Task PolarArrayReturnsToTheSameDraftAndOnlyCopiesAfterConfirmation()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var canvas = new CadCanvas();
+			canvas.Initialize();
+			canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+			var source = ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(new UnitPoint(90, 50), 10));
+			canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, source);
+			canvas.DataModel.AddObjectToSelectedList(source);
+			var command = new CopyAsArrayByOptionCadCommand();
+			canvas.SetCommand(command);
+			var shown = new List<CopyArrayInput>();
+			canvas.PresentCopyArrayInput = async form =>
+			{
+				shown.Add(form);
+				var closed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+				void Finish() => closed.TrySetResult();
+				form.Finished += Finish;
+				await closed.Task;
+				form.Finished -= Finish;
+			};
+
+			command.Execute();
+			var input = Assert.Single(shown);
+			input.FindControl<TextBox>("txtRowQuantity").Text = "2";
+			input.FindControl<RadioButton>("radioAsPolarArray").IsChecked = true;
+			input.FindControl<RadioButton>("radioAsPolarArray").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+			input.FindControl<TextBox>("txtPartQuantity").Text = "3";
+			input.FindControl<Button>("btnPickCenterPoint").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+			await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+			Assert.Equal(CommandEnums.CommandStatusExtended.Step2, command.CurrentCommandStatusExtended);
+			Assert.True(command.CaptureSnapPoint);
+			Assert.Single(canvas.DataModel.DrawingObjects);
+
+			command.Execute(new UnitPoint(40, 50), CommandEnums.CommandSenderType.MouseDown);
+			Assert.Equal(2, shown.Count);
+			Assert.Same(input, shown[1]);
+			Assert.False(input.Accepted);
+			Assert.Equal("2", input.FindControl<TextBox>("txtRowQuantity").Text);
+			Assert.Equal("3", input.FindControl<TextBox>("txtPartQuantity").Text);
+			Assert.Equal("40", input.FindControl<TextBox>("txtCenterPointX").Text);
+			Assert.Equal("50", input.FindControl<TextBox>("txtCenterPointY").Text);
+			Assert.Single(canvas.DataModel.DrawingObjects);
+
+			input.FindControl<Button>("btnYes").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+			await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+			Assert.Equal(3, canvas.DataModel.DrawingObjects.Count);
+			Assert.IsType<NoneCommand>(canvas.CurrentCommand);
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
 	public async Task NestingDocumentShowsASheetPreviewBeforeOpening()
 	{
 		var directory = Directory.CreateTempSubdirectory("steelscam-nesting-preview-");
@@ -1093,6 +1691,12 @@ public sealed class DialogInteractionTests
 			string path = Path.Combine(directory.FullName, "sheet.NEST");
 			ProtoBufInitializer.Init();
 			CamSheetDocument.Create("Sheet", 500, 300).Save(path);
+			var sheet = SheetHelper.LoadSheet(path);
+			sheet.FileName = Path.Combine(directory.FullName, "history.CCM");
+			sheet.UndoRedoBuffer = new UndoRedoBuffer();
+			sheet.UndoRedoBuffer.AddCommand(new UndoRedoAddParts([]));
+			Assert.True(SheetHelper.SaveSheet(sheet));
+			Assert.True(SheetHelper.LoadSheet(sheet.FileName).UndoRedoBuffer.CanUndo);
 			await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
 			await session.Dispatch(async () =>
 			{
@@ -1178,9 +1782,10 @@ public sealed class DialogInteractionTests
 			try
 			{
 				var completion = dialog.ShowDialog(owner);
-				var length = dialog.FindControl<TextBox>("txtRadius");
-				var ok = dialog.FindControl<Button>("btnOk");
-				dialog.FindControl<RadioButton>("rbtnStrategy2").IsChecked = true;
+				var form = Assert.IsType<LoopSettingForm>(dialog.Content);
+				var length = form.FindControl<TextBox>("txtRadius");
+				var ok = form.FindControl<Button>("btnOk");
+				form.FindControl<RadioButton>("rbtnStrategy2").IsChecked = true;
 				length.Text = "-1";
 				ok.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 				Assert.False(dialog.IsOkClicked);
@@ -1201,6 +1806,33 @@ public sealed class DialogInteractionTests
 					dialog.Close();
 				owner.Close();
 			}
+			return true;
+		}, CancellationToken.None);
+	}
+
+	[Fact]
+	public async Task CancellingHostedLoopSettingsPreservesTheCurrentStrategyAndLength()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var settings = new LoopSetting { IsArc = true, Radius = 5 };
+			var canvas = new CamCanvas();
+			canvas.PresentLoopSettings = form =>
+			{
+				form.FindControl<RadioButton>("rbtnStrategy2").IsChecked = true;
+				var length = form.FindControl<TextBox>("txtRadius");
+				length.Text = "8";
+				form.SetShortLayout(true);
+				Assert.Equal("8", length.Text);
+				Assert.True(form.FindControl<RadioButton>("rbtnStrategy2").IsChecked);
+				form.FindControl<Button>("btnCancel").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				return Task.CompletedTask;
+			};
+
+			Assert.False(await canvas.EditLoopSettings(settings));
+			Assert.True(settings.IsArc);
+			Assert.Equal(5, settings.Radius);
 			return true;
 		}, CancellationToken.None);
 	}

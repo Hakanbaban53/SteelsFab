@@ -10,6 +10,8 @@
       <Setter Property="FontSize" Value="12" />
       <Setter Property="VerticalContentAlignment" Value="Center" />
       <Setter Property="TextAlignment" Value="Center" />
+      <Setter Property="FlowDirection" Value="LeftToRight" />
+      <Setter Property="TextInputOptions.ContentType" Value="Number" />
     </Style>
     <Style Selector="Border#cardFrame">
       <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
@@ -38,14 +40,14 @@
         <Border Name="previewFrame" CornerRadius="3" BorderThickness="1"
                 Background="{DynamicResource ThemeCanvas}">
           <Grid Name="previewCanvas" Width="44" Height="44">
-            <Image Name="imgPreviewCanvas" Stretch="Uniform" />
+            <Image Name="imgPreviewCanvas" Stretch="Uniform" FlowDirection="LeftToRight" />
             <TextBlock Name="tbNoDataMessage" IsVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center"
                        Foreground="{DynamicResource ThemeDanger}" FontSize="15" Text="{DynamicResource NoDataFound}" />
           </Grid>
         </Border>
       </DockPanel>
       <StackPanel Grid.Column="1">
-        <Grid ColumnDefinitions="*,Auto,*,Auto">
+        <Grid ColumnDefinitions="*,Auto,*,Auto" FlowDirection="LeftToRight">
           <TextBox Name="txtSheetWidth" Classes="application-dialog sheet-field"
                    AutomationProperties.AutomationId="txtSheetWidth" AutomationProperties.Name="{DynamicResource CamSheetWidth}"
                    GotFocus="SheetDimension_GotFocus" LostFocus="txtSheetWidth_LostFocus" />

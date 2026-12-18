@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Avalonia.Input;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
@@ -15,6 +16,7 @@ public class DrawCommand : BaseCommand
 	private bool bool_3 = true;
 
 	private bool bool_4;
+	private bool radiusSlotInputOpen;
 
 	private TextTool textTool_0;
 
@@ -500,6 +502,8 @@ public class DrawCommand : BaseCommand
 
 	private void method_6()
 	{
+		if (radiusSlotInputOpen)
+			return;
 		bool_4 = false;
 		method_4();
 		if (CurrentCanvas.NewDrawingObject == null)
@@ -733,10 +737,8 @@ public class DrawCommand : BaseCommand
 			}
 			goto IL_04e6;
 		case CommonEnums.eShape.RadiusSlot:
-			{
-				method_19();
-				break;
-			}
+			_ = DrawRadiusSlot();
+			break;
 			IL_04e6:
 			CurrentCanvas.NewDrawingObject.OnMouseDown(CurrentCanvas, MousePoint);
 			method_1();
@@ -1262,33 +1264,45 @@ public class DrawCommand : BaseCommand
 		}
 	}
 
-	private void method_19()
+	private async Task DrawRadiusSlot()
 	{
 		if (ucDrawingInputControlBase_0 != null)
 		{
 			MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
 		}
 		ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-		RadiusSlotParameter radiusSlotParameter = new RadiusSlotParameter(MousePoint);
-		FrmRadiusSlotInputDialog frmRadiusSlotInputDialog = new FrmRadiusSlotInputDialog(radiusSlotParameter);
-		DialogHelper.ShowAvaloniaDialog(null, frmRadiusSlotInputDialog);
-		if (!frmRadiusSlotInputDialog.IsAccepted)
+		var canvas = (CadCanvas)CurrentCanvas;
+		var parameter = new RadiusSlotParameter(MousePoint);
+		var form = new RadiusSlotInput(parameter);
+		var present = canvas.PresentRadiusSlotInput;
+		if (present == null)
+			DialogHelper.ShowAvaloniaDialog(canvas.GetOwnerWindow(), new FrmRadiusSlotInputDialog(form));
+		else
 		{
-			method_20();
-			return;
+			radiusSlotInputOpen = true;
+			try
+			{
+				await present(form);
+			}
+			finally
+			{
+				radiusSlotInputOpen = false;
+			}
+			if (canvas.CurrentCommand != this)
+				return;
 		}
-		RadiusSlotTool radiusSlot = RadiusSlotTool.GetRadiusSlot(new RadiusSlotParameter(radiusSlotParameter.CenterPoint, radiusSlotParameter.OuterRadius, radiusSlotParameter.InnerRadius, radiusSlotParameter.StartAngle, radiusSlotParameter.EndAngle));
-		if (radiusSlot == null)
+
+		if (form.Accepted)
 		{
-			method_20();
-			return;
+			var shapes = RadiusSlotTool.GetRadiusSlot(parameter).RadiusSlotParameter.DrawingObjects;
+			foreach (var shape in shapes)
+				shape.IsSelected = false;
+			canvas.DataModel.AddObjects(canvas.DataModel.ActiveLayer, shapes);
+			canvas.DoInvalidate();
 		}
-		radiusSlot.RadiusSlotParameter.DrawingObjects.ForEach((IDrawObject idrawObject_0) =>
-		{
-			idrawObject_0.IsSelected = false;
-		});
-		CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, radiusSlot.RadiusSlotParameter.DrawingObjects);
 		method_20();
+		if (present != null)
+			bool_4 = false;
 	}
 
 	private void method_20()

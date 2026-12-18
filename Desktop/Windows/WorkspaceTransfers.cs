@@ -3,7 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Platform.Storage;
+using Avalonia.VisualTree;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Canvases;
@@ -16,6 +19,7 @@ namespace SteelsCAM.Desktop;
 public partial class MainWorkspace
 {
 	private IReadOnlyList<string> lastGCodeOutputs = Array.Empty<string>();
+	private (IStorageFile File, string Name) cadSaveDestination;
 
 	private async void ExportGCode_Click(object sender, RoutedEventArgs e)
 	{
@@ -277,17 +281,211 @@ public partial class MainWorkspace
 		FocusDrawingInput();
 	}
 
-	private async Task<bool> ConfirmCadReplacement()
+	private async Task<bool> ConfirmCadReplacement(bool saveCurrentDxf = false)
 	{
 		if (!cadCanvas.IsDirty && !cadCanvas.DataModel.UndoRedoBuffer.Dirty)
 			return true;
 		string message = CommonFunction.GetUIMessage("DO_YOU_WANT_TO_SAVE_FILE");
 		string title = CommonFunction.GetUIMessage("SAVE_FILE");
 		var answer = OwnerWindow is { } owner
-			? DialogHelper.ShowMessage(owner, message, title, CommonEnums.MessageBoxButtons.YesNoCancel, MessageBoxIconKind.Question)
+			? await DialogHelper.ShowOwnedMessageAsync(owner, message, title, CommonEnums.MessageBoxButtons.YesNoCancel, MessageBoxIconKind.Question)
 			: await ShowWorkspaceMessage(message, title, CommonEnums.MessageBoxButtons.YesNoCancel, MessageBoxIconKind.Question);
-		return answer == CommonEnums.MessageBoxResult.No ||
-			(answer == CommonEnums.MessageBoxResult.Yes && SaveCadOnClose());
+		if (answer != CommonEnums.MessageBoxResult.Yes)
+			return answer == CommonEnums.MessageBoxResult.No;
+		return OwnerWindow != null ? SaveCadOnClose(saveCurrentDxf) : await SaveCadWithStorage(title) != null;
+	}
+
+	private async Task PickCadDrawing()
+	{
+		var topLevel = TopLevel.GetTopLevel(this);
+		if (topLevel?.StorageProvider is not { CanOpen: true } storage || !workspace.IsEnabled)
+			return;
+
+		string title = FindText("LPB_Open");
+		var extensions = OpenFileCommand.CadFileTypes();
+		var previousFocus = topLevel.FocusManager?.GetFocusedElement();
+		OpenFileCommand command = null;
+		try
+		{
+			IReadOnlyList<IStorageFile> documents;
+			workspace.IsEnabled = false;
+			try
+			{
+				documents = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
+				{
+					Title = title,
+					FileTypeFilter = [FilePickerFileTypes.All]
+				});
+			}
+			finally
+			{
+				workspace.IsEnabled = true;
+				previousFocus?.Focus();
+			}
+
+			if (documents.Count == 0)
+				return;
+			using var file = documents[0];
+			if (!this.IsAttachedToVisualTree())
+				return;
+			string name = Path.GetFileName(file.Name);
+			if (!FileManager.HasSupportedExtension(name, extensions))
+				throw new InvalidDataException(CommonFunction.GetUIMessage("INVALID_OPERATION"));
+			string path = await PreviewImportedFile(this, file, name, extensions, "ImportedDrawings");
+			if (path == null || IsPipeWorkspaceSelected || CurrentAppMode != CommonEnums.eApplicationMode.CAD)
+				return;
+
+			command = new OpenFileCommand();
+			method_1(command);
+			cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnOpen.HeaderResourceKey);
+			if (!command.PrepareCadImport(path))
+				throw new InvalidDataException(CommonFunction.GetUIMessage("FILE_FORMAT"));
+			UpdateDocumentTitle();
+			FocusDrawingInput();
+		}
+		catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
+		{
+			if (command != null && cadCanvas.CurrentCommand == command)
+				cadCanvas.SetCommand(new NoneCommand());
+			if (this.IsAttachedToVisualTree())
+				await ShowWorkspaceMessage(error.Message, title, CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Warning);
+		}
+	}
+
+	private async Task SaveCadFromToolbar(bool saveAs)
+	{
+		if (!workspace.IsEnabled || saveAs && cadCanvas.DataModel.DrawingObjects.Count == 0)
+			return;
+
+		List<IDrawObject> selection = null;
+		if (saveAs && cadCanvas.DataModel.SelectedCount > 0)
+		{
+			selection = cadCanvas.DataModel.SelectedObjects.Where(shape => shape.ObjectType != CommonEnums.eShape.Image).ToList();
+			if (selection.Count == 0)
+				return;
+			cadCanvas.AddAssociatedDrawingDimensions(selection);
+		}
+
+		string title = FindText(saveAs ? "LPB_SaveAs" : "LPB_Save");
+		if (await SaveCadWithStorage(title, saveAs, selection) is { } savedName)
+			await ShowWorkspaceMessage(string.Format(LocalizedText.Get("Diagnostics.SavedFile"), savedName), title,
+				CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Information);
+	}
+
+	private async Task<string> SaveCadWithStorage(string title, bool saveAs = false, List<IDrawObject> selection = null)
+	{
+		var topLevel = TopLevel.GetTopLevel(this);
+		if (topLevel == null || cadCanvas.DataModel is not DataModel drawing || !workspace.IsEnabled)
+			return null;
+
+		string currentPath = cadCanvas.FileName;
+		string extension = Path.GetExtension(currentPath)?.ToLowerInvariant();
+		var currentDocument = cadSaveDestination.Name == currentPath ? cadSaveDestination.File : null;
+		IStorageFile document = saveAs ? null : currentDocument;
+		string localPath = !saveAs && document == null && (extension is ".dxf" or ".cca") && Path.IsPathFullyQualified(currentPath)
+			? currentPath : null;
+		var storage = topLevel.StorageProvider;
+		bool needsPicker = document == null && localPath == null;
+		if (needsPicker && storage?.CanSave != true)
+			return null;
+
+		var previousFocus = topLevel.FocusManager?.GetFocusedElement();
+		IStorageFile pickedDocument = null;
+		string pickedName = null;
+		bool writesCurrentDocument = false;
+		workspace.IsEnabled = false;
+		try
+		{
+			if (needsPicker)
+			{
+				bool allowPipe = extension == ".pipe";
+				var dxf = new FilePickerFileType("DXF") { Patterns = ["*.dxf"] };
+				pickedDocument = await storage.SaveFilePickerAsync(new FilePickerSaveOptions
+				{
+					Title = title,
+					SuggestedFileName = Path.GetFileNameWithoutExtension(currentPath),
+					DefaultExtension = "dxf",
+					FileTypeChoices = allowPipe ? [dxf, new FilePickerFileType("PIPE") { Patterns = ["*.pipe"] }] : [dxf]
+				});
+				if (pickedDocument == null || !this.IsAttachedToVisualTree())
+					return null;
+
+				pickedName = pickedDocument.Name;
+				extension = Path.GetExtension(pickedName)?.ToLowerInvariant();
+				if (extension != ".dxf" && !(allowPipe && extension == ".pipe"))
+					throw new IOException(CommonFunction.GetUIMessage("FILE_FORMAT"));
+				document = pickedDocument;
+			}
+			writesCurrentDocument = currentDocument != null && currentDocument.Path == document?.Path;
+			await WriteCadDrawing(drawing, selection, document, localPath, extension);
+			if (!this.IsAttachedToVisualTree() || cadCanvas.DataModel != drawing)
+				return null;
+
+			if (selection == null)
+			{
+				if (pickedDocument != null)
+				{
+					ReleaseCadSaveDestination();
+					cadSaveDestination = (pickedDocument, pickedName);
+					pickedDocument = null;
+					cadCanvas.FileName = pickedName;
+				}
+				cadCanvas.IsDirty = false;
+				drawing.UndoRedoBuffer.Dirty = false;
+				UpdateDocumentTitle();
+			}
+			else if (writesCurrentDocument)
+				drawing.UndoRedoBuffer.Dirty = true;
+			return pickedName ?? Path.GetFileName(currentPath);
+		}
+		catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+		{
+			if (writesCurrentDocument)
+				drawing.UndoRedoBuffer.Dirty = true;
+			ExceptionHelper.LogError(error);
+		}
+		finally
+		{
+			pickedDocument?.Dispose();
+			workspace.IsEnabled = true;
+			previousFocus?.Focus();
+		}
+		if (this.IsAttachedToVisualTree())
+			await ShowWorkspaceMessage(LocalizedText.Get("Workspace.DrawingSaveFailed"), title,
+				CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Error);
+		return null;
+	}
+
+	private static async Task WriteCadDrawing(DataModel drawing, List<IDrawObject> selection, IStorageFile document,
+		string localPath, string extension)
+	{
+		var folder = localPath == null ? Directory.CreateTempSubdirectory("steelscam-cad-")
+			: Directory.CreateDirectory(Path.Combine(Path.GetDirectoryName(localPath), Path.GetRandomFileName()));
+		try
+		{
+			string stagedPath = Path.Combine(folder.FullName, "drawing" + extension.ToUpperInvariant());
+			drawing.SaveCopy(stagedPath, selection);
+			if (localPath != null)
+			{
+				File.Move(stagedPath, localPath, overwrite: true);
+				return;
+			}
+			await using var input = File.OpenRead(stagedPath);
+			await using var output = await document.OpenWriteAsync();
+			if (output.CanSeek)
+				output.SetLength(0);
+			await input.CopyToAsync(output);
+		}
+		finally
+		{
+			folder.Delete(recursive: true);
+		}
+	}
+
+	private void ReleaseCadSaveDestination()
+	{
+		cadSaveDestination.File?.Dispose();
+		cadSaveDestination = default;
 	}
 
 	private static List<IDrawObject> CopyGeometry(IEnumerable<IDrawObject> source)

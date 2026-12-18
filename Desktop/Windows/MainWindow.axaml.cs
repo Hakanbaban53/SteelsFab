@@ -374,19 +374,21 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		Content = singleSurface ? new Grid { Children = { workspace } } : workspace;
 		Loaded += InitializeWorkspace;
 		SizeChanged += UpdateResponsiveCommandLayout;
-		if (!singleSurface)
-			SetInterfaceCulture(Configuration.GetConfiguration().CurrentLanguage);
+		SetInterfaceCulture(eLanguare_0);
 		DialogHelper.ApplyLocalizedResources(this, "mainwindow");
 		cadCanvas.Initialize();
 		if (singleSurface)
 		{
 			cadCanvas.PresentProperties = ShowCadProperties;
+			cadCanvas.PresentRadiusSlotInput = ShowRadiusSlotInput;
+			cadCanvas.PresentCopyArrayInput = ShowCopyArrayInput;
 			cadCanvas.PresentCommandMessage = camCanvas.PresentCommandMessage = ShowWorkspaceCommandMessage;
 			cadCanvas.PresentPropertyGrid = camCanvas.PresentPropertyGrid = ShowPropertyGrid;
 			cadCanvas.PresentInvalidCAxisWarning = camCanvas.PresentInvalidCAxisWarning = ShowInvalidCAxisWarning;
 			camCanvas.PresentPartScope = ShowPartScope;
 			camCanvas.PresentDeleteBevelInput = ShowDeleteBevelInput;
 			camCanvas.PresentBevelInput = ShowBevelInput;
+			camCanvas.PresentLoopSettings = ShowLoopSettings;
 		}
 		camCanvas.Initialize();
 		sideTools = new MainWindowSideTools();
@@ -462,6 +464,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 	public void Dispose()
 	{
 		AppTheme.Changed -= OnAppThemeChanged;
+		ReleaseCadSaveDestination();
 		cadCanvasDx.ProgressOverlay.IsBusy = false;
 		camCanvasDx.ProgressOverlay.IsBusy = false;
 		pipeWorkspace?.Dispose();
@@ -596,7 +599,9 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			SheetInfo sheet = SheetHelper.LoadSheet(path);
 			if (sheet?.ActiveLayer == null || sheet.InformerLayer == null || sheet.SheetSize.Width <= 0 || sheet.SheetSize.Height <= 0)
 			{
-				method_152(path);
+				await cadCanvas.ReadCcaAsync(path);
+				UpdateDocumentTitle();
+				method_17();
 				break;
 			}
 			method_316(CommonEnums.eApplicationMode.CAM);
@@ -1176,8 +1181,20 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 	private void qabtnRotateWithAngleCAD_Click(object sender, RoutedEventArgs e)
 	{
 		method_311(sideTools.qabtnRotateWithAngleCAD);
-		method_279(CommonEnums.eCommandType.Rotate);
-		method_1(new RotateCadCommand(ucDrawingInputControlBase_0));
+		var input = new UcRotateInputControl();
+		var command = new RotateCadCommand(input);
+		if (cadCanvas.PresentPropertyGrid != null)
+			input.UseTouchAngleInput(async () =>
+			{
+				if (!await command.EnterAngleAsync())
+					return;
+				method_3();
+				method_286(cadCanvas.CurrentCommand);
+				cadCanvas.ClearStatusBarMessage();
+			});
+		ucDrawingInputControlBase_0 = input;
+		method_281();
+		method_1(command);
 		CurrentCommand.Execute();
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
@@ -1586,10 +1603,10 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			CloseCommandDrawers();
 			if (pipeWorkspace == null)
 			{
-				pipeWorkspace = new SteelsCAM.Pipe.PipeWorkspace(FindText("PipeCatalogTitle"),
-					PresentHostedWindow)
+				pipeWorkspace = new SteelsCAM.Pipe.PipeWorkspace(FindText("PipeCatalogTitle"))
 				{
-					TransferDevelopment = TransferPipeDevelopment
+					TransferDevelopment = TransferPipeDevelopment,
+					PresentBranchEditor = ShowPipeBranchEditor
 				};
 				workspace.PipeHost.Child = pipeWorkspace;
 				var header = new PipeWorkspaceHeader(pipeWorkspace, FindText("PipeModule"),
@@ -1917,7 +1934,8 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		{
 			return;
 		}
-		CommandLayout next = width < 690 ? CommandLayout.Phone : width < 1220 ? CommandLayout.Tablet : CommandLayout.Desktop;
+		double phoneMaxWidth = Bounds.Height < 420 ? 640 : 690;
+		CommandLayout next = width < phoneMaxWidth ? CommandLayout.Phone : width < 1220 ? CommandLayout.Tablet : CommandLayout.Desktop;
 		bool desktop = next == CommandLayout.Desktop;
 		bool phone = next == CommandLayout.Phone;
 		sideTools.ApplyLayout(desktop, phone, width, Bounds.Height);
@@ -3001,67 +3019,59 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		method_17();
 	}
 
-	private void method_69(object sender, RoutedEventArgs e)
+	private async Task DeleteSelectedCamSheets()
 	{
-		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD || SelectedPanel == null || pnlMultiSheet.Children.Count == 0)
-		{
+		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD || IsCamBusy || SelectedPanel is not { } selectedSheet)
 			return;
-		}
-		int count = bool_0 ? list_0.Append(SelectedPanel).Distinct().Count() : 1;
+
+		var mode = CurrentAppMode;
+		var otherSheets = bool_0 ? list_0.Where(sheet => sheet != selectedSheet).Distinct().ToArray() : [];
+		int count = otherSheets.Length + 1;
 		bool multiple = count > 1;
 		string target = string.Format(CultureInfo.CurrentUICulture,
 			FindText(multiple ? "CamDeleteSheetCount" : "CamDeleteSheetIndex"),
-			multiple ? count : pnlMultiSheet.Children.IndexOf(SelectedPanel) + 1);
+			multiple ? count : pnlMultiSheet.Children.IndexOf(selectedSheet) + 1);
 		string prompt = camCanvas.GetUIMessage(multiple ? "DELETE_SHEETS_ARE_YOU_SURE" : "DELETE_SHEET_ARE_YOU_SURE");
 		string title = camCanvas.GetUIMessage(multiple ? "DELETE_SHEETS" : "DELETE_SHEET");
-		if (DialogHelper.ShowMessage(OwnerWindow, prompt + Environment.NewLine + target, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question)
-			!= MessageBoxResult.Yes)
-		{
+		if (!await ConfirmSheetChange(prompt + Environment.NewLine + target, title, MessageBoxIcon.Question)
+			|| IsCamBusy || CurrentAppMode != mode || SelectedPanel != selectedSheet || !this.IsAttachedToVisualTree())
 			return;
+
+		var partQuantities = new List<(IPartInfo Part, int Copies)>();
+		foreach (var sheet in otherSheets)
+		{
+			if (!SheetHelper.LoadSheet(sheet.Name, out var sheetInfo))
+				return;
+			foreach (var shape in sheetInfo.ActiveLayer.Objects.Cast<CAMShapeTool>())
+			{
+				var part = PartPanelHelper.GetPartInfoFromData(Convert.ToString(shape.Data), camCanvas);
+				if (part == null)
+					return;
+				partQuantities.Add((part, sheetInfo.ReplicationCount));
+			}
 		}
+
 		CommonCutLeadPatternSelectionHelper.DeleteCommonCutPattern(camCanvas, camCanvas.GetCurrentCamShapes());
 		camWorkspaceChanged = true;
-		if (bool_0)
+		foreach (var (part, copies) in partQuantities)
 		{
-			foreach (UcSheetInfo item in list_0)
-			{
-				SheetHelper.LoadSheet(item.Name, out var sheetInfo_);
-				List<CAMShapeTool> list = sheetInfo_.ActiveLayer.Objects.Cast<CAMShapeTool>().ToList();
-				for (int i = 0; i < list.Count; i++)
-				{
-					CAMShapeTool cAMShapeTool = list[i];
-					string text = Convert.ToString(cAMShapeTool.Data);
-					IPartInfo partInfoFromData = PartPanelHelper.GetPartInfoFromData(text, camCanvas);
-					if (partInfoFromData != null)
-					{
-						if (partInfoFromData.NestedParts != 0)
-						{
-							partInfoFromData.UpdateNestedPartQuantity(-1, sheetInfo_.ReplicationCount);
-						}
-						continue;
-					}
-					return;
-				}
-				pnlMultiSheet.Children.Remove(item);
-				camCanvas.MultiSheetFileNames.Remove(item.Name);
-				FileManager.DeleteFile(item.Name);
-			}
-			pnlMultiSheet.Children.Remove(SelectedPanel);
-			camCanvas.MultiSheetFileNames.Remove(SelectedPanel.Name);
-			FileManager.DeleteFile(SelectedPanel.Name);
-			camCanvas_OnManualNestingPartRemoved(camCanvas.GetCurrentCamShapes(), null);
-			camCanvas.ClearAll();
-			list_0 = new List<UcSheetInfo>();
-			bool_0 = false;
+			if (part.NestedParts != 0)
+				part.UpdateNestedPartQuantity(-1, copies);
 		}
-		else
+		foreach (var sheet in otherSheets)
 		{
-			pnlMultiSheet.Children.Remove(SelectedPanel);
-			camCanvas.MultiSheetFileNames.Remove(SelectedPanel.Name);
-			FileManager.DeleteFile(SelectedPanel.Name);
-			camCanvas_OnManualNestingPartRemoved(camCanvas.GetCurrentCamShapes(), null);
-			camCanvas.ClearAll();
+			pnlMultiSheet.Children.Remove(sheet);
+			camCanvas.MultiSheetFileNames.Remove(sheet.Name);
+			FileManager.DeleteFile(sheet.Name);
 		}
+		pnlMultiSheet.Children.Remove(selectedSheet);
+		camCanvas.MultiSheetFileNames.Remove(selectedSheet.Name);
+		FileManager.DeleteFile(selectedSheet.Name);
+		camCanvas_OnManualNestingPartRemoved(camCanvas.GetCurrentCamShapes(), null);
+		camCanvas.ClearAll();
+		list_0.Clear();
+		bool_0 = false;
+
 		if (pnlMultiSheet.Children.Count == 0)
 		{
 			Configuration configuration = Configuration.GetConfiguration();
@@ -3884,11 +3894,19 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		{
 			return;
 		}
-		CommonCutInput commonCutInput = new CommonCutInput();
+		var commonCutInput = new CommonCutSelection();
 		if (OwnerWindow is { } owner)
-			DialogHelper.ShowOwnedAvaloniaDialog(owner, commonCutInput);
+		{
+			var dialog = new CommonCutInput(commonCutInput);
+			DialogHelper.FitToWorkingArea(owner, dialog);
+			await dialog.ShowDialog(owner);
+		}
 		else
-			await PresentHostedWindow(commonCutInput);
+		{
+			commonCutInput.Classes.Add("touch");
+			await ShowWorkspaceDialog(commonCutInput, LocalizedText.Get("Wpf.commoncutinput.CommonCutInput"),
+				handler => commonCutInput.Finished += handler, commonCutInput.FocusStrategy, width: 380, compact: true);
+		}
 		if (commonCutInput.SelectedCommonCutType == CommonEnums.CommonCutType.None)
 		{
 			return;
@@ -4270,26 +4288,28 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		}
 	}
 
-	private void qabtnNew_Click(object sender, RoutedEventArgs e)
+	private async void qabtnNew_Click(object sender, RoutedEventArgs e)
 	{
 		if (cadBeforeCorrection != null)
 			return;
-		method_113();
-		if (addPart_0 != null)
-		{
-			addPart_0 = null;
-		}
+		await StartNewDocument();
 	}
 
-	private void qabtnOpen_Click(object sender, RoutedEventArgs e)
+	private async void qabtnOpen_Click(object sender, RoutedEventArgs e)
 	{
 		if (IsPipeWorkspaceSelected || cadBeforeCorrection != null)
 			return;
 		method_311(sideTools.qabtnOpen);
-		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+		if (OwnerWindow == null)
 		{
-			cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnOpen.HeaderResourceKey);
+			if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+				await PickCadDrawing();
+			else if (!IsCamBusy)
+				await OpenCamNestingDocument();
+			return;
 		}
+		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+			cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnOpen.HeaderResourceKey);
 		method_106();
 	}
 
@@ -4349,19 +4369,27 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		method_17();
 	}
 
-	private void qabtnSave_Click(object sender, RoutedEventArgs e)
+	private async void qabtnSave_Click(object sender, RoutedEventArgs e)
 	{
 		if (IsPipeWorkspaceSelected)
 			return;
 		method_311(sideTools.qabtnSave);
-		method_117();
+		if (OwnerWindow == null && CurrentAppMode == CommonEnums.eApplicationMode.CAD && cadBeforeCorrection == null)
+			await SaveCadFromToolbar(saveAs: false);
+		else
+			method_117();
 		cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnSave.HeaderResourceKey);
 	}
 
-	private void qabtnSaveAs_Click(object sender, RoutedEventArgs e)
+	private async void qabtnSaveAs_Click(object sender, RoutedEventArgs e)
 	{
+		if (IsPipeWorkspaceSelected)
+			return;
 		method_311(sideTools.qabtnSaveAs);
-		method_118();
+		if (OwnerWindow == null && CurrentAppMode == CommonEnums.eApplicationMode.CAD && cadBeforeCorrection == null)
+			await SaveCadFromToolbar(saveAs: true);
+		else
+			method_118();
 		cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnSaveAs.HeaderResourceKey);
 	}
 
@@ -4371,7 +4399,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnPrint.HeaderResourceKey);
 		var command = new PrintCommand();
 		if (OwnerWindow == null)
-			command.PresentPreview = preview => _ = PresentHostedWindow(preview);
+			command.PresentPreview = preview => _ = ShowPrintPreview(preview);
 		method_1(command);
 		CurrentCommand.Execute();
 		method_161();
@@ -4382,18 +4410,22 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		OwnerWindow?.Close();
 	}
 
-	private void method_113()
+	private async Task StartNewDocument()
 	{
 		switch (CurrentAppMode)
 		{
 		case CommonEnums.eApplicationMode.CAD:
-			method_119();
+			if (!await ConfirmCadReplacement(saveCurrentDxf: true) || IsPipeWorkspaceSelected ||
+				CurrentAppMode != CommonEnums.eApplicationMode.CAD || !this.IsAttachedToVisualTree())
+				return;
+			ResetCadDocument();
 			break;
 		case CommonEnums.eApplicationMode.CAM:
 		case CommonEnums.eApplicationMode.PipeCam:
-			method_69(this, null);
+			await DeleteSelectedCamSheets();
 			break;
 		}
+		addPart_0 = null;
 		UpdateDocumentTitle();
 		MemoryManager.Clean();
 	}
@@ -4565,26 +4597,9 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		return flag;
 	}
 
-	private void method_119()
+	private void ResetCadDocument()
 	{
-		if (cadCanvas.DataModel.DrawingObjects.Count > 0 && cadCanvas.IsDirty)
-		{
-			switch (DialogHelper.ShowMessage(null, cadCanvas.GetUIMessage("DO_YOU_WANT_TO_SAVE_FILE"), cadCanvas.GetUIMessage("SAVE_FILE"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question))
-			{
-			case MessageBoxResult.Cancel:
-				return;
-			case MessageBoxResult.Yes:
-				if (Path.GetExtension(cadCanvas.FileName).ToUpperInvariant() == cadCanvas.GetUIMessage("DXF_FILE_EXT"))
-				{
-					method_117();
-				}
-				else
-				{
-					method_118();
-				}
-				break;
-			}
-		}
+		ReleaseCadSaveDestination();
 		TemporaryTrackSnapPointHelper.ClearAllTrackingPointsAndObjects(cadCanvas);
 		cadCanvas.CurrentCommand.Cancel();
 		cadCanvas.DataModel.ClearAllRTree();
@@ -4685,12 +4700,15 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		}
 	}
 
-	private bool SaveCadOnClose()
+	private bool SaveCadOnClose(bool saveCurrentDxf = false)
 	{
 		TemporaryTrackSnapPointHelper.ClearAllTrackingPointsAndObjects(cadCanvas);
 		string originalPath = cadCanvas.FileName;
 		string savedPath = string.Empty;
-		if (!cadCanvas.SaveCadCommon(ref savedPath))
+		bool saved = saveCurrentDxf && string.Equals(Path.GetExtension(originalPath), ".dxf", StringComparison.OrdinalIgnoreCase)
+			? cadCanvas.SaveDXF(bool_6: true, addPart_0 == null)
+			: cadCanvas.SaveCadCommon(ref savedPath);
+		if (!saved)
 		{
 			cadCanvas.FileName = originalPath;
 			return false;
@@ -4719,13 +4737,21 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		return command.WorkspaceSaved;
 	}
 
-	private void btnAbout_Click(object sender, RoutedEventArgs e)
+	private async void btnAbout_Click(object sender, RoutedEventArgs e)
 	{
-		var about = new About();
 		if (OwnerWindow is { } owner)
-			DialogHelper.ShowOwnedAvaloniaDialog(owner, about);
+		{
+			var dialog = new About();
+			DialogHelper.FitToWorkingArea(owner, dialog);
+			await dialog.ShowDialog(owner);
+		}
 		else
-			_ = PresentHostedWindow(about);
+		{
+			var about = new AboutContent();
+			about.Classes.Add("touch");
+			await ShowWorkspaceDialog(about, about.Title,
+				handler => about.Finished += handler, about.FocusCloseButton, width: 440, compact: true);
+		}
 	}
 
 	private void btnShapeProperty_Click(object sender, RoutedEventArgs e)
@@ -4828,6 +4854,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		var flowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft
 			? Avalonia.Media.FlowDirection.RightToLeft : Avalonia.Media.FlowDirection.LeftToRight;
 		topTools.FlowDirection = sideTools.FlowDirection = flowDirection;
+		camWorkspacePanel.FlowDirection = drawingStatusBar.FlowDirection = flowDirection;
 		DialogHelper.ApplyThemeResources(workspace);
 		DialogHelper.ApplyThemeResources(ribbonMain1);
 		DialogHelper.ApplyLocalizedResources(ribbonMain1, "mainwindow");
@@ -4999,13 +5026,6 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 	private void method_151(string string_1)
 	{
 		cadCanvas.ReadImageFile(string_1);
-		UpdateDocumentTitle();
-		method_17();
-	}
-
-	private void method_152(string string_1)
-	{
-		cadCanvas.ReadCCA(string_1);
 		UpdateDocumentTitle();
 		method_17();
 	}
@@ -5358,7 +5378,9 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			string title = CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION");
 			var dialogResult = OwnerWindow is { } owner
 				? DialogHelper.ShowMessage(owner, message, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question)
-				: await ShowWorkspaceMessage(message, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+				: await ShowWorkspaceMessage(message, title, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+			if (dialogResult == MessageBoxResult.Cancel)
+				return;
 			if (dialogResult == MessageBoxResult.Yes)
 			{
 				flag2 = true;
@@ -5370,7 +5392,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			{
 				item.RemnantTool = null;
 				item.RemnantTools = null;
-				item.ToolPath.Clear();
+				item.ToolPath?.Clear();
 			}
 			if (!string.IsNullOrEmpty(item.NestingGroupId))
 			{
@@ -6382,6 +6404,9 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	private async Task EditCamSheetMargins(bool pipe)
 	{
+		if (IsCamBusy || SelectedPanel is not { } selectedSheet)
+			return;
+
 		Configuration configuration = Configuration.GetConfiguration();
 		var original = new SheetMargins
 		{
@@ -6392,14 +6417,48 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		};
 		var draft = new SheetMargins { Left = original.Left, Right = original.Right, Top = original.Top, Bottom = original.Bottom };
 		var type = pipe ? CommonEnums.PropertyGridUserControlType.PipeSheetMargins : CommonEnums.PropertyGridUserControlType.SheetMargins;
-		if (!await camCanvas.EditProperties(type, draft) || method_246(original, draft))
+		if (!await camCanvas.EditProperties(type, draft) || SheetMarginsEqual(original, draft) || SelectedPanel != selectedSheet)
 			return;
 
-		camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-		bool applied = method_245(camCanvas, original, draft, bool_6: true);
-		camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-		if (!applied)
+		var parts = camCanvas.GetCamShapes().ToList();
+		var offset = new UnitPoint(draft.Left - original.Left, draft.Top - original.Top);
+		bool movesParts = offset != UnitPoint.Empty && offset != UnitPoint.Null && offset != new UnitPoint(0, 0);
+		if (parts.Count > 0 && !PartsFitSheetMargins(draft, parts, offset, movesParts))
+		{
+			string prompt = $"{FindText("ShapeWillBeOutOfSheet")} {CommonFunction.GetUIMessage("DO_YOU_WANT_TO_CONTINUE")}";
+			if (!await ConfirmSheetChange(prompt, FindText("InvalidSheetMargin"), MessageBoxIcon.Warning))
+				return;
+		}
+		if (IsCamBusy || SelectedPanel != selectedSheet || !this.IsAttachedToVisualTree())
 			return;
+
+		var undo = camCanvas.DataModel.UndoRedoBuffer;
+		undo.StartNewCommandBunch();
+		try
+		{
+			if (parts.Count > 0)
+			{
+				camCanvas.DeleteAllRemnant();
+				if (movesParts)
+				{
+					foreach (var part in parts)
+					{
+						part.Move(offset);
+						if (camCanvas.ToolPath.Count > 1)
+							camCanvas.ToolPath.MoveLeadPoint(part, offset);
+						else
+							part.UpdateMeasurementsAndLocation();
+					}
+					undo.AddCommand(new UndoRedoMove(offset, parts));
+				}
+			}
+			foreach (var command in UndoRedoSheetMargin.Changes(original, draft))
+				undo.AddCommand(command);
+		}
+		finally
+		{
+			undo.CompleteCommandBunch();
+		}
 
 		configuration.SheetLeftMargin = draft.Left;
 		configuration.SheetRightMargin = draft.Right;
@@ -6414,136 +6473,57 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		camCanvas.DoInvalidate();
 	}
 
-	private bool method_245(CamCanvas wpfcamCanvas_0, SheetMargins sheetMargins_0, SheetMargins sheetMargins_1, bool bool_6)
+	private bool PartsFitSheetMargins(SheetMargins margins, List<CAMShapeTool> parts, UnitPoint offset, bool movesParts)
 	{
-		if (wpfcamCanvas_0 == null)
-		{
+		var bounds = RectangleHelper.GetBoundingRectangleLightCachedIncludingBevel(parts);
+		var partsRectangle = RectangleTool.GetRectangle(new RectangleParameter(
+			new UnitPoint(bounds.Left, bounds.Top), new UnitPoint(bounds.Right, bounds.Bottom),
+			new UnitPoint(bounds.Left, bounds.Bottom), new UnitPoint(bounds.Right, bounds.Top), 0));
+		if (movesParts)
+			partsRectangle.Move(offset);
+
+		var canvas = camCanvas.CanvasRect;
+		var sheetRectangle = RectangleTool.GetRectangle(new RectangleParameter(
+			new UnitPoint(canvas.X + margins.Left, canvas.Y + margins.Top),
+			new UnitPoint(canvas.X + canvas.Width - margins.Right, canvas.Y + canvas.Height - margins.Bottom)));
+		if (!sheetRectangle.GetRectangle().Contains(partsRectangle.GetRectangle()))
 			return false;
-		}
-		List<CAMShapeTool> list = wpfcamCanvas_0.GetCamShapes().ToList();
-		if (list != null && list.Count != 0)
-		{
-			RectangleLight boundingRectangleLightCachedIncludingBevel = RectangleHelper.GetBoundingRectangleLightCachedIncludingBevel(list);
-			RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(boundingRectangleLightCachedIncludingBevel.Left, boundingRectangleLightCachedIncludingBevel.Top), new UnitPoint(boundingRectangleLightCachedIncludingBevel.Right, boundingRectangleLightCachedIncludingBevel.Bottom), new UnitPoint(boundingRectangleLightCachedIncludingBevel.Left, boundingRectangleLightCachedIncludingBevel.Bottom), new UnitPoint(boundingRectangleLightCachedIncludingBevel.Right, boundingRectangleLightCachedIncludingBevel.Top), 0));
-			double num = sheetMargins_1.Left - sheetMargins_0.Left;
-			double num2 = sheetMargins_1.Top - sheetMargins_0.Top;
-			UnitPoint unitPoint = new UnitPoint(num, num2);
-			SteelsCAM.DrawingGeometry.RectangleF canvasRect = wpfcamCanvas_0.CanvasRect;
-			RectangleTool rectangle2 = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(canvasRect.X + sheetMargins_1.Left, canvasRect.Y + sheetMargins_1.Top), new UnitPoint(canvasRect.X + canvasRect.Width - sheetMargins_1.Right, canvasRect.Y + canvasRect.Height - sheetMargins_1.Bottom)));
-			SteelsCAM.DrawingGeometry.RectangleF rectangle3 = rectangle2.GetRectangle();
-			bool flag;
-			if (flag = unitPoint != UnitPoint.Empty && unitPoint != UnitPoint.Null && unitPoint != new UnitPoint(0.0, 0.0))
-			{
-				rectangle.Move(unitPoint);
-			}
-			List<UsedPortionTool> list2 = wpfcamCanvas_0.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>().ToList();
-			bool flag2;
-			if ((flag2 = rectangle3.Contains(rectangle.GetRectangle())) && list2.Count > 0)
-			{
-				bool flag3 = false;
-				foreach (CAMShapeTool item in list)
-				{
-					bool flag4 = false;
-					bool flag5 = false;
-					CloseShapeTool closeShapeTool = null;
-					CloseShapeTool closeShapeTool2 = ShapeHelper.CloneCloseShapeWithSameId(item.CAMShapeParam.ClosedShapeOuterLayer, bool_0: true);
-					if (BevelShapeHelper.HasBevelCloseShape(closeShapeTool2, BevelCuttingType.Bottom))
-					{
-						flag5 = true;
-						closeShapeTool = closeShapeTool2.BottomBevelCloseShape;
-						flag4 = ShapeIntersectionRemovalHelper.CheckIntersectionForBothCloseShapes(closeShapeTool2);
-					}
-					if (flag)
-					{
-						closeShapeTool2.Move(unitPoint);
-						closeShapeTool?.Move(unitPoint);
-					}
-					foreach (UsedPortionTool item2 in list2)
-					{
-						CloseShapeTool closedShapeOuterLayer = item2.CAMShapeParam.ClosedShapeOuterLayer;
-						if (CanvasCommandHelper.CheckIntersection(closeShapeTool2, closeShapeTool, closedShapeOuterLayer, null, flag4, flag5, bool_3: false, bool_4: false) != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
-						{
-							flag3 = true;
-							break;
-						}
-					}
-					if (flag3)
-					{
-						break;
-					}
-				}
-				if (flag3)
-				{
-					flag2 = false;
-				}
-			}
-			if (!flag2)
-			{
-				if (!method_248())
-				{
-					return false;
-				}
-				flag2 = true;
-			}
-			wpfcamCanvas_0.DeleteAllRemnant();
-			if (flag2 && !flag)
-			{
-				if (bool_6)
-				{
-					method_247(wpfcamCanvas_0, sheetMargins_0, sheetMargins_1);
-				}
-				return true;
-			}
-			ToolPath toolPath = wpfcamCanvas_0.ToolPath;
-			foreach (CAMShapeTool item3 in list)
-			{
-				item3.Move(unitPoint);
-				if (toolPath.Count > 1)
-				{
-					toolPath.MoveLeadPoint(item3, unitPoint);
-				}
-				else
-				{
-					item3.UpdateMeasurementsAndLocation();
-				}
-			}
-			if (bool_6)
-			{
-				wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoMove(unitPoint, list));
-				method_247(wpfcamCanvas_0, sheetMargins_0, sheetMargins_1);
-			}
+
+		var usedPortions = camCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>().ToList();
+		if (usedPortions.Count == 0)
 			return true;
-		}
-		if (bool_6)
+
+		foreach (var part in parts)
 		{
-			method_247(wpfcamCanvas_0, sheetMargins_0, sheetMargins_1);
+			var outer = ShapeHelper.CloneCloseShapeWithSameId(part.CAMShapeParam.ClosedShapeOuterLayer, bool_0: true);
+			bool hasBottomBevel = BevelShapeHelper.HasBevelCloseShape(outer, BevelCuttingType.Bottom);
+			var bottom = hasBottomBevel ? outer.BottomBevelCloseShape : null;
+			bool bevelsIntersect = hasBottomBevel && ShapeIntersectionRemovalHelper.CheckIntersectionForBothCloseShapes(outer);
+			if (movesParts)
+			{
+				outer.Move(offset);
+				bottom?.Move(offset);
+			}
+			foreach (var usedPortion in usedPortions)
+			{
+				var usedContour = usedPortion.CAMShapeParam.ClosedShapeOuterLayer;
+				if (CanvasCommandHelper.CheckIntersection(outer, bottom, usedContour, null, bevelsIntersect, hasBottomBevel,
+					bool_3: false, bool_4: false) != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+					return false;
+			}
 		}
 		return true;
 	}
 
-	private bool method_246(SheetMargins sheetMargins_0, SheetMargins sheetMargins_1)
-	{
-		if (sheetMargins_0.Top == sheetMargins_1.Top && sheetMargins_0.Left == sheetMargins_1.Left && sheetMargins_0.Right == sheetMargins_1.Right && sheetMargins_0.Bottom == sheetMargins_1.Bottom)
-		{
-			return true;
-		}
-		return false;
-	}
+	private static bool SheetMarginsEqual(SheetMargins first, SheetMargins second) =>
+		first.Top == second.Top && first.Left == second.Left && first.Right == second.Right && first.Bottom == second.Bottom;
 
-	private void method_247(CamCanvas wpfcamCanvas_0, SheetMargins sheetMargins_0, SheetMargins sheetMargins_1)
+	private async Task<bool> ConfirmSheetChange(string prompt, string title, MessageBoxIcon icon)
 	{
-		foreach (var command in UndoRedoSheetMargin.Changes(sheetMargins_0, sheetMargins_1))
-			wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(command);
-	}
-
-	private bool method_248()
-	{
-		MessageBoxResult dialogResult = DialogHelper.ShowMessage(OwnerWindow, string.Format("{0} {1}", FindText("ShapeWillBeOutOfSheet"), CommonFunction.GetUIMessage("DO_YOU_WANT_TO_CONTINUE")), FindText("InvalidSheetMargin"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-		if (dialogResult == MessageBoxResult.Yes)
-		{
-			return true;
-		}
-		return false;
+		var result = OwnerWindow is { } owner
+			? await DialogHelper.ShowOwnedMessageAsync(owner, prompt, title, MessageBoxButtons.YesNo, icon)
+			: await ShowWorkspaceMessage(prompt, title, MessageBoxButtons.YesNo, icon);
+		return result == MessageBoxResult.Yes;
 	}
 
 	internal static bool TryParseCamPartSpacing(string text, CultureInfo culture, out double value)

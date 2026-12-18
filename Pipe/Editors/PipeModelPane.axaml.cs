@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using Avalonia;
 using Avalonia.Automation;
@@ -20,6 +21,7 @@ internal sealed partial class PipeModelPane : UserControl
     internal PipeModelPane(PipePreviewControl preview)
     {
         InitializeComponent();
+        FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         Preview = preview;
         heading.Text = PipeEditorText.PipeText("3DAssembly");
         viewport.Child = new Border { CornerRadius = new CornerRadius(5), ClipToBounds = true, Child = preview };
@@ -55,11 +57,12 @@ internal sealed partial class PipeModelPane : UserControl
         SetOutdated(false);
         preview.ViewChanged += UpdateOrientation;
         UpdateOrientation();
+        SizeChanged += (_, e) => Classes.Set("short", PipeEditorLayout.ShouldUsePreviewSideTools(e.NewSize));
         ActualThemeVariantChanged += (_, _) => ApplyPalette();
         ApplyPalette();
 
         void UpdateOrientation() => orientation.Text =
-            $"{PipeEditorText.PipeText("Azimuth")} {preview.Azimuth:0}°  ·  {PipeEditorText.PipeText("Elevation")} {preview.Elevation:0}°";
+            $"{PipeEditorText.PipeText("Azimuth")} \u2066{preview.Azimuth:0}°\u2069  ·  {PipeEditorText.PipeText("Elevation")} \u2066{preview.Elevation:0}°\u2069";
     }
 
     private void ApplyPalette()
@@ -102,9 +105,11 @@ internal sealed partial class PipeModelPane : UserControl
         }
     }
 
-    internal void SetOutdated(bool value) => status.Text = value
-        ? PipeEditorText.PipeText("ShowingTheLastCalculatedAssembly")
-        : instructions;
+    internal void SetOutdated(bool value)
+    {
+        Classes.Set("outdated", value);
+        status.Text = value ? PipeEditorText.PipeText("ShowingTheLastCalculatedAssembly") : instructions;
+    }
 
     private sealed record ViewPreset(string Name, float Elevation, float Azimuth)
     {

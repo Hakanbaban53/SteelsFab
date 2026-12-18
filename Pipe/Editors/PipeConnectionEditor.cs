@@ -27,12 +27,10 @@ internal sealed class PipeConnectionEditor : UserControl
     private readonly PipePreviewControl preview;
     private readonly PipeModelPane modelPane;
     private readonly TextBlock message;
-    private readonly Func<Window, Task> showDialog;
 
-    internal PipeConnectionEditor(ConnectionTemplate template, Func<Window, Task> showDialog)
+    internal PipeConnectionEditor(ConnectionTemplate template)
     {
         this.template = template;
-        this.showDialog = showDialog;
         defaults = PipeConnection.DefaultDimensions(template);
         bool hasSecondary = PipeConnection.HasSecondary(template);
         int branchRow = hasSecondary ? 3 : 2;
@@ -244,7 +242,7 @@ internal sealed class PipeConnectionEditor : UserControl
         field?.SelectAll();
     }
 
-    private Task ShowDiagram() => PipeEditorLayout.ShowDiagram(this, showDialog, template switch
+    private Task ShowDiagram() => PipeEditorLayout.ShowDiagram(this, template switch
     {
         ConnectionTemplate.Radial => "RadialConnection",
         ConnectionTemplate.Axial => "AxialConnection",

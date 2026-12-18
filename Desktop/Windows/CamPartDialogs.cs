@@ -155,52 +155,81 @@ public partial class MainWorkspace
 			await ShowWorkspaceMessage(text, title, Buttons.Ok, icon);
 	}
 
+	private bool openingCamDocument;
+
 	private async Task OpenCamNestingDocument()
 	{
-		var storage = TopLevel.GetTopLevel(this)?.StorageProvider;
-		if (storage?.CanOpen != true)
+		var topLevel = TopLevel.GetTopLevel(this);
+		if (topLevel?.StorageProvider is not { CanOpen: true } storage || openingCamDocument || !workspace.IsEnabled)
 			return;
-		var files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
-		{
-			Title = CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION"),
-			FileTypeFilter = [FilePickerFileTypes.All]
-		});
-		if (files.Count == 0)
-			return;
-		using var file = files[0];
+		var mode = CurrentAppMode;
+		var previousFocus = topLevel.FocusManager?.GetFocusedElement();
+		string title = CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION");
+		CommonEnums.FileExtension[] extensions =
+			[CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.LegacyCca, CommonEnums.FileExtension.ESSI];
+		openingCamDocument = true;
 		try
 		{
-			if (!FileManager.HasSupportedExtension(file.Name, [CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.ESSI]))
+			IReadOnlyList<IStorageFile> files;
+			workspace.IsEnabled = false;
+			try
 			{
-				await ShowCamJobMessage(CommonFunction.GetUIMessage("INVALID_OPERATION"), CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION"), IconKind.Warning);
-				return;
+				files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
+				{
+					Title = title,
+					FileTypeFilter = [FilePickerFileTypes.All]
+				});
 			}
-			if (await PreviewCamPart(this, file, Path.GetFileName(file.Name),
-				[CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.ESSI]) is not { } path)
+			finally
+			{
+				workspace.IsEnabled = true;
+				previousFocus?.Focus();
+			}
+			if (files.Count == 0)
+				return;
+			using var file = files[0];
+			if (!this.IsAttachedToVisualTree() || CurrentAppMode != mode || IsPipeWorkspaceSelected)
+				return;
+			string name = Path.GetFileName(file.Name);
+			if (!FileManager.HasSupportedExtension(name, extensions))
+				throw new InvalidDataException(CommonFunction.GetUIMessage("INVALID_OPERATION"));
+			string path = await PreviewImportedFile(this, file, name, extensions, "ImportedParts");
+			if (path == null || CurrentAppMode != mode || IsPipeWorkspaceSelected || IsCamBusy)
 				return;
 			if (Path.GetExtension(path).Equals(".MPG", StringComparison.OrdinalIgnoreCase))
 			{
-				var command = new OpenFileCommand([CommonEnums.FileExtension.ESSI]);
+				var command = new OpenFileCommand();
 				command.EssiImported += method_107;
-				method_1(command);
-				command.OpenCamEssi(path);
-				method_17();
-				return;
+				command.CurrentCanvas = camCanvas;
+				if (!command.OpenCamEssi(path))
+					throw new InvalidDataException(CommonFunction.GetUIMessage("FILE_FORMAT"));
+				method_1(new NoneCommand());
+				method_134(bool_6: true);
 			}
-			if (SheetHelper.LoadSheet(path) is { ActiveLayer: not null, InformerLayer: not null } sheet &&
-				sheet.SheetSize.Width > 0 && sheet.SheetSize.Height > 0)
+			else
 			{
+				var sheet = SheetHelper.LoadSheet(path);
+				if (sheet is not { ActiveLayer: not null, InformerLayer: not null } ||
+					!float.IsFinite(sheet.SheetSize.Width) || !float.IsFinite(sheet.SheetSize.Height) ||
+					sheet.SheetSize.Width <= 0 || sheet.SheetSize.Height <= 0 ||
+					!double.IsFinite(sheet.OriginPoint.X) || !double.IsFinite(sheet.OriginPoint.Y))
+					throw new InvalidDataException(CommonFunction.GetUIMessage("FILE_FORMAT"));
 				await OpenNestingSheets([sheet], camCanvas.ConfigurationSettings.MaterialThicknessId, []);
-				method_17();
-				UpdateDocumentTitle();
-				return;
 			}
+			method_17();
+			UpdateDocumentTitle();
+			FocusDrawingInput();
 		}
-		catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+		catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
 		{
 			ExceptionHelper.LogError(error);
+			if (this.IsAttachedToVisualTree())
+				await ShowCamJobMessage(error.Message, title, IconKind.Warning);
 		}
-		await ShowCamJobMessage(CommonFunction.GetUIMessage("INVALID_OPERATION"), CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION"), IconKind.Warning);
+		finally
+		{
+			openingCamDocument = false;
+		}
 	}
 
 	private async Task ShowAddPart(AddPart form)
@@ -277,7 +306,7 @@ public partial class MainWorkspace
 						await ShowWorkspaceMessage(CommonFunction.GetUIMessage("INVALID_OPERATION"), form.Title, Buttons.Ok, IconKind.Warning);
 						continue;
 					}
-					if (await PreviewCamPart(form, file, name, AddPart.SupportedPartFileTypes()) is { } path)
+					if (await PreviewImportedFile(form, file, name, AddPart.SupportedPartFileTypes(), "ImportedParts") is { } path)
 						paths.Add(path);
 				}
 				catch (Exception error) when (error is IOException or UnauthorizedAccessException)
@@ -296,7 +325,8 @@ public partial class MainWorkspace
 		return paths;
 	}
 
-	private async Task<string> PreviewCamPart(Control form, IStorageFile file, string name, CommonEnums.FileExtension[] extensions)
+	private async Task<string> PreviewImportedFile(Control form, IStorageFile file, string name,
+		CommonEnums.FileExtension[] extensions, string profileFolder)
 	{
 		var folder = Directory.CreateTempSubdirectory();
 		try
@@ -317,7 +347,7 @@ public partial class MainWorkspace
 			byte[] hash;
 			await using (var input = File.OpenRead(preview))
 				hash = await SHA256.HashDataAsync(input);
-			string destination = Path.Combine(ApplicationPaths.ProfileRoot, "ImportedParts", Convert.ToHexString(hash));
+			string destination = Path.Combine(ApplicationPaths.ProfileRoot, profileFolder, Convert.ToHexString(hash));
 			Directory.CreateDirectory(destination);
 			string path = Path.Combine(destination, name);
 			if (!File.Exists(path))

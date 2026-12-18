@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
@@ -16,23 +16,25 @@ public class CopyAsArrayByOptionCadCommand : BaseCommand
 
 	private CopyAsArrayByOptionCadInputParam copyAsArrayByOptionCadInputParam_0;
 
-	private FrmCopyAsArrayDialog frmCopyAsArrayDialog_0;
+	private CopyArrayInput options;
+	private bool optionsOpen;
 
 	private bool bool_3;
 
 	public override void Execute()
 	{
-		if (CanExecute())
+		if (!optionsOpen && CanExecute())
 		{
 			ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
 			copyAsArrayByOptionCadInputParam_0 = new CopyAsArrayByOptionCadInputParam();
-			method_0();
+			options = new CopyArrayInput(copyAsArrayByOptionCadInputParam_0);
+			_ = ShowOptions();
 		}
 	}
 
 	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
 	{
-		if (!CanExecute())
+		if (optionsOpen || copyAsArrayByOptionCadInputParam_0?.IsPcikCenterPoint != true || !CanExecute())
 		{
 			return;
 		}
@@ -40,17 +42,11 @@ public class CopyAsArrayByOptionCadCommand : BaseCommand
 		switch (commandSenderType)
 		{
 		case CommandEnums.CommandSenderType.MouseDown:
-			if (copyAsArrayByOptionCadInputParam_0.IsPcikCenterPoint)
-			{
-				ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-				method_1();
-			}
+			ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
+			PickCenter(mousePoint);
 			break;
 		case CommandEnums.CommandSenderType.MouseMove:
-			if (copyAsArrayByOptionCadInputParam_0.IsPcikCenterPoint)
-			{
-				CurrentCanvas.DoInvalidate();
-			}
+			CurrentCanvas.DoInvalidate();
 			break;
 		}
 	}
@@ -80,7 +76,8 @@ public class CopyAsArrayByOptionCadCommand : BaseCommand
 		{
 			if (CurrentCanvas.DataModel.SelectedCount == 0)
 			{
-				Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+				_ = CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"),
+					CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
 				CurrentCanvas.SetCommand(new NoneCommand());
 				return false;
 			}
@@ -94,12 +91,26 @@ public class CopyAsArrayByOptionCadCommand : BaseCommand
 		CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayCadInit;
 	}
 
-	private void method_0()
+	private async Task ShowOptions()
 	{
+		var canvas = (CadCanvas)CurrentCanvas;
 		CaptureSnapPoint = false;
-		frmCopyAsArrayDialog_0 = new FrmCopyAsArrayDialog(copyAsArrayByOptionCadInputParam_0);
-		DialogHelper.ShowAvaloniaDialog(CurrentCanvas.GetOwnerWindow(), frmCopyAsArrayDialog_0);
-		if (frmCopyAsArrayDialog_0.IsOkClicked && copyAsArrayByOptionCadInputParam_0 != null)
+		optionsOpen = true;
+		try
+		{
+			if (canvas.PresentCopyArrayInput is { } present)
+				await present(options);
+			else
+				DialogHelper.ShowAvaloniaDialog(canvas.GetOwnerWindow(), new FrmCopyAsArrayDialog(options));
+		}
+		finally
+		{
+			optionsOpen = false;
+		}
+		if (canvas.CurrentCommand != this)
+			return;
+
+		if (options.Accepted)
 		{
 			if (copyAsArrayByOptionCadInputParam_0.IsPcikCenterPoint)
 			{
@@ -116,23 +127,19 @@ public class CopyAsArrayByOptionCadCommand : BaseCommand
 			{
 				method_3();
 			}
-			CurrentCanvas.DataModel.RemoveSelectedObjects();
-			CurrentCanvas.SetCommand(new NoneCommand());
-			CurrentCanvas.DoInvalidate();
+			canvas.DataModel.RemoveSelectedObjects();
 		}
-		else
-		{
-			CurrentCanvas.SetCommand(new NoneCommand());
-			CurrentCanvas.DoInvalidate();
-		}
+		canvas.SetCommand(new NoneCommand());
+		canvas.DoInvalidate();
 	}
 
-	private void method_1()
+	private void PickCenter(UnitPoint point)
 	{
 		copyAsArrayByOptionCadInputParam_0.IsPcikCenterPoint = false;
-		copyAsArrayByOptionCadInputParam_0.CenterPointX = MousePoint.X;
-		copyAsArrayByOptionCadInputParam_0.CenterPointY = MousePoint.Y;
-		method_0();
+		copyAsArrayByOptionCadInputParam_0.CenterPointX = point.X;
+		copyAsArrayByOptionCadInputParam_0.CenterPointY = point.Y;
+		options.UpdatePickedCenter();
+		_ = ShowOptions();
 	}
 
 	private void method_2()

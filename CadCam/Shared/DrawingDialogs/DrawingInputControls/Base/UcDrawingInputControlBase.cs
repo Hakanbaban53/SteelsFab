@@ -27,7 +27,7 @@ public class UcDrawingInputControlBase : UserControl, INotifyPropertyChanged
 			Resources[label.Key] = label.Value;
 	}
 
-	internal void FocusInput()
+	internal virtual void FocusInput()
 	{
 		if (IsEffectivelyVisible && !IsKeyboardFocusWithin)
 			this.GetVisualDescendants().OfType<TextBox>()
