@@ -31,7 +31,8 @@
       </ListBox.ItemsPanel>
       <ListBox.ItemTemplate>
         <DataTemplate>
-          <cards:UcPartInfo PartSelected="CardPartSelected" PartDeleted="CardPartDeleted" EditPartRequested="CardPartEditRequested" />
+          <cards:UcPartInfo PartSelected="CardPartSelected" PartDeleted="CardPartDeleted" EditPartRequested="CardPartEditRequested"
+                            EmbeddedEditPartRequested="CardEmbeddedPartEditRequested" />
         </DataTemplate>
       </ListBox.ItemTemplate>
     </ListBox>

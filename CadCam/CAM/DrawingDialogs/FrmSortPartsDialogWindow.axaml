@@ -1,0 +1,6 @@
+<Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmSortPartsDialogWindow"
+        xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStartupLocation="CenterOwner" CanResize="False" CanMinimize="False" SizeToContent="Height"
+        ShowInTaskbar="False" Classes="fit-work-area" Background="{DynamicResource ThemeWindow}"
+        Foreground="{DynamicResource ThemeText}" Icon="/Assets/app.ico" Title="{DynamicResource Title}">
+</Window>

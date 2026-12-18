@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -12,6 +13,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs;
 public partial class UcPartPreview : UserControl
 {
 	public delegate void PartDeletionHandler(IPartInfo part);
+	internal Action<EditPartQuantityForm> PresentEmbeddedEditPart { get; set; }
 
 	public IPartInfo PartInfo { get; private set; }
 	public bool ShowEditButton { get => btnEdit.IsVisible; set => btnEdit.IsVisible = value && PartInfo is SinglePartInfo; }
@@ -87,11 +89,15 @@ public partial class UcPartPreview : UserControl
 
 	private async void btnEdit_Click(object sender, RoutedEventArgs e)
 	{
-		if (PartInfo is SinglePartInfo part && TopLevel.GetTopLevel(this) is Window owner)
+		if (PartInfo is not SinglePartInfo part)
+			return;
+		if (TopLevel.GetTopLevel(this) is Window owner)
 		{
 			var dialog = new FrmEditPartQuantityDialog(part);
 			await dialog.ShowDialog(owner);
 		}
+		else
+			PresentEmbeddedEditPart?.Invoke(new EditPartQuantityForm(part));
 	}
 
 	private void btnDelete_Click(object sender, RoutedEventArgs e) => DeletePart?.Invoke(PartInfo);

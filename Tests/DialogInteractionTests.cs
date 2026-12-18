@@ -959,21 +959,22 @@ public sealed class DialogInteractionTests
 		await session.Dispatch(async () =>
 		{
 			var owner = new Window();
-			var dialog = new FrmSortPartsDialog([], Configuration.CreateApplicationDefaults());
+			var content = new FrmSortPartsDialog([], Configuration.CreateApplicationDefaults());
+			var window = new FrmSortPartsDialogWindow(content);
 			owner.Show();
 			try
 			{
-				var completion = dialog.ShowDialog(owner);
-				dialog.KeyPressQwerty(PhysicalKey.Escape, RawInputModifiers.None);
+				var completion = window.ShowDialog(owner);
+				window.KeyPressQwerty(PhysicalKey.Escape, RawInputModifiers.None);
 				await completion.WaitAsync(TimeSpan.FromSeconds(5));
 
-				Assert.False(dialog.Accepted);
+				Assert.False(content.Accepted);
 				Assert.True(owner.IsVisible);
 			}
 			finally
 			{
-				if (dialog.IsVisible)
-					dialog.Close();
+				if (window.IsVisible)
+					window.Close();
 				owner.Close();
 			}
 			return true;

@@ -61,6 +61,7 @@ public partial class MainWorkspace
 		camPartStrip.PartDeleted += method_50;
 		camPartStrip.CopyToCadRequested += CopyCamPartToCad;
 		camPartStrip.EditPartRequested += dialog => DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, dialog);
+		camPartStrip.EmbeddedEditPartRequested += form => _ = PresentEditPartQuantity(form);
 		pnlMultiSheet.Children.CollectionChanged += (_, _) => method_0(nameof(CamSheetsCount));
 	}
 

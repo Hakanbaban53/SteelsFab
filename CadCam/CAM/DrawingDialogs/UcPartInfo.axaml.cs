@@ -18,6 +18,7 @@ public partial class UcPartInfo : UserControl
 	public event Action<IPartInfo> PartSelected;
 	public event Action<IPartInfo> PartDeleted;
 	public event Action<FrmEditPartQuantityDialog> EditPartRequested;
+	public event Action<EditPartQuantityForm> EmbeddedEditPartRequested;
 
 	public UcPartInfo()
 	{
@@ -110,10 +111,15 @@ public partial class UcPartInfo : UserControl
 
 	private void btnEdit_Click(object sender, RoutedEventArgs e)
 	{
-		if (GenericPartInfo is not { } part || EditPartRequested == null)
+		if (GenericPartInfo is not { } part)
 			return;
+		if (TopLevel.GetTopLevel(this) is Window && EditPartRequested != null)
+		{
 		// Open the modal window after the embedded button finishes the pointer gesture.
-		Dispatcher.UIThread.Post(() => EditPart(part));
+			Dispatcher.UIThread.Post(() => EditPart(part));
+		}
+		else if (EmbeddedEditPartRequested != null)
+			Dispatcher.UIThread.Post(() => EmbeddedEditPartRequested(new EditPartQuantityForm(part)));
 	}
 
 	private void EditPart(IPartInfo part)

@@ -20,6 +20,13 @@ namespace SteelsCAM.Desktop;
 
 public partial class MainWorkspace
 {
+	private async Task PresentEditPartQuantity(EditPartQuantityForm form)
+	{
+		form.UseTouchLayout();
+		await ShowWorkspaceDialog(form, LocalizedText.Get("Wpf.frmeditpartquantitydialog.Title"),
+			handler => form.Finished += handler, form.FocusQuantity, width: 430, compact: true);
+	}
+
 	private async Task<bool> StartNewCamJob(Func<AddPart, Task<bool>> prepare = null)
 	{
 		if (IsCamBusy)

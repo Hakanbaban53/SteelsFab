@@ -6041,7 +6041,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		PartSelectionHelper.ChangeSelectionMode(CommonEnums.SelectionMode.Edge, camCanvas.CurrentCommand);
 	}
 
-	private void method_221(object sender, RoutedEventArgs e)
+	private async void method_221(object sender, RoutedEventArgs e)
 	{
 		if (camCanvas.PartsCollection.Count == 0)
 		{
@@ -6050,7 +6050,19 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		List<IPartInfo> list = camCanvas.PartsCollection.Where((IPartInfo ipartInfo_0) => !ipartInfo_0.IsVisible).ToList();
 		List<IPartInfo> list_ = camCanvas.PartsCollection.Where((IPartInfo ipartInfo_0) => ipartInfo_0.IsVisible).ToList();
 		var frmSortPartsDialog = new FrmSortPartsDialog(list_, camCanvas.ConfigurationSettings);
-		DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, frmSortPartsDialog);
+		if (OwnerWindow is { } owner)
+		{
+			var dialog = new FrmSortPartsDialogWindow(frmSortPartsDialog);
+			DialogHelper.FitToWorkingArea(owner, dialog);
+			await dialog.ShowDialog(owner);
+		}
+		else
+		{
+			frmSortPartsDialog.UseTouchLayout();
+			frmSortPartsDialog.PresentEmbeddedEditPart = form => _ = PresentEditPartQuantity(form);
+			await ShowWorkspaceDialog(frmSortPartsDialog, LocalizedText.Get("Wpf.frmsortpartsdialog.Title"),
+				handler => frmSortPartsDialog.Finished += handler, focus: null, width: 928);
+		}
 		if (!frmSortPartsDialog.Accepted)
 		{
 			return;

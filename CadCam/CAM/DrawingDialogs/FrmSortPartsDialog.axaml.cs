@@ -15,7 +15,7 @@ using Avalonia.VisualTree;
 using SteelsCAM.CadCam.CAM.Parts;
 namespace SteelsCAM.CadCam.DrawingDialogs;
 
-public partial class FrmSortPartsDialog : Window
+public partial class FrmSortPartsDialog : UserControl
 {
 	private string string_0 = "partGrid";
 
@@ -40,6 +40,9 @@ public partial class FrmSortPartsDialog : Window
 	private IPointer dragPointer;
 
 	public bool Accepted { get; private set; }
+	internal event Action Finished;
+	internal Action<EditPartQuantityForm> PresentEmbeddedEditPart { get; set; }
+	private bool finished;
 
 	private double double_0 = 190.0;
 
@@ -258,7 +261,7 @@ public partial class FrmSortPartsDialog : Window
 	{
 		InitializeComponent();
 		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-		DialogHelper.ApplyDialogResources(this, "frmsortpartsdialog");
+		DialogHelper.ApplyLocalizedResources(this, "frmsortpartsdialog");
 		_PartsCollection = list_6;
 		_Configuration = configuration_1;
 		_IsMinimumPartsQuantityExist = _PartsCollection != null && _PartsCollection.Count >= 6;
@@ -276,7 +279,13 @@ public partial class FrmSortPartsDialog : Window
 		};
 	}
 
-	private void WindowBase_Loaded(object sender, EventArgs e)
+	internal void UseTouchLayout()
+	{
+		Classes.Add("touch");
+		Width = double.NaN;
+	}
+
+	private void WindowBase_Loaded(object sender, RoutedEventArgs e)
 	{
 		method_16(_PartsCollection);
 	}
@@ -299,7 +308,7 @@ public partial class FrmSortPartsDialog : Window
 			if (_DragStart)
 				CancelDrag();
 			else
-				Close();
+				Finish();
 			e.Handled = true;
 		}
 	}
@@ -496,20 +505,22 @@ public partial class FrmSortPartsDialog : Window
 		Configuration.Save(_Configuration);
 		Configuration.ReadAndUpdateLastJobConfig();
 		Accepted = true;
-		Close();
+		Finish();
 	}
 
 	private void btnCancel_Click(object sender, RoutedEventArgs e)
 	{
-		Close();
+		Finish();
 	}
 
-	private void SortDialog_Closing(object sender, WindowClosingEventArgs e)
+	internal void Finish()
 	{
+		if (finished)
+			return;
+		finished = true;
 		if (!Accepted)
-		{
 			method_21();
-		}
+		Finished?.Invoke();
 	}
 
 	private void chkFillPartsWithColor_Checked(object sender, RoutedEventArgs e)
@@ -922,7 +933,11 @@ public partial class FrmSortPartsDialog : Window
 
 	private UcPartPreview method_26(IPartInfo ipartInfo_0, bool bool_4)
 	{
-		UcPartPreview ucPartPreview = new UcPartPreview(ipartInfo_0, 100.0, 100.0, showTitle: true, showSize: true, showQuantity: true) { FillPart = _Configuration.IsFillPartsWithColor };
+		UcPartPreview ucPartPreview = new UcPartPreview(ipartInfo_0, 100.0, 100.0, showTitle: true, showSize: true, showQuantity: true)
+		{
+			FillPart = _Configuration.IsFillPartsWithColor,
+			PresentEmbeddedEditPart = PresentEmbeddedEditPart
+		};
 		if (ucPartPreview != null)
 		{
 			ucPartPreview.Margin = new Thickness(2.0);

@@ -18,6 +18,7 @@ public partial class CamPartStrip : UserControl
 	internal event Action<IPartInfo> PartSelected;
 	internal event Action<IPartInfo> PartDeleted;
 	internal event Action<FrmEditPartQuantityDialog> EditPartRequested;
+	internal event Action<EditPartQuantityForm> EmbeddedEditPartRequested;
 	internal event Action SortRequested;
 	internal event Action<SinglePartInfo> CopyToCadRequested;
 	internal IPartInfo SelectedPart => pnlParts.SelectedItem as IPartInfo;
@@ -46,6 +47,8 @@ public partial class CamPartStrip : UserControl
 	private void CardPartDeleted(IPartInfo part) => PartDeleted?.Invoke(part);
 
 	private void CardPartEditRequested(FrmEditPartQuantityDialog dialog) => EditPartRequested?.Invoke(dialog);
+
+	private void CardEmbeddedPartEditRequested(EditPartQuantityForm form) => EmbeddedEditPartRequested?.Invoke(form);
 
 	private void pnlParts_ContextRequested(object sender, ContextRequestedEventArgs e)
 	{

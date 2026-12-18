@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmSortPartsDialog"
+<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmSortPartsDialog"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Opened="WindowBase_Loaded" Closing="SortDialog_Closing" Width="928" SizeToContent="Height" Classes="fit-work-area"
-        WindowStartupLocation="CenterOwner" CanResize="False" CanMinimize="False" UseLayoutRounding="True" ShowInTaskbar="False"
-        Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" Icon="/Assets/app.ico"
-        Title="{DynamicResource Title}">
-  <Window.Styles>
+        Loaded="WindowBase_Loaded" Width="928" Classes="fit-work-area" UseLayoutRounding="True"
+        Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
+  <UserControl.Styles>
     <Style Selector="Border.part-card">
       <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
       <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
@@ -46,7 +44,7 @@
       <Setter Property="Padding" Value="8,5" />
       <Setter Property="MinHeight" Value="30" />
     </Style>
-  </Window.Styles>
+  </UserControl.Styles>
   <DockPanel KeyboardNavigation.TabNavigation="Cycle">
     <Border DockPanel.Dock="Bottom" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0" Padding="8">
       <WrapPanel HorizontalAlignment="Right">
@@ -140,4 +138,4 @@
       </Border>
     </Grid>
   </DockPanel>
-</Window>
+</UserControl>
