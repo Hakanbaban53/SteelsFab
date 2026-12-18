@@ -123,7 +123,7 @@ public class DXFImportExportExtended : Interface0
 	};
 
 	private static bool RequiresModernDxf(IDrawObject shape) =>
-		shape.EffectiveProductionRole != ProductionRole.Unspecified ||
+		shape.EffectiveProductionRole != ProductionRole.Unspecified || shape.DxfLayerLocked ||
 		shape.DxfLayerName is { Length: > 0 } and not Layer.DefaultLayer ||
 		shape.ObjectType is CommonEnums.eShape.Spline or CommonEnums.eShape.JoinTool or
 			CommonEnums.eShape.Ellipse or CommonEnums.eShape.Dimension ||
@@ -178,6 +178,7 @@ public class DXFImportExportExtended : Interface0
 			dxfDocument.DrawingVariables.InsUnits = ProjectDrawingUnits;
 			dxfDocument.Comments.Clear();
 			dxfDocument.Comments.Add($"Created By {ProductIdentity.Name} Version {ProductIdentity.Version}");
+			dxfDocument.Layers[Layer.DefaultLayer].IsLocked = list_0.Any(HasLockedDefaultLayer);
 			int num = 1;
 			foreach (IDrawObject item in list_0)
 			{
@@ -208,13 +209,17 @@ public class DXFImportExportExtended : Interface0
 		}
 	}
 
+	private static bool HasLockedDefaultLayer(IDrawObject shape) =>
+		shape.DxfLayerLocked && shape.DxfLayerName == Layer.DefaultLayer ||
+		shape is InsertTool insert && insert.InsertParam.InsertObjects.Any(HasLockedDefaultLayer);
+
 	internal static netDxf.Entities.EntityObject GetNetDxfEntityWithDisplay(IDrawObject shape)
 	{
 		var entity = shape.GetNetDXFEntity();
 		if (entity == null)
 			return null;
 		if (!string.IsNullOrEmpty(shape.DxfLayerName))
-			entity.Layer = new netDxf.Tables.Layer(shape.DxfLayerName);
+			entity.Layer = new netDxf.Tables.Layer(shape.DxfLayerName) { IsLocked = shape.DxfLayerLocked };
 		if (!shape.IsProductionGeometry)
 			entity.IsVisible = false;
 		var role = shape.EffectiveProductionRole;
@@ -834,12 +839,11 @@ public class DXFImportExportExtended : Interface0
 
 	private sealed class LayerVisibility(Tables tables)
 	{
-		private readonly HashSet<string> hiddenLayers = (tables?.method_12().OfType<Table>() ?? [])
+		private readonly Dictionary<string, Layer> layers = (tables?.method_12().OfType<Table>() ?? [])
 			.Where(table => table.Name == "LAYER")
 			.SelectMany(table => table.method_12().OfType<Layer>())
-			.Where(layer => layer.IsHidden)
-			.Select(layer => layer.Name)
-			.ToHashSet(StringComparer.OrdinalIgnoreCase);
+			.GroupBy(layer => layer.Name, StringComparer.OrdinalIgnoreCase)
+			.ToDictionary(group => group.Key, group => group.First(), StringComparer.OrdinalIgnoreCase);
 
 		internal static string ResolveLayer(Entity entity, string inheritedLayer) =>
 			entity.DisplayAttributes?.Layer is { Length: > 0 } and not Layer.DefaultLayer and var layer
@@ -848,9 +852,11 @@ public class DXFImportExportExtended : Interface0
 		internal void Apply(Entity entity, IDrawObject shape, string inheritedLayer = null)
 		{
 			string layer = ResolveLayer(entity, inheritedLayer);
-			shape.DxfLayerName = layer;
+			layers.TryGetValue(layer, out var definition);
+			shape.DxfLayerName = definition?.Name ?? layer;
+			shape.DxfLayerLocked = definition?.IsLocked == true;
 			var role = entity.DisplayAttributes?.ProductionRole ?? ProductionRole.Unspecified;
-			bool hidden = hiddenLayers.Contains(layer) ||
+			bool hidden = definition?.IsHidden == true ||
 				entity.DisplayAttributes is ({ Invisible: true } or { LayerOff: true } or { PaperSpace: true });
 			if (hidden && role != ProductionRole.Auxiliary)
 				role = ProductionRole.Excluded;

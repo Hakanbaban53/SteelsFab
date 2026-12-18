@@ -99,6 +99,9 @@ public abstract partial class IDrawObject
 
 	[ProtoMember(26)]
 	internal string DxfLayerName { get; set; }
+
+	[ProtoMember(27)]
+	internal bool DxfLayerLocked { get; set; }
 }
 
 internal enum ProductionRole

@@ -157,6 +157,13 @@ public abstract partial class IDrawObject : IDisposable
 
 	public abstract int MaxDrawingPoints { get; }
 
+	internal bool IsDxfEditLocked => DxfLayerLocked || (this switch
+	{
+		InsertTool insert => insert.InsertParam.InsertObjects.Any(child => child.IsDxfEditLocked),
+		JoinTool join => join.JointToolParameter.DrawingObjects.Any(child => child.IsDxfEditLocked),
+		_ => false
+	});
+
 	internal bool IsProductionGeometry => ProductionRole is not (ProductionRole.Auxiliary or ProductionRole.Excluded);
 
 	internal ProductionRole EffectiveProductionRole => ProductionRole is ProductionRole.Cut or ProductionRole.Marking
@@ -649,6 +656,7 @@ public abstract partial class IDrawObject : IDisposable
 		drawObject.OperationMode = OperationMode.Clone();
 		drawObject.ProductionRole = ProductionRole;
 		drawObject.DxfLayerName = DxfLayerName;
+		drawObject.DxfLayerLocked = DxfLayerLocked;
 		drawObject.ShapeParam.CutEdgeNotCutEdgeInfo = ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
 		drawObject.ObjectTypePresentingFor = ObjectTypePresentingFor;
 		drawObject.IsMarkingCommandApplied = IsMarkingCommandApplied;
@@ -785,6 +793,7 @@ public abstract partial class IDrawObject : IDisposable
 		OperationMode = new OperationInfo(sourceDrawingObject.OperationMode.Mode);
 		ProductionRole = sourceDrawingObject.ProductionRole;
 		DxfLayerName = sourceDrawingObject.DxfLayerName;
+		DxfLayerLocked = sourceDrawingObject.DxfLayerLocked;
 		ShapeParam.IsGenerated = sourceDrawingObject.ShapeParam.IsGenerated;
 		ShapeParam.IsConvertedToNormal = sourceDrawingObject.ShapeParam.IsConvertedToNormal;
 		ShapeParam.IsLastCut = sourceDrawingObject.ShapeParam.IsLastCut;

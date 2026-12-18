@@ -16,7 +16,7 @@ internal static class CadProductionRoles
 		var isMachining = role is ProductionRole.Cut or ProductionRole.Marking;
 
 		return Enumerate(roots)
-			.Where(entry => !byLayer || layers.Contains(entry.Layer))
+			.Where(entry => !entry.Shape.IsDxfEditLocked && (!byLayer || layers.Contains(entry.Layer)))
 			.Where(entry => !isMachining || CanMachine(entry.Shape) &&
 				(entry.Shape.ProductionRole != ProductionRole.Excluded || !byLayer && selected.Contains(entry.Shape)))
 			.Select(entry => entry.Shape)
@@ -45,6 +45,8 @@ internal static class CadProductionRoles
 	{
 		foreach (var shape in shapes)
 		{
+			if (shape.DxfLayerLocked)
+				continue;
 			string layer = shape.DxfLayerName ?? inheritedLayer;
 			yield return (shape, layer);
 			IEnumerable<IDrawObject> children = shape switch

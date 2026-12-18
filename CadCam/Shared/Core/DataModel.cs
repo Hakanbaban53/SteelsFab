@@ -738,7 +738,8 @@ public class DataModel : IModel
 	{
 		lock (this)
 		{
-			if (!(drawobject is IStaticObject) && !(drawobject is ContourErrorTool) && !(drawobject is ErrorTool) && !dictionary_0.ContainsKey(drawobject))
+			if (drawobject is not (IStaticObject or ContourErrorTool or ErrorTool) &&
+				!(ApplicationInfo.IsCad() && drawobject.IsDxfEditLocked) && !dictionary_0.ContainsKey(drawobject))
 			{
 				dictionary_0[drawobject] = true;
 				drawobject.IsSelected = true;

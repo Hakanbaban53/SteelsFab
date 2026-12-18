@@ -56,6 +56,62 @@ public sealed class DialogInteractionTests
 {
 	static DialogInteractionTests() => ProtoBufInitializer.Init();
 
+	[Fact]
+	public void DxfLayerLockProtectsGeometryAndSurvivesBothDrawingFormats()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-layer-lock-");
+		try
+		{
+			var path = Path.Combine(directory.FullName, "locked.dxf");
+			var token = TestContext.Current.CancellationToken;
+			File.WriteAllText(path, "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n3\n" +
+				"0\nLAYER\n2\n0\n70\n4\n62\n7\n6\nCONTINUOUS\n" +
+				"0\nLAYER\n2\nProtected\n70\n4\n62\n7\n6\nCONTINUOUS\n" +
+				"0\nLAYER\n2\nEditable\n70\n0\n62\n7\n6\nCONTINUOUS\n0\nENDTAB\n0\nENDSEC\n" +
+				"0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nprofile\n" + Circle("Protected", 5) + "0\nENDBLK\n0\nENDSEC\n" +
+				"0\nSECTION\n2\nENTITIES\n" + Circle("protected", 100) + Circle("Editable", 10) +
+				"0\nCIRCLE\n8\n0\n10\n40\n20\n20\n40\n5\n" +
+				"0\nINSERT\n2\nprofile\n8\nEditable\n10\n25\n20\n20\n0\nENDSEC\n0\nEOF\n");
+
+			var drawing = StaticCanvas.OpenFile(path, token);
+			CheckSelectionAndTransfer(drawing);
+			var native = Path.Combine(directory.FullName, "saved.CCA");
+			Assert.True(new CCAImportExport().Save(drawing, native));
+			CheckSelectionAndTransfer(StaticCanvas.OpenFile(native, token));
+			var dxf = Path.Combine(directory.FullName, "saved.dxf");
+			Assert.True(new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM).Save(drawing, dxf));
+			var independentlyRead = DxfDocument.Load(dxf);
+			Assert.True(independentlyRead.Layers["0"].IsLocked);
+			Assert.True(independentlyRead.Layers["Protected"].IsLocked);
+			Assert.False(independentlyRead.Layers["Editable"].IsLocked);
+			CheckSelectionAndTransfer(StaticCanvas.OpenFile(dxf, token));
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		static string Circle(string layer, int radius) =>
+			$"0\nCIRCLE\n8\n{layer}\n10\n0\n20\n0\n40\n{radius}\n";
+
+		static void CheckSelectionAndTransfer(List<IDrawObject> shapes)
+		{
+			var model = new DataModel();
+			model.AddObjects(model.ActiveLayer, shapes);
+			model.AddAllToSelectedObjectList();
+			Assert.Equal(10, Assert.IsType<CircleTool>(Assert.Single(model.SelectedObjects)).CircleParam.Radius);
+			var productionGeometry = shapes.ExpandInsertsForTransfer();
+			Assert.Equal(4, productionGeometry.Count);
+			var validation = PartTransferGeometry.Check(productionGeometry);
+			Assert.NotNull(validation);
+			var part = new CAMShapeTool(productionGeometry.CloneWithSameId());
+			Assert.True(validation.Matches([part], 0.1));
+			Assert.Equal(3, part.CAMShapeParam.ClosedShapeInnerObjects.Count);
+			model.DeleteSelectedObjects();
+			Assert.Equal(3, model.ActiveDrawingObjects.Count());
+		}
+	}
+
 	[Theory]
 	[InlineData(DrawingUnits.Unitless, false)]
 	[InlineData(DrawingUnits.Inches, false)]

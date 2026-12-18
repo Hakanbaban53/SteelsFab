@@ -112,7 +112,7 @@ public class PropertyCommand : BaseCommand
 
 	internal async Task UpdateProperties(CadCanvas wpfcadCanvas_0, IEnumerable<IDrawObject> ienumerable_0)
 	{
-		IEnumerable<IDrawObject> enumerable = ienumerable_0;
+		IEnumerable<IDrawObject> enumerable = ienumerable_0.Where(shape => !shape.IsDxfEditLocked);
 		if (!enumerable.Any())
 		{
 			return;
