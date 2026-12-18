@@ -49,10 +49,10 @@ public sealed class PipeWorkspace : ContentControl, INotifyPropertyChanged, IDis
     private readonly Dictionary<string, int> drawingNumbers = new(StringComparer.Ordinal);
     private readonly PipeTemplateCatalog catalogView = new();
     private readonly Page catalogPage;
-    private readonly Action<Window> showHostedDialog;
+    private readonly Func<Window, Task> showHostedDialog;
     private Page selectedPage;
 
-    public PipeWorkspace(string catalogText, Action<Window> showHostedDialog = null, Func<string> selectDxfExportPath = null)
+    public PipeWorkspace(string catalogText, Func<Window, Task> showHostedDialog = null, Func<string> selectDxfExportPath = null)
     {
         this.showHostedDialog = showHostedDialog;
         SelectDxfExportPath = selectDxfExportPath;
@@ -135,8 +135,7 @@ public sealed class PipeWorkspace : ContentControl, INotifyPropertyChanged, IDis
             DialogHelper.FitToWorkingArea(owner, dialog);
             return dialog.ShowDialog(owner);
         }
-        showHostedDialog?.Invoke(dialog);
-        return Task.CompletedTask;
+        return showHostedDialog?.Invoke(dialog) ?? Task.CompletedTask;
     }
 
     public void Dispose()

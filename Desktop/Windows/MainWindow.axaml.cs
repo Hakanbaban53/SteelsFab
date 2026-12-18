@@ -1587,7 +1587,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			if (pipeWorkspace == null)
 			{
 				pipeWorkspace = new SteelsCAM.Pipe.PipeWorkspace(FindText("PipeCatalogTitle"),
-					dialog => DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, dialog))
+					PresentPipeDialog)
 				{
 					TransferDevelopment = TransferPipeDevelopment
 				};

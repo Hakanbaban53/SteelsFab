@@ -20,6 +20,24 @@ public partial class MainWorkspace
 {
 	private Action dismissWorkspaceDialog;
 
+	private async Task PresentPipeDialog(Window dialog)
+	{
+		if (dialog.Content is not Control content)
+			return;
+
+		dialog.Content = null;
+		try
+		{
+			await ShowWorkspaceDialog(content, dialog.Title, handler =>
+				dialog.Closed += (_, _) => handler(), focus: null, width: 700);
+		}
+		finally
+		{
+			if (dialog.IsVisible)
+				dialog.Close();
+		}
+	}
+
 	private async Task ShowCadProperties(DrawingProperties form)
 	{
 		form.Classes.Add("touch");
