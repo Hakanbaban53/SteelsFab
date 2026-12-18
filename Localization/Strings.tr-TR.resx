@@ -7803,6 +7803,12 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="ContourCheck.NoIssues" xml:space="preserve">
     <value>Çizimdeki sorunları bulmak için Hata Algıla komutunu çalıştırın.</value>
   </data>
+  <data name="ContourCheck.Gap" xml:space="preserve">
+    <value>Açıklık {0:G6} {1}</value>
+  </data>
+  <data name="ContourCheck.Duplicate" xml:space="preserve">
+    <value>Mükerrer kenar</value>
+  </data>
   <data name="ContourCheck.OpenEndpoint" xml:space="preserve">
     <value>Açık uç</value>
   </data>

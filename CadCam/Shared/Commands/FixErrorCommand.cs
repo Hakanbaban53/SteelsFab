@@ -3,12 +3,10 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
-using NetTopologySuite.Index.Strtree;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.Localization;
 using Coordinate = NetTopologySuite.Geometries.Coordinate;
-using NtsEnvelope = NetTopologySuite.Geometries.Envelope;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
@@ -69,15 +67,7 @@ public class FixErrorCommand : ErrorBaseCommand
 		// The user's value limits a repair. Closure itself is checked at geometric precision.
 		double precision = CommonConstants.ConnectionTolerance * CommonConstants.MMScan;
 		var errors = GetErrorTools(_OverlappingTolerance, geometry, precision).ErrorTools;
-		var retained = geometry.ToHashSet();
-		foreach (var marker in errors.OverlapErrorTools)
-		{
-			token.ThrowIfCancellationRequested();
-			var overlap = marker.OverlapErrorParameter;
-			if (overlap.IsFullOverlap && retained.Contains(overlap.DrawingObject)
-				&& AreCoincident(overlap.DrawingObject, overlap.OverlappingDrawingObject, precision))
-				retained.Remove(overlap.OverlappingDrawingObject);
-		}
+		var retained = RetainDistinctEdges(geometry, errors.OverlapErrorTools, precision);
 
 		var candidates = geometry.Where(retained.Contains).ToList();
 		if (candidates.Count != geometry.Count)
@@ -85,36 +75,8 @@ public class FixErrorCommand : ErrorBaseCommand
 
 		Dictionary<IDrawObject, IDrawObject> replacements = [];
 		double maximumDisplacement = 0;
-		var endpoints = errors.ConnectionErrorTools.Select(marker => marker.ConnectionErrorParameter).ToArray();
-		var index = new STRtree<int>();
-		for (int i = 0; i < endpoints.Length; i++)
-		{
-			var point = endpoints[i].TargetPoint;
-			index.Insert(new NtsEnvelope(point.XWhole, point.XWhole, point.YWhole, point.YWhole), i);
-		}
-		index.Build();
-		var neighbors = new int[endpoints.Length];
-		Array.Fill(neighbors, -1);
-		for (int i = 0; i < endpoints.Length; i++)
-		{
-			token.ThrowIfCancellationRequested();
-			var endpoint = endpoints[i];
-			var point = endpoint.TargetPoint;
-			var bounds = new NtsEnvelope(point.XWhole - _Tolerance, point.XWhole + _Tolerance,
-				point.YWhole - _Tolerance, point.YWhole + _Tolerance);
-			var matches = index.Query(bounds).Where(j => endpoint.DrawingObject != endpoints[j].DrawingObject
-				&& point.IsConnected(endpoints[j].TargetPoint, _Tolerance)).Take(2).ToArray();
-			if (matches.Length == 1)
-				neighbors[i] = matches[0];
-		}
-
-		for (int i = 0; i < endpoints.Length; i++)
-		{
-			token.ThrowIfCancellationRequested();
-			int neighbor = neighbors[i];
-			if (neighbor > i && neighbors[neighbor] == i)
-				JoinEnds(endpoints[i], endpoints[neighbor], replacements, precision, ref maximumDisplacement);
-		}
+		foreach (var (first, second) in PairOpenEndpoints(errors.ConnectionErrorTools))
+			JoinEnds(first.ConnectionErrorParameter, second.ConnectionErrorParameter, replacements, precision, ref maximumDisplacement);
 
 		if (replacements.Count == 0 && retained.Count == geometry.Count)
 			return null;
@@ -139,21 +101,6 @@ public class FixErrorCommand : ErrorBaseCommand
 			candidates.Sum(shape => Utils.CalculatePerimeter(replacements.GetValueOrDefault(shape, shape))));
 	}
 
-	private static bool AreCoincident(IDrawObject first, IDrawObject second, double precision)
-	{
-		if (first.ObjectType != second.ObjectType)
-			return false;
-		if (first is CircleTool circle && second is CircleTool otherCircle)
-			return circle.CircleParam.CenterPoint.IsConnected(otherCircle.CircleParam.CenterPoint, precision)
-				&& Math.Abs(circle.CircleParam.Radius - otherCircle.CircleParam.Radius) <= precision;
-		if (first is not (LineTool or CurveTool))
-			return false;
-		var firstPoints = first.GetPolylinePoints(isAllPoints: true);
-		var secondPoints = second.GetPolylinePoints(isAllPoints: true);
-		return firstPoints.Length == secondPoints.Length &&
-			(firstPoints.Zip(secondPoints).All(pair => pair.First.IsConnected(pair.Second, precision)) ||
-			 firstPoints.Zip(secondPoints.Reverse()).All(pair => pair.First.IsConnected(pair.Second, precision)));
-	}
 
 	private void JoinEnds(ConnectionErrorParameter first, ConnectionErrorParameter second,
 		Dictionary<IDrawObject, IDrawObject> replacements, double precision, ref double maximumDisplacement)

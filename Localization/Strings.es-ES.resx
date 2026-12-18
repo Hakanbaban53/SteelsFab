@@ -7520,6 +7520,12 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="ContourCheck.NoIssues" xml:space="preserve">
     <value>Ejecute la detección de errores para localizar problemas en el dibujo.</value>
   </data>
+  <data name="ContourCheck.Gap" xml:space="preserve">
+    <value>Abertura de {0:G6} {1}</value>
+  </data>
+  <data name="ContourCheck.Duplicate" xml:space="preserve">
+    <value>Borde duplicado</value>
+  </data>
   <data name="ContourCheck.OpenEndpoint" xml:space="preserve">
     <value>Extremo abierto</value>
   </data>

@@ -7821,6 +7821,12 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="ContourCheck.NoIssues" xml:space="preserve">
     <value>Uruchom wykrywanie błędów, aby znaleźć problemy na rysunku.</value>
   </data>
+  <data name="ContourCheck.Gap" xml:space="preserve">
+    <value>Szczelina {0:G6} {1}</value>
+  </data>
+  <data name="ContourCheck.Duplicate" xml:space="preserve">
+    <value>Zduplikowana krawędź</value>
+  </data>
   <data name="ContourCheck.OpenEndpoint" xml:space="preserve">
     <value>Otwarty koniec</value>
   </data>

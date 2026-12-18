@@ -1240,17 +1240,29 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		var bounds = focusedContourIssue.GetRectangle();
 		cadCanvasDx.FitToWindow(bounds);
 		cadCanvas.DoInvalidate();
-		var typeKey = focusedContourIssue.ErrorToolType switch
-		{
-			ErrorToolType.NotConnectedPoint => "ContourCheck.OpenEndpoint",
-			ErrorToolType.Intersection => "ContourCheck.Intersection",
-			ErrorToolType.Overlapping => "ContourCheck.Overlap",
-			_ => "ContourCheck.Nesting"
-		};
 		string unit = cadCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? "in" : "mm";
-		cadCanvas.SetStatusBarMessage(string.Format(CultureInfo.CurrentCulture,
-			"{0}/{1} {2} · X {3:G6} Y {4:G6} {5}", index + 1, issues.Length, LocalizedText.Get(typeKey),
-			bounds.X + bounds.Width / 2, bounds.Y + bounds.Height / 2, unit));
+		string issue = focusedContourIssue switch
+		{
+			ConnectionErrorTool { ConnectionErrorParameter.GapDistance: double gap } =>
+				string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("ContourCheck.Gap"), gap, unit),
+			ConnectionErrorTool => LocalizedText.Get("ContourCheck.OpenEndpoint"),
+			OverlapErrorTool { HasCoincidentEdges: true } => LocalizedText.Get("ContourCheck.Duplicate"),
+			OverlapErrorTool => LocalizedText.Get("ContourCheck.Overlap"),
+			_ when focusedContourIssue.ErrorToolType == ErrorToolType.Intersection => LocalizedText.Get("ContourCheck.Intersection"),
+			_ => LocalizedText.Get("ContourCheck.Nesting")
+		};
+		var location = focusedContourIssue switch
+		{
+			ConnectionErrorTool endpoint => endpoint.ConnectionErrorParameter.TargetPoint,
+			OverlapErrorTool overlap => overlap.OverlapErrorParameter.OverlappingPoint,
+			_ => new UnitPoint(bounds.X + bounds.Width / 2, bounds.Y + bounds.Height / 2)
+		};
+		var layers = (focusedContourIssue.InspectedSources ?? focusedContourIssue.ErrorParameter.ErrorDrawingObjects)
+			.Select(shape => shape.DxfLayerName).Where(layer => !string.IsNullOrEmpty(layer)).Distinct(StringComparer.OrdinalIgnoreCase);
+		string source = string.Join(", ", layers);
+		string status = string.Format(CultureInfo.CurrentCulture, "{0}/{1} {2} · X {3:G6} Y {4:G6} {5}",
+			index + 1, issues.Length, issue, location.XWhole, location.YWhole, unit);
+		cadCanvas.SetStatusBarMessage(string.IsNullOrEmpty(source) ? status : status + " · " + source);
 	}
 
 	private async void btnCorrectContour_Click(object sender, RoutedEventArgs e)

@@ -908,6 +908,142 @@ public sealed class DialogInteractionTests
 	}
 
 	[Theory]
+	[InlineData(false)]
+	[InlineData(true)]
+	public async Task ReportsAndRepairsSmallDxfGapsBesideReversedDuplicateEdges(bool duplicateOnOpenEdge)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(async () =>
+		{
+			var directory = Directory.CreateTempSubdirectory("steelscam-dxf-check-repair-");
+			try
+			{
+				string source = Path.Combine(directory.FullName, "unitless.dxf");
+				var document = new DxfDocument(DxfVersion.AutoCad2007);
+				document.DrawingVariables.InsUnits = DrawingUnits.Unitless;
+				var cut = new netDxf.Tables.Layer("Contour") { Color = AciColor.FromCadIndex(93) };
+				var marking = new netDxf.Tables.Layer("Label") { Color = AciColor.Red };
+				document.AddEntity(Line(cut, 0.08, 0, 200, 0));
+				document.AddEntity(Line(cut, 200, 0, 200, 100));
+				document.AddEntity(Line(cut, 200, 100, 0, 100));
+				document.AddEntity(Line(cut, 0, 100, 0, 0));
+				document.AddEntity(duplicateOnOpenEdge ? Line(cut, 200, 0, 0.08, 0) : Line(cut, 200, 100, 200, 0));
+				document.AddEntity(Line(marking, 30, 30, 60, 30));
+				Assert.True(document.Save(source));
+
+				var importer = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM) { CancellationToken_0 = token };
+				int prompts = 0;
+				var drawing = importer.Open(source, reportInvalidFormat: true, (bounds, target) =>
+				{
+					prompts++;
+					Assert.Equal(DrawingUnits.Millimeters, target);
+					Assert.Equal(200 / 25.4, bounds.Width, 5);
+					return DrawingUnits.Inches;
+				});
+				Assert.Equal(1, prompts);
+				var mark = Assert.Single(drawing, shape => shape.OperationMode.Mode == CommonEnums.eOperationMode.Marking);
+				var canvas = new CadCanvas();
+				canvas.Initialize();
+				canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+				var model = canvas.DataModel;
+				model.AddObjects(model.ActiveLayer, drawing);
+				model.UndoRedoBuffer.Clear();
+				model.UndoRedoBuffer.Dirty = false;
+
+				await Inspect();
+				var duplicate = Assert.Single(model.BackgroundLayer.Objects.OfType<OverlapErrorTool>());
+				Assert.True(duplicate.OverlapErrorParameter.IsFullOverlap);
+				Assert.True(duplicate.HasCoincidentEdges);
+				Assert.Equal(2, duplicate.InspectedSources.Count);
+				var endpoints = model.BackgroundLayer.Objects.OfType<ConnectionErrorTool>()
+					.OrderBy(marker => marker.ConnectionErrorParameter.TargetPoint.XWhole).ToArray();
+				Assert.Equal(2, endpoints.Length);
+				Assert.Equal(0, endpoints[0].ConnectionErrorParameter.TargetPoint.XWhole, 8);
+				Assert.Equal(0.08, endpoints[1].ConnectionErrorParameter.TargetPoint.XWhole, 8);
+				Assert.All(endpoints, marker => Assert.Equal(0.08, marker.ConnectionErrorParameter.GapDistance!.Value, 8));
+				Assert.Null(PartTransferGeometry.Check(drawing.ExpandInsertsForTransfer()));
+				Assert.DoesNotContain(model.BackgroundLayer.Objects.OfType<ContourErrorTool>(), marker => marker.InspectedSources.Contains(mark));
+				Assert.Equal(drawing, model.ActiveDrawingObjects);
+				Assert.False(model.CanUndo());
+
+				foreach (var shape in drawing)
+					model.AddObjectToSelectedList(shape);
+				await Repair(approve: false);
+				Assert.Equal(drawing, model.ActiveDrawingObjects);
+				Assert.Equal(drawing, model.SelectedObjects);
+				Assert.False(model.CanUndo());
+
+				await Repair(approve: true);
+				Assert.Equal(5, model.ActiveDrawingObjects.Count);
+				Assert.Contains(mark, model.ActiveDrawingObjects);
+				await Inspect();
+				Assert.Empty(model.BackgroundLayer.Objects.OfType<ContourErrorTool>());
+				Assert.True(model.DoUndo(canvas));
+				Assert.True(new HashSet<IDrawObject>(drawing).SetEquals(model.ActiveDrawingObjects));
+				Assert.False(model.CanUndo());
+				Assert.True(model.DoRedo(canvas));
+				foreach (string extension in new[] { "dxf", "cca" })
+				{
+					string output = Path.Combine(directory.FullName, "repaired." + extension);
+					model.Save(output);
+					var reopened = StaticCanvas.OpenFile(output, token);
+					var geometry = reopened.ExpandInsertsForTransfer();
+					var validation = PartTransferGeometry.Check(geometry);
+					var part = new CAMShapeTool(geometry);
+					Assert.NotNull(validation);
+					Assert.True(validation.Matches([part], 0.1));
+					Assert.Equal(200, part.BoundingBox.Width, 5);
+					Assert.Equal(100, part.BoundingBox.Height, 5);
+					Assert.Single(part.CAMShapeParam.MarkingShapes);
+				}
+
+				async Task Inspect()
+				{
+					var check = new DetectErrorCommand(0.1, canvas.DirectXCanvas.ProgressOverlay)
+					{
+						CurrentCanvas = canvas,
+						ErrorDisplayTaskContext = new NestingTaskContext(TaskScheduler.Default),
+						PresentResult = (_, _, _) => { }
+					};
+					canvas.SetCommand(check);
+					check.Execute();
+					await check.ErrorDisplayTaskContext.NestingTask.WaitAsync(TimeSpan.FromSeconds(10), token);
+				}
+
+				async Task Repair(bool approve)
+				{
+					int proposals = 0;
+					var repair = new FixErrorCommand(0.1, canvas.DirectXCanvas.ProgressOverlay)
+					{
+						CurrentCanvas = canvas,
+						ErrorDisplayTaskContext = new NestingTaskContext(TaskScheduler.Default),
+						PresentResult = (_, _, _) => { },
+						ConfirmRepair = _ =>
+						{
+							proposals++;
+							Assert.Equal(drawing, model.ActiveDrawingObjects);
+							return Task.FromResult(approve);
+						}
+					};
+					canvas.SetCommand(repair);
+					repair.Execute();
+					await repair.ErrorDisplayTaskContext.NestingTask.WaitAsync(TimeSpan.FromSeconds(10), token);
+					Assert.Equal(1, proposals);
+				}
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+
+		static DxfLine Line(netDxf.Tables.Layer layer, double x1, double y1, double x2, double y2) =>
+			new(new Vector2(x1 / 25.4, y1 / 25.4), new Vector2(x2 / 25.4, y2 / 25.4)) { Layer = layer };
+	}
+
+	[Theory]
 	[InlineData(0.09, true, true, false, false)]
 	[InlineData(0.10, true, true, false, false)]
 	[InlineData(0.11, true, false, false, false)]

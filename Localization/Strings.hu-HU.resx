@@ -7769,6 +7769,12 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="ContourCheck.NoIssues" xml:space="preserve">
     <value>Futtassa a hibakeresést a rajz hibáinak megkereséséhez.</value>
   </data>
+  <data name="ContourCheck.Gap" xml:space="preserve">
+    <value>Hézag {0:G6} {1}</value>
+  </data>
+  <data name="ContourCheck.Duplicate" xml:space="preserve">
+    <value>Ismétlődő él</value>
+  </data>
   <data name="ContourCheck.OpenEndpoint" xml:space="preserve">
     <value>Nyitott végpont</value>
   </data>

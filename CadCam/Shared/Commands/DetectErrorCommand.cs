@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.Rendering;
+using SteelsCAM.CadCam.ShapeHelpers;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command;
@@ -59,10 +60,26 @@ public class DetectErrorCommand : ErrorBaseCommand
 				analysis.AddRange(curves);
 			}
 		}
-		var result = GetErrorTools(_OverlappingTolerance, analysis);
-		var markers = result.ErrorTools.IntersectionErrorTools.Cast<ContourErrorTool>()
-			.Concat(result.ErrorTools.OverlapErrorTools).Concat(result.ErrorTools.ConnectionErrorTools)
-			.Concat(result.ErrorTools.MultipleParentErrorTools).ToList();
+		// Use the same closure precision as CAM. The entered tolerance defines which open endpoints are paired.
+		double precision = CommonConstants.ConnectionTolerance * CommonConstants.MMScan;
+		var result = GetErrorTools(_OverlappingTolerance, analysis, precision);
+		var contourResult = result;
+		if (result.ErrorTools.OverlapErrorTools.Count > 0)
+		{
+			var retained = RetainDistinctEdges(analysis, result.ErrorTools.OverlapErrorTools, precision);
+			if (retained.Count != analysis.Count)
+				contourResult = GetErrorTools(_OverlappingTolerance, analysis.Where(retained.Contains).ToList(), precision);
+		}
+		foreach (var (first, second) in PairOpenEndpoints(contourResult.ErrorTools.ConnectionErrorTools))
+		{
+			var firstEndpoint = first.ConnectionErrorParameter;
+			var secondEndpoint = second.ConnectionErrorParameter;
+			double gap = PointHelper.Distance(firstEndpoint.TargetPoint, secondEndpoint.TargetPoint);
+			firstEndpoint.GapDistance = secondEndpoint.GapDistance = gap;
+		}
+		var markers = contourResult.ErrorTools.IntersectionErrorTools.Cast<ContourErrorTool>()
+			.Concat(result.ErrorTools.OverlapErrorTools).Concat(contourResult.ErrorTools.ConnectionErrorTools)
+			.Concat(contourResult.ErrorTools.MultipleParentErrorTools).ToList();
 
 		foreach (var marker in markers)
 			marker.InspectedSources = marker.ErrorParameter.ErrorDrawingObjects.Where(origins.ContainsKey)

@@ -8,6 +8,8 @@ public class ConnectionErrorParameter : ContourErrorParameter
 
 	public UnitPoint TargetPoint { get; set; }
 
+	internal double? GapDistance { get; set; }
+
 	public IDrawObject DrawingObject { get; set; }
 
 	public ConnectionStatus ConnectionStatus { get; set; }

@@ -7771,6 +7771,12 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="ContourCheck.NoIssues" xml:space="preserve">
     <value>Starten Sie die Fehlererkennung, um Probleme in der Zeichnung zu finden.</value>
   </data>
+  <data name="ContourCheck.Gap" xml:space="preserve">
+    <value>Lücke {0:G6} {1}</value>
+  </data>
+  <data name="ContourCheck.Duplicate" xml:space="preserve">
+    <value>Doppelte Kante</value>
+  </data>
   <data name="ContourCheck.OpenEndpoint" xml:space="preserve">
     <value>Offener Endpunkt</value>
   </data>

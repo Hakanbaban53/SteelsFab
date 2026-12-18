@@ -7532,6 +7532,12 @@ English to Arabic translation
   <data name="ContourCheck.NoIssues" xml:space="preserve">
     <value>شغّل كشف الأخطاء لتحديد مواضع المشكلات في الرسم.</value>
   </data>
+  <data name="ContourCheck.Gap" xml:space="preserve">
+    <value>&#x2067;فجوة &#x2066;{0:G6} {1}&#x2069;&#x2069;</value>
+  </data>
+  <data name="ContourCheck.Duplicate" xml:space="preserve">
+    <value>حافة مكررة</value>
+  </data>
   <data name="ContourCheck.OpenEndpoint" xml:space="preserve">
     <value>طرف مفتوح</value>
   </data>
