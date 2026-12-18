@@ -679,6 +679,10 @@ public abstract partial class IDrawObject : IDisposable
 		drawObject.DxfLayerOff = DxfLayerOff;
 		drawObject.DxfLayerFrozen = DxfLayerFrozen;
 		drawObject.DxfEntityHidden = DxfEntityHidden;
+		drawObject.DxfEntityColor = DxfEntityColor;
+		drawObject.DxfLayerColor = DxfLayerColor;
+		drawObject.DxfDisplayColor = DxfDisplayColor;
+		drawObject.DxfUsesInsertLayer = DxfUsesInsertLayer;
 		drawObject.ShapeParam.CutEdgeNotCutEdgeInfo = ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
 		drawObject.ObjectTypePresentingFor = ObjectTypePresentingFor;
 		drawObject.IsMarkingCommandApplied = IsMarkingCommandApplied;
@@ -819,6 +823,10 @@ public abstract partial class IDrawObject : IDisposable
 		DxfLayerOff = sourceDrawingObject.DxfLayerOff;
 		DxfLayerFrozen = sourceDrawingObject.DxfLayerFrozen;
 		DxfEntityHidden = sourceDrawingObject.DxfEntityHidden;
+		DxfEntityColor = sourceDrawingObject.DxfEntityColor;
+		DxfLayerColor = sourceDrawingObject.DxfLayerColor;
+		DxfDisplayColor = sourceDrawingObject.DxfDisplayColor;
+		DxfUsesInsertLayer = sourceDrawingObject.DxfUsesInsertLayer;
 		ShapeParam.IsGenerated = sourceDrawingObject.ShapeParam.IsGenerated;
 		ShapeParam.IsConvertedToNormal = sourceDrawingObject.ShapeParam.IsConvertedToNormal;
 		ShapeParam.IsLastCut = sourceDrawingObject.ShapeParam.IsLastCut;

@@ -11,6 +11,7 @@ public class LayerGeometry : LayerGeometryBase
 {
 	private readonly Dictionary<IDrawObject, Geometry> geometries = new();
 	private readonly CanvasOperationPaths paths = new();
+	private readonly Dictionary<(DxfColor Color, bool Filled), GeometryGroup> dxfPaths = new();
 	private readonly List<(OperationMode Mode, Geometry Geometry)> filledPoints = new();
 
 	public LayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer)
@@ -34,12 +35,19 @@ public class LayerGeometry : LayerGeometryBase
 		using var options = context.PushRenderOptions(new RenderOptions { EdgeMode = EdgeMode.Antialias });
 		paths.Draw(context, strokeWidth, colors.GetBrush(colors.DrawingColor),
 			colors.GetBrush(colors.MarkingColor), colors.GetBrush(colors.OpenShapeColor));
+		foreach (var (style, geometry) in dxfPaths)
+			DrawDxfGeometry(context, colors, strokeWidth, style.Color, style.Filled, geometry);
 	}
 
 	public override void DeleteDrawObject(IDrawObject objectToDelete, bool createOrUpdateGeometry = true)
 	{
 		lock (insertRemoveLock)
+		{
 			geometries.Remove(objectToDelete);
+			if (drawingCanvas is CadCanvas && objectToDelete is (InsertTool or JoinTool))
+				foreach (var child in objectToDelete.VisibleDxfObjects())
+					geometries.Remove(child);
+		}
 	}
 
 	public override void Clear()
@@ -53,39 +61,29 @@ public class LayerGeometry : LayerGeometryBase
 	private void ClearPaths()
 	{
 		paths.Clear();
+		dxfPaths.Clear();
 		filledPoints.Clear();
 	}
 
 	private void UpdatePaths()
 	{
 		ClearPaths();
+		bool cad = drawingCanvas is CadCanvas;
 		foreach (var item in layerToDraw.Objects)
 		{
-			bool cad = drawingCanvas is CadCanvas;
 			if (cad && item.IsDxfHidden)
 				continue;
-			var mode = item.OperationMode.Mode;
-			var group = paths.GetGroup(mode);
-			bool isPoint = item.ObjectType == CommonEnums.eShape.Point;
-			if (group == null && !isPoint)
-				continue;
-
 			try
 			{
-				if (!geometries.TryGetValue(item, out var geometry) || item.ShapeParam.IsDirty)
+				if (cad && item is (InsertTool or JoinTool))
 				{
-					geometry = cad && item is (InsertTool or JoinTool)
-						? CanvasContour.CreateGeometry(item.VisibleDxfObjects())
-						: CanvasContour.CreateGeometry(item);
-					lock (insertRemoveLock)
-						geometries[item] = geometry;
+					var groupMode = item is JoinTool ? item.OperationMode.Mode : (OperationMode?)null;
+					foreach (var child in item.VisibleDxfObjects())
+						AddPath(child, groupMode);
 					item.ShapeParam.SetDirty(isDirty: false);
 				}
-				if (geometry == null)
-					continue;
-				group?.Children.Add(geometry);
-				if (isPoint)
-					filledPoints.Add((mode, geometry));
+				else
+					AddPath(item);
 			}
 			catch (Exception exception)
 			{
@@ -93,6 +91,39 @@ public class LayerGeometry : LayerGeometryBase
 			}
 		}
 		layerToDraw.IsDirty = false;
+
+		void AddPath(IDrawObject item, OperationMode? groupMode = null)
+		{
+			var mode = groupMode ?? item.OperationMode.Mode;
+			var group = paths.GetGroup(mode);
+			bool point = item.ObjectType == CommonEnums.eShape.Point;
+			if (group == null && !point)
+				return;
+
+			if (!geometries.TryGetValue(item, out var geometry) || item.ShapeParam.IsDirty)
+			{
+				geometry = CanvasContour.CreateGeometry(item);
+				lock (insertRemoveLock)
+					geometries[item] = geometry;
+				item.ShapeParam.SetDirty(isDirty: false);
+			}
+			if (geometry == null)
+				return;
+
+			if (cad && item.DxfDisplayColor is { } imported && imported != new DxfColor(DxfColor.DefaultIndex))
+			{
+				var key = (imported, point);
+				if (!dxfPaths.TryGetValue(key, out var path))
+					dxfPaths.Add(key, path = new GeometryGroup());
+				path.Children.Add(geometry);
+			}
+			else
+			{
+				group?.Children.Add(geometry);
+				if (point)
+					filledPoints.Add((mode, geometry));
+			}
+		}
 	}
 
 	private void DrawScreenLayer(CanvasRenderTarget target, float strokeWidth)
@@ -103,6 +134,13 @@ public class LayerGeometry : LayerGeometryBase
 		var colors = target.DisplayBrush.DisplayColor;
 		paths.DrawScreen(target, strokeWidth, colors);
 		var view = target.ViewTransform;
+		foreach (var (style, geometry) in dxfPaths)
+		{
+			var bounds = CanvasOperationPaths.IncludeStrokeBounds(null, geometry, strokeWidth);
+			if (target.IntersectsViewport(bounds, view))
+				target.DrawAvaloniaLayer(bounds,
+					context => DrawDxfGeometry(context, colors, strokeWidth, style.Color, style.Filled, geometry), EdgeMode.Antialias);
+		}
 		foreach (var (mode, point) in filledPoints)
 		{
 			var bounds = CanvasOperationPaths.IncludeStrokeBounds(null, point, strokeWidth);
@@ -116,6 +154,22 @@ public class LayerGeometry : LayerGeometryBase
 			};
 			target.DrawAvaloniaLayer(bounds, context => context.DrawGeometry(colors.GetBrush(color), null, point),
 				EdgeMode.Antialias);
+		}
+	}
+
+	private static void DrawDxfGeometry(DrawingContext context, DisplayColors colors, float strokeWidth,
+		DxfColor imported, bool filled, Geometry geometry)
+	{
+		var color = imported.Rgb is { } rgb
+			? Color.FromRgb((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb)
+			: IndexedColor(imported.Index);
+		var brush = colors.GetBrush(color);
+		context.DrawGeometry(filled ? brush : null, new Pen(brush, strokeWidth), geometry);
+
+		static Color IndexedColor(short index)
+		{
+			var aci = netDxf.AciColor.FromCadIndex(index);
+			return Color.FromRgb(aci.R, aci.G, aci.B);
 		}
 	}
 

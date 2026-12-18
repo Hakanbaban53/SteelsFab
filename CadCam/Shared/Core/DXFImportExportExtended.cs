@@ -123,11 +123,14 @@ public class DXFImportExportExtended : Interface0
 	};
 
 	private static bool RequiresModernDxf(IDrawObject shape) =>
+		shape.DxfEntityColor?.Rgb != null ||
+		(shape.DxfLayerColor is { } layerColor && layerColor != new DxfColor(DxfColor.DefaultIndex)) ||
 		shape.EffectiveProductionRole != ProductionRole.Unspecified || shape.DxfLayerLocked || shape.IsDxfHidden ||
 		shape.DxfLayerName is { Length: > 0 } and not Layer.DefaultLayer ||
 		shape.ObjectType is CommonEnums.eShape.Spline or CommonEnums.eShape.JoinTool or
 			CommonEnums.eShape.Ellipse or CommonEnums.eShape.Dimension ||
-		shape is InsertTool insert && insert.InsertParam.InsertObjects.Any(child => child is InsertTool || RequiresModernDxf(child));
+		shape is InsertTool insert && (shape.DxfEntityColor is { Index: not DxfColor.ByLayer } ||
+			insert.InsertParam.InsertObjects.Any(child => child is InsertTool || RequiresModernDxf(child)));
 
 	public bool SaveInOldFormat(List<IDrawObject> list_0, string string_0)
 	{
@@ -143,7 +146,10 @@ public class DXFImportExportExtended : Interface0
 					ovalTool.GetAllDXFEntity().ForEach(document.add);
 					continue;
 				}
-				document.add(item.GetDXFEntity());
+				var entity = item.GetDXFEntity();
+				if (GetDxfExportColor(item, inBlock: false) is { } color)
+					entity?.AddReplace(62, color.Index);
+				document.add(entity);
 				if (item is DimensionTool)
 				{
 					document.add(((DimensionTool)item).GetDXFBlock());
@@ -173,17 +179,21 @@ public class DXFImportExportExtended : Interface0
 	{
 		try
 		{
-			DxfDocument dxfDocument = unicodeText ? new DxfDocument(DxfVersion.AutoCad2007) : new DxfDocument();
+			var layerObjects = EnumerateLayerObjects(list_0).ToList();
+			bool needs2007 = unicodeText || layerObjects.Any(shape => shape.DxfEntityColor?.Rgb != null || shape.DxfLayerColor?.Rgb != null);
+			DxfDocument dxfDocument = needs2007 ? new DxfDocument(DxfVersion.AutoCad2007) : new DxfDocument();
 			dxfDocument.BuildDimensionBlocks = false;
 			dxfDocument.DrawingVariables.InsUnits = ProjectDrawingUnits;
 			dxfDocument.Comments.Clear();
 			dxfDocument.Comments.Add($"Created By {ProductIdentity.Name} Version {ProductIdentity.Version}");
 			var defaultLayer = dxfDocument.Layers[Layer.DefaultLayer];
-			foreach (var shape in EnumerateLayerObjects(list_0).Where(shape => shape.DxfLayerName == Layer.DefaultLayer))
+			foreach (var shape in layerObjects.Where(shape => shape.DxfLayerName == Layer.DefaultLayer && !shape.DxfUsesInsertLayer))
 			{
 				defaultLayer.IsLocked |= shape.DxfLayerLocked;
 				defaultLayer.IsFrozen |= shape.DxfLayerFrozen;
 				defaultLayer.IsVisible &= !shape.DxfLayerOff;
+				if (shape.DxfLayerColor is { } color)
+					defaultLayer.Color = CreateAciColor(color);
 			}
 			int num = 1;
 			foreach (IDrawObject item in list_0)
@@ -226,20 +236,28 @@ public class DXFImportExportExtended : Interface0
 		}
 	}
 
-	internal static netDxf.Entities.EntityObject GetNetDxfEntityWithDisplay(IDrawObject shape) =>
-		ApplyDxfDisplay(shape, shape.GetNetDXFEntity());
+	internal static netDxf.Entities.EntityObject GetNetDxfEntityWithDisplay(IDrawObject shape, bool inBlock = false) =>
+		ApplyDxfDisplay(shape, shape.GetNetDXFEntity(), inBlock);
 
-	private static netDxf.Entities.EntityObject ApplyDxfDisplay(IDrawObject shape, netDxf.Entities.EntityObject entity)
+	private static netDxf.Entities.EntityObject ApplyDxfDisplay(IDrawObject shape, netDxf.Entities.EntityObject entity, bool inBlock = false)
 	{
 		if (entity == null)
 			return null;
-		if (!string.IsNullOrEmpty(shape.DxfLayerName))
+		if (inBlock && shape.DxfUsesInsertLayer)
+			entity.Layer = netDxf.Tables.Layer.Default;
+		else if (!string.IsNullOrEmpty(shape.DxfLayerName))
+		{
 			entity.Layer = new netDxf.Tables.Layer(shape.DxfLayerName)
 			{
 				IsLocked = shape.DxfLayerLocked,
 				IsFrozen = shape.DxfLayerFrozen,
 				IsVisible = !shape.DxfLayerOff
 			};
+			if (shape.DxfLayerColor is { } layerColor)
+				entity.Layer.Color = CreateAciColor(layerColor);
+		}
+		if (GetDxfExportColor(shape, inBlock) is { } color)
+			entity.Color = CreateAciColor(color);
 		if (shape.DxfEntityHidden)
 			entity.IsVisible = false;
 		var role = shape.EffectiveProductionRole;
@@ -250,6 +268,22 @@ public class DXFImportExportExtended : Interface0
 			entity.XData.Add(attributes);
 		}
 		return entity;
+	}
+
+	private static AciColor CreateAciColor(DxfColor color) =>
+		color.Rgb is { } rgb ? AciColor.FromTrueColor(rgb) : AciColor.FromCadIndex(color.Index);
+
+	private static DxfColor? GetDxfExportColor(IDrawObject shape, bool inBlock)
+	{
+		if (shape.DxfEntityColor is not { } source || shape.DxfDisplayColor is not { } effective)
+			return null;
+
+		// Operation edits made with the legacy commands still use the application's DXF color convention.
+		if (shape is not InsertTool && shape.ProductionRole == ProductionRole.Unspecified &&
+			shape.OperationMode.Mode != shape.OperationMode.ToOperationMode(effective.Index))
+			return null;
+		return !inBlock && source.Index == DxfColor.ByBlock && source.Rgb == null && effective != new DxfColor(DxfColor.DefaultIndex)
+			? effective : source;
 	}
 
 	public List<IDrawObject> Open(string FileName) => Open(FileName, reportInvalidFormat: true);
@@ -869,7 +903,20 @@ public class DXFImportExportExtended : Interface0
 			entity.DisplayAttributes?.Layer is { Length: > 0 } and not Layer.DefaultLayer and var layer
 				? layer : inheritedLayer ?? Layer.DefaultLayer;
 
-		internal void Apply(Entity entity, IDrawObject shape, string inheritedLayer = null)
+		internal DxfColor ResolveColor(Entity entity, string layer, DxfColor? insertColor)
+		{
+			var attributes = entity.DisplayAttributes;
+			var color = (attributes?.ColorIndex ?? DxfColor.ByLayer) switch
+			{
+				DxfColor.ByLayer => layers.TryGetValue(layer, out var definition) ? definition.Color : new DxfColor(DxfColor.DefaultIndex),
+				DxfColor.ByBlock => insertColor ?? new DxfColor(DxfColor.DefaultIndex),
+				short index => new DxfColor(index)
+			};
+			// True color is used for display and does not encode a machining operation.
+			return (attributes?.TrueColor ?? color.Rgb) is { } rgb ? new DxfColor(DxfColor.DefaultIndex, rgb) : color;
+		}
+
+		internal void Apply(Entity entity, IDrawObject shape, string inheritedLayer = null, DxfColor? insertColor = null)
 		{
 			string layer = ResolveLayer(entity, inheritedLayer);
 			layers.TryGetValue(layer, out var definition);
@@ -879,12 +926,24 @@ public class DXFImportExportExtended : Interface0
 			shape.DxfLayerFrozen = definition?.IsFrozen == true;
 			shape.DxfEntityHidden = entity.DisplayAttributes is
 				({ Invisible: true } or { LayerOff: true } or { PaperSpace: true });
-			var role = entity.DisplayAttributes?.ProductionRole ?? ProductionRole.Unspecified;
-			if (role == ProductionRole.Unspecified)
+			var attributes = entity.DisplayAttributes;
+			if (attributes == null)
 				return;
-			shape.AssignProductionRole(role);
-			if (shape is JoinTool join && shape.IsProductionGeometry)
-				join.JointToolParameter.DrawingObjects.ForEach(child => child.AssignProductionRole(role));
+			shape.DxfLayerColor = definition?.Color;
+			shape.DxfUsesInsertLayer = inheritedLayer != null && (string.IsNullOrEmpty(attributes.Layer) || attributes.Layer == Layer.DefaultLayer);
+			shape.DxfEntityColor = new DxfColor(attributes.ColorIndex, attributes.TrueColor);
+			var effective = ResolveColor(entity, layer, insertColor);
+			ApplyColorAndRole(shape);
+			if (shape is JoinTool join)
+				join.JointToolParameter.DrawingObjects.ForEach(ApplyColorAndRole);
+
+			void ApplyColorAndRole(IDrawObject item)
+			{
+				item.DxfDisplayColor = effective;
+				item.OperationMode.Mode = item.OperationMode.ToOperationMode(effective.Index);
+				if (attributes.ProductionRole != ProductionRole.Unspecified)
+					item.AssignProductionRole(attributes.ProductionRole);
+			}
 		}
 	}
 
@@ -898,7 +957,7 @@ public class DXFImportExportExtended : Interface0
 		private readonly HashSet<string> activeBlocks = new(StringComparer.OrdinalIgnoreCase);
 		private int remainingEntities = MaximumExpandedEntities;
 
-		internal IDrawObject Expand(Insert insert, string inheritedLayer = null)
+		internal IDrawObject Expand(Insert insert, string inheritedLayer = null, DxfColor? inheritedColor = null)
 		{
 			cancellationToken.ThrowIfCancellationRequested();
 			var name = insert.Block;
@@ -914,6 +973,7 @@ public class DXFImportExportExtended : Interface0
 			try
 			{
 				string layer = LayerVisibility.ResolveLayer(insert, inheritedLayer);
+				var color = visibility.ResolveColor(insert, layer, inheritedColor);
 				var geometry = new List<IDrawObject>();
 				foreach (var entity in definition.method_12())
 				{
@@ -940,7 +1000,7 @@ public class DXFImportExportExtended : Interface0
 						Ellipse ellipse => DrawEllipseDxf(ellipse),
 						Text text => DrawTextDxf(text, legacyTextPlacement),
 						SpLine spline => DrawSPLineDXF(spline),
-						Insert nested => Expand(nested, layer),
+						Insert nested => Expand(nested, layer, color),
 						MText text => DrawMTextDxf(text, legacyTextPlacement),
 						DXFLibrary.Point point => DrawPointDXF(point),
 						_ => null
@@ -950,7 +1010,7 @@ public class DXFImportExportExtended : Interface0
 					if (shape != null)
 					{
 						if (entity is not Insert)
-							visibility.Apply((Entity)entity, shape, layer);
+							visibility.Apply((Entity)entity, shape, layer, color);
 						geometry.Add(shape);
 					}
 				}
@@ -973,13 +1033,13 @@ public class DXFImportExportExtended : Interface0
 				}
 				var expanded = ShapeFactory.CreateShape(CommonEnums.eShape.Insert,
 					new InsertParameter(insert.X, insert.Y, geometry, moveObjects: false));
-				visibility.Apply(insert, expanded, inheritedLayer);
+				visibility.Apply(insert, expanded, inheritedLayer, inheritedColor);
 				return expanded;
 
 				void AddPolylines(Entity entity, List<IDrawObject> shapes)
 				{
 					foreach (var shape in shapes)
-						visibility.Apply(entity, shape, layer);
+						visibility.Apply(entity, shape, layer, color);
 					geometry.AddRange(shapes);
 				}
 			}

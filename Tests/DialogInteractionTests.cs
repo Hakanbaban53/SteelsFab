@@ -57,6 +57,81 @@ public sealed class DialogInteractionTests
 	static DialogInteractionTests() => ProtoBufInitializer.Init();
 
 	[Fact]
+	public void ResolvesDxfColorsAcrossLayersAndNestedBlocksAndPreservesThemOnSave()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-colors-");
+		try
+		{
+			var token = TestContext.Current.CancellationToken;
+			string source = Path.Combine(directory.FullName, "colors.dxf");
+			string native = Path.Combine(directory.FullName, "colors.cca");
+			string saved = Path.Combine(directory.FullName, "saved.dxf");
+			File.WriteAllText(source, "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n0\nENDSEC\n" +
+				"0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n3\n" +
+				"0\nLAYER\n2\n0\n70\n0\n62\n7\n6\nCONTINUOUS\n" +
+				"0\nLAYER\n2\nRed\n70\n0\n62\n1\n6\nCONTINUOUS\n" +
+				"0\nLAYER\n2\nCyan\n70\n0\n62\n4\n6\nCONTINUOUS\n0\nENDTAB\n0\nENDSEC\n" +
+				"0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nInner\n" +
+				Line("0", 30) + Line("Cyan", 40, "62\n0\n") + Line("Cyan", 50) +
+				Line("0", 60, "62\n4\n420\n8388736\n") + Line("0", 70, "62\n1\n1001\nSTEELSCAM_ROLE\n1070\n1\n") +
+				"0\nENDBLK\n0\nBLOCK\n2\nOuter\n0\nINSERT\n2\nInner\n8\n0\n62\n0\n" +
+				"0\nENDBLK\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n" +
+				Line("Red", 10) + Line("Unknown", 20) +
+				"0\nINSERT\n2\nOuter\n8\nRed\n62\n3\n0\nENDSEC\n0\nEOF\n");
+			var importer = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM);
+			var drawing = importer.Open(source);
+			AssertModes(drawing);
+			Assert.True(new CCAImportExport().Save(drawing, native));
+			var reopened = StaticCanvas.OpenFile(native, token);
+			AssertModes(reopened);
+			Assert.True(importer.Save(reopened, saved));
+			AssertModes(importer.Open(saved));
+
+			var independent = DxfDocument.Load(saved);
+			Assert.Equal(1, independent.Layers["Red"].Color.Index);
+			Assert.Equal(4, independent.Layers["Cyan"].Color.Index);
+			Assert.All(independent.Entities.All.OfType<DxfLine>(), line => Assert.True(line.Color.IsByLayer));
+			var outer = Assert.Single(independent.Entities.All.OfType<netDxf.Entities.Insert>());
+			Assert.Equal(3, outer.Color.Index);
+			var inner = Assert.Single(outer.Block.Entities.OfType<netDxf.Entities.Insert>());
+			Assert.True(inner.Color.IsByBlock);
+			Assert.Equal("0", inner.Layer.Name);
+			var lines = inner.Block.Entities.OfType<DxfLine>().OrderBy(line => line.StartPoint.Y).ToList();
+			Assert.Equal(new[] { "0", "Cyan", "Cyan", "0", "0" }, lines.Select(line => line.Layer.Name));
+			Assert.True(lines[0].Color.IsByLayer);
+			Assert.True(lines[1].Color.IsByBlock);
+			Assert.True(lines[2].Color.IsByLayer);
+			Assert.True(lines[3].Color.UseTrueColor);
+			Assert.Equal(128, lines[3].Color.R);
+			Assert.Equal(0, lines[3].Color.G);
+			Assert.Equal(128, lines[3].Color.B);
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		static string Line(string layer, int y, string attributes = "") =>
+			$"0\nLINE\n8\n{layer}\n{attributes}10\n0\n20\n{y}\n11\n100\n21\n{y}\n";
+
+		static void AssertModes(List<IDrawObject> drawing)
+		{
+			var lines = drawing.ExpandInsertsForTransfer().OfType<LineTool>()
+				.OrderBy(line => line.LineParam.StartPoint.YWhole).ToList();
+			Assert.Equal(new[]
+			{
+				CommonEnums.eOperationMode.Marking, CommonEnums.eOperationMode.Cutting,
+				CommonEnums.eOperationMode.Marking, CommonEnums.eOperationMode.Cutting,
+				CommonEnums.eOperationMode.OpenShape, CommonEnums.eOperationMode.Cutting,
+				CommonEnums.eOperationMode.Cutting
+			}, lines.Select(line => line.OperationMode.Mode));
+			Assert.Equal(new DxfColor?[] { new(1), new(7), new(1), new(3), new(4), new(7, 0x800080), new(1) },
+				lines.Select(line => line.DxfDisplayColor));
+			Assert.Equal(ProductionRole.Cut, lines[^1].EffectiveProductionRole);
+		}
+	}
+
+	[Fact]
 	public void DxfLayerLockProtectsGeometryAndSurvivesBothDrawingFormats()
 	{
 		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-layer-lock-");

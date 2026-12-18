@@ -107,6 +107,8 @@ internal sealed class EntityDisplayAttributes
 	internal string Layer { get; set; }
 	internal bool Invisible { get; set; }
 	internal bool LayerOff { get; set; }
+	internal short ColorIndex { get; set; } = DxfColor.ByLayer;
+	internal int? TrueColor { get; set; }
 	internal bool PaperSpace { get; set; }
 	internal ProductionRole ProductionRole { get; set; }
 }

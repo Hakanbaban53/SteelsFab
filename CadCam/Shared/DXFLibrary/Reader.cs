@@ -183,8 +183,17 @@ public partial class Reader
 			currentEntityAttributes.Invisible = IsNonzero(value);
 			break;
 		case "62" when currentEntityAttributes != null:
-			currentEntityAttributes.LayerOff = short.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture,
-				out short color) && color < 0;
+			if (short.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out short color))
+			{
+				currentEntityAttributes.LayerOff = color < 0;
+				int index = Math.Abs((int)color);
+				if (index <= DxfColor.ByLayer)
+					currentEntityAttributes.ColorIndex = (short)index;
+			}
+			break;
+		case "420" when currentEntityAttributes != null:
+			if (TryReadTrueColor(value, out int rgb))
+				currentEntityAttributes.TrueColor = rgb;
 			break;
 		case "67" when currentEntityAttributes != null:
 			currentEntityAttributes.PaperSpace = IsNonzero(value);
@@ -204,6 +213,14 @@ public partial class Reader
 
 		static bool IsNonzero(ReadOnlySpan<char> flag) =>
 			short.TryParse(flag, NumberStyles.Integer, CultureInfo.InvariantCulture, out short number) && number != 0;
+	}
+
+	internal static bool TryReadTrueColor(ReadOnlySpan<char> value, out int rgb)
+	{
+		bool read = int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out rgb);
+		// Writers may use the high byte as a color flag. The low three bytes contain RGB.
+		rgb &= 0xFFFFFF;
+		return read;
 	}
 
 	private TextReader OpenGroupReader(Stream stream)

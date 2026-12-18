@@ -1,3 +1,4 @@
+using System;
 using System.Globalization;
 using SteelsCAM.CadCam;
 
@@ -9,6 +10,8 @@ public class Layer : TableEntry
 
 	internal bool IsOff => method_10(62).data is short color && color < 0;
 	internal bool IsFrozen => method_10(70).data is short flags && (flags & 1) != 0;
+
+	internal DxfColor Color { get; private set; } = new(DxfColor.DefaultIndex);
 
 	internal bool IsLocked => method_10(70).data is short flags && (flags & 4) != 0;
 
@@ -26,7 +29,8 @@ public class Layer : TableEntry
 	{
 		string name = DefaultLayer;
 		string lineType = string.Empty;
-		short color = 7, flags = 0;
+		short color = DxfColor.DefaultIndex, flags = 0;
+		int? trueColor = null;
 		while (!reader.IsStartElement())
 		{
 			reader.ThrowExceptionIfEOFBeforeExpected();
@@ -37,10 +41,18 @@ public class Layer : TableEntry
 			case "6": lineType = value.Trim(); break;
 			case "62": color = short.Parse(value, CultureInfo.InvariantCulture); break;
 			case "70": flags = short.Parse(value, CultureInfo.InvariantCulture); break;
+			case "420":
+				if (Reader.TryReadTrueColor(value, out int rgb))
+					trueColor = rgb;
+				break;
 			}
 			reader.IncreaseCurrentLineNumberBy2();
 		}
-		var layer = new Layer(name, color, lineType);
+		int index = Math.Abs((int)color);
+		var layer = new Layer(name, color, lineType)
+		{
+			Color = new DxfColor(index is > 0 and < DxfColor.ByLayer ? (short)index : DxfColor.DefaultIndex, trueColor)
+		};
 		layer.AddReplace(70, flags);
 		return layer;
 	}

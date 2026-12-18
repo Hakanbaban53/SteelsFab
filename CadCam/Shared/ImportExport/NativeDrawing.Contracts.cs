@@ -111,6 +111,18 @@ public abstract partial class IDrawObject
 
 	[ProtoMember(30)]
 	internal bool DxfEntityHidden { get; set; }
+
+	[ProtoMember(31)]
+	internal DxfColor? DxfEntityColor { get; set; }
+
+	[ProtoMember(32)]
+	internal DxfColor? DxfLayerColor { get; set; }
+
+	[ProtoMember(33)]
+	internal DxfColor? DxfDisplayColor { get; set; }
+
+	[ProtoMember(34)]
+	internal bool DxfUsesInsertLayer { get; set; }
 }
 
 internal enum ProductionRole
