@@ -13,6 +13,8 @@ namespace SteelsCAM.CadCam.Command;
 
 public class PrintCommand : BaseCommand
 {
+	internal Action<Window> PresentPreview { get; set; }
+
 	public override void Execute()
 	{
 		if (CanExecute())
@@ -88,7 +90,10 @@ public class PrintCommand : BaseCommand
 		var preview = PrintControlFactory.Create(drawing, size, SelectPrintOutput);
 		preview.Icon = ApplicationExtensions.BaseOwner?.Icon;
 		DialogHelper.ApplyDialogResources(preview);
-		DialogHelper.ShowAvaloniaDialog(null, preview);
+		if (PresentPreview != null)
+			PresentPreview(preview);
+		else
+			DialogHelper.ShowAvaloniaDialog(null, preview);
 	}
 
 	private string SelectPrintOutput(Window owner, string extension)

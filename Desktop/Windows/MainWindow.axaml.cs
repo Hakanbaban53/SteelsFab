@@ -4369,7 +4369,10 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 	{
 		method_311(sideTools.qabtnPrint);
 		cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnPrint.HeaderResourceKey);
-		method_1(new PrintCommand());
+		var command = new PrintCommand();
+		if (OwnerWindow == null)
+			command.PresentPreview = preview => _ = PresentHostedWindow(preview);
+		method_1(command);
 		CurrentCommand.Execute();
 		method_161();
 	}
