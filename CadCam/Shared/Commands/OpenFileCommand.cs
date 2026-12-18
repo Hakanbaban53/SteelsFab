@@ -5,7 +5,9 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
+using System.Threading.Tasks;
 using Avalonia.Controls;
+using Avalonia.Threading;
 using netDxf.Units;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
@@ -286,16 +288,8 @@ public class OpenFileCommand : BaseCommand
 		{
 			SupportedFileTypes = (eFileType)3;
 			CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFStart;
-			method_1();
-			if (ImportFiles.Count == 0)
-			{
-				CurrentCanvas.SetCommand(new NoneCommand());
-				return;
-			}
-			CaptureSnapPoint = true;
-			CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFMove;
-			CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
-			ShowImportedDxfSize();
+			_ = ExecuteCadAsync();
+			return;
 		}
 		if (CurrentCanvas is CamCanvas)
 		{
@@ -327,61 +321,115 @@ public class OpenFileCommand : BaseCommand
 		}
 	}
 
+	private async Task ExecuteCadAsync()
+	{
+		try
+		{
+			ImportFiles = new List<string>();
+			list_0 = null;
+			importedDxfSize = null;
+			string file = FileManager.SelectFile(fileExtension_0 ?? method_0());
+			if (file == null)
+			{
+				CurrentCanvas.SetCommand(new NoneCommand());
+				return;
+			}
+
+			ImportFiles.Add(file);
+			if (Class1276.smethod_1(file))
+			{
+				method_2();
+			}
+			else
+			{
+				var importer = Class2453.smethod_0(file);
+				if (Path.GetExtension(file).Equals(".dxf", StringComparison.OrdinalIgnoreCase) &&
+					importer is DXFImportExportExtended dxf)
+				{
+					list_0 = await OpenDxfForPlacementAsync(file, dxf);
+					if (list_0.IsNullOrEmpty())
+					{
+						CurrentCanvas.SetCommand(new NoneCommand());
+						return;
+					}
+					BoundingRectangle = RectangleHelper.GetBoundingRectangle(list_0);
+					importedDxfSize = DescribeDxfSize(BoundingRectangle, dxf.ProjectDrawingUnits);
+				}
+				else
+				{
+					list_0 = await Task.Run(() => importer.Open(file));
+					if (list_0.IsNullOrEmpty())
+					{
+						CurrentCanvas.SetCommand(new NoneCommand());
+						return;
+					}
+					BoundingRectangle = RectangleHelper.GetBoundingRectangle(list_0);
+				}
+			}
+
+			CaptureSnapPoint = true;
+			CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFMove;
+			CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
+			ShowImportedDxfSize();
+		}
+		catch (OperationCanceledException)
+		{
+			ImportFiles.Clear();
+			list_0 = null;
+			CurrentCanvas.SetCommand(new NoneCommand());
+		}
+		catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or FormatException)
+		{
+			ImportFiles.Clear();
+			list_0 = null;
+			DialogHelper.ShowMessage(GetParentWindow(), error.Message, CommonFunction.GetUIMessage("DXF_FILE_IMPORT"));
+			CurrentCanvas.SetCommand(new NoneCommand());
+		}
+	}
+
+	private async Task<List<IDrawObject>> OpenDxfForPlacementAsync(string path, DXFImportExportExtended importer)
+	{
+		using var cancellation = new CancellationTokenSource();
+		var progress = CurrentCanvas.DirectXCanvas?.ProgressOverlay;
+		EventHandler cancel = (_, _) => cancellation.Cancel();
+		try
+		{
+			CurrentCanvas.CancellationToken = cancellation.Token;
+			if (progress != null)
+			{
+				progress.SetTitle(CommonFunction.GetUIMessage("DXF_FILE_IMPORT"));
+				progress.SetMessage(Path.GetFileName(path));
+				progress.OnCancel += cancel;
+				progress.IsIndeterminate = true;
+				progress.IsBusy = true;
+			}
+			importer.CancellationToken_0 = cancellation.Token;
+			return await Task.Run(() => importer.Open(path, reportInvalidFormat: true,
+				(bounds, target) => Dispatcher.UIThread.InvokeAsync(() =>
+				{
+					if (cancellation.IsCancellationRequested)
+						return null;
+					var choice = ResolveMissingDxfUnits(GetParentWindow(), bounds, target);
+					if (!choice.HasValue)
+						cancellation.Cancel();
+					return choice;
+				}).GetAwaiter().GetResult()), cancellation.Token);
+		}
+		finally
+		{
+			CurrentCanvas.CancellationToken = default;
+			if (progress != null)
+			{
+				progress.OnCancel -= cancel;
+				progress.IsBusy = false;
+				progress.IsIndeterminate = false;
+			}
+		}
+	}
+
 	private static CommonEnums.FileExtension[] method_0() =>
 		[CommonEnums.FileExtension.DXF, CommonEnums.FileExtension.IMAGE, .. GCodeProgram.FileTypes];
 
-	private void method_1()
-	{
-		ImportFiles = new List<string>();
-		list_0 = null;
-		importedDxfSize = null;
-		string file = FileManager.SelectFile(fileExtension_0 ?? method_0());
-		if (file == null)
-		{
-			return;
-		}
-
-		ImportFiles.Add(file);
-		if (Class1276.smethod_1(file))
-		{
-			method_2();
-		}
-		else
-		{
-			DrawingUnits? projectUnits = null;
-			try
-			{
-				using var cursor = new OverrideCursor(CurrentCanvas);
-				var importer = Class2453.smethod_0(file);
-				if (importer is DXFImportExportExtended dxf)
-				{
-					list_0 = dxf.Open(file, reportInvalidFormat: true,
-						(bounds, target) => ResolveMissingDxfUnits(GetParentWindow(), bounds, target));
-					projectUnits = dxf.ProjectDrawingUnits;
-				}
-				else
-					list_0 = importer.Open(file);
-			}
-			catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
-			{
-				ImportFiles.Clear();
-				string title = string.Equals(Path.GetExtension(file), ".dxf", StringComparison.OrdinalIgnoreCase)
-					? CommonFunction.GetUIMessage("DXF_FILE_IMPORT")
-					: LocalizedText.Get("Simulation.CannotOpenJob");
-				DialogHelper.ShowMessage(GetParentWindow(), error.Message, title);
-				return;
-			}
-			if (list_0.IsNullOrEmpty())
-			{
-				ImportFiles.Clear();
-				return;
-			}
-			BoundingRectangle = RectangleHelper.GetBoundingRectangle(list_0);
-			if (projectUnits is { } units)
-				importedDxfSize = DescribeDxfSize(BoundingRectangle, units);
-		}
-
-	}
 
 	internal static DrawingUnits? ResolveMissingDxfUnits(Window owner, RectangleF bounds, DrawingUnits target)
 	{
