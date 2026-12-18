@@ -85,17 +85,17 @@ public class DXFImportExportExtended : Interface0
 	public bool Save(List<IDrawObject> lstObjects, string FileName)
 	{
 		string string_ = (!FileName.ToUpper().EndsWith(".DXF")) ? (FileName + ".DXF") : (FileName.Substring(0, FileName.Length - 3) + "DXF");
-		if (!method_0(lstObjects))
+		if (!lstObjects.Any(RequiresModernDxf))
 		{
 			return SaveInOldFormat(lstObjects, string_);
 		}
 		return method_1(lstObjects, string_);
 	}
 
-	private bool method_0(List<IDrawObject> list_0)
-	{
-		return list_0.Any((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Spline || idrawObject_0.ObjectType == CommonEnums.eShape.JoinTool || idrawObject_0.ObjectType == CommonEnums.eShape.Ellipse || idrawObject_0.ObjectType == CommonEnums.eShape.Dimension);
-	}
+	private static bool RequiresModernDxf(IDrawObject shape) =>
+		shape.ObjectType is CommonEnums.eShape.Spline or CommonEnums.eShape.JoinTool or
+			CommonEnums.eShape.Ellipse or CommonEnums.eShape.Dimension ||
+		shape is InsertTool insert && insert.InsertParam.InsertObjects.Any(child => child is InsertTool || RequiresModernDxf(child));
 
 	public bool SaveInOldFormat(List<IDrawObject> list_0, string string_0)
 	{
@@ -903,6 +903,7 @@ public class DXFImportExportExtended : Interface0
 	{
 		Insert insert_0 = entity_0 as Insert;
 		string block = insert_0.Block;
+		var basePoint = new UnitPoint(0, 0);
 		List<IDrawObject> list = new List<IDrawObject>();
 		if (!string.IsNullOrEmpty(block))
 		{
@@ -912,6 +913,7 @@ public class DXFImportExportExtended : Interface0
 				{
 					continue;
 				}
+				basePoint = item.BasePoint;
 				foreach (object item2 in item.method_12())
 				{
 					string value = item2.ToString().Replace("DXFLibrary.", string.Empty);
@@ -981,9 +983,12 @@ public class DXFImportExportExtended : Interface0
 		ref UnitPoint reference = ref unitPoint_0;
 		reference = new UnitPoint(insert_0.X, insert_0.Y);
 		unitPoint_0 = OCSToWCSUtil.ConvertOCSToWCS(unitPoint_0, insert_0.ExtrusionX, insert_0.ExtrusionY, insert_0.ExtrusionZ);
+		var origin = new UnitPoint(0, 0);
+		if (basePoint != origin)
+			list.ForEach(shape => shape.Move(origin - basePoint));
 		if (insert_0.XScale != 1.0 || insert_0.YScale != 1.0)
 		{
-			list = ScaleCommand.ScaleShapes(list, unitPoint_0, insert_0.XScale, insert_0.YScale);
+			list = ScaleCommand.ScaleShapes(list, origin, insert_0.XScale, insert_0.YScale);
 		}
 		list.ForEach((IDrawObject idrawObject_0) =>
 		{

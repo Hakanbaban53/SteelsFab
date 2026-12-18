@@ -1,3 +1,4 @@
+using System;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam;
 
@@ -21,6 +22,8 @@ public class Block : Element
 			string_2 = value;
 		}
 	}
+
+	internal UnitPoint BasePoint => new(Convert.ToDouble(method_10(10).data), Convert.ToDouble(method_10(20).data));
 
 	public Block()
 	{
@@ -164,6 +167,13 @@ public class Block : Element
 				reader_0.IncreaseCurrentLineNumberBy1();
 				block_0.SetLayer(reader_0.CurrentLineString);
 				break;
+			case "10":
+			case "20":
+			case "30":
+				int code = int.Parse(reader_0.CurrentLineString);
+				block_0.AddReplace(code, Reader.ReadDouble(reader_0.NextLineString));
+				reader_0.IncreaseCurrentLineNumberBy1();
+				break;
 			case "LINE":
 				block_0.method_0(Line.DxfLineRead(reader_0));
 				break;
@@ -201,8 +211,10 @@ public class Block : Element
 				block_0.method_0(SpLine.DxfSpLineRead(reader_0));
 				break;
 			case "INSERT":
+				reader_0.IncreaseCurrentLineNumberBy1();
 				block_0.method_0(Insert.DxfInsertRead(reader_0));
-				break;
+				// The reader is at the next record's group code.
+				continue;
 			case "0":
 				if (reader_0.IsSectionByNextLine(CommonEnums.eDXFSections.ENDBLK))
 				{

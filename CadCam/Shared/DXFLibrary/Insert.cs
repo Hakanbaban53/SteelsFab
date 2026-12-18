@@ -318,99 +318,38 @@ public class Insert : Entity
 		throw new Exception(reader_0.CurrentLineString + " is not implemented for Insert...");
 	}
 
-	public static Insert DxfInsertRead(Reader reader_0)
+	public static Insert DxfInsertRead(Reader reader)
 	{
-		double double_ = 0.0;
-		double double_2 = 0.0;
-		string string_ = string.Empty;
-		double double_3 = 0.0;
-		double double_4 = 0.0;
-		double double_5 = 1.0;
-		double double_6 = 1.0;
-		double double_7 = 1.0;
-		double double_8 = 1.0;
-		double double_9 = 0.0;
-		while (true)
+		string block = string.Empty;
+		double x = 0, y = 0, normalX = 0, normalY = 0, normalZ = 1;
+		double scaleX = 1, scaleY = 1, scaleZ = 1, rotationDegrees = 0;
+		while (!reader.IsStartElement())
 		{
-			if (!Expressions.NumericRegex.IsMatch(reader_0.CurrentLineString) || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader_0.CurrentLineString)))
+			reader.ThrowExceptionIfEOFBeforeExpected();
+			string value = reader.NextLineString.Trim();
+			switch (reader.CurrentLineString)
 			{
-				if (reader_0.IsExtendedData())
-				{
-					reader_0.IncreaseCurrentLineNumberBy2();
-					continue;
-				}
-				if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDSEC))
-				{
-					break;
-				}
-				reader_0.IncreaseCurrentLineNumberBy1();
-				continue;
+			case "2": block = value; break;
+			case "10": x = ReadNumber(value); break;
+			case "20": y = ReadNumber(value); break;
+			case "41": scaleX = ReadNumber(value); break;
+			case "42": scaleY = ReadNumber(value); break;
+			case "43": scaleZ = ReadNumber(value); break;
+			case "50": rotationDegrees = ReadNumber(value); break;
+			case "210": normalX = ReadNumber(value); break;
+			case "220": normalY = ReadNumber(value); break;
+			case "230": normalZ = ReadNumber(value); break;
 			}
-			switch ((CommonEnums.eDXFCodes)Enum.Parse(typeof(CommonEnums.eDXFCodes), reader_0.CurrentLineString.ToString()))
-			{
-			case CommonEnums.eDXFCodes.Y_20:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_2 = Reader.ReadSingle(reader_0.CurrentLineString);
-				goto default;
-			case CommonEnums.eDXFCodes.NAME_2:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				string_ = reader_0.CurrentLineString;
-				goto default;
-			case CommonEnums.eDXFCodes.LAYER_8:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto default;
-			case CommonEnums.eDXFCodes.X_10:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_ = Reader.ReadSingle(reader_0.CurrentLineString);
-				goto default;
-			case CommonEnums.eDXFCodes.START_PARAM:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_6 = Reader.ReadSingle(reader_0.CurrentLineString);
-				goto default;
-			case CommonEnums.eDXFCodes.END_PARAM:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_7 = Reader.ReadSingle(reader_0.CurrentLineString);
-				goto default;
-			case CommonEnums.eDXFCodes.CONSTANTWIDTH:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_8 = Reader.ReadSingle(reader_0.CurrentLineString);
-				goto default;
-			case CommonEnums.eDXFCodes.START_ANGLE_50:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_9 = Reader.ReadSingle(reader_0.CurrentLineString);
-				goto default;
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_X_210:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_3 = reader_0.CurrentLineString.ConvertToDoubleSafe();
-				goto default;
-			case CommonEnums.eDXFCodes.HANDLE_5:
-			case CommonEnums.eDXFCodes.STYLE_6:
-			case CommonEnums.eDXFCodes.Z_30:
-			case CommonEnums.eDXFCodes.Z_31:
-			case CommonEnums.eDXFCodes.RADIUS_40:
-			case CommonEnums.eDXFCodes.LINE_TYPE_SCALE_48:
-			case CommonEnums.eDXFCodes.COLOR_62:
-			case CommonEnums.eDXFCodes.ABSENT_OR_ZERO_67:
-			case CommonEnums.eDXFCodes.SUBCLASS_MARKER_100:
-			case CommonEnums.eDXFCodes.OPTIONAL_370:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto default;
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_Z_230:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_5 = reader_0.CurrentLineString.ConvertToDoubleSafe();
-				goto default;
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_Y_220:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				double_4 = reader_0.CurrentLineString.ConvertToDoubleSafe();
-				goto default;
-			default:
-				reader_0.ThrowExceptionIfEOFBeforeExpected();
-				reader_0.IncreaseCurrentLineNumberBy1();
-				break;
-			case CommonEnums.eDXFCodes.START_ELEMENT_0:
-				return new Insert(string_, double_, double_2, double_3, double_4, double_5, double_6, double_7, double_8, double_9);
-			}
+			reader.IncreaseCurrentLineNumberBy2();
 		}
-		throw new Exception(reader_0.CurrentLineString + " is not implemented for Insert...");
+		return new Insert(block, x, y, normalX, normalY, normalZ, scaleX, scaleY, scaleZ, rotationDegrees);
+
+		double ReadNumber(string value)
+		{
+			if (!Reader.TryReadDouble(value, out double result) || !double.IsFinite(result))
+				throw new System.IO.InvalidDataException($"INSERT at line {reader.FileLineNumber} has an invalid number: {value}");
+			return result;
+		}
 	}
+
 }

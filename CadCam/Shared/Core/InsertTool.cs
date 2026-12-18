@@ -193,10 +193,12 @@ public class InsertTool : IDrawObject
 
 	public override EntityObject GetNetDXFEntity()
 	{
-		int_0++;
-		netDxf.Entities.Insert insert = new netDxf.Entities.Insert(new netDxf.Blocks.Block("U" + int_0), new Vector2(InsertParam.StartX, InsertParam.StartY));
-		insert.Layer = new netDxf.Tables.Layer("Insert");
-		return insert;
+		var entities = InsertParam.InsertObjects.Select(shape => shape.GetNetDXFEntity());
+		var block = new netDxf.Blocks.Block("U" + System.Threading.Interlocked.Increment(ref int_0), entities);
+		return new netDxf.Entities.Insert(block, new Vector2(InsertParam.StartX, InsertParam.StartY))
+		{
+			Layer = new netDxf.Tables.Layer("Insert")
+		};
 	}
 
 }

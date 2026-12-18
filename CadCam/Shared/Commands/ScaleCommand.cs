@@ -171,6 +171,13 @@ public class ScaleCommand : BaseCommand
 	private static IDrawObject smethod_0(IDrawObject idrawObject_0, UnitPoint unitPoint_2, double double_0, double double_1)
 	{
 		UnitPoint unitPoint_3 = unitPoint_2;
+		if (idrawObject_0 is InsertTool insert)
+		{
+			var scaledChildren = ScaleShapes(insert.InsertParam.InsertObjects, unitPoint_2, double_0, double_1);
+			var scaled = InsertTool.GetInsert(new InsertParameter(0, 0, scaledChildren, moveObjects: false));
+			scaled.SetProperties(insert);
+			return scaled;
+		}
 		if (idrawObject_0 is JoinTool)
 		{
 			JoinTool joinTool = (JoinTool)idrawObject_0;

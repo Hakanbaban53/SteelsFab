@@ -54,13 +54,9 @@ public partial class PointHelper
 		return new UnitPoint(unitPoint_0.XWhole * double_0, unitPoint_0.YWhole * double_1);
 	}
 
-	public static UnitPoint GetScaledPoint(UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0, double double_1)
+	public static UnitPoint GetScaledPoint(UnitPoint origin, UnitPoint point, double scaleX, double scaleY)
 	{
-		double num = Distance(unitPoint_0, unitPoint_1);
-		double double_2 = LineHelper.LineAngleR(unitPoint_0, unitPoint_1, 0.0);
-		double xWhole = HitUtil.LineEndpointFloating(unitPoint_0, double_2, num * double_0, bool_0: false).XWhole;
-		double yWhole = HitUtil.LineEndpointFloating(unitPoint_0, double_2, num * double_0, bool_0: false).YWhole;
-		return new UnitPoint(xWhole, yWhole);
+		return origin + GetScaledPoint(point - origin, scaleX, scaleY);
 	}
 
 	public static UnitPoint GetNearestPoint(UnitPoint unitPoint_0, List<UnitPoint> list_0)

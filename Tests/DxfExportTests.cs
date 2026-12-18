@@ -86,6 +86,69 @@ public sealed class DxfExportTests
 	}
 
 	[Fact]
+	public void MirroredNestedBlockKeepsSplineGeometryWhenSavedFromTheDesktopDrawing()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-spline-block-");
+		try
+		{
+			var controlPoints = new Vector3[] { new(100, 0, 0), new(100, 100, 0), new(0, 100, 0) };
+			var curve = new Spline(controlPoints, [1, Math.Sqrt(0.5), 1], [0, 0, 0, 1, 1, 1], 2, false);
+			var innerBlock = new netDxf.Blocks.Block("Curve", [curve]) { Origin = new Vector3(2, 3, 0) };
+			var outerBlock = new netDxf.Blocks.Block("Carrier", [new Insert(innerBlock, new Vector2(10, 20))]);
+			var document = new DxfDocument();
+			document.DrawingVariables.InsUnits = netDxf.Units.DrawingUnits.Unitless;
+			document.AddEntity(new Insert(outerBlock, new Vector2(200, 300))
+			{
+				Rotation = 270,
+				Scale = new Vector3(-1, 1, 1)
+			});
+			var source = Path.Combine(directory.FullName, "source.DXF");
+			Assert.True(document.Save(source));
+			using (var input = File.OpenRead(source))
+			{
+				var parsed = DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken);
+				Assert.Contains(parsed.getBlocks().method_12().OfType<DXFLibrary.Block>(),
+					block => block.BlockName == "Curve");
+				Assert.Equal("Carrier", Assert.IsType<DXFLibrary.Insert>(Assert.Single(parsed.getEntities().method_12())).Block);
+			}
+			var drawing = StaticCanvas.OpenFile(source, TestContext.Current.CancellationToken);
+			AssertMirroredQuarterCircle(drawing);
+
+			var saved = Path.Combine(directory.FullName, "saved.DXF");
+			Assert.True(new DXFImportExportExtended().Save(drawing, saved));
+			Assert.True(DxfDocument.CheckDxfFileVersion(saved, out _) >= DxfVersion.AutoCad2000);
+			AssertMirroredQuarterCircle(StaticCanvas.OpenFile(saved, TestContext.Current.CancellationToken));
+			using var stream = File.OpenRead(saved);
+			var outer = Assert.IsType<Insert>(Assert.Single(CadDrawing.Read(stream, TestContext.Current.CancellationToken).Entities));
+			var inner = Assert.IsType<Insert>(Assert.Single(outer.Block.Entities));
+			var spline = Assert.IsType<Spline>(Assert.Single(inner.Block.Entities));
+			Assert.Equal(Math.Sqrt(0.5), spline.Weights[1], precision: 6);
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		static void AssertMirroredQuarterCircle(List<IDrawObject> drawing)
+		{
+			var outer = Assert.IsType<InsertTool>(Assert.Single(drawing));
+			var inner = Assert.IsType<InsertTool>(Assert.Single(outer.InsertParam.InsertObjects));
+			var spline = Assert.IsType<SplineTool>(Assert.Single(inner.InsertParam.InsertObjects));
+			var points = spline.GetPolylinePoints(isAllPoints: true);
+			Assert.Equal(217, points[0].XWhole, 5);
+			Assert.Equal(408, points[0].YWhole, 5);
+			Assert.Equal(317, points[^1].XWhole, 5);
+			Assert.Equal(308, points[^1].YWhole, 5);
+			Assert.All(points, point =>
+			{
+				var x = point.XWhole - 217;
+				var y = point.YWhole - 308;
+				Assert.InRange(Math.Sqrt(x * x + y * y), 99.99999, 100.00001);
+			});
+		}
+	}
+
+	[Fact]
 	public void ReadsSplineWithoutWeightsAsAnUnweightedSpline()
 	{
 		using var input = new MemoryStream(Encoding.ASCII.GetBytes(CreateSplineDxf("10\n100\n20\n0\n30\n0\n10\n100\n20\n100\n30\n0\n10\n0\n20\n100\n30\n0")));
