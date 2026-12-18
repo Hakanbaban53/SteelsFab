@@ -12,6 +12,50 @@ namespace SteelsCAM.Tests;
 
 public sealed class PipeDrawingTests
 {
+    [Fact]
+    public void FlatSurfaceDevelopmentUsesAnalyticZeroAngleWithoutArtificialSkew()
+    {
+        var engine = new PipeCalculations();
+        var geometry = new ArrayList();
+        var identifiers = new ArrayList();
+        var development = new ArrayList();
+        var developmentIdentifiers = new ArrayList();
+
+        engine.CalculatePipeOnFlatSurface(100, 200, 0, geometry, identifiers, development, developmentIdentifiers);
+
+        var lines = development.Cast<Line>().ToArray();
+        Assert.Equal(4, lines.Length);
+        Assert.Equal(lines[2].GetStartPointX, lines[2].GetEndPointX, 12);
+        Assert.Throws<ArgumentOutOfRangeException>(() => engine.CalculatePipeOnFlatSurface(
+            100, 200, 90, new ArrayList(), new ArrayList(), new ArrayList(), new ArrayList()));
+    }
+
+    [Fact]
+    public void FlatSurfaceDevelopmentKeepsAdaptiveChordErrorWithinBudget()
+    {
+        const double radius = 100;
+        const double angle = 45;
+        var engine = new PipeCalculations();
+        var development = new ArrayList();
+
+        engine.CalculatePipeOnFlatSurface(radius * 2, 1000, angle,
+            new ArrayList(), new ArrayList(), development, new ArrayList());
+
+        var lines = development.Cast<Line>().ToArray();
+        double offset = 1000 - radius * 2 * Math.Tan(angle * Math.PI / 180) / 2;
+        double circumferenceRadius = radius;
+        double maximumError = lines.Skip(2).Take(lines.Length - 3).Max(line =>
+        {
+            double middleY = (line.GetStartPointY + line.GetEndPointY) / 2;
+            double theta = middleY / circumferenceRadius;
+            double linearX = (line.GetStartPointX + line.GetEndPointX) / 2 + offset;
+            double exactX = radius * Math.Cos(theta) * Math.Tan(angle * Math.PI / 180);
+            return Math.Abs(linearX - exactX);
+        });
+
+        Assert.InRange(maximumError, 0, 0.05 + 1e-9);
+    }
+
     [Theory]
     [InlineData(1, 2)]
     [InlineData(2, 1)]

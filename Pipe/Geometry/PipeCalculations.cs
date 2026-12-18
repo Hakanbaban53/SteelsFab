@@ -31,23 +31,20 @@ public class PipeCalculations
 
 	public void CalculatePipeOnFlatSurface(double Diameter, double clength, double Angle, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2)
 	{
-		if (Angle == 0.0)
+		if (!double.IsFinite(Diameter) || Diameter <= 0 || !double.IsFinite(clength) || clength <= 0 ||
+			!double.IsFinite(Angle) || Angle < 0 || Angle >= 90)
 		{
-			Angle = 0.01;
-		}
-		else if (Angle == 90.0)
-		{
-			Angle = 89.99;
+			throw new ArgumentOutOfRangeException(nameof(Angle), "The flat-surface pipe angle must be in the range [0, 90) degrees.");
 		}
 		double num = Diameter / 2.0;
+		double angleRadians = Angle * ToRadian;
 		double num2;
 		double num3 = 0.0;
 		double num4 = 0.0;
 		double num5;
 		double num6;
 		double num7;
-		double num8 = Math.PI * 2.0 * num / 360.0;
-		double num9 = Diameter / Math.Tan((90.0 - Angle) * 0.0174532925);
+		double num9 = Angle == 0.0 ? 0.0 : Diameter * Math.Tan(angleRadians);
 		double num10 = 0.0;
 		int ix;
 		for (num2 = 0.0; num2 <= 360.0; num2++)
@@ -73,17 +70,22 @@ public class PipeCalculations
 		objIdentifier2.Add(new DrawingObject(2, ix));
 		ix = drwList2.Add(new Line(0.0, 0.0, 0.0 - clength + num9, 0.0, 1));
 		objIdentifier2.Add(new DrawingObject(2, ix));
-		for (num2 = 0.0; num2 <= 360.0; num2 += 20.0)
+		double curveScale = num * Math.Abs(Math.Tan(angleRadians));
+		// Chord error for R*cos(theta)*tan(angle) is bounded by R*|tan(angle)|*h^2/8.
+		// Keep the development within the 0.05 mm geometric budget used by this path.
+		int sampleCount = curveScale == 0.0
+			? 1
+			: Math.Max(1, (int)Math.Ceiling(2.0 * Math.PI / Math.Sqrt(8.0 * 0.05 / curveScale)));
+		num4 = -num * Math.Tan(angleRadians);
+		for (int sample = 1; sample <= sampleCount; sample++)
 		{
-			num7 = num2 * 0.0174532925;
-			num5 = -1.0 * (num * Math.Cos(num7)) * Math.Tan(Angle * 0.0174532925);
-			if (num2 != 0.0)
-			{
-				ix = drwList2.Add(new Line(0.0 - num4 - (clength - num9 / 2.0), num3, 0.0 - num5 - (clength - num9 / 2.0), num2 * num8, 0));
-				objIdentifier2.Add(new DrawingObject(2, ix));
-			}
+			num7 = 2.0 * Math.PI * sample / sampleCount;
+			num5 = -num * Math.Cos(num7) * Math.Tan(angleRadians);
+			ix = drwList2.Add(new Line(0.0 - num4 - (clength - num9 / 2.0), num3,
+				0.0 - num5 - (clength - num9 / 2.0), num7 * num, 0));
+			objIdentifier2.Add(new DrawingObject(2, ix));
 			num4 = num5;
-			num3 = num2 * num8;
+			num3 = num7 * num;
 		}
 		ix = drwList2.Add(new Line(0.0 - clength + num9, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
 		objIdentifier2.Add(new DrawingObject(2, ix));
