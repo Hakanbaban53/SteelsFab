@@ -170,6 +170,41 @@ public sealed class GCodeProgramTests
 	}
 
 	[Fact]
+	public void ExportedPreviewProgramRoundTripsIntoSimulationWithTheSameMove()
+	{
+		var line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(30, 0)));
+		var lead = new OuterCloseShapeLeadPoint
+		{
+			LeadInPoint = new UnitPoint(0, 0),
+			LeadOutPoint = new UnitPoint(30, 0),
+			IsLiloPointOnShapeDifferent = true,
+			LiPointOnShape = new UnitPoint(0, 0),
+			LoPointOnShape = new UnitPoint(30, 0),
+			DrawObjects = [line],
+			OriginalDrawObject = CloseShapeTool.CreateCloseShapeFromShapes([line])
+		};
+		var path = new ToolPath { new OriginLeadPoint(), lead };
+
+		string program = ExportGCodeCommand.BuildProgram(path, preview: true, inches: false);
+		var imported = GCodeProgram.Read(program, ajan: false);
+		var simulation = new SimulationDocument("roundtrip.GCODE", program);
+		var timeline = simulation.BuildTimeline(1000);
+		var importedContour = Assert.Single(imported.Contours,
+			contour => contour.ProgramMotion == ProgramMotionKind.Feed);
+		var importedMove = Assert.Single(importedContour.Moves);
+		var simulatedContour = Assert.Single(simulation.Job.Contours,
+			contour => contour.ProgramMotion == ProgramMotionKind.Feed);
+		var simulatedMove = Assert.Single(simulatedContour.Moves);
+
+		Assert.Equal(importedMove.Start, simulatedMove.Start);
+		Assert.Equal(importedMove.End, simulatedMove.End);
+		Assert.Equal(importedMove.Line, simulatedMove.Line);
+		Assert.Contains(timeline.Steps, step => step.Line == importedMove.Line &&
+			step.Phase == PlaybackSound.Silent);
+		Assert.Equal(new UnitPoint(30, 0), simulatedMove.End);
+	}
+
+	[Fact]
 	public void TinyFullCircleUsesThePreviousEndpoint()
 	{
 		var job = GCodeProgram.Read("G17G90G91.1\nG0X.001\nG2I-.001\nM2", ajan: false);
