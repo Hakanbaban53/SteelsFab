@@ -13,6 +13,7 @@ namespace DXFLibrary;
 
 public partial class Reader
 {
+	private const int HeaderProbeBytes = 64 * 1024;
 	private static readonly Encoding LegacyEncoding = CodePagesEncodingProvider.Instance.GetEncoding(1252);
 
 	private List<string> list_0 = new List<string>();
@@ -129,28 +130,98 @@ public partial class Reader
 		}
 		if (streamReader_0 == null)
 		{
-			streamReader_0 = new StreamReader(stream_0, LegacyEncoding, true, 1024, leaveOpen);
+			streamReader_0 = new StreamReader(stream_0, ReadDrawingEncoding(stream_0), true, 1024, leaveOpen);
 		}
 		list_0.Clear();
-		for (int i = 0; i < int_0; i++)
+		while (list_0.Count < int_0)
 		{
-			string text = streamReader_0.ReadLine();
-			if (text != null)
-			{
-				if (!string.IsNullOrEmpty(text.Trim()))
-				{
-					list_0.Add(text);
-				}
+			string code = streamReader_0.ReadLine();
+			if (code == null)
+				break;
+			if (string.IsNullOrWhiteSpace(code))
 				continue;
-			}
-			CloseFile();
-			break;
+			string value = streamReader_0.ReadLine();
+			if (value == null)
+				break;
+			list_0.Add(code);
+			list_0.Add(value);
 		}
+		if (list_0.Count < int_0)
+			CloseFile();
 		if (list_0.Count > 0)
 		{
 			int_1++;
 		}
 		return list_0.Count > 0;
+	}
+
+	private static Encoding ReadDrawingEncoding(Stream stream)
+	{
+		if (!stream.CanSeek)
+			return LegacyEncoding;
+
+		var start = stream.Position;
+		var bytes = new byte[HeaderProbeBytes];
+		int length;
+		try
+		{
+			length = stream.ReadAtLeast(bytes, bytes.Length, false);
+		}
+		finally
+		{
+			stream.Position = start;
+		}
+
+		// Group codes and the two header declarations use ASCII even when drawing text uses a different code page.
+		using var probe = new StringReader(Encoding.Latin1.GetString(bytes, 0, length));
+		string variable = null;
+		Encoding declared = null;
+		bool legacySteelCam = false;
+		while (probe.ReadLine() is string code)
+		{
+			if (string.IsNullOrWhiteSpace(code))
+				continue;
+			string value = probe.ReadLine()?.Trim();
+			code = code.Trim();
+			if (code == "0")
+			{
+				if (value == "SECTION" && probe.ReadLine()?.Trim() == "2" && probe.ReadLine()?.Trim() == "HEADER")
+					continue;
+				break;
+			}
+			switch (code)
+			{
+			case "999":
+				legacySteelCam |= value?.StartsWith(Common.DXF_CREATED_BY, StringComparison.OrdinalIgnoreCase) == true;
+				continue;
+			case "9":
+				variable = value;
+				continue;
+			case "1" when variable == "$ACADVER":
+				if (value is { Length: 6 } && value.StartsWith("AC", StringComparison.Ordinal)
+					&& int.TryParse(value.AsSpan(2), NumberStyles.None, CultureInfo.InvariantCulture, out int version)
+					&& version >= 1021)
+					return Encoding.UTF8;
+				break;
+			case "3" when variable == "$DWGCODEPAGE":
+				declared = ReadCodePage(value);
+				break;
+			}
+			variable = null;
+		}
+		return declared ?? (legacySteelCam ? Encoding.UTF8 : LegacyEncoding);
+	}
+
+	private static Encoding ReadCodePage(string value)
+	{
+		if (value == null)
+			return null;
+		int prefixLength = value.StartsWith("ANSI_", StringComparison.OrdinalIgnoreCase) ? 5
+			: value.StartsWith("DOS", StringComparison.OrdinalIgnoreCase) ? 3 : 0;
+		return prefixLength > 0
+			&& int.TryParse(value.AsSpan(prefixLength), NumberStyles.None, CultureInfo.InvariantCulture, out int codePage)
+			&& codePage is > 0 and <= ushort.MaxValue
+			? CodePagesEncodingProvider.Instance.GetEncoding(codePage) : null;
 	}
 
 	public void CloseFile()

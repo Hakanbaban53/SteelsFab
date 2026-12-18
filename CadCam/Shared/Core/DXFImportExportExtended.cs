@@ -9,6 +9,7 @@ using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Controls.RulerControl;
 using netDxf;
+using netDxf.Header;
 using netDxf.Units;
 using DXFLibrary;
 
@@ -105,12 +106,21 @@ public class DXFImportExportExtended : Interface0
 		if (lstObjects.Any(shape => shape is ContourErrorTool))
 			lstObjects = lstObjects.Where(shape => shape is not ContourErrorTool).ToList();
 		string path = FileName.EndsWith(".dxf", StringComparison.OrdinalIgnoreCase) ? FileName : FileName + ".DXF";
-		if (ProjectDrawingUnits == DrawingUnits.Millimeters && !lstObjects.Any(RequiresModernDxf))
+		bool unicodeText = lstObjects.Any(HasUnicodeText);
+		if (!unicodeText && ProjectDrawingUnits == DrawingUnits.Millimeters && !lstObjects.Any(RequiresModernDxf))
 		{
 			return SaveInOldFormat(lstObjects, path);
 		}
-		return method_1(lstObjects, path);
+		return SaveModernDxf(lstObjects, path, unicodeText);
 	}
+
+	private static bool HasUnicodeText(IDrawObject shape) => shape switch
+	{
+		TextTool text => !string.IsNullOrEmpty(text.TextParam.Text) && !System.Text.Ascii.IsValid(text.TextParam.Text),
+		MTextTool text => !string.IsNullOrEmpty(text.MTextParam.Text) && !System.Text.Ascii.IsValid(text.MTextParam.Text),
+		InsertTool insert => insert.InsertParam.InsertObjects.Any(HasUnicodeText),
+		_ => false
+	};
 
 	private static bool RequiresModernDxf(IDrawObject shape) =>
 		shape.ObjectType is CommonEnums.eShape.Spline or CommonEnums.eShape.JoinTool or
@@ -157,11 +167,12 @@ public class DXFImportExportExtended : Interface0
 		return true;
 	}
 
-	private bool method_1(List<IDrawObject> list_0, string string_0)
+	private bool SaveModernDxf(List<IDrawObject> list_0, string string_0, bool unicodeText)
 	{
 		try
 		{
-			DxfDocument dxfDocument = new DxfDocument { BuildDimensionBlocks = false };
+			DxfDocument dxfDocument = unicodeText ? new DxfDocument(DxfVersion.AutoCad2007) : new DxfDocument();
+			dxfDocument.BuildDimensionBlocks = false;
 			dxfDocument.DrawingVariables.InsUnits = ProjectDrawingUnits;
 			dxfDocument.Comments.Clear();
 			dxfDocument.Comments.Add($"Created By {ProductIdentity.Name} Version {ProductIdentity.Version}");

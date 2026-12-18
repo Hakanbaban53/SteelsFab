@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
@@ -13,6 +14,8 @@ using Avalonia.Interactivity;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using netDxf;
+using netDxf.Header;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.Canvases;
@@ -46,6 +49,78 @@ public sealed class DialogInteractionTestCollection;
 public sealed class DialogInteractionTests
 {
 	static DialogInteractionTests() => ProtoBufInitializer.Init();
+
+	[Theory]
+	[InlineData(DxfVersion.AutoCad2000, 1254)]
+	[InlineData(DxfVersion.AutoCad2007, 65001)]
+	public async Task KeepsTurkishTextWhenOpeningAndSavingAsciiDxf(DxfVersion version, int codePage)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(() =>
+		{
+			const string annotation = "Ölçü İğış";
+			var directory = Directory.CreateTempSubdirectory("steelscam-dxf-text-");
+			try
+			{
+				var source = Path.Combine(directory.FullName, "source.dxf");
+				var saved = Path.Combine(directory.FullName, "saved.dxf");
+				var document = new DxfDocument(version);
+				document.AddEntity(new netDxf.Entities.Text("annotation", new Vector2(10, 20), 5));
+				Assert.True(document.Save(source));
+				var template = File.ReadAllText(source);
+				Assert.Contains("ANSI_1252", template);
+				var encoding = codePage == 65001 ? new UTF8Encoding(false) : CodePagesEncodingProvider.Instance.GetEncoding(codePage);
+				File.WriteAllText(source, template.Replace("annotation", annotation, StringComparison.Ordinal)
+					.Replace("ANSI_1252", "ANSI_1254", StringComparison.Ordinal), encoding);
+
+				AssertText(source);
+				var drawing = StaticCanvas.OpenFile(source, token);
+				Assert.Equal(annotation, Assert.IsType<TextTool>(Assert.Single(drawing)).TextParam.Text);
+
+				Assert.True(new DXFImportExportExtended().Save(drawing, saved));
+				Assert.True(DxfDocument.CheckDxfFileVersion(saved, out _) >= DxfVersion.AutoCad2007);
+				AssertText(saved);
+				Assert.Equal(annotation, Assert.IsType<TextTool>(Assert.Single(StaticCanvas.OpenFile(saved, token))).TextParam.Text);
+
+				void AssertText(string path)
+				{
+					using var stream = File.OpenRead(path);
+					Assert.Equal(annotation, Assert.IsType<netDxf.Entities.Text>(Assert.Single(CadDrawing.Read(stream, token).Entities)).Value);
+				}
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+	}
+
+	[Fact]
+	public async Task ReadsR12TextWrittenByEarlierSteelCam()
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		var token = TestContext.Current.CancellationToken;
+		await session.Dispatch(() =>
+		{
+			var directory = Directory.CreateTempSubdirectory("steelscam-dxf-text-");
+			try
+			{
+				var filename = Path.Combine(directory.FullName, "r12.DXF");
+				File.WriteAllText(filename, "999\nCreated By Steel's CAM Version 10.0\n0\nSECTION\n2\nHEADER\n" +
+					"9\n$ACADVER\n1\nAC1009\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nTEXT\n" +
+					"8\n0\n10\n10\n20\n20\n30\n0\n40\n5\n1\nÖlçü İğış\n0\nENDSEC\n0\nEOF\n");
+				var drawing = StaticCanvas.OpenFile(filename, token);
+				Assert.Equal("Ölçü İğış", Assert.IsType<TextTool>(Assert.Single(drawing)).TextParam.Text);
+			}
+			finally
+			{
+				directory.Delete(recursive: true);
+			}
+			return true;
+		}, token);
+	}
 
 	[Theory]
 	[InlineData(true)]

@@ -17,6 +17,17 @@ namespace SteelsCAM.Tests;
 
 public sealed class DxfExportTests
 {
+	[Fact]
+	public void KeepsDxfGroupsAlignedAfterEmptyValue()
+	{
+		var input = "0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n999\n\n" +
+			"10\n1\n20\n2\n11\n3\n21\n4\n0\nENDSEC\n0\nEOF\n";
+		using var stream = new MemoryStream(Encoding.ASCII.GetBytes(input));
+		var document = DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken);
+		var line = Assert.IsType<DXFLibrary.Line>(Assert.Single(document.entities.method_12()));
+		Assert.Equal((1d, 2d, 3d, 4d), (line.StartX, line.StartY, line.EndX, line.EndY));
+	}
+
 	[Theory]
 	[InlineData(DrawingUnits.Inches, 50.8)]
 	[InlineData(DrawingUnits.Millimeters, 2)]
