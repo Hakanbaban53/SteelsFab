@@ -6,6 +6,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
@@ -46,6 +47,7 @@ public partial class AddPart : UserControl
 	private bool viewDisposed;
 	private bool finishRequested;
 	private TaskCompletionSource operation;
+	private CancellationTokenSource dxfImportCancellation;
 
 	internal event Action Finished;
 	internal string Title => (string)Resources["AddCAMShapes"];
@@ -245,6 +247,7 @@ public partial class AddPart : UserControl
 	internal async Task EndPresentation()
 	{
 		FormClosed = true;
+		dxfImportCancellation?.Cancel();
 		if (operation != null)
 			await operation.Task;
 		if (IsEditShape)
@@ -277,6 +280,12 @@ public partial class AddPart : UserControl
 
 	private void Cancel()
 	{
+		if (dxfImportCancellation is { } cancellation)
+		{
+			cancellation.Cancel();
+			btnCancelImport.IsEnabled = false;
+			return;
+		}
 		if (!CanDismiss)
 			return;
 		NestingType = CommonEnums.NestingAlgorithm.Cancel;
@@ -552,14 +561,16 @@ public partial class AddPart : UserControl
 		{
 			return;
 		}
-		foreach (string item in myGallery.SelectedShapesFileNames)
+		await RunOperation(async () =>
 		{
-			await ImportFile(PathOfFileToEdit = item, multiple: true);
-			if (IsEditShape)
+			using var cancellation = new CancellationTokenSource();
+			foreach (string item in myGallery.SelectedShapesFileNames)
 			{
-				break;
+				await ImportFile(PathOfFileToEdit = item, multiple: true, cancellation);
+				if (IsEditShape || FormClosed || cancellation.IsCancellationRequested)
+					break;
 			}
-		}
+		});
 	}
 
 	private async void btnAddShapes_Click(object sender, RoutedEventArgs e) =>
@@ -1215,18 +1226,19 @@ public partial class AddPart : UserControl
 
 	private async Task ImportFiles(List<string> paths)
 	{
+		using var cancellation = new CancellationTokenSource();
 		bool multiple = paths.Count > 1;
 		foreach (var path in paths)
 		{
-			await ImportFile(path, multiple);
-			if (IsEditShape || FormClosed)
+			await ImportFile(path, multiple, cancellation);
+			if (IsEditShape || FormClosed || cancellation.IsCancellationRequested)
 				break;
 		}
 		if (!FormClosed)
 			method_53();
 	}
 
-	private async Task ImportFile(string path, bool multiple = false)
+	private async Task ImportFile(string path, bool multiple, CancellationTokenSource cancellation)
 	{
 		if (FormClosed)
 			return;
@@ -1240,7 +1252,7 @@ public partial class AddPart : UserControl
 
 		if (!ApplicationInfo.IsPipeCAM() && Path.GetExtension(path).Equals(".dxf", StringComparison.OrdinalIgnoreCase))
 		{
-			await ImportDxfPart(path);
+			await ImportDxfPart(path, cancellation);
 			return;
 		}
 
@@ -1261,27 +1273,42 @@ public partial class AddPart : UserControl
 			await ValidatePart(path, objects, shape);
 	}
 
-	private async Task ImportDxfPart(string path)
+	private async Task ImportDxfPart(string path, CancellationTokenSource cancellation)
 	{
-		var importer = new DXFImportExportExtended(CurrentConfiguration.MeasurementUnit);
+		var importer = new DXFImportExportExtended(CurrentConfiguration.MeasurementUnit)
+		{
+			CancellationToken_0 = cancellation.Token
+		};
+		dxfImportCancellation = cancellation;
+		btnCancelImport.IsEnabled = true;
+		btnCancelImport.IsVisible = true;
+		btnCancelImport.Focus();
 		bool cancelled = false;
 		List<IDrawObject> drawing;
 		try
 		{
 			drawing = await Task.Run(() => importer.Open(path, reportInvalidFormat: false, (bounds, target) =>
 			{
-				var unit = Dispatcher.UIThread.InvokeAsync(() => AskDxfUnits(bounds, target)).GetAwaiter().GetResult();
+				var unit = Dispatcher.UIThread.InvokeAsync(() => cancellation.IsCancellationRequested
+					? Task.FromResult<DrawingUnits?>(null)
+					: AskDxfUnits(bounds, target)).GetAwaiter().GetResult();
 				cancelled = unit == null;
 				return unit;
 			}));
 		}
 		catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or FormatException)
 		{
-			await ShowMessage(error.Message, Title, MessageBoxButtons.Ok, MessageBoxIcon.Warning);
+			if (!cancellation.IsCancellationRequested)
+				await ShowMessage(error.Message, Title, MessageBoxButtons.Ok, MessageBoxIcon.Warning);
 			return;
 		}
+		finally
+		{
+			dxfImportCancellation = null;
+			btnCancelImport.IsVisible = false;
+		}
 
-		if (FormClosed || cancelled)
+		if (FormClosed || cancelled || cancellation.IsCancellationRequested)
 			return;
 		if (drawing.Count == 0)
 		{

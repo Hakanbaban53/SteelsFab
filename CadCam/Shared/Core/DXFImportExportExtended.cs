@@ -329,11 +329,12 @@ public class DXFImportExportExtended : Interface0
 		Reader reader = new Reader();
 		try
 		{
-			reader.Initialize(FileName);
-			bool readable = reader.ReadDXF(CancellationToken_0, reportInvalidFormat);
-			if (CancellationToken_0.IsCancelled() || (!readable && !reportInvalidFormat))
+			reader.Initialize(FileName, CancellationToken_0);
+			if (!reader.ReadDxfContents())
 			{
-				return new List<IDrawObject>();
+				if (reportInvalidFormat)
+					throw new InvalidDataException(LocalizedText.Get("Messages.Input_String_Was_Not_In_Correct_Format"));
+				return [];
 			}
 			var sourceUnits = reader.D.header_0?.valueOf("$INSUNITS") is short unit
 				? (DrawingUnits)unit : DrawingUnits.Unitless;
@@ -458,6 +459,7 @@ public class DXFImportExportExtended : Interface0
 					return [];
 				sourceUnits = resolved.Value;
 			}
+			CancellationToken_0.ThrowIfCancellationRequested();
 			double scale = UnitHelper.ConversionFactor(sourceUnits, targetUnits);
 			if (scale == 1)
 				return list;
@@ -467,6 +469,7 @@ public class DXFImportExportExtended : Interface0
 				if (dimensions.TryGetValue(list[index], out var source))
 					scaled[index] = ScaleImportedDimension((CompositeDimensionTool)list[index], source, scale);
 			ScaleLinetypes(scaled, scale);
+			CancellationToken_0.ThrowIfCancellationRequested();
 			return scaled;
 		}
 		catch (OperationCanceledException) when (CancellationToken_0.IsCancellationRequested)

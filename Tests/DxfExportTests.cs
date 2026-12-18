@@ -1374,6 +1374,24 @@ public sealed class DxfExportTests
         Assert.True(input.CanRead);
     }
 
+	[Fact]
+	public void DesktopOpenRejectsACompleteEntityFollowedByAnInvalidFileEnding()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-invalid-dxf-");
+		try
+		{
+			var path = Path.Combine(directory.FullName, "bad-ending.dxf");
+			File.WriteAllText(path, "0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n10\n1\n20\n2\n11\n3\n21\n4\n" +
+				"0\nENDSEC\ninvalid\nEOF\n");
+
+			Assert.Throws<InvalidDataException>(() => StaticCanvas.OpenFile(path, TestContext.Current.CancellationToken));
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+	}
+
     [Fact]
     public void ExportReplacesAnExistingFileAndPreservesLegacyCommentsAndCoordinates()
     {

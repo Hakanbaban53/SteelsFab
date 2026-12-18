@@ -35,6 +35,7 @@ public partial class Reader
 
 	private TextReader streamReader_0;
 	private bool leaveOpen;
+	private CancellationToken readCancellation;
 
 	[CompilerGenerated]
 	private int int_2;
@@ -52,6 +53,7 @@ public partial class Reader
 		[CompilerGenerated]
 		set
 		{
+			readCancellation.ThrowIfCancellationRequested();
 			int_2 = value;
 		}
 	}
@@ -104,9 +106,13 @@ public partial class Reader
 	internal EntityDisplayAttributes CurrentEntityAttributes =>
 		entityAttributes.GetValueOrDefault(CurrentLineNumber - entityAttributeOffset);
 
-	public void Initialize(string string_1)
+	public void Initialize(string path) => Initialize(path, default);
+
+	internal void Initialize(string path, CancellationToken cancellationToken)
 	{
-		stream_0 = new FileStream(string_1, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+		readCancellation = cancellationToken;
+		readCancellation.ThrowIfCancellationRequested();
+		stream_0 = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
 		ReadLines();
 	}
 
@@ -114,12 +120,11 @@ public partial class Reader
 	{
 		if (stream == null)
 			throw new ArgumentNullException(nameof(stream));
-		var reader = new Reader { stream_0 = stream, leaveOpen = true };
+		var reader = new Reader { stream_0 = stream, leaveOpen = true, readCancellation = cancellationToken };
 		try
 		{
-			cancellationToken.ThrowIfCancellationRequested();
 			reader.ReadLines();
-			bool valid = reader.ReadDrawing(cancellationToken);
+			bool valid = reader.ReadDrawing();
 			cancellationToken.ThrowIfCancellationRequested();
 			if (!valid)
 				throw new InvalidDataException("The file is not a supported DXF drawing.");
@@ -133,6 +138,7 @@ public partial class Reader
 
 	public bool ReadLines()
 	{
+		readCancellation.ThrowIfCancellationRequested();
 		if (bool_0)
 		{
 			return false;
@@ -146,11 +152,13 @@ public partial class Reader
 		entityAttributeOffset = 0;
 		while (list_0.Count < int_0)
 		{
+			readCancellation.ThrowIfCancellationRequested();
 			string code = streamReader_0.ReadLine();
 			if (code == null)
 				break;
 			if (string.IsNullOrWhiteSpace(code))
 				continue;
+			readCancellation.ThrowIfCancellationRequested();
 			string value = streamReader_0.ReadLine();
 			if (value == null)
 				break;
@@ -237,16 +245,24 @@ public partial class Reader
 
 		var start = stream.Position;
 		var bytes = new byte[HeaderProbeBytes];
-		int length;
+		int length = 0;
 		try
 		{
-			length = stream.ReadAtLeast(bytes, bytes.Length, false);
+			while (length < bytes.Length)
+			{
+				readCancellation.ThrowIfCancellationRequested();
+				int count = stream.Read(bytes.AsSpan(length));
+				if (count == 0)
+					break;
+				length += count;
+			}
 		}
 		finally
 		{
 			stream.Position = start;
 		}
 
+		readCancellation.ThrowIfCancellationRequested();
 		bool binary = bytes.AsSpan(0, length).StartsWith(BinaryDxfReader.Signature);
 		using TextReader probe = binary
 			? new BinaryDxfReader(new MemoryStream(bytes, 0, length), Encoding.Latin1, leaveOpen: false)
@@ -330,19 +346,31 @@ public partial class Reader
 		ReadDXF(default);
 	}
 
-	public void ReadDXF(CancellationToken cancellationToken) => ReadDXF(cancellationToken, reportInvalidFormat: true);
-
-	internal bool ReadDXF(CancellationToken cancellationToken, bool reportInvalidFormat)
+	public void ReadDXF(CancellationToken cancellationToken)
 	{
-		bool readable = ReadDrawing(cancellationToken);
-		if (!readable && reportInvalidFormat && !cancellationToken.IsCancellationRequested)
-			ReportInvalidFormat();
+		readCancellation = cancellationToken;
+		try
+		{
+			if (!ReadDxfContents())
+				ReportInvalidFormat();
+		}
+		catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+		{
+			return;
+		}
+	}
+
+	internal bool ReadDxfContents()
+	{
+		bool readable = ReadDrawing();
+		readCancellation.ThrowIfCancellationRequested();
 		return readable;
 	}
 
-	private bool ReadDrawing(CancellationToken cancellationToken)
+	private bool ReadDrawing()
 	{
-		while (!cancellationToken.IsCancellationRequested)
+		readCancellation.ThrowIfCancellationRequested();
+		while (true)
 		{
 			if (IsStartElement())
 			{

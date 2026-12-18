@@ -106,6 +106,8 @@
         <StackPanel Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center">
           <TextBlock Name="busyTitle" HorizontalAlignment="Center" />
           <ProgressBar Width="150" IsIndeterminate="True" />
+          <Button Classes="application-dialog add-part-action" Name="btnCancelImport" Content="{DynamicResource Cancel}"
+                  MinWidth="100" HorizontalAlignment="Center" IsVisible="False" Click="btnCancel_Click" />
         </StackPanel>
       </Grid>
   </Grid>
