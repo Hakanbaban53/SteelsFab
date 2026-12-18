@@ -30,7 +30,10 @@ internal static class PipeDraftFile
         try
         {
             File.WriteAllText(temporary, JsonSerializer.Serialize(draft, Options));
-            File.Move(temporary, fullPath, overwrite: true);
+            if (File.Exists(fullPath))
+                File.Replace(temporary, fullPath, null);
+            else
+                File.Move(temporary, fullPath);
         }
         finally
         {
