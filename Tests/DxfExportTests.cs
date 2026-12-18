@@ -18,6 +18,116 @@ namespace SteelsCAM.Tests;
 public sealed class DxfExportTests
 {
 	[Fact]
+	public void OpensBinaryDxfThroughTheDesktopGeometryAndUnitConversion()
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-binary-dxf-");
+		try
+		{
+			var source = Path.Combine(directory.FullName, "binary.dxf");
+			var saved = Path.Combine(directory.FullName, "saved.dxf");
+			var document = new DxfDocument(DxfVersion.AutoCad2007);
+			document.DrawingVariables.InsUnits = DrawingUnits.Inches;
+			document.AddEntity(new Line(new Vector2(-2, 1), new Vector2(6, 1)));
+			document.AddEntity(new Circle(new Vector2(2, 3), 0.25));
+			Assert.True(document.Save(source, isBinary: true));
+			Assert.Equal(DxfVersion.AutoCad2007, DxfDocument.CheckDxfFileVersion(source, out bool binary));
+			Assert.True(binary);
+			var token = TestContext.Current.CancellationToken;
+			using (var stream = File.OpenRead(source))
+			{
+				var independent = CadDrawing.Read(stream, token);
+				var line = Assert.Single(independent.Entities.OfType<Line>());
+				Assert.Equal(8, line.EndPoint.X - line.StartPoint.X);
+				Assert.Equal(0.25, Assert.Single(independent.Entities.OfType<Circle>()).Radius);
+			}
+
+			var reader = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM) { CancellationToken_0 = token };
+			var drawing = reader.Open(source, reportInvalidFormat: false);
+			AssertGeometry(drawing, 1e-9);
+			Assert.True(reader.Save(drawing, saved));
+			AssertGeometry(reader.Open(saved, reportInvalidFormat: false), 5e-6);
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		static void AssertGeometry(List<IDrawObject> drawing, double tolerance)
+		{
+			var line = Assert.Single(drawing.OfType<LineTool>()).LineParam;
+			Assert.Equal(-50.8, line.StartPoint.XWhole, tolerance);
+			Assert.Equal(152.4, line.EndPoint.XWhole, tolerance);
+			Assert.Equal(25.4, line.StartPoint.YWhole, tolerance);
+			var circle = Assert.Single(drawing.OfType<CircleTool>()).CircleParam;
+			Assert.Equal(6.35, circle.Radius, tolerance);
+			Assert.Equal(50.8, circle.CenterPoint.XWhole, tolerance);
+			Assert.Equal(76.2, circle.CenterPoint.YWhole, tolerance);
+		}
+	}
+
+	[Theory]
+	[InlineData(false)]
+	[InlineData(true)]
+	public void ReadsLegacyBinaryDxfGroupsAndRejectsTruncation(bool truncated)
+	{
+		using var input = new MemoryStream();
+		using var writer = new BinaryWriter(input, Encoding.ASCII, leaveOpen: true);
+		writer.Write("AutoCAD Binary DXF\r\n\u001a\0"u8);
+		WriteText(0, "SECTION");
+		WriteText(2, "HEADER");
+		WriteText(9, "$ACADVER");
+		WriteText(1, "AC1009");
+		WriteText(0, "ENDSEC");
+		WriteText(0, "SECTION");
+		WriteText(2, "ENTITIES");
+		WriteText(0, "LINE");
+		WriteText(8, "0");
+		WriteCoordinate(10, -3.125);
+		WriteCoordinate(20, 9.5);
+		WriteCoordinate(11, 10.25);
+		WriteCoordinate(21, 17.75);
+		writer.Write(byte.MaxValue);
+		writer.Write((ushort)1071);
+		writer.Write(300_000);
+		WriteText(0, "ENDSEC");
+		if (truncated)
+		{
+			writer.Write((byte)0);
+			writer.Write("EOF"u8);
+		}
+		else
+		{
+			WriteText(0, "EOF");
+		}
+		writer.Flush();
+		input.Position = 0;
+		var token = TestContext.Current.CancellationToken;
+		if (truncated)
+		{
+			Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, token));
+			return;
+		}
+
+		var document = DXFLibrary.Reader.Read(input, token);
+		var line = Assert.IsType<DXFLibrary.Line>(Assert.Single(document.entities.method_12()));
+		Assert.Equal((-3.125, 9.5, 10.25, 17.75), (line.StartX, line.StartY, line.EndX, line.EndY));
+		Assert.True(input.CanRead);
+
+		void WriteText(byte code, string value)
+		{
+			writer.Write(code);
+			writer.Write(Encoding.ASCII.GetBytes(value));
+			writer.Write((byte)0);
+		}
+
+		void WriteCoordinate(byte code, double coordinate)
+		{
+			writer.Write(code);
+			writer.Write(coordinate);
+		}
+	}
+
+	[Fact]
 	public void KeepsDxfGroupsAlignedAfterEmptyValue()
 	{
 		var input = "0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n999\n\n" +

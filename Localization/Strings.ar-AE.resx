@@ -7565,4 +7565,7 @@ English to Arabic translation
   <data name="DxfImport.BlockExpansion" xml:space="preserve">
     <value>تحتوي الكتلة ‎{0}‎ على مرجع دائري أو تتجاوز حد الاستيراد. بسّط الكتل المتداخلة ثم صدّر الرسم مجددًا.</value>
   </data>
+  <data name="DxfImport.InvalidBinary" xml:space="preserve">
+    <value>بيانات DXF الثنائية غير صالحة عند البايت {0}.</value>
+  </data>
 </root>

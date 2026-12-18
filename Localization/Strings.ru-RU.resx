@@ -7855,4 +7855,7 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="DxfImport.BlockExpansion" xml:space="preserve">
     <value>Блок {0} содержит циклическую ссылку или превышает предел импорта. Упростите вложенные блоки и экспортируйте чертёж заново.</value>
   </data>
+  <data name="DxfImport.InvalidBinary" xml:space="preserve">
+    <value>Недопустимые данные двоичного DXF в байте {0}.</value>
+  </data>
 </root>

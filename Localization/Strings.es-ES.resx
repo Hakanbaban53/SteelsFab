@@ -7553,4 +7553,7 @@ Longitud del contorno: {4:G6} → {5:G6} {3}.
   <data name="DxfImport.BlockExpansion" xml:space="preserve">
     <value>El bloque {0} tiene una referencia circular o supera el límite de importación. Simplifique los bloques anidados y vuelva a exportar el dibujo.</value>
   </data>
+  <data name="DxfImport.InvalidBinary" xml:space="preserve">
+    <value>Los datos binarios DXF no son válidos en el byte {0}.</value>
+  </data>
 </root>

@@ -7836,4 +7836,7 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
   <data name="DxfImport.BlockExpansion" xml:space="preserve">
     <value>{0} bloğunda döngüsel başvuru var veya içe aktarma sınırı aşıldı. İç içe blokları sadeleştirip çizimi yeniden dışa aktarın.</value>
   </data>
+  <data name="DxfImport.InvalidBinary" xml:space="preserve">
+    <value>İkili DXF verisi {0}. baytta geçersiz.</value>
+  </data>
 </root>

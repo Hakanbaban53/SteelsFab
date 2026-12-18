@@ -7802,4 +7802,7 @@ Alkalmazza a rajzon látható javítást?</value>
   <data name="DxfImport.BlockExpansion" xml:space="preserve">
     <value>A(z) {0} blokk körkörös hivatkozást tartalmaz vagy túllépi az importálási korlátot. Egyszerűsítse a beágyazott blokkokat, majd exportálja újra a rajzot.</value>
   </data>
+  <data name="DxfImport.InvalidBinary" xml:space="preserve">
+    <value>A bináris DXF-adat érvénytelen a(z) {0}. bájtnál.</value>
+  </data>
 </root>

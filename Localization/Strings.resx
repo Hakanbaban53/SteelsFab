@@ -9005,4 +9005,7 @@ Excluded items {4} · Items with converted splines {5}</value>
   <data name="DxfImport.BlockExpansion" xml:space="preserve">
     <value>Block {0} has a circular reference or exceeds the import limit. Simplify the nested blocks and export the drawing again.</value>
   </data>
+  <data name="DxfImport.InvalidBinary" xml:space="preserve">
+    <value>The binary DXF data is invalid at byte {0}.</value>
+  </data>
 </root>

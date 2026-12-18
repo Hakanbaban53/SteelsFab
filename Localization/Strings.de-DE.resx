@@ -7804,4 +7804,7 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
   <data name="DxfImport.BlockExpansion" xml:space="preserve">
     <value>Block {0} enthält einen Zirkelbezug oder überschreitet das Importlimit. Vereinfachen Sie die verschachtelten Blöcke und exportieren Sie die Zeichnung erneut.</value>
   </data>
+  <data name="DxfImport.InvalidBinary" xml:space="preserve">
+    <value>Die binären DXF-Daten sind an Byte {0} ungültig.</value>
+  </data>
 </root>

@@ -7556,4 +7556,7 @@ Aplicar a reparação apresentada no desenho?</value>
   <data name="DxfImport.BlockExpansion" xml:space="preserve">
     <value>O bloco {0} tem uma referência circular ou excede o limite de importação. Simplifique os blocos aninhados e volte a exportar o desenho.</value>
   </data>
+  <data name="DxfImport.InvalidBinary" xml:space="preserve">
+    <value>Os dados binários do DXF são inválidos no byte {0}.</value>
+  </data>
 </root>

@@ -51,9 +51,10 @@ public sealed class DialogInteractionTests
 	static DialogInteractionTests() => ProtoBufInitializer.Init();
 
 	[Theory]
-	[InlineData(DxfVersion.AutoCad2000, 1254)]
-	[InlineData(DxfVersion.AutoCad2007, 65001)]
-	public async Task KeepsTurkishTextWhenOpeningAndSavingAsciiDxf(DxfVersion version, int codePage)
+	[InlineData(DxfVersion.AutoCad2000, 1254, false)]
+	[InlineData(DxfVersion.AutoCad2007, 65001, false)]
+	[InlineData(DxfVersion.AutoCad2007, 65001, true)]
+	public async Task KeepsTurkishTextWhenOpeningAndSavingDxf(DxfVersion version, int codePage, bool binary)
 	{
 		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
 		var token = TestContext.Current.CancellationToken;
@@ -66,13 +67,16 @@ public sealed class DialogInteractionTests
 				var source = Path.Combine(directory.FullName, "source.dxf");
 				var saved = Path.Combine(directory.FullName, "saved.dxf");
 				var document = new DxfDocument(version);
-				document.AddEntity(new netDxf.Entities.Text("annotation", new Vector2(10, 20), 5));
-				Assert.True(document.Save(source));
-				var template = File.ReadAllText(source);
-				Assert.Contains("ANSI_1252", template);
-				var encoding = codePage == 65001 ? new UTF8Encoding(false) : CodePagesEncodingProvider.Instance.GetEncoding(codePage);
-				File.WriteAllText(source, template.Replace("annotation", annotation, StringComparison.Ordinal)
-					.Replace("ANSI_1252", "ANSI_1254", StringComparison.Ordinal), encoding);
+				document.AddEntity(new netDxf.Entities.Text(binary ? annotation : "annotation", new Vector2(10, 20), 5));
+				Assert.True(document.Save(source, isBinary: binary));
+				if (!binary)
+				{
+					var template = File.ReadAllText(source);
+					Assert.Contains("ANSI_1252", template);
+					var encoding = codePage == 65001 ? new UTF8Encoding(false) : CodePagesEncodingProvider.Instance.GetEncoding(codePage);
+					File.WriteAllText(source, template.Replace("annotation", annotation, StringComparison.Ordinal)
+						.Replace("ANSI_1252", "ANSI_1254", StringComparison.Ordinal), encoding);
+				}
 
 				AssertText(source);
 				var drawing = StaticCanvas.OpenFile(source, token);

@@ -28,7 +28,7 @@ public partial class Reader
 
 	private Stream stream_0;
 
-	private StreamReader streamReader_0;
+	private TextReader streamReader_0;
 	private bool leaveOpen;
 
 	[CompilerGenerated]
@@ -130,7 +130,7 @@ public partial class Reader
 		}
 		if (streamReader_0 == null)
 		{
-			streamReader_0 = new StreamReader(stream_0, ReadDrawingEncoding(stream_0), true, 1024, leaveOpen);
+			streamReader_0 = OpenGroupReader(stream_0);
 		}
 		list_0.Clear();
 		while (list_0.Count < int_0)
@@ -155,10 +155,10 @@ public partial class Reader
 		return list_0.Count > 0;
 	}
 
-	private static Encoding ReadDrawingEncoding(Stream stream)
+	private TextReader OpenGroupReader(Stream stream)
 	{
 		if (!stream.CanSeek)
-			return LegacyEncoding;
+			return new StreamReader(stream, LegacyEncoding, true, 1024, leaveOpen);
 
 		var start = stream.Position;
 		var bytes = new byte[HeaderProbeBytes];
@@ -172,8 +172,18 @@ public partial class Reader
 			stream.Position = start;
 		}
 
+		bool binary = bytes.AsSpan(0, length).StartsWith(BinaryDxfReader.Signature);
+		using TextReader probe = binary
+			? new BinaryDxfReader(new MemoryStream(bytes, 0, length), Encoding.Latin1, leaveOpen: false)
+			: new StringReader(Encoding.Latin1.GetString(bytes, 0, length));
+		var encoding = ReadDrawingEncoding(probe);
+		return binary ? new BinaryDxfReader(stream, encoding, leaveOpen)
+			: new StreamReader(stream, encoding, true, 1024, leaveOpen);
+	}
+
+	private static Encoding ReadDrawingEncoding(TextReader probe)
+	{
 		// Group codes and the two header declarations use ASCII even when drawing text uses a different code page.
-		using var probe = new StringReader(Encoding.Latin1.GetString(bytes, 0, length));
 		string variable = null;
 		Encoding declared = null;
 		bool legacySteelCam = false;

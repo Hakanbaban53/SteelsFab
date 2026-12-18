@@ -7854,4 +7854,7 @@ Zastosować naprawę pokazaną na rysunku?</value>
   <data name="DxfImport.BlockExpansion" xml:space="preserve">
     <value>Blok {0} zawiera odwołanie cykliczne lub przekracza limit importu. Uprość zagnieżdżone bloki i wyeksportuj rysunek ponownie.</value>
   </data>
+  <data name="DxfImport.InvalidBinary" xml:space="preserve">
+    <value>Nieprawidłowe dane binarne DXF przy bajcie {0}.</value>
+  </data>
 </root>
