@@ -9,6 +9,7 @@ using netDxf.Entities;
 using netDxf.Header;
 using netDxf.Units;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.ShapeHelpers;
 using Xunit;
@@ -17,6 +18,66 @@ namespace SteelsCAM.Tests;
 
 public sealed class DxfExportTests
 {
+	[Theory]
+	[InlineData(1, 1, false)]
+	[InlineData(-1, 1, false)]
+	[InlineData(-1, -1, true)]
+	public void KeepsClosedLightweightPolylineBulgesAndExtrusionInCam(int normal, int bulge, bool repeatedLastVertex)
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-lightweight-");
+		try
+		{
+			var source = Path.Combine(directory.FullName, "outline.dxf");
+			var saved = Path.Combine(directory.FullName, "saved.dxf");
+			File.WriteAllText(source, $"0\nSECTION\n2\nENTITIES\n0\nLWPOLYLINE\n8\n0\n90\n{(repeatedLastVertex ? 5 : 4)}\n" +
+				$"70\n129\n10\n3\n20\n0\n42\n{bulge}\n10\n23\n20\n0\n10\n23\n20\n20\n10\n3\n20\n20\n" +
+				(repeatedLastVertex ? "10\n3\n20\n0\n" : "") + $"230\n{normal}\n0\nENDSEC\n0\nEOF\n");
+			var token = TestContext.Current.CancellationToken;
+			var drawing = StaticCanvas.OpenFile(source, token);
+			AssertDrawing(drawing);
+			Assert.True(new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM).Save(drawing, saved));
+			AssertDrawing(StaticCanvas.OpenFile(saved, token));
+			using var file = File.OpenRead(saved);
+			var independent = Assert.IsType<Polyline2D>(Assert.Single(CadDrawing.Read(file, token).Entities));
+			Assert.True(independent.IsClosed);
+			Assert.Equal(4, independent.Vertexes.Count);
+			Assert.Single(independent.Vertexes, vertex => Math.Abs(vertex.Bulge) > 0.5);
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		void AssertDrawing(List<IDrawObject> drawing)
+		{
+			var joined = Assert.IsType<JoinTool>(Assert.Single(drawing));
+			var arc = Assert.Single(joined.JointToolParameter.DrawingObjects.OfType<ArcTool>());
+			Assert.Equal(13 * normal, arc.ArcParam.CenterPoint.XWhole, 8);
+			Assert.Equal(0, arc.ArcParam.CenterPoint.YWhole, 8);
+			Assert.Equal(10, arc.ArcParam.Radius, 8);
+			Assert.Equal(-10 * bulge, arc.GetPolylinePoints(isAllPoints: true)[90].YWhole, 8);
+			var segments = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing);
+			Assert.Equal(4, segments.Count);
+			Assert.NotNull(PartTransferGeometry.Check(segments));
+		}
+	}
+
+	[Theory]
+	[InlineData(38, "-0.5", 2)]
+	[InlineData(39, "1", 2)]
+	[InlineData(40, "0.25", 2)]
+	[InlineData(43, "0.25", 2)]
+	[InlineData(210, "0.1", 2)]
+	[InlineData(42, "NaN", 2)]
+	[InlineData(38, "0", 3)]
+	public void RejectsLightweightPolylinesWithUnrepresentableGeometryOrWrongVertexCount(int code, string value, int count)
+	{
+		var input = $"0\nSECTION\n2\nENTITIES\n0\nLWPOLYLINE\n8\n0\n90\n{count}\n70\n0\n" +
+			$"10\n0\n20\n0\n{code}\n{value}\n10\n1\n20\n1\n0\nENDSEC\n0\nEOF\n";
+		using var stream = new MemoryStream(Encoding.ASCII.GetBytes(input));
+		Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken));
+	}
+
 	[Theory]
 	[InlineData(1, -0.7, 0.95)]
 	[InlineData(-1, -0.7, 0.95)]

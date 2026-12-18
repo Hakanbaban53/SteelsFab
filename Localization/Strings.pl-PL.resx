@@ -7887,4 +7887,10 @@ Zastosować naprawę pokazaną na rysunku?</value>
   <data name="DxfImport.InvalidEllipse" xml:space="preserve">
     <value>Elipsa w wierszu {0} pliku DXF ma nieprawidłową oś, stosunek promieni lub wektor normalny.</value>
   </data>
+  <data name="DxfImport.PolylineDefinition" xml:space="preserve">
+    <value>Polilinia {0} w pobliżu wiersza {1} pliku DXF ma nieprawidłową definicję.</value>
+  </data>
+  <data name="DxfImport.PolylineWidth" xml:space="preserve">
+    <value>Element {0} w wierszu {1} pliku DXF ma zdefiniowaną szerokość. Wyeksportuj jego obrysy jako oddzielne kontury o zerowej szerokości.</value>
+  </data>
 </root>

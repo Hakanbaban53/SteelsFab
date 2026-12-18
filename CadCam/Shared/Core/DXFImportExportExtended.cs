@@ -669,71 +669,46 @@ public class DXFImportExportExtended : Interface0
 
 	public static List<IDrawObject> DrawLWPolyLineDxfNew(Entity entity_0)
 	{
-		short num = 0;
-		List<IDrawObject> list = new List<IDrawObject>();
-		LWPolyLine lWPolyLine = entity_0 as LWPolyLine;
-		short color = lWPolyLine.Color;
-		int num2 = 0;
-		while (true)
+		var polyline = (LWPolyLine)entity_0;
+		return ReadPolylineSegments(polyline.Vertices, polyline.PolyLineFlag, polyline.ExtrusionZ, polyline.Color,
+			"LWPOLYLINE", polyline.SourceLine);
+	}
+
+	private static List<IDrawObject> ReadPolylineSegments(List<Vertex> vertices, int flags, double normalZ, short color,
+		string entity, int sourceLine)
+	{
+		bool closed = (flags & 1) != 0;
+		int count = closed ? vertices.Count : vertices.Count - 1;
+		bool mirrored = normalZ < 0;
+		double xDirection = mirrored ? -1 : 1;
+		var segments = new List<IDrawObject>(count);
+		for (int i = 0; i < count; i++)
 		{
-			if (num2 < lWPolyLine.Bulges.Length)
+			var current = vertices[i];
+			var next = vertices[(i + 1) % vertices.Count];
+			var start = new UnitPoint(current.X * xDirection, current.Y);
+			var end = new UnitPoint(next.X * xDirection, next.Y);
+			double bulge = (double.IsNaN(current.Bulge) ? 0 : current.Bulge) * xDirection;
+			if (bulge == 0)
 			{
-				Vertex vertex = lWPolyLine.Vertices[num2];
-				if (num == lWPolyLine.Bulges.Length - 1)
-				{
-					if (lWPolyLine.PolyLineFlag != 1)
-					{
-						break;
-					}
-					num = -1;
-				}
-				UnitPoint unitPoint = new UnitPoint(vertex.X, vertex.Y);
-				Vertex vertex2 = lWPolyLine.Vertices[num + 1];
-				UnitPoint unitPoint2 = new UnitPoint(vertex2.X, vertex2.Y);
-				double num3 = lWPolyLine.Bulges[num2];
-				if (num3.CompareTo(double.NaN) == 1)
-				{
-					if (num3 != 0.0)
-					{
-						double double_ = 4.0 * Math.Atan(num3);
-						double num4 = Math.Sqrt(Math.Pow(Math.Abs(unitPoint.X - unitPoint2.X), 2.0) + Math.Pow(Math.Abs(unitPoint.Y - unitPoint2.Y), 2.0));
-						double num5 = num4 / 2.0 * num3;
-						double value = (Math.Pow(num4 / 2.0, 2.0) + Math.Pow(num5, 2.0)) / (2.0 * num5);
-						value = Math.Abs(value);
-						UnitPoint unitPoint3 = smethod_5(unitPoint, unitPoint2, num3, value, double_);
-						double sAngle;
-						double eAngle;
-						if (num3 > 0.0)
-						{
-							sAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint3, unitPoint, 0.0));
-							eAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint3, unitPoint2, 0.0));
-						}
-						else
-						{
-							sAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint3, unitPoint2, 0.0));
-							eAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint3, unitPoint, 0.0));
-						}
-						if (!unitPoint3.IsNaN && !double.IsNaN(value))
-						{
-							list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(unitPoint3, value, sAngle, eAngle), color));
-						}
-					}
-					else
-					{
-						list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint, unitPoint2), color));
-					}
-				}
-				else
-				{
-					list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint, unitPoint2), color));
-				}
-				num++;
-				num2++;
+				// A repeated terminal vertex and the closed flag describe the same closing point.
+				if (closed && i == count - 1 && start.IsConnected(end))
+					continue;
+				segments.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(start, end), color));
 				continue;
 			}
-			return list;
+
+			var chord = end - start;
+			double offset = (1 / bulge - bulge) / 4;
+			var center = start + chord / 2 + new UnitPoint(-chord.YWhole, chord.XWhole) * offset;
+			double radius = double.Hypot(start.XWhole - center.XWhole, start.YWhole - center.YWhole);
+			if (!double.IsFinite(radius) || radius == 0 || start.IsConnected(end))
+				throw Reader.InvalidPolyline(entity, sourceLine);
+			var arc = new ArcParameter(center, radius, bulge > 0 ? start : end, bulge > 0 ? end : start,
+				CommonEnums.eArc3PDirection.kCCW);
+			segments.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, arc, color));
 		}
-		return list;
+		return segments;
 	}
 
 	private static UnitPoint smethod_5(UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0, double double_1, double double_2)

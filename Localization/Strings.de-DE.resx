@@ -7837,4 +7837,10 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
   <data name="DxfImport.InvalidEllipse" xml:space="preserve">
     <value>Die Ellipse in DXF-Zeile {0} hat eine ungültige Achse, ein ungültiges Radienverhältnis oder eine ungültige Normale.</value>
   </data>
+  <data name="DxfImport.PolylineDefinition" xml:space="preserve">
+    <value>Die Polylinie {0} bei DXF-Zeile {1} hat eine ungültige Definition.</value>
+  </data>
+  <data name="DxfImport.PolylineWidth" xml:space="preserve">
+    <value>Das Element {0} in DXF-Zeile {1} hat eine definierte Breite. Exportieren Sie seine Umrisse als separate Konturen ohne Breite.</value>
+  </data>
 </root>

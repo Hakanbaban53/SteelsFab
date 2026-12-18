@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using SteelsCAM.CadCam;
@@ -360,116 +361,72 @@ public class LWPolyLine : Entity
 		throw new Exception(reader_0.CurrentLineString + " is not implemented in LWPolyline shape...");
 	}
 
-	public static LWPolyLine DxfLWPolyLineRead(Reader reader_0)
+	public static LWPolyLine DxfLWPolyLineRead(Reader reader)
 	{
-		LWPolyLine lWPolyLine = null;
-		int num = -1;
-		short num2 = 0;
-		double extrusionX = 0.0;
-		double extrusionY = 0.0;
-		double extrusionZ = 1.0;
-		string comment = string.Empty;
-		while (true)
+		const string entity = "LWPOLYLINE";
+		int line = reader.FileLineNumber;
+		var polyline = new LWPolyLine(0) { ExtrusionZ = 1, Vertices = [] };
+		int? declaredCount = null;
+		double? x = null, y = null;
+		double bulge = 0;
+		while (!reader.IsStartElement())
 		{
-			if (!Expressions.NumericRegex.IsMatch(reader_0.CurrentLineString) || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader_0.CurrentLineString)))
+			reader.ThrowExceptionIfEOFBeforeExpected();
+			string value = reader.NextLineString;
+			switch (reader.CurrentLineString)
 			{
-				if (reader_0.IsExtendedData())
-				{
-					reader_0.IncreaseCurrentLineNumberBy2();
-					continue;
-				}
-				if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDSEC))
-				{
-					break;
-				}
-				reader_0.IncreaseCurrentLineNumberBy1();
-				continue;
-			}
-			switch ((CommonEnums.eDXFCodes)Enum.Parse(typeof(CommonEnums.eDXFCodes), reader_0.CurrentLineString.ToString()))
-			{
-			case CommonEnums.eDXFCodes.LAYER_8:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				lWPolyLine = new LWPolyLine(num2);
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_02b3;
-			case CommonEnums.eDXFCodes.X_10:
-			{
-				num++;
-				System.Drawing.PointF startXY = reader_0.GetStartXY();
-				SteelsCAM.DrawingGeometry.PointF pointF = new SteelsCAM.DrawingGeometry.PointF(startXY.X, startXY.Y);
-				if (!pointF.IsEmpty)
-				{
-					lWPolyLine.InsertVertex(new Vertex(pointF.X, pointF.Y));
-				}
-				goto IL_02b3;
-			}
-			case CommonEnums.eDXFCodes.POLYLINE_FLAG_70:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				lWPolyLine.PolyLineFlag = Convert.ToInt16(reader_0.CurrentLineString);
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_02b3;
-			case CommonEnums.eDXFCodes.COLOR_62:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				num2 = Convert.ToInt16(reader_0.CurrentLineString);
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_02b3;
-			case CommonEnums.eDXFCodes.END_PARAM:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				lWPolyLine.Bulges[num] = Reader.ReadDouble(reader_0.CurrentLineString);
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_02b3;
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_X_210:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				extrusionX = reader_0.CurrentLineString.ConvertToDoubleSafe();
-				goto IL_02b3;
-			case CommonEnums.eDXFCodes.NO_OF_VERTEXES_90:
-			{
-				reader_0.IncreaseCurrentLineNumberBy1();
-				int num3 = Convert.ToInt16(reader_0.CurrentLineString);
-				lWPolyLine.Bulges = new double[num3];
-				reader_0.IncreaseCurrentLineNumberBy1();
-				goto IL_02b3;
-			}
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_Z_230:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				extrusionZ = reader_0.CurrentLineString.ConvertToDoubleSafe();
-				goto IL_02b3;
-			case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_Y_220:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				extrusionY = reader_0.CurrentLineString.ConvertToDoubleSafe();
-				goto IL_02b3;
-			default:
-				reader_0.IncreaseCurrentLineNumberBy2();
-				goto IL_02b3;
-			case CommonEnums.eDXFCodes.ERROR_999:
-				reader_0.IncreaseCurrentLineNumberBy1();
-				comment = reader_0.CurrentLineString;
-				goto IL_02b3;
-			case CommonEnums.eDXFCodes.HANDLE_5:
-			case CommonEnums.eDXFCodes.STYLE_6:
-			case CommonEnums.eDXFCodes.ELEVATION_38:
-			case CommonEnums.eDXFCodes.CONSTANTWIDTH:
-			case CommonEnums.eDXFCodes.SUBCLASS_MARKER_100:
-			case CommonEnums.eDXFCodes.OPTIONAL_370:
-				reader_0.IncreaseCurrentLineNumberBy2();
-				goto IL_02b3;
-			case CommonEnums.eDXFCodes.START_ELEMENT_0:
-				{
-					if (num2 != 0)
-					{
-						lWPolyLine.Color = num2;
-					}
-					lWPolyLine.ExtrusionX = extrusionX;
-					lWPolyLine.ExtrusionY = extrusionY;
-					lWPolyLine.ExtrusionZ = extrusionZ;
-					lWPolyLine.Comment = comment;
-					return lWPolyLine;
-				}
-				IL_02b3:
-				reader_0.ThrowExceptionIfEOFBeforeExpected();
+			case "10":
+				if (x.HasValue)
+					AddVertex();
+				x = reader.ReadFiniteCoordinate(entity, value);
+				y = null;
+				bulge = 0;
 				break;
+			case "20":
+				if (!x.HasValue || y.HasValue)
+					throw Reader.InvalidPolyline(entity, line);
+				y = reader.ReadFiniteCoordinate(entity, value);
+				break;
+			case "42":
+				if (!x.HasValue)
+					throw Reader.InvalidPolyline(entity, line);
+				bulge = reader.ReadFiniteCoordinate(entity, value);
+				break;
+			case "38":
+			case "39":
+			case "210":
+			case "220":
+				reader.RequireZeroDepth(entity, value);
+				break;
+			case "40":
+			case "41":
+			case "43":
+				reader.RequireZeroPolylineWidth(entity, value);
+				break;
+			case "62": polyline.Color = short.Parse(value, CultureInfo.InvariantCulture); break;
+			case "70": polyline.PolyLineFlag = short.Parse(value, CultureInfo.InvariantCulture); break;
+			case "90":
+				if (!int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int count) || count < 2)
+					throw Reader.InvalidPolyline(entity, line);
+				declaredCount = count;
+				break;
+			case "230": polyline.ExtrusionZ = reader.ReadFiniteCoordinate(entity, value); break;
+			case "999": polyline.Comment = value.Trim(); break;
 			}
+			reader.IncreaseCurrentLineNumberBy2();
 		}
-		throw new Exception(reader_0.CurrentLineString + " is not implemented in LWPolyline shape...");
+		if (x.HasValue)
+			AddVertex();
+		if (polyline.Vertices.Count < 2 || polyline.Vertices.Count != declaredCount || polyline.ExtrusionZ == 0)
+			throw Reader.InvalidPolyline(entity, line);
+		polyline.Bulges = polyline.Vertices.ConvertAll(vertex => vertex.Bulge).ToArray();
+		return polyline;
+
+		void AddVertex()
+		{
+			if (!y.HasValue)
+				throw Reader.InvalidPolyline(entity, line);
+			polyline.Vertices.Add(new Vertex(x.Value, y.Value, bulge));
+		}
 	}
 }

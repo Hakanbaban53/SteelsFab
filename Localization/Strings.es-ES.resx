@@ -7586,4 +7586,10 @@ Longitud del contorno: {4:G6} → {5:G6} {3}.
   <data name="DxfImport.InvalidEllipse" xml:space="preserve">
     <value>La elipse de la línea {0} del DXF tiene un eje, una relación de radios o una normal no válidos.</value>
   </data>
+  <data name="DxfImport.PolylineDefinition" xml:space="preserve">
+    <value>La definición de la polilínea {0} cerca de la línea {1} del DXF no es válida.</value>
+  </data>
+  <data name="DxfImport.PolylineWidth" xml:space="preserve">
+    <value>La entidad {0} de la línea {1} del DXF tiene anchura definida. Exporte sus bordes como contornos separados sin anchura.</value>
+  </data>
 </root>

@@ -7598,4 +7598,10 @@ English to Arabic translation
   <data name="DxfImport.InvalidEllipse" xml:space="preserve">
     <value>القطع الناقص في سطر DXF رقم {0} له محور أو نسبة أنصاف أقطار أو متجه عمودي غير صالح.</value>
   </data>
+  <data name="DxfImport.PolylineDefinition" xml:space="preserve">
+    <value>تعريف الخط المتعدد {0} قرب سطر DXF رقم {1} غير صالح.</value>
+  </data>
+  <data name="DxfImport.PolylineWidth" xml:space="preserve">
+    <value>عرض العنصر {0} في سطر DXF رقم {1} محدد. صدّر حدوده كمحيطات منفصلة بلا عرض.</value>
+  </data>
 </root>

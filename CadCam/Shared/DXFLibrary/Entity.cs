@@ -9,6 +9,7 @@ namespace DXFLibrary;
 public abstract class Entity : Element
 {
 	internal EntityDisplayAttributes DisplayAttributes { get; private set; }
+	internal int SourceLine { get; private set; }
 
 	[CompilerGenerated]
 	private string string_2;
@@ -81,7 +82,10 @@ public abstract class Entity : Element
 			_ => ReadUnconvertedRecord(reader, type, line)
 		};
 		if (entity != null)
+		{
 			entity.DisplayAttributes = display;
+			entity.SourceLine = line;
+		}
 		return entity;
 	}
 

@@ -7835,4 +7835,10 @@ Alkalmazza a rajzon látható javítást?</value>
   <data name="DxfImport.InvalidEllipse" xml:space="preserve">
     <value>A DXF {0}. sorában lévő ellipszis tengelye, sugáraránya vagy normálvektora érvénytelen.</value>
   </data>
+  <data name="DxfImport.PolylineDefinition" xml:space="preserve">
+    <value>A(z) {0} vonallánc meghatározása a DXF {1}. sora közelében érvénytelen.</value>
+  </data>
+  <data name="DxfImport.PolylineWidth" xml:space="preserve">
+    <value>A DXF {1}. sorában lévő {0} elemnek megadott szélessége van. Exportálja a körvonalait külön, nulla szélességű kontúrként.</value>
+  </data>
 </root>

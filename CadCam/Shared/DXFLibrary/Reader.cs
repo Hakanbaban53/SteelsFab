@@ -395,6 +395,16 @@ public partial class Reader
 				LocalizedText.Get("DxfImport.EntityDepth"), entity, FileLineNumber));
 	}
 
+	internal void RequireZeroPolylineWidth(string entity, string value)
+	{
+		if (ReadFiniteCoordinate(entity, value) != 0)
+			throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
+				LocalizedText.Get("DxfImport.PolylineWidth"), entity, FileLineNumber));
+	}
+
+	internal static InvalidDataException InvalidPolyline(string entity, int line) =>
+		new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.PolylineDefinition"), entity, line));
+
 	private bool method_1()
 	{
 		return CurrentLineString == "999";

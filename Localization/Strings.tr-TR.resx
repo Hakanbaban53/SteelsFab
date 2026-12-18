@@ -7869,4 +7869,10 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
   <data name="DxfImport.InvalidEllipse" xml:space="preserve">
     <value>DXF dosyasının {0}. satırındaki elipsin ekseni, yarıçap oranı veya normal vektörü geçersiz.</value>
   </data>
+  <data name="DxfImport.PolylineDefinition" xml:space="preserve">
+    <value>DXF dosyasının {1}. satırı yakınındaki {0} çoklu çizgisinin tanımı geçersiz.</value>
+  </data>
+  <data name="DxfImport.PolylineWidth" xml:space="preserve">
+    <value>DXF dosyasının {1}. satırındaki {0} öğesine genişlik verilmiş. Sınırlarını sıfır genişlikli ayrı konturlar olarak dışa aktarın.</value>
+  </data>
 </root>
