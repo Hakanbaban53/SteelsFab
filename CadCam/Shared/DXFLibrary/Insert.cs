@@ -7,6 +7,9 @@ namespace DXFLibrary;
 
 public class Insert : Entity
 {
+	internal double Elevation { get; private set; }
+	internal bool IsArray { get; private set; }
+
 	[CompilerGenerated]
 	private string string_3;
 
@@ -321,8 +324,9 @@ public class Insert : Entity
 	public static Insert DxfInsertRead(Reader reader)
 	{
 		string block = string.Empty;
-		double x = 0, y = 0, normalX = 0, normalY = 0, normalZ = 1;
+		double x = 0, y = 0, z = 0, normalX = 0, normalY = 0, normalZ = 1;
 		double scaleX = 1, scaleY = 1, scaleZ = 1, rotationDegrees = 0;
+		bool isArray = false;
 		while (!reader.IsStartElement())
 		{
 			reader.ThrowExceptionIfEOFBeforeExpected();
@@ -332,24 +336,26 @@ public class Insert : Entity
 			case "2": block = value; break;
 			case "10": x = ReadNumber(value); break;
 			case "20": y = ReadNumber(value); break;
+			case "30": z = ReadNumber(value); break;
 			case "41": scaleX = ReadNumber(value); break;
 			case "42": scaleY = ReadNumber(value); break;
 			case "43": scaleZ = ReadNumber(value); break;
 			case "50": rotationDegrees = ReadNumber(value); break;
+			case "70":
+			case "71": isArray |= ReadNumber(value) != 1; break;
 			case "210": normalX = ReadNumber(value); break;
 			case "220": normalY = ReadNumber(value); break;
 			case "230": normalZ = ReadNumber(value); break;
 			}
 			reader.IncreaseCurrentLineNumberBy2();
 		}
-		return new Insert(block, x, y, normalX, normalY, normalZ, scaleX, scaleY, scaleZ, rotationDegrees);
-
-		double ReadNumber(string value)
+		return new Insert(block, x, y, normalX, normalY, normalZ, scaleX, scaleY, scaleZ, rotationDegrees)
 		{
-			if (!Reader.TryReadDouble(value, out double result) || !double.IsFinite(result))
-				throw new System.IO.InvalidDataException($"INSERT at line {reader.FileLineNumber} has an invalid number: {value}");
-			return result;
-		}
+			Elevation = z,
+			IsArray = isArray
+		};
+
+		double ReadNumber(string value) => reader.ReadFiniteCoordinate("INSERT", value);
 	}
 
 }

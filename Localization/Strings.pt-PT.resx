@@ -7547,4 +7547,13 @@ Aplicar a reparação apresentada no desenho?</value>
     <value>{0} peças · {1} furos · {2} trajetórias de marcação · {3} trajetórias abertas
 {4} elementos excluídos · Splines convertidas em {5} elementos</value>
   </data>
+  <data name="DxfImport.BlockDefinition" xml:space="preserve">
+    <value>A definição do bloco {0} está em falta ou é ambígua. Corrija a referência no desenho de origem e volte a exportá-lo.</value>
+  </data>
+  <data name="DxfImport.BlockTransform" xml:space="preserve">
+    <value>O bloco {0} utiliza uma matriz, elevação, orientação ou escala que esta importação 2D não consegue preservar. Exporte os contornos individuais no plano XY.</value>
+  </data>
+  <data name="DxfImport.BlockExpansion" xml:space="preserve">
+    <value>O bloco {0} tem uma referência circular ou excede o limite de importação. Simplifique os blocos aninhados e volte a exportar o desenho.</value>
+  </data>
 </root>

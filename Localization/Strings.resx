@@ -8996,4 +8996,13 @@ Apply the repair shown in the drawing?</value>
     <value>Parts {0} · Holes {1} · Marking paths {2} · Open paths {3}
 Excluded items {4} · Items with converted splines {5}</value>
   </data>
+  <data name="DxfImport.BlockDefinition" xml:space="preserve">
+    <value>Block {0} has a missing or ambiguous definition. Resolve the reference in the source drawing and export it again.</value>
+  </data>
+  <data name="DxfImport.BlockTransform" xml:space="preserve">
+    <value>Block {0} uses an array, elevation, orientation or scale that this 2D import cannot preserve. Export the individual outlines in the XY plane.</value>
+  </data>
+  <data name="DxfImport.BlockExpansion" xml:space="preserve">
+    <value>Block {0} has a circular reference or exceeds the import limit. Simplify the nested blocks and export the drawing again.</value>
+  </data>
 </root>

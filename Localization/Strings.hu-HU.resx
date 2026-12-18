@@ -7793,4 +7793,13 @@ Alkalmazza a rajzon látható javítást?</value>
     <value>{0} alkatrész · {1} furat · {2} jelölési pálya · {3} nyitott pálya
 {4} elem kihagyva · {5} elem spline-görbéje átalakítva</value>
   </data>
+  <data name="DxfImport.BlockDefinition" xml:space="preserve">
+    <value>A(z) {0} blokk meghatározása hiányzik vagy nem egyértelmű. Javítsa a hivatkozást a forrásrajzban, majd exportálja újra.</value>
+  </data>
+  <data name="DxfImport.BlockTransform" xml:space="preserve">
+    <value>A(z) {0} blokk olyan tömböt, magasságot, tájolást vagy léptéket használ, amelyet ez a 2D importálás nem tud megőrizni. Exportálja az egyes kontúrokat az XY síkban.</value>
+  </data>
+  <data name="DxfImport.BlockExpansion" xml:space="preserve">
+    <value>A(z) {0} blokk körkörös hivatkozást tartalmaz vagy túllépi az importálási korlátot. Egyszerűsítse a beágyazott blokkokat, majd exportálja újra a rajzot.</value>
+  </data>
 </root>

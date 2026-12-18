@@ -7544,4 +7544,13 @@ Longitud del contorno: {4:G6} → {5:G6} {3}.
     <value>{0} piezas · {1} orificios · {2} trayectorias de marcado · {3} trayectorias abiertas
 {4} elementos excluidos · Splines convertidas en {5} elementos</value>
   </data>
+  <data name="DxfImport.BlockDefinition" xml:space="preserve">
+    <value>La definición del bloque {0} falta o es ambigua. Corrija la referencia en el dibujo de origen y vuelva a exportarlo.</value>
+  </data>
+  <data name="DxfImport.BlockTransform" xml:space="preserve">
+    <value>El bloque {0} usa una matriz, elevación, orientación o escala que esta importación 2D no puede conservar. Exporte los contornos individuales en el plano XY.</value>
+  </data>
+  <data name="DxfImport.BlockExpansion" xml:space="preserve">
+    <value>El bloque {0} tiene una referencia circular o supera el límite de importación. Simplifique los bloques anidados y vuelva a exportar el dibujo.</value>
+  </data>
 </root>

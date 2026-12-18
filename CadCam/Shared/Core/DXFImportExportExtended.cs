@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -224,6 +225,7 @@ public class DXFImportExportExtended : Interface0
 					bool_ = true;
 				}
 			}
+			BlockExpansion blockExpansion = null;
 			foreach (Entity entity_0 in reader.D.getEntities().method_12())
 			{
 				if (entity_0 == null)
@@ -282,7 +284,8 @@ public class DXFImportExportExtended : Interface0
 						drawObject = DrawSPLineDXF(entity_0);
 						break;
 					case CommonEnums.eDXFSections.INSERT:
-						drawObject = DrawInsertDXF(entity_0, reader.D.getBlocks(), bool_);
+						blockExpansion ??= new BlockExpansion(reader.D.getBlocks(), bool_, CancellationToken_0);
+						drawObject = blockExpansion.Expand((Insert)entity_0);
 						break;
 					case CommonEnums.eDXFSections.DIMENSION:
 						drawObject = DrawDimensionDXF(entity_0, reader.D.getBlocks(), reader.D.getTables(), bool_);
@@ -321,6 +324,10 @@ public class DXFImportExportExtended : Interface0
 			if (list.Any(HasDimension))
 				throw new InvalidDataException(LocalizedText.Get("DxfImport.DimensionUnitChange"));
 			return ScaleCommand.ScaleShapes(list, new UnitPoint(0, 0), scale, scale);
+		}
+		catch (OperationCanceledException) when (CancellationToken_0.IsCancellationRequested)
+		{
+			return [];
 		}
 		finally
 		{
@@ -916,109 +923,96 @@ public class DXFImportExportExtended : Interface0
 		}
 	}
 
-	public static IDrawObject DrawInsertDXF(Entity entity_0, Blocks blocks_0, bool bool_0)
+	public static IDrawObject DrawInsertDXF(Entity entity_0, Blocks blocks_0, bool bool_0) =>
+		new BlockExpansion(blocks_0, bool_0, CancellationToken.None).Expand((Insert)entity_0);
+
+	private sealed class BlockExpansion(Blocks blocks, bool legacyTextPlacement, CancellationToken cancellationToken)
 	{
-		Insert insert_0 = entity_0 as Insert;
-		string block = insert_0.Block;
-		var basePoint = new UnitPoint(0, 0);
-		List<IDrawObject> list = new List<IDrawObject>();
-		if (!string.IsNullOrEmpty(block))
+		private const int MaximumDepth = 32;
+		private const int MaximumExpandedEntities = 100_000;
+
+		private readonly ILookup<string, Block> definitions = blocks.method_12().OfType<Block>()
+			.ToLookup(block => block.BlockName, StringComparer.OrdinalIgnoreCase);
+		private readonly HashSet<string> activeBlocks = new(StringComparer.OrdinalIgnoreCase);
+		private int remainingEntities = MaximumExpandedEntities;
+
+		internal IDrawObject Expand(Insert insert)
 		{
-			foreach (Block item in blocks_0.method_12())
+			cancellationToken.ThrowIfCancellationRequested();
+			var name = insert.Block;
+			if (definitions[name].Take(2).ToArray() is not [var definition])
+				throw BlockError("DxfImport.BlockDefinition", name);
+			if (insert.IsArray || insert.Elevation != 0 || definition.Elevation != 0
+				|| insert.ExtrusionX != 0 || insert.ExtrusionY != 0 || insert.ExtrusionZ < 0
+				|| insert.XScale == 0 || insert.YScale == 0)
+				throw BlockError("DxfImport.BlockTransform", name);
+			if (activeBlocks.Count >= MaximumDepth || !activeBlocks.Add(name))
+				throw BlockError("DxfImport.BlockExpansion", name);
+
+			try
 			{
-				if (!(item.BlockName == block))
+				var geometry = new List<IDrawObject>();
+				foreach (var entity in definition.method_12())
 				{
-					continue;
+					cancellationToken.ThrowIfCancellationRequested();
+					if (remainingEntities-- <= 0)
+						throw BlockError("DxfImport.BlockExpansion", name);
+					switch (entity)
+					{
+					case PolyLine polyline:
+						geometry.AddRange(DrawPolyLineDxf(polyline));
+						continue;
+					case LWPolyLine polyline:
+						geometry.AddRange(DrawLWPolyLineDxfNew(polyline) ?? []);
+						continue;
+					}
+
+					var shape = entity switch
+					{
+						Line line => DrawLineDXF(line),
+						Arc arc => DrawArcDXF(arc),
+						Circle circle => DrawCircleDXF(circle),
+						Ellipse ellipse => DrawEllipseDxf(ellipse),
+						Text text => DrawTextDxf(text, legacyTextPlacement),
+						SpLine spline => DrawSPLineDXF(spline),
+						Insert nested => Expand(nested),
+						MText text => DrawMTextDxf(text, legacyTextPlacement),
+						DXFLibrary.Point point => DrawPointDXF(point),
+						_ => null
+					};
+					if (shape is TextTool textShape && string.Equals(textShape.TextParam.Text.Trim(), "NIL", StringComparison.OrdinalIgnoreCase))
+						continue;
+					if (shape != null)
+						geometry.Add(shape);
 				}
-				basePoint = item.BasePoint;
-				foreach (object item2 in item.method_12())
+				if (geometry.Count == 0)
+					return null;
+
+				var origin = new UnitPoint(0, 0);
+				var basePoint = definition.BasePoint;
+				if (basePoint != origin)
+					geometry.ForEach(shape => shape.Move(origin - basePoint));
+				if (insert.XScale != 1 || insert.YScale != 1)
+					geometry = ScaleCommand.ScaleShapes(geometry, origin, insert.XScale, insert.YScale);
+
+				var translation = new UnitPoint(insert.X, insert.Y);
+				foreach (var shape in geometry)
 				{
-					string value = item2.ToString().Replace("DXFLibrary.", string.Empty);
-					switch ((CommonEnums.eDXFSections)Enum.Parse(typeof(CommonEnums.eDXFSections), value, ignoreCase: true))
-					{
-					case CommonEnums.eDXFSections.LINE:
-						list.Add(DrawLineDXF((Line)item2));
-						break;
-					case CommonEnums.eDXFSections.ARC:
-						list.Add(DrawArcDXF((Arc)item2));
-						break;
-					case CommonEnums.eDXFSections.CIRCLE:
-						list.Add(DrawCircleDXF((Circle)item2));
-						break;
-					case CommonEnums.eDXFSections.ELLIPSE:
-						list.Add(DrawEllipseDxf((Ellipse)item2));
-						break;
-					case CommonEnums.eDXFSections.POLYLINE:
-						list.AddRange(DrawPolyLineDxf((PolyLine)item2));
-						break;
-					case CommonEnums.eDXFSections.LWPOLYLINE:
-					{
-						List<IDrawObject> list2 = DrawLWPolyLineDxfNew((LWPolyLine)item2);
-						if (list2 != null)
-						{
-							list.AddRange(list2);
-						}
-						break;
-					}
-					case CommonEnums.eDXFSections.TEXT:
-					{
-						IDrawObject drawObject2 = DrawTextDxf((Text)item2, bool_0);
-						string text = ((TextTool)drawObject2).TextParam.Text;
-						if (!(text.Trim().ToUpperInvariant() == "NIL"))
-						{
-							list.Add(drawObject2);
-						}
-						break;
-					}
-					case CommonEnums.eDXFSections.SPLINE:
-						list.Add(DrawSPLineDXF((SpLine)item2));
-						break;
-					case CommonEnums.eDXFSections.INSERT:
-					{
-						IDrawObject drawObject = DrawInsertDXF((Insert)item2, blocks_0, bool_0);
-						if (drawObject != null)
-						{
-							list.Add(drawObject);
-						}
-						break;
-					}
-					case CommonEnums.eDXFSections.MTEXT:
-						list.Add(DrawMTextDxf((MText)item2, bool_0));
-						break;
-					case CommonEnums.eDXFSections.POINT:
-						list.Add(DrawPointDXF((DXFLibrary.Point)item2));
-						break;
-					}
+					if (insert.RotationAngle != 0)
+						shape.RotateShape(insert.RotationAngle, origin);
+					shape.Move(translation);
 				}
+				return ShapeFactory.CreateShape(CommonEnums.eShape.Insert,
+					new InsertParameter(insert.X, insert.Y, geometry, moveObjects: false));
+			}
+			finally
+			{
+				activeBlocks.Remove(name);
 			}
 		}
-		if (list.Count == 0)
-		{
-			return null;
-		}
-		UnitPoint unitPoint_0 = default;
-		ref UnitPoint reference = ref unitPoint_0;
-		reference = new UnitPoint(insert_0.X, insert_0.Y);
-		unitPoint_0 = OCSToWCSUtil.ConvertOCSToWCS(unitPoint_0, insert_0.ExtrusionX, insert_0.ExtrusionY, insert_0.ExtrusionZ);
-		var origin = new UnitPoint(0, 0);
-		if (basePoint != origin)
-			list.ForEach(shape => shape.Move(origin - basePoint));
-		if (insert_0.XScale != 1.0 || insert_0.YScale != 1.0)
-		{
-			list = ScaleCommand.ScaleShapes(list, origin, insert_0.XScale, insert_0.YScale);
-		}
-		list.ForEach((IDrawObject idrawObject_0) =>
-		{
-			idrawObject_0.Move(unitPoint_0);
-		});
-		if (insert_0.RotationAngle != 0.0)
-		{
-			list.ForEach((IDrawObject idrawObject_0) =>
-			{
-				idrawObject_0.RotateShape(insert_0.RotationAngle, unitPoint_0);
-			});
-		}
-		return ShapeFactory.CreateShape(CommonEnums.eShape.Insert, new InsertParameter(unitPoint_0.X, unitPoint_0.Y, list, moveObjects: false));
+
+		private static InvalidDataException BlockError(string key, string name) =>
+			new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get(key), name));
 	}
 
 	public static IDrawObject DrawSPLineDXF(Entity entity_0)

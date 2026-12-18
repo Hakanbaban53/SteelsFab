@@ -7795,4 +7795,13 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
     <value>{0} Teile · {1} Löcher · {2} Markierpfade · {3} offene Pfade
 {4} Elemente ausgeschlossen · Splines in {5} Elementen umgewandelt</value>
   </data>
+  <data name="DxfImport.BlockDefinition" xml:space="preserve">
+    <value>Die Definition von Block {0} fehlt oder ist mehrdeutig. Korrigieren Sie die Referenz in der Quellzeichnung und exportieren Sie sie erneut.</value>
+  </data>
+  <data name="DxfImport.BlockTransform" xml:space="preserve">
+    <value>Block {0} verwendet eine Anordnung, Höhe, Ausrichtung oder Skalierung, die beim 2D-Import verloren ginge. Exportieren Sie die einzelnen Konturen in der XY-Ebene.</value>
+  </data>
+  <data name="DxfImport.BlockExpansion" xml:space="preserve">
+    <value>Block {0} enthält einen Zirkelbezug oder überschreitet das Importlimit. Vereinfachen Sie die verschachtelten Blöcke und exportieren Sie die Zeichnung erneut.</value>
+  </data>
 </root>

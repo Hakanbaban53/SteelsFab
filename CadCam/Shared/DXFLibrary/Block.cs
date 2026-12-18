@@ -24,6 +24,7 @@ public class Block : Element
 	}
 
 	internal UnitPoint BasePoint => new(Convert.ToDouble(method_10(10).data), Convert.ToDouble(method_10(20).data));
+	internal double Elevation => Convert.ToDouble(method_10(30).data);
 
 	public Block()
 	{
@@ -171,7 +172,7 @@ public class Block : Element
 			case "20":
 			case "30":
 				int code = int.Parse(reader_0.CurrentLineString);
-				block_0.AddReplace(code, Reader.ReadDouble(reader_0.NextLineString));
+				block_0.AddReplace(code, reader_0.ReadFiniteCoordinate("BLOCK", reader_0.NextLineString));
 				reader_0.IncreaseCurrentLineNumberBy1();
 				break;
 			case "LINE":

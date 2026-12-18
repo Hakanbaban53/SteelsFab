@@ -7827,4 +7827,13 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
     <value>{0} parça · {1} delik · {2} markalama yolu · {3} açık yol
 {4} öğe hariç tutuldu · {5} öğedeki spline dönüştürüldü</value>
   </data>
+  <data name="DxfImport.BlockDefinition" xml:space="preserve">
+    <value>{0} blok tanımı eksik veya belirsiz. Kaynak çizimde başvuruyu düzeltip dosyayı yeniden dışa aktarın.</value>
+  </data>
+  <data name="DxfImport.BlockTransform" xml:space="preserve">
+    <value>{0} bloğunda bu 2B içe aktarmada korunamayan bir dizi, yükseklik, yön veya ölçek var. Konturları XY düzleminde ayrı ayrı dışa aktarın.</value>
+  </data>
+  <data name="DxfImport.BlockExpansion" xml:space="preserve">
+    <value>{0} bloğunda döngüsel başvuru var veya içe aktarma sınırı aşıldı. İç içe blokları sadeleştirip çizimi yeniden dışa aktarın.</value>
+  </data>
 </root>

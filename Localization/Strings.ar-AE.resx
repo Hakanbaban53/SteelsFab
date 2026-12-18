@@ -7556,4 +7556,13 @@ English to Arabic translation
     <value>{0} أجزاء · {1} ثقوب · {2} مسارات تعليم · {3} مسارات مفتوحة
 {4} عناصر مستبعدة · {5} عناصر حُوّلت منحنياتها</value>
   </data>
+  <data name="DxfImport.BlockDefinition" xml:space="preserve">
+    <value>تعريف الكتلة ‎{0}‎ مفقود أو ملتبس. صحّح المرجع في الرسم المصدر ثم صدّره مجددًا.</value>
+  </data>
+  <data name="DxfImport.BlockTransform" xml:space="preserve">
+    <value>تستخدم الكتلة ‎{0}‎ مصفوفة أو ارتفاعًا أو اتجاهًا أو مقياسًا يتعذر حفظه في هذا الاستيراد ثنائي الأبعاد. صدّر المحيطات منفردةً في مستوى XY.</value>
+  </data>
+  <data name="DxfImport.BlockExpansion" xml:space="preserve">
+    <value>تحتوي الكتلة ‎{0}‎ على مرجع دائري أو تتجاوز حد الاستيراد. بسّط الكتل المتداخلة ثم صدّر الرسم مجددًا.</value>
+  </data>
 </root>

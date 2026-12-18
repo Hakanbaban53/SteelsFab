@@ -277,6 +277,56 @@ public sealed class DxfExportTests
 		Assert.Equal(-10, line.LineParam.EndPoint.YWhole, 8);
 	}
 
+	[Theory]
+	[InlineData("Absent", "")]
+	[InlineData("Body", "30\n-2\n")]
+	[InlineData("Body", "70\n2\n44\n100\n")]
+	public void InvalidBlockReferencesCannotSilentlyDropGeometry(string blockName, string extraGroups)
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-insert-");
+		try
+		{
+			var path = Path.Combine(directory.FullName, "fixture.DXF");
+			File.WriteAllText(path, $"0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nBody\n0\nLINE\n10\n0\n20\n0\n11\n10\n21\n0\n0\nENDBLK\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nINSERT\n2\n{blockName}\n{extraGroups}0\nENDSEC\n0\nEOF\n");
+			var error = Assert.Throws<InvalidDataException>(() => StaticCanvas.OpenFile(path, TestContext.Current.CancellationToken));
+			Assert.Contains(blockName, error.Message);
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+	}
+
+	[Theory]
+	[InlineData(2, true)]
+	[InlineData(33, false)]
+	public void ReadingNestedBlocksStopsAtCyclesAndTheDepthLimit(int depth, bool cycle)
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-nesting-");
+		try
+		{
+			var path = Path.Combine(directory.FullName, "fixture.DXF");
+			var contents = new StringBuilder("0\nSECTION\n2\nBLOCKS\n");
+			for (int i = 0; i < depth; i++)
+			{
+				contents.Append($"0\nBLOCK\n2\nBlock{i}\n");
+				if (i < depth - 1)
+					contents.Append($"0\nINSERT\n2\nblock{i + 1}\n");
+				else if (cycle)
+					contents.Append("0\nINSERT\n2\nblock0\n");
+				contents.Append("0\nENDBLK\n");
+			}
+			contents.Append("0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nINSERT\n2\nBLOCK0\n0\nENDSEC\n0\nEOF\n");
+			File.WriteAllText(path, contents.ToString());
+			var error = Assert.Throws<InvalidDataException>(() => StaticCanvas.OpenFile(path, TestContext.Current.CancellationToken));
+			Assert.Contains(cycle ? "block0" : "block32", error.Message);
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+	}
+
 	[Fact]
 	public void NonUniformBlockScalingKeepsBothAxesOfTheEllipseOnSave()
 	{
