@@ -1003,12 +1003,18 @@ public class DXFImportExportExtended : Interface0
 	{
 		SpLine spLine = entity_0 as SpLine;
 		List<UnitPoint> list_0 = new List<UnitPoint>();
-		List<float> list = new List<float>();
+		List<float> list = spLine.Weights.Count == 0
+			? new List<float>()
+			: new List<float>(spLine.Weights);
+		if (list.Count != 0 && list.Count != spLine.ControlPoints.Count)
+		{
+			throw new InvalidDataException("SPLINE weight count does not match its control point count.");
+		}
 		spLine.ControlPoints.ForEach((SteelsCAM.DrawingGeometry.PointF pointF_0) =>
 		{
 			list_0.Add(new UnitPoint(pointF_0.X, pointF_0.Y));
 		});
-		for (int num = 0; num < spLine.ControlPoints.Count; num++)
+		for (int num = list.Count; num < spLine.ControlPoints.Count; num++)
 		{
 			list.Add(1f);
 		}

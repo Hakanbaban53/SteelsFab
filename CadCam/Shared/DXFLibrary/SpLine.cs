@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using SteelsCAM.CadCam;
@@ -25,6 +26,9 @@ public class SpLine : Entity
 
 	[CompilerGenerated]
 	private List<SteelsCAM.DrawingGeometry.PointF> list_1;
+
+	[CompilerGenerated]
+	private List<float> weightList;
 
 	[CompilerGenerated]
 	private double double_2;
@@ -119,6 +123,20 @@ public class SpLine : Entity
 		}
 	}
 
+	public List<float> Weights
+	{
+		[CompilerGenerated]
+		get
+		{
+			return weightList;
+		}
+		[CompilerGenerated]
+		set
+		{
+			weightList = value;
+		}
+	}
+
 	public double ExtrusionX
 	{
 		[CompilerGenerated]
@@ -169,6 +187,7 @@ public class SpLine : Entity
 		ControlPointCount = int_3;
 		KnotPoints = list_2;
 		ControlPoints = list_3;
+		Weights = new List<float>();
 		ExtrusionX = double_5;
 		ExtrusionY = double_6;
 		ExtrusionZ = double_7;
@@ -182,7 +201,7 @@ public class SpLine : Entity
 		method_5(new Data(230, double_8));
 	}
 
-	public SpLine(double double_5, int int_1, int int_2, List<float> list_2, List<SteelsCAM.DrawingGeometry.PointF> list_3, string string_3)
+	public SpLine(double double_5, int int_1, int int_2, List<float> list_2, List<SteelsCAM.DrawingGeometry.PointF> list_3, string string_3, List<float> weights = null)
 		: base(CommonEnums.eDXFSections.SPLINE.ToString(), string_3)
 	{
 		dataAcceptanceList.AddRange(new int[21]
@@ -194,6 +213,19 @@ public class SpLine : Entity
 		data.Add(new Data(100, "AcDbSpline"));
 		data.Add(new Data(70, 4));
 		data.Add(new Data(71, double_5));
+		Weights = weights == null ? new List<float>() : new List<float>(weights);
+		if (Weights.Count != 0 && Weights.Count != list_3.Count)
+		{
+			throw new ArgumentException("A SPLINE weight must be provided for every control point.", nameof(weights));
+		}
+		if (Weights.Count == 0)
+		{
+			Weights.AddRange(new float[list_3.Count]);
+			for (int i = 0; i < Weights.Count; i++)
+			{
+				Weights[i] = 1f;
+			}
+		}
 		for (int i = 0; i < list_2.Count; i++)
 		{
 			AddData(40, list_2[i]);
@@ -201,7 +233,7 @@ public class SpLine : Entity
 		for (int j = 0; j < list_3.Count; j++)
 		{
 			SteelsCAM.DrawingGeometry.PointF pointF = list_3[j];
-			AddData(41, 1.0);
+			AddData(41, Weights[j]);
 			AddData(10, pointF.X);
 			AddData(20, pointF.Y);
 			AddData(30, 0.0);
@@ -212,6 +244,7 @@ public class SpLine : Entity
 	{
 		List<SteelsCAM.DrawingGeometry.PointF> list = new List<SteelsCAM.DrawingGeometry.PointF>();
 		List<float> list2 = new List<float>();
+		List<float> weights = new List<float>();
 		string string_ = string.Empty;
 		double double_ = 0.0;
 		int int_ = 0;
@@ -279,6 +312,9 @@ public class SpLine : Entity
 				reader_0.IncreaseCurrentLineNumberBy1();
 				goto IL_037a;
 			case "41":
+				reader_0.IncreaseCurrentLineNumberBy1();
+				weights.Add(ReadWeight(reader_0.CurrentLineString));
+				goto IL_037a;
 			case "42":
 			case "43":
 				reader_0.IncreaseCurrentLineNumberBy1();
@@ -319,7 +355,7 @@ public class SpLine : Entity
 				goto IL_037a;
 			case "0":
 				{
-					return new SpLine(double_, int_, int_2, list2, list, string_, double_2, double_3, double_4);
+					return CreateReadSpline(double_, int_, int_2, list2, list, weights, string_, double_2, double_3, double_4);
 				}
 				IL_037a:
 				reader_0.ThrowExceptionIfEOFBeforeExpected();
@@ -341,6 +377,7 @@ public class SpLine : Entity
 		int int_3 = 0;
 		List<SteelsCAM.DrawingGeometry.PointF> list = new List<SteelsCAM.DrawingGeometry.PointF>();
 		List<float> list2 = new List<float>();
+		List<float> weights = new List<float>();
 		while (true)
 		{
 			if (!Expressions.NumericRegex.IsMatch(reader_0.CurrentLineString) || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader_0.CurrentLineString)))
@@ -391,6 +428,9 @@ public class SpLine : Entity
 				reader_0.IncreaseCurrentLineNumberBy1();
 				goto IL_0349;
 			case "41":
+				reader_0.IncreaseCurrentLineNumberBy1();
+				weights.Add(ReadWeight(reader_0.CurrentLineString));
+				goto IL_0349;
 			case "42":
 			case "43":
 				reader_0.IncreaseCurrentLineNumberBy1();
@@ -431,7 +471,15 @@ public class SpLine : Entity
 				goto IL_0349;
 			case "0":
 				{
-					return new SpLine(short_, int_, int_2, int_3, list2, list, double_, double_2, double_3);
+					if (weights.Count != 0 && weights.Count != list.Count)
+					{
+						throw new InvalidDataException($"SPLINE at line {reader_0.FileLineNumber} contains {weights.Count} weights for {list.Count} control points.");
+					}
+					var spline = new SpLine(short_, int_, int_2, int_3, list2, list, double_, double_2, double_3)
+					{
+						Weights = weights
+					};
+					return spline;
 				}
 				IL_0349:
 				reader_0.ThrowExceptionIfEOFBeforeExpected();
@@ -440,5 +488,28 @@ public class SpLine : Entity
 			}
 		}
 		throw new Exception(reader_0.CurrentLineString + " is not implemented in SpLine...");
+	}
+
+	private static SpLine CreateReadSpline(double degree, int knotCount, int controlPointCount, List<float> knots, List<SteelsCAM.DrawingGeometry.PointF> controlPoints, List<float> weights, string layer, double extrusionX, double extrusionY, double extrusionZ)
+	{
+		if (weights.Count != 0 && weights.Count != controlPoints.Count)
+		{
+			throw new InvalidDataException($"SPLINE contains {weights.Count} weights for {controlPoints.Count} control points.");
+		}
+		var spline = new SpLine(degree, knotCount, controlPointCount, knots, controlPoints, layer, extrusionX, extrusionY, extrusionZ)
+		{
+			Weights = weights
+		};
+		return spline;
+	}
+
+	private static float ReadWeight(string value)
+	{
+		float weight = value.ConvertToSingleSafe();
+		if (!float.IsFinite(weight) || weight <= 0f)
+		{
+			throw new InvalidDataException($"SPLINE weight '{value}' must be a finite positive number.");
+		}
+		return weight;
 	}
 }

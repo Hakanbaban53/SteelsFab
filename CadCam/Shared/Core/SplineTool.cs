@@ -168,7 +168,7 @@ public class SplineTool : IDrawObject
 		{
 			list.Add(new PointF(controlPoint.XWhole, controlPoint.YWhole));
 		}
-		return new SpLine(SplineParam.Degree, SplineParam.KnotVector.Count, SplineParam.ControlPoints.Count, SplineParam.KnotVector, list, "0");
+		return new SpLine(SplineParam.Degree, SplineParam.KnotVector.Count, SplineParam.ControlPoints.Count, SplineParam.KnotVector, list, "0", SplineParam.Weights);
 	}
 
 	public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)

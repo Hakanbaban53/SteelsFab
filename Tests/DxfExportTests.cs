@@ -12,6 +12,54 @@ namespace SteelsCAM.Tests;
 
 public sealed class DxfExportTests
 {
+	[Fact]
+	public void ReadsRationalSplineWeightsThroughTheDrawingConversion()
+	{
+		using var input = new MemoryStream(Encoding.ASCII.GetBytes(CreateSplineDxf("10\n100\n20\n0\n30\n0\n41\n1\n10\n100\n20\n100\n30\n0\n41\n0.7071067812\n10\n0\n20\n100\n30\n0\n41\n1")));
+		var document = DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken);
+		var entity = Assert.Single(document.entities.method_12().OfType<DXFLibrary.SpLine>());
+		Assert.Equal(3, entity.Weights.Count);
+		Assert.Equal(1f, entity.Weights[0], precision: 6);
+		Assert.Equal(0.7071067812f, entity.Weights[1], precision: 6);
+		Assert.Equal(1f, entity.Weights[2], precision: 6);
+
+		var splineTool = Assert.IsType<SplineTool>(DXFImportExportExtended.DrawSPLineDXF(entity));
+		var writtenEntity = Assert.IsType<DXFLibrary.SpLine>(splineTool.GetDXFEntity());
+		Assert.Equal(entity.Weights, writtenEntity.Weights);
+		var closestPoint = splineTool.SplineParam.SplinePoints
+			.OrderBy(point => Math.Abs(point.X - 70.7106781187) + Math.Abs(point.Y - 70.7106781187))
+			.First();
+		Assert.InRange(closestPoint.X, 70.0, 72.0);
+		Assert.InRange(closestPoint.Y, 70.0, 72.0);
+	}
+
+	[Fact]
+	public void ReadsSplineWithoutWeightsAsAnUnweightedSpline()
+	{
+		using var input = new MemoryStream(Encoding.ASCII.GetBytes(CreateSplineDxf("10\n100\n20\n0\n30\n0\n10\n100\n20\n100\n30\n0\n10\n0\n20\n100\n30\n0")));
+		var document = DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken);
+		var entity = Assert.Single(document.entities.method_12().OfType<DXFLibrary.SpLine>());
+		var splineTool = Assert.IsType<SplineTool>(DXFImportExportExtended.DrawSPLineDXF(entity));
+
+		var closestPoint = splineTool.SplineParam.SplinePoints
+			.OrderBy(point => Math.Abs(point.X - 75) + Math.Abs(point.Y - 75))
+			.First();
+		Assert.InRange(closestPoint.X, 74.0, 76.0);
+		Assert.InRange(closestPoint.Y, 74.0, 76.0);
+	}
+
+	[Fact]
+	public void RejectsSplineWithAnIncompleteWeightList()
+	{
+		using var input = new MemoryStream(Encoding.ASCII.GetBytes(CreateSplineDxf("41\n1\n10\n100\n20\n0\n30\n0\n10\n100\n20\n100\n30\n0\n10\n0\n20\n100\n30\n0")));
+		Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
+	}
+
+	private static string CreateSplineDxf(string controlPointData)
+	{
+		return $"0\nSECTION\n2\nENTITIES\n0\nSPLINE\n70\n0\n71\n2\n72\n6\n73\n3\n40\n0\n40\n0\n40\n0\n40\n1\n40\n1\n40\n1\n{controlPointData}\n0\nENDSEC\n0\nEOF\n";
+	}
+
     [Fact]
     public void ReadsLegacyR12EntitiesInTurkishCulture()
     {
