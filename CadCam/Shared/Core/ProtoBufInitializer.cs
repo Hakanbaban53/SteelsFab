@@ -9,7 +9,21 @@ namespace SteelsCAM.CadCam;
 
 public class ProtoBufInitializer
 {
+	private static readonly object Sync = new();
+	private static bool initialized;
+
 	public static void Init()
+	{
+		lock (Sync)
+		{
+			if (initialized)
+				return;
+			InitializeCore();
+			initialized = true;
+		}
+	}
+
+	private static void InitializeCore()
 	{
 		RuntimeTypeModel runtimeTypeModel = RuntimeTypeModel.Default;
 		NativeDrawingModel.RegisterSheetSize(runtimeTypeModel);
