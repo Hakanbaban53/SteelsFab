@@ -58,7 +58,11 @@ public sealed class DxfExportTests
 			Assert.Equal(-10 * bulge, arc.GetPolylinePoints(isAllPoints: true)[90].YWhole, 8);
 			var segments = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing);
 			Assert.Equal(4, segments.Count);
-			Assert.NotNull(PartTransferGeometry.Check(segments));
+			var validation = PartTransferGeometry.Check(segments);
+			Assert.NotNull(validation);
+			var part = new CAMShapeTool(segments.CloneWithSameId());
+			Assert.NotNull(part.CAMShapeParam.ClosedShapeOuterLayer);
+			Assert.True(validation.Matches([part], 0.1));
 		}
 	}
 

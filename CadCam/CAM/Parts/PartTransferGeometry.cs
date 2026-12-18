@@ -138,7 +138,10 @@ internal sealed class PartTransferGeometry
 
 	private bool SameEdge(IDrawObject sourceEdge, IDrawObject outputEdge)
 	{
-		if (sourceEdge.ObjectType != outputEdge.ObjectType)
+		var sourceArc = CircularArc(sourceEdge);
+		var outputArc = CircularArc(outputEdge);
+		bool circular = sourceArc.HasValue && outputArc.HasValue;
+		if (sourceEdge.ObjectType != outputEdge.ObjectType && !circular)
 			return false;
 
 		// Compare both directions because the part builder orients inner and outer contours.
@@ -146,12 +149,24 @@ internal sealed class PartTransferGeometry
 		var end = ShapeHelper.GetEndPoint(sourceEdge);
 		var outputStart = ShapeHelper.GetStartPoint(outputEdge);
 		var outputEnd = ShapeHelper.GetEndPoint(outputEdge);
-		return (start.IsConnected(outputStart, connectionTolerance) && end.IsConnected(outputEnd, connectionTolerance) ||
+		bool matchesPath = (start.IsConnected(outputStart, connectionTolerance) && end.IsConnected(outputEnd, connectionTolerance) ||
 				start.IsConnected(outputEnd, connectionTolerance) && end.IsConnected(outputStart, connectionTolerance)) &&
 			SamePoint(ShapeHelper.GetMidPoint(sourceEdge), ShapeHelper.GetMidPoint(outputEdge)) &&
-			SamePoint(sourceEdge.Minimum(), outputEdge.Minimum()) && SamePoint(sourceEdge.Maximum(), outputEdge.Maximum()) &&
 			Math.Abs(Utils.CalculatePerimeter(sourceEdge) - Utils.CalculatePerimeter(outputEdge)) <= connectionTolerance;
+		if (!matchesPath)
+			return false;
+		if (circular)
+			return SamePoint(sourceArc.Value.Center, outputArc.Value.Center) &&
+				Math.Abs(sourceArc.Value.Radius - outputArc.Value.Radius) <= connectionTolerance;
+		return SamePoint(sourceEdge.Minimum(), outputEdge.Minimum()) && SamePoint(sourceEdge.Maximum(), outputEdge.Maximum());
 	}
+
+	private static (UnitPoint Center, double Radius)? CircularArc(IDrawObject shape) => shape switch
+	{
+		ArcTool arc => (arc.ArcParam.CenterPoint, arc.ArcParam.Radius),
+		CurveTool curve => (curve.CurveParam.CenterPoint, curve.CurveParam.Radius),
+		_ => null
+	};
 
 	private bool SamePoint(UnitPoint first, UnitPoint second) =>
 		first.IsEmpty && second.IsEmpty || first.IsConnected(second, connectionTolerance);
