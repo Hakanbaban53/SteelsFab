@@ -4598,12 +4598,15 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		IDrawObject.ResetToNewFile();
 	}
 
-	private void method_124()
+	private async void method_124()
 	{
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
 			MyGallery myGallery = new MyGallery(CommonEnums.eMyGalleryMode.OPEN);
-			DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, myGallery);
+			if (OwnerWindow is { } owner)
+				DialogHelper.ShowOwnedAvaloniaDialog(owner, myGallery);
+			else
+				await PresentHostedWindow(myGallery);
 			if (myGallery.IsPerformOperation)
 			{
 				cadCanvas.OpenFromMyGallery(myGallery.MyGalleryFileName);
