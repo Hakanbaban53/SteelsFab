@@ -195,16 +195,8 @@ public class ScaleCommand : BaseCommand
 			lineTool.LineParam.EndPoint = smethod_1(unitPoint_3, lineTool.LineParam.EndPoint, double_0, double_1);
 			return lineTool;
 		}
-		if (idrawObject_0 is ArcTool)
-		{
-			ArcTool arcTool = (ArcTool)idrawObject_0.CloneDrawingObjectWithSameId();
-			ArcParameter arcParam = arcTool.ArcParam;
-			UnitPoint centerPoint = smethod_1(unitPoint_3, arcParam.CenterPoint, double_0, double_1);
-			double radius = arcParam.Radius * Math.Max(double_0, double_1);
-			arcParam.CenterPoint = centerPoint;
-			arcParam.Radius = radius;
-			return arcTool;
-		}
+		if (idrawObject_0 is ArcTool arc)
+			return ScaleArc(arc, unitPoint_3, double_0, double_1);
 		if (idrawObject_0 is Arc3Tool)
 		{
 			Arc3Tool arc3Tool = (Arc3Tool)idrawObject_0.CloneDrawingObjectWithSameId();
@@ -276,10 +268,7 @@ public class ScaleCommand : BaseCommand
 		if (idrawObject_0 is EllipseTool)
 		{
 			EllipseTool ellipseTool = (EllipseTool)idrawObject_0.CloneDrawingObjectWithSameId();
-			EllipseParameter ellipseParam = ellipseTool.EllipseParam;
-			ellipseParam.CenterPoint = smethod_1(unitPoint_3, ellipseParam.CenterPoint, double_0, double_1);
-			ellipseParam.XRadius *= double_0;
-			ellipseParam.YRadius *= double_1;
+			EllipseHelper.Scale(ellipseTool.EllipseParam, unitPoint_3, double_0, double_1);
 			return ellipseTool;
 		}
 		if (idrawObject_0 is TextTool)
@@ -314,6 +303,44 @@ public class ScaleCommand : BaseCommand
 			return imageTool;
 		}
 		return idrawObject_0;
+	}
+
+	private static IDrawObject ScaleArc(ArcTool source, UnitPoint origin, double scaleX, double scaleY)
+	{
+		var arc = source.ArcParam;
+		var center = PointHelper.GetScaledPoint(origin, arc.CenterPoint, scaleX, scaleY);
+		bool mirrored = (scaleX < 0) != (scaleY < 0);
+		if (Math.Abs(scaleX) == Math.Abs(scaleY))
+		{
+			var circle = (ArcTool)source.CloneDrawingObjectWithSameId();
+			circle.ArcParam.CenterPoint = center;
+			circle.ArcParam.Radius = arc.Radius * Math.Abs(scaleX);
+			if (scaleX < 0 || scaleY < 0)
+			{
+				circle.ArcParam.StartAngle = TransformAngle(mirrored ? arc.EndAngle : arc.StartAngle);
+				circle.ArcParam.EndAngle = TransformAngle(mirrored ? arc.StartAngle : arc.EndAngle);
+				circle.ArcParam.Direction = arc.Direction;
+			}
+			return circle;
+		}
+
+		double start = ConversionHelper.DegressToRadians(arc.StartAngle);
+		double end = ConversionHelper.DegressToRadians(arc.EndAngle);
+		if (arc.Direction == CommonEnums.eArc3PDirection.kCW)
+			(start, end) = (end, start);
+		var parameter = new EllipseParameter(arc.CenterPoint, arc.Radius, arc.Radius, 0, start, end);
+		EllipseHelper.Scale(parameter, origin, scaleX, scaleY);
+		var ellipse = EllipseTool.GetEllipse(parameter);
+		ellipse.SetProperties(source);
+		ellipse.Id = source.Id;
+		return ellipse;
+
+		double TransformAngle(double angle)
+		{
+			var (sin, cos) = Math.SinCos(ConversionHelper.DegressToRadians(angle));
+			double transformed = Math.Atan2(scaleY * sin, scaleX * cos) * (180 / Math.PI);
+			return netDxf.MathHelper.NormalizeAngle(transformed);
+		}
 	}
 
 	public static List<IDrawObject> ScaleShapes_old(IEnumerable<IDrawObject> ienumerable_0, UnitPoint unitPoint_2, double double_0, double double_1)

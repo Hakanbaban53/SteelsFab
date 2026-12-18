@@ -194,27 +194,37 @@ public partial class EllipseTool : IDrawObject
 		ShapeParam.Points = array;
 	}
 
+	public override void RotateShape(double degree, UnitPoint referencePoint)
+	{
+		EllipseParam.CenterPoint = PointHelper.GetRotatedPoint(EllipseParam.CenterPoint, referencePoint, degree);
+		EllipseParam.Angle = MathHelper.NormalizeAngle(EllipseParam.Angle + degree);
+	}
+
 	public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
 	{
-		double num = 0.0;
-		double num3 = 360.0;
-		int num4 = isAllPoints ? 1 : 5;
-		int num5 = num4;
-		if (!EllipseParam.IsFullEllipse)
+		var parameter = EllipseParam;
+		bool closed = parameter.IsFullEllipse;
+		double start = closed ? 0 : ParametricAngle(parameter.StartAngleR);
+		double end = closed ? Math.Tau : ParametricAngle(parameter.EndAngleR);
+		double sweep = end >= start ? end - start : end - start + Math.Tau;
+		double step = (isAllPoints ? 1 : 5) * (Math.PI / 180);
+		int segments = Math.Max(1, (int)Math.Ceiling(sweep / step));
+		var points = new UnitPoint[segments + 1];
+		var (rotationSin, rotationCos) = Math.SinCos(ConversionHelper.DegressToRadians(parameter.Angle));
+		for (int i = 0; i <= segments; i++)
 		{
-			num = EllipseParam.StartAngleR * (180.0 / Math.PI);
-			double num2 = EllipseParam.SweepAngleR * (180.0 / Math.PI);
-			num3 = num + num2;
-			num5 = Convert.ToInt32(num + ((double)num4 - num % (double)num4));
+			var (sin, cos) = Math.SinCos(start + sweep * i / segments);
+			double x = parameter.XRadius * cos;
+			double y = parameter.YRadius * sin;
+			points[i] = new UnitPoint(parameter.CenterPoint.XWhole + x * rotationCos - y * rotationSin,
+				parameter.CenterPoint.YWhole + x * rotationSin + y * rotationCos);
 		}
-		List<UnitPoint> list = new List<UnitPoint>();
-		list.Add(EllipseHelper.GetPointOnEllipse(this, num));
-		for (double num6 = num5; num6 < num3; num6 += (double)num4)
-		{
-			list.Add(EllipseHelper.GetPointOnEllipse(this, num6));
-		}
-		list.Add(EllipseHelper.GetPointOnEllipse(this, num3));
-		return list.ToArray();
+		if (closed)
+			points[^1] = points[0];
+		return points;
+
+		double ParametricAngle(double polarAngle) =>
+			Math.Atan2(parameter.XRadius * Math.Sin(polarAngle), parameter.YRadius * Math.Cos(polarAngle));
 	}
 
 	public override UnitPoint[] GetPolyLinePointsForDirection()

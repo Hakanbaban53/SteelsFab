@@ -88,6 +88,76 @@ public sealed class DxfExportTests
 	}
 
 	[Theory]
+	[InlineData(-2, 0.5)]
+	[InlineData(-1, 1)]
+	[InlineData(2, 0.5)]
+	public void ScalesAndMirrorsRoundArcsAndRotatedEllipsesInsideDxfBlocks(double scaleX, double scaleY)
+	{
+		var directory = Directory.CreateTempSubdirectory("steelscam-dxf-block-curves-");
+		try
+		{
+			var input = Path.Combine(directory.FullName, "curves.dxf");
+			var output = Path.Combine(directory.FullName, "saved.dxf");
+			string insert = FormattableString.Invariant($"0\nINSERT\n2\ncurves\n10\n100\n20\n200\n41\n{scaleX:R}\n42\n{scaleY:R}\n50\n90\n");
+			File.WriteAllText(input, "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\ncurves\n10\n3\n20\n5\n" +
+				"0\nARC\n10\n0\n20\n0\n40\n10\n50\n350\n51\n95\n" +
+				"0\nELLIPSE\n10\n30\n20\n20\n11\n8\n21\n6\n40\n0.4\n41\n-0.5\n42\n1\n" +
+				"0\nENDBLK\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n" + insert + "0\nENDSEC\n0\nEOF\n");
+			var token = TestContext.Current.CancellationToken;
+			var drawing = StaticCanvas.OpenFile(input, token);
+			AssertBlock(drawing);
+			Assert.True(new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM).Save(drawing, output));
+			AssertBlock(StaticCanvas.OpenFile(output, token));
+		}
+		finally
+		{
+			directory.Delete(recursive: true);
+		}
+
+		void AssertBlock(List<IDrawObject> drawing)
+		{
+			var block = Assert.IsType<InsertTool>(Assert.Single(drawing));
+			Assert.Equal(2, block.InsertParam.InsertObjects.Count);
+			var arc = block.InsertParam.InsertObjects[0];
+			var ellipse = Assert.IsType<EllipseTool>(block.InsertParam.InsertObjects[1]);
+			if (Math.Abs(scaleX) == scaleY)
+				Assert.IsType<ArcTool>(arc);
+			else
+				Assert.IsType<EllipseTool>(arc);
+			CheckCurve(arc, t => (10 * Math.Cos(t), 10 * Math.Sin(t)), -Math.PI / 18, 95 * Math.PI / 180);
+			CheckCurve(ellipse, t => (30 + 8 * Math.Cos(t) - 2.4 * Math.Sin(t),
+				20 + 6 * Math.Cos(t) + 3.2 * Math.Sin(t)), -0.5, 1);
+		}
+
+		void CheckCurve(IDrawObject curve, Func<double, (double X, double Y)> equation, double start, double end)
+		{
+			var samples = curve.GetPolylinePoints(isAllPoints: true);
+			var expectedStart = Transform(equation(scaleX < 0 ? end : start));
+			var expectedEnd = Transform(equation(scaleX < 0 ? start : end));
+			Assert.Equal(expectedStart.XWhole, samples[0].XWhole, 7);
+			Assert.Equal(expectedStart.YWhole, samples[0].YWhole, 7);
+			Assert.Equal(expectedEnd.XWhole, samples[^1].XWhole, 7);
+			Assert.Equal(expectedEnd.YWhole, samples[^1].YWhole, 7);
+			for (int i = 1; i < 10; ++i)
+			{
+				var target = Transform(equation(start + (end - start) * i / 10));
+				double distance = samples.Zip(samples.Skip(1), (a, b) =>
+					PointDistance(target, a, b)).Min();
+				Assert.InRange(distance, 0, 0.02);
+			}
+		}
+
+		UnitPoint Transform((double X, double Y) p) => new(100 - scaleY * (p.Y - 5), 200 + scaleX * (p.X - 3));
+
+		static double PointDistance(UnitPoint point, UnitPoint start, UnitPoint end)
+		{
+			var along = end - start;
+			double fraction = along.sqrLength() == 0 ? 0 : Math.Clamp((point - start).dot(along) / along.sqrLength(), 0, 1);
+			return (point - (start + along * fraction)).length();
+		}
+	}
+
+	[Theory]
 	[InlineData(30, "1")]
 	[InlineData(31, "-2")]
 	[InlineData(220, "0.125")]
