@@ -1,5 +1,8 @@
 #ifndef PayloadDir
-  #error Pass the self-contained win-x64 build directory with /DPayloadDir.
+  #error Pass the self-contained publish directory with /DPayloadDir.
+#endif
+#ifndef PackageArch
+  #define PackageArch "win-x64"
 #endif
 
 #define DesktopExe "SteelsCAM.exe"
@@ -32,7 +35,7 @@ VersionInfoVersion={#GetFileVersion(AppExe)}
 VersionInfoProductName={#ProductName}
 VersionInfoProductTextVersion={#ProductVersion}
 VersionInfoCompany={#ProductPublisher}
-OutputBaseFilename=SteelsCAM-Setup-{#ProductVersion}-win-x64
+OutputBaseFilename=SteelsCAM-Setup-{#ProductVersion}-{#PackageArch}
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
