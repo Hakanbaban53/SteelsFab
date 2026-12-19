@@ -26,6 +26,7 @@ using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 using SteelsCAM.Data;
 using SteelsCAM.Data.Providers;
+using SteelsCAM.Data.Storage;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
 using SteelsCAM.Simulator;
@@ -593,6 +594,8 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 	private void InitializeWorkspace(object sender, RoutedEventArgs e)
 	{
 		Loaded -= InitializeWorkspace;
+		if (string.IsNullOrWhiteSpace(StartupFilePath))
+			ribbonMain1.SelectedTabIndex = WorkspaceTabPreference.Read();
 		method_100(bool_6: true);
 		TemporaryTrackSnapPointHelper.InitializeCursorCrossHairLines(cadCanvas);
 		ucImageOpacity.HandleImageOpacitySliderValueChanged += method_302;
@@ -1783,6 +1786,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		{
 			return;
 		}
+		WorkspaceTabPreference.Save(ribbonMain1.SelectedTabIndex);
 		if (cadBeforeCorrection != null && ribbonMain1.SelectedTabIndex != 0)
 		{
 			ribbonMain1.SelectedTabIndex = 0;

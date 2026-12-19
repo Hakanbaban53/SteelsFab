@@ -6060,6 +6060,9 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.standalonesimulation.SimTravel" xml:space="preserve">
     <value>?thalad?s</value>
   </data>
+  <data name="Wpf.standalonesimulation.Share" xml:space="preserve">
+    <value>Megosztás</value>
+  </data>
   <data name="Wpf.standalonesimulation.Simulation" xml:space="preserve">
     <value>Szimuláció</value>
   </data>

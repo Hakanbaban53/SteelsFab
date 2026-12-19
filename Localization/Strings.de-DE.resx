@@ -6059,6 +6059,9 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Wpf.standalonesimulation.SimTravel" xml:space="preserve">
     <value>Verfahrbewegung</value>
   </data>
+  <data name="Wpf.standalonesimulation.Share" xml:space="preserve">
+    <value>Teilen</value>
+  </data>
   <data name="Wpf.standalonesimulation.Simulation" xml:space="preserve">
     <value>Simulation</value>
   </data>

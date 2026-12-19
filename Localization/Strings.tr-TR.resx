@@ -6070,6 +6070,9 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.standalonesimulation.SimTravel" xml:space="preserve">
     <value>Geçiş</value>
   </data>
+  <data name="Wpf.standalonesimulation.Share" xml:space="preserve">
+    <value>Paylaş</value>
+  </data>
   <data name="Wpf.standalonesimulation.Simulation" xml:space="preserve">
     <value>Yerleşim Simulasyonu</value>
   </data>

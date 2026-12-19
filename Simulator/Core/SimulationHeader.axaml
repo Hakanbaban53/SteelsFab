@@ -20,6 +20,8 @@
       <TextBlock Name="JobError" DockPanel.Dock="Bottom" Foreground="{DynamicResource ThemeDanger}" TextWrapping="Wrap"
                  IsVisible="False" Margin="0,6,0,0" AutomationProperties.LiveSetting="Polite" />
       <DockPanel Name="HeaderGrid">
+        <Button Name="ShareJob" DockPanel.Dock="Right" Classes="simulation-action" IsVisible="False" MinHeight="44" Margin="10,0,0,0"
+                Content="{DynamicResource Share}" />
         <Button Name="OpenJob" DockPanel.Dock="Right" Classes="simulation-action" IsVisible="False" MinHeight="44" Margin="10,0,0,0" />
         <WrapPanel Name="HeaderMetadata" DockPanel.Dock="Right" VerticalAlignment="Center">
           <StackPanel Name="SheetMetadata" Orientation="Horizontal" Margin="0,3,14,3">

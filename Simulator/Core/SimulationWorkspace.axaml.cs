@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
@@ -18,13 +19,22 @@ public partial class SimulationWorkspace : UserControl
 		InitializeComponent();
 		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 		DialogHelper.ApplyLocalizedResources(this, "standalonesimulation");
+		Header.ShareJob.Click += async (_, _) => await ShareCurrentDocument();
 		SizeChanged += (_, _) => UpdateLayoutForSize();
 		PlaybackControls.PanelToggle.Click += (_, _) => ToggleInspector();
 	}
 
 	internal bool IsCompact => compactWorkspace;
 	internal SimulationController Controller { get; private set; }
+	internal SimulationDocument Document { get; private set; }
 	internal event Action<bool> LayoutModeChanged;
+	private Func<string, string, Task> shareDocument;
+
+	internal void SetShareHandler(Func<string, string, Task> handler)
+	{
+		shareDocument = handler;
+		Header.ShareJob.IsVisible = handler != null && Document != null;
+	}
 
 	public void LoadActivityDocument(string name, string contents)
 	{
@@ -33,6 +43,8 @@ public partial class SimulationWorkspace : UserControl
 
 	internal void LoadActivityDocument(SimulationDocument document)
 	{
+		Document = document;
+		Header.ShareJob.IsVisible = shareDocument != null;
 		Viewport.Opacity = 0;
 		var simulation = new SimulationController(this, document);
 		Controller = simulation;
@@ -45,6 +57,26 @@ public partial class SimulationWorkspace : UserControl
 			Loaded -= StartSimulation;
 			simulation.Start();
 			Viewport.Opacity = 1;
+		}
+	}
+
+	private async Task ShareCurrentDocument()
+	{
+		if (shareDocument == null || Document == null)
+			return;
+		Header.ShareJob.IsEnabled = false;
+		try
+		{
+			await shareDocument(Document.Name, Document.Contents);
+		}
+		catch (Exception error)
+		{
+			Header.JobError.Text = error.Message;
+			Header.JobError.IsVisible = true;
+		}
+		finally
+		{
+			Header.ShareJob.IsEnabled = true;
 		}
 	}
 

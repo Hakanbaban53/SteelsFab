@@ -17,6 +17,7 @@ internal sealed class SimulationDocument
 	internal SimulationDocument(string name, string codes, RectangleF canvas = default, RectangleF fallbackSheet = default)
 	{
 		Name = name;
+		Contents = codes;
 		Job = GCodeProgram.ReadFile(name, codes);
 		using var commands = new StringReader(codes);
 		var lines = new List<string>();
@@ -80,6 +81,7 @@ internal sealed class SimulationDocument
 	}
 
 	internal string Name { get; }
+	internal string Contents { get; }
 	internal string[] Lines { get; }
 	internal RectangleF Sheet { get; }
 	internal EssiSimulationJob Job { get; }

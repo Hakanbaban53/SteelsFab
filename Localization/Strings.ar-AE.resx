@@ -5799,6 +5799,9 @@ English to Arabic translation
   <data name="Wpf.standalonesimulation.SimTravel" xml:space="preserve">
     <value>حركة انتقال</value>
   </data>
+  <data name="Wpf.standalonesimulation.Share" xml:space="preserve">
+    <value>مشاركة</value>
+  </data>
   <data name="Wpf.standalonesimulation.Simulation" xml:space="preserve">
     <value>النمذجة</value>
   </data>

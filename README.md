@@ -24,6 +24,7 @@ Pipe'ta **2D pattern** görünümündeki seçili açınımı CAD'e kopyalayabili
 - **AJAN G-code (.CAM veya .NC)**, AJAN'ın M7/M8 kesim ve M9/M10 markalama sınırlarını kullanır. `.NC` dosyası ESSI de içerebilir. Uygulama biçimi içerikten ayırır. `.CCM` CAM çalışma verisidir.
 - CAD, desteklenen programın ilerlemeli hareketlerini düzenlenebilir XY yol olarak açar. Bu yol takım payını ve giriş/çıkış hareketlerini içerebilir. Nominal parçayı CAD çiziminde ve yerleşimi NEST projesinde saklayın.
 - Bağımsız simülatör, seçiciden veya komut satırından `.mpg`, `.nc`, `.cam` ve `.gcode` açar. G-code önizlemesindeki süre, simülatörün hareket hızlarına göre hesaplanır.
+- Android simülatörü bu programları sistem paylaşım menüsünden alabilir. Yüklü programın **Paylaş** düğmesi dosyayı Android Share sheet üzerinden MIME türü ve salt-okunur `FileProvider` URI'siyle gönderir.
 
 ## ARM64
 

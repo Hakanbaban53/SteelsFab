@@ -5811,6 +5811,9 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.standalonesimulation.SimTravel" xml:space="preserve">
     <value>Desplazamiento</value>
   </data>
+  <data name="Wpf.standalonesimulation.Share" xml:space="preserve">
+    <value>Compartir</value>
+  </data>
   <data name="Wpf.standalonesimulation.Simulation" xml:space="preserve">
     <value>Simulación</value>
   </data>

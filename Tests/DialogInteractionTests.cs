@@ -1807,6 +1807,56 @@ public sealed class DialogInteractionTests
 		}, CancellationToken.None);
 	}
 
+	[Theory]
+	[InlineData(false)]
+	[InlineData(true)]
+	public async Task PipeDevelopmentActionsTransferSelectedCutGeometry(bool toCam)
+	{
+		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+		await session.Dispatch(async () =>
+		{
+			var template = PipeConnection.Template.Expert;
+			var values = Array.ConvertAll(PipeConnection.DefaultDimensions(template), value => (double)value);
+			var drawing = PipeConnection.Calculate(template, values).Drawings[0];
+			string name = null;
+			List<IDrawObject> geometry = null;
+			bool? receivedToCam = null;
+			var development = new PipeDevelopmentPane();
+			using var workspace = new PipeWorkspace("Templates")
+			{
+				Content = development,
+				TransferDevelopment = (receivedName, receivedGeometry, target) =>
+				{
+					name = receivedName;
+					geometry = receivedGeometry;
+					receivedToCam = target;
+					return Task.CompletedTask;
+				}
+			};
+			development.SetDrawings([drawing]);
+			var window = new Window { Width = 640, Height = 420, Content = workspace };
+			window.Show();
+			try
+			{
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+				var button = development.FindControl<Button>(toCam ? "sendToCam" : "copyToCad");
+				Assert.True(button.IsVisible);
+				button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+				await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+
+				Assert.Equal(drawing.Name, name);
+				Assert.Equal(toCam, receivedToCam);
+				Assert.NotEmpty(geometry);
+				Assert.All(geometry, shape => Assert.IsType<LineTool>(shape));
+			}
+			finally
+			{
+				window.Close();
+			}
+			return true;
+		}, CancellationToken.None);
+	}
+
 	[Fact]
 	public async Task PipeDiagramBackRestoresTheDraftAndReturnsFocus()
 	{

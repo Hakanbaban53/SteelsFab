@@ -1,8 +1,10 @@
 using System;
 using System.IO;
+using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
+using Avalonia.Threading;
 using ExceptionHelper = CommonHelpers.ExceptionHelper;
 using SteelsCAM.CadCam;
 using SteelsCAM.Localization;
@@ -11,6 +13,27 @@ namespace SteelsCAM.Simulator;
 
 public sealed partial class App
 {
+	internal static Func<string, string, Task> ActivityShareHandler { get; set; }
+	private static string pendingActivityPath;
+	internal static event Action<string> ActivityFileReceived;
+
+	internal static void SetActivityFilePath(string path)
+	{
+		if (string.IsNullOrWhiteSpace(path))
+			return;
+		if (ActivityFileReceived is { } handler)
+			Dispatcher.UIThread.Post(() => handler(path));
+		else
+			pendingActivityPath = path;
+	}
+
+	internal static string ConsumeActivityFilePath()
+	{
+		string path = pendingActivityPath;
+		pendingActivityPath = null;
+		return path;
+	}
+
 	private static Control CreateActivityView()
 	{
 		string openLabel = LocalizedText.Get("Wpf.openfiledialogwithpreview.Open");
@@ -23,7 +46,11 @@ public sealed partial class App
 			topLevel.BackRequested += CloseInspector;
 		};
 		host.Unloaded += (_, _) => topLevel.BackRequested -= CloseInspector;
+		ActivityFileReceived += OpenActivityFile;
+		host.Unloaded += (_, _) => ActivityFileReceived -= OpenActivityFile;
 		ShowWorkspace();
+		if (ConsumeActivityFilePath() is { } initialPath)
+			Dispatcher.UIThread.Post(() => OpenActivityFile(initialPath));
 		return host;
 
 		void CloseInspector(object sender, RoutedEventArgs e)
@@ -35,6 +62,7 @@ public sealed partial class App
 		void ShowWorkspace(SimulationDocument document = null)
 		{
 			var workspace = new SimulationWorkspace();
+			workspace.SetShareHandler(ActivityShareHandler);
 			var header = workspace.Header;
 			header.OpenJob.Content = openLabel;
 			header.OpenJob.IsVisible = true;
@@ -44,6 +72,30 @@ public sealed partial class App
 			if (document != null)
 				workspace.LoadActivityDocument(document);
 			host.Content = workspace;
+		}
+
+		async void OpenActivityFile(string path)
+		{
+			try
+			{
+				string contents = await File.ReadAllTextAsync(path);
+				ShowWorkspace(SimulationController.ReadDocument(Path.GetFileName(path), contents));
+			}
+			catch (Exception exception) when (exception is IOException or InvalidDataException or UnauthorizedAccessException or FormatException)
+			{
+				ExceptionHelper.LogError(exception);
+				if (host.Content is SimulationWorkspace workspace)
+				{
+					workspace.Header.JobError.Text = LocalizedText.Get("Simulation.CannotOpenJob") + Environment.NewLine + exception.Message;
+					workspace.Header.JobError.IsVisible = true;
+				}
+			}
+			finally
+			{
+				try { File.Delete(path); }
+				catch (IOException) { }
+				catch (UnauthorizedAccessException) { }
+			}
 		}
 
 		async void SelectJob(object sender, RoutedEventArgs e)
@@ -85,5 +137,6 @@ public sealed partial class App
 					header.OpenJob.Focus();
 			}
 		}
+
 	}
 }

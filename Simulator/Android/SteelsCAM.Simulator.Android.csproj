@@ -13,6 +13,7 @@
   </PropertyGroup>
   <ItemGroup>
     <AndroidResource Include="Resources/drawable/steelscam.png" />
+    <AndroidResource Include="Resources/xml/share_paths.xml" />
     <PackageReference Include="Avalonia.Android" Version="12.2.2" />
     <ProjectReference Include="../SteelsCAM.Simulator.csproj" />
   </ItemGroup>

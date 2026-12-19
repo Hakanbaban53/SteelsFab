@@ -6112,6 +6112,9 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.standalonesimulation.SimTravel" xml:space="preserve">
     <value>Przejazd</value>
   </data>
+  <data name="Wpf.standalonesimulation.Share" xml:space="preserve">
+    <value>Udostępnij</value>
+  </data>
   <data name="Wpf.standalonesimulation.Simulation" xml:space="preserve">
     <value>Symulacja</value>
   </data>
