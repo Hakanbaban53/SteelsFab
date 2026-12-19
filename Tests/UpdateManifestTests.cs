@@ -86,6 +86,17 @@ public sealed class UpdateManifestTests
 	}
 
 	[Fact]
+	public void UpdateClientAllowsOnlyLoopbackHttpForManualServerEndpoints()
+	{
+		using var http = new HttpClient(new FixtureHandler([], []));
+		var client = new UpdateClient(new Uri("https://github.example/owner/repository"), http,
+			FixturePublicKey, new Uri("http://127.0.0.1:8765/repos/test/steelscam/releases"));
+		Assert.Equal("http://127.0.0.1:8765/repos/test/steelscam/releases", client.ReleasesUri.ToString());
+		Assert.Throws<ArgumentException>(() => new UpdateClient(new Uri("https://github.example/owner/repository"), http,
+			FixturePublicKey, new Uri("http://updates.example/releases")));
+	}
+
+	[Fact]
 	public void UpdateInstallerCreatesNativeInstallerCommands()
 	{
 		string directory = Directory.CreateTempSubdirectory("steelscam-installer-").FullName;

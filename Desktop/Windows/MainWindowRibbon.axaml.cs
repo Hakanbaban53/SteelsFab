@@ -27,6 +27,7 @@ internal sealed partial class MainWindowRibbon : UserControl
 
 	internal event EventHandler SelectedTabChanged;
 	internal event EventHandler VisibilityChanged;
+	internal event EventHandler UpdateRequested;
 	internal event Action<string> ThemeSelected;
 
 	internal int SelectedTabIndex
@@ -38,11 +39,16 @@ internal sealed partial class MainWindowRibbon : UserControl
 	internal bool IsPipeSelected => tabPipe.IsSelected;
 	internal bool IsMinimized => RibbonVisibilityButton.IsChecked == true;
 
-	private void ReleaseNotes_Click(object sender, RoutedEventArgs e) => _ = OpenBrowser(ProjectUrl + "/releases");
+	private void Updates_Click(object sender, RoutedEventArgs e) => UpdateRequested?.Invoke(this, e);
 	private void btnReportError_Click(object sender, RoutedEventArgs e) => _ = OpenBrowser(ProjectUrl);
 	private void btnAbout_Click(object sender, RoutedEventArgs e) => about();
-	internal void OpenReleaseNotes() => _ = OpenBrowser(ProjectUrl + "/releases");
 	internal void OpenReportError() => _ = OpenBrowser(ProjectUrl);
+
+	internal void SetUpdateAvailable(bool available)
+	{
+		UpdateBadge.IsVisible = available;
+		AutomationProperties.SetItemStatus(ribbonHelpMenu, available ? Resources["Updates"] as string : null);
+	}
 
 	private async Task OpenBrowser(string url)
 	{

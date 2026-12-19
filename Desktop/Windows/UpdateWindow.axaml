@@ -1,0 +1,7 @@
+<Window x:Class="SteelsCAM.Desktop.UpdateWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="720" Height="560" MinWidth="520" MinHeight="420"
+        Classes="fit-work-area" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource ThemeSurface}" Foreground="{DynamicResource ThemeText}"
+        Icon="/Assets/app.ico" />

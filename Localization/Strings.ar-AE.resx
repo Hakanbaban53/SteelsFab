@@ -7628,4 +7628,33 @@ English to Arabic translation
   <data name="DxfImport.UnsupportedLinetype" xml:space="preserve">
     <value>نوع الخط {0} المستخدم قرب السطر {1} في ملف DXF مفقود أو غير صالح أو يحتوي على نمط غير مدعوم. تحقّق منه في الرسم المصدر أو استبدله بنوع خط بسيط.</value>
   </data>
+
+  <data name="Wpf.mainwindow.Updates" xml:space="preserve"><value>التحديثات</value></data>
+  <data name="Wpf.update.UpdateTitle" xml:space="preserve"><value>التحديثات</value></data>
+  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>حافظ على أمان Steel's CAM وتحديثه باستخدام إصدارات موقعة.</value></data>
+  <data name="Wpf.update.CurrentVersion" xml:space="preserve"><value>الإصدار المثبت</value></data>
+  <data name="Wpf.update.UpdateTarget" xml:space="preserve"><value>قناة التحديث</value></data>
+  <data name="Wpf.update.CheckForUpdates" xml:space="preserve"><value>التحقق من وجود تحديثات</value></data>
+  <data name="Wpf.update.Close" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="Wpf.update.CheckForUpdatesHint" xml:space="preserve"><value>جاهز للتحقق من التحديثات</value></data>
+  <data name="Wpf.update.UnsupportedPlatform" xml:space="preserve"><value>التحديثات غير متاحة لهذه المنصة.</value></data>
+  <data name="Wpf.update.CheckingForUpdates" xml:space="preserve"><value>جارٍ التحقق من التحديثات…</value></data>
+  <data name="Wpf.update.UpdateServerHint" xml:space="preserve"><value>جارٍ الاتصال بخادم الإصدارات الموقعة.</value></data>
+  <data name="Wpf.update.NoUpdatesAvailable" xml:space="preserve"><value>لديك أحدث إصدار</value></data>
+  <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>الإصدار {0} من Steel's CAM هو أحدث إصدار متاح.</value></data>
+  <data name="Wpf.update.UpdateCheckCancelled" xml:space="preserve"><value>تم إلغاء التحقق</value></data>
+  <data name="Wpf.update.UpdateCheckFailed" xml:space="preserve"><value>تعذر التحقق من التحديثات</value></data>
+  <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>يتوفر تحديث</value></data>
+  <data name="Wpf.update.AvailableVersion" xml:space="preserve"><value>الإصدار {0} جاهز للتثبيت.</value></data>
+  <data name="Wpf.update.Checksum" xml:space="preserve"><value>SHA-256: {0}</value></data>
+  <data name="Wpf.update.DownloadUpdate" xml:space="preserve"><value>تنزيل التحديث</value></data>
+  <data name="Wpf.update.InstallUpdate" xml:space="preserve"><value>تثبيت وإعادة التشغيل</value></data>
+  <data name="Wpf.update.ViewRelease" xml:space="preserve"><value>عرض ملاحظات الإصدار</value></data>
+  <data name="Wpf.update.UpdateReady" xml:space="preserve"><value>إصدار جديد جاهز</value></data>
+  <data name="Wpf.update.UpdateReadyDetails" xml:space="preserve"><value>الحزمة موقعة وسيتم التحقق منها مرة أخرى بعد التنزيل.</value></data>
+  <data name="Wpf.update.DownloadingUpdate" xml:space="preserve"><value>جارٍ تنزيل التحديث…</value></data>
+  <data name="Wpf.update.UpdateDownloaded" xml:space="preserve"><value>تم تنزيل التحديث والتحقق منه</value></data>
+  <data name="Wpf.update.UpdateDownloadCancelled" xml:space="preserve"><value>تم إلغاء التنزيل</value></data>
+  <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>تعذر تنزيل التحديث</value></data>
+  <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>تعذر تشغيل المثبّت</value></data>
 </root>

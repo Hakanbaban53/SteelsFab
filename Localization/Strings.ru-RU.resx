@@ -7918,4 +7918,33 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="DxfImport.UnsupportedLinetype" xml:space="preserve">
     <value>Тип линии {0}, используемый рядом со строкой {1} файла DXF, отсутствует, недействителен или содержит неподдерживаемый шаблон. Проверьте его в исходном чертеже или замените простым типом линии.</value>
   </data>
+
+  <data name="Wpf.mainwindow.Updates" xml:space="preserve"><value>Обновления</value></data>
+  <data name="Wpf.update.UpdateTitle" xml:space="preserve"><value>Обновления</value></data>
+  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>Поддерживайте Steel's CAM в безопасности с помощью подписанных выпусков.</value></data>
+  <data name="Wpf.update.CurrentVersion" xml:space="preserve"><value>Установленная версия</value></data>
+  <data name="Wpf.update.UpdateTarget" xml:space="preserve"><value>Канал обновлений</value></data>
+  <data name="Wpf.update.CheckForUpdates" xml:space="preserve"><value>Проверить обновления</value></data>
+  <data name="Wpf.update.Close" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="Wpf.update.CheckForUpdatesHint" xml:space="preserve"><value>Готово к проверке обновлений</value></data>
+  <data name="Wpf.update.UnsupportedPlatform" xml:space="preserve"><value>Обновления недоступны для этой платформы.</value></data>
+  <data name="Wpf.update.CheckingForUpdates" xml:space="preserve"><value>Проверка обновлений…</value></data>
+  <data name="Wpf.update.UpdateServerHint" xml:space="preserve"><value>Подключение к подписанному серверу выпусков.</value></data>
+  <data name="Wpf.update.NoUpdatesAvailable" xml:space="preserve"><value>У вас последняя версия</value></data>
+  <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>Steel's CAM {0} — последняя доступная версия.</value></data>
+  <data name="Wpf.update.UpdateCheckCancelled" xml:space="preserve"><value>Проверка отменена</value></data>
+  <data name="Wpf.update.UpdateCheckFailed" xml:space="preserve"><value>Не удалось проверить обновления</value></data>
+  <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>Доступно обновление</value></data>
+  <data name="Wpf.update.AvailableVersion" xml:space="preserve"><value>Версия {0} готова к установке.</value></data>
+  <data name="Wpf.update.Checksum" xml:space="preserve"><value>SHA-256: {0}</value></data>
+  <data name="Wpf.update.DownloadUpdate" xml:space="preserve"><value>Скачать обновление</value></data>
+  <data name="Wpf.update.InstallUpdate" xml:space="preserve"><value>Установить и перезапустить</value></data>
+  <data name="Wpf.update.ViewRelease" xml:space="preserve"><value>Открыть описание выпуска</value></data>
+  <data name="Wpf.update.UpdateReady" xml:space="preserve"><value>Новая версия готова</value></data>
+  <data name="Wpf.update.UpdateReadyDetails" xml:space="preserve"><value>Пакет подписан и будет проверен после загрузки.</value></data>
+  <data name="Wpf.update.DownloadingUpdate" xml:space="preserve"><value>Загрузка обновления…</value></data>
+  <data name="Wpf.update.UpdateDownloaded" xml:space="preserve"><value>Обновление загружено и проверено</value></data>
+  <data name="Wpf.update.UpdateDownloadCancelled" xml:space="preserve"><value>Загрузка отменена</value></data>
+  <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>Не удалось загрузить обновление</value></data>
+  <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>Не удалось запустить установщик</value></data>
 </root>

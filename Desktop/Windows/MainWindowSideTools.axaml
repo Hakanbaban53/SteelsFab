@@ -74,7 +74,6 @@
                         <local:CommandToolButton.Flyout>
                           <Flyout Placement="Top" FlyoutPresenterClasses="command-menu">
                             <StackPanel MinWidth="180">
-                              <local:CommandToolButton Classes="side-command" IsMomentary="True" Header="{DynamicResource NewFeatures}" IconName="newfeatures" Click="BottomNewFeatures_Click" />
                               <local:CommandToolButton Classes="side-command" IsMomentary="True" Header="{DynamicResource ReportError}" IconName="reporterror" Click="BottomReportError_Click" />
                               <local:CommandToolButton Classes="side-command" IsMomentary="True" Header="{DynamicResource About}" IconName="about" Click="BottomAbout_Click" />
                             </StackPanel>

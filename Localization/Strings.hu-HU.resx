@@ -7865,4 +7865,33 @@ Alkalmazza a rajzon látható javítást?</value>
   <data name="DxfImport.UnsupportedLinetype" xml:space="preserve">
     <value>A DXF {1}. sora közelében használt {0} vonaltípus hiányzik, érvénytelen vagy nem támogatott mintát tartalmaz. Ellenőrizze a forrásrajzon, vagy cserélje egyszerű vonaltípusra.</value>
   </data>
+
+  <data name="Wpf.mainwindow.Updates" xml:space="preserve"><value>Frissítések</value></data>
+  <data name="Wpf.update.UpdateTitle" xml:space="preserve"><value>Frissítések</value></data>
+  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>Az aláírt kiadásokkal biztonságosan naprakészen tarthatja a Steel's CAM-et.</value></data>
+  <data name="Wpf.update.CurrentVersion" xml:space="preserve"><value>Telepített verzió</value></data>
+  <data name="Wpf.update.UpdateTarget" xml:space="preserve"><value>Frissítési csatorna</value></data>
+  <data name="Wpf.update.CheckForUpdates" xml:space="preserve"><value>Frissítések keresése</value></data>
+  <data name="Wpf.update.Close" xml:space="preserve"><value>Bezárás</value></data>
+  <data name="Wpf.update.CheckForUpdatesHint" xml:space="preserve"><value>Készen áll a frissítések keresésére</value></data>
+  <data name="Wpf.update.UnsupportedPlatform" xml:space="preserve"><value>Ehhez a platformhoz nem érhető el frissítés.</value></data>
+  <data name="Wpf.update.CheckingForUpdates" xml:space="preserve"><value>Frissítések keresése…</value></data>
+  <data name="Wpf.update.UpdateServerHint" xml:space="preserve"><value>Kapcsolódás az aláírt kiadási szerverhez.</value></data>
+  <data name="Wpf.update.NoUpdatesAvailable" xml:space="preserve"><value>Naprakész</value></data>
+  <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>A Steel's CAM {0} a legújabb elérhető verzió.</value></data>
+  <data name="Wpf.update.UpdateCheckCancelled" xml:space="preserve"><value>A keresés megszakítva</value></data>
+  <data name="Wpf.update.UpdateCheckFailed" xml:space="preserve"><value>Nem sikerült frissítéseket keresni</value></data>
+  <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>Frissítés érhető el</value></data>
+  <data name="Wpf.update.AvailableVersion" xml:space="preserve"><value>A(z) {0} verzió telepíthető.</value></data>
+  <data name="Wpf.update.Checksum" xml:space="preserve"><value>SHA-256: {0}</value></data>
+  <data name="Wpf.update.DownloadUpdate" xml:space="preserve"><value>Frissítés letöltése</value></data>
+  <data name="Wpf.update.InstallUpdate" xml:space="preserve"><value>Telepítés és újraindítás</value></data>
+  <data name="Wpf.update.ViewRelease" xml:space="preserve"><value>Kiadási megjegyzések</value></data>
+  <data name="Wpf.update.UpdateReady" xml:space="preserve"><value>Új verzió érhető el</value></data>
+  <data name="Wpf.update.UpdateReadyDetails" xml:space="preserve"><value>A csomag aláírt, letöltés után újra ellenőrizzük.</value></data>
+  <data name="Wpf.update.DownloadingUpdate" xml:space="preserve"><value>Frissítés letöltése…</value></data>
+  <data name="Wpf.update.UpdateDownloaded" xml:space="preserve"><value>Frissítés letöltve és ellenőrizve</value></data>
+  <data name="Wpf.update.UpdateDownloadCancelled" xml:space="preserve"><value>A letöltés megszakítva</value></data>
+  <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>Nem sikerült letölteni a frissítést</value></data>
+  <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>Nem sikerült elindítani a telepítőt</value></data>
 </root>

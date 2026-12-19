@@ -7867,4 +7867,33 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
   <data name="DxfImport.UnsupportedLinetype" xml:space="preserve">
     <value>Der nahe DXF-Zeile {1} verwendete Linientyp {0} fehlt, ist ungültig oder enthält ein nicht unterstütztes Muster. Prüfen Sie ihn in der Quellzeichnung oder ersetzen Sie ihn durch einen einfachen Linientyp.</value>
   </data>
+
+  <data name="Wpf.mainwindow.Updates" xml:space="preserve"><value>Updates</value></data>
+  <data name="Wpf.update.UpdateTitle" xml:space="preserve"><value>Updates</value></data>
+  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>Halten Sie Steel's CAM mit signierten Versionen sicher und aktuell.</value></data>
+  <data name="Wpf.update.CurrentVersion" xml:space="preserve"><value>Installierte Version</value></data>
+  <data name="Wpf.update.UpdateTarget" xml:space="preserve"><value>Update-Kanal</value></data>
+  <data name="Wpf.update.CheckForUpdates" xml:space="preserve"><value>Nach Updates suchen</value></data>
+  <data name="Wpf.update.Close" xml:space="preserve"><value>Schließen</value></data>
+  <data name="Wpf.update.CheckForUpdatesHint" xml:space="preserve"><value>Bereit für die Update-Prüfung</value></data>
+  <data name="Wpf.update.UnsupportedPlatform" xml:space="preserve"><value>Updates sind für diese Plattform nicht verfügbar.</value></data>
+  <data name="Wpf.update.CheckingForUpdates" xml:space="preserve"><value>Suche nach Updates…</value></data>
+  <data name="Wpf.update.UpdateServerHint" xml:space="preserve"><value>Signierter Release-Server wird kontaktiert.</value></data>
+  <data name="Wpf.update.NoUpdatesAvailable" xml:space="preserve"><value>Sie sind auf dem neuesten Stand</value></data>
+  <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>Steel's CAM {0} ist die neueste verfügbare Version.</value></data>
+  <data name="Wpf.update.UpdateCheckCancelled" xml:space="preserve"><value>Update-Prüfung abgebrochen</value></data>
+  <data name="Wpf.update.UpdateCheckFailed" xml:space="preserve"><value>Updates konnten nicht geprüft werden</value></data>
+  <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>Update verfügbar</value></data>
+  <data name="Wpf.update.AvailableVersion" xml:space="preserve"><value>Version {0} ist bereit zur Installation.</value></data>
+  <data name="Wpf.update.Checksum" xml:space="preserve"><value>SHA-256: {0}</value></data>
+  <data name="Wpf.update.DownloadUpdate" xml:space="preserve"><value>Update herunterladen</value></data>
+  <data name="Wpf.update.InstallUpdate" xml:space="preserve"><value>Installieren und neu starten</value></data>
+  <data name="Wpf.update.ViewRelease" xml:space="preserve"><value>Versionshinweise öffnen</value></data>
+  <data name="Wpf.update.UpdateReady" xml:space="preserve"><value>Eine neue Version ist bereit</value></data>
+  <data name="Wpf.update.UpdateReadyDetails" xml:space="preserve"><value>Das Paket ist signiert und wird nach dem Download erneut geprüft.</value></data>
+  <data name="Wpf.update.DownloadingUpdate" xml:space="preserve"><value>Update wird heruntergeladen…</value></data>
+  <data name="Wpf.update.UpdateDownloaded" xml:space="preserve"><value>Update heruntergeladen und geprüft</value></data>
+  <data name="Wpf.update.UpdateDownloadCancelled" xml:space="preserve"><value>Update-Download abgebrochen</value></data>
+  <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>Update konnte nicht heruntergeladen werden</value></data>
+  <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>Installationsprogramm konnte nicht gestartet werden</value></data>
 </root>

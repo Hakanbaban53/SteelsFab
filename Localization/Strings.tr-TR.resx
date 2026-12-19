@@ -7899,4 +7899,33 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
   <data name="DxfImport.UnsupportedLinetype" xml:space="preserve">
     <value>DXF dosyasının {1}. satırı yakınında kullanılan {0} çizgi tipi eksik, geçersiz veya desteklenmeyen bir desen içeriyor. Kaynak çizimde kontrol edin veya basit bir çizgi tipiyle değiştirin.</value>
   </data>
+
+  <data name="Wpf.mainwindow.Updates" xml:space="preserve"><value>Güncellemeler</value></data>
+  <data name="Wpf.update.UpdateTitle" xml:space="preserve"><value>Güncellemeler</value></data>
+  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>İmzalı sürümlerle Steel's CAM uygulamasını güvenli ve güncel tutun.</value></data>
+  <data name="Wpf.update.CurrentVersion" xml:space="preserve"><value>Yüklü sürüm</value></data>
+  <data name="Wpf.update.UpdateTarget" xml:space="preserve"><value>Güncelleme kanalı</value></data>
+  <data name="Wpf.update.CheckForUpdates" xml:space="preserve"><value>Güncellemeleri denetle</value></data>
+  <data name="Wpf.update.Close" xml:space="preserve"><value>Kapat</value></data>
+  <data name="Wpf.update.CheckForUpdatesHint" xml:space="preserve"><value>Güncellemeleri denetlemeye hazır</value></data>
+  <data name="Wpf.update.UnsupportedPlatform" xml:space="preserve"><value>Bu platform için güncelleme kullanılamıyor.</value></data>
+  <data name="Wpf.update.CheckingForUpdates" xml:space="preserve"><value>Güncellemeler denetleniyor…</value></data>
+  <data name="Wpf.update.UpdateServerHint" xml:space="preserve"><value>İmzalı sürüm sunucusuna bağlanılıyor.</value></data>
+  <data name="Wpf.update.NoUpdatesAvailable" xml:space="preserve"><value>Güncelsiniz</value></data>
+  <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>Steel's CAM {0} kullanılabilir en son sürüm.</value></data>
+  <data name="Wpf.update.UpdateCheckCancelled" xml:space="preserve"><value>Güncelleme denetimi iptal edildi</value></data>
+  <data name="Wpf.update.UpdateCheckFailed" xml:space="preserve"><value>Güncellemeler denetlenemedi</value></data>
+  <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>Güncelleme var</value></data>
+  <data name="Wpf.update.AvailableVersion" xml:space="preserve"><value>{0} sürümü yüklenmeye hazır.</value></data>
+  <data name="Wpf.update.Checksum" xml:space="preserve"><value>SHA-256: {0}</value></data>
+  <data name="Wpf.update.DownloadUpdate" xml:space="preserve"><value>Güncellemeyi indir</value></data>
+  <data name="Wpf.update.InstallUpdate" xml:space="preserve"><value>Yükle ve yeniden başlat</value></data>
+  <data name="Wpf.update.ViewRelease" xml:space="preserve"><value>Sürüm notlarını görüntüle</value></data>
+  <data name="Wpf.update.UpdateReady" xml:space="preserve"><value>Yeni sürüm hazır</value></data>
+  <data name="Wpf.update.UpdateReadyDetails" xml:space="preserve"><value>Paket imzalıdır ve indirme sonrasında yeniden doğrulanır.</value></data>
+  <data name="Wpf.update.DownloadingUpdate" xml:space="preserve"><value>Güncelleme indiriliyor…</value></data>
+  <data name="Wpf.update.UpdateDownloaded" xml:space="preserve"><value>Güncelleme indirildi ve doğrulandı</value></data>
+  <data name="Wpf.update.UpdateDownloadCancelled" xml:space="preserve"><value>Güncelleme indirmesi iptal edildi</value></data>
+  <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>Güncelleme indirilemedi</value></data>
+  <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>Yükleyici başlatılamadı</value></data>
 </root>

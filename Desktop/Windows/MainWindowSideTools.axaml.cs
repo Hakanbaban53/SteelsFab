@@ -56,7 +56,6 @@ public sealed partial class MainWindowSideTools : UserControl
     }
 
     internal event EventHandler MenuOpened;
-    internal event EventHandler NewFeaturesRequested;
     internal event EventHandler ReportErrorRequested;
     internal event EventHandler AboutRequested;
     internal event Action<string> ThemeSelected;
@@ -182,7 +181,6 @@ public sealed partial class MainWindowSideTools : UserControl
         BottomGlobalTools.IsVisible = !desktop;
     }
 
-    private void BottomNewFeatures_Click(object sender, RoutedEventArgs e) => NewFeaturesRequested?.Invoke(this, e);
     private void BottomReportError_Click(object sender, RoutedEventArgs e) => ReportErrorRequested?.Invoke(this, e);
     private void BottomAbout_Click(object sender, RoutedEventArgs e) => AboutRequested?.Invoke(this, e);
     private void BottomTheme_Click(object sender, RoutedEventArgs e) => ThemeSelected?.Invoke((string)((Control)sender).Tag);

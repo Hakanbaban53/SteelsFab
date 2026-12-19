@@ -19,7 +19,7 @@ public sealed class UpdateClient
 	private readonly Uri apiReleasesUri;
 	private readonly string publicKeyPem;
 
-	public UpdateClient(Uri repositoryUri, HttpClient httpClient = null, string publicKeyPem = null)
+	public UpdateClient(Uri repositoryUri, HttpClient httpClient = null, string publicKeyPem = null, Uri releasesUri = null)
 	{
 		if (repositoryUri is null || repositoryUri.Scheme != Uri.UriSchemeHttps)
 			throw new ArgumentException("The update repository must use HTTPS.", nameof(repositoryUri));
@@ -30,8 +30,42 @@ public sealed class UpdateClient
 		this.httpClient = httpClient ?? new HttpClient();
 		if (!this.httpClient.DefaultRequestHeaders.UserAgent.Any())
 			this.httpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("SteelsCAM", ProductIdentity.Version));
-		apiReleasesUri = new Uri($"https://api.github.com/repos/{segments[0]}/{segments[1]}/releases?per_page=30");
+		apiReleasesUri = releasesUri ?? new Uri($"https://api.github.com/repos/{segments[0]}/{segments[1]}/releases?per_page=30");
+		if (apiReleasesUri.Scheme != Uri.UriSchemeHttps
+			&& !(apiReleasesUri.Scheme == Uri.UriSchemeHttp && apiReleasesUri.IsLoopback))
+			throw new ArgumentException("The update release endpoint must use HTTPS, except for localhost test endpoints.", nameof(releasesUri));
 		this.publicKeyPem = publicKeyPem ?? UpdateCatalog.EmbeddedPublicKey;
+	}
+
+	public Uri ReleasesUri => apiReleasesUri;
+
+	public static string GetCurrentTarget()
+	{
+		string overrideTarget = Environment.GetEnvironmentVariable("STEELSCAM_UPDATE_TARGET");
+		if (!string.IsNullOrWhiteSpace(overrideTarget))
+			return overrideTarget;
+
+		string architecture = System.Runtime.InteropServices.RuntimeInformation.OSArchitecture switch
+		{
+			System.Runtime.InteropServices.Architecture.Arm64 => "arm64",
+			_ => "x64"
+		};
+		if (OperatingSystem.IsWindows())
+			return $"windows-{architecture}";
+		if (OperatingSystem.IsLinux())
+			return $"linux-{architecture}-deb";
+		if (OperatingSystem.IsMacOS())
+			return $"macos-{architecture}";
+		return string.Empty;
+	}
+
+	public static UpdateClient CreateDefault(HttpClient httpClient = null)
+	{
+		if (!Uri.TryCreate(ProductIdentity.RepositoryUrl, UriKind.Absolute, out Uri repository))
+			throw new InvalidDataException("The product update repository is invalid.");
+		string endpoint = Environment.GetEnvironmentVariable("STEELSCAM_UPDATE_API_URL");
+		Uri releases = Uri.TryCreate(endpoint, UriKind.Absolute, out Uri configured) ? configured : null;
+		return new UpdateClient(repository, httpClient, releasesUri: releases);
 	}
 
 	public async Task<AvailableUpdate> CheckAsync(string currentVersion, string target, CancellationToken cancellationToken = default)

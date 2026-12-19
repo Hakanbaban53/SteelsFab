@@ -371,6 +371,9 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 	private PipeWorkspaceHeader pipeWorkspaceHeader;
 	private SteelsCAM.Pipe.PipeWorkspace pipeWorkspace;
 	private MainWindowRibbon ribbonMain1;
+	private UpdateClient updateClient;
+	private UpdateClient.AvailableUpdate availableUpdate;
+	private CancellationTokenSource updateCancellation;
 	private readonly MainWindowSideTools sideTools;
 	private readonly MainWindowTopTools topTools;
 	private readonly DrawingWorkspaceSurface drawingSurface;
@@ -477,6 +480,8 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	public void Dispose()
 	{
+		updateCancellation?.Cancel();
+		updateCancellation?.Dispose();
 		if (cadCanvas?.CancellationToken.CanBeCanceled == true)
 			cadCanvasDx.ProgressOverlay.Cancel();
 		AppTheme.Changed -= OnAppThemeChanged;
@@ -1696,15 +1701,75 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 	private void InitializeRibbon()
 	{
 		ribbonMain1 = new MainWindowRibbon(() => btnAbout_Click(this, null));
-		sideTools.NewFeaturesRequested += (_, _) => ribbonMain1.OpenReleaseNotes();
 		sideTools.ReportErrorRequested += (_, _) => ribbonMain1.OpenReportError();
 		sideTools.AboutRequested += (_, _) => btnAbout_Click(this, null);
+		ribbonMain1.UpdateRequested += (_, _) => _ = OpenUpdates();
 		sideTools.ThemeSelected += ThemeMenu_Click;
 		ribbonMain1.SelectedTabChanged += ribbonMain1_SelectedTabChanged;
 		ribbonMain1.VisibilityChanged += (_, _) => UpdateTopCommandBarVisibility();
 		ribbonMain1.ThemeSelected += ThemeMenu_Click;
 		RefreshRibbonResources();
 		workspace.RibbonHost.Child = ribbonMain1;
+		TryInitializeUpdateClient();
+	}
+
+	private void TryInitializeUpdateClient()
+	{
+		try
+		{
+			updateClient = UpdateClient.CreateDefault();
+			Dispatcher.UIThread.Post(() => _ = CheckForUpdatesSilently(), DispatcherPriority.Background);
+		}
+		catch (Exception error)
+		{
+			CommonHelpers.ExceptionHelper.LogError(error);
+		}
+	}
+
+	private async Task CheckForUpdatesSilently()
+	{
+		if (updateClient == null || string.IsNullOrWhiteSpace(UpdateClient.GetCurrentTarget()))
+			return;
+		updateCancellation?.Cancel();
+		updateCancellation = new CancellationTokenSource();
+		try
+		{
+			availableUpdate = await updateClient.CheckAsync(ProductIdentity.Version, UpdateClient.GetCurrentTarget(),
+				cancellationToken: updateCancellation.Token).ConfigureAwait(true);
+			ribbonMain1?.SetUpdateAvailable(availableUpdate != null);
+		}
+		catch (Exception error) when (error is not OperationCanceledException)
+		{
+			CommonHelpers.ExceptionHelper.LogError(error);
+		}
+	}
+
+	private async Task OpenUpdates()
+	{
+		if (updateClient == null)
+			TryInitializeUpdateClient();
+		if (updateClient == null)
+			return;
+		string target = UpdateClient.GetCurrentTarget();
+		if (string.IsNullOrWhiteSpace(target))
+		{
+			DialogHelper.ShowMessage(OwnerWindow, LocalizedText.Get("Wpf.update.UnsupportedPlatform"), ProductIdentity.Name,
+				MessageBoxButtons.Ok, MessageBoxIcon.Information);
+			return;
+		}
+		if (OwnerWindow is { } owner)
+		{
+			var dialog = new UpdateWindow(updateClient, target, availableUpdate);
+			DialogHelper.FitToWorkingArea(owner, dialog);
+			await dialog.ShowDialog(owner);
+		}
+		else
+		{
+			var content = new UpdateContent(updateClient, target, availableUpdate);
+			content.Classes.Add("touch");
+			await ShowWorkspaceDialog(content, content.Title, handler => content.Finished += handler,
+				content.FocusCheckButton, width: 720);
+		}
 	}
 
 	private bool IsPipeWorkspaceSelected => ribbonMain1?.IsPipeSelected == true;

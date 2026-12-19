@@ -9068,4 +9068,33 @@ Excluded items {4} · Items with converted splines {5}</value>
   <data name="DxfImport.UnsupportedLinetype" xml:space="preserve">
     <value>The linetype {0} used near DXF line {1} is missing, invalid, or contains an unsupported pattern. Check it in the source drawing or replace it with a simple linetype.</value>
   </data>
+
+  <data name="Wpf.mainwindow.Updates" xml:space="preserve"><value>Updates</value></data>
+  <data name="Wpf.update.UpdateTitle" xml:space="preserve"><value>Updates</value></data>
+  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>Keep Steel's CAM secure and current with signed releases.</value></data>
+  <data name="Wpf.update.CurrentVersion" xml:space="preserve"><value>Installed version</value></data>
+  <data name="Wpf.update.UpdateTarget" xml:space="preserve"><value>Update channel</value></data>
+  <data name="Wpf.update.CheckForUpdates" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="Wpf.update.Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Wpf.update.CheckForUpdatesHint" xml:space="preserve"><value>Ready to check for updates</value></data>
+  <data name="Wpf.update.UnsupportedPlatform" xml:space="preserve"><value>Updates are not available for this platform.</value></data>
+  <data name="Wpf.update.CheckingForUpdates" xml:space="preserve"><value>Checking for updates…</value></data>
+  <data name="Wpf.update.UpdateServerHint" xml:space="preserve"><value>Contacting the signed release server.</value></data>
+  <data name="Wpf.update.NoUpdatesAvailable" xml:space="preserve"><value>You are up to date</value></data>
+  <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>Steel's CAM {0} is the latest available version.</value></data>
+  <data name="Wpf.update.UpdateCheckCancelled" xml:space="preserve"><value>Update check cancelled</value></data>
+  <data name="Wpf.update.UpdateCheckFailed" xml:space="preserve"><value>Could not check for updates</value></data>
+  <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>Update available</value></data>
+  <data name="Wpf.update.AvailableVersion" xml:space="preserve"><value>Version {0} is ready to install.</value></data>
+  <data name="Wpf.update.Checksum" xml:space="preserve"><value>SHA-256: {0}</value></data>
+  <data name="Wpf.update.DownloadUpdate" xml:space="preserve"><value>Download update</value></data>
+  <data name="Wpf.update.InstallUpdate" xml:space="preserve"><value>Install and restart</value></data>
+  <data name="Wpf.update.ViewRelease" xml:space="preserve"><value>View release notes</value></data>
+  <data name="Wpf.update.UpdateReady" xml:space="preserve"><value>A new version is ready</value></data>
+  <data name="Wpf.update.UpdateReadyDetails" xml:space="preserve"><value>The package is signed and will be verified again after download.</value></data>
+  <data name="Wpf.update.DownloadingUpdate" xml:space="preserve"><value>Downloading update…</value></data>
+  <data name="Wpf.update.UpdateDownloaded" xml:space="preserve"><value>Update downloaded and verified</value></data>
+  <data name="Wpf.update.UpdateDownloadCancelled" xml:space="preserve"><value>Update download cancelled</value></data>
+  <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>Could not download the update</value></data>
+  <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>Could not start the installer</value></data>
 </root>
