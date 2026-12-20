@@ -436,7 +436,7 @@ namespace SteelsCAM.CadCam.Command
                  firstPoints.Zip(secondPoints.Reverse()).All(pair => pair.First.IsConnected(pair.Second, precision)));
         }
 
-        protected List<IDrawObject> GetValidDrawingObjectsToErrorCheck(IEnumerable<IDrawObject> ienumerable0)
+        protected static List<IDrawObject> GetValidDrawingObjectsToErrorCheck(IEnumerable<IDrawObject> ienumerable0)
         {
             List<IDrawObject> list = [];
             foreach (IDrawObject item in ienumerable0)
@@ -1246,7 +1246,7 @@ namespace SteelsCAM.CadCam.Command
             return method_37();
         }
 
-        private IntersectionResultData method_30(double double_2, double double_3, LineTool lineTool_1, LineTool lineTool_2)
+        private static IntersectionResultData method_30(double double_2, double double_3, LineTool lineTool_1, LineTool lineTool_2)
         {
             UnitPoint iP = UnitPoint.Empty;
             if (IntersectionHelper.LineLineIntersection(lineTool_1.LineParam, lineTool_2.LineParam, double_3, ref iP) == 0)

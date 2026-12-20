@@ -232,7 +232,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return base.Mirror(axisForFlip, flipType);
         }
 
-        private bool method_5(MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, List<List<IDrawObject>> list_0, NewLeadPointInput newLeadPointInput_0, CloseShapeTool closeShapeTool_0, bool bool_1)
+        private static bool method_5(MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, List<List<IDrawObject>> list_0, NewLeadPointInput newLeadPointInput_0, CloseShapeTool closeShapeTool_0, bool bool_1)
         {
             foreach (List<IDrawObject> item in list_0)
             {
@@ -258,7 +258,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return true;
         }
 
-        private bool method_6(MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, CloseShapeTool closeShapeTool_0, bool bool_1)
+        private static bool method_6(MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, CloseShapeTool closeShapeTool_0, bool bool_1)
         {
             List<MicroJointLeadPoint> microJointLeadPoints = (updateLeadPointInput_0.OldLeadPoint as MicroJointCloseShapeLeadPoint).MicroJointLeadPoints;
             foreach (MicroJointLeadPoint item in microJointLeadPoints)

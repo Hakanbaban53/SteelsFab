@@ -1704,7 +1704,7 @@ namespace SteelsCAM.Desktop
                 : method_48(Math.Round(Utils.CalculatePerimeter(idrawObject_0), 4));
         }
 
-        private bool method_47(PolyLineTool polyLineTool_0)
+        private static bool method_47(PolyLineTool polyLineTool_0)
         {
             List<LineTool> list = PolylineHelper.DividePolyLineToLines(polyLineTool_0);
             if (list.IsNullOrEmpty())

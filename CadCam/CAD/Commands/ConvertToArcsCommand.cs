@@ -702,7 +702,7 @@ namespace SteelsCAM.CadCam.Command
             });
         }
 
-        private void method_20(string string_4)
+        private static void method_20(string string_4)
         {
             CommonCanvas.Dispatcher.Post(() =>
             {

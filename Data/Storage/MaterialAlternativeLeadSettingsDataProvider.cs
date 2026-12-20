@@ -71,7 +71,7 @@ namespace SteelsCAM.Data.Providers
             return materialAlternativeLeadSettingsRow;
         }
 
-        public void InsertMaterialAlternativeLeadSettingsRow(MaterialDataSet.MaterialAlternativeLeadSettingsRow materialAlternativeLeadSettingsRow0)
+        public static void InsertMaterialAlternativeLeadSettingsRow(MaterialDataSet.MaterialAlternativeLeadSettingsRow materialAlternativeLeadSettingsRow0)
         {
             MaterialDataProvider.MaterialDataSet.MaterialAlternativeLeadSettings.AddMaterialAlternativeLeadSettingsRow(materialAlternativeLeadSettingsRow0);
             Update();

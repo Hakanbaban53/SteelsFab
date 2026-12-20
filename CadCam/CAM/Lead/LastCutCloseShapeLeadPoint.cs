@@ -1504,7 +1504,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return null;
         }
 
-        private List<CloseShapeTool> method_21(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0)
+        private static List<CloseShapeTool> method_21(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0)
         {
             if (closeShapeTool_0 == null)
             {
@@ -1825,7 +1825,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return list_0;
         }
 
-        private bool method_27(LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_0, NewLeadPointInput newLeadPointInput_0, bool bool_0)
+        private static bool method_27(LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_0, NewLeadPointInput newLeadPointInput_0, bool bool_0)
         {
             if (lastCutCloseShapeLeadPoint_0 == null)
             {

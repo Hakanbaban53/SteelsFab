@@ -505,7 +505,7 @@ namespace SteelsCAM.CadCam
             return result;
         }
 
-        private Class1239 method_8(Enum12 enum12_0, QuadrantDrawingObject quadrantDrawingObject_0, List<QuadrantDrawingObject> list_1)
+        private static Class1239 method_8(Enum12 enum12_0, QuadrantDrawingObject quadrantDrawingObject_0, List<QuadrantDrawingObject> list_1)
         {
             Class1239 class1239_0 = new();
             _ = Parallel.For(0, list_1.Count, (int_0, parallelLoopState_0) =>
@@ -523,7 +523,7 @@ namespace SteelsCAM.CadCam
             return class1239_0;
         }
 
-        private void method_9(double double_1, QuadrantDrawingObject quadrantDrawingObject_0, List<QuadrantDrawingObject> list_1, Class1239[] class1239_0)
+        private static void method_9(double double_1, QuadrantDrawingObject quadrantDrawingObject_0, List<QuadrantDrawingObject> list_1, Class1239[] class1239_0)
         {
             _ = Parallel.For(0, list_1.Count, (int_0, parallelLoopState_0) =>
             {
@@ -584,7 +584,7 @@ namespace SteelsCAM.CadCam
             return !quadrantDrawingObject_0.CloseShapeData.IsLeftOverObject && !quadrantDrawingObject_0.CloseShapeData.IsAlreadyCloseShape;
         }
 
-        private bool method_13(double double_1, List<QuadrantDrawingObject> list_1)
+        private static bool method_13(double double_1, List<QuadrantDrawingObject> list_1)
         {
             if (list_1.IsNullOrEmpty())
             {
@@ -723,7 +723,7 @@ namespace SteelsCAM.CadCam
             return @class;
         }
 
-        private Enum11 method_17(QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1, QuadrantDrawingObject quadrantDrawingObject_2)
+        private static Enum11 method_17(QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1, QuadrantDrawingObject quadrantDrawingObject_2)
         {
             return method_15(quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_2.CloseShapeData.StartPointEndPointPair)
                 ? (Enum11)1
@@ -732,7 +732,7 @@ namespace SteelsCAM.CadCam
                 : 0;
         }
 
-        private Enum11 method_18(QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1, QuadrantDrawingObject quadrantDrawingObject_2, QuadrantDrawingObject quadrantDrawingObject_3)
+        private static Enum11 method_18(QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1, QuadrantDrawingObject quadrantDrawingObject_2, QuadrantDrawingObject quadrantDrawingObject_3)
         {
             if (method_15(quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_2.CloseShapeData.StartPointEndPointPair))
             {
@@ -749,7 +749,7 @@ namespace SteelsCAM.CadCam
                 : 0;
         }
 
-        private Class1240 method_19(int int_0, double double_1, QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1, QuadrantDrawingObject quadrantDrawingObject_2, List<QuadrantDrawingObject> list_1)
+        private static Class1240 method_19(int int_0, double double_1, QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1, QuadrantDrawingObject quadrantDrawingObject_2, List<QuadrantDrawingObject> list_1)
         {
             Class1240 @class = new()
             {
@@ -788,7 +788,7 @@ namespace SteelsCAM.CadCam
             return class2;
         }
 
-        private Class1240 method_20(int int_0, double double_1, QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1, QuadrantDrawingObject quadrantDrawingObject_2, QuadrantDrawingObject quadrantDrawingObject_3, List<QuadrantDrawingObject> list_1)
+        private static Class1240 method_20(int int_0, double double_1, QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1, QuadrantDrawingObject quadrantDrawingObject_2, QuadrantDrawingObject quadrantDrawingObject_3, List<QuadrantDrawingObject> list_1)
         {
             Class1240 @class = new()
             {
@@ -914,7 +914,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private List<IShapeParameter> method_26(double double_1, List<QuadrantDrawingObject> list_1)
+        private static List<IShapeParameter> method_26(double double_1, List<QuadrantDrawingObject> list_1)
         {
             Dictionary<IShapeParameter, object> dictionary = [];
             List<IShapeParameter> lightWeightDrawingObjectParameters = [];
@@ -985,7 +985,7 @@ namespace SteelsCAM.CadCam
             return [.. selfIntersectionDrawingObjects];
         }
 
-        private List<List<IDrawObject>> method_27(List<List<QuadrantDrawingObject>> list_1)
+        private static List<List<IDrawObject>> method_27(List<List<QuadrantDrawingObject>> list_1)
         {
             if (list_1.IsNullOrEmpty())
             {
@@ -1004,7 +1004,7 @@ namespace SteelsCAM.CadCam
             return [.. list_1.Select(quadrantDrawingObject_0 => quadrantDrawingObject_0.DrawingObject)];
         }
 
-        private List<CloseShapeTool> method_29(List<List<QuadrantDrawingObject>> list_1)
+        private static List<CloseShapeTool> method_29(List<List<QuadrantDrawingObject>> list_1)
         {
             if (list_1.IsNullOrEmpty())
             {

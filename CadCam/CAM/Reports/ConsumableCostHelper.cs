@@ -59,16 +59,16 @@ namespace SteelsCAM.CadCam
             double totalHours2 = timeSpan2.TotalHours;
             if (materialTypeRow.CuttingType.ToLowerInvariant().Equals(MaterialTypeDataProvider.MaterialTypeCuttingType.Oxy.ToString().ToLowerInvariant(), StringComparison.Ordinal))
             {
-                double oxygen = materialThicknessDataProvider.GetOxygen(configuration.MaterialThicknessId);
-                double propane = materialThicknessDataProvider.GetPropane(configuration.MaterialThicknessId);
-                _ = materialThicknessDataProvider.GetCuttingSpeed(configuration.MaterialThicknessId);
+                double oxygen = MaterialThicknessDataProvider.GetOxygen(configuration.MaterialThicknessId);
+                double propane = MaterialThicknessDataProvider.GetPropane(configuration.MaterialThicknessId);
+                _ = MaterialThicknessDataProvider.GetCuttingSpeed(configuration.MaterialThicknessId);
                 double num2 = oxygen * totalHours2;
                 double num3 = propane * totalHours2;
                 return (num2 + num3) / 2000.0;
             }
             int num4 = smethod_0(MaterialTypeDataProvider.GetMaterialTypeDataProvider().GetMaterialTypeName(configuration.MaterialTypeId));
-            int materialArcVoltage = materialThicknessDataProvider.GetMaterialArcVoltage(configuration.MaterialThicknessId);
-            double materialGasFlow = materialThicknessDataProvider.GetMaterialGasFlow(configuration.MaterialThicknessId);
+            int materialArcVoltage = MaterialThicknessDataProvider.GetMaterialArcVoltage(configuration.MaterialThicknessId);
+            double materialGasFlow = MaterialThicknessDataProvider.GetMaterialGasFlow(configuration.MaterialThicknessId);
             double num5 = totalHours * (num4 * materialArcVoltage) / 1000.0;
             double num6 = (num / 1000.0) + (totalHours / 5.0);
             double num7 = (num / 1000.0) + (totalHours / 5.0);

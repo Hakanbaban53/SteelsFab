@@ -16,6 +16,6 @@ namespace SteelsCAM.Data
             return CatalogRows.Select(Table, $"MachineId = {id}");
         }
 
-        private DataTable Table => CatalogRows.Table(TableName);
+        private static DataTable Table => CatalogRows.Table(TableName);
     }
 }

@@ -218,7 +218,7 @@ namespace SteelsCAM.CadCam.Command
             return drawObject ?? null;
         }
 
-        private IDrawObject method_2(UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_0, CommonCanvas wpfcommonCanvas_1)
+        private static IDrawObject method_2(UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_0, CommonCanvas wpfcommonCanvas_1)
         {
             return closeShapeTool_0 == null ? null : method_0(unitPoint_1, wpfcommonCanvas_1, closeShapeTool_0.CloseShapeParam.DrawingObjects);
         }

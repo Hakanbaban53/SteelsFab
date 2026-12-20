@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public event EventHandler WorkspaceLanguageChanged;
 
         private static bool SettingsInTurkish => Configuration.GetConfiguration().CurrentLanguage == CommonEnums.eLanguare.Turkey;
-        private string SettingsText(string key)
+        private static string SettingsText(string key)
         {
             return Localization.LocalizedText.Get(key,
             SettingsInTurkish ? CultureInfo.GetCultureInfo("tr-TR") : null);

@@ -584,7 +584,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public void CreateAndAddRemnantTextsToCanvas(CamCanvas wpfcamCanvas0, List<RemnantTextMarkInfo> list0)
+        public static void CreateAndAddRemnantTextsToCanvas(CamCanvas wpfcamCanvas0, List<RemnantTextMarkInfo> list0)
         {
             if (list0.IsNullOrEmpty())
             {

@@ -550,7 +550,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return;
             }
-            List<TextMarkTool> list = preview.RemnantTextTools ?? preview.GetRemnantTextTools(list_0);
+            List<TextMarkTool> list = preview.RemnantTextTools ?? StockSheetPreview.GetRemnantTextTools(list_0);
             if (list.IsNullOrEmpty())
             {
                 return;
@@ -573,7 +573,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return;
             }
             double axisForFlip = MirrorHelper.GetAxisForFlip(eFlipType_0, rectangleF_0);
-            List<TextMarkTool> list = preview.RemnantTextTools ?? preview.GetRemnantTextTools(list_0);
+            List<TextMarkTool> list = preview.RemnantTextTools ?? StockSheetPreview.GetRemnantTextTools(list_0);
             if (list.IsNullOrEmpty())
             {
                 return;

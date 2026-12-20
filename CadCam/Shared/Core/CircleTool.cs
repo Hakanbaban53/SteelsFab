@@ -46,7 +46,7 @@ namespace SteelsCAM.CadCam
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
         {
-            Display.Instance.DrawCircle(target, lineBrush, strokeStyle, strokeWidth, CircleParam.CenterPoint, (float)CircleParam.Radius);
+            Display.DrawCircle(target, lineBrush, strokeStyle, strokeWidth, CircleParam.CenterPoint, (float)CircleParam.Radius);
         }
 
         public override string GetInfoAsString()

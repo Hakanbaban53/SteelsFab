@@ -118,7 +118,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
         }
 
-        private void method_2(SelectedLeadPoint selectedLeadPoint_0, IDrawObject idrawObject_0, CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_1)
+        private static void method_2(SelectedLeadPoint selectedLeadPoint_0, IDrawObject idrawObject_0, CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_1)
         {
             if (idrawObject_0 == null)
             {

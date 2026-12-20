@@ -488,7 +488,7 @@ namespace SteelsCAM.Simulator
             }
         }
 
-        private void method_76(Configuration configuration_1)
+        private static void method_76(Configuration configuration_1)
         {
             if (configuration_1.IsLaserMachine && configuration_1.SimulationKerf < 0.0)
             {

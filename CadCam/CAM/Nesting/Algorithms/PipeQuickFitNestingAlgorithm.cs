@@ -1701,7 +1701,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             return text;
         }
 
-        private List<CAMShapeTool> method_23(IEnumerable<CAMShapeTool> ienumerable_0)
+        private static List<CAMShapeTool> method_23(IEnumerable<CAMShapeTool> ienumerable_0)
         {
             List<CAMShapeTool> list = method_24(ienumerable_0);
             list.ForEach(camshapeTool_0 =>

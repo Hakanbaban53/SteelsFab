@@ -174,7 +174,7 @@ namespace SteelsCAM.CadCam.Command
             wPFCamCanvas.DoInvalidate();
         }
 
-        private bool method_3(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, CloseShapeTool closeShapeTool_0, LoopSetting loopSetting_0)
+        private static bool method_3(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, CloseShapeTool closeShapeTool_0, LoopSetting loopSetting_0)
         {
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;
             LeadPoint leadPoint = toolPath.FindLeadPoint(closeShapeTool_0);

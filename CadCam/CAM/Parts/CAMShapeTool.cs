@@ -437,7 +437,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private void method_2(IEnumerable<CloseShapeTool> ienumerable_0)
+        private static void method_2(IEnumerable<CloseShapeTool> ienumerable_0)
         {
             foreach (CloseShapeTool item in ienumerable_0)
             {

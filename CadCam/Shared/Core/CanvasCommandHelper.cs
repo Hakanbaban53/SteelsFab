@@ -1817,7 +1817,7 @@ namespace SteelsCAM.CadCam
             return result;
         }
 
-        private void method_28(ref List<CAMShapeTool> list_9, UnitPoint unitPoint_3)
+        private static void method_28(ref List<CAMShapeTool> list_9, UnitPoint unitPoint_3)
         {
             foreach (CAMShapeTool item in list_9)
             {

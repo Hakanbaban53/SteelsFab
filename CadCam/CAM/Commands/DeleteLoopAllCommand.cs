@@ -87,7 +87,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_2(bool bool_4, bool bool_5, bool bool_6, CloseShapeTool closeShapeTool_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0)
+        private static void method_2(bool bool_4, bool bool_5, bool bool_6, CloseShapeTool closeShapeTool_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0)
         {
             CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0, bool0: true);
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;

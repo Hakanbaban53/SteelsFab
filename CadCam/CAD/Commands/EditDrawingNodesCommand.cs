@@ -670,7 +670,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_21(Class997 class997_1)
+        private static void method_21(Class997 class997_1)
         {
             method_22(class997_1);
         }
@@ -820,7 +820,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private UnitPoint method_30(CommonEnums.DrawingObjectPointType drawingObjectPointType_0, UnitPoint unitPoint_1, Class997 class997_1)
+        private static UnitPoint method_30(CommonEnums.DrawingObjectPointType drawingObjectPointType_0, UnitPoint unitPoint_1, Class997 class997_1)
         {
             if (class997_1.DrawingObjectPointType_0 == CommonEnums.DrawingObjectPointType.MidPoint && method_32(class997_1.EShape_0))
             {
@@ -930,7 +930,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private Class997 method_35(IDrawObject idrawObject_0)
+        private static Class997 method_35(IDrawObject idrawObject_0)
         {
             Class997 @class = new()
             {

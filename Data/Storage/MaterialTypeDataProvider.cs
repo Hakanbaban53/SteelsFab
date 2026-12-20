@@ -113,7 +113,7 @@ namespace SteelsCAM.Data.Providers
             return dictionary;
         }
 
-        public string GetMaterialTypeName(int int1)
+        public static string GetMaterialTypeName(int int1)
         {
             MaterialDataSet.MaterialTypeRow materialTypeRow = GetMaterialTypeRow(int1);
             return materialTypeRow == null ? string.Empty : materialTypeRow.MaterialTypeName;

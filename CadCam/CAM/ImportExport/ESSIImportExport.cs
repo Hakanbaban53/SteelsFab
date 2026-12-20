@@ -974,7 +974,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private List<EssiCloseShape> method_3(string string_3, ref List<LeadPoint> list_0, out EssiHeaderDetail essiHeaderDetail_0)
+        private static List<EssiCloseShape> method_3(string string_3, ref List<LeadPoint> list_0, out EssiHeaderDetail essiHeaderDetail_0)
         {
             essiHeaderDetail_0 = null;
             List<EssiCloseShape> list = [];

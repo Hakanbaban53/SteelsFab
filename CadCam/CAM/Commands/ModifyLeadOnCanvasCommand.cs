@@ -88,7 +88,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetStatusBarMessage(empty, string_);
         }
 
-        private bool method_1(ref LeadPoint leadPoint_4, bool bool_4, bool bool_5)
+        private static bool method_1(ref LeadPoint leadPoint_4, bool bool_4, bool bool_5)
         {
             if (leadPoint_4 is not LastCutCloseShapeLeadPoint and not LastCutEdgeLeadPoint)
             {

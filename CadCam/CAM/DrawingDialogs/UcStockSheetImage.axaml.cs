@@ -112,7 +112,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public List<TextMarkTool> GetRemnantTextTools(List<RemnantTextMarkInfo> markings)
         {
-            return preview.GetRemnantTextTools(markings);
+            return StockSheetPreview.GetRemnantTextTools(markings);
         }
     }
 }

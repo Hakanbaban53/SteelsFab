@@ -121,7 +121,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             context.DrawGeometry(brush, null, geometry);
         }
 
-        internal List<TextMarkTool> GetRemnantTextTools(List<RemnantTextMarkInfo> list_2)
+        internal static List<TextMarkTool> GetRemnantTextTools(List<RemnantTextMarkInfo> list_2)
         {
             if (list_2.IsNullOrEmpty())
             {

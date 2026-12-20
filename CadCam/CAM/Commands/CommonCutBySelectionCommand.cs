@@ -999,7 +999,7 @@ namespace SteelsCAM.CadCam.Command
             return result;
         }
 
-        private CollisionStatus method_17(List<CAMShapeTool> list_2, List<CAMShapeTool> list_3)
+        private static CollisionStatus method_17(List<CAMShapeTool> list_2, List<CAMShapeTool> list_3)
         {
             List<IDrawObject> list_4 = [];
             List<IDrawObject> list_5 = [];
@@ -1101,7 +1101,7 @@ namespace SteelsCAM.CadCam.Command
             };
         }
 
-        private void method_19(List<CAMShapeTool> list_2)
+        private static void method_19(List<CAMShapeTool> list_2)
         {
             List<LineTool> list_3 = [];
             list_2.ForEach(camshapeTool_0 =>

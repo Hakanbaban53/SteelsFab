@@ -233,7 +233,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return null;
         }
 
-        public bool IsValidLeadPoint(CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint0, NewLeadPointInput newLeadPointInput0)
+        public static bool IsValidLeadPoint(CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint0, NewLeadPointInput newLeadPointInput0)
         {
             if (cutEdgeNotCutEdgeCloseShapeLeadPoint0 == null)
             {

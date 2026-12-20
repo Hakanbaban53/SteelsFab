@@ -514,7 +514,7 @@ namespace SteelsCAM.CadCam.Command
             return LineTool.GetLine(new LineParameter(p, p2));
         }
 
-        private UnitPoint method_13(ArcTool arcTool_0, UnitPoint unitPoint_1)
+        private static UnitPoint method_13(ArcTool arcTool_0, UnitPoint unitPoint_1)
         {
             CurveTool curveTool_ = ArcHelper.ConvertArcToCurve(arcTool_0);
             return method_14(curveTool_, unitPoint_1);

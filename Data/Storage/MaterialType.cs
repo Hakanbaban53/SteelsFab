@@ -24,6 +24,6 @@ namespace SteelsCAM.Data
             return Convert.ToString(CatalogRows.Find(Table, id)?["MaterialTypeName"]);
         }
 
-        private DataTable Table => CatalogRows.Table(TableName);
+        private static DataTable Table => CatalogRows.Table(TableName);
     }
 }

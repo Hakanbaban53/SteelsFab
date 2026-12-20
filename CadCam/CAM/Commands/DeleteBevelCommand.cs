@@ -361,7 +361,7 @@ namespace SteelsCAM.CadCam.Command
             method_5(idrawObject_0, closeShapeTool_0, int_2);
         }
 
-        private void method_5(IDrawObject idrawObject_0, CloseShapeTool closeShapeTool_0, int int_2)
+        private static void method_5(IDrawObject idrawObject_0, CloseShapeTool closeShapeTool_0, int int_2)
         {
             if (idrawObject_0.ShapeParam.IsGenerated)
             {
@@ -555,7 +555,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_7(CamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_0, int int_2)
+        private static void method_7(CamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_0, int int_2)
         {
             if (wpfcamCanvas_0.ToolPath.Count == 0)
             {
@@ -1183,7 +1183,7 @@ namespace SteelsCAM.CadCam.Command
             return dictionary;
         }
 
-        private Dictionary<CloseShapeTool, List<string>> method_23(List<CloseShapeTool> list_0, Dictionary<int, IDrawObject> dictionary_2)
+        private static Dictionary<CloseShapeTool, List<string>> method_23(List<CloseShapeTool> list_0, Dictionary<int, IDrawObject> dictionary_2)
         {
             if (list_0.IsNullOrEmpty())
             {

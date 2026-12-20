@@ -163,7 +163,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private List<IDrawObject> method_0(List<CircleTool> list_0)
+        private static List<IDrawObject> method_0(List<CircleTool> list_0)
         {
             return list_0.IsNullOrEmpty()
                 ? null

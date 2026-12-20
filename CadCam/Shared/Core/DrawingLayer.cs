@@ -159,7 +159,7 @@ namespace SteelsCAM.CadCam
             _IsDirty = true;
         }
 
-        public void ClearDrawingObjectsLayerReference(IEnumerable<IDrawObject> ienumerable0)
+        public static void ClearDrawingObjectsLayerReference(IEnumerable<IDrawObject> ienumerable0)
         {
             foreach (IDrawObject item in ienumerable0)
             {

@@ -55,11 +55,11 @@ namespace SteelsCAM.CadCam
         {
             if (CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
             {
-                Display.Instance.DrawArc(target, lineBrush, strokeStyle, strokeWidth, CurveParam.EndPoint, CurveParam.StartPoint, (float)CurveParam.Radius, (float)CurveParam.SweepAngle);
+                Display.DrawArc(target, lineBrush, strokeStyle, strokeWidth, CurveParam.EndPoint, CurveParam.StartPoint, (float)CurveParam.Radius, (float)CurveParam.SweepAngle);
             }
             else
             {
-                Display.Instance.DrawArc(target, lineBrush, strokeStyle, strokeWidth, CurveParam.StartPoint, CurveParam.EndPoint, (float)CurveParam.Radius, (float)CurveParam.SweepAngle);
+                Display.DrawArc(target, lineBrush, strokeStyle, strokeWidth, CurveParam.StartPoint, CurveParam.EndPoint, (float)CurveParam.Radius, (float)CurveParam.SweepAngle);
             }
         }
 

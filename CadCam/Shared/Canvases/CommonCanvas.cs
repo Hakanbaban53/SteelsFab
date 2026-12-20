@@ -548,7 +548,7 @@ namespace SteelsCAM.CadCam.Canvases
             MCurrentShape = CommonEnums.eShape.Line;
         }
 
-        private void method_3()
+        private static void method_3()
         {
             method_4();
         }

@@ -2790,7 +2790,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private List<string> method_14(List<string> list_0)
+        private static List<string> method_14(List<string> list_0)
         {
             if (list_0.IsNullOrEmpty())
             {

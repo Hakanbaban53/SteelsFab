@@ -164,7 +164,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private void method_1(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, BevelCuttingType bevelCuttingType_0)
+        private static void method_1(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, BevelCuttingType bevelCuttingType_0)
         {
             if (closeShapeTool_0 != null && closeShapeTool_1 != null)
             {

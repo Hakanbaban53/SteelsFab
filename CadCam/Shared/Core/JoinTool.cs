@@ -629,7 +629,7 @@ namespace SteelsCAM.CadCam
             return ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list_0);
         }
 
-        private Polyline2DVertex method_8(IDrawObject idrawObject_0, bool bool_0)
+        private static Polyline2DVertex method_8(IDrawObject idrawObject_0, bool bool_0)
         {
             if (!bool_0)
             {
@@ -693,7 +693,7 @@ namespace SteelsCAM.CadCam
             return lWPolyLine;
         }
 
-        private Vertex method_12(string string_0, IDrawObject idrawObject_0, bool bool_0)
+        private static Vertex method_12(string string_0, IDrawObject idrawObject_0, bool bool_0)
         {
             if (bool_0)
             {

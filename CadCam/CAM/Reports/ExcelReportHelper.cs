@@ -2617,7 +2617,7 @@ namespace SteelsCAM.CadCam
             return cell;
         }
 
-        private Cell method_27(string string_4, int int_2, string string_5)
+        private static Cell method_27(string string_4, int int_2, string string_5)
         {
             return method_28(string_4, int_2, CellValues.String, string_5);
         }
@@ -2634,7 +2634,7 @@ namespace SteelsCAM.CadCam
             return cell;
         }
 
-        private void method_29(WorksheetPart worksheetPart_0, string string_4, int int_2, int int_3, int int_4, int int_5, int int_6, int int_7)
+        private static void method_29(WorksheetPart worksheetPart_0, string string_4, int int_2, int int_3, int int_4, int int_5, int int_6, int int_7)
         {
             DrawingsPart drawingsPart = worksheetPart_0.DrawingsPart ?? worksheetPart_0.AddNewPart<DrawingsPart>();
             if (!worksheetPart_0.Worksheet.ChildElements.OfType<Drawing>().Any())

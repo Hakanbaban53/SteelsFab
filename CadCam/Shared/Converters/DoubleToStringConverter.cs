@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.Converters
             return method_0(value);
         }
 
-        private object method_0(object object_0)
+        private static object method_0(object object_0)
         {
             if (object_0 is string)
             {
@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam.Converters
             return !double.IsInfinity(num) && !double.IsNaN(num) ? num : double.NaN;
         }
 
-        private object method_1(object object_0)
+        private static object method_1(object object_0)
         {
             if (object_0 is string)
             {

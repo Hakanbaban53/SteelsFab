@@ -103,7 +103,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private bool method_7(UnitPoint unitPoint_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private static bool method_7(UnitPoint unitPoint_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             List<IDrawObject> drawObjects = leadPoint_0.DrawObjects;
             List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects);
@@ -161,7 +161,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private bool method_8(UnitPoint unitPoint_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private static bool method_8(UnitPoint unitPoint_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             List<IDrawObject> list_ = leadPoint_0.DrawObjects.CloneWithSameId();
             List<IDrawObject> list_2 = ShapeHelper.ConvertShapesToLinesAndCurves(list_);

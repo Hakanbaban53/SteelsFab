@@ -30,10 +30,10 @@ namespace SteelsCAM.CadCam.Command
 
         protected List<LineTool> GetCrossLinesOnCircle(CircleTool circleTool0, List<LineTool> list0)
         {
-            return list0.IsNullOrEmpty() ? null : [.. list0.Where((LineTool lineTool_0) => IsLineBelongToCircle(lineTool_0, circleTool0))];
+            return list0.IsNullOrEmpty() ? null : [.. list0.Where((LineTool lineTool_0) => global::SteelsCAM.CadCam.Command.CadMarkingCommand.IsLineBelongToCircle(lineTool_0, circleTool0))];
         }
 
-        protected bool IsLineBelongToCircle(LineTool lineTool1, CircleTool circleTool0)
+        protected static bool IsLineBelongToCircle(LineTool lineTool1, CircleTool circleTool0)
         {
             double double_ = circleTool0.CircleParam.Radius * 2.0;
             if (!IsMatching(lineTool1.LineParam.Length, double_))

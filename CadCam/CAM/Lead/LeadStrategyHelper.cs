@@ -7503,7 +7503,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static bool IsValidConfigurationForInnnerLeadOutZero(int int0, int int1, int int2, int int3)
         {
             MachineMasterDataProvider machineMasterDataProvider = MachineMasterDataProvider.GetMachineMasterDataProvider();
-            Dictionary<int, string> machineMastersMachineNames = machineMasterDataProvider.GetMachineMastersMachineNames();
+            Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMastersMachineNames();
             string text = machineMastersMachineNames[int0];
             string text2;
             if ((text2 = text.ToUpper(System.Globalization.CultureInfo.CurrentCulture)) != null && text2 == "PLASMA")

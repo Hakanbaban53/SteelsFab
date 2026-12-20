@@ -2040,7 +2040,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return method_56(grid_1) && grid_0.Name != grid_1.Name;
         }
 
-        private Tuple<Grid, Border, UcPartPreview> method_63(Grid grid_0)
+        private static Tuple<Grid, Border, UcPartPreview> method_63(Grid grid_0)
         {
             if (grid_0 != null && !method_59(grid_0))
             {

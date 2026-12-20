@@ -1288,7 +1288,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private void method_25(CurveTool curveTool_0, LeadPoint leadPoint_0, Configuration configuration_0, double double_0, bool bool_0)
+        private static void method_25(CurveTool curveTool_0, LeadPoint leadPoint_0, Configuration configuration_0, double double_0, bool bool_0)
         {
             double double_1 = leadPoint_0.LeadInLength;
             double double_2 = leadPoint_0.LeadInRadius;
@@ -1400,7 +1400,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private void method_26(CurveTool curveTool_0, LeadPoint leadPoint_0, Configuration configuration_0, double double_0, bool bool_0)
+        private static void method_26(CurveTool curveTool_0, LeadPoint leadPoint_0, Configuration configuration_0, double double_0, bool bool_0)
         {
             double double_1 = leadPoint_0.LeadOutLength;
             double double_2 = leadPoint_0.LeadOutRadius;

@@ -111,7 +111,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             return null;
         }
 
-        private List<IDrawObject> method_0(List<IDrawObject> list_0, LineTool lineTool_0, LineTool lineTool_1)
+        private static List<IDrawObject> method_0(List<IDrawObject> list_0, LineTool lineTool_0, LineTool lineTool_1)
         {
             IDrawObject drawObject = list_0.First();
             IDrawObject drawObject2 = (list_0.Count == 1) ? drawObject : list_0.Last();

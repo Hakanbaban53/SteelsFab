@@ -818,7 +818,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_12(IDrawObject idrawObject_0, ref List<IDrawObject> list_0)
+        private static void method_12(IDrawObject idrawObject_0, ref List<IDrawObject> list_0)
         {
             if (!idrawObject_0.IsCloseShape && list_0.Count >= 2)
             {

@@ -409,7 +409,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     return;
                 }
-                materialLeadSettingsDataProvider_0.InsertMaterialLeadSettingsRow(materialLeadSettingsRow_0);
+                MaterialLeadSettingsDataProvider.InsertMaterialLeadSettingsRow(materialLeadSettingsRow_0);
             }
             else
             {
@@ -434,7 +434,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (materialAlternativeLeadSettingsRow_0.MaterialThicknessId == -1L)
             {
                 materialAlternativeLeadSettingsRow_0.MaterialThicknessId = MaterialThicknessId;
-                materialAlternativeLeadSettingsDataProvider_0.InsertMaterialAlternativeLeadSettingsRow(materialAlternativeLeadSettingsRow_0);
+                MaterialAlternativeLeadSettingsDataProvider.InsertMaterialAlternativeLeadSettingsRow(materialAlternativeLeadSettingsRow_0);
             }
             else
             {

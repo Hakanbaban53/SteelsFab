@@ -66,6 +66,6 @@ namespace SteelsCAM.Data
             return row?.Field<long?>("MaterialTypeId") == typeId ? (float)(row.Field<double?>(column) ?? 0) : 0;
         }
 
-        private DataTable Table => CatalogRows.Table(TableName);
+        private static DataTable Table => CatalogRows.Table(TableName);
     }
 }

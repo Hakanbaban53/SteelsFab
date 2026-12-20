@@ -304,7 +304,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_5(CamCanvas wpfcamCanvas_0, List<AutoOrderedCommonCutCloseShapeLeadPoint> list_0, CAMShapeTool camshapeTool_0, IDrawObject idrawObject_0, UnitPoint unitPoint_1, LeadPointValidityInput leadPointValidityInput_0, bool bool_3)
+        private static void method_5(CamCanvas wpfcamCanvas_0, List<AutoOrderedCommonCutCloseShapeLeadPoint> list_0, CAMShapeTool camshapeTool_0, IDrawObject idrawObject_0, UnitPoint unitPoint_1, LeadPointValidityInput leadPointValidityInput_0, bool bool_3)
         {
             Configuration configurationSettings = wpfcamCanvas_0.ConfigurationSettings;
             camshapeTool_0.UpdateMeasurementsAndLocation();
@@ -506,7 +506,7 @@ namespace SteelsCAM.CadCam.Command
             ShapeHelper.smethod_79(list);
         }
 
-        private void method_7(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, List<CloseShapeTool> list_0, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_1, bool bool_3, bool bool_4 = true)
+        private static void method_7(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, List<CloseShapeTool> list_0, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_1, bool bool_3, bool bool_4 = true)
         {
             CloseShapeTool closeShapeTool = closeShapeTool_0;
             if (closeShapeTool == null)
@@ -546,7 +546,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private bool method_8(LeadPoint leadPoint_0)
+        private static bool method_8(LeadPoint leadPoint_0)
         {
             if (leadPoint_0 == null)
             {

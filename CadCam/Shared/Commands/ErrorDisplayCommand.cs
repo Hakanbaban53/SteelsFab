@@ -318,7 +318,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private List<ErrorTool> method_3(IEnumerable<IDrawObject> ienumerable_0, double double_4)
+        private static List<ErrorTool> method_3(IEnumerable<IDrawObject> ienumerable_0, double double_4)
         {
             List<IDrawObject> list = [.. ienumerable_0];
             _ = list.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension or CommonEnums.eShape.ErrorTool);

@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam.Rendering
             DrawStroke(target, brush, style, width, new LineGeometry(ToContourPoint(start), ToContourPoint(end)));
         }
 
-        public void DrawArc(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint start, UnitPoint end,
+        public static void DrawArc(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint start, UnitPoint end,
             float radius, float sweep)
         {
             DrawArcByDirection(target, brush, style, width, start, end, radius, sweep, CommonEnums.eArc3PDirection.kCCW);
@@ -55,7 +55,7 @@ namespace SteelsCAM.CadCam.Rendering
             DrawStroke(target, brush, style, width, contour.CreateGeometry());
         }
 
-        public void DrawCircle(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint center, float radius)
+        public static void DrawCircle(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint center, float radius)
         {
             DrawEllipse(target, brush, style, width, center, radius, radius, 0);
         }

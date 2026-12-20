@@ -1230,7 +1230,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private bool method_18(LineTool lineTool_1, LineTool lineTool_2, out UnitPoint unitPoint_1, out UnitPoint unitPoint_2)
+        private static bool method_18(LineTool lineTool_1, LineTool lineTool_2, out UnitPoint unitPoint_1, out UnitPoint unitPoint_2)
         {
             UnitPoint unitPoint = method_20(lineTool_1, lineTool_2, bool_3: true);
             if (!unitPoint.IsNullOrEmpty())

@@ -655,7 +655,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private Cell method_5(string string_0, int int_0, string string_1)
+        private static Cell method_5(string string_0, int int_0, string string_1)
         {
             return method_6(string_0, int_0, CellValues.String, string_1);
         }

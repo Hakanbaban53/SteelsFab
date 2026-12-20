@@ -1605,7 +1605,7 @@ namespace SteelsCAM.CadCam
             return GetValidValue(width, 3000.0);
         }
 
-        private double GetValidValue(double input, double defaultValueInMM)
+        private static double GetValidValue(double input, double defaultValueInMM)
         {
             return double.IsInfinity(input)
                 ? defaultValueInMM * CommonConstants.MMScan

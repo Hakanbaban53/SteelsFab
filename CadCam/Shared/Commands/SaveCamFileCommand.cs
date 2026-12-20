@@ -451,7 +451,7 @@ namespace SteelsCAM.CadCam.Command
             return method_4(string_3, string_2);
         }
 
-        private int method_4(string string_1, string string_2)
+        private static int method_4(string string_1, string string_2)
         {
             int result;
             if (!string.IsNullOrEmpty(string_2))

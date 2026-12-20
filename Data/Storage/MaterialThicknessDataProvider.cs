@@ -128,31 +128,31 @@ namespace SteelsCAM.Data.Providers
             return dictionary;
         }
 
-        public int GetMaterialArcVoltage(int int2)
+        public static int GetMaterialArcVoltage(int int2)
         {
             MaterialDataSet.MaterialThicknessRow materialThicknessRow = method_2(int2);
             return materialThicknessRow != null && !materialThicknessRow.IsArcVoltageNull() ? (int)materialThicknessRow.ArcVoltage : 0;
         }
 
-        public double GetMaterialGasFlow(int int2)
+        public static double GetMaterialGasFlow(int int2)
         {
             MaterialDataSet.MaterialThicknessRow materialThicknessRow = method_2(int2);
             return materialThicknessRow != null && !materialThicknessRow.IsGasFlowNull() ? materialThicknessRow.GasFlow : 0.0;
         }
 
-        public double GetOxygen(int int2)
+        public static double GetOxygen(int int2)
         {
             MaterialDataSet.MaterialThicknessRow materialThicknessRow = method_2(int2);
             return materialThicknessRow != null && !materialThicknessRow.IsOxygenNull() ? materialThicknessRow.Oxygen : 0.0;
         }
 
-        public double GetPropane(int int2)
+        public static double GetPropane(int int2)
         {
             MaterialDataSet.MaterialThicknessRow materialThicknessRow = method_2(int2);
             return materialThicknessRow != null && !materialThicknessRow.IsPropaneNull() ? materialThicknessRow.Propane : 0.0;
         }
 
-        public double GetCuttingSpeed(int int2)
+        public static double GetCuttingSpeed(int int2)
         {
             MaterialDataSet.MaterialThicknessRow materialThicknessRow = method_2(int2);
             return materialThicknessRow != null && !materialThicknessRow.IsCuttingSpeedNull() ? materialThicknessRow.CuttingSpeed : 0.0;

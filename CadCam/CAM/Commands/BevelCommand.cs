@@ -951,7 +951,7 @@ namespace SteelsCAM.CadCam.Command
             return !list_0.IsNullOrEmpty() && method_21(camshapeTool_0, list_0, ibevel_0) && method_22(camshapeTool_0, list_0, ibevel_0);
         }
 
-        private List<string> method_15(List<CloseShapeTool> list_0, Dictionary<int, IDrawObject> dictionary_2, CloseShapeTool closeShapeTool_0)
+        private static List<string> method_15(List<CloseShapeTool> list_0, Dictionary<int, IDrawObject> dictionary_2, CloseShapeTool closeShapeTool_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -1244,7 +1244,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public void DeletCloseShapeBevelData(CloseShapeTool closeShapeTool0)
+        public static void DeletCloseShapeBevelData(CloseShapeTool closeShapeTool0)
         {
             if (closeShapeTool0 == null)
             {

@@ -538,7 +538,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private string method_7(string string_1, string string_2)
+        private static string method_7(string string_1, string string_2)
         {
             int num = 1;
             string extension = Path.GetExtension(string_1);

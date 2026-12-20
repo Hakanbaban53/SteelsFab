@@ -1167,7 +1167,7 @@ namespace SteelsCAM.CadCam.Command
             };
         }
 
-        private List<List<CAMShapeTool>> method_17(List<CAMShapeTool> list_3, LineTool lineTool_1)
+        private static List<List<CAMShapeTool>> method_17(List<CAMShapeTool> list_3, LineTool lineTool_1)
         {
             return method_21(list_3, lineTool_1);
         }

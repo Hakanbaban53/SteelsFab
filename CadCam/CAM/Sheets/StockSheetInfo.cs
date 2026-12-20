@@ -323,7 +323,7 @@ namespace SteelsCAM.CadCam
             if (mMachineId <= 0 || string.IsNullOrEmpty(mMachineName))
             {
                 MachineMasterDataProvider machineMasterDataProvider = MachineMasterDataProvider.GetMachineMasterDataProvider();
-                Dictionary<int, string> machineMastersMachineNames = machineMasterDataProvider.GetMachineMastersMachineNames();
+                Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMastersMachineNames();
                 KeyValuePair<int, string> keyValuePair = (mMachineId <= 0) ? machineMastersMachineNames.FirstOrDefault() : machineMastersMachineNames.FirstOrDefault(keyValuePair_0 => keyValuePair_0.Key == mMachineId);
                 _ = keyValuePair.Key;
                 if (keyValuePair.Key != 0)

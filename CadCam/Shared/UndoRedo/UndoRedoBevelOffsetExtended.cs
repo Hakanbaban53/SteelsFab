@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0 is CAMShapeTool && (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
         }
 
-        private CloseShapeTool method_3(IModel imodel_0, string string_0, string string_1)
+        private static CloseShapeTool method_3(IModel imodel_0, string string_0, string string_1)
         {
             CAMShapeTool cAMShapeTool = method_2(imodel_0, string_0);
             if (cAMShapeTool != null)

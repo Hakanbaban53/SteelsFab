@@ -215,7 +215,7 @@ namespace SteelsCAM.CadCam
             return string.Empty;
         }
 
-        protected Avalonia.Size GetDimensionTextBounds(string dimensionText)
+        protected static Avalonia.Size GetDimensionTextBounds(string dimensionText)
         {
             return CommonDimensionHelper.GetTextSize(dimensionText, GetDimensionTextSize());
         }

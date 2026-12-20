@@ -1640,7 +1640,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             _ = SheetHelper.SaveSheet(wpfcamCanvas_0, string_0);
         }
 
-        private List<CAMShapeTool> method_16(IEnumerable<CAMShapeTool> ienumerable_0)
+        private static List<CAMShapeTool> method_16(IEnumerable<CAMShapeTool> ienumerable_0)
         {
             List<CAMShapeTool> list = method_17(ienumerable_0);
             list.ForEach(camshapeTool_0 =>

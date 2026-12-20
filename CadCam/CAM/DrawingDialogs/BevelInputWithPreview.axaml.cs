@@ -148,7 +148,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.GetMaterialMasterDataProvider();
                     string materialName = MaterialMasterDataProvider.GetMaterialName(configurationSettings.MaterialId);
                     MaterialTypeDataProvider materialTypeDataProvider = MaterialTypeDataProvider.GetMaterialTypeDataProvider();
-                    string materialTypeName = materialTypeDataProvider.GetMaterialTypeName(configurationSettings.MaterialTypeId);
+                    string materialTypeName = MaterialTypeDataProvider.GetMaterialTypeName(configurationSettings.MaterialTypeId);
                     double num = 0.0;
                     MaterialThicknessDataProvider materialThicknessDataProvider = MaterialThicknessDataProvider.GetMaterialThicknessDataProvider();
                     Dictionary<int, double> materialThicknessValue = materialThicknessDataProvider.GetMaterialThicknessValue(configurationSettings.MaterialThicknessId);

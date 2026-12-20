@@ -5489,7 +5489,7 @@ namespace SteelsCAM.Desktop
             return true;
         }
 
-        private bool method_177(CamCanvas canvas, string name)
+        private static bool method_177(CamCanvas canvas, string name)
         {
             string directory = ApplicationExtensions.SheetStockHoldingDirectory();
             _ = Directory.CreateDirectory(directory);

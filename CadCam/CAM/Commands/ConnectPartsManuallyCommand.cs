@@ -2184,7 +2184,7 @@ namespace SteelsCAM.CadCam.Command
             ConnectPartCommandHelper.ConnectPartManuallyOnPartConnected(CurrentCanvas as CamCanvas, partConnectionEventArgs_0);
         }
 
-        public bool IsPossibleValidCornerConnectionBetween(List<IDrawObject> list1)
+        public static bool IsPossibleValidCornerConnectionBetween(List<IDrawObject> list1)
         {
             IDrawObject drawObject = list1.First();
             IDrawObject drawObject2 = list1.Last();

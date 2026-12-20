@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam
             InnerDrawingObjects = [.. xLines];
         }
 
-        private List<LineTool> GetXLines(UnitPoint intersectionPoint)
+        private static List<LineTool> GetXLines(UnitPoint intersectionPoint)
         {
             double toolLength = GetToolLength();
             UnitPoint p = intersectionPoint - new UnitPoint(toolLength, toolLength);

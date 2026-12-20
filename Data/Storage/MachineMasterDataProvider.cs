@@ -48,7 +48,7 @@ namespace SteelsCAM.Data.Providers
             return array.Length == 0 ? string.Empty : (array[0] as MaterialDataSet.MachineMasterRow).MachineType;
         }
 
-        public Dictionary<int, string> GetMachineMastersMachineNames()
+        public static Dictionary<int, string> GetMachineMastersMachineNames()
         {
             Dictionary<int, string> dictionary = [];
             DataView machineMasters = GetMachineMasters();
