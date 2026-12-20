@@ -11,12 +11,12 @@ namespace SteelsCAM.Data
         public string MaterialName { get; set; }
         public float MaterialDensity { get; set; }
 
-        public DataSet FetchByMaterialID(int id)
+        public static DataSet FetchByMaterialID(int id)
         {
             return CatalogRows.Select(Table, $"MaterialId = {id}");
         }
 
-        public string FetchMaterialNameByMaterialID(int id)
+        public static string FetchMaterialNameByMaterialID(int id)
         {
             return Convert.ToString(CatalogRows.Find(Table, id)?["MaterialName"]);
         }

@@ -30,6 +30,7 @@
 
   <!-- General build settings -->
   <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
     <DebugType>full</DebugType>
     <ErrorReport>none</ErrorReport>

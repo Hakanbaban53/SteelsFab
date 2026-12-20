@@ -11,7 +11,7 @@ namespace SteelsCAM.Data
         public string MachineType { get; set; }
         public bool IsEnable { get; set; }
 
-        public DataSet FetchByMachineID(int id)
+        public static DataSet FetchByMachineID(int id)
         {
             return CatalogRows.Select(Table, $"MachineId = {id}");
         }

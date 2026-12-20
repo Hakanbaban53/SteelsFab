@@ -14,12 +14,12 @@ namespace SteelsCAM.Data
         public string MaterialTypeName { get; set; }
         public string CuttingType { get; set; }
 
-        public DataSet FetchByMaterialTypeID(int id)
+        public static DataSet FetchByMaterialTypeID(int id)
         {
             return CatalogRows.Select(Table, $"MaterialTypeId = {id}");
         }
 
-        public string FetchMaterialTypeNameByMaterialTypeID(int id)
+        public static string FetchMaterialTypeNameByMaterialTypeID(int id)
         {
             return Convert.ToString(CatalogRows.Find(Table, id)?["MaterialTypeName"]);
         }
