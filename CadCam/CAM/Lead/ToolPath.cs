@@ -926,11 +926,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public LeadPoint GetleadPointFromDictionary(LeadPoint leadPoint0)
         {
-            if (!ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam))
-            {
-                return leadPoint0;
-            }
-            return !_originalDrawingObjects.TryGetValue(leadPoint0.OriginalDrawObject.Id, out LeadPoint? value)
+            return !ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam)
+                ? leadPoint0
+                : !_originalDrawingObjects.TryGetValue(leadPoint0.OriginalDrawObject.Id, out LeadPoint? value)
                 ? leadPoint0
                 : value is BevelCloseShapeLeadPoint
                 ? value as BevelCloseShapeLeadPoint

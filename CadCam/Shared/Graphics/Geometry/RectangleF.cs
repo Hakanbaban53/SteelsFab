@@ -122,11 +122,11 @@ namespace SteelsCAM.DrawingGeometry
             return Contains(new PointF(int0, int1));
         }
 
-        public bool Contains(PointF pointF0)
+        public readonly bool Contains(PointF pointF0)
         {
             double num = Math.Round(pointF0.X, 4);
             double num2 = Math.Round(pointF0.Y, 4);
-            return num < Math.Round(Left, 4) ? false : num2 >= Math.Round(Top, 4) && num <= Math.Round(Right, 4) && num2 <= Math.Round(Bottom, 4);
+            return num >= Math.Round(Left, 4) && num2 >= Math.Round(Top, 4) && num <= Math.Round(Right, 4) && num2 <= Math.Round(Bottom, 4);
         }
 
         public bool Contains(RectangleF rectangleF0)
@@ -144,7 +144,7 @@ namespace SteelsCAM.DrawingGeometry
             return ContainsIn4Precision(pointF0.X, pointF0.Y);
         }
 
-        public bool ContainsIn4Precision(double double0, double double1)
+        public readonly bool ContainsIn4Precision(double double0, double double1)
         {
             double num = Math.Round(double0, 4);
             if (num < Math.Round(Left, 4))
@@ -155,20 +155,14 @@ namespace SteelsCAM.DrawingGeometry
             return num2 >= Math.Round(Top, 4) && num <= Math.Round(Right, 4) && num2 <= Math.Round(Bottom, 4);
         }
 
-        public bool FullyContains(RectangleF rectangleF0, double double0 = 0.001)
+        public readonly bool FullyContains(RectangleF rectangleF0, double double0 = 0.001)
         {
             return !rectangleF0.Left.LessOrEqualsInPrecision(Left, double0) && !rectangleF0.Right.GreaterOrEqualsInPrecision(Right, double0) && !rectangleF0.Top.LessOrEqualsInPrecision(Top, double0) && !rectangleF0.Bottom.GreaterOrEqualsInPrecision(Bottom, double0);
         }
 
-        public bool IsOverlapppingAtAnySide(RectangleF rectangleF0, double double0 = 0.01)
+        public readonly bool IsOverlapppingAtAnySide(RectangleF rectangleF0, double double0 = 0.01)
         {
-            if (!rectangleF0.Left.EqualsInPrecision(Left, double0) && !rectangleF0.Left.EqualsInPrecision(Right, double0))
-            {
-                return !rectangleF0.Right.EqualsInPrecision(Left, double0) && !rectangleF0.Right.EqualsInPrecision(Right, double0)
-                    ? rectangleF0.Top.EqualsInPrecision(Top, double0) || rectangleF0.Top.EqualsInPrecision(Bottom, double0) || rectangleF0.Bottom.EqualsInPrecision(Top, double0) || rectangleF0.Bottom.EqualsInPrecision(Bottom, double0)
-                    : true;
-            }
-            return true;
+            return rectangleF0.Left.EqualsInPrecision(Left, double0) || rectangleF0.Left.EqualsInPrecision(Right, double0) || rectangleF0.Right.EqualsInPrecision(Left, double0) || rectangleF0.Right.EqualsInPrecision(Right, double0) || rectangleF0.Top.EqualsInPrecision(Top, double0) || rectangleF0.Top.EqualsInPrecision(Bottom, double0) || rectangleF0.Bottom.EqualsInPrecision(Top, double0) || rectangleF0.Bottom.EqualsInPrecision(Bottom, double0);
         }
 
         public static bool operator ==(RectangleF rectangleF_0, RectangleF rectangleF_1)
@@ -186,7 +180,7 @@ namespace SteelsCAM.DrawingGeometry
             return pt.GetHashCode() + sz.GetHashCode();
         }
 
-        public override string ToString()
+        public override readonly string ToString()
         {
             return $"{{X={X},Y={Y},Width={Width},Height={Height}}}";
         }
@@ -241,7 +235,7 @@ namespace SteelsCAM.DrawingGeometry
             return new RectangleF(num, num3, num2 - num, num4 - num3);
         }
 
-        public double Area()
+        public readonly double Area()
         {
             return Height * Width;
         }

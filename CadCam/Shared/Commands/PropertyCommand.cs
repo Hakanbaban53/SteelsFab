@@ -108,7 +108,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 if (wpfcadCanvas_0.PresentProperties is { } present)
                 {
-                    DrawingProperties form = new(wpfcadCanvas_0, enumerable.ToList());
+                    DrawingProperties form = new(wpfcadCanvas_0, [.. enumerable]);
                     await present(form).ConfigureAwait(false);
                     if (form.Accepted)
                     {

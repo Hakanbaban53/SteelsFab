@@ -1238,7 +1238,7 @@ namespace SteelsCAM.CadCam
         public void HandleRotate(double double0, UnitPoint unitPoint3)
         {
             HandleRotate(double0, unitPoint3, mCanvas.DataModel.SelectedObjects);
-            mCanvas.DataModel.SetUndoRedoRotatedShapes(mCanvas.DataModel.SelectedObjects.Select(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id : (idrawObject_0 as CAMShapeTool).UniqueID).ToList(), double0, unitPoint3);
+            mCanvas.DataModel.SetUndoRedoRotatedShapes([.. mCanvas.DataModel.SelectedObjects.Select(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id : (idrawObject_0 as CAMShapeTool).UniqueID)], double0, unitPoint3);
         }
 
         public void HandleRotate(double double0, UnitPoint unitPoint3, IEnumerable<IDrawObject> ienumerable0)
@@ -1335,7 +1335,7 @@ namespace SteelsCAM.CadCam
             double num = LineHelper.LineAngle(unitPoint3, unitPoint4) % 360.0;
             double double_ = PointHelper.Distance(unitPoint3, unitPoint4);
             double double_2 = num;
-            if (num is > 0.0 and <= 45.0 or >= 315.0 and <= 360.0)
+            if (num is (> 0.0 and <= 45.0) or (>= 315.0 and <= 360.0))
             {
                 double_2 = 0.0;
             }

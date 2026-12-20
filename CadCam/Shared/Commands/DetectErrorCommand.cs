@@ -97,8 +97,8 @@ namespace SteelsCAM.CadCam.Command
 
             foreach (ContourErrorTool marker in markers)
             {
-                marker.InspectedSources = marker.ErrorParameter.ErrorDrawingObjects.Where(origins.ContainsKey)
-                    .Select(shape => origins[shape]).Distinct().ToArray();
+                marker.InspectedSources = [.. marker.ErrorParameter.ErrorDrawingObjects.Where(origins.ContainsKey)
+                    .Select(shape => origins[shape]).Distinct()];
             }
 
             Canvases.CommonCanvas.Dispatcher.EnsureUIThreadSync(() =>

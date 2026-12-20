@@ -164,7 +164,7 @@ internal class Class202
                 PolyLineTool polyLine = drawObject.GetPolyLine();
                 PolyLineTool polyLine2 = item.GetPolyLine();
                 polyLine.IsSelected = false;
-                polyLine.PolyLineParam.PolylinePoints.AddRange(polyLine2.PolyLineParam.PolylinePoints.Skip(1).ToList());
+                polyLine.PolyLineParam.PolylinePoints.AddRange([.. polyLine2.PolyLineParam.PolylinePoints.Skip(1)]);
                 drawObject = polyLine;
                 list[^1] = drawObject;
             }

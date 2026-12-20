@@ -111,7 +111,7 @@ namespace SteelsCAM.Pipe
                 || !Check(16, values[16] >= 0.001, PipeText("BLengthMustBePositive"))
                 || !Check(22, values[22] >= 0, PipeText("K2MustBeNonnegative"))
                 || !Check(21, Math.Abs(values[21]) < 90 && new[] { 7, 12, 17 }.All(i =>
-                    Math.Abs(values[i] - values[21]) >= 0.01 && Math.Abs(values[i] - values[21]) <= 179.99),
+                    Math.Abs(values[i] - values[21]) is >= 0.01 and <= 179.99),
                     PipeText("TheBAngleCannotBeParallel"))))
             {
                 return failure;

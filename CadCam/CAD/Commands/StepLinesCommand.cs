@@ -92,8 +92,8 @@ namespace SteelsCAM.CadCam.Command
                 List<IDrawObject> list = ExplodeHelper.ExplodeComplexToSimple(CurrentCanvas, list_3);
                 if (list.Count > list_3.Count)
                 {
-                    list_0.AddRange(list_3.ToList());
-                    list_1.AddRange(list.ToList());
+                    list_0.AddRange([.. list_3]);
+                    list_1.AddRange([.. list]);
                 }
                 List<LineTool> list2 = [.. from lineTool_0 in LineHelper.GetLines(list)
                                         where LineHelper.IsPointInLine(lineTool_0.LineParam, unitPoint_1, CurrentCanvas.MCoOrdinateSystem.CurrentHitWidth)

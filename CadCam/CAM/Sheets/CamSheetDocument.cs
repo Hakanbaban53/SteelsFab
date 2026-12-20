@@ -26,11 +26,10 @@ namespace SteelsCAM.CadCam
 
         private void RefreshGeometry()
         {
-            Entities = new[] { sheet.ActiveLayer, sheet.InformerLayer, sheet.DimensionLayer }
+            Entities = [.. new[] { sheet.ActiveLayer, sheet.InformerLayer, sheet.DimensionLayer }
                 .Where(layer => layer != null)
                 .SelectMany(layer => layer.Objects)
-                .SelectMany(shape => (shape ?? throw new InvalidDataException("The NEST sheet contains an empty shape.")).GetSheetGeometry())
-                .ToArray();
+                .SelectMany(shape => (shape ?? throw new InvalidDataException("The NEST sheet contains an empty shape.")).GetSheetGeometry())];
         }
 
         public double Width => sheet.SheetSize.Width;

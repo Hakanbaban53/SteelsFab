@@ -20,10 +20,10 @@ internal class Class1276
     public static bool smethod_1(string string_0)
     {
         return !string.IsNullOrEmpty(string_0.Trim()) && Path.GetExtension(string_0).ToLowerInvariant() switch
-            {
-                ".jpg" or ".gif" or ".png" or ".bmp" => true,
-                _ => false,
-            };
+        {
+            ".jpg" or ".gif" or ".png" or ".bmp" => true,
+            _ => false,
+        };
     }
 
     internal static Size GetCadImageSize(string path)
@@ -35,7 +35,7 @@ internal class Class1276
     internal static (PixelSize Pixels, Vector Dpi) ReadImageMetrics(string path)
     {
         using FileStream stream = File.OpenRead(path);
-        bool jpeg = stream.ReadByte() == 0xff && stream.ReadByte() == 0xd8;
+        bool jpeg = stream.ReadByte() is 0xff and 0xd8;
         stream.Position = 0;
         if (!jpeg && !string.Equals(Path.GetExtension(path), ".gif", StringComparison.OrdinalIgnoreCase))
         {

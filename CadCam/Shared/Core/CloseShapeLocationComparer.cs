@@ -6,11 +6,9 @@ namespace SteelsCAM.CadCam
     {
         public int Compare(CloseShapeTool x, CloseShapeTool y)
         {
-            if (x.BoundingBox.Left < y.BoundingBox.Left)
-            {
-                return -1;
-            }
-            return x.BoundingBox.Left > y.BoundingBox.Left
+            return x.BoundingBox.Left < y.BoundingBox.Left
+                ? -1
+                : x.BoundingBox.Left > y.BoundingBox.Left
                 ? 1
                 : x.BoundingBox.Top < y.BoundingBox.Top ? -1 : x.BoundingBox.Top > y.BoundingBox.Top ? 1 : 0;
         }

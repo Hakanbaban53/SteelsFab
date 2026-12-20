@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         private readonly Dictionary<ICanvasLayer, List<IDrawObject>> _drawObjs = [];
 
         [ProtoMember(2, AsReference = true)]
-        private List<UndoRedoLeadPoint> _leadObjs = [];
+        private readonly List<UndoRedoLeadPoint> _leadObjs = [];
 
         public UndoRedoRemove(ICanvasLayer icanvasLayer0, List<IDrawObject> list0)
         {

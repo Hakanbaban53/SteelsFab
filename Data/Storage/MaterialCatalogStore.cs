@@ -287,12 +287,9 @@ namespace SteelsCAM.Data.Storage
                 return DBNull.Value;
             }
 
-            if (type == typeof(long))
-            {
-                return cell.GetInt64();
-            }
-
-            return type == typeof(double)
+            return type == typeof(long)
+                ? cell.GetInt64()
+                : type == typeof(double)
                 ? cell.GetDouble()
                 : type == typeof(bool) ? cell.GetBoolean() : type == typeof(string) ? cell.GetString() : cell.Deserialize(type);
         }

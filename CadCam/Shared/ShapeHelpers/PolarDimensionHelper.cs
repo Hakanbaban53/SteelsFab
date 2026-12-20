@@ -55,7 +55,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     if (brokenConnectingLine.LineParam.Angle is not 90.0 and not 270.0 and (<= 0.0 or >= 90.0) and (<= 270.0 or >= 360.0))
                     {
-                        if (brokenConnectingLine.LineParam.Angle is > 90.0 and < 180.0 or > 180.0 and < 270.0)
+                        if (brokenConnectingLine.LineParam.Angle is (> 90.0 and < 180.0) or (> 180.0 and < 270.0))
                         {
                             num4 = 180.0;
                         }

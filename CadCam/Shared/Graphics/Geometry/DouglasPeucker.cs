@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam.CAMHelper
                 }
                 else
                 {
-                    list.AddRange(item.GetPolylinePoints(isAllPoints: true).ToList());
+                    list.AddRange([.. item.GetPolylinePoints(isAllPoints: true)]);
                     list3.Add(item);
                 }
             }

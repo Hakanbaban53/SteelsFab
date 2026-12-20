@@ -108,7 +108,7 @@ namespace DXFLibrary
             {
                 streamWriter_0.Write(data_0.code);
                 streamWriter_0.Write("\n");
-                if (!(data_0.data.GetType().ToString() == "System.Single") && !(data_0.data.GetType().ToString() == "System.Double"))
+                if (data_0.data.GetType().ToString() is not "System.Single" and not "System.Double")
                 {
                     streamWriter_0.Write(data_0.data);
                 }

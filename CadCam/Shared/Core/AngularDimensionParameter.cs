@@ -726,7 +726,7 @@ namespace SteelsCAM.CadCam
             string dimensionText = GetDimensionText(tuple.Item1.Angle, tuple.Item2.Angle);
             Size dimensionTextBoundingBox = GetDimensionTextBounds(dimensionText);
             UnitPoint startPoint3 = new(curveParameter2.ArcCenter.X - (dimensionTextBoundingBox.Width / 2.0), curveParameter2.ArcCenter.Y + (dimensionTextBoundingBox.Height / 2.0));
-            if ((ArcHelper.GetCurveLenght(curveParameter2) < dimensionTextBoundingBox.Width + (2.0 * GetMinBirdgeLineLength())))
+            if (ArcHelper.GetCurveLenght(curveParameter2) < dimensionTextBoundingBox.Width + (2.0 * GetMinBirdgeLineLength()))
             {
                 double arcSweepAngle = ArcHelper.GetArcSweepAngle(dimensionCurveRadius, GetMinBirdgeLineLength());
                 double startAngle = curveParameter2.StartAngle - arcSweepAngle;
@@ -754,7 +754,7 @@ namespace SteelsCAM.CadCam
                 {
                     if (curve.CurveParam.StartAngle is not 90.0 and not 270.0 and (<= 0.0 or >= 90.0) and (<= 270.0 or >= 360.0))
                     {
-                        if (curve.CurveParam.StartAngle is > 90.0 and < 180.0 or > 180.0 and < 270.0)
+                        if (curve.CurveParam.StartAngle is (> 90.0 and < 180.0) or (> 180.0 and < 270.0))
                         {
                             num = 180.0;
                         }
@@ -820,11 +820,9 @@ namespace SteelsCAM.CadCam
 
         private static UnitPoint GetIntersectionPoint(UnitPoint startPoint1, UnitPoint endPoint1, UnitPoint startPoint2, UnitPoint endPoint2)
         {
-            if (startPoint1.EqualsInPrecision4(startPoint2))
-            {
-                return startPoint1;
-            }
-            return startPoint1.EqualsInPrecision4(endPoint2)
+            return startPoint1.EqualsInPrecision4(startPoint2)
+                ? startPoint1
+                : startPoint1.EqualsInPrecision4(endPoint2)
                 ? startPoint1
                 : endPoint1.EqualsInPrecision4(startPoint2)
                 ? endPoint1

@@ -367,14 +367,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 if (list != null)
                 {
                     cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Clear();
-                    cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.AddRange(list.ToList());
+                    cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.AddRange([.. list]);
                 }
                 _ = LoopHelper.DeleteLoopsAutomaticIncludingBevel(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer);
                 list = ShapeHelper.ArrangeShapesInContinuousOrder(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
                 if (list != null)
                 {
                     cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Clear();
-                    cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.AddRange(list.ToList());
+                    cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.AddRange([.. list]);
                 }
                 ShapeHelper.ConvertCurveToArc(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects, bool0: true);
             }
@@ -488,14 +488,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 if (list != null)
                 {
                     camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Clear();
-                    camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.AddRange(list.ToList());
+                    camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.AddRange([.. list]);
                 }
                 _ = LoopHelper.DeleteLoopsAutomaticIncludingBevel(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer);
                 list = ShapeHelper.ArrangeShapesInContinuousOrder(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
                 if (list != null)
                 {
                     camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Clear();
-                    camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.AddRange(list.ToList());
+                    camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.AddRange([.. list]);
                 }
                 ShapeHelper.ConvertCurveToArc(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects, bool0: true);
             }
@@ -1860,11 +1860,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return (PointHelper.Distance(curveTool_0.CurveParam.EndPoint, unitPoint_0) < PointHelper.Distance(curveTool_0.CurveParam.EndPoint, unitPoint_1)) ? unitPoint_0 : unitPoint_1;
             }
-            if (flag3)
-            {
-                return unitPoint_0;
-            }
-            return flag6 ? unitPoint_1 : !flag && !flag2 ? !flag4 && !flag5 ? unitPoint_0 : unitPoint_1 : unitPoint_0;
+            return flag3 ? unitPoint_0 : flag6 ? unitPoint_1 : !flag && !flag2 ? !flag4 && !flag5 ? unitPoint_0 : unitPoint_1 : unitPoint_0;
         }
 
         private static UnitPoint smethod_18(LineTool lineTool_0, CurveTool curveTool_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_4)
@@ -3126,13 +3122,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static bool smethod_33(CAMShapeTool camshapeTool_1, Class1311 class1311_3, IBevel ibevel_0, BevelCuttingType bevelCuttingType_0)
         {
-            if (class1311_3 == null)
-            {
-                return false;
-            }
-            return !BevelOffset.ValidateBevelOffset(mCurrentCanvas, camshapeTool_1, bevelCuttingType_0, bool3: false)
-                ? false
-                : smethod_34(class1311_3) && smethod_40(mSideBevelCamShape, class1311_3, bevelCuttingType_0, ibevel_0);
+            return class1311_3 != null && BevelOffset.ValidateBevelOffset(mCurrentCanvas, camshapeTool_1, bevelCuttingType_0, bool3: false) && smethod_34(class1311_3) && smethod_40(mSideBevelCamShape, class1311_3, bevelCuttingType_0, ibevel_0);
         }
 
         private static bool smethod_34(Class1311 class1311_3)

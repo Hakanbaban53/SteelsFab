@@ -11,7 +11,6 @@ using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
 using DXFLibrary;
-using ProtoBuf;
 
 namespace SteelsCAM.CadCam
 {

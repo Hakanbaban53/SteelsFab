@@ -338,9 +338,9 @@ namespace SteelsCAM.CadCam
             public void method_0(ConnectedPartInfo connectedPartInfo_0)
             {
                 Class2556 class2556_0 = this.class2556_0;
-                list_0.AddRange((from leadPoint_0 in this.class2556_0.toolPath_0.Skip(1).ToList()
+                list_0.AddRange([.. (from leadPoint_0 in this.class2556_0.toolPath_0.Skip(1).ToList()
                                  where leadPoint_0.CamShape != null && leadPoint_0.CamShape.Id == connectedPartInfo_0.Part.Id
-                                 select leadPoint_0).ToList());
+                                 select leadPoint_0)]);
             }
         }
 
@@ -385,9 +385,9 @@ namespace SteelsCAM.CadCam
             public void method_0(ConnectedPartInfo connectedPartInfo_0)
             {
                 Class2560 class2560_0 = this.class2560_0;
-                list_0.AddRange((from leadPoint_0 in this.class2560_0.toolPath_0.Skip(1).ToList()
+                list_0.AddRange([.. (from leadPoint_0 in this.class2560_0.toolPath_0.Skip(1).ToList()
                                  where leadPoint_0.CamShape != null && leadPoint_0.CamShape.Id == connectedPartInfo_0.Part.Id
-                                 select leadPoint_0).ToList());
+                                 select leadPoint_0)]);
             }
         }
 
@@ -441,11 +441,9 @@ namespace SteelsCAM.CadCam
             string value3 = "STAINLESS".ToUpperInvariant();
             string value4 = "ALUMINUM".ToUpperInvariant();
             string text = string_2.ToUpperInvariant();
-            if (text.Contains(value2))
-            {
-                return 5000.0;
-            }
-            return text.Contains(value3) ? 7000.0 : text.Contains(value4) ? 7000.0 : text.Contains(value) ? 5500.0 : 0.0;
+            return text.Contains(value2)
+                ? 5000.0
+                : text.Contains(value3) ? 7000.0 : text.Contains(value4) ? 7000.0 : text.Contains(value) ? 5500.0 : 0.0;
         }
 
         internal static bool CanReportSheet(int copies, int toolPathPointCount)
@@ -1866,9 +1864,9 @@ namespace SteelsCAM.CadCam
                 List<LeadPoint> list_0 = [];
                 connectedPartInfoFromSinglePart.ForEach(connectedPartInfo_0 =>
                 {
-                    list_0.AddRange((from leadPoint_0 in toolPath_0.Skip(1).ToList()
+                    list_0.AddRange([.. (from leadPoint_0 in toolPath_0.Skip(1).ToList()
                                      where leadPoint_0.CamShape != null && leadPoint_0.CamShape.Id == connectedPartInfo_0.Part.Id
-                                     select leadPoint_0).ToList());
+                                     select leadPoint_0)]);
                 });
                 if (list_0.Count == 0)
                 {

@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             if (camshapeTool_0 != null && closeShapeTool_0 != null && list_0 != null)
             {
                 closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
-                closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(list_0.ToList());
+                closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange([.. list_0]);
                 closeShapeTool_0.ForceUpdate();
                 camshapeTool_0.InvalidateOverlayGeometry();
                 camshapeTool_0.ShapeParam.SetDirty(isDirty: true);

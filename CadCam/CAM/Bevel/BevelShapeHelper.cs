@@ -35,16 +35,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static bool HasAnyBevelCloseShape(CAMShapeTool camshapeTool0)
         {
-            return camshapeTool0 == null
-                ? false
-                : HasBevelCloseShape(camshapeTool0, BevelCuttingType.Top) || HasBevelCloseShape(camshapeTool0, BevelCuttingType.Bottom);
+            return camshapeTool0 != null && (HasBevelCloseShape(camshapeTool0, BevelCuttingType.Top) || HasBevelCloseShape(camshapeTool0, BevelCuttingType.Bottom));
         }
 
         public static bool HasAnyBevelCloseShapeForCommonCut(CAMShapeTool camshapeTool0)
         {
-            return camshapeTool0 == null
-                ? false
-                : HasBevelCloseShapeForCommonCut(camshapeTool0, BevelCuttingType.Top) || HasBevelCloseShapeForCommonCut(camshapeTool0, BevelCuttingType.Bottom);
+            return camshapeTool0 != null && (HasBevelCloseShapeForCommonCut(camshapeTool0, BevelCuttingType.Top) || HasBevelCloseShapeForCommonCut(camshapeTool0, BevelCuttingType.Bottom));
         }
 
         public static bool HasBevelCloseShape(CAMShapeTool camshapeTool0, BevelCuttingType bevelCuttingType0)
@@ -1292,18 +1288,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            if (!smethod_28(ibevel0) && smethod_28(ibevel1))
-            {
-                return false;
-            }
-            return ibevel0.TopAngle == ibevel1.TopAngle && ibevel0.BottomAngle == ibevel1.BottomAngle && ibevel0.BottomHeight == ibevel1.BottomHeight && ibevel0.TopHeight == ibevel1.TopHeight && ibevel0.SideHeight == ibevel1.SideHeight
-                ? true
-                : ibevel0.BottomAngle != 0.0 && ibevel1.BottomAngle != 0.0 && ibevel0.BottomAngle == ibevel1.BottomAngle && ibevel0.BottomHeight != 0.0 && ibevel1.BottomHeight != 0.0 && ibevel0.BottomHeight == ibevel1.BottomHeight && ibevel0.SideHeight == ibevel1.SideHeight || ibevel0.TopAngle != 0.0 && ibevel1.TopAngle != 0.0 && ibevel0.TopAngle == ibevel1.TopAngle && ibevel0.TopHeight != 0.0 && ibevel1.TopHeight != 0.0 && ibevel0.TopHeight == ibevel1.TopHeight && ibevel0.SideHeight == ibevel1.SideHeight;
+            return (smethod_28(ibevel0) || !smethod_28(ibevel1)) && (ibevel0.TopAngle == ibevel1.TopAngle && ibevel0.BottomAngle == ibevel1.BottomAngle && ibevel0.BottomHeight == ibevel1.BottomHeight && ibevel0.TopHeight == ibevel1.TopHeight && ibevel0.SideHeight == ibevel1.SideHeight || (ibevel0.BottomAngle != 0.0 && ibevel1.BottomAngle != 0.0 && ibevel0.BottomAngle == ibevel1.BottomAngle && ibevel0.BottomHeight != 0.0 && ibevel1.BottomHeight != 0.0 && ibevel0.BottomHeight == ibevel1.BottomHeight && ibevel0.SideHeight == ibevel1.SideHeight) || (ibevel0.TopAngle != 0.0 && ibevel1.TopAngle != 0.0 && ibevel0.TopAngle == ibevel1.TopAngle && ibevel0.TopHeight != 0.0 && ibevel1.TopHeight != 0.0 && ibevel0.TopHeight == ibevel1.TopHeight && ibevel0.SideHeight == ibevel1.SideHeight));
         }
 
         private static bool smethod_28(IBevel ibevel_0)
         {
-            return ibevel_0 == null ? false : ibevel_0.TopHeight > 0.0 || ibevel_0.BottomHeight > 0.0;
+            return ibevel_0 != null && (ibevel_0.TopHeight > 0.0 || ibevel_0.BottomHeight > 0.0);
         }
 
         public static bool IsValidPart(CAMShapeTool camshapeTool0, CAMShapeTool camshapeTool1, bool bool1)

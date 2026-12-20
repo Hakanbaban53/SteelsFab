@@ -219,9 +219,7 @@ namespace SteelsCAM.CadCam.Command
                         break;
                     }
                 }
-                return drawObject == null
-                    ? false
-                    : drawObject.OperationMode.Mode != CommonEnums.eOperationMode.Loop && !smethod_13(drawObject) && smethod_15(drawObject);
+                return drawObject != null && drawObject.OperationMode.Mode != CommonEnums.eOperationMode.Loop && !smethod_13(drawObject) && smethod_15(drawObject);
             }
             return false;
         }
@@ -515,7 +513,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static bool smethod_13(IDrawObject idrawObject_1)
         {
-            return idrawObject_1 == null || mCommonCutLeadDetail != null && mCommonCutLeadDetail.LeadObjects != null && mCommonCutLeadDetail.LeadObjects.Count != 0 && mCommonCutLeadDetail.LeadObjects.Any(leadObjectDetail_0 => leadObjectDetail_0.LeadObject.Id == idrawObject_1.Id);
+            return idrawObject_1 == null || (mCommonCutLeadDetail != null && mCommonCutLeadDetail.LeadObjects != null && mCommonCutLeadDetail.LeadObjects.Count != 0 && mCommonCutLeadDetail.LeadObjects.Any(leadObjectDetail_0 => leadObjectDetail_0.LeadObject.Id == idrawObject_1.Id));
         }
 
         private static bool smethod_15(IDrawObject idrawObject_1)

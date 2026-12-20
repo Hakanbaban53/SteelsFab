@@ -84,11 +84,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double num2 = 0.0;
             if (lineTool.LineParam.Angle is not 0.0 and not 180.0)
             {
-                if (lineTool.LineParam.Angle is > 0.0 and < 90.0 or > 270.0 and < 360.0)
+                if (lineTool.LineParam.Angle is (> 0.0 and < 90.0) or (> 270.0 and < 360.0))
                 {
                     num2 = 180.0;
                 }
-                else if (lineTool.LineParam.Angle is 90.0 or 270.0 or > 90.0 and < 180.0 or > 180.0 and < 270.0)
+                else if (lineTool.LineParam.Angle is 90.0 or 270.0 or (> 90.0 and < 180.0) or (> 180.0 and < 270.0))
                 {
                     num2 = 0.0;
                 }

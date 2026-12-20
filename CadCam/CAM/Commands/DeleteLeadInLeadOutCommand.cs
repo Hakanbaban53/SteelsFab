@@ -268,7 +268,7 @@ namespace SteelsCAM.CadCam.Command
                     if (result = DeleteLeadInLeadOutHelper.DeleteLeadIn(list, leadPoint_))
                     {
                         autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.Clear();
-                        autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.AddRange(list.Cast<AutoOrderedCommonCutLeadPoint>().ToList());
+                        autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.AddRange([.. list.Cast<AutoOrderedCommonCutLeadPoint>()]);
                     }
                 }
             }

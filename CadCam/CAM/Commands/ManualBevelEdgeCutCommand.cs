@@ -505,7 +505,7 @@ namespace SteelsCAM.CadCam.Command
         {
             CamCanvas wpfcamCanvas_ = CurrentCanvas as CamCanvas;
             ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wpfcamCanvas_, unitPoint_1);
-            return @class == null ? false : @class.BevelCuttingType_0 != BevelCuttingType.Side && @class.IDrawObject_1 is CloseShapeTool;
+            return @class != null && @class.BevelCuttingType_0 != BevelCuttingType.Side && @class.IDrawObject_1 is CloseShapeTool;
         }
     }
 }

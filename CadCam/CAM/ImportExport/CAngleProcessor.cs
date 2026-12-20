@@ -77,7 +77,7 @@ namespace SteelsCAM.CadCam.ImportExport
         private static bool smethod_0(double double_0)
         {
             Configuration configuration = Configuration.GetConfiguration();
-            return configuration.IsNewTorch || double_0 >= -90.0 && double_0 <= 450.0;
+            return configuration.IsNewTorch || (double_0 >= -90.0 && double_0 <= 450.0);
         }
 
         public static List<CAngleData> ProcessBackward(List<CAngleData> list0, out bool bool0)

@@ -101,11 +101,11 @@ namespace SteelsCAM.CadCam
                     CloseShapeTool closeShapeTool_0 = closeShapeTool.CloseShapeParam.MarkingMappingShapes[num2];
                     if (closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape)
                     {
-                        list.AddRange(cloneParameter.OpenShapes.Where(closeShapeTool4 => closeShapeTool4.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.Ordinal)).ToList());
+                        list.AddRange([.. cloneParameter.OpenShapes.Where(closeShapeTool4 => closeShapeTool4.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.Ordinal))]);
                     }
                     else if (closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking)
                     {
-                        list.AddRange(cloneParameter.MarkingShapes.Where(closeShapeTool4 => closeShapeTool4.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.Ordinal)).ToList());
+                        list.AddRange([.. cloneParameter.MarkingShapes.Where(closeShapeTool4 => closeShapeTool4.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.Ordinal))]);
                     }
                 }
                 closeShapeTool2.CloseShapeParam.MarkingMappingShapes = list;

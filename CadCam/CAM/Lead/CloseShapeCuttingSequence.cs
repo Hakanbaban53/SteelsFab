@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam
 
         public CloseShapeCuttingSequence Clone()
         {
-            return new CloseShapeCuttingSequence(BevelCuttingSequence.ToList());
+            return new CloseShapeCuttingSequence([.. BevelCuttingSequence]);
         }
 
         public override string ToString()

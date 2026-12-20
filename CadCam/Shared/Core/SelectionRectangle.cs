@@ -20,17 +20,11 @@ namespace SteelsCAM.CadCam
             get => unitPoint_1; set => unitPoint_1 = value;
         }
 
-        public CommonEnums.SelectionRectangleType Type
-        {
-            get
-            {
-                return !unitPoint_0.IsNullOrEmpty() && !unitPoint_1.IsNullOrEmpty()
+        public CommonEnums.SelectionRectangleType Type => !unitPoint_0.IsNullOrEmpty() && !unitPoint_1.IsNullOrEmpty()
                     ? !(unitPoint_0.XWhole > unitPoint_1.XWhole)
                         ? CommonEnums.SelectionRectangleType.LeftToRight
                         : CommonEnums.SelectionRectangleType.RightToLeft
                     : CommonEnums.SelectionRectangleType.LeftToRight;
-            }
-        }
 
         public void Reset()
         {

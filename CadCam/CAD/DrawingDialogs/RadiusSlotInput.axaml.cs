@@ -102,12 +102,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private static string Validate(double outer, double inner, double start, double end)
         {
-            if (outer.EqualsInPrecision4(0.0))
-            {
-                return "OuterRadiusIsZero";
-            }
-
-            return inner.EqualsInPrecision4(0.0)
+            return outer.EqualsInPrecision4(0.0)
+                ? "OuterRadiusIsZero"
+                : inner.EqualsInPrecision4(0.0)
                 ? "InnerRadiusIsZero"
                 : outer.EqualsInPrecision4(inner)
                 ? "BothRadiusAreSame"

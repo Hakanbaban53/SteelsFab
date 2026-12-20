@@ -38,12 +38,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private static string Validate(PropertyDescriptor property, object value)
         {
-            if (value is double number && !double.IsFinite(number))
-            {
-                return "INVALID_PROPERTY_VALUE_MESSAGE";
-            }
-
-            return (property.Name is "Angle" or "StartAngle" or "EndAngle")
+            return value is double number && !double.IsFinite(number)
+                ? "INVALID_PROPERTY_VALUE_MESSAGE"
+                : (property.Name is "Angle" or "StartAngle" or "EndAngle")
                 && !(Convert.ToSingle(value, CultureInfo.CurrentCulture) is >= 0f and <= 360f)
                 ? "ANGLE_VALUE_MESSAGE"
                 : property.Name == "Sides" && value is int sides && sides is < 3 or > 360

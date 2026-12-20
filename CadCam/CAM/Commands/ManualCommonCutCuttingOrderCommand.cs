@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 wPFCamCanvas.CurrentShape = CommonEnums.eShape.LeadInLeadOut;
             }
-            ShapeFinder.Class2133 @class = ShapeFinder.smethod_1(unitPoint1, wPFCamCanvas, (camshapeTool_0, idrawObject_0) => (camshapeTool_0.CAMShapeParam.CommonCutObjects != null && camshapeTool_0.CAMShapeParam.CommonCutObjects.Count != 0));
+            ShapeFinder.Class2133 @class = ShapeFinder.smethod_1(unitPoint1, wPFCamCanvas, (camshapeTool_0, idrawObject_0) => camshapeTool_0.CAMShapeParam.CommonCutObjects != null && camshapeTool_0.CAMShapeParam.CommonCutObjects.Count != 0);
             if (@class != null)
             {
                 IDrawObject iDrawObject_ = @class.IDrawObject_0;

@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using System.Linq;
 using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.CAM.Nesting

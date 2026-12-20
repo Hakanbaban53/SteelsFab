@@ -478,8 +478,8 @@ namespace SteelsCAM.CadCam.Command
                                 int count = drawingObjects.IndexOf(item);
                                 int num = drawingObjects.IndexOf(item2);
                                 List<IDrawObject> list4 = [.. drawingObjects.Take(count)];
-                                list4.AddRange(leadPoint_0.DrawObjects.ToList());
-                                list4.AddRange(drawingObjects.Skip(num + 1).ToList());
+                                list4.AddRange([.. leadPoint_0.DrawObjects]);
+                                list4.AddRange([.. drawingObjects.Skip(num + 1)]);
                                 list_0.Add(list4);
                             }
                             else if (leadPoint_0 != null)
@@ -602,7 +602,7 @@ namespace SteelsCAM.CadCam.Command
                     return false;
                 }
                 IBevel bevel = idrawObject0.ShapeParam.Bevel;
-                return bevel.TopAngle > 0.0 && bevel.TopHeight > 0.0 && bevel.SideHeight == 0.0 && bevel.BottomAngle > 0.0 && bevel.BottomHeight > 0.0 || bevel.SideHeight == 0.0 && (bevel.TopHeight > 0.0 || bevel.BottomHeight > 0.0);
+                return (bevel.TopAngle > 0.0 && bevel.TopHeight > 0.0 && bevel.SideHeight == 0.0 && bevel.BottomAngle > 0.0 && bevel.BottomHeight > 0.0) || (bevel.SideHeight == 0.0 && (bevel.TopHeight > 0.0 || bevel.BottomHeight > 0.0));
             }
             return false;
         }
@@ -671,7 +671,7 @@ namespace SteelsCAM.CadCam.Command
                     IDrawObject drawObject2 = list4.LastOrDefault();
                     if (drawObject != null && drawObject2 != null && ShapeHelper.IsObjectsConnected(drawObject, drawObject2, bool0: true, bool1: false))
                     {
-                        list4.AddRange(list3.ToList());
+                        list4.AddRange([.. list3]);
                         _ = list.Remove(list3);
                     }
                 }

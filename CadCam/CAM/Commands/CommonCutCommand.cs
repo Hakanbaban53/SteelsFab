@@ -341,7 +341,7 @@ namespace SteelsCAM.CadCam.Command
                             UnitPoint unitPoint_1 = lineTool3.LineParam.EndPoint;
                             Dictionary<ShapesMatrixEntry, List<Edge>> source2 = shapesMatrix.ShapesMatrixEntries.ToDictionary(shapesMatrixEntry_0 => shapesMatrixEntry_0, shapesMatrixEntry_0 => shapesMatrixEntry_0.AllEdges.Where(edge_0 =>
                             {
-                                return edge_0.StartPoint.IsEqual(unitPoint_0) && edge_0.EndPoint.IsEqual(unitPoint_1) || edge_0.StartPoint.IsEqual(unitPoint_1) && edge_0.EndPoint.IsEqual(unitPoint_0);
+                                return (edge_0.StartPoint.IsEqual(unitPoint_0) && edge_0.EndPoint.IsEqual(unitPoint_1)) || (edge_0.StartPoint.IsEqual(unitPoint_1) && edge_0.EndPoint.IsEqual(unitPoint_0));
                             }).ToList());
                             using IEnumerator<KeyValuePair<ShapesMatrixEntry, List<Edge>>> enumerator2 = source2.Where(keyValuePair2 => keyValuePair2.Value.Count > 0).GetEnumerator();
                             while (enumerator2.MoveNext())
@@ -854,11 +854,11 @@ namespace SteelsCAM.CadCam.Command
             Configuration configurationSettings = CurrentCanvas.ConfigurationSettings;
             IEnumerable<LineTool> source = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.OfType<LineTool>();
             LightLineParameter travLightLine = LightLineParameter.NewLine(new LineParameter(centerOfGravityPoint, MousePoint));
-            source = source.Where(lineTool_0 =>
+            source = [.. source.Where(lineTool_0 =>
             {
                 LightLineParameter lightLineParameter_ = LightLineParameter.NewLine(lineTool_0.LineParam);
                 return LineLineIntersectionOnly(lightLineParameter_, travLightLine, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer) == IntersectionDetectionHelper.IntersectionResult.Intersection;
-            }).ToList();
+            })];
             List<IDrawObject> list_ = smethod_3(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
             foreach (LineTool item in source)
             {
@@ -1177,9 +1177,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 List<UnitPoint> list = [.. from lineTool in source2.Where(lineTool =>
                 {
-                        return !smethod_8(double_1, double_2, lineTool.LineParam.StartPoint.YWhole) && !smethod_8(double_1, double_2, lineTool.LineParam.EndPoint.YWhole)
-                            ? lineTool.LineParam.StartPoint.YWhole <= double_1 && !(lineTool.LineParam.EndPoint.YWhole < double_2) || lineTool.LineParam.EndPoint.YWhole <= double_1 && lineTool.LineParam.StartPoint.YWhole >= double_2
-                            : true; })
+                        return smethod_8(double_1, double_2, lineTool.LineParam.StartPoint.YWhole) || smethod_8(double_1, double_2, lineTool.LineParam.EndPoint.YWhole) || (lineTool.LineParam.StartPoint.YWhole <= double_1 && !(lineTool.LineParam.EndPoint.YWhole < double_2)) || (lineTool.LineParam.EndPoint.YWhole <= double_1 && lineTool.LineParam.StartPoint.YWhole >= double_2); })
                                         select LineHelper.LineMidpointWhole(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint)];
                 if (list.Count > 0)
                 {
@@ -1348,11 +1346,9 @@ namespace SteelsCAM.CadCam.Command
                         double num6 = LineHelper.LineAngle(edge_1.StartPoint, edge_1.EndPoint);
                         double num7 = LineHelper.LineAngle(edge.StartPoint, edge.EndPoint);
                         double num8 = LineHelper.LineAngle(edge2.StartPoint, edge2.EndPoint);
-                        if (num7.EqualsInPrecision4(num6))
-                        {
-                            return edge;
-                        }
-                        return num8.EqualsInPrecision4(num6)
+                        return num7.EqualsInPrecision4(num6)
+                            ? edge
+                            : num8.EqualsInPrecision4(num6)
                             ? edge2
                             : (Math.Round(num4, 3) % 180.0).EqualsInPrecision(0.0, 0.1)
                             ? edge
@@ -1700,7 +1696,7 @@ namespace SteelsCAM.CadCam.Command
                     UnitPoint unitPoint_2 = closeShapeTool_1.CloseShapeParam.DrawingObjects[num].ShapeParam.Points.Last();
                     int num2 = item2.AllEdges.FindIndex(edge_0 =>
                     {
-                        return edge_0.StartPoint.IsEqual(unitPoint_1) && edge_0.EndPoint.IsEqual(unitPoint_2) || edge_0.StartPoint.IsEqual(unitPoint_2) && edge_0.EndPoint.IsEqual(unitPoint_1);
+                        return (edge_0.StartPoint.IsEqual(unitPoint_1) && edge_0.EndPoint.IsEqual(unitPoint_2)) || (edge_0.StartPoint.IsEqual(unitPoint_2) && edge_0.EndPoint.IsEqual(unitPoint_1));
                     });
                     if (num2 > -1)
                     {
@@ -1717,7 +1713,7 @@ namespace SteelsCAM.CadCam.Command
                     UnitPoint unitPoint_4 = lineTool.LineParam.EndPoint;
                     Dictionary<ShapesMatrixEntry, List<Edge>> source4 = list_0.ToDictionary(shapesMatrixEntry_0 => shapesMatrixEntry_0, shapesMatrixEntry_0 => shapesMatrixEntry_0.AllEdges.Where(edge_0 =>
                     {
-                        return edge_0.StartPoint.IsEqual(unitPoint_3) && edge_0.EndPoint.IsEqual(unitPoint_4) || edge_0.StartPoint.IsEqual(unitPoint_4) && edge_0.EndPoint.IsEqual(unitPoint_3);
+                        return (edge_0.StartPoint.IsEqual(unitPoint_3) && edge_0.EndPoint.IsEqual(unitPoint_4)) || (edge_0.StartPoint.IsEqual(unitPoint_4) && edge_0.EndPoint.IsEqual(unitPoint_3));
                     }).ToList());
                     using IEnumerator<KeyValuePair<ShapesMatrixEntry, List<Edge>>> enumerator8 = source4.Where(keyValuePair2 => keyValuePair2.Value.Count > 0).GetEnumerator();
                     while (enumerator8.MoveNext())

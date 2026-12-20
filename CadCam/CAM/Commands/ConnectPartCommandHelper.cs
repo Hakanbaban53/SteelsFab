@@ -1525,9 +1525,9 @@ namespace SteelsCAM.CadCam.Command
                         cAMShapeTool.FamilyId = cAMShapeTool2.FamilyId;
                         cAMShapeTool.Id = cAMShapeTool2.Id;
                         cAMShapeTool.CommoncutGroupId = cAMShapeTool2.CommoncutGroupId;
-                        cAMShapeTool.CAMShapeParam.MarkingShapes.AddRange(cAMShapeTool2.CAMShapeParam.MarkingShapes.ToList());
-                        cAMShapeTool.CAMShapeParam.OpenShapes.AddRange(cAMShapeTool2.CAMShapeParam.OpenShapes.ToList());
-                        cAMShapeTool.CAMShapeParam.CommonCutObjects.AddRange(cAMShapeTool2.CAMShapeParam.CommonCutObjects.ToList());
+                        cAMShapeTool.CAMShapeParam.MarkingShapes.AddRange([.. cAMShapeTool2.CAMShapeParam.MarkingShapes]);
+                        cAMShapeTool.CAMShapeParam.OpenShapes.AddRange([.. cAMShapeTool2.CAMShapeParam.OpenShapes]);
+                        cAMShapeTool.CAMShapeParam.CommonCutObjects.AddRange([.. cAMShapeTool2.CAMShapeParam.CommonCutObjects]);
                         list_2.RemoveAt(num3);
                         break;
                     }
@@ -1924,7 +1924,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                     }
                 }
-                return connectionData == null || flag && flag2 && (!flag3 || !flag4);
+                return connectionData == null || (flag && flag2 && (!flag3 || !flag4));
             }
             return true;
         }
@@ -2020,7 +2020,7 @@ namespace SteelsCAM.CadCam.Command
                     CloseShapeTool closedShapeOuterLayer = list[0].CAMShapeParam.ClosedShapeOuterLayer;
                     CloseShapeTool closedShapeOuterLayer2 = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
                     closedShapeOuterLayer.CloseShapeParam.DrawingObjects.Clear();
-                    closedShapeOuterLayer.CloseShapeParam.DrawingObjects.AddRange(closedShapeOuterLayer2.CloseShapeParam.DrawingObjects.ToList());
+                    closedShapeOuterLayer.CloseShapeParam.DrawingObjects.AddRange([.. closedShapeOuterLayer2.CloseShapeParam.DrawingObjects]);
                     camshapeTool_0 = list[0];
                 }
                 else
@@ -2032,7 +2032,7 @@ namespace SteelsCAM.CadCam.Command
                     CloseShapeTool closedShapeOuterLayer3 = list2[0].CAMShapeParam.ClosedShapeOuterLayer;
                     CloseShapeTool closedShapeOuterLayer4 = camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer;
                     closedShapeOuterLayer3.CloseShapeParam.DrawingObjects.Clear();
-                    closedShapeOuterLayer3.CloseShapeParam.DrawingObjects.AddRange(closedShapeOuterLayer4.CloseShapeParam.DrawingObjects.ToList());
+                    closedShapeOuterLayer3.CloseShapeParam.DrawingObjects.AddRange([.. closedShapeOuterLayer4.CloseShapeParam.DrawingObjects]);
                     camshapeTool_1 = list2[0];
                 }
                 else

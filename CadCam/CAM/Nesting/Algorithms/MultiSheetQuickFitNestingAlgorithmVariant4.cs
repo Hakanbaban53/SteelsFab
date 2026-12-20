@@ -634,7 +634,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                             list5.Add(camshapeTool_5);
                             list_11.Add(camshapeTool_5);
                             list3.Add(cAMShapeTool4);
-                            list6.AddRange(camshapeTool_5.CAMShapeParam.ClosedShapeInnerObjects.ToList());
+                            list6.AddRange([.. camshapeTool_5.CAMShapeParam.ClosedShapeInnerObjects]);
                             list.Clear();
                             list.AddRange(list_11);
                             CAMShapeTool cAMShapeTool5 = list2.FirstOrDefault(cAMShapeTool6 => cAMShapeTool6.Id == camshapeTool_5.Id);
@@ -2650,7 +2650,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             list_10 = [];
             list_11 = [];
             list_1.Clear();
-            List<CAMShapeTool> source = method_18(wpfcamCanvas_0.DataModel.ActiveDrawingObjects.Cast<CAMShapeTool>().ToList());
+            List<CAMShapeTool> source = method_18([.. wpfcamCanvas_0.DataModel.ActiveDrawingObjects.Cast<CAMShapeTool>()]);
             source = [.. source.Select(cAMShapeTool => cAMShapeTool.Clone() as CAMShapeTool)];
             source.ForEach(cAMShapeTool =>
             {
@@ -3830,7 +3830,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     int count = @class.List_0.Count;
                     List<CAMShapeTool> list3 = [];
                     string string_0 = @class.List_0[0].Id;
-                    list3.AddRange(@class.List_0.Where(cAMShapeTool => string.Equals(cAMShapeTool.Id, string_0, StringComparison.Ordinal)).ToList());
+                    list3.AddRange([.. @class.List_0.Where(cAMShapeTool => string.Equals(cAMShapeTool.Id, string_0, StringComparison.Ordinal))]);
                     SizeF sizeF = smethod_2(@class.List_0, wpfcamCanvas_0);
                     double_14 = sizeF.Height;
                     double_15 = sizeF.Width;
@@ -3946,7 +3946,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     int count = @class.List_0.Count;
                     List<CAMShapeTool> list3 = [];
                     string string_0 = @class.List_0[0].Id;
-                    list3.AddRange(@class.List_0.Where(cAMShapeTool => string.Equals(cAMShapeTool.Id, string_0, StringComparison.Ordinal)).ToList());
+                    list3.AddRange([.. @class.List_0.Where(cAMShapeTool => string.Equals(cAMShapeTool.Id, string_0, StringComparison.Ordinal))]);
                     SizeF sizeF = smethod_2(@class.List_0, wpfcamCanvas_0);
                     double_14 = sizeF.Height;
                     double_15 = sizeF.Width;

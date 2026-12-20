@@ -87,10 +87,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             public static bool IsLaserMachine(string string0)
             {
                 return !string.IsNullOrEmpty(string0) && string0.ToUpperInvariant() switch
-                    {
-                        "FIB210" or "FIB3000" => true,
-                        _ => false,
-                    };
+                {
+                    "FIB210" or "FIB3000" => true,
+                    _ => false,
+                };
             }
         }
 

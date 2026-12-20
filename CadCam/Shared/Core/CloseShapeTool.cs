@@ -1467,7 +1467,7 @@ namespace SteelsCAM.CadCam
             }
             else
             {
-                closeShapeParameter_0.DrawingObjects.AddRange(list0.ToList());
+                closeShapeParameter_0.DrawingObjects.AddRange([.. list0]);
             }
             CloseShapeTool closeShapeTool = (CloseShapeTool)ShapeFactory.CreateShape(CommonEnums.eShape.ClosedShape, closeShapeParameter_0);
             closeShapeTool.OperationMode = list0[0].OperationMode;
@@ -1854,7 +1854,7 @@ namespace SteelsCAM.CadCam
                         int int_0;
                         for (int_0 = 0; int_0 < list_3.Count; int_0++)
                         {
-                            list3.AddRange(list_2.Where(pointOfShape5 => pointOfShape5.DrawObject == list_3[int_0].DrawObject).ToList());
+                            list3.AddRange([.. list_2.Where(pointOfShape5 => pointOfShape5.DrawObject == list_3[int_0].DrawObject)]);
                         }
                         list3.ForEach(item3 =>
                         {
@@ -2151,7 +2151,7 @@ namespace SteelsCAM.CadCam
                         int int_0;
                         for (int_0 = 0; int_0 < list_4.Count; int_0++)
                         {
-                            list.AddRange(list_3.Where(pointOfShape4 => pointOfShape4.DrawObject == list_4[int_0].DrawObject).ToList());
+                            list.AddRange([.. list_3.Where(pointOfShape4 => pointOfShape4.DrawObject == list_4[int_0].DrawObject)]);
                         }
                         list.ForEach(item =>
                         {
@@ -2742,7 +2742,7 @@ namespace SteelsCAM.CadCam
                     EndPoint = ilist_0[i % num]
                 });
             }
-            return list.OrderByDescending(edge_0 => Math.Abs(edge_0.StartPoint.Y - edge_0.EndPoint.Y)).ToList();
+            return [.. list.OrderByDescending(edge_0 => Math.Abs(edge_0.StartPoint.Y - edge_0.EndPoint.Y))];
         }
 
         private void Update()

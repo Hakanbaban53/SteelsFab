@@ -89,9 +89,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static bool PointInPoint(UnitPoint unitPoint0, UnitPoint unitPoint1, double double0)
         {
-            return !unitPoint0.IsEmpty && !unitPoint1.IsEmpty
-                ? unitPoint0.X >= unitPoint1.X - double0 && unitPoint0.X <= unitPoint1.X + double0 && unitPoint0.Y >= unitPoint1.Y - double0 && unitPoint0.Y <= unitPoint1.Y + double0
-                : false;
+            return !unitPoint0.IsEmpty && !unitPoint1.IsEmpty && unitPoint0.X >= unitPoint1.X - double0 && unitPoint0.X <= unitPoint1.X + double0 && unitPoint0.Y >= unitPoint1.Y - double0 && unitPoint0.Y <= unitPoint1.Y + double0;
         }
 
         public static UnitPoint NearestPointOnCircle(UnitPoint unitPoint0, double double0, UnitPoint unitPoint1, double double1)

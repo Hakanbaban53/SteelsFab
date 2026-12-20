@@ -7304,23 +7304,16 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CommonEnums.DrawingObjectCollectionType drawingObjectCollectionType = ShapeHelper.smethod_100(list_1, bool_0: true);
             UnitPoint unitPoint_ = ShapeHelper.smethod_98(eShape_, list_1);
             List<IDrawObject> list_2 = [];
-            switch (drawingObjectCollectionType)
+            list_2 = drawingObjectCollectionType switch
             {
-                case CommonEnums.DrawingObjectCollectionType.OnlyLines:
-                    list_2 = CuttingOrderHelper.ArrangeLineObjectsAccordingToWiderAngle(bool0: false, list_1);
-                    break;
-                default:
-                    list_2 = CuttingOrderHelper.GetBottomRightObjects(closeShapeTool, list_1);
-                    break;
-                case CommonEnums.DrawingObjectCollectionType.OnlyArcs:
-                case CommonEnums.DrawingObjectCollectionType.LinesAndArcs:
-                    list_2 = ShapeHelper.smethod_102(closeShapeTool, list_1)
-                        ? CuttingOrderHelper.ArrangeDrawingObjectsAccordingToConvexArcOrCurve(closeShapeTool, list_1)
-                        : drawingObjectCollectionType == CommonEnums.DrawingObjectCollectionType.LinesAndArcs
-                            ? CuttingOrderHelper.ArrangeDrawingObjectsAccordingToLongestLine(list_1)
-                            : CuttingOrderHelper.GetBottomRightObjects(closeShapeTool, list_1);
-                    break;
-            }
+                CommonEnums.DrawingObjectCollectionType.OnlyLines => CuttingOrderHelper.ArrangeLineObjectsAccordingToWiderAngle(bool0: false, list_1),
+                CommonEnums.DrawingObjectCollectionType.OnlyArcs or CommonEnums.DrawingObjectCollectionType.LinesAndArcs => ShapeHelper.smethod_102(closeShapeTool, list_1)
+                                        ? CuttingOrderHelper.ArrangeDrawingObjectsAccordingToConvexArcOrCurve(closeShapeTool, list_1)
+                                        : drawingObjectCollectionType == CommonEnums.DrawingObjectCollectionType.LinesAndArcs
+                                            ? CuttingOrderHelper.ArrangeDrawingObjectsAccordingToLongestLine(list_1)
+                                            : CuttingOrderHelper.GetBottomRightObjects(closeShapeTool, list_1),
+                _ => CuttingOrderHelper.GetBottomRightObjects(closeShapeTool, list_1),
+            };
             list_2 = [.. list_2.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Marking)];
             if (list_2.IsNullOrEmpty())
             {
@@ -7502,7 +7495,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool IsValidConfigurationForInnnerLeadOutZero(int int0, int int1, int int2, int int3)
         {
-            MachineMasterDataProvider machineMasterDataProvider = MachineMasterDataProvider.GetMachineMasterDataProvider();
+            _ = MachineMasterDataProvider.GetMachineMasterDataProvider();
             Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMastersMachineNames();
             string text = machineMastersMachineNames[int0];
             string text2;

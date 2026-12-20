@@ -101,7 +101,7 @@ namespace SteelsCAM.Printing.Utils
                     SaveSettings(settingsPath, new CupsSettings(Paper.Id, selectedOrientation));
                 }
 
-                return new PrintSettings(media.Values.Select(item => item.Paper).ToArray(), Paper, selectedOrientation, margins);
+                return new PrintSettings([.. media.Values.Select(item => item.Paper)], Paper, selectedOrientation, margins);
             }
             finally
             {

@@ -215,13 +215,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return true;
             }
-            if (mCommonCutCombination == null)
-            {
-                return true;
-            }
-            return camshapeTool_0.UniqueID != mCommonCutCombination.SelectedCamShape.UniqueID
-                ? true
-                : lineTool_0.Id != mCommonCutCombination.SelectedLine.Id || !mGuideArrow.GuideParam.ArrowReferencePoint.EqualsInPrecision(LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint), 0.001);
+            return mCommonCutCombination == null || camshapeTool_0.UniqueID != mCommonCutCombination.SelectedCamShape.UniqueID || lineTool_0.Id != mCommonCutCombination.SelectedLine.Id || !mGuideArrow.GuideParam.ArrowReferencePoint.EqualsInPrecision(LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint), 0.001);
         }
 
         private static void smethod_4(CommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, LineTool lineTool_0)
@@ -360,11 +354,9 @@ namespace SteelsCAM.CadCam.Command
         private static int smethod_11(LineTool lineTool_0)
         {
             double num = LineHelper.LineAngle(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint);
-            if (num is > 0.0 and <= 90.0)
-            {
-                return 1;
-            }
-            return num is > 90.0 and <= 180.0 ? 2 : num is > 180.0 and <= 270.0 ? 3 : num is > 270.0 and <= 360.0 or 0.0 ? 4 : -1;
+            return num is > 0.0 and <= 90.0
+                ? 1
+                : num is > 90.0 and <= 180.0 ? 2 : num is > 180.0 and <= 270.0 ? 3 : num is (> 270.0 and <= 360.0) or 0.0 ? 4 : -1;
         }
 
         private static List<Class777> smethod_12(List<CAMShapeTool> list_0, LineTool lineTool_1)

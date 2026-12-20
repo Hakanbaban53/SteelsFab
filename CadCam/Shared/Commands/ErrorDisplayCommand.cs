@@ -676,7 +676,7 @@ namespace SteelsCAM.CadCam.Command
                             List<IDrawObject> list_1 = [];
                             closedShapeInnerObjects.ForEach(closeShapeTool_0 =>
                             {
-                                list_1.AddRange(closeShapeTool_0.CloseShapeParam.DrawingObjects.ToList());
+                                list_1.AddRange([.. closeShapeTool_0.CloseShapeParam.DrawingObjects]);
                             });
                             if (list_1.IsNullOrEmpty() || list_1.Count != 2)
                             {

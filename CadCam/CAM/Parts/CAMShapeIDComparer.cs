@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam
     {
         public bool Equals(CAMShapeTool x, CAMShapeTool y)
         {
-            return ReferenceEquals(x, y) || x is not null && y is not null && x.Id == y.Id;
+            return ReferenceEquals(x, y) || (x is not null && y is not null && x.Id == y.Id);
         }
 
         public int GetHashCode(CAMShapeTool obj)

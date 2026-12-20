@@ -818,7 +818,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return null;
             }
-            bool bool_3 = (!flag || !flag2);
+            bool bool_3 = !flag || !flag2;
             return smethod_7(list0, eRotationDirection0, bool2, flag, flag2, bool_3);
         }
 

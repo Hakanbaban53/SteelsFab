@@ -94,8 +94,8 @@ namespace SteelsCAM.CadCam.Command
                 List<IDrawObject> list = ExplodeHelper.ExplodeComplexToSimple(CurrentCanvas, list_3);
                 if (list.Count > list_3.Count)
                 {
-                    list_0.AddRange(list_3.ToList());
-                    list_1.AddRange(list.ToList());
+                    list_0.AddRange([.. list_3]);
+                    list_1.AddRange([.. list]);
                 }
                 List<IDrawObject> list2 = [.. from idrawObject_0 in list
                                            where method_1(idrawObject_0)

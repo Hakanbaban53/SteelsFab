@@ -279,11 +279,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             List<UnitPoint> list3 = [];
             if (list != null)
             {
-                list3.AddRange(list.Distinct().ToList());
+                list3.AddRange([.. list.Distinct()]);
             }
             if (list2 != null)
             {
-                list3.AddRange(list2.Distinct().ToList());
+                list3.AddRange([.. list2.Distinct()]);
             }
             _ = (list3?.RemoveAll(unitPoint => unitPoint == UnitPoint.Empty || unitPoint == UnitPoint.Null));
             return list3;

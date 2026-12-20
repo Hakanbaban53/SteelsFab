@@ -654,14 +654,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             if (list != null)
             {
                 closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
-                closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(list.ToList());
+                closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange([.. list]);
             }
             _ = LoopHelper.DeleteLoopsAutomaticIncludingBevel(closeShapeTool_0);
             list = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, eArc3PDirection_, bool0: true);
             if (list != null)
             {
                 closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
-                closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(list.ToList());
+                closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange([.. list]);
             }
             ShapeHelper.ConvertCurveToArc(closeShapeTool_0.CloseShapeParam.DrawingObjects, bool0: true);
         }

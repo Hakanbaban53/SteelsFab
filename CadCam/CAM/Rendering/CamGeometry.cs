@@ -533,13 +533,13 @@ namespace SteelsCAM.CadCam
                 {
                     if (list_5[num2].ObjectType == CommonEnums.eShape.Point)
                     {
-                        list2.AddRange(list_4[num2].Points.Select(ToContourPoint).ToList());
+                        list2.AddRange([.. list_4[num2].Points.Select(ToContourPoint)]);
                         list2.Add(ToContourPoint(list_5[num2].Points[0]));
                         num++;
                     }
                     else if (list_5[num2].ObjectType is CommonEnums.eShape.Arc or CommonEnums.eShape.Curve)
                     {
-                        list2.AddRange(list_4[num2].Points.Select(ToContourPoint).ToList());
+                        list2.AddRange([.. list_4[num2].Points.Select(ToContourPoint)]);
                         List<Point> list4 = [.. list_5[num2].Points.Select(ToContourPoint)];
                         list4.Reverse();
                         list2.AddRange(list4);
@@ -548,7 +548,7 @@ namespace SteelsCAM.CadCam
                 }
                 List<UnitPoint> list5 = [.. pointsData2.Points];
                 list5.Reverse();
-                list2.AddRange(list5.Select(ToContourPoint).ToList());
+                list2.AddRange([.. list5.Select(ToContourPoint)]);
                 if (flag)
                 {
                     if (list2.First() == list2.Last())
@@ -584,8 +584,8 @@ namespace SteelsCAM.CadCam
                 }
                 if (num2 < list_4.Count && list_5[num2].ObjectType == CommonEnums.eShape.Point)
                 {
-                    list.AddRange((from unitPoint_0 in list_4[num2].Points.Skip(1)
-                                   select ToContourPoint(unitPoint_0)).ToList());
+                    list.AddRange([.. (from unitPoint_0 in list_4[num2].Points.Skip(1)
+                                   select ToContourPoint(unitPoint_0))]);
                     list.Add(ToContourPoint(list_5[num2].Points[0]));
                     num++;
                 }
@@ -601,7 +601,7 @@ namespace SteelsCAM.CadCam
                     {
                         list2.Add(list2[0]);
                     }
-                    list.AddRange(list2.Select(ToContourPoint).ToList());
+                    list.AddRange([.. list2.Select(ToContourPoint)]);
                 }
                 Point point = list[0];
                 list.Add(point);

@@ -1839,7 +1839,7 @@ namespace SteelsCAM.CadCam
 
         private static bool smethod_0(PdfExportSettings pdfExportSettings_0)
         {
-            return pdfExportSettings_0.SavePdfSeparately || !pdfExportSettings_0.ShowTotalCutList && !pdfExportSettings_0.ShowTotalJobList;
+            return pdfExportSettings_0.SavePdfSeparately || (!pdfExportSettings_0.ShowTotalCutList && !pdfExportSettings_0.ShowTotalJobList);
         }
 
         private void method_11(NestingReport nestingReport_0, SheetData sheetData_0, bool bool_1)

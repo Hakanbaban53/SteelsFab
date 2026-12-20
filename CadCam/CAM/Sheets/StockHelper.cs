@@ -141,7 +141,7 @@ namespace SteelsCAM.CadCam
             };
             StockUsedSheetInfo stockUsedSheetInfo2 = stockUsedSheetInfo;
             Configuration configurationSettings = wpfcamCanvas_0.ConfigurationSettings;
-            MachineMasterDataProvider machineMasterDataProvider = MachineMasterDataProvider.GetMachineMasterDataProvider();
+            _ = MachineMasterDataProvider.GetMachineMasterDataProvider();
             Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMastersMachineNames();
             int machineId = configurationSettings.MachineId;
             if (machineId <= 0)
@@ -192,7 +192,7 @@ namespace SteelsCAM.CadCam
                 MeasurementUnit = wpfcamCanvas_0.ConfigurationSettings.MeasurementUnit
             };
             StockUsedSheetInfo stockUsedSheetInfo2 = stockUsedSheetInfo;
-            MachineMasterDataProvider machineMasterDataProvider = MachineMasterDataProvider.GetMachineMasterDataProvider();
+            _ = MachineMasterDataProvider.GetMachineMasterDataProvider();
             Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMastersMachineNames();
             if (machineMastersMachineNames.TryGetValue(stockSheetInfo_0.MachineId, out string? value))
             {

@@ -1459,7 +1459,7 @@ namespace SteelsCAM.CadCam
                     }
                 }
             });
-            list2.AddRange(closeShapeTool_0.ToList());
+            list2.AddRange([.. closeShapeTool_0]);
             List<CloseShapeTool> list3 = CAMShapeParam.MarkingShapes;
             if (bool1 && !list3.IsNullOrEmpty())
             {
@@ -1526,7 +1526,7 @@ namespace SteelsCAM.CadCam
             CAMShapeTool cAMShapeTool2 = (CAMShapeTool)camshapeTool_0.Clone();
             List<CloseShapeTool> list2 = [cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer];
             List<CloseShapeTool> list3 = list2;
-            list3.AddRange(cAMShapeTool2.CAMShapeParam.ClosedShapeInnerObjects.ToArray());
+            list3.AddRange([.. cAMShapeTool2.CAMShapeParam.ClosedShapeInnerObjects]);
             CAMShapeTool cAMShapeTool3 = CreateCAMShapeV2(list3, cAMShapeTool2.CAMShapeParam.MarkingShapes, cAMShapeTool2.CAMShapeParam.OpenShapes, cAMShapeTool2.CAMShapeParam.CommonCutObjects);
             return cAMShapeTool3 != null ? camshapeTool_0 : (IDrawObject?)null;
         }

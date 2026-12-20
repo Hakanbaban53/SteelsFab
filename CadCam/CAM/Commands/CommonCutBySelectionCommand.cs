@@ -383,13 +383,13 @@ namespace SteelsCAM.CadCam.Command
             List<CAMShapeTool> list_0 = [camshapeTool_3];
             if (camshapeTool_3.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
             {
-                list_0.AddRange(list3.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_3.CommoncutGroupId && cAMShapeTool != camshapeTool_3).ToList());
+                list_0.AddRange([.. list3.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_3.CommoncutGroupId && cAMShapeTool != camshapeTool_3)]);
             }
             _ = list3.RemoveAll(cAMShapeTool => list_0.Any(cAMShapeTool2 => cAMShapeTool2 == cAMShapeTool));
             List<CAMShapeTool> list_1 = [camshapeTool_4];
             if (camshapeTool_4.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
             {
-                list_1.AddRange(list3.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_4.CommoncutGroupId && cAMShapeTool != camshapeTool_4).ToList());
+                list_1.AddRange([.. list3.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_4.CommoncutGroupId && cAMShapeTool != camshapeTool_4)]);
                 list_1.Skip(1).ToList().ForEach(cAMShapeTool =>
                 {
                     cAMShapeTool.Move(unitPoint_0);
@@ -528,13 +528,13 @@ namespace SteelsCAM.CadCam.Command
             List<CAMShapeTool> list2 = list;
             if (camshapeTool_3.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
             {
-                list2.AddRange(source.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_3.CommoncutGroupId).ToList());
+                list2.AddRange([.. source.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_3.CommoncutGroupId)]);
             }
             List<CAMShapeTool> list3 = [camshapeTool_4];
             List<CAMShapeTool> list4 = list3;
             if (camshapeTool_4.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
             {
-                list4.AddRange(source.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_4.CommoncutGroupId).ToList());
+                list4.AddRange([.. source.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_4.CommoncutGroupId)]);
             }
             if (!list2.Any(cAMShapeTool => toolPath_0.FindLeadPointIndex(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer) != -1) && !list4.Any(cAMShapeTool => toolPath_0.FindLeadPointIndex(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer) != -1))
             {
@@ -570,13 +570,7 @@ namespace SteelsCAM.CadCam.Command
             IDrawObject drawObject2 = ShapeHelper.smethod_65(lineTool_3, camshapeTool_3.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
             IDrawObject drawObject3 = ShapeHelper.smethod_64(lineTool_4, camshapeTool_4.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
             IDrawObject drawObject4 = ShapeHelper.smethod_65(lineTool_4, camshapeTool_4.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
-            if (drawObject is LineTool && drawObject.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint && (drawObject as LineTool).LineParam.Angle.EqualsInPrecision(lineTool_3.LineParam.Angle, double_))
-            {
-                return false;
-            }
-            return drawObject2 is LineTool && drawObject2.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint && (drawObject2 as LineTool).LineParam.Angle.EqualsInPrecision(lineTool_3.LineParam.Angle, double_)
-                ? false
-                : (drawObject3 is not LineTool || drawObject3.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint || !(drawObject3 as LineTool).LineParam.Angle.EqualsInPrecision(lineTool_4.LineParam.Angle, double_)) && (drawObject4 is not LineTool || drawObject4.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint || !(drawObject4 as LineTool).LineParam.Angle.EqualsInPrecision(lineTool_4.LineParam.Angle, double_));
+            return (drawObject is not LineTool || drawObject.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint || !(drawObject as LineTool).LineParam.Angle.EqualsInPrecision(lineTool_3.LineParam.Angle, double_)) && (drawObject2 is not LineTool || drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint || !(drawObject2 as LineTool).LineParam.Angle.EqualsInPrecision(lineTool_3.LineParam.Angle, double_)) && (drawObject3 is not LineTool || drawObject3.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint || !(drawObject3 as LineTool).LineParam.Angle.EqualsInPrecision(lineTool_4.LineParam.Angle, double_)) && (drawObject4 is not LineTool || drawObject4.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint || !(drawObject4 as LineTool).LineParam.Angle.EqualsInPrecision(lineTool_4.LineParam.Angle, double_));
         }
 
         private bool method_9(List<CAMShapeTool> list_2, LineTool lineTool_3, List<CAMShapeTool> list_3, LineTool lineTool_4, ref UnitPoint unitPoint_1)

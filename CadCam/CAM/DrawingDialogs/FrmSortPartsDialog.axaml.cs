@@ -1451,7 +1451,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             else if (row == row2)
             {
                 flag = false;
-                flag2 = (column < column2);
+                flag2 = column < column2;
             }
             int count = gridPartsContainer.ColumnDefinitions.Count;
             IEnumerable<Control> source = gridPartsContainer.Children.Cast<Control>();
@@ -2033,7 +2033,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private bool method_60(Grid grid_0, Grid grid_1)
         {
-            return !method_56(grid_0) ? false : method_56(grid_1) && grid_0.Name != grid_1.Name;
+            return method_56(grid_0) && method_56(grid_1) && grid_0.Name != grid_1.Name;
         }
 
         private static Tuple<Grid, Border, UcPartPreview> method_63(Grid grid_0)

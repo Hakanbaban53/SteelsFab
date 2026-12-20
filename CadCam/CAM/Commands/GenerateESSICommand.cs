@@ -2731,7 +2731,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static bool smethod_20(IDrawObject idrawObject_0, List<IDrawObject> list_0, bool bool_5)
         {
-            return !bool_5 ? false : idrawObject_0 != null && list_0 != null && list_0.Contains(idrawObject_0);
+            return bool_5 && idrawObject_0 != null && list_0 != null && list_0.Contains(idrawObject_0);
         }
 
         private static bool method_14(IDrawObject idrawObject_0)

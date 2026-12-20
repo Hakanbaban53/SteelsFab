@@ -51,13 +51,11 @@ namespace DXFLibrary
                         {
                             object_ = "AC1015";
                         }
-                        else if (reader0.CurrentLineString == "AC1006")
-                        {
-                            object_ = "AC1006";
-                        }
                         else
                         {
-                            object_ = reader0.CurrentLineString == "AC1012"
+                            object_ = reader0.CurrentLineString == "AC1006"
+                                ? "AC1006"
+                                : reader0.CurrentLineString == "AC1012"
                                 ? "AC1012"
                                 : reader0.CurrentLineString == "AC1009" ? "AC1009" : (!(reader0.CurrentLineString == "AC1021")) ? "Unknown" : "AC1021";
                         }

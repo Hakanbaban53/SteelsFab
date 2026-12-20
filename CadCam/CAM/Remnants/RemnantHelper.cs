@@ -745,7 +745,7 @@ namespace SteelsCAM.CadCam
                     continue;
                 }
                 List<CloseShapeTool> list = [.. list_0.Take(i)];
-                list.AddRange(list_0.Skip(i + 1).ToList());
+                list.AddRange([.. list_0.Skip(i + 1)]);
                 using SKPath region = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(closeShapeTool));
                 for (int j = 0; j < list.Count; j++)
                 {
@@ -1068,7 +1068,7 @@ namespace SteelsCAM.CadCam
             }
             if (list0 != null)
             {
-                list.AddRange(list0.Select(remnantTool2 => remnantTool2.Clone() as RemnantTool).ToList());
+                list.AddRange([.. list0.Select(remnantTool2 => remnantTool2.Clone() as RemnantTool)]);
             }
             if (list.IsNullOrEmpty())
             {

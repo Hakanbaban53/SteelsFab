@@ -13,12 +13,9 @@ namespace SteelsCAM.Simulator
 
         internal static SimulationAudioOutput Open()
         {
-            if (OperatingSystem.IsWindows())
-            {
-                return new WindowsOutput();
-            }
-
-            return OperatingSystem.IsMacOS()
+            return OperatingSystem.IsWindows()
+                ? new WindowsOutput()
+                : OperatingSystem.IsMacOS()
                 ? new MacOutput()
                 : OperatingSystem.IsAndroid() && AndroidOutputFactory is { } open
                 ? open()

@@ -576,45 +576,45 @@ namespace SteelsCAM.CadCam.Command
         private static bool method_2(IDrawObject idrawObject_0)
         {
             return idrawObject_0.IsProductionGeometry && idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting && idrawObject_0.ObjectType switch
-                {
-                    CommonEnums.eShape.Text or CommonEnums.eShape.Remnant or CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or CommonEnums.eShape.MText or CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Image => false,
-                    CommonEnums.eShape.Line => throw new NotImplementedException(),
-                    CommonEnums.eShape.Circle => throw new NotImplementedException(),
-                    CommonEnums.eShape.Arc => throw new NotImplementedException(),
-                    CommonEnums.eShape.Rectangle => throw new NotImplementedException(),
-                    CommonEnums.eShape.Ellipse => throw new NotImplementedException(),
-                    CommonEnums.eShape.PolyLine => throw new NotImplementedException(),
-                    CommonEnums.eShape.Polygon => throw new NotImplementedException(),
-                    CommonEnums.eShape.ClosedShape => throw new NotImplementedException(),
-                    CommonEnums.eShape.LeadInLeadOut => throw new NotImplementedException(),
-                    CommonEnums.eShape.CAMShape => throw new NotImplementedException(),
-                    CommonEnums.eShape.CuttingTool => throw new NotImplementedException(),
-                    CommonEnums.eShape.Arc2 => throw new NotImplementedException(),
-                    CommonEnums.eShape.Arc3 => throw new NotImplementedException(),
-                    CommonEnums.eShape.BezierCurve => throw new NotImplementedException(),
-                    CommonEnums.eShape.PolyBezierCurve => throw new NotImplementedException(),
-                    CommonEnums.eShape.Curve => throw new NotImplementedException(),
-                    CommonEnums.eShape.Spline => throw new NotImplementedException(),
-                    CommonEnums.eShape.RectangleUsingHeightWidth => throw new NotImplementedException(),
-                    CommonEnums.eShape.RectangleUsingStartPointEndPoint => throw new NotImplementedException(),
-                    CommonEnums.eShape.LineUsingInputDialog => throw new NotImplementedException(),
-                    CommonEnums.eShape.CircleUsingInputDialog => throw new NotImplementedException(),
-                    CommonEnums.eShape.PolygonUsingInputDialog => throw new NotImplementedException(),
-                    CommonEnums.eShape.EllipseUsingInputDialog => throw new NotImplementedException(),
-                    CommonEnums.eShape.Point => throw new NotImplementedException(),
-                    CommonEnums.eShape.Oval => throw new NotImplementedException(),
-                    CommonEnums.eShape.RadiusSlot => throw new NotImplementedException(),
-                    CommonEnums.eShape.CommonCutGuide => throw new NotImplementedException(),
-                    CommonEnums.eShape.CommonCutLeadGuide => throw new NotImplementedException(),
-                    CommonEnums.eShape.CommonCutLeadDirectionGuide => throw new NotImplementedException(),
-                    CommonEnums.eShape.JoinTool => throw new NotImplementedException(),
-                    CommonEnums.eShape.Square => throw new NotImplementedException(),
-                    CommonEnums.eShape.EquilateralTriangle => throw new NotImplementedException(),
-                    CommonEnums.eShape.Triangle => throw new NotImplementedException(),
-                    CommonEnums.eShape.IrregularShape => throw new NotImplementedException(),
-                    CommonEnums.eShape.TextMark => throw new NotImplementedException(),
-                    _ => true,
-                };
+            {
+                CommonEnums.eShape.Text or CommonEnums.eShape.Remnant or CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or CommonEnums.eShape.MText or CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Image => false,
+                CommonEnums.eShape.Line => throw new NotImplementedException(),
+                CommonEnums.eShape.Circle => throw new NotImplementedException(),
+                CommonEnums.eShape.Arc => throw new NotImplementedException(),
+                CommonEnums.eShape.Rectangle => throw new NotImplementedException(),
+                CommonEnums.eShape.Ellipse => throw new NotImplementedException(),
+                CommonEnums.eShape.PolyLine => throw new NotImplementedException(),
+                CommonEnums.eShape.Polygon => throw new NotImplementedException(),
+                CommonEnums.eShape.ClosedShape => throw new NotImplementedException(),
+                CommonEnums.eShape.LeadInLeadOut => throw new NotImplementedException(),
+                CommonEnums.eShape.CAMShape => throw new NotImplementedException(),
+                CommonEnums.eShape.CuttingTool => throw new NotImplementedException(),
+                CommonEnums.eShape.Arc2 => throw new NotImplementedException(),
+                CommonEnums.eShape.Arc3 => throw new NotImplementedException(),
+                CommonEnums.eShape.BezierCurve => throw new NotImplementedException(),
+                CommonEnums.eShape.PolyBezierCurve => throw new NotImplementedException(),
+                CommonEnums.eShape.Curve => throw new NotImplementedException(),
+                CommonEnums.eShape.Spline => throw new NotImplementedException(),
+                CommonEnums.eShape.RectangleUsingHeightWidth => throw new NotImplementedException(),
+                CommonEnums.eShape.RectangleUsingStartPointEndPoint => throw new NotImplementedException(),
+                CommonEnums.eShape.LineUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.CircleUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.PolygonUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.EllipseUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.Point => throw new NotImplementedException(),
+                CommonEnums.eShape.Oval => throw new NotImplementedException(),
+                CommonEnums.eShape.RadiusSlot => throw new NotImplementedException(),
+                CommonEnums.eShape.CommonCutGuide => throw new NotImplementedException(),
+                CommonEnums.eShape.CommonCutLeadGuide => throw new NotImplementedException(),
+                CommonEnums.eShape.CommonCutLeadDirectionGuide => throw new NotImplementedException(),
+                CommonEnums.eShape.JoinTool => throw new NotImplementedException(),
+                CommonEnums.eShape.Square => throw new NotImplementedException(),
+                CommonEnums.eShape.EquilateralTriangle => throw new NotImplementedException(),
+                CommonEnums.eShape.Triangle => throw new NotImplementedException(),
+                CommonEnums.eShape.IrregularShape => throw new NotImplementedException(),
+                CommonEnums.eShape.TextMark => throw new NotImplementedException(),
+                _ => true,
+            };
         }
 
         private void method_3(HashSet<Class982> hashSet_0, double double_2, double double_3, double double_4, double double_5, Quadrant quadrant_0)
@@ -761,9 +761,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static bool method_8(CommonEnums.eShape eShape_0, CommonEnums.eShape eShape_1)
         {
-            return eShape_0 == eShape_1
-                ? true
-                : eShape_0 == CommonEnums.eShape.Circle && eShape_1 == CommonEnums.eShape.Curve || eShape_0 == CommonEnums.eShape.Curve && eShape_1 == CommonEnums.eShape.Circle;
+            return eShape_0 == eShape_1 || (eShape_0 == CommonEnums.eShape.Circle && eShape_1 == CommonEnums.eShape.Curve) || (eShape_0 == CommonEnums.eShape.Curve && eShape_1 == CommonEnums.eShape.Circle);
         }
 
         private void method_9(QuadrantDrawingObject quadrantDrawingObject_0)
@@ -1074,14 +1072,12 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_20(string string_4)
         {
-            return string.IsNullOrEmpty(string_4)
-                ? false
-                : (dictionary_0.IsNullOrEmpty() || !dictionary_0.ContainsKey(string_4)) && (dictionary_1.IsNullOrEmpty() || !dictionary_1.ContainsKey(string_4));
+            return !string.IsNullOrEmpty(string_4) && (dictionary_0.IsNullOrEmpty() || !dictionary_0.ContainsKey(string_4)) && (dictionary_1.IsNullOrEmpty() || !dictionary_1.ContainsKey(string_4));
         }
 
         private bool method_21(string string_4)
         {
-            return string.IsNullOrEmpty(string_4) ? false : dictionary_2.IsNullOrEmpty() || !dictionary_2.ContainsKey(string_4);
+            return !string.IsNullOrEmpty(string_4) && (dictionary_2.IsNullOrEmpty() || !dictionary_2.ContainsKey(string_4));
         }
 
         private static Class1182 method_22(QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1)
@@ -1097,7 +1093,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_23()
         {
-            return dictionary_0.Count > 0 ? true : dictionary_1.Count > 0 || dictionary_2.Count > 0;
+            return dictionary_0.Count > 0 || dictionary_1.Count > 0 || dictionary_2.Count > 0;
         }
 
         private List<OverlapErrorTool> method_24()

@@ -498,7 +498,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                             list5.Add(camshapeTool_5);
                             list_11.Add(camshapeTool_5);
                             list3.Add(cAMShapeTool4);
-                            list6.AddRange(camshapeTool_5.CAMShapeParam.ClosedShapeInnerObjects.ToList());
+                            list6.AddRange([.. camshapeTool_5.CAMShapeParam.ClosedShapeInnerObjects]);
                             list.Clear();
                             list.AddRange(list_11);
                             CAMShapeTool cAMShapeTool5 = list2.FirstOrDefault(cAMShapeTool6 => cAMShapeTool6.Id == camshapeTool_5.Id);
@@ -2287,7 +2287,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             list_10 = [];
             list_11 = [];
             list_1.Clear();
-            List<CAMShapeTool> source = method_19(wpfcamCanvas_0.DataModel.ActiveDrawingObjects.Cast<CAMShapeTool>().ToList());
+            List<CAMShapeTool> source = method_19([.. wpfcamCanvas_0.DataModel.ActiveDrawingObjects.Cast<CAMShapeTool>()]);
             source = [.. source.Select(cAMShapeTool => cAMShapeTool.Clone() as CAMShapeTool)];
             source.ForEach(cAMShapeTool =>
             {

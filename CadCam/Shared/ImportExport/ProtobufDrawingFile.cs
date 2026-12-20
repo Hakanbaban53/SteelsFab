@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam
     {
         internal static bool ReadHeader(Stream input)
         {
-            return input.ReadByte() == 'P' && input.ReadByte() == 'B';
+            return input.ReadByte() is 'P' and 'B';
         }
 
         internal static void WriteHeader(Stream output)

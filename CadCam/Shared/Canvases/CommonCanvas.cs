@@ -1377,11 +1377,9 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 return smethod_5(objectForCorrectContour_0, objectForCorrectContour_1);
             }
-            if (objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Arc && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.Line)
-            {
-                return smethod_5(objectForCorrectContour_1, objectForCorrectContour_0);
-            }
-            return objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.PolyLine && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.Arc
+            return objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Arc && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.Line
+                ? smethod_5(objectForCorrectContour_1, objectForCorrectContour_0)
+                : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.PolyLine && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.Arc
                 ? smethod_6(objectForCorrectContour_0, objectForCorrectContour_1)
                 : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Arc && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.PolyLine
                 ? smethod_6(objectForCorrectContour_1, objectForCorrectContour_0)
@@ -1751,7 +1749,7 @@ namespace SteelsCAM.CadCam.Canvases
                     MCommandHelper.HandleRotate(Common.RotationAngle, empty, list);
                 }
                 MCommandHelper.mCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                MCommandHelper.mCanvas.DataModel.SetUndoRedoRotatedShapes(MCommandHelper.mCanvas.DataModel.SelectedObjects.Select(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id : (idrawObject_0 as CAMShapeTool).UniqueID).ToList(), isReverseRotate ? (0.0 - Common.RotationAngle) : Common.RotationAngle, empty);
+                MCommandHelper.mCanvas.DataModel.SetUndoRedoRotatedShapes([.. MCommandHelper.mCanvas.DataModel.SelectedObjects.Select(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id : (idrawObject_0 as CAMShapeTool).UniqueID)], isReverseRotate ? (0.0 - Common.RotationAngle) : Common.RotationAngle, empty);
                 DimensionUpdateHelper.ReferencePoint = empty;
                 DimensionUpdateHelper.RotationAngle = isReverseRotate ? (0.0 - Common.RotationAngle) : Common.RotationAngle;
                 DimensionUpdateHelper.UpdateDimensions(MCommandHelper.mCanvas, [.. MCommandHelper.mCanvas.DataModel.SelectedObjects], CommonEnums.eCommandType.Rotate);

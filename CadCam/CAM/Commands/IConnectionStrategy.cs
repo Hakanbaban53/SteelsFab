@@ -91,13 +91,13 @@ namespace SteelsCAM.CadCam.Command
         public static CAMShapeTool CreateValidShape(CAMShapeTool camshapeTool0, CAMShapeTool camshapeTool1, CAMShapeTool camshapeTool2)
         {
             List<CloseShapeTool> list = [.. camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects];
-            list.AddRange(camshapeTool1.CAMShapeParam.ClosedShapeInnerObjects.ToList());
+            list.AddRange([.. camshapeTool1.CAMShapeParam.ClosedShapeInnerObjects]);
             List<CloseShapeTool> list2 = [.. camshapeTool0.CAMShapeParam.MarkingShapes];
-            list2.AddRange(camshapeTool1.CAMShapeParam.MarkingShapes.ToList());
+            list2.AddRange([.. camshapeTool1.CAMShapeParam.MarkingShapes]);
             List<CloseShapeTool> list3 = [.. camshapeTool0.CAMShapeParam.OpenShapes];
-            list3.AddRange(camshapeTool1.CAMShapeParam.OpenShapes.ToList());
+            list3.AddRange([.. camshapeTool1.CAMShapeParam.OpenShapes]);
             List<IDrawObject> list4 = [.. camshapeTool0.CAMShapeParam.CommonCutObjects];
-            list4.AddRange(camshapeTool1.CAMShapeParam.CommonCutObjects.ToList());
+            list4.AddRange([.. camshapeTool1.CAMShapeParam.CommonCutObjects]);
             List<IDrawObject> drawingObjects = camshapeTool2.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
             List<CloseShapeTool> closeShapes = ConnectPartCommandHelper.GetCloseShapes(drawingObjects);
             if (closeShapes.IsNullOrEmpty())
@@ -520,7 +520,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                 }
                 List<IDrawObject> list3 = [.. camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects.SelectMany(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects)];
-                list3.AddRange(camshapeTool1.CAMShapeParam.ClosedShapeInnerObjects.SelectMany(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects).ToList());
+                list3.AddRange([.. camshapeTool1.CAMShapeParam.ClosedShapeInnerObjects.SelectMany(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects)]);
                 if (!IsLineIntersecting(list3, connectionLine.LineParam) && !IsLineIntersecting(list3, connectionLine2.LineParam))
                 {
                     List<CAMShapeTool> list_0 = [.. ConnectionStrategyInput.CamCanvas.DataModel.DrawingObjects.Cast<CAMShapeTool>()];

@@ -9,11 +9,9 @@ namespace SteelsCAM.CadCam
         {
             RectangleF rectangleF = (RectangleF)x;
             RectangleF rectangleF2 = (RectangleF)y;
-            if (rectangleF.Width < rectangleF2.Width)
-            {
-                return 1;
-            }
-            return rectangleF.Width > rectangleF2.Width
+            return rectangleF.Width < rectangleF2.Width
+                ? 1
+                : rectangleF.Width > rectangleF2.Width
                 ? -1
                 : rectangleF.Height < rectangleF2.Height ? 1 : rectangleF.Height > rectangleF2.Height ? -1 : 0;
         }

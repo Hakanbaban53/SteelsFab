@@ -879,16 +879,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             configuration.UseOffsetFromDatabase = !chkUseOffsetFromDatabase.IsChecked.Value;
             configuration.GenerateLeadOppositeToCuttingStrategy = chkGenerateLeadOppositeToCuttingStrategy.IsChecked.Value;
-            if (rbtnOuterStrategy2.IsChecked.Value)
-            {
-                configuration.CuttingStrategy = CommonEnums.CuttingStrategy.Strategy2;
-            }
-            else
-            {
-                configuration.CuttingStrategy = rbtnOuterStrategy3.IsChecked.Value
+            configuration.CuttingStrategy = rbtnOuterStrategy2.IsChecked.Value
+                ? CommonEnums.CuttingStrategy.Strategy2
+                : rbtnOuterStrategy3.IsChecked.Value
                     ? CommonEnums.CuttingStrategy.Strategy3
                     : rbtnOuterStrategy4.IsChecked.Value ? CommonEnums.CuttingStrategy.Strategy4 : CommonEnums.CuttingStrategy.Strategy1;
-            }
             if (rbOuterXPlusYPlus.IsChecked == true)
             {
                 configuration.XAxisDirection = CommonEnums.AxisDirection.Positive;
@@ -921,13 +916,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 configuration.InnerCuttingStrategy = CommonEnums.CuttingStrategy.Strategy2;
             }
-            else if (rbtnInnerStrategy3.IsChecked.Value)
-            {
-                configuration.InnerCuttingStrategy = CommonEnums.CuttingStrategy.Strategy3;
-            }
             else
             {
-                configuration.InnerCuttingStrategy = rbtnInnerStrategy4.IsChecked.Value
+                configuration.InnerCuttingStrategy = rbtnInnerStrategy3.IsChecked.Value
+                    ? CommonEnums.CuttingStrategy.Strategy3
+                    : rbtnInnerStrategy4.IsChecked.Value
                     ? CommonEnums.CuttingStrategy.Strategy4
                     : rbtnInnerStrategy5.IsChecked.Value ? CommonEnums.CuttingStrategy.Strategy5 : CommonEnums.CuttingStrategy.Strategy1;
             }
@@ -1077,7 +1070,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             currentLanguage = cmbLanguage.SelectedValue.ToString();
             if (!configuration.DoNotUseMicroJointThicknessFromDatabase)
             {
-                MaterialThickness materialThickness2 = new();
+                _ = new MaterialThickness();
                 float microJointThicknessValueByThicknessIdAndTypeId = MaterialThickness.GetMicroJointThicknessValueByThicknessIdAndTypeId(configuration.MaterialTypeId, configuration.MaterialThicknessId);
                 configuration.MicroJointLength = microJointThicknessValueByThicknessIdAndTypeId;
             }

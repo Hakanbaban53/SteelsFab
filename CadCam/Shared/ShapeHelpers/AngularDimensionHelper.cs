@@ -254,7 +254,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             };
             CurveTool curve3 = CurveTool.GetCurve(curveParameter3);
             double curveLenght = ArcHelper.GetCurveLenght(curve.CurveParam);
-            if ((curveLenght < textBoundingBox.Width + (2.0 * num2)))
+            if (curveLenght < textBoundingBox.Width + (2.0 * num2))
             {
                 double num19 = ArcHelper.GetCurveLenght(curve.CurveParam.Radius, 360.0) - curveLenght;
                 double num20 = (num19 / 2.0) - (2.0 * CommonConstants.MMScan);
@@ -290,7 +290,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     if (curve2.CurveParam.StartAngle is not 90.0 and not 270.0 and (<= 0.0 or >= 90.0) and (<= 270.0 or >= 360.0))
                     {
-                        if (curve2.CurveParam.StartAngle is > 90.0 and < 180.0 or > 180.0 and < 270.0)
+                        if (curve2.CurveParam.StartAngle is (> 90.0 and < 180.0) or (> 180.0 and < 270.0))
                         {
                             num21 = 180.0;
                         }

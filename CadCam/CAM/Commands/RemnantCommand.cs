@@ -649,7 +649,7 @@ namespace SteelsCAM.CadCam.Command
             double num = LineHelper.LineAngle(unitPoint, unitPoint_1);
             double double_ = PointHelper.Distance(unitPoint, unitPoint_1);
             double double_2 = num;
-            if (num is > 0.0 and <= 10.0 or >= 350.0 and <= 360.0)
+            if (num is (> 0.0 and <= 10.0) or (>= 350.0 and <= 360.0))
             {
                 double_2 = 0.0;
             }

@@ -132,20 +132,18 @@ namespace DXFLibrary
             {
                 return data2.data.GetType().ToString() == "System.Boolean";
             }
-            if (data2.code is >= 60 and <= 79 or >= 270 and <= 289 or >= 370 and <= 389 or >= 170 and <= 179)
+            if (data2.code is (>= 60 and <= 79) or (>= 270 and <= 289) or (>= 370 and <= 389) or (>= 170 and <= 179))
             {
                 return data2.data.GetType().ToString() == "System.Int16";
             }
-            if (data2.code is >= 90 and <= 99 or 1071)
+            if (data2.code is (>= 90 and <= 99) or 1071)
             {
                 return data2.data.GetType().ToString() == "System.Int32";
             }
-            if (data2.code is >= 10 and <= 59 or >= 110 and <= 149 or >= 210 and <= 239 or >= 1010 and <= 1059)
-            {
-                return data2.data.GetType().ToString() == "System.Double" || data2.data.GetType().ToString() == "System.Single";
-            }
-            return data2.code is not 100 and not 102 and not 105 and not 999 and (< 300 or > 369) and (< 390 or > 399) and (< 410 or > 419)
-                ? data2.code is >= 0 and <= 9 or >= 1000 and <= 1009 && data2.data.GetType().ToString() == "System.String"
+            return data2.code is (>= 10 and <= 59) or (>= 110 and <= 149) or (>= 210 and <= 239) or (>= 1010 and <= 1059)
+                ? data2.data.GetType().ToString() is "System.Double" or "System.Single"
+                : data2.code is not 100 and not 102 and not 105 and not 999 and (< 300 or > 369) and (< 390 or > 399) and (< 410 or > 419)
+                ? data2.code is (>= 0 and <= 9) or (>= 1000 and <= 1009) && data2.data.GetType().ToString() == "System.String"
                 : data2.data.GetType().ToString() == "System.String" && ((string)data2.data).Length <= 255;
         }
 

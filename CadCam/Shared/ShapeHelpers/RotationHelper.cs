@@ -17,8 +17,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             RectangleLight boundingRectangleLight = RectangleHelper.GetBoundingRectangleLight(wpfcommonCanvas0.DataModel.SelectedObjects.OfType<CAMShapeTool>().ToList());
             UnitPoint referencePoint = RectangleHelper.RectangleCenterPoint(boundingRectangleLight);
             RotateParts(wpfcommonCanvas0, [.. wpfcommonCanvas0.DataModel.SelectedObjects.OfType<CAMShapeTool>()], double0);
-            wpfcommonCanvas0.DataModel.SetUndoRedoRotatedShapes((from camshapeTool_0 in wpfcommonCanvas0.DataModel.SelectedObjects.OfType<CAMShapeTool>()
-                                                                 select camshapeTool_0.UniqueID).ToList(), double0, referencePoint);
+            wpfcommonCanvas0.DataModel.SetUndoRedoRotatedShapes([.. (from camshapeTool_0 in wpfcommonCanvas0.DataModel.SelectedObjects.OfType<CAMShapeTool>()
+                                                                 select camshapeTool_0.UniqueID)], double0, referencePoint);
             DimensionUpdateHelper.RotationAngle = double0;
             DimensionUpdateHelper.ReferencePoint = referencePoint;
             DimensionUpdateHelper.UpdateDimensions(wpfcommonCanvas0, [.. wpfcommonCanvas0.DataModel.SelectedObjects], CommonEnums.eCommandType.Rotate);

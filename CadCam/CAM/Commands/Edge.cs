@@ -22,12 +22,9 @@ namespace SteelsCAM.CadCam.Command
 
         public UnitPoint StartPoint
         {
-            get
-            {
-                return DrawObjParam is LineParameter
+            get => DrawObjParam is LineParameter
                     ? (DrawObjParam as LineParameter).StartPoint
                     : DrawObjParam is CurveParameter ? (DrawObjParam as CurveParameter).StartPoint : DrawObjParam.Points.First();
-            }
             set
             {
                 if (DrawObjParam is LineParameter)
@@ -47,12 +44,9 @@ namespace SteelsCAM.CadCam.Command
 
         public UnitPoint EndPoint
         {
-            get
-            {
-                return DrawObjParam is LineParameter
+            get => DrawObjParam is LineParameter
                     ? (DrawObjParam as LineParameter).EndPoint
                     : DrawObjParam is CurveParameter ? (DrawObjParam as CurveParameter).EndPoint : DrawObjParam.Points.Last();
-            }
             set
             {
                 if (DrawObjParam is LineParameter)

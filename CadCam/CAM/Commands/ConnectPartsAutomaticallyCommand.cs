@@ -359,7 +359,7 @@ namespace SteelsCAM.CadCam.Command
                 camshapeTool_0.CAMShapeParam.MarkingShapes.Clear();
                 camshapeTool_0.CAMShapeParam.CommonCutObjects.Clear();
                 camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer = closeShapes[0];
-                camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.AddRange(list_2.ToList());
+                camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.AddRange([.. list_2]);
                 camshapeTool_0.CAMShapeParam.OpenShapes.AddRange(list_3);
                 camshapeTool_0.CAMShapeParam.MarkingShapes.AddRange(list_4);
                 camshapeTool_0.CAMShapeParam.CommonCutObjects.AddRange(list_5);

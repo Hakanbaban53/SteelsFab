@@ -110,7 +110,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             CAMShapeTool cAMShapeTool3 = (CAMShapeTool)cAMShapeTool2.Clone();
             List<CloseShapeTool> list2 = [cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer];
             List<CloseShapeTool> list3 = list2;
-            list3.AddRange(cAMShapeTool3.CAMShapeParam.ClosedShapeInnerObjects.ToArray());
+            list3.AddRange([.. cAMShapeTool3.CAMShapeParam.ClosedShapeInnerObjects]);
             CAMShapeTool cAMShapeTool4 = smethod_28(list3, cAMShapeTool3.CAMShapeParam.MarkingShapes, cAMShapeTool3.CAMShapeParam.OpenShapes);
             return cAMShapeTool4 != null ? cAMShapeTool2 : (IDrawObject?)null;
         }
@@ -657,11 +657,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return (PointHelper.Distance(curveTool_0.CurveParam.EndPoint, unitPoint_0) < PointHelper.Distance(curveTool_0.CurveParam.EndPoint, unitPoint_1)) ? unitPoint_0 : unitPoint_1;
             }
-            if (flag3)
-            {
-                return unitPoint_0;
-            }
-            return flag6
+            return flag3
+                ? unitPoint_0
+                : flag6
                 ? unitPoint_1
                 : !flag && !flag2
                 ? !flag4 && !flag5

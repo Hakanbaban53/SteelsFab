@@ -6656,7 +6656,7 @@ namespace SteelsCAM.Desktop
         {
             if (topTools.chkUseMicroJointThicknessFromDatabase.IsChecked == true)
             {
-                MaterialThickness materialThickness = new();
+                _ = new MaterialThickness();
                 float microJointThicknessValueByThicknessIdAndTypeId = MaterialThickness.GetMicroJointThicknessValueByThicknessIdAndTypeId(camCanvas.ConfigurationSettings.MaterialTypeId, camCanvas.ConfigurationSettings.MaterialThicknessId);
                 topTools.txtMicroJointLenght.Text = microJointThicknessValueByThicknessIdAndTypeId.ToString();
                 topTools.txtMicroJointLenght.IsEnabled = false;
@@ -7078,9 +7078,7 @@ namespace SteelsCAM.Desktop
 
         private bool method_306()
         {
-            return cadCanvas.DataModel.SelectedCount == 0
-                ? false
-                : cadCanvas.CurrentCommand is SelectCommand or MoveCommand && cadCanvas.DataModel.SelectedObjects.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Image);
+            return cadCanvas.DataModel.SelectedCount != 0 && cadCanvas.CurrentCommand is SelectCommand or MoveCommand && cadCanvas.DataModel.SelectedObjects.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Image);
         }
 
         private void method_307()

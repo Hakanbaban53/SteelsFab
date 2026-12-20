@@ -155,7 +155,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                 }
             }
-            return list.Distinct(new UnitPointComparer(0.0001)).ToList();
+            return [.. list.Distinct(new UnitPointComparer(0.0001))];
         }
     }
 }

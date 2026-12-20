@@ -147,9 +147,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             List<IDrawObject> list3 = [];
             if (num2 > num3)
             {
-                list2.AddRange(list_.Skip(num2).ToList());
-                list2.AddRange(list_.Take(num3).ToList());
-                list3.AddRange(list_.Skip(num3).Take(num2 - num3).ToList());
+                list2.AddRange([.. list_.Skip(num2)]);
+                list2.AddRange([.. list_.Take(num3)]);
+                list3.AddRange([.. list_.Skip(num3).Take(num2 - num3)]);
             }
             else if (num2 == num3)
             {
@@ -164,9 +164,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                list2.AddRange(list_.Skip(num2).Take(num3 - num2).ToList());
-                list3.AddRange(list_.Skip(num3).ToList());
-                list3.AddRange(list_.Take(num2).ToList());
+                list2.AddRange([.. list_.Skip(num2).Take(num3 - num2)]);
+                list3.AddRange([.. list_.Skip(num3)]);
+                list3.AddRange([.. list_.Take(num2)]);
             }
             if (num2 == num3)
             {
@@ -331,7 +331,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             num3++;
             if (num3 <= list_.Count)
             {
-                list2.AddRange(source.Skip(num3 - 1).ToList());
+                list2.AddRange([.. source.Skip(num3 - 1)]);
                 list2.AddRange(source.Take(num3 - 1));
             }
             else if (num2 == num3)

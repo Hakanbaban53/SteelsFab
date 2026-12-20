@@ -73,7 +73,7 @@ namespace SteelsCAM.CadCam
         private bool mIsCircle;
 
         [ProtoMember(16, AsReference = true)]
-        private List<CAMShapeTool> mChildren = [];
+        private readonly List<CAMShapeTool> mChildren = [];
 
         [ProtoMember(18)]
         private CloseShapeCuttingSequence mCloseShapeCuttingSequence;

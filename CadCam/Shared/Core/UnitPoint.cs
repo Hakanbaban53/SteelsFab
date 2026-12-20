@@ -422,7 +422,7 @@ namespace SteelsCAM.CadCam
             return new UnitPoint(YWhole, 0.0 - XWhole);
         }
 
-        public double distanceToLine(UnitPoint unitPoint0, UnitPoint unitPoint1)
+        public readonly double distanceToLine(UnitPoint unitPoint0, UnitPoint unitPoint1)
         {
             double num = unitPoint1.diff(unitPoint0).sqrLength();
             if (!double.IsFinite(num) || num <= double.Epsilon)

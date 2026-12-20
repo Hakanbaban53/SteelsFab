@@ -1248,11 +1248,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return (PointHelper.Distance(curveTool0.CurveParam.EndPoint, unitPoint0) < PointHelper.Distance(curveTool0.CurveParam.EndPoint, unitPoint1)) ? unitPoint0 : unitPoint1;
             }
-            if (flag3)
-            {
-                return unitPoint0;
-            }
-            return flag6 ? unitPoint1 : !flag && !flag2 ? !flag4 && !flag5 ? unitPoint0 : unitPoint1 : unitPoint0;
+            return flag3 ? unitPoint0 : flag6 ? unitPoint1 : !flag && !flag2 ? !flag4 && !flag5 ? unitPoint0 : unitPoint1 : unitPoint0;
         }
 
         public static UnitPoint FindOffsetCenterPoint(LineTool lineTool0, LineTool lineTool1, double double1, bool bool0, UnitPoint unitPoint0, CommonEnums.eArc3PDirection eArc3PDirection0)
@@ -4057,15 +4053,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         private static UnitPoint smethod_30(LeadPoint leadPoint_0)
         {
             UnitPoint empty = UnitPoint.Empty;
-            if (leadPoint_0 is BevelCloseShapeLeadPoint)
-            {
-                return leadPoint_0 is not BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint
+            return leadPoint_0 is BevelCloseShapeLeadPoint
+                ? leadPoint_0 is not BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint
                     ? empty
                     : bevelCloseShapeLeadPoint.BevelLeadPoints != null && bevelCloseShapeLeadPoint.BevelLeadPoints.Count != 0
                     ? bevelCloseShapeLeadPoint.BevelLeadPoints.First().LeadInPoint
-                    : empty;
-            }
-            return leadPoint_0 is MicroJointCloseShapeLeadPoint
+                    : empty
+                : leadPoint_0 is MicroJointCloseShapeLeadPoint
                 ? leadPoint_0 is not MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint
                     ? empty
                     : microJointCloseShapeLeadPoint.MicroJointLeadPoints != null && microJointCloseShapeLeadPoint.MicroJointLeadPoints.Count != 0
@@ -4077,15 +4071,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static UnitPoint GetLeadOutPoint(LeadPoint leadPoint0)
         {
             UnitPoint empty = UnitPoint.Empty;
-            if (leadPoint0 is BevelCloseShapeLeadPoint)
-            {
-                return leadPoint0 is not BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint
+            return leadPoint0 is BevelCloseShapeLeadPoint
+                ? leadPoint0 is not BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint
                     ? empty
                     : bevelCloseShapeLeadPoint.BevelLeadPoints != null && bevelCloseShapeLeadPoint.BevelLeadPoints.Count != 0
                     ? bevelCloseShapeLeadPoint.BevelLeadPoints.Last().LeadOutPoint
-                    : empty;
-            }
-            return leadPoint0 is MicroJointCloseShapeLeadPoint
+                    : empty
+                : leadPoint0 is MicroJointCloseShapeLeadPoint
                 ? leadPoint0 is not MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint
                     ? empty
                     : microJointCloseShapeLeadPoint.MicroJointLeadPoints != null && microJointCloseShapeLeadPoint.MicroJointLeadPoints.Count != 0
@@ -5237,24 +5229,24 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                     {
                                         drawObject.BevelObjects.TopBevelAttachedObjects = [];
                                     }
-                                    drawObject.BevelObjects.TopBevelAttachedObjects.AddRange(list.ToList());
+                                    drawObject.BevelObjects.TopBevelAttachedObjects.AddRange([.. list]);
                                     if (drawObject2.BevelObjects.TopBevelAttachedObjects == null)
                                     {
                                         drawObject2.BevelObjects.TopBevelAttachedObjects = [];
                                     }
-                                    drawObject2.BevelObjects.TopBevelAttachedObjects.AddRange(list.ToList());
+                                    drawObject2.BevelObjects.TopBevelAttachedObjects.AddRange([.. list]);
                                     break;
                                 case BevelCuttingType.Bottom:
                                     if (drawObject.BevelObjects.BottomBevelAttachedObjects == null)
                                     {
                                         drawObject.BevelObjects.BottomBevelAttachedObjects = [];
                                     }
-                                    drawObject.BevelObjects.BottomBevelAttachedObjects.AddRange(list.ToList());
+                                    drawObject.BevelObjects.BottomBevelAttachedObjects.AddRange([.. list]);
                                     if (drawObject2.BevelObjects.BottomBevelAttachedObjects == null)
                                     {
                                         drawObject2.BevelObjects.BottomBevelAttachedObjects = [];
                                     }
-                                    drawObject2.BevelObjects.BottomBevelAttachedObjects.AddRange(list.ToList());
+                                    drawObject2.BevelObjects.BottomBevelAttachedObjects.AddRange([.. list]);
                                     break;
                             }
                         }
@@ -5291,7 +5283,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 {
                                     drawObject.BevelObjects.TopBevelAttachedObjects = [];
                                 }
-                                drawObject.BevelObjects.TopBevelAttachedObjects.AddRange(list.ToList());
+                                drawObject.BevelObjects.TopBevelAttachedObjects.AddRange([.. list]);
                             }
                             if (drawObject2 != null)
                             {
@@ -5299,7 +5291,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 {
                                     drawObject2.BevelObjects.TopBevelAttachedObjects = [];
                                 }
-                                drawObject2.BevelObjects.TopBevelAttachedObjects.AddRange(list.ToList());
+                                drawObject2.BevelObjects.TopBevelAttachedObjects.AddRange([.. list]);
                             }
                             break;
                         case BevelCuttingType.Bottom:
@@ -5309,7 +5301,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 {
                                     drawObject.BevelObjects.BottomBevelAttachedObjects = [];
                                 }
-                                drawObject.BevelObjects.BottomBevelAttachedObjects.AddRange(list.ToList());
+                                drawObject.BevelObjects.BottomBevelAttachedObjects.AddRange([.. list]);
                             }
                             if (drawObject2 != null)
                             {
@@ -5317,7 +5309,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 {
                                     drawObject2.BevelObjects.BottomBevelAttachedObjects = [];
                                 }
-                                drawObject2.BevelObjects.BottomBevelAttachedObjects.AddRange(list.ToList());
+                                drawObject2.BevelObjects.BottomBevelAttachedObjects.AddRange([.. list]);
                             }
                             break;
                     }
@@ -7480,7 +7472,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             int int_0;
                             for (int_0 = 0; int_0 < list_4.Count; int_0++)
                             {
-                                list3.AddRange(list_3.Where(pointOfShape4 => pointOfShape4.DrawObject == list_4[int_0].DrawObject).ToList());
+                                list3.AddRange([.. list_3.Where(pointOfShape4 => pointOfShape4.DrawObject == list_4[int_0].DrawObject)]);
                             }
                             list3.ForEach(item =>
                             {
@@ -7732,7 +7724,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             int int_0;
                             for (int_0 = 0; int_0 < list_4.Count; int_0++)
                             {
-                                list3.AddRange(list_3.Where(pointOfShape4 => pointOfShape4.DrawObject == list_4[int_0].DrawObject).ToList());
+                                list3.AddRange([.. list_3.Where(pointOfShape4 => pointOfShape4.DrawObject == list_4[int_0].DrawObject)]);
                             }
                             list3.ForEach(item =>
                             {

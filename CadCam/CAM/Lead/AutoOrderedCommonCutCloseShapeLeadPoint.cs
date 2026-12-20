@@ -133,7 +133,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 int num2 = list3.IndexOf(list[num]);
                 List<IDrawObject> list4 = [.. list3.Skip(num2 + 1)];
-                list4.AddRange(list3.Take(num2).ToList());
+                list4.AddRange([.. list3.Take(num2)]);
                 list3 = list4;
             }
             list_0 = list3;
@@ -585,7 +585,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 int num2 = list2.IndexOf(list[num]);
                 List<IDrawObject> list3 = [.. list2.Skip(num2 + 1)];
-                list3.AddRange(list2.Take(num2).ToList());
+                list3.AddRange([.. list2.Take(num2)]);
                 list2 = list3;
             }
             return list2;
@@ -601,7 +601,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CloseShapeTool closeShapeTool = list_0[i];
                     if (closeShapeTool != null)
                     {
-                        list.AddRange(closeShapeTool.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint).ToList());
+                        list.AddRange([.. closeShapeTool.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint)]);
                     }
                 }
                 return list;

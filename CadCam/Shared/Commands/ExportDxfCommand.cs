@@ -84,7 +84,7 @@ namespace SteelsCAM.CadCam.Command
                 })];
                 if (!wpfcamCanvas_0.DataModel.DimensionLayer.Objects.IsNullOrEmpty())
                 {
-                    list_0.AddRange(wpfcamCanvas_0.DataModel.DimensionLayer.Objects.ToList());
+                    list_0.AddRange([.. wpfcamCanvas_0.DataModel.DimensionLayer.Objects]);
                 }
                 wpfcamCanvas_0.RemnantShapes?.ForEach(list_0.Add);
                 if (File.Exists(string_3))

@@ -299,9 +299,7 @@ namespace SteelsCAM.CadCam.Canvases
 
         private bool method_46()
         {
-            return CurrentCommand is not EditNodeCommand and not EditDrawingNodesCommand and not DrawCommand
-                ? false
-                : NewDrawingObject != null && NewDrawingObject.ObjectType is CommonEnums.eShape.Spline or CommonEnums.eShape.PolyLine;
+            return CurrentCommand is EditNodeCommand or EditDrawingNodesCommand or DrawCommand && NewDrawingObject != null && NewDrawingObject.ObjectType is CommonEnums.eShape.Spline or CommonEnums.eShape.PolyLine;
         }
 
         public void UpdateViewPort()

@@ -287,13 +287,13 @@ namespace SteelsCAM.CadCam.Command
             list2.Add(connectionLine);
             list2.Add(connectionLine2);
             List<CloseShapeTool> list3 = [.. camshapeTool_2.CAMShapeParam.ClosedShapeInnerObjects];
-            list3.AddRange(camshapeTool_3.CAMShapeParam.ClosedShapeInnerObjects.ToList());
+            list3.AddRange([.. camshapeTool_3.CAMShapeParam.ClosedShapeInnerObjects]);
             List<CloseShapeTool> list4 = [.. camshapeTool_2.CAMShapeParam.MarkingShapes];
-            list4.AddRange(camshapeTool_3.CAMShapeParam.MarkingShapes.ToList());
+            list4.AddRange([.. camshapeTool_3.CAMShapeParam.MarkingShapes]);
             List<CloseShapeTool> list5 = [.. camshapeTool_2.CAMShapeParam.OpenShapes];
-            list5.AddRange(camshapeTool_3.CAMShapeParam.OpenShapes.ToList());
+            list5.AddRange([.. camshapeTool_3.CAMShapeParam.OpenShapes]);
             List<IDrawObject> list6 = [.. camshapeTool_2.CAMShapeParam.CommonCutObjects];
-            list6.AddRange(camshapeTool_3.CAMShapeParam.CommonCutObjects.ToList());
+            list6.AddRange([.. camshapeTool_3.CAMShapeParam.CommonCutObjects]);
             List<CloseShapeTool> closeShapes = ConnectPartCommandHelper.GetCloseShapes(list2);
             if (closeShapes.IsNullOrEmpty())
             {
@@ -1519,13 +1519,13 @@ namespace SteelsCAM.CadCam.Command
             list_3.Add(connectionLine);
             list_3.Add(connectionLine2);
             List<CloseShapeTool> list6 = [.. camshapeTool2.CAMShapeParam.ClosedShapeInnerObjects];
-            list6.AddRange(camshapeTool3.CAMShapeParam.ClosedShapeInnerObjects.ToList());
+            list6.AddRange([.. camshapeTool3.CAMShapeParam.ClosedShapeInnerObjects]);
             List<CloseShapeTool> list7 = [.. camshapeTool2.CAMShapeParam.MarkingShapes];
-            list7.AddRange(camshapeTool3.CAMShapeParam.MarkingShapes.ToList());
+            list7.AddRange([.. camshapeTool3.CAMShapeParam.MarkingShapes]);
             List<CloseShapeTool> list8 = [.. camshapeTool2.CAMShapeParam.OpenShapes];
-            list8.AddRange(camshapeTool3.CAMShapeParam.OpenShapes.ToList());
+            list8.AddRange([.. camshapeTool3.CAMShapeParam.OpenShapes]);
             List<IDrawObject> list9 = [.. camshapeTool2.CAMShapeParam.CommonCutObjects];
-            list9.AddRange(camshapeTool3.CAMShapeParam.CommonCutObjects.ToList());
+            list9.AddRange([.. camshapeTool3.CAMShapeParam.CommonCutObjects]);
             List<CloseShapeTool> closeShapes = ConnectPartCommandHelper.GetCloseShapes(list_3);
             if (closeShapes.IsNullOrEmpty())
             {
@@ -2060,13 +2060,13 @@ namespace SteelsCAM.CadCam.Command
             list_3.Add(lineTool);
             list_3.Add(lineTool2);
             List<CloseShapeTool> list2 = [.. camshapeTool_2.CAMShapeParam.ClosedShapeInnerObjects];
-            list2.AddRange(camshapeTool_3.CAMShapeParam.ClosedShapeInnerObjects.ToList());
+            list2.AddRange([.. camshapeTool_3.CAMShapeParam.ClosedShapeInnerObjects]);
             List<CloseShapeTool> list3 = [.. camshapeTool_2.CAMShapeParam.MarkingShapes];
-            list3.AddRange(camshapeTool_3.CAMShapeParam.MarkingShapes.ToList());
+            list3.AddRange([.. camshapeTool_3.CAMShapeParam.MarkingShapes]);
             List<CloseShapeTool> list4 = [.. camshapeTool_2.CAMShapeParam.OpenShapes];
-            list4.AddRange(camshapeTool_3.CAMShapeParam.OpenShapes.ToList());
+            list4.AddRange([.. camshapeTool_3.CAMShapeParam.OpenShapes]);
             List<IDrawObject> list5 = [.. camshapeTool_2.CAMShapeParam.CommonCutObjects];
-            list5.AddRange(camshapeTool_3.CAMShapeParam.CommonCutObjects.ToList());
+            list5.AddRange([.. camshapeTool_3.CAMShapeParam.CommonCutObjects]);
             CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
             List<CloseShapeTool> closeShapes = ConnectPartCommandHelper.GetCloseShapes(list_3);
             if (closeShapes.IsNullOrEmpty())

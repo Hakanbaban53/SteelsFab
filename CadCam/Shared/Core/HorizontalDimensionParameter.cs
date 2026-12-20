@@ -735,7 +735,7 @@ namespace SteelsCAM.CadCam
             UnitPoint unitPoint3 = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num + 180.0), num2, bool0: false);
             UnitPoint unitPoint4 = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num), num2, bool0: false);
             double minBirdgeLineLength = GetMinBirdgeLineLength();
-            if ((PointHelper.Distance(unitPoint, unitPoint2) < dimensionTextBoundingBox.Width + (2.0 * minBirdgeLineLength)))
+            if (PointHelper.Distance(unitPoint, unitPoint2) < dimensionTextBoundingBox.Width + (2.0 * minBirdgeLineLength))
             {
                 unitPoint3 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(num + 180.0), minBirdgeLineLength, bool0: false);
                 unitPoint4 = HitUtil.LineEndpoint(unitPoint2, ConversionHelper.DegressToRadians(num), minBirdgeLineLength, bool0: false);

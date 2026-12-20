@@ -235,14 +235,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         return HitUtil.ResolveIntersectionStatus.NonIntersecting;
                     }
-                    if (flag2)
-                    {
-                        iP1 = line1.EndPoint;
-                    }
-                    else
-                    {
-                        iP1 = flag3 ? line2.StartPoint : flag4 ? line2.EndPoint : line1.StartPoint;
-                    }
+                    iP1 = flag2 ? line1.EndPoint : flag3 ? line2.StartPoint : flag4 ? line2.EndPoint : line1.StartPoint;
                     return HitUtil.ResolveIntersectionStatus.Overlaps;
                 }
                 return HitUtil.ResolveIntersectionStatus.NonIntersecting;
@@ -371,15 +364,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static UnitPoint NearestPointOnLine(double double0, double double1, double double2, double double3, double double4, double double5, bool bool0)
         {
-            if (double0 == double2)
-            {
-                return !bool0 && double1 < double5 && double3 < double5
+            return double0 == double2
+                ? !bool0 && double1 < double5 && double3 < double5
                     ? new UnitPoint(double0, Math.Max(double1, double3))
                     : !bool0 && double1 > double5 && double3 > double5
                     ? new UnitPoint(double0, Math.Min(double1, double3))
-                    : new UnitPoint(double0, double5);
-            }
-            return double1 == double3
+                    : new UnitPoint(double0, double5)
+                : double1 == double3
                 ? !bool0 && double0 < double4 && double2 < double4
                     ? new UnitPoint(Math.Max(double0, double2), double1)
                     : !bool0 && double0 > double4 && double2 > double4
@@ -453,15 +444,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double3 = (float)double3;
             double4 = (float)double4;
             double5 = (float)double5;
-            if (double0 == double2)
-            {
-                return !bool0 && double1 < double5 && double3 < double5
+            return double0 == double2
+                ? !bool0 && double1 < double5 && double3 < double5
                     ? new UnitPoint(double0, Math.Max(double1, double3))
                     : !bool0 && double1 > double5 && double3 > double5
                     ? new UnitPoint(double0, Math.Min(double1, double3))
-                    : new UnitPoint(double0, double5);
-            }
-            return double1 == double3
+                    : new UnitPoint(double0, double5)
+                : double1 == double3
                 ? !bool0 && double0 < double4 && double2 < double4
                     ? new UnitPoint(Math.Max(double0, double2), double1)
                     : !bool0 && double0 > double4 && double2 > double4
@@ -722,11 +711,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return CommonEnums.LineOverLapType.FullOverlap;
             }
-            if (flag && flag2 && (!flag3 || !flag4))
-            {
-                return CommonEnums.LineOverLapType.Line2FullyInsideLine1;
-            }
-            return (!flag || !flag2) && flag3 && flag4
+            return flag && flag2 && (!flag3 || !flag4)
+                ? CommonEnums.LineOverLapType.Line2FullyInsideLine1
+                : (!flag || !flag2) && flag3 && flag4
                 ? CommonEnums.LineOverLapType.Line1FullyInsideLine2
                 : (!flag && !flag2) || (!flag3 && !flag4)
                 ? CommonEnums.LineOverLapType.NoOverlap

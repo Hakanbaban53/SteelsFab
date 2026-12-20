@@ -8,7 +8,6 @@ using netDxf;
 using netDxf.Entities;
 using DXFLibrary;
 using ProtoBuf;
-using Avalonia;
 
 namespace SteelsCAM.CadCam
 {

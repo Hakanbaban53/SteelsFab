@@ -165,7 +165,7 @@ namespace SteelsCAM.CadCam
         private static T ReadLegacyConfiguration<T>(string path) where T : class
         {
             using FileStream input = AtomicUserFile.OpenRead(path);
-            return input.ReadByte() != 'P' || input.ReadByte() != 'B'
+            return input.ReadByte() is not 'P' or not 'B'
                 ? throw new InvalidDataException($"Unsupported legacy settings format in '{path}'.")
                 : Serializer.Deserialize<T>(input);
         }

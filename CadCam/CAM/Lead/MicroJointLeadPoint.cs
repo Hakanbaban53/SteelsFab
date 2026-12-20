@@ -394,11 +394,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static UnitPoint smethod_28(IDrawObject idrawObject_0)
         {
-            if (idrawObject_0 is LineTool)
-            {
-                return (idrawObject_0 as LineTool).LineParam.StartPoint;
-            }
-            return idrawObject_0 is CurveTool
+            return idrawObject_0 is LineTool
+                ? (idrawObject_0 as LineTool).LineParam.StartPoint
+                : idrawObject_0 is CurveTool
                 ? (idrawObject_0 as CurveTool).CurveParam.StartPoint
                 : idrawObject_0 is ArcTool
                 ? (idrawObject_0 as ArcTool).ArcParam.StartPoint
@@ -407,11 +405,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static UnitPoint smethod_29(IDrawObject idrawObject_0)
         {
-            if (idrawObject_0 is LineTool)
-            {
-                return (idrawObject_0 as LineTool).LineParam.EndPoint;
-            }
-            return idrawObject_0 is CurveTool
+            return idrawObject_0 is LineTool
+                ? (idrawObject_0 as LineTool).LineParam.EndPoint
+                : idrawObject_0 is CurveTool
                 ? (idrawObject_0 as CurveTool).CurveParam.EndPoint
                 : idrawObject_0 is ArcTool
                 ? (idrawObject_0 as ArcTool).ArcParam.EndPoint

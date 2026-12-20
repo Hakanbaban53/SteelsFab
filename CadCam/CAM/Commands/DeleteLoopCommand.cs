@@ -380,9 +380,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_4(LeadPoint leadPoint_0)
         {
-            return leadPoint_0 == null
-                ? true
-                : leadPoint_0 is not OuterCloseShapeLeadPoint || CurrentLoop != null && !CurrentLoop.Any(idrawObject_0 => idrawObject_0.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel);
+            return leadPoint_0 == null || leadPoint_0 is not OuterCloseShapeLeadPoint || (CurrentLoop != null && !CurrentLoop.Any(idrawObject_0 => idrawObject_0.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel));
         }
 
         private static void method_5(CloseShapeTool closeShapeTool_0)

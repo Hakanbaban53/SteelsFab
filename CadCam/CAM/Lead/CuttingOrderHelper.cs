@@ -2450,7 +2450,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         UnitPoint[] polylinePoints = drawObject.GetPolylinePoints(isAllPoints: false);
                         if (polylinePoints != null && polylinePoints.Length != 0)
                         {
-                            list.AddRange(polylinePoints.ToList());
+                            list.AddRange([.. polylinePoints]);
                             list2.Add(Tuple.Create(drawObject, polylinePoints.ToList()));
                         }
                     }
@@ -2856,15 +2856,15 @@ namespace SteelsCAM.CadCam.CAM.Lead
             List<IDrawObject> list = [];
             if (num3 < num4)
             {
-                list.AddRange(list0.Skip(num3).Take(num4).ToList());
-                list.AddRange(list0.Skip(num4).ToList());
-                list.AddRange(list0.Skip(0).Take(num3).ToList());
+                list.AddRange([.. list0.Skip(num3).Take(num4)]);
+                list.AddRange([.. list0.Skip(num4)]);
+                list.AddRange([.. list0.Skip(0).Take(num3)]);
             }
             else
             {
-                list.AddRange(list0.Skip(num3).ToList());
-                list.AddRange(list0.Skip(0).Take(num4 + 1).ToList());
-                list.AddRange(list0.Skip(num4 + 1).Take(num3 - num4 - 1).ToList());
+                list.AddRange([.. list0.Skip(num3)]);
+                list.AddRange([.. list0.Skip(0).Take(num4 + 1)]);
+                list.AddRange([.. list0.Skip(num4 + 1).Take(num3 - num4 - 1)]);
             }
             return list;
         }

@@ -855,20 +855,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static bool smethod_2(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
         {
-            return idrawObject_0 != null && smethod_3(idrawObject_0) || idrawObject_1 != null && smethod_3(idrawObject_1);
+            return (idrawObject_0 != null && smethod_3(idrawObject_0)) || (idrawObject_1 != null && smethod_3(idrawObject_1));
         }
 
         private static bool smethod_3(IDrawObject idrawObject_0)
         {
-            if (!idrawObject_0.ShapeParam.HasBevel())
-            {
-                return false;
-            }
-            return idrawObject_0.ShapeParam.Bevel.SideHeight == 0.0
-                ? idrawObject_0.ShapeParam.Bevel.AppliedOn != 2 && (idrawObject_0.ShapeParam.Bevel.TopHeight == 0.0
+            return idrawObject_0.ShapeParam.HasBevel() && idrawObject_0.ShapeParam.Bevel.SideHeight == 0.0 && idrawObject_0.ShapeParam.Bevel.AppliedOn != 2 && (idrawObject_0.ShapeParam.Bevel.TopHeight == 0.0
                     ? idrawObject_0.ShapeParam.Bevel.BottomHeight != 0.0
-                    : idrawObject_0.ShapeParam.Bevel.BottomHeight == 0.0)
-                : false;
+                    : idrawObject_0.ShapeParam.Bevel.BottomHeight == 0.0);
         }
 
         public static void RemoveReplaceGeneratedCurves(BevelCuttingType bevelCuttingType0, CloseShapeTool closeShapeTool0, bool bool0, bool bool1 = false)

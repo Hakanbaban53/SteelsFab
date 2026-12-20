@@ -140,7 +140,7 @@ namespace SteelsCAM.CadCam.CAMHelper
                 Coordinate point = polygon.InteriorPoint.Coordinate;
                 return point != null && boundary.Contains((float)point.X, (float)point.Y);
             });
-            return RegionFactory.BuildGeometry(regions.ToList());
+            return RegionFactory.BuildGeometry([.. regions]);
         }
 
         internal static SKPath Widen(SKPath path, double width, SKStrokeJoin join = SKStrokeJoin.Miter)

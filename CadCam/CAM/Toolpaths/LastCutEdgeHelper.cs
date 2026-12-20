@@ -172,13 +172,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static bool IsDrawingObjectEligible(IDrawObject idrawObject0)
         {
-            if (idrawObject0 == null)
-            {
-                return false;
-            }
-            return idrawObject0.ObjectType is not CommonEnums.eShape.Circle and not CommonEnums.eShape.Ellipse
-                ? idrawObject0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting || MicroJointHelper.IsMicroJointUsedForBevel(idrawObject0)
-                : false;
+            return idrawObject0 != null && idrawObject0.ObjectType is not CommonEnums.eShape.Circle and not CommonEnums.eShape.Ellipse && (idrawObject0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting || MicroJointHelper.IsMicroJointUsedForBevel(idrawObject0));
         }
 
         public static bool ApplyMultipleLastCut(LeadPoint leadPoint0, IDrawObject idrawObject0, CloseShapeTool closeShapeTool0, ref MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder0)
@@ -358,7 +352,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         if (list3.Count > 0)
                         {
-                            list2.AddRange(list3.ToList());
+                            list2.AddRange([.. list3]);
                             list3.Clear();
                         }
                         list.Add(drawObject);
@@ -380,7 +374,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 if (list3.Count > 0)
                 {
-                    list2.AddRange(list3.ToList());
+                    list2.AddRange([.. list3]);
                     list3.Clear();
                 }
                 if (list1 != null && list1.Count != 0)
@@ -457,7 +451,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             {
                                 continue;
                             }
-                            list.AddRange(list6.ToList());
+                            list.AddRange([.. list6]);
                             for (int num4 = num3 + 1; num4 < list_2.Count; num4++)
                             {
                                 List<IDrawObject> list7 = list_2[num4];
@@ -469,7 +463,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                     {
                                         break;
                                     }
-                                    list.AddRange(list7.ToList());
+                                    list.AddRange([.. list7]);
                                     list6 = list7;
                                 }
                             }
@@ -493,7 +487,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             IDrawObject idrawObject_5 = list8.First();
                             if (ShapeHelper.IsObjectsConnected(idrawObject_4, idrawObject_5, bool0: false, bool1: true))
                             {
-                                list9.AddRange(list8.ToList());
+                                list9.AddRange([.. list8]);
                                 _ = list4.Remove(list8);
                             }
                         }
@@ -627,7 +621,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         LastCutEdgeLeadPoint lastCutEdgeLeadPoint = list[i];
                         if (lastCutEdgeLeadPoint != null && lastCutEdgeLeadPoint.DrawObjects != null)
                         {
-                            multipleLastCutEdgeClickOrder.SideLastCutEdges.AddRange(lastCutEdgeLeadPoint.DrawObjects.ToList());
+                            multipleLastCutEdgeClickOrder.SideLastCutEdges.AddRange([.. lastCutEdgeLeadPoint.DrawObjects]);
                         }
                     }
                 }
@@ -639,7 +633,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         LastCutEdgeLeadPoint lastCutEdgeLeadPoint2 = list2[j];
                         if (lastCutEdgeLeadPoint2 != null && lastCutEdgeLeadPoint2.DrawObjects != null)
                         {
-                            multipleLastCutEdgeClickOrder.TopLastCutEdges.AddRange(lastCutEdgeLeadPoint2.DrawObjects.ToList());
+                            multipleLastCutEdgeClickOrder.TopLastCutEdges.AddRange([.. lastCutEdgeLeadPoint2.DrawObjects]);
                         }
                     }
                 }
@@ -651,7 +645,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         LastCutEdgeLeadPoint lastCutEdgeLeadPoint3 = list3[k];
                         if (lastCutEdgeLeadPoint3 != null && lastCutEdgeLeadPoint3.DrawObjects != null)
                         {
-                            multipleLastCutEdgeClickOrder.BottomLastCutEdges.AddRange(lastCutEdgeLeadPoint3.DrawObjects.ToList());
+                            multipleLastCutEdgeClickOrder.BottomLastCutEdges.AddRange([.. lastCutEdgeLeadPoint3.DrawObjects]);
                         }
                     }
                 }

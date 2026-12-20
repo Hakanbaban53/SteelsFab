@@ -1295,7 +1295,7 @@ namespace SteelsCAM.CadCam.Canvases
                 List<RemnantTextMarkInfo> remnantMarkingTexts = (stockSheetInfo0 as StockUsedSheetInfo).RemnantMarkingTexts;
                 if (!remnantMarkingTexts.IsNullOrEmpty())
                 {
-                    TextCommandCAM textCommandCAM = new(TextCommand.TextToolsCommandType.VectorTextTool, CommonEnums.TextMarkOperationType.InsertTextMark);
+                    _ = new TextCommandCAM(TextCommand.TextToolsCommandType.VectorTextTool, CommonEnums.TextMarkOperationType.InsertTextMark);
                     TextCommandCAM.CreateAndAddRemnantTextsToCanvas(this, remnantMarkingTexts);
                 }
             }

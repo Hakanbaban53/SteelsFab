@@ -1840,21 +1840,15 @@ namespace SteelsCAM.CadCam
 
         public static bool CanDeleteLoopsFromCloseShape(CloseShapeTool closeShapeTool0)
         {
-            return closeShapeTool0 == null ? false : closeShapeTool0.IsOuterShape && HasLoops(closeShapeTool0);
+            return closeShapeTool0 != null && closeShapeTool0.IsOuterShape && HasLoops(closeShapeTool0);
         }
 
         public static bool CanDeleteLoopsFromLeadPoint(SelectedLeadPoint selectedLeadPoint0)
         {
-            if (selectedLeadPoint0 == null)
-            {
-                return false;
-            }
-            return !(selectedLeadPoint0.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool).IsOuterShape
-                ? false
-                : selectedLeadPoint0.LeadPoint is BevelCloseShapeLeadPoint
+            return selectedLeadPoint0 != null && (selectedLeadPoint0.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool).IsOuterShape && (selectedLeadPoint0.LeadPoint is BevelCloseShapeLeadPoint
                 ? HasLoops(selectedLeadPoint0.ChildLeadPoint.DrawObjects)
                 : selectedLeadPoint0.LeadPoint is not LastCutCloseShapeLeadPoint and not MicroJointCloseShapeLeadPoint and not CutEdgeNotCutEdgeCloseShapeLeadPoint and not AutoOrderedCommonCutCloseShapeLeadPoint ? HasLoops(selectedLeadPoint0.LeadPoint.DrawObjects)
-                : HasLoops(selectedLeadPoint0.ChildLeadPoint.DrawObjects);
+                : HasLoops(selectedLeadPoint0.ChildLeadPoint.DrawObjects));
         }
 
         public static bool CanGenerateLoopsOnBevel(CloseShapeTool closeShapeTool0, BevelCuttingType bevelCuttingType0)
@@ -1873,27 +1867,15 @@ namespace SteelsCAM.CadCam
 
         public static bool CanModifyLoopsOfLeadPoint(SelectedLeadPoint selectedLeadPoint0)
         {
-            if (selectedLeadPoint0 == null)
-            {
-                return false;
-            }
-            return !(selectedLeadPoint0.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool).IsOuterShape
-                ? false
-                : selectedLeadPoint0.LeadPoint is BevelCloseShapeLeadPoint
+            return selectedLeadPoint0 != null && (selectedLeadPoint0.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool).IsOuterShape && (selectedLeadPoint0.LeadPoint is BevelCloseShapeLeadPoint
                 ? HasLoops(selectedLeadPoint0.ChildLeadPoint.DrawObjects)
                 : selectedLeadPoint0.LeadPoint is not LastCutCloseShapeLeadPoint and not MicroJointCloseShapeLeadPoint and not CutEdgeNotCutEdgeCloseShapeLeadPoint and not AutoOrderedCommonCutCloseShapeLeadPoint ? HasLoops(selectedLeadPoint0.LeadPoint.DrawObjects)
-                : HasLoops(selectedLeadPoint0.ChildLeadPoint.DrawObjects);
+                : HasLoops(selectedLeadPoint0.ChildLeadPoint.DrawObjects));
         }
 
         private static bool smethod_37(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
         {
-            if (idrawObject_0 != null && idrawObject_1 != null)
-            {
-                return idrawObject_0.ShapeParam.IsReplacementObject && !idrawObject_1.ShapeParam.IsReplacementObject
-                    ? false
-                    : (idrawObject_0.ShapeParam.IsReplacementObject || !idrawObject_1.ShapeParam.IsReplacementObject) && idrawObject_0 != idrawObject_1;
-            }
-            return false;
+            return idrawObject_0 != null && idrawObject_1 != null && (!idrawObject_0.ShapeParam.IsReplacementObject || idrawObject_1.ShapeParam.IsReplacementObject) && (idrawObject_0.ShapeParam.IsReplacementObject || !idrawObject_1.ShapeParam.IsReplacementObject) && idrawObject_0 != idrawObject_1;
         }
 
         internal static void smethod_38(SelectedLeadPoint selectedLeadPoint_0, CloseShapeTool closeShapeTool_0)
@@ -2377,7 +2359,7 @@ namespace SteelsCAM.CadCam
             UnitPoint p = HitUtil.LineEndpointFloating(lineTool.LineParam.StartPoint, ConversionHelper.DegressToRadians(num2), CommonConstants.MMScan, bool0: false);
             LineTool line = LineTool.GetLine(new LineParameter(lineTool.LineParam.StartPoint, p));
             bool flag2;
-            double num4 = (flag2 = (num3 < num2)) ? (line.LineParam.Angle + 180.0 + 90.0) : (line.LineParam.Angle + 180.0 - 90.0);
+            double num4 = (flag2 = num3 < num2) ? (line.LineParam.Angle + 180.0 + 90.0) : (line.LineParam.Angle + 180.0 - 90.0);
             UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint_0, ConversionHelper.DegressToRadians(num4), CommonConstants.MMScan, bool0: false);
             LineTool line2 = LineTool.GetLine(new LineParameter(unitPoint_0, p2));
             UnitPoint unitPoint = LineHelper.LinesIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, line2.LineParam.StartPoint, line2.LineParam.EndPoint, bool0: true, bool1: true);

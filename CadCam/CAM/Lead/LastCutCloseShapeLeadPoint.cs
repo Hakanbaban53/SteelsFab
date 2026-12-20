@@ -2208,7 +2208,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                     list_0.ForEach(source =>
                     {
-                        list_2.AddRange(source.ToList());
+                        list_2.AddRange([.. source]);
                     });
                     return list_2;
                 }
@@ -2223,7 +2223,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         LeadPoint leadPoint = LeadHelper.smethod_102(drawObject, list_1);
                         if (leadPoint != null)
                         {
-                            list_2.AddRange(leadPoint.DrawObjects.ToList());
+                            list_2.AddRange([.. leadPoint.DrawObjects]);
                             _ = list_1.Remove(leadPoint);
                         }
                         else
@@ -2238,7 +2238,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             list_1.ForEach(leadPoint_0 =>
             {
-                list_2.AddRange(leadPoint_0.DrawObjects.ToList());
+                list_2.AddRange([.. leadPoint_0.DrawObjects]);
             });
             return list_2;
         }
